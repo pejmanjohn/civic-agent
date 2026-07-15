@@ -1,0 +1,215 @@
+{
+  "id": "washington.ospi_enrollment",
+  "jurisdiction_id": "washington",
+  "jurisdiction_name": "Washington State",
+  "jurisdiction_level": "state",
+  "budget_family": "education",
+  "provider": "OSPI (Office of Superintendent of Public Instruction)",
+  "dataset_name": "OSPI P-223 K-12 enrollment (Final Enrollment Summary + in-year monthly summary)",
+  "access_method": "xlsx_extraction_snapshot",
+  "coverage_jurisdictions": [
+    {
+      "jurisdiction_id": "washington",
+      "jurisdiction_name": "Washington State"
+    },
+    {
+      "jurisdiction_id": "seattle_sd",
+      "jurisdiction_name": "Seattle School District No. 1",
+      "ccddd": "17001"
+    },
+    {
+      "jurisdiction_id": "bellevue_sd",
+      "jurisdiction_name": "Bellevue School District",
+      "ccddd": "17405"
+    },
+    {
+      "jurisdiction_id": "lake_washington_sd",
+      "jurisdiction_name": "Lake Washington School District",
+      "ccddd": "17414"
+    },
+    {
+      "jurisdiction_id": "kent_sd",
+      "jurisdiction_name": "Kent School District (King County)",
+      "ccddd": "17415"
+    },
+    {
+      "jurisdiction_id": "highline_sd",
+      "jurisdiction_name": "Highline School District",
+      "ccddd": "17401"
+    },
+    {
+      "jurisdiction_id": "renton_sd",
+      "jurisdiction_name": "Renton School District",
+      "ccddd": "17403"
+    },
+    {
+      "jurisdiction_id": "federal_way_sd",
+      "jurisdiction_name": "Federal Way School District",
+      "ccddd": "17210"
+    },
+    {
+      "jurisdiction_id": "evergreen_sd_clark",
+      "jurisdiction_name": "Evergreen School District (Clark County)",
+      "ccddd": "06114"
+    }
+  ],
+  "coverage_jurisdictions_note": "OSPI files cover all ~300+ districts statewide. Claimed jurisdictions are the statewide row plus the eight districts with named validation checks; promote more by adding a target CCDDD to the extractor validations, re-running, and adding the entry here (identity via data/ospi-crosswalk/ccddd-crosswalk.json - no MCAG exists in any OSPI file).",
+  "storage_policy": {
+    "tier": "checked_in_snapshot",
+    "normal_answer_source": "repo_snapshot",
+    "freshness_check": "manual_snapshot_version",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "builder",
+      "normalized_snapshot",
+      "summary",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "download_latest_ospi_files_and_rerun_extractor"
+  },
+  "freshness": {
+    "data_through": "2026-06-30",
+    "data_through_kind": "date",
+    "observed_at": "2026-07-14",
+    "cadence": {
+      "expected_interval_days": 30,
+      "expected_lag_days": 45,
+      "pattern": "in-year monthly file overwritten in place (current label June 2026); finals land in fall as a new sheet added IN PLACE to the historical workbook; Drupal URLs mutate and slugs drift yearly - rediscover via the listing page"
+    },
+    "upstream_probe": "none:OSPI Drupal URLs mutate in place with yearly slug drift; no cheap machine fingerprint - manual refresh from https://ospi.k12.wa.us/safs-data-files"
+  },
+  "human_inspection_urls": [
+    {
+      "label": "OSPI SAFS data files (discovery page)",
+      "url": "https://ospi.k12.wa.us/safs-data-files"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://ospi.k12.wa.us/safs-data-files"
+    ],
+    "machine_access": {
+      "type": "xlsx_extraction",
+      "builder": "jurisdictions/washington/scripts/extract_ospi_enrollment.py",
+      "snapshot": "jurisdictions/washington/data/ospi-enrollment/enrollment.jsonl",
+      "note": "Stdlib zipfile+ElementTree parse with two-level header-fingerprint gates; refuses to parse on header drift. Input sha256s recorded in summary.json."
+    },
+    "retrieval_context": {
+      "measure": "k12_fte_incl_ale",
+      "grain": "ccddd x school_year",
+      "basis_note": "P-223 K-12 FTE including ALE - NOT the F-196 Total Full Enrollment basis OSPI uses for its own per-pupil figures (Seattle 2024-25: 48,570.11 vs 50,542.03)."
+    },
+    "version_boundary": {
+      "final_through": "2024-25",
+      "provisional_year": "2025-26",
+      "provisional_as_of": "June 2026",
+      "freshness_check": "manual_snapshot_version"
+    },
+    "row_counts": {
+      "all_rows": 7764,
+      "school_years": 25
+    },
+    "checks": {
+      "seattle_2024_25_k12_fte": 48570.11,
+      "bellevue_2024_25_k12_fte": 18911.68,
+      "statewide_2024_25_k12_fte": 1031167.02,
+      "statewide_2025_26_provisional_k12_fte": 1018126.75
+    }
+  },
+  "primary_measure": "k12_fte_incl_ale",
+  "hierarchy_fields": [
+    "ccddd",
+    "district_name",
+    "school_year",
+    "status"
+  ],
+  "safe_answer_patterns": [
+    "District K-12 FTE enrollment levels and trends, 2001-02 through 2024-25 final plus 2025-26 provisional (labeled).",
+    "District-vs-district or district-vs-statewide enrollment comparisons on the same P-223 basis.",
+    "Enrollment context beside school-finance figures, with the two enrollment bases named."
+  ],
+  "not_supported_by_this_source": [
+    "Per-pupil spending denominators matching OSPI publications (that is F-196 Total Full Enrollment - use washington.ospi_per_pupil).",
+    "Headcounts, demographics, program enrollment, or school-building grain (district totals only).",
+    "Budgeted or projected enrollment.",
+    "Non-Washington districts."
+  ],
+  "coverage_claims": [
+    {
+      "category": "population_demographics.enrollment",
+      "status": "supported",
+      "measures": [
+        "k12_fte_incl_ale"
+      ],
+      "grains": [
+        "ccddd",
+        "district_name",
+        "school_year"
+      ],
+      "time_coverage": "SY2001-02 through 2024-25 final; 2025-26 provisional as of the June 2026 monthly file.",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.seattle_2024_25_k12_fte",
+        "validation_checks.statewide_2024_25_k12_fte",
+        "validation_checks.district_rows_2024_25"
+      ],
+      "caveats": [
+        "P-223 K-12 FTE including ALE: an FTE measure, not headcount, and ~4% smaller than the F-196 Total Full Enrollment basis - every enrollment-adjacent answer must name its basis.",
+        "2025-26 rows are provisional (monthly overwrite, currently June 2026) and must be labeled as such.",
+        "Charter/tribal districts appear and disappear between years; cross-year joins must handle missing CCDDDs."
+      ],
+      "semantics": {
+        "amount_basis": "actual",
+        "budget_frame": "enrollment",
+        "period_type": "fiscal_year",
+        "period_status": "actualized",
+        "unit": "fte",
+        "government_scope": "school_district",
+        "geography_basis": "resident_jurisdiction",
+        "comparability_notes": [
+          "Same-basis comparisons only: never mix P-223 K-12 FTE with F-196 Total Full Enrollment in one calculation.",
+          "School years span calendar years (SY2024-25 ends Aug 31, 2025).",
+          "Genuine >30% single-district swings exist (ALE/virtual programs); verify before calling them errors."
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "ccddd",
+      "type": "text"
+    },
+    {
+      "name": "district_name",
+      "type": "text"
+    },
+    {
+      "name": "school_year",
+      "type": "text"
+    },
+    {
+      "name": "k12_fte_incl_ale",
+      "type": "number"
+    },
+    {
+      "name": "status",
+      "type": "text"
+    }
+  ],
+  "validation_checks": {
+    "seattle_2024_25_k12_fte": 48570.11,
+    "bellevue_2024_25_k12_fte": 18911.68,
+    "statewide_2024_25_k12_fte": 1031167.02,
+    "district_rows_2024_25": 325,
+    "statewide_equals_district_sum": "0.0000% difference in all 25 years",
+    "statewide_2025_26_provisional_k12_fte": 1018126.75
+  },
+  "caveats": [
+    "Extracted 2026-07-14 from the OSPI Final Enrollment Summary workbook (sha256-pinned) plus the June 2026 in-year monthly file.",
+    "P-223 K-12 FTE incl ALE basis; Seattle 2024-25 = 48,570.11 (the F-196 Total Full Enrollment figure is 50,542.03 - different basis, different card).",
+    "The extractor refuses (exit 1) on header drift or validation failure rather than silently misparsing."
+  ]
+}

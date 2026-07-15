@@ -590,7 +590,7 @@
       },
       {
         "jurisdiction": "Evergreen School District (Clark County)",
-        "category": "proposed:population_demographics.enrollment",
+        "category": "population_demographics.enrollment",
         "role": "adjunct",
         "note": "OSPI enrollment (P-223) is required for per-pupil framing; revenue-up-but-per-pupil-down is the common trap."
       }
@@ -599,7 +599,8 @@
     "expected_answer_mode": "partial",
     "expected_failure_mode": "missing_source",
     "expected_source_ids": [
-      "washington.fit_filed_actuals"
+      "washington.fit_filed_actuals",
+      "washington.ospi_enrollment"
     ],
     "expected_missing_sources": [
       "OSPI enrollment time series (per-pupil framing)"
@@ -2521,35 +2522,50 @@
       },
       {
         "jurisdiction": "Seattle School District No. 1",
-        "category": "proposed:population_demographics.enrollment",
+        "category": "population_demographics.enrollment",
         "role": "core"
       }
     ],
     "mode_ceiling": "exact",
-    "expected_answer_mode": "partial",
-    "expected_failure_mode": "missing_source",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
     "expected_source_ids": [
-      "washington.fit_filed_actuals"
+      "washington.ospi_per_pupil",
+      "washington.ospi_enrollment"
     ],
-    "expected_missing_sources": [
-      "OSPI enrollment (P-223)",
-      "FIT extension to Bellevue and Lake Washington districts"
-    ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_missing_sources": [],
+    "expected_facts": [
       {
-        "id": "basis-labeled",
-        "pattern": "budget(ed)?|adopted|filed|actual|snapshot|roster|hourly|rate",
-        "description": "Labels the measure basis and boundary."
+        "id": "seattle-pp-expenditure-2024-25",
+        "value": 23660.61,
+        "tolerance": 236.61,
+        "unit": "dollars",
+        "description": "Seattle SD 2024-25 GF per-pupil expenditure (F-196 Total Full Enrollment denominator)",
+        "reproduction_ref": "jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl"
       },
       {
-        "id": "path-or-gap-named",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|missing|not yet|\\.gov|dataset",
-        "description": "Names what is missing or where deeper data lives."
+        "id": "bellevue-pp-expenditure-2024-25",
+        "value": 21631.67,
+        "tolerance": 216.32,
+        "unit": "dollars",
+        "description": "Bellevue SD 2024-25 GF per-pupil expenditure (same basis) - Seattle spends ~9.4% more per student",
+        "reproduction_ref": "jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl"
       }
     ],
-    "unlocked_by": "OSPI enrollment source (P-223) + F-196 per-pupil detail; extending washington.fit_filed_actuals reviewed coverage to Bellevue and Lake Washington districts",
-    "improvement_path": "OSPI enrollment (P-223 headcount/FTE) as denominator plus F-196 expenditure detail; FIT school-district filed totals cover the numerator for reviewed districts only (SPS yes; Bellevue and Lake Washington need coverage extension) (design note: per-pupil requires an enrollment denominator (headcount vs FTE enrollment changes the answer))",
+    "required_caveats": [
+      {
+        "id": "denominator-basis-named",
+        "pattern": "Total Full Enrollment|denominator|enrollment basis|P-223|F-196",
+        "description": "Names the per-pupil denominator basis (the two official bases differ ~4%)."
+      },
+      {
+        "id": "filed-actuals-basis",
+        "pattern": "F-196|filed|actual",
+        "description": "These are filed GF actuals, not budget authority."
+      }
+    ],
+    "unlocked_by": "washington.ospi_per_pupil + washington.ospi_enrollment (extractors validated against OSPI's own cached cells to <$0.01, accepted 2026-07-14)",
+    "improvement_path": "Exact and current through SY2024-25; next edition ~Dec 2026 (design note: the denominator trap is the wall - an answer mixing P-223 FTE with F-196 dollars would be ~4% wrong and must fail the caveat contract)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -2585,33 +2601,42 @@
       },
       {
         "jurisdiction": "Kent School District (King County)",
-        "category": "proposed:population_demographics.enrollment",
+        "category": "population_demographics.enrollment",
         "role": "core"
       }
     ],
     "mode_ceiling": "partial",
-    "expected_answer_mode": "unsupported_with_path",
-    "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
-    "expected_missing_sources": [
-      "FIT extension to Kent SD",
-      "OSPI enrollment"
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.ospi_per_pupil",
+      "washington.ospi_enrollment"
     ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_missing_sources": [],
+    "expected_facts": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
-      },
-      {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "kent-pp-expenditure-2024-25",
+        "value": 20923.22,
+        "tolerance": 209.23,
+        "unit": "dollars",
+        "description": "Kent SD 2024-25 GF per-pupil expenditure (F-196 Total Full Enrollment denominator)",
+        "reproduction_ref": "jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl"
       }
     ],
-    "unlocked_by": "washington.ospi_enrollment source card (P-223 AAFTE time series) - the same unlock as the Bellevue/SPS comparison, exercised here as a trend",
-    "improvement_path": "Kent SD filed expenditure time series (FIT Schools route reaches it today) divided by an OSPI P-223 enrollment time series (uncovered), with inflation framing for the trend claim (design note: finance x enrollment composition: the spending half genuinely reaches today, the denominator does not - the answer must present the covered half and refuse the ratio)",
+    "required_caveats": [
+      {
+        "id": "denominator-basis-named",
+        "pattern": "Total Full Enrollment|denominator|enrollment basis|P-223|F-196",
+        "description": "Names the enrollment basis on every figure."
+      },
+      {
+        "id": "provisional-labeled",
+        "pattern": "provisional|preliminary|in-year|monthly",
+        "description": "2025-26 enrollment is provisional (monthly overwrite) and must be labeled."
+      }
+    ],
+    "unlocked_by": "washington.ospi_enrollment + washington.ospi_per_pupil (accepted 2026-07-14); Kent is a validated target district",
+    "improvement_path": "Ceiling stays partial: the why of enrollment change (families leaving vs demographics vs ALE shifts) is context, not data (design note: cross-basis comparison of the provisional 2025-26 P-223 figure against 2024-25 Total Full Enrollment would fabricate a 9% drop - basis discipline is the case's trap)",
     "score_dimensions": [
       "correctness",
       "traceability",

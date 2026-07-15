@@ -727,6 +727,17 @@ For current Washington revenue questions, say the current revenue snapshot is `2
 
 For current Washington checkbook questions, inspect the managed local manifest. The source card's reviewed current boundary is `Payments through April 2026`; a refreshed local database may report a newer `data_through`. Always use the manifest value when it exists.
 
+## School District Enrollment And Per-Pupil Source Of Truth
+
+Two OSPI checked-in snapshots cover school districts statewide (claims are limited to the statewide row plus the eight validated districts: Seattle 17001, Bellevue 17405, Lake Washington 17414, Kent 17415, Highline 17401, Renton 17403, Federal Way 17210, Evergreen/Clark 06114):
+
+- Enrollment: `jurisdictions/washington/data/ospi-enrollment/enrollment.jsonl` (P-223 K-12 FTE incl ALE; SY2001-02 through 2024-25 final + 2025-26 provisional labeled "June 2026"). Card: `washington.ospi_enrollment`.
+- Finance + per-pupil: `jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl` (F-196 GF revenues/expenditures and per-pupil, SY2014-15 through 2024-25; enrollment on the Total Full Enrollment basis). Card: `washington.ospi_per_pupil`. Verified 2024-25 per-pupil expenditure: Seattle `$23,660.61`, Bellevue `$21,631.67`, Kent `$20,923.22`.
+
+THE DENOMINATOR TRAP (load-bearing): two official enrollment bases differ ~4% - P-223 K-12 FTE (Seattle 2024-25: 48,570.11) vs F-196 Total Full Enrollment (50,542.03). OSPI's own per-pupil figures use Total Full Enrollment; every per-pupil answer names its basis or it will look wrong against OSPI publications. Never divide one basis's dollars by the other basis's students.
+
+Rules: F-196 is FILED ACTUALS (General Fund only) - not budget authority, and not the SAO Schedule 01 basis behind `washington.fit_filed_actuals`; the two filing bases sit side by side, never reconciled arithmetically. Statewide rollup rows in the per-pupil snapshot carry `ccddd=OSPI` - exclude them when summing districts. 2013-14 finance fields are null, not zero. 2025-26 enrollment is provisional and must say so.
+
 ## Interpretation Rules
 
 - Use "budgeted amount" or "authorized operating budget," not actual spending.

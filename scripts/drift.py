@@ -539,6 +539,8 @@ LIVE_CHECKS = {
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness
 # signal; their staleness is tracked by data-through boundaries in wa20.py.
 SKIP_REASONS = {
+    "washington.ospi_enrollment": "OSPI Drupal URLs mutate in place with yearly slug drift; manual refresh via the SAFS listing page (monthly in-year, finals each fall).",
+    "washington.ospi_per_pupil": "OSPI Drupal URLs mutate in place with yearly slug drift; manual refresh via the SAFS listing page (annual, ~Dec).",
     "king_county.acfr_budget_vs_actual": "Annual ACFR PDF; CDN URL rotates rev/hash params - manual refresh when the next even-year edition publishes (~mid-2027).",
     "seattle.acfr_budget_vs_actual": "Annual ACFR PDF; filename convention changes yearly - manual refresh from the landing page each summer.",
     "king_county.open_budget_dashboard": "Power BI Gov model refresh requires a report session; no cheap HEAD signal.",

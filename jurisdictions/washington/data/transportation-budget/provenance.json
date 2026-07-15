@@ -1,0 +1,110 @@
+{
+  "api_host": "https://wabi-west-us-api.analysis.windows.net",
+  "extracted_at": "2026-07-15T05:00:19.118655Z",
+  "generated_by": "jurisdictions/washington/scripts/extract_transportation_budget.py",
+  "generated_from_live_powerbi": true,
+  "probe_brief": "docs/source-probes/washington-capital-transportation-budgets.md",
+  "queries": {
+    "agency_program_rollup": {
+      "response_row_count_metric": 56,
+      "response_sha256": "010e46fd0f1dc9c9d5f19553e5227da9494f52a36905e9cadf5ba3656b831cf9",
+      "source_surface_id": "transportation_summary_powerbi",
+      "template_sha256": "ac9c3c9489a33bae0ffb9600bdd5c547e7bcb098fade27c6239fb63b43674f6f"
+    },
+    "agency_titles": {
+      "response_row_count_metric": 37,
+      "response_sha256": "0f015c31ab45d75e2114a867e4a342e1a267843b3a016c05cba523b4627710f8",
+      "source_surface_id": "transportation_summary_powerbi",
+      "template_sha256": "86e767e21c9f03661f1b6d45afdbde6b0e7b78715c99b576edbd7e7d895f48ac"
+    },
+    "capital_split": {
+      "response_row_count_metric": 4,
+      "response_sha256": "345fac3a3da30ccced81cf61446075048a13e8d9fd878227463eb57eb98bb4a3",
+      "source_surface_id": "transportation_summary_powerbi",
+      "template_sha256": "146c258c5bc40fec58cfb3fecfbadb1f71162f53e8f2cd5ae81ba79b4bb559be"
+    },
+    "projects_program_totals": {
+      "response_row_count_metric": 8,
+      "response_sha256": "87ab3110e22652fd444274ac848a3447477702856e68582cd7293d84ce56f4b4",
+      "source_surface_id": "transportation_projects_search_powerbi",
+      "template_sha256": "a9da3bb537ab8a18a02c882cab3d6c35c8cd1574cca549bc4966f87345504c1a"
+    },
+    "projects_top_ferries": {
+      "response_row_count_metric": 67,
+      "response_sha256": "ce47e98eb647a6264760ef97c44a7458f97e580cc02c7f3656d0238e17441d27",
+      "source_surface_id": "transportation_projects_search_powerbi",
+      "template_sha256": "a523c8e3fb6abe591299ccdde85c2d3f4abe13c93e69daf5f160d5930adf4362"
+    },
+    "projects_top_highways": {
+      "response_row_count_metric": 169,
+      "response_sha256": "1e5c8b94427957aa4c63fb25cbafdc5c5d5441c950853eaf94a0bf4e5cad446c",
+      "source_surface_id": "transportation_projects_search_powerbi",
+      "template_sha256": "3edca1802f7672243d3f662c613e024d4d977dc658f04bb36c290a1736a6f41f"
+    },
+    "projects_versions": {
+      "response_row_count_metric": 24,
+      "response_sha256": "50f3ff1feed6ddb3b930aa1599b3783fea31666b63d730fa43b51b9c67fe0329",
+      "source_surface_id": "transportation_projects_search_powerbi",
+      "template_sha256": "60c1423966f9dbec79982aa84eb5d372ad0463fb9e784d27bd984de426254cf4"
+    },
+    "total_budgeted": {
+      "response_row_count_metric": 1,
+      "response_sha256": "c781f6a50ca4a86be5b69771a414994bba117657fd29beffe3d30ad4901d2990",
+      "source_surface_id": "transportation_summary_powerbi",
+      "template_sha256": "5c715fc15169b676980f5808a2833bb8c5acdd972a09b3e4e364dcef272ec4d7"
+    },
+    "version_info": {
+      "response_row_count_metric": 12,
+      "response_sha256": "8aca1b6d0d9593ebe7aa386a3fc08c1baaff045748a100f6edb849b09b897212",
+      "source_surface_id": "transportation_summary_powerbi",
+      "template_sha256": "7920a6cdf02277c23e7fbe1d10a9c30f61bbe9895b584bb7b4a31464769517e5"
+    }
+  },
+  "querydata_endpoint": "https://wabi-west-us-api.analysis.windows.net/public/reports/querydata?synchronous=true",
+  "raw_response_policy": {
+    "committed_raw_live_responses": false,
+    "reproduction": "python3 jurisdictions/washington/scripts/extract_transportation_budget.py --live --raw-dir jurisdictions/washington/data/transportation-budget/local_raw"
+  },
+  "source_id": "washington.transportation_budget",
+  "source_surfaces": {
+    "transportation_projects_search_powerbi": {
+      "dataset_display_name": "TranspoProjSearch",
+      "dataset_id": "5651d408-72f0-4671-a816-14f5ada20514",
+      "dollars_in_thousands_marker_asserted": true,
+      "expected_dataset_display_name": "TranspoProjSearch",
+      "id": "transportation_projects_search_powerbi",
+      "model_id": 5797011,
+      "model_id_matches_pinned": true,
+      "model_last_refresh_time": "2026-06-24T21:50:06.18",
+      "official_dashboard_page": "https://fiscal.wa.gov/Search/TransportationProjectsDataSearch.aspx",
+      "pinned_model_id": 5797011,
+      "pinned_resource_key": "84e44e8a-8efc-4564-9601-7b79bcda212d",
+      "report_id": "74d31588-0b0c-4daa-91fe-8c5a83f356a5",
+      "resource_key": "84e44e8a-8efc-4564-9601-7b79bcda212d",
+      "resource_key_source": "scraped_aspx_embed_matches_pinned",
+      "scraped_resource_keys": [
+        "84e44e8a-8efc-4564-9601-7b79bcda212d"
+      ]
+    },
+    "transportation_summary_powerbi": {
+      "dataset_display_name": "BudTransportationSummaryComparisonSuppMobile",
+      "dataset_id": "43eb12a9-f542-4125-bb9d-bc6325d79d08",
+      "dollars_in_thousands_marker_asserted": true,
+      "expected_dataset_display_name": "BudTransportationSummaryComparisonSuppMobile",
+      "id": "transportation_summary_powerbi",
+      "model_id": 12435697,
+      "model_id_matches_pinned": true,
+      "model_last_refresh_time": "2026-06-24T22:02:25.707",
+      "official_dashboard_page": "https://fiscal.wa.gov/statebudgets/Transportationsummarycomparisonsupp.aspx",
+      "pinned_model_id": 12435697,
+      "pinned_resource_key": "21ed4a2b-f7dd-4c7a-8b18-e852c2e38ce2",
+      "report_id": "60de8eb3-dd25-4282-8708-ad4d3541de23",
+      "resource_key": "21ed4a2b-f7dd-4c7a-8b18-e852c2e38ce2",
+      "resource_key_source": "scraped_aspx_embed_matches_pinned",
+      "scraped_resource_keys": [
+        "7babfd3f-8294-4981-9d7e-1ebbfc439ee6",
+        "21ed4a2b-f7dd-4c7a-8b18-e852c2e38ce2"
+      ]
+    }
+  }
+}

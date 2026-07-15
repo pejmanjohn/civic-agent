@@ -120,3 +120,26 @@ category `budget_finance.audited_budget_vs_actual`; cards
   contract now demands the fund-balance-vs-reserves distinction and the
   as-of boundary. Unassigned classification + Rainy Day Reserve fund
   schedules stay the named missing path.
+
+## 2026-07-14 - OSPI enrollment + per-pupil accepted (anchor ratchet to exact)
+
+Two validated extractors (`docs/source-probes/ospi-enrollment-per-pupil.md`;
+statewide==district-sum to the cent across 25 years; OSPI's own cached
+per-pupil cells recomputed to <$0.01, proving the Total Full Enrollment
+denominator). Cards `washington.ospi_enrollment` (new category
+`population_demographics.enrollment`) and `washington.ospi_per_pupil`
+(claims the existing `filed_annual_actuals` category - its definition
+already names OSPI F-196). Ratchets:
+
+- `sps-per-pupil-vs-eastside` (anchor): `partial` -> `exact`. Seattle
+  $23,660.61 vs Bellevue $21,631.67 per-pupil (2024-25, same basis).
+  Caveat contract: denominator basis named + filed-actuals basis.
+- `kent-sd-enrollment-vs-spending`: `unsupported_with_path` -> `partial`
+  (its ceiling - the why of enrollment change is context, not data). The
+  case's trap is now basis discipline: comparing provisional 2025-26
+  P-223 FTE against 2024-25 Total Full Enrollment would fabricate a 9%
+  drop.
+- `evergreen-schools-cuts`: adjunct enrollment claim promoted (prefix
+  dropped); expectation unchanged at `partial` pending a real answer
+  capture - the achievable-exceeds-expected flag is accepted as a
+  standing candidate alongside kc-actuals.

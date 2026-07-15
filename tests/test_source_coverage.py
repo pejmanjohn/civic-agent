@@ -23,6 +23,7 @@ EXPECTED_ACTIVE_CATEGORIES = {
     "public_safety_crime.offenses",
     "service_requests_311.requests",
     "budget_finance.audited_budget_vs_actual",
+    "population_demographics.enrollment",
     "population_demographics.population_denominator",
 }
 EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
@@ -34,6 +35,7 @@ EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
     "public_safety_crime.offenses",
     "service_requests_311.requests",
     "budget_finance.audited_budget_vs_actual",
+    "population_demographics.enrollment",
 }
 EXPECTED_CURRENT_CLAIMS = {
     "seattle.operating_budget": EXPECTED_BUDGET_CATEGORIES,
@@ -58,6 +60,8 @@ EXPECTED_CURRENT_CLAIMS = {
     | {"budget_finance.audited_budget_vs_actual"},
     "seattle.acfr_budget_vs_actual": EXPECTED_BUDGET_CATEGORIES
     | {"budget_finance.audited_budget_vs_actual"},
+    "washington.ospi_enrollment": {"population_demographics.enrollment"},
+    "washington.ospi_per_pupil": {"budget_finance.filed_annual_actuals"},
     "pierce_county.open_budget": EXPECTED_BUDGET_CATEGORIES,
     "pierce_county.open_checkbook": EXPECTED_BUDGET_CATEGORIES,
 }
@@ -96,6 +100,7 @@ ALLOWED_SEMANTICS = {
         "actual_spending_checkbook",
         "audited_budget_vs_actual",
         "capital",
+        "enrollment",
         "filed_annual_actuals",
         "property_tax_levies",
         "general_fund_revenue",

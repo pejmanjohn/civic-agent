@@ -6,11 +6,11 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 52.5% (21.00 / 40)
-- Achievable modes: exact 10 | partial 22 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 8
-- Expected modes: exact 10 | partial 21 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 8
+- Weighted coverage: 56.2% (22.50 / 40)
+- Achievable modes: exact 12 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 7
+- Expected modes: exact 11 | partial 21 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 7
 - Consistency errors: 0
-- Ratchet candidates: 1
+- Ratchet candidates: 2
 
 ## Cases
 
@@ -24,7 +24,7 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `walla-walla-city-budget` | T1 | city | - | `partial` | `partial` | 2/3 | - |
 | `spd-budget-2020-vs-2026` | T2 | city | - | `exact` | `exact` | 1/1 | - |
 | `spokane-police-vs-housing` | T2 | city | - | `partial` | `partial` | 1/1 | - |
-| `evergreen-schools-cuts` | T2 | school_district | - | `partial` | `partial` | 1/2 | - |
+| `evergreen-schools-cuts` | T2 | school_district | - | `partial` | `exact` | 2/2 | ratchet candidate: coverage now exceeds expectation |
 | `sound-transit-car-tabs` | T2 | special_district | - | `exact` | `exact` | 1/1 | - |
 | `kc-actuals-vs-budget-trap` | T2 | county | - | `side_by_side_only` | `partial` | 2/2 | ratchet candidate: coverage now exceeds expectation |
 | `pierce-vs-king-per-resident` | T2 | multi | yes | `exact` | `exact` | 4/4 | - |
@@ -51,8 +51,8 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `kc-reserves-rainy-day-trap` | T1 | county | - | `partial` | `partial` | 1/1 | - |
 | `bellevue-budget-vs-seattle-per-resident` | T2 | multi | - | `partial` | `partial` | 2/4 | - |
 | `redmond-vs-kirkland-per-resident` | T2 | multi | - | `unsupported_with_path` | `unsupported_with_path` | 0/4 | - |
-| `sps-per-pupil-vs-eastside` | T2 | school_district | yes | `partial` | `partial` | 1/3 | - |
-| `kent-sd-enrollment-vs-spending` | T3 | school_district | - | `unsupported_with_path` | `unsupported_with_path` | 0/2 | - |
+| `sps-per-pupil-vs-eastside` | T2 | school_district | yes | `exact` | `exact` | 3/3 | - |
+| `kent-sd-enrollment-vs-spending` | T3 | school_district | - | `partial` | `partial` | 2/2 | - |
 | `wa-capital-budget-my-area` | T2 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
 | `wsf-ferries-funding-new-boats` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
 | `wa-fiscal-note-bill-cost` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
@@ -61,6 +61,7 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 Coverage now exceeds the recorded expectation for these cases. Ratchet the expectation up in cases.json with an expectation-log.md entry:
 
+- `evergreen-schools-cuts`: expected `partial`, achievable `exact`
 - `kc-actuals-vs-budget-trap`: expected `side_by_side_only`, achievable `partial`
 
 ## Stale Sources
