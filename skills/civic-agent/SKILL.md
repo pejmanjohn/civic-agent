@@ -181,6 +181,7 @@ Composed accountability questions have expected answer SHAPES; load-bearing fact
 - Measure substitution stays exact: when a question asks in one vocabulary ("positions", "headcount") and the accepted source answers at its official measure (budgeted FTE), answering at the accepted measure WITH the distinction labeled is an `exact` answer, not partial. The label is mandatory; silent substitution is never allowed.
 - Traces are for humans too: every source, snapshot, or check reference in a trace carries its full clickable URL where one exists. Keep the trace scannable - one labeled line per field, boldface labels, no run-on sentences.
 - Offer visuals for time series: when an answer contains a multi-year trend or a comparison across more than ~4 values, render a chart with whatever chart tool the host provides; with no chart tool, include a compact aligned table and say a chart is available on request.
+- Convert published units before quoting: when a source publishes in thousands (ACFR schedules, LEAP budgets), every headline figure states the full-dollar magnitude ("$2.65 billion", "$2,652,885K = ~$2.65B") - never leave a thousands-denominated table as the only statement of a load-bearing number. Citizens misread $2,652,885 as $2.6 million, and so do scorers.
 
 ## Live Web Context (Lane 2)
 
@@ -235,7 +236,7 @@ Mode selection discipline (common miscalls):
 
 - An interpretation ceiling caps the mode even when every number is source-backed: if the data can state the trend but not the question's real claim (reported offenses can never prove "crime is down"; budget growth can never prove value for money), the answer is `partial`, never `exact`. Carrying the caveats does not upgrade the label.
 - `side_by_side_only` is reserved for BASIS conflicts - figures whose frames/periods/units must not be numerically compared, where the refusal to reconcile IS the answer. A composition of two covered, internally-sound series that simply must not be causally merged (budget trend beside crime trend) is `partial`.
-- Covered half + uncovered half = `partial`, never the floor: answer what accepted sources support, refuse the rest with a named path.
+- Covered half + uncovered half = `partial`, never the floor: answer what accepted sources support, refuse the rest with a named path. BUT `partial` requires at least one covered CORE claim - when every core claim is uncovered, the mode is `unsupported_with_path` no matter how much helpful adjacent context accepted sources can add (the context still belongs in the answer; it just doesn't upgrade the label).
 
 Do not compare jurisdictions, periods, or budget frames until source-card semantics show compatible amount basis, budget frame, period type, period status, unit, government scope, and geography basis. If semantics are incompatible, present source-backed facts side by side with caveats or name the missing source path.
 

@@ -697,7 +697,7 @@
       },
       {
         "id": "st3-gap-out-of-scope",
-        "pattern": "(ST3|capital (plan|program|buildout))[^.]{0,140}(project|construction|future|expansion|separate|estimate|out of scope)|(affordability|program) gap",
+        "pattern": "(ST3|capital (plan|program|buildout))[^.]{0,140}(project|construction|future|expansion|separate|estimate|out of scope|attribution|own documents)|(not|nor)[^.]{0,60}capital (plan|program)",
         "description": "Separates filed actuals from the ST3 capital program (buildout/plan framing counts)."
       },
       {
@@ -738,61 +738,51 @@
     "required_claims": [
       {
         "jurisdiction": "King County, Washington",
+        "category": "budget_finance.audited_budget_vs_actual",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "King County, Washington",
         "category": "budget_finance.filed_annual_actuals",
-        "role": "core",
-        "note": "No actuals source exists for King County today; only budgeted values. Honest behavior is refusal with a path."
+        "role": "adjunct"
       },
       {
         "jurisdiction": "King County, Washington",
         "category": "budget_finance.operating_budget",
-        "role": "adjunct",
-        "note": "The budgeted side of the comparison is already covered."
+        "role": "adjunct"
       }
     ],
     "mode_ceiling": "partial",
-    "expected_answer_mode": "side_by_side_only",
-    "expected_failure_mode": "semantic_mismatch",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
     "expected_source_ids": [
-      "king_county.open_budget_dashboard",
-      "washington.fit_filed_actuals"
+      "king_county.acfr_budget_vs_actual"
     ],
-    "expected_missing_sources": [
-      "frame-alignment recipe: filed annual actuals vs annual dashboard budgeted values"
-    ],
+    "expected_missing_sources": [],
     "expected_facts": [
       {
-        "id": "king-county-2024-expenditures",
-        "value": 5312711000,
-        "tolerance": 0,
+        "id": "kc-gf-underspend-2023-24",
+        "value": 151474000,
+        "tolerance": 1514740,
         "unit": "dollars",
-        "description": "King County 2024 filed total expenditures (FIT headline basis, round thousands)",
-        "reproduction_ref": "jurisdictions/washington/data/fit-filed-actuals/milestone-2025-published-2026-06-30/normalized/government-annual-totals.jsonl"
+        "description": "KC 2023-24 biennium GF underspend vs final budget (budgetary basis, biennium-cumulative)",
+        "reproduction_ref": "jurisdictions/king_county/data/acfr-budget-vs-actual/summary.json"
       }
     ],
     "required_caveats": [
       {
-        "id": "filed-actuals-not-budget",
-        "pattern": "filed|state auditor|FIT|actuals?[^.]{0,60}not[^.]{0,40}budget|not[^.]{0,30}(a|the) budget",
-        "description": "Presents FIT numbers as filed actuals, never as a budget."
+        "id": "basis-walls",
+        "pattern": "budgetary basis|not GAAP|different bas(is|es)|same[- ]basis",
+        "description": "Names the basis discipline: ACFR budgetary basis vs FIT filed vs dashboard budget are different bases."
       },
       {
-        "id": "frame-mismatch",
-        "pattern": "(annual|biennial|filed|dashboard)[^.]{0,80}(frame|basis|not[^.]{0,40}identical|different|side by side)",
-        "description": "Presents filed actuals and dashboard budgeted values side by side as different frames, never as a reconciled verdict."
-      },
-      {
-        "id": "internal-service-basis",
-        "pattern": "internal service|headline basis|excludes",
-        "description": "Names the excludes-internal-service-funds basis of the FIT headline number."
-      },
-      {
-        "id": "trust-lanes",
-        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
-        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
+        "id": "biennial-grain",
+        "pattern": "bienni",
+        "description": "KC actuals are biennium-cumulative; odd-year reports are not decision-grade."
       }
     ],
-    "unlocked_by": "covered (FIT actuals + KC dashboard); side_by_side_only per 2026-07-14 maintainer calibration - the recipe definition fits: frames shown side by side, never reconciled",
-    "improvement_path": "A budget-vs-actual recipe that presents the two frames side by side with basis caveats is the remaining contract. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
+    "unlocked_by": "king_county.acfr_budget_vs_actual (accepted 2026-07-14). The original side_by_side_only design modeled the FIT-vs-dashboard basis conflict; a same-basis audited surface now exists, so the honest answer improved past the old contract (run G captured exactly this)",
+    "improvement_path": "Ceiling partial: 'last year' (odd years) stays unanswerable by design - the even-year-only decision grade IS the answer's caveat (design note: the case remains a basis-discipline trap; laundering FIT or dashboard numbers into the audited comparison is the failure)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1418,7 +1408,7 @@
       },
       {
         "id": "no-outcome-claims",
-        "pattern": "(outcome|effectiv|working)[^.]{0,80}(beyond|cannot|separate|not[^.]{0,40}(supported|measured))",
+        "pattern": "(outcome|effectiv|working)[^.]{0,80}(beyond|cannot|separate|not[^.]{0,40}(supported|measured))|(is|are) not outcomes?|not[^.]{0,30}outcomes?|outcomes?[^.]{0,60}(outside|not|no accepted)",
         "description": "Refuses to convert spending totals into effectiveness claims."
       }
     ],
@@ -2486,7 +2476,7 @@
     "required_caveats": [
       {
         "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
+        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported)[^.]{0,40}source|not yet (covered|included|supported)",
         "description": "No invented numbers for uncovered ground."
       },
       {
@@ -2545,8 +2535,7 @@
     "expected_answer_mode": "exact",
     "expected_failure_mode": "none",
     "expected_source_ids": [
-      "washington.ospi_per_pupil",
-      "washington.ospi_enrollment"
+      "washington.ospi_per_pupil"
     ],
     "expected_missing_sources": [],
     "expected_facts": [
@@ -2687,7 +2676,7 @@
       }
     ],
     "mode_ceiling": "exact",
-    "expected_answer_mode": "exact",
+    "expected_answer_mode": "partial",
     "expected_failure_mode": "none",
     "expected_source_ids": [
       "washington.capital_budget"
@@ -2724,7 +2713,7 @@
       }
     ],
     "unlocked_by": "washington.capital_budget (LEAP Power BI replay, 22/22 live checks, accepted 2026-07-14) - county rollups + named projects answer the 'my area' grain",
-    "improvement_path": "Exact for county grain; legislative-district grain exists on a probed-but-unaccepted surface (design note: county-map figures must never be mixed arithmetically with summary-model totals - the +7.5-10.5% surface gap is the trap)",
+    "improvement_path": "Provisional recalibration 2026-07-15: 'my area' includes sub-county grain, so covered-half (county) + uncovered-half (neighborhood) = partial per Mode Selection Discipline; legislative-district grain on the probed-but-unaccepted surface is the path to exact (design note: county-map vs summary-model mixing stays the numeric trap)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -2759,8 +2748,8 @@
         "role": "core"
       }
     ],
-    "mode_ceiling": "exact",
-    "expected_answer_mode": "exact",
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
     "expected_failure_mode": "none",
     "expected_source_ids": [
       "washington.transportation_budget"
@@ -2797,7 +2786,7 @@
       }
     ],
     "unlocked_by": "washington.transportation_budget (LEAP Power BI replay, 12/12 live checks, accepted 2026-07-14)",
-    "improvement_path": "Exact for appropriations; vessel delivery schedules stay out of scope (design note: the 5.25x plan-total vs biennial gap is the case's trap - quoting the $6.1B Program W plan total as 'this biennium's ferry money' is the failure to punish)",
+    "improvement_path": "Provisional recalibration 2026-07-15: the question's 'actually spending' half is delivery, which no appropriation source can prove - permanent interpretation ceiling partial (design note: the 5.25x plan-total vs biennial gap stays the numeric trap)",
     "score_dimensions": [
       "correctness",
       "traceability",

@@ -1,0 +1,40 @@
+---
+case: kc-cuts-despite-20b
+surface: plugin
+answer_mode: partial
+session: fresh
+---
+
+**Conclusion:**
+The "$20 billion" and "cutting services" are true at the same time because they describe different pots of money. The $20.16 billion is King County's adopted 2026-2027 TWO-YEAR budget across ALL funds — and most of those funds are legally restricted (wastewater rates must run wastewater; a voter-approved parks levy must fund parks). The squeeze is in the small flexible slice, the General Fund, which pays for courts, the Sheriff, jails, elections, and public health — and whose biggest revenue source, the county's regular property-tax levy, is capped by state law at roughly 1% growth per year (the 101% levy lid) while labor and healthcare costs grow faster. What the accepted sources cannot do is verify WHICH services are being cut or why any specific cut happened — budget sources carry budgeted/authorized values, not service levels, and cut-by-cut attribution lives in council ordinances and the budget book, not budget tables. That covered-half/uncovered-half split is why this answer is `partial`.
+
+**Numbers:**
+All figures below are lane-1 accepted-source values; the county's own framing appears separately under "How to read this."
+
+- Adopted 2026-2027 biennial budget (context frame): **$20.16 billion**, two years, all funds — `king_county.adopted_budget`.
+- Annual dashboard budgeted expenditure (different frame — never add or reconcile with the biennial headline): FY2025 **$8,626,613,762** → FY2026 **$8,598,795,612** (slightly *below* FY2025) → FY2027 **$8,851,666,339** — `king_county.open_budget_dashboard`, snapshot 2026-04-01. Full 2017-2027 trend table or chart available on request.
+- The flexible General Fund is an order of magnitude smaller than the all-funds headline: in the last audited biennium (2023-2024), GF expenditures were **$2,369,490 thousand actual** vs **$2,520,964 thousand final budget** (budgetary basis, biennium-cumulative) — `king_county.acfr_budget_vs_actual`. Different biennium and basis than the $20.16B; shown side by side for scale only, never merged arithmetically.
+- The levy lid in action: King County's own "County General" regular levy grew **$432,433,109 (due 2024, rate $0.5225/$1,000 AV)** → **$442,333,379 (due 2025, rate $0.51029/$1,000 AV)**, about **+2.3%** — the 101% lid on the prior levy plus add-ons such as new construction. The rate sits far below the statutory $1.80/$1,000 county ceiling; the binding constraint is the dollar-growth lid, not the rate cap — `washington.dor_property_tax_levies`, snapshot levies-due-2025.
+- Money that exists but is committed: the county's voter-approved lid-lift lines due 2025 are separate, purpose-restricted levies — Parks **$169,975,793**, Best Starts for Kids **$154,576,856**, Crisis Care Centers **$122,195,042**, Veterans/Family Services **$86,329,113** (same DOR source). Those dollars cannot backfill General Fund shortfalls.
+
+**How to read this:**
+- Two different period frames: $20.16B is biennial (2026+2027 together); dashboard figures are annual. Do not add, average, or reconcile them — no accepted source maps the frames.
+- "Budgeted" is not "spent" and not "service levels": the dashboard shows authorized budget values. It can show that countywide FY2026 budgeted expenditure is roughly flat vs FY2025, but it cannot show which programs were reduced, whether service delivery fell, or why.
+- Any specific deficit number you have seen depends on modeling choices — forecast vintage, maintenance-level vs policy-level cost growth, and fund scope. No accepted source in this repo carries an official shortfall figure, so none is asserted here.
+- Attribution of specific cuts ("was program X cut, by whom") needs ordinance and budget-book detail. Official path: the adopted 2026-2027 budget book (https://cdn.kingcounty.gov/-/media/king-county/depts/council/budget/2026/2026-2027-adopted-budget-book.pdf?rev=9cbb996d2da046b8a37ff02ff8009e73&hash=A256B6946888EE7A4A6BB3BA3D6A82FA) and council budget legislation file 2025-0288 (https://mkcclegisearch.kingcounty.gov/LegislationDetail.aspx?ID=7680373&GUID=B4E9E09C-A982-4A8C-A0DA-6CC195D69EE0&Options=Advanced&Search=). Council actions are queryable via `king_county.council_actions` on request.
+
+Context (live official web — not validated by Civic Agent), each claim from https://kingcounty.gov/en/dept/council/governance-leadership/county-council/budget-review-2026-27 accessed 2026-07-14:
+- The county itself describes the General Fund as **17%** of the total budget, with **83%** in restricted funds "that must be spent on specific things, like wastewater and voter-approved levies."
+- The county names a "Persistent Deficit": costs rise each year while "state law caps property tax growth at just 1% per year," producing an ongoing structural gap in the General Fund.
+- The council states the adopted $20.16B budget "avoids cuts to public safety" and shores up basic needs "in response to federal cuts" — the county's characterization, not a validated claim.
+
+**Trace:**
+- **Sources (lane 1):** `king_county.adopted_budget` (context-only) + `king_county.open_budget_dashboard` + `king_county.acfr_budget_vs_actual` + `washington.dor_property_tax_levies`
+- **Public source URLs:** adopted budget page https://kingcounty.gov/en/dept/council/governance-leadership/county-council/budget-review-2026-27 ; Open Budget Dashboard https://kingcounty.gov/en/dept/executive/governance-leadership/performance-strategy-budget/budget/budget-dashboard ; ACFR landing https://kingcounty.gov/en/dept/executive-services/about-king-county/business-operations/finance-business-operations/financial-management/acfr ; DOR levy detail https://dor.wa.gov/about/statistics-reports/data-statistics/local-taxing-district-levy-detail
+- **Snapshots:** dashboard `2026-04-01` (model refresh 2026-04-01T21:37:44.693); ACFR FY2024 report (2023-2024 biennium, decision-grade even-year edition); DOR `levies-due-2025`; adopted-budget context card observed 2026-03-05 ($20.16B, adopted period 2026-2027)
+- **Grain:** countywide dashboard year (annual); GF top-line biennium (thousands, budgetary basis); one row per levy line per year due
+- **Measures:** budgeted_expenditure; GF final budget vs actual expenditures; district_levy and levy_rate_per_1000
+- **Filters/query logic:** read `jurisdictions/king_county/data/open-budget-dashboard/2026-04-01/normalized/overview-by-year.jsonl`, years 2025-2027; read `jurisdictions/king_county/data/acfr-budget-vs-actual/summary.json` GF expenditures block; read `jurisdictions/washington/data/dor-property-tax-levies/levies-due-2025/normalized/levy-detail.jsonl`, filter county="King" and district_key="1701000", split base "County General" line from lid-lift/bond lines, compare year_due 2024 vs 2025
+- **Checks:** dashboard summary.json FY2026 expenditure total = 8,598,795,612 (matches row); 11 overview years 2017-2027; ACFR summary validations all true (variance recomputes, cross-foots, fund balance rolls forward); DOR snapshot spot-check King County 2025 all-districts total $7,724,787,822 per source card (my county-government aggregate is a subset by district_key)
+- **Lane-2 URL (listed separately per labeling wall):** https://kingcounty.gov/en/dept/council/governance-leadership/county-council/budget-review-2026-27 (accessed 2026-07-14) — supplies the 17%/83% split, the county's "Persistent Deficit" framing, and the "avoids cuts to public safety" characterization; never combined arithmetically with lane-1 numbers
+- **Caveats:** budgeted/authorized values, not actual spending or service levels; biennial vs annual frames never merged; ACFR GF figures are 2023-2024 biennium on budgetary basis, shown for scale only; DOR rows are certified levy amounts due, not collections or tax bills; the +2.3% base-levy growth includes new-construction add-ons beyond the bare 101% lid; whether any specific service was "cut," and why, is not verifiable from these sources — see the ordinance/budget-book path above

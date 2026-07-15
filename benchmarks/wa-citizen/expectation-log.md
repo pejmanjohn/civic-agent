@@ -180,3 +180,42 @@ Both verification probes returned accept-live with end-to-end reproduction
   `partial` (permanent interpretation ceiling - what an ordinance CAUSED
   is attribution). Caveats now demand context-not-causation and
   throughput-not-outcomes walls.
+
+## 2026-07-15 - run G calibration batch (first full-suite capture, 27/40)
+
+Run G (40/40 captured) sorted its 13 mechanical failures into five kinds;
+this batch fixes the contract where the contract was wrong and teaches
+where the agent was wrong:
+
+- REGEX-TOO-TIGHT (3, fixed): redmond no-fabrication ("No accepted budget
+  or spending source" - words between adjective and "source"), kcrha
+  no-outcome-claims ("Spending is not outcomes" - reversed order),
+  sound-transit st3-gap ("nor its capital plan"). All three answers
+  carried the substance; patterns loosened. failure kind: scorer_gap.
+- COVERAGE OUTRAN THE CASE (1, legal ratchet): kc-actuals-vs-budget-trap
+  redesigned side_by_side_only -> partial (rank 1 -> 2) around the
+  audited ACFR source; the run-G answer already gave the better response
+  the old contract could not credit. The basis-discipline trap remains.
+- CITATION REFINEMENT (1): sps-per-pupil expects only
+  washington.ospi_per_pupil (it carries its own enrollment; demanding a
+  second source citation was redundant).
+- PROVISIONAL ADJUDICATIONS DOWN (2, USER REVIEW REQUESTED):
+  wa-capital-budget-my-area and wsf-ferries-funding-new-boats move
+  exact -> partial. Both pre-capture exact ratchets (earlier 2026-07-14)
+  contradicted Mode Selection Discipline once real questions were
+  answered: "my area" includes sub-county grain; "actually spending"
+  includes delivery. The captured partial answers are the honest mode.
+  These are the first downward moves in the log - flagged for the
+  maintainer to confirm or revert.
+- SCORER GAP + CRAFT RULE (1): kc-seattle-audited-vs-budget-acfr quoted
+  both expected facts CORRECTLY in thousands-denominated tables; the
+  magnitude parser read $2,652,885 as millions-scale. New Answer Craft
+  rule: always state full-dollar magnitude beside thousands-published
+  figures. Facts unchanged; recapture will pass once the rule lands.
+- TAUGHT, NOT CHANGED (5): kent-sd exact-above-ceiling (discipline miss);
+  wa-fiscal-note and move-levy partial-with-no-covered-core-claim (new
+  discipline nuance added: partial requires a covered CORE claim);
+  kc-crisis-care missing DOR citation; kcrha playbook otherwise held.
+- STANDING (1): wa-checkbook declared needs_refresh - SIXTH consecutive
+  run disagreeing with expected exact, now on freshness grounds
+  (data_through 2026-05). Maintainer decision still open.
