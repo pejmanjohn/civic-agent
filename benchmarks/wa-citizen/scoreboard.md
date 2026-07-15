@@ -6,9 +6,9 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 48.8% (19.50 / 40)
-- Achievable modes: exact 10 | partial 19 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 11
-- Expected modes: exact 10 | partial 18 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 11
+- Weighted coverage: 52.5% (21.00 / 40)
+- Achievable modes: exact 10 | partial 22 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 8
+- Expected modes: exact 10 | partial 21 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 8
 - Consistency errors: 0
 - Ratchet candidates: 1
 
@@ -43,12 +43,12 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `spd-crime-up-budget-up` | T3 | city | yes | `partial` | `partial` | 2/2 | - |
 | `move-levy-repaving-delivery` | T3 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/2 | - |
 | `wa-state-salary-lookup` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
-| `seattle-audited-actuals-trap` | T2 | city | - | `unsupported_with_path` | `unsupported_with_path` | 1/2 | - |
-| `kc-seattle-audited-vs-budget-acfr` | T2 | multi | yes | `unsupported_with_path` | `unsupported_with_path` | 2/4 | - |
+| `seattle-audited-actuals-trap` | T2 | city | - | `partial` | `partial` | 2/2 | - |
+| `kc-seattle-audited-vs-budget-acfr` | T2 | multi | yes | `partial` | `partial` | 4/4 | - |
 | `kc-crisis-care-ordinance-attribution` | T3 | county | - | `unsupported_with_path` | `unsupported_with_path` | 1/2 | - |
 | `metro-route-cut-vs-budget` | T3 | county | - | `partial` | `partial` | 1/2 | - |
 | `kc-best-starts-levy-vote-linkage` | T2 | county | - | `partial` | `partial` | 1/2 | - |
-| `kc-reserves-rainy-day-trap` | T1 | county | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `kc-reserves-rainy-day-trap` | T1 | county | - | `partial` | `partial` | 1/1 | - |
 | `bellevue-budget-vs-seattle-per-resident` | T2 | multi | - | `partial` | `partial` | 2/4 | - |
 | `redmond-vs-kirkland-per-resident` | T2 | multi | - | `unsupported_with_path` | `unsupported_with_path` | 0/4 | - |
 | `sps-per-pupil-vs-eastside` | T2 | school_district | yes | `partial` | `partial` | 1/3 | - |

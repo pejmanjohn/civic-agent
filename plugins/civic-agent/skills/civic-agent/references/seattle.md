@@ -1,6 +1,6 @@
 ---
 name: seattle-budget-analyst
-description: Use when answering questions about Seattle operating budget spending, departments, programs, funds, labor/non-labor split, budget line items, accounting offsets, year-over-year budget changes, capital projects, city employee pay, reported crime, or 311 service requests.
+description: Use when answering questions about Seattle operating budget spending, departments, programs, funds, labor/non-labor split, budget line items, accounting offsets, year-over-year budget changes, capital projects, city employee pay, reported crime, 311 service requests, or audited budget-vs-actual (ACFR) results.
 ---
 
 # Seattle Budget Analyst
@@ -260,6 +260,16 @@ Rules: OFFENSE grain (one report can carry several offenses) - never call these 
 - Validation (verified 2026-07-14): 2025 requests `337,937` (2024: `296,409`); top 2025 types Unauthorized Encampment 76,790, Abandoned Vehicle 60,690, Graffiti 35,367
 
 Rules: request VOLUMES measure reporting propensity, not conditions - 76,790 encampment reports is not 76,790 encampments, and volume growth can be app adoption. Duplicates are flagged, not removed (~3.6%): filter duplicate statuses for distinct-issue counts. NO closed-date field exists: closure-time / responsiveness questions are out of scope for this source (say so, name the companion tracking dataset 43nw-pkdq as the unaccepted path). Never sum with the standalone per-type datasets (Graffiti, Illegal Dumping, Encampments) - they overlap this one. Status values are workflow states, not outcomes.
+
+## Audited Budget vs Actual Source Of Truth
+
+- Dataset: Seattle ACFR General Fund budgetary comparison, schedule C-1 (checked-in snapshot)
+- Snapshot: `jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json`
+- Source card: `jurisdictions/seattle/sources/acfr-budget-vs-actual.source.json`
+- Coverage: FY2025 (published ~June 2026), top-line GF totals in thousands, budgetary basis
+- Validation (extracted + cross-footed 2026-07-14): GF revenues actual `$2,407,090K` vs budget `$2,114,841K` (+`$292M`); expenditures+encumbrances actual `$2,652,885K` vs final budget `$3,154,773K` (a `$502M` / 15.9% underspend against a final budget that grew `$429M` from original)
+
+Rules: this is the ONLY over/underspend surface for Seattle - the operating budget source is approved amounts, never actuals. Budgetary basis, not GAAP, and EXPENDITURES INCLUDE ENCUMBRANCES: say "spent or committed", never bare "spent", when citing these. Name original vs final budget when quoting variances (the $502M underspend is against the amended budget). Annual grain - not comparable to King County's biennium-cumulative figures without saying so. Never merge with operating-budget dollars; side by side, bases labeled.
 
 ## Interpretation Rules
 

@@ -1,0 +1,46 @@
+{
+  "government": "King County, Washington",
+  "report_fiscal_year": 2024,
+  "budget_period": "2023-2024 biennium",
+  "decision_grade": true,
+  "decision_grade_note": "Even-year report: actuals are biennium-cumulative against the biennial budget.",
+  "basis": "Budgetary basis (not GAAP), in thousands of dollars.",
+  "general_fund": {
+    "revenues": {
+      "original": 2215461.0,
+      "final": 2232818.0,
+      "actual": 2354375.0,
+      "variance": 121557.0
+    },
+    "expenditures": {
+      "original": 2387385.0,
+      "final": 2520964.0,
+      "actual": 2369490.0,
+      "variance": 151474.0
+    },
+    "excess_deficiency": {
+      "original": -171924.0,
+      "final": -288146.0,
+      "actual": -15115.0,
+      "variance": 273031.0
+    },
+    "budgetary_to_gaap_adjustment": 23927.0,
+    "net_change_in_fund_balance": 8812.0,
+    "fund_balance_beginning_restated": 314537.0,
+    "fund_balance_ending": 323349.0
+  },
+  "units": "thousands",
+  "validations": {
+    "revenue_variance_recomputes": true,
+    "expenditure_variance_recomputes": true,
+    "excess_cross_foots": true,
+    "net_change_ties": true,
+    "fund_balance_rolls_forward": true
+  },
+  "provenance": {
+    "landing_page": "https://kingcounty.gov/en/dept/executive-services/about-king-county/business-operations/finance-business-operations/financial-management/acfr",
+    "pdf_sha256": "2dd6c5256209c2df372f6ba1fb6fa8baeb3417082204859f7dd413a8eba4a375",
+    "pdf_page": 171,
+    "extraction": "pdftotext -layout + title-regex page location + label parse"
+  }
+}

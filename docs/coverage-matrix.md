@@ -16,6 +16,7 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 | `budget_finance.property_tax_levies` | Property tax levies | Certified property-tax levy amounts and rates per taxing district and year, as published by DOR. District-level only: never parcel-level bills, collections, or ballot-measure metadata. |
 | `budget_finance.capital_budget` | Capital budget | Adopted capital/CIP budget amounts by project, program, and fund. Budgeted amounts, never delivery, schedules, or actual capital spending. |
 | `workforce.employee_wages` | Employee wages | Published government pay rates by department/title (public records). Base rates, never total compensation or budgeted FTE; aggregate answer grain by default. |
+| `budget_finance.audited_budget_vs_actual` | Audited budget vs actual | ACFR budgetary-comparison top-line totals (General Fund): original/final budget vs actual on the government's own budgetary basis. Never GAAP, never FIT filed basis; Seattle actuals include encumbrances; King County is decision-grade in even years only. |
 | `public_safety_crime.offenses` | Reported crime offenses | Reported NIBRS offense counts and trends by category, geography, and time. Reported offenses only: never victimization, incidents, clearance, arrests, or outcomes. |
 | `service_requests_311.requests` | 311 service requests | Resident service-request volumes and types by channel, geography, and time. Reporting propensity, never underlying conditions or closure-time performance. |
 | `population_demographics.population_denominator` | Population denominator | Official point-in-time resident population estimates used only as per-resident denominators. |
@@ -24,6 +25,11 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 
 | Jurisdiction | Source | Category | Status | Measures | Grains | Time/version | Semantics | Evidence | Limits and caveats |
 |---|---|---|---|---|---|---|---|---|---|
+| King County, Washington | `king_county.acfr_budget_vs_actual` | `budget_finance.audited_budget_vs_actual` | `supported` | general_fund_totals | measure; column | 2023-2024 biennium, biennium-cumulative actuals (FY2024 ACFR, published ~June 2025). | amount_basis=actual; budget_frame=audited_budget_vs_actual; period_type=biennium; period_status=actualized; unit=dollars; government_scope=county; geography_basis=resident_jurisdiction; comparability_notes=Biennium-cumulative actuals are not comparable to Seattle's annual figures without saying so.; Expenditure variance sign: positive = underspend (final minus actual). | primary_measure; validation_checks.gf_revenues_actual_thousands; validation_checks.gf_revenues_final_budget_thousands; validation_checks.gf_expenditures_actual_thousands | Budgetary basis, NOT GAAP and NOT the SAO FIT filed basis; never mix bases in one comparison.; THE BIENNIAL TRAP: King County budgets biennially and reports annually. Only EVEN-year ACFRs answer 'did they spend what they budgeted'; odd-year reports show year-1 actuals against the full biennial budget and their variances are meaningless.; Top-line General Fund totals only (plus the ACFR also covers Behavioral Health, Housing, Public Health funds - not yet extracted).; In thousands of dollars; next decision-grade schedule is the FY2026 ACFR, ~mid-2027. |
+| King County, Washington | `king_county.acfr_budget_vs_actual` | `budget_finance.operating_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: top-line audited comparison, not budget authority detail. |
+| King County, Washington | `king_county.acfr_budget_vs_actual` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: revenue budget detail lives in budget sources; only GF revenue totals vs budget here. |
+| King County, Washington | `king_county.acfr_budget_vs_actual` | `workforce.budgeted_fte` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no staffing data. |
+| King County, Washington | `king_county.acfr_budget_vs_actual` | `budget_finance.actual_spending_checkbook` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: audited fund totals, not transactions. |
 | King County, Washington | `king_county.open_budget_dashboard` | `budget_finance.operating_budget` | `supported` | budgeted_expenditure | year; department | Dashboard years 2017-2027; snapshot version 2026-04-01 | amount_basis=budgeted; budget_frame=operating_dashboard; period_type=fiscal_year; period_status=budgeted; unit=dollars; government_scope=county; geography_basis=resident_jurisdiction; comparability_notes=Dashboard budgeted expenditure is annual and should not be treated as identical to adopted biennial budget totals.; Department budgets are organizational views, not complete policy-area spending. | known_years; snapshot_version; primary_measures; validation_checks.overview_years; validation_checks.fy2026_expenditure_total; validation_checks.fy2026_department_rows | The dashboard shows authorized or budgeted amounts, not actual spending.; Future years in the dashboard are budget years, not completed actuals. |
 | King County, Washington | `king_county.open_budget_dashboard` | `budget_finance.revenue_budget` | `supported` | budgeted_revenue | year; department | Dashboard years 2017-2027; snapshot version 2026-04-01 | amount_basis=budgeted; budget_frame=revenue_dashboard; period_type=fiscal_year; period_status=budgeted; unit=dollars; government_scope=county; geography_basis=resident_jurisdiction; comparability_notes=Budgeted revenue is not actual revenue collected.; Dashboard annual values are not adopted biennial budget totals. | known_years; snapshot_version; primary_measures; validation_checks.overview_years; validation_checks.fy2026_revenue_total; validation_checks.fy2026_department_rows | The dashboard shows budgeted revenue, not actual revenue earned.; Future years in the dashboard are budget years, not completed actuals. |
 | King County, Washington | `king_county.open_budget_dashboard` | `workforce.budgeted_fte` | `supported` | budgeted_fte | year; department | Dashboard years 2017-2027; snapshot version 2026-04-01 | amount_basis=budgeted; budget_frame=workforce; period_type=fiscal_year; period_status=budgeted; unit=fte; government_scope=county; geography_basis=resident_jurisdiction; comparability_notes=Budgeted FTE is not an employee roster, active headcount, vacancy count, or payroll measure.; FTE is a separate unit and should not be plotted or compared as dollars. | known_years; snapshot_version; primary_measures; validation_checks.fy2026_fte_total; validation_checks.fy2026_department_fte_rows | Budgeted FTE is not an employee roster, vacancy count, payroll, or active headcount. |
@@ -36,6 +42,11 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 | Pierce County, Washington | `pierce_county.open_checkbook` | `budget_finance.operating_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: the checkbook carries actual ledger transactions, not budget authority; use pierce_county.open_budget. |
 | Pierce County, Washington | `pierce_county.open_checkbook` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: revenue collected and revenue budgets are not in the checkbook. |
 | Pierce County, Washington | `pierce_county.open_checkbook` | `workforce.budgeted_fte` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: staffing, payroll, headcount, FTE, and personnel records are not supported. |
+| City of Seattle | `seattle.acfr_budget_vs_actual` | `budget_finance.audited_budget_vs_actual` | `supported` | general_fund_totals | measure; column | FY2025 (published ~June 2026); prior editions re-extractable (FY2024 verified). | amount_basis=actual; budget_frame=audited_budget_vs_actual; period_type=fiscal_year; period_status=actualized; unit=dollars; government_scope=city; geography_basis=resident_jurisdiction; comparability_notes=Annual figures are not comparable to King County's biennium-cumulative figures without saying so.; Expenditure variance shown negative (in parentheses) when actual < final budget = underspend. | primary_measure; validation_checks.gf_revenues_actual_thousands; validation_checks.gf_revenues_budget_thousands; validation_checks.gf_expenditures_encumbrances_actual_thousands | Budgetary basis, NOT GAAP and NOT the SAO FIT filed basis; never mix bases in one comparison.; EXPENDITURES INCLUDE ENCUMBRANCES: 'spent' here means spent-or-committed; an over/underspend claim without this caveat is wrong.; Top-line General Fund totals only; the C-1 schedule has ~200 department/program rows not yet extracted.; In thousands of dollars; FY2025 GF revenue beat budget by $292M largely via business-tax classification shifts - category-level claims need more care than totals. |
+| City of Seattle | `seattle.acfr_budget_vs_actual` | `budget_finance.operating_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: top-line audited comparison, not budget authority detail. |
+| City of Seattle | `seattle.acfr_budget_vs_actual` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: revenue budget detail lives in budget sources; only GF revenue totals vs budget here. |
+| City of Seattle | `seattle.acfr_budget_vs_actual` | `workforce.budgeted_fte` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no staffing data. |
+| City of Seattle | `seattle.acfr_budget_vs_actual` | `budget_finance.actual_spending_checkbook` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: audited fund totals, not transactions. |
 | City of Seattle | `seattle.capital_budget` | `budget_finance.capital_budget` | `supported` | amount | fiscal_year; deptname; bclname; projecttitle; fundname | FY2018-FY2026 adopted capital budget rows. | amount_basis=adopted; budget_frame=capital; period_type=fiscal_year; period_status=adopted; unit=dollars; government_scope=city; geography_basis=resident_jurisdiction; comparability_notes=Capital and operating are different budget frames; present side by side, never summed without labeling the combined figure as total appropriations.; Capital budgets are lumpy year over year by nature; single-year deltas are not trends. | known_years; primary_measure; validation_checks.fy2026_total; validation_checks.fy2026_rows; validation_checks.fy2026_departments | Budgeted capital amounts, not actual spending or project delivery.; Only 8 departments carry capital budgets; absence of a department here does not mean it spends nothing.; Row grain changed over time (FY2022 has ~9,175 rows vs ~600 in recent years); use year totals, not row counts, for trends. |
 | City of Seattle | `seattle.capital_budget` | `budget_finance.operating_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: capital budget rows only; the operating budget is seattle.operating_budget. |
 | City of Seattle | `seattle.capital_budget` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no revenue data. |
@@ -98,6 +109,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Everett | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Everett | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -109,6 +121,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Evergreen School District (Clark County) | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| Evergreen School District (Clark County) | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -120,17 +133,19 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | King County Regional Homelessness Authority | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| King County Regional Homelessness Authority | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
-| King County, Washington | `budget_finance.operating_budget` | `supported` | king_county.open_budget_dashboard; washington.dor_property_tax_levies; washington.fit_filed_actuals | At least one reviewed source supports this category. |
-| King County, Washington | `budget_finance.revenue_budget` | `supported` | king_county.open_budget_dashboard; washington.dor_property_tax_levies; washington.fit_filed_actuals | At least one reviewed source supports this category. |
-| King County, Washington | `workforce.budgeted_fte` | `supported` | king_county.open_budget_dashboard; washington.dor_property_tax_levies; washington.fit_filed_actuals | At least one reviewed source supports this category. |
-| King County, Washington | `budget_finance.actual_spending_checkbook` | `unsupported-by-reviewed-source` | king_county.open_budget_dashboard; washington.dor_property_tax_levies; washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| King County, Washington | `budget_finance.operating_budget` | `supported` | king_county.acfr_budget_vs_actual; king_county.open_budget_dashboard; washington.dor_property_tax_levies; washington.fit_filed_actuals | At least one reviewed source supports this category. |
+| King County, Washington | `budget_finance.revenue_budget` | `supported` | king_county.acfr_budget_vs_actual; king_county.open_budget_dashboard; washington.dor_property_tax_levies; washington.fit_filed_actuals | At least one reviewed source supports this category. |
+| King County, Washington | `workforce.budgeted_fte` | `supported` | king_county.acfr_budget_vs_actual; king_county.open_budget_dashboard; washington.dor_property_tax_levies; washington.fit_filed_actuals | At least one reviewed source supports this category. |
+| King County, Washington | `budget_finance.actual_spending_checkbook` | `unsupported-by-reviewed-source` | king_county.acfr_budget_vs_actual; king_county.open_budget_dashboard; washington.dor_property_tax_levies; washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
 | King County, Washington | `budget_finance.filed_annual_actuals` | `supported` | washington.fit_filed_actuals | At least one reviewed source supports this category. |
 | King County, Washington | `budget_finance.property_tax_levies` | `supported` | washington.dor_property_tax_levies | At least one reviewed source supports this category. |
 | King County, Washington | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| King County, Washington | `budget_finance.audited_budget_vs_actual` | `supported` | king_county.acfr_budget_vs_actual | At least one reviewed source supports this category. |
 | King County, Washington | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -142,17 +157,19 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Pierce County, Washington | `budget_finance.property_tax_levies` | `supported` | washington.dor_property_tax_levies | At least one reviewed source supports this category. |
 | Pierce County, Washington | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| Pierce County, Washington | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
-| City of Seattle | `budget_finance.operating_budget` | `supported` | seattle.capital_budget; seattle.crime_offenses; seattle.operating_budget; seattle.service_requests; seattle.wage_data | At least one reviewed source supports this category. |
-| City of Seattle | `budget_finance.revenue_budget` | `unsupported-by-reviewed-source` | seattle.capital_budget; seattle.crime_offenses; seattle.operating_budget; seattle.service_requests; seattle.wage_data | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
-| City of Seattle | `workforce.budgeted_fte` | `unsupported-by-reviewed-source` | seattle.capital_budget; seattle.crime_offenses; seattle.operating_budget; seattle.service_requests; seattle.wage_data | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
-| City of Seattle | `budget_finance.actual_spending_checkbook` | `unsupported-by-reviewed-source` | seattle.capital_budget; seattle.crime_offenses; seattle.operating_budget; seattle.service_requests; seattle.wage_data | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Seattle | `budget_finance.operating_budget` | `supported` | seattle.acfr_budget_vs_actual; seattle.capital_budget; seattle.crime_offenses; seattle.operating_budget; seattle.service_requests; seattle.wage_data | At least one reviewed source supports this category. |
+| City of Seattle | `budget_finance.revenue_budget` | `unsupported-by-reviewed-source` | seattle.acfr_budget_vs_actual; seattle.capital_budget; seattle.crime_offenses; seattle.operating_budget; seattle.service_requests; seattle.wage_data | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Seattle | `workforce.budgeted_fte` | `unsupported-by-reviewed-source` | seattle.acfr_budget_vs_actual; seattle.capital_budget; seattle.crime_offenses; seattle.operating_budget; seattle.service_requests; seattle.wage_data | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Seattle | `budget_finance.actual_spending_checkbook` | `unsupported-by-reviewed-source` | seattle.acfr_budget_vs_actual; seattle.capital_budget; seattle.crime_offenses; seattle.operating_budget; seattle.service_requests; seattle.wage_data | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
 | City of Seattle | `budget_finance.filed_annual_actuals` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Seattle | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Seattle | `budget_finance.capital_budget` | `supported` | seattle.capital_budget | At least one reviewed source supports this category. |
 | City of Seattle | `workforce.employee_wages` | `supported` | seattle.wage_data | At least one reviewed source supports this category. |
+| City of Seattle | `budget_finance.audited_budget_vs_actual` | `supported` | seattle.acfr_budget_vs_actual | At least one reviewed source supports this category. |
 | City of Seattle | `public_safety_crime.offenses` | `supported` | seattle.crime_offenses | At least one reviewed source supports this category. |
 | City of Seattle | `service_requests_311.requests` | `supported` | seattle.service_requests | At least one reviewed source supports this category. |
 | City of Seattle | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -164,6 +181,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Seattle School District No. 1 | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| Seattle School District No. 1 | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -175,6 +193,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Snohomish County, Washington | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| Snohomish County, Washington | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -186,6 +205,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Sound Transit | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| Sound Transit | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -197,6 +217,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Spokane | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Spokane | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -208,6 +229,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Tacoma | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Tacoma | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -219,6 +241,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Vancouver | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Vancouver | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -230,6 +253,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Walla Walla | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Walla Walla | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -241,6 +265,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Washington State | `budget_finance.property_tax_levies` | `supported` | washington.dor_property_tax_levies | At least one reviewed source supports this category. |
 | Washington State | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| Washington State | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |

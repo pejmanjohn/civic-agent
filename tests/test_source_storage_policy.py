@@ -14,6 +14,8 @@ EXPECTED_POLICY_TIERS = {
     "seattle.wage_data": "live",
     "seattle.crime_offenses": "live",
     "seattle.service_requests": "live",
+    "king_county.acfr_budget_vs_actual": "checked_in_snapshot",
+    "seattle.acfr_budget_vs_actual": "checked_in_snapshot",
     "washington.fit_filed_actuals": "checked_in_snapshot",
     "washington.dor_property_tax_levies": "checked_in_snapshot",
     "king_county.open_budget_dashboard": "checked_in_snapshot",

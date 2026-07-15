@@ -95,6 +95,14 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "Live tier - daily refresh; drift beyond tolerance on the closed-2024 count means a backfill or re-platform - re-probe before trusting history.",
     },
+    "king_county.acfr_budget_vs_actual": {
+        "commands": None,
+        "notes": "Manual annual: download the newest ACFR PDF from the landing page (URL params rotate), then run jurisdictions/king_county/scripts/extract_acfr_budget_vs_actual.py --pdf <file>. The extractor refuses odd-year editions (partial-biennium actuals); next decision-grade edition is the FY2026 ACFR, ~mid-2027.",
+    },
+    "seattle.acfr_budget_vs_actual": {
+        "commands": None,
+        "notes": "Manual annual: download the newest ACFR PDF from the landing page (filename changes yearly), then run jurisdictions/seattle/scripts/extract_acfr_budget_vs_actual.py --pdf <file>.",
+    },
 }
 
 

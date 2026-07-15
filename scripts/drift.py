@@ -539,6 +539,8 @@ LIVE_CHECKS = {
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness
 # signal; their staleness is tracked by data-through boundaries in wa20.py.
 SKIP_REASONS = {
+    "king_county.acfr_budget_vs_actual": "Annual ACFR PDF; CDN URL rotates rev/hash params - manual refresh when the next even-year edition publishes (~mid-2027).",
+    "seattle.acfr_budget_vs_actual": "Annual ACFR PDF; filename convention changes yearly - manual refresh from the landing page each summer.",
     "king_county.open_budget_dashboard": "Power BI Gov model refresh requires a report session; no cheap HEAD signal.",
     "washington.operating_budget": "Power BI report surfaces; snapshot age is tracked via wa20.py data-through staleness.",
     "washington.revenue_by_biennium": "ReportViewer export; snapshot age is tracked via wa20.py data-through staleness.",

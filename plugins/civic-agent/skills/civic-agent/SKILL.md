@@ -45,6 +45,7 @@ Use Seattle for:
 - Seattle city employee pay: wages by department or job title (seattle.wage_data, aggregate grain by default)
 - Seattle crime: reported offenses, neighborhood/precinct trends (seattle.crime_offenses, 2008-present, offense grain, NIBRS walls)
 - Seattle 311: service requests, illegal dumping, graffiti, abandoned vehicles, encampment reports (seattle.service_requests, 2013-present; volumes only - no closure times)
+- Seattle audited budget vs actual: did the city over/underspend (seattle.acfr_budget_vs_actual, FY2025 ACFR, budgetary basis, expenditures include encumbrances)
 
 ### King County
 
@@ -76,6 +77,7 @@ Use King County for:
 - King County budgeted revenue, budgeted expenditures, departments, or FTE
 - DCHS, DNRP, Metro Transit, Public Health, or Sheriff's Office budget questions
 - King County 2017-2027 countywide budget trend questions
+- King County audited budget vs actual / did the county overspend (king_county.acfr_budget_vs_actual, 2023-24 biennium ACFR, budgetary basis, even-year editions only)
 
 Do not use King County for actual spending, actual revenue collected, payments, procurement, personnel rosters, Seattle budget analysis, Washington state budget analysis, or cross-jurisdiction comparison.
 

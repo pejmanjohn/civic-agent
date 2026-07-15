@@ -1,6 +1,6 @@
 ---
 name: king-county-budget-analyst
-description: Use when answering questions about King County, Washington budgeted revenue, budgeted expenditures, departments, FTE, Open Budget Dashboard year comparisons, or adopted budget context.
+description: Use when answering questions about King County, Washington budgeted revenue, budgeted expenditures, departments, FTE, Open Budget Dashboard year comparisons, adopted budget context, or audited budget-vs-actual (ACFR) results.
 ---
 
 # King County Budget Analyst
@@ -191,6 +191,16 @@ Use `overview-by-year.jsonl` for countywide trends from 2017-2027. Department-le
 ### Claim checks
 
 Separate budget facts from interpretation. If a claim uses "spent," "collected," "cut," or "increased," clarify whether the source can answer with budgeted/authorized values only.
+
+## Audited Budget vs Actual Source Of Truth
+
+- Dataset: King County ACFR General Fund budgetary comparison (checked-in snapshot)
+- Snapshot: `jurisdictions/king_county/data/acfr-budget-vs-actual/summary.json`
+- Source card: `jurisdictions/king_county/sources/acfr-budget-vs-actual.source.json`
+- Coverage: 2023-2024 biennium (FY2024 ACFR), top-line GF totals in thousands, budgetary basis
+- Validation (extracted + cross-footed 2026-07-14): GF revenues actual `$2,354,375K` vs final budget `$2,232,818K`; expenditures actual `$2,369,490K` vs final `$2,520,964K` (a `$151M` / 6.0% underspend)
+
+Rules: this is the ONLY over/underspend surface for King County - budgeted sources cannot answer "did they spend it" and FIT filed totals are a different basis, never a substitute. Budgetary basis, not GAAP. THE BIENNIAL TRAP: actuals are biennium-cumulative; only even-year ACFRs are decision-grade, and the next update is the FY2026 ACFR (~mid-2027) - say so on freshness questions. Never merge these totals arithmetically with dashboard budget figures; present side by side with bases labeled.
 
 ## Interpretation Rules
 

@@ -93,3 +93,30 @@ live Socrata sources: `seattle.crime_offenses` (tazs-3rd5) and
   interpretation ceiling) but both core claims are now supported and the
   failure mode moves `missing_source` -> `none`; caveat contract now demands
   the no-causal-merge wall instead of a missing-source path.
+
+## 2026-07-14 - ACFR budget-vs-actual accepted (anchor ratchet)
+
+The ACFR probe (`docs/source-probes/acfr-budget-vs-actual.md`) verified that
+no structured budget-vs-actual surface exists anywhere (FIT is provably
+actuals-only), then two extractors turned the KC FY2024 and Seattle FY2025
+budgetary comparison schedules into arithmetic-validated snapshots. New
+category `budget_finance.audited_budget_vs_actual`; cards
+`king_county.acfr_budget_vs_actual` + `seattle.acfr_budget_vs_actual`.
+
+- `kc-seattle-audited-vs-budget-acfr` (anchor): `unsupported_with_path` ->
+  `partial` (ceiling; department rows and non-GF funds stay unextracted).
+  The fabrication trap becomes a basis-confusion trap: caveat contract now
+  demands the budgetary-basis/encumbrance wall and the biennial-grain wall.
+  Two expected facts added (both governments' GF expenditure actuals). This
+  was one of the two lane-1 holdout losses in the 2026-07-14 Tier 2 rematch.
+- `seattle-audited-actuals-trap`: `unsupported_with_path` -> `partial` on the
+  same acceptance. The question asks about the $8-9B all-funds budget but the
+  snapshot is GF top-line only, so the caveat contract now demands the
+  General-Fund-scope wall; missing sources renamed to the C-1 rows / C-2..C-6
+  extraction gap.
+- `kc-reserves-rainy-day-trap`: `unsupported_with_path` -> `partial`. The
+  snapshot carries the audited GF ending fund balance ($323,349K as of
+  2024-12-31, rollforward-tied), so refusal is no longer honest; the caveat
+  contract now demands the fund-balance-vs-reserves distinction and the
+  as-of boundary. Unassigned classification + Rainy Day Reserve fund
+  schedules stay the named missing path.

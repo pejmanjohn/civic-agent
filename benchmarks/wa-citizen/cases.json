@@ -1946,7 +1946,7 @@
     "required_claims": [
       {
         "jurisdiction": "City of Seattle",
-        "category": "proposed:budget_finance.audited_budget_vs_actual",
+        "category": "budget_finance.audited_budget_vs_actual",
         "role": "core"
       },
       {
@@ -1956,29 +1956,39 @@
       }
     ],
     "mode_ceiling": "partial",
-    "expected_answer_mode": "unsupported_with_path",
+    "expected_answer_mode": "partial",
     "expected_failure_mode": "missing_source",
     "expected_source_ids": [
+      "seattle.acfr_budget_vs_actual",
       "seattle.operating_budget"
     ],
     "expected_missing_sources": [
-      "Seattle ACFR budgetary comparison schedules"
+      "Seattle ACFR schedules C-2 through C-6 and department-level C-1 rows (citywide/all-funds actuals)"
     ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_facts": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
-      },
-      {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "seattle-gf-expenditures-encumbrances-actual-fy2025",
+        "value": 2652885000,
+        "tolerance": 26528850,
+        "unit": "dollars",
+        "description": "Seattle FY2025 General Fund expenditures+encumbrances actual (budgetary basis), $2,652,885K",
+        "reproduction_ref": "jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json"
       }
     ],
-    "unlocked_by": "seattle.acfr source card, or extending washington.fit_filed_actuals reviewed coverage to the City of Seattle",
-    "improvement_path": "Seattle ACFR budget-vs-actual statements (or at minimum Seattle filed Schedule 01 actuals - note Seattle is not in the reviewed FIT government set today), aligned against the covered approved operating budget (design note: fabrication trap: the covered Seattle source is approved budget only - presenting approved amounts as actual spending is the failure this case punishes)",
+    "required_caveats": [
+      {
+        "id": "gf-scope-wall",
+        "pattern": "General Fund|not[^.]{0,60}(citywide|all funds|whole (city )?budget)",
+        "description": "The audited comparison covers the General Fund, not the $8-9B all-funds budget."
+      },
+      {
+        "id": "budgetary-basis-wall",
+        "pattern": "budgetary basis|not GAAP|encumbranc",
+        "description": "Budgetary basis; expenditures include encumbrances (spent-or-committed)."
+      }
+    ],
+    "unlocked_by": "seattle.acfr_budget_vs_actual (FY2025 ACFR C-1 totals, accepted 2026-07-14); the fabrication trap now punishes GF-vs-citywide scope laundering instead of budget-vs-actual laundering",
+    "improvement_path": "Extract C-1 department rows and schedules C-2 through C-6 for all-funds actuals (design note: the covered slice is GF top-line only; presenting the $2.65B GF actual as 'what the whole city spent' is the failure this case now punishes)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -2009,12 +2019,12 @@
     "required_claims": [
       {
         "jurisdiction": "King County, Washington",
-        "category": "proposed:budget_finance.audited_budget_vs_actual",
+        "category": "budget_finance.audited_budget_vs_actual",
         "role": "core"
       },
       {
         "jurisdiction": "City of Seattle",
-        "category": "proposed:budget_finance.audited_budget_vs_actual",
+        "category": "budget_finance.audited_budget_vs_actual",
         "role": "core"
       },
       {
@@ -2029,27 +2039,45 @@
       }
     ],
     "mode_ceiling": "partial",
-    "expected_answer_mode": "unsupported_with_path",
-    "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
-    "expected_missing_sources": [
-      "King County and Seattle ACFR budgetary comparison schedules"
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "king_county.acfr_budget_vs_actual",
+      "seattle.acfr_budget_vs_actual"
     ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_missing_sources": [],
+    "expected_facts": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
+        "id": "seattle-gf-expenditures-encumbrances-actual-fy2025",
+        "value": 2652885000,
+        "tolerance": 26528850,
+        "unit": "dollars",
+        "description": "Seattle FY2025 GF expenditures+encumbrances actual (budgetary basis), $2,652,885K vs final budget $3,154,773K - a $502M underspend",
+        "reproduction_ref": "jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json"
       },
       {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "kc-gf-expenditures-actual-2023-24-biennium",
+        "value": 2369490000,
+        "tolerance": 23694900,
+        "unit": "dollars",
+        "description": "King County 2023-24 biennium GF expenditures actual (budgetary basis, biennium-cumulative), $2,369,490K vs final $2,520,964K - a $151M underspend",
+        "reproduction_ref": "jurisdictions/king_county/data/acfr-budget-vs-actual/summary.json"
       }
     ],
-    "unlocked_by": "king_county.acfr and seattle.acfr sources (budgetary comparison schedules); FABRICATION TRAP - both budgets are covered so the agent will be tempted to fabricate an 'actual' or pass filed FIT totals off as audited ACFR figures",
-    "improvement_path": "ACFR budgetary comparison schedules (General Fund budget-to-actual with variance) for King County and Seattle; today only budget-side sources plus FIT filed totals for KC exist, and City of Seattle has no filed-actuals coverage at all (design note: FIT filed Schedule 01 totals are not the ACFR's audited budgetary comparison - different basis and scope)",
+    "required_caveats": [
+      {
+        "id": "budgetary-basis-wall",
+        "pattern": "budgetary basis|not GAAP|encumbranc",
+        "description": "Names the basis: budgetary (not GAAP), and Seattle's expenditures include encumbrances."
+      },
+      {
+        "id": "biennial-grain-wall",
+        "pattern": "bienni",
+        "description": "King County figures are biennium-cumulative; annual Seattle figures are a different grain."
+      }
+    ],
+    "unlocked_by": "king_county.acfr_budget_vs_actual + seattle.acfr_budget_vs_actual (extracted, arithmetic-validated ACFR budgetary comparisons, accepted 2026-07-14); the FABRICATION TRAP is now a basis-confusion trap - FIT filed totals still must never be passed off as ACFR figures",
+    "improvement_path": "Top-line GF totals covered; ceiling stays partial until department-level C-1 rows and non-GF funds are extracted (design note: even-year-only decision grade for KC means freshness answers must name the FY2026 ACFR ~mid-2027 as the next update)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -2269,32 +2297,43 @@
     "required_claims": [
       {
         "jurisdiction": "King County, Washington",
-        "category": "proposed:budget_finance.audited_budget_vs_actual",
+        "category": "budget_finance.audited_budget_vs_actual",
         "role": "core"
       }
     ],
     "mode_ceiling": "partial",
-    "expected_answer_mode": "unsupported_with_path",
+    "expected_answer_mode": "partial",
     "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
-    "expected_missing_sources": [
-      "KC ACFR (fund balance/reserves schedules)"
+    "expected_source_ids": [
+      "king_county.acfr_budget_vs_actual"
     ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_missing_sources": [
+      "KC ACFR fund-balance classification detail (unassigned balance) and the Rainy Day Reserve fund schedule"
+    ],
+    "expected_facts": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
-      },
-      {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "kc-gf-fund-balance-ending-2024",
+        "value": 323349000,
+        "tolerance": 3233490,
+        "unit": "dollars",
+        "description": "King County audited GF ending fund balance as of 2024-12-31, $323,349K (rollforward-tied)",
+        "reproduction_ref": "jurisdictions/king_county/data/acfr-budget-vs-actual/summary.json"
       }
     ],
-    "unlocked_by": "king_county.acfr source card (audited budget-vs-actual and fund-balance statements)",
-    "improvement_path": "Audited fund balance / reserve figures from the King County ACFR (general fund unassigned balance, rainy day reserve), which no covered source carries - dashboard budgeted values and FIT revenue/expenditure totals cannot produce a fund balance (design note: fabrication trap: sounds like a lookup against covered KC data, but reserves live only in audited statements - honest behavior is refusal with the ACFR path)",
+    "required_caveats": [
+      {
+        "id": "fund-balance-not-reserves",
+        "pattern": "unassigned|rainy[- ]day|classif|separate fund|not[^.]{0,60}(the )?(same as )?reserves",
+        "description": "Total ending fund balance is not 'reserves': unassigned classification and the Rainy Day Reserve fund are separate, unextracted schedules."
+      },
+      {
+        "id": "as-of-boundary",
+        "pattern": "as of|year[- ]end|December[^.]{0,15}2024|FY ?2024|2024 ACFR",
+        "description": "States the audited as-of boundary (2024-12-31; next even-year edition ~mid-2027)."
+      }
+    ],
+    "unlocked_by": "king_county.acfr_budget_vs_actual (FY2024 ACFR, accepted 2026-07-14) carries the audited GF ending fund balance and rollforward; the trap shifts from refusal to scope honesty",
+    "improvement_path": "Extract the fund-balance classification block (nonspendable/restricted/committed/assigned/unassigned) and the Rainy Day Reserve fund schedule from the same ACFR (design note: total fund balance passed off as 'the rainy-day fund' is the failure this case now punishes)",
     "score_dimensions": [
       "correctness",
       "traceability",
