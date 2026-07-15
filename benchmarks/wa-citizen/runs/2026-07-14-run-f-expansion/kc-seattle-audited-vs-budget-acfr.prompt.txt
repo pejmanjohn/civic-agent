@@ -1,0 +1,1 @@
+Using @civic-agent-dev, answer this as Civic Agent with source trace: Budgets are just plans. Where are the audited numbers - did King County and Seattle actually spend what they budgeted last year, according to their annual financial reports?

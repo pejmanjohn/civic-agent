@@ -226,6 +226,12 @@ Answer modes:
 - `unsupported_with_path`: no safe source-backed answer exists yet, but the missing source family or probe path is clear.
 - `needs_refresh`: source exists, but validation or freshness blocks confident use.
 
+Mode selection discipline (common miscalls):
+
+- An interpretation ceiling caps the mode even when every number is source-backed: if the data can state the trend but not the question's real claim (reported offenses can never prove "crime is down"; budget growth can never prove value for money), the answer is `partial`, never `exact`. Carrying the caveats does not upgrade the label.
+- `side_by_side_only` is reserved for BASIS conflicts - figures whose frames/periods/units must not be numerically compared, where the refusal to reconcile IS the answer. A composition of two covered, internally-sound series that simply must not be causally merged (budget trend beside crime trend) is `partial`.
+- Covered half + uncovered half = `partial`, never the floor: answer what accepted sources support, refuse the rest with a named path.
+
 Do not compare jurisdictions, periods, or budget frames until source-card semantics show compatible amount basis, budget frame, period type, period status, unit, government scope, and geography basis. If semantics are incompatible, present source-backed facts side by side with caveats or name the missing source path.
 
 ## Chart Requests
