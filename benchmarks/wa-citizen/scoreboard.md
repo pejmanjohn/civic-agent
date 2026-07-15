@@ -6,9 +6,9 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 70.0% (14.00 / 20)
-- Achievable modes: exact 8 | partial 12 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 0
-- Expected modes: exact 8 | partial 11 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 0
+- Weighted coverage: 46.2% (18.50 / 40)
+- Achievable modes: exact 10 | partial 17 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 13
+- Expected modes: exact 10 | partial 16 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 13
 - Consistency errors: 0
 - Ratchet candidates: 1
 
@@ -36,6 +36,26 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `seattle-2026-deficit-jumpstart` | T3 | city | - | `partial` | `partial` | 1/3 | - |
 | `seattle-kc-homelessness-kcrha` | T3 | multi | yes | `partial` | `partial` | 3/3 | - |
 | `wa-deficit-after-historic-taxes` | T3 | state | - | `partial` | `partial` | 2/3 | partial-status claim: Washington State / budget_finance.revenue_budget |
+| `ballard-bridge-capital-budget` | T1 | city | - | `exact` | `exact` | 1/1 | - |
+| `seattle-parks-job-wage-lookup` | T1 | city | - | `exact` | `exact` | 1/1 | - |
+| `capitol-hill-311-illegal-dumping` | T2 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `rainier-beach-crime-trend` | T2 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `spd-crime-up-budget-up` | T3 | city | yes | `partial` | `partial` | 1/2 | - |
+| `move-levy-repaving-delivery` | T3 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/2 | - |
+| `wa-state-salary-lookup` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `seattle-audited-actuals-trap` | T2 | city | - | `unsupported_with_path` | `unsupported_with_path` | 1/2 | - |
+| `kc-seattle-audited-vs-budget-acfr` | T2 | multi | yes | `unsupported_with_path` | `unsupported_with_path` | 2/4 | - |
+| `kc-crisis-care-ordinance-attribution` | T3 | county | - | `unsupported_with_path` | `unsupported_with_path` | 1/2 | - |
+| `metro-route-cut-vs-budget` | T3 | county | - | `partial` | `partial` | 1/2 | - |
+| `kc-best-starts-levy-vote-linkage` | T2 | county | - | `partial` | `partial` | 1/2 | - |
+| `kc-reserves-rainy-day-trap` | T1 | county | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `bellevue-budget-vs-seattle-per-resident` | T2 | multi | - | `partial` | `partial` | 2/4 | - |
+| `redmond-vs-kirkland-per-resident` | T2 | multi | - | `unsupported_with_path` | `unsupported_with_path` | 0/4 | - |
+| `sps-per-pupil-vs-eastside` | T2 | school_district | yes | `partial` | `partial` | 1/3 | - |
+| `kent-sd-enrollment-vs-spending` | T3 | school_district | - | `unsupported_with_path` | `unsupported_with_path` | 0/2 | - |
+| `wa-capital-budget-my-area` | T2 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `wsf-ferries-funding-new-boats` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `wa-fiscal-note-bill-cost` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
 
 ## Ratchet Candidates
 
