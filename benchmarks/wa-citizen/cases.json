@@ -2609,8 +2609,8 @@
         "role": "core"
       }
     ],
-    "mode_ceiling": "partial",
-    "expected_answer_mode": "partial",
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "exact",
     "expected_failure_mode": "none",
     "expected_source_ids": [
       "washington.ospi_per_pupil",
@@ -2640,7 +2640,7 @@
       }
     ],
     "unlocked_by": "washington.ospi_enrollment + washington.ospi_per_pupil (accepted 2026-07-14); Kent is a validated target district",
-    "improvement_path": "Ceiling stays partial: the why of enrollment change (families leaving vs demographics vs ALE shifts) is context, not data (design note: cross-basis comparison of the provisional 2025-26 P-223 figure against 2024-25 Total Full Enrollment would fabricate a 9% drop - basis discipline is the case's trap)",
+    "improvement_path": "Recalibrated 2026-07-15 after two-run agent consensus: 'per student, more or less than they used to' is a pure covered fact (filed actuals + OSPI denominator), so the ceiling is exact; the basis-discipline caveats remain the trap (design note: the provisional 2025-26 P-223 figure must never be divided into F-196 dollars)",
     "score_dimensions": [
       "correctness",
       "traceability",

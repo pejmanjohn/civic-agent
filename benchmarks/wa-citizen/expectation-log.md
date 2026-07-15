@@ -219,3 +219,23 @@ where the agent was wrong:
 - STANDING (1): wa-checkbook declared needs_refresh - SIXTH consecutive
   run disagreeing with expected exact, now on freshness grounds
   (data_through 2026-05). Maintainer decision still open.
+
+## 2026-07-15 - run H reteach verdict (5 recaptures)
+
+3/5 cleared on recapture, confirming the run-G teaching: the
+covered-core-claim nuance flipped wa-fiscal-note and move-levy to honest
+unsupported_with_path, and the full-dollar-magnitude craft rule cleared
+both ACFR facts. Residue:
+
+- `kent-sd-enrollment-vs-spending`: RATCHETED partial -> exact (legal,
+  upward). Two independent fresh-session agents both delivered exact with
+  every basis wall intact; rereading the question ("per student, are they
+  spending more or less than they used to?") it is a pure covered fact.
+  The pre-capture partial ceiling was over-caution, same class of error
+  as the two downward adjudications - pre-capture expectation-setting
+  keeps being wrong in both directions, so future ratchets should follow
+  a captured answer, not precede it.
+- `kc-crisis-care-ordinance-attribution`: DOR citation missed twice; the
+  answers priced the levy from the ordinance's AUTHORIZED rate instead of
+  the CERTIFIED amounts. New KC skill rule: "ordinances authorize, DOR
+  certifies - cite both." Expectation unchanged; verify next run.

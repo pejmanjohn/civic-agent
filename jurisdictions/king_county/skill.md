@@ -208,7 +208,7 @@ Rules: this is the ONLY over/underspend surface for King County - budgeted sourc
 - Source card: `jurisdictions/king_county/sources/council-actions.source.json`
 - Coverage: 2015-present. Validation (verified 2026-07-14): ordinances passed 2025: `161`
 
-Rules: KC's type vocabulary differs from Seattle's - the type is bare `Ordinance` (no parenthetical suffix) and KC has NO 'Council Bill' type at all (37 types incl. Motion, R&R, district types). MatterPassedDate = completion date, not the floor vote (floor votes live in matter histories; roll-call chain verified: histories passed-row MatterHistoryId == EventItemId -> /eventitems/{id}/votes). Ordinance passage is attribution CONTEXT (which ordinance created Best Starts for Kids), never an outcome claim.
+Rules: KC's type vocabulary differs from Seattle's - the type is bare `Ordinance` (no parenthetical suffix) and KC has NO 'Council Bill' type at all (37 types incl. Motion, R&R, district types). MatterPassedDate = completion date, not the floor vote (floor votes live in matter histories; roll-call chain verified: histories passed-row MatterHistoryId == EventItemId -> /eventitems/{id}/votes). Ordinance passage is attribution CONTEXT (which ordinance created Best Starts for Kids), never an outcome claim. ORDINANCES AUTHORIZE, DOR CERTIFIES: a levy ordinance states an authorized maximum rate; what the levy actually costs comes from the certified amounts in `washington.dor_property_tax_levies` - cite BOTH when a question asks what a council-created levy costs or collects.
 
 ## Interpretation Rules
 
