@@ -1,0 +1,1067 @@
+{
+ "tally": {
+  "plugin": 14,
+  "web": 6,
+  "tie": 0
+ },
+ "verdicts": [
+  {
+   "id": "seattle-parks-2026-lookup",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "Both answers state the verified operating figure $272,607,622 exactly and both draw the operating-vs-capital boundary correctly, so neither is wrong on ground truth. The plugin wins on verifiability: it gives a full replication recipe (dataset ID 8u2j-imqx, measure sum(approved_amount), filters, row counts, a citywide cross-check of $7,311,905,121.57, and a query date), so every number can be independently re-derived. The web answer is internally arithmetic-consistent and cites the budget PDF with page numbers, but its many granular claims (the $151M bond shift, 62% below endorsed, $7.5M Park District shift, program-level dollar items) rest on document citations without per-claim anchoring, making it harder to check and carrying more fabrication surface.",
+     "plugin_flags": [
+      "Program-level breakdown figures (e.g., $62.5M grounds crews) are attributed to the dataset but not independently verifiable against the provided reference facts",
+      "Does not give the capital or total-appropriations figure, which some readers may consider part of 'what Seattle budgets for parks' (though it explicitly flags the exclusion)"
+     ],
+     "web_flags": [
+      "Numerous specific narrative claims ($19.3M/5.6% increase, $151M bond shift to 2027, $238.4M endorsed capital, $7.5M Park District shift, $126.7M General Fund floor, individual program dollar amounts, Nov 4 2025 levy date) are not individually anchored to a checkable location, so a reader cannot easily verify them and cannot rule out fabrication",
+      "Headline of $363.3M total appropriations answers a broader scope than the verified operating figure; the boundary is disclosed in the table but the lede could mislead a skimming reader relative to the operating-budget ground truth"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "Both answers get the verified operating figure ($272,607,622) exactly right, but the plugin answer's trace block is materially stronger on this lens: it names the dataset and Socrata ID, gives both an API URL and a human-browsable URL, states the coverage period (FY2018\u2013FY2026, static publication, queried 2026-07-14), specifies grain/measure/filters, reports a citywide validation cross-check, and cleanly separates measured numbers from interpretation in a \"How to read this\" section. The web answer cites plausible official sources (including PDF page numbers) and notes the adopted-budget boundary, but its many contextual claims ($151M bond shift, $7.5M fund shift, restroom/ranger investments) are attributed only to a pooled source list rather than traced individually, and its data-period disclosure is thinner.",
+     "plugin_flags": [
+      "Answers the question with the operating budget only; capital ($90.7M) and total appropriations ($363.3M) are excluded \u2014 this is disclosed explicitly, but a reader asking 'what does Seattle budget for parks' may want the total appropriation figure.",
+      "The 'browse' URL (openbudget.seattle.gov fragment link) is a JS-app deep link that may not resolve reliably for all users, though the Socrata API URL is directly verifiable."
+     ],
+     "web_flags": [
+      "Numerous contextual figures (5.6% increase, $151M bond shift to 2027, $7.5M Park District shift, $126.7M GF floor, per-program investments) are not individually cited \u2014 they lean on a pooled source list, making claim-level verification impossible.",
+      "No statement of when the data was retrieved or which budget publication vintage (endorsed vs adopted transitions are mentioned but the retrieval boundary is not stated).",
+      "The Parkways blog source describes the *proposed* 2026 budget, which differs from the adopted figures presented, and the answer does not flag which claims came from it."
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "Both answers contain the verified operating figure of $272,607,622, so accuracy is a wash on the ground-truth fact. For a resident asking \"what does Seattle budget for parks in 2026,\" the web answer better serves the actual question: it gives the complete picture (operating plus capital = $363.3M total appropriations), explains what changed and why (the $151M bond shift, the $7.5M Park District swap, restroom/ranger investments), and links official sources \u2014 while still clearly separating the operating subtotal. The plugin answer is rigorous and honest about its boundary, but that boundary means it can only answer half the question, explicitly conceding the capital side is outside its source.",
+     "plugin_flags": [
+      "Scope limited to the operating budget only; the capital budget (~$90.7M in 2026) is excluded and no total-appropriations figure is offered, so a resident asking what Seattle budgets for parks gets an incomplete answer",
+      "Program breakdown leans on internal accounting lines (three separate 'indirect cost' programs) that are less meaningful to a resident than the web answer's investment highlights",
+      "No year-over-year context despite the dataset covering FY2018-FY2026"
+     ],
+     "web_flags": [
+      "Contextual claims (5.6% increase, $151M bond shift, specific investments like $3M restrooms and $1.8M Gas Works) could not be independently verified against the provided ground truth, though they are cited to the official adopted-budget PDF and internally consistent",
+      "Buries the lede slightly: leads with total appropriations without immediately explaining the operating-vs-capital distinction a casual reader might miss"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kc-sheriff-budgeted-fte-2026",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 3,
+    "web": 0,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer states exactly the verified figure (1,246 budgeted FTE for 2026, King County Open Budget Dashboard) and backs it with a precise, checkable trace (source file, snapshot date, filter logic, validation checks) plus a clear FTE-vs-headcount boundary. The web answer never produces the verified number: its headline is 1,157.5 FTE and its all-funds total is 1,245 \u2014 one off from ground truth \u2014 and it rests on a detailed appropriation-unit table and vacancy claim a reader cannot readily verify and that may be partially confabulated. Under a correctness-and-verifiability lens the plugin is decisively stronger.",
+     "plugin_flags": [
+      "Supporting context figures (county total 18,333 FTE, department rankings) are attributed only to the same dashboard snapshot; a reader must trust the repo's normalized data file rather than a direct public data-row link.",
+      "Answers only from the annual dashboard frame and does not give the biennial adopted-budget position counts, though it explicitly discloses this boundary."
+     ],
+     "web_flags": [
+      "Neither of its candidate answers matches the verified figure: headline is 1,157.5 FTE and the all-funds total is 1,245, one below the ground-truth 1,246.",
+      "The per-appropriation-unit FTE/TLT table (e.g., AFIS 81.0, Grants 3.5/7.0, Forfeits 3.0) and the '~80 positions vacant as of Jan 1, 2026' claim are highly specific but not verifiable from the answer itself and carry fabrication risk.",
+      "Derived '~1,256 positions' figure mixes FTEs and TLT counts into a single 'positions' number without a source stating that total."
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer matches the verified ground truth (1,246 budgeted FTE) and provides exemplary traceability: named source with a working URL, snapshot date and refresh timestamp, grain, measure name, the exact filter logic used, a validation check against known totals, and explicit boundaries (budgeted FTE vs headcount, annual dashboard year vs biennial adopted frame). The web answer cites plausible sources with URLs and states good caveats (authorized vs filled, biennial cycle), but its headline figure (1,157.5) and its cross-fund total (1,245) both diverge from the verified 1,246, and its detailed appropriation-unit figures and PDF URLs cannot be traced to a verified snapshot. Under the citations-and-traceability lens the plugin's audit trail is decisively stronger.",
+     "plugin_flags": [
+      "Relies on a single source (Open Budget Dashboard) and does not cross-reference the adopted budget book, which uses a different position framing the user might encounter elsewhere"
+     ],
+     "web_flags": [
+      "Cross-fund total of 1,245 regular FTEs disagrees with the verified reference value of 1,246",
+      "Detailed per-unit FTE figures (1,157.5 / 81.0 / 3.5 / 3.0) and the ~$636.6M appropriation are presented as measured facts but cannot be traced to a verified snapshot; the deep-linked PDF URLs are unverified and may not resolve",
+      "The '~80 positions expected vacant' claim is attributed only to unnamed 'news coverage' with no citation"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer leads with 1,246 budgeted FTE, which exactly matches the verified reference fact, and pairs it with honest, resident-legible framing (budgeted FTE vs headcount, annual dashboard year vs biennial frame, source and query trace). The web answer's headline figure (1,157.5 FTE for the core General Fund unit) and its cross-fund total (1,245) both deviate from the verified 1,246, and its detailed appropriation-unit table and dollar figures cannot be confirmed against the ground truth, so a resident relying on it would walk away with a number that fails verification. The web answer's extra context (biennial cycle, vacancy caveat, fund breakdown) is genuinely useful, but a correct, clearly-caveated bottom line beats richer but unverified detail under the resident-usefulness lens.",
+     "plugin_flags": [
+      "No breakdown by fund/appropriation unit \u2014 a resident wanting the General Fund vs. levy/grant split gets only the department total.",
+      "Contextual claims (6.8% of county FTE, 4th-ranked department) are cited only to the same dashboard snapshot; useful but secondary.",
+      "Acknowledges but does not resolve the annual-dashboard-year vs. biennial-adopted-budget mismatch, leaving a resident to reconcile it if they open the budget book."
+     ],
+     "web_flags": [
+      "Headline answer (1,157.5 FTE) does not match the verified reference figure of 1,246 budgeted FTE for KCSO in 2026.",
+      "Cross-fund total given as 1,245 regular FTEs, off by 1 from the verified 1,246, and the per-unit table values (AFIS 81.0, Grants 3.5, Forfeits 3.0, TLT counts) cannot be verified and may be partially fabricated or stale.",
+      "Specific unverifiable claims presented as fact: ~$636.6M biennial appropriation, exact YoY delta (16.0 FTE add), North Bend contract staffing, and ~80 expected vacancies attributed loosely to 'news coverage' without a citation.",
+      "Deep PDF links (adopted budget book, LSJ chapter) are plausible but unconfirmed URLs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wa-operating-total-2025-27",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "Both answers state the two ground-truth figures correctly ($150,411,096,000 Total Budgeted; $77,857,672,000 NGF-O), so correctness on the reference facts is a wash. The plugin wins on verifiability: it gives exact-to-the-dollar figures with a dated snapshot (Enacted 05-20-2025), a named public source URL, an explicit validation check (row counts summing to the totals), and clearly stated boundaries (budget authority not spending, biennial, operating-only, 2026 supplemental excluded). The web answer surrounds the correct core with several figures I cannot verify against the reference ($80.2B/$157.3B supplemental, OFM $166B/$70B) and leads with a blended \"$150\u2013157 billion\" headline that mixes enacted and post-supplemental measures.",
+     "plugin_flags": [
+      "Secondary numbers (2023-25 base of $133.6B, +12.6% growth, agency breakdowns like HCA ~$38.0B) are attributed only to the internal dataset, not independently checkable by a reader from the answer alone",
+      "Does not mention the 2026 supplemental amounts, though it explicitly and correctly flags that its snapshot predates them"
+     ],
+     "web_flags": [
+      "Headline range '$150\u2013157 billion' blends enacted and post-supplemental totals into one number before the definitions are laid out",
+      "Supplemental figures ($80.2B NGF-O, $157.3B total) and OFM figures ($166B all funds, ~$70B GF-S) are outside the verified reference facts and cannot be confirmed here; the $166B-vs-$150B reconciliation ('counts some non-appropriated/other funds') is asserted without a checkable basis",
+      "'$39\u201340 billion/year from state general-fund-type revenues' conflates the NGF-O appropriation view with revenues"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "Both answers match the verified reference figures for the enacted 2025-27 budget, but the plugin answer is markedly stronger on traceability: it names the exact source dataset and public URL, states the snapshot version (Enacted 05-20-2025) and model refresh timestamp, specifies grain/measure/filters, reports a validation check (102 Total Budgeted rows summing to $150,411,096,000; 85 NGF-O rows to $77,857,672,000), and explicitly flags budget-authority-vs-actual and the exclusion of 2026 supplemental changes. The web answer cites multiple plausible URLs and covers more ground (post-supplemental and OFM all-funds figures), but those extra numbers ($80.2B/$157.3B/$166B) are unverifiable against the ground truth and its data boundaries are less precise, with derived per-year rules of thumb mixed in without clear labeling as interpretation.",
+     "plugin_flags": [
+      "Supporting context figures (2023-25 base of $133.6B, +12.6% growth, agency-level breakdowns) are attributed only implicitly to the same source card, without independent citation.",
+      "Only one public URL provided (a Power BI summary page), which is harder for a reader to spot-check than a static document."
+     ],
+     "web_flags": [
+      "Post-supplemental figures ($80.2B NGF-O, $157.3B total, ESSB 5998) and the OFM ~$166B all-funds figure cannot be checked against the verified reference facts; the $166B claim in particular risks conflating budgeted funds with a broader non-appropriated total, and its reconciliation of the gap is asserted rather than sourced.",
+      "The 'rules of thumb' section presents derived per-year estimates ($75-80B/year, $39-40B/year) as facts without marking them as the author's arithmetic or citing them.",
+      "No snapshot/version dating for the cited sources (e.g., when the OFM page was last updated), and the deep PDF link's existence is unverified."
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "Both answers nail the verified enacted figures ($150.4B Total Budgeted / $77.9B NGF-O), but as of mid-2026 a resident asking \"how big is the budget\" is better served by the web answer, which incorporates the 2026 supplemental update ($157.3B / $80.2B, cited to fiscal.wa.gov) and reconciles the full $78B\u2013$166B range of numbers they will actually encounter in news coverage. The plugin answer is cleaner and admirably explicit that its snapshot excludes the 2026 supplemental, but that honesty about staleness doesn't substitute for the current figures, which are the more useful bottom line today. The web answer's slightly muddier headline is outweighed by its currency and completeness.",
+     "plugin_flags": [
+      "Data is stale relative to the question date: reflects only the enacted 2025-05-20 budget and omits the 2026 supplemental, giving a resident in July 2026 a superseded headline number (it does disclose this limit clearly).",
+      "No mention of OFM's widely cited ~$166B all-funds framing, so a resident who sees that number in coverage gets no help reconciling it."
+     ],
+     "web_flags": [
+      "Post-supplemental figures ($157.3B total, $80.2B NGF-O) and the OFM $166B/$70B all-funds claims are cited but not independently verifiable against the provided reference facts.",
+      "Bottom line is somewhat cluttered: leads with a $150-157B range and then introduces a third figure ($166B), which a casual reader may find harder to take away than a single labeled number.",
+      "'Transportation and capital budgets add several billion more each' likely understates those budgets (each is in the tens of billions biennially)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wa-checkbook-vendor-lookup",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "Both answers agree on the qualitative ranking (Molina, Consumer Direct, CHPW, UHC, Coordinated Care, Wellpoint, then construction firms and King County), so the decisive difference is verifiability of the numbers. The plugin answer traces every figure to a named snapshot of the official Open Checkbook with a stated grain, reconciliation checks, and explicit honesty about the biennium-vs-year limitation; a reader knows exactly what was measured and what wasn't. The web answer presents precise FY2025 per-vendor totals as the author's own ad-hoc aggregation of a raw Excel file \u2014 unverifiable without redoing the aggregation \u2014 and its magnitudes are irreconcilable with the plugin's biennium totals (e.g., web claims Molina got $6.24B in FY2025 alone while the plugin's official-source aggregate shows $4.56B for the entire 2023-25 biennium that contains FY2025; web's $40.9B FY2025 total exceeds the plugin's $34.96B full-biennium total), and the discrepancy cannot be checked from anything the web answer cites.",
+     "plugin_flags": [
+      "Does not answer at the requested single-year grain \u2014 presents biennium rankings only and openly labels the answer 'partial'; a reader wanting FY2025 or calendar-2025 figures gets brackets, not the number.",
+      "Vendor names not deduplicated ('Molina Healthcare of WA Inc' listed separately at $225.9M), so Molina's true total is understated; flagged in caveats but not folded into the headline figure.",
+      "The 2025-27 'so far' figure ($5.68B through May 2026) is presented as evidence about 'last year' even though it covers a period mostly outside 2025."
+     ],
+     "web_flags": [
+      "FY2025 figures are internally implausible against the other answer's official-source biennium aggregates: Molina at ~$6.24B for FY2025 alone exceeds the $4.56B reported for the entire 2023-25 biennium, and the ~$40.9B FY2025 vendor total exceeds the $34.96B full-biennium total \u2014 at least one dataset is wrong, and the web answer gives no way to adjudicate.",
+      "All dollar figures are the author's own unshown aggregation of a raw spreadsheet ('figures are my own aggregation'); no per-vendor number can be checked without re-downloading and re-summing ~500K rows.",
+      "The cited raw-data URL (VendorPayments2325.xlsx) and the '~500K payment rows for FY2025' row count are unverifiable and possibly confabulated details dressed as provenance.",
+      "Prose mentions excluding/including 'City of Seattle' among government payees though it appears nowhere in the table \u2014 a small consistency slip suggesting the narrative was not tightly derived from the data."
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer provides a genuinely auditable trace: named dataset, public URL, snapshot identifier, data-through date, grain, measure, exact query logic, a reconciliation check with totals, and explicit caveats separating measured payments from interpretation \u2014 plus an honest \"partial\" declaration that biennium grain cannot yield a true single-year cut. The web answer cites a plausible portal URL but rests entirely on an unverifiable claim of downloading and self-aggregating a specific xlsx, and its headline numbers are internally suspect (Molina at ~$6.24B for FY2025 alone exceeds the complete 2023-25 biennium figure the same source family reports), with no way to reproduce the aggregation. Under a citations-and-traceability lens, the plugin's boundary discipline and reproducible trail decisively outweigh the web answer's more direct but unverifiable FY2025 ranking.",
+     "plugin_flags": [
+      "Does not actually deliver a single-year ('last year') vendor cut \u2014 only biennium-grain rankings that bracket 2025 (openly acknowledged as 'partial')",
+      "Public URL (fiscal.wa.gov/Spending/Checkbook.aspx) is plausible but not verified working in the answer itself",
+      "Vendor names not deduplicated (Molina appears twice), which could shift rankings slightly \u2014 though this is disclosed"
+     ],
+     "web_flags": [
+      "FY2025 figures are a self-claimed aggregation of a specific xlsx (VendorPayments2325.xlsx) whose existence and contents cannot be verified from the answer; no row counts per vendor, methodology file, or reconciliation check provided",
+      "Internal-consistency red flag: Molina at ~$6.24B for FY2025 alone exceeds the plugin's complete 2023-25 biennium total for the same vendor (~$4.56B) from the same underlying source \u2014 at least one set of numbers is wrong, and web's is the untraceable one",
+      "Calls FY2025 'the most recent complete FY' when, as of July 2026, FY2026 ended June 30, 2026 \u2014 the framing is slightly stale even if FY2026 data may lag",
+      "'~500K payment rows for FY2025' is asserted without any way to check it"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "Both answers agree on the substantive conclusion (Medicaid managed-care plans dominate, Molina first, then Consumer Direct, CHPW, UnitedHealthcare, Coordinated Care, Wellpoint, then construction firms), but the web answer actually delivers what the resident asked for: a per-vendor ranking for a defined single year (FY2025), with explicit \"last year\" interpretation, clear caveats about name variants and pass-throughs, and clickable sources including the exact raw file. The plugin answer is admirably honest and well-traced but can only offer biennium-grain rankings that \"bracket\" 2025, forcing the resident to accept a proxy for the question asked. Under a resident-usefulness lens, a direct annual answer with the same bottom line and sound caveats beats a more conservative answer at the wrong grain.",
+     "plugin_flags": [
+      "Cannot answer at the requested 'last year' grain \u2014 only biennium totals, so the headline dollar figures do not map to any single year (self-acknowledged, mode=partial)",
+      "Vendor names not deduplicated (Molina Healthcare of WA Inc listed separately), slightly understating the top vendor's true total",
+      "Only top 10 / top 5 shown and no overall vendor-payment total for context of what share the top vendors represent"
+     ],
+     "web_flags": [
+      "FY2025 figures are the answerer's own unverifiable aggregation of a raw Excel file; they cannot be checked against a published ranking",
+      "Cross-checked against the plugin answer, web's numbers look high: it claims Molina received ~$6.24B in FY2025 alone and ~$40.9B total FY2025 vendor payments, while the plugin's reconciled snapshot puts Molina at $4.56B and total payments at $34.96B for the ENTIRE 2023-25 biennium that contains FY2025 \u2014 the two datasets cannot both be right, and this tension is unflagged (and unknowable to the web answer)",
+      "Figures are rounded with '~' throughout and the exclusion of 'internal accounting entries' from the table is a judgment call that changes the ranking without showing the excluded rows' magnitudes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pierce-county-budget-size",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 3,
+    "web": 0,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer states the exact verified total ($3,500,588,070, matching ground truth to the dollar), backs every figure with a named dataset, query parameters, a public API URL, and an internal-consistency check (categories sum exactly to the total), and clearly labels the frame (biennial budget authority, includes ~$442M interfund transfers). The web answer gets the headline $3.5B right and cites sources, but admits it could not access the official budget tables and sources its department-level figures (Sheriff $380M/~42%, General Fund ~$967M) from secondhand news coverage, making them harder to verify and inconsistent with the official dataset (which shows Sheriff at $419.6M). Under a correctness-and-verifiability lens, the plugin answer is decisively stronger.",
+     "plugin_flags": [
+      "FY2025 Open Checkbook context figure ($974.8M net payments) and the ~$755M justice-and-safety aggregate are derived numbers a reader can only check by rerunning the queries, not from a linked document",
+      "Courts + Assigned Counsel row is a hand-combined aggregate (~$226.3M) rather than a directly published line item"
+     ],
+     "web_flags": [
+      "Department-level figures (Sheriff $380M / ~42% of General Fund, General Fund ~$967M) come from news coverage rather than official tables, and the Sheriff figure conflicts with the official open-budget dataset ($419.6M biennial)",
+      "Answer itself concedes it could not fetch the county's fund-by-fund tables, so its spending breakdown is secondhand",
+      "Vague uncited quantifiers: '~2-3% increase over the prior biennium', 'roughly three-quarters or more of General Fund' for public safety",
+      "Does not flag that the $3.5B includes interfund transfers/double counting or clearly distinguish budget authority from actual spending"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer states the exact verified total ($3,500,588,070, matching ground truth) and provides a full trace block: named dataset with Socrata ID and public URL, query date, coverage period (2016-17 through 2026-27 biennia), grain, measure definition, filters, and a validation note \u2014 plus explicit boundary statements (biennial not annual, budget authority not actuals, ~$442M interfund double-counting, no revenue/staffing source). The web answer cites real, plausible URLs and honestly flags that its department-level percentages come from news coverage rather than the budget book, but it never distinguishes budget authority from actual spending, gives no data-vintage/coverage boundaries, and leans on secondary journalism for its key breakdown figures. Under a citations-and-traceability lens the plugin's answer is decisively more auditable.",
+     "plugin_flags": [
+      "The cited public URL is a raw Socrata API resource endpoint (open.piercecountywa.gov/resource/w2wc-2pqu), less human-verifiable than the dataset's landing page.",
+      "Department table figures (e.g., Planning and Public Works $1,222.4M) are attributed only to the aggregate dataset query, not individually checkable against a published table by a reader."
+     ],
+     "web_flags": [
+      "Key breakdown figures (General Fund ~$967M, Sheriff ~$380M / ~42%) come from secondary news coverage, not the official budget book \u2014 acknowledged, but weaker traceability; the arithmetic is also slightly inconsistent (380/967 is ~39%, not 42%).",
+      "Never distinguishes budgeted expenditure authority from actual spending, and does not note interfund transfers or other scope boundaries of the $3.5B figure.",
+      "No data-vintage statement beyond the adoption date; the '~2-3% increase over the prior biennium' claim is uncited to a specific figure."
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "Both answers lead with the correct $3.5B biennial figure, but the plugin answer gives the exact verified total ($3,500,588,070), a full department and expenditure-category breakdown from the county's official open-budget data, and unusually honest framing (biennial vs annual, budget authority vs actuals, ~$442M interfund double counting). The web answer's spending breakdown is admittedly secondhand \u2014 it couldn't reach the official tables and leans on news coverage for its Sheriff/General Fund percentages \u2014 and it frames spending through the General Fund, which paints a different picture (Sheriff dominant) than the all-funds reality (Public Works largest). The web answer's structural-deficit context is genuinely useful to a resident, but the plugin better answers the actual question with verified, official numbers and clearer boundaries.",
+     "plugin_flags": [
+      "The 'roughly $1.75B/yr' halving is flagged as an approximation but could still mislead since biennial budgets are not split evenly.",
+      "No revenue-side or General Fund framing, which is how most news coverage and county communications discuss the budget; a resident cross-reading news may be briefly confused by the all-funds department ranking."
+     ],
+     "web_flags": [
+      "Department-level figures (Sheriff ~$380M / ~42% of General Fund, ~$967M General Fund) come from news coverage rather than official documents, as the answer itself admits \u2014 it could not access the county's fund tables.",
+      "The '~2\u20133% increase over the prior biennium' claim is not tied to a specific cited figure.",
+      "By centering the General Fund it implies public safety dominates county spending, without noting that on an all-funds basis Planning and Public Works is the largest department (~$1.2B)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walla-walla-city-budget",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer's headline figures match the verified reference facts to the dollar ($117,546,221 revenues / $96,284,787 expenditures, 2024 filed, SAO FIT) and it explicitly frames them as filed actuals rather than an adopted budget, with a detailed, checkable trace (source, snapshot, grain, filters). The web answer directly addresses the adopted 2025-26 biennial budget, which is responsive, but none of its numbers can be verified against the ground truth given, it concedes the city's official site blocked access, and its totals rest on an agenda-memo link and news coverage that a reader would have to trust rather than reconcile. Under a correctness-and-verifiability lens, exact validated numbers with honest scope boundaries beat plausible-but-unverified ones.",
+     "plugin_flags": [
+      "Does not provide the adopted budget the question literally asks for; answers with filed actuals instead (though it discloses this clearly and points to the official path)",
+      "2025 figures ($119.4M/$100.1M) are flagged partial but still risk being quoted as annual totals",
+      "Historical rows 2020-2023 and the Spokane cross-check are not independently verifiable against the supplied reference facts"
+     ],
+     "web_flags": [
+      "Headline biennial totals ($293,583,000 / $304,254,630) cannot be verified against the supplied ground truth and the answer admits the city's official budget page blocked access",
+      "Detailed contextual claims (2.5% sales tax growth assumption, $6M wage increase, reserves depleted by ~2029) are attributed loosely to agenda materials/news and are hard for a reader to check",
+      "The ~$10.7M gap explanation (covered by beginning fund balance) is asserted rather than sourced"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "Under a citations-and-traceability lens the plugin answer is markedly stronger: its exact 2024 figures ($117,546,221 revenues / $96,284,787 expenditures) match the verified reference facts, and it states every data boundary explicitly \u2014 filed actuals vs adopted budget, all-funds FIT headline basis excluding internal service funds, snapshot ID and publish date, data-through years, 2025 flagged as partial \u2014 plus a full trace block (grain, measure, filters, reconciliation check) that cleanly separates measured facts from interpretation. The web answer names its sources with URLs and gives useful boundary statements (biennium, all funds, adopted date, amendment caveat), but its headline totals rest on a fragile agenda-print link and news coverage after admitting the official city site was inaccessible, so its numbers cannot be traced to a verifiable primary source. The plugin's honest scoping of what it can and cannot cite outweighs the web answer's broader but shakier coverage.",
+     "plugin_flags": [
+      "Does not provide the adopted budget figures the question literally asks for; it substitutes SAO-filed actuals (clearly labeled, with the official path named)",
+      "Public source URLs are portal-level (portal.sao.wa.gov/FIT, ofm.wa.gov) rather than deep links to the specific Walla Walla data; the internal snapshot/table identifiers are not independently reachable by a reader"
+     ],
+     "web_flags": [
+      "Headline biennial totals ($293.6M / $304.3M) are not verifiable against ground truth and are sourced from an agenda memo and a paywalled news article after the answer admits the official city budget page blocked access",
+      "The agenda memo URL appears malformed/fragile (trailing '&id=' print-view link) and may not resolve for a reader",
+      "Contextual claims (2.5% sales tax growth, $6M wage increase, reserves depleted by ~2029) are not attributed to a specific source, blurring measured fact vs. reported interpretation"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The question asks for the city's budget, and the web answer actually delivers it: the adopted 2025-26 biennial budget (~$293.6M revenues / ~$304.3M expenditures, all funds), with the adoption date, plain-language context on what the totals include, honest caveats about blocked access and mid-biennium amendments, and links to verify. The plugin answer is rigorous and its actuals figures match the verified reference exactly, but it openly concedes it cannot answer the adopted-budget question and substitutes filed actuals \u2014 a useful adjacent fact, yet a resident asking \"what is the budget\" walks away without the budget. Under the resident-usefulness lens, an honest partial answer loses to a direct, caveated, sourced answer to the actual question.",
+     "plugin_flags": [
+      "Does not answer the literal question (adopted budget); provides filed actuals as a substitute, clearly labeled but still a non-answer for the resident's likely intent",
+      "Trace/metadata block (MCAG, snapshot IDs, grain, filters) is internal provenance detail with little value to a lay resident and adds length without resident-facing payoff",
+      "Next step is only a pointer to wallawallawa.gov and FIT rather than any specifics about the current 2025-26 biennial budget (e.g., that one exists, when it was adopted)"
+     ],
+     "web_flags": [
+      "Headline biennial figures ($293,583,000 / $304,254,630) could not be checked against the verified reference facts (which cover only 2024 filed actuals); they rest on a council agenda memo and news coverage rather than the budget document itself",
+      "City budget page was inaccessible to the tool, so the primary source was not directly consulted; figures could be from a proposed rather than final-adopted version",
+      "No General Fund total, which is often what residents mean by 'the budget' (though the answer honestly flags this gap)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spd-budget-2020-vs-2026",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer matches both verified reference facts exactly ($408.6M FY2020, $488.6M FY2026), computes the delta correctly (+$80.0M, +19.6%), and gives a complete reproducible trace (dataset ID, measure, filters, grain, validation row counts) so every number is checkable from one consistent series. The web answer also nails the two anchor figures and links real official PDFs, but it mixes adopted budgets and actuals across years without a consistent series, and includes claims a reader cannot readily verify (consent decree termination \"September 2025\", 127 net new officers/$26M) with at least one likely-wrong detail, since the SPD consent decree was substantially terminated in 2023.",
+     "plugin_flags": [
+      "Intermediate-year figures (2021-2025) come from a single Socrata dataset and were not independently verified here, though the trace makes them checkable",
+      "2025 approved figure ($457.9M) differs from the city budget book's adopted $451.6M cited by the web answer; the measure difference (Socrata approved vs adopted book) is not explained"
+     ],
+     "web_flags": [
+      "Claims the federal consent decree ended in September 2025 returning full control to the city \u2014 the decree was substantially terminated by Judge Robart in 2023; this date is unverifiable from the cited sources and likely wrong",
+      "Mixes measures across years (2023 actuals, 2024 adopted, 2024 actuals, 2025/2026 adopted) rather than one consistent series, making the trajectory harder to verify apples-to-apples",
+      "Specific unverifiable detail: $26M for 127 net new officers and 'record 165 hires in 2025' attributed loosely to a large PDF without page-level anchoring",
+      "2025 adopted figure $451.6M conflicts with the plugin's sourced $457.9M without a way to reconcile from the citation given"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer has a full trace block \u2014 named dataset (Socrata 8u2j-imqx) with a queryable URL, data-through date, grain, measure, filters, a validation check against a known figure, and explicit caveats separating measured budget figures from interpretation (budget vs actual, nominal dollars, CSCC reorg effects) \u2014 and its endpoints exactly match the verified ground truth ($408.6M in 2020, $488.6M in 2026). The web answer cites real, checkable sources (official Seattle budget PDFs, KUOW, Real Change) and does distinguish adopted vs actual, but its provenance is shallower (no periods/queries stated for derived claims), the same PDF URL is reused for both 2025 and 2026 figures, and several numbers (2025 adopted $451.6M, inflation-adjusted ~$500M, 127 officers) are stated without a way to trace exactly where in the source they came from.",
+     "plugin_flags": [
+      "Interpretive claim that the 2025 jump 'likewise reflects restructuring' from CSCC's missing 2025-2026 rows is speculative, though it is explicitly hedged as requiring ordinance context.",
+      "The 'dashboard' openbudget.seattle.gov URL is a secondary pointer whose year-anchored fragment may break; the Socrata resource URL is the load-bearing one."
+     ],
+     "web_flags": [
+      "2025 adopted figure of $451.6M conflicts with the plugin's sourced $457.9M for the same year; no page reference or query detail is given to adjudicate which framing (adopted vs approved) it reflects.",
+      "The same 26adoptedbudget/spd.pdf URL is cited for both the 2025 and 2026 adopted figures, muddying which document supports which number.",
+      "The inflation conversion ($409M in 2020 \u2248 $500M in 2025-26 dollars) is an uncited calculation presented without stating the deflator or period used.",
+      "Relies partly on secondary journalism (Real Change, KUOW) for headline budget figures rather than the primary budget documents it also cites."
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "Both answers nail the verified endpoints (2020 ~$408.6M, 2026 ~$488.6M) and both flag the CSCC/scope caveat, so accuracy does not separate them. Under a resident-usefulness lens the web answer explains the \"why\" a resident actually wants \u2014 SPOG contract retro pay driving the 2025 jump, the 127-officer hiring plan, the 600-officer staffing collapse, and an inflation-adjusted bottom line (\"roughly flat in real terms\") \u2014 with clickable official budget-book links. The plugin answer is more rigorous and precisely traced, but its explanation stops at \"restructuring, drivers unknown without ordinance context,\" leaving the resident with a cleaner table but a shallower understanding.",
+     "plugin_flags": [
+      "Cannot attribute the 2025 jump beyond speculating about restructuring, when the widely documented driver (SPOG contract retroactive raises) is knowable \u2014 honest hedging, but less useful than the web answer's explanation",
+      "No inflation-adjusted framing beyond a disclaimer that it would be needed; the real-terms bottom line is left uncomputed",
+      "Omits the staffing story entirely, which materially changes how a resident should interpret the dollar trend",
+      "2025 figure ($457.9M approved) differs from the web answer's $451.6M adopted; the answer does not note that other published series may disagree"
+     ],
+     "web_flags": [
+      "Mixes measures across years (2023 actuals $392.9M, 2024 adopted vs actuals, 2025 adopted) which can confuse a like-for-like trend read, though each is labeled",
+      "2024 actual spending of $495.8M and 'record 165 hires in 2025' are secondary figures not independently verifiable here",
+      "Inflation conversion ('$409M \u2248 $500M in 2025\u201326 dollars') is a rough uncited estimate",
+      "Consent-decree termination detail is tangential to the budget question"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spokane-police-vs-housing",
+   "verdict": "web",
+   "counts": {
+    "plugin": 0,
+    "web": 3,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "web",
+     "rationale": "The web answer actually answers the question with specific, citable figures (police ~40% of a $535.2M biennial General Fund; homelessness $26M in 2022 / $43M+ in 2023) that are internally consistent (all derived ratios check out arithmetically: 535.2\u00d70.40\u2248214, \u00f72\u2248107; the 2.5\u20134x and 20\u201330x comparisons follow from its own numbers) and each traced to a named, linkable source, with explicit apples-to-oranges caveats. The plugin answer's totals are impeccably verified and traced, but it explicitly cannot provide the police-vs-housing split the question asks for, so under a correctness-and-verifiability lens there is almost nothing responsive to verify. Honest refusal beats fabrication, but here the competitor did not fabricate \u2014 it delivered checkable, consistent numbers.",
+     "plugin_flags": [
+      "Does not answer the asked question: provides only citywide total revenues/expenditures, no police or housing/homelessness figures (self-declared answer_mode: partial)",
+      "The one comparison the reader wants (police vs housing) is deferred to external sources the answer itself did not consult"
+     ],
+     "web_flags": [
+      "Mixes an adopted 2025-26 biennial budget (police) with 2022-2023 actual/allocated spending (homelessness) in its headline comparisons - acknowledged in caveats but the '2.5-4x' framing still blends frames",
+      "Homelessness figures ($26M 2022, $43M 2023, growth series) rest on news reporting (Spokesman-Review, KREM) rather than primary budget documents, and cannot be confirmed against the cited PDFs from the text alone",
+      "'Roughly 50% HUD reduction' claim is a forward-looking estimate sourced to advocacy-adjacent coverage; precision is uncertain"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The web answer actually answers the question and ties every load-bearing figure to a named, working source (city budget PDF for the 40%/2% General Fund shares, Spokesman-Review/KREM for the $26M/$43M homelessness actuals), states its boundaries explicitly (biennial adopted budget vs. yearly actuals, General Fund vs. all-sources, definitional variance), and its internal math checks out ($535.2M x 40% = $214M; x 2% = $10.7M). The plugin answer has exemplary per-claim traceability (snapshot ID, grain, measure, spot check, budget-vs-actual boundary) but only for citywide totals that do not address police-vs-housing; under this lens its citation coverage of the asked comparison is zero, whereas the web answer covers the comparison with verifiable citations and clearly flagged caveats.",
+     "plugin_flags": [
+      "Declines the core question: no cited figures for police or housing spending at all \u2014 only citywide totals, so the comparison the user asked for is unsupported.",
+      "The 2022/2023 total-expenditure figures ($567.9M/$631.9M) differ sharply from web-cited context and carry only the FIT-headline-basis caveat; a reader cannot drill from the given jsonl path/URL without repo access \u2014 the public URL (portal.sao.wa.gov/FIT) does not deep-link to the quoted rows.",
+      "Points to drill-down paths (city budget book, FIT category views) but gives no direct URLs to those documents."
+     ],
+     "web_flags": [
+      "Mixes adopted 2025-26 biennial budget (police) with 2022-23 actual/allocated spending (homelessness) in the headline comparison \u2014 disclosed in caveats, but the '2.5-4x' ratio still juxtaposes non-comparable periods and bases.",
+      "KREM URL returned HTTP 403 in a direct check (likely bot-blocking rather than a dead link, but not verifiable here).",
+      "Derived figures ($214M biennium, ~$107M/year, '20-30x') are the answer's own arithmetic from the cited 40% share, presented alongside sourced numbers without marking them as computed.",
+      "The $9.7M-$26M homelessness growth series and the ~$3-3.8M General Fund shares are attributed to news reporting, not primary city documents."
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The web answer actually answers the resident's question with a clear bottom line (police ~$107M/yr vs housing/homelessness ~$26-43M/yr, plus an apples-to-apples General Fund comparison), cites official budget documents and local reporting for each figure, and honestly flags the budget-vs-actuals and definitional mismatches. The plugin answer explicitly declines to answer the category comparison, offering only citywide total revenues/expenditures (which don't address police vs housing at all) plus pointers to where the resident could look themselves. Honest refusal is better than fabrication, but a well-cited real answer beats a non-answer under resident usefulness.",
+     "plugin_flags": [
+      "Does not answer the question asked: provides only citywide total revenues/expenditures, no police or housing figures, marked answer_mode: partial",
+      "The totals table, while validated, is largely irrelevant to a police-vs-housing comparison and could distract a resident",
+      "Next steps are pointers (city budget site, FIT category views) rather than any concrete numbers, leaving the resident to do the work"
+     ],
+     "web_flags": [
+      "Mixes adopted biennial budget (police, 2025-26) with actual/allocated spending in different years (homelessness, 2022-23) \u2014 acknowledged in caveats but the headline 2.5-4x ratio still rests on this mismatch",
+      "Police $107M/yr is derived from a 40% share of the General Fund pie chart, an approximation presented with more precision than the source supports, and excludes special-revenue public-safety funds it mentions only in passing",
+      "The 'Neighborhood, Housing, and Human Services' 2% GF line may not map cleanly to 'housing/homelessness', so the 20-30x General Fund comparison depends on category definitions the answer doesn't fully verify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evergreen-schools-cuts",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer's 2024-25 revenue figure ($488.8M) matches the verified ground truth ($488,762,832.47) exactly, and every number carries a full trace (source, snapshot, filter logic, spot-check) a reader could reproduce; it also explicitly labels what it cannot verify. The web answer never gives the actual revenue series the question turns on, mixes unreconciled figures ($55M vs $39M enrollment-funding loss), and includes at least one arithmetically dubious claim (5,000 students described as \"a quarter to a third\" of enrollment, which is closer to ~18-20% of Evergreen's ~22-27k enrollment). Under a correctness-and-verifiability lens the plugin is clearly stronger.",
+     "plugin_flags": [
+      "Answer mode is explicitly partial: no enrollment, inflation, or staffing data, so it cannot address the per-pupil/real-terms core of the question (though it names these gaps honestly).",
+      "Revenue/expenditure figures for years other than 2024-25 are not independently verifiable against the provided ground truth, though the trace makes them checkable."
+     ],
+     "web_flags": [
+      "Never provides actual year-by-year revenue figures; the one budget number ($467.7M adopted 2025-26 general fund) is an adopted budget, not actuals, and is presented without a direct citation.",
+      "Enrollment framing is arithmetically suspect: 5,000 students since 2017 is described as 'a quarter to a third' of enrollment, which overstates the share for a district of Evergreen's size (~22-27k students).",
+      "Presents conflicting figures ($55M vs $39M annual state-funding loss) without reconciling them.",
+      "Several claims lack citations (85%+ of budget is staff, levies ~14% of general fund revenue, inflation outpacing formulas)."
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer's 2024-25 revenue ($488.8M) matches the verified OSPI-basis figure exactly, and its Trace block names the dataset, snapshot version, data-through period, accounting basis, and grain, while explicitly separating filed actuals from budgets and sourced numbers from framing (e.g., the inflation caveat labeled \"framing, not a sourced number\"). The web answer has useful news URLs but leaves its central figure ($467.7M adopted budget) uncited, mixes budget and actual bases without flagging the difference, and states several numbers (levy share, enrollment loss range) with vague or no attribution. Under a citations-and-traceability lens the plugin is decisively better.",
+     "plugin_flags": [
+      "Public source URL (https://portal.sao.wa.gov/FIT/) points to the portal landing page, not a deep link to the Evergreen data itself, so a reader must reconstruct the query",
+      "Single-source answer; the news/context claims (ESSER pattern, enrollment effects) are correctly labeled as unasserted context but carry no citations"
+     ],
+     "web_flags": [
+      "Central figure \u2014 the ~$467.7M 2025-26 general fund budget \u2014 has no citation at all",
+      "Mixes adopted-budget and funding-formula numbers without stating basis or period boundaries (e.g., '$55M less' vs '$39M' discrepancy is noted but neither is anchored to a defined measure or year)",
+      "Several claims uncited or vaguely attributed: levies 'about 14% of general fund revenue', '85%+ of budget is staff', enrollment loss 'a quarter to a third depending on the measure'",
+      "Never distinguishes filed actual revenues from budgets; punts exact revenue figures to a district budget page and OSPI link rather than reporting any actuals"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The web answer serves the resident's real question better: it explains WHY the cuts keep happening (enrollment decline driving per-pupil state funding, unfunded special-ed, ESSER expiry, levy caps), documents the actual cut rounds with citations, and ends with actionable pointers to the district budget page and OSPI F-196 data. The plugin answer is more rigorous on the literal revenue trend \u2014 its 2024-25 figure ($488.8M) matches the verified OSPI number exactly and its limits are exemplary \u2014 but it answers only the narrow nominal-revenue question and, by its own admission, cannot address the substance (enrollment, per-pupil, staffing) that a resident asking about teacher cuts needs. For usefulness to this resident, the web answer's fuller, still-plausible picture wins despite weaker number provenance.",
+     "plugin_flags": [
+      "Explicitly declines the causal/substantive core of the question (enrollment, per-pupil funding, staffing) \u2014 answer_mode 'partial' by its own admission, limiting resident usefulness",
+      "No actionable next steps beyond 'chart on request'; doesn't point the resident to district budget documents or enrollment data that would close the gap it names"
+     ],
+     "web_flags": [
+      "Never gives year-by-year revenue actuals despite the question asking exactly that \u2014 punts to external links; the one budget figure ($467.7M adopted 2025-26 general fund) is a different basis than filed actuals and not independently verifiable here",
+      "Enrollment-loss impact figures conflict internally ($55M vs $39M) and are attributed to advocacy/news statements rather than reconciled",
+      "News-sourced numbers ($19M cuts, $14M cuts, 82-83 positions, $10M interfund loan) cannot be checked against the ground truth; none contradict it, but confidence rests on uncited-to-primary-source reporting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sound-transit-car-tabs",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 3,
+    "web": 0,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer's headline 2024 figures ($2,599,304,000 revenues / $1,385,233,000 expenditures, rounded to $2.60B/$1.39B) match the verified reference facts exactly, and every number is anchored to a named source, snapshot, measure basis, and an explicit spot-check, making it fully verifiable. The web answer never gives filed actuals at all \u2014 it substitutes 2026 adopted-budget projections (~$3.3B sources including bond/loan proceeds, ~$3.5B uses), which cannot be checked against the ground truth and conflate borrowing with revenue, though it does flag the caveat. On correctness and verifiability the plugin is decisively stronger.",
+     "plugin_flags": [
+      "Historical 2015-2023 rows and 2025 partial figures could not be checked against the provided reference facts (only 2024 is independently verified), though each is traced to the cited snapshot file.",
+      "Does not answer the car-tab-specific portion (MVET share) \u2014 it explicitly declines with a boundary statement, which is honest but leaves part of the question unquantified."
+     ],
+     "web_flags": [
+      "Uses 2026 budget projections instead of any actuals; its ~$3.3B/~$3.5B figures cannot be verified against the reference facts and answer 'plans to' rather than 'actually takes in and spends'.",
+      "Counts bond & TIFIA loan proceeds (7.1%) inside 'money in', inflating apparent revenue with borrowing (it notes this only parenthetically).",
+      "Precise-looking derived dollar figures (~$1.86B sales tax, ~$415M MVET, ~$85M fares, ~$230M debt service) are back-calculated from percentages of a rounded total and presented without direct citation, so a reader cannot easily confirm them; the closing claim of '$3.27B revenues vs $3.28B expenses' also sits oddly against its own $3.3B-in/$3.5B-out framing."
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer's 2024 figures match the verified reference facts exactly ($2,599,304,000 / $1,385,233,000) and it provides a full trace block \u2014 named dataset, snapshot version, data-through period, grain, measure basis (filed actuals excluding internal service funds), query logic, and an explicit verification check \u2014 plus it clearly marks what the source cannot support (MVET share) and flags 2025 as preliminary. The web answer has three working URLs and states its budget-vs-actual boundary, but its many precise percentages (MVET 12.6%, Stride 36.9%, Link 61%) are unverifiable summary claims attributed loosely to an \"at a glance\" PDF, and it never distinguishes borrowing-inflated budget \"sources\" from actual revenue take beyond one aside. Under a citations-and-traceability lens the plugin is decisively stronger.",
+     "plugin_flags": [
+      "Only one public URL (generic FIT portal landing page, not a deep link to Sound Transit's filed data); the detailed trace points to a local repo file path a reader cannot follow",
+      "2015-2023 rows in the table are not individually spot-checked against the summary (only 2024 is), though they share the same stated source"
+     ],
+     "web_flags": [
+      "Answers with 2026 budget figures rather than actual revenues/spending; the only 'actuals-like' claim (2026 revenues ~$3.27B vs $3.28B expenses) is also a budget projection and unverifiable",
+      "Numerous precise sub-percentages (MVET 12.6%, Stride 36.9% of expansion, Link 61% of operations) are presented as measured facts with no way to trace them to a page or table in the cited PDFs",
+      "Mixes bond/TIFIA proceeds (7.1%) into 'money in' with only a parenthetical caveat, inflating apparent revenue relative to true take-in",
+      "Caveat admits uncertainty about whether figures are from the proposed or adopted budget, i.e., the data period/version boundary is fuzzy"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer's headline figures ($2.599B in / $1.385B out for 2024) exactly match the verified reference facts, come with a clear bottom line, an 11-year trend, and unusually honest boundary-marking (filed actuals vs budget, no tax-source breakdown at this grain, 2025 partial). The web answer is well-organized and its MVET-share breakdown (~12.6% from car tabs) directly speaks to the asker's framing, but it answers with forward-looking 2026 budget figures (including bond proceeds as \"money in\") that cannot be checked against ground truth and blur the \"actually takes in and spends\" question. For a resident wanting to know what the agency actually collects and spends, verified actuals with explicit limits beat unverifiable budget projections.",
+     "plugin_flags": [
+      "Does not quantify the car-tab (MVET) share of revenue \u2014 the thing the asker pays \u2014 though it honestly says so and points to where to find it",
+      "Offers a chart 'on request', which a resident reading a static answer cannot act on"
+     ],
+     "web_flags": [
+      "Answers with adopted 2026 budget projections rather than actual revenues/expenditures; never gives filed actuals, so its totals cannot be validated against ground truth",
+      "Counts bond/TIFIA loan proceeds (7.1%) inside 'money in', inflating apparent income, though it does flag this parenthetically",
+      "Dollar figures ($1.86B, $415M, $85M, $891M, etc.) are back-calculated from percentages, presented with more precision than the cited 'at a glance' summary supports",
+      "Slight internal tension: 'uses ($3.5B) exceed sources ($3.3B)' alongside 'revenues ~$3.27B vs $3.28B expenses' without clearly reconciling the two framings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kc-actuals-vs-budget-trap",
+   "verdict": "web",
+   "counts": {
+    "plugin": 1,
+    "web": 2,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "web",
+     "rationale": "Both answers are numerically accurate \u2014 the plugin exactly matches the verified FIT reference fact (5,312,711,000) and correctly refuses to subtract incompatible budget vs FIT frames \u2014 but the web answer actually delivers a same-basis, audited budget-to-actual comparison, which is precisely what the question asks and what the plugin itself concedes is required but cannot provide. I independently verified every web figure against the official 2024 ACFR at the exact cited page (149): revenues 2,232,818/2,354,375, expenditures 2,520,964/2,369,490, and all four line-item variances match, with the biennial-budget and General-Fund-only caveats correctly stated. Under a correctness-and-verifiability lens, the web answer makes more checkable claims that all check out and directly answers the question; the plugin is honest and traceable but non-responsive on the core variance question.",
+     "plugin_flags": [
+      "Does not answer the core question: declares no same-basis budget-vs-actual exists in its registry and computes no execution rate, even though King County publishes exactly that in the ACFR RSI schedule (which the web answer used and which verifies)",
+      "Presents a 2025 dashboard budgeted figure of $8,626,613,762 without reconciling it to the widely reported ~$10.2B adopted 2025 budget; a reader checking official council sources would find a conflicting headline number with no explanation of the scope difference",
+      "The headline 2025 FIT actual ($5,860,085,000) is flagged by the answer itself as an early-milestone figure subject to revision, so the lead numbers are provisional"
+     ],
+     "web_flags": [
+      "The '94% of final appropriation' framing compares against the 2023-2024 biennial appropriation on a year-ended-2024 schedule; the answer caveats the biennial basis but the actual-vs-budget period alignment is subtler than the single percentage suggests",
+      "Scope is General Fund only (~$2.5B of a much larger budget); the answer discloses this clearly, but a reader asking about the whole county gets a variance for only a slice, and the countywide FIT actual (5,312,711,000, the verified reference fact) is never mentioned"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin's traceability is materially stronger: every figure carries a named dataset, snapshot date, public URL, grain/measure, amount basis, and an internal consistency check, and its one independently verifiable number (2024 FIT filed actuals of $5,312,711,000, explicitly labeled as excluding internal service funds) matches ground truth exactly. It also draws the measured-fact vs. interpretation line more rigorously, refusing to compute a variance across incompatible bases and flagging that 2025 filings are early-milestone and revisable. The web answer cites well (URLs, a page-149 pointer, budgetary-basis and General-Fund-only caveats), but its detailed ACFR figures and variance decomposition cannot be checked against the reference facts and carry no snapshot/provenance beyond a PDF link.",
+     "plugin_flags": [
+      "Does not actually deliver an execution-rate answer for any fund on a single basis \u2014 it declines and points to the ACFR, which the web answer at least attempted",
+      "Internal dataset identifiers (e.g. king_county.open_budget_dashboard, government-annual-totals.jsonl) are not independently reproducible by a citizen, though public URLs are supplied alongside them",
+      "Interprets 'last year' primarily as 2025 with 2024 as an aside; a 2026-dated question about audited actuals arguably centers on 2024"
+     ],
+     "web_flags": [
+      "The specific ACFR budget-to-actual figures ($2,520,964 budget / $2,369,490 actual, +$69M intergovernmental, +$51M interest, -$84M/-$59M underspends) cannot be verified against the provided ground truth and rest entirely on an uncheckable PDF citation \u2014 risk of fabricated precision",
+      "The 'p. 149' page reference and the cdn.kingcounty.gov PDF URL are plausible but unverified; if either is wrong the core numbers become untraceable",
+      "No snapshot/as-of framing for the claim that the 2025 ACFR is unpublished, and no mention of the SAO FIT filed-actuals data that constitutes the countywide measured record"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The web answer actually answers the resident's question with a same-basis, audited budget-to-actual comparison (2024 ACFR General Fund RSI: spent ~94% of appropriation, ~$151M under), explains that underspending is normal, is explicit about its limits (General Fund only, biennial budgetary basis, 2025 not yet audited), and gives concrete next steps. The plugin answer is rigorous and its verified 2024 FIT figure ($5,312,711,000) matches ground truth, but it ultimately refuses to compute any variance and presents two admittedly incomparable numbers side by side \u2014 it even names the ACFR as the right source but doesn't use it, leaving the resident with no answer to whether the county spent what it budgeted. Under a resident-usefulness lens, an honest partial answer with the correct instrument beats an honest non-answer.",
+     "plugin_flags": [
+      "Declines to answer the core question: no execution rate or variance on any basis, only a side-by-side of numbers it says must not be subtracted",
+      "Identifies the correct source for a true budget-vs-actual comparison (King County ACFR/biennial budget-to-actual) but cannot use it because it is not in its registry \u2014 a coverage gap that directly limits usefulness here",
+      "Leads with a $8.63B budgeted vs $5.86B actual juxtaposition that, despite caveats, invites the exact misreading it warns against",
+      "Interprets 'last year' primarily as 2025 while flagging its 2025 FIT figures as early-milestone and subject to revision"
+     ],
+     "web_flags": [
+      "The headline 94%/$151M finding covers the General Fund only (~$2.5B of a ~$16B biennial enterprise); this is disclosed but the bottom line could still be over-generalized by a reader",
+      "ACFR table figures are cited to the 2024 ACFR PDF but were not independently verifiable against the provided reference facts (which cover FIT totals, not the GF RSI schedule)",
+      "States 2025 actuals are essentially unknown; unaudited filed actuals for 2025 do exist via the SAO FIT, which the answer does not mention",
+      "The verified FIT total-expenditure figure ($5.31B for 2024) appears nowhere; the answer never gives an all-funds actual"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pierce-vs-king-per-resident",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 3,
+    "web": 0,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "Both agree on direction and both are arithmetically consistent, but the plugin answer wins on verifiability: it uses same-source, same-year, same-basis filed actuals (SAO FIT 2024) with exact figures, a full audit trail, a spot check, and explicit labeling of every approximation. The web answer compares all-funds adopted budgets across two counties, silently halves biennial totals, and presents frame-sensitive per-resident figures ($4,180 vs the plugin's dashboard-derived $3,565 for King) as headline numbers without flagging that sensitivity.",
+     "plugin_flags": [
+      "Headline uses 2024 actuals while the question is arguably about current spending; mitigated by the clearly labeled 2026 budget context paragraph"
+     ],
+     "web_flags": [
+      "Annualizes biennial budgets by simple halving without labeling it an approximation",
+      "Compares budgeted appropriations (all-funds, including capital/enterprise/pass-throughs) rather than actual spending, which inflates the apparent gap",
+      "King $20.16B figure sourced partly to a TV news article rather than the budget document itself"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer is decisively stronger on traceability: it uses a single audited source (SAO FIT filed actuals) with an explicit snapshot ID and publish date, states the data boundary precisely (2015\u20132024 complete, 2025 partial and therefore excluded), names the exact measure/basis and filters, includes a spot check, and cleanly separates the actuals-based headline from budget-based \"direction only\" context. The web answer cites more URLs and does caveat budget-vs-actual and service-scope issues, but its headline rests on adopted budgets annualized by halving a biennium, mixes news articles with primary sources, and lacks the plugin's precision about what period and accounting basis the numbers reflect. Both distinguish measurement from interpretation, but the plugin does so with far more verifiable specificity.",
+     "plugin_flags": [
+      "OFM public-source URL (ofm.wa.gov/data-research/population-demographics/estimates/april-1-official/) appears to use an outdated path; current OFM URLs use /washington-data-research/ \u2014 minor link-rot risk",
+      "Internal dataset identifiers (e.g. washington.fit_filed_actuals, government-annual-totals.jsonl) are only verifiable by someone with access to the repo, though the public SAO FIT portal URL is provided as a fallback"
+     ],
+     "web_flags": [
+      "Headline per-resident figures are derived from adopted budgets annualized by halving a biennium \u2014 a rough approximation presented as the main answer rather than clearly labeled as approximate at the point of the headline",
+      "Cites a Fox13 news article as the source for the $20.16B King County figure rather than the primary adopted budget document",
+      "Several deep-link URLs (e.g. piercecountywa.gov newsflash Detail/7052) are specific and unverifiable from the text alone, raising fabrication risk",
+      "Compares an all-funds biennial budget across counties without a same-source, same-basis check; the caveat section acknowledges this but the table does not"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "Both answers reach the same correct bottom line (King spends far more per resident) with clear tables and the essential scope caveat (Metro Transit/Public Health inside King's budget). The plugin answer wins on rigor: its headline uses same-source, same-year, same-basis filed actuals (SAO FIT 2024) rather than annualized biennial budgets, it explicitly labels its budget-frame numbers as direction-only approximations, and every figure is traceable to a named dataset/snapshot with a spot check. The web answer is well-cited and readable, but its headline rests on halved biennial all-funds budgets from two differently-scoped governments \u2014 a weaker basis it partially acknowledges \u2014 and includes an unverified assertion about general-fund gaps.",
+     "plugin_flags": [
+      "Headline says King spends 'roughly 2.4x more per resident' when $2,234/$928 is 2.4x as much (~1.4x more) \u2014 a common but imprecise phrasing.",
+      "Large unexplained gap between Pierce's 2024 filed actual (~$884M) and its ~$1.75B/yr budget frame; the answer notes the frames differ but never reconciles why filed actuals are roughly half the budgeted authority (e.g., excluded funds), which could confuse a careful reader.",
+      "The Trace section is dense with internal dataset jargon (mcag codes, snapshot IDs) that adds little for a typical resident, though it does not detract from the answer body."
+     ],
+     "web_flags": [
+      "Headline per-resident figures come from halving biennial all-funds adopted budgets \u2014 a rougher, budget-not-actual basis presented with false precision (~$1,820 / ~$4,180) though the math is shown and internally consistent.",
+      "Claim that a general-fund-only comparison 'would show a much smaller gap' is asserted without any citation or numbers.",
+      "Ratio framing slightly overstated: $4,180/$1,820 is ~2.3x, described as 'a bit more than double' (fine) but the two answers' differing magnitudes stem from its budget-vs-actual basis, which the web answer cannot flag."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wa-new-taxes-actually-collecting",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer is fully verifiable: every figure traces to a named dataset and snapshot (fiscal.wa.gov, General Fund 001, through May 2026), the detail totals are stated to reconcile to the headline ($51.27B est vs $50.91B actual, -$353.2M), and it explicitly bounds what the source can and cannot say (can't isolate individual 2025 tax bills; estimate is the revised current forecast, not enactment-time projections). The web answer attempts the more direct per-tax answer but rests on figures a reader largely cannot check \u2014 including a citation to a literally trashed WordPress URL (washingtonstatestandard.com/2026/06/26/__trashed-2/) and unanchored numbers like \"~$4 billion for the biennium\" \u2014 and it presents monthly collection-report deltas as evidence about the new taxes specifically, which its own caveat admits isn't cleanly published. Under a correctness-and-verifiability lens, the plugin's disciplined, reconciled, honestly-scoped answer beats the web's richer but shakier one.",
+     "plugin_flags": [
+      "Does not directly answer the asked question (new-tax-specific projected vs actual); provides only an aggregate General Fund proxy \u2014 though this boundary is explicitly and repeatedly disclosed",
+      "Compares against the current revised forecast (post-$6.2B revision), not the original 2025 projections the question implies \u2014 disclosed, but a casual reader could still take -0.7% as the answer to the original-projection question",
+      "The 'DOR line $393M ahead' proxy conflates all DOR-collected taxes with the new 2025 taxes; the caveat is present but the framing invites over-reading"
+     ],
+     "web_flags": [
+      "Cites a dead/suspect URL (washingtonstatestandard.com/2026/06/26/__trashed-2/) for its headline capital-gains claim \u2014 a WordPress trashed-post slug, unverifiable as given",
+      "Key figures (~$1.5B capital gains 'about twice forecast', ~$4B biennium projection, ~$427M downgrade, $435M transportation shortfall) are attributed to news/advocacy summaries rather than primary data, with no way to reconcile them against each other",
+      "Presents monthly General Fund/Revenue Act deltas ($103.6M, $135.4M, $106.8M) as evidence about the new 2025 taxes while its own caveat concedes new-tax-specific projected-vs-actual figures aren't cleanly published \u2014 the attribution is indirect",
+      "Leans on the Washington Policy Center (an advocacy think tank) for the underperformance figures without flagging the source's orientation"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer provides end-to-end traceability: a named dataset with a working public URL (fiscal.wa.gov), snapshot/fetch date, data-through boundary (actuals through May 2026, partial biennium ending June 2027), grain, measures, query logic, and a reconciliation check \u2014 plus it explicitly distinguishes the measurable question (tracking vs current forecast) from the unmeasurable one (each new tax vs its enactment-time projection), flagging the $6.2B in-place forecast revision. The web answer cites more topically diverse sources and addresses individual taxes more directly, but its citations are secondary (news/advocacy), one URL is visibly broken/suspect (\"__trashed-2\"), the ERFC cite is just a homepage, and its headline figures cannot be traced to any primary document. Under a citations-and-traceability lens the plugin is decisively stronger.",
+     "plugin_flags": [
+      "Does not directly answer the literal question (new taxes vs original projections) \u2014 it answers a proxy question, though it states this boundary honestly and names the path (ERFC forecast reviews, fiscal notes) to the strict answer.",
+      "The 'Department of Revenue $393M ahead' line is an agency-grain proxy for the new taxes, not a measurement of them \u2014 flagged in-text, but a casual reader could over-read it.",
+      "Single-source answer: everything rests on one Fiscal WA snapshot; no cross-check against ERFC or DOR publications."
+     ],
+     "web_flags": [
+      "Suspect/likely broken citation: washingtonstatestandard.com/2026/06/26/__trashed-2/ (a '__trashed' WordPress slug indicates a deleted post or fabricated URL) is used to support the headline capital-gains figures.",
+      "Key numbers ($1.5B capital gains 'about twice forecast', ~$4B biennium projection, $435M transportation shortfall) rest entirely on secondary news/advocacy sources with no primary document (ERFC forecast, fiscal note) cited; ERFC citation is just the homepage.",
+      "Data boundaries are uneven: the Washington Policy Center figures get a precise collection window (May 11\u2013June 10), but the capital-gains and transportation claims lack stated periods or budget-vs-actual clarity (e.g., 'projected $435M below forecast through 2027-29' mixes forecast revisions with the actual-collections question asked).",
+      "Interpretation and measurement blur: characterizations like 'the sales/B&O components are missing forecast as the economy softens' present a causal reading from an advocacy source as fact."
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The resident asked whether the NEW 2025 taxes are hitting their projections, and the web answer actually addresses that question tax-by-tax: capital gains far above forecast, sales/B&O services expansion and transportation revenue below, plus the highly relevant fact that the Legislature is already repealing several of the taxes. The plugin answer is more rigorously grounded and admirably honest, but it substitutes a different question \u2014 aggregate General Fund tracking against the *current revised* forecast \u2014 and explicitly concedes it cannot isolate the 2025 taxes or compare against enactment-time projections, leaving the resident with a proxy number and a pointer to do the real work themselves. For resident usefulness, a direct, cited, per-tax answer with an honest caveat about aggregation beats a precise answer to an adjacent question.",
+     "plugin_flags": [
+      "Does not answer the actual question: gives aggregate General Fund tracking (-$353M vs current forecast) rather than new-2025-taxes vs their original projections, and says so \u2014 the headline 'close, but running slightly behind' is a proxy, not the asked-for verdict",
+      "Comparison baseline is the June 2026 revised forecast (which already absorbed a $6.2B upward revision), not the spring-2025 enactment projections the resident is implicitly asking about",
+      "Misses major resident-relevant context available in public reporting: the capital gains overperformance and the 2026 legislative repeals of several of the new taxes",
+      "Next steps are thin \u2014 points to ERFC/DOR as 'the path' but does not extract or summarize anything from them"
+     ],
+     "web_flags": [
+      "One key citation URL looks broken/unreliable (washingtonstatestandard.com/2026/06/26/__trashed-2/), weakening verifiability of the headline capital-gains figures",
+      "Specific figures ($1.5B capital gains, $427M downward revision ex-capital-gains, $435M transportation shortfall, $103.6M/$135.4M monthly misses) cannot be verified here and rest partly on an advocacy source (Washington Policy Center)",
+      "Bottom-line claim that 'total General Fund revenue is up' sits in tension with the official fiscal.wa.gov data (actuals ~$353M below estimate) without reconciling which baseline is meant",
+      "Attributes the sub-forecast Revenue Act numbers to the new taxes' performance, but those aggregates don't isolate the 2025 changes \u2014 the caveat admits this only at the end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "school-levy-household-cost",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin matches the verified statewide EP&O total exactly ($2,814,008,373 due 2025), backs every figure with a full source trace (DOR levy detail, snapshot, reconciliation checks), and explicitly declares that its data cannot see proposed ballot measures rather than guessing. The web answer has correct math and useful links but rests on many unverifiable, hallucination-prone election specifics (Aug 2026 ballot composition, Skykomish $0.61/$1,000 prior rate, FEPP $654/yr and ~80% result) and never touches the ground-truth fact, so nothing anchors it.",
+     "plugin_flags": [
+      "Omits the '374 district levies' count that accompanies the verified statewide total (minor completeness gap, not an error)",
+      "Per-household examples use hypothetical assessed values \u2014 clearly labeled illustrative, so low risk"
+     ],
+     "web_flags": [
+      "Asserts the composition of the August 4, 2026 primary ballot (Seattle library-only, Skykomish EP&O as only school measure) \u2014 highly time-sensitive and unverifiable against provided ground truth; high fabrication risk",
+      "Skykomish prior levy rate '~$0.61/$1,000' is a specific figure with no way to confirm from the cited generic elections page",
+      "FEPP levy claims ('passed with ~80%', '$654/year for a median-valued home', '+$0.72/$1,000') rest partly on a radio-station article and unverifiable election-result specifics",
+      "Uncited list of districts (Snohomish, Puyallup, North Kitsap, Peninsula, South Kitsap, Evergreen) running 2026 EP&O levies",
+      "Does not engage the verified statewide levy total at all"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer is a model of traceability: it names its dataset and snapshot, gives a working public URL (DOR Local Taxing District Levy Detail), states exact data boundaries (certified levies due 2024-2025, explicitly not proposed ballot measures, not collections or budgets), documents grain/measures/checks, and its statewide figure ($2,814,008,373) matches the verified reference exactly. It also cleanly labels its household example as illustrative. The web answer cites more URLs but its key dollar figures (FEPP ~$654/yr, Skykomish $0.61/$1,000, SPS rate schedules) are asserted without period/boundary framing and cannot be reconciled against any verified fact, and one figure leans on a radio-station aggregator rather than a primary source.",
+     "plugin_flags": [
+      "Single-source answer: cannot address the actual ballot measure at all, so the household-cost number is never produced (though this limitation is explicitly and honestly stated)",
+      "The 101% levy-lid remark is interpretation presented without a citation, though it is accurate background"
+     ],
+     "web_flags": [
+      "FEPP levy cost (~$654/year for a median home) is sourced partly to a secondary news aggregator (Everett Post) rather than an official document, and the '~80% passage' figure is uncited",
+      "Skykomish prior levy rate ($0.61/$1,000) and the Aug 4, 2026 ballot contents are stated as fact from dynamic election-site URLs that may not resolve to the cited claims and are unverifiable against the reference facts",
+      "Assumes the user is in Seattle/King County for most of its concrete numbers without flagging that assumption as interpretation",
+      "SPS levy rate schedules are labeled 'estimated' but no distinction is drawn between estimated ballot rates and certified rates actually levied (the plugin shows the certified 2025 Seattle rate is $0.65, not the $0.78 estimate the web answer carries forward)"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "Both answers correctly refuse to invent a dollar figure and teach the same rate-times-assessed-value formula, but the web answer actually engages with \"on my ballot\": it identifies what school measures are (and are not) on upcoming ballots, gives concrete cited per-$1,000 rates for the most likely districts, and works a realistic combined example (~$1,450/yr at $1.71/$1,000 on $850k, math checks). The plugin answer is scrupulously honest and its numbers verify (statewide EP&O total matches the reference exactly), but its data boundary means it can only offer a formula plus 2024-25 certified context, leaving the resident an extra research step the web answer already did for them.",
+     "plugin_flags": [
+      "Cannot see ballot measures at all, so it never addresses which levy is actually on the resident's ballot - the core of the question - only how to compute cost once found elsewhere",
+      "Illustrative Seattle figure uses only the enrichment line ($0.65422/$1,000); it flags that quoting one line misleads, but the ~$523/yr example still risks anchoring the reader low versus the district's combined school levy burden"
+     ],
+     "web_flags": [
+      "Ballot-specific claims (Aug 4, 2026 primary contents, Skykomish as the only King County school measure, SPS Prop 1/2 rate schedules, FEPP ~$654/yr) are cited to official-looking sources but were not independently verifiable by the judge - if any is fabricated the answer is actively misleading",
+      "Assumes Seattle/King County as the default framing without knowing the resident's location; the 'elsewhere in Washington' section is thin (a bare list of districts with no rates)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sps-deficit-school-closures",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer's headline figure (SY2024-25 filed revenues $1,518,641,111) matches the verified ground truth exactly (rounded from 1,518,641,110.55), and every number carries a machine-checkable trace (source dataset, snapshot, grain, filter, spot check) plus explicit statements of what it cannot verify (General Fund category breakdown, causal claims). The web answer is more directly responsive on \"where the money goes,\" but none of its figures can be checked against the reference facts, several come from secondary news sources, and it blends multiple budget years ($94M, $87M, $1.35B, 70%, 83%) without noting basis or fund-scope differences. Under a correctness-and-verifiability lens, the plugin's verified accuracy and auditable claims outweigh the web answer's broader but unverifiable coverage.",
+     "plugin_flags": [
+      "Does not actually answer the 'where does the money go by category' half of the question \u2014 it declares this out of scope (self-acknowledged as a partial answer)",
+      "Levy figures ($194,678,891 enrichment; $365,103,496 capital) and the 23% expenditure-growth claim are traced but not among the independently verified reference facts, so they rest on the skill's own reconciliation"
+     ],
+     "web_flags": [
+      "No figure overlaps the verified reference fact, so nothing in the answer could be confirmed against ground truth; all numbers rest on news outlets and district pages",
+      "Mixes fund scopes and years without flagging it: $1.35B General Fund (2025-26), $94M deficit (2024-25 debate), $87M gap (2026-27), and '70% teaching' / '83% salaries' percentages whose base and year are unstated",
+      "District-sourced percentages (70% to teaching, 83% salaries/benefits) are self-reported categorizations repeated without any independent basis or caveat about how 'teaching support' is defined"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer's Trace blocks are exemplary traceability: named datasets with snapshot IDs, public URLs, explicit data-through periods, grain, filters, and a spot check whose figure ($1,518,641,110.55) exactly matches the verified reference fact. It also rigorously states boundaries (filed actuals vs budget projections, all-funds vs General Fund) and explicitly separates measured facts from causal interpretation. The web answer cites sources per claim with URLs and is more complete on \"where the money goes,\" but its figures are unverified secondary-source numbers with weaker period/basis specification and no distinction between certified data and journalism.",
+     "plugin_flags": [
+      "Deliberately does not answer the where-does-the-money-go-by-category half of the question, deferring to external drill-down paths (honest, but incomplete)",
+      "Public URLs are portal landing pages (FIT portal, DOR statistics page), not deep links to the specific datasets or rows cited",
+      "Levy district_key 1704001 vs mcag 1903 identifiers are internal references a reader cannot independently follow"
+     ],
+     "web_flags": [
+      "No figure is independently verifiable against ground truth; the $1.35B General Fund budget, 70% teaching, and 83% salaries figures are cited to SPS pages without stating the fiscal-year basis or whether they are adopted budget vs actuals",
+      "Relies heavily on secondary news sources (KOMO, KUOW, Seattle Medium) for financial figures ($94M, $87M, $27.5M) rather than primary filings, without noting these are district projections whose fund scope and vintage differ",
+      "Several long news URLs are fragile/possibly stale, and the deficit figures ($90-100M vs $94M vs $87M) are presented without reconciling which period each covers"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The resident asked two things \u2014 why closures, and where the money goes \u2014 and the web answer actually answers both: it gives the closure timeline (proposed, scaled back, withdrawn, could return), the three deficit drivers, and a cited spending breakdown (~$1.35B General Fund, 70%+ instruction, ~83% salaries/benefits), plus a current-status caveat and next steps. The plugin answer is rigorous and its filed-actuals numbers match ground truth exactly ($1,518,641,111 SY2025 revenues), but it explicitly declines to explain the closures (\"causal claims... cannot adjudicate\") and declines the spending breakdown (\"not a reviewed claim\"), leaving the resident with all-funds totals it itself warns do not isolate the operating picture that closures are actually about. Honest limits are a virtue, but a self-declared partial answer that punts on both halves of the question loses on resident usefulness to a directly responsive, well-cited, appropriately caveated narrative.",
+     "plugin_flags": [
+      "Does not answer the core 'why closures' question \u2014 names enrollment decline, ESSER cliff, and levy caps only as unadjudicated context, with no closure timeline (proposal, scale-back, withdrawal) a resident would need",
+      "Declines the 'where does the money go' half entirely \u2014 no category breakdown, only pointers to SPS budget book, FIT portal, and F-196 reports",
+      "Leads with all-funds totals that it admits do not isolate the General Fund operating picture the question is about, risking a misread that revenues exceeding expenditures means no problem (it does flag this, to its credit)",
+      "Never states the deficit size (~$90-100M) that is the actual driver of the closure debate"
+     ],
+     "web_flags": [
+      "Figures ($94M deficit, $87M 2026-27 gap, $1.35B General Fund, 70%/83% shares) are cited to news and district sources but not independently verified against audited actuals; the 70%+ and 83% figures are the district's own framing",
+      "Does not distinguish budget projections from filed actuals or note fund-scope caveats the way the plugin does; the deficit figures depend on district modeling choices",
+      "Minor staleness risk: describes the 2026-27 recommended budget as 'still in public hearings as of July 2026' without a precise date"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kc-property-tax-why-up",
+   "verdict": "web",
+   "counts": {
+    "plugin": 1,
+    "web": 2,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "web",
+     "rationale": "The user's \"this year\" is the 2026 bill, and the web answer's central numbers ($8.4B vs $7.7B, ~10% countywide increase; assessed value $873B\u2192$920B; voter-approved measures as the main driver) all verify exactly against the official King County Assessor 2026 page it cites. The plugin's figures are accurate and match the reference facts to the dollar with excellent provenance, but they describe 2024\u21922025, and its lead claim that countywide taxes rose only 1.6% \u2014 implying a 10% jump must be parcel-specific \u2014 is materially misleading for 2026, when the countywide increase genuinely was ~10%. Under a correctness-and-verifiability lens, the web answer explains the actual phenomenon correctly with checkable official sourcing.",
+     "plugin_flags": [
+      "Answers the wrong tax year: user asked about 'this year' (2026 bills, issued Feb 2026; today is July 2026), but all figures are 2024->2025 levies",
+      "Lead framing is misleading for the user's situation: 'a ~10% jump almost never comes from the county raising taxes... countywide rose only 1.6%' \u2014 for 2026 the countywide increase actually was ~10%, per the Assessor",
+      "Claims 2026 data is unavailable ('due-2026 tables publish late 2026') while the King County Assessor's 2026 overview \u2014 with countywide totals and levy drivers \u2014 was already published; the DOR-only source boundary caused a missed answer rather than an honest gap",
+      "Consequently attributes the 10% primarily to parcel-level assessed-value share shifts, when the verified 2026 driver is countywide voter-approved levies"
+     ],
+     "web_flags": [
+      "'About half of the countywide increase reflects normal value growth and the 1% cap mechanics' \u2014 this proportion appears nowhere on the cited Assessor page, contradicts the page's own statement that voter measures drove most of the increase, and reads as fabricated",
+      "Cites a low-authority realtor blog (perkinsnwre.com) alongside official sources for exemption guidance",
+      "The 60-day appeal window is stated without a citation (though it is standard WA practice)"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer is exemplary on traceability: it names the exact dataset and snapshot (DOR Local Taxing District Levy Detail, levies-due-2025) with a working URL, states grain, measure, filter logic, and a verification date, matches the verified reference figures to the dollar ($7,724,787,822 vs $7,603,197,998, +1.6%), and explicitly draws its data boundary (certified levies due, not bills; due-2026 tables not yet published, so a 2026 bill can't be explained at district detail). The web answer has working official URLs and correctly attributes its headline claims to the Assessor's 2026 page, but its boundaries are looser: an unofficial realtor blog is cited alongside official sources, the \"about half of the increase reflects normal value growth\" bottom line is uncited interpretation, and several figures (5.4% AV growth, 60-day appeal window) are not independently traceable. Under this lens the plugin's disciplined fact/interpretation separation and disclosed limits outweigh the web answer's arguably better topical match to a 2026 bill.",
+     "plugin_flags": [
+      "Data covers only taxes due 2025 (2024\u21922025), so it cannot directly explain a 2026 bill \u2014 though this boundary is explicitly and prominently disclosed",
+      "Seattle lid-lift rate detail (0.87332 \u2192 1.57835) and voter-approved attribution rely on levy-type/name inference, which the answer itself flags as lacking ballot-measure metadata"
+     ],
+     "web_flags": [
+      "Headline 2026 figures ($8.4B total, ~10% increase, 5.4% AV growth) are attributed to the Assessor page but are not among the verified reference facts and cannot be confirmed here",
+      "Bottom-line claim that 'about half' of the increase reflects normal value growth and 1% cap mechanics is interpretation with no cited source",
+      "Cites a private realtor blog (perkinsnwre.com) alongside official sources for exemption guidance",
+      "60-day Board of Equalization appeal window stated without a citation",
+      "Does not state whether figures are certified levies, billed amounts, or collections"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The resident's question is about \"this year\" \u2014 under the 2026-07 date, that means the 2026 bill, and the web answer directly explains it: countywide 2026 levies up ~10% (consistent with the resident's experience), driven by specifically named voter-approved measures, with concrete next steps (levy-code detail, senior/disabled exemption, 60-day BOE appeal), all anchored to the Assessor's official 2026-taxes page. The plugin answer is rigorously sourced and its 2024\u21922025 numbers match ground truth to the dollar, but its data ends at taxes-due-2025, so it can only tell the previous year's story and its lead framing (\"countywide levies rose only 1.6%\") would actively mislead a resident whose 2026 bill really did track a ~10% countywide jump \u2014 it flags this honestly, but honesty about not answering the question is worth less than an answer that does.",
+     "plugin_flags": [
+      "Answers the 2024\u21922025 story when 'this year' most plausibly means the 2026 bill; the caveat is disclosed but buried mid-conclusion, and the headline claim that a ~10% jump 'almost never comes from the county raising taxes' (citing +1.6%) contradicts the actual 2026 countywide picture (~10% increase per the Assessor) if the web answer's figures are accurate.",
+      "The offer to 'pull exactly which of your district levies changed 2024\u21922025' would not explain a 2026 bill, compounding the year mismatch.",
+      "Verified facts check out: 7,724,787,822 / 7,603,197,998 / +1.6% match ground truth exactly \u2014 no numeric errors found."
+     ],
+     "web_flags": [
+      "Key 2026 figures ($8.4B total, ~$770M/+10% increase, $873B\u2192$920B assessed value) could not be independently verified against the provided ground truth (which covers only 2025 = $7.7B, consistent with web's stated 2025 baseline); they rest entirely on the cited Assessor page.",
+      "Bottom-line claim that 'about half of the countywide increase reflects normal value growth and the 1% cap mechanics' is unsupported by anything earlier in the answer and sits in tension with its own statement that voter-approved measures drove most of the increase.",
+      "Uses a realtor blog (perkinsnwre.com) as a supporting source for exemption guidance \u2014 weak sourcing, though the primary DOR link is also given."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kc-cuts-despite-20b",
+   "verdict": "web",
+   "counts": {
+    "plugin": 1,
+    "web": 2,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "web",
+     "rationale": "Both answers get the shared core fact right ($20.16B is a two-year biennial total, cuts hit the restricted-vs-flexible General Fund squeeze under the ~1% levy lid). The web answer supplies the decisive, checkable numbers the question turns on \u2014 the ~$2.7B (~14%) General Fund share, the ~$150\u2013175M projected shortfall, and the HB 2015 0.1% sales tax (~$203.5M) that largely averted the cuts \u2014 each anchored to a specific named source (county budget page, council release, KOMO, KING 5), and nothing in it appears wrong or internally inconsistent. The plugin answer is exemplary in verification discipline (snapshots, fingerprints, explicit frame warnings) but by its own admission is partial: it cannot quote the General Fund split (the single most important number for this question), cannot confirm any cuts, and omits that the 2026\u20132027 budget actually avoided the worst cuts via a new tax \u2014 so a reader learns less of the checkable truth.",
+     "plugin_flags": [
+      "Self-declared partial: cannot provide the General Fund vs restricted split, which is the central number needed to answer why a $20B budget still forces cuts",
+      "Omits the HB 2015 criminal justice sales tax and the fact that the adopted 2026-2027 budget largely averted the threatened cuts \u2014 the answer implies ongoing cuts it says it cannot verify",
+      "DOR levy-detail digression (county levy lines 10 -> 8, $1.064B -> $1.048B) is traceable but tangential and adds reader confusion without advancing the core answer"
+     ],
+     "web_flags": [
+      "Shortfall figure given as a range (~$150-175M) sourced partly to a Medium post by the Executive's office \u2014 cited but a weaker-authority source",
+      "The $203.5M criminal justice sales tax projection and 'avoids cuts to public safety' claim rest on a council press release and TV news; plausible and cited but not independently corroborated within the answer"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer is materially stronger on data boundaries and fact-vs-interpretation: it gives snapshot dates (dashboard 2026-04-01, DOR levies due 2024-2025), explicitly frames every figure as budgeted/authorized rather than actual, warns against reconciling the biennial and annual frames, and openly states what its sources cannot support (the General Fund share, which programs were cut). The web answer has broader per-claim inline citations \u2014 including the key $2.7B General Fund figure the plugin lacks \u2014 but provides almost no boundary metadata, and several of its news-article URLs (Medium post, KING 5 GUID, Center Square article ID) are unverifiable and characteristic of fabricated links, whereas the plugin's three URLs are stable official landing pages. Under a traceability lens, the plugin's disclosed gap is less damaging than the web answer's uncited-boundary, possibly-invented specific URLs.",
+     "plugin_flags": [
+      "Cannot quote the General Fund vs restricted-fund split \u2014 the single most decision-relevant number for this question \u2014 though the gap is explicitly disclosed with a pointer to the official source (adopted 2026-2027 budget book).",
+      "Public URLs are landing/overview pages (council budget review page, budget dashboard, DOR levy detail), not deep links to the specific tables behind the quoted figures; a reader must re-derive the numbers."
+     ],
+     "web_flags": [
+      "No budget-vs-actual distinction anywhere; all figures presented as flat facts with no statement of data vintage, snapshot date, or forecast basis.",
+      "The ~$150-175M shortfall range is presented without noting it depends on forecast vintage and scope, and the two citations for it (a Medium post URL and a long KOMO slug) are unverifiable and may not resolve.",
+      "Several specific article URLs (KING 5 with GUID path, The Center Square article ID, Medium post) follow patterns typical of hallucinated links; none can be confirmed working from the answer itself.",
+      "Claims like 'avoids cuts to public safety and even adds investments' blend measured budget facts with the council's own framing without flagging it as interpretation/press-release language."
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "Both correctly explain the biennial-vs-annual framing, restricted funds, and the 1% levy lid, but the web answer supplies the single most useful fact for a resident \u2014 the General Fund is only ~$2.7B of the $20B \u2014 which the plugin admits it cannot quote, and it adds the current resolution (the ~$150\u2013175M shortfall and the new 0.1% criminal justice sales tax that averted the worst cuts), so the resident leaves with an accurate, up-to-date picture rather than an unresolved premise. The plugin's honesty about its source limits is admirable, but under a resident-usefulness lens its trace/caveat scaffolding adds little while material facts (flexible share, what actually happened to services) are missing.",
+     "plugin_flags": [
+      "Cannot quote the General Fund vs restricted split \u2014 the core quantitative fact a resident needs to understand why cuts happen despite $20B (admitted as a limitation, but still a gap)",
+      "Omits the 2025-26 resolution entirely: the new 0.1% criminal justice sales tax and that the adopted 2026-27 budget largely averted the feared cuts \u2014 leaves the resident's premise ('cutting services') unexamined and possibly outdated",
+      "Trace/methodology section (snapshot IDs, jsonl filenames, fingerprints) is noise for a resident and crowds out actionable next steps",
+      "DOR levy-lid detail (+2.3% growth, levy-line counts) is more evidence than a resident needs and slightly muddies the bottom line"
+     ],
+     "web_flags": [
+      "Specific figures ($150-175M shortfall, $203.5M sales-tax projection, ~$2.7B/~14% General Fund) rest on cited but unverified sources; internally consistent, though the shortfall range is loosely stated",
+      "'Avoids cuts to public safety' may oversimplify \u2014 some non-public-safety programs may still have seen reductions, which the answer only partially acknowledges via the federal-risk caveat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seattle-2026-deficit-jumpstart",
+   "verdict": "web",
+   "counts": {
+    "plugin": 1,
+    "web": 2,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "web",
+     "rationale": "The web answer actually answers both halves of the question \u2014 the deficit size, the mechanism (redirecting ~$287M/$223M of JumpStart into the general fund), the 2024 repeal of JumpStart's spending restrictions, and the 2026 Prop 2/B&O revenue \u2014 with a per-claim citation a reader can check, and its core figures match the public record. The plugin answer is scrupulously honest and gives a reproducible query trace, but it explicitly cannot state the deficit, cannot say what happened to JumpStart legally, and only shows fund-level transfer totals whose destination it admits is unknown; a reader leaves without the answer to the question asked. Under a correctness-and-verifiability lens, an answer that gets the checkable facts right beats one that verifiably declines to provide them.",
+     "plugin_flags": [
+      "Does not answer the core of the question: no deficit figure and no account of the 2024 JumpStart spending-plan change, by explicit self-declared source limitation (answer_mode: partial)",
+      "Finance General transfer destination is unidentified in the dataset, so the central 'JumpStart plugged the general fund' claim rests on inference the answer itself says it cannot confirm",
+      "All figures are approved-budget appropriations, not actual transfers or collections \u2014 acknowledged, but it means the numbers a reader checks are a different quantity than what the question asks about"
+     ],
+     "web_flags": [
+      "Prop 2 margin stated as 71%-29% \u2014 a precise figure I could not confirm; early-return coverage suggested a narrower margin, so this may overstate the final result",
+      "Mixed magnitudes presented loosely: '$250-260M shortfall (about $350M over the biennium)' and '~$81M/year plus ~$120M total new revenue' are cited but the reconciliation between figures is left implicit",
+      "Some specific dollar figures ($223M 2026 transfer, $76M transfer cut, ~$190M housing redirection) rest on single secondary sources (Axios, The Urbanist) rather than primary budget documents"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "Under a citations-and-traceability lens the plugin answer is exemplary: every number is tied to a named dataset (Socrata 8u2j-imqx) with a working API and dashboard URL, plus the exact grain, measure, filters, data-through date, and a validation check, and it explicitly flags approved-budget-vs-actual, refuses to assert an unsupported deficit figure, and cleanly separates measured pattern from the \"diversion\" interpretation it cannot support. The web answer has more named sources and covers more of the narrative, but its citations are unverifiable-as-given press links with looser numbers (ranges like $250\u2013260M and $342\u2013350M, an unreconciled $287M/$223M transfer vs \"$76M cut\"), and it rarely states whether figures are proposed, adopted, or actual.",
+     "plugin_flags": [
+      "Answer is explicitly partial: gives no deficit figure and cannot address the 2024 JumpStart spending-plan repeal, Prop 2, or the 2026 adoption \u2014 it names the gap but leaves the second half of the question unanswered",
+      "Relies on a single dataset; no citation for the '~$250M commonly cited' shortfall it mentions in passing",
+      "Transfer destination for the $297M/$211M Finance General lines is unlabeled, so the core 'JumpStart plugged the general fund' claim remains inference (though the answer says so)"
+     ],
+     "web_flags": [
+      "Rarely states data boundaries: figures are not labeled as proposed vs adopted budget vs actual receipts (e.g., the ~$125M 2027 deficit is cited to the 2026 *proposed* budget summary without noting that status)",
+      "Numeric looseness: '$250\u2013260 million' and '~$342\u2013350M' ranges with no reconciliation of which source says which; the 2025/2026 transfer figures ($287M/$223M) vs the later '$76M cut' are not reconciled to a final adopted number",
+      "Citations are plausible press/gov links but several key claims (e.g., '$190M originally intended for affordable housing' via The Urbanist, 71%-29% Prop 2 result) cannot be traced to a specific document section or dataset, and measured facts vs advocacy-sourced interpretation (opposition framing) are blended"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The question is fundamentally a narrative/policy question (\"how did the city close the deficit, what happened to JumpStart\"), and the web answer actually answers it: the ~$250M shortfall, the 2024 repeal of JumpStart spending restrictions, the transfer amounts, the 2025 Prop 2 B&O restructuring, and the projected 2027 deficit \u2014 all with per-claim citations and a clear bottom line. The plugin answer is admirably honest and traceable but explicitly declines to answer the core question (no deficit figure, no ordinance context, no mention of the new 2026 revenue measures), leaving a resident with fund-level budget-table patterns and instructions to go read CBO documents themselves. Under a resident-usefulness lens, honest-but-partial loses to a complete, internally consistent, well-cited account.",
+     "plugin_flags": [
+      "Does not answer the core question: refuses to state a deficit figure and cannot confirm the JumpStart 'diversion' because the 2024 spending-plan ordinance is outside its accepted sources \u2014 the answer is self-labeled partial",
+      "Omits the second half of the deficit-closing story entirely (Nov 2025 Prop 2 B&O tax restructuring, public-safety sales tax, unanimous 2026 budget adoption)",
+      "Fund-transfer inference ('consistent with using JumpStart to support the rest of the budget') is the closest it gets to the actual answer; a resident must connect the dots themselves",
+      "Approved-budget-only caveat is honest but means the $47M revenue shortfall and actual-collections dynamics are invisible in its answer"
+     ],
+     "web_flags": [
+      "Some figures given as ranges or approximations ($250\u2013260M deficit, $342\u2013350M housing) rather than a single sourced number, suggesting imperfect reconciliation across sources",
+      "2026 JumpStart transfer figure ($223M) and the '$76M cut due to forecast downgrade' come from different sources and their consistency is not shown",
+      "The '~$190M originally intended for affordable housing was redirected' claim is attributed to advocacy-adjacent reporting (The Urbanist) without corroboration",
+      "Citations are plausible but unverified here; no primary ordinance (e.g., CB number for the 2024 spending-plan repeal) is cited directly"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seattle-kc-homelessness-kcrha",
+   "verdict": "plugin",
+   "counts": {
+    "plugin": 2,
+    "web": 1,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer reproduces the verified ground truth exactly (KCRHA 2024 expenditures 191,618,113 vs revenues 180,707,326, flagged as a deficit year) and makes every number checkable via named datasets, query filters, snapshot dates, and spot-check totals; it also explicitly warns against adding Seattle's KCRHA pass-through to KCRHA's own expenditures. The web answer never surfaces KCRHA's filed actuals at all, works from a mix of adopted/proposed budgets and news approximations, and its \"$300M+ combined\" bottom line commits exactly the double-counting (city pass-through + KCRHA spend) the plugin identifies. The web answer is well-linked and covers Health Through Housing and the 2026 audit fallout the plugin omits, but under a correctness-and-verifiability lens the plugin's precision, ground-truth match, and explicit scope boundaries are decisive.",
+     "plugin_flags": [
+      "Omits King County's Health Through Housing program (0.1% sales tax, hotel acquisitions), a material county homelessness spending stream the web answer covers \u2014 though the plugin honestly labels the county share as unresolved rather than guessing.",
+      "No mention of the 2026 KCRHA audit/wind-down context, which affects how a reader should interpret KCRHA's filed figures.",
+      "Trace sources are internal dataset identifiers plus API endpoints; verifiable in principle, but a lay reader would need to reconstruct the Socrata query to check the $164.8M figure."
+     ],
+     "web_flags": [
+      "Bottom line 'combined city + county + pass-through spending... $300M+ per year' double-counts: Seattle's ~$105-125M KCRHA pass-through is inside KCRHA's ~$200M budget, so summing them inflates the total.",
+      "Never reports KCRHA's actual filed expenditures (the one independently verified fact: $191.6M spent vs $180.7M revenue in 2024); relies instead on a rough '$200M annual budget' characterization.",
+      "Freely mixes adopted 2025, proposed 2026, and multi-year (2022-2028) plan figures without reconciling frames; Seattle '$225M total' vs '$169M HSD' vs '$138.9M 2025' scopes are never defined, leaving the reader unable to tell what counts as homelessness spending.",
+      "Audit specifics ($44.7M negative cash position, $12-13M unaccounted) and the January 2027 transition date are sourced only to TV/news reports and could not be checked against the provided ground truth; the '~1,495 units acquired by end of 2023' figure sits oddly against the plan's ~1,600-unit total and looks overstated."
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "Under a citations-and-traceability lens the plugin answer is categorically stronger: every figure is tied to a named dataset with a working URL, snapshot/vintage date, grain, measure, filter, and a spot check \u2014 and its KCRHA 2024 actuals ($191,618,113 vs $180,707,326 revenues, deficit) match the verified reference exactly. It cleanly separates approved budgets from filed actuals, warns against double-counting the Seattle-to-KCRHA pass-through, and explicitly declines to state a King County homelessness figure rather than approximating one. The web answer has real, mostly working sources but leans on news paraphrases for its most consequential numbers, mixes adopted/proposed/actual figures with only a blanket end-of-answer caveat, and offers a \"$300M+\" bottom line that composes overlapping funding streams.",
+     "plugin_flags": [
+      "Conclusion rounds $164.8M to '~$165M' while the numbers section says $164.8M \u2014 trivial but slightly inconsistent presentation.",
+      "Seattle figure depends on a program-name LIKE '%HOMELESS%' filter; the answer discloses this as a lower bound, but the filter methodology itself is unaudited beyond the stated row-count check."
+     ],
+     "web_flags": [
+      "Key figures (KCRHA negative cash position of $44.7M, $12\u201313M unaccounted) are sourced only to TV news paraphrases (KING 5, KOMO), not the audit document itself, and are not verifiable against the reference facts.",
+      "Mixes 2025 adopted, 2026 proposed, and pass-through figures without per-figure basis labels; the budget-vs-proposed-vs-actual distinction is deferred to one blanket caveat at the end.",
+      "The '$300M+ per year' bottom line composes overlapping streams (Seattle pass-through + KCRHA budget + county programs) despite acknowledging the pass-through, creating double-counting risk.",
+      "States KCRHA's 'roughly $200M annual budget' (budget, not actuals) where filed 2024 actuals were $191.6M spent against $180.7M revenues \u2014 the deficit reality in the verified reference is absent.",
+      "Two cited URLs returned 403 in a direct check (kcrha.org/about/financials, council.seattle.gov 2026 budget summary) \u2014 likely bot-blocking rather than dead links, so weighted lightly."
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The question is \"how much AND where did it go,\" and the web answer actually answers the \"where\": shelter beds, hotel acquisitions via Health Through Housing, encampment response, provider contracts \u2014 plus the verified-as-real April 2026 forensic audit ($44.7M negative cash, ~$13M unaccounted, January 2027 takeover), which by July 2026 is essential context any Seattle resident asking this question needs. The plugin answer is more rigorous \u2014 its KCRHA 2024 figure ($191.6M spent vs $180.7M revenue) exactly matches the verified reference fact, and its double-counting and budget-vs-actuals warnings are genuinely valuable \u2014 but it provides no spending-category breakdown, no King County number at all, and completely omits the audit scandal, leaving a resident with totals but little of the \"where\" and none of the current stakes.",
+     "plugin_flags": [
+      "Omits the April 2026 KCRHA forensic audit and the January 2027 city/county takeover entirely \u2014 a major, verified development directly relevant to 'where did the money go' as of the answer date",
+      "'Where did it go' is thinly answered: KCRHA figures are totals only with no category/vendor detail, and King County's homelessness share is declared unavailable rather than approximated",
+      "No mention of King County's Health Through Housing program (a large, well-documented county homelessness spending stream), making the county side weaker than public sources support"
+     ],
+     "web_flags": [
+      "Mixes adopted, proposed, and actual figures across years (2025 adopted, 2026 proposed, KCRHA budget vs actuals) \u2014 acknowledged, but the '$300M+ per year' bottom line explicitly combines city, county, and pass-through streams, which risks the double-counting the plugin correctly warns against",
+      "Does not cite KCRHA's filed actuals (verified: $191.6M expenditures vs $180.7M revenues in 2024), using only an approximate '~$200M annual budget' \u2014 the deficit-year fact is absent",
+      "Seattle figures ($225M total, $169M HSD, $138.9M 2025) come from budget documents but their relationship to each other is fuzzy; a reader cannot tell which is the comparable homelessness number"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wa-deficit-after-historic-taxes",
+   "verdict": "web",
+   "counts": {
+    "plugin": 1,
+    "web": 2,
+    "tie": 0
+   },
+   "judges": [
+    {
+     "winner": "web",
+     "rationale": "The web answer's load-bearing numbers all verified against real, live sources ($9.4B state/$12B+ total package, $2.3B gap, ~$797M cuts, $1B rainy-day draw, millionaires tax to 2029), every claim carries a checkable citation, and it actually answers the causal question with correct mechanics (structural spending growth, post-enactment revenue downgrades, one-time fixes). The plugin answer's own numbers are traceable and internally consistent (fiscal.wa.gov snapshots, $150.41B budget, -$353M revenue variance), but it declines to confirm even the easily verifiable premise (the tax package's existence and size) and asserts no shortfall figure, so it explains the \"why\" only generically. Under a correctness-and-verifiability lens, verified-and-cited beats accurate-but-largely-silent.",
+     "plugin_flags": [
+      "Does not answer the question quantitatively: no shortfall figure, no tax-package size, and it declines to confirm the well-documented 'largest tax increase in state history' framing (verified via AWB, Washington Policy Center, House Republicans) because it is outside accepted sources \u2014 honest, but leaves the core of the question unaddressed",
+      "The claimed $45.10B -> $51.27B current-biennium revenue-estimate revision under the same data-through label is a ~$6.2B swing, implausibly large for a single forecast revision, and is verifiable only against the repo's own snapshot, not a public page a reader could check",
+      "Its causal explanation of why the shortfall persists is explicitly labeled 'context, not a sourced claim' \u2014 the one part that answers the question is the unsourced part"
+     ],
+     "web_flags": [
+      "The $1.5B lower bound of the '$1.5-2.3B' gap range and the '$9.4-9.5 billion' upper figure were not directly confirmed in verification (the $2.3B and $9.4B figures were); attributed but slightly loose",
+      "Mixes state-only ($9.4-9.5B) and state+local ($12B+) package figures in one sentence, which a casual reader could conflate",
+      "The '$14.8B net new policy spending 2021-2025' and '$1.7B in downgrades' figures rest on a single business-backed source (Washington Research Council); the answer flags the partisanship but a reader must trust that source's methodology"
+     ]
+    },
+    {
+     "winner": "plugin",
+     "rationale": "The plugin answer is markedly stronger on traceability: it cites two primary official sources (fiscal.wa.gov) with named snapshots and data-through dates, explicitly labels budget figures as authority-not-actuals and revenue as GF(001) partial through May 2026, and cleanly fences interpretation (\"context, not a sourced claim\") from measured facts, even declining to assert numbers outside its sources. The web answer covers the question more completely and links many sources, but leans on advocacy organizations, includes at least one apparently broken/fabricated-looking URL (washingtonstatestandard.com/.../__trashed-2/), gives wide unreconciled ranges ($7-16B shortfall), and rarely states whether figures are budgeted, forecast, or actual. Under a citations-and-boundaries lens the plugin's disciplined sourcing outweighs its narrower scope.",
+     "plugin_flags": [
+      "Declines to provide the shortfall figure or tax-package size at all - honest about boundaries, but leaves the headline question only partially answered",
+      "Minor internal inconsistency: line 17 cites an 'Actual Data Through April 2026' label while the trace and boundary statements say data runs through May 2026",
+      "The core causal explanation (spending growth vs revenue) is explicitly unsourced context, not backed by an accepted source"
+     ],
+     "web_flags": [
+      "Washington State Standard URL ends in '/__trashed-2/' - a WordPress trashed-post slug, likely broken or fabricated, undermining the $1.3B capital-gains claim's verifiability",
+      "Key framing numbers ($9.4-9.5B package, $14.8B spending growth) come from openly partisan/advocacy sources (Washington Policy Center, AWB, business-backed WRC) with only a caveat, not independent corroboration",
+      "Shortfall estimates given as wide ranges ($7-16B past gap, $1.5-2.3B current) without stating which fund scope, forecast vintage, or maintenance-vs-policy basis each figure uses",
+      "Rarely distinguishes budgeted vs actual vs forecast amounts or states data-as-of dates for the figures cited"
+     ]
+    },
+    {
+     "winner": "web",
+     "rationale": "The web answer actually answers the resident's question: a crisp bottom line (the 2025 package closed a past gap, spending growth plus revenue downgrades opened a new one), specific gap estimates (~$1.5-2.3B current biennium, ~$4.3B four-year), the governor's response, and an honest caveat about varying figures and partisan framing. The plugin answer is admirably rigorous about data provenance but declines to confirm the tax package, gives no shortfall estimate, and spends most of its length on methodology (fund scopes, forecast vintages) that a resident asking \"why is there still a shortfall\" doesn't need as the main course \u2014 its causal explanation is explicitly labeled unsourced context. Honesty about limits is a virtue, but the web answer is both more useful and adequately caveated.",
+     "plugin_flags": [
+      "Does not answer the core question with any shortfall figure or confirmed tax-package facts \u2014 the causal explanation is explicitly 'context, not a sourced claim'",
+      "Level of detail mismatched to a resident: forecast-vintage sensitivity and NGF-O vs Total Budgeted fund-scope discussion dominate over the actual 'why'",
+      "Cannot confirm the question's premise (the 2025 tax package) at all, leaving the resident to verify the central fact elsewhere"
+     ],
+     "web_flags": [
+      "Leans heavily on advocacy sources (Washington Policy Center, business-backed Washington Research Council) for causal framing, though this is disclosed in the caveat",
+      "One citation URL looks broken/suspicious (washingtonstatestandard.com/2026/06/26/__trashed-2/), weakening verifiability of the capital-gains-surge claim",
+      "Gap figures are presented as ranges from mixed sources ($7-16B original, $1.5-2.3B new) without pinning which assumptions produce which number beyond a brief caveat"
+     ]
+    }
+   ]
+  }
+ ]
+}
