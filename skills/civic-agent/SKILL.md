@@ -41,6 +41,8 @@ Use Seattle for:
 - Seattle departments, services, programs, or funds
 - Seattle Police Department, Fire, Human Services, City Light, or SPU budget questions
 - Seattle FY2018-FY2026 year-over-year comparisons
+- Seattle CAPITAL budget: bridges, facilities, CIP projects (seattle.capital_budget, FY2018-FY2026)
+- Seattle city employee pay: wages by department or job title (seattle.wage_data, aggregate grain by default)
 
 ### King County
 

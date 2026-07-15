@@ -89,6 +89,8 @@ Triggers:
 - Seattle departments, services, programs, funds
 - Seattle Police Department / Fire / Human Services / City Light / SPU budget questions
 - FY2018-FY2026 Seattle year-over-year comparisons
+- Seattle CAPITAL budget: bridges, facilities, CIP projects (seattle.capital_budget, FY2018-FY2026)
+- Seattle city employee pay: wages by department or job title (seattle.wage_data, aggregate grain by default)
 
 ### King County
 

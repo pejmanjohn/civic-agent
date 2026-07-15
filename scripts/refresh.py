@@ -79,6 +79,14 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "Live tier - update the card's freshness.data_through after verifying max(accounting_date) live.",
     },
+    "seattle.capital_budget": {
+        "commands": [],
+        "notes": "Live tier - update card validation checks and freshness when a new fiscal year publishes (annual, fall cycle).",
+    },
+    "seattle.wage_data": {
+        "commands": [],
+        "notes": "Live tier - roster snapshot; when drift reports a newer rowsUpdatedAt, refresh the card's freshness.data_through and re-verify the roster counts.",
+    },
 }
 
 

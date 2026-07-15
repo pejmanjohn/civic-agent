@@ -18,12 +18,16 @@ EXPECTED_ACTIVE_CATEGORIES = {
     "budget_finance.actual_spending_checkbook",
     "budget_finance.filed_annual_actuals",
     "budget_finance.property_tax_levies",
+    "budget_finance.capital_budget",
+    "workforce.employee_wages",
     "population_demographics.population_denominator",
 }
 EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
     "population_demographics.population_denominator",
     "budget_finance.filed_annual_actuals",
     "budget_finance.property_tax_levies",
+    "budget_finance.capital_budget",
+    "workforce.employee_wages",
 }
 EXPECTED_CURRENT_CLAIMS = {
     "seattle.operating_budget": EXPECTED_BUDGET_CATEGORIES,
@@ -36,6 +40,10 @@ EXPECTED_CURRENT_CLAIMS = {
     | {"budget_finance.filed_annual_actuals"},
     "washington.dor_property_tax_levies": EXPECTED_BUDGET_CATEGORIES
     | {"budget_finance.property_tax_levies"},
+    "seattle.capital_budget": EXPECTED_BUDGET_CATEGORIES
+    | {"budget_finance.capital_budget"},
+    "seattle.wage_data": EXPECTED_BUDGET_CATEGORIES
+    | {"workforce.employee_wages"},
     "pierce_county.open_budget": EXPECTED_BUDGET_CATEGORIES,
     "pierce_county.open_checkbook": EXPECTED_BUDGET_CATEGORIES,
 }
@@ -72,6 +80,7 @@ ALLOWED_SEMANTICS = {
     },
     "budget_frame": {
         "actual_spending_checkbook",
+        "capital",
         "filed_annual_actuals",
         "property_tax_levies",
         "general_fund_revenue",
@@ -102,6 +111,7 @@ ALLOWED_SEMANTICS = {
     },
     "unit": {
         "dollars",
+        "dollars_per_hour",
         "fte",
         "residents",
     },

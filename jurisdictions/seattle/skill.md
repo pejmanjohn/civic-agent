@@ -222,6 +222,25 @@ Group by `fund_type` or `fund`. Explain that fund-based views are about financin
 
 Look for negative, zero, and blank `approved_amount` rows. Treat negative rows as likely accounting offsets, recoveries, transfers, or internal cost allocation unless the raw row shows otherwise.
 
+## Capital Budget Source Of Truth
+
+- Dataset: City of Seattle Capital Budget, Socrata `m6va-m4qe` (live)
+- JSON endpoint: `https://data.seattle.gov/resource/m6va-m4qe.json`
+- Source card: `jurisdictions/seattle/sources/capital-budget.source.json`
+- Coverage: FY2018-FY2026; measure `amount`; grains deptname / bclname / projecttitle / fundname
+- Validation (verified 2026-07-14): FY2026 total `$1,638,616,398.71` over 586 rows, 8 departments
+
+Rules: adopted CAPITAL amounts - a separate frame from the operating budget. Never sum capital and operating without labeling the result total appropriations and citing both cards. Capital is lumpy by nature: single-year swings are not trends. Project questions ("bridge money"): filter projecttitle/bclname with `like`, and say budgeted amounts are not delivery commitments. Historical row grain varies (FY2022 ~9,175 rows); compare totals, never row counts.
+
+## Wage Data Source Of Truth
+
+- Dataset: City of Seattle Wage Data, Socrata `2khk-5ukd` (live)
+- JSON endpoint: `https://data.seattle.gov/resource/2khk-5ukd.json`
+- Source card: `jurisdictions/seattle/sources/wage-data.source.json`
+- Coverage: current roster snapshot (rows updated 2026-05-22); measure `hourly_rate`; 14,194 employees, 41 departments, 1,190 titles
+
+Rules: hourly BASE rates, not annual earnings, overtime, or total compensation - annualizing (rate x 2080) must be labeled an approximation. Roster snapshot, not budgeted FTE: never treat row counts as authorized positions. PRIVACY POSTURE: rows are named individuals under public records; answer at department/job-title aggregate grain by default (avg/median/min-max), and quote an individual's row ONLY when the user explicitly asks about a named public employee, with the public-records framing stated.
+
 ## Interpretation Rules
 
 - Do not call this realtime data.

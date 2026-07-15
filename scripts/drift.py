@@ -424,6 +424,49 @@ def freshness_state(card: dict, entry_status: str, today: dt.date) -> dict:
     }
 
 
+def check_seattle_capital_budget(card: dict) -> list[dict]:
+    """Fingerprint the closed FY2025 capital total; movement = restatement."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected = card.get("validation_checks", {})
+    query = urllib.parse.urlencode(
+        {"$select": "sum(amount) as total", "$where": "fiscal_year=2025"}
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.capital_fy2025", "error", detail="empty SODA response")]
+    live_total = float(payload[0].get("total", 0.0))
+    expected_total = expected.get("fy2025_total")
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.capital_fy2025_total",
+            "ok" if relative <= APPROX_RELATIVE_TOLERANCE else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%}",
+        )
+    ]
+
+
+def check_seattle_wage_data(card: dict) -> list[dict]:
+    """Roster snapshots update quarterly; a newer rowsUpdatedAt than the card's
+    observed date is the refresh signal (update freshness.data_through)."""
+    meta_url = card["source_fingerprint"]["machine_access"]["metadata_endpoint"] + ".json"
+    payload = http_get_json(meta_url)
+    import datetime as _dt
+    updated = _dt.datetime.utcfromtimestamp(payload.get("rowsUpdatedAt", 0)).date().isoformat()
+    recorded = card["freshness"]["data_through"]
+    return [
+        check(
+            "seattle.wage_rows_updated_at",
+            "ok" if updated <= recorded else "drift",
+            expected=recorded,
+            actual=updated,
+            detail="newer roster snapshot published; update freshness.data_through",
+        )
+    ]
+
+
 LIVE_CHECKS = {
     "seattle.operating_budget": check_seattle_operating_budget,
     "washington.open_checkbook": check_open_checkbook,
@@ -433,6 +476,8 @@ LIVE_CHECKS = {
     "pierce_county.open_checkbook": check_pierce_open_checkbook,
     "washington.fit_filed_actuals": check_fit_filed_actuals,
     "washington.dor_property_tax_levies": check_dor_levy_detail,
+    "seattle.capital_budget": check_seattle_capital_budget,
+    "seattle.wage_data": check_seattle_wage_data,
 }
 
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness

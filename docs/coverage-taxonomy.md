@@ -30,6 +30,8 @@ These are the only category keys that may appear in `coverage_claims` for this r
 | `budget_finance.actual_spending_checkbook` | active | Actual spending/checkbook | Actual spending, vendor payments, invoices, or checkbook-style transactions. |
 | `budget_finance.filed_annual_actuals` | active | Filed annual actuals | Annual total revenues and expenditures as filed with the State Auditor (BARS Schedule 01) or OSPI (F-196), at government-year grain. Filed actuals are not budget authority and not transaction-grain checkbook data. |
 | `budget_finance.property_tax_levies` | active | Property tax levies | Certified property-tax levy amounts and rates per taxing district and year, as published by DOR. District-level only: never parcel-level bills, collections, or ballot-measure metadata. |
+| `budget_finance.capital_budget` | active | Capital budget | Adopted capital/CIP budget amounts by project, program, and fund. Budgeted amounts, never delivery, schedules, or actual capital spending. |
+| `workforce.employee_wages` | active | Employee wages | Published government pay rates by department/title (public records). Base rates, never total compensation or budgeted FTE; aggregate answer grain by default. |
 | `population_demographics.population_denominator` | active | Population denominator | Official point-in-time resident population estimates used only as per-resident denominators. |
 
 ## Backlog Civic Coverage Families
@@ -69,6 +71,8 @@ Probe note: `docs/source-probes/washington-ofm-population.md` evaluates Washingt
 Probe note: `docs/source-probes/washington-fit-filed-actuals.md` promoted `budget_finance.filed_annual_actuals` (2026-07-13). The category is deliberately scoped to government-year total revenues and expenditures as filed; fund/account/object breakdowns stay out of claims until a reviewed drill-down surface is accepted.
 
 Probe note: `docs/source-probes/washington-dor-property-tax-levies.md` promoted `budget_finance.property_tax_levies` (2026-07-14). Scoped to taxing-district levy amounts and rates; parcel-level bills and ballot-measure linkage are explicitly out of scope.
+
+Probe note: `docs/source-probes/seattle-capital-and-wage.md` promoted `budget_finance.capital_budget` and `workforce.employee_wages` (2026-07-14) from the two verified Seattle Socrata datasets. Capital is budget authority only; wages are point-in-time public-record base rates with an aggregate-by-default answer posture.
 
 ## Comparability Rule
 
