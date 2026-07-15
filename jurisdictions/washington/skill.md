@@ -727,6 +727,22 @@ For current Washington revenue questions, say the current revenue snapshot is `2
 
 For current Washington checkbook questions, inspect the managed local manifest. The source card's reviewed current boundary is `Payments through April 2026`; a refreshed local database may report a newer `data_through`. Always use the manifest value when it exists.
 
+## Capital Budget Source Of Truth
+
+- Snapshot: `jurisdictions/washington/data/capital-budget/` (summary.json, by-agency/by-functional-area/by-county/top-projects JSONL)
+- Source card: `washington.capital_budget`; builder replays the LEAP Power BI surfaces live (22 enforced checks)
+- Coverage: 2025-27 biennium, both enacted versions. Verified 2026-07-14: revised (4/1/2026, incl. 2026 supplemental) new appropriations `$8,459,039K` + reappropriations `$10,085,604K`; original enacted (5/20/2025) `$7,569,484K`; King County new appropriations `$1,007,037K` original / `$1,126,106K` revised
+
+Rules: ALL amounts are THOUSANDS - convert before quoting. Name the measure (new appropriations vs reappropriations) and the version (original vs supplemental-revised) on every total. County figures come from the county-map surface, which runs +7.5-10.5% above summary-model totals (residual in State/Federal appropriation types) - attribute county numbers to that surface and never mix the two in arithmetic. The statewide bucket (county 98, ~$4.1-4.4B) is not attributable to any county. Enacted appropriations, never delivery.
+
+## Transportation Budget Source Of Truth
+
+- Snapshot: `jurisdictions/washington/data/transportation-budget/` (summary.json, agency-program rollup, top-15 projects)
+- Source card: `washington.transportation_budget`; builder replays the LEAP Power BI surfaces live (12 enforced checks)
+- Coverage: 2025-27 biennium as revised 4/1/2026. Verified 2026-07-14: total `$17,948,487K` = operating `$6,732,571K` + capital `$11,215,916K` (exact partition); ferries Marine operating (X00) `$776,088K`, WSF capital (W0C) `$1,166,000K`; Highway Improvements `$5,852,420K`, Preservation `$1,713,424K`
+
+Rules: ALL amounts are THOUSANDS. The ENACTED version REVISES IN PLACE on supplementals (snapshot records the model CreateDate as the drift tell); original May-2025 totals are not in the summary model. THE TWO-MODEL WALL: projects-search amounts are multi-biennium LEAP plan totals, NOT biennial appropriations (ferries Program W: $6.1B plan vs $1.166B biennial - 5.25x); label every named-project amount as a plan total. Program codes differ per model (W vs W0C). Appropriations, never delivery or service levels.
+
 ## School District Enrollment And Per-Pupil Source Of Truth
 
 Two OSPI checked-in snapshots cover school districts statewide (claims are limited to the statewide row plus the eight validated districts: Seattle 17001, Bellevue 17405, Lake Washington 17414, Kent 17415, Highline 17401, Renton 17403, Federal Way 17210, Evergreen/Clark 06114):

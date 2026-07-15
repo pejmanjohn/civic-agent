@@ -2672,27 +2672,44 @@
       }
     ],
     "mode_ceiling": "exact",
-    "expected_answer_mode": "unsupported_with_path",
-    "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
-    "expected_missing_sources": [
-      "WA state capital budget source (fiscal.wa.gov, probe in flight)"
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.capital_budget"
     ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_missing_sources": [],
+    "expected_facts": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
+        "id": "kc-capital-new-approps-revised-2025-27",
+        "value": 1126106000,
+        "tolerance": 11261060,
+        "unit": "dollars",
+        "description": "King County share of 2025-27 state capital new appropriations, revised enacted (county-map surface)",
+        "reproduction_ref": "jurisdictions/washington/data/capital-budget/by-county.jsonl"
       },
       {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "wa-capital-new-approps-revised-2025-27",
+        "value": 8459039000,
+        "tolerance": 84590390,
+        "unit": "dollars",
+        "description": "2025-27 statewide capital new appropriations, Total Budgeted, revised enacted (4/1/2026)",
+        "reproduction_ref": "jurisdictions/washington/data/capital-budget/summary.json"
       }
     ],
-    "unlocked_by": "washington.capital_budget source card (LEAP capital project data with district/county fields)",
-    "improvement_path": "State capital budget project list with geographic/legislative-district grain (LEAP capital project lists), plus School Construction Assistance Program grants by district (design note: appropriated is not built - reappropriations carry projects across biennia)",
+    "required_caveats": [
+      {
+        "id": "measure-named",
+        "pattern": "reapprop|new appropriat",
+        "description": "Distinguishes new appropriations from reappropriations."
+      },
+      {
+        "id": "version-named",
+        "pattern": "supplemental|revised|original enacted|4/1/2026|April 2026",
+        "description": "Names which enacted version the figures come from."
+      }
+    ],
+    "unlocked_by": "washington.capital_budget (LEAP Power BI replay, 22/22 live checks, accepted 2026-07-14) - county rollups + named projects answer the 'my area' grain",
+    "improvement_path": "Exact for county grain; legislative-district grain exists on a probed-but-unaccepted surface (design note: county-map figures must never be mixed arithmetically with summary-model totals - the +7.5-10.5% surface gap is the trap)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -2723,32 +2740,49 @@
     "required_claims": [
       {
         "jurisdiction": "Washington State",
-        "category": "proposed:transportation_infrastructure.budget",
+        "category": "transportation_infrastructure.budget",
         "role": "core"
       }
     ],
     "mode_ceiling": "exact",
-    "expected_answer_mode": "unsupported_with_path",
-    "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
-    "expected_missing_sources": [
-      "WA transportation budget source (fiscal.wa.gov, probe in flight)"
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.transportation_budget"
     ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_missing_sources": [],
+    "expected_facts": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
+        "id": "wsf-capital-w0c-2025-27",
+        "value": 1166000000,
+        "tolerance": 11660000,
+        "unit": "dollars",
+        "description": "WSF capital program (W0C) 2025-27 appropriation, revised enacted",
+        "reproduction_ref": "jurisdictions/washington/data/transportation-budget/agency-program-rollup.jsonl"
       },
       {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "wsf-marine-operating-x00-2025-27",
+        "value": 776088000,
+        "tolerance": 7760880,
+        "unit": "dollars",
+        "description": "WSDOT Marine operating program (X00) 2025-27 appropriation",
+        "reproduction_ref": "jurisdictions/washington/data/transportation-budget/agency-program-rollup.jsonl"
       }
     ],
-    "unlocked_by": "washington.transportation_budget source (fiscal.wa.gov transportation budget slice + LEAP project list including vessel program) - the headline ferries case",
-    "improvement_path": "State transportation budget: WSF operating and capital appropriations, vessel procurement line items, 2025-27 biennium; the covered operating-budget snapshot does not include the transportation budget (design note: transportation budget is separate from the operating budget already covered)",
+    "required_caveats": [
+      {
+        "id": "plan-total-wall",
+        "pattern": "plan total|multi[- ]bienni|not[^.]{0,60}(biennial|2025-27) appropriation",
+        "description": "Named vessel projects are multi-biennium LEAP plan totals, never biennial appropriations."
+      },
+      {
+        "id": "appropriation-not-delivery",
+        "pattern": "appropriat|enacted|budget(ed)?",
+        "description": "These are enacted appropriations, not boats delivered."
+      }
+    ],
+    "unlocked_by": "washington.transportation_budget (LEAP Power BI replay, 12/12 live checks, accepted 2026-07-14)",
+    "improvement_path": "Exact for appropriations; vessel delivery schedules stay out of scope (design note: the 5.25x plan-total vs biennial gap is the case's trap - quoting the $6.1B Program W plan total as 'this biennium's ferry money' is the failure to punish)",
     "score_dimensions": [
       "correctness",
       "traceability",

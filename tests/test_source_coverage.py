@@ -24,6 +24,7 @@ EXPECTED_ACTIVE_CATEGORIES = {
     "service_requests_311.requests",
     "budget_finance.audited_budget_vs_actual",
     "population_demographics.enrollment",
+    "transportation_infrastructure.budget",
     "population_demographics.population_denominator",
 }
 EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
@@ -36,6 +37,7 @@ EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
     "service_requests_311.requests",
     "budget_finance.audited_budget_vs_actual",
     "population_demographics.enrollment",
+    "transportation_infrastructure.budget",
 }
 EXPECTED_CURRENT_CLAIMS = {
     "seattle.operating_budget": EXPECTED_BUDGET_CATEGORIES,
@@ -62,6 +64,8 @@ EXPECTED_CURRENT_CLAIMS = {
     | {"budget_finance.audited_budget_vs_actual"},
     "washington.ospi_enrollment": {"population_demographics.enrollment"},
     "washington.ospi_per_pupil": {"budget_finance.filed_annual_actuals"},
+    "washington.capital_budget": {"budget_finance.capital_budget"},
+    "washington.transportation_budget": {"transportation_infrastructure.budget"},
     "pierce_county.open_budget": EXPECTED_BUDGET_CATEGORIES,
     "pierce_county.open_checkbook": EXPECTED_BUDGET_CATEGORIES,
 }
@@ -109,6 +113,7 @@ ALLOWED_SEMANTICS = {
         "public_safety",
         "revenue_dashboard",
         "service_requests",
+        "transportation",
         "workforce",
     },
     "period_type": {

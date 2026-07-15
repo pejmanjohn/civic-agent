@@ -143,3 +143,21 @@ already names OSPI F-196). Ratchets:
   dropped); expectation unchanged at `partial` pending a real answer
   capture - the achievable-exceeds-expected flag is accepted as a
   standing candidate alongside kc-actuals.
+
+## 2026-07-14 - WA capital + transportation budgets accepted (two ratchets to exact)
+
+Two live-validated Power BI replay extractors (capital 22/22 enforced
+checks, transportation 12/12, zero probe mismatches; see
+`docs/source-probes/washington-capital-transportation-budgets.md`).
+`budget_finance.capital_budget` extends to the state;
+`transportation_infrastructure.budget` promotes (first transportation
+category). Ratchets:
+
+- `wa-capital-budget-my-area`: `unsupported_with_path` -> `exact`. County
+  rollups + named projects answer the "my area" grain; caveat contract
+  demands the new-approps-vs-reapprops and version walls. The build
+  sharpened the probe: the county-surface gap sits in State/Federal
+  appropriation types, not alt-financing.
+- `wsf-ferries-funding-new-boats`: `unsupported_with_path` -> `exact`
+  ($1.166B W0C capital + $776M X00 operating for 2025-27). Caveat
+  contract demands the plan-total wall (the 5.25x trap).

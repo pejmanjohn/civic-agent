@@ -539,6 +539,8 @@ LIVE_CHECKS = {
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness
 # signal; their staleness is tracked by data-through boundaries in wa20.py.
 SKIP_REASONS = {
+    "washington.capital_budget": "Power BI resource keys rotate and version sets roll over; refresh = rerun the extractor live (it fails loudly on drift).",
+    "washington.transportation_budget": "Power BI ENACTED version revises in place (CreateDate is the tell, recorded in the snapshot); rerun the extractor live to detect.",
     "washington.ospi_enrollment": "OSPI Drupal URLs mutate in place with yearly slug drift; manual refresh via the SAFS listing page (monthly in-year, finals each fall).",
     "washington.ospi_per_pupil": "OSPI Drupal URLs mutate in place with yearly slug drift; manual refresh via the SAFS listing page (annual, ~Dec).",
     "king_county.acfr_budget_vs_actual": "Annual ACFR PDF; CDN URL rotates rev/hash params - manual refresh when the next even-year edition publishes (~mid-2027).",

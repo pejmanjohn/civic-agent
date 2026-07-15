@@ -6,9 +6,9 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 56.2% (22.50 / 40)
-- Achievable modes: exact 12 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 7
-- Expected modes: exact 11 | partial 21 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 7
+- Weighted coverage: 61.2% (24.50 / 40)
+- Achievable modes: exact 14 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 5
+- Expected modes: exact 13 | partial 21 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 5
 - Consistency errors: 0
 - Ratchet candidates: 2
 
@@ -53,8 +53,8 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `redmond-vs-kirkland-per-resident` | T2 | multi | - | `unsupported_with_path` | `unsupported_with_path` | 0/4 | - |
 | `sps-per-pupil-vs-eastside` | T2 | school_district | yes | `exact` | `exact` | 3/3 | - |
 | `kent-sd-enrollment-vs-spending` | T3 | school_district | - | `partial` | `partial` | 2/2 | - |
-| `wa-capital-budget-my-area` | T2 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
-| `wsf-ferries-funding-new-boats` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `wa-capital-budget-my-area` | T2 | state | - | `exact` | `exact` | 1/1 | - |
+| `wsf-ferries-funding-new-boats` | T1 | state | - | `exact` | `exact` | 1/1 | - |
 | `wa-fiscal-note-bill-cost` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
 
 ## Ratchet Candidates

@@ -186,7 +186,9 @@ Boundaries:
 - Use actual vendor-payment language only for Open Checkbook rows.
 - Use resident population denominator language only for OFM population rows.
 - Historical trend coverage is enacted base Total Budgeted by biennium from 2013-15 through 2025-27.
-- Do not use these sources for procurement contract terms, invoices, payroll, staffing/FTE, 2026 supplemental changes, pre-2013-15 operating-budget trends, capital budget, transportation budget, or cross-jurisdiction comparisons.
+- State capital budget answers use the checked-in LEAP snapshot (washington.capital_budget): 2025-27 new appropriations $8.46B revised / $7.57B original enacted, plus county rollups and named projects ("what is the state building in my county") - amounts in thousands, new-approps vs reapprops named, county-map figures never mixed with summary totals.
+- State transportation budget answers use the checked-in LEAP snapshot (washington.transportation_budget): 2025-27 total $17.95B = $6.73B operating + $11.22B capital; ferries X00 $776M operating + W0C $1.166B capital; named projects are multi-biennium plan totals, never biennial appropriations.
+- Do not use these sources for procurement contract terms, invoices, payroll, staffing/FTE, 2026 supplemental changes to the OPERATING budget (the capital and transportation snapshots DO include the 2026 supplemental), pre-2013-15 operating-budget trends, or cross-jurisdiction comparisons.
 
 ### Population Denominators
 

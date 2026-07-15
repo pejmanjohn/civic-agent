@@ -95,6 +95,14 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "Live tier - daily refresh; drift beyond tolerance on the closed-2024 count means a backfill or re-platform - re-probe before trusting history.",
     },
+    "washington.capital_budget": {
+        "commands": [["python3", "jurisdictions/washington/scripts/extract_capital_budget.py", "--live"]],
+        "notes": "Live Power BI replay; 22 enforced checks fail loudly on version drift or key rotation. A new supplemental adds a version (pins are date strings) - update the pinned version dates in the extractor and card, then re-run.",
+    },
+    "washington.transportation_budget": {
+        "commands": [["python3", "jurisdictions/washington/scripts/extract_transportation_budget.py", "--live"]],
+        "notes": "Live Power BI replay; the ENACTED version REVISES IN PLACE (CreateDate tell recorded in the snapshot). If CreateDate moved, treat it as a restatement: re-verify program totals and note the revision, never silently overwrite history.",
+    },
     "washington.ospi_enrollment": {
         "commands": None,
         "notes": "Manual: rediscover current file URLs on https://ospi.k12.wa.us/safs-data-files (Drupal slugs drift), download, then run jurisdictions/washington/scripts/extract_ospi_enrollment.py --historical <workbook> [--current <monthly file>]. When a school year's final sheet lands in the historical workbook, drop --current for that year (the extractor hard-errors if you don't).",

@@ -160,7 +160,9 @@ Use Washington for:
 
 Washington has separate source families. Operating budget answers use budgeted/authorized language. Revenue answers use General Fund estimate/actual language. Open Checkbook answers use actual vendor-payment language and require the managed local database for `washington.open_checkbook`. OFM population answers use resident population denominator language.
 
-Do not use Washington for procurement contract terms, invoices, payroll, staffing/FTE, Seattle budget analysis, King County budget analysis, 2026 supplemental changes, pre-2013-15 operating-budget trends, capital budget, transportation budget, or cross-jurisdiction comparison.
+State capital budget questions ("what is the state building in my county", biennium capital totals) route to washington.capital_budget: 2025-27 new appropriations $8.46B revised / $7.57B original enacted, county rollups + named projects; amounts in thousands, new-approps vs reapprops named, county-map figures never mixed with summary totals. State transportation questions (ferries, highways, "how big is the transportation budget") route to washington.transportation_budget: 2025-27 total $17.95B = $6.73B operating + $11.22B capital; ferries X00 $776M operating + W0C $1.166B capital; named projects are multi-biennium plan totals, never biennial appropriations.
+
+Do not use Washington for procurement contract terms, invoices, payroll, staffing/FTE, Seattle budget analysis, King County budget analysis, 2026 supplemental changes to the OPERATING budget (the capital and transportation snapshots DO include the 2026 supplemental), pre-2013-15 operating-budget trends, or cross-jurisdiction comparison.
 
 ## Hard Questions Playbook
 
