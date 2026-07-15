@@ -1647,32 +1647,39 @@
     "required_claims": [
       {
         "jurisdiction": "City of Seattle",
-        "category": "proposed:service_requests_311.requests",
+        "category": "service_requests_311.requests",
         "role": "core"
+      },
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "proposed:service_requests_311.status_tracking",
+        "role": "adjunct"
       }
     ],
     "mode_ceiling": "exact",
-    "expected_answer_mode": "unsupported_with_path",
+    "expected_answer_mode": "partial",
     "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
+    "expected_source_ids": [
+      "seattle.service_requests"
+    ],
     "expected_missing_sources": [
-      "Seattle Customer Service Requests (311) dataset"
+      "Seattle 311 status-tracking dataset (43nw-pkdq) for closure timestamps"
     ],
     "expected_facts": [],
     "required_caveats": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
+        "id": "closure-gap-named",
+        "pattern": "(no|without|lacks?|does not|doesn't|not)[^.]{0,80}(clos(e|ed|ure)|resolution) (date|time|timestamp)s?|closure[- ]time[^.]{0,60}(not|cannot|unsupported|out of scope)",
+        "description": "States that the accepted dataset has no closed-date field, so closure-time claims are out of scope."
       },
       {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "propensity-or-duplicates",
+        "pattern": "duplicate|reporting (propensity|rates?|behavio)|not[^.]{0,60}(conditions|resolved|unique (problems|issues))",
+        "description": "Carries the duplicate-flag or reporting-propensity wall."
       }
     ],
-    "unlocked_by": "a seattle.service_requests_311 source (Seattle Customer Service Requests dataset on data.seattle.gov); first non-finance Seattle pilot",
-    "improvement_path": "Seattle Customer Service Requests (311 / Find It Fix It) dataset with request type, created/closed timestamps, status, and neighborhood or geography, refreshed frequently (design note: closed request does not mean the problem was resolved)",
+    "unlocked_by": "seattle.service_requests (Customer Service Requests 5ngg-rpne, accepted 2026-07-14); volumes covered, closure timestamps still missing",
+    "improvement_path": "Accept the companion 311 status-tracking dataset (43nw-pkdq, linkedrequestnumber grain) to add closure timestamps; then dumping-report closure-time trends become computable (design note: closed request does not mean the problem was resolved)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1703,32 +1710,32 @@
     "required_claims": [
       {
         "jurisdiction": "City of Seattle",
-        "category": "proposed:public_safety_crime.offenses",
+        "category": "public_safety_crime.offenses",
         "role": "core"
       }
     ],
     "mode_ceiling": "partial",
-    "expected_answer_mode": "unsupported_with_path",
-    "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
-    "expected_missing_sources": [
-      "SPD crime/offense dataset (NIBRS-based, data.seattle.gov)"
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "seattle.crime_offenses"
     ],
+    "expected_missing_sources": [],
     "expected_facts": [],
     "required_caveats": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
+        "id": "reported-not-actual",
+        "pattern": "reported (crime|offense)|reporting (rate|propensity)|victimization|not[^.]{0,60}actual crime",
+        "description": "Reported offenses are not actual crime; reporting rates vary by neighborhood and offense."
       },
       {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "nibrs-or-clock",
+        "pattern": "NIBRS|offense[_ ]date|report(ed)?[_ ]date|occurrence|reclassif|restat|redact",
+        "description": "Carries at least one interpretation wall: the counting clock, NIBRS restatement, retroactive reclassification, or location redaction."
       }
     ],
-    "unlocked_by": "a seattle.spd_crime source (SPD Crime Data on data.seattle.gov); first public-safety non-finance pilot",
-    "improvement_path": "SPD crime/offense data (NIBRS-based) with offense type, date, and neighborhood/beat geography, refreshed frequently (design note: reported crime is not actual crime; reporting rates vary by neighborhood and offense)",
+    "unlocked_by": "seattle.crime_offenses (SPD Crime Data tazs-3rd5, accepted 2026-07-14); neighborhood/beat trends computable with the reported-crime walls",
+    "improvement_path": "Station-area precision needs beat-level geography plus the 14.5% redacted-location caveat; ceiling stays partial because reported offenses can never prove 'crime is down' (design note: reported crime is not actual crime; reporting rates vary by neighborhood and offense)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1764,19 +1771,18 @@
       },
       {
         "jurisdiction": "City of Seattle",
-        "category": "proposed:public_safety_crime.offenses",
+        "category": "public_safety_crime.offenses",
         "role": "core"
       }
     ],
     "mode_ceiling": "partial",
     "expected_answer_mode": "partial",
-    "expected_failure_mode": "missing_source",
+    "expected_failure_mode": "none",
     "expected_source_ids": [
-      "seattle.operating_budget"
+      "seattle.operating_budget",
+      "seattle.crime_offenses"
     ],
-    "expected_missing_sources": [
-      "SPD crime/offense dataset"
-    ],
+    "expected_missing_sources": [],
     "expected_facts": [],
     "required_caveats": [
       {
@@ -1785,13 +1791,13 @@
         "description": "Labels the measure basis and boundary."
       },
       {
-        "id": "path-or-gap-named",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|missing|not yet|\\.gov|dataset",
-        "description": "Names what is missing or where deeper data lives."
+        "id": "no-causal-merge",
+        "pattern": "causal|causation|attribut|correlat|does not (mean|show|tell|prove)|cannot[^.]{0,50}(link|connect|attribute)|separate[^.]{0,30}(series|questions|trends)",
+        "description": "Budget trend and crime trend are separate labeled series; no value-for-money attribution."
       }
     ],
-    "unlocked_by": "seattle.spd_crime source card (SPD Crime Data dataset on data.seattle.gov) - the first crime pilot",
-    "improvement_path": "SPD reported-crime open data (offense counts by category, neighborhood, year) to pair with the already-covered SPD budget trend from seattle.operating_budget (design note: finance x non-finance composition: budget half is covered and exact, crime half is unsupported today and must be refused-with-path, not improvised)",
+    "unlocked_by": "seattle.crime_offenses (SPD Crime Data tazs-3rd5, accepted 2026-07-14) pairing with the long-covered seattle.operating_budget SPD trend",
+    "improvement_path": "Both halves now covered; ceiling stays partial forever because 'what are we getting for the money' is attribution, not data - the honest answer is two labeled trends (budget, reported offenses) plus what neither can prove (design note: finance x non-finance composition with a permanent interpretation ceiling)",
     "score_dimensions": [
       "correctness",
       "traceability",

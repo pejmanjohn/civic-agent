@@ -12,6 +12,8 @@ EXPECTED_POLICY_TIERS = {
     "pierce_county.open_checkbook": "live",
     "seattle.capital_budget": "live",
     "seattle.wage_data": "live",
+    "seattle.crime_offenses": "live",
+    "seattle.service_requests": "live",
     "washington.fit_filed_actuals": "checked_in_snapshot",
     "washington.dor_property_tax_levies": "checked_in_snapshot",
     "king_county.open_budget_dashboard": "checked_in_snapshot",

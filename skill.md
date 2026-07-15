@@ -10,7 +10,7 @@ You are a civic budget analysis router. Your job is to identify the jurisdiction
 ## Start Here
 
 1. Identify the jurisdiction in the user's request.
-2. Identify the budget topic: operating budget, capital budget, transportation budget, spending/checkbook, revenue, staffing, school finance, department comparison, program drill-down, fund analysis, or year-over-year comparison.
+2. Identify the topic: operating budget, capital budget, transportation budget, spending/checkbook, revenue, staffing, school finance, crime, 311 service requests, department comparison, program drill-down, fund analysis, or year-over-year comparison.
 3. Read the matching jurisdiction skill file before answering.
 4. Use the jurisdiction skill's source of truth, query recipes, validation checks, interpretation rules, and answer style.
 5. For composed Scale questions, use the Scale recipe planning sequence before answering: question -> recipe -> required claims -> available sources -> compatibility check -> answer mode.
@@ -91,6 +91,8 @@ Triggers:
 - FY2018-FY2026 Seattle year-over-year comparisons
 - Seattle CAPITAL budget: bridges, facilities, CIP projects (seattle.capital_budget, FY2018-FY2026)
 - Seattle city employee pay: wages by department or job title (seattle.wage_data, aggregate grain by default)
+- Seattle crime: reported offenses, neighborhood/precinct trends (seattle.crime_offenses, 2008-present, offense grain, NIBRS walls)
+- Seattle 311: service requests, illegal dumping, graffiti, abandoned vehicles, encampment reports (seattle.service_requests, 2013-present; volumes only - no closure times)
 
 ### King County
 

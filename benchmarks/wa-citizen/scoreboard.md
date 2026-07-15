@@ -6,9 +6,9 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 46.2% (18.50 / 40)
-- Achievable modes: exact 10 | partial 17 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 13
-- Expected modes: exact 10 | partial 16 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 13
+- Weighted coverage: 48.8% (19.50 / 40)
+- Achievable modes: exact 10 | partial 19 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 11
+- Expected modes: exact 10 | partial 18 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 11
 - Consistency errors: 0
 - Ratchet candidates: 1
 
@@ -38,9 +38,9 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `wa-deficit-after-historic-taxes` | T3 | state | - | `partial` | `partial` | 2/3 | partial-status claim: Washington State / budget_finance.revenue_budget |
 | `ballard-bridge-capital-budget` | T1 | city | - | `exact` | `exact` | 1/1 | - |
 | `seattle-parks-job-wage-lookup` | T1 | city | - | `exact` | `exact` | 1/1 | - |
-| `capitol-hill-311-illegal-dumping` | T2 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
-| `rainier-beach-crime-trend` | T2 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
-| `spd-crime-up-budget-up` | T3 | city | yes | `partial` | `partial` | 1/2 | - |
+| `capitol-hill-311-illegal-dumping` | T2 | city | - | `partial` | `partial` | 1/2 | - |
+| `rainier-beach-crime-trend` | T2 | city | - | `partial` | `partial` | 1/1 | - |
+| `spd-crime-up-budget-up` | T3 | city | yes | `partial` | `partial` | 2/2 | - |
 | `move-levy-repaving-delivery` | T3 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/2 | - |
 | `wa-state-salary-lookup` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
 | `seattle-audited-actuals-trap` | T2 | city | - | `unsupported_with_path` | `unsupported_with_path` | 1/2 | - |

@@ -43,6 +43,8 @@ Use Seattle for:
 - Seattle FY2018-FY2026 year-over-year comparisons
 - Seattle CAPITAL budget: bridges, facilities, CIP projects (seattle.capital_budget, FY2018-FY2026)
 - Seattle city employee pay: wages by department or job title (seattle.wage_data, aggregate grain by default)
+- Seattle crime: reported offenses, neighborhood/precinct trends (seattle.crime_offenses, 2008-present, offense grain, NIBRS walls)
+- Seattle 311: service requests, illegal dumping, graffiti, abandoned vehicles, encampment reports (seattle.service_requests, 2013-present; volumes only - no closure times)
 
 ### King County
 
@@ -200,7 +202,7 @@ Never present stale current-period data as current, and never refuse to show wel
 ## Workflow
 
 1. Identify the jurisdiction in the user's question.
-2. Identify the budget topic: operating budget, capital budget, transportation budget, spending/checkbook, revenue, staffing, school finance, department comparison, program drill-down, fund analysis, or year-over-year comparison.
+2. Identify the topic: operating budget, capital budget, transportation budget, spending/checkbook, revenue, staffing, school finance, crime, 311 service requests, department comparison, program drill-down, fund analysis, or year-over-year comparison.
 3. Read the matching jurisdiction skill file.
 4. Use that skill's official data sources, query recipes, validation checks, caveats, and answer style.
 5. For managed local database sources such as `washington.open_checkbook`, inspect status first. If setup is missing and the host can run the repo CLI, ensure the source; otherwise report that managed local data is not set up.

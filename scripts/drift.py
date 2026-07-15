@@ -467,6 +467,60 @@ def check_seattle_wage_data(card: dict) -> list[dict]:
     ]
 
 
+def check_seattle_crime_offenses(card: dict) -> list[dict]:
+    """Closed-year offense count; NIBRS reclassification churns history, so a
+    wide 2% tolerance separates normal churn from a restatement."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["offenses_2025_by_offense_date"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(offense_id) as n",
+            "$where": "offense_date between '2025-01-01T00:00:00' and '2025-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.crime_2025", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.crime_2025_offense_count",
+            "ok" if relative <= 0.02 else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%} (2% churn tolerance)",
+        )
+    ]
+
+
+def check_seattle_service_requests(card: dict) -> list[dict]:
+    """Closed-year request count; 311 history is stable, so movement beyond
+    the standard tolerance means a backfill or re-platform."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["requests_2024"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(servicerequestnumber) as n",
+            "$where": "createddate between '2024-01-01T00:00:00' and '2024-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.311_2024", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.311_2024_request_count",
+            "ok" if relative <= APPROX_RELATIVE_TOLERANCE else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%}",
+        )
+    ]
+
+
 LIVE_CHECKS = {
     "seattle.operating_budget": check_seattle_operating_budget,
     "washington.open_checkbook": check_open_checkbook,
@@ -478,6 +532,8 @@ LIVE_CHECKS = {
     "washington.dor_property_tax_levies": check_dor_levy_detail,
     "seattle.capital_budget": check_seattle_capital_budget,
     "seattle.wage_data": check_seattle_wage_data,
+    "seattle.crime_offenses": check_seattle_crime_offenses,
+    "seattle.service_requests": check_seattle_service_requests,
 }
 
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness

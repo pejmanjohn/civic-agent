@@ -1,0 +1,226 @@
+{
+  "id": "seattle.service_requests",
+  "jurisdiction_id": "seattle",
+  "jurisdiction_name": "City of Seattle",
+  "jurisdiction_level": "city",
+  "budget_family": "service_requests",
+  "provider": "Socrata / data.seattle.gov",
+  "dataset_name": "Customer Service Requests (311 / Find It Fix It)",
+  "dataset_id": "5ngg-rpne",
+  "access_method": "socrata",
+  "storage_policy": {
+    "tier": "live",
+    "normal_answer_source": "official_api",
+    "freshness_check": "api_metadata",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "query_official_source_at_answer_time"
+  },
+  "freshness": {
+    "data_through": "2026-07-14",
+    "data_through_kind": "date",
+    "observed_at": "2026-07-14",
+    "cadence": {
+      "expected_interval_days": 1,
+      "expected_lag_days": 2,
+      "pattern": "daily refresh"
+    },
+    "upstream_probe": "drift:seattle.service_requests"
+  },
+  "json_endpoint": "https://data.seattle.gov/resource/5ngg-rpne.json",
+  "metadata_endpoint": "https://data.seattle.gov/api/views/5ngg-rpne",
+  "human_inspection_urls": [
+    {
+      "label": "Socrata dataset page",
+      "url": "https://data.seattle.gov/d/5ngg-rpne"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://data.seattle.gov/d/5ngg-rpne"
+    ],
+    "machine_access": {
+      "type": "socrata",
+      "json_endpoint": "https://data.seattle.gov/resource/5ngg-rpne.json",
+      "metadata_endpoint": "https://data.seattle.gov/api/views/5ngg-rpne"
+    },
+    "retrieval_context": {
+      "dataset_id": "5ngg-rpne",
+      "answer_filters": [
+        "createddate",
+        "webintakeservicerequests",
+        "departmentname",
+        "methodreceivedname",
+        "servicerequeststatusname",
+        "councildistrict",
+        "policeprecinct",
+        "zipcode"
+      ]
+    },
+    "version_boundary": {
+      "coverage": "Service requests 2013 through present (daily refresh).",
+      "freshness_check": "api_metadata",
+      "refresh_frequency_declared": "daily"
+    },
+    "row_counts": {
+      "all_rows": 2431755
+    },
+    "checks": {
+      "requests_2025": 337937,
+      "requests_2024": 296409,
+      "duplicate_flagged_share_pct": 3.6
+    }
+  },
+  "primary_measure": "row_count_aggregations",
+  "hierarchy_fields": [
+    "createddate",
+    "webintakeservicerequests",
+    "departmentname",
+    "methodreceivedname",
+    "servicerequeststatusname",
+    "councildistrict",
+    "policeprecinct",
+    "zipcode"
+  ],
+  "safe_answer_patterns": [
+    "Request volumes and trends by type, year, channel, council district, or ZIP (2013-present).",
+    "Top request types per period and area, with the duplicate-flag and reporting-propensity caveats.",
+    "Status-mix breakdowns (open/closed/transferred) clearly labeled as workflow states, not outcomes."
+  ],
+  "not_supported_by_this_source": [
+    "Closure-time / responsiveness analysis (this dataset has NO closed-date field; the companion tracking dataset 43nw-pkdq is probed but not accepted).",
+    "Claims about underlying conditions (report volume measures reporting propensity - 76,790 encampment reports is not 76,790 encampments).",
+    "Summing with the standalone per-type datasets (Graffiti, Illegal Dumping, Encampments) - they overlap this one.",
+    "Resolution quality ('Transferred to Other Dept' is terminal here with no outcome)."
+  ],
+  "coverage_claims": [
+    {
+      "category": "service_requests_311.requests",
+      "status": "supported",
+      "measures": [
+        "row_count_aggregations"
+      ],
+      "grains": [
+        "createddate",
+        "webintakeservicerequests",
+        "departmentname",
+        "methodreceivedname",
+        "servicerequeststatusname",
+        "councildistrict",
+        "policeprecinct",
+        "zipcode"
+      ],
+      "time_coverage": "Service requests 2013 through present (daily refresh).",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.requests_2025",
+        "validation_checks.requests_2024"
+      ],
+      "caveats": [
+        "Duplicates are flagged, not removed (~3.6%); filter duplicate statuses for distinct-issue counts.",
+        "No closed-date field: closure-latency questions are out of scope for this source.",
+        "Channel mix reflects system migrations, not resident behavior.",
+        "Report volume is reporting propensity, not the amount of the underlying problem."
+      ],
+      "semantics": {
+        "amount_basis": "actual",
+        "period_type": "calendar_year",
+        "period_status": "partial_current_period",
+        "unit": "count",
+        "government_scope": "city",
+        "geography_basis": "resident_jurisdiction",
+        "comparability_notes": [
+          "Request counts are events, never dollars.",
+          "Never sum with the standalone per-type request datasets (they overlap this one).",
+          "Volume changes can reflect app adoption and reporting propensity, not conditions."
+        ],
+        "budget_frame": "service_requests"
+      }
+    },
+    {
+      "category": "budget_finance.operating_budget",
+      "status": "unsupported",
+      "unsupported_reason": "Unsupported by this source: no budget or finance data; this is a service_requests dataset.",
+      "evidence": [
+        "not_supported_by_this_source"
+      ]
+    },
+    {
+      "category": "budget_finance.revenue_budget",
+      "status": "unsupported",
+      "unsupported_reason": "Unsupported by this source: no budget or finance data; this is a service_requests dataset.",
+      "evidence": [
+        "not_supported_by_this_source"
+      ]
+    },
+    {
+      "category": "workforce.budgeted_fte",
+      "status": "unsupported",
+      "unsupported_reason": "Unsupported by this source: no budget or finance data; this is a service_requests dataset.",
+      "evidence": [
+        "not_supported_by_this_source"
+      ]
+    },
+    {
+      "category": "budget_finance.actual_spending_checkbook",
+      "status": "unsupported",
+      "unsupported_reason": "Unsupported by this source: no budget or finance data; this is a service_requests dataset.",
+      "evidence": [
+        "not_supported_by_this_source"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "name": "servicerequestnumber",
+      "type": "text"
+    },
+    {
+      "name": "webintakeservicerequests",
+      "type": "text"
+    },
+    {
+      "name": "departmentname",
+      "type": "text"
+    },
+    {
+      "name": "createddate",
+      "type": "calendar_date"
+    },
+    {
+      "name": "methodreceivedname",
+      "type": "text"
+    },
+    {
+      "name": "servicerequeststatusname",
+      "type": "text"
+    },
+    {
+      "name": "councildistrict",
+      "type": "text"
+    },
+    {
+      "name": "policeprecinct",
+      "type": "text"
+    },
+    {
+      "name": "zipcode",
+      "type": "text"
+    }
+  ],
+  "validation_checks": {
+    "all_rows": 2431755,
+    "requests_2025": 337937,
+    "requests_2024": 296409,
+    "duplicate_flagged_share_pct": 3.6
+  },
+  "caveats": [
+    "311-portal request types only, not all city service work; verified 2026-07-14 (2025: 337,937 requests).",
+    "Dataset re-platformed 2024 with backfill to 2013; earlier ids are retired."
+  ]
+}

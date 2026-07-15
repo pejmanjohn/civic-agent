@@ -1,6 +1,6 @@
 ---
 name: seattle-budget-analyst
-description: Use when answering questions about Seattle operating budget spending, departments, programs, funds, labor/non-labor split, budget line items, accounting offsets, or year-over-year budget changes.
+description: Use when answering questions about Seattle operating budget spending, departments, programs, funds, labor/non-labor split, budget line items, accounting offsets, year-over-year budget changes, capital projects, city employee pay, reported crime, or 311 service requests.
 ---
 
 # Seattle Budget Analyst
@@ -240,6 +240,26 @@ Rules: adopted CAPITAL amounts - a separate frame from the operating budget. Nev
 - Coverage: current roster snapshot (rows updated 2026-05-22); measure `hourly_rate`; 14,194 employees, 41 departments, 1,190 titles
 
 Rules: hourly BASE rates, not annual earnings, overtime, or total compensation - annualizing (rate x 2080) must be labeled an approximation. Roster snapshot, not budgeted FTE: never treat row counts as authorized positions. PRIVACY POSTURE: rows are named individuals under public records; answer at department/job-title aggregate grain by default (avg/median/min-max), and quote an individual's row ONLY when the user explicitly asks about a named public employee, with the public-records framing stated.
+
+## Crime Data Source Of Truth
+
+- Dataset: SPD Crime Data 2008-Present, Socrata `tazs-3rd5` (live, daily refresh)
+- JSON endpoint: `https://data.seattle.gov/resource/tazs-3rd5.json`
+- Source card: `jurisdictions/seattle/sources/crime-offenses.source.json`
+- Coverage: reported offenses 2008-present; grains offense/report dates, category, sub-category, NIBRS code, precinct, neighborhood, beat
+- Validation (verified 2026-07-14): 2025 offenses by offense_date `77,875` (PROPERTY 36,627 / ALL OTHER 36,134 / VIOLENT 5,114); 1,547,543 total rows
+
+Rules: OFFENSE grain (one report can carry several offenses) - never call these incidents. Name the clock on every count: `offense_date` (occurrence) vs `report_date_time` (reporting) differ. Counts are finalized-report only and RECLASSIFY retroactively: treat the trailing ~2 weeks as incomplete and re-run rather than reuse historical figures. Never compare against pre-2019 UCR-published stats (May 2019 NIBRS restatement). `offense_category` has 3 coarse buckets with ~46% in ALL OTHER - use `offense_sub_category`. 14.5% of rows have redacted locations (person/society crimes), so geographic breakdowns undercount those categories. These are reported offenses, never victimization or outcomes; no clearance/arrest fields here. Crime trend beside budget trend = two separate labeled series, never a causal merge.
+
+## 311 Service Requests Source Of Truth
+
+- Dataset: Customer Service Requests (311 / Find It Fix It), Socrata `5ngg-rpne` (live, daily refresh)
+- JSON endpoint: `https://data.seattle.gov/resource/5ngg-rpne.json`
+- Source card: `jurisdictions/seattle/sources/service-requests.source.json`
+- Coverage: service requests 2013-present; grains type, department, channel, status, council district, police precinct, ZIP
+- Validation (verified 2026-07-14): 2025 requests `337,937` (2024: `296,409`); top 2025 types Unauthorized Encampment 76,790, Abandoned Vehicle 60,690, Graffiti 35,367
+
+Rules: request VOLUMES measure reporting propensity, not conditions - 76,790 encampment reports is not 76,790 encampments, and volume growth can be app adoption. Duplicates are flagged, not removed (~3.6%): filter duplicate statuses for distinct-issue counts. NO closed-date field exists: closure-time / responsiveness questions are out of scope for this source (say so, name the companion tracking dataset 43nw-pkdq as the unaccepted path). Never sum with the standalone per-type datasets (Graffiti, Illegal Dumping, Encampments) - they overlap this one. Status values are workflow states, not outcomes.
 
 ## Interpretation Rules
 

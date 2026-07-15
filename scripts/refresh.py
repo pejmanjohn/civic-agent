@@ -87,6 +87,14 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "Live tier - roster snapshot; when drift reports a newer rowsUpdatedAt, refresh the card's freshness.data_through and re-verify the roster counts.",
     },
+    "seattle.crime_offenses": {
+        "commands": [],
+        "notes": "Live tier - daily refresh; closed-year counts churn (retroactive reclassification), so when drift trips the 2% tolerance re-verify the closed-year fingerprint and note the restatement in the card, never silently overwrite.",
+    },
+    "seattle.service_requests": {
+        "commands": [],
+        "notes": "Live tier - daily refresh; drift beyond tolerance on the closed-2024 count means a backfill or re-platform - re-probe before trusting history.",
+    },
 }
 
 

@@ -32,6 +32,8 @@ These are the only category keys that may appear in `coverage_claims` for this r
 | `budget_finance.property_tax_levies` | active | Property tax levies | Certified property-tax levy amounts and rates per taxing district and year, as published by DOR. District-level only: never parcel-level bills, collections, or ballot-measure metadata. |
 | `budget_finance.capital_budget` | active | Capital budget | Adopted capital/CIP budget amounts by project, program, and fund. Budgeted amounts, never delivery, schedules, or actual capital spending. |
 | `workforce.employee_wages` | active | Employee wages | Published government pay rates by department/title (public records). Base rates, never total compensation or budgeted FTE; aggregate answer grain by default. |
+| `public_safety_crime.offenses` | active | Reported crime offenses | Reported NIBRS offense counts and trends by category, geography, and time. Reported offenses only: never victimization, incidents, clearance, arrests, or outcomes. |
+| `service_requests_311.requests` | active | 311 service requests | Resident service-request volumes and types by channel, geography, and time. Reporting propensity, never underlying conditions or closure-time performance. |
 | `population_demographics.population_denominator` | active | Population denominator | Official point-in-time resident population estimates used only as per-resident denominators. |
 
 ## Backlog Civic Coverage Families
@@ -74,6 +76,8 @@ Probe note: `docs/source-probes/washington-dor-property-tax-levies.md` promoted 
 
 Probe note: `docs/source-probes/seattle-capital-and-wage.md` promoted `budget_finance.capital_budget` and `workforce.employee_wages` (2026-07-14) from the two verified Seattle Socrata datasets. Capital is budget authority only; wages are point-in-time public-record base rates with an aggregate-by-default answer posture.
 
+Probe note: `docs/source-probes/seattle-kc-civic-data-sweep.md` promoted `public_safety_crime.offenses` and `service_requests_311.requests` (2026-07-14) — the first non-finance categories. Both are deliberately narrow count categories: crime is reported-offense counts with the NIBRS-restatement and retroactive-reclassification walls; 311 is request volumes with the no-closed-date and reporting-propensity walls. The parent families stay backlog for everything else (arrests, CAD/911, closure-time performance).
+
 ## Comparability Rule
 
 Shared labels are navigation aids, not accounting mappings. `budget_finance.operating_budget` can refer to Seattle `approved_amount`, King County `budgeted_expenditure`, and Washington `budgeted_amount`; those measures are not directly comparable until separate mapping and caveat work exists.
@@ -89,7 +93,7 @@ Current v0 fields:
 - `denominator_basis`: resident population when a claim is a population denominator rather than a budget amount.
 - `period_type`: fiscal year, calendar year, biennium, quarter, month, current period to date, or point in time.
 - `period_status`: approved, adopted, amended, budgeted, enacted, actualized, partial current period, proposed, or official estimate.
-- `unit`: dollars, FTE, or residents for the current active categories.
+- `unit`: dollars, FTE, residents, or counts (event counts such as offenses and service requests) for the current active categories.
 - `government_scope`: city, county, state, multi-jurisdiction, federal, regional authority, school district, or special district.
 - `geography_basis`: resident jurisdiction, service area, statewide, taxing district, or regional service area.
 - `comparability_notes`: source-specific warnings that a recipe should preserve before comparing or charting values.

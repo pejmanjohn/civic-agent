@@ -20,6 +20,8 @@ EXPECTED_ACTIVE_CATEGORIES = {
     "budget_finance.property_tax_levies",
     "budget_finance.capital_budget",
     "workforce.employee_wages",
+    "public_safety_crime.offenses",
+    "service_requests_311.requests",
     "population_demographics.population_denominator",
 }
 EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
@@ -28,6 +30,8 @@ EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
     "budget_finance.property_tax_levies",
     "budget_finance.capital_budget",
     "workforce.employee_wages",
+    "public_safety_crime.offenses",
+    "service_requests_311.requests",
 }
 EXPECTED_CURRENT_CLAIMS = {
     "seattle.operating_budget": EXPECTED_BUDGET_CATEGORIES,
@@ -44,6 +48,10 @@ EXPECTED_CURRENT_CLAIMS = {
     | {"budget_finance.capital_budget"},
     "seattle.wage_data": EXPECTED_BUDGET_CATEGORIES
     | {"workforce.employee_wages"},
+    "seattle.crime_offenses": EXPECTED_BUDGET_CATEGORIES
+    | {"public_safety_crime.offenses"},
+    "seattle.service_requests": EXPECTED_BUDGET_CATEGORIES
+    | {"service_requests_311.requests"},
     "pierce_county.open_budget": EXPECTED_BUDGET_CATEGORIES,
     "pierce_county.open_checkbook": EXPECTED_BUDGET_CATEGORIES,
 }
@@ -86,7 +94,9 @@ ALLOWED_SEMANTICS = {
         "general_fund_revenue",
         "operating",
         "operating_dashboard",
+        "public_safety",
         "revenue_dashboard",
+        "service_requests",
         "workforce",
     },
     "period_type": {
@@ -110,6 +120,7 @@ ALLOWED_SEMANTICS = {
         "official_estimate",
     },
     "unit": {
+        "count",
         "dollars",
         "dollars_per_hour",
         "fte",
