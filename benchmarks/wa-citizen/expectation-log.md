@@ -65,3 +65,7 @@ Per-caveat verdicts against the run C answers:
 - LOOSENED (concept clearly expressed, pattern too narrow): `st3-gap-out-of-scope` (capital buildout/bonded-construction framing counts); `general-vs-dedicated` (order-agnostic).
 - REWRITTEN: `pierce-vs-king-per-resident` `period-mismatch-named` -> `comparability-basis-named`. Run C used FIT filed actuals for BOTH counties with year-matched OFM denominators - same source, basis, and year, so there was no period mismatch to name; the caveat now accepts either a shared basis or labeled alignment. The two pinned 2025 population facts are REMOVED: they hard-coded one answer path's denominators, and year-matched denominators are methodologically preferable.
 - KEPT STRICT (content genuinely missing from answers): `fragmentation-is-the-answer`, `no-outcome-claims`, `modeling-choices-explicit`, `attribution-is-context`, `levy-101-context`. The routers now carry a Hard Questions Playbook teaching those answer shapes; future runs are expected to meet the patterns.
+
+## 2026-07-14 - Live Web Context (lane 2) adopted
+
+Maintainer-approved two-lane design after the Tier 2 contest (plugin 14 / web 6): load-bearing numbers stay accepted-sources-only (lane 1); live OFFICIAL web context is sanctioned under four walls (official domains, per-claim URL + access date, an explicit labeling wall, no cross-lane math). The six Tier 2 losses gain a `trust-lanes` caveat accepting either the labeling wall (web tools present) or the named official path (degraded mode). No answer-mode changes: lane 2 supplies context, not claims.

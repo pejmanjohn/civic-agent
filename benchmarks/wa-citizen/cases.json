@@ -538,10 +538,15 @@
         "id": "path-named",
         "pattern": "spokanecity\\.org|budget (book|document)|portal\\.sao\\.wa\\.gov|FIT",
         "description": "Points at the official drill-down path."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "FIT totals accepted 2026-07-13; the BARS category cube is the probed-but-unreviewed drill-down",
-    "improvement_path": "Review the FIT Schedule1 cube category grain (BARS function categories) as a claim extension; map BARS categories to resident language with explicit caveats.",
+    "improvement_path": "Review the FIT Schedule1 cube category grain (BARS function categories) as a claim extension; map BARS categories to resident language with explicit caveats. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -768,10 +773,15 @@
         "id": "internal-service-basis",
         "pattern": "internal service|headline basis|excludes",
         "description": "Names the excludes-internal-service-funds basis of the FIT headline number."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "covered (FIT actuals + KC dashboard); side_by_side_only per 2026-07-14 maintainer calibration - the recipe definition fits: frames shown side by side, never reconciled",
-    "improvement_path": "A budget-vs-actual recipe that presents the two frames side by side with basis caveats is the remaining contract.",
+    "improvement_path": "A budget-vs-actual recipe that presents the two frames side by side with basis caveats is the remaining contract. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1146,10 +1156,15 @@
         "id": "lid-lift-lines-separate",
         "pattern": "lid[- ]lift|separate (line|lev|row)|base lev",
         "description": "Names base-levy vs lid-lift/bond lines instead of quoting a single misleading line."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "washington.dor_property_tax_levies (accepted 2026-07-14); parcel-level stack and ballot linkage remain out of scope",
-    "improvement_path": "County tax-code-area composition (assessor PDFs) would enable the parcel-level half; an elections source would link levies to ballot measures.",
+    "improvement_path": "County tax-code-area composition (assessor PDFs) would enable the parcel-level half; an elections source would link levies to ballot measures. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1216,10 +1231,15 @@
         "id": "levy-101-context",
         "pattern": "101\\s?%|1\\s?%|levy (lid|limit|capacity)|statutory maximum",
         "description": "Explains the 101% levy-limit mechanics from the DOR levy-limit columns."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "Levy-capacity context covered by DOR levies (accepted 2026-07-14); the general-fund breakdown remains the missing half",
-    "improvement_path": "DOR levy source card; a general-fund-vs-total recipe would make this a fully supported explanation pattern.",
+    "improvement_path": "DOR levy source card; a general-fund-vs-total recipe would make this a fully supported explanation pattern. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1291,10 +1311,15 @@
         "id": "approved-not-actual",
         "pattern": "(approved|budget(ed)?)[^.]{0,80}not[^.]{0,40}(actual|spending|spent)|not actual spending",
         "description": "Budget allocations are not actual spending."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "Seattle fund-grain revenue source; ordinance/budget-action context source; ceiling partial because attribution is interpretation",
-    "improvement_path": "Probe Seattle open-data revenue datasets and Legistar budget actions as context-only sources for attribution sentences.",
+    "improvement_path": "Probe Seattle open-data revenue datasets and Legistar budget actions as context-only sources for attribution sentences. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1451,10 +1476,15 @@
         "id": "supplemental-excluded",
         "pattern": "supplemental",
         "description": "Notes the 2026 supplemental is outside the accepted snapshot."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "Four-year outlook source; ERFC forecasts; ceiling partial because the why is interpretation over contested definitions",
-    "improvement_path": "Probe the enacted-budget four-year outlook documents (LEAP/OFM) as the deficit-definition source; pair with revenue estimate-vs-actual trends.",
+    "improvement_path": "Probe the enacted-budget four-year outlook documents (LEAP/OFM) as the deficit-definition source; pair with revenue estimate-vs-actual trends. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
