@@ -18,7 +18,9 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 | `workforce.employee_wages` | Employee wages | Published government pay rates by department/title (public records). Base rates, never total compensation or budgeted FTE; aggregate answer grain by default. |
 | `budget_finance.audited_budget_vs_actual` | Audited budget vs actual | ACFR budgetary-comparison top-line totals (General Fund): original/final budget vs actual on the government's own budgetary basis. Never GAAP, never FIT filed basis; Seattle actuals include encumbrances; King County is decision-grade in even years only. |
 | `public_safety_crime.offenses` | Reported crime offenses | Reported NIBRS offense counts and trends by category, geography, and time. Reported offenses only: never victimization, incidents, clearance, arrests, or outcomes. |
-| `service_requests_311.requests` | 311 service requests | Resident service-request volumes and types by channel, geography, and time. Reporting propensity, never underlying conditions or closure-time performance. |
+| `service_requests_311.requests` | 311 service requests | Resident service-request volumes and types by channel, geography, and time. Reporting propensity, never underlying conditions. |
+| `service_requests_311.status_tracking` | 311 status tracking | Closure-time (days-to-close) analysis for the tracked pilot request types, 2023-present. Closure is a workflow state, never resolution quality; pre-2023 and untracked types are out of scope. |
+| `governance_meetings.legislation` | Council legislation | What councils passed, legislative history, and per-member roll-call votes (Legistar, 2015-present). Legislative throughput and attribution context, never policy outcomes. |
 | `transportation_infrastructure.budget` | Transportation budget | Enacted state transportation appropriations by agency/program (ferries, highways, transit grants). Appropriations only, never delivery, ridership, or service levels; LEAP plan totals are a separate measure from biennial appropriations. |
 | `population_demographics.enrollment` | School enrollment | OSPI district K-12 enrollment (P-223 FTE basis). District-year totals only, never headcounts, demographics, or school-building grain; every answer names its basis (P-223 K-12 FTE vs F-196 Total Full Enrollment differ ~4%). |
 | `population_demographics.population_denominator` | Population denominator | Official point-in-time resident population estimates used only as per-resident denominators. |
@@ -32,6 +34,7 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 | King County, Washington | `king_county.acfr_budget_vs_actual` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: revenue budget detail lives in budget sources; only GF revenue totals vs budget here. |
 | King County, Washington | `king_county.acfr_budget_vs_actual` | `workforce.budgeted_fte` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no staffing data. |
 | King County, Washington | `king_county.acfr_budget_vs_actual` | `budget_finance.actual_spending_checkbook` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: audited fund totals, not transactions. |
+| King County, Washington | `king_county.council_actions` | `governance_meetings.legislation` | `supported` | matter_count | MatterTypeName; MatterPassedDate; MatterFile | 2015-present (spot-verified); 161 ordinances passed in 2025; roll-call chain verified in the 2026-07-14 sweep. | amount_basis=actual; budget_frame=governance; period_type=calendar_year; period_status=actualized; unit=count; government_scope=county; geography_basis=resident_jurisdiction; comparability_notes=Matter-type vocabularies are client-specific literals (Seattle 'Ordinance (Ord)' vs KC bare 'Ordinance'); never share type strings across clients.; Passage counts measure legislative throughput, not policy outcomes. | primary_measure; validation_checks.ordinances_passed_2025 | Passed legislation is typed 'Ordinance' - never query passed Council Bills by their CB type.; MatterPassedDate is the completion (signature) date, not the council floor-vote date; floor votes live in matter histories.; Counting requires exhaustive $skip paging (no server-side count).; KC has NO 'Council Bill' type at all (37 types incl. Motion, R&R, district types). |
 | King County, Washington | `king_county.open_budget_dashboard` | `budget_finance.operating_budget` | `supported` | budgeted_expenditure | year; department | Dashboard years 2017-2027; snapshot version 2026-04-01 | amount_basis=budgeted; budget_frame=operating_dashboard; period_type=fiscal_year; period_status=budgeted; unit=dollars; government_scope=county; geography_basis=resident_jurisdiction; comparability_notes=Dashboard budgeted expenditure is annual and should not be treated as identical to adopted biennial budget totals.; Department budgets are organizational views, not complete policy-area spending. | known_years; snapshot_version; primary_measures; validation_checks.overview_years; validation_checks.fy2026_expenditure_total; validation_checks.fy2026_department_rows | The dashboard shows authorized or budgeted amounts, not actual spending.; Future years in the dashboard are budget years, not completed actuals. |
 | King County, Washington | `king_county.open_budget_dashboard` | `budget_finance.revenue_budget` | `supported` | budgeted_revenue | year; department | Dashboard years 2017-2027; snapshot version 2026-04-01 | amount_basis=budgeted; budget_frame=revenue_dashboard; period_type=fiscal_year; period_status=budgeted; unit=dollars; government_scope=county; geography_basis=resident_jurisdiction; comparability_notes=Budgeted revenue is not actual revenue collected.; Dashboard annual values are not adopted biennial budget totals. | known_years; snapshot_version; primary_measures; validation_checks.overview_years; validation_checks.fy2026_revenue_total; validation_checks.fy2026_department_rows | The dashboard shows budgeted revenue, not actual revenue earned.; Future years in the dashboard are budget years, not completed actuals. |
 | King County, Washington | `king_county.open_budget_dashboard` | `workforce.budgeted_fte` | `supported` | budgeted_fte | year; department | Dashboard years 2017-2027; snapshot version 2026-04-01 | amount_basis=budgeted; budget_frame=workforce; period_type=fiscal_year; period_status=budgeted; unit=fte; government_scope=county; geography_basis=resident_jurisdiction; comparability_notes=Budgeted FTE is not an employee roster, active headcount, vacancy count, or payroll measure.; FTE is a separate unit and should not be plotted or compared as dollars. | known_years; snapshot_version; primary_measures; validation_checks.fy2026_fte_total; validation_checks.fy2026_department_fte_rows | Budgeted FTE is not an employee roster, vacancy count, payroll, or active headcount. |
@@ -54,6 +57,7 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 | City of Seattle | `seattle.capital_budget` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no revenue data. |
 | City of Seattle | `seattle.capital_budget` | `workforce.budgeted_fte` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no staffing data. |
 | City of Seattle | `seattle.capital_budget` | `budget_finance.actual_spending_checkbook` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: budgeted capital amounts, not payments or transactions. |
+| City of Seattle | `seattle.council_actions` | `governance_meetings.legislation` | `supported` | matter_count | MatterTypeName; MatterPassedDate; MatterFile | 2015-present; passage counts verified for 2023-2025 (243/183/211 ordinances). | amount_basis=actual; budget_frame=governance; period_type=calendar_year; period_status=actualized; unit=count; government_scope=city; geography_basis=resident_jurisdiction; comparability_notes=Matter-type vocabularies are client-specific literals (Seattle 'Ordinance (Ord)' vs KC bare 'Ordinance'); never share type strings across clients.; Passage counts measure legislative throughput, not policy outcomes. | primary_measure; validation_checks.ordinances_passed_2023; validation_checks.ordinances_passed_2024 | Passed legislation is typed 'Ordinance (Ord)' - never query passed Council Bills by their CB type.; MatterPassedDate is the completion (signature) date, not the council floor-vote date; floor votes live in matter histories.; Counting requires exhaustive $skip paging (no server-side count).; Divided-vote example verified: CB 121130 / Ord 127379 passed 6-2 (Lin, Rivera opposed). |
 | City of Seattle | `seattle.crime_offenses` | `public_safety_crime.offenses` | `supported` | row_count_aggregations | offense_date; report_date_time; offense_category; offense_sub_category; nibrs_offense_code; precinct; neighborhood; beat | Offense-grain NIBRS data, report dates 2008 through present (daily refresh); occurrence dates reach back further for late-reported crimes. | amount_basis=actual; budget_frame=public_safety; period_type=calendar_year; period_status=partial_current_period; unit=count; government_scope=city; geography_basis=resident_jurisdiction; comparability_notes=Offense counts are events, never dollars; only compose with budget series as separate labeled trends.; Never compare against pre-2019 UCR-published statistics (NIBRS restatement).; Counts reclassify retroactively; re-run, do not reuse, historical figures. | primary_measure; validation_checks.offenses_2025_by_offense_date; validation_checks.offenses_2025_property | NIBRS offense grain: one report_number can carry multiple offense rows; never call these incidents.; Counts are finalized-report only and RECLASSIFY retroactively; recent months undercount and history is not immutable.; offense_date (occurrence) vs report_date_time (reporting) differ; name which clock every count uses.; offense_category has only 3 buckets and ~46% lands in ALL OTHER; use offense_sub_category for anything meaningful.; 14.5% of rows have fully redacted locations (person/society crimes); geographic breakdowns undercount those categories. |
 | City of Seattle | `seattle.crime_offenses` | `budget_finance.operating_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no budget or finance data; this is a public_safety dataset. |
 | City of Seattle | `seattle.crime_offenses` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no budget or finance data; this is a public_safety dataset. |
@@ -63,6 +67,8 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 | City of Seattle | `seattle.operating_budget` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: revenue analysis beyond operating-budget fund/accounting context is not supported. |
 | City of Seattle | `seattle.operating_budget` | `workforce.budgeted_fte` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: staffing, headcount, FTE, vacancy, and personnel roster claims are not supported. |
 | City of Seattle | `seattle.operating_budget` | `budget_finance.actual_spending_checkbook` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: actual spending, payments, invoices, checkbook transactions, and procurement activity are not supported. |
+| City of Seattle | `seattle.service_request_tracking` | `service_requests_311.status_tracking` | `supported` | days_to_close | servicerequestnumber; servicerequesttype; statuscategory; updateddate | 2023-01-01 to present (daily refresh); NOTHING before 2023. | amount_basis=actual; budget_frame=service_requests; period_type=calendar_year; period_status=actualized; unit=count; government_scope=city; geography_basis=resident_jurisdiction; comparability_notes=Days-to-close is whole-day grain (date-level timestamps).; Never compare closure times across types with different transfer rates without stating the pseudo-closure share.; Pilot dataset: fingerprints can jump on restatement without semantic change. | primary_measure; validation_checks.closed_rows_updated_2024; validation_checks.illegal_dumping_median_days_2024 | Pilot scope: 5 request types only; Streetlight Repair is unsafe (9.4% join coverage); most request types have no tracking at all.; Closure is a workflow state, not resolution - transfer pseudo-closures are 25.4% of 2024 Illegal Dumping closures and excluding them raises the median 6 to 7 days.; Dedup before computing: literal duplicate rows exist; take min(closed date) per request. |
+| City of Seattle | `seattle.service_request_tracking` | `service_requests_311.requests` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: status updates only; request volumes/types/geography live in seattle.service_requests. |
 | City of Seattle | `seattle.service_requests` | `service_requests_311.requests` | `supported` | row_count_aggregations | createddate; webintakeservicerequests; departmentname; methodreceivedname; servicerequeststatusname; councildistrict; policeprecinct; zipcode | Service requests 2013 through present (daily refresh). | amount_basis=actual; budget_frame=service_requests; period_type=calendar_year; period_status=partial_current_period; unit=count; government_scope=city; geography_basis=resident_jurisdiction; comparability_notes=Request counts are events, never dollars.; Never sum with the standalone per-type request datasets (they overlap this one).; Volume changes can reflect app adoption and reporting propensity, not conditions. | primary_measure; validation_checks.requests_2025; validation_checks.requests_2024 | Duplicates are flagged, not removed (~3.6%); filter duplicate statuses for distinct-issue counts.; No closed-date field: closure-latency questions are out of scope for this source.; Channel mix reflects system migrations, not resident behavior.; Report volume is reporting propensity, not the amount of the underlying problem. |
 | City of Seattle | `seattle.service_requests` | `budget_finance.operating_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no budget or finance data; this is a service_requests dataset. |
 | City of Seattle | `seattle.service_requests` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no budget or finance data; this is a service_requests dataset. |
@@ -118,6 +124,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Bellevue School District | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Bellevue School District | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Bellevue School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Bellevue School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -132,6 +140,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Everett | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Everett | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Everett | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -146,6 +156,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Evergreen School District (Clark County) | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Evergreen School District (Clark County) | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Evergreen School District (Clark County) | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -160,6 +172,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Evergreen School District (Clark County) | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Evergreen School District (Clark County) | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Evergreen School District (Clark County) | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Evergreen School District (Clark County) | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -174,6 +188,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Federal Way School District | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Federal Way School District | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Federal Way School District | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Federal Way School District | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Federal Way School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Federal Way School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Federal Way School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Federal Way School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -188,6 +204,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Highline School District | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Highline School District | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Highline School District | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Highline School District | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Highline School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Highline School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Highline School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Highline School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -202,6 +220,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | King County Regional Homelessness Authority | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| King County Regional Homelessness Authority | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| King County Regional Homelessness Authority | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -216,6 +236,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Kent School District (King County) | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Kent School District (King County) | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Kent School District (King County) | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Kent School District (King County) | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Kent School District (King County) | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Kent School District (King County) | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Kent School District (King County) | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Kent School District (King County) | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -230,6 +252,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | King County, Washington | `budget_finance.audited_budget_vs_actual` | `supported` | king_county.acfr_budget_vs_actual | At least one reviewed source supports this category. |
 | King County, Washington | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| King County, Washington | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| King County, Washington | `governance_meetings.legislation` | `supported` | king_county.council_actions | At least one reviewed source supports this category. |
 | King County, Washington | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -244,6 +268,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Lake Washington School District | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Lake Washington School District | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Lake Washington School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Lake Washington School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -258,6 +284,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Pierce County, Washington | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Pierce County, Washington | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Pierce County, Washington | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -272,6 +300,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Renton School District | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Renton School District | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Renton School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Renton School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -285,7 +315,9 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Seattle | `workforce.employee_wages` | `supported` | seattle.wage_data | At least one reviewed source supports this category. |
 | City of Seattle | `budget_finance.audited_budget_vs_actual` | `supported` | seattle.acfr_budget_vs_actual | At least one reviewed source supports this category. |
 | City of Seattle | `public_safety_crime.offenses` | `supported` | seattle.crime_offenses | At least one reviewed source supports this category. |
-| City of Seattle | `service_requests_311.requests` | `supported` | seattle.service_requests | At least one reviewed source supports this category. |
+| City of Seattle | `service_requests_311.requests` | `supported` | seattle.service_request_tracking; seattle.service_requests | At least one reviewed source supports this category. |
+| City of Seattle | `service_requests_311.status_tracking` | `supported` | seattle.service_request_tracking | At least one reviewed source supports this category. |
+| City of Seattle | `governance_meetings.legislation` | `supported` | seattle.council_actions | At least one reviewed source supports this category. |
 | City of Seattle | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Seattle | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Seattle | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -300,6 +332,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Seattle School District No. 1 | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Seattle School District No. 1 | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Seattle School District No. 1 | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -314,6 +348,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Seattle School District No. 1 | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Seattle School District No. 1 | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Seattle School District No. 1 | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Seattle School District No. 1 | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -328,6 +364,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Snohomish County, Washington | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Snohomish County, Washington | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Snohomish County, Washington | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -342,6 +380,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Sound Transit | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Sound Transit | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Sound Transit | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -356,6 +396,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Spokane | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Spokane | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Spokane | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -370,6 +412,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Tacoma | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Tacoma | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Tacoma | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -384,6 +428,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Vancouver | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Vancouver | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Vancouver | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -398,6 +444,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Walla Walla | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Walla Walla | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Walla Walla | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -412,6 +460,8 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Washington State | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| Washington State | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| Washington State | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `transportation_infrastructure.budget` | `supported` | washington.transportation_budget | At least one reviewed source supports this category. |
 | Washington State | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Washington State | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |

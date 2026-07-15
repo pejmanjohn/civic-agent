@@ -161,3 +161,22 @@ category). Ratchets:
 - `wsf-ferries-funding-new-boats`: `unsupported_with_path` -> `exact`
   ($1.166B W0C capital + $776M X00 operating for 2025-27). Caveat
   contract demands the plan-total wall (the 5.25x trap).
+
+## 2026-07-14 - 311 status tracking + Legistar council actions accepted
+
+Both verification probes returned accept-live with end-to-end reproduction
+(`docs/source-probes/seattle-311-status-tracking.md`,
+`docs/source-probes/legistar-council-actions.md`). Promotes
+`service_requests_311.status_tracking` and `governance_meetings.legislation`
+(Seattle + King County cards). Ratchets:
+
+- `capitol-hill-311-illegal-dumping`: `partial` -> `exact` (its ceiling),
+  completing the two-step ratchet begun when the volumes source landed
+  earlier today. The verified answer: Illegal Dumping median days-to-close
+  5 (2023) / 6 (2024) / 7 (2025) - it IS getting slower. Caveat contract
+  flips from the closure-gap refusal to closure-is-not-resolution (25.4%
+  transfer pseudo-closures) plus the 2023-start/pilot-scope wall.
+- `kc-crisis-care-ordinance-attribution`: `unsupported_with_path` ->
+  `partial` (permanent interpretation ceiling - what an ordinance CAUSED
+  is attribution). Caveats now demand context-not-causation and
+  throughput-not-outcomes walls.

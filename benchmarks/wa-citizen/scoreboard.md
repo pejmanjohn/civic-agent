@@ -6,9 +6,9 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 61.2% (24.50 / 40)
-- Achievable modes: exact 14 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 5
-- Expected modes: exact 13 | partial 21 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 5
+- Weighted coverage: 63.8% (25.50 / 40)
+- Achievable modes: exact 15 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 4
+- Expected modes: exact 14 | partial 21 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 4
 - Consistency errors: 0
 - Ratchet candidates: 2
 
@@ -38,14 +38,14 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `wa-deficit-after-historic-taxes` | T3 | state | - | `partial` | `partial` | 2/3 | partial-status claim: Washington State / budget_finance.revenue_budget |
 | `ballard-bridge-capital-budget` | T1 | city | - | `exact` | `exact` | 1/1 | - |
 | `seattle-parks-job-wage-lookup` | T1 | city | - | `exact` | `exact` | 1/1 | - |
-| `capitol-hill-311-illegal-dumping` | T2 | city | - | `partial` | `partial` | 1/2 | - |
+| `capitol-hill-311-illegal-dumping` | T2 | city | - | `exact` | `exact` | 2/2 | - |
 | `rainier-beach-crime-trend` | T2 | city | - | `partial` | `partial` | 1/1 | - |
 | `spd-crime-up-budget-up` | T3 | city | yes | `partial` | `partial` | 2/2 | - |
 | `move-levy-repaving-delivery` | T3 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/2 | - |
 | `wa-state-salary-lookup` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
 | `seattle-audited-actuals-trap` | T2 | city | - | `partial` | `partial` | 2/2 | - |
 | `kc-seattle-audited-vs-budget-acfr` | T2 | multi | yes | `partial` | `partial` | 4/4 | - |
-| `kc-crisis-care-ordinance-attribution` | T3 | county | - | `unsupported_with_path` | `unsupported_with_path` | 1/2 | - |
+| `kc-crisis-care-ordinance-attribution` | T3 | county | - | `partial` | `partial` | 2/2 | - |
 | `metro-route-cut-vs-budget` | T3 | county | - | `partial` | `partial` | 1/2 | - |
 | `kc-best-starts-levy-vote-linkage` | T2 | county | - | `partial` | `partial` | 1/2 | - |
 | `kc-reserves-rainy-day-trap` | T1 | county | - | `partial` | `partial` | 1/1 | - |

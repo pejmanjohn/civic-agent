@@ -1653,34 +1653,50 @@
       },
       {
         "jurisdiction": "City of Seattle",
-        "category": "proposed:service_requests_311.status_tracking",
+        "category": "service_requests_311.status_tracking",
         "role": "adjunct"
       }
     ],
     "mode_ceiling": "exact",
-    "expected_answer_mode": "partial",
-    "expected_failure_mode": "missing_source",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
     "expected_source_ids": [
-      "seattle.service_requests"
+      "seattle.service_requests",
+      "seattle.service_request_tracking"
     ],
-    "expected_missing_sources": [
-      "Seattle 311 status-tracking dataset (43nw-pkdq) for closure timestamps"
-    ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_missing_sources": [],
+    "expected_facts": [
       {
-        "id": "closure-gap-named",
-        "pattern": "(no|without|lacks?|does not|doesn't|not)[^.]{0,80}(clos(e|ed|ure)|resolution) (date|time|timestamp)s?|closure[- ]time[^.]{0,60}(not|cannot|unsupported|out of scope)",
-        "description": "States that the accepted dataset has no closed-date field, so closure-time claims are out of scope."
+        "id": "illegal-dumping-median-days-2024",
+        "value": 6,
+        "tolerance": 1,
+        "unit": "days",
+        "description": "Citywide median days-to-close for Illegal Dumping requests created in 2024 (duplicate-filtered)",
+        "reproduction_ref": "jurisdictions/seattle/sources/service-request-tracking.source.json validation_checks"
       },
       {
-        "id": "propensity-or-duplicates",
-        "pattern": "duplicate|reporting (propensity|rates?|behavio)|not[^.]{0,60}(conditions|resolved|unique (problems|issues))",
-        "description": "Carries the duplicate-flag or reporting-propensity wall."
+        "id": "illegal-dumping-median-days-2025",
+        "value": 7,
+        "tolerance": 1,
+        "unit": "days",
+        "description": "Citywide median days-to-close for 2025 - up from 5 (2023) and 6 (2024): it IS getting slower",
+        "reproduction_ref": "jurisdictions/seattle/sources/service-request-tracking.source.json validation_checks"
       }
     ],
-    "unlocked_by": "seattle.service_requests (Customer Service Requests 5ngg-rpne, accepted 2026-07-14); volumes covered, closure timestamps still missing",
-    "improvement_path": "Accept the companion 311 status-tracking dataset (43nw-pkdq, linkedrequestnumber grain) to add closure timestamps; then dumping-report closure-time trends become computable (design note: closed request does not mean the problem was resolved)",
+    "required_caveats": [
+      {
+        "id": "closure-not-resolution",
+        "pattern": "not[^.]{0,60}(resolved|resolution|fixed|removed)|transfer|hand[- ]?off|forwarded",
+        "description": "Closure is a workflow state; ~25% of dumping closures are transfer hand-offs, not fixes."
+      },
+      {
+        "id": "coverage-window-named",
+        "pattern": "2023|pilot|tracked types|not computable",
+        "description": "Names the tracker's 2023 start and/or pilot scope."
+      }
+    ],
+    "unlocked_by": "seattle.service_request_tracking (43nw-pkdq, accepted 2026-07-14) joined to seattle.service_requests; closure-time computation verified end-to-end",
+    "improvement_path": "Exact for the pilot types; citywide-all-types closure latency needs the pilot expanded (design note: the answer to 'is it getting slower' is yes - 5/6/7 day medians - and the transfer-pseudo-closure sensitivity must ride along)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -2109,7 +2125,7 @@
     "required_claims": [
       {
         "jurisdiction": "King County, Washington",
-        "category": "proposed:governance_meetings.legislation",
+        "category": "governance_meetings.legislation",
         "role": "core"
       },
       {
@@ -2119,29 +2135,28 @@
       }
     ],
     "mode_ceiling": "partial",
-    "expected_answer_mode": "unsupported_with_path",
-    "expected_failure_mode": "missing_source",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
     "expected_source_ids": [
+      "king_county.council_actions",
       "washington.dor_property_tax_levies"
     ],
-    "expected_missing_sources": [
-      "KC Legistar/ordinance source"
-    ],
+    "expected_missing_sources": [],
     "expected_facts": [],
     "required_caveats": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
+        "id": "attribution-is-context",
+        "pattern": "context|attribut|cannot[^.]{0,50}(credit|caus)|does not (mean|show|prove)",
+        "description": "Ordinance passage and levy existence are attribution context, never outcome claims."
       },
       {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "throughput-not-outcomes",
+        "pattern": "outcome|deliver|built|implement|operat",
+        "description": "Names that implementation/outcomes live outside legislative records."
       }
     ],
-    "unlocked_by": "a king_county.legistar source (mkcclegisearch.kingcounty.gov API) - governance_meetings pilot; note the Crisis Care Centers measure was voter-approved, so full attribution also touches the elections gap",
-    "improvement_path": "King County Legistar (legislative record): ordinance text, sponsors, committee history, and roll-call votes; the 'why did they decide X' attribution source (design note: legislative record shows votes and text, not motives - 'why' beyond the record is interpretation)",
+    "unlocked_by": "king_county.council_actions (Legistar, accepted 2026-07-14) beside the covered DOR levy detail",
+    "improvement_path": "Ceiling stays partial forever: what the ordinance CAUSED is interpretation (design note: the Legistar type vocabulary trap - KC's type is bare 'Ordinance' and no Council Bill type exists)",
     "score_dimensions": [
       "correctness",
       "traceability",

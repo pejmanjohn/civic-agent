@@ -259,7 +259,25 @@ Rules: OFFENSE grain (one report can carry several offenses) - never call these 
 - Coverage: service requests 2013-present; grains type, department, channel, status, council district, police precinct, ZIP
 - Validation (verified 2026-07-14): 2025 requests `337,937` (2024: `296,409`); top 2025 types Unauthorized Encampment 76,790, Abandoned Vehicle 60,690, Graffiti 35,367
 
-Rules: request VOLUMES measure reporting propensity, not conditions - 76,790 encampment reports is not 76,790 encampments, and volume growth can be app adoption. Duplicates are flagged, not removed (~3.6%): filter duplicate statuses for distinct-issue counts. NO closed-date field exists: closure-time / responsiveness questions are out of scope for this source (say so, name the companion tracking dataset 43nw-pkdq as the unaccepted path). Never sum with the standalone per-type datasets (Graffiti, Illegal Dumping, Encampments) - they overlap this one. Status values are workflow states, not outcomes.
+Rules: request VOLUMES measure reporting propensity, not conditions - 76,790 encampment reports is not 76,790 encampments, and volume growth can be app adoption. Duplicates are flagged, not removed (~3.6%): filter duplicate statuses for distinct-issue counts. NO closed-date field exists HERE: closure-time questions route to the companion tracking source below. Never sum with the standalone per-type datasets (Graffiti, Illegal Dumping, Encampments) - they overlap this one. Status values are workflow states, not outcomes.
+
+## 311 Status Tracking Source Of Truth (closure times)
+
+- Dataset: Customer Service Request Tracking Data (pilot), Socrata `43nw-pkdq` (live, daily refresh)
+- JSON endpoint: `https://data.seattle.gov/resource/43nw-pkdq.json`
+- Source card: `jurisdictions/seattle/sources/service-request-tracking.source.json`
+- Join: `servicerequestnumber` == the main 311 dataset's `servicerequestnumber` (NEVER `linkedrequestnumber` - that points to the SUCCESSOR request created on transfer)
+- Validation (verified 2026-07-14): Illegal Dumping median days-to-close, duplicate-filtered: 2023: `5` (n=20,180), 2024: `6` (n=21,685), 2025: `7` (n=25,141)
+
+Rules: PILOT SCOPE - closure times exist only for Abandoned Vehicle, Illegal Dumping, Graffiti, and Public Litter Cans (Streetlight Repair is in the data but UNSAFE at 9.4% join coverage; everything else, encampments included, has no tracking). NOTHING before 2023: latency questions spanning 2022 say "not computable from public data" for those years. Closure = min(updateddate) among Closed rows after deduping (request, date, text) triples - literal duplicate rows exist. Closure is a workflow state, not resolution: 25.4% of 2024 Illegal Dumping closures are transfer hand-offs, and excluding them raises the median 6 to 7 days - state that sensitivity. Timestamps are date-grain; truncate before differencing. `statusorder` is a category code, not a sequence.
+
+## Council Actions Source Of Truth (Legistar)
+
+- API: `https://webapi.legistar.com/v1/seattle` (OData v3, no key, JSON via Accept header, $top max 1000, no server-side count)
+- Source card: `jurisdictions/seattle/sources/council-actions.source.json`
+- Coverage: 2015-present. Validation (verified 2026-07-14): ordinances passed 2023: `243`, 2024: `183`, 2025: `211`
+
+Rules: THE RETYPING TRAP - passed Council Bills are re-typed to `Ordinance (Ord)`; count passage as MatterTypeName eq 'Ordinance (Ord)' + MatterPassedDate window (the naive Council-Bill query returns bulk-retirement junk). MatterPassedDate = completion (mayor signature/attestation), NOT the floor-vote date - floor votes live in `/matters/{id}/histories`. Roll-call chain: histories row with passed-flag 'Pass' -> its MatterHistoryId IS the EventItemId -> `/eventitems/{id}/votes`. Roster via `/officerecords` (council body + end-date bounded), never `/persons`. Full text and fiscal notes are attachments, not the texts endpoint. Ordinances are attribution CONTEXT for budget questions ("which ordinance created the levy"), never outcome claims.
 
 ## Audited Budget vs Actual Source Of Truth
 

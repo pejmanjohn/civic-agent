@@ -494,6 +494,35 @@ def check_seattle_crime_offenses(card: dict) -> list[dict]:
     ]
 
 
+def check_seattle_service_request_tracking(card: dict) -> list[dict]:
+    """Pilot tracker: closed-2024 row count is the fingerprint. Loose 1%
+    tolerance - the ETL emits literal duplicate rows and can churn counts
+    without semantic change."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["closed_rows_updated_2024"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(servicerequestnumber) as n",
+            "$where": "statuscategory='Closed' and updateddate between "
+            "'2024-01-01T00:00:00' and '2024-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.311_tracking_2024", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.311_tracking_closed_2024_rows",
+            "ok" if relative <= 0.01 else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%} (pilot ETL churn tolerance 1%)",
+        )
+    ]
+
+
 def check_seattle_service_requests(card: dict) -> list[dict]:
     """Closed-year request count; 311 history is stable, so movement beyond
     the standard tolerance means a backfill or re-platform."""
@@ -534,11 +563,14 @@ LIVE_CHECKS = {
     "seattle.wage_data": check_seattle_wage_data,
     "seattle.crime_offenses": check_seattle_crime_offenses,
     "seattle.service_requests": check_seattle_service_requests,
+    "seattle.service_request_tracking": check_seattle_service_request_tracking,
 }
 
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness
 # signal; their staleness is tracked by data-through boundaries in wa20.py.
 SKIP_REASONS = {
+    "seattle.council_actions": "Legistar OData needs a JSON Accept-header client; fingerprint (2024 ordinances = 183) verified manually - drift check pending an http path that sets headers.",
+    "king_county.council_actions": "Legistar OData needs a JSON Accept-header client; fingerprint (2025 ordinances = 161) verified manually - drift check pending an http path that sets headers.",
     "washington.capital_budget": "Power BI resource keys rotate and version sets roll over; refresh = rerun the extractor live (it fails loudly on drift).",
     "washington.transportation_budget": "Power BI ENACTED version revises in place (CreateDate is the tell, recorded in the snapshot); rerun the extractor live to detect.",
     "washington.ospi_enrollment": "OSPI Drupal URLs mutate in place with yearly slug drift; manual refresh via the SAFS listing page (monthly in-year, finals each fall).",

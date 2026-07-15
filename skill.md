@@ -98,7 +98,8 @@ Triggers:
 - Seattle CAPITAL budget: bridges, facilities, CIP projects (seattle.capital_budget, FY2018-FY2026)
 - Seattle city employee pay: wages by department or job title (seattle.wage_data, aggregate grain by default)
 - Seattle crime: reported offenses, neighborhood/precinct trends (seattle.crime_offenses, 2008-present, offense grain, NIBRS walls)
-- Seattle 311: service requests, illegal dumping, graffiti, abandoned vehicles, encampment reports (seattle.service_requests, 2013-present; volumes only - no closure times)
+- Seattle 311: service requests, illegal dumping, graffiti, abandoned vehicles, encampment reports (seattle.service_requests, 2013-present volumes; closure times via seattle.service_request_tracking, 2023+, pilot types only)
+- Seattle council votes and ordinances: what council passed, how a councilmember voted (seattle.council_actions, Legistar 2015-present; passed bills are re-typed to Ordinance)
 - Seattle audited budget vs actual: did the city over/underspend (seattle.acfr_budget_vs_actual, FY2025 ACFR, budgetary basis, expenditures include encumbrances)
 
 ### King County
@@ -118,6 +119,7 @@ Triggers:
 - DCHS / DNRP / Metro Transit / Public Health / Sheriff's Office budget questions
 - King County 2017-2027 countywide budget trend questions
 - King County audited budget vs actual / did the county overspend (king_county.acfr_budget_vs_actual, 2023-24 biennium ACFR, budgetary basis, even-year editions only)
+- King County council votes and ordinances (king_county.council_actions, Legistar 2015-present; type is bare 'Ordinance', no Council Bill type exists)
 
 Boundaries:
 

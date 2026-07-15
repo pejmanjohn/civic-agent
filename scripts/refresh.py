@@ -95,6 +95,18 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "Live tier - daily refresh; drift beyond tolerance on the closed-2024 count means a backfill or re-platform - re-probe before trusting history.",
     },
+    "seattle.service_request_tracking": {
+        "commands": [],
+        "notes": "Live tier - daily refresh; pilot dataset, so drift beyond the 1% tolerance means restatement or scope change - re-probe before trusting closure-time history.",
+    },
+    "seattle.council_actions": {
+        "commands": [],
+        "notes": "Live tier - continuously updated; closed-year passage counts (2024: 183) are the fingerprint to re-verify.",
+    },
+    "king_county.council_actions": {
+        "commands": [],
+        "notes": "Live tier - continuously updated; closed-year passage counts (2025: 161) are the fingerprint to re-verify.",
+    },
     "washington.capital_budget": {
         "commands": [["python3", "jurisdictions/washington/scripts/extract_capital_budget.py", "--live"]],
         "notes": "Live Power BI replay; 22 enforced checks fail loudly on version drift or key rotation. A new supplemental adds a version (pins are date strings) - update the pinned version dates in the extractor and card, then re-run.",

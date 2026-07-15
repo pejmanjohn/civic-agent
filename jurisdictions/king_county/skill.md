@@ -202,6 +202,14 @@ Separate budget facts from interpretation. If a claim uses "spent," "collected,"
 
 Rules: this is the ONLY over/underspend surface for King County - budgeted sources cannot answer "did they spend it" and FIT filed totals are a different basis, never a substitute. Budgetary basis, not GAAP. THE BIENNIAL TRAP: actuals are biennium-cumulative; only even-year ACFRs are decision-grade, and the next update is the FY2026 ACFR (~mid-2027) - say so on freshness questions. Never merge these totals arithmetically with dashboard budget figures; present side by side with bases labeled.
 
+## Council Actions Source Of Truth (Legistar)
+
+- API: `https://webapi.legistar.com/v1/kingcounty` (OData v3, no key, JSON via Accept header, $top max 1000, no server-side count)
+- Source card: `jurisdictions/king_county/sources/council-actions.source.json`
+- Coverage: 2015-present. Validation (verified 2026-07-14): ordinances passed 2025: `161`
+
+Rules: KC's type vocabulary differs from Seattle's - the type is bare `Ordinance` (no parenthetical suffix) and KC has NO 'Council Bill' type at all (37 types incl. Motion, R&R, district types). MatterPassedDate = completion date, not the floor vote (floor votes live in matter histories; roll-call chain verified: histories passed-row MatterHistoryId == EventItemId -> /eventitems/{id}/votes). Ordinance passage is attribution CONTEXT (which ordinance created Best Starts for Kids), never an outcome claim.
+
 ## Interpretation Rules
 
 - Use "budgeted expenditure" or "dashboard expenditure budget," not actual spending.
