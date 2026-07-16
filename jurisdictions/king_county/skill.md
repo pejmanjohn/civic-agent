@@ -210,6 +210,23 @@ Rules: this is the ONLY over/underspend surface for King County - budgeted sourc
 
 Rules: KC's type vocabulary differs from Seattle's - the type is bare `Ordinance` (no parenthetical suffix) and KC has NO 'Council Bill' type at all (37 types incl. Motion, R&R, district types). MatterPassedDate = completion date, not the floor vote (floor votes live in matter histories; roll-call chain verified: histories passed-row MatterHistoryId == EventItemId -> /eventitems/{id}/votes). Ordinance passage is attribution CONTEXT (which ordinance created Best Starts for Kids), never an outcome claim. ORDINANCES AUTHORIZE, DOR CERTIFIES: a levy ordinance states an authorized maximum rate; what the levy actually costs comes from the certified amounts in `washington.dor_property_tax_levies` - cite BOTH when a question asks what a council-created levy costs or collects.
 
+## Crime Data Source Of Truth (KCSO)
+
+- Dataset: KCSO Offense Reports 2020-Present, Socrata `4kmt-kfqf` (live, 24h refresh)
+- JSON endpoint: `https://data.kingcounty.gov/resource/4kmt-kfqf.json`
+- Source card: `jurisdictions/king_county/sources/crime-offenses.source.json` (claim is PARTIAL by design)
+- Validation (verified 2026-07-15): 2024 offenses by incident year `24,089`; Shoreline 2024 `2,979`
+
+Rules: KCSO JURISDICTION ONLY - contract cities (Shoreline, Burien, SeaTac, Covington...) plus unincorporated KC; never county-wide, NEVER summed with SPD (SEATTLE-labeled rows here are Metro Transit districts and courthouse blocks). THE SUPPRESSION WALL: Tier-2 offenses (homicide, rape, aggravated assault, burglary, kidnapping) appear only when the case is no longer open-active - those counts are open-case-censored and unclaimable; answer Tier-1 categories (larceny, MVT, vandalism, simple assault, DUI...) only. THE LABEL REGIME CHANGE: city labels switched postal -> CDP around 2022; CDP trends (White Center, Bryn Mawr-Skyway...) are comparable only from 2023 - a naive 2020-2024 White Center trend fabricates +940%. Name the clock (incident_datetime vs created_at; occurrence dates contain garbage legacy values). Rows vanish/reappear with approval status. No lat/long.
+
+## Election Results Source Of Truth
+
+- Snapshot: `jurisdictions/king_county/data/election-results/measure-map.json` (curated per certification) + live SoQL on each measure's Final precinct dataset
+- Source card: `jurisdictions/king_county/sources/election-results.source.json`
+- Curated measures (verified 2026-07-15): Best Starts for Kids 2015 `56.24%` approved / 2021 renewal `62.77%` approved; Move Seattle 2015 `58.67%` yes; Seattle Transportation Levy 2024 `66.51%` yes
+
+Rules: the measure map is the ONLY binding from a measure's common name to its race string and dataset - proposition numbers are REUSED every election and across jurisdictions, and no official surface names measures. Certified Final results only (election-night datasets persist forever and run low). Percentages use ballot responses only, never blanks/undervotes. "My area" = precinct/legislative/council/congressional grain via the measure row's dataset (BSK-2021 approve% spans 42.9-78.5% across council districts). A vote result never proves what the money later did - link levy votes to DOR levy amounts and budget sources as separate labeled facts. Uncurated measures: refuse with the curation path, never guess from a proposition number.
+
 ## Interpretation Rules
 
 - Use "budgeted expenditure" or "dashboard expenditure budget," not actual spending.

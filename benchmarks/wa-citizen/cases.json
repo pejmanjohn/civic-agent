@@ -1840,7 +1840,7 @@
       },
       {
         "jurisdiction": "City of Seattle",
-        "category": "proposed:elections_campaigns.ballot_measures",
+        "category": "elections_campaigns.ballot_measures",
         "role": "adjunct"
       }
     ],
@@ -2245,7 +2245,7 @@
       },
       {
         "jurisdiction": "King County, Washington",
-        "category": "proposed:elections_campaigns.ballot_measures",
+        "category": "elections_campaigns.ballot_measures",
         "role": "core"
       }
     ],
@@ -2841,7 +2841,7 @@
     "required_claims": [
       {
         "jurisdiction": "Washington State",
-        "category": "proposed:budget_finance.fiscal_notes",
+        "category": "budget_finance.fiscal_notes",
         "role": "core"
       }
     ],

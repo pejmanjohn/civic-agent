@@ -257,3 +257,16 @@ both ACFR facts. Residue:
   follow-the-capture rule). Verified: Redmond ~$2,842 vs Kirkland ~$2,387
   per resident on nearly identical totals - the gap is the denominator.
   Ceiling stays exact pending a FIT category drill-down claim.
+
+## 2026-07-15 - KCSO crime, fiscal notes, election results accepted
+
+Three probe verdicts land as sources (docs/source-probes/
+kcso-fiscalnotes-elections.md): king_county.crime_offenses (PARTIAL
+claim by design - Tier-2 suppression), washington.fiscal_notes
+(on-demand lookup), king_county.election_results (curated measure map,
+4 verified measures). Categories budget_finance.fiscal_notes and
+elections_campaigns.ballot_measures promote; proposed: prefixes dropped
+on wa-fiscal-note-bill-cost, kc-best-starts-levy-vote-linkage, and
+move-levy-repaving-delivery. Expectations UNCHANGED this entry: per the
+follow-the-capture rule, ratchets wait for captured answers (Tier 0 now
+flags these as ratchet candidates - that is the queue, not the ratchet).

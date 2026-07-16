@@ -80,6 +80,8 @@ Use King County for:
 - King County 2017-2027 countywide budget trend questions
 - King County audited budget vs actual / did the county overspend (king_county.acfr_budget_vs_actual, 2023-24 biennium ACFR, budgetary basis, even-year editions only)
 - King County council votes and ordinances (king_county.council_actions, Legistar 2015-present; type is bare 'Ordinance', no Council Bill type exists)
+- King County / Shoreline / Burien / SeaTac crime trends (king_county.crime_offenses, KCSO 2020-present; Tier-1 offenses only - homicide/burglary counts are open-case-censored; never additive with SPD)
+- King County ballot measures: Best Starts for Kids, levy votes, "how did my area vote" (king_county.election_results, curated certified measures + precinct drill-down)
 
 Do not use King County for actual spending, actual revenue collected, payments, procurement, personnel rosters, Seattle budget analysis, Washington state budget analysis, or cross-jurisdiction comparison.
 
@@ -142,6 +144,7 @@ Use Washington for:
 
 - Filed annual actuals for reviewed local governments via washington.fit_filed_actuals (Spokane, Tacoma, Walla Walla, Vancouver, Everett, Bellevue, Redmond, Kirkland, King/Pierce/Snohomish counties, Sound Transit, King County Regional Homelessness Authority, Seattle School District No. 1, Evergreen School District) - "what does my city actually take in and spend", eastside city comparisons per resident (with OFM denominators), school district finances, Sound Transit revenues
 - Property-tax levies statewide via washington.dor_property_tax_levies (certified district levy amounts and rates, due 2024-2025) - "why did my property tax go up", school levy amounts, levy-lid context; district level only, never parcel bills
+- Bill cost/revenue questions ('what would bill X cost or raise') via washington.fiscal_notes (OFM on-demand lookup, 2001-present; Final packages only, estimate framing mandatory)
 - School district enrollment + per-pupil spending via washington.ospi_enrollment (P-223 K-12 FTE, 2001-present) and washington.ospi_per_pupil (F-196 GF actuals + per-pupil on OSPI's own Total Full Enrollment denominator, 2014-15 through 2024-25) - "does Seattle spend more per student than Bellevue", "is my district's enrollment falling"; ALWAYS name the enrollment basis (the two bases differ ~4%)
 
 - Washington state budget

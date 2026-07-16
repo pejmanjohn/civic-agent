@@ -121,6 +121,8 @@ Triggers:
 - King County 2017-2027 countywide budget trend questions
 - King County audited budget vs actual / did the county overspend (king_county.acfr_budget_vs_actual, 2023-24 biennium ACFR, budgetary basis, even-year editions only)
 - King County council votes and ordinances (king_county.council_actions, Legistar 2015-present; type is bare 'Ordinance', no Council Bill type exists)
+- King County / Shoreline / Burien / SeaTac crime trends (king_county.crime_offenses, KCSO 2020-present; Tier-1 offenses only - homicide/burglary counts are open-case-censored; never additive with SPD)
+- King County ballot measures: Best Starts for Kids, levy votes, "how did my area vote" (king_county.election_results, curated certified measures + precinct drill-down)
 
 Boundaries:
 

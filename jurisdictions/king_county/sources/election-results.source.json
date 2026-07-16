@@ -1,0 +1,186 @@
+{
+  "id": "king_county.election_results",
+  "jurisdiction_id": "king_county",
+  "jurisdiction_name": "King County, Washington",
+  "jurisdiction_level": "county",
+  "budget_family": "elections",
+  "provider": "King County Elections (data.kingcounty.gov) + WA Secretary of State",
+  "dataset_name": "KC ballot-measure results (curated measure map + Final precinct datasets)",
+  "access_method": "snapshot_plus_socrata",
+  "coverage_jurisdictions": [
+    {
+      "jurisdiction_id": "king_county",
+      "jurisdiction_name": "King County, Washington"
+    },
+    {
+      "jurisdiction_id": "seattle",
+      "jurisdiction_name": "City of Seattle"
+    }
+  ],
+  "coverage_jurisdictions_note": "Any KC-administered jurisdiction's measures can be added by curating a measure-map row from its certified Final dataset; claimed jurisdictions are those with verified rows.",
+  "storage_policy": {
+    "tier": "checked_in_snapshot",
+    "normal_answer_source": "repo_snapshot",
+    "freshness_check": "manual_snapshot_version",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "normalized_snapshot",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "curate_measure_map_row_after_each_certification"
+  },
+  "freshness": {
+    "data_through": "2024-11-05",
+    "data_through_kind": "date",
+    "observed_at": "2026-07-15",
+    "cadence": {
+      "expected_interval_days": 120,
+      "expected_lag_days": 30,
+      "pattern": "per-election curation after certification (~3 weeks post-election); each election mints NEW Socrata dataset ids that must be discovered and mapped by hand"
+    },
+    "upstream_probe": "none:new dataset ids per election make automatic drift meaningless; coverage lags until the manual curation step runs - the card's data_through IS the honesty signal"
+  },
+  "human_inspection_urls": [
+    {
+      "label": "KC Elections results archive",
+      "url": "https://kingcounty.gov/en/dept/elections/results"
+    },
+    {
+      "label": "WA SoS results archive (2007-2025)",
+      "url": "https://results.vote.wa.gov"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://kingcounty.gov/en/dept/elections/results"
+    ],
+    "machine_access": {
+      "type": "snapshot_plus_socrata",
+      "snapshot": "jurisdictions/king_county/data/election-results/measure-map.json",
+      "drilldown": "live SoQL against the per-election Final precinct dataset named in each measure row",
+      "note": "Only Final/certified datasets back claims; election-night datasets persist forever and are materially lower."
+    },
+    "retrieval_context": {
+      "measure_binding": "no official surface names measures - the curated map is the ONLY binding from common name (Best Starts for Kids) to race string + dataset id",
+      "percentage_rule": "percentages use ballot responses only (Approved+Rejected or Yes+No), never blank/under votes"
+    },
+    "version_boundary": {
+      "coverage": "four verified measures 2015-2024; per-election curation extends",
+      "freshness_check": "manual_snapshot_version"
+    },
+    "row_counts": {
+      "curated_measures": 4
+    },
+    "checks": {
+      "bsk_2021_approved_pct": 62.77,
+      "bsk_2015_approved_pct": 56.24,
+      "seattle_transp_levy_2024_yes_pct": 66.51,
+      "move_seattle_2015_yes_pct": 58.67
+    }
+  },
+  "primary_measure": "certified_vote_counts",
+  "hierarchy_fields": [
+    "measure",
+    "election",
+    "race_string",
+    "countertype",
+    "precinct",
+    "council_district"
+  ],
+  "safe_answer_patterns": [
+    "Certified outcome of a curated measure (approve/reject counts and %), with the certification framing (verified: BSK renewal 62.77% approved Aug 2021; Seattle Transportation Levy 66.51% yes Nov 2024).",
+    "'How did my area vote' at precinct/legislative/county-council/congressional grain via live SoQL on the measure's Final dataset (BSK-2021 approve% spans 42.9%-78.5% across council districts, reconciling exactly).",
+    "Levy vote linked to the levy's budget/levy-detail sources as separate labeled facts (vote result vs certified levy amounts)."
+  ],
+  "not_supported_by_this_source": [
+    "Measures not yet curated into the map (say so and name the curation path - never guess from a proposition number, they are REUSED every election).",
+    "Election-night or in-canvass results (certified Final only).",
+    "Candidate races (measures only, for now).",
+    "Address-to-precinct resolution (users must supply their precinct or district)."
+  ],
+  "coverage_claims": [
+    {
+      "category": "elections_campaigns.ballot_measures",
+      "status": "supported",
+      "measures": [
+        "certified_vote_counts"
+      ],
+      "grains": [
+        "measure",
+        "election",
+        "countertype",
+        "precinct",
+        "council_district"
+      ],
+      "time_coverage": "Curated measures 2015-2024 (BSK original + renewal, Move Seattle, Seattle Transportation Levy); extends per certification.",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.bsk_2021_approved_pct",
+        "validation_checks.seattle_transp_levy_2024_yes_pct"
+      ],
+      "caveats": [
+        "The curated map is the only measure-name binding; proposition numbers are reused across elections and jurisdictions.",
+        "Certified Final results only; percentages use ballot responses, never blanks/undervotes.",
+        "A vote result never proves what the money later did - link to budget/levy sources as separate labeled facts."
+      ],
+      "semantics": {
+        "amount_basis": "actual",
+        "budget_frame": "elections",
+        "period_type": "point_in_time",
+        "period_status": "actualized",
+        "unit": "count",
+        "government_scope": "county",
+        "geography_basis": "resident_jurisdiction",
+        "comparability_notes": [
+          "Turnout differs across election types (Aug primary vs Nov general); never compare approval percentages across elections without saying so.",
+          "Schema drifts per Socrata vintage (column names, all-text typing, countertype labels) - use the reviewed query per measure row."
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "common_name",
+      "type": "text"
+    },
+    {
+      "name": "election",
+      "type": "text"
+    },
+    {
+      "name": "race_string",
+      "type": "text"
+    },
+    {
+      "name": "approved",
+      "type": "number"
+    },
+    {
+      "name": "rejected",
+      "type": "number"
+    },
+    {
+      "name": "approved_pct",
+      "type": "number"
+    },
+    {
+      "name": "final_precinct_dataset",
+      "type": "text"
+    }
+  ],
+  "validation_checks": {
+    "curated_measures": 4,
+    "bsk_2021_approved_pct": 62.77,
+    "bsk_2015_approved_pct": 56.24,
+    "seattle_transp_levy_2024_yes_pct": 66.51,
+    "move_seattle_2015_yes_pct": 58.67
+  },
+  "caveats": [
+    "Triple-cross-verified 2026-07-15 (KC Socrata SoQL aggregates; district rollups reconcile exactly).",
+    "Coverage is curation-bounded: the map extends one row per measure after each certification.",
+    "The 2015 measures exist on NO SoS machine surface (local measures excluded pre-Nov-2016) - KC eCanvass is authoritative."
+  ]
+}

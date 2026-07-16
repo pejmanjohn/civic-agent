@@ -95,6 +95,18 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "Live tier - daily refresh; drift beyond tolerance on the closed-2024 count means a backfill or re-platform - re-probe before trusting history.",
     },
+    "king_county.crime_offenses": {
+        "commands": [],
+        "notes": "Live tier - 24h refresh; closed-year counts churn (rows vanish/reappear with approval status, Tier-2 backfills) - drift uses a 2% tolerance and movement beyond it means re-verify, note, never silently overwrite.",
+    },
+    "washington.fiscal_notes": {
+        "commands": [],
+        "notes": "On-demand lookup; refresh is meaningless (every answer re-searches). If the DoSearch/GetPDF endpoints change shape, re-probe via the /Search/bill/{n}/{code} deep link.",
+    },
+    "king_county.election_results": {
+        "commands": None,
+        "notes": "Manual per-election curation: after certification (~3 weeks post-election), discover the new Final precinct dataset id, verify the measure's race string, add a measure-map row with a provenance query, and bump the card's data_through.",
+    },
     "seattle.service_request_tracking": {
         "commands": [],
         "notes": "Live tier - daily refresh; pilot dataset, so drift beyond the 1% tolerance means restatement or scope change - re-probe before trusting closure-time history.",

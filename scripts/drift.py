@@ -523,6 +523,34 @@ def check_seattle_service_request_tracking(card: dict) -> list[dict]:
     ]
 
 
+def check_kcso_crime_offenses(card: dict) -> list[dict]:
+    """Closed-year offense count; rows vanish/reappear with approval status
+    and Tier-2 backfills, so a wide 2% tolerance separates churn from a
+    restatement."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["offenses_2023_by_incident_year"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(id) as n",
+            "$where": "incident_datetime between '2023-01-01T00:00:00' and '2023-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("king_county.crime_2023", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "king_county.crime_2023_offense_count",
+            "ok" if relative <= 0.02 else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%} (2% churn tolerance)",
+        )
+    ]
+
+
 def check_seattle_service_requests(card: dict) -> list[dict]:
     """Closed-year request count; 311 history is stable, so movement beyond
     the standard tolerance means a backfill or re-platform."""
@@ -564,11 +592,14 @@ LIVE_CHECKS = {
     "seattle.crime_offenses": check_seattle_crime_offenses,
     "seattle.service_requests": check_seattle_service_requests,
     "seattle.service_request_tracking": check_seattle_service_request_tracking,
+    "king_county.crime_offenses": check_kcso_crime_offenses,
 }
 
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness
 # signal; their staleness is tracked by data-through boundaries in wa20.py.
 SKIP_REASONS = {
+    "washington.fiscal_notes": "On-demand lookup source; nothing checked in to drift - every answer re-searches by bill number.",
+    "king_county.election_results": "Certified results are immutable; coverage extends by manual curation and the card's data_through is the honesty signal.",
     "seattle.council_actions": "Legistar OData needs a JSON Accept-header client; fingerprint (2024 ordinances = 183) verified manually - drift check pending an http path that sets headers.",
     "king_county.council_actions": "Legistar OData needs a JSON Accept-header client; fingerprint (2025 ordinances = 161) verified manually - drift check pending an http path that sets headers.",
     "washington.capital_budget": "Power BI resource keys rotate and version sets roll over; refresh = rerun the extractor live (it fails loudly on drift).",

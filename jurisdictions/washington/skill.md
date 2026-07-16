@@ -743,6 +743,15 @@ Rules: ALL amounts are THOUSANDS - convert before quoting. Name the measure (new
 
 Rules: ALL amounts are THOUSANDS. The ENACTED version REVISES IN PLACE on supplementals (snapshot records the model CreateDate as the drift tell); original May-2025 totals are not in the summary model. THE TWO-MODEL WALL: projects-search amounts are multi-biennium LEAP plan totals, NOT biennial appropriations (ferries Program W: $6.1B plan vs $1.166B biennial - 5.25x); label every named-project amount as a plan total. Program codes differ per model (W vs W0C). Appropriations, never delivery or service levels.
 
+## Fiscal Notes Source Of Truth
+
+- Access: on-demand lookup (never bulk) - POST `https://fnspublic.ofm.wa.gov/FNSPublicSearch/DoSearch` (SessionYear = biennium code = (startYear-1887)/2, e.g. 2025-26 -> 69; RequestType=bill, or initiative with SessionYear=all) then GET `/GetPDF?packageID=` and `pdftotext -layout`
+- Source card: `jurisdictions/washington/sources/fiscal-notes.source.json`; coverage 2001-02 through the current biennium
+- Citizen deep link: `https://fnspublic.ofm.wa.gov/FNSPublicSearch/Search/bill/{billNumber}/{bienniumCode}` (the URL bill pages link as "Get fiscal note")
+- Validation (verified 2026-07-15): ESSB 5813 passed-legislature Final = package `75010`: receipts +`$160.9M` FY2026 / +`$321.6M` 2025-27; ten-year FNS066 recomputes cleanly
+
+Rules: VERSION SELECTION is the wall - one bill can carry 17 packages (per version, per amendment, Partial/Final); only `BillType=Final` backs a number, `Qualifier=PL` for enacted bills, and every answer names the version + publish date (a wrong-version distractor exists for 5813: package 74878). These are agency ESTIMATES reviewed by OFM - say "the fiscal note estimates", never "the bill will cost". Receipts and expenditures are separate tables; never net them silently. Indeterminate flags make totals lower bounds. The ten-year table exists ONLY for tax/fee increases (I-960); everything else is a 6-year horizon. Absence of a note is not zero cost. Resolve the current bill version first via wslwebservices.leg.wa.gov GetCurrentStatus.
+
 ## School District Enrollment And Per-Pupil Source Of Truth
 
 Two OSPI checked-in snapshots cover school districts statewide (claims are limited to the statewide row plus the eight validated districts: Seattle 17001, Bellevue 17405, Lake Washington 17414, Kent 17415, Highline 17401, Renton 17403, Federal Way 17210, Evergreen/Clark 06114):

@@ -6,11 +6,11 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 66.2% (26.50 / 40)
-- Achievable modes: exact 16 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 3
+- Weighted coverage: 67.5% (27.00 / 40)
+- Achievable modes: exact 16 | partial 22 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 2
 - Expected modes: exact 13 | partial 24 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 3
 - Consistency errors: 0
-- Ratchet candidates: 3
+- Ratchet candidates: 4
 
 ## Cases
 
@@ -41,13 +41,13 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `capitol-hill-311-illegal-dumping` | T2 | city | - | `exact` | `exact` | 2/2 | - |
 | `rainier-beach-crime-trend` | T2 | city | - | `partial` | `partial` | 1/1 | - |
 | `spd-crime-up-budget-up` | T3 | city | yes | `partial` | `partial` | 2/2 | - |
-| `move-levy-repaving-delivery` | T3 | city | - | `unsupported_with_path` | `unsupported_with_path` | 0/2 | - |
+| `move-levy-repaving-delivery` | T3 | city | - | `unsupported_with_path` | `unsupported_with_path` | 1/2 | - |
 | `wa-state-salary-lookup` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
 | `seattle-audited-actuals-trap` | T2 | city | - | `partial` | `partial` | 2/2 | - |
 | `kc-seattle-audited-vs-budget-acfr` | T2 | multi | yes | `partial` | `partial` | 4/4 | - |
 | `kc-crisis-care-ordinance-attribution` | T3 | county | - | `partial` | `partial` | 2/2 | - |
 | `metro-route-cut-vs-budget` | T3 | county | - | `partial` | `partial` | 1/2 | - |
-| `kc-best-starts-levy-vote-linkage` | T2 | county | - | `partial` | `partial` | 1/2 | - |
+| `kc-best-starts-levy-vote-linkage` | T2 | county | - | `partial` | `partial` | 2/2 | - |
 | `kc-reserves-rainy-day-trap` | T1 | county | - | `partial` | `partial` | 1/1 | - |
 | `bellevue-budget-vs-seattle-per-resident` | T2 | multi | - | `partial` | `partial` | 3/4 | - |
 | `redmond-vs-kirkland-per-resident` | T2 | multi | - | `partial` | `exact` | 4/4 | ratchet candidate: coverage now exceeds expectation |
@@ -55,7 +55,7 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `kent-sd-enrollment-vs-spending` | T3 | school_district | - | `exact` | `exact` | 2/2 | - |
 | `wa-capital-budget-my-area` | T2 | state | - | `partial` | `exact` | 1/1 | ratchet candidate: coverage now exceeds expectation |
 | `wsf-ferries-funding-new-boats` | T1 | state | - | `partial` | `partial` | 1/1 | - |
-| `wa-fiscal-note-bill-cost` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `wa-fiscal-note-bill-cost` | T1 | state | - | `unsupported_with_path` | `partial` | 1/1 | ratchet candidate: coverage now exceeds expectation |
 
 ## Ratchet Candidates
 
@@ -64,6 +64,7 @@ Coverage now exceeds the recorded expectation for these cases. Ratchet the expec
 - `evergreen-schools-cuts`: expected `partial`, achievable `exact`
 - `redmond-vs-kirkland-per-resident`: expected `partial`, achievable `exact`
 - `wa-capital-budget-my-area`: expected `partial`, achievable `exact`
+- `wa-fiscal-note-bill-cost`: expected `unsupported_with_path`, achievable `partial`
 
 ## Stale Sources
 
