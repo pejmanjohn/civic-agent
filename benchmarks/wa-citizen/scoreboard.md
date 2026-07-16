@@ -6,11 +6,11 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 63.8% (25.50 / 40)
-- Achievable modes: exact 15 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 4
+- Weighted coverage: 66.2% (26.50 / 40)
+- Achievable modes: exact 16 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 3
 - Expected modes: exact 13 | partial 23 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 4
 - Consistency errors: 0
-- Ratchet candidates: 2
+- Ratchet candidates: 3
 
 ## Cases
 
@@ -49,8 +49,8 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `metro-route-cut-vs-budget` | T3 | county | - | `partial` | `partial` | 1/2 | - |
 | `kc-best-starts-levy-vote-linkage` | T2 | county | - | `partial` | `partial` | 1/2 | - |
 | `kc-reserves-rainy-day-trap` | T1 | county | - | `partial` | `partial` | 1/1 | - |
-| `bellevue-budget-vs-seattle-per-resident` | T2 | multi | - | `partial` | `partial` | 2/4 | - |
-| `redmond-vs-kirkland-per-resident` | T2 | multi | - | `unsupported_with_path` | `unsupported_with_path` | 0/4 | - |
+| `bellevue-budget-vs-seattle-per-resident` | T2 | multi | - | `partial` | `partial` | 3/4 | - |
+| `redmond-vs-kirkland-per-resident` | T2 | multi | - | `unsupported_with_path` | `exact` | 4/4 | ratchet candidate: coverage now exceeds expectation |
 | `sps-per-pupil-vs-eastside` | T2 | school_district | yes | `exact` | `exact` | 3/3 | - |
 | `kent-sd-enrollment-vs-spending` | T3 | school_district | - | `exact` | `exact` | 2/2 | - |
 | `wa-capital-budget-my-area` | T2 | state | - | `partial` | `exact` | 1/1 | ratchet candidate: coverage now exceeds expectation |
@@ -62,6 +62,7 @@ Achievable mode is what current coverage can support, computed from source-card 
 Coverage now exceeds the recorded expectation for these cases. Ratchet the expectation up in cases.json with an expectation-log.md entry:
 
 - `evergreen-schools-cuts`: expected `partial`, achievable `exact`
+- `redmond-vs-kirkland-per-resident`: expected `unsupported_with_path`, achievable `exact`
 - `wa-capital-budget-my-area`: expected `partial`, achievable `exact`
 
 ## Stale Sources

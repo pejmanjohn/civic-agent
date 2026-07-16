@@ -113,6 +113,22 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 
 | Jurisdiction | Category | Rollup status | Reviewed sources | Notes |
 |---|---|---|---|---|
+| City of Bellevue | `budget_finance.operating_budget` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Bellevue | `budget_finance.revenue_budget` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Bellevue | `workforce.budgeted_fte` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Bellevue | `budget_finance.actual_spending_checkbook` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Bellevue | `budget_finance.filed_annual_actuals` | `supported` | washington.fit_filed_actuals | At least one reviewed source supports this category. |
+| City of Bellevue | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
 | Bellevue School District | `budget_finance.operating_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `budget_finance.revenue_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `workforce.budgeted_fte` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -257,6 +273,22 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | King County, Washington | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
+| City of Kirkland | `budget_finance.operating_budget` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Kirkland | `budget_finance.revenue_budget` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Kirkland | `workforce.budgeted_fte` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Kirkland | `budget_finance.actual_spending_checkbook` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Kirkland | `budget_finance.filed_annual_actuals` | `supported` | washington.fit_filed_actuals | At least one reviewed source supports this category. |
+| City of Kirkland | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
 | Lake Washington School District | `budget_finance.operating_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `budget_finance.revenue_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `workforce.budgeted_fte` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -289,6 +321,22 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Pierce County, Washington | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
+| City of Redmond | `budget_finance.operating_budget` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Redmond | `budget_finance.revenue_budget` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Redmond | `workforce.budgeted_fte` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Redmond | `budget_finance.actual_spending_checkbook` | `unsupported-by-reviewed-source` | washington.fit_filed_actuals | Reviewed source claim is source-scoped; probe another official source before treating this as unavailable. |
+| City of Redmond | `budget_finance.filed_annual_actuals` | `supported` | washington.fit_filed_actuals | At least one reviewed source supports this category. |
+| City of Redmond | `budget_finance.property_tax_levies` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `budget_finance.capital_budget` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `workforce.employee_wages` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `budget_finance.audited_budget_vs_actual` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `public_safety_crime.offenses` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `service_requests_311.requests` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `service_requests_311.status_tracking` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
 | Renton School District | `budget_finance.operating_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `budget_finance.revenue_budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `workforce.budgeted_fte` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -472,6 +520,18 @@ Backlog families are part of the full civic coverage map. They remain not-yet-pr
 
 | Jurisdiction | Backlog family | Rollup status | Common source types |
 |---|---|---|---|
+| City of Bellevue | `population_demographics` | `not-yet-probed` | Census ACS API, official population estimates, local demographic dashboards, planning data portals. |
+| City of Bellevue | `public_safety_crime` | `not-yet-probed` | Police open data, 911/CAD datasets, FBI Crime Data API, public safety dashboards. |
+| City of Bellevue | `transportation_infrastructure` | `not-yet-probed` | DOT dashboards, ArcGIS services, traffic counts, capital project portals. |
+| City of Bellevue | `housing_permitting_land` | `not-yet-probed` | Planning/permitting portals, assessor data, building inspection data, GIS. |
+| City of Bellevue | `procurement_contracts` | `not-yet-probed` | Contract search portals, procurement systems, vendor payment data. |
+| City of Bellevue | `economic_labor_context` | `not-yet-probed` | BLS LAUS, Census, state labor data, economic development dashboards. |
+| City of Bellevue | `health_human_services` | `not-yet-probed` | Health department dashboards, City Health Dashboard, human-services datasets. |
+| City of Bellevue | `environment_climate_utilities` | `not-yet-probed` | Environment dashboards, utility open data, energy benchmarking, climate plans. |
+| City of Bellevue | `service_requests_311` | `not-yet-probed` | 311/service request portals, case-management dashboards, open-data datasets. |
+| City of Bellevue | `performance_outcomes` | `not-yet-probed` | Performance dashboards, strategic plans, What Works Cities-style reporting. |
+| City of Bellevue | `governance_meetings` | `not-yet-probed` | Meeting agendas, minutes, legislative systems, ordinance databases. |
+| City of Bellevue | `elections_campaigns` | `not-yet-probed` | Election offices, campaign-finance portals, ethics datasets. |
 | Bellevue School District | `population_demographics` | `not-yet-probed` | Census ACS API, official population estimates, local demographic dashboards, planning data portals. |
 | Bellevue School District | `public_safety_crime` | `not-yet-probed` | Police open data, 911/CAD datasets, FBI Crime Data API, public safety dashboards. |
 | Bellevue School District | `transportation_infrastructure` | `not-yet-probed` | DOT dashboards, ArcGIS services, traffic counts, capital project portals. |
@@ -580,6 +640,18 @@ Backlog families are part of the full civic coverage map. They remain not-yet-pr
 | King County, Washington | `performance_outcomes` | `not-yet-probed` | Performance dashboards, strategic plans, What Works Cities-style reporting. |
 | King County, Washington | `governance_meetings` | `not-yet-probed` | Meeting agendas, minutes, legislative systems, ordinance databases. |
 | King County, Washington | `elections_campaigns` | `not-yet-probed` | Election offices, campaign-finance portals, ethics datasets. |
+| City of Kirkland | `population_demographics` | `not-yet-probed` | Census ACS API, official population estimates, local demographic dashboards, planning data portals. |
+| City of Kirkland | `public_safety_crime` | `not-yet-probed` | Police open data, 911/CAD datasets, FBI Crime Data API, public safety dashboards. |
+| City of Kirkland | `transportation_infrastructure` | `not-yet-probed` | DOT dashboards, ArcGIS services, traffic counts, capital project portals. |
+| City of Kirkland | `housing_permitting_land` | `not-yet-probed` | Planning/permitting portals, assessor data, building inspection data, GIS. |
+| City of Kirkland | `procurement_contracts` | `not-yet-probed` | Contract search portals, procurement systems, vendor payment data. |
+| City of Kirkland | `economic_labor_context` | `not-yet-probed` | BLS LAUS, Census, state labor data, economic development dashboards. |
+| City of Kirkland | `health_human_services` | `not-yet-probed` | Health department dashboards, City Health Dashboard, human-services datasets. |
+| City of Kirkland | `environment_climate_utilities` | `not-yet-probed` | Environment dashboards, utility open data, energy benchmarking, climate plans. |
+| City of Kirkland | `service_requests_311` | `not-yet-probed` | 311/service request portals, case-management dashboards, open-data datasets. |
+| City of Kirkland | `performance_outcomes` | `not-yet-probed` | Performance dashboards, strategic plans, What Works Cities-style reporting. |
+| City of Kirkland | `governance_meetings` | `not-yet-probed` | Meeting agendas, minutes, legislative systems, ordinance databases. |
+| City of Kirkland | `elections_campaigns` | `not-yet-probed` | Election offices, campaign-finance portals, ethics datasets. |
 | Lake Washington School District | `population_demographics` | `not-yet-probed` | Census ACS API, official population estimates, local demographic dashboards, planning data portals. |
 | Lake Washington School District | `public_safety_crime` | `not-yet-probed` | Police open data, 911/CAD datasets, FBI Crime Data API, public safety dashboards. |
 | Lake Washington School District | `transportation_infrastructure` | `not-yet-probed` | DOT dashboards, ArcGIS services, traffic counts, capital project portals. |
@@ -604,6 +676,18 @@ Backlog families are part of the full civic coverage map. They remain not-yet-pr
 | Pierce County, Washington | `performance_outcomes` | `not-yet-probed` | Performance dashboards, strategic plans, What Works Cities-style reporting. |
 | Pierce County, Washington | `governance_meetings` | `not-yet-probed` | Meeting agendas, minutes, legislative systems, ordinance databases. |
 | Pierce County, Washington | `elections_campaigns` | `not-yet-probed` | Election offices, campaign-finance portals, ethics datasets. |
+| City of Redmond | `population_demographics` | `not-yet-probed` | Census ACS API, official population estimates, local demographic dashboards, planning data portals. |
+| City of Redmond | `public_safety_crime` | `not-yet-probed` | Police open data, 911/CAD datasets, FBI Crime Data API, public safety dashboards. |
+| City of Redmond | `transportation_infrastructure` | `not-yet-probed` | DOT dashboards, ArcGIS services, traffic counts, capital project portals. |
+| City of Redmond | `housing_permitting_land` | `not-yet-probed` | Planning/permitting portals, assessor data, building inspection data, GIS. |
+| City of Redmond | `procurement_contracts` | `not-yet-probed` | Contract search portals, procurement systems, vendor payment data. |
+| City of Redmond | `economic_labor_context` | `not-yet-probed` | BLS LAUS, Census, state labor data, economic development dashboards. |
+| City of Redmond | `health_human_services` | `not-yet-probed` | Health department dashboards, City Health Dashboard, human-services datasets. |
+| City of Redmond | `environment_climate_utilities` | `not-yet-probed` | Environment dashboards, utility open data, energy benchmarking, climate plans. |
+| City of Redmond | `service_requests_311` | `not-yet-probed` | 311/service request portals, case-management dashboards, open-data datasets. |
+| City of Redmond | `performance_outcomes` | `not-yet-probed` | Performance dashboards, strategic plans, What Works Cities-style reporting. |
+| City of Redmond | `governance_meetings` | `not-yet-probed` | Meeting agendas, minutes, legislative systems, ordinance databases. |
+| City of Redmond | `elections_campaigns` | `not-yet-probed` | Election offices, campaign-finance portals, ethics datasets. |
 | Renton School District | `population_demographics` | `not-yet-probed` | Census ACS API, official population estimates, local demographic dashboards, planning data portals. |
 | Renton School District | `public_safety_crime` | `not-yet-probed` | Police open data, 911/CAD datasets, FBI Crime Data API, public safety dashboards. |
 | Renton School District | `transportation_infrastructure` | `not-yet-probed` | DOT dashboards, ArcGIS services, traffic counts, capital project portals. |

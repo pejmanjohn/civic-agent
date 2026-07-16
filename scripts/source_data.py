@@ -1118,6 +1118,17 @@ def validate_washington_fit_snapshot(
             ),
             expected["kcrha_2024_expenditures"],
         )
+        for city_key, city_name in (
+            ("bellevue", "City of Bellevue"),
+            ("redmond", "City of Redmond"),
+            ("kirkland", "City of Kirkland"),
+        ):
+            compare_value(
+                checks,
+                f"{city_key}_2024_revenues",
+                total(governments, city_name, 2024, "total_revenues"),
+                expected[f"{city_key}_2024_revenues"],
+            )
         compare_value(
             checks,
             "seattle_sd_2025_revenues",

@@ -67,6 +67,18 @@
       "jurisdiction_name": "City of Everett"
     },
     {
+      "jurisdiction_id": "bellevue",
+      "jurisdiction_name": "City of Bellevue"
+    },
+    {
+      "jurisdiction_id": "redmond",
+      "jurisdiction_name": "City of Redmond"
+    },
+    {
+      "jurisdiction_id": "kirkland",
+      "jurisdiction_name": "City of Kirkland"
+    },
+    {
       "jurisdiction_id": "king_county",
       "jurisdiction_name": "King County, Washington"
     },
@@ -131,7 +143,7 @@
       "schools_included_years": "2020-2025 (school fiscal years ending Aug 31)"
     },
     "row_counts": {
-      "government_annual_totals": 110,
+      "government_annual_totals": 143,
       "school_district_annual_totals": 12
     },
     "checks": {
@@ -139,6 +151,9 @@
       "spokane_2024_expenditures": 648638448,
       "sound_transit_2024_revenues": 2599304000,
       "kcrha_2024_expenditures": 191618113,
+      "bellevue_2024_revenues": 728857371,
+      "redmond_2024_revenues": 290245671,
+      "kirkland_2024_revenues": 294511388,
       "seattle_sd_2025_revenues": 1518641110.55
     }
   },
@@ -241,12 +256,15 @@
     }
   ],
   "validation_checks": {
-    "government_annual_totals_rows": 110,
+    "government_annual_totals_rows": 143,
     "school_district_annual_totals_rows": 12,
     "spokane_2024_revenues": 729876646,
     "spokane_2024_expenditures": 648638448,
     "sound_transit_2024_revenues": 2599304000,
     "kcrha_2024_expenditures": 191618113,
+    "bellevue_2024_revenues": 728857371,
+    "redmond_2024_revenues": 290245671,
+    "kirkland_2024_revenues": 294511388,
     "seattle_sd_2025_revenues": 1518641110.55
   },
   "caveats": [
