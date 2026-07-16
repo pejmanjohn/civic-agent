@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Extract Seattle's General Fund budgetary comparison (schedule C-1) from the
-ACFR PDF into jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json.
+ACFR PDF into jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json
+(top-line totals) and departments.jsonl (per-department/program expenditure
+rows plus computed department subtotals).
 
-Top-line totals only, budgetary basis, thousands. Two walls travel with every
-number: EXPENDITURES INCLUDE ENCUMBRANCES, and budgetary basis is neither GAAP
-nor the SAO FIT filed basis.
+Budgetary basis, thousands. Two walls travel with every number: EXPENDITURES
+INCLUDE ENCUMBRANCES, and budgetary basis is neither GAAP nor the SAO FIT
+filed basis.
 
 Requires poppler's pdftotext (brew install poppler). Seattle's PDF filename
 convention changes yearly - discover the current link on the landing page,
@@ -27,6 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT_PATH = ROOT / "jurisdictions" / "seattle" / "data" / "acfr-budget-vs-actual" / "summary.json"
+DEPT_OUT_PATH = OUT_PATH.parent / "departments.jsonl"
 LANDING_PAGE = (
     "https://www.seattle.gov/city-finance/financial-and-audit-reports/"
     "annual-financial-reports/annual-comprehensive-financial-report"
@@ -35,6 +38,212 @@ LANDING_PAGE = (
 C1_HEADER = re.compile(r"MAJOR GOVERNMENTAL - GENERAL FUND")
 YEAR_ENDED = re.compile(r"For the Year Ended December 31, (\d{4})")
 NUMBER = re.compile(r"\(?-?[\d,]+\)?|—")
+
+# --- Department-level parsing (C-1 expenditure section) ---------------------
+#
+# Layout: all-caps DEPARTMENT headers (occasionally wrapped onto a second
+# all-caps line, and repeated at page breaks) with indented mixed-case program
+# sub-rows carrying five columns (Original | Final | Change | Actual |
+# Variance). Departments with no program breakdown carry their five values on
+# the header line itself. The PDF prints no per-department subtotals - if it
+# ever starts to ("Total <dept>" rows), the printed values win and computed
+# sums are validated against them.
+
+EXPENDITURE_SECTION_START = "EXPENDITURES AND ENCUMBRANCES"
+EXPENDITURE_SECTION_END = "Total Expenditures and Encumbrances"
+VALUE_TOKEN = re.compile(r"^(?:—|\(?\$?[\d,]+\)?)$")
+PAGE_NOISE = [
+    re.compile(pattern)
+    for pattern in (
+        r"MAJOR GOVERNMENTAL - GENERAL FUND",
+        r"SCHEDULE OF REVENUES",
+        r"^Page \d+ of \d+",
+        r"^For the Year Ended December 31",
+        r"^\(In Thousands\)$",
+        r"^Budgeted Amounts$",
+        r"^Original\s+Final\s+Change\s+Actual\s+Variance$",
+        r"^Required Supplementary Information$",
+        r"^The City of Seattle$",
+        r"^\d+$",
+    )
+]
+PROGRAM_ROW_BAND = (140, 250)  # FY2024 prints 146 program rows, FY2025 163; a dropped page loses ~30
+DEPARTMENT_BAND = (25, 80)
+TOTAL_REL_TOLERANCE = 0.001  # +/-0.1% vs the schedule's printed grand totals
+CROSS_FOOT_TOLERANCE = 1.0  # thousands; printed columns round independently
+
+
+def is_all_caps(name: str) -> bool:
+    return name == name.upper() and any(c.isalpha() for c in name)
+
+
+def split_data_row(stripped: str) -> tuple[str, list[str]]:
+    """Split a C-1 line into (label, trailing value tokens).
+
+    Collects at most five value-shaped tokens from the right so labels that
+    start with numbers ('911 Call Response', '2008 Parks Levy') stay intact.
+    """
+    tokens = stripped.split()
+    values: list[str] = []
+    index = len(tokens)
+    while index > 0 and len(values) < 5 and VALUE_TOKEN.match(tokens[index - 1]):
+        values.append(tokens[index - 1])
+        index -= 1
+    values.reverse()
+    return " ".join(tokens[:index]), values
+
+
+def parse_departments(c1_pages: list[str]) -> dict[str, dict]:
+    """Parse expenditure department/program rows from the C-1 pages.
+
+    Returns an insertion-ordered dict: department name ->
+    {"programs": [(program, [5 values])], "direct": [5 values] | None,
+     "printed_total": [5 values] | None}.
+    """
+    departments: dict[str, dict] = {}
+    in_section = False
+    current: str | None = None
+    header_parts: list[str] = []
+    program_prefix: str | None = None
+
+    def finalize_header() -> None:
+        nonlocal current, header_parts
+        if not header_parts:
+            return
+        name = " ".join(header_parts)
+        header_parts = []
+        # Continuation headers at page breaks reuse the existing entry.
+        departments.setdefault(name, {"programs": [], "direct": None, "printed_total": None})
+        current = name
+
+    for page in c1_pages:
+        for raw_line in page.splitlines():
+            stripped = raw_line.strip()
+            if not stripped:
+                continue
+            if not in_section:
+                if stripped == EXPENDITURE_SECTION_START:
+                    in_section = True
+                continue
+            if stripped.startswith(EXPENDITURE_SECTION_END):
+                if header_parts or program_prefix:
+                    raise SystemExit(
+                        f"C-1 parse: dangling header/program wrap at section end: "
+                        f"{header_parts or program_prefix!r}"
+                    )
+                return departments
+            if any(noise.search(stripped) for noise in PAGE_NOISE):
+                continue
+            label, value_tokens = split_data_row(stripped)
+            if value_tokens and len(value_tokens) != 5:
+                raise SystemExit(f"C-1 parse: expected 5 value columns, got {len(value_tokens)}: {stripped!r}")
+            if value_tokens and not label:
+                raise SystemExit(f"C-1 parse: value row without a label: {stripped!r}")
+            if len(value_tokens) == 5:
+                values = [parse_number(token) for token in value_tokens]
+                if program_prefix is not None:
+                    label = f"{program_prefix} {label}"
+                    program_prefix = None
+                    if current is None:
+                        raise SystemExit(f"C-1 parse: program row before any department: {label!r}")
+                    departments[current]["programs"].append((label, values))
+                elif label.startswith("Total "):
+                    if current is None:
+                        raise SystemExit(f"C-1 parse: printed subtotal outside a department: {label!r}")
+                    departments[current]["printed_total"] = values
+                elif is_all_caps(label):
+                    if header_parts:
+                        raise SystemExit(f"C-1 parse: wrapped header carries values: {label!r}")
+                    entry = departments.setdefault(
+                        label, {"programs": [], "direct": None, "printed_total": None}
+                    )
+                    if entry["direct"] is not None or entry["programs"]:
+                        raise SystemExit(f"C-1 parse: department appears twice with values: {label!r}")
+                    entry["direct"] = values
+                    current = label
+                else:
+                    finalize_header()
+                    if current is None:
+                        raise SystemExit(f"C-1 parse: program row before any department: {label!r}")
+                    if departments[current]["direct"] is not None:
+                        raise SystemExit(
+                            f"C-1 parse: department {current!r} mixes an inline value row with program rows"
+                        )
+                    departments[current]["programs"].append((label, values))
+            elif is_all_caps(label):
+                if program_prefix is not None:
+                    raise SystemExit(f"C-1 parse: program wrap ran into a header: {label!r}")
+                header_parts.append(label)
+            else:
+                finalize_header()
+                if program_prefix is not None:
+                    raise SystemExit(f"C-1 parse: two consecutive program name wraps: {label!r}")
+                program_prefix = label
+    raise SystemExit("C-1 expenditure section end (Total Expenditures and Encumbrances) not found.")
+
+
+def build_department_rows(departments: dict[str, dict]) -> tuple[list[dict], list[str]]:
+    """Flatten parsed departments into JSONL rows plus validation failures."""
+    columns = ("original", "final", "change", "actual", "variance")
+    rows: list[dict] = []
+    failures: list[str] = []
+
+    def make_row(department: str, program: str | None, values: list[float], row_type: str) -> dict:
+        row = {"department": department, "program": program}
+        row.update(dict(zip(columns, values)))
+        row["row_type"] = row_type
+        return row
+
+    for name, entry in departments.items():
+        program_rows: list[tuple[str | None, list[float]]] = []
+        if entry["direct"] is not None:
+            program_rows.append((None, entry["direct"]))
+        program_rows.extend(entry["programs"])
+        if not program_rows:
+            failures.append(f"department {name!r} has no rows")
+            continue
+        for program, values in program_rows:
+            rows.append(make_row(name, program, values, "program"))
+        computed = [sum(values[i] for _, values in program_rows) for i in range(5)]
+        printed = entry["printed_total"]
+        if printed is not None and any(
+            abs(p - c) > CROSS_FOOT_TOLERANCE for p, c in zip(printed, computed)
+        ):
+            failures.append(
+                f"department {name!r} printed subtotal {printed} != computed {computed}"
+            )
+        subtotal = make_row(name, None, printed if printed is not None else computed, "department_total")
+        subtotal["subtotal_source"] = "printed" if printed is not None else "computed"
+        rows.append(subtotal)
+    return rows, failures
+
+
+def validate_departments(rows: list[dict], expenditures: list[float]) -> dict:
+    program_rows = [row for row in rows if row["row_type"] == "program"]
+    department_names = {row["department"] for row in rows if row["row_type"] == "department_total"}
+
+    def sums_to_total(column: str, total_index: int) -> bool:
+        total = expenditures[total_index]
+        summed = sum(row[column] for row in program_rows)
+        return abs(summed - total) <= abs(total) * TOTAL_REL_TOLERANCE
+
+    return {
+        "program_actuals_sum_to_total_expenditures": sums_to_total("actual", 3),
+        "program_originals_sum_to_total_expenditures": sums_to_total("original", 0),
+        "program_finals_sum_to_total_expenditures": sums_to_total("final", 1),
+        "every_row_variance_is_actual_minus_final": all(
+            abs(row["variance"] - (row["actual"] - row["final"])) <= CROSS_FOOT_TOLERANCE
+            for row in rows
+        ),
+        "every_row_change_is_original_minus_final": all(
+            abs(row["change"] - (row["original"] - row["final"])) <= CROSS_FOOT_TOLERANCE
+            for row in rows
+        ),
+        "police_department_present": "POLICE" in department_names,
+        "parks_department_present": any("PARKS" in name for name in department_names),
+        "program_row_count_in_band": PROGRAM_ROW_BAND[0] <= len(program_rows) <= PROGRAM_ROW_BAND[1],
+        "department_count_in_band": DEPARTMENT_BAND[0] <= len(department_names) <= DEPARTMENT_BAND[1],
+    }
 
 
 def parse_number(token: str) -> float:
@@ -104,6 +313,15 @@ def main() -> None:
     if failed:
         raise SystemExit(f"Validation failures: {failed}")
 
+    departments = parse_departments(c1_pages)
+    department_rows, subtotal_failures = build_department_rows(departments)
+    if subtotal_failures:
+        raise SystemExit(f"Department subtotal failures: {subtotal_failures}")
+    department_validations = validate_departments(department_rows, expenditures)
+    failed_departments = [name for name, passed in department_validations.items() if not passed]
+    if failed_departments:
+        raise SystemExit(f"Department validation failures: {failed_departments}")
+
     def row(values: list[float]) -> dict:
         return {
             "original": values[0],
@@ -143,6 +361,22 @@ def main() -> None:
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {OUT_PATH.relative_to(ROOT)} (FY{report_year}, C-1 pages {c1_page_numbers})")
+
+    DEPT_OUT_PATH.write_text(
+        "".join(json.dumps(row) + "\n" for row in department_rows), encoding="utf-8"
+    )
+    program_count = sum(1 for row in department_rows if row["row_type"] == "program")
+    department_count = len(departments)
+    printed_count = sum(
+        1 for row in department_rows if row.get("subtotal_source") == "printed"
+    )
+    subtotal_note = (
+        f"{printed_count} printed subtotals" if printed_count else "no printed subtotals; sums computed"
+    )
+    print(
+        f"Wrote {DEPT_OUT_PATH.relative_to(ROOT)} "
+        f"({program_count} program rows, {department_count} departments, {subtotal_note})"
+    )
 
 
 if __name__ == "__main__":

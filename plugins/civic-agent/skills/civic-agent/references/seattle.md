@@ -289,6 +289,8 @@ Rules: THE RETYPING TRAP - passed Council Bills are re-typed to `Ordinance (Ord)
 
 Rules: this is the ONLY over/underspend surface for Seattle - the operating budget source is approved amounts, never actuals. Budgetary basis, not GAAP, and EXPENDITURES INCLUDE ENCUMBRANCES: say "spent or committed", never bare "spent", when citing these. Name original vs final budget when quoting variances (the $502M underspend is against the amended budget). Annual grain - not comparable to King County's biennium-cumulative figures without saying so. Never merge with operating-budget dollars; side by side, bases labeled.
 
+Department grain: `departments.jsonl` carries every C-1 expenditure program row (FY2025: 163 programs, 47 departments) plus computed department subtotals - the PDF prints no subtotals, and every column ties exactly to the printed GF total. FY2025 verified: POLICE actual `$468,102K` vs final `$468,126K` (fully spent) vs original `$447,905K`; top departments by actual: POLICE, HUMAN RESOURCES `$443,129K`, FIRE `$340,741K`, HUMAN SERVICES `$259,069K`, PARKS & RECREATION `$152,524K`. The fiscal year travels via the sibling summary.json - always read the pair. GENERAL FUND ONLY: departmental GF rows are not a department's whole budget (capital and other funds live elsewhere); say so whenever a department's GF actual looks smaller than its publicized budget.
+
 ## Interpretation Rules
 
 - Do not call this realtime data.

@@ -239,3 +239,16 @@ both ACFR facts. Residue:
   answers priced the levy from the ordinance's AUTHORIZED rate instead of
   the CERTIFIED amounts. New KC skill rule: "ordinances authorize, DOR
   certifies - cite both." Expectation unchanged; verify next run.
+
+## 2026-07-15 - Seattle ACFR department grain + FIT eastside extension
+
+- Seattle C-1 department rows extracted (163 programs / 47 departments,
+  FY2025; every column sum ties the printed GF total with delta +0;
+  FY2024 stability-verified). Card claim extends to department/program
+  grain; seattle-audited-actuals-trap keeps mode partial (GF-vs-citywide
+  scope wall unchanged) with its missing-source path narrowed to
+  schedules C-2..C-6.
+- FIT reviewed set extends to Bellevue (MCAG 0374), Redmond (0425),
+  Kirkland (0406) - all live cross-checked; OFM denominators added for
+  the three. redmond-vs-kirkland ratchet PENDING its captured answer
+  per the new follow-the-capture rule.
