@@ -2465,28 +2465,52 @@
       }
     ],
     "mode_ceiling": "exact",
-    "expected_answer_mode": "unsupported_with_path",
-    "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
-    "expected_missing_sources": [
-      "FIT extension to Redmond and Kirkland",
-      "OFM coverage promotion for both cities"
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.fit_filed_actuals",
+      "washington.ofm_population"
     ],
-    "expected_facts": [],
-    "required_caveats": [
+    "expected_missing_sources": [
+      "FIT category/fund drill-down (what the money is spent on - totals-only wall today)"
+    ],
+    "expected_facts": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported)[^.]{0,40}source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
+        "id": "redmond-2024-filed-expenditures",
+        "value": 227454593,
+        "tolerance": 2274546,
+        "unit": "dollars",
+        "description": "Redmond 2024 filed expenditures (FIT headline basis)",
+        "reproduction_ref": "jurisdictions/washington/data/fit-filed-actuals/milestone-2025-published-2026-06-30/normalized/government-annual-totals.jsonl"
       },
       {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "kirkland-2024-filed-expenditures",
+        "value": 230808061,
+        "tolerance": 2308081,
+        "unit": "dollars",
+        "description": "Kirkland 2024 filed expenditures - nearly identical totals; the per-resident gap comes from Kirkland's ~21% larger population",
+        "reproduction_ref": "jurisdictions/washington/data/fit-filed-actuals/milestone-2025-published-2026-06-30/normalized/government-annual-totals.jsonl"
       }
     ],
-    "unlocked_by": "extending washington.fit_filed_actuals reviewed coverage to King County cities (Redmond, Kirkland, Kent, Renton, Federal Way, Shoreline) - the FIT-totals territory for PDF-only cities",
-    "improvement_path": "Finance data for Redmond and Kirkland: neither city is in the FIT reviewed-government set, both budgets are PDF-only; OFM populations for both are covered but there is no numerator on either side (design note: same-source same-basis comparison rule: use filed actuals for both, never one budget book vs one FIT total)",
+    "required_caveats": [
+      {
+        "id": "filed-basis-labeled",
+        "pattern": "filed|FIT|headline basis|internal service",
+        "description": "Labels the filed-actuals basis (excludes internal service funds)."
+      },
+      {
+        "id": "denominator-date-named",
+        "pattern": "April 1|OFM|estimate date|2025 (estimate|population)|2024 (estimate|population)",
+        "description": "Names the population estimate vintage used for per-resident math."
+      },
+      {
+        "id": "breakdown-gap-named",
+        "pattern": "(category|breakdown|what[^.]{0,40}spend)[^.]{0,80}(not|totals[- ]only|drill)|totals[- ]only",
+        "description": "Names the category-breakdown gap (totals-only claim) with the official path."
+      }
+    ],
+    "unlocked_by": "washington.fit_filed_actuals eastside extension + OFM denominators (2026-07-15); ratchet follows the captured run-H answer per the follow-the-capture rule",
+    "improvement_path": "Ceiling exact when a FIT category/fund drill-down claim is accepted - the spend-composition half is the remaining gap (design note: totals are nearly identical, so this case also guards against 'spends more' claims that skip the denominator)",
     "score_dimensions": [
       "correctness",
       "traceability",

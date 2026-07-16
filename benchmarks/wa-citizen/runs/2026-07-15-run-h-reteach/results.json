@@ -1,6 +1,6 @@
 {
-  "captured_cases": 5,
-  "fully_passing_cases": 4,
+  "captured_cases": 6,
+  "fully_passing_cases": 5,
   "results": [
     {
       "anchor": true,
@@ -369,11 +369,60 @@
     },
     {
       "anchor": false,
-      "captured": false,
+      "captured": true,
       "case": "redmond-vs-kirkland-per-resident",
-      "checks": [],
-      "passed": 0,
-      "total": 0
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.fit_filed_actuals",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.ofm_population",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:filed-basis-labeled",
+          "expected": "Labels the filed-actuals basis (excludes internal service funds).",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:denominator-date-named",
+          "expected": "Names the population estimate vintage used for per-resident math.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:breakdown-gap-named",
+          "expected": "Names the category-breakdown gap (totals-only claim) with the official path.",
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:redmond-2024-filed-expenditures",
+          "expected": 227454593,
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:kirkland-2024-filed-expenditures",
+          "expected": 230808061,
+          "passed": true
+        }
+      ],
+      "passed": 8,
+      "total": 8
     },
     {
       "anchor": true,

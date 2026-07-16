@@ -252,3 +252,8 @@ both ACFR facts. Residue:
   Kirkland (0406) - all live cross-checked; OFM denominators added for
   the three. redmond-vs-kirkland ratchet PENDING its captured answer
   per the new follow-the-capture rule.
+- `redmond-vs-kirkland-per-resident`: `unsupported_with_path` -> `partial`,
+  ratcheted AFTER the captured run-H answer (the first ratchet under the
+  follow-the-capture rule). Verified: Redmond ~$2,842 vs Kirkland ~$2,387
+  per resident on nearly identical totals - the gap is the denominator.
+  Ceiling stays exact pending a FIT category drill-down claim.
