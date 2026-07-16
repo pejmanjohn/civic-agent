@@ -270,3 +270,12 @@ on wa-fiscal-note-bill-cost, kc-best-starts-levy-vote-linkage, and
 move-levy-repaving-delivery. Expectations UNCHANGED this entry: per the
 follow-the-capture rule, ratchets wait for captured answers (Tier 0 now
 flags these as ratchet candidates - that is the queue, not the ratchet).
+- Capture round for the four ratchet candidates (2026-07-15):
+  `wa-fiscal-note-bill-cost` ratchets `unsupported_with_path` -> `exact`
+  (ceiling raised partial -> exact: with the source accepted, answering
+  at the official estimate measure with framing labels is exact per the
+  measure-substitution rule; the captured answer delivered it).
+  `wa-capital-budget-my-area` captured partial AGAIN - the provisional
+  downward adjudication is now capture-confirmed. `evergreen-schools-cuts`
+  and `kc-best-starts-levy-vote-linkage` captured at their existing
+  partial expectations - candidates closed without movement.

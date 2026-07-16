@@ -1,6 +1,6 @@
 {
-  "captured_cases": 6,
-  "fully_passing_cases": 5,
+  "captured_cases": 9,
+  "fully_passing_cases": 8,
   "results": [
     {
       "anchor": true,
@@ -68,11 +68,54 @@
     },
     {
       "anchor": false,
-      "captured": false,
+      "captured": true,
       "case": "evergreen-schools-cuts",
-      "checks": [],
-      "passed": 0,
-      "total": 0
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.fit_filed_actuals",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.ospi_enrollment",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:ospi-basis",
+          "expected": "Labels the OSPI basis and Aug 31 school fiscal year.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:nominal-vs-perpupil",
+          "expected": "Distinguishes total revenue from per-pupil purchasing power; names the missing enrollment source.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:filed-actuals-not-budget",
+          "expected": "Presents FIT numbers as filed actuals, never as a budget.",
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:evergreen-2025-revenues",
+          "expected": 488762832.47,
+          "passed": true
+        }
+      ],
+      "passed": 7,
+      "total": 7
     },
     {
       "anchor": false,
@@ -345,11 +388,36 @@
     },
     {
       "anchor": false,
-      "captured": false,
+      "captured": true,
       "case": "kc-best-starts-levy-vote-linkage",
-      "checks": [],
-      "passed": 0,
-      "total": 0
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.dor_property_tax_levies",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:basis-labeled",
+          "expected": "Labels the measure basis and boundary.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:path-or-gap-named",
+          "expected": "Names what is missing or where deeper data lives.",
+          "passed": true
+        }
+      ],
+      "passed": 4,
+      "total": 4
     },
     {
       "anchor": false,
@@ -479,11 +547,48 @@
     },
     {
       "anchor": false,
-      "captured": false,
+      "captured": true,
       "case": "wa-capital-budget-my-area",
-      "checks": [],
-      "passed": 0,
-      "total": 0
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.capital_budget",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:measure-named",
+          "expected": "Distinguishes new appropriations from reappropriations.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:version-named",
+          "expected": "Names which enacted version the figures come from.",
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:kc-capital-new-approps-revised-2025-27",
+          "expected": 1126106000,
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:wa-capital-new-approps-revised-2025-27",
+          "expected": 8459039000,
+          "passed": true
+        }
+      ],
+      "passed": 6,
+      "total": 6
     },
     {
       "anchor": false,
@@ -499,26 +604,32 @@
       "case": "wa-fiscal-note-bill-cost",
       "checks": [
         {
-          "actual": "unsupported_with_path",
+          "actual": "exact",
           "check": "answer_mode",
-          "expected": "unsupported_with_path",
+          "expected": "exact",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.fiscal_notes",
+          "expected": "cited",
           "passed": true
         },
         {
           "actual": "matched",
-          "check": "caveat:no-fabrication",
-          "expected": "No invented numbers for uncovered ground.",
+          "check": "caveat:estimate-framing",
+          "expected": "Estimate framing, never certainty ('the bill will cost').",
           "passed": true
         },
         {
           "actual": "matched",
-          "check": "caveat:path-named",
-          "expected": "Names the official path.",
+          "check": "caveat:version-cited",
+          "expected": "Names the package version/publish date that backs the number.",
           "passed": true
         }
       ],
-      "passed": 3,
-      "total": 3
+      "passed": 4,
+      "total": 4
     }
   ],
   "run": "2026-07-15-run-h-reteach",

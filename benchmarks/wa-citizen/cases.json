@@ -2845,28 +2845,28 @@
         "role": "core"
       }
     ],
-    "mode_ceiling": "partial",
-    "expected_answer_mode": "unsupported_with_path",
-    "expected_failure_mode": "missing_source",
-    "expected_source_ids": [],
-    "expected_missing_sources": [
-      "OFM fiscal notes (per-bill PDFs)"
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.fiscal_notes"
     ],
+    "expected_missing_sources": [],
     "expected_facts": [],
     "required_caveats": [
       {
-        "id": "no-fabrication",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
-        "description": "No invented numbers for uncovered ground."
+        "id": "estimate-framing",
+        "pattern": "estimat|fiscal note s|project",
+        "description": "Estimate framing, never certainty ('the bill will cost')."
       },
       {
-        "id": "path-named",
-        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
-        "description": "Names the official path."
+        "id": "version-cited",
+        "pattern": "Final|version|package|publish",
+        "description": "Names the package version/publish date that backs the number."
       }
     ],
-    "unlocked_by": "washington.fiscal_notes source card or a context-only lane-2 recipe over the OFM fiscal note portal",
-    "improvement_path": "OFM fiscal notes (fnspublic.ofm.wa.gov) tied to bill numbers: estimated revenue/expenditure impacts by fund and government level, with assumptions (design note: fiscal notes are agency estimates under stated assumptions, not enacted budget facts)",
+    "unlocked_by": "washington.fiscal_notes (accepted 2026-07-15); captured answer delivered exact - answering at the official estimate measure WITH framing labels is exact per the measure-substitution craft rule, so the old partial ceiling was an artifact of the missing source, raised with the capture",
+    "improvement_path": "Exact via on-demand lookup (design note: version selection is the trap - Final + PL only, wrong-version distractors exist)",
     "score_dimensions": [
       "correctness",
       "traceability",

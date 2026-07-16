@@ -6,11 +6,11 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 67.5% (27.00 / 40)
-- Achievable modes: exact 16 | partial 22 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 2
-- Expected modes: exact 13 | partial 24 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 3
+- Weighted coverage: 68.8% (27.50 / 40)
+- Achievable modes: exact 17 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 2
+- Expected modes: exact 14 | partial 24 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 2
 - Consistency errors: 0
-- Ratchet candidates: 4
+- Ratchet candidates: 3
 
 ## Cases
 
@@ -55,7 +55,7 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `kent-sd-enrollment-vs-spending` | T3 | school_district | - | `exact` | `exact` | 2/2 | - |
 | `wa-capital-budget-my-area` | T2 | state | - | `partial` | `exact` | 1/1 | ratchet candidate: coverage now exceeds expectation |
 | `wsf-ferries-funding-new-boats` | T1 | state | - | `partial` | `partial` | 1/1 | - |
-| `wa-fiscal-note-bill-cost` | T1 | state | - | `unsupported_with_path` | `partial` | 1/1 | ratchet candidate: coverage now exceeds expectation |
+| `wa-fiscal-note-bill-cost` | T1 | state | - | `exact` | `exact` | 1/1 | - |
 
 ## Ratchet Candidates
 
@@ -64,7 +64,6 @@ Coverage now exceeds the recorded expectation for these cases. Ratchet the expec
 - `evergreen-schools-cuts`: expected `partial`, achievable `exact`
 - `redmond-vs-kirkland-per-resident`: expected `partial`, achievable `exact`
 - `wa-capital-budget-my-area`: expected `partial`, achievable `exact`
-- `wa-fiscal-note-bill-cost`: expected `unsupported_with_path`, achievable `partial`
 
 ## Stale Sources
 
