@@ -27,6 +27,7 @@ EXPECTED_ACTIVE_CATEGORIES = {
     "budget_finance.audited_budget_vs_actual",
     "budget_finance.fiscal_notes",
     "elections_campaigns.ballot_measures",
+    "housing_permitting_land.building_permits",
     "population_demographics.enrollment",
     "transportation_infrastructure.budget",
     "population_demographics.population_denominator",
@@ -44,6 +45,7 @@ EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
     "budget_finance.audited_budget_vs_actual",
     "budget_finance.fiscal_notes",
     "elections_campaigns.ballot_measures",
+    "housing_permitting_land.building_permits",
     "population_demographics.enrollment",
     "transportation_infrastructure.budget",
 }
@@ -84,6 +86,7 @@ EXPECTED_CURRENT_CLAIMS = {
     "washington.fiscal_notes": {"budget_finance.fiscal_notes"},
     "king_county.election_results": {"elections_campaigns.ballot_measures"},
     "washington.statewide_measures": {"elections_campaigns.ballot_measures"},
+    "seattle.building_permits": {"housing_permitting_land.building_permits"},
     "pierce_county.open_budget": EXPECTED_BUDGET_CATEGORIES,
     "pierce_county.open_checkbook": EXPECTED_BUDGET_CATEGORIES,
 }
@@ -127,6 +130,7 @@ ALLOWED_SEMANTICS = {
         "filed_annual_actuals",
         "fiscal_notes",
         "governance",
+        "housing_permitting",
         "property_tax_levies",
         "general_fund_revenue",
         "operating",

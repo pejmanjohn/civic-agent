@@ -23,6 +23,7 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 | `governance_meetings.legislation` | Council legislation | What councils passed, legislative history, and per-member roll-call votes (Legistar, 2015-present). Legislative throughput and attribution context, never policy outcomes. |
 | `budget_finance.fiscal_notes` | Fiscal notes | What a bill or initiative is ESTIMATED to cost or raise, from OFM Final fiscal-note packages (2001-present, on-demand lookup). Estimates only - never appropriations, actuals, or certainty framing. |
 | `elections_campaigns.ballot_measures` | Ballot measures | Certified ballot-measure results with precinct/district drill-down, via a curated measure map. Certified Final only; a vote result never proves what the money later did. |
+| `housing_permitting_land.building_permits` | Building permits | SDCI permit counts and method-pinned housing-unit slices by issued year (1986-present, daily). Permits are permission, never construction; unit answers are method-pinned or wrong. |
 | `transportation_infrastructure.budget` | Transportation budget | Enacted state transportation appropriations by agency/program (ferries, highways, transit grants). Appropriations only, never delivery, ridership, or service levels; LEAP plan totals are a separate measure from biennial appropriations. |
 | `population_demographics.enrollment` | School enrollment | OSPI district K-12 enrollment (P-223 FTE basis). District-year totals only, never headcounts, demographics, or school-building grain; every answer names its basis (P-223 K-12 FTE vs F-196 Total Full Enrollment differ ~4%). |
 | `population_demographics.population_denominator` | Population denominator | Official point-in-time resident population estimates used only as per-resident denominators. |
@@ -56,6 +57,7 @@ Coverage is source-scoped. A supported row means a reviewed source can answer th
 | City of Seattle | `seattle.acfr_budget_vs_actual` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: revenue budget detail lives in budget sources; only GF revenue totals vs budget here. |
 | City of Seattle | `seattle.acfr_budget_vs_actual` | `workforce.budgeted_fte` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no staffing data. |
 | City of Seattle | `seattle.acfr_budget_vs_actual` | `budget_finance.actual_spending_checkbook` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: audited fund totals, not transactions. |
+| City of Seattle | `seattle.building_permits` | `housing_permitting_land.building_permits` | `supported` | row_count_aggregations | issueddate; applieddate; permittypemapped; permittypedesc; permitclassmapped; housingunits | Applied/issued 1986-present (daily refresh, ~2-day lag); completion clock only since 2005. | amount_basis=actual; budget_frame=housing_permitting; period_type=calendar_year; period_status=partial_current_period; unit=count; government_scope=city; geography_basis=resident_jurisdiction; comparability_notes=Never additive with the MUP/land-use dataset.; Full-replace refresh: closed-year figures can restate; drift uses closed-year aggregates.; Permit volume reflects development activity and code cycles, not housing need. | primary_measure; validation_checks.permits_issued_2024; validation_checks.new_units_gross_2024 | Three clocks - name which one every count uses; 27% of rows are applications never/not-yet issued.; housingunits is NET; added/removed are null on 52.4% of rows; demolition permits carry phantom adds - unit answers are method-pinned or wrong.; Issued counts include later-expired permits (15.9%); permits are permission, never construction or completion. |
 | City of Seattle | `seattle.capital_budget` | `budget_finance.capital_budget` | `supported` | amount | fiscal_year; deptname; bclname; projecttitle; fundname | FY2018-FY2026 adopted capital budget rows. | amount_basis=adopted; budget_frame=capital; period_type=fiscal_year; period_status=adopted; unit=dollars; government_scope=city; geography_basis=resident_jurisdiction; comparability_notes=Capital and operating are different budget frames; present side by side, never summed without labeling the combined figure as total appropriations.; Capital budgets are lumpy year over year by nature; single-year deltas are not trends. | known_years; primary_measure; validation_checks.fy2026_total; validation_checks.fy2026_rows; validation_checks.fy2026_departments | Budgeted capital amounts, not actual spending or project delivery.; Only 8 departments carry capital budgets; absence of a department here does not mean it spends nothing.; Row grain changed over time (FY2022 has ~9,175 rows vs ~600 in recent years); use year totals, not row counts, for trends. |
 | City of Seattle | `seattle.capital_budget` | `budget_finance.operating_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: capital budget rows only; the operating budget is seattle.operating_budget. |
 | City of Seattle | `seattle.capital_budget` | `budget_finance.revenue_budget` | `unsupported` | - | - | - | - | not_supported_by_this_source | Unsupported by this source: no revenue data. |
@@ -134,6 +136,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Bellevue | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Bellevue | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Bellevue | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Bellevue | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Bellevue | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Bellevue | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Bellevue | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -152,6 +155,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Bellevue School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Bellevue School District | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Bellevue School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Bellevue School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -170,6 +174,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Everett | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Everett | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Everett | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -188,6 +193,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Evergreen School District (Clark County) | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Evergreen School District (Clark County) | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -206,6 +212,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Evergreen School District (Clark County) | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Evergreen School District (Clark County) | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Evergreen School District (Clark County) | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Evergreen School District (Clark County) | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -224,6 +231,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Federal Way School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Federal Way School District | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Federal Way School District | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Federal Way School District | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Federal Way School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Federal Way School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Federal Way School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -242,6 +250,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Highline School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Highline School District | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Highline School District | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Highline School District | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Highline School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Highline School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Highline School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -260,6 +269,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | King County Regional Homelessness Authority | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| King County Regional Homelessness Authority | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County Regional Homelessness Authority | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -278,6 +288,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Kent School District (King County) | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Kent School District (King County) | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Kent School District (King County) | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Kent School District (King County) | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Kent School District (King County) | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Kent School District (King County) | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Kent School District (King County) | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -296,6 +307,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | King County, Washington | `governance_meetings.legislation` | `supported` | king_county.council_actions | At least one reviewed source supports this category. |
 | King County, Washington | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `elections_campaigns.ballot_measures` | `supported` | king_county.election_results | At least one reviewed source supports this category. |
+| King County, Washington | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | King County, Washington | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -314,6 +326,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Kirkland | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Kirkland | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Kirkland | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Kirkland | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Kirkland | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Kirkland | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Kirkland | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -332,6 +345,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Lake Washington School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Lake Washington School District | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Lake Washington School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Lake Washington School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -350,6 +364,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Pierce County, Washington | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Pierce County, Washington | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Pierce County, Washington | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -368,6 +383,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Redmond | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Redmond | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Redmond | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Redmond | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Redmond | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Redmond | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Redmond | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -386,6 +402,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Renton School District | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Renton School District | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Renton School District | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Renton School District | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -404,6 +421,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Seattle | `governance_meetings.legislation` | `supported` | seattle.council_actions | At least one reviewed source supports this category. |
 | City of Seattle | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Seattle | `elections_campaigns.ballot_measures` | `supported` | king_county.election_results | At least one reviewed source supports this category. |
+| City of Seattle | `housing_permitting_land.building_permits` | `supported` | seattle.building_permits | At least one reviewed source supports this category. |
 | City of Seattle | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Seattle | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Seattle | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -422,6 +440,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Seattle School District No. 1 | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Seattle School District No. 1 | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -440,6 +459,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Seattle School District No. 1 | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Seattle School District No. 1 | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Seattle School District No. 1 | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Seattle School District No. 1 | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -458,6 +478,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Snohomish County, Washington | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Snohomish County, Washington | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Snohomish County, Washington | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -476,6 +497,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Sound Transit | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| Sound Transit | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | Sound Transit | `population_demographics.population_denominator` | `not-yet-probed` | - | No reviewed source card claim. |
@@ -494,6 +516,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Spokane | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Spokane | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Spokane | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -512,6 +535,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Tacoma | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Tacoma | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Tacoma | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -530,6 +554,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Vancouver | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Vancouver | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Vancouver | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -548,6 +573,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | City of Walla Walla | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `budget_finance.fiscal_notes` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `elections_campaigns.ballot_measures` | `not-yet-probed` | - | No reviewed source card claim. |
+| City of Walla Walla | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `transportation_infrastructure.budget` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `population_demographics.enrollment` | `not-yet-probed` | - | No reviewed source card claim. |
 | City of Walla Walla | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |
@@ -566,6 +592,7 @@ This rollup is derived from reviewed source-card claims. It is not a score and s
 | Washington State | `governance_meetings.legislation` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `budget_finance.fiscal_notes` | `supported` | washington.fiscal_notes | At least one reviewed source supports this category. |
 | Washington State | `elections_campaigns.ballot_measures` | `supported` | washington.statewide_measures | At least one reviewed source supports this category. |
+| Washington State | `housing_permitting_land.building_permits` | `not-yet-probed` | - | No reviewed source card claim. |
 | Washington State | `transportation_infrastructure.budget` | `supported` | washington.transportation_budget | At least one reviewed source supports this category. |
 | Washington State | `population_demographics.enrollment` | `supported` | washington.ospi_enrollment | At least one reviewed source supports this category. |
 | Washington State | `population_demographics.population_denominator` | `supported` | washington.ofm_population | At least one reviewed source supports this category. |

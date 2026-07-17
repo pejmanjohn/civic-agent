@@ -523,6 +523,33 @@ def check_seattle_service_request_tracking(card: dict) -> list[dict]:
     ]
 
 
+def check_seattle_building_permits(card: dict) -> list[dict]:
+    """Closed-2024 issued count; the dataset is a nightly FULL REPLACE, so
+    movement here means SDCI restated history."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["permits_issued_2024"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(1) as n",
+            "$where": "issueddate between '2024-01-01T00:00:00' and '2024-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.permits_2024", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.permits_issued_2024",
+            "ok" if relative <= APPROX_RELATIVE_TOLERANCE else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%} (full-replace restatement signal)",
+        )
+    ]
+
+
 def check_kcso_crime_offenses(card: dict) -> list[dict]:
     """Closed-year offense count; rows vanish/reappear with approval status
     and Tier-2 backfills, so a wide 2% tolerance separates churn from a
@@ -593,6 +620,7 @@ LIVE_CHECKS = {
     "seattle.service_requests": check_seattle_service_requests,
     "seattle.service_request_tracking": check_seattle_service_request_tracking,
     "king_county.crime_offenses": check_kcso_crime_offenses,
+    "seattle.building_permits": check_seattle_building_permits,
 }
 
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness

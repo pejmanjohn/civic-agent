@@ -103,6 +103,10 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "On-demand lookup; refresh is meaningless (every answer re-searches). If the DoSearch/GetPDF endpoints change shape, re-probe via the /Search/bill/{n}/{code} deep link.",
     },
+    "seattle.building_permits": {
+        "commands": [],
+        "notes": "Live tier - daily full-replace refresh; drift beyond tolerance on closed-2024 aggregates means SDCI restated history - re-verify and note, never silently accept.",
+    },
     "washington.statewide_measures": {
         "commands": None,
         "notes": "Per-election: after certification run jurisdictions/washington/scripts/extract_statewide_measures.py for the new election date and bump the card's data_through. 2026+ elections need the new-platform (results.votewa.gov) probe first - the extractor hard-refuses them.",

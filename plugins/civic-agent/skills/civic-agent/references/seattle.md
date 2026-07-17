@@ -293,6 +293,15 @@ Fund grain: `funds.jsonl` carries every annually budgeted governmental fund acro
 
 Department grain: `departments.jsonl` carries every C-1 expenditure program row (FY2025: 163 programs, 47 departments) plus computed department subtotals - the PDF prints no subtotals, and every column ties exactly to the printed GF total. FY2025 verified: POLICE actual `$468,102K` vs final `$468,126K` (fully spent) vs original `$447,905K`; top departments by actual: POLICE, HUMAN RESOURCES `$443,129K`, FIRE `$340,741K`, HUMAN SERVICES `$259,069K`, PARKS & RECREATION `$152,524K`. The fiscal year travels via the sibling summary.json - always read the pair. GENERAL FUND ONLY: departmental GF rows are not a department's whole budget (capital and other funds live elsewhere); say so whenever a department's GF actual looks smaller than its publicized budget.
 
+## Building Permits Source Of Truth
+
+- Dataset: SDCI Building Permits, Socrata `76t5-zqzr` (live, daily FULL-REPLACE refresh, ~2-day lag)
+- JSON endpoint: `https://data.seattle.gov/resource/76t5-zqzr.json`
+- Source card: `jurisdictions/seattle/sources/building-permits.source.json`
+- Validation (verified 2026-07-16): 2024 permits issued `5,890` (1,031 New / 3,811 Add-Alt / 539 Demo / 275 Roof / 17 Grading); gross New-construction units `6,519`
+
+Rules: THREE CLOCKS - name applied vs issued vs completed on every count ("permitted last year" = the ISSUED clock; 27% of rows are applications never/not-yet issued). "How many homes permitted" has NO single number: the honest recipe is gross `housingunitsadded` on `permittypedesc='New'` + `permittypemapped='Building'` permits, with the phased-duplication band stated (2024: 6,519, or 5,976 excluding phased children). NEVER sum units across all types - demolition permits carry phantom adds (the same 734 units appear on 3 records at one address). `housingunits` is NET; added/removed are null on half the rows. Never additive with the MUP dataset. Timing answers go BY TYPE (Add/Alt ~33 days vs New Multifamily ~539), never one median, with the survivorship caveat. Permits are permission - never construction, completion, or housing production.
+
 ## Interpretation Rules
 
 - Do not call this realtime data.
