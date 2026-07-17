@@ -83,6 +83,7 @@ EXPECTED_CURRENT_CLAIMS = {
     "king_county.crime_offenses": {"public_safety_crime.offenses"},
     "washington.fiscal_notes": {"budget_finance.fiscal_notes"},
     "king_county.election_results": {"elections_campaigns.ballot_measures"},
+    "washington.statewide_measures": {"elections_campaigns.ballot_measures"},
     "pierce_county.open_budget": EXPECTED_BUDGET_CATEGORIES,
     "pierce_county.open_checkbook": EXPECTED_BUDGET_CATEGORIES,
 }

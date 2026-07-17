@@ -24,6 +24,7 @@ EXPECTED_POLICY_TIERS = {
     "king_county.crime_offenses": "live",
     "washington.fiscal_notes": "live",
     "king_county.election_results": "checked_in_snapshot",
+    "washington.statewide_measures": "checked_in_snapshot",
     "seattle.council_actions": "live",
     "king_county.council_actions": "live",
     "washington.fit_filed_actuals": "checked_in_snapshot",

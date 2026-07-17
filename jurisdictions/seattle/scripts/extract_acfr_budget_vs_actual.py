@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
-"""Extract Seattle's General Fund budgetary comparison (schedule C-1) from the
-ACFR PDF into jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json
-(top-line totals) and departments.jsonl (per-department/program expenditure
-rows plus computed department subtotals).
+"""Extract Seattle's budgetary comparison schedules from the ACFR PDF.
+
+Outputs (all under jurisdictions/seattle/data/acfr-budget-vs-actual/):
+- summary.json: General Fund (schedule C-1) top-line totals.
+- departments.jsonl: C-1 per-department/program expenditure rows plus computed
+  department subtotals.
+- funds.jsonl: one row per annually budgeted governmental fund across ALL
+  budget-vs-actual schedules (C-1 General Fund, C-2 Transportation, C-3
+  special revenue, C-4 debt service, C-5 capital projects, C-6 permanent).
+  The FY2024 edition prints the same schedules under D-11..D-14 labels;
+  rows are keyed by the fund-category prefix, not the printed label.
+- allfunds-summary.json: all-funds rollup across those schedules. Annually
+  budgeted governmental funds only - NOT the full citywide budget.
 
 Budgetary basis, thousands. Two walls travel with every number: EXPENDITURES
 INCLUDE ENCUMBRANCES, and budgetary basis is neither GAAP nor the SAO FIT
@@ -30,6 +39,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 OUT_PATH = ROOT / "jurisdictions" / "seattle" / "data" / "acfr-budget-vs-actual" / "summary.json"
 DEPT_OUT_PATH = OUT_PATH.parent / "departments.jsonl"
+FUNDS_OUT_PATH = OUT_PATH.parent / "funds.jsonl"
+ALLFUNDS_OUT_PATH = OUT_PATH.parent / "allfunds-summary.json"
 LANDING_PAGE = (
     "https://www.seattle.gov/city-finance/financial-and-audit-reports/"
     "annual-financial-reports/annual-comprehensive-financial-report"
@@ -257,7 +268,9 @@ def parse_number(token: str) -> float:
     return -value if negative else value
 
 
-def numbers_after(label: str, pages: list[str], count: int) -> list[float]:
+def numbers_after(
+    label: str, pages: list[str], count: int, required: bool = True
+) -> list[float] | None:
     for page in pages:
         for line in page.splitlines():
             stripped = line.strip()
@@ -266,7 +279,9 @@ def numbers_after(label: str, pages: list[str], count: int) -> list[float]:
                 tokens = [t for t in NUMBER.findall(remainder) if t == "—" or any(c.isdigit() for c in t)]
                 if len(tokens) >= count:
                     return [parse_number(t) for t in tokens[:count]]
-    raise SystemExit(f"Label not found with {count} numbers on C-1 pages: {label!r}")
+    if required:
+        raise SystemExit(f"Label not found with {count} numbers on schedule pages: {label!r}")
+    return None
 
 
 def pdftotext(pdf: Path) -> list[str]:

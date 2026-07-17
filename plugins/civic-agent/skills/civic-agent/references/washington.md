@@ -743,6 +743,15 @@ Rules: ALL amounts are THOUSANDS - convert before quoting. Name the measure (new
 
 Rules: ALL amounts are THOUSANDS. The ENACTED version REVISES IN PLACE on supplementals (snapshot records the model CreateDate as the drift tell); original May-2025 totals are not in the summary model. THE TWO-MODEL WALL: projects-search amounts are multi-biennium LEAP plan totals, NOT biennial appropriations (ferries Program W: $6.1B plan vs $1.166B biennial - 5.25x); label every named-project amount as a plan total. Program codes differ per model (W vs W0C). Appropriations, never delivery or service levels.
 
+## Statewide Ballot Measures Source Of Truth
+
+- Snapshot: `jurisdictions/washington/data/statewide-measures/measures.jsonl` (extended per election via the extractor)
+- Source card: `jurisdictions/washington/sources/statewide-measures.source.json`
+- Coverage: every measure on the Nov 2016/2019/2020/2024 general ballots (34 measures); 39-county sums reconcile EXACTLY to the state rollup
+- Validation (verified 2026-07-16): I-2109 capital-gains repeal REJECTED `64.11%` no; I-2117 CCA repeal REJECTED (`38.05%` yes); I-976 approved `52.99%`; I-1433 approved `57.42%`
+
+Rules: quote the ballot's own response labels verbatim - Yes/No (initiatives), Approved/Rejected (referendums, constitutional amendments), Repealed/Maintained (advisory votes, which are NONBINDING tax advisories and must be labeled as such). Race strings differ per surface and era (prefixes, even leading spaces) - match on recorded verbatim strings. Certified-final only. Compose with `washington.fiscal_notes` as separate labeled facts (what the fiscal note estimated vs how the vote went); a vote result never proves what the policy later did. Unseeded elections: name the extractor path; 2026+ needs a new-platform probe.
+
 ## Fiscal Notes Source Of Truth
 
 - Access: on-demand lookup (never bulk) - POST `https://fnspublic.ofm.wa.gov/FNSPublicSearch/DoSearch` (SessionYear = biennium code = (startYear-1887)/2, e.g. 2025-26 -> 69; RequestType=bill, or initiative with SessionYear=all) then GET `/GetPDF?packageID=` and `pdftotext -layout`
