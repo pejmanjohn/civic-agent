@@ -46,7 +46,7 @@
     "machine_access": {
       "type": "pdf_extraction",
       "builder": "jurisdictions/seattle/scripts/extract_acfr_budget_vs_actual.py",
-      "snapshot": "jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json + departments.jsonl",
+      "snapshot": "jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json + departments.jsonl + funds.jsonl + allfunds-summary.json",
       "note": "PDF URLs rotate (Seattle renames yearly; KC CDN carries rev/hash params) - discover via the landing page, pin by sha256 in the snapshot."
     },
     "retrieval_context": {
@@ -71,7 +71,11 @@
       "fy2025_program_rows": 163,
       "fy2025_departments": 47,
       "police_fy2025_actual_thousands": 468102,
-      "department_sums_tie_to_gf_total": "delta +0 on original/final/actual in FY2025 and FY2024"
+      "department_sums_tie_to_gf_total": "delta +0 on original/final/actual in FY2025 and FY2024",
+      "fy2025_budgeted_funds": 64,
+      "allfunds_fy2025_exp_enc_actual_thousands": 4056495,
+      "allfunds_fy2025_rev_actual_thousands": 3826477,
+      "bond_fund_overspend_vs_final_thousands": 106842
     }
   },
   "primary_measure": "general_fund_totals",
@@ -85,10 +89,12 @@
     "Original-vs-final budget growth ($429M in FY2025) as amendment context.",
     "Composition with budget sources as side-by-side labeled figures, never merged arithmetic across bases.",
     "Department-level GF budget-vs-actual (original/final/actual/variance) - e.g. POLICE spent $468.1M of a $468.1M final budget in FY2025 (99.99%), against a $447.9M original.",
-    "Department rankings by actual GF expenditures+encumbrances."
+    "Department rankings by actual GF expenditures+encumbrances.",
+    "Fund-level budget-vs-actual across all six schedules, incl. overspends (FY2025 gold: General Bond Interest & Redemption spent $128.1M vs a $21.3M final budget - +503%, refunding mechanics covered by unbudgeted transfers in, not runaway spending).",
+    "All-budgeted-funds rollup: FY2025 actual revenues $3.83B, expenditures+encumbrances $4.06B vs $4.91B final - clearly labeled as budgeted governmental funds only."
   ],
   "not_supported_by_this_source": [
-    "Other funds' budgetary schedules C-2 through C-6 (probed, not yet extracted) - the GF is ~30% of citywide appropriations.",
+    "Proprietary funds (City Light, SPU, drainage/wastewater...) - budgeted only by request, not in these schedules; the ~$4.06B all-funds actual is NOT the full citywide budget.",
     "GAAP fund statements or government-wide statements.",
     "Actual cash spending without encumbrances.",
     "Sub-program or transaction grain."
@@ -104,9 +110,11 @@
         "measure",
         "column",
         "department",
-        "program"
+        "program",
+        "schedule",
+        "fund"
       ],
-      "time_coverage": "FY2025 (published ~June 2026); department/program expenditure rows extracted (163 programs, 47 departments); prior editions re-extractable (FY2024 verified).",
+      "time_coverage": "FY2025: GF totals + 163 department/program rows + ALL 64 annually budgeted governmental funds (C-1..C-6) with an all-funds rollup; FY2024 edition stability-verified.",
       "evidence": [
         "primary_measure",
         "validation_checks.gf_revenues_actual_thousands",
@@ -118,7 +126,7 @@
         "EXPENDITURES INCLUDE ENCUMBRANCES: 'spent' here means spent-or-committed; an over/underspend claim without this caveat is wrong.",
         "In thousands of dollars; FY2025 GF revenue beat budget by $292M largely via business-tax classification shifts - category-level claims need more care than totals.",
         "Department subtotals are computed sums (the PDF prints none); every column ties exactly to the printed GF total.",
-        "General Fund only - schedules C-2 through C-6 (other funds) remain unextracted."
+        "The all-funds rollup covers annually budgeted governmental funds ONLY - proprietary funds (City Light, SPU...) are excluded and budgeted by request; $4.06B actual is NOT the full citywide budget."
       ],
       "semantics": {
         "amount_basis": "actual",
@@ -199,7 +207,11 @@
     "fy2025_program_rows": 163,
     "fy2025_departments": 47,
     "police_fy2025_actual_thousands": 468102,
-    "department_sums_tie_to_gf_total": "delta +0 on original/final/actual in FY2025 and FY2024"
+    "department_sums_tie_to_gf_total": "delta +0 on original/final/actual in FY2025 and FY2024",
+    "fy2025_budgeted_funds": 64,
+    "allfunds_fy2025_exp_enc_actual_thousands": 4056495,
+    "allfunds_fy2025_rev_actual_thousands": 3826477,
+    "bond_fund_overspend_vs_final_thousands": 106842
   },
   "caveats": [
     "Budgetary basis, NOT GAAP and NOT the SAO FIT filed basis; never mix bases in one comparison.",

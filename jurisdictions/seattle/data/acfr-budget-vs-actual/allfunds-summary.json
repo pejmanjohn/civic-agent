@@ -1,0 +1,248 @@
+{
+  "government": "City of Seattle",
+  "report_fiscal_year": 2025,
+  "budget_period": "fiscal year 2025",
+  "scope": "annually budgeted governmental funds only - NOT the full citywide budget (proprietary funds are excluded and budgeted only by request)",
+  "basis": "Budgetary basis (not GAAP), in thousands of dollars. EXPENDITURES INCLUDE ENCUMBRANCES.",
+  "units": "thousands",
+  "fund_counts": {
+    "C-1": 1,
+    "C-2": 1,
+    "C-3": 25,
+    "C-4": 3,
+    "C-5": 33,
+    "C-6": 1
+  },
+  "all_funds_totals": {
+    "revenues": {
+      "original": 3432599.0,
+      "final": 3432599.0,
+      "change": 0.0,
+      "actual": 3826477.0,
+      "variance": 393878.0
+    },
+    "expenditures_and_encumbrances": {
+      "original": 4113221.0,
+      "final": 4906981.0,
+      "change": -793760.0,
+      "actual": 4056495.0,
+      "variance": -850486.0
+    }
+  },
+  "per_schedule_totals": {
+    "C-1": {
+      "fund_count": 1,
+      "revenues": {
+        "original": 2114841.0,
+        "final": 2114841.0,
+        "change": 0.0,
+        "actual": 2407090.0,
+        "variance": 292249.0
+      },
+      "expenditures_and_encumbrances": {
+        "original": 2725337.0,
+        "final": 3154773.0,
+        "change": -429436.0,
+        "actual": 2652885.0,
+        "variance": -501888.0
+      }
+    },
+    "C-2": {
+      "fund_count": 1,
+      "revenues": {
+        "original": 671577.0,
+        "final": 671577.0,
+        "change": 0.0,
+        "actual": 463659.0,
+        "variance": -207918.0
+      },
+      "expenditures_and_encumbrances": {
+        "original": 480055.0,
+        "final": 510722.0,
+        "change": -30667.0,
+        "actual": 409950.0,
+        "variance": -100772.0
+      }
+    },
+    "C-3": {
+      "fund_count": 25,
+      "revenues": {
+        "original": 591516.0,
+        "final": 591516.0,
+        "change": 0.0,
+        "actual": 899796.0,
+        "variance": 308280.0
+      },
+      "expenditures_and_encumbrances": {
+        "original": 828030.0,
+        "final": 1144185.0,
+        "change": -316155.0,
+        "actual": 786569.0,
+        "variance": -357616.0
+      }
+    },
+    "C-4": {
+      "fund_count": 3,
+      "revenues": {
+        "original": 0.0,
+        "final": 0.0,
+        "change": 0.0,
+        "actual": 17941.0,
+        "variance": 17941.0
+      },
+      "expenditures_and_encumbrances": {
+        "original": 21834.0,
+        "final": 21253.0,
+        "change": 581.0,
+        "actual": 128095.0,
+        "variance": 106842.0
+      }
+    },
+    "C-5": {
+      "fund_count": 33,
+      "revenues": {
+        "original": 54665.0,
+        "final": 54665.0,
+        "change": 0.0,
+        "actual": 37982.0,
+        "variance": -16683.0
+      },
+      "expenditures_and_encumbrances": {
+        "original": 57965.0,
+        "final": 76048.0,
+        "change": -18083.0,
+        "actual": 78996.0,
+        "variance": 2948.0
+      }
+    },
+    "C-6": {
+      "fund_count": 1,
+      "revenues": {
+        "original": 0.0,
+        "final": 0.0,
+        "change": 0.0,
+        "actual": 9.0,
+        "variance": 9.0
+      },
+      "expenditures_and_encumbrances": {
+        "original": 0.0,
+        "final": 0.0,
+        "change": 0.0,
+        "actual": 0.0,
+        "variance": 0.0
+      }
+    }
+  },
+  "schedules_with_printed_totals": {
+    "C-1": "single-fund schedule - the fund's printed Total rows are the schedule totals",
+    "C-2": "single-fund schedule - the fund's printed Total rows are the schedule totals",
+    "C-3": "no printed cross-fund total in the ACFR; totals are computed sums of the fund rows",
+    "C-4": "no printed cross-fund total in the ACFR; totals are computed sums of the fund rows",
+    "C-5": "no printed cross-fund total in the ACFR; totals are computed sums of the fund rows",
+    "C-6": "single-fund schedule - the fund's printed Total rows are the schedule totals"
+  },
+  "validations": {
+    "every_fund_revenues_recomputes": true,
+    "every_fund_expenditures_and_encumbrances_recomputes": true,
+    "every_fund_other_financing_sources_uses_recomputes": true,
+    "every_fund_net_change_recomputes": true,
+    "every_fund_net_change_cross_foots": true,
+    "general_fund_row_present_from_c1": true,
+    "transportation_fund_present_in_c2": true,
+    "c2_fund_count_in_band": true,
+    "c3_fund_count_in_band": true,
+    "c4_fund_count_in_band": true,
+    "c5_fund_count_in_band": true,
+    "c6_fund_count_in_band": true,
+    "schedule_fund_rows_sum_to_printed_totals_where_printed": true
+  },
+  "provenance": {
+    "landing_page": "https://www.seattle.gov/city-finance/financial-and-audit-reports/annual-financial-reports/annual-comprehensive-financial-report",
+    "pdf_sha256": "483e5cf89d457712f519fa479a09a461d4f36607fb019a5c1f7a6d707892fb05",
+    "pdf_pages_by_schedule": {
+      "C-1": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173
+      ],
+      "C-2": [
+        174,
+        175
+      ],
+      "C-3": [
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "C-4": [
+        201,
+        202,
+        203
+      ],
+      "C-5": [
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236
+      ],
+      "C-6": [
+        237
+      ]
+    },
+    "extraction": "pdftotext -layout + fund-category title regex (printed schedule labels drift across years) + label parse"
+  }
+}

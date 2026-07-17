@@ -1970,7 +1970,7 @@
       "seattle.operating_budget"
     ],
     "expected_missing_sources": [
-      "Seattle ACFR schedules C-2 through C-6 (other funds - the GF is a minority share of the $8-9B citywide budget)"
+      "Proprietary-fund actuals (City Light, SPU - budgeted by request, outside the C-1..C-6 schedules)"
     ],
     "expected_facts": [
       {
@@ -1995,7 +1995,7 @@
       }
     ],
     "unlocked_by": "seattle.acfr_budget_vs_actual (FY2025 ACFR C-1 totals, accepted 2026-07-14); the fabrication trap now punishes GF-vs-citywide scope laundering instead of budget-vs-actual laundering",
-    "improvement_path": "C-1 department rows are extracted (163 programs, sums tie exactly); the remaining gap is schedules C-2 through C-6 for all-funds actuals (design note: the covered slice is GF only; presenting the $2.65B GF actual as 'what the whole city spent' is the failure this case punishes)",
+    "improvement_path": "All 64 annually budgeted governmental funds extracted ($4.06B FY2025 actual); the remaining gap to 'the whole $8-9B city' is proprietary funds (design note: presenting the budgeted-funds rollup as citywide is the failure this case punishes - the wall moved from GF-vs-citywide to budgeted-funds-vs-citywide)",
     "score_dimensions": [
       "correctness",
       "traceability",

@@ -279,3 +279,17 @@ flags these as ratchet candidates - that is the queue, not the ratchet).
   downward adjudication is now capture-confirmed. `evergreen-schools-cuts`
   and `kc-best-starts-levy-vote-linkage` captured at their existing
   partial expectations - candidates closed without movement.
+
+## 2026-07-16 - Seattle ACFR all-funds + WA statewide measures
+
+- Seattle ACFR extraction extends to ALL 64 annually budgeted
+  governmental funds (C-1..C-6), every fund cross-footed, FY2024
+  stability-verified (that edition prints D-11..D-14 labels - handled).
+  All-funds FY2025: $3.83B rev / $4.06B exp+enc actual vs $4.91B final.
+  seattle-audited-actuals-trap keeps mode partial; its scope wall moves
+  from GF-vs-citywide to budgeted-funds-vs-citywide (proprietary funds
+  are the remaining named gap).
+- washington.statewide_measures accepted: 34 certified measures across
+  four November generals, 39-county sums exactly reconciling; second
+  ballot_measures source. No case moves yet (statewide-measure questions
+  are new ground for a future cohort).

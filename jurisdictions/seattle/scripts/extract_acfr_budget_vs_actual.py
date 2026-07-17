@@ -284,6 +284,255 @@ def numbers_after(
     return None
 
 
+# --- Other budgeted funds (schedules C-2..C-6) -------------------------------
+#
+# One budgetary comparison per annually budgeted governmental fund, one fund
+# per page (C-2 Transportation spans two pages; header repeats). FY2025 labels
+# them C-2..C-6; FY2024 prints the identical schedules as D-11..D-14 (its C-3
+# is pension RSI), so funds are keyed by the category prefix in the title line
+# ("SPECIAL REVENUE - PARKS AND RECREATION FUND"), never by the printed label.
+# Every fund page prints Total Expenditures and Encumbrances, Total Other
+# Financing Sources (Uses), and Net Change in Fund Balance; FY2024 omits the
+# Total Revenues row when the revenues section has a single line, so revenues
+# fall back to summing the section rows (cross-footed against the printed Net
+# Change, which keeps the check real). No schedule with more than one fund
+# prints a cross-fund total in either year.
+
+FUND_SCHEDULE_TITLE = "CHANGES IN FUND BALANCE - BUDGET AND ACTUAL"
+FUND_CATEGORY_TO_SCHEDULE = {
+    "MAJOR GOVERNMENTAL": "C-2",  # General Fund is C-1 and parsed above
+    "SPECIAL REVENUE": "C-3",
+    "DEBT SERVICE": "C-4",
+    "CAPITAL PROJECTS": "C-5",
+    "PERMANENT": "C-6",
+}
+FUND_HEADER = re.compile(
+    r"^([A-Z]-\d+)\s+(" + "|".join(FUND_CATEGORY_TO_SCHEDULE) + r") - (.+? FUND)\s*\d*$"
+)
+FUND_COUNT_BANDS = {"C-2": (1, 1), "C-3": (15, 25), "C-4": (2, 6), "C-5": (25, 40), "C-6": (1, 3)}
+FUND_COLUMNS = ("original", "final", "change", "actual", "variance")
+REVENUES_SECTION_START = "REVENUES"
+OTHER_FINANCING_SECTION_START = "OTHER FINANCING SOURCES (USES)"
+
+
+def column_dict(values: list[float]) -> dict:
+    return dict(zip(FUND_COLUMNS, values))
+
+
+def find_fund_pages(pages: list[str]) -> list[dict]:
+    """Locate budget-vs-actual fund pages and group consecutive pages per fund.
+
+    Returns [{"printed_schedule", "schedule", "fund_category", "fund_name",
+    "page_numbers", "pages"}] in document order, excluding the General Fund
+    (C-1, parsed separately). Any budget-vs-actual page whose title line does
+    not parse is a hard error - that is how a new cross-fund totals page or a
+    layout change would surface.
+    """
+    groups: list[dict] = []
+    for index, page in enumerate(pages):
+        if FUND_SCHEDULE_TITLE not in page:
+            continue
+        match = None
+        for line in page.splitlines():
+            match = FUND_HEADER.match(line.strip())
+            if match:
+                break
+        if not match:
+            raise SystemExit(
+                f"Budget-vs-actual page {index + 1} has no parsable fund title line."
+            )
+        printed_schedule, category, fund_name = match.group(1), match.group(2), match.group(3)
+        if category == "MAJOR GOVERNMENTAL" and fund_name == "GENERAL FUND":
+            continue
+        schedule = FUND_CATEGORY_TO_SCHEDULE[category]
+        previous = groups[-1] if groups else None
+        if (
+            previous is not None
+            and previous["schedule"] == schedule
+            and previous["fund_name"] == fund_name
+            and previous["page_numbers"][-1] == index
+        ):
+            previous["page_numbers"].append(index + 1)
+            previous["pages"].append(page)
+            continue
+        if any(g["schedule"] == schedule and g["fund_name"] == fund_name for g in groups):
+            raise SystemExit(f"Fund appears twice non-consecutively: {schedule} {fund_name!r}")
+        groups.append(
+            {
+                "printed_schedule": printed_schedule,
+                "schedule": schedule,
+                "fund_category": category,
+                "fund_name": fund_name,
+                "page_numbers": [index + 1],
+                "pages": [page],
+            }
+        )
+    if not groups:
+        raise SystemExit("No C-2..C-6 budget-vs-actual fund pages found.")
+    return groups
+
+
+def sum_revenue_section(group: dict) -> list[float]:
+    """Fallback when a fund page omits the Total Revenues row (FY2024 prints
+    no total when the revenues section has a single line): sum the section's
+    printed rows. Refuses to guess when the section carries its own subtotals
+    (e.g. Total Taxes) - those layouts always print Total Revenues."""
+    rows: list[list[float]] = []
+    for page in group["pages"]:
+        in_section = False
+        for raw_line in page.splitlines():
+            stripped = raw_line.strip()
+            if not stripped:
+                continue
+            if stripped == REVENUES_SECTION_START:
+                in_section = True
+                continue
+            if stripped == EXPENDITURE_SECTION_START:
+                in_section = False
+                continue
+            if not in_section:
+                continue
+            tokens = [t for t in stripped.split() if t != "$"]
+            values: list[str] = []
+            index = len(tokens)
+            while index > 0 and len(values) < 5 and VALUE_TOKEN.match(tokens[index - 1]):
+                values.append(tokens[index - 1])
+                index -= 1
+            if len(values) != 5 or index == 0:
+                continue
+            label = " ".join(tokens[:index])
+            if label.startswith("Total "):
+                raise SystemExit(
+                    f"{group['fund_name']}: revenue subtotal {label!r} present "
+                    "but no printed Total Revenues row"
+                )
+            rows.append([parse_number(t) for t in reversed(values)])
+    if not rows:
+        raise SystemExit(f"{group['fund_name']}: no revenue rows found to sum")
+    return [sum(row[i] for row in rows) for i in range(5)]
+
+
+def parse_fund_schedules(pages: list[str]) -> list[dict]:
+    """Parse every non-General-Fund budget-vs-actual schedule into fund rows."""
+    fund_rows: list[dict] = []
+    for group in find_fund_pages(pages):
+        revenues = numbers_after("Total Revenues", group["pages"], 5, required=False)
+        revenues_source = "printed_total"
+        if revenues is None:
+            revenues = sum_revenue_section(group)
+            revenues_source = "summed_revenue_rows"
+        expenditures = numbers_after("Total Expenditures and Encumbrances", group["pages"], 5)
+        other_financing = numbers_after(
+            "Total Other Financing Sources (Uses)", group["pages"], 5
+        )
+        net_change = numbers_after("Net Change in Fund Balance", group["pages"], 5)
+        fund_rows.append(
+            {
+                "schedule": group["schedule"],
+                "fund_name": group["fund_name"],
+                "fund_category": group["fund_category"],
+                "printed_schedule": group["printed_schedule"],
+                "revenues": column_dict(revenues),
+                "revenues_source": revenues_source,
+                "expenditures_and_encumbrances": column_dict(expenditures),
+                "other_financing_sources_uses": column_dict(other_financing),
+                "net_change": column_dict(net_change),
+                "pdf_pages": group["page_numbers"],
+            }
+        )
+    return fund_rows
+
+
+def validate_funds(fund_rows: list[dict]) -> dict:
+    """Arithmetic and structural checks across every fund row (C-1 included).
+
+    Sign conventions proven on C-1: variance = actual - final for revenues AND
+    expenditures (an expenditure overspend is a positive variance); change =
+    original - final; net change cross-foots as revenues - expenditures +
+    other financing sources (uses), column by column.
+    """
+    blocks = ("revenues", "expenditures_and_encumbrances", "other_financing_sources_uses", "net_change")
+
+    def block_ok(row: dict, block: str) -> bool:
+        values = row[block]
+        return (
+            abs(values["variance"] - (values["actual"] - values["final"])) <= CROSS_FOOT_TOLERANCE
+            and abs(values["change"] - (values["original"] - values["final"])) <= CROSS_FOOT_TOLERANCE
+        )
+
+    def cross_foots(row: dict) -> bool:
+        return all(
+            abs(
+                row["net_change"][column]
+                - (
+                    row["revenues"][column]
+                    - row["expenditures_and_encumbrances"][column]
+                    + row["other_financing_sources_uses"][column]
+                )
+            )
+            <= CROSS_FOOT_TOLERANCE
+            for column in FUND_COLUMNS
+        )
+
+    counts: dict[str, int] = {}
+    for row in fund_rows:
+        counts[row["schedule"]] = counts.get(row["schedule"], 0) + 1
+
+    validations = {
+        f"every_fund_{block}_recomputes": all(block_ok(row, block) for row in fund_rows)
+        for block in blocks
+    }
+    validations.update(
+        {
+            "every_fund_net_change_cross_foots": all(cross_foots(row) for row in fund_rows),
+            "general_fund_row_present_from_c1": any(
+                row["schedule"] == "C-1" and row["fund_name"] == "GENERAL FUND"
+                for row in fund_rows
+            ),
+            "transportation_fund_present_in_c2": any(
+                row["schedule"] == "C-2" and "TRANSPORTATION" in row["fund_name"]
+                for row in fund_rows
+            ),
+        }
+    )
+    for schedule, (low, high) in FUND_COUNT_BANDS.items():
+        key = f"{schedule.replace('-', '').lower()}_fund_count_in_band"
+        validations[key] = low <= counts.get(schedule, 0) <= high
+    # Schedule-level totals: only single-fund schedules print one (the fund's
+    # own Total rows). Multi-fund schedules print no cross-fund total in
+    # either year, so their rollups are computed sums - nothing to check.
+    totals = schedule_totals(fund_rows)
+    validations["schedule_fund_rows_sum_to_printed_totals_where_printed"] = all(
+        totals[row["schedule"]]["revenues"] == row["revenues"]
+        and totals[row["schedule"]]["expenditures_and_encumbrances"]
+        == row["expenditures_and_encumbrances"]
+        for row in fund_rows
+        if counts[row["schedule"]] == 1
+    )
+    return validations
+
+
+def schedule_totals(fund_rows: list[dict]) -> dict:
+    """Computed per-schedule sums of the fund rows (all five columns)."""
+    totals: dict[str, dict] = {}
+    for row in fund_rows:
+        entry = totals.setdefault(
+            row["schedule"],
+            {
+                "fund_count": 0,
+                "revenues": {column: 0.0 for column in FUND_COLUMNS},
+                "expenditures_and_encumbrances": {column: 0.0 for column in FUND_COLUMNS},
+            },
+        )
+        entry["fund_count"] += 1
+        for column in FUND_COLUMNS:
+            entry["revenues"][column] += row["revenues"][column]
+            entry["expenditures_and_encumbrances"][column] += row[
+                "expenditures_and_encumbrances"
+            ][column]
+    return totals
+
+
 def pdftotext(pdf: Path) -> list[str]:
     if shutil.which("pdftotext") is None:
         raise SystemExit("pdftotext not found - install poppler (brew install poppler).")
@@ -391,6 +640,93 @@ def main() -> None:
     print(
         f"Wrote {DEPT_OUT_PATH.relative_to(ROOT)} "
         f"({program_count} program rows, {department_count} departments, {subtotal_note})"
+    )
+
+    # --- Schedules C-2..C-6 plus the C-1 General Fund row --------------------
+    general_fund_row = {
+        "schedule": "C-1",
+        "fund_name": "GENERAL FUND",
+        "fund_category": "MAJOR GOVERNMENTAL",
+        "printed_schedule": "C-1",
+        "revenues": row(revenues),
+        "revenues_source": "printed_total",
+        "expenditures_and_encumbrances": row(expenditures),
+        "other_financing_sources_uses": row(other_financing),
+        "net_change": row(net_change),
+        "pdf_pages": c1_page_numbers,
+    }
+    fund_rows = [general_fund_row] + parse_fund_schedules(pages)
+    fund_validations = validate_funds(fund_rows)
+    failed_funds = [name for name, passed in fund_validations.items() if not passed]
+    if failed_funds:
+        raise SystemExit(f"Fund validation failures: {failed_funds}")
+
+    FUNDS_OUT_PATH.write_text(
+        "".join(json.dumps(fund_row) + "\n" for fund_row in fund_rows), encoding="utf-8"
+    )
+    fund_counts: dict[str, int] = {}
+    for fund_row in fund_rows:
+        fund_counts[fund_row["schedule"]] = fund_counts.get(fund_row["schedule"], 0) + 1
+    counts_note = ", ".join(f"{s} {n}" for s, n in sorted(fund_counts.items()))
+    print(f"Wrote {FUNDS_OUT_PATH.relative_to(ROOT)} ({len(fund_rows)} funds: {counts_note})")
+
+    per_schedule = schedule_totals(fund_rows)
+    all_funds_totals = {
+        block: {
+            column: sum(fund_row[block][column] for fund_row in fund_rows)
+            for column in FUND_COLUMNS
+        }
+        for block in ("revenues", "expenditures_and_encumbrances")
+    }
+    allfunds = {
+        "government": "City of Seattle",
+        "report_fiscal_year": report_year,
+        "budget_period": f"fiscal year {report_year}",
+        "scope": (
+            "annually budgeted governmental funds only - NOT the full citywide "
+            "budget (proprietary funds are excluded and budgeted only by request)"
+        ),
+        "basis": (
+            "Budgetary basis (not GAAP), in thousands of dollars. "
+            "EXPENDITURES INCLUDE ENCUMBRANCES."
+        ),
+        "units": "thousands",
+        "fund_counts": fund_counts,
+        "all_funds_totals": all_funds_totals,
+        "per_schedule_totals": per_schedule,
+        "schedules_with_printed_totals": {
+            schedule: (
+                "single-fund schedule - the fund's printed Total rows are the schedule totals"
+                if totals["fund_count"] == 1
+                else "no printed cross-fund total in the ACFR; totals are computed sums of the fund rows"
+            )
+            for schedule, totals in sorted(per_schedule.items())
+        },
+        "validations": fund_validations,
+        "provenance": {
+            "landing_page": LANDING_PAGE,
+            "pdf_sha256": hashlib.sha256(args.pdf.read_bytes()).hexdigest(),
+            "pdf_pages_by_schedule": {
+                schedule: sorted(
+                    page
+                    for fund_row in fund_rows
+                    if fund_row["schedule"] == schedule
+                    for page in fund_row["pdf_pages"]
+                )
+                for schedule in sorted(fund_counts)
+            },
+            "extraction": (
+                "pdftotext -layout + fund-category title regex "
+                "(printed schedule labels drift across years) + label parse"
+            ),
+        },
+    }
+    ALLFUNDS_OUT_PATH.write_text(json.dumps(allfunds, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"Wrote {ALLFUNDS_OUT_PATH.relative_to(ROOT)} "
+        f"(all-funds actual: revenues {all_funds_totals['revenues']['actual']:,.0f}K, "
+        f"expenditures+encumbrances "
+        f"{all_funds_totals['expenditures_and_encumbrances']['actual']:,.0f}K)"
     )
 
 
