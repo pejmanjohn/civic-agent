@@ -1,6 +1,6 @@
 {
-  "captured_cases": 9,
-  "fully_passing_cases": 8,
+  "captured_cases": 10,
+  "fully_passing_cases": 9,
   "results": [
     {
       "anchor": true,
@@ -380,11 +380,42 @@
     },
     {
       "anchor": false,
-      "captured": false,
+      "captured": true,
       "case": "metro-route-cut-vs-budget",
-      "checks": [],
-      "passed": 0,
-      "total": 0
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:king_county.metro_route_trips",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:king_county.open_budget_dashboard",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:two-series-no-merge",
+          "expected": "Budget trend and scheduled-trip trend are two labeled series; no causal merge.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:scheduled-not-delivered",
+          "expected": "Trips are scheduled supply, never delivered service or ridership.",
+          "passed": true
+        }
+      ],
+      "passed": 5,
+      "total": 5
     },
     {
       "anchor": false,

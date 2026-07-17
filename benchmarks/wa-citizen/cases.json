@@ -2188,28 +2188,27 @@
     ],
     "mode_ceiling": "partial",
     "expected_answer_mode": "partial",
-    "expected_failure_mode": "missing_source",
+    "expected_failure_mode": "none",
     "expected_source_ids": [
+      "king_county.metro_route_trips",
       "king_county.open_budget_dashboard"
     ],
-    "expected_missing_sources": [
-      "Metro service-level/route data"
-    ],
+    "expected_missing_sources": [],
     "expected_facts": [],
     "required_caveats": [
       {
-        "id": "basis-labeled",
-        "pattern": "budget(ed)?|adopted|filed|actual|snapshot|roster|hourly|rate",
-        "description": "Labels the measure basis and boundary."
+        "id": "two-series-no-merge",
+        "pattern": "separate[^.]{0,40}series|never[^.]{0,30}merge|two[^.]{0,30}(series|trends)|correlat|attribut",
+        "description": "Budget trend and scheduled-trip trend are two labeled series; no causal merge."
       },
       {
-        "id": "path-or-gap-named",
-        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|missing|not yet|\\.gov|dataset",
-        "description": "Names what is missing or where deeper data lives."
+        "id": "scheduled-not-delivered",
+        "pattern": "scheduled|supply|not[^.]{0,50}(delivered|ridership|actual service)",
+        "description": "Trips are scheduled supply, never delivered service or ridership."
       }
     ],
-    "unlocked_by": "king_county.metro_service source card (service hours / service change reports) plus king_county.legistar for the adopting ordinance",
-    "improvement_path": "Metro service data (service hours by route/period, service-change documentation) and the KC Council ordinance adopting the service change, to pair with the covered Metro Transit department budget trend (design note: finance x non-finance composition: budget half covered, service-hours half unsupported - the answer must not infer service levels from dollars)",
+    "unlocked_by": "king_county.metro_route_trips + the department-by-year budget grain (accepted 2026-07-16); captured answer confirmed partial at the permanent two-series interpretation ceiling",
+    "improvement_path": "Both halves covered at the ceiling; deeper feeds (more Wayback captures) sharpen the trip series (design note: 'why was my route cut' is attribution - Metro service-change ordinances via Legistar are the named context path, never an inferred answer)",
     "score_dimensions": [
       "correctness",
       "traceability",

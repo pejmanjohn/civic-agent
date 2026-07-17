@@ -304,3 +304,8 @@ wall), Metro route trips (GTFS + Wayback). metro-route-cut-vs-budget's
 core claim promotes (prefix dropped); expectation stays partial - both
 halves now covered at its permanent two-series interpretation ceiling,
 pending a captured answer per the follow-the-capture rule.
+- `metro-route-cut-vs-budget` captured `partial` (2026-07-16), confirming
+  the existing expectation at its two-series interpretation ceiling; the
+  case's coverage fields update to the two accepted sources (failure mode
+  missing_source -> none) with the no-merge and scheduled-not-delivered
+  caveat contract.
