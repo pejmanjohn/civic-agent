@@ -83,6 +83,8 @@ Use King County for:
 - King County council votes and ordinances (king_county.council_actions, Legistar 2015-present; type is bare 'Ordinance', no Council Bill type exists)
 - King County / Shoreline / Burien / SeaTac crime trends (king_county.crime_offenses, KCSO 2020-present; Tier-1 offenses only - homicide/burglary counts are open-case-censored; never additive with SPD)
 - King County ballot measures: Best Starts for Kids, levy votes, "how did my area vote" (king_county.election_results, curated certified measures + precinct drill-down)
+- Metro route service levels: 'did Metro cut my route' (king_county.metro_route_trips, scheduled GTFS weekday trips across service changes; supply only, never delivered service) - pair with the department-by-year budget trend, two labeled series
+- King County department budget trends 2017-2027 (open_budget_dashboard department-by-year grain; RESTATED onto today's org chart - will not match archived budget books)
 
 Do not use King County for actual spending, actual revenue collected, payments, procurement, personnel rosters, Seattle budget analysis, Washington state budget analysis, or cross-jurisdiction comparison.
 

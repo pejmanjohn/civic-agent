@@ -26,6 +26,7 @@ EXPECTED_POLICY_TIERS = {
     "king_county.election_results": "checked_in_snapshot",
     "washington.statewide_measures": "checked_in_snapshot",
     "seattle.building_permits": "live",
+    "king_county.metro_route_trips": "checked_in_snapshot",
     "seattle.council_actions": "live",
     "king_county.council_actions": "live",
     "washington.fit_filed_actuals": "checked_in_snapshot",

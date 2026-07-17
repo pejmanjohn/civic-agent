@@ -103,6 +103,10 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "On-demand lookup; refresh is meaningless (every answer re-searches). If the DoSearch/GetPDF endpoints change shape, re-probe via the /Search/bill/{n}/{code} deep link.",
     },
+    "king_county.metro_route_trips": {
+        "commands": None,
+        "notes": "Per service change (SPR/FAL): run jurisdictions/king_county/scripts/extract_metro_route_trips.py --url https://metro.kingcounty.gov/GTFS/google_transit.zip --service-date <mid-period Wednesday> with probe-anchor expectations, and bump the card. Historical depth via Wayback id_ URLs.",
+    },
     "seattle.building_permits": {
         "commands": [],
         "notes": "Live tier - daily full-replace refresh; drift beyond tolerance on closed-2024 aggregates means SDCI restated history - re-verify and note, never silently accept.",

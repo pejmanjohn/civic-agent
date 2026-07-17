@@ -1,0 +1,164 @@
+{
+  "id": "king_county.metro_route_trips",
+  "jurisdiction_id": "king_county",
+  "jurisdiction_name": "King County, Washington",
+  "jurisdiction_level": "county",
+  "budget_family": "transportation",
+  "provider": "King County Metro GTFS (metro.kingcounty.gov) + Wayback Machine archive",
+  "dataset_name": "KC Metro scheduled route-level weekday trips (GTFS snapshots)",
+  "access_method": "gtfs_extraction_snapshot",
+  "storage_policy": {
+    "tier": "checked_in_snapshot",
+    "normal_answer_source": "repo_snapshot",
+    "freshness_check": "manual_snapshot_version",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "builder",
+      "normalized_snapshot",
+      "summary",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "rerun_extractor_per_service_change_feed"
+  },
+  "freshness": {
+    "data_through": "2026-08-12",
+    "data_through_kind": "date",
+    "observed_at": "2026-07-16",
+    "cadence": {
+      "expected_interval_days": 182,
+      "expected_lag_days": 14,
+      "pattern": "feeds rotate at twice-yearly service changes (SPR/FAL; next boundary 2026-08-29); Metro keeps no history - Wayback captures are the archive (15 usable, 2010-2026)"
+    },
+    "upstream_probe": "none:GTFS rotates in place per service change; refresh = rerun the extractor on the new feed and append"
+  },
+  "human_inspection_urls": [
+    {
+      "label": "KC Metro GTFS",
+      "url": "https://metro.kingcounty.gov/GTFS/"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://metro.kingcounty.gov/GTFS/"
+    ],
+    "machine_access": {
+      "type": "gtfs_extraction",
+      "builder": "jurisdictions/king_county/scripts/extract_metro_route_trips.py",
+      "snapshot": "jurisdictions/king_county/data/metro-route-trips/route-trips.jsonl",
+      "history": "Wayback captures, id_ URL form for original bytes"
+    },
+    "retrieval_context": {
+      "grain": "route x feed_version, weekday scheduled trips",
+      "agency_filter": "KC Metro only (agency_id=1); Sound Transit rides in the same feed and is excluded with counts recorded",
+      "comparison_rule": "compare like day-types across service-change periods, never arbitrary dates; routes present in only one feed are flagged separately, never called cuts"
+    },
+    "version_boundary": {
+      "seeded_feeds": [
+        "SPR25.3 (Wed 2025-06-11)",
+        "current (Wed 2026-08-12)"
+      ],
+      "freshness_check": "manual_snapshot_version"
+    },
+    "row_counts": {
+      "route_feed_rows": 254
+    },
+    "checks": {
+      "current_metro_weekday_trips": 11427,
+      "current_metro_routes": 126,
+      "route_101_current": 118,
+      "route_101_archived_2025": 114
+    }
+  },
+  "primary_measure": "scheduled_weekday_trips",
+  "hierarchy_fields": [
+    "feed_version",
+    "service_date",
+    "route_short_name"
+  ],
+  "safe_answer_patterns": [
+    "Scheduled weekday trips per route per feed (verified: Route 101 114 -> 118 between Jun 2025 and the current feed; systemwide 11,077 -> 11,427).",
+    "Route-level service comparisons ACROSS service-change periods, like day-types only.",
+    "Composition with the KC budget department history as separate labeled series (Metro budget +92% 2017-2027 beside scheduled-trip trends)."
+  ],
+  "not_supported_by_this_source": [
+    "Delivered service hours (no machine-readable actuals exist anywhere; Strategic Plan hours are plan scenarios).",
+    "Ridership (the Rider Dashboard is a separate probed-but-unaccepted surface).",
+    "'Cut' claims for renamed/restructured routes (single-feed routes are flagged, not counted as cuts).",
+    "Pre-2010 history; weekend/holiday service levels (weekday grain only in this snapshot)."
+  ],
+  "coverage_claims": [
+    {
+      "category": "transportation_infrastructure.service_levels",
+      "status": "partial",
+      "measures": [
+        "scheduled_weekday_trips"
+      ],
+      "grains": [
+        "feed_version",
+        "service_date",
+        "route_short_name"
+      ],
+      "time_coverage": "Two seeded feeds (Jun 2025, current); extendable via 15 Wayback captures 2010-2026.",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.current_metro_weekday_trips",
+        "validation_checks.route_101_current"
+      ],
+      "caveats": [
+        "PARTIAL by design: scheduled trips, never delivered service or ridership.",
+        "Service-change semantics: compare like day-types across periods; feeds span service changes (mid-period dates only).",
+        "Restructures rename routes - absence from a feed is flagged, never automatically a cut."
+      ],
+      "semantics": {
+        "amount_basis": "actual",
+        "budget_frame": "transportation",
+        "period_type": "point_in_time",
+        "period_status": "actualized",
+        "unit": "count",
+        "government_scope": "county",
+        "geography_basis": "service_area",
+        "comparability_notes": [
+          "Scheduled trips are supply, not delivered service or demand.",
+          "Never merge with budget dollars; two labeled series only."
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "feed_version",
+      "type": "text"
+    },
+    {
+      "name": "service_date",
+      "type": "text"
+    },
+    {
+      "name": "route_short_name",
+      "type": "text"
+    },
+    {
+      "name": "route_long_name",
+      "type": "text"
+    },
+    {
+      "name": "trips",
+      "type": "number"
+    }
+  ],
+  "validation_checks": {
+    "route_feed_rows": 254,
+    "current_metro_weekday_trips": 11427,
+    "current_metro_routes": 126,
+    "route_101_current": 118,
+    "route_101_archived_2025": 114
+  },
+  "caveats": [
+    "Extracted 2026-07-16 from the live feed (mid-service-period Wednesday 2026-08-12) and the Wayback SPR25.3 capture (Wed 2025-06-11), sha256-pinned.",
+    "Scheduled weekday trips only; the delivered-service-hours series citizens might expect does not exist machine-readably anywhere.",
+    "Extend per service change by rerunning the extractor; historical depth via Wayback captures."
+  ]
+}

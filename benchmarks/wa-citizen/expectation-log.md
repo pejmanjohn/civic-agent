@@ -293,3 +293,14 @@ flags these as ratchet candidates - that is the queue, not the ratchet).
   four November generals, 39-county sums exactly reconciling; second
   ballot_measures source. No case moves yet (statewide-measure questions
   are new ground for a future cohort).
+
+## 2026-07-16 - wave 3 lands: permits, statewide measures, all-funds ACFR, KC dept history, Metro trips
+
+Five families this wave (probe briefs: metro-permits-kcdept.md,
+kcso-fiscalnotes-elections.md 2026-07-15 addendum): building permits
+(method-pinned), statewide measures (34 certified), Seattle all-funds
+ACFR (64 funds), KC department x year history (242 rows, restated-org
+wall), Metro route trips (GTFS + Wayback). metro-route-cut-vs-budget's
+core claim promotes (prefix dropped); expectation stays partial - both
+halves now covered at its permanent two-series interpretation ceiling,
+pending a captured answer per the follow-the-capture rule.

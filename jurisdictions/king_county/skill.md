@@ -186,7 +186,11 @@ Use budgeted FTE language. Do not describe FTE as employee roster, active headco
 
 ### Trend questions
 
-Use `overview-by-year.jsonl` for countywide trends from 2017-2027. Department-level trend is not supported by the initial snapshot because the reviewed department query is FY2026 only.
+Use `overview-by-year.jsonl` for countywide trends from 2017-2027. Department-level trends use `normalized/department-by-year.jsonl` (242 rows = 22 departments x 11 years, budgeted expenditure AND revenue; per-year department sums reconcile to the overview totals to the dollar). THE RESTATED-HISTORY WALL: all years are mapped onto TODAY'S org chart (DLS shows 2017-2018 values though it was created in 2019) - trends are internally consistent but will not match archived budget-book PDFs; say so on any department trend. Verified: MTD - Metro Transit budgeted expenditure `$805,481,388` (2017) -> `$1,548,246,542` (2027), +92.2%.
+
+### Metro service levels
+
+Scheduled route-level weekday trips live in `jurisdictions/king_county/data/metro-route-trips/` (card `king_county.metro_route_trips`, PARTIAL by design - scheduled supply, never delivered service or ridership). Verified: Route 101 weekday trips 114 (Jun 2025 feed) -> 118 (current); systemwide 11,077 -> 11,427. Compare like day-types across service-change periods only; routes absent from a feed are flagged, never automatically "cut" (restructures rename). Metro budget trend beside trip trend = two labeled series, never merged - "did they cut my route while the budget grew" gets both series plus what neither proves.
 
 ### Claim checks
 

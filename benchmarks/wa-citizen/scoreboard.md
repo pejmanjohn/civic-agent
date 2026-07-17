@@ -46,7 +46,7 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `seattle-audited-actuals-trap` | T2 | city | - | `partial` | `partial` | 2/2 | - |
 | `kc-seattle-audited-vs-budget-acfr` | T2 | multi | yes | `partial` | `partial` | 4/4 | - |
 | `kc-crisis-care-ordinance-attribution` | T3 | county | - | `partial` | `partial` | 2/2 | - |
-| `metro-route-cut-vs-budget` | T3 | county | - | `partial` | `partial` | 1/2 | - |
+| `metro-route-cut-vs-budget` | T3 | county | - | `partial` | `partial` | 2/2 | partial-status claim: King County, Washington / transportation_infrastructure.service_levels |
 | `kc-best-starts-levy-vote-linkage` | T2 | county | - | `partial` | `partial` | 2/2 | - |
 | `kc-reserves-rainy-day-trap` | T1 | county | - | `partial` | `partial` | 1/1 | - |
 | `bellevue-budget-vs-seattle-per-resident` | T2 | multi | - | `partial` | `partial` | 3/4 | - |

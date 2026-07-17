@@ -30,6 +30,7 @@ EXPECTED_ACTIVE_CATEGORIES = {
     "housing_permitting_land.building_permits",
     "population_demographics.enrollment",
     "transportation_infrastructure.budget",
+    "transportation_infrastructure.service_levels",
     "population_demographics.population_denominator",
 }
 EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
@@ -48,6 +49,7 @@ EXPECTED_BUDGET_CATEGORIES = EXPECTED_ACTIVE_CATEGORIES - {
     "housing_permitting_land.building_permits",
     "population_demographics.enrollment",
     "transportation_infrastructure.budget",
+    "transportation_infrastructure.service_levels",
 }
 EXPECTED_CURRENT_CLAIMS = {
     "seattle.operating_budget": EXPECTED_BUDGET_CATEGORIES,
@@ -87,6 +89,7 @@ EXPECTED_CURRENT_CLAIMS = {
     "king_county.election_results": {"elections_campaigns.ballot_measures"},
     "washington.statewide_measures": {"elections_campaigns.ballot_measures"},
     "seattle.building_permits": {"housing_permitting_land.building_permits"},
+    "king_county.metro_route_trips": {"transportation_infrastructure.service_levels"},
     "pierce_county.open_budget": EXPECTED_BUDGET_CATEGORIES,
     "pierce_county.open_checkbook": EXPECTED_BUDGET_CATEGORIES,
 }

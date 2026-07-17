@@ -627,6 +627,7 @@ LIVE_CHECKS = {
 # signal; their staleness is tracked by data-through boundaries in wa20.py.
 SKIP_REASONS = {
     "washington.fiscal_notes": "On-demand lookup source; nothing checked in to drift - every answer re-searches by bill number.",
+    "king_county.metro_route_trips": "GTFS rotates in place per service change; refresh = rerun the extractor on the new feed - no cheap fingerprint survives rotation.",
     "washington.statewide_measures": "Certified results are immutable; coverage extends per-election via the extractor - data_through is the honesty signal.",
     "king_county.election_results": "Certified results are immutable; coverage extends by manual curation and the card's data_through is the honesty signal.",
     "seattle.council_actions": "Legistar OData needs a JSON Accept-header client; fingerprint (2024 ordinances = 183) verified manually - drift check pending an http path that sets headers.",

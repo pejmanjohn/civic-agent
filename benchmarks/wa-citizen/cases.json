@@ -2182,7 +2182,7 @@
       },
       {
         "jurisdiction": "King County, Washington",
-        "category": "proposed:transportation_infrastructure.service_levels",
+        "category": "transportation_infrastructure.service_levels",
         "role": "core"
       }
     ],
