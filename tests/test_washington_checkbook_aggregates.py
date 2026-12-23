@@ -75,6 +75,16 @@ class WashingtonCheckbookHostedAggregatesTest(unittest.TestCase):
             amounts = [row["amount"] for row in vendor_rows]
             self.assertEqual(amounts, sorted(amounts, reverse=True), biennium)
 
+    def test_every_finished_biennium_has_all_24_months(self):
+        rows = load_jsonl(self.snapshot_dir / "aggregates" / "monthly-trend.jsonl")
+        months = {}
+        for row in rows:
+            months.setdefault(row["biennium"], set()).add(row["name"])
+        current = self.summary["current_biennium"]
+        self.assertEqual(
+            {b: len(m) for b, m in months.items() if b != current and len(m) != 24}, {}
+        )
+
     def test_every_biennium_is_covered(self):
         rows = load_jsonl(self.snapshot_dir / "aggregates" / "category-breakdown.jsonl")
         self.assertEqual(

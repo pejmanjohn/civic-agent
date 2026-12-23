@@ -25,9 +25,9 @@
     "refresh_behavior": "rerun_extractor_to_update_repo_snapshot"
   },
   "freshness": {
-    "data_through": "2026-05",
+    "data_through": "2026-11",
     "data_through_kind": "month",
-    "observed_at": "2026-07-14",
+    "observed_at": "2026-12-23",
     "cadence": {
       "expected_interval_days": 30,
       "expected_lag_days": 75,
@@ -104,10 +104,10 @@
       ]
     },
     "version_boundary": {
-      "snapshot_version": "2025-27-revenue-through-2026-05",
+      "snapshot_version": "2025-27-revenue-through-2026-11",
       "current_biennium": "2025-27",
-      "actual_data_through": "2026-05",
-      "actual_data_through_label": "Actual Data Through May 2026",
+      "actual_data_through": "2026-11",
+      "actual_data_through_label": "Actual Data Through November 2026",
       "historical_biennia": [
         "2003-05",
         "2005-07",
@@ -125,11 +125,11 @@
     },
     "row_counts": {
       "general_fund_revenue_by_biennium": 12,
-      "general_fund_revenue_by_area_account": 937
+      "general_fund_revenue_by_area_account": 945
     },
     "checks": {
-      "current_biennium_estimated_revenue": 51267621520,
-      "current_biennium_actual_revenue": 50914382425.63,
+      "current_biennium_estimated_revenue": 83328093214,
+      "current_biennium_actual_revenue": 80485433946.72,
       "current_biennium_actual_data_status": "partial",
       "detail_totals_match_statewide_totals": true
     }
@@ -186,12 +186,12 @@
       ]
     }
   },
-  "snapshot_version": "2025-27-revenue-through-2026-05",
+  "snapshot_version": "2025-27-revenue-through-2026-11",
   "current_biennium": "2025-27",
   "default_fund": "General Fund (001)",
   "default_fund_code": "001",
-  "actual_data_through": "2026-05",
-  "actual_data_through_label": "Actual Data Through May 2026",
+  "actual_data_through": "2026-11",
+  "actual_data_through_label": "Actual Data Through November 2026",
   "actual_data_through_precision": "month",
   "amount_units_from_report": "thousands_of_dollars",
   "primary_measures": [
@@ -367,9 +367,9 @@
       "2023-25",
       "2025-27"
     ],
-    "current_biennium_estimated_revenue": 51267621520,
-    "current_biennium_actual_revenue": 50914382425.63,
-    "current_biennium_actual_minus_estimate": -353239094.37,
+    "current_biennium_estimated_revenue": 83328093214,
+    "current_biennium_actual_revenue": 80485433946.72,
+    "current_biennium_actual_minus_estimate": -2842659267.28,
     "current_biennium_actual_data_status": "partial",
     "detail_totals_match_statewide_totals": true
   },

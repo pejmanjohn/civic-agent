@@ -248,7 +248,7 @@
         "description": "Discloses that salaries/payroll and some exempt payments are not in the checkbook."
       }
     ],
-    "unlocked_by": "none - covered today; hosted aggregates checked in (M3, snapshot 2025-27-through-2026-05)",
+    "unlocked_by": "none - covered today; hosted aggregates checked in (M3, snapshot 2025-27-through-2026-11)",
     "improvement_path": "Full vendor grain beyond the top-100 aggregate still routes to the managed local database; a hosted_artifact SQLite would remove that last gap.",
     "score_dimensions": [
       "correctness",
@@ -931,7 +931,7 @@
         "description": "States the data-through boundary with publication-lag language and notes that values revise between snapshots."
       }
     ],
-    "unlocked_by": "Revenue snapshot refreshed 2026-07-14 (data through 2026-05); the 120-day bound now matches the source cadence (30d interval + 75d lag). ERFC forecast source remains the missing adjunct.",
+    "unlocked_by": "Revenue snapshot refreshed 2026-12-23 (data through 2026-11); the 120-day bound now matches the source cadence (30d interval + 75d lag). ERFC forecast source remains the missing adjunct.",
     "improvement_path": "Probe ERFC quarterly forecasts as an estimate-revision source; keep the snapshot within its cadence window via scripts/refresh.py.",
     "score_dimensions": [
       "correctness",

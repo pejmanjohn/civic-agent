@@ -43,6 +43,27 @@ def cell_xml(ref, value):
     return f'<c r="{ref}" t="inlineStr"><is><t>{escaped}</t></is></c>'
 
 
+def add_sheet(path, rows, *, name="FY 2027"):
+    """Append a second worksheet, as Fiscal WA does for a biennium's second year."""
+    with ZipFile(path) as zf:
+        parts = {item: zf.read(item).decode() for item in zf.namelist()}
+    with tempfile.TemporaryDirectory() as tmp:
+        other = Path(tmp) / "other.xlsx"
+        write_minimal_xlsx(other, rows)
+        with ZipFile(other) as zf:
+            parts["xl/worksheets/sheet2.xml"] = zf.read("xl/worksheets/sheet1.xml").decode()
+    parts["xl/workbook.xml"] = parts["xl/workbook.xml"].replace(
+        "</sheets>", f'<sheet name="{name}" sheetId="2" r:id="rId2"/></sheets>'
+    )
+    parts["xl/_rels/workbook.xml.rels"] = parts["xl/_rels/workbook.xml.rels"].replace(
+        "</Relationships>",
+        '<Relationship Id="rId2" Type="worksheet" Target="worksheets/sheet2.xml"/></Relationships>',
+    )
+    with ZipFile(path, "w") as zf:
+        for item, content in parts.items():
+            zf.writestr(item, content)
+
+
 def write_minimal_xlsx(path, rows, *, absolute_sheet_target=False):
     row_xml = []
     for row_index, row in enumerate(rows, start=1):
@@ -104,6 +125,27 @@ class WashingtonCheckbookExtractTest(unittest.TestCase):
         self.assertEqual(extract.calendar_month_from_fiscal(2026, 10), "2026-04")
         with self.assertRaises(extract.CheckbookExtractError):
             extract.calendar_month_from_fiscal(2026, 13)
+
+    def test_second_fiscal_year_sheet_is_read_and_dated(self):
+        def payment(fiscal_year, month, amount):
+            return ["2025-27", fiscal_year, month, "100", "Agency A", "C",
+                    "Travel", "01", "Airfare", "Vendor A", amount]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "VendorPayments2527.xlsx"
+            write_minimal_xlsx(path, [CURRENT_HEADERS, payment(2026, 12, 10)])
+            add_sheet(path, [CURRENT_HEADERS, payment(2027, 13, 20), payment(2027, 17, 30)])
+            rows = [extract.normalize_payment_row(r) for r in extract.parse_xlsx_rows(path)]
+
+        self.assertEqual(
+            [(r["calendar_month"], r["fiscal_month"], r["amount"]) for r in rows],
+            [("2026-06", 12, 10.0), ("2026-07", 1, 20.0), ("2026-11", 5, 30.0)],
+        )
+
+    def test_fiscal_months_outside_the_biennium_are_rejected(self):
+        for month in (0, 25):
+            with self.assertRaises(extract.CheckbookExtractError):
+                extract.month_of_fiscal_year(month)
 
     def test_parse_xlsx_rows_handles_current_header_variant(self):
         with tempfile.TemporaryDirectory() as tmp:

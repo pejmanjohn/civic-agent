@@ -309,3 +309,8 @@ pending a captured answer per the follow-the-capture rule.
   case's coverage fields update to the two accepted sources (failure mode
   missing_source -> none) with the no-merge and scheduled-not-delivered
   caveat contract.
+
+## 2026-12-23 - checkbook missed the second fiscal year of every biennium
+
+- `wa-checkbook-vendor-lookup`: mode and freshness bound unchanged. Fiscal WA workbooks hold one sheet per fiscal year and the extractor read only the first, so every biennium total before snapshot `2025-27-through-2026-11` covered one year, not two. Example: 2023-25 vendor payments are $75.8B, not $35.0B. Checkbook answers captured in earlier runs that quote biennium totals or vendor ranks are wrong and should not be used as references.
+- `wa-new-taxes-actually-collecting`: mode unchanged. Revenue snapshot refreshed to November 2026 actuals.

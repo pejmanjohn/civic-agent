@@ -187,7 +187,7 @@ class SourceStoragePolicyTest(unittest.TestCase):
             / "washington"
             / "data"
             / "revenue-by-biennium"
-            / "2025-27-revenue-through-2026-05",
+            / "2025-27-revenue-through-2026-11",
             SOURCE_ROOT
             / "washington"
             / "data"

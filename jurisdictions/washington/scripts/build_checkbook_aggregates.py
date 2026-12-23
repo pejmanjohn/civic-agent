@@ -136,6 +136,14 @@ def main() -> None:
             }
             file_stats[filename] = {"row_count": len(rows)}
 
+        months_by_biennium = {
+            row["biennium"]: row["months"]
+            for row in conn.execute(
+                "SELECT biennium, COUNT(DISTINCT calendar_month) AS months "
+                "FROM payments GROUP BY biennium"
+            )
+        }
+
         vendor_rows = []
         for biennium in biennia:
             for rank, row in enumerate(conn.execute(VENDOR_SQL, [biennium]), start=1):
@@ -163,6 +171,10 @@ def main() -> None:
     }
     if not all(entry["reconciles"] for entry in reconciliation.values()):
         sys.exit(f"Aggregate groupings do not reconcile: {json.dumps(reconciliation, indent=2)}")
+
+    incomplete = incomplete_biennia(months_by_biennium, current_biennium)
+    if incomplete:
+        sys.exit(f"Finished biennia must have 24 months of payments; got {incomplete}")
 
     summary = {
         "source_id": "washington.open_checkbook",
@@ -223,6 +235,16 @@ def main() -> None:
             sort_keys=True,
         )
     )
+
+
+def incomplete_biennia(
+    months_by_biennium: dict[str, int], current_biennium: str
+) -> dict[str, int]:
+    return {
+        biennium: months
+        for biennium, months in months_by_biennium.items()
+        if biennium != current_biennium and months != 24
+    }
 
 
 def write_jsonl(path: Path, rows: list[dict]) -> None:
