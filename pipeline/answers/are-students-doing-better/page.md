@@ -2,7 +2,7 @@
 
 Not on the state's tests. From 2017-18 to 2025-26, spending on each student rose {spending_up} after inflation. The share of students who met the state's standard for their grade fell from {english_then} to {english_now} in English and from {math_then} to {math_now} in math.
 
-The drop came when the pandemic closed schools. But Washington's scores were already falling on the national test, which is given in every state.
+Scores were much lower when spring tests came back in 2022, after the pandemic closed schools. But Washington's scores were already falling on the national test, which is given in every state.
 
 Test scores and budgets can't show whether the money helped. Nobody knows what scores would have been without it.
 
@@ -87,7 +87,7 @@ Key: absent_now
 
 @ 2021-22: The worst year. {absent_high} of students missed a lot of school.
 
-That means missing two or more full days a month on average, for any reason. It adds up to more than three weeks a year.
+That means missing two or more full days a month on average, for any reason. For a student enrolled all year, that adds up to more than three weeks.
 
 It gets a little better each year. Why is it still so high? The state doesn't collect the reasons. But schools say health is a common one, and that since the pandemic parents are less sure when a child is too sick for school.
 
@@ -122,25 +122,25 @@ In fourth grade math it went from {fourth_rank_then}th to {fourth_rank_now}th. I
 
 ## Didn't Mississippi and Louisiana do better with less money?
 Contents: Mississippi and Louisiana
-> In fourth grade, yes. Mississippi's fourth graders were far behind Washington's in 2013 and even with them by 2024. In 2023-24 Mississippi spent {ms_less} less on each student than Washington did.
+> Their fourth graders gained ground, and both states spend fewer dollars. Mississippi's fourth graders were far behind Washington's in 2013 and even with them by 2024. In 2023-24 it spent {ms_less} less on each student.
 Key: ms_less
 
 [chart: mississippi]
 
 Mississippi's fourth graders gained more than those in any other state. Its eighth graders are about where they were in 2013, and still behind Washington's. Louisiana's fourth graders gained in reading but not clearly in math. They are now even with Washington's in both.
 
-**The money.** Louisiana hasn't always spent less. In 2012-13 it spent more on each student than Washington did. By 2023-24 it spent {la_less_now} less, because Washington's spending grew much faster.^
+**The money.** Louisiana hasn't always spent less. In 2012-13 it spent more on each student than Washington did. By 2023-24 it spent {la_less_now} less, because Washington's spending grew much faster.^ But a dollar buys more in both of those states. After allowing for the cost of living, Louisiana spent about as much as Washington, and Mississippi still spent less.
 
 ^ These gaps come from the Census Bureau, which works out spending the same way in every state. It counts students a little differently from the rest of this page. Pay and other costs also differ from state to state.
 
-**The reason.** Both states passed laws about teaching reading. Mississippi's, from 2013, requires extra help for young children who struggle. It also holds back third graders with the lowest scores, with some exceptions, which can change who is in fourth grade on test day. Louisiana made teachers of young children take a course on teaching reading. We found no official study of how much these laws helped, or of why math scores rose too.
+**The reason.** Both states passed laws about teaching reading. Mississippi's, from 2013, requires extra help for young children who struggle. It also holds back many third graders who score low on a reading test. That can raise fourth grade scores, because it changes who takes the test. Louisiana made teachers of young children take a course on teaching reading. We found no official study of how much these laws helped, or of why math scores rose too.
 
 ## Are the tests harder now?
 Contents: Harder tests?
 > We found no sign of that. The state's test got shorter in 2022, but the state says its questions come from the same pool and are scored the same way. And Washington fell on all {fell_since} parts of the national test too.
 Key: fell_since
 
-The state worked out every year on this page the same way, so they can be compared.^
+The state used the same counting rule for every year on this page. The shorter test is a little less exact, and a few more students skip it than before the pandemic.^
 
 ^ Older reports show lower numbers. They counted everyone who was supposed to take the test, and since 2026 the state counts only those who did. Slightly fewer students take the test now, {took_now} against {took_then} in 2017-18. The shorter test left out a small number of reading passages.
 
@@ -172,7 +172,7 @@ Contents: Graduation and college
 > Graduation is up a little, from {graduation_then} to {graduation_now}. College is down. In the class of 2018, {college_then} started college within a year. In the class of 2024, {college_now} did.
 Key: college_now
 
-How can graduation go up while scores go down? Since the class of 2020, students don't have to pass the state tests to graduate. They can show they are ready in other ways, such as college-level courses or job training. Because of the pandemic, schools could also excuse some students in the classes of 2020 to 2024 from a class credit or two, or from showing they were ready.^
+How can graduation go up while scores go down? Students who missed the test score they needed already had some other ways to graduate. Starting with the class of 2020, the state gave them more, such as college-level courses or job training. Because of the pandemic, schools could also excuse some students in the classes of 2020 to 2024 from a class credit or two, or from showing they were ready.^
 
 ^ Graduation is the share who finish high school in four years, in 2017-18 and in 2025-26.
 
@@ -199,7 +199,7 @@ Contents: What they have in common
 > Not much that these records show. Only {ahead} of {districts} districts have higher math results than in 2017-18.
 Key: ahead
 
-We compared the quarter of districts that lost the least in math with the quarter that lost the most. They were about the same size, and their spending had grown about as much. The clearest difference was family income. In the typical district where scores fell least, {low_income_best} of students are low-income. Where they fell most, {low_income_worst} are.^ Attendance was a little better too.
+We compared the quarter of districts that lost the least in math with the quarter that lost the most. They were about the same size, and their spending had grown about as much. The clearest difference was family income. In the typical district where scores fell least, {low_income_best} of the students who took the math test were from low-income families. Where they fell most, {low_income_worst} were.^ Attendance was a little better too.
 
 ^ Across the state, low-income students fell about as much as other students. So this is something about those districts as a whole.
 
@@ -289,6 +289,8 @@ Five quick questions. Every answer is on this page.
 
 ### Mississippi and Louisiana
 
+- [Bureau of Economic Analysis, regional price parities by state](https://apps.bea.gov/regional/zip/SARPP.zip) In 2024 the cost of living was about 7% above the national average in Washington, 12% below it in Louisiana and 13% below it in Mississippi.
+- [Mississippi Senate Bill 2157, 2016](https://billstatus.ls.state.ms.us/documents/2016/html/SB/2100-2199/SB2157SG.htm) From 2018-19, third graders who score in the two lowest levels on the reading test are not promoted, with exceptions.
 - [Senate Bill 2347, Mississippi Legislature, 2013](https://billstatus.ls.state.ms.us/documents/2013/html/SB/2300-2399/SB2347SG.htm) Requires intensive reading help from kindergarten to third grade. Third graders at the lowest reading level are not promoted unless they qualify for an exception.
 - [Act 108 questions and answers, Louisiana Department of Education](https://doe.louisiana.gov/docs/default-source/literacy/act-108-reporting-faq.pdf) Teachers in kindergarten to third grade had to finish a course in the science of reading by the 2023-2024 school year.
 
