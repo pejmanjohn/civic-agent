@@ -1,0 +1,66 @@
+[
+  {
+    "basis": "context",
+    "definition": "Public schools. Mean on a 0 to 500 scale. Compare within one grade and subject. The states are the 50 states and the District of Columbia. A sample of students takes each test, so states with close scores cannot be ranked with confidence.",
+    "id": "states_grade_4_math",
+    "label": "Grade 4 math, average score in each state",
+    "source_id": "national_test_states",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "Public schools. Mean on a 0 to 500 scale. Compare within one grade and subject. The states are the 50 states and the District of Columbia. A sample of students takes each test, so states with close scores cannot be ranked with confidence.",
+    "id": "states_grade_8_math",
+    "label": "Grade 8 math, average score in each state",
+    "source_id": "national_test_states",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "Public schools. Mean on a 0 to 500 scale. Compare within one grade and subject. The states are the 50 states and the District of Columbia. A sample of students takes each test, so states with close scores cannot be ranked with confidence.",
+    "id": "states_grade_4_reading",
+    "label": "Grade 4 reading, average score in each state",
+    "source_id": "national_test_states",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "Public schools. Mean on a 0 to 500 scale. Compare within one grade and subject. The states are the 50 states and the District of Columbia. A sample of students takes each test, so states with close scores cannot be ranked with confidence.",
+    "id": "states_grade_8_reading",
+    "label": "Grade 8 reading, average score in each state",
+    "source_id": "national_test_states",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "NAEP's own test. 1 means the state's average was significantly higher than Washington's, -1 significantly lower and 0 no significant difference.",
+    "id": "states_against_wa_sig",
+    "label": "Mississippi and Louisiana compared with Washington",
+    "source_id": "national_test_states",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "Public schools. Mean on a 0 to 500 scale.",
+    "id": "us_grade_8_math_by_sex",
+    "label": "Grade 8 math across the country, girls and boys",
+    "source_id": "national_test_states",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "NAEP's own test. 1 means boys scored significantly higher than girls, -1 significantly lower and 0 no significant difference.",
+    "id": "us_grade_8_math_boys_sig",
+    "label": "Grade 8 math across the country, boys compared with girls",
+    "source_id": "national_test_states",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "NAEP's own test. 1 means significantly higher than in the earlier year named, -1 significantly lower and 0 no significant difference.",
+    "id": "states_change_sig",
+    "label": "Mississippi and Louisiana compared with an earlier year",
+    "source_id": "national_test_states",
+    "unit": "index"
+  }
+]

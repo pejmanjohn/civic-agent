@@ -1,0 +1,10 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "Current spending on elementary and secondary schools divided by fall enrollment. Students are counted by head, so this does not match OSPI's figure, which counts full-time students.",
+    "id": "states_school_spending",
+    "label": "School spending per student, by state",
+    "source_id": "school_spending_states",
+    "unit": "usd"
+  }
+]
