@@ -13,6 +13,7 @@ export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] 
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
   { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'school-reserves'] },
+  { id: 'roads', name: 'Roads, bridges and ferries', slugs: ['why-road-projects-cost-more'] },
   { id: 'homelessness', name: 'Homelessness', slugs: ['homelessness-spending'] },
   { id: 'paid', name: 'Who the state pays', topic: 'payments', slugs: ['who-the-state-pays-most', 'what-lawsuits-cost-the-state', 'home-care-payments', 'why-state-payments-grew'] },
   { id: 'places', name: 'Cities and counties', topic: 'places', slugs: ['city-spending-per-resident', 'cities-with-thin-reserves'] },
@@ -139,6 +140,10 @@ export const choices: Record<string, Choices> = {
       const all = drawn(a, 'added').series[0].points;
       return { total: 100, caption: `The width of this page is **every extra dollar** of property tax billed in ${f(a, 'schools').period.slice(-4)} compared with ${f(a, 'schools').period.slice(0, 4)}. The part for schools is blue.`, slices: all.map((p) => ({ value: p.value, label: p.label, answer: p.highlight, tip: [`${words(p.value, 'count')} cents`, p.label] })) };
     },
+  },
+  'why-road-projects-cost-more': {
+    key: ['added'], quick: "Construction costs rose much faster than everyday inflation, and the state's early estimates were too low.",
+    bar: (a) => part(f(a, 'now').value, f(a, 'added').value, 'usd', 'More than first planned', 'First planned', `The width of this page is **${f(a, 'now').display}**, what lawmakers expected four big highway projects to cost in ${f(a, 'now').period}. The blue part is how much more that is than in ${f(a, 'then').period}.`),
   },
   'taxes-and-paychecks': {
     quick: 'In the past year, yes. Since 2019 they come out about even.',

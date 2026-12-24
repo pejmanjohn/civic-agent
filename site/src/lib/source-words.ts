@@ -18,7 +18,7 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail', 'homeless_local_detail', 'police_detail'] },
   { name: 'Schools', ids: ['school_finance', 'teacher_pay', 'school_elections', 'student_results', 'student_groups', 'college_enrollment', 'national_test', 'national_test_states', 'school_spending_states'] },
   { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'seattle_costs', 'average_pay', 'census_places'] },
-  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'child_safety_in_care', 'homeless_flow', 'homeless_results', 'housing_costs', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
+  { name: 'What the money was for', ids: ['road_projects', 'road_costs', 'homeless_spending', 'homeless_count', 'child_safety_in_care', 'homeless_flow', 'homeless_results', 'housing_costs', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
 ];
 
 const ABOUT: Record<string, About> = {
@@ -62,6 +62,7 @@ const ABOUT: Record<string, About> = {
   average_pay: { what: 'What jobs in Washington pay, from the records employers file for unemployment insurance.' },
   census_places: { what: 'Where each city and town is, so we can put it on the map.' },
   road_projects: { what: 'The lists of highway and ferry projects that lawmakers attach to each transportation budget, with what each project was expected to cost.' },
+  road_costs: { what: "The federal government's index of what highway construction costs, and dated estimates, bids and plans for some of Washington's largest road, bridge, culvert and ferry projects." },
   homeless_spending: { what: 'What each county and its service providers say they spent on shelter, housing and prevention, and who paid for it.' },
   homeless_count: { what: 'Two counts of people without a home. One is made by volunteers on a single night. The other comes from state records of people who used services.' },
   homeless_flow: { what: 'How many people came to homeless programs for the first time each year, left them for housing, and came back.' },
