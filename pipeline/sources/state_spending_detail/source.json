@@ -1,0 +1,13 @@
+{
+  "by_type_url": "https://fiscal.wa.gov/Spending/SpendHistSOFStatewide.aspx",
+  "covers": "Yearly spending from the main accounts by agency since 2014, and all operating spending by type for each two-year budget since 2013-15.",
+  "data_through": "2025-06",
+  "glossary": "https://fiscal.wa.gov/HelpAndSupport/Glossary.aspx",
+  "id": "state_spending_detail",
+  "leaves_out": "Enacted budgets. The report by type cannot be limited to the main accounts. School districts' own staff are inside the grants line, because the state pays the districts and the districts pay the staff.",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "retrieved_at": "2026-12-23",
+  "title": "Washington spending by agency and by type",
+  "update_cadence": "Yearly actuals, revised by reporting agencies",
+  "url": "https://fiscal.wa.gov/Spending/SpendHistFundStatewide.aspx"
+}

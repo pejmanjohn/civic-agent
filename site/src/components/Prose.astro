@@ -2,14 +2,14 @@
 /* One section of an answer: an optional heading, then its paragraphs. A heading that is a question is
    set in regular weight and one that is a statement in heavy weight, like everything else here. */
 import type { Section } from '../lib/layout.ts';
-import { rich } from '../lib/text.ts';
+import { rich, richBold } from '../lib/text.ts';
 interface Props { section: Section; size?: 'note' | 's' | 'm'; dek?: boolean }
 const { section, size = 's', dek = false } = Astro.props;
 ---
 {section.heading && (size === 'note'
   ? <h2 class="note-h">{section.heading}</h2>
   : <h2 class:list={['qa', size]}><span class={section.heading.endsWith('?') ? 'q' : 'a'} set:html={rich(section.heading)} /></h2>)}
-{section.items.filter((item) => !('place' in item || 'steps' in item)).map((item) => ('text' in item ? <p class:list={[dek ? 'dek' : 'para']} set:html={rich(item.text)} /> : <slot />))}
+{section.items.filter((item) => !('place' in item || 'steps' in item)).map((item) => ('text' in item ? <p class:list={[dek ? 'dek' : 'para']} set:html={richBold(item.text)} /> : <slot />))}
 
 <style>
   .note-h { font-size: 17px; font-weight: 700; margin-bottom: 4px; line-height: 1.35; text-wrap: balance; }

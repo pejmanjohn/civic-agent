@@ -60,19 +60,19 @@ export async function searchFigures(db: D1Database, query: string) {
 
 export async function fetchFigure(db: D1Database, id: string) {
   if (id.startsWith("answer:")) {
-    const body = id.endsWith(":body");
-    const slug = id.slice(7, body ? -5 : undefined);
+    const [, slug = "", part] = id.split(":");
     const row = await db
-      .prepare("SELECT document,body FROM answers WHERE slug=?")
+      .prepare("SELECT document,body,outside FROM answers WHERE slug=?")
       .bind(slug)
-      .first<{ document: string; body: string | null }>();
-    if (!row || (body && !row.body)) throw new UserError("Unknown answer. Use the exact id from search.");
+      .first<{ document: string; body: string | null; outside: string | null }>();
+    const long = part === "body" ? row?.body : part === "outside" ? row?.outside : undefined;
+    if (!row || (part !== undefined && !long)) throw new UserError("Unknown answer. Use the exact id from search.");
     const { summary, ...detail } = JSON.parse(row.document);
     return {
       id,
       title: summary.question,
       url: pages.answer(slug),
-      text: body ? row.body! : JSON.stringify({ ...summary, ...detail }),
+      text: long ?? JSON.stringify({ ...summary, ...detail }),
     };
   }
   let k;

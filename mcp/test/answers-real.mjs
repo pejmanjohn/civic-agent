@@ -34,7 +34,8 @@ for (const file of readdirSync("../build/answers").filter((name) => name.endsWit
     }
     assert.equal(doc.answer, text);
     assert.doesNotMatch(JSON.stringify(doc), /\{\w+\}/);
-    assert.deepEqual(doc.outside, page.outside);
+    const outside = doc.outside_id ? JSON.parse((await call("fetch", { id: doc.outside_id })).text) : doc.outside;
+    assert.deepEqual(outside, page.outside);
     assert.equal(doc.leaves_out.length, page.leaves_out.length);
     assert.deepEqual(first.inputs, doc.inputs);
     for (const [key, figure] of Object.entries(page.figures)) {
@@ -57,5 +58,5 @@ test("the client's original shortfall query leads to both FY2028 estimates", asy
     ]);
   assert.equal(doc.figures.staff.value, 1527000000);
   assert.equal(doc.figures.ofm.value, 4000000000);
-  assert.ok(doc.outside.length && doc.leaves_out.length);
+  assert.ok((doc.outside_id || doc.outside.length) && doc.leaves_out.length);
 });

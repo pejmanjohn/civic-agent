@@ -30,6 +30,7 @@ Most readers have never seen a budget. These rules came from testing one page on
 - **Start a long page with a short version.** Five or six numbered steps, each with its reason.
 - **One or two numbers to a section.** Move the accounting to **How we know**.
 - **Do not let two numbers clash.** People add up what they see. If a sum looks wrong because of rounding, or two amounts happen to match, say so right there or leave one out.
+- **Label the paragraphs of a long section.** Start each with a few words in bold, such as `**Colleges.**`, so people can find the part they came for.
 - **Shorten the bold answers.** They sit in a narrow column, and four lines is plenty.
 - **Check the facts again after simplifying.** Plain words can turn a true sentence into a false one.
 

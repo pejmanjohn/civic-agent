@@ -131,11 +131,24 @@ function answerInsert(page) {
       };
     }
   }
-  const sql = `INSERT INTO answers VALUES (${literal(slug)},${literal(JSON.stringify(page.summary))},${literal(JSON.stringify(page))},${body})`;
-  if (size() > 19000 || Buffer.byteLength(body) > 16000 || Buffer.byteLength(sql) > 80000)
+  let outside = "NULL";
+  if (size() > 19000) {
+    outside = literal(JSON.stringify(page.outside));
+    delete page.outside;
+    page.outside_id = "answer:" + slug + ":outside";
+  }
+  const sql = `INSERT INTO answers VALUES (${literal(slug)},${literal(JSON.stringify(page.summary))},${literal(JSON.stringify(page))},${body},${outside})`;
+  if (
+    size() > 19000 ||
+    Buffer.byteLength(body) > 18000 ||
+    Buffer.byteLength(outside) > 18000 ||
+    Buffer.byteLength(sql) > 80000
+  )
     throw new Error("Answer exceeds response or import limit: " + slug);
   return sql;
 }
+const createAnswers =
+  "CREATE TABLE answers(slug TEXT PRIMARY KEY,summary TEXT NOT NULL,document TEXT NOT NULL,body TEXT,outside TEXT)";
 const answerStatements = snapshot.pages.map(answerInsert);
 
 function* statements(local) {
@@ -173,7 +186,7 @@ function* statements(local) {
   if (snapshot.prices.length)
     yield "INSERT INTO price_indexes VALUES " +
       snapshot.prices.map((p) => "(" + p.map(literal).join(",") + ")").join(",");
-  yield "CREATE TABLE answers(slug TEXT PRIMARY KEY,summary TEXT NOT NULL,document TEXT NOT NULL,body TEXT)";
+  yield createAnswers;
   yield* answerStatements;
   yield "CREATE TABLE vendor_pages(vendor TEXT PRIMARY KEY,slug TEXT NOT NULL) WITHOUT ROWID";
   const slugs = Object.entries(snapshot.slugs);
@@ -291,7 +304,7 @@ async function localLoad() {
     await Promise.all(
       databases.map(async (d1) => {
         if (mode === "--answers") {
-          await d1.batch(["DELETE FROM answers", ...answerStatements].map((sql) => d1.prepare(sql)));
+          await d1.batch(["DROP TABLE IF EXISTS answers", createAnswers, ...answerStatements].map((sql) => d1.prepare(sql)));
           const rows = await d1.prepare("SELECT slug,summary FROM answers ORDER BY slug").all();
           if (
             rows.results.length !== snapshot.pages.length ||

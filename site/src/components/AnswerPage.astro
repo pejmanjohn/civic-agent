@@ -8,7 +8,7 @@ import { source, type Answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
 import { arrange, type Row } from '../lib/layout.ts';
 import { dateWords } from '../lib/format.ts';
-import { clip, fill, rich } from '../lib/text.ts';
+import { clip, fill, rich, richBold } from '../lib/text.ts';
 import { madeBlock } from '../places.ts';
 import AskAI from './AskAI.astro';
 import Chart from './Chart.astro';
@@ -66,9 +66,9 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
                   {i === 0 && (section.answer
                     ? <QA as="h2" size="m" question={section.heading} answer={section.answer} />
                     : <h2 class="qa m"><span class={isQuestion(section.heading!) ? 'q' : 'a'} set:html={rich(section.heading!)} /></h2>)}
-                  {panel.before.map((t) => (typeof t === 'string' ? <p class="say" set:html={rich(t)} /> : <Steps items={t.steps} />))}
+                  {panel.before.map((t) => (typeof t === 'string' ? <p class="say" set:html={richBold(t)} /> : <Steps items={t.steps} />))}
                   {panel.show && ('chart' in panel.show ? <div class="shown"><Chart chart={panel.show.chart} /></div> : <div class="shown boxed"><YourPlace block={panel.show.place} size="m" as="h3" /></div>)}
-                  {panel.after.map((t) => (typeof t === 'string' ? <p class="say" set:html={rich(t)} /> : <Steps items={t.steps} />))}
+                  {panel.after.map((t) => (typeof t === 'string' ? <p class="say" set:html={richBold(t)} /> : <Steps items={t.steps} />))}
                 </div>
               ))}
               {section.quiz && <Quiz items={section.quiz} />}
