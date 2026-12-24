@@ -1,18 +1,22 @@
 /* A story: a page's answer told in slides. pipeline/story.py reads it from story.md and checks it. */
 
-/** With `ask`, the reader guesses before the slide shows its answer. */
-interface Common { head: string; text?: string; ask?: string }
+/** The color behind a slide. It changes when the story turns. */
+export type Ground = 'ink' | 'paper';
+/** `from` names the block on the slide before that becomes this slide's main one, because it is the same money.
+    With `ask`, the reader guesses before the slide shows its answer. */
+interface Common { head: string; ground: Ground; text?: string; from?: string; ask?: string }
+export interface Row { words: string; figure?: string; sign?: 'less' | 'plus' }
+export interface Guess { words: string; reply: string; right: boolean }
 export type Slide = Common & (
   | { show: 'cover'; chart: string; label: string }
-  | { show: 'level'; figure: string; label: string; from?: string; before?: string }
-  | { show: 'short'; figure: string; of: string; label: string }
-  | { show: 'columns' | 'bars'; chart: string; label: string; blue?: string[] }
-  | { show: 'dollar'; rows: { words: string; figure?: string }[] }
-  | { show: 'choices'; rows: { name: string; words: string }[] }
-  | { show: 'answer' }
+  | { show: 'level'; figure: string; label: string; line?: string }
+  | { show: 'columns'; chart: string; label: string; mark: string[]; note?: string }
+  | { show: 'steps'; rows: Row[]; guesses?: Guess[] }
+  | { show: 'bars'; chart: string; label: string; mark: string[]; against: string; rest: string }
+  | { show: 'dollar'; rows: Row[] }
+  | { show: 'count'; figure: string; of: string; label: string; key: string; unit: string; ask: string }
+  | { show: 'short'; figure: string; of: string; label: string; line?: string }
+  | { show: 'answer'; label: string }
 );
-export interface Story { source: string; slides: Slide[] }
-
-/** The color behind a slide. Slides take turns, and only the last one is blue, because blue is the answer. */
-export type Ground = 'ink' | 'paper' | 'blue';
-export const groundOf = (slides: Slide[], i: number): Ground => (slides[i].show === 'answer' ? 'blue' : i % 2 ? 'paper' : 'ink');
+export type SlideOf<K extends Slide['show']> = Extract<Slide, { show: K }>;
+export interface Story { source: string; teaser: string; /** The slide shown on the answer page, from zero. */ picture: number; slides: Slide[] }

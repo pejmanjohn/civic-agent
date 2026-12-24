@@ -6,8 +6,7 @@ import Head from '../../components/Head.astro';
 import { answers, type Answer } from '../../data.ts';
 import { clip, fill } from '../../lib/text.ts';
 import { askData, drawSlide, slideWords } from '../../stories/draw.ts';
-import { seconds } from '../../stories/pace.ts';
-import { groundOf, type Story } from '../../stories/types.ts';
+import type { Story } from '../../stories/types.ts';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 import '../../styles/stories.css';
@@ -21,41 +20,29 @@ const { a, story } = Astro.props, home = `/answers/${a.slug}`, path = `/stories/
 <html lang="en">
   <head>
     <Head title={a.question} description={clip(text)} path={path} image={`/share/${a.slug}.png`} imageAlt={`${a.question} ${text}`} full />
-    <script is:inline>document.documentElement.classList.add('playing');</script>
   </head>
-  <body data-name={a.slug} data-title={a.question} data-address={site.address + path} data-home={home}>
+  <body data-title={a.question} data-address={site.address + path} data-home={home}>
     <main>
       <h1 class="sr">{a.question} A story in {count} slides.</h1>
+      <div class="tools">
+        <div class="ticks" aria-hidden="true">{story.slides.map(() => <i />)}</div>
+        <button type="button" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4l1.500 1.500L10.500 12l6.500 6.500-1.500 1.500-8-8z" /></svg></button>
+        <button type="button" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4L7 5.500 13.500 12 7 18.500 8.500 20l8-8z" /></svg></button>
+        <button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5-1.500 1.500L13 7v9h-2V7L8.500 9.500 7 8zM5 12h2v7h10v-7h2v9H5z" /></svg><span>Share</span></button>
+        <a href={home} id="close" aria-label="Close the story and read the whole answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.600 4.200L12 10.600l6.400-6.400 1.400 1.400L13.400 12l6.400 6.400-1.400 1.400L12 13.400l-6.400 6.400-1.400-1.400L10.600 12 4.200 5.600z" /></svg></a>
+      </div>
       <div class="stage" id="stage">
-        {story.slides.map((_, i) => (
-          <section class="slide" id={`slide-${i + 1}`} data-ground={groundOf(story.slides, i)} data-seconds={seconds(a, story, i)} data-ask={askData(a, story, i)} data-question={story.slides[i].ask && fill(story.slides[i].ask!, a.figures)} aria-label={`Slide ${i + 1} of ${count}`}>
+        {story.slides.map((s, i) => (
+          <section class="slide" id={`${i + 1}`} data-ground={s.ground} data-from={s.from} data-ask={askData(a, story, i)} data-question={s.ask && fill(s.ask, a.figures)} data-head={fill(s.head, a.figures)} aria-label={`Slide ${i + 1} of ${count}`}>
             <Fragment set:html={drawSlide(a, story, i, 'play')} />
-            <p class="sr">{slideWords(a, story, i)}</p>
-            {i === count - 1 && <a class="sr" href={home}>Read the whole answer</a>}
+            {s.ask && <p class="sr question">{fill(s.ask, a.figures)}</p>}
+            <p class="sr words">{slideWords(a, story, i)}</p>
           </section>
         ))}
-        <div class="top" id="top" hidden>
-          <div class="ticks" aria-hidden="true">{story.slides.map(() => <i><b /></i>)}</div>
-          <div class="tools">
-            <button type="button" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /><path class="tri" d="M7.500 4.500v15l12-7.500z" /></svg></button>
-            <button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5-1.500 1.500L13 7v9h-2V7L8.500 9.500 7 8zM5 12h2v7h10v-7h2v9H5z" /></svg><span>Share</span></button>
-            <a href={home} id="close" aria-label="Close the story and read the whole answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.600 4.200L12 10.600l6.400-6.400 1.400 1.400L13.400 12l6.400 6.400-1.400 1.400L12 13.400l-6.400 6.400-1.400-1.400L10.600 12 4.200 5.600z" /></svg></a>
-          </div>
-        </div>
+        <a class="end" id="end" href={home}>Read the whole answer</a>
       </div>
-      <button type="button" class="step" id="back" aria-label="Previous slide" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4l1.500 1.500L10.500 12l6.500 6.500-1.500 1.500-8-8z" /></svg></button>
-      <button type="button" class="step" id="next" aria-label="Next slide" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4L7 5.500 13.500 12 7 18.500 8.500 20l8-8z" /></svg></button>
       <p class="sr" id="said" aria-live="polite"></p>
-      <p class="plain"><a href={home}>Read the whole answer</a></p>
     </main>
-    <dialog id="send" aria-labelledby="send-h">
-      <h2 id="send-h">Share this slide</h2>
-      <button type="button" data-do="send">Send this slide</button>
-      <button type="button" data-do="copy">Copy the picture</button>
-      <a data-do="save" download>Save the picture</a>
-      <button type="button" data-do="link">Copy the link to the story</button>
-      <button type="button" data-do="done">Close</button>
-    </dialog>
     <script>import '../../scripts/story.ts';</script>
   </body>
 </html>

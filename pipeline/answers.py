@@ -327,11 +327,12 @@ def check(answer: Answer, source_ids: set[str]) -> None:
 
 def story_prose(story: dict) -> list[str]:
     slides = story.get("slides", ())
-    words = [slide.get(name, "") for slide in slides for name in ("head", "text", "label", "before", "ask")]
-    words += [row.get(name, "") for slide in slides for row in slide.get("rows", ()) for name in ("name", "words")]
-    named = [slide.get(name) for slide in slides for name in ("figure", "from", "of")]
+    words = [slide.get(name, "") for slide in slides for name in ("head", "text", "label", "rest", "note", "line", "key", "ask")]
+    words += [row["words"] for slide in slides for row in slide.get("rows", ())]
+    words += [text for slide in slides for g in slide.get("guesses", ()) for text in (g["words"], g["reply"])]
+    named = [slide.get(name) for slide in slides for name in ("figure", "of")]
     named += [row.get("figure") for slide in slides for row in slide.get("rows", ())]
-    return [story.get("source", ""), *words, *("{" + key + "}" for key in named if key)]
+    return [story.get("source", ""), story.get("teaser", ""), *words, *("{" + key + "}" for key in named if key)]
 
 
 def bare_digits(text: str, literals: list[str]) -> bool:

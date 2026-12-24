@@ -137,6 +137,12 @@ def build(db: Database) -> PageData:
         # The site reads "staff" and "year_spending" for the bar at the top of the page.
         "staff": db.figure(SHORT, "staff_ending", "FY2028", **june),
         "peak": balance(2022),
+        # What was left before, during and after the year with the widest deficit. The story takes them one step at a time.
+        "left_2019": balance(2019),
+        "left_2024": balance(2024),
+        "left_2025": balance(2025),
+        "moved_2025": db.figure(f"SELECT ({ONE}) - ({ONE}) + ({GAP})", "june_balance", "", "FY2025", "june_balance", "", "FY2024", "FY2025", "FY2025",
+                                **{**closed, "period": "July 2024 to June 2025", "source_id": "state_outlook"}),
         "days_peak": db.figure(DAYS, "june_balance", "", "FY2022", "outlook_actual_spending", "", "FY2022",
                                unit="count", period="June 30, 2022", source_id="state_outlook"),
         "cushion_left": total("staff_ending", "FY2027", "June 30, 2027"),

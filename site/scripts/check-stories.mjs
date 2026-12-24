@@ -1,12 +1,12 @@
-/* Draws every slide of every story and measures it: marks to scale, a last slide in blue, and the same words on
-   the page and in the picture. A slide whose words do not fit has already stopped the drawing. */
+/* Draws every slide of every story and measures it: marks to scale, and blocks that carry on from the slide before
+   there to be found. A slide whose words do not fit has already stopped the drawing. */
 import { answers } from '../src/data.ts';
 import { drawn } from '../src/answers.ts';
-import { drawSlide } from '../src/stories/draw.ts';
+import { drawSlide, TALL } from '../src/stories/draw.ts';
 
 const wrong = [];
 let marks = 0, slides = 0, stories = 0;
-const rects = (svg, colors) => [...svg.matchAll(/<rect x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)" fill="(#\w+)"/g)].map(([, x, y, w, h, fill]) => ({ x: +x, y: +y, w: +w, h: +h, fill })).filter((r) => !colors || colors.includes(r.fill));
+const rects = (svg) => [...svg.matchAll(/<rect ([^>]*)\/>/g)].map(([, t]) => Object.fromEntries([...t.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, ['x', 'y', 'width', 'height'].includes(k) ? +v : v])));
 /* Every mark over its value has to give the same number, within the width of a line. */
 const toScale = (name, sizes, values) => {
   if (sizes.length !== values.length) return wrong.push(`${name}: ${sizes.length} marks for ${values.length} values`);
@@ -16,18 +16,24 @@ const toScale = (name, sizes, values) => {
 for (const a of answers()) {
   if (!a.story) continue;
   stories++;
+  let before = '';
   a.story.slides.forEach((s, i) => {
     slides++;
-    const name = `${a.slug}, slide ${i + 1}`, svg = drawSlide(a, a.story, i, 'still'), blocks = rects(svg).filter((r) => r.h !== 1920 && r.h !== 6);
-    if (s.show === 'cover' || s.show === 'columns') toScale(name, blocks.map((r) => r.h), drawn(a, s.chart).series[0].points.map((p) => p.value));
-    if (s.show === 'bars') toScale(name, blocks.map((r) => r.w + r.x), drawn(a, s.chart).series[0].points.map((p) => p.value));
-    if (s.show === 'level') toScale(name, [blocks[0].h, 1130], [a.figures[s.figure].value, a.figures[s.from ?? s.figure].value]);
-    if (s.show === 'short') toScale(name, [blocks[0].h, 1130], [a.figures[s.figure].value, a.figures[s.of].value]);
-    if (s.show === 'dollar') { const cents = s.rows.map((r) => (r.figure ? a.figures[r.figure].value : 0)), rest = 100 - cents.reduce((n, c) => n + c, 0); toScale(name, blocks.map((r) => r.h + 5), cents.map((c, k) => (s.rows[k].figure ? c : rest))); }
-    if ((s.show === 'answer') !== svg.includes('height="1920" fill="#1f35d6"')) wrong.push(`${name}: only the answer is blue`);
-    if (/\{[a-z_0-9]+\}|undefined|NaN/.test(svg)) wrong.push(`${name}: something is not filled in`);
-    drawSlide(a, a.story, i, 'picture');
+    const name = `${a.slug}, slide ${i + 1}`, f = (k) => a.figures[k].value, play = drawSlide(a, a.story, i, 'play'), shown = play.includes('class="shown"') ? play.slice(play.indexOf('class="shown"')) : play;
+    const all = rects(shown).filter((r) => r.class !== 'ground' && r.height !== 6 && r.width !== 6), keyed = all.filter((r) => 'data-key' in r), points = 'chart' in s ? drawn(a, s.chart).series[0].points : [];
+    if (s.show === 'cover' || s.show === 'columns') toScale(name, keyed.map((r) => r.height), points.map((p) => p.value));
+    if (s.show === 'steps') toScale(name, keyed.map((r) => r.height), s.rows.map((r) => f(r.figure)));
+    if (s.show === 'bars') { const up = [...points].sort((p, q) => p.value - q.value); toScale(name, up.flatMap((p, k) => all[k + (k > up.findIndex((q) => s.mark.includes(q.label)) ? 1 : 0)].width + all[0].x), up.map((p) => p.value)); }
+    if (s.show === 'level') toScale(name, [keyed[0].height, TALL], [f(s.figure), f(s.figure)]);
+    if (s.show === 'short') toScale(name, [keyed[0].height, TALL], [f(s.figure), f(s.of)]);
+    if (s.show === 'dollar') { const cents = s.rows.map((r) => (r.figure ? f(r.figure) : 0)), rest = 100 - cents.reduce((n, c) => n + c, 0); toScale(name, all.map((r) => r.height + 6), cents.map((c, k) => (s.rows[k].figure ? c : rest))); }
+    if (s.show === 'count') { marks++; if (keyed.length !== Math.round(f(s.figure)) || all.length - 2 !== Math.round(f(s.of))) wrong.push(`${name}: ${keyed.length} of ${all.length - 2} squares`); }
+    if (s.from && !before.includes(`data-key="${s.from}"`)) wrong.push(`${name}: the slide before has no block called ${s.from}`);
+    if (s.from && !play.includes('lands')) wrong.push(`${name}: this slide has no block to carry ${s.from} on to`);
+    if (/\{[a-z_0-9]+\}|undefined|NaN/.test(play)) wrong.push(`${name}: something is not filled in`);
+    before = play;
   });
+  drawSlide(a, a.story, a.story.picture, 'still');
 }
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
 console.log(`${stories} ${stories === 1 ? 'story' : 'stories'}, ${slides} slides, ${marks} marks to scale. No words off a slide or on top of each other.`);

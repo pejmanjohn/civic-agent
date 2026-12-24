@@ -1,26 +1,24 @@
 ---
 /* Three slides of a story near the end of its page, for someone who wants to pass it on. */
 import type { Answer } from '../data.ts';
-import { drawSlide, slideWords } from '../stories/draw.ts';
+import { drawSlide } from '../stories/draw.ts';
 import type { Story } from '../stories/types.ts';
 import '../styles/stories.css';
 interface Props { a: Answer; story: Story }
-const { a, story } = Astro.props;
-/* The cover, the last slide, and the one before it with the largest number to show. */
-const loud = story.slides.findLastIndex((s) => s.show === 'short' || s.show === 'level');
-const shown = [0, loud > 0 ? loud : 1, story.slides.length - 1];
+const { a, story } = Astro.props, last = story.slides.length - 1;
+const shown = [...new Set([0, story.picture, last])];
 ---
 <div class="pass">
   <h2 class="qa m"><span class="a">Share this answer</span></h2>
-  <p>The whole answer in {story.slides.length} slides. Send the story, or save any slide as a picture.</p>
-  <div class="three">{shown.map((i) => <a href={`/stories/${a.slug}#${i + 1}`} aria-label={`Slide ${i + 1}: ${slideWords(a, story, i)}`} set:html={drawSlide(a, story, i, 'still')} />)}</div>
-  <a class="btn" href={`/stories/${a.slug}`}>Open the story</a>
+  <p>The short version, in {story.slides.length} slides.</p>
+  <a class="three" href={`/stories/${a.slug}`} aria-label={`See this answer in ${story.slides.length} slides`}>{shown.map((i) => <span set:html={drawSlide(a, story, i, 'still')} />)}</a>
+  <a class="btn" href={`/stories/${a.slug}`}>See the slides</a>
 </div>
 <style>
-  .pass p { margin-top: 12px; max-width: 30em; }
+  .pass p { margin-top: 12px; }
   .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 18px; max-width: 520px; }
-  .three a { display: block; }
-  .three a:hover, .three a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .three span { overflow: hidden; }
+  .three:hover, .three:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
   .three :global(svg) { display: block; width: 100%; }
   @media print { .pass { display: none; } }
 </style>

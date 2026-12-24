@@ -1,96 +1,68 @@
-/* The story player. The stage is one slide, as large as the screen allows. */
-.plain { padding: 24px 16px 48px; text-align: center; }
-.slide { max-width: 480px; margin: 0 auto 20px; }
+/* The story player. Until its script runs, and on a screen too short for a tall slide, the slides are a column to scroll. */
+body { background: #10231a; }
+.stage { padding: 0 0 40px; }
+.slide { position: relative; width: min(100%, 480px); margin: 0 auto 20px; overflow: hidden; }
 .slide svg { display: block; width: 100%; height: auto; }
-.step.step, .top { display: none; }
-
-.playing, .playing body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--around); }
-.playing { --around: #10231a; --on: #e4eedf; --around-slide: #10231a; }
-.playing[data-ground="paper"] { --around: #dfe9da; --on: #10231a; --around-slide: #dfe9da; }
-.playing[data-ground="blue"] { --around: #1f35d6; --on: #ffffff; }
-.playing .plain { display: none; }
-.playing main { position: fixed; inset: 0; }
-/* The slide keeps its shape. Bands of color run past its sides to the edges of the screen. */
-.playing .stage {
-  --w: min(100vw, 100dvh * 1080 / 1885); --h: calc(var(--w) * 16 / 9); --up: calc((100dvh - var(--h)) * .4);
-  position: absolute; left: 50%; top: var(--up); width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2);
-  color: var(--on); touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer;
-}
-.playing .slide { position: absolute; inset: 0; max-width: none; margin: 0; visibility: hidden; }
-.playing .slide.on { visibility: visible; }
-.playing .slide svg { overflow: visible; }
-
-.playing .top:not([hidden]) {
-  position: absolute; z-index: 3; inset-inline: 0; display: block; padding: 0 calc(var(--w) * .035);
-  top: calc(max(8px, env(safe-area-inset-top)) - var(--up)); transition: opacity .15s;
-}
-.ticks { display: flex; gap: 4px; }
-.ticks i { flex: 1; height: 3px; background: color-mix(in srgb, var(--on) 32%, transparent); overflow: hidden; }
-.ticks b { display: block; height: 100%; background: var(--on); transform: scaleX(0); transform-origin: 0 0; }
-.ticks .past b { transform: none; }
-.ticks .now b { animation: tick var(--stay) linear forwards; }
-.waiting .ticks .now b { animation-play-state: paused; }
-.tools { display: flex; justify-content: flex-end; gap: 2px; margin: 2px -8px 0 0; }
-.tools button, .tools a, .step { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 40px; height: 40px; padding: 0 8px; border: 0; background: none; color: var(--on); font: 600 14px/1 var(--text); text-decoration: none; }
+.ask, .reply, .off { display: none; }
+.reply.mine { display: inline; }
+.tools { --on: #e4eedf; position: relative; display: flex; justify-content: flex-end; width: min(100%, 480px); margin: 0 auto; padding: 4px; color: var(--on); }
+.tools button, .tools a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; color: var(--on); font: 600 15px/1 var(--text); text-decoration: none; }
 .tools svg { width: 20px; height: 20px; fill: currentColor; }
-.tools :focus-visible, .step:focus-visible { outline: 3px solid var(--on); outline-offset: -2px; }
-.tri, .halted .bars { display: none; } .halted .tri { display: inline; }
-/* Holding a slide clears everything off it, for a clean screenshot. */
-.held .top { opacity: 0; }
+.tools :focus-visible { outline: 3px solid var(--on); outline-offset: -3px; }
+.tools :disabled { opacity: .3; }
+.ticks, html:not(.playing) .tools [data-go] { display: none; }
+.end { display: block; width: min(calc(100% - 32px), 448px); margin: 0 auto; padding: 16px 20px; background: #e4eedf; color: #10231a; font: 700 17px/1.2 var(--text); text-align: center; text-decoration: none; }
+
+.playing, .playing body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--around); transition: background .5s; }
+.playing { --around: #10231a; --on: #e4eedf; --bar: calc(58px + env(safe-area-inset-top)); --room: calc(100dvh - var(--bar) + 26px - env(safe-area-inset-bottom)); --w: min(100vw, var(--room) * 9 / 16); --h: calc(var(--w) * 16 / 9); }
+.playing[data-ground="paper"] { --around: #dfe9da; --on: #10231a; }
+.playing main { position: fixed; inset: 0; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.playing.zoomed main { touch-action: auto; }
+.playing .stage { position: absolute; left: 50%; top: calc(var(--bar) - 26px + max(0px, var(--room) - var(--h)) * .4); width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); padding: 0; }
+.playing .slide { position: absolute; inset: 0; width: auto; margin: 0; overflow: visible; visibility: hidden; }
+.playing .slide.on { visibility: visible; }
+/* Bands of color run past the slide to the edges of the screen. */
+.playing .slide svg { overflow: visible; }
+.playing .tools { position: absolute; z-index: 3; inset: 0 0 auto; width: var(--w); height: var(--bar); align-items: flex-end; padding: 0 6px 2px; --on: inherit; }
+.playing .ticks { position: absolute; display: flex; gap: 4px; inset: calc(8px + env(safe-area-inset-top)) 14px auto; }
+.ticks i { flex: 1; height: 3px; background: currentColor; opacity: .3; transition: opacity .3s; }
+.ticks .past { opacity: 1; }
+.playing #share { margin-left: auto; }
+.playing .end { position: absolute; z-index: 2; left: 7.8%; bottom: 10.2%; animation: up .45s 1.5s both; width: auto; background: #fff; color: #1f35d6; padding: 14px 20px; font-size: clamp(15px, calc(var(--w) * .045), 22px); }
+.playing .end:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* ---------- how a slide arrives ---------- */
-@keyframes tick { to { transform: none; } }
-@keyframes up { from { opacity: 0; transform: translateY(34px); } }
-@keyframes grow { from { transform: scaleY(var(--was, 0)); } }
+@keyframes up { from { opacity: 0; transform: translateY(30px); } }
+@keyframes grow { from { transform: scaleY(0); } }
 @keyframes across { from { transform: scaleX(0); } }
-.slide .grow, .slide .across, .slide .up { transform-box: view-box; }
+.slide rect { transform-box: view-box; }
 .slide .grow { transform-origin: 0 var(--edge); } .slide .across { transform-origin: var(--edge) 0; }
-.on .up { animation: up .5s cubic-bezier(.2, .8, .3, 1) var(--at) both; }
-.on .grow { animation: grow var(--long, .7s) cubic-bezier(.3, 0, .15, 1) var(--at) both; }
-.on .across { animation: across .8s cubic-bezier(.3, 0, .15, 1) var(--at) both; }
-.still .on .up, .still .on .grow, .still .on .across { animation-play-state: paused; }
-.ask, .asking .shown, .asking .source { display: none; } .asking .ask { display: inline; }
+.on .up { animation: up .45s cubic-bezier(.2, .8, .3, 1) calc(var(--at) + var(--wait, 0s)) both; }
+.on .grow { animation: grow var(--long, .6s) cubic-bezier(.3, 0, .15, 1) var(--at) both; }
+.on .across { animation: across var(--long, .6s) cubic-bezier(.3, 0, .15, 1) var(--at) both; }
 
 /* ---------- guessing ---------- */
-@keyframes nudge { 0%, 60%, 100% { transform: none; } 75% { transform: translateY(60px); } 88% { transform: translateY(-14px); } }
-.touched .hint { display: none; } .touched .knob { transform: translateX(240px); }
-.asking:not(.touched) .grip > * { animation: nudge 2.4s ease-in-out .8s 3; }
+.asking .shown, .asking .source, .asking .words, .slide:not(.asking) .question { display: none; }
+.asking .ask { display: inline; }
 .asker { position: absolute; inset: 0; pointer-events: none; }
 .asker > *, .asker-bar button { pointer-events: auto; }
-.asker-area { position: absolute; inset-inline: -40px; touch-action: none; cursor: ns-resize; }
+.asker-area { position: absolute; inset-inline: 0; touch-action: none; cursor: pointer; }
 .asker-range { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.asker-range:focus-visible ~ .asker-area { outline: 3px solid var(--on); outline-offset: -3px; }
+.asker-range:focus-visible ~ .asker-area { outline: 3px solid var(--on); }
 .asker-pick { position: absolute; inset-inline: 0; border: 0; background: none; }
-.asker-pick:hover { box-shadow: inset 0 0 0 4px var(--on); } .asker-pick:focus-visible { outline: 4px solid var(--on); outline-offset: -4px; }
-.asker-bar { position: absolute; z-index: 1; right: 7.8%; bottom: 2.2%; display: flex; }
+@media (hover: hover) { .asker-pick:hover { box-shadow: inset 0 0 0 4px var(--on); } }
+.asker-pick:focus-visible { outline: 4px solid var(--on); outline-offset: -4px; }
+.asker-bar { position: absolute; z-index: 1; right: 7.8%; bottom: 2%; display: flex; }
 .asker-bar button { min-height: 44px; padding: 0 16px; border: 2px solid var(--on); background: transparent; color: var(--on); font: 700 15px/1 var(--text); }
-.asker-bar .main { background: var(--on); color: var(--around-slide); }
+.asker-bar .main { background: var(--on); color: var(--around); }
 
-/* ---------- a wide screen shows the slides on either side ---------- */
-@media (min-width: 760px) and (min-height: 480px) {
-  .playing, .playing[data-ground] { --around: #0a1711; }
-  .playing .stage { --w: calc(min(100dvh - 72px, 920px) * 9 / 16); top: calc((100dvh - var(--h)) / 2); }
-  .playing .slide svg { overflow: hidden; }
-  .playing .top:not([hidden]) { top: 10px; }
-  .playing .slide { visibility: visible; opacity: 0; pointer-events: none; transform: translateX(calc(var(--off) * 96%)) scale(.8); transition: transform .5s cubic-bezier(.3, 0, .15, 1), opacity .5s; }
-  .playing .slide.near { opacity: .42; }
-  .playing .slide.on { z-index: 2; opacity: 1; transform: none; pointer-events: auto; }
-  .playing .step.step:not([hidden]) { display: inline-flex; position: absolute; z-index: 4; top: 50%; width: 56px; height: 56px; margin-top: -28px; --on: #e4eedf; background: #10231a; }
-  .step svg { width: 28px; height: 28px; fill: currentColor; }
-  .step:hover { background: #e4eedf !important; color: #10231a !important; }
-  #back { left: calc(50% - (min(100dvh - 72px, 920px) * 9 / 32) - 84px); } #next { right: calc(50% - (min(100dvh - 72px, 920px) * 9 / 32) - 84px); }
+@media (min-width: 760px) {
+  .playing { --bar: 66px; --room: min(100dvh - 72px, 940px); }
+  .playing .stage { top: calc(var(--bar) - 26px + (100dvh - var(--bar) + 26px - var(--h)) / 2); }
+  /* The arrows stand on either side of the slide. */
+  .playing .tools [data-go] { position: fixed; top: 50%; width: 60px; height: 60px; margin-top: -30px; background: var(--on); color: var(--around); }
+  .playing .tools [data-go] svg { width: 30px; height: 30px; }
+  .playing .tools [data-go="-1"] { left: calc(50% - var(--w) / 2 - 92px); } .playing .tools [data-go="1"] { right: calc(50% - var(--w) / 2 - 92px); }
+  .playing .tools :disabled { visibility: hidden; }
 }
-
-dialog { width: min(340px, calc(100vw - 32px)); padding: 20px; border: 0; background: var(--paper); color: var(--ink); }
-dialog::backdrop { background: rgb(5 12 9 / .6); }
-dialog h2 { font: 800 24px/1.1 var(--head); letter-spacing: -.02em; margin-bottom: 8px; }
-dialog button, dialog a { display: block; width: 100%; padding: 14px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: 600 17px/1.2 var(--text); text-align: left; text-decoration: none; }
-dialog button:hover, dialog a:hover { text-decoration: underline; }
-/* A phone's sheet comes from the bottom, near the thumb. */
-@media (max-width: 759px) { dialog { width: 100vw; max-width: none; margin: auto 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .on .up, .on .grow, .on .across, .ticks .now b { animation: none; }
-  .ticks .now b { transform: none; }
-  .playing .slide { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .on .up, .on .grow, .on .across, .playing .end { animation: none; } .playing, .playing body { transition: none; } }
