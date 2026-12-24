@@ -80,7 +80,7 @@ const part = (total: number, value: number, unit: 'usd' | 'count' | 'usd_per_per
 export function checkbook(answerName: string, slices = 40): MoneyBar & { vendors: Slice[] } {
   const [, year] = paymentYear(), top = year.top_vendors.slice(0, slices);
   if (!top.some((v) => v.name === answerName)) throw new Error(`${answerName} is not among the largest recipients`);
-  const vendors = top.map((v) => ({ value: v.amount, label: v.name, answer: v.name === answerName, link: v.slug ? `/payments/${v.slug}` : undefined, tip: [exact(v.amount), v.name, `${words((v.amount / year.total) * 100, 'percent')} of all payments`] }));
+  const vendors = top.map((v) => ({ value: v.amount, label: v.name, answer: v.name === answerName, link: v.slug ? `/wa/payments/${v.slug}` : undefined, tip: [exact(v.amount), v.name, `${words((v.amount / year.total) * 100, 'percent')} of all payments`] }));
   const rest = year.total - top.reduce((n, v) => n + v.amount, 0);
   return { total: year.total, slices: vendors, vendors, caption: '', rest: [words(rest), 'Everyone else', `${words((rest / year.total) * 100, 'percent')} of all payments`] };
 }
@@ -156,7 +156,7 @@ export const choices: Record<string, Choices> = {
     },
   },
   'who-raised-my-property-tax': {
-    quick: "The state's own school tax took {state} cents of every extra dollar.",
+    quick: "They took {schools} cents of every extra dollar.",
     bar: (a) => {
       const all = drawn(a, 'added').series[0].points;
       return { total: 100, caption: `The width of this page is **every extra dollar** of property tax billed in ${f(a, 'schools').period.slice(-4)} compared with ${f(a, 'schools').period.slice(0, 4)}. The part for schools is blue.`, slices: all.map((p) => ({ value: p.value, label: p.label, answer: p.highlight, tip: [`${words(p.value, 'count')} cents`, p.label] })) };

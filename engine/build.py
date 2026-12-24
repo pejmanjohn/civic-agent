@@ -393,8 +393,11 @@ def spoken(period):
 def printed(value, unit, rate=False):
     if unit == "usd":
         return ("-" if value < 0 else "") + facts.money(value, exact=True)
-    if unit == "percent":    # A tax rate needs its decimals. A share of students doesn't.
-        return f"{value:.{5 if rate else 1 if abs(value) >= 1 else 2}f}".rstrip("0").rstrip(".") + "%"
+    if unit == "percent" and rate:    # What a tax bill says. Nobody thinks of a tax rate as 0.57402%.
+        dollars, _, cents = f"{value:.4f}".rstrip("0").partition(".")
+        return f"${dollars}.{cents:0<2} for each $100 of property value"
+    if unit == "percent":
+        return f"{value:.{1 if abs(value) >= 1 else 2}f}".rstrip("0").rstrip(".") + "%"
     if unit == "usd_per_1000_av":
         return f"${value:,.2f} for each $1,000 of property value"
     text = f"{value:,.0f}" if float(value).is_integer() or value >= 100 else f"{value:,.1f}"

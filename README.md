@@ -13,13 +13,12 @@ Washington State is lit. Yours could be next.
 Paste this into Claude Code, Codex or any agent that can use your computer:
 
 ```
-Help me add my town to civic.sh. My town is: ______
-Clone https://github.com/pejmanjohn/civic-agent and follow AGENTS.md.
+Help me add ______ to civic.sh. Start here: https://civic.sh/start
 ```
 
-It looks up what is already there, finds the official records, and shows you up to three to choose from. You pick one. It does the reading, checks its numbers against the document, and asks you to look at three of them yourself. You need a free GitHub account. You don't need to know how to code.
+Put in your town, county, state or school district. The agent looks up what is already there, finds the official records, and shows you up to three to choose from. You pick one. It does the reading, checks its numbers against the document, and asks you to look at three of them yourself. You need a free GitHub account. You don't need to know how to code.
 
-**Only have five minutes?** Point to where your town keeps a record. That alone fills in part of the map. [How it works, step by step](https://civic.sh/build).
+**Only have five minutes?** Point to where your town keeps a record. That alone gives the next person a head start. [How it works, step by step](https://civic.sh/build).
 
 ## Ask it something
 
