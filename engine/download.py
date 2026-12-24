@@ -5,6 +5,7 @@ import hashlib
 import http.client
 import ipaddress
 import os
+import re
 import socket
 import ssl
 import sys
@@ -50,6 +51,8 @@ def address_problem(url: str) -> str | None:
     """Why an address can't be used at all, or None. Looks only at the text."""
     if not isinstance(url, str) or not url or any(c.isspace() or ord(c) < 32 for c in url):
         return "is empty or has a space in it"
+    if "\\" in url:
+        return "has a backslash in it"
     try:
         parts = urlsplit(url)
         host, port = parts.hostname, parts.port
@@ -59,6 +62,13 @@ def address_problem(url: str) -> str | None:
         return "has to start with https://"
     if not host or "." not in host:
         return "has no website in it"
+    try:
+        plain = host.encode("idna").decode("ascii")
+    except UnicodeError:
+        plain = ""
+    # Browsers and Python read odd characters differently, so only ordinary website names pass.
+    if not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9-]*[a-z0-9]", plain):
+        return "has odd characters in the website's name"
     if parts.username or parts.password:
         return "has a sign-in name in it"
     if port not in (None, 443):

@@ -64,7 +64,8 @@ def check(result: Result) -> dict:
                 held = _replay(spec, paths[spec["doc"]], Path(folder), result, say)
                 if held is not None:
                     tables.setdefault(str(spec["doc"]), {}).update(held)
-                    slack[str(spec["doc"])] = _number(str(spec.get("times", 1))) or 1
+                    # Each value keeps its own rounding, so a second table in thousands can't loosen the first.
+                    slack.setdefault(str(spec["doc"]), {}).update(dict.fromkeys(held, _number(str(spec.get("times", 1))) or 1))
         if tables:
             _compare(tables, slack, result, say, evidence)
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
@@ -479,7 +480,7 @@ def _compare(tables, slack, result, say, evidence):
             continue
         evidence["replayed"] += 1
         rate = s.measures.get(key[1], {}).get("unit") in records.CANNOT_ADD
-        off = {name: v for name, v in said.items() if not _same(value, v, rate, slack[name])}
+        off = {name: v for name, v in said.items() if not _same(value, v, rate, slack[name][key])}
         if not off:
             continue
         name, theirs = next(iter(off.items()))

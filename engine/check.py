@@ -741,10 +741,10 @@ class _Checker:
             return None
         try:
             times = Decimal(str(item.get("times", 1)))
-            if times <= 0:
+            if times <= 0 or times.normalize().as_tuple().digits != (1,):    # 1, 1000, 0.01. Never 1.1.
                 raise ValueError
         except (ArithmeticError, ValueError):
-            self.fix("proof", shown, line, '"times" isn\'t a number.', "Use 1, or 1000 for a table printed in thousands.")
+            self.fix("proof", shown, line, '"times" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
             return None
         doc = item.get("doc", "")
         if doc not in self.documents:

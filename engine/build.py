@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import re
+import shutil
 import sqlite3
 import sys
 import tempfile
@@ -47,6 +48,12 @@ CREATE TABLE notes (
   kind TEXT NOT NULL, note TEXT NOT NULL,
   PRIMARY KEY (government_id, measure_id, category, period, kind)
 ) WITHOUT ROWID;
+CREATE TABLE entries (
+  source_id TEXT NOT NULL REFERENCES sources(id), id TEXT NOT NULL, government_id TEXT NOT NULL REFERENCES governments(id),
+  record TEXT NOT NULL, date TEXT NOT NULL, until TEXT NOT NULL, title TEXT NOT NULL, text TEXT NOT NULL, status TEXT NOT NULL,
+  url TEXT NOT NULL, doc TEXT NOT NULL, location TEXT NOT NULL, PRIMARY KEY (source_id, id)
+) WITHOUT ROWID;
+CREATE INDEX entries_by_place ON entries (government_id, record, date DESC);
 CREATE TABLE agencies (id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL);
 CREATE TABLE vendors (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, total REAL NOT NULL);
 CREATE TABLE payment_kinds (id INTEGER PRIMARY KEY, category TEXT NOT NULL, subcategory TEXT NOT NULL, UNIQUE (category, subcategory));
@@ -121,6 +128,8 @@ def insert_source(db, item, state):
             yield (r["place"], ids[r["measure"]], r["category"], r["period_type"], r["period"],
                    value, r["status"], r["through"])
     db.executemany("INSERT INTO figures VALUES (?,?,?,?,?,?,?,?)", figures())
+    db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
+        (item.id, row["id"], row["place"], *(row[k] for k in source.ENTRY_FIELDS[2:])) for row in item.entries))
     kinds = {"moved": "series_break", "as_filed": "likely_error", "other": "context"}
     notes = item.notes
     if item.id == "wa/results-crime":
@@ -155,7 +164,8 @@ def state_db(state, folders):
         db.executemany("INSERT INTO governments VALUES (?,?,?,?,?)", governments(state))
         for folder in folders:
             insert_source(db, source.read(folder, figures=False), state)
-        add_national(db, state)
+        if state == "wa":
+            add_national(db, state)
         db.execute("CREATE INDEX figures_by_measure ON figures (measure_id, period, category, government_id, value)")
         if state == "wa":
             load_payments(db)
@@ -333,16 +343,24 @@ def cards(db, places, heads):
         if len(leads[pk]) < 5:
             leads[pk].append(dict(record=record, topic=topic, title=title, url=url, updated=updated,
                                   status="found by machine, not checked"))
+    # What a merge changes travels with the site as small files, so the national database stays as it is.
+    about = {i: dict(id=i, title=t, publisher=b, url=u, retrieved=r, covers=c, leaves_out=o, updates=d)
+             for i, t, b, u, r, c, o, d in db.execute(
+                 "SELECT id,title,publisher,url,retrieved,covers,leaves_out,updates FROM sources WHERE id NOT LIKE 'us/%'")}
+    told = {(place, sid): dict(none=none, see=see) for place, sid, none, see in db.execute(
+        "SELECT l.place,s.id,l.none,l.see FROM links l JOIN sources s ON s.pk=l.source WHERE l.none<>''")}
     rows = db.execute("""SELECT c.place,c.record,s.id,c.own,c.first_period,c.last_period,c.national,c.elsewhere
                          FROM coverage c JOIN sources s ON s.pk=c.source ORDER BY c.place,c.record,c.source""")
     groups = groupby(rows, lambda r: r[0])
     current, group = next(groups, (None, ()))
     for i, p in enumerate(places, 1):
         squares = {r: {} for r in records.applies(p)}
-        about = {}
+        facts_square, used = {}, {}
         if i == current:
             for _, record, sid, own, first, last, national, elsewhere in group:
-                square = about if record == "about" else squares.setdefault(record, {})
+                square = facts_square if record == "about" else squares.setdefault(record, {})
+                if sid in about:
+                    used[sid] = dict(about[sid], **told.get((i, sid), {}))
                 if not square:
                     square.update(own="none", first_period="", last_period="", sources=[], national=False, elsewhere="")
                 square["sources"].append(sid)
@@ -364,7 +382,7 @@ def cards(db, places, heads):
                                      dict(question=f"{question}, {spoken(period)}", answer=printed(*answer)))
         lit = sum(s.get("own") == "loaded" for s in squares.values())
         yield p.id, encode(dict(id=p.id, name=p.name, kind=p.kind, state=p.state, county="|".join(p.counties),
-                                population=p.population, website=p.website, squares=squares, about=about,
+                                population=p.population, website=p.website, squares=squares, about=facts_square, sources=list(used.values()),
                                 leads=leads.get(i, []), notes=notes.get(i, []), lit=lit))
 
 
@@ -384,6 +402,26 @@ def printed(value, unit):
     return f"{text} {words[unit]}" if unit in words else text
 
 
+def bucket(place_id):
+    """Which of 64 files in its state holds a place's card. FNV-1a, so JavaScript can work it out in one line too."""
+    h = 0x811C9DC5
+    for byte in place_id.encode():
+        h = (h ^ byte) * 0x01000193 & 0xFFFFFFFF
+    return f"{h % 64:02x}"
+
+
+def write_cards(db):
+    files = defaultdict(list)
+    for place_id, card in db.execute("SELECT id,json FROM cards ORDER BY id"):
+        files[place_id.partition("/")[0], bucket(place_id)].append(f"{json.dumps(place_id)}:{card}")
+    root = BUILD / "cards"
+    shutil.rmtree(root, ignore_errors=True)
+    for (state, name), held in files.items():
+        (root / state).mkdir(parents=True, exist_ok=True)
+        (root / state / f"{name}.json").write_text("{" + ",".join(held) + "}", encoding="utf-8")
+    print(f"Wrote {len(files):,} card files", flush=True)
+
+
 def us_db(folders, release):
     with database("us", US_SCHEMA) as db:
         places, ids = directory(db)
@@ -401,6 +439,7 @@ def us_db(folders, release):
             db.execute("RELEASE publication")
         db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
         db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, heads))
+        write_cards(db)
         facts.write(db)
 
 

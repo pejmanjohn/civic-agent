@@ -124,8 +124,11 @@ TRADE = re.compile(r"\b(?:INCORPORATION|CONTRACTORS?|PAVING|ENGINEERS|ARCHITECTS
 
 def _trade(label):
     """A line of work in the name, and nothing in it that is anybody's name. Smith & Sons still has to be looked at."""
-    said = re.sub(r"\(.*?\)", " ", label.upper())
-    return bool(TRADE.search(said) or BUSINESS.search(said)) and not CARE.search(label.upper()) and not (GIVEN | SURNAMES).intersection(re.findall(r"[A-Z]+", said))
+    whole = label.upper()
+    trade = re.sub(r"\(.*?\)", " ", whole)    # The line of work has to be in the name itself. A person can hide in the brackets.
+    if not (TRADE.search(trade) or BUSINESS.search(trade)) or CARE.search(whole) or PERSONAL.search(whole) or SOLO.search(whole):
+        return False
+    return not (GIVEN | SURNAMES).intersection(re.findall(r"[A-Z]+", whole))
 
 
 CARE = re.compile(r"\b(?:CARE|CAREGIVER|FOSTER|ADULT|FAMILY|HOME|HOMES|TRUST|ESTATE|GUARDIAN|TRUSTEE|CLIENT|DBA|ATTN|FBO|NURSE|COUNSELING|THERAPY)\b|[/@;:]|\d{6,}")

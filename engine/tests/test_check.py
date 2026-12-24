@@ -2,9 +2,10 @@ import shutil
 import subprocess
 import unittest
 from datetime import date
+from decimal import Decimal
 from unittest import mock
 
-from engine import check, registry, source
+from engine import check, download, online, privacy, registry, source
 from engine.tests.sample import PDF, Case, single, total
 
 
@@ -501,6 +502,22 @@ class Published(Case):
         said = " ".join(p.says for p in problems)
         self.assertIn("1 file outside a source folder: engine/check.py", said)
         self.assertIn("changes 2 source folders", said)
+
+
+class SecurityReview(unittest.TestCase):
+    def test_a_person_in_brackets_is_not_cleared_by_a_trade(self):
+        for name in ("Roofing Contractors (Mary Johnson)", "Paving (Robert Smith)", "Excavating Contractors MD"):
+            self.assertIsNotNone(privacy.payee_problem(name), name)
+        self.assertIsNone(privacy.payee_problem("Granite Paving Contractors"))
+
+    def test_odd_website_names_are_refused(self):
+        for url in ("https://city.gov\\.evil.example/a", "https://evil.example\\@city.gov/a", "https://city.gov%2eevil.example/a", "https://-a.gov/x", "https://city..gov/x"):
+            self.assertIsNotNone(download.address_problem(url), url)
+        self.assertIsNone(download.address_problem("https://www.cityofboise.org/media/1/a%20b.pdf?x=1"))
+
+    def test_each_table_keeps_its_own_rounding(self):
+        self.assertFalse(online._same("1400", Decimal(1000), False, Decimal(1)))
+        self.assertTrue(online._same("1400", Decimal(1000), False, Decimal(1000)))
 
 
 if __name__ == "__main__":
