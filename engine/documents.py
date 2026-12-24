@@ -293,9 +293,10 @@ def row_value(path: Path, spec: dict) -> tuple[str, str]:
     if fixed:
         spec = {**spec, "fixed": {column: (fixed[1], fixed[2])}}
     found, names = [], set()
+    plain = lambda text: re.sub(r"[\W_]+", " ", text.lower()).strip()      # A copied line has commas where we have bars.
     for row in table(path, spec):
         names.update(row)
-        if words.lower() in row[""].lower():
+        if words.lower() in row[""].lower() or f" {plain(words)} " in f" {plain(row[''])} ":
             found.append(row)
             if len(found) > 50:
                 break

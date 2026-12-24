@@ -30,7 +30,8 @@
       "definition": "Percent of first-time ninth graders earning a regular diploma within four years, with transfers and other allowed changes to the class counted.",
       "unit": "percent",
       "basis": "context",
-      "topic": "schools"
+      "topic": "schools",
+      "question": "What share of students graduate in four years in {place}?"
     },
     "police_violent": {
       "id": "police_violent",
@@ -38,7 +39,8 @@
       "definition": "Murder, nonnegligent manslaughter, rape, robbery and aggravated assault reported by one local police department for twelve months under FBI summary rules. Exclude sheriff and state totals.",
       "unit": "offenses",
       "basis": "context",
-      "topic": "safety"
+      "topic": "safety",
+      "question": "How many violent crimes were reported in {place}?"
     },
     "police_property": {
       "id": "police_property",
@@ -46,7 +48,8 @@
       "definition": "Burglary, theft and motor vehicle theft, excluding arson reported by one local police department for twelve months under FBI summary rules. Exclude sheriff and state totals.",
       "unit": "offenses",
       "basis": "context",
-      "topic": "safety"
+      "topic": "safety",
+      "question": "How many property crimes were reported in {place}?"
     }
   },
   "look_for": [

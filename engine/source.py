@@ -115,7 +115,7 @@ SHAPES = {
         "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists", "whose"), TEXT)},
     },
     "proof.json": {
-        "documents": [dict.fromkeys(("id", "url", "sha256", "official", "archived", "approved_by", "changes"), TEXT)],
+        "documents": [dict.fromkeys(("id", "url", "sha256", "official", "official_url", "archived", "approved_by", "approved_url", "changes"), TEXT)],
         "totals": [{**_PLACE_IN_FILE, "adds_up": _PLACE_IN_FILE}], "checks": [_PLACE_IN_FILE], "replay": _REPLAY,
     },
     "notes.json": [dict.fromkeys(("place", "measure", "category", "period", "kind", "note"), TEXT)],

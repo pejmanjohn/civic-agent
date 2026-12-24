@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     one = ("name", {"help": "such as id/boise/budget"})
     add("ready", ready, "is this computer set up, and how to fix it if not", send={**yes, "help": "also what you need to send your work to GitHub"})
     add("find", find, "which place is meant", ("text", {"nargs": "+"}), json=yes)
-    add("show", show, "what a place has, what is missing, who is working on it, what would help most", ("text", {"nargs": "+"}), json=yes)
+    add("show", show, "what a place has, what is missing, who is working on it, what would help most. Add a record to see only that one, such as: show riverton payments", ("text", {"nargs": "+"}), json=yes)
     add("new", new, "start a folder with the questions to answer", one,
         numbers={**yes, "help": "also figures.csv and proof.json"}, entries={**yes, "help": "also entries.csv and proof.json"})
     add("check", check, "everything a machine can check. With no name, every source", ("names", {"nargs": "*", "help": "such as id/boise/budget"}),
@@ -41,7 +41,9 @@ def main(argv: list[str] | None = None) -> int:
         changed={**yes, "help": "only what this branch changes, and nothing outside one folder"}, json=yes)
     add("report", report, "your figures beside the document, for the pull request", one, json=yes, offline={**yes, "help": "don't open the documents"})
     add("verify", verify, "ask a person for numbers from the document, hiding ours", ("name", {"help": "id/boise/budget, or a pull request number"}),
-        answers={"nargs": argparse.REMAINDER, "help": "what the person read, in order. This goes last"}, count={"type": int, "default": 3})
+        answers={"nargs": argparse.REMAINDER, "help": "what the person read, in order. This goes last"}, count={"type": int, "default": 3},
+        links={**yes, "help": "only the documents and where to look, to read them before our numbers"},
+        sample={"type": int, "metavar": "80", "help": "that many figures to look up in a big table, without our numbers"})
     add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
     add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
@@ -111,10 +113,15 @@ def find(args):
 
 
 def show(args):
-    from engine import show as page
-    place = _place(args.text)
+    from engine import records, show as page
+    words = " ".join(args.text).replace("/", " / ").split()
+    record = words[-1].lower() if len(words) > 1 and words[-1].lower() in records.NAMES else ""
+    place = _place([" ".join(words[:-1]).replace(" / ", "/").strip(" /")] if record else args.text)
     if place is None:
         return 2
+    if record and not args.json:
+        print(page.about_record(place, record))
+        return 0
     print(json.dumps(page.data(place), indent=2, ensure_ascii=False) if args.json else page.text(place))
     return 0
 
@@ -239,8 +246,12 @@ def report(args):
 
 def verify(args):
     from engine import source, verify as blind
+    name = args.name.replace("places/", "").strip("/")
     try:
-        return blind.run(args.name.replace("places/", "").strip("/"), args.answers, args.count)
+        if args.links or args.sample:
+            print(blind.documents(name) if args.links else blind.sample(name, args.sample))
+            return 0
+        return blind.run(name, args.answers, args.count)
     except (blind.Refused, source.SourceError) as error:
         return _stop(str(error))
 
@@ -255,6 +266,14 @@ def fingerprint(args):
         for block in iter(lambda: stream.read(1 << 20), b""):
             digest.update(block)
     print(digest.hexdigest())
+    from engine import documents
+    try:
+        old = documents.kind(path) == "old office"
+    except documents.CannotRead:
+        old = False
+    if old:
+        print("This is an old Office file, such as .xls, and the checker can't read those. Look for the same table as .xlsx, CSV or PDF first. "
+              "If there is none, a person has to check every number.", file=sys.stderr)
     print('Next: put this in proof.json, as the document\'s "sha256".', file=sys.stderr)
     return 0
 
@@ -326,7 +345,10 @@ def ready(args):
     line(bool(shutil.which("git")), "Git", "xcode-select --install" if mac else f"{install} git")
     line(bool(shutil.which("pdftotext")), "pdftotext, for looking inside PDFs",
          f"{install} {'poppler' if mac else 'poppler-utils'}. You can carry on without it. GitHub will check these pages.", needed=False)
-    if args.send:
+    if args.send and os.environ.get("CIVIC_OFFLINE"):
+        print("\nCIVIC_OFFLINE is set, so GitHub wasn't asked. Unset it to see if this computer can send your work.")
+        after = "That is everything but GitHub. Next: unset CIVIC_OFFLINE, then ./civic ready --send"
+    elif args.send:
         gh = shutil.which("gh")
         line(bool(gh), "GitHub's command, gh", f"{install} gh, or see https://cli.github.com")
         signed = bool(gh) and subprocess.run([gh, "auth", "status"], capture_output=True).returncode == 0

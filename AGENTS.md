@@ -35,7 +35,7 @@ Riverton, Idaho, is made up. It stands for your place in every example here.
 - name a private person, or add a file of raw payments
 - say why something happened, who is to blame, or how to vote
 - write about a candidate, or for or against a ballot measure
-- get around a login, a CAPTCHA, or a site that refuses automated access
+- get around a login, a CAPTCHA, a `robots.txt` that says no, or a site that refuses automated access
 - change a check, a workflow, shared code, or another place's folder so that your work passes
 - open more than one pull request, or fill more than one folder. One source in one folder is fine, however many places it covers
 - hide that an agent did the work, or say a person checked something they didn't

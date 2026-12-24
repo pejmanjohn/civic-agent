@@ -209,6 +209,9 @@
     "period": "2026",
     "columns": {
       "population": "POPESTIMATE2026"
+    },
+    "places": {
+      "00": "us"
     }
   }
 }

@@ -31,7 +31,8 @@
       "definition": "Property tax the government collected during the year under Census code T01. Leave out money collected for others.",
       "unit": "usd",
       "basis": "filed_actual",
-      "topic": "general"
+      "topic": "general",
+      "question": "How much property tax did {place} collect?"
     },
     "sales": {
       "id": "sales",
@@ -39,7 +40,8 @@
       "definition": "General sales and gross receipts taxes collected during the year under Census code T09. Leave out taxes on specific products.",
       "unit": "usd",
       "basis": "filed_actual",
-      "topic": "general"
+      "topic": "general",
+      "question": "How much sales tax did {place} collect?"
     },
     "debt": {
       "id": "debt",
@@ -47,7 +49,8 @@
       "definition": "Short-term and long-term borrowing still owed at year end, including utility debt. Leave out pensions and future interest.",
       "unit": "usd",
       "basis": "filed_actual",
-      "topic": "general"
+      "topic": "general",
+      "question": "What did {place} owe at year end?"
     },
     "rate": {
       "id": "rate",
@@ -55,7 +58,8 @@
       "definition": "What this one government charges, as a percent of taxable value. That is the dollars for each $100. If yours is printed for each $1,000, divide it by 10.",
       "unit": "percent",
       "basis": "levy",
-      "topic": "general"
+      "topic": "general",
+      "question": "What is the property tax rate in {place}?"
     }
   },
   "look_for": [

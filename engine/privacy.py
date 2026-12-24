@@ -118,9 +118,24 @@ def reviewed(folder: Path) -> frozenset[str]:
     return frozenset(found)
 
 
+TRADE = re.compile(r"\b(?:INCORPORATION|CONTRACTORS?|PAVING|ENGINEERS|ARCHITECTS?|ARCHITECTURE|CONSULTANTS|EXCAVATING|ELECTRIC|ELECTRICAL|MECHANICAL|ROOFING|"
+                   r"BUILDERS|BUILDING|BROS|SONS|PLUMBING|FABRICATORS|SPECIALISTS|INDUSTRY|INDUSTRIAL|INSPECTION|TECHNOLOGY|SURVEY|RECYCLING|RENEWABLES|COMPANIES|DESIGN|SALES)\b")
+
+
+def _trade(label):
+    """A line of work in the name, and nothing in it that is anybody's name. Smith & Sons still has to be looked at."""
+    said = re.sub(r"\(.*?\)", " ", label.upper())
+    return bool(TRADE.search(said) or BUSINESS.search(said)) and not CARE.search(label.upper()) and not (GIVEN | SURNAMES).intersection(re.findall(r"[A-Z]+", said))
+
+
+CARE = re.compile(r"\b(?:CARE|CAREGIVER|FOSTER|ADULT|FAMILY|HOME|HOMES|TRUST|ESTATE|GUARDIAN|TRUSTEE|CLIENT|DBA|ATTN|FBO|NURSE|COUNSELING|THERAPY)\b|[/@;:]|\d{6,}")
+
+
 def payee_problem(label: str, cleared=frozenset()) -> str | None:
     """Why a label in a list of payees can't be published, or None."""
     if not label or label == LABEL or label in cleared:
+        return None
+    if _trade(label):
         return None
     return {"person": "may be a private person's name",
             "unsure": "could be a company or a private person, and the check can't tell which",

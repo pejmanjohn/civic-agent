@@ -9,18 +9,18 @@ If a page names a private person, [report it privately](SECURITY.md). Leave out 
 Read [the ground rules](AGENTS.md) and [the complete steps](skills/add-a-place/SKILL.md). Run `./civic ready` first. For example, to add Boise's budget, run these commands from the repository root.
 
 ```sh
-./civic find boise
-./civic show id/boise
-./civic new id/boise/budget
+./civic find riverton
+./civic show id/riverton
+./civic new id/riverton/budget
 ```
 
-Keep the change inside `places/id/boise/budget/`. Start with the official link in `source.json`. See [the file format](docs/format.md) for the fields.
+Keep the change inside `places/id/riverton/budget/`. Start with the official link in `source.json`. See [the file format](docs/format.md) for the fields.
 
-**A draft is public.** Run `./civic check id/boise/budget` before you push anything. Ask the person whose account you use before you open a draft from `add/id/boise/budget`.
+**A draft is public.** Run `./civic check id/riverton/budget` before you push anything. Ask the person whose account you use before you open a draft from `add/id/riverton/budget`.
 
-When you add numbers, run `./civic check --online id/boise/budget`. If you wrote an extractor, it must recreate the submitted tables from a clean folder with Python's standard library. Keep downloads and credentials out of the folder.
+When you add numbers, run `./civic check --online id/riverton/budget`. If you wrote an extractor, it must recreate the submitted tables from a clean folder with Python's standard library. Keep downloads and credentials out of the folder.
 
-Use `./civic verify id/boise/budget` to check numbers against the document before seeing our copy. Run `./civic report id/boise/budget` and say which figures you checked yourself. A reviewer can [repeat the check](skills/check-a-source/SKILL.md).
+Use `./civic verify id/riverton/budget` to check numbers against the document before seeing our copy. Run `./civic report id/riverton/budget` and say which figures you checked yourself. A reviewer can [repeat the check](skills/check-a-source/SKILL.md).
 
 ## Correct a number
 

@@ -169,14 +169,15 @@ class Workflows(unittest.TestCase):
     def test_published_comment(self):
         pr = {"number": 3, "merged_at": "today", "base": {"ref": "main"}}
         files = [{"filename": "places/id/boise/budget/source.json"}]
-        item = Mock(id="id/boise/budget", place="id/boise", record="budget", entries=[])
+        item = Mock(id="id/boise/budget", place="id/boise", record="budget", entries=[], figures=[{"place": "id/boise"}])
         prior = {"id": 14, "user": {"login": "github-actions[bot]"}, "body": report.MARK}
         with patch("published.api", return_value=[pr]) as api, patch("published.pages", side_effect=[files, [prior]]), \
                 patch.object(Path, "is_file", return_value=True), patch("published.source.read", return_value=item), \
-                patch("published.source.figure_files", return_value=["figures.csv"]):
+                patch("published.source.figure_files", return_value=["figures.csv"]), \
+                patch("published.sheet.answers", return_value=["What did Boise approve?"]):
             published.announce("a" * 40)
             self.assertEqual(api.call_args.args[:2], ("issues/comments/14", "PATCH"))
             body = api.call_args.args[-1]["body"]
             self.assertIn("is on the map", body)
             self.assertIn("https://civic.sh/id/boise/budget", body)
-            self.assertIn("Ask the MCP", body)
+            self.assertIn("<td><code>What did Boise approve?</code></td>", body)

@@ -8,6 +8,7 @@ import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
+from functools import lru_cache
 from pathlib import Path
 
 from engine import documents, download, entries, proof, records, registry, source
@@ -15,6 +16,7 @@ from engine.check import Finding, Result, _hosts_of, _is_official, _number
 
 THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
 MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
+NOT_FINAL = re.compile(r"\b(working(?! capital)|preliminary|provisional|unaudited|subject to (?:change|revision))\b", re.I)
 COULD_NOT = "GitHub couldn't open this" if os.environ.get("GITHUB_ACTIONS") else "The checker couldn't open this"
 BY_HAND = "GitHub can't check this file by itself"
 SECOND_LOOK = "Ask somebody for a second look. They open it and compare."
@@ -29,12 +31,13 @@ MEANS = {"enacted_budget": "approved", "proposed_budget": "proposed", "filed_act
 def check(result: Result) -> dict:
     """Add what the documents say to the result's findings. Returns the evidence for the report."""
     s = result.source
-    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0,
+    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0, "uncovered": 0,
                 "entries": {"read": 0, "looked": 0, "found": 0, "rolls": 0, "sided": 0, "lines": {}}}
     if s is None:
         return evidence
     file = source.shown(s.folder / "proof.json")
     say = _Sayer(result, file, s.folder / "proof.json")
+    finals = {(k[0], k[1], k[2], k[4]): v[2] for k, v in result.values.items()}
     docs = {str(d.get("id")): d for d in s.proof.get("documents") or [] if isinstance(d, dict) and not download.address_problem(d.get("url"))}
     with tempfile.TemporaryDirectory() as folder:
         with ThreadPoolExecutor(4) as pool:
@@ -52,9 +55,18 @@ def check(result: Result) -> dict:
         for n, want in enumerate(result.wants):
             if want.doc in paths:
                 evidence["lines"][n] = _look(want, paths[want.doc], Path(folder), s, say, evidence)
+                loose = NOT_FINAL.search(evidence["lines"][n])
+                if loose and finals.get((want.place, want.measure, want.category, want.period)) == "final":
+                    say("look", "status", want.line, f"The document calls this row \"{loose[0]}\", and the figure says final.", "Use the status provisional, unless the publisher has since closed that year.")
+        tables, slack = {}, {}
         for spec in _replays(s.proof):
             if spec.get("doc") in paths:
-                _replay(spec, paths[spec["doc"]], Path(folder), result, say, evidence)
+                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say)
+                if held is not None:
+                    tables.setdefault(str(spec["doc"]), {}).update(held)
+                    slack[str(spec["doc"])] = _number(str(spec.get("times", 1))) or 1
+        if tables:
+            _compare(tables, slack, result, say, evidence)
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
             _entries(s, paths, say, evidence["entries"])
         _linked(s, docs, Path(folder), evidence)
@@ -89,7 +101,7 @@ def _open(doc, folder):
     if wanted and kept.is_file():
         return kept, None, "", ""
     try:
-        got = download.fetch(doc["url"], folder)
+        got = download.read(doc["url"], folder)
     except download.CouldNotOpen as error:
         if "error 405" in str(error):
             return _archived(doc, folder, wanted) or (None, "look", f"{BY_HAND}. This address only answers a program that sends it a question.",
@@ -141,7 +153,7 @@ def _sentence(error):
 def _link(url, folder, say, evidence):
     if url and not download.address_problem(url):
         try:
-            download.fetch(url, folder, limit=50_000_000, seconds=30)
+            download.read(url, folder, limit=50_000_000, seconds=30)
             evidence["opened"] += 1
         except download.CouldNotOpen as error:
             say("look", "link", None, f"{COULD_NOT}: {url} {_sentence(error)}", "A person has to open the page and look.")
@@ -218,6 +230,12 @@ def _squeeze(text):
     return re.sub(r"[\W_]+", " ", text).strip().lower()
 
 
+@lru_cache(maxsize=4)
+def _whole(text):
+    """A long document is asked about once for every item in it."""
+    return _squeeze(text)
+
+
 def _on_page(want, path, spot, s, say, evidence):
     near = str(spot.get("near") or spot.get("says") or "")
     number = int(spot["page"]) if str(spot.get("page") or "").isdigit() else 0
@@ -250,8 +268,11 @@ def _on_page(want, path, spot, s, say, evidence):
     n, start, end = best
     where = "The page" if not pdf else f"Page {number}"
     times = Decimal(str(want.spot.get("times", 1)))
+    mine_is_long = abs(proof.printed_number(want.printed)[0]) >= 1_000_000
     for words, size, said in ((THOUSANDS, 1000, "thousands"), (MILLIONS, 1_000_000, "millions")):
         if words.search(text) and times == 1 and s.measures[want.measure].get("unit") == "usd":
+            if "times" in want.spot and mine_is_long:      # In thousands, a number this long would be over a billion.
+                break
             level = "look" if "times" in want.spot else "fix"
             say(level, "times", want.line, f"{where} says the numbers are in {said}, and the proof reads {want.printed} as whole dollars.",
                 f'Multiply by {size:,} and put {size} in "times". If this number really is in whole dollars, write "times": 1.')
@@ -315,6 +336,8 @@ def _wrong_year(want, headings):
 
 def _column(want, lines, n, start, end, s, say):
     """Is the number under a heading for another year, or for a proposal?"""
+    if re.match(r"\)?(?: [a-z]|[.,;](?: |$))", lines[n][end:]) and re.search(r"[A-Za-z] \(?\$?$", lines[n][:start]):
+        return      # A number inside a sentence is in no column.
     mine, middle = _period_years(want), (start + end) / 2
     for up in range(n - 1, max(-1, n - 90), -1):
         headings = _years_in(lines[up])
@@ -372,7 +395,8 @@ def _plain(name):
     return re.sub(r"^(city|town|village|county) of ", "", " ".join(re.sub(r"[^\w ]", " ", str(name).lower()).split()))
 
 
-def _replay(spec, path, folder, result, say, evidence):
+def _replay(spec, path, folder, result, say):
+    """What the official table says, by place, measure, category and period, or None when it can't be read."""
     s = result.source
     line = '"replay"'
     columns = spec.get("columns")
@@ -384,6 +408,7 @@ def _replay(spec, path, folder, result, say, evidence):
         times = Decimal(str(spec.get("times", 1)))
         ids = _ids(spec, s)
         theirs, unknown, rows = {}, set(), 0
+        labels, strange = {}, set()
         for row in documents.table(path, spec):
             if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
                 continue
@@ -396,6 +421,10 @@ def _replay(spec, path, folder, result, say, evidence):
             if not said:
                 continue
             place = ids.get(_plain(said) if spec.get("matches") == "name" else said) or ids.get(said)
+            label = _squeeze(" ".join(v for k, v in row.items() if k and str(v).strip() != said and re.search("[A-Za-z]", str(v))))
+            labels.setdefault(label, {})[said] = place
+            if place not in (None, "us") and label and registry.short_name(registry.place(place).name)[:4] not in registry.short_name(label):
+                strange.add((place, label))
             if not place:
                 unknown.add(said)
                 continue
@@ -415,36 +444,71 @@ def _replay(spec, path, folder, result, say, evidence):
     except (documents.CannotRead, ValueError, ArithmeticError) as error:
         say("look", "replay", line, f"{BY_HAND}. {error}.", SECOND_LOOK)
         return
-    covered = {(k[1], k[2], k[3]) for k in theirs}
-    # A measure can hold rows from several documents. This table only speaks for its own.
-    ours = {(k[0], k[1], k[2], k[4]): v[:3] for k, v in result.values.items() if v[3] in ("", str(spec["doc"]))}
-    if not result.values:    # The check doesn't hold a national file's rows, so read the ones this table covers again.
-        ours = {(r["place"], r["measure"], r["category"], r["period"]): (r["value"], r.line, r["status"])
-                for r in source.rows(s.folder, s.meta) if (r["measure"], r["category"], r["period"]) in covered and r["doc"] in ("", str(spec["doc"]))}
-    at = source.shown(s.folder / "figures.csv")
-    wrong = []
-    for key, (value, number, _) in ours.items():
-        if key[1:] not in covered:
+    # A county and a city share a name, and that is fine. One that is matched beside one that isn't may be the wrong one.
+    twice = [(label, held) for label, held in labels.items() if label and any(held.values()) and not all(held.values())]
+    if twice and len(twice) <= max(3, len(labels) / 10):
+        say("look", "replay-twice", line, f"The official file lists {len(twice):,} name{'s' * (len(twice) != 1)} more than once, and only some are matched here: "
+            + ", ".join(f"{label[:60]} ({', '.join(sorted(held)[:3])}{', …' * (len(held) > 3)})" for label, held in twice[:6]) + ".", "Make sure each is matched to the right government. If you can't tell, leave it out.")
+    if strange and len(strange) < sum(len(h) for h in labels.values()) / 4:
+        say("look", "replay-names", line, f"{len(strange):,} row{'s are' if len(strange) != 1 else ' is'} matched to a government whose name isn't in the row, such as "
+            + ", ".join(f"\"{label[:40]}\" to {place}" for place, label in sorted(strange)[:3]) + ".", "Look at each of these.")
+    if unknown:
+        say("look", "replay-unknown", line, f"{len(unknown):,} names in the official file match no government here, such as {sorted(unknown)[0][:60]!r}.",
+            'Match them in "places", or say in "leaves_out" that they are missing.')
+    return theirs
+
+
+def _compare(tables, slack, result, say, evidence):
+    """Every number the official tables hold is compared, whatever document its row names. Naming another document
+    only excuses a row that no table has."""
+    s = result.source
+    covered = {k[1:] for held in tables.values() for k in held}
+    rows = (((k[0], k[1], k[2], k[4]), v) for k, v in result.values.items())
+    if not result.values:    # The check doesn't hold a national file's rows, so read them again.
+        rows = (((r["place"], r["measure"], r["category"], r["period"]), (r["value"], r.line, r["status"], r["doc"])) for r in source.rows(s.folder, s.meta))
+    at, wrong, ours = source.shown(s.folder / "figures.csv"), [], set()
+    for key, (value, number, _, doc) in rows:
+        ours.add(key)
+        said = {name: held[key] for name, held in tables.items() if key in held}
+        if not said:
+            if key[1:] in covered and (doc in tables or not doc):
+                evidence["replayed"] += 1
+                wrong.append((number, f"{key[0]}, {key[3]}: the official file has no number for this row.", "Take the row out, or correct the place."))
+            else:
+                evidence["uncovered"] += 1
             continue
         evidence["replayed"] += 1
-        if key not in theirs:
-            wrong.append((number, f"{key[0]}, {key[3]}: the official file has no number for this row.", "Take the row out, or correct the place."))
-        elif abs(_number(value) - theirs[key]) > max(Decimal("0.5") * times if times > 1 else Decimal("0.01"), abs(theirs[key]) / 10**9):
-            other = next((k[0] for k, v in theirs.items() if k[1:] == key[1:] and v == _number(value) and k[0] != key[0]), None)
-            hint = f" {value} belongs to {other}. The two may be swapped." if other else ""
-            wrong.append((number, f"{key[0]}, {key[2] or 'total'}, {key[3]}: the official file says {theirs[key].normalize():f}, and figures.csv says {value}.{hint}",
-                          "Copy it again from the official file."))
+        rate = s.measures.get(key[1], {}).get("unit") in records.CANNOT_ADD
+        off = {name: v for name, v in said.items() if not _same(value, v, rate, slack[name])}
+        if not off:
+            continue
+        name, theirs = next(iter(off.items()))
+        if doc in said and doc not in off:      # Its own document agrees, and another year's table prints it differently.
+            say("look", "replay-restated", '"replay"', f"{key[0]}, {key[2] or 'total'}, {key[3]}: {doc} says {value}, and {name} says {theirs.normalize():f}.",
+                "The publisher may have changed it later. Say which one this is in notes.json.")
+            continue
+        other = next((k[0] for k, v in tables[name].items() if k[1:] == key[1:] and v == _number(value) and k[0] != key[0]), None)
+        hint = f" {value} belongs to {other}. The two may be swapped." if other else ""
+        wrong.append((number, f"{key[0]}, {key[2] or 'total'}, {key[3]}: the official file says {theirs.normalize():f}, and figures.csv says {value}.{hint}",
+                      "Copy it again from the official file."))
     for number, says, do in wrong[:8]:
         result.findings.append(Finding("fix", "online-replay", at, number, says, do))
     if len(wrong) > 8:
         result.findings.append(Finding("fix", "online-replay", at, None, f"{len(wrong) - 8:,} more rows don't match the official file.", "Fix how the file was read, then make figures.csv again."))
-    others = {(k[0], k[1], k[2], k[4]) for k in result.values}
-    left = [k for k in theirs if k not in ours and k not in others]
+    left = sorted({k for held in tables.values() for k in held} - ours)
     if left:
-        say("look", "replay-left", line, f"The official file has {len(left):,} numbers that aren't in figures.csv, such as {left[0][0]}, {left[0][3]}.", 'Add them, or say why in "leaves_out".')
-    if unknown:
-        say("look", "replay-unknown", line, f"{len(unknown):,} names in the official file match no government here, such as {sorted(unknown)[0][:60]!r}.",
-            'Match them in "places", or say in "leaves_out" that they are missing.')
+        say("look", "replay-left", '"replay"', f"The official file has {len(left):,} numbers that aren't in figures.csv, such as {left[0][0]}, {left[0][3]}.", 'Add them, or say why in "leaves_out".')
+
+
+def _same(ours, theirs, rate, times):
+    """Equal, but for rounding. A rate has to be as exact as it is written, and never more than 1% off.
+    A table in thousands may print less than it holds, so half a thousand is fine there."""
+    off = abs(_number(ours) - theirs)
+    noise = abs(theirs) / 10**9
+    if rate:
+        step = Decimal(1).scaleb(-len(ours.partition(".")[2]))
+        return off <= max(noise, min(step / 2, abs(theirs) / 100))
+    return off <= max(noise, Decimal(times) / 2 if times >= 1000 else Decimal("0.5") if "." not in ours else Decimal("0.005"))
 
 
 # Dated items
@@ -488,7 +552,7 @@ def _has(words, text):
 
 def _seat(row, text, say, seen):
     """The name of the person in this office, or a word that says the seat is empty."""
-    words, plain = entries.name_words(row["text"]), _squeeze(text).split()
+    words, plain = entries.name_words(row["text"]), _whole(text).split()
     if words in (["vacant"], ["empty"]):
         about = "" if entries.page(row["where"]) else row["where"]
         found = any(re.match("vacan|empty|unfilled", w) for w in plain) and (not about or _has(about, " ".join(plain)))
@@ -508,7 +572,7 @@ def _item(row, text, path, say, seen):
     names = [(side, name) for side, listed in (vote.names if vote else {}).items() for name in listed]
     start, end = _tally(vote, names, text) if vote else (0, 0)
     around = _squeeze(text[max(0, start - 600):end + 1500] if end else text)
-    whole = _squeeze(text)
+    whole = _whole(text)
     missing = [name for _, name in names if not _has(name, around)]
     asked = [*entries.bills(row["title"]), *entries.numbers(row["text"])]
     gone = [words for words in asked if not _has(words, whole)]

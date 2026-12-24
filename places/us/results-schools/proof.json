@@ -3,22 +3,22 @@
     {
       "id": "math4se",
       "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=mathematics&grade=4&subscale=MRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP&stattype=MN:MN&Year=2015R3,2019R3,2024R3&ShowDetails=true&QCData=true",
-      "sha256": "d63eeffc09181d8cb827a809ec63612017d8cc37e3b764a99ba8649e150b589c"
+      "changes": "The address is an API and builds its answer each time. New results come every two years."
     },
     {
       "id": "math8se",
       "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=mathematics&grade=8&subscale=MRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP&stattype=MN:MN&Year=2015R3,2019R3,2024R3&ShowDetails=true&QCData=true",
-      "sha256": "e01a4de2661070b1ed518c8ad0ca84e2adf2e3699d524d1378f81876e89d758b"
+      "changes": "The address is an API and builds its answer each time. New results come every two years."
     },
     {
       "id": "reading4se",
       "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=reading&grade=4&subscale=RRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP&stattype=MN:MN&Year=2015R3,2019R3,2024R3&ShowDetails=true&QCData=true",
-      "sha256": "1b0e83781abbf2ac839a8bec1f77381a8118afc0222988964a98038c566f74a9"
+      "changes": "The address is an API and builds its answer each time. New results come every two years."
     },
     {
       "id": "reading8se",
       "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=reading&grade=8&subscale=RRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP&stattype=MN:MN&Year=2015R3,2019R3,2024R3&ShowDetails=true&QCData=true",
-      "sha256": "17c8302f852c9eb72cca2a5ca80eb2bf53f102522694f3efa444dde0634c5f4b"
+      "changes": "The address is an API and builds its answer each time. New results come every two years."
     },
     {
       "id": "gradbook",

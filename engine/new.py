@@ -54,7 +54,7 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
     kind = records.load(record)
     if not path.is_file():
         meta = {k: v.format(name=place.name, record=records.NAMES[record].lower()) for k, v in ASKS.items()}
-        site = f" {place.name}'s own site is {place.website}" if place.website else ""
+        site = f" {place.name}'s own site is {place.website}" if registry.own_site(place) else ""
         meta["url"] += site
         meta = {**{k: meta[k] for k in ("title", "publisher", "url")}, "records": [record], "covers": meta["covers"],
                 "leaves_out": meta["leaves_out"], "updates": "? How often does a new one come out? Such as every September",
@@ -92,12 +92,12 @@ def _next(name, place, record, kind, made, more):
     said = [f"Made places/{name}/ with {', '.join(made)}." if made else f"places/{name}/ is already there, and nothing was missing."]
     if kind.get("where_to_look") and not more:
         said += ["", f"Where to look: {kind['where_to_look']}", f"What misleads: {kind.get('misleads', '')}"]
-        said += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])[:4]]
+        said += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])[:4] if not (show.college(place) and l["id"] == "graduation")]
     found = [l for l in show.leads(place, [record], 3)]
     if found and not more:
         said += ["", "Found by machine, not checked yet:"] + [f"  {l['title'][:70]}  {l['url']}" for l in found]
     if more:
-        shared = {k: m for k, m in records.shared().items() if k.startswith(record + "/")}
+        shared = {k: m for k, m in records.shared().items() if k.startswith(record + "/") and not (show.college(place) and m.get("topic") == "schools")}
         if shared and (source.PLACES / name / "figures.csv").exists():
             said += ["", "If a measure means exactly the same as one of these, add \"same_as\", so people can compare places. If not, leave it out:"]
             said += [f"  {k}: {m['label']}. {m['unit']}, {m['basis']}" for k, m in shared.items()]

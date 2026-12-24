@@ -30,7 +30,8 @@
       "definition": "Spending first approved for the full budget period across all funds. Leave out transfers between funds and later changes.",
       "unit": "usd",
       "basis": "enacted_budget",
-      "topic": "general"
+      "topic": "general",
+      "question": "How much did {place} approve for the year?"
     }
   },
   "look_for": [

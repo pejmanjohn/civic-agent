@@ -47,8 +47,13 @@ class Want:
 
     @property
     def slack(self) -> Decimal:
-        """Rounding only. Half a printed step for each number that was added."""
-        return self.unit * (len(self.parts) + 1) / 2 if self.kind == "total" else self.unit / 2
+        """Rounding only. A sum may be off by one in the last printed place for each number in it."""
+        return self.unit * len(self.parts) if self.kind == "total" and len(self.parts) > 1 else self.unit / 2
+
+    @property
+    def rounded(self) -> bool:
+        """It matches, and only because rounding explains the difference."""
+        return self.matches and self.found != self.number
 
     @property
     def matches(self) -> bool:
@@ -127,6 +132,7 @@ def why_off(want: Want, unit: str, seen_elsewhere=None) -> str:
             return f"You are over by exactly the value of \"{category or place}\", line {line}. It may be counted twice."
     if want.kind == "total":
         more = "less" if gap > 0 else "more"
-        return (f"Yours is {money(abs(gap), unit)} {more}. "
+        rounding = f"Rounding could explain up to {money(want.slack, unit)}. " if len(want.parts) > 1 else ""
+        return (f"Yours is {money(abs(gap), unit)} {more}. {rounding}"
                 + ("A page or a row may be missing." if gap > 0 else "A subtotal may be counted as well as its parts."))
     return "Look at the document again and copy the number as printed."

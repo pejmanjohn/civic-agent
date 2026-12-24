@@ -5,7 +5,7 @@
   "name": "People in office",
   "question": "Who represents me?",
   "opens": [
-    "Who chairs the board in {place}?",
+    "Who holds office in {place}?",
     "Who fills an empty seat in {place}?",
     "When do the current terms in {place} end?"
   ],

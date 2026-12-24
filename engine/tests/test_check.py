@@ -4,7 +4,7 @@ import unittest
 from datetime import date
 from unittest import mock
 
-from engine import check, source
+from engine import check, registry, source
 from engine.tests.sample import PDF, Case, single, total
 
 
@@ -31,6 +31,33 @@ class Numbers(Case):
     def test_rounding_in_a_printed_table_is_fine(self):
         self.proof["totals"] = [total("FY2026", "83,789", times=1000), total("FY2027", "98,205", times=1000)]
         self.passes(self.check())
+
+    def test_one_in_the_last_place_for_each_number_added(self):
+        self.proof["totals"][1]["as_printed"] = "98,204,974"         # Three departments, three dollars.
+        result = self.check()
+        self.passes(result)
+        self.assertEqual([w.rounded for w in result.wants if w.kind == "total"], [False, True])
+        self.proof["totals"][1]["as_printed"] = "98,204,975"
+        self.refused(self.check(), "Yours is $4 less. Rounding could explain up to $3.")
+        self.row("")[5] = "98204970"
+        self.proof["totals"][1] = total("FY2027", "98,204,971", adds_up={"measure": "approved", "period": "FY2027", "category": ""})
+        self.refused(self.check(), "98,204,971", "Your row says $98,204,970")      # One copied number has nothing to round.
+
+    def test_a_sum_with_cents(self):
+        self.rows = [r for r in self.rows if r[4] == "FY2027"]
+        for r, value in zip(self.rows, ("60.37", "20.12", "30.12", "10.12")):
+            r[5] = value
+        self.proof["totals"] = [total("FY2027", "60.37"), total("FY2027", "60.37", adds_up={"measure": "approved", "period": "FY2027", "category": ""})]
+        self.proof["checks"] = [single(r[2], r[2] or "Total", "FY2027", r[5]) for r in self.rows]
+        self.passes(self.check())        # The parts add up to 60.36.
+        self.proof["totals"][0]["as_printed"] = "60.40"
+        self.refused(self.check(), "Rounding could explain up to $0.03")
+
+    def test_the_law_that_approved_it_can_have_an_address(self):
+        self.proof["documents"][0].update(approved_by="Ordinance 45-26, September 16, 2026", approved_url="https://www.cityofboise.org/ordinance-45-26")
+        self.passes(self.check())
+        self.proof["documents"][0]["approved_url"] = "http://www.cityofboise.org/ordinance-45-26"
+        self.refused(self.check(), 'The address in "approved_url" has to start with https://')
 
     def test_last_years_column(self):
         self.row("Police")[5], self.row("Police", "FY2026")[5] = "101433245", "105117980"
@@ -163,6 +190,38 @@ class Words(Case):
         self.meta["measures"]["approved"]["unit"] = "usd_per_100_av"
         self.refused(self.check(), "A tax rate in dollars for each $100 is a percent")
 
+    def rates(self, rows, name="id/taxes", **meta):
+        self.meta.update(title="Tax rates", records=["taxes"], **meta)
+        self.meta["measures"] = {"rate": {"record": "taxes", "label": "Property tax rate", "unit": "percent", "basis": "levy", "definition": "For each $100."}}
+        self.rows = [[p, "rate", "", "tax_year", y, v, "final", "", "book"] for p, y, v in rows]
+        self.proof["totals"] = []
+        self.proof["checks"] = [{"place": p, "measure": "rate", "period": y, "doc": "book", "page": 2, "near": p, "as_printed": v} for p, y, v in rows]
+        return self.check(name)
+
+    def test_a_tax_rate_that_jumps(self):
+        rows = [("id/boise", "2023", "0.5"), ("id/boise", "2024", "0.9"), ("id/meridian", "2023", "0.5"), ("id/meridian", "2024", "0.6"), ("id/nampa", "2023", "0.05"), ("id/nampa", "2024", "0.02")]
+        said = self.says(self.rates(rows), "look")
+        self.assertIn("id/boise, total: 0.9% in 2024 is 1.8 times the year before (0.5% in 2023)", said)
+        self.assertIn("id/nampa, total: 0.02% in 2024 is 2.5 times smaller than the year before", said)
+        self.assertNotIn("id/meridian", said)
+
+    def test_two_neighbors_with_the_same_rate_to_the_last_digit(self):
+        copied = [("id/boise", "2025", "0.6608"), ("id/meridian", "2025", "0.6608"), ("id/nampa", "2025", "0.6608"), ("id/kuna", "2025", "0.5"), ("id/eagle", "2025", "0.5")]
+        said = self.says(self.rates(copied), "look")
+        self.assertIn("id/boise and id/meridian have the same number in 2025, to the last digit: 0.6608", said)
+        self.assertNotIn("nampa", said)        # Another county.
+        self.assertNotIn("kuna", said)         # A round number can be shared.
+        schools = [("id/schools/boise-city", "2025", "0.6608"), ("id/schools/kuna", "2025", "0.6608")]
+        self.assertNotIn("to the last digit", self.says(self.rates(schools), "look"))
+
+    def test_the_same_rate_from_two_folders_when_only_one_names_the_shared_measure(self):
+        self.rates([("id/boise", "2025", "0.55644"), ("id/meridian", "2025", "0.4")])
+        self.proof["documents"][0].update(url="https://www.cityofboise.org/rate.pdf", sha256="2" * 64)
+        self.refused(self.rates([("id/boise", "2025", "0.55644")], "id/boise/taxes", url="https://www.cityofboise.org/rate"), "id/taxes already has this number for id/boise, 2025")
+        self.passes(self.rates([("id/boise", "2025", "0.55644")], "id/boise/taxes", beside="The city prints more years than id/taxes."))
+        del self.meta["beside"]
+        self.passes(self.rates([("id/boise", "2025", "0.4")], "id/boise/taxes"))
+
     def test_what_python_leaves_behind_is_not_a_file_of_the_source(self):
         folder = self.write()
         (folder / "__pycache__").mkdir()
@@ -187,6 +246,10 @@ class Words(Case):
 
 
 class Places(Case):
+    def test_an_address_that_has_changed(self):
+        with mock.patch.object(registry, "was", lambda old: "id/boise" if old == "id/boise-city" else None):
+            self.refused(self.check("id/boise-city/budget"), "Its address is id/boise now. Rename the folder, and the place in every row.")
+
     def test_an_address_that_does_not_exist(self):
         self.refused(self.check("id/bosie/budget"), '"id/bosie" isn\'t the address of a government')
 
@@ -243,6 +306,12 @@ class Links(Case):
             with self.subTest(host=host):
                 self.proof["documents"][0]["url"] = f"https://{host}/fy27-adopted.pdf"
                 self.refused(self.check(), "looks like cityofboise.org, and it is a different website")
+
+    def test_government_addresses_in_the_territories(self):
+        for host in ("www.guaynabocity.gov.pr", "ogp.gob.pr", "www.dot.gov.vi", "finance.gov.gu", "www.commerce.gov.mp", "www.navajo-nsn.gov"):
+            self.assertTrue(check._is_official(host, {}), host)
+        for host in ("gov.pr.example.com", "notgov.pr", "guaynabocity.com.pr"):
+            self.assertFalse(check._is_official(host, {}), host)
 
     def test_a_site_that_is_not_a_governments(self):
         self.proof["documents"][0]["url"] = "https://issuu.com/boise/fy27-adopted.pdf"
@@ -349,6 +418,13 @@ class Private(Case):
             self.refused(self.check("id/boise/payments"), "Nothing says who the categories")
             self.meta["measures"]["approved"]["lists"] = "payees"
             self.refused(self.check("id/boise/payments"), "the check can't tell which")
+
+    def test_a_company_with_its_trade_in_its_name_needs_no_clearing(self):
+        from engine import privacy
+        for name in ("Lakeland Electric (airport)", "Independence Excavating", "Hasenstab Architects", "MS Consultants", "C & S Engineers Inc.", "Cold Harbor Building"):
+            self.assertIsNone(privacy.payee_problem(name), name)
+        for name in ("John Smith Trust", "Smith Family Trust", "Smith & Sons", "Johnson Electric", "Maria Lopez Design", "J Smith Plumbing", "Mary's Adult Family Home", "Foster Care Specialists", "Jane Doe"):
+            self.assertIsNotNone(privacy.payee_problem(name), name)
 
     def test_contact_details(self):
         self.meta["leaves_out"] = "Call 208-555-0123 to ask."

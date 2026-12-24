@@ -31,7 +31,8 @@
       "definition": "Fall enrollment in the federal public school directory. Count preschool and part-time students once each and leave out adult education.",
       "unit": "students",
       "basis": "count",
-      "topic": "schools"
+      "topic": "schools",
+      "question": "How many students attend public schools in {place}?"
     },
     "teachers": {
       "id": "teachers",
@@ -39,7 +40,8 @@
       "definition": "Public school teachers in the federal school directory, counting part-time work as shares of a full-time job.",
       "unit": "fte",
       "basis": "count",
-      "topic": "schools"
+      "topic": "schools",
+      "question": "How many teaching jobs are there in {place}?"
     },
     "boardings": {
       "id": "boardings",
@@ -47,7 +49,8 @@
       "definition": "Passenger boardings on the operator’s vehicles during the period. Count each transfer as another boarding.",
       "unit": "count",
       "basis": "count",
-      "topic": "transit"
+      "topic": "transit",
+      "question": "How many times did people board transit in {place}?"
     },
     "staff": {
       "id": "staff",
@@ -55,7 +58,8 @@
       "definition": "Paid March jobs in full-time equivalents under the Census method used since 2019. Include part-time hours and exclude contractors.",
       "unit": "fte",
       "basis": "count",
-      "topic": "jobs"
+      "topic": "jobs",
+      "question": "How many jobs does {place} have?"
     }
   },
   "look_for": [

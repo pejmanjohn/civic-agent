@@ -31,6 +31,14 @@ class Place:
     population_year: str = ""
 
 
+def own_site(place: Place) -> str:
+    """The government's own website, or "" when the list only has its page in somebody else's directory."""
+    host = lambda url: re.sub(r"^https?://(?:www\.)?|[/?#].*$", "", url.lower())
+    state = places(place.state).get(place.state)
+    listed = "directo" in place.website.lower() or (state and state.id != place.id and state.website and host(state.website) == host(place.website))
+    return "" if listed else place.website
+
+
 def slug(text: str) -> str:
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", plain.replace("'", "").replace("&", " and ")).strip("-")
@@ -175,6 +183,12 @@ def _score(words, kind, row, st):
     else:
         return 0
     return score - (0 if row["active"] != "N" else 30)
+
+
+def short_name(name: str) -> str:
+    """'Town of Fort Davis' and 'Ft Davis ISD' both start with 'ftdavis'."""
+    words = re.sub(r"^(?:city|town|village|county)-of-", "", slug(name))
+    return re.sub("[^a-z]", "", _short(_core(words)))
 
 
 def _core(name):

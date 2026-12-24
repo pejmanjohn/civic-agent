@@ -7,10 +7,11 @@ import random
 import re
 import sys
 import webbrowser
+from collections import Counter
 
-from engine import entries, github, proof, registry, source
+from engine import documents as pages, download, entries, github, online, proof, registry, source
 
-PLAIN = re.compile(r"\b(police|fire|librar\w*|parks?|roads?|streets?|schools?|water|airport|total)\b", re.I)
+PLAIN = re.compile(r"\b(police|fire|librar\w*|parks?|roads?|streets?|schools?|water|airport)\b", re.I)
 
 
 class Refused(Exception):
@@ -38,13 +39,53 @@ def _pull(number):
     return meta, given, source.parse_entries(items, "entries.csv") if items else [], name
 
 
+def documents(name: str) -> str:
+    """Only where to look, for somebody who wants to read the document before seeing what we say."""
+    meta, given, items, name = _pull(int(name)) if name.isdigit() else _folder(name)
+    lines = [f"{name}: {meta.get('title', '')}", f"Published by {meta.get('publisher', '')}. {_safe(meta.get('url'))}", ""]
+    for doc in given.get("documents") or []:
+        lines.append(f"{doc.get('id')}: {_safe(doc.get('url'))}" + (f"\n  The contributor says: \"{doc['official']}\"" if doc.get("official") else ""))
+    pages = sorted({f"{row['doc']}, {row['where']}" for row in items if row["record"] != "officials"})
+    return "\n".join([*lines, *(f"  {p}" for p in pages[:20]), "", f"Read these first and write down what you see. Then open the folder, or ask a person: ./civic verify {name}"])
+
+
+def _safe(url):
+    problem = download.address_problem(url)
+    return f"(an address nobody should open: it {problem})" if problem else url
+
+
+def sample(name: str, count: int) -> str:
+    """The same rows each time, without our numbers. Half are places with a near twin, where a mix-up is likeliest."""
+    folder = source.PLACES / name
+    if not source.figure_files(folder):
+        raise Refused(f"places/{name}/ has no figures.csv to pick from. Next: ./civic verify {name}")
+    s = source.read(folder)
+    pick = random.Random(name)
+    rows = sorted(s.figures, key=lambda r: (r["place"], r["measure"], r["category"], r["period"]))
+    pick.shuffle(rows)
+    states = {r["place"].split("/")[0] for r in rows}
+    names = [(p.kind == "school", registry.short_name(p.name)) for state in states for p in registry.places(state).values() if p.active]
+    shared = {key for key, n in Counter(names).items() if n > 1}
+    alone = len({r["place"] for r in rows}) == 1
+    is_twin = lambda r: not alone and (p := registry.place(r["place"])) and (p.kind == "school", registry.short_name(p.name)) in shared
+    twins = [r for r in rows if is_twin(r)][:count // 2]
+    chosen = twins + [r for r in rows if r not in twins][:count - len(twins)]
+    lines = [f"{len(chosen)} of {len(rows):,} figures in {name}, the same ones each time. The first {len(twins)} are places with a near twin." if twins else
+             f"{len(chosen)} of {len(rows):,} figures in {name}, the same ones each time.", ""]
+    for n, r in enumerate(chosen, 1):
+        p = registry.place(r["place"])
+        lines.append(f"{n}. {p.name if p else r['place']} ({r['place']}), {s.measures.get(r['measure'], {}).get('label', r['measure'])}"
+                     + (f", {r['category']}" if r["category"] else "") + f", {r['period']}" + (f", {r['doc']}" if r["doc"] else "") + f". Line {r.line}")
+    return "\n".join([*lines, "", "Find each one in the official file and write down what it says. Then open figures.csv and compare."])
+
+
 def questions(name: str, count: int = 3) -> tuple[str, list[dict]]:
     """The same three each time: a plain line first, then from different pages where there are any."""
     meta, given, items, name = _pull(int(name)) if name.isdigit() else _folder(name)
     docs = {d["id"]: d for d in given.get("documents") or []}
     asked = [c for c in given.get("checks") or [] if c.get("doc") in docs and proof.printed_number(c.get("as_printed", ""))]
     random.Random(hashlib.sha256(json.dumps(asked, sort_keys=True).encode()).digest()).shuffle(asked)
-    asked.sort(key=lambda c: (proof.printed_number(c["as_printed"])[0] <= 0, not PLAIN.search(f"{c.get('near', '')} {c.get('category', '')}")))
+    asked.sort(key=lambda c: (proof.printed_number(c["as_printed"])[0] <= 0, _repeats(c, docs), not PLAIN.search(f"{c.get('near', '')} {c.get('category', '')}")))
     chosen, pages = [], set()
     for one in asked:
         spot = (one["doc"], one.get("page"), one.get("sheet"))
@@ -55,7 +96,33 @@ def questions(name: str, count: int = 3) -> tuple[str, list[dict]]:
     found = [_about_figure(c, meta, docs, name) for c in chosen] or _about_items(items, docs, count)
     if not found:
         raise Refused(f"{name} has no number, count or name to ask about. Have the person open each link and read our title beside it. Then: ./civic report {name}")
+    for q in found:
+        problem = download.address_problem(q["document"])
+        if problem:
+            raise Refused(f"The address for \"{q['about']}\" {problem}. Nobody should open it. Next: ./civic check {name}")
     return name, found
+
+
+def _page(c, docs) -> str:
+    """The page this number is on, when an online check has already saved the document. Otherwise nothing."""
+    page, kept = str(c.get("page") or ""), source.CACHE / "documents" / str(docs[c["doc"]].get("sha256") or "none").lower()
+    if not page.isdigit() or not kept.is_file():
+        return ""
+    try:
+        return pages.page(kept, int(page)) if pages.kind(kept) == "pdf" else pages.text(kept)
+    except (pages.CannotRead, pages.NotThere):
+        return ""
+
+
+def _repeats(c, docs) -> bool:
+    """Do the words beside this number stand on the page more than once? A person could read the wrong one."""
+    near, text = str(c.get("near") or ""), _page(c, docs)
+    if re.search(r"\btotals?\b", near, re.I):
+        return True
+    if not near:
+        return False
+    plain = lambda t: " ".join(re.findall(r"\w+", t.lower()))
+    return f" {plain(text)} ".count(f" {plain(near)} ") > 1
 
 
 def _about_figure(c, meta, docs, name):
@@ -68,7 +135,8 @@ def _about_figure(c, meta, docs, name):
     if c.get("cell"):
         find += f' It is in the row for "{row}".' if row else ""
     else:
-        find += f' Find the row "{row}"' + ("." if c.get("column") else f', and the column for {period}.')
+        year = next((h[3].strip() for h in online._years_in(_page(c, docs)) if int(re.search(r"\d{4}", period)[0]) in h[0]), "") if re.search(r"\d{4}", period) else ""
+        find += f' Find the row "{row}"' + (f', and the column for {year}.' if year and not c.get("column") else ".")
     return {"document": docs[c["doc"]]["url"], "find": find, "ask": f'What number is printed there? We call it "{label}", {period}.',
             "about": f"{row}, {period}, {where}", "printed": c["as_printed"], "kind": "number"}
 
@@ -129,6 +197,9 @@ def run(name, answers=None, count=3) -> int:
         answers = []
         for n, q in enumerate(asked, 1):
             if n == 1 or q["document"] != asked[n - 2]["document"]:
+                problem = download.private_problem(q["document"])
+                if problem:
+                    raise Refused(f"The address for \"{q['about']}\" {problem}, so it wasn't opened.")
                 webbrowser.open(q["document"])
             print(ask(n, q))
             answers.append(input("   > ").strip())

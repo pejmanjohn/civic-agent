@@ -31,7 +31,8 @@
       "definition": "Estimated residents whose usual home was here on July 1, including people in group housing.",
       "unit": "people",
       "basis": "count",
-      "topic": "general"
+      "topic": "general",
+      "question": "How many people live in {place}?"
     },
     "income": {
       "id": "income",
@@ -39,7 +40,8 @@
       "definition": "Median annual household income before taxes in the five-year American Community Survey, in dollars of the last survey year.",
       "unit": "usd",
       "basis": "context",
-      "topic": "jobs"
+      "topic": "jobs",
+      "question": "What does the middle household in {place} earn?"
     },
     "rent": {
       "id": "rent",
@@ -47,7 +49,8 @@
       "definition": "Median monthly rent with utilities for occupied homes rented for cash in the five-year American Community Survey, in dollars of the last survey year.",
       "unit": "usd",
       "basis": "context",
-      "topic": "housing"
+      "topic": "housing",
+      "question": "What do renters in {place} pay each month?"
     },
     "unemployment": {
       "id": "unemployment",
@@ -55,7 +58,8 @@
       "definition": "Annual average unemployed residents divided by the civilian labor force, times 100, from the Bureau of Labor Statistics. Use figures without seasonal adjustment.",
       "unit": "percent",
       "basis": "context",
-      "topic": "jobs"
+      "topic": "jobs",
+      "question": "What share of workers in {place} are looking for a job?"
     }
   },
   "look_for": [

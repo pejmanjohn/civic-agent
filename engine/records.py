@@ -31,6 +31,7 @@ BASES = {
     "proposed_budget": "what somebody proposed",
     "filed_actual": "what the government reported it took in or spent",
     "payment": "what was paid out",
+    "contract": "what was agreed, which can differ from what is paid",
     "levy": "property tax billed",
     "forecast": "an estimate of the future",
     "count": "a count of people, students, jobs or things",

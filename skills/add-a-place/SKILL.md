@@ -28,7 +28,7 @@ Read `AGENTS.md` first if you haven't. Its list of things to stop for applies al
 
 Look for up to three. Start with what `show` and `records/<record>.json` tell you about where to look. For each one, open it and note who publishes it, what years it covers, whether it is a file, a table or a PDF, and one thing it leaves out.
 
-A source is official when the government that made the record publishes it, or the body that collects it by law. The website `show` prints for the place is its own, even when it ends in `.org`. For any other site that isn't on `.gov`, find the government's own page that links to it. If you can't, leave it out.
+A source is official when the government that made the record publishes it, or the body that collects it by law. The website `show` prints for the place is its own, even when it ends in `.org`. For any other site that isn't on `.gov`, find the government's own page that links to it. If that page exists and blocks you, say so in `official`, and a person will open it. If there is no such page, leave the source out.
 
 ## 3. Ask, and wait
 
@@ -75,8 +75,10 @@ Save the official file outside the repository. Then get the empty files to fill:
 - Copy numbers as printed. Turn "in thousands" into whole dollars, and say so in `proof.json`.
 - Use the publisher's own categories, and read each name alone, as a neighbor would. If it doesn't say what the money pays for, say that and keep the publisher's name in brackets: "Rides for older people (Silver Fund)". Leave a blank as a blank. It is not a zero.
 - Use `same_as` when a measure means the same as a shared one in `records/`. That's what lets people compare two towns. If you're not sure it means the same, leave it off.
+- When there are two versions of a number, choose one and say so. If two official documents differ, the law as amended wins over the budget book or a press release. If a file counts by federal rules and by state rules, name the one you used. `leaves_out` says how the other differs.
+- A school year needs its class or season in `covers`: "the class of 2025", "fall of 2025".
 - Start with the newest year, then go back as far as the same document or series goes without changing its definitions. Two good years beat ten doubtful ones.
-- If you wrote a script to do it, keep it as `extract.py`. It has to run alone, with no arguments and nothing from this repository but its own folder.
+- If you wrote a script to do it, keep it as `extract.py`. It has to run alone, with Python's standard library, no arguments and nothing from this repository but its own folder. If it needs more, to read a PDF for example, leave it out and say in the pull request how the numbers were read.
 
 ## 6. Prove it
 
@@ -87,7 +89,9 @@ Fill in `proof.json` with the document, its fingerprint (`./civic fingerprint <f
 ./civic check --online <place>/<record>
 ```
 
-Fix what it finds in your folder. If totals don't match and the document doesn't explain why, stop and tell the person. That is a finding, not a failure.
+Fix what it finds in your folder. `check` allows for rounding. If totals still don't match and the document doesn't explain why, stop and tell the person. That is a finding, not a failure. One bad year doesn't stop the good ones: leave that year out, say so in `leaves_out`, and go on.
+
+**Then ask if it makes sense.** An official file can be wrong. Look at the year before, the file's other columns, and anything `check` calls worth a look. docs/format.md says what to do when the file is wrong.
 
 ## 7. Let the person check you
 
@@ -124,7 +128,7 @@ Tell the person what happens next: machines check it again, a person reads it, a
 | What you see | What to do |
 |---|---|
 | Someone has an open draft for the same thing | Offer to check theirs instead: `skills/check-a-source` |
-| The site blocks you, or needs a login | Don't go around it. Add the link only, and say so in `leaves_out` |
+| The site or its `robots.txt` turns you away, or it needs a login | Don't go around it. Add the link only, and say so in `leaves_out` |
 | The PDF is a scan | Say so. Read only the pages you can prove, and have the person read more of them |
 | The document changed since last time | Keep the old figures, add the new ones, and note it in `notes.json` |
 | This government doesn't do that job | Say so: `"none"` and `"see"` in `source.json`. "Riverton does not run a jail. River County does." is a useful answer |

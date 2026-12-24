@@ -59,6 +59,7 @@ class CoverageTest(unittest.TestCase):
         self.db.executescript(build.US_SCHEMA)
         self.places = [registry.place(s) for s in ("us", "wa", "wa/seattle", "wa/spokane")]
         self.ids = {p.id: i for i, p in enumerate(self.places, 1)}
+        self.heads = {}
 
     def add(self, owner, rows, notes=()):
         meta = dict(title="Spending", publisher="Auditor", url="https://sao.wa.gov", retrieved="2025-10-10",
@@ -66,7 +67,7 @@ class CoverageTest(unittest.TestCase):
         measure = dict(record="spending", label="Total", unit="usd", basis="filed_actual", definition="Total spending.")
         item = source.Source(owner + "/spending", owner, "spending", Path(), meta, {"total": measure}, notes=list(notes))
         with patch.object(source, "rows", return_value=rows):
-            build.catalog(self.db, item, self.ids)
+            build.catalog(self.db, item, self.ids, self.heads)
 
     def test_only_local_rows_light_a_square(self):
         row = dict(place="wa/seattle", measure="total", category="", period_type="fiscal_year", period="FY2022",
@@ -76,7 +77,7 @@ class CoverageTest(unittest.TestCase):
         self.add("wa/spokane", [])
         self.db.executemany("INSERT INTO leads VALUES (4,'spending','','Link','https://sao.wa.gov',?)",
                             [(str(y),) for y in range(2017, 2025)])
-        cards = {k: json.loads(v) for k, v in build.cards(self.db, self.places)}
+        cards = {k: json.loads(v) for k, v in build.cards(self.db, self.places, self.heads)}
         self.assertEqual(cards["wa/seattle"]["lit"], 0)
         self.assertTrue(cards["wa/seattle"]["squares"]["spending"]["national"])
         self.assertEqual([n["measure"] for n in cards["wa/seattle"]["notes"]], ["us/spending/total"])
@@ -85,7 +86,7 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(cards["wa/spokane"]["squares"]["spending"]["own"], "link")
         self.assertEqual(cards["wa/spokane"]["lit"], 0)
         self.add("wa", [row, dict(row, period_type="calendar_year", period="2023")])
-        cards = {k: json.loads(v) for k, v in build.cards(self.db, self.places)}
+        cards = {k: json.loads(v) for k, v in build.cards(self.db, self.places, self.heads)}
         self.assertEqual(cards["wa/spokane"]["lit"], 0)
         self.assertEqual(cards["wa/seattle"]["lit"], 1)
         self.assertEqual(cards["wa/seattle"]["squares"]["spending"]["last_period"], "2023")

@@ -121,10 +121,10 @@ class Case(unittest.TestCase):
         self.rows = [["id/boise", "approved", c, "fiscal_year", p, str(v), "final", "", "book"] for c, p, v in FIGURES]
 
     def forget(self):
-        for cached in (check._older, check.base, check._published_folders, documents.page, documents.text, documents._records):
+        for cached in (download._robots, check._older, check.base, check._published_folders, documents.page, documents.text, documents._records):
             cached.cache_clear()
 
-    def _fetch(self, url, into, limit=0, seconds=0):
+    def _fetch(self, url, into, limit=0, seconds=0, patient=False):
         if url not in self.web:
             raise download.CouldNotOpen("the site answered with error 403")
         path = Path(tempfile.mkstemp(dir=into)[1])

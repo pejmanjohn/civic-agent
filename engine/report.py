@@ -16,7 +16,7 @@ def data(result, evidence: dict | None) -> dict:
         what = {"measure": want.measure, "category": want.category, "period": want.period, "place": want.place,
                 "value": proof.money(want.found, unit(want.measure)) if want.parts else "no row", "as_printed": want.printed,
                 "times": times, "says": want.says, "where": proof.spot({k: v for k, v in want.spot.items() if k not in ("near", "says")}),
-                "doc": want.doc, "matches": want.matches, "line": lines.get(n, "")}
+                "doc": want.doc, "matches": want.matches, "rounded": want.rounded, "line": lines.get(n, "")}
         (totals if want.kind == "total" else samples).append(what)
     held = (evidence or {}).get("entries", {}).get("lines", {})
     items = [{"id": e["id"], "title": e["title"], "date": e["date"], "text": e["text"], "where": f"{e['doc']}, {e['where']}", "url": e["url"], "line": held.get(e["id"], "")}
@@ -25,7 +25,7 @@ def data(result, evidence: dict | None) -> dict:
         "source": result.id, "ok": not result.fixes, "adds": _adds(result, place),
         "changes": [_change(c, unit(c["key"][1])) for c in result.changes],
         "publisher": s.meta.get("publisher", ""), "url": s.meta.get("url", ""),
-        "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": d.get("official", ""), "approved_by": d.get("approved_by", ""),
+        "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": " ".join(filter(None, (d.get("official"), d.get("official_url")))), "approved_by": " ".join(filter(None, (d.get("approved_by"), d.get("approved_url")))),
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
         "totals": totals, "samples": samples[:10], "entries": items[:10], "words": _words(s), "cleared_names": len(s.meta.get("not_private") or {}),
         "warnings": [f"{f.where}: {f.says}" for f in result.looks], "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
@@ -42,17 +42,26 @@ def answers(s, place=None) -> list[str]:
     asked = [f"How did the vote go on \"{e['title']}\"?" for e in mine if entries.vote(e["text"])]
     if not asked and mine:
         asked = [str(records.load(r).get("question", "")) for r in dict.fromkeys(e["record"] for e in mine)]
+    period = lambda a, b: f"in {a}" if a == b else f"from {a} to {b}"
     about = [place.id] if only else [place.id] + [ids[0] for ids in show.reaches(s.folder, place.id).values()] if source.figure_files(s.folder) and place.id != "us" else []
     for name, m in s.measures.items():
         for id in dict.fromkeys(about):
-            periods = sorted({(records.period_year(r["period_type"], r["period"]) or 0, r["period"].replace("FY", "")) for r in national.rows_for(s.folder, id, s.meta)
-                              if r["measure"] == name})
+            periods = sorted({(records.period_year(r["period_type"], r["period"]), r["period"].replace("FY", "")) for r in national.rows_for(s.folder, id, s.meta)
+                              if r["measure"] == name and records.period_year(r["period_type"], r["period"])})
             if periods:
                 label, where = str(m.get("label", name)).rstrip("."), registry.place(id).name
                 first, last = periods[0][1], periods[-1][1]
-                asked.append(f'How did "{label}" change in {where}, {first} to {last}?' if first != last else f'What was "{label}" in {where} in {last}?')
+                known = records.shared().get(m.get("same_as"), {}).get("question")
+                if known:
+                    asked.append(known.replace("{place}", where))
+                elif m.get("lists") == "payees":
+                    asked.append(f"Which companies did {where} pay most?")
+                elif (m.get("record"), m.get("basis")) == ("budget", "enacted_budget"):
+                    asked.append(f"What did {where} approve spending on {period(first, last)}?")
+                else:
+                    asked.append(f'How did "{label}" change in {where} from {first} to {last}?' if first != last else f'What was "{label}" in {where} in {last}?')
                 break
-    return [q for q in asked if q]
+    return list(dict.fromkeys(q for q in asked if q))
 
 
 def _adds(result, place):
@@ -103,7 +112,8 @@ def _checked(result, evidence):
         said.append(f"{evidence['opened']} of {len(docs)} documents opened")
         said += [f"{evidence['compared']} printed numbers looked up"] * bool(result.wants)
         if evidence["replayed"]:
-            said.append(f"{evidence['replayed']:,} figures compared with the official file")
+            left = evidence.get("uncovered", 0)
+            said.append(f"{evidence['replayed']:,} figures compared with the official file" + (f", {left:,} it doesn't hold" if left else ""))
     seen = (evidence or {}).get("entries") or {}
     if seen.get("read"):
         said.append(f"{seen['found']:,} of {seen['looked']:,} names, counts and numbers found where {seen['read']:,} dated items say they are")
@@ -123,7 +133,9 @@ def _not_checked(result, evidence):
         rolls = ((evidence or {}).get("entries") or {})
         if evidence and rolls.get("rolls", 0) > rolls.get("sided", 0):
             said.append("who voted which way, where the document doesn't list the names under each side")
-    if result.figures > len([w for w in result.wants if w.kind == "check"]) and not (evidence or {}).get("replayed") and not result.older:
+    if (evidence or {}).get("replayed") and evidence.get("uncovered"):
+        said.append(f"{evidence['uncovered']:,} figures that the replayed file doesn't hold, beyond the ones in proof.json")
+    elif result.figures > len([w for w in result.wants if w.kind == "check"]) and not (evidence or {}).get("replayed") and not result.older:
         said.append(f"the figures that proof.json doesn't list, beyond adding up to the totals")
     return ". ".join(x[0].upper() + x[1:] for x in said) + "." if said else ""
 
@@ -152,7 +164,7 @@ def text(d: dict) -> str:
         lines.append(f"- and {len(d['official']) - 4} more documents in proof.json")
     for t in d["totals"][:4]:
         by = f" x {int(t['times']):,}" if t["times"].isdigit() and t["times"] != "1" else ""
-        lines.append(f"- Total \"{_quote(t['says'], 80)}\", {t['period']}: printed {t['as_printed']}{by} ({t['where']}). Ours: {t['value']}.")
+        lines.append(f"- Total \"{_quote(t['says'])}\", {t['period']}: printed {t['as_printed']}{by} ({t['where']}). Ours: {t['value']}." + (" Rounding explains the difference." if t["rounded"] else ""))
     if d["cleared_names"]:
         lines.append(f"- {d['cleared_names']} label(s) looked like a person's name, and the contributor says they aren't. See \"not_private\" in source.json.")
     lines += ["", "Every sentence that is new (quoted, not checked):"]
@@ -164,11 +176,11 @@ def text(d: dict) -> str:
         for s in d["samples"]:
             who = "" if d["source"].startswith(s["place"] + "/") else s["place"] + ", "
             line = _quote(s["line"], 110).replace("|", "/") or f"not opened, {s['where']}"
-            lines.append(f"| {who}{_quote(s['category'] or s['measure'], 40)}, {s['period']} | {s['value']} | {s['as_printed']}{'' if s['matches'] else ' DOES NOT MATCH'} | {line} |".replace("| and |", "|"))
+            lines.append(f"| {who}{_quote(s['category'] or s['measure'])}, {s['period']} | {s['value']} | {s['as_printed']}{'' if s['matches'] else ' DOES NOT MATCH'} | {line} |".replace("| and |", "|"))
     if d["entries"]:
         lines += ["", "**Dated items beside the document**", "", "| Date | Item | Ours | The line in the document |", "|---|---|---|---|"]
         for e in d["entries"][:8]:
-            lines.append(f"| {e['date']} | {_quote(e['title'], 90)} | {_quote(e['text'], 110)} | {_quote(e['line'], 90) or _quote(e['where'], 60)} |")
+            lines.append(f"| {e['date']} | {_quote(e['title'])} | {_quote(e['text'], 300)} | {_quote(e['line'], 90) or _quote(e['where'], 60)} |")
         lines += [f"| | and {len(d['entries']) - 8} more | | |"] * (len(d["entries"]) > 8)
     if d["warnings"]:
         lines += ["", "**Worth a look**", ""] + [f"- {_quote(w, 260)}" for w in d["warnings"][:7]]

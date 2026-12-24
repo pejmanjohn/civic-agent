@@ -40,7 +40,7 @@ WHY = re.compile(r"\b(?:because|due to|thanks to|caused by|led to)\b", re.I)
 CHANGED = re.compile(r"\b(?:rose|fell|grew|shrank|dropped|jumped|doubled|tripled|(?:in|de)creased|declined|went (?:up|down)|cut|raised|lost|closed|"
                      r"(?:over)?spent|ran out|rising|falling|growing|higher|lower|more|less|fewer)\b", re.I)
 SHOWN = 5
-ALL = {"question": 20}      # Somebody filling in a folder needs the whole list.
+ALL = {"question": 20, "shared": 20}      # Somebody filling in a folder needs the whole list.
 
 
 @dataclass
@@ -184,8 +184,10 @@ class _Checker:
                      "Take the year out. Next year's numbers go in the same folder.")
         self.place = registry.place(self.source.place) if self.source.place else None
         if self.place is None:
-            near = registry.find(self.source.place.rsplit("/", 1)[-1], 3)
+            now = registry.was(self.source.place)
+            near = [registry.place(now)] if now else registry.find(self.source.place.rsplit("/", 1)[-1], 3)
             self.fix("place", shown, None, f'"{self.source.place}" isn\'t the address of a government.',
+                     f"Its address is {now} now. Rename the folder, and the place in every row." if now else
                      ("Did you mean " + " or ".join(p.id for p in near) + "?") if near else
                      'Look it up with: ./civic find "its name"')
 
@@ -312,6 +314,10 @@ class _Checker:
                          'leave sha256 out and say so in "changes".')
             if doc.get("archived"):
                 self._address_text("archived", doc["archived"], shown, line)
+            if doc.get("approved_url"):
+                self._address_text("approved_url", doc["approved_url"], shown, line)
+            if doc.get("official_url"):
+                self._address_text("official_url", doc["official_url"], shown, line)
             for part in ("official", "approved_by", "changes"):
                 if doc.get(part):
                     self._words(shown, part, doc[part], 200)
@@ -335,7 +341,7 @@ class _Checker:
             else:
                 self.fix("host", shown, line, f"Several governments share the website {host}, so it doesn't show whose page this is." if shares else
                          f"{host} isn't a .gov address or this government's own website.",
-                         'Say in "official" which page of the government\'s own site links to it. If none does, use another source.')
+                         'Say in "official" how you know, and put the government\'s own page that links to it in "official_url". If there is none, use another source.')
 
     # figures.csv
 
@@ -432,6 +438,7 @@ class _Checker:
                           f"more than their total, {proof.money(value, 'usd')}.", "Look for a subtotal counted with its parts.")
         if not self.trusted:
             self._same_years(keep)
+            self._shared_rates(keep)
             self._gaps(keep)
             self._per_person(totals, parts)
             if self.result.figures and not self.meta.get("year_ends") and any(t == "fiscal_year" for t, _ in periods):
@@ -525,17 +532,20 @@ class _Checker:
         for (name, category, _), points in series.items():
             unit = measures.get(name, {}).get("unit")
             floor = {"usd": 1_000_000}.get(unit, 200)
-            if unit in records.CANNOT_ADD or len(points) < 2:
+            rate = unit in records.CANNOT_ADD and measures.get(name, {}).get("record") == "taxes"
+            if unit in records.CANNOT_ADD and not rate or len(points) < 2:
                 continue
+            most = 1.7 if rate else 4      # A tax rate moves slowly. Money can move fourfold.
+            floor = 0 if rate else floor
             points.sort()
             for (y1, v1, p1, *_), (y2, v2, p2, line, file) in zip(points, points[1:]):
                 if y2 - y1 > 2 or v1 <= 0 or v2 <= 0 or max(v1, v2) < floor:
                     continue
                 times = max(v1, v2) / min(v1, v2)
-                if times >= 4 and (place_id, name, category, p2) not in self.noted and not self.trusted:
+                if times >= most and (place_id, name, category, p2) not in self.noted and not self.trusted:
                     way = "times the year before" if v2 > v1 else "times smaller than the year before"
                     self.look("jump", file, line, f"{place_id}, {self._safe(category) or 'total'}: {proof.money(v2, unit)} in {p2} is "
-                              f"{times:,.0f} {way} ({proof.money(v1, unit)} in {p1}).",
+                              f"{times:,.{1 if times < 4 else 0}f} {way} ({proof.money(v1, unit)} in {p1}).",
                               "Look at the document again. If it is right, say why it moved in notes.json.")
 
     def _same_years(self, values):
@@ -548,6 +558,25 @@ class _Checker:
                 self.look("same", source.shown(self.folder / "figures.csv"), None,
                           f"All {len(by_year[two])} numbers for {two[2]} are the same as for {one[2]}.",
                           "One year's column may have been read twice.")
+
+    def _shared_rates(self, values):
+        """Two neighbors with the same rate to the last digit. An official file can copy one into the other."""
+        groups = defaultdict(dict)
+        for (place_id, name, category, _, period), (value, line, *_) in values.items():
+            if self.source.measures.get(name, {}).get("unit") not in records.CANNOT_ADD or len(re.sub(r"\D", "", value).strip("0")) < 4:
+                continue
+            place = registry.place(place_id)
+            for county in place.counties if place else ():
+                groups[(county, name, category, period, _number(value))][place_id] = line
+        seen = set()
+        for (_, name, category, period, value), found in groups.items():
+            who = tuple(sorted(found))
+            if len(who) < 2 or (who, name, category, period) in seen or any((p, name, category, period) in self.noted for p in who) or all(registry.place(p).kind == "school" for p in who):
+                continue      # States set school rates by formula, so districts do share them.
+            seen.add((who, name, category, period))
+            self.look("shared", source.shown(self.folder / "figures.csv"), found[who[0]],
+                      f"{' and '.join(who[:4])} have the same number in {period}, to the last digit: {value}.",
+                      "The official file may have copied one into the other. Look at last year's file, its other columns or their own websites.")
 
     def _gaps(self, values):
         years = defaultdict(set)
@@ -621,7 +650,20 @@ class _Checker:
             self._vote(row, at)
             for part, most in (("title", 200), ("text", 300), ("where", 80)):
                 self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
+        self._council()
         self.result.figures or self.source.entries or self._link_only()
+
+    def _council(self):
+        """Every roll call of one council names the same number of people, counting who was absent."""
+        named = {}
+        for row in self.source.entries:
+            vote = entries.vote(row["text"]) if row["record"] != "officials" else None
+            if vote and vote.names.get("yes") and vote.names.get("no"):
+                named[row.line] = (row, sum(map(len, vote.names.values())))
+        usual, times = Counter(n for _, n in named.values()).most_common(1)[0] if named else (0, 0)
+        for row, count in named.values():
+            if times > 1 and count != usual:
+                self.look("vote", row.file, row.line, f"This vote names {count} people, and most of the others name {usual}.", "Say who was absent or didn't vote. If the council changed size, that's fine.")
 
     def _vote(self, row, at):
         vote = entries.vote(row["text"]) if row["record"] != "officials" else None
@@ -769,7 +811,7 @@ class _Checker:
             if approved and proof.ONLY_PROPOSED.search(said) and not proof.DECIDED.search(said) and not doc.get("approved_by"):
                 self.fix("proposal", shown, source.line_of(self.folder / "proof.json", f'"{doc_id}"'),
                          f"The document {doc_id} seems to be a proposal, and its figures are labeled as approved.",
-                         'Use the adopted budget. If this is the one that passed, add "approved_by" to the document, such as "Ordinance 45-26, September 16, 2026".')
+                         'Use the adopted budget. If this is the one that passed, add "approved_by" to the document, such as "Ordinance 45-26, September 16, 2026", and its address in "approved_url" if there is one.')
 
     # What was published before
 
@@ -824,8 +866,9 @@ class _Checker:
             if other["place"] == self.source.place and other["record"] == self.source.record:
                 same_record.append(name)
             shared = {m.get("same_as") for m in self.source.measures.values()} & other["same_as"] - {None}
-            if shared and not named and self.place:
-                self._overlap(name, shared)
+            alike = {_shape(m) for m in self.source.measures.values()} & other["shapes"]
+            if not named and self.place and (shared or alike and _related(self.place, registry.place(other["place"]))):
+                self._overlap(name)
         if self.place and self.place.kind not in ("state", "country") and self.source.record != "about":
             if same_record and not said:
                 self.fix("beside", self.json, None, f"{same_record[0]} already holds this record for {self.place.name}.",
@@ -834,17 +877,22 @@ class _Checker:
                 self.fix("beside", source.shown(self.folder), None, f"This is the first {self.source.record} source for {self.place.name}.",
                          f"Call the folder {self.source.record}, so the next person finds it.")
 
-    def _overlap(self, name, shared):
-        mine = {n for n, m in self.source.measures.items() if m.get("same_as") in shared}
-        keys = {(k[0], self.source.measures[k[1]]["same_as"], k[2], k[4]): v[1] for k, v in self.result.values.items() if k[1] in mine}
+    def _overlap(self, name):
+        """The same shared measure for the same place and period, or the same number to four digits in a measure of the same kind."""
+        mine = {}
+        for (place_id, measure, category, _, period), (value, line, *_) in self.result.values.items():
+            m = self.source.measures.get(measure, {})
+            mine.setdefault((place_id, category, period), []).append((m.get("same_as"), _shape(m), _number(value), line))
         folder = source.PLACES / name
         theirs = source.read(folder, figures=False)
         for row in source.rows(folder, theirs.meta):
-            key = (row["place"], theirs.measures.get(row["measure"], {}).get("same_as"), row["category"], row["period"])
-            if key in keys:
-                self.fix("beside", source.shown(self.folder / "figures.csv"), keys[key],
-                         f"{name} already has this number for {key[0]}, {key[3]}.", f'Take it out, or say in "beside" why both are needed and name {name}.')
-                return
+            m, value = theirs.measures.get(row["measure"], {}), _number(row["value"])
+            for same_as, shape, ours, line in mine.get((row["place"], row["category"], row["period"]), ()):
+                shared = same_as and same_as == m.get("same_as")
+                if shared or shape == _shape(m) and ours == value and len(re.sub(r"\D", "", row["value"]).strip("0")) >= 4:
+                    self.fix("beside", source.shown(self.folder / "figures.csv"), line,
+                             f"{name} already has this number for {row['place']}, {row['period']}.", f'Take it out, or say in "beside" why both are needed and name {name}.')
+                    return
 
     # Words and dates
 
@@ -962,7 +1010,7 @@ def _is_official(host, hosts):
     host = host[4:] if host.startswith("www.") else host
     if _is_shared(host):
         return False
-    if re.search(r"\.(gov|mil)$|\.(k12|co|ci|state|town|twp|cnty|vil|boro|lib|cc)\.[a-z]{2}\.us$|\.[a-z]{2}\.us$", host):
+    if re.search(r"\.(gov|mil)$|\.(gov|gob)\.pr$|\.gov\.(vi|gu|mp|as)$|\.(k12|co|ci|state|town|twp|cnty|vil|boro|lib|cc)\.[a-z]{2}\.us$|\.[a-z]{2}\.us$", host):
         return True
     return any(host == h or host.endswith("." + h) for h in hosts)
 
@@ -1004,6 +1052,14 @@ def _someone_elses(host, place, hosts):
     return None
 
 
+def _shape(measure):
+    return (measure.get("record"), measure.get("unit"), measure.get("basis"))
+
+
+def _related(a, b):
+    return bool(a and b) and (covers(a, b) or covers(b, a))
+
+
 def survey() -> dict[str, dict]:
     """What every source folder says about itself, without its numbers."""
     found = {}
@@ -1016,7 +1072,7 @@ def survey() -> dict[str, dict]:
         found[s.id] = {
             "place": s.place, "record": s.record, "beside": str(s.meta.get("beside") or ""), "link": s.meta.get("url") if not docs else None,
             "documents": {str(d.get("url")) for d in docs} | {str(d.get("sha256")).lower() for d in docs if d.get("sha256")},
-            "same_as": {m.get("same_as") for m in s.measures.values()} - {None},
+            "same_as": {m.get("same_as") for m in s.measures.values()} - {None}, "shapes": {_shape(m) for m in s.measures.values()},
         }
     return found
 

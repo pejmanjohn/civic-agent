@@ -55,6 +55,18 @@ class Pages(Case):
         self.publish(pdf([BOOK[0], PAGE.replace("GENERAL FUND BUDGET SUMMARY", "GENERAL FUND BUDGET SUMMARY (in thousands)")]))
         self.refused(self.online(), "says the numbers are in thousands", 'put 1000 in "times"')
 
+    def test_a_number_in_a_sentence_is_in_no_column(self):
+        said = "GENERAL FUND\n        FY 2025          FY 2026\nThe council gave the police 105,117,980 for the year that starts in October 2026."
+        self.publish(pdf([BOOK[0], PAGE, said]))
+        self.proof["checks"][0].update(page=3, near="police")
+        self.assertEqual(self.online().findings, [])
+
+    def test_whole_dollars_said_on_purpose(self):
+        self.publish(pdf([BOOK[0], PAGE.replace("GENERAL FUND BUDGET SUMMARY", "GENERAL FUND BUDGET SUMMARY (in thousands)")]))
+        for item in self.proof["totals"] + self.proof["checks"]:
+            item["times"] = 1
+        self.assertEqual(self.online().findings, [])
+
     def test_a_document_that_was_replaced(self):
         self.publish(pdf(BOOK))
         self.web[PDF] = pdf([*BOOK, "A new page with other numbers on it"])
@@ -104,6 +116,14 @@ class Trouble(Case):
         result = self.online()
         self.passes(result)
         self.assertEqual(self.evidence["compared"], 7)
+
+    def test_a_site_that_asks_programs_to_stay_away(self):
+        self.publish(pdf(BOOK))
+        self.web["https://www.cityofboise.org/robots.txt"] = b"User-agent: *\nDisallow: /media/"
+        result = self.online()
+        self.passes(result)
+        self.assertIn("This site asks programs not to read it. A person has to open it and look.", self.says(result, "look"))
+        self.assertEqual(self.evidence["opened"], 0)
 
     def test_a_site_that_refuses_computers_is_not_an_error(self):
         result = self.online()
@@ -163,6 +183,14 @@ class Votes(Case):
             with self.subTest(new=new):
                 self.refused(self.item(self.TEXT.replace(old, new)), says)
         self.assertIn("It is on page 2", self.says(self.item(where="page 3"), "look"))
+
+    def test_a_council_that_loses_a_member(self):
+        from engine import source
+        self.item()
+        row = lambda n, text: [f"1-{n}", "id/boise", "laws", "2026-09-28", "", "A motion", text, "done", self.URL, "book", "page 2"]
+        full, short = self.TEXT, self.TEXT.replace(" Absent: Walker.", "")
+        result = self.check("id/boise/laws", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row(1, full), row(2, full), row(3, short)]})
+        self.assertIn("entries.csv, line 4: This vote names 6 people, and most of the others name 7.", self.says(result, "look"))
 
     def test_a_bill_is_found_by_its_number_and_count(self):
         self.publish(b"<?xml version='1.0'?><vote><legis-num>H R 6504</legis-num><totals><yea-total>182</yea-total>\n<nay-total>150</nay-total></totals></vote>", self.URL)
@@ -225,7 +253,49 @@ class Tables(Case):
         online.check(result)
         self.refused(result, "id/boise, total, FY2027: the official file says 347821431, and figures.csv says 3478214310")
 
-    def test_a_replay_only_speaks_for_its_own_document(self):
+    def rates(self, printed, ours, times=1):
+        self.meta["records"], self.meta["measures"]["approved"] = ["budget", "taxes"], {"record": "taxes", "label": "Rate", "unit": "percent", "basis": "levy", "definition": "x"}
+        self.publish("\n".join(["GovID,CITY,BUDGET"] + [f"{self.ids[p]},{n},{v}" for (p, _, n, _), v in zip(self.CITIES, printed)]).encode(), "https://www.idaho.gov/cities.csv")
+        self.proof["totals"], self.proof["checks"], self.proof["replay"]["times"] = [], [], times
+        for row, value in zip(self.rows, ours):
+            row[5] = value
+        return [f.says for f in self.online().findings if f.rule == "online-replay"]
+
+    def test_a_rate_is_compared_to_the_last_digit(self):
+        self.assertEqual(self.rates(["0.0665", "0.55644000000000005", "0.371255"], ["0.0665", "0.55644", "0.371255"]), [])
+        self.assertIn("the official file says 0.0665, and figures.csv says 0.0600", self.rates(["0.0665", "0.5", "0.6"], ["0.0600", "0.5", "0.6"])[0])
+        self.assertIn("the official file says 0.55644, and figures.csv says 1", self.rates(["0.55644", "0.5", "0.6"], ["1", "0.5", "0.6"])[0])
+        self.assertIn("the official file says 83, and figures.csv says 40", self.rates(["0.83", "0.5", "0.6"], ["40", "50", "60"], 100)[0])
+
+    def test_naming_another_document_does_not_dodge_the_official_table(self):
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.proof["documents"].append({"id": "other", "url": "https://www.idaho.gov/more.csv", "sha256": "1" * 64})
+        self.rows[0][5], self.rows[0][-1] = "999", "other"
+        self.refused(self.online(), "id/boise, total, FY2027: the official file says 347821431, and figures.csv says 999")
+        self.assertEqual((self.evidence["replayed"], self.evidence["uncovered"]), (3, 0))
+
+    def test_a_row_copied_with_its_commas(self):
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.proof["checks"][0]["row"] = f"{self.ids['id/boise']},Boise"
+        self.passes(self.online())
+
+    def test_names_that_are_not_in_the_row_or_are_there_twice(self):
+        swapped = self.table().decode().replace(",Boise,", ",Nampa Heights,").encode()
+        self.proof["totals"], self.proof["checks"] = [], []
+        for extra in ("Caldwell", "Star", "Melba", "Parma"):
+            swapped += f"\n9{len(extra)}999{extra[0]},{extra},5".encode()
+        self.publish(swapped + b"\n888888,Meridian,5\n", "https://www.idaho.gov/cities.csv")
+        said = self.says(self.online(), "look")
+        self.assertIn("1 row is matched to a government whose name isn't in the row, such as \"nampa heights\" to id/boise", said)
+        self.assertIn("lists 1 name more than once, and only some are matched here: meridian (", said)
+
+    def test_a_working_figure_is_not_final(self):
+        self.publish(self.table().decode().replace(",Boise,", ",Boise (Working),").encode(), "https://www.idaho.gov/cities.csv")
+        self.assertIn("The document calls this row \"Working\", and the figure says final", self.says(self.online(), "look"))
+        self.rows[0][6] = "provisional"
+        self.assertNotIn("Working", self.says(self.online(), "look"))
+
+    def test_a_row_the_table_does_not_have_is_counted(self):
         self.publish(self.table(), "https://www.idaho.gov/cities.csv")
         self.proof["documents"].append({"id": "other", "url": "https://www.idaho.gov/more.csv", "sha256": "1" * 64})
         self.rows.append(["id/kuna", "approved", "", "fiscal_year", "FY2027", "300", "final", "", "other"])
@@ -235,6 +305,9 @@ class Tables(Case):
         self.web["https://www.idaho.gov/more.csv"] = b"CITY,BUDGET\nKuna,300\n"
         self.proof["documents"][1]["sha256"] = hashlib.sha256(self.web["https://www.idaho.gov/more.csv"]).hexdigest()
         self.passes(self.online())
+        self.assertEqual((self.evidence["replayed"], self.evidence["uncovered"]), (3, 1))
+        from engine import report
+        self.assertIn("3 figures compared with the official file, 1 it doesn't hold", report.data(self.check(), self.evidence)["checked"])
         self.rows[-1][-1] = "book"
         self.refused(self.online(), "id/kuna, FY2027: the official file has no number for this row")
 
@@ -292,6 +365,13 @@ class Tables(Case):
 
 
 class Hostile(unittest.TestCase):
+    def test_a_persons_browser_is_never_sent_inside(self):
+        for url, address, says in (("https://records.example.gov/x", "10.0.0.5", "private network"), ("https://records.example.gov/x", "93.184.216.34", None),
+                                   ("http://records.example.gov/x", "93.184.216.34", "https://"), ("file:///etc/passwd", "93.184.216.34", "https://")):
+            with mock.patch.object(socket, "getaddrinfo", lambda *a, **k: [(0, 0, 0, "", (address, 443))]):
+                problem = download.private_problem(url)
+            self.assertTrue(problem is None if says is None else says in problem, (url, address, problem))
+
     def test_addresses_that_are_never_opened(self):
         for url in ("http://a.gov/x", "file:///etc/passwd", "https://10.0.0.1/", "https://[::1]/", "https://localhost/", "https://a.gov:8443/", "https://u:p@a.gov/", "https://a.gov/a b"):
             self.assertIsNotNone(download.address_problem(url), url)
@@ -321,6 +401,26 @@ class Hostile(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaisesRegex(download.DownloadError, "is over 5 MB"):
                 download._save(Answer(), "https://a.gov/x", Path(folder), 5_000_000, download.time.monotonic() + 30)
+
+    def test_a_large_document_may_take_its_time_and_a_trickle_may_not(self):
+        import tempfile
+        clock = [1000.0]
+        class Answer:
+            def __init__(self, size, seconds): self.left, self.size, self.seconds = size, size, seconds
+            def getheader(self, name, default=""): return str(self.size) if name == "Content-Length" else default
+            def read(self, n):
+                clock[0] += self.seconds
+                block, self.left = b"0" * min(n, self.left), max(0, self.left - n)
+                return block
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(download.time, "monotonic", lambda: clock[0]):
+            size = 40_000_000
+            save = lambda seconds, patient: download._save(Answer(size, seconds), "https://a.gov/x", Path(folder), 300_000_000, clock[0] + 90, patient)
+            self.assertEqual(save(0.3, True).size, size)                 # Three minutes, and always arriving.
+            for seconds, patient in ((0.3, False), (19, True)):
+                with self.assertRaisesRegex(download.CouldNotOpen, "took too long"):
+                    save(seconds, patient)
+            with self.assertRaisesRegex(download.TooLarge, "400 MB, over 300 MB"):
+                download._save(Answer(400_000_000, 0), "https://a.gov/x", Path(folder), 300_000_000, clock[0] + 90, True)
 
     def test_a_zip_that_unpacks_into_something_huge(self):
         import tempfile

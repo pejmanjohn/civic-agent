@@ -30,7 +30,8 @@
       "definition": "Ballots cast divided by registered voters in the same area for that election, times 100.",
       "unit": "percent",
       "basis": "context",
-      "topic": "general"
+      "topic": "general",
+      "question": "What share of voters cast a ballot in {place}?"
     }
   },
   "look_for": [

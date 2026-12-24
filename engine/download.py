@@ -7,17 +7,22 @@ import ipaddress
 import os
 import socket
 import ssl
+import sys
 import tempfile
 import time
 import zlib
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 AGENT = "civic-data-client/1.0"
 BIGGEST = 300_000_000
 SECONDS = 90
 HOPS = 6
+PATIENCE = 600          # Seconds for a large document,
+SLOWEST = 100_000       # as long as this many bytes arrive each second.
 
 
 class DownloadError(Exception):
@@ -65,7 +70,41 @@ def address_problem(url: str) -> str | None:
     return "is a bare number instead of a website name"
 
 
-def fetch(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS) -> Opened:
+def private_problem(url: str) -> str | None:
+    """Why a person's browser shouldn't be sent to an address a stranger wrote, or None. Looks the website up."""
+    problem = address_problem(url)
+    if problem:
+        return problem
+    try:
+        found = socket.getaddrinfo(urlsplit(url).hostname, 443, type=socket.SOCK_STREAM)
+    except (OSError, UnicodeError):
+        return "leads to no website"
+    return None if all(_public(item[4][0]) for item in found) else "points inside a private network"
+
+
+@lru_cache(maxsize=64)
+def _robots(host):
+    """The site's rules for programs, or None when it has none we can read."""
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            said = fetch(f"https://{host}/robots.txt", Path(folder), limit=1_000_000, seconds=10).path.read_text(encoding="utf-8", errors="replace")
+        except DownloadError:
+            return None
+    rules = RobotFileParser()
+    rules.parse(said.splitlines())
+    return rules
+
+
+def read(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS) -> Opened:
+    """fetch(), for a page somebody named in a source. A site that asks programs to stay away is left alone,
+    and a large document may take longer, as long as it keeps arriving."""
+    rules = None if address_problem(url) else _robots(urlsplit(url).hostname)
+    if rules and not rules.can_fetch(AGENT, url):
+        raise CouldNotOpen("this site asks programs not to read it")
+    return fetch(url, into, limit, seconds, patient=True)
+
+
+def fetch(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS, patient: bool = False) -> Opened:
     """Download to a file in the folder `into`, following redirects one by one and checking each."""
     ends = time.monotonic() + seconds
     first = urlsplit(url).hostname if not address_problem(url) else ""
@@ -81,7 +120,7 @@ def fetch(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS) 
                 continue
             if answer.status != 200:
                 raise CouldNotOpen(f"{first} answered with error {answer.status}")
-            return _save(answer, url, Path(into), limit, ends)
+            return _save(answer, url, Path(into), limit, ends, patient)
         except (OSError, http.client.HTTPException, zlib.error) as error:
             raise CouldNotOpen(f"{first} didn't send the document ({type(error).__name__})") from None
         finally:
@@ -141,12 +180,19 @@ def _ask(connection, url):
     return connection.getresponse()
 
 
-def _save(answer, url, into, limit, ends):
+def _save(answer, url, into, limit, ends, patient=False):
+    began, told = time.monotonic(), str(answer.getheader("Content-Length", "") or "")
+    if told.isdigit() and int(told) > limit:
+        raise TooLarge(f"the document is {int(told) // 1_000_000} MB, over {limit // 1_000_000} MB")
+    if patient and told.isdigit() and int(told) > 30_000_000:
+        print(f"Downloading {int(told) // 1_000_000} MB from {urlsplit(url).hostname}. This can take a few minutes.", file=sys.stderr)
     unpack = zlib.decompressobj(47) if answer.getheader("Content-Encoding", "").lower() in ("gzip", "deflate") else None
     digest, size = hashlib.sha256(), 0
     with tempfile.NamedTemporaryFile(dir=into, delete=False) as out:
         while True:
-            _left(ends, 1)
+            spent = time.monotonic() - began
+            if not patient or spent > PATIENCE or size < SLOWEST * spent:
+                _left(ends, 1)
             block = answer.read(1 << 16)
             if not block:
                 break

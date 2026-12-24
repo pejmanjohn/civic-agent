@@ -118,7 +118,7 @@ class Commands(Case):
     def test_a_town_sees_its_own_numbers_from_the_states_file(self):
         self.statewide()
         page = preview.page(registry.place("id/meridian"))
-        self.assertIn("0.371255%", page)
+        self.assertIn("0.37126%", page)
         self.assertNotIn("0.55644%", page)
         self.assertIn("From Idaho&#x27;s records, 2024-25", page)
         self.assertIn("What was &quot;Property tax rate&quot; in Meridian in 2024-25?", page)
@@ -134,6 +134,34 @@ class Commands(Case):
         self.write()
         self.assertIn("own records, 2026 to 2027", self.run_civic("show", "id/boise"))
         self.assertNotIn("own records", self.run_civic("show", "id/meridian"))
+
+    def test_show_one_record(self):
+        for words in (("id/boise", "payments"), ("id/boise/payments",), ("boise", "Payments")):
+            said = self.run_civic("show", *words)
+            self.assertIn("Who gets paid: Not here yet.", said)
+            self.assertIn("Which companies did Boise pay most?", said)
+            self.assertTrue(said.rstrip().endswith("./civic new id/boise/payments"))
+        self.write()
+        self.assertIn("Budget: From Boise's own records, 2026 to 2027.", self.run_civic("show", "id/boise", "budget"))
+
+    def test_a_page_in_a_directory_is_not_the_towns_own_site(self):
+        self.assertIn("Listed at pr.gov/directorio-municipos/guaynabo", self.run_civic("show", "guaynabo"))
+        self.run_civic("new", "pr/guaynabo/budget")
+        self.assertNotIn("own site", (self.places / "pr/guaynabo/budget/source.json").read_text())
+        self.run_civic("new", "id/boise/budget")
+        self.assertIn("Boise's own site is", (self.places / "id/boise/budget/source.json").read_text())
+
+    def test_questions_a_source_answers(self):
+        from engine import report
+        ask = lambda **m: (self.meta["measures"]["approved"].update(m), self.write(), report.answers(source.read(self.places / "id/boise/budget")))[-1]
+        self.assertEqual(ask(), ["What did Boise approve spending on from 2026 to 2027?"])
+        self.assertEqual(ask(same_as="budget/total"), ["How much did Boise approve for the year?"])
+        self.assertEqual(ask(same_as=None, record="payments", basis="contract", lists="payees"), ["Which companies did Boise pay most?"])
+
+    def test_an_old_spreadsheet_is_named_before_anyone_builds_on_it(self):
+        path = self.home / "old.xls"
+        path.write_bytes(b"\xd0\xcf\x11\xe0" + b"x" * 99)
+        self.assertIn("Look for the same table as .xlsx, CSV or PDF first", self.run_civic("fingerprint", str(path)))
 
     def test_show_names_open_work_and_forgets_quiet_drafts(self):
         pull = {"number": 7, "draft": True, "user": {"login": "sam"}, "head": {"ref": "add/id/boise/budget"}, "updated_at": "2020-01-01T00:00:00Z"}
@@ -203,7 +231,7 @@ class Commands(Case):
 
     def votes(self):
         self.meta.update(records=["laws"], title="How the council voted")
-        del self.meta["measures"]
+        self.meta.pop("measures", None)
         self.proof = {"documents": self.proof["documents"]}
         rows = [[f"130-{n}", "id/boise", "laws", "2026-09-28", "", title, text, "done", "https://www.cityofboise.org/minutes-130", "book", f"page {n}, item 8"]
                 for n, title, text in ((4, "Send the district to a committee", "Passed 3 to 1. Yes: Lee, Diaz, Moss. No: Hart."), (5, "Pause data centers", "Failed 1 to 3. Yes: Hart. No: Lee, Diaz, Moss."))]
@@ -229,10 +257,30 @@ class Commands(Case):
         page = preview.page(registry.place("id/boise"))
         self.assertIn('<a href="https://www.cityofboise.org/minutes-130" rel=noreferrer>page 4, item 8</a>', page)
 
+    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+    def test_verify_leaves_a_line_that_is_on_the_page_twice_for_last(self):
+        data = pdf(["Cover", PAGE + "\n Police    1    2    3    4"])
+        self.publish(data)
+        self.proof["checks"] += [{**self.proof["checks"][0], "near": "total expenditures", "category": "", "as_printed": "98,204,971"}]
+        self.write()
+        kept = self.home / "cache/documents"
+        kept.mkdir(parents=True)
+        (kept / self.proof["documents"][0]["sha256"]).write_bytes(data)
+        first = verify.questions("id/boise/budget", 2)[1]
+        self.assertEqual({q["about"].split(",")[0] for q in first}, {"Library"})
+        self.assertRegex(first[0]["find"], r'Find the row "Library", and the column for FY 202[67]\.')
+
+    def test_a_college_is_not_a_school_district(self):
+        said = self.run_civic("show", "az/schools/maricopa-county-community-college")
+        self.assertIn("College district in Maricopa County", said)
+        self.assertIn("az/results-colleges  Does Arizona publish one file about the students of every public college?", said)
+        self.run_civic("new", "az/schools/maricopa-county-community-college/results")
+        self.assertNotIn("graduation", self.run_civic("new", "az/schools/maricopa-county-community-college/results", "--numbers"))
+
     def test_verify_starts_with_a_plain_line_and_names_the_column(self):
         self.write()
         _, asked = verify.questions("id/boise/budget")
-        self.assertIn('Find the row "Police", and the column for', asked[0]["find"])
+        self.assertEqual(asked[0]["find"], 'Go to page 2. Find the row "Police".')        # Nobody has seen the page, so no column is named.
         for item in self.proof["checks"]:
             del item["near"], item["category"], item["page"]
             item.update(sheet="Detail", cell="P976")
@@ -261,6 +309,42 @@ class Commands(Case):
         self.assertIn("$105 million", page)
         self.assertNotIn("<script>", page)
 
+    def test_a_reviewer_can_look_before_seeing_our_numbers(self):
+        self.write()
+        said = self.run_civic("verify", "id/boise/budget", "--links")
+        self.assertIn(self.proof["documents"][0]["url"], said)
+        self.assertNotIn("105,117,980", said)
+        said = self.run_civic("verify", "id/boise/budget", "--sample", "3")
+        self.assertIn("3 of 8 figures", said)
+        self.assertNotRegex(said, r"\d{6,}")
+        self.assertEqual(said, self.run_civic("verify", "id/boise/budget", "--sample", "3"))
+        self.statewide()
+        self.rows = [[p, "rate", "", "tax_year", "2025", "0.5", "final", "", "book"] for p in ("id/boise", "id/ada-county", "id/washington-county", "id/kuna")]
+        self.write("id/taxes")
+        self.assertIn("4 of 4 figures", self.run_civic("verify", "id/taxes", "--sample", "80"))
+
+    def test_verify_opens_only_public_https_addresses(self):
+        for url in ("file:///etc/passwd", "http://www.cityofboise.org/x", "https://127.0.0.1/x", "javascript:alert(1)"):
+            self.votes()
+            path = self.places / "id/boise/laws/entries.csv"
+            path.write_text(path.read_text().replace("https://www.cityofboise.org/minutes-130", url))
+            with mock.patch.object(verify.webbrowser, "open", side_effect=AssertionError("it opened " + url)), mock.patch.object(verify.sys.stdin, "isatty", lambda: True):
+                self.assertIn("Nobody should open it", self.run_civic("verify", "id/boise/laws", expect=2))
+        self.votes()
+        with mock.patch.object(verify.webbrowser, "open", side_effect=AssertionError("it opened")), mock.patch.object(verify.sys.stdin, "isatty", lambda: True), \
+                mock.patch.object(verify.download, "private_problem", lambda url: "points inside a private network"):
+            self.assertIn("so it wasn't opened", self.run_civic("verify", "id/boise/laws", expect=2))
+
+    def test_preview_draws_no_period_or_value_it_cannot_read(self):
+        bad = "<img src=x onerror=alert(1)>"
+        self.rows = [["id/boise", "approved", "", "fiscal_year", f"FY{y}", "5", "final", "", "book"] for y in range(2010, 2025)]
+        self.rows += [["id/boise", "approved", "", "fiscal_year", bad, "5", "final", "", "book"], ["id/boise", "approved", bad, "fiscal_year", "FY2009", bad, "final", "", "book"]]
+        self.meta["measures"]["approved"].update(label=bad, definition=bad)
+        self.write()
+        page = preview.page(registry.place("id/boise"))
+        self.assertNotIn("<img", page)
+        self.assertIn("earlier years, back to 2010", page)
+
     def test_preview_keeps_every_year_and_puts_notes_with_their_row(self):
         self.rows = [["id/boise", "approved", "Parks", "fiscal_year", f"FY{y}", "5", "final", "", "book"] for y in range(2020, 2028)]
         self.write(**{"notes.json": [{"place": "id/boise", "measure": "approved", "category": "Parks", "period": "FY2027", "kind": "moved", "note": "Golf moved out."}]})
@@ -288,8 +372,11 @@ class Commands(Case):
             said = self.run_civic("ready")
             self.assertIn("Needed later, only to send your work", said)
             self.assertIn("Next: ./civic show", said)
+            self.assertIn("GitHub wasn't asked", self.run_civic("ready", "--send"))
         with mock.patch.object(cli.shutil, "which", lambda name: None):
-            self.assertIn("MISSING  Signed in to GitHub", self.run_civic("ready", "--send", expect=1))
+            with mock.patch.dict(os.environ):
+                del os.environ["CIVIC_OFFLINE"]
+                self.assertIn("MISSING  Signed in to GitHub", self.run_civic("ready", "--send", expect=1))
             said = self.run_civic("ready", expect=1)
         self.assertIn("MISSING  Git", said)
         self.assertIn("You can carry on without it. GitHub will check these pages.", said)

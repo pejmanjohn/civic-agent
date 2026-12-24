@@ -86,6 +86,7 @@ A property tax rate is a `percent`: $0.55 for each $100 of value is 0.55. Use `t
 | `proposed_budget` | what somebody proposed |
 | `filed_actual` | what the government reported it took in or spent |
 | `payment` | what was paid out |
+| `contract` | what was agreed, which can differ from what is paid |
 | `levy` | property tax billed |
 | `forecast` | an estimate of the future |
 | `count` | a count of people, students, jobs or things |
@@ -107,8 +108,8 @@ id/riverton,approved,Police,fiscal_year,FY2027,12000000,final,,book-2027
 | `measure` | A name from `source.json` |
 | `category` | Blank for the total. Otherwise the publisher's own words, made plain |
 | `period_type`, `period` | `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25 (the class of 2025), `biennium` 2025-27 or 2025-26, as the publisher writes it, `tax_year` 2025, `quarter` 2026-Q2, `month` 2026-11 |
-| `value` | A plain number, in whole units. No commas, no "in thousands". Leave the row out if there is no value |
-| `status` | `final`, `partial`, `provisional`, `proposed`, or `estimated` if the publisher filled it in |
+| `value` | A plain number, as printed, cents included. No commas. "In thousands" is multiplied out. Leave the row out if there is no value |
+| `status` | `final`, `partial`, `provisional`, `proposed`, or `estimated` if the publisher filled it in. "Working", "preliminary", "unaudited" and "subject to change" all mean `provisional` |
 | `through` | The last day the number covers. Only when it is partial, or when rows close their year on different days. Otherwise `year_ends` says it once |
 | `doc` | Which document in `proof.json` it came from. Needed when there is more than one |
 
@@ -135,7 +136,7 @@ seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",
      "official": "Linked from the city's budget page", "archived": "https://web.archive.org/…"}
   ],
   "totals": [
-    {"says": "Total, all funds", "doc": "book-2027", "page": 41, "as_printed": "50,000", "times": 1000,
+    {"says": "Total, all funds", "doc": "book-2027", "page": 41, "near": "Total expenditures", "as_printed": "50,000", "times": 1000,
      "adds_up": {"measure": "approved", "period": "FY2027", "category": "*"}}
   ],
   "checks": [
@@ -154,8 +155,9 @@ seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",
 - If the checker reads the wrong column of a PDF table, add `column`: the heading as printed.
 - A source with only rates or percents has no totals. Give ten single figures instead.
 - A spreadsheet uses `sheet` and `cell`. Add `near`, the name of the row, so a person can find it too. A CSV or an API answer uses `row` (text found in that row) and `column`.
-- `official` is needed when the address isn't on a `.gov`, a state's own domain or the website `./civic show` prints for the place: say how you know.
-- `approved_by` is needed when a document still looks like a proposal but was adopted: say when, and by whom.
+- `official` is needed when the address isn't on a `.gov`, a state's own domain or the website `./civic show` prints for the place: say how you know. `official_url` holds the government's own page that links to it.
+- `approved_by` is needed when a document still looks like a proposal but was adopted: say when, and by whom. `approved_url` can hold the address of the ordinance or the minutes.
+- **Rounding is not a disagreement.** A sum may be off by one in the last printed place for each number in it. `check` allows that and no more.
 - `file` names one file inside a ZIP.
 - An address that gives a new answer each time, such as an API, uses `changes` instead of `sha256`: say how often.
 
@@ -176,7 +178,7 @@ seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",
 
 A state's school files often use the state's own district numbers. NCES prints that number beside its own, and its own is `nces_id` in the registry. Join them once and keep the pairs in `places`.
 
-`replay` can also take `where` (`{"Year": "2025"}` keeps those rows), `period_column`, `"adds": true` (adds up several rows for one place) and `fixed` (column positions). With several documents, make it a list, one for each. It only checks rows whose `doc` it names.
+`replay` can also take `where` (`{"Year": "2025"}` keeps those rows), `period_column`, `"adds": true` (adds up several rows for one place) and `fixed` (column positions). With several documents, make it a list, one for each. Every number the table holds is compared, whatever `doc` its row names.
 
 ## extract.py
 
@@ -204,10 +206,16 @@ A note is about one figure. Something that is true every year goes in the measur
 
 `kind` is `moved`, `partial`, `restated`, `as_filed` (it looks wrong, and it is what they filed) or `other`.
 
+## When the official file is wrong
+
+- If the publisher's own other files contradict it, leave the row out and say so in `leaves_out`.
+- If it only looks odd, keep it as printed, with an `as_filed` note.
+- Never type in a corrected number that no official document has.
+
 ## What the check refuses
 
 An unknown place, record, measure, unit or period. A folder that writes about places outside its own. A value that isn't a finite number. The same row twice. The same record of the same place in two folders without `beside`. The same document in two folders. A link that isn't `https`. A name that may belong to a private person. Totals that don't add up. A published number that changed without a correction. More than one source folder in one pull request, from a newcomer.
 
 It also refuses a blank value. If there is no number, leave the row out.
 
-It warns, and shows the reviewer: a number four times the year before, spending per person far from similar places, and a website that isn't a government's.
+It warns, and shows the reviewer: a number four times the year before, a tax rate 1.7 times, two neighbors with the same rate to the last digit, a name the file lists twice, spending per person far from similar places, and a website that isn't a government's.

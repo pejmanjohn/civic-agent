@@ -69,7 +69,8 @@
         "Interest on debt": "general",
         "Payments to other governments": "general",
         "Other services": "general"
-      }
+      },
+      "question": "How much did {place} spend?"
     },
     "revenue": {
       "id": "revenue",
@@ -77,7 +78,8 @@
       "definition": "Annual Census revenue from taxes, charges, aid and other receipts. Exclude borrowed money and transfers between funds.",
       "unit": "usd",
       "basis": "filed_actual",
-      "topic": "general"
+      "topic": "general",
+      "question": "How much money did {place} take in?"
     },
     "per_student": {
       "id": "per_student",
@@ -85,7 +87,8 @@
       "definition": "Census current spending on elementary and secondary education divided by fall enrollment. Exclude construction, debt payments and other programs.",
       "unit": "usd",
       "basis": "filed_actual",
-      "topic": "schools"
+      "topic": "schools",
+      "question": "How much did {place} spend per student?"
     },
     "payroll": {
       "id": "payroll",
@@ -93,7 +96,8 @@
       "definition": "Gross pay for all full-time and part-time employees for a 31-day March. Include overtime and exclude employer benefit costs.",
       "unit": "usd",
       "basis": "filed_actual",
-      "topic": "jobs"
+      "topic": "jobs",
+      "question": "What did {place} pay its workers in March?"
     }
   },
   "look_for": [

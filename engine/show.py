@@ -165,11 +165,15 @@ DOES = {
 }
 
 
+def college(place) -> bool:
+    return "post-secondary" in place.function.lower()
+
+
 def does(place) -> str:
     """What a special government does, in one word, from its Census function."""
     said = place.function.lower()
     if place.kind == "school":
-        return "Colleges" if "post-secondary" in said else "Schools"
+        return "Colleges" if college(place) else "Schools"
     return next((word for key, word in DOES.items() if key in said), "")
 
 
@@ -206,6 +210,7 @@ def _fill_lines(parts, most):
 
 
 LOCAL = re.compile(r"\b(local|cit(?:y|ies)|count(?:y|ies)|municipal\w*|town\w*|district\w*|government)\b", re.I)
+COLLEGE = re.compile(r"college|higher education|universit", re.I)
 SCHOOL = re.compile(r"school|education|student|district expend|isd\b", re.I)
 
 
@@ -217,7 +222,11 @@ def leads(place, missing, most: int = 5) -> list[dict]:
     with path.open(encoding="utf-8", newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if r["place"] in (place.id, place.state) and r["record"] in missing]
 
+    about = COLLEGE if college(place) else SCHOOL if place.kind == "school" else LOCAL
+
     def fits(row):
+        if college(place):
+            return bool(COLLEGE.search(row["title"]))
         return bool(SCHOOL.search(row["title"] + row["url"])) == (place.kind == "school")
 
     # The ones with no date come from a list of state offices. The others come from a search of open data sites.
@@ -226,7 +235,7 @@ def leads(place, missing, most: int = 5) -> list[dict]:
     for row in rows:
         if row["url"] in seen or per_record.get(row["record"], 0) >= 2:
             continue
-        if place.id != place.state and row["place"] == place.state and not (fits(row) and (SCHOOL if place.kind == "school" else LOCAL).search(row["title"])):
+        if place.id != place.state and row["place"] == place.state and not (fits(row) and about.search(row["title"])):
             continue
         seen.add(row["url"])
         per_record[row["record"]] = per_record.get(row["record"], 0) + 1
@@ -236,6 +245,10 @@ def leads(place, missing, most: int = 5) -> list[dict]:
 
 def _statewide(place, state, found, missing) -> dict | None:
     """One file from the state that may cover this place and many others. A question, until somebody opens it."""
+    if college(place):
+        return {"source": f"{state.id}/results-colleges", "record": "results", "url": "",
+                "why": f"Does {state.name} publish one file about the students of every public college? It could fill the square for all of them at once. "
+                       "If you can't find it in a few minutes, go on."} if "results" in missing else None
     school = place.kind == "school"
     lead = next((l for l in leads(place, missing, 50) if l["place"] == state.id and not l["updated"] and LOCAL.search(l["title"])), None)
     many = {"school": "school district", "district": "special district"}.get(place.kind, "city, town and county")
@@ -271,6 +284,8 @@ def help_most(place, found, taken=()) -> list[dict]:
 
 def about(place) -> str:
     kind = {"school": "School district", "district": "Special district", "town": "Town or township", "tribe": "Tribal nation"}.get(place.kind, place.kind.capitalize())
+    if college(place):
+        kind = "College district"
     if place.function in ("Village", "Borough", "Township", "Town", "Charter Township", "Parish"):
         kind = place.function
     counties = [registry.place(c) for c in place.counties]
@@ -279,7 +294,7 @@ def about(place) -> str:
     if place.population:
         said += f" {place.population:,} people{f' in {place.population_year}' if place.population_year else ''}."
     if place.website:
-        said += " " + re.sub(r"^https?://(www\.)?|/$", "", place.website.lower()) + "."
+        said += (" " if registry.own_site(place) else " Listed at ") + re.sub(r"^https?://(www\.)?|/$", "", place.website.lower()) + "."
     return said
 
 
@@ -306,6 +321,28 @@ def data(place) -> dict:
         "nearby": nearby(place), "working": here,
         "help_most": help_most(place, found, taken), "leads": leads(place, missing),
     }
+
+
+def about_record(place, record) -> str:
+    """One square, for a person who said what they want to know."""
+    found, state = squares(place), registry.place(place.state)
+    kind, square = records.load(record), found.get(record)
+    title = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
+    lines = [f"{title}  ({place.id})", ""]
+    if square is None:
+        lines.append(f"{records.NAMES[record]}: a government like this one doesn't usually have this record. Look at: ./civic show {place.id}")
+        return "\n".join(lines)
+    lines.append(f"{records.NAMES[record]}: {square.words(place)}" + (f": {square.link}" if square.own == "link" and square.link else "."))
+    pulls = [p for p in github.pulls() or () if p["source"].startswith(f"{place.id}/{record}") and not p["stale"]]
+    lines += [f"Being worked on: {p['source']}, by {p['by']}. {p['url']}" for p in pulls[:3]]
+    lines += ["", "What it can answer"] + [f"  {q}" for q in records.questions(record, place.name)]
+    lines += ["", f"Where to look: {kind.get('where_to_look', '')}", f"What misleads: {kind.get('misleads', '')}"]
+    lines += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])]
+    nearby_leads = leads(place, [record], 4)
+    if nearby_leads:
+        lines += ["", "Found by machine, not checked yet"] + [f"  {l['title'][:70]}  {l['url']}" for l in nearby_leads]
+    lines += ["", f"Next: ./civic preview {place.id}" if square.own == "loaded" else f"Next: find the official page and show it to the person. Then: ./civic new {place.id}/{record}"]
+    return "\n".join(lines)
 
 
 def text(place) -> str:
@@ -350,5 +387,5 @@ def text(place) -> str:
             lines.append(f"  {lead['place']} {lead['record']}: {lead['title'][:70]}  {lead['url']}")
     if d["help_most"]:
         lines += ["", "Next: find the official page for each, and ask the person which one to add. Then start its folder, such as:",
-                  f"  ./civic new {d['help_most'][-1]['source']}"]
+                  f"  ./civic new {next((i['source'] for i in d['help_most'] if i['source'].startswith(place.id + '/')), d['help_most'][0]['source'])}"]
     return "\n".join(lines)

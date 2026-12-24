@@ -106,18 +106,25 @@ def _source(s, place):
     return "<section>" + "".join(said) + "</section>"
 
 
+def _digits(value):
+    """A rate as the document prints it, up to five digits after the point. 0.004 must not turn into 0.0."""
+    whole, _, part = value.partition(".")
+    return f"{float(value):.5f}".rstrip("0") if len(part) > 5 else value
+
+
 def _tables(s, place):
     """A table for each measure, newest year first, with the notes that belong to it."""
     rows, said = national.rows_for(s.folder, place.id, s.meta), []
     for name, m in s.measures.items():
-        mine = [r for r in rows if r["measure"] == name]
-        every = sorted({(records.period_year(r["period_type"], r["period"]) or 0, r["period"]) for r in mine}, reverse=True)
+        # A stranger wrote these rows. One whose period or value can't be read isn't drawn.
+        mine = [r for r in rows if r["measure"] == name and records.period_year(r["period_type"], r["period"]) and check._number(r["value"]) is not None]
+        every = sorted({(records.period_year(r["period_type"], r["period"]), r["period"]) for r in mine}, reverse=True)
         years = [p for _, p in every[:MOST_YEARS]]
         if not years:
             continue
         unit = m.get("unit", "")
         value = {(r["category"], r["period"]): r["value"] for r in mine}
-        show_one = lambda v: proof.money(v, unit) if unit in records.CANNOT_ADD else show.big(float(v), unit)
+        show_one = lambda v: proof.money(_digits(v), unit) if unit in records.CANNOT_ADD else show.big(float(v), unit)
         labels = sorted({c for c, _ in value if c}, key=lambda c: -abs(float(value.get((c, years[0]), 0))))
         head = "".join(f"<th class=n>{escape(p.replace('FY', ''))}</th>" for p in years)
         body = ""
@@ -128,7 +135,7 @@ def _tables(s, place):
         whose = registry.place(m["whose"]) if m.get("whose") not in (None, place.id) else None
         said.append(f"<h3>{escape(str(m.get('label', name)))}</h3><p class=soft>{escape(str(m.get('definition', '')))}"
                     + (f" These numbers are {escape(whose.name)}'s, not {escape(place.name)}'s." if whose else "")
-                    + f"</p><table><tr><th></th>{head}</tr>{body}</table>" + (f"<p class=soft>The folder also has {' and '.join(more)}.</p>" if more else ""))
+                    + f"</p><table><tr><th></th>{head}</tr>{body}</table>" + (f"<p class=soft>The folder also has {escape(' and '.join(more))}.</p>" if more else ""))
         for note in s.notes:
             if isinstance(note, dict) and note.get("place") == place.id and note.get("measure") == name:
                 about = ", ".join(filter(None, (note.get("category"), str(note.get("period", "")).replace("FY", ""))))

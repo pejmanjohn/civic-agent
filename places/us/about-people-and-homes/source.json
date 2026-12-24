@@ -183,7 +183,7 @@
   "files": {
     "name": "figures.csv.gz",
     "size": 9799724,
-    "url": "",
+    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/about-people-and-homes.csv.gz",
     "sha256": "4cd66e4584675401dd5e39492ba8a6a0f1dcb593cb582ba4fd919f2577930a15"
   }
 }
