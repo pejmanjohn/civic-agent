@@ -740,10 +740,8 @@ class _Checker:
             self.fix("proof", shown, line, '"as_printed" isn\'t a number the way a document prints it.', 'Copy it exactly, such as "612,345", and put 1000 in "times" if the table is in thousands.')
             return None
         try:
-            times = Decimal(str(item.get("times", 1)))
-            if times <= 0 or times.normalize().as_tuple().digits != (1,):    # 1, 1000, 0.01. Never 1.1.
-                raise ValueError
-        except (ArithmeticError, ValueError):
+            times = proof.scale(item.get("times", 1))
+        except ValueError:
             self.fix("proof", shown, line, '"times" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
             return None
         doc = item.get("doc", "")
@@ -802,6 +800,12 @@ class _Checker:
         missing = [p for p in self.result.periods if p not in shown_periods]
         if missing and len(self.result.periods) > 1 and not self.trusted:
             self.look("proof-years", shown, None, f"No printed number is given for {', '.join(missing[:6])}.", "Add one from each year.")
+        tables = self.source.proof.get("replay") or []
+        for table in [tables] if isinstance(tables, dict) else tables:
+            try:
+                proof.scale(table.get("times", 1))
+            except ValueError:
+                self.fix("replay", shown, None, '"times" in "replay" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
         if self.result.figures > 200 and not self.source.proof.get("replay"):
             self.look("replay", shown, None, f"There are {self.result.figures:,} figures, and proof.json has no \"replay\".",
                       "Say how to read the whole official file, so the checker can compare every number.")

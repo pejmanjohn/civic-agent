@@ -63,9 +63,9 @@ def check(result: Result) -> dict:
             if spec.get("doc") in paths:
                 held = _replay(spec, paths[spec["doc"]], Path(folder), result, say)
                 if held is not None:
-                    tables.setdefault(str(spec["doc"]), {}).update(held)
-                    # Each value keeps its own rounding, so a second table in thousands can't loosen the first.
-                    slack.setdefault(str(spec["doc"]), {}).update(dict.fromkeys(held, _number(str(spec.get("times", 1))) or 1))
+                    # Each table is compared by itself and keeps its own rounding, so a second one can't replace or loosen the first.
+                    name = str(spec["doc"]) if str(spec["doc"]) not in tables else f"{spec['doc']}, table {len(tables) + 1}"
+                    tables[name], slack[name] = held, dict.fromkeys(held, proof.scale(spec.get("times", 1)))
         if tables:
             _compare(tables, slack, result, say, evidence)
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
@@ -406,7 +406,11 @@ def _replay(spec, path, folder, result, say):
         return
     try:
         path, _ = _inside(path, spec, folder)
-        times = Decimal(str(spec.get("times", 1)))
+        try:
+            times = proof.scale(spec.get("times", 1))
+        except ValueError:
+            say("fix", "replay", line, '"times" in "replay" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
+            return
         ids = _ids(spec, s)
         theirs, unknown, rows = {}, set(), 0
         labels, strange = {}, set()

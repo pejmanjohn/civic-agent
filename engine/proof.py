@@ -60,6 +60,17 @@ class Want:
         return bool(self.parts) and abs(self.found - self.number) <= self.slack
 
 
+def scale(value) -> Decimal:
+    """What a printed number is multiplied by: 1 with zeros, before or after the point. ValueError for anything else."""
+    try:
+        times = Decimal(str(value))
+    except ArithmeticError:
+        raise ValueError(value) from None
+    if not times.is_finite() or times.normalize().as_tuple().digits != (1,) or not Decimal("0.0001") <= times <= Decimal(10) ** 9:
+        raise ValueError(value)
+    return times
+
+
 def printed_number(text) -> tuple[Decimal, int] | None:
     """'(1,234.5)' is -1234.5 with one decimal. None when it isn't one printed number."""
     said = re.sub(r"[\s$%]", "", str(text)).replace("\u2212", "-").replace("\u2013", "-")

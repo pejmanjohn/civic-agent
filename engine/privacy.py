@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -122,10 +123,21 @@ TRADE = re.compile(r"\b(?:INCORPORATION|CONTRACTORS?|PAVING|ENGINEERS|ARCHITECTS
                    r"BUILDERS|BUILDING|BROS|SONS|PLUMBING|FABRICATORS|SPECIALISTS|INDUSTRY|INDUSTRIAL|INSPECTION|TECHNOLOGY|SURVEY|RECYCLING|RENEWABLES|COMPANIES|DESIGN|SALES)\b")
 
 
+PLAIN_WORK = set("""airport and bridge bridges building buildings construction courthouse design engineering facilities facility for general
+jail landfill library maintenance of park parks parking paving project projects repair repairs road roads sanitary school schools sewer sewers
+storm street streets the transit treatment utilities utility wastewater water""".split())
+
+
 def _trade(label):
     """A line of work in the name, and nothing in it that is anybody's name. Smith & Sons still has to be looked at."""
-    whole = label.upper()
-    trade = re.sub(r"\(.*?\)", " ", whole)    # The line of work has to be in the name itself. A person can hide in the brackets.
+    held = set(re.findall(r"\w+", " ".join(re.findall(r"[(\[{](.*)", label)).lower()))
+    if held - PLAIN_WORK:    # A person can hide in brackets, so somebody looks at anything but a plain word for the work.
+        return False
+    whole = "".join(c for c in unicodedata.normalize("NFKD", label) if not unicodedata.combining(c)).upper()
+    whole = re.sub(r"['’`]", "", whole)
+    if not whole.isascii():
+        return False
+    trade = re.sub(r"[(\[{].*", " ", whole)
     if not (TRADE.search(trade) or BUSINESS.search(trade)) or CARE.search(whole) or PERSONAL.search(whole) or SOLO.search(whole):
         return False
     return not (GIVEN | SURNAMES).intersection(re.findall(r"[A-Z]+", whole))

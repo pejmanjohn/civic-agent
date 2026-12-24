@@ -62,12 +62,8 @@ def address_problem(url: str) -> str | None:
         return "has to start with https://"
     if not host or "." not in host:
         return "has no website in it"
-    try:
-        plain = host.encode("idna").decode("ascii")
-    except UnicodeError:
-        plain = ""
-    # Browsers and Python read odd characters differently, so only ordinary website names pass.
-    if not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9-]*[a-z0-9]", plain):
+    # Browsers and Python read odd characters differently, so only ordinary names pass. Others have to be in their xn-- form.
+    if not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9-]*[a-z0-9]", host):
         return "has odd characters in the website's name"
     if parts.username or parts.password:
         return "has a sign-in name in it"

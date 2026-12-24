@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal
 from unittest import mock
 
-from engine import check, download, online, privacy, registry, source
+from engine import check, download, online, privacy, proof, registry, source
 from engine.tests.sample import PDF, Case, single, total
 
 
@@ -506,18 +506,25 @@ class Published(Case):
 
 class SecurityReview(unittest.TestCase):
     def test_a_person_in_brackets_is_not_cleared_by_a_trade(self):
-        for name in ("Roofing Contractors (Mary Johnson)", "Paving (Robert Smith)", "Excavating Contractors MD"):
+        for name in ("Roofing Contractors [Mary Johnson]", "José Pérez Roofing Contractors", "Mary O’Brien Paving", "Roofing Contractors (Mary Johnson)", "Paving (Robert Smith)", "Excavating Contractors MD"):
             self.assertIsNotNone(privacy.payee_problem(name), name)
         self.assertIsNone(privacy.payee_problem("Granite Paving Contractors"))
 
     def test_odd_website_names_are_refused(self):
-        for url in ("https://city.gov\\.evil.example/a", "https://evil.example\\@city.gov/a", "https://city.gov%2eevil.example/a", "https://-a.gov/x", "https://city..gov/x"):
+        for url in ("https://city.gov\\.evil.example/a", "https://evil.example\\@city.gov/a", "https://city.gov%2eevil.example/a", "https://-a.gov/x", "https://cıty.gov/a", "https://city。gov/a", "https://city..gov/x"):
             self.assertIsNotNone(download.address_problem(url), url)
         self.assertIsNone(download.address_problem("https://www.cityofboise.org/media/1/a%20b.pdf?x=1"))
 
     def test_each_table_keeps_its_own_rounding(self):
         self.assertFalse(online._same("1400", Decimal(1000), False, Decimal(1)))
         self.assertTrue(online._same("1400", Decimal(1000), False, Decimal(1000)))
+
+    def test_a_multiplier_is_one_with_zeros(self):
+        for good in (1, "1000", 1000000, "0.01", 10):
+            proof.scale(good)
+        for bad in (0, -1000, "1.1", 12, "1e12", "NaN", "Infinity", "", None, "0.00000001"):
+            with self.assertRaises(ValueError, msg=bad):
+                proof.scale(bad)
 
 
 if __name__ == "__main__":
