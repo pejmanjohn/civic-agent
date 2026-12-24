@@ -20,6 +20,8 @@ import Quiz from './Quiz.astro';
 import Quote from './Quote.astro';
 import Related from './Related.astro';
 import Say from './Say.astro';
+import StoryCard from './StoryCard.astro';
+import StoryLink from './StoryLink.astro';
 import YourPlace from './YourPlace.astro';
 interface Props { a: Answer; path?: string; listed?: boolean }
 const { a, path = `/answers/${a.slug}`, listed = true } = Astro.props;
@@ -49,7 +51,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
 ---
 <Page title={a.question} description={clip(text)} path={path} image={listed ? `/share/${a.slug}.png` : undefined} imageAlt={`${a.question} ${text}`} bar={answerBar(a)} listed={listed} fix={false}>
   <article>
-    <div class="wrap ask"><QA as="h1" size="big" question={a.question} answer={answerParts(a)} /></div>
+    <div class="wrap ask"><QA as="h1" size="big" question={a.question} answer={answerParts(a)} />{a.story && <StoryLink a={a} story={a.story} />}</div>
 
     {lead.side && lead.section.chart ? (
       <div class="wrap lead beside" style={`--rows:${lead.notes.length + (intro ? 1 : 0)}`}>
@@ -112,7 +114,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
         {a.not_found && <div><h2 class="qa m"><span class="a">What we could not find out</span></h2><ul class="rows">{a.not_found.map((t) => <li set:html={rich(fill(t, a.figures))} />)}</ul></div>}
         <div><h2 class="qa m"><span class="a">What it leaves out</span></h2><ul class="rows">{a.leaves_out.map((t) => <li set:html={rich(fill(t, a.figures))} />)}</ul></div>
       </div>
-      <Quote text={quote} />
+      {a.story ? <StoryCard a={a} story={a.story} /> : <Quote text={quote} />}
     </div>
   </section>
 

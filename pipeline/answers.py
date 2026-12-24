@@ -22,6 +22,8 @@ import sys
 from dataclasses import MISSING, asdict, dataclass, field
 from pathlib import Path
 
+from story import read_story
+
 ROOT = Path(__file__).resolve().parents[1]
 ANSWERS = ROOT / "pipeline" / "answers"
 DB = ROOT / "build" / "public-money.db"
@@ -205,6 +207,7 @@ class Answer:
     places: dict[str, Places] = field(default_factory=dict)
     how_we_know: list[str] = field(default_factory=list)
     not_found: list[str] = field(default_factory=list)
+    story: dict = field(default_factory=dict)  # slides, from story.md. See story.py
 
 
 class Database:
@@ -260,6 +263,7 @@ def check(answer: Answer, source_ids: set[str]) -> None:
     prose += [note["text"] for b in answer.body for note in b.get("notes", ())]
     prose += [words["text"] for chart in answer.charts.values() for words in chart.callouts]
     prose += [mark["label"] for chart in answer.charts.values() for mark in chart.marks]
+    prose += story_prose(answer.story)
     used = {key for text in prose for key in PLACEHOLDER.findall(text)}
     errors += [f"no figure for {{{key}}}" for key in sorted(used - set(answer.figures))]
     errors += [f"figure {key} is never used" for key in sorted(set(answer.figures) - used)]
@@ -319,6 +323,15 @@ def check(answer: Answer, source_ids: set[str]) -> None:
         errors.append("say what the answer leaves out")
     if errors:
         raise AnswerError(f"{answer.slug}:\n  " + "\n  ".join(errors))
+
+
+def story_prose(story: dict) -> list[str]:
+    slides = story.get("slides", ())
+    words = [slide.get(name, "") for slide in slides for name in ("head", "text", "label", "before", "ask")]
+    words += [row.get(name, "") for slide in slides for row in slide.get("rows", ()) for name in ("name", "words")]
+    named = [slide.get(name) for slide in slides for name in ("figure", "from", "of")]
+    named += [row.get("figure") for slide in slides for row in slide.get("rows", ())]
+    return [story.get("source", ""), *words, *("{" + key + "}" for key in named if key)]
 
 
 def bare_digits(text: str, literals: list[str]) -> bool:
@@ -682,6 +695,22 @@ def read_page(path: Path, data: PageData) -> Answer:
     for number, block, places in marked:
         if len(block.get("notes", ())) != places:
             fail(number, "Each ^ in a paragraph needs its own note below it, on a line starting with ^.")
+    story = {}
+    if (path.parent / "story.md").exists():
+        slides = path.parent / "story.md"
+
+        def stop(line, reason):
+            raise AnswerError(f"{slides}:{line}: {reason}")
+
+        story, words = read_story(slides, data.figures, data.charts, stop)
+        for number, text in words:
+            if bare_digits(text, values["literals"]):
+                stop(number, "Replace the typed number with a {figure}. List dates in page.md.")
+            if "—" in text:
+                stop(number, "Replace the long dash with a comma or start a new sentence.")
+            unknown = set(PLACEHOLDER.findall(text)) - set(data.figures)
+            if unknown:
+                stop(number, f"There is no figure called {sorted(unknown)[0]} in data.py.")
     names = {b.get("contents", b["heading"]) for b in body if "heading" in b}
     for number, name in source_sections:
         if name not in names:
@@ -705,7 +734,7 @@ def read_page(path: Path, data: PageData) -> Answer:
             number = next(n for n, line in enumerate(lines, 1) if line.strip() == "Key: " + block["key"])
             fail(number, "Add a section answer starting with > and include the key figure.")
     return Answer(path.parent.name, data.topic, prose[0][1], answer, data.figures, body,
-                  data.charts, places=data.places, **values)
+                  data.charts, places=data.places, story=story, **values)
 
 
 def folders(root: Path):
@@ -760,7 +789,7 @@ def page_json(answer: Answer) -> str:
     page = asdict(answer)
     page["charts"] = prune(page["charts"])
     page["places"] = {key: place_block(key, block) for key, block in answer.places.items()}
-    for name in ("places", "how_we_know", "not_found"):
+    for name in ("places", "how_we_know", "not_found", "story"):
         if not page[name]:
             del page[name]
     for source in page["outside"]:

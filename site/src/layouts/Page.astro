@@ -1,11 +1,9 @@
 ---
 /* Every page. Head, masthead, the thin money bar, footer.
    Give it a title, a description and the path. Put one h1 in the slot. */
-import besley from '@fontsource-variable/besley/files/besley-latin-wght-normal.woff2?url';
-import franklin from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
-import { site } from '../../site.config.ts';
 import type { MoneyBar as Bar } from '../charts/index.ts';
 import Footer from '../components/Footer.astro';
+import Head from '../components/Head.astro';
 import Masthead from '../components/Masthead.astro';
 import MoneyBar from '../components/MoneyBar.astro';
 import '../styles/tokens.css';
@@ -29,36 +27,11 @@ interface Props {
   /** Set to false when the page puts <Correct> beside its own sources. */
   fix?: boolean;
 }
-const { title, description, path, image = '/share/home.png', imageAlt = `${site.name}. ${site.tagline}`, bar, listed = true, fix = listed } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline.replace(/\.$/, '')}`;
-const address = site.address + (path === '/' ? '/' : path);
+const { title, description, path, image, imageAlt, bar, listed = true, fix = listed } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    {listed ? <link rel="canonical" href={address} /> : <meta name="robots" content="noindex" />}
-    <link rel="preload" href={besley} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={franklin} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/share/icon.png" />
-    <meta name="theme-color" content="#dfe9da" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#153025" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content={path === '/' ? 'website' : 'article'} />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title ?? site.name} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={address} />
-    <meta property="og:image" content={site.address + image} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={imageAlt} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
-  </head>
+  <head><Head title={title} description={description} path={path} image={image} imageAlt={imageAlt} listed={listed} /></head>
   <body>
     <a class="sr skip" href="#main">Skip to the page</a>
     <Masthead path={path} />

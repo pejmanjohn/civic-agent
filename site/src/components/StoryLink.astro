@@ -1,0 +1,22 @@
+---
+/* The way into a story from the top of its page. */
+import type { Answer } from '../data.ts';
+import { drawSlide } from '../stories/draw.ts';
+import { minutes } from '../stories/pace.ts';
+import type { Story } from '../stories/types.ts';
+import '../styles/stories.css';
+interface Props { a: Answer; story: Story }
+const { a, story } = Astro.props;
+---
+<a class="watch" href={`/stories/${a.slug}`}>
+  <span class="cover" set:html={drawSlide(a, story, 0, 'still')} />
+  <span><b>See it as a story</b><span class="note">{story.slides.length} slides, {minutes(a, story)}</span></span>
+</a>
+<style>
+  .watch { display: inline-flex; align-items: center; gap: 16px; margin-top: 22px; text-decoration: none; font-size: 17px; line-height: 1.3; }
+  .watch b { display: block; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .watch:hover b { text-decoration-thickness: 3px; }
+  .cover { flex: none; width: 54px; outline: 2px solid var(--ink); outline-offset: 3px; margin-left: 5px; }
+  .cover :global(svg) { display: block; width: 100%; }
+  @media print { .watch { display: none; } }
+</style>

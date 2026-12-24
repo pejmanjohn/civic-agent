@@ -1,0 +1,3 @@
+/* The type on a story slide. Slides are pictures, so their colors are their own in light and dark. */
+.b4, .b8, .b9 { font-family: var(--head); } .f5, .f7 { font-family: var(--text); }
+.b4 { font-weight: 400; } .b8 { font-weight: 800; } .b9 { font-weight: 900; } .f5 { font-weight: 500; } .f7 { font-weight: 700; }
