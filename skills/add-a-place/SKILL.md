@@ -13,10 +13,9 @@ Read `AGENTS.md` first if you haven't. Its list of things to stop for applies al
 
 ```
 ./civic next "riverton, idaho"
-./civic ready
 ```
 
-`next` says something true about their town and hands you one record that nobody else is adding, held for 90 minutes. **Tell them the true thing first.** They can also say `anywhere`. If https://civic.sh/next already gave you a token, add `--token` and the token, and you keep what it held. `ready` prints the fix for anything this computer lacks.
+`next` says something true about their town and hands you one record that nobody else is adding, held for 90 minutes. **Tell them the true thing first.** They can also say `anywhere`. If https://civic.sh/next already gave you a token, add `--token` and the token, and you keep what it held.
 
 `./civic show id/riverton` has the rest: what is here, what is missing, where to look, and the other governments nearby. A city's roads, water, schools or jail often belong to one of those. If the record is theirs, add it there.
 
@@ -82,17 +81,21 @@ Read them the title, what it covers and what it leaves out. Would their neighbor
 
 ## 7. Send
 
-Run `./civic ready --send` to see what is missing. If they aren't signed in to GitHub, say:
+```
+./civic send <place>/<record>
+```
+
+Without their answers this sends nothing. It says what this computer still needs, and what to ask the person. If they aren't signed in to GitHub, say:
 
 > Your record is ready, and every number checks out. To send it you need a free GitHub account. That is the website where this project keeps its work, and your name there goes on what you send. The first time takes about three minutes. Do it now? If not, it stays saved here, and one line sends it later.
 
-Ask two more things. "Do you work for this government, a campaign, or a company that sells to it? Any answer is fine. The reviewer will see it." And: "Want your GitHub name on the record?" Then, with their answers:
+For the sign-in, run the command it prints in the background, and give the person the code. Never ask for their password. Ask its two questions in the same message: do they work for this government, a campaign or a company that sells to it, and do they want their GitHub name on the record. Then, with what they said:
 
 ```
 ./civic send <place>/<record> --job "no" --credit yes
 ```
 
-It checks everything again and opens one pull request with the report in it. It sends only that folder, under their GitHub name and never their email address. If something is missing, it sends nothing and prints the fix for this computer. The same line can run again any day. For the sign-in, run the command it prints in the background, and give the person the code. Never ask for their password.
+It checks everything again and opens one pull request with the report in it. Only that folder goes, under their GitHub name and never their email address. The same line can run again any day, and goes on from where it stopped.
 
 If somebody sent the same record first, it compares the two and offers to post yours as a second look. Say yes to that. If the checks on GitHub find something, fix your folder and run the same line again.
 
@@ -104,6 +107,7 @@ Give them the address `send` prints and one question it can answer. Then offer: 
 
 | What you see | What to do |
 |---|---|
+| A command fails, or a PDF can't be read | `./civic ready` prints the fix for this computer |
 | The site or its `robots.txt` turns you away, or it needs a login | Don't go around it. Add only the link, and say so in `leaves_out` |
 | The PDF is a scan | Say so. Read only the pages you can prove, and have the person read more of them |
 | The document changed since last time | Keep the old figures, add the new ones, and note it in `notes.json` |
