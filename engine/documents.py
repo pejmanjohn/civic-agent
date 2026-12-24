@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import zipfile
+import zlib
 from functools import lru_cache
 from itertools import islice
 from pathlib import Path
@@ -72,8 +73,12 @@ def unpack(path: Path, name: str, into: Path) -> Path:
                            f"Name one of these in \"file\": {listed}")
         out = into / (path.name + "-" + re.sub(r"[^A-Za-z0-9.]+", "-", found[0].filename)[-80:])
         if not out.is_file():
-            with archive.open(found[0]) as raw, out.open("wb") as copy:
-                shutil.copyfileobj(raw, copy)
+            try:
+                with archive.open(found[0]) as raw, out.open("wb") as copy:
+                    shutil.copyfileobj(raw, copy)
+            except (zipfile.BadZipFile, OSError, EOFError, zlib.error, RuntimeError, NotImplementedError):
+                out.unlink(missing_ok=True)
+                raise CannotRead("The file is damaged") from None
         return out
 
 
@@ -97,6 +102,31 @@ def page(path: Path, number: int) -> str:
         raise NotThere(f"The PDF has no page {number}") if b"Wrong page range" in done.stderr or b"page range" in done.stderr \
             else CannotRead("The PDF can't be read")
     return done.stdout[:2_000_000].decode("utf-8", "replace").replace("\f", "\n")
+
+
+def unseen(path: Path, number: int, printed: str) -> bool | None:
+    """Is this number in the page's text and not on the page a person sees? It can be invisible, white, or under a picture. None when the page can't be drawn."""
+    on_page = ["-f", str(number), "-l", str(number)]
+    try:
+        shown, words = (subprocess.run(command, capture_output=True, timeout=60) for command in (
+            ["pdftohtml", "-xml", "-i", "-stdout", *on_page, str(path)], ["pdftotext", "-bbox", *on_page, str(path), "-"]))
+        if shown.returncode or words.returncode:
+            return None
+        if printed not in html.unescape(re.sub(r"<[^>]+>", "", shown.stdout.decode("utf-8", "replace"))):
+            return True
+        for box in re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>', words.stdout.decode("utf-8", "replace")):
+            if printed in html.unescape(box[5]):
+                left, top, right, bottom = (int(float(n) * 100 / 72) for n in box.groups()[:4])
+                drawn = subprocess.run(["pdftoppm", "-gray", "-r", "100", *on_page, "-x", str(left), "-y", str(top), "-W", str(right - left + 1), "-H", str(bottom - top + 1),
+                                        str(path)], capture_output=True, timeout=60).stdout
+                head = re.match(rb"P5\s+\d+\s+\d+\s+\d+\s", drawn)
+                if not head or len(drawn) == head.end():
+                    return None
+                if max(drawn[head.end():]) - min(drawn[head.end():]) < 40:
+                    return True
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return False
 
 
 @lru_cache(maxsize=16)

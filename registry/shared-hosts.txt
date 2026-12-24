@@ -9,6 +9,7 @@
 *.linkedin.com
 *.manta.com
 *.myschoolonline.com
+*.tinyurl.com
 *.twitter.com
 *.wikipedia.org
 *.x.com
@@ -183,6 +184,7 @@ tananachiefs.org
 tetoncomt.org
 texoma.cog.tx.us
 theranchmds.com
+tinyurl.com
 toi.org
 townoftaycheedah.com
 trailsidemd.net

@@ -15,6 +15,8 @@ LABELS = ("ready", "waiting on contributor", "look closely")
 FIX = {
     "shared": "Keep one source folder under places/. Remove the changes to shared files, checks and answers.",
     "folder": "Keep one source folder, such as places/id/boise/budget/. Take out the other folders.",
+    "letters": "Type the folder's address again in small letters a to z, such as places/id/boise/budget/. A capital or a letter from another alphabet makes a different address.",
+    "credit": "Put your own GitHub name in added_by, or leave it as it was.",
     "restricted": "Leave payments and national files to maintainers. Point to the official record in an issue.",
     "files": "Remove links, downloads and extra files. Keep only the files listed in docs/format.md.",
     "missing": "Restore source.json. Record changes to published numbers in corrections.csv.",
@@ -144,19 +146,42 @@ def render(doc, success):
     return "\n".join(lines), LABELS[1] if not success else LABELS[2] if caution else LABELS[0]
 
 
+def pull(run):
+    """The open pull request of this run and its files, from GitHub alone. The report came from the pull request's own workflow."""
+    owner, branch = run["head_repository"]["owner"]["login"], run["head_branch"]
+    for found in api(f"pulls?state=open&base=main&head={quote(owner, safe='')}:{quote(branch, safe='')}"):
+        if found["head"]["sha"] == run["head_sha"] and (found["head"]["repo"] or {}).get("id") == run["head_repository"]["id"]:
+            files = list(pages(f"pulls/{found['number']}/files"))
+            pr = api(f"pulls/{found['number']}")        # Asked after the files, so a push in between is noticed.
+            if pr["state"] == "open" and pr["head"]["sha"] == run["head_sha"]:
+                return pr, files
+    return None, []
+
+
+def judge(run, pr, files):
+    """GitHub runs the pull request's own copy of the workflows, so a changed one can hand us any report it likes."""
+    touched = sorted({n for f in files for n in (f["filename"], f.get("previous_filename") or "") if n.startswith(".github/")})
+    if touched or len(files) != pr["changed_files"]:
+        return (f"{MARK}\n**This pull request changes the checks themselves, or too many files to list, so don't trust their result.** Read the diff first.\n\n"
+                + table((), [[literal(n)] for n in touched[:20]])), LABELS[2]
+    try:
+        doc = artifact(run)
+        if (doc["number"], doc["sha"]) != (pr["number"], run["head_sha"]):
+            raise ValueError("This report is about something else.")
+        return render(doc, run["conclusion"] == "success")
+    except (ValueError, KeyError, zipfile.BadZipFile):
+        return MARK + "\nThe checks left no report. Open the failed job before merging.", LABELS[1]
+
+
 def post(run):
     if run["event"] != "pull_request" or run["path"] != ".github/workflows/check.yml":
         return
-    doc = artifact(run)
-    if doc["sha"] != run["head_sha"]:
+    pr, files = pull(run)
+    if not pr:
         return
-    number = doc["number"]
-    pr = api(f"pulls/{number}")
-    if (pr["state"] != "open" or pr["base"]["ref"] != "main" or pr["head"]["sha"] != run["head_sha"]
-            or pr["head"]["repo"]["id"] != run["head_repository"]["id"] or pr["head"]["ref"] != run["head_branch"]
-            or run["pull_requests"] and number not in [p["number"] for p in run["pull_requests"]]):
-        return
-    body, label = render(doc, run["conclusion"] == "success")
+    number = pr["number"]
+    body, label = judge(run, pr, files)
+    body += f"\n\nThis is about commit {run['head_sha'][:7]}. If the pull request has a newer one, wait for the next report."
     comments = f"issues/{number}/comments"
     previous = next((c for c in pages(comments)
                      if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARK)), None)
@@ -164,12 +189,17 @@ def post(run):
         api(f"issues/comments/{previous['id']}", "PATCH", {"body": body})
     else:
         api(comments, "POST", {"body": body})
-    labels = {l["name"] for l in pr["labels"]}
-    if label not in labels:
-        api(f"issues/{number}/labels", "POST", {"labels": [label]})
-    for stale in (labels & set(LABELS)) - {label}:
-        api(f"issues/{number}/labels/{quote(stale, safe='')}", "DELETE")
+    api(f"issues/{number}/labels", "POST", {"labels": [label]})
+    # A push while this ran has taken the old labels off already, so this one would be about the wrong commit.
+    fresh(number, label if api(f"pulls/{number}")["head"]["sha"] == run["head_sha"] else "")
+
+
+def fresh(number, keep=""):
+    """Nobody has checked this commit yet, so what was said about the last one comes off. Asks GitHub which labels are there now."""
+    for label in sorted({l["name"] for l in pages(f"issues/{number}/labels")} & set(LABELS) - {keep}):
+        api(f"issues/{number}/labels/{quote(label, safe='')}", "DELETE")
 
 
 if __name__ == "__main__":
-    post(json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["workflow_run"])
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    post(event["workflow_run"]) if "workflow_run" in event else fresh(event["pull_request"]["number"])

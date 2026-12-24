@@ -8,7 +8,7 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, documents, registry, source
+from engine import check, online, privacy, registry, source
 from extract import TABLES, digest
 from report import FIX, LIMIT, validate
 
@@ -20,8 +20,12 @@ class Refusal(Exception):
     pass
 
 
+def trusted(pr):
+    return pr["author_association"] in {"OWNER", "MEMBER", "COLLABORATOR"}
+
+
 def scope(pr, names):
-    trusted = pr["author_association"] in {"OWNER", "MEMBER", "COLLABORATOR"}
+    known = trusted(pr)
     folders, shared = set(), set()
     for name in names:
         parts = name.split("/")
@@ -29,15 +33,17 @@ def scope(pr, names):
             shared.add(parts[0])
             continue
         folder = Path(name).parent
-        if folder.name == "figures" and trusted:
+        if folder.name == "figures" and known:
             folder = folder.parent
+        if re.search(r"[^\x00-\x7f]|[A-Z]", str(folder)):
+            raise Refusal("letters")
         if (not re.fullmatch(r"places/(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", str(folder))
                 or not source.SOURCE_NAME.fullmatch(folder.name)):
             raise Refusal("folder")
-        if not trusted and parts[-1] not in FILES:
+        if not known and parts[-1] not in FILES:
             raise Refusal("files")
         folders.add(folder)
-    if not trusted:
+    if not known:
         if shared:
             raise Refusal("shared")
         if len(folders) != 1:
@@ -46,6 +52,13 @@ def scope(pr, names):
         if folder.parts[1] == "us" or folder.name.split("-")[0] == "payments":
             raise Refusal("restricted")
     return sorted(folders), shared
+
+
+def credit(login, folder, before):
+    """A new name in added_by has to be the sender's own. Whoever updates a folder leaves the first person's name in it."""
+    by = json.loads((folder / "source.json").read_text(encoding="utf-8")).get("added_by")
+    if by and by != before and str(by).lower() != login.lower():
+        raise Refusal("credit")
 
 
 def stage(names, folders):
@@ -79,29 +92,6 @@ def civic(*args):
     return result.stdout
 
 
-def document_warnings(folder):
-    proof = folder / "proof.json"
-    if not proof.exists():
-        return []
-    for doc in json.loads(proof.read_text()).get("documents", []):
-        sha = doc.get("sha256") or ""
-        if not re.fullmatch("[a-fA-F0-9]{64}", sha):
-            continue
-        path = source.CACHE / "documents" / sha.lower()
-        if not path.is_file():
-            continue
-        with path.open("rb") as stream:
-            if b"%PDF-" not in stream.read(1024):
-                continue
-        try:
-            text = documents.text(path)
-        except (documents.CannotRead, subprocess.TimeoutExpired):
-            return ["Read the PDF by hand. The checker couldn't read all its text."]
-        if check.TO_A_MACHINE.search(text) or check.HIDDEN.search(text.replace("\f", "")):
-            return ["The PDF contains hidden text or instructions. Ignore them and check the document by hand."]
-    return []
-
-
 def card(folder):
     name = source.source_id(folder)
     civic("check", name)
@@ -114,15 +104,21 @@ def card(folder):
     data = json.loads(civic("report", "--json", name))
     if not data["ok"] or data["source"] != name:
         raise Refusal("invalid")
-    warnings = document_warnings(folder) + data["warnings"]
+    warnings = data["warnings"]
     if not check._is_official(host, official):
         warnings.insert(0, "Find the government's own link to the publisher before accepting this source.")
     if data["cleared_names"]:
         warnings.insert(0, "Check the names the contributor cleared in source.json.")
     if (folder / "extract.py").exists():
-        warnings.append("Read extract.py before merging. It can contact other websites.")
+        script = (folder / "extract.py").read_text(encoding="utf-8", errors="replace")
+        values = {r["value"] for r in source.rows(folder) if len(r["value"]) > 3} if source.figure_files(folder) else set()
+        typed = sum(v in script for v in values)
+        warnings.insert(0, f"{typed} of {len(values)} figures are typed into extract.py, so running it again proves nothing about them." if typed * 2 > len(values) else
+                        "Read extract.py before merging. It can contact other websites.")
     words = [[key[:80], text[:500]] for key, text in data["words"]]
-    if len(words) > 40 or len(data["changes"]) > 10 or len(data["official"]) > 6 or len(data["totals"]) > 6:
+    held = source.read(folder, figures=False)
+    hidden = held.entries and len(held.entries) + len(held.proof.get("checks") or []) > len(data["samples"])
+    if len(words) > 40 or hidden or len(warnings) > 9 or len(data["changes"]) > 10 or len(data["official"]) > 6 or len(data["totals"]) > 6:
         warnings.insert(0, "This report is shortened. Check the full changes in the folder.")
     samples = []
     for row in data["samples"]:
@@ -130,8 +126,7 @@ def card(folder):
         samples.append([row["measure"][:300], row["value"], line[:300]])
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
-    if any(check.HIDDEN.search(r["line"]) or check.TO_A_MACHINE.search(r["line"])
-           for r in data["samples"] + data["totals"]):
+    if any(online.SNEAKY.search(r["line"]) or check.TO_A_MACHINE.search(r["line"]) for r in data["samples"] + data["totals"]):
         warnings.insert(0, "The document contains hidden text or instructions. Ignore them and check the page by hand.")
     return {
         "source": name, "adds": data["adds"][:500], "publisher": data["publisher"], "url": data["url"][:500],
@@ -144,8 +139,13 @@ def card(folder):
 
 
 def review(event, names, result, output):
-    folders, shared = scope(event["pull_request"], names)
+    pr = event["pull_request"]
+    folders, shared = scope(pr, names)
+    held = {f: json.loads((f / "source.json").read_text(encoding="utf-8")).get("added_by") for f in folders if (f / "source.json").is_file()}
     stage(names, folders)
+    if not trusted(pr):
+        for folder in folders:
+            credit(pr["user"]["login"], folder, held.get(folder))
     scripts = []
     for folder in folders:
         result["sources"].append(card(folder))
@@ -158,6 +158,10 @@ def review(event, names, result, output):
                 if file.name in FILES - set(TABLES) and file.is_file():
                     shutil.copyfile(file, dest / file.name)
             scripts.append(folder)
+    if privacy.text_problem(event["pull_request"].get("title") or ""):
+        for item in result["sources"]:
+            said = "The title of this pull request may hold a private person's name. Change it before merging, because it stays in the history."
+            item["warnings"] = [said, *item["warnings"]][:10]
     if scripts:
         print("digest=" + digest(scripts), file=output)
     engine = shared & {"engine", "registry", "records", "civic"}
