@@ -110,7 +110,11 @@ def card(folder):
     if data["cleared_names"]:
         warnings.insert(0, "Check the names the contributor cleared in source.json.")
     if (folder / "extract.py").exists():
-        warnings.insert(0, "Read extract.py before merging. It can contact other websites.")
+        script = (folder / "extract.py").read_text(encoding="utf-8", errors="replace")
+        values = {r["value"] for r in source.rows(folder) if len(r["value"]) > 3} if source.figure_files(folder) else set()
+        typed = sum(v in script for v in values)
+        warnings.insert(0, f"{typed} of {len(values)} figures are typed into extract.py, so running it again proves nothing about them." if typed * 2 > len(values) else
+                        "Read extract.py before merging. It can contact other websites.")
     words = [[key[:80], text[:500]] for key, text in data["words"]]
     held = source.read(folder, figures=False)
     hidden = held.entries and len(held.entries) + len(held.proof.get("checks") or []) > len(data["samples"])
