@@ -108,7 +108,7 @@ def questions(s: source.Source, draw: str) -> list[Question]:
         last = max(records.period_year(r["period_type"], r["period"]) or 0 for r in free)
         free = [r for r in free if (records.period_year(r["period_type"], r["period"]) or 0) == last][:2]
     asked += [Question("row", r["doc"], r) for r in _spread(free, 3 - len(asked))]
-    if len(asked) < 3 and figures and not replayed:
+    if len(asked) < 3 and figures and not replayed and _documents(s):
         printed = {str(c.get("doc")) for c in s.proof.get("checks") or [] if c.get("page")}      # A spreadsheet has no page that explains a row.
         asked += [Question("holds", r["doc"], r) for r in _largest(figures, order) if r["doc"] in printed][:3 - len(asked)]
         asked += [Question("elsewhere", r["doc"], r) for r in _odd(figures, order)][:min(1, 3 - len(asked))]
@@ -211,6 +211,8 @@ def statements(s: source.Source, draw: str = "", most: int = 18) -> list[dict]:
     for r in by_size:
         names.setdefault(r["category"], r)
     listed = list(names.values())
+    if any(m.get("lists") for m in s.measures.values()):      # Names of companies. A few are enough.
+        most = 8
     if draw and len(listed) > most:
         listed = listed[:most // 2] + sorted(listed[most // 2:], key=lambda r: _lot(draw, "word", r["category"]))[:most - most // 2]
     said += [{"what": "name", "ours": r["category"], "row": r} for r in listed]
@@ -218,7 +220,7 @@ def statements(s: source.Source, draw: str = "", most: int = 18) -> list[dict]:
     said += notes if not draw else sorted(notes, key=lambda n: _lot(draw, n["ours"]))[:8]
     items = [{"what": "item", "ours": f"{e['title']}. {e['text']}", "item": e} for e in s.entries]
     said += items if not draw else sorted(items, key=lambda i: _lot(draw, i["item"]["id"]))[:8]
-    return [{**item, "ours": _clean(item["ours"], 600)} for item in said]
+    return list({item["ours"]: item for item in ({**item, "ours": _clean(item["ours"], 600)} for item in reversed(said))}.values())[::-1]
 
 
 def mark(folder: Path) -> str:

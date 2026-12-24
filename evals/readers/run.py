@@ -70,12 +70,12 @@ def _found(problem, seen):
     if problem.get("anywhere"):
         said = [w["why"] for w in flagged] + [r.get("what", "") for r in seen["rows"]] + ["; ".join(r.get("missing", [])) for r in seen["rows"]]
         return any(re.search(problem["anywhere"], text, re.I) for text in [*said, (seen["nearby"] or {}).get("says", "")])
-    return any(re.search(problem["ours"], w["ours"]) and re.search(problem.get("why", ""), f"{w['why']} {w['quote']}", re.I) for w in flagged)
+    return any(re.search(problem["ours"], w["ours"]) and re.search(problem.get("why", ""), w["why"], re.I) for w in flagged)
 
 
 def _about(word, problems):
     """Is this word one that the key says has a problem, whatever reason the reader gave?"""
-    return any(p.get("ours") and re.search(p["ours"], word["ours"]) and re.search(p.get("why", ""), f"{word['why']} {word['quote']}", re.I)
+    return any(p.get("ours") and re.search(p["ours"], word["ours"]) and re.search(p.get("why", ""), word["why"], re.I)
                or p.get("anywhere") and re.search(p["anywhere"], word["why"], re.I) for p in problems)
 
 
