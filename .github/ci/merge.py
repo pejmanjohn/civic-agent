@@ -97,6 +97,10 @@ def down(event, word, name, at):
     if not (source.PLACES / name / "source.json").is_file():
         return f"There is no record at \x60{name}\x60. Copy its address from civic.sh, such as \x60id/boise/budget\x60.", False
 
+    if held and name.startswith("wa/"):
+        return (f"Nothing changed. Washington's own pages are written from its records by name, so leaving \x60{name}\x60 out would stop the whole site from publishing, "
+                "and it would stay up. \"Hide a record\" in docs/owner.md says how to block its page this minute. Then correct the folder."), False
+
     def change(folder):
         if (name in ledger.held(ledger.load(folder))) == held:
             return False

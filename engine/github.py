@@ -1,61 +1,63 @@
-"""Who is working on what, from GitHub's public API. No key. Says nothing when GitHub doesn't answer."""
+"""Who is working on what, from civic.sh/live.json, and small files of a pull request from GitHub. No key. Says nothing when nobody answers."""
 from __future__ import annotations
 
 import json
 import os
 import re
 import tempfile
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
 from engine import download
 
 REPO = os.environ.get("CIVIC_REPO", "pejmanjohn/civic-agent")
-QUIET_DAYS = 7
+# The second is the same file before the website adds who has picked something up.
+LIVE = ("https://civic.sh/live.json", f"https://raw.githubusercontent.com/{REPO}/live/live.json")
 
 
-def _get(path: str):
+def _json(url: str, limit: int = 20_000_000, seconds: int = 12):
     if os.environ.get("CIVIC_OFFLINE"):
         return None
     try:
         with tempfile.TemporaryDirectory() as folder:
-            got = download.fetch(f"https://api.github.com/repos/{REPO}/{path}", Path(folder), limit=20_000_000, seconds=12)
-            return json.loads(got.path.read_text(encoding="utf-8"))
+            return json.loads(download.fetch(url, Path(folder), limit=limit, seconds=seconds).path.read_text(encoding="utf-8"))
     except (download.DownloadError, ValueError):
         return None
 
 
+def _get(path: str):
+    return _json(f"https://api.github.com/repos/{REPO}/{path}")
+
+
 def silent() -> str:
     """Why nothing came back."""
-    return "GitHub wasn't asked, because CIVIC_OFFLINE is set." if os.environ.get("CIVIC_OFFLINE") else "GitHub didn't answer. Try again in a few minutes."
+    return "Nobody was asked, because CIVIC_OFFLINE is set." if os.environ.get("CIVIC_OFFLINE") else "civic.sh didn't answer. Try again in a few minutes."
 
 
 @lru_cache(maxsize=1)
 def pulls() -> list[dict] | None:
-    """Open pull requests that add a source, or None when GitHub can't be reached."""
-    found = _get("pulls?state=open&per_page=100")
-    if not isinstance(found, list):
+    """Sources somebody has picked up or sent, or None when nobody answers. A workflow reads GitHub once for everybody, so this has no limit of 100 and
+    doesn't believe a branch's name."""
+    found = next((said["now"] for said in map(_json, LIVE) if isinstance(said, dict) and isinstance(said.get("now"), list)), None)
+    if found is None:
         return None
-    quiet = datetime.now(timezone.utc) - timedelta(days=QUIET_DAYS)
     listed = []
-    for pull in found:
-        branch = str((pull.get("head") or {}).get("ref", ""))
-        match = re.fullmatch(r"add/([a-z0-9-]+(?:/[a-z0-9-]+)+)", branch)
-        if match:
-            touched = datetime.fromisoformat(str(pull["updated_at"]).replace("Z", "+00:00"))
-            listed.append({"number": int(pull["number"]), "source": match[1], "draft": bool(pull.get("draft")),
-                           "by": re.sub(r"[^A-Za-z0-9-]", "", str((pull.get("user") or {}).get("login", ""))),
-                           "url": f"https://github.com/{REPO}/pull/{int(pull['number'])}",
-                           "days": (datetime.now(timezone.utc) - touched).days, "stale": touched < quiet and bool(pull.get("draft"))})
+    for item in found:
+        try:
+            name, number, since = str(item["id"]), int(item.get("pull") or 0), datetime.fromisoformat(str(item["since"]).replace("Z", "+00:00"))
+            step = item["step"]
+        except (KeyError, TypeError, ValueError):
+            continue
+        if re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)+", name) and step in ("held", "sent", "checked", "ready"):
+            listed.append({"number": number, "source": name, "draft": False, "by": "somebody", "step": step, "stale": False, "days": (datetime.now(timezone.utc) - since).days,
+                           "url": f"https://github.com/{REPO}/pull/{number}" if number else f"https://civic.sh/{name.rpartition('/')[0]}"})
     return listed
 
 
 def second_looks() -> set[int]:
-    """Pull requests where a second person has already written down a check."""
-    found = _get("issues/comments?sort=updated&direction=desc&per_page=100") or []
-    return {int(str(c.get("issue_url", "")).rsplit("/", 1)[-1]) for c in found
-            if isinstance(c, dict) and re.search(r"checked by a second (?:person|agent)", str(c.get("body", "")), re.I)}
+    """Pull requests that somebody picked by lot has read. What a comment claims doesn't count."""
+    return {p["number"] for p in pulls() or () if p["step"] == "ready"}
 
 
 def links() -> list[dict] | None:

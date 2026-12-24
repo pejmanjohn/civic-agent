@@ -126,6 +126,8 @@ class Walk(World):
         self.commented(hub.says(7, self.answer(draw), person("friend", 300)))
         self.assertIn("given to somebody else", hub.last(7))
         good = self.answer(draw)
+        self.commented(hub.says(7, self.answer({**draw, "draw": "0f0f0f0f0f0f0f0f"})))
+        self.assertIn("Nobody was given this read by lot".lower(), hub.last(7).lower())
         # A number copied without opening the document has no page.
         self.commented(hub.says(7, self.answer(draw, rows={0: {"page": "", "near": ""}})))
         self.assertIn("It can't count yet".lower(), hub.last(7).lower())
@@ -166,7 +168,7 @@ class Walk(World):
     def test_an_order_takes_only_what_is_still_as_it_was(self):
         hub = self.hub
         hub.push({"places/id/meridian/budget/source.json": json.dumps(self.meta)})
-        towns = ("nampa", "caldwell", "lewiston", "moscow")
+        towns = ("nampa", "caldwell", "lewiston", "moscow", "pocatello", "twin-falls")
         for n, town in enumerate(towns, 20):
             meta = {k: v for k, v in self.meta.items() if k != "measures"} | {"title": f"The budget of {town}", "url": f"https://www.{town}.gov/budget"}
             self.web[meta["url"]] = f"<html><title>{town}</title><p>City of {town}, Idaho, budget for this year and the ones before it.</p></html>".encode()
@@ -179,17 +181,50 @@ class Walk(World):
             hub.comments[n][-1]["body"] = report.FACTS.sub(lambda m: f"<!-- civic-facts {json.dumps(json.loads(m[1]) | {'warnings': 0})} -->", said)
         today.main(hub.at)
         body = next(i["body"] for i in hub.issues.values() if i["body"].startswith(today.MARK))
-        self.assertIn("### A. 4 links", body)
+        self.assertIn("### A. 6 links", body)
         hub.later(minutes=20)
         hub.pull(21, {"places/id/caldwell/budget/source.json": "{}"}, person("caldwell", 21))
         hub.pulls[22]["blocked"] = True
         hub.pulls[23]["busy"] = 1
+        hub.label(24, "disputed")
+        hub.pulls[25]["labels"] = []
         number = self.order("Merge A except #20")
-        self.assertEqual([n for n in (20, 21, 22, 23) if hub.pulls[n]["merged"]], [23])
+        self.assertEqual([n for n in range(20, 26) if hub.pulls[n]["merged"]], [23])
         said = hub.last(number)
-        for words in ("**1 merged.**", "#20: you said except", "#21: its author changed it", "#22: GitHub says it can't be merged"):
+        for words in ("**1 merged.**", "#20: you said except", "#21: its author changed it", "#22: GitHub says it can't be merged", "#24: its label changed", "#25: its label changed"):
             self.assertIn(words, said)
         self.assertEqual(hub.dispatched, ["publish.yml"])
+
+    def test_only_the_owner_on_our_own_issue(self):
+        today.main(self.hub.at)
+        number = next(n for n, i in self.hub.issues.items() if i["body"].startswith(today.MARK))
+        good = self.hub.says(number, "merge A", OWNER, "OWNER")
+        self.assertTrue(merge.allowed(good))
+        with_comment = lambda **more: {**good, "comment": {**good["comment"], **more}}
+        with_issue = lambda **more: {**good, "issue": {**good["issue"], **more}}
+        for wrong in (with_comment(user=person("owner", 5)), with_comment(author_association="COLLABORATOR"), with_comment(user={**OWNER, "type": "Bot"}), {**good, "action": "edited"},
+                      with_issue(user=READER), with_issue(body="Today\n" + good["issue"]["body"]), with_issue(state="closed"), with_issue(pull_request={"url": "x"})):
+            self.assertFalse(merge.allowed(wrong))
+
+    def test_a_record_that_is_down_is_nowhere(self):
+        hub = self.hub
+        hub.pull(7, self.folder())
+        hub.later(minutes=1)
+        hub.api("pulls/7/merge", "PUT", {"sha": hub.pulls[7]["head"]["sha"], "commit_title": "x"})
+        self.sync()
+        book, empty = {"reads": [], "draws": [], "holds": [{"source": BOISE, "held": True, "at": "2026-12-26T09:00:00Z"}]}, {"reads": [], "draws": [], "holds": []}
+        self.assertEqual([c[1] for c in read.published(empty, 200)], [BOISE])
+        self.assertEqual(list(read.published(book, 200)), [])
+        import graph
+        shown = lambda b, before=None: live.build(hub.at, before or {}, "", [], graph.merged(), b, lambda: 0)[0]
+        self.assertEqual((len(shown(empty)["new"]), shown(empty)["counts"]["lit"]), (1, 1))
+        self.assertEqual((shown(book, shown(empty))["new"], shown(book)["counts"]["lit"]), ([], 0))
+        with unittest.mock.patch.object(published, "PAUSE", 0):
+            with unittest.mock.patch.object(ledger, "newest", return_value=book):
+                published.announce(hub.at)
+            self.assertNotIn(7, hub.comments)
+            published.announce(hub.at)
+            self.assertIn("is on the map", hub.last(7))
 
     def test_words_that_are_not_an_order(self):
         for words in ("merge", "please merge A", "merge A\nmerge B", "merge D", "merge A except bob", "hold ../../engine", "hold id/boise; rm -rf /", "hold"):
@@ -205,6 +240,9 @@ class Walk(World):
         self.assertIn("**Taken down now:** id/boise/budget", self.hub.issues[number]["body"])
         self.assertIn("down already", self.hub.last(self.order(f"hold {BOISE}")))
         self.assertIn("no record at", self.hub.last(self.order("hold id/nowhere/budget")))
+        self.hub.push({"places/wa/payments/source.json": "{}"})
+        self.assertIn("would stop the whole site from publishing", self.hub.last(self.order("hold wa/payments")))
+        self.assertEqual(ledger.held(ledger.newest()), [BOISE])
         self.order(f"release {BOISE}")
         self.assertEqual(ledger.held(ledger.newest()), [])
         self.assertEqual(self.hub.dispatched, ["publish.yml"] * 2)
@@ -218,14 +256,17 @@ class Walk(World):
         self.sync()
         hub.pull(33, self.folder("id/moscow/budget"), person("moscow", 33))
         hub.api("pulls/33/merge", "PUT", {"sha": hub.pulls[33]["head"]["sha"], "commit_title": "x"})     # After this build began.
+        hub.pull(34, {"places/id/nampa/budget/notes.json": "[]"}, person("fixer", 34), update=True)       # And so was this change to a record that was in it.
+        hub.api("pulls/34/merge", "PUT", {"sha": hub.pulls[34]["head"]["sha"], "commit_title": "x"})
         with unittest.mock.patch.object(published, "PAUSE", 0):
             published.announce(hub.at)
-            self.assertEqual([n for n in (30, 31, 32, 33) if "on the map" in hub.labels(n)], [30, 31, 32])
+            self.assertEqual([n for n in range(30, 35) if "on the map" in hub.labels(n)], [30, 31, 32])
             self.assertIn("You are the 2nd person", hub.last(31))
             self.sync()
             published.announce(hub.at)
         self.assertIn("on the map", hub.labels(33))
-        self.assertTrue(all(len(hub.comments[n]) == 1 for n in (30, 31, 32, 33)))
+        self.assertIn("**Nampa, Idaho is up to date.** https://civic.sh/id/nampa/budget", hub.last(34))
+        self.assertTrue(all(len(hub.comments[n]) == 1 for n in range(30, 35)))
 
 
 if __name__ == "__main__":
