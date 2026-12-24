@@ -2,7 +2,7 @@
 
 {payouts} in the year ending June 2026, {times} what it paid in 2022. Most of it went to people who say the state failed to protect them as children, often decades ago.
 
-In 2022 it was {then}. Every year on this page ends in June. The money goes out in two ways. In a settlement, both sides agree on an amount. In a judgment, a court orders the state to pay. Lawyers to defend the state cost another {defense}.^
+In 2022 it was {then}. The years in our charts of payouts and claims end in June. The money goes out in two ways. In a settlement, both sides agree on an amount. In a judgment, a court orders the state to pay. Lawyers to defend the state cost another {defense}.^
 
 ^ So 2026 means July 2025 to June 2026. We compare with 2022 because it is the last year before the jump. Inflation over those years was {inflation}. The state's reports leave out the University of Washington.
 
@@ -67,24 +67,24 @@ Key: claims_now
 
 [chart: filed]
 
-**Around 1990: more time to sue.** For most injuries people have three years. Lawmakers decided that for people who were sexually abused as children, the three years start only when they understand how the abuse harmed them. That can be decades later.
+**Around 1990: more time to sue.** For most injuries people have three years. Lawmakers decided that for people who were sexually abused as children, the three years start only when they understand how the abuse harmed them. That can be decades later. The clock also can't start before age 18.
 
 **2018: a duty to protect foster children.** The state Supreme Court ruled that the state must take reasonable care to protect foster children from abuse by foster parents. Before that, people usually had to show that the state got a report of abuse and handled it badly.
 
-**2023: more time to sue the state.** The Supreme Court ruled that for a case against the state, the three years start only when the person understands that the state's own mistakes were part of the cause.^
+**2023: more time to sue the state.** The Supreme Court ruled on people who want to sue the state over sexual abuse in childhood. For them, the three years start only when they understand that the state's own mistakes were part of the cause.^
 
 ^ In 2024 an appeals court also let a case from the 1960s go ahead even though the state had no records of the children being in foster care.
 
 **2024: no change for old cases.** Lawmakers ended the time limit for sexual abuse of a child, but only for abuse on or after June 6, 2024.
 
-So people had more time to sue and a stronger case. What nobody has shown is why so many came forward in 2024 and 2025, years after the 2018 ruling. We found no official study of that.
+So people had more time to sue and a stronger case. We found no study that explains why so many came forward in 2024 and 2025, years after the 2018 ruling.
 
 ## Are there more cases, or do they cost more?
 Contents: More, or bigger?
 > Both. The state paid {cases_now} cases of more than $100,000 in 2026, up from {cases_then} in 2022. The average one cost {average_now}, up from {average_then}.
 Key: cases_now
 
-Why does each one cost more? The children's department says juries are awarding much larger amounts, and that this pushes up settlements too. In 2026 a jury ordered it to pay $117 million over the death of a child. That money had not been paid by June 2026, so it isn't in the {payouts}. We couldn't find out whether it has been paid since, or whether the state is fighting it. The reports don't explain why juries award more.
+Why does each one cost more? The children's department says juries are awarding much larger amounts, and that this pushes up settlements too. In 2026 a jury ordered it to pay $117 million over the death of a child. The state's June 2026 report lists no payment that large, so it isn't in the {payouts}. We couldn't find out whether it has been paid since, or whether the state is fighting it. The reports don't explain why juries award more.
 
 ## Who pays for it?
 Part: Who pays
@@ -97,7 +97,7 @@ The state acts as its own insurance company. Each agency pays into the claims ac
 
 So does the department at fault pay? On paper, yes. But when its claims grew, lawmakers gave it more state money to pay them.
 
-Why did the claims account go below zero? What agencies pay in is set ahead of time from past claims, and then claims jumped. In 2026 agencies paid in {paid_in}, while {payouts} went out in payouts alone. The {added} is to fill the hole and to pay the bills through June 2027.^ That money could otherwise have gone to schools, health care or other services. The records don't show what was given up.
+Why did the claims account go below zero? What agencies pay in is set ahead of time from past claims, and then claims jumped. In 2026 agencies paid in {paid_in}, while {payouts} went out in payouts alone. The {added} is to fill the hole and to pay the bills through June 2027.^ The state could have used some of that money for other services. The records don't show what was given up.
 
 ^ The state's online checkbook shows {fund} going into the claims account from July to November 2026. That is agencies paying in, nearly all of it from the children's department. It is not money paid to people who sued.
 
@@ -127,16 +127,16 @@ Contents: Is there a limit?
 > No. The largest single payout made in 2026 was {largest}, and nothing in state law stops a bigger one.
 Key: largest
 
-Since the 1960s, state law has let people sue the state just as they could sue a person or a business. At least 41 other states put some kind of dollar limit on cases like these.
+Since the 1960s, state law has let people sue the state just as they could sue a person or a business. At least 41 states limit how much people can get in some kinds of claims against public agencies.
 
-The state can also end up paying for others. If the person hurt did nothing wrong, and the others to blame can't pay, the state may owe the full amount even when it was only partly at fault. The person who did the abuse, for example, often can't pay.
+The state can also end up paying for others. Say a driver and a badly designed state road both caused a crash. If the person hurt was not to blame at all, the state may have to pay the whole bill. Different rules apply when someone caused the harm on purpose.
 
 ## What is being done to keep children safe?
 Contents: Keeping children safe
 > The problem is not over. The state counted {harmed} children who were abused or neglected while in its care from April 2024 to March 2025.
 Key: harmed
 
-That works out to about {harm_year} of every 1,000 children who spend a year in care. The federal target is about {harm_goal} or fewer.^
+Put another way, for every 1,000 years that children spent in care, the state counted about {harm_year} children harmed. The federal target is about {harm_goal} or fewer. Some of the harm may have happened before they came into care.^
 
 ^ Official reports give this as 10.1 children for every 100,000 days in care, against a target of 6. We turned both into a year. It counts harm by anyone, including parents during visits, relatives and other children. Some of it may have happened before the child came into care.
 
