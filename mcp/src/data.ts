@@ -1,6 +1,13 @@
 import { UserError } from "./errors";
 
-export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Database> & { ASSETS: Fetcher };
+export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Database> & {
+  ASSETS: Fetcher;
+  LIVE: D1Database;
+  LIVE_FILE: string;
+  HOLDS: RateLimit;
+  READINGS: RateLimit;
+  ASKS: RateLimit;
+};
 
 export function database(env: Databases, id: string, analysis = false) {
   const code = id.split("/")[0];

@@ -3,6 +3,7 @@ import { key, UserError } from "./figures";
 import { findData, readPlace } from "./place";
 import { figure } from "./national";
 import type { Databases } from "./data";
+import type { Visit } from "./help";
 import { pages } from "./routes";
 
 const citation = z.object({ id: z.string(), title: z.string(), url: z.string() });
@@ -32,8 +33,8 @@ export const listOutput = z.object({
 export const documentOutput = citation.extend({ text: z.string() });
 export const documentInput = z.strictObject({ id: z.string().min(1).max(1600) });
 
-export async function searchFigures(db: Databases, query: string) {
-  const data = await findData(db, query);
+export async function searchFigures(db: Databases, query: string, visit: Visit) {
+  const data = await findData(db, query, visit);
   if (!("place" in data))
     return {
       results: (data.alternatives ?? []).map((p) => ({
@@ -45,7 +46,13 @@ export async function searchFigures(db: Databases, query: string) {
   return {
     results: [
       ...(!data.answer && !data.figures?.length
-        ? [{ id: "place:" + data.place.id, title: data.place.name, url: data.place.page }]
+        ? [
+            {
+              id: "place:" + data.place.id,
+              title: data.not_here ? data.summary : data.place.name,
+              url: data.place.page,
+            },
+          ]
         : []),
       ...(data.answer
         ? [
