@@ -1,0 +1,42 @@
+[
+  {
+    "basis": "count",
+    "definition": "Fiscal WA Staff History, operating and capital. Annual paid hours in full-time jobs, whatever money pays for them. Some large agencies are split into programs. Includes state universities and their hospitals. Leaves out school district staff. Close to state_fte in state_history, which comes from another report and can differ by up to 1%.",
+    "id": "state_staff_by_agency",
+    "label": "State jobs by agency",
+    "source_id": "state_agency_detail",
+    "unit": "fte"
+  },
+  {
+    "basis": "count",
+    "definition": "Fiscal WA Staff History by Agency. Yearly average for each two-year budget. The university changed accounting systems in mid-2023 and sorted its staff into programs differently from then on, so compare 2023-25 with earlier years only for the total and with care for hospitals.",
+    "id": "university_staff_by_program",
+    "label": "University of Washington jobs by program",
+    "source_id": "state_agency_detail",
+    "unit": "fte"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Fiscal WA Expenditure History by Object, Professional Service Contracts, operating money for two years. Consultants and other experts hired for a set task. The total is 9% to 16% higher than professional contracts in state_spending_by_type, a narrower report. The University of Washington changed accounting systems in mid-2023, so its 2023-25 amount may not be comparable.",
+    "id": "professional_contracts_by_agency",
+    "label": "Professional contracts by agency",
+    "source_id": "state_agency_detail",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Fiscal WA Expenditure History by Agency, Funds Subject to Outlook (NGF-O), operating and capital. Agency and program. The programs of an agency add up to outlook_agency_spending.",
+    "id": "main_account_programs",
+    "label": "Main account spending by program",
+    "source_id": "state_agency_detail",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Fiscal WA Expenditure History by Agency, Total Budgeted (TOT-B), operating and capital. Includes federal money.",
+    "id": "all_funds_programs",
+    "label": "Children's department spending by program, all money",
+    "source_id": "state_agency_detail",
+    "unit": "usd"
+  }
+]

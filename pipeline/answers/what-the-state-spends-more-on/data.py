@@ -1,41 +1,49 @@
-"""What grew in state spending since 2014 beyond prices and population, and what it bought.
+"""What the state's main account pays for now that it didn't in 2019, why, and what came of it.
 
-Two counts of state spending appear, always by the same two names, and never share a line. "Total spending" is
-every governmental fund in the state's yearly financial report, federal money included. "The main accounts" are the
-Outlook funds in the Legislature's records, the ones lawmakers have to balance. The deficit page uses that name too.
-Two sentences use something else and say so: the two-year budget for human services, and the share of growth the main
-accounts paid for, which needs both sides from the Legislature's records. Years are labeled by the June they end in.
+One pot and one span carry the page: "the main account" (the Outlook funds in the Legislature's records), from the year
+ending June 2019 to the year ending June 2025. The deficit page uses the same name, pot and span. Four things cannot be
+cut that way, and the page says so where they appear: people served (counted from 2020), state jobs (paid from any
+money), spending by type and contracts (all operating money, two-year budgets ending in June 2019 and June 2025), and
+one paragraph and one side note that check the answer with federal money and from earlier years.
 """
 
-from answers import PageData, AnswerError, Chart, Database, Point, Series
+from answers import PageData, AnswerError, Chart, Database, Point, Series, display
 
 
 ONE = "SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = ? AND category = ? AND period = ?"
 RATE = f"SELECT 100.0 * (({ONE}) / ({ONE}) - 1)"
-ALL, LAWMAKERS, BUDGETED = "governmental_spending", "outlook_actual_spending", "budgeted_spending"
-CARE = ("Social and Health Services", "Other health and human services")
+MAIN, AGENCY, ALL = "outlook_actual_spending", "outlook_agency_spending", "governmental_spending"
+FIRST, LAST = "FY2019", "FY2025"
+SPAN = "2019 to 2025"
+BEFORE, AFTER = "2017-19", "2023-25"  # the two-year budgets that end in the same two Junes
 
-# The agencies in the budget area, with what each does. The rest are added together.
-AGENCIES = {
-    "Washington State Health Care Authority": ("Health Care Authority", "Apple Health and mental health care"),
-    "Department of Social and Health Services": ("Social and Health Services", "long-term care, disability services, state hospitals, cash aid"),
-    "Department of Children, Youth, and Families": ("Children, Youth, and Families", "child care, early learning, foster care"),
-    "Department of Corrections": ("Corrections", "prisons and supervision after release"),
-    "Department of Health": ("Health", "public health and licensing"),
+# The same six agencies that the deficit page adds up as "Care and other help for people".
+CARE = {
+    "Children, Youth, and Families": "Child care and foster care",
+    "WA State Health Care Authority": "Health coverage",
+    "Long-Term Care": "Long-term care",
+    "Economic Services Administration": "Food and cash help",
+    "Developmental Disabilities": "Disability services",
+    "Mental Health": "State mental hospitals",
 }
-AREA = "government_id = 'wa' AND category IN ('Department of Social and Health Services', 'Other Human Services') AND period = '2025-27'"
-
-SERVED = [  # measure, label, unit in words, period type, last period
-    ("home_care_clients", "Long-term care at home or in the community", "people", "fiscal_year", "FY2026"),
-    ("child_care_households", "Help paying for child care", "households, to 2025", "fiscal_year", "FY2025"),
-    ("medical_aged_disabled", "Apple Health and similar aid, older and disabled residents", "people", "fiscal_year", "FY2026"),
-    ("basic_food_households", "Food assistance", "households", "fiscal_year", "FY2026"),
-    ("medical_families", "Apple Health, children and parents", "people", "fiscal_year", "FY2026"),
-    ("common_school_fte", "Public school students", "full-time students", "school_year", "2025-26"),
-    ("nursing_home_clients", "Nursing home care", "people", "fiscal_year", "FY2026"),
-    ("prison_population", "Prisons and work release", "people", "fiscal_year", "FY2026"),
+GROUP = "Care and other help for people"
+OTHERS = [  # label, measure, category
+    ("Housing and other grants", AGENCY, "Department of Commerce"),
+    ("Natural resources and parks", MAIN, "Natural resources"),
+    ("Tax agency, with tax credits", AGENCY, "Department of Revenue"),
+    ("Public health", AGENCY, "Department of Health"),
 ]
+EARLY = "Children, Youth, and Families / Early Learning"
+UW = "University of Washington"
 
+SERVED = [  # measure, label, unit in words, first and last period
+    ("home_care_clients", "Long-term care at home or in the community", "people", "FY2020", LAST),
+    ("child_care_households", "Help paying for child care", "households", "FY2020", LAST),
+    ("medical_aged_disabled", "Apple Health and similar aid, older and disabled residents", "people", "FY2020", LAST),
+    ("basic_food_households", "Food assistance", "households", "FY2020", LAST),
+    ("medical_families", "Apple Health, children and parents", "people", "FY2020", LAST),
+    ("nursing_home_clients", "Nursing home care", "people", "FY2020", LAST),
+]
 
 
 def name(period: str) -> str:
@@ -48,211 +56,237 @@ def ratio(measure: str, start: str, end: str) -> str:
     return f"{pick.format(measure, end)} / {pick.format(measure, start)}"
 
 
-def kept_up(start: str, end: str, prices: str = "cpi_us") -> str:
-    return f"({ratio(prices, start, end)}) * ({ratio('population_april', start, end)})"
+def kept_up(start: str = FIRST, end: str = LAST) -> str:
+    return f"({ratio('cpi_us', start, end)}) * ({ratio('population_april', start, end)})"
 
 
-def beyond(measure: str, categories: tuple, start: str, end: str, prices: str = "cpi_us") -> str:
-    """Growth in dollars after taking out what prices and population explain, as SQL."""
+def beyond(measure: str, *categories: str, start: str = FIRST, end: str = LAST) -> str:
+    """Growth in dollars after taking out what inflation and population growth explain, as SQL."""
     names = ", ".join(f"'{c}'" for c in categories)
-    return (f"SELECT SUM(b.value - a.value * {kept_up(start, end, prices)}) FROM figures a "
+    return (f"SELECT SUM(b.value - a.value * {kept_up(start, end)}) FROM figures a "
             "JOIN figures b ON b.government_id = a.government_id AND b.measure_id = a.measure_id AND b.category = a.category "
             f"WHERE a.government_id = 'wa' AND a.measure_id = '{measure}' AND a.category IN ({names}) "
             f"AND a.period = '{start}' AND b.period = '{end}'")
 
 
 def build(db: Database) -> PageData:
-    source = {"source_id": "state_history"}
-    mixed = {"source_id": "state_history", "status": "provisional"}  # uses 2026 prices
-    first, last = "FY2014", "FY2026"
+    records = {"source_id": "state_history"}
+    detail = {"source_id": "state_spending_detail"}
+    agencies = {"source_id": "state_agency_detail"}
+    year = {FIRST: "July 2018 to June 2019", LAST: "July 2024 to June 2025"}
 
-    def rate(measure, category, start, end, **extra):
-        return db.figure(RATE, measure, category, end, measure, category, start,
-                         **{"unit": "percent", "period": f"{name(start)} to {name(end)}", **source, **extra})
+    def spent(measure, category, period, **source):
+        return db.figure(ONE, measure, category, period, unit="usd", period=year[period], **source)
 
-    def extra_dollars(measure, categories, start, end):
-        return db.figure(beyond(measure, categories, start, end), unit="usd", period=f"{name(start)} to {name(end)}", **mixed)
+    def rate(measure, category="", start=FIRST, end=LAST, **extra):
+        return db.figure(RATE, measure, category, end, measure, category, start, **{"unit": "percent", "period": f"{name(start)} to {name(end)}", **extra})
 
-    def extra_share(measure, categories, start, end):
-        return db.figure(f"SELECT 100.0 * ({beyond(measure, categories, start, end)}) / ({beyond(measure, ('',), start, end)})",
-                         unit="percent", period=f"{name(start)} to {name(end)}", **mixed)
+    def cents(measure, categories, total, start, end, when, source):
+        """Cents of every added dollar. Shown as a count because a percent reads like a raise."""
+        marks = ", ".join("?" * len(categories))
+        added = f"SELECT SUM(CASE period WHEN '{end}' THEN value ELSE -value END) FROM figures WHERE government_id = 'wa' AND measure_id = ? AND period IN ('{start}', '{end}')"
+        return db.figure(f"SELECT 100.0 * ({added} AND category IN ({marks})) / ({added} AND category = ?)", measure, *categories, measure, total,
+                         unit="count", period=when, **source)
 
-    def income_share(period):
-        return db.figure(f"SELECT 100.0 * ({ONE}) / ({ONE})", ALL, "", period, "personal_income", "", period,
-                         unit="percent", exact=True, period=f"year ending June {name(period)}", **source)
+    def pair(measure, first, second, period, **source):
+        return db.figure(f"SELECT ({ONE}) + ({ONE})", measure, first, period, measure, second, period, unit="usd", period=year[period], **source)
 
-    def jobs_rate(period):
-        return db.figure(f"SELECT 10000.0 * ({ONE}) / ({ONE})", "state_fte", "", period, "population_april", "", period,
-                         unit="count", period=f"year ending June {name(period)}", **source)
-
-    drop = f"(({ONE}) - ({ONE}))"
-    budget = {"source_id": "state_operating_budget", "period": "July 2025 to June 2027"}
+    change = f"SELECT ({ONE}) - ({ONE})"
+    types = dict(start=BEFORE, end=AFTER, when="2017-19 to 2023-25", source=detail)
     figures = {
-        "spent": db.figure(ONE, ALL, "", last, unit="usd", period="July 2025 to June 2026", **source),
-        "rose": rate(ALL, "", first, last),
-        "extra": extra_dollars(ALL, ("",), first, last),
-        "extra_seattle": db.figure(beyond(ALL, ("",), first, last, "cpi_seattle"), unit="usd", period="2014 to 2026", **mixed),
-        "care_share": extra_share(ALL, ("Human services",), first, last),
-        "care_extra": extra_dollars(ALL, ("Human services",), first, last),
-        "care_extra_2015": extra_dollars(ALL, ("Human services",), "FY2015", last),
-        "school_extra": extra_dollars(ALL, ("Education",), first, last),
-        "general_rose": rate(ALL, "General government", first, last),
-        "general_then": db.figure(ONE, ALL, "General government", first, unit="usd", period="year ending June 2014", **source),
-        "general_now": db.figure(ONE, ALL, "General government", last, unit="usd", period="year ending June 2026", **source),
-        "income_then": income_share(first),
-        "income_now": income_share(last),
-        "income_peak": income_share("FY2010"),
-        "federal": db.figure(f"SELECT 100.0 * ({ONE}) / ({ONE})", "governmental_revenue", "Federal grants", last, "governmental_revenue", "", last,
-                             unit="percent", period="year ending June 2026", **source),
-        "authority": db.figure(ONE, "operating_total_revised_agency", "Washington State Health Care Authority", "2025-27", unit="usd", **budget),
-        "authority_share": db.figure(f"SELECT 100.0 * ({ONE}) / (SELECT SUM(value) FROM figures WHERE measure_id = 'operating_total_revised' AND {AREA})",
-                                     "operating_total_revised_agency", "Washington State Health Care Authority", "2025-27", unit="percent", **budget),
-        "state_paid": db.figure(f"SELECT 100.0 * (SELECT SUM(value) FROM figures WHERE measure_id = 'operating_outlook_revised' AND {AREA}) "
-                                f"/ (SELECT SUM(value) FROM figures WHERE measure_id = 'operating_total_revised' AND {AREA})", unit="percent", **budget),
-        "children_rose": rate("operating_total_revised_agency", "Department of Children, Youth, and Families", "2019-21", "2025-27", **budget),
-        "insurance": db.figure(ONE, "operating_dcyf_liability_premium", "", "2025-27", unit="usd", **budget),
-        "budget_rose": rate("operating_total_revised", "", "2019-21", "2025-27", **budget),
-        "dshs_rose": rate(LAWMAKERS, CARE[0], first, "FY2025"),
-        "others_rose": rate(LAWMAKERS, CARE[1], first, "FY2025"),
-        "law_rose": rate(LAWMAKERS, "", first, "FY2025"),
-        "all_rose_2025": rate(ALL, "", first, "FY2025"),
-        "law_care": extra_share(LAWMAKERS, CARE, first, "FY2025"),
-        "law_school": extra_share(LAWMAKERS, ("Public schools",), first, "FY2025"),
-        "law_care_2019": extra_share(LAWMAKERS, CARE, "FY2019", "FY2025"),
-        "from_state": db.figure(f"SELECT 100.0 * ({beyond(LAWMAKERS, CARE, first, 'FY2025')}) / ({beyond(BUDGETED, CARE, first, 'FY2025')})",
-                                unit="percent", period="2014 to 2025", **source),
-        "state_levy": db.figure(f"SELECT ({ONE}) - ({ONE})", "property_tax_billed", "State schools", "2018", "property_tax_billed", "State schools", "2017",
-                                unit="usd", period="2017 to 2018", source_id="property_tax"),
-        "local_levy": db.figure(f"SELECT ({ONE}) - ({ONE})", "property_tax_billed_by_type", "School enrichment levies", "2018",
-                                "property_tax_billed_by_type", "School enrichment levies", "2019", unit="usd", period="2018 to 2019", source_id="property_tax"),
-        "home_care": rate("home_care_clients", "", "FY2020", last),
-        "students": db.figure(f"SELECT -100.0 * (({ONE}) / ({ONE}) - 1)", "common_school_fte", "", "2025-26", "common_school_fte", "", "2019-20",
-                              unit="percent", exact=True, period="2019-20 to 2025-26", **source),
-        "people": rate("population_april", "", "FY2020", last, source_id="prices_and_incomes"),
-        "care_rose_2020": rate(ALL, "Human services", "FY2020", last),
-        "prices_2020": rate("cpi_us", "", "FY2020", last, source_id="prices_and_incomes", status="provisional"),
-        "adults_2020": db.figure(ONE, "medical_low_income_adults", "", "FY2020", unit="count", period="year ending June 2020", **source),
-        "adults_2023": db.figure(ONE, "medical_low_income_adults", "", "FY2023", unit="count", period="year ending June 2023", **source),
-        "adults_2024": db.figure(ONE, "medical_low_income_adults", "", "FY2024", unit="count", period="year ending June 2024", **source),
-        "jobs": db.figure(ONE, "state_fte", "", last, unit="count", period="July 2025 to June 2026", **source),
-        "jobs_rose": rate("state_fte", "", "FY2022", "FY2025"),
-        "jobs_fell": db.figure(f"SELECT 100.0 * {drop} / ({ONE})", "state_fte", "", "FY2025", "state_fte", "", last, "state_fte", "", "FY2025",
-                               unit="percent", exact=True, period="2025 to 2026", **source),
-        "colleges": db.figure(f"SELECT 100.0 * {drop} / {drop}", "state_fte", "Education", "FY2025", "state_fte", "Education", last,
-                              "state_fte", "", "FY2025", "state_fte", "", last, unit="percent", period="2025 to 2026", **source),
-        "rate_2008": jobs_rate("FY2008"), "rate_2014": jobs_rate(first), "rate_2022": jobs_rate("FY2022"),
-        "rate_2025": jobs_rate("FY2025"), "rate_2026": jobs_rate(last),
-        "last_year": rate(ALL, "", "FY2025", last, exact=True),
-        "last_keep": db.figure(f"SELECT 100.0 * ({kept_up('FY2025', last)} - 1)", unit="percent", exact=True, period="2025 to 2026",
-                               source_id="prices_and_incomes", status="provisional"),
+        # The bar at the top of the page reads "extra" and "care_extra".
+        "extra": db.figure(beyond(MAIN, ""), unit="usd", period=SPAN, **records),
+        "care_extra": db.figure(beyond(AGENCY, *CARE), unit="usd", period=SPAN, **detail),
+        "spent_then": spent(MAIN, "", FIRST, **records),
+        "spent_now": spent(MAIN, "", LAST, **records),
+        "added": db.figure(change, MAIN, "", LAST, MAIN, "", FIRST, unit="usd", period=SPAN, **records),
+        "explained": db.figure(f"SELECT ({ONE}) * ({kept_up()} - 1)", MAIN, "", FIRST, unit="usd", period=SPAN, **records),
+        "rose": rate(MAIN, **records),
+        "keep_up": db.figure(f"SELECT 100.0 * ({kept_up()} - 1)", unit="percent", period=SPAN, source_id="prices_and_incomes"),
+        "inflation": rate("cpi_us", source_id="prices_and_incomes"),
+        "people": rate("population_april", source_id="prices_and_incomes"),
+        "income_rose": rate("personal_income", source_id="prices_and_incomes"),
+        # Children and families.
+        "children_then": spent(AGENCY, "Children, Youth, and Families", FIRST, **detail),
+        "children_now": spent(AGENCY, "Children, Youth, and Families", LAST, **detail),
+        "early_cents": db.figure(f"SELECT 100.0 * (({ONE}) - ({ONE})) / (({ONE}) - ({ONE}))", "main_account_programs", EARLY, LAST, "main_account_programs", EARLY, FIRST,
+                                 AGENCY, "Children, Youth, and Families", LAST, AGENCY, "Children, Youth, and Families", FIRST, unit="count", period=SPAN, **agencies),
+        "early_all_then": spent("all_funds_programs", EARLY, FIRST, **agencies),
+        "early_all_now": spent("all_funds_programs", EARLY, LAST, **agencies),
+        "insurance": db.figure("SELECT SUM(amount) FROM payments WHERE agency = 'Children, Youth, and Families' AND subcategory = 'Insurance' AND fiscal_year = 2025",
+                               unit="usd", period=year[LAST], source_id="state_payments"),
+        "insurance_added": db.figure(ONE, "operating_dcyf_liability_premium", "", "2025-27", unit="usd", period="July 2025 to June 2027", source_id="state_operating_budget"),
+        # Health, long-term care and the rest.
+        "care_two_then": pair(AGENCY, "WA State Health Care Authority", "Long-Term Care", FIRST, **detail),
+        "care_two_now": pair(AGENCY, "WA State Health Care Authority", "Long-Term Care", LAST, **detail),
+        "health_then": spent(AGENCY, "WA State Health Care Authority", FIRST, **detail),
+        "health_now": spent(AGENCY, "WA State Health Care Authority", LAST, **detail),
+        "long_then": spent(AGENCY, "Long-Term Care", FIRST, **detail),
+        "long_now": spent(AGENCY, "Long-Term Care", LAST, **detail),
+        "food_then": spent(AGENCY, "Economic Services Administration", FIRST, **detail),
+        "food_now": spent(AGENCY, "Economic Services Administration", LAST, **detail),
+        # Everything else.
+        "commerce_then": spent(AGENCY, "Department of Commerce", FIRST, **detail),
+        "commerce_now": spent(AGENCY, "Department of Commerce", LAST, **detail),
+        "revenue_then": spent(AGENCY, "Department of Revenue", FIRST, **detail),
+        "revenue_now": spent(AGENCY, "Department of Revenue", LAST, **detail),
+        "offices_cents": db.figure(f"SELECT 100.0 * (({ONE}) - ({ONE}) + ({ONE}) - ({ONE})) / (({ONE}) - ({ONE}))",
+                                   *[p for m, c in ((AGENCY, "Department of Commerce"), (AGENCY, "Department of Revenue"), (MAIN, "Government operations"))
+                                     for y in (LAST, FIRST) for p in (m, c, y)], unit="count", period=SPAN, **detail),
+        "schools_now": spent(MAIN, "Public schools", LAST, **records),
+        "schools_up": rate(MAIN, "Public schools", **records),
+        # What it bought. These counts start in 2020.
+        "home_care": rate("home_care_clients", start="FY2020", **records),
+        "child_care": rate("child_care_households", start="FY2020", **records),
+        "people_2020": rate("population_april", start="FY2020", source_id="prices_and_incomes"),
+        # State jobs.
+        "jobs_up": rate("state_fte", **records),
+        "jobs_rest": db.figure(f"SELECT 100.0 * ((({ONE}) - ({ONE})) / (({ONE}) - ({ONE})) - 1)",
+                               *[p for y in (LAST, FIRST) for c in ("", UW) for p in ("state_staff_by_agency", c, y)], unit="percent", period=SPAN, **agencies),
+        "jobs_down": db.figure(f"SELECT 100.0 * (1 - ({ONE}) / ({ONE}))", "state_fte", "", "FY2026", "state_fte", "", LAST, unit="percent", period="2025 to 2026", **records),
+        # Every added dollar, by type.
+        "grant_cents": cents("state_spending_by_type", ["Grants, benefits and services for people"], "", **types),
+        "pay_cents": cents("state_spending_by_type", ["Pay", "Benefits for employees"], "", **types),
+        "contract_cents": cents("state_spending_by_type", ["Professional contracts"], "", **types),
+        "contracts_then": db.figure(ONE, "state_spending_by_type", "Professional contracts", BEFORE, unit="usd", period="July 2017 to June 2019", **detail),
+        "contracts_now": db.figure(ONE, "state_spending_by_type", "Professional contracts", AFTER, unit="usd", period="July 2023 to June 2025", **detail),
+        "uw_then": db.figure(ONE, "professional_contracts_by_agency", UW, BEFORE, unit="usd", period="July 2017 to June 2019", **agencies),
+        "uw_now": db.figure(ONE, "professional_contracts_by_agency", UW, AFTER, unit="usd", period="July 2023 to June 2025", **agencies),
+        # The same question with federal money.
+        "all_then": spent(ALL, "", FIRST, **records),
+        "all_now": spent(ALL, "", LAST, **records),
+        "all_rose": rate(ALL, **records),
     }
+
+    def value(measure, category, period):
+        return db.value(ONE, measure, category, period)
+
+    def grew(measure, category, start=FIRST, end=LAST):
+        return value(measure, category, end) - value(measure, category, start)
 
     # The words lean on these facts, so stop if one changes.
-    areas = [r["category"] for r in db.rows("SELECT DISTINCT category FROM figures WHERE measure_id = ? AND category <> ''", ALL)]
-    shares = {}
-    for year in range(2008, 2025):
-        parts = {a: db.value(beyond(ALL, (a,), f"FY{year}", last)) for a in areas}
-        if max(parts, key=parts.get) != "Human services":
-            raise AnswerError(f"human services is not the largest part from {year}")
-        shares[year] = 100 * parts["Human services"] / db.value(beyond(ALL, ("",), f"FY{year}", last))
-    if min(shares, key=shares.get) != 2014 and min(shares.values()) < figures["care_share"].value - 0.5:
-        raise AnswerError("another starting year gives human services a smaller share")
-    seattle = {a: db.value(beyond(ALL, (a,), first, last, "cpi_seattle")) for a in areas}
-    if max(seattle, key=seattle.get) != "Human services":
-        raise AnswerError("human services is not the largest part with Seattle prices")
-    if db.value(beyond(LAWMAKERS, ("Public schools",), "FY2019", "FY2025")) >= 0:
-        raise AnswerError("school spending beat prices and population since 2019; rewrite that section")
-    grew = {}
-    for category in AGENCIES:
-        before, now = (db.value(ONE, "operating_total_revised_agency", category, period) for period in ("2019-21", "2025-27"))
-        insured = figures["insurance"].value if category.startswith("Department of Children") else 0
-        grew[category] = (now - insured) / before
-        if insured and not 0.23 < insured / (now - before) < 0.27:
-            raise AnswerError("the insurance payment is no longer about a quarter of the increase")
-    if not max(grew, key=grew.get).startswith("Department of Children"):
-        raise AnswerError("another agency grew faster than Children, Youth, and Families without the insurance payment")
-    peak = db.rows("SELECT s.period FROM figures s JOIN figures i ON i.government_id = s.government_id AND i.period = s.period AND i.measure_id = 'personal_income' "
-                   "WHERE s.government_id = 'wa' AND s.measure_id = ? AND s.category = '' ORDER BY s.value / i.value DESC LIMIT 1", ALL)
-    if peak[0]["period"] != "FY2010":
-        raise AnswerError("the year with the highest share of income moved")
+    for start in range(2014, 2025):
+        parts = {"care": db.value(beyond(AGENCY, *CARE, start=f"FY{start}"))}
+        for row in db.rows("SELECT DISTINCT category FROM figures WHERE measure_id = ? AND category NOT IN ('', 'Social and Health Services', 'Other health and human services')", MAIN):
+            parts[row["category"]] = db.value(beyond(MAIN, row["category"], start=f"FY{start}"))
+        if max(parts, key=parts.get) != "care":
+            raise AnswerError(f"care is not the largest part of the growth from {start}")
+        if start == 2014 and not 0.9 < parts["Public schools"] / parts["care"] < 1:
+            raise AnswerError("from 2014 schools no longer grew almost as much as care")
+    federal = [r["category"] for r in db.rows("SELECT DISTINCT category FROM figures WHERE measure_id = ? AND category <> ''", ALL)]
+    if max(federal, key=lambda c: db.value(beyond(ALL, c))) != "Human services":
+        raise AnswerError("with federal money, human services no longer grew most")
+    if display(figures["all_rose"]) != display(figures["rose"]):
+        raise AnswerError("spending with and without federal money no longer rose by the same percentage")
+    if not figures["inflation"].value < figures["schools_up"].value < figures["keep_up"].value:
+        raise AnswerError("school spending is no longer between inflation and inflation with population growth")
+    if max((r["category"] for r in db.rows("SELECT category FROM figures WHERE measure_id = ? AND period = ? AND category <> '' ORDER BY value DESC LIMIT 1", MAIN, LAST))) != "Public schools":
+        raise AnswerError("schools are no longer the biggest cost")
+    if not 2.7 < figures["children_now"].value / figures["children_then"].value < 3.3:
+        raise AnswerError("the children's department no longer tripled")
+    early = {y: (value("main_account_programs", EARLY, f"FY{y}"), value("all_funds_programs", EARLY, f"FY{y}")) for y in range(2019, 2026)}
+    if not (early[2022][0] / early[2022][1] < 0.4 and early[2025][0] / early[2025][1] > 0.75):
+        raise AnswerError("the main account no longer took over child care from other money after 2022")
+    if early[2025][1] / early[2019][1] < 3.5:
+        raise AnswerError("child care and preschool no longer about quadrupled with federal money included")
+    if value(AGENCY, "Mental Health", LAST) / value(AGENCY, "Mental Health", FIRST) < 1.7 or value(AGENCY, "Department of Health", LAST) < 3.5 * value(AGENCY, "Department of Health", FIRST):
+        raise AnswerError("state hospitals or public health grew less than the page says")
+    staff = "state_staff_by_agency"
+    if not 0.31 < grew(staff, UW) / grew(staff, "") < 0.36:
+        raise AnswerError("the University of Washington is no longer about a third of the added jobs")
+    hospital = grew("university_staff_by_program", "Hospitals", BEFORE, AFTER) / grew("university_staff_by_program", "", BEFORE, AFTER)
+    if not 0.38 < hospital < 0.46:
+        raise AnswerError("hospitals are no longer about four in ten of the jobs the university added")
+    if (value("state_fte", "Education", LAST) - value("state_fte", "Education", "FY2026")) / (value("state_fte", "", LAST) - value("state_fte", "", "FY2026")) < 0.85:
+        raise AnswerError("the drop in state jobs in 2026 was no longer nearly all in education")
+    contracts = grew("professional_contracts_by_agency", UW, BEFORE, AFTER) / (figures["contracts_now"].value - figures["contracts_then"].value)
+    if not 0.45 < contracts < 0.55:
+        raise AnswerError("the university no longer reported about half of the rise in contracts")
+    elsewhere = [value("professional_contracts_by_agency", "", y) - value("professional_contracts_by_agency", UW, y) for y in (BEFORE, AFTER)]
+    if not 2.1 < elsewhere[1] / elsewhere[0] < 2.7:
+        raise AnswerError("contracts outside the university no longer more than doubled")
+    for y in ("FY2024", LAST):
+        if value(MAIN, "", y) <= value("outlook_cash_revenue", "", y):
+            raise AnswerError("the state no longer spent more than it collected every year since 2024")
+    if not figures["keep_up"].value < figures["income_rose"].value < figures["rose"].value:
+        raise AnswerError("incomes no longer grew by less than main account spending")
+    treatment = [sum(value("main_account_programs", f"Health Care Authority / {c}", y) for c in ("Mental Health", "Alcohol And Substance Abuse")) for y in (FIRST, LAST)]
+    if treatment[1] < 2.1 * treatment[0]:
+        raise AnswerError("mental health and drug treatment no longer more than doubled")
+    covered = {y: sum(value(m, "", f"FY{y}") for m in ("medical_families", "medical_aged_disabled")) for y in (2020, 2023, 2025)}
+    if not covered[2020] < covered[2025] < covered[2023]:
+        raise AnswerError("the number of people on Apple Health no longer jumped and then fell")
+    if not 1.9 < figures["jobs_rest"].value / figures["people"].value < 2.4 or not figures["jobs_up"].value > 2 * figures["people"].value:
+        raise AnswerError("state jobs no longer grew about twice as fast as the population")
+    if not value(AGENCY, "Economic Services Administration", LAST) > 2.5 * value(AGENCY, "Economic Services Administration", FIRST):
+        raise AnswerError("food and cash help grew less than the page says")
 
-    def yearly(label, measure, start=first, end=last, category=""):
-        series = db.series(label, "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = ? AND category = ? "
-                           "AND period_type = 'fiscal_year' AND period BETWEEN ? AND ? ORDER BY period", measure, category, start, end)
-        return Series(label, [Point(name(p.label), p.value) for p in series.points])
+    care = sorted((Point(label, db.value(beyond(AGENCY, category)), highlight=True, part_of=GROUP) for category, label in CARE.items()), key=lambda p: -p.value)
+    others = sorted((Point(label, db.value(beyond(measure, category))) for label, measure, category in OTHERS), key=lambda p: -p.value)
+    learning = Point("Schools and colleges", db.value(beyond(MAIN, "Public schools", "Higher education", "Other education")))
+    rest = figures["extra"].value - sum(p.value for p in (*care, *others, learning))
+    if abs(sum(p.value for p in care) - figures["care_extra"].value) > 1 or not 0 < rest < 4e8 or not 0 < learning.value < 2e8:
+        raise AnswerError("the pieces of the extra spending changed; look at the first chart again")
 
-    def pace(title, label, measure, end, note, sources):
-        return Chart("pace", title, "usd", [yearly(label, measure, end=end)], sources, note=note,
-                     prices=yearly("Prices", "cpi_us", end=end), people=yearly("People", "population_april", end=end))
-
-    start_total, end_total = db.value(ONE, ALL, "", first), db.value(ONE, ALL, "", last)
-    prices = start_total * (db.value(f"SELECT {ratio('cpi_us', first, last)}") - 1)
-    people = start_total * (db.value(f"SELECT {kept_up(first, last)}") - 1) - prices
-    named = {"Human services": "Human services, beyond inflation and population growth", "Education": "Education, beyond inflation and population growth", "General government": "General government, beyond inflation and population growth"}
-    steps = [Point("2014", start_total, note="Total"), Point("Inflation", prices), Point("More people", people),
-             *(Point(label, db.value(beyond(ALL, (area,), first, last)), highlight=area == "Human services") for area, label in named.items()),
-             Point("Everything else, beyond that", db.value(beyond(ALL, tuple(a for a in areas if a not in named), first, last))),
-             Point("2026", end_total, note="Total")]
-    if abs(sum(p.value for p in steps[:-1]) - end_total) > 3e6:
-        raise AnswerError("the parts do not add up to the change in spending")
-
-    def agency(category, period):
-        return db.value(ONE, "operating_total_revised_agency", category, period)
-
-    inside = [Point(label, agency(category, "2025-27"), highlight=label == "Health Care Authority", sub=does) for category, (label, does) in AGENCIES.items()]
-    whole = db.value(f"SELECT SUM(value) FROM figures WHERE measure_id = 'operating_total_revised' AND {AREA}")
-    inside.append(Point("Everything else", whole - sum(p.value for p in inside), sub="workers' compensation, job services, veterans"))
-    if inside[-1].value > inside[3].value:
-        raise AnswerError("the agencies left out are too large to lump together")
+    steps = [Point("2019", figures["spent_then"].value, note="Total"), Point("Inflation and more residents", figures["explained"].value),
+             Point(GROUP, figures["care_extra"].value, highlight=True), Point("Everything else", figures["extra"].value - figures["care_extra"].value),
+             Point("2025", figures["spent_now"].value, note="Total")]
+    if abs(sum(p.value for p in steps[:-1]) - steps[-1].value) > 1:
+        raise AnswerError("the steps do not add up to 2025 spending")
 
     served = []
-    for measure, label, words, kind, end in SERVED:
-        start = "FY2020" if kind == "fiscal_year" else "2019-20"
-        before, now = db.value(ONE, measure, "", start), db.value(ONE, measure, "", end)
-        served.append(Point(label, 100 * (now / before - 1), sub=f"{before:,.0f} to {now:,.0f} {words}", highlight=measure == "home_care_clients"))
+    for measure, label, words, start, end in SERVED:
+        before, now = value(measure, "", start), value(measure, "", end)
+        served.append(Point(label, 100 * (now / before - 1), sub=f"{before:,.0f} to {now:,.0f} {words}", highlight=measure in ("home_care_clients", "child_care_households")))
     served.sort(key=lambda p: -p.value)
 
-    def since(label, measure, start="FY2008"):
-        points = yearly(label, measure, start=start).points
-        return Series(label, [Point(p.label, 100 * (p.value / points[0].value - 1)) for p in points])
+    def jobs(*names):
+        return sum(grew(staff, n) for n in names)
 
-    def wave(label, categories):
-        return Series(label, [Point(str(y), db.value(beyond(LAWMAKERS, categories, first, f"FY{y}"))) for y in range(2014, 2026)])
+    social = ("Mental Health", "Long-Term Care", "Developmental Disabilities", "Economic Services Administration", "Administration/Support Svcs", "Special Commitment Center",
+              "Consolidated Field Services", "Vocational Rehabilitation", "Information System Services")
+    colleges = ("Community/Technical College System", "Washington State University", "Western Washington University", "Eastern Washington University",
+                "Central Washington University", "The Evergreen State College", "Student Achievement Council")
+    outdoors = ("Dept of Fish and Wildlife", "Department of Natural Resources", "Department of Ecology", "State Parks and Recreation Comm")
+    offices = ("Office of the Attorney General", "Department of Commerce", "Office of Financial Management", "Department of Revenue", "Dept of Enterprise Services")
+    roads = ("Department of Transportation", "Washington State Patrol", "Department of Licensing")
+    hired = [
+        Point(UW, jobs(UW), highlight=True), Point("Other public colleges", jobs(*colleges)), Point("Social and Health Services", jobs(*social), sub="state hospitals, long-term care, food and cash help"),
+        Point("State lawyers, budget, housing and tax offices", jobs(*offices)),
+        Point("Forests, fish, parks and environment", jobs(*outdoors)), Point("Public health", jobs("Department of Health")),
+        Point("Children, Youth, and Families", jobs("Children, Youth, and Families")), Point("Roads, ferries and State Patrol", jobs(*roads)),
+    ]
+    hired.sort(key=lambda p: -p.value)
+    hired.append(Point("Everything else", grew(staff, "") - sum(p.value for p in hired), sub="unemployment and paid leave, prisons, health coverage, courts"))
+    if max(social, key=lambda n: grew(staff, n)) != "Mental Health":
+        raise AnswerError("state hospitals no longer added the most jobs in Social and Health Services")
 
-    income = db.series("Share of income", "SELECT s.period, 100.0 * s.value / i.value FROM figures s JOIN figures i ON i.government_id = s.government_id "
-                       "AND i.period = s.period AND i.measure_id = 'personal_income' WHERE s.government_id = 'wa' AND s.measure_id = ? AND s.category = '' ORDER BY s.period", ALL)
+    kinds = {"Grants, benefits and services for people": ["Grants, benefits and services for people"], "Pay and benefits for state workers": ["Pay", "Benefits for employees"],
+             "Goods and other services": ["Goods and other services"], "Outside experts": ["Professional contracts"], "Debt payments": ["Debt payments"]}
+    total = grew("state_spending_by_type", "", BEFORE, AFTER)
+    dollar = [Point(label, 100 * sum(grew("state_spending_by_type", k, BEFORE, AFTER) for k in names) / total,
+                    highlight=label.startswith(("Pay", "Outside"))) for label, names in kinds.items()]
+    dollar.append(Point("Everything else", 100 - sum(p.value for p in dollar)))
+    if not 0 < dollar[-1].value < 3:
+        raise AnswerError("the types of spending changed; look at the chart again")
+
     charts = {
-        "all": pace("Total state spending, federal money included", "Total spending", ALL, last,
-                    "Years end in June. Leaves out programs that support themselves, such as unemployment insurance and the lottery. "
-                    "The 2026 comparison is provisional because October 2025 prices were never published.",
-                    ["state_history", "prices_and_incomes"]),
-        # The unit is "count" with a percent sign because percent labels are rounded to whole numbers, and 11.6 and 11.9 would both
-        # read 12%. Columns, because the label at the end of a line is always rounded.
-        "income": Chart("columns", "Total state spending as a percentage of all residents' income", "count",
-                        [Series("Share of income", [Point(name(p.label), p.value, highlight=p.label in (first, last)) for p in income.points])],
-                        ["state_history", "prices_and_incomes"], noun="Year ending in June", suffix="%",
-                        note="Income is before taxes. It counts wages, business income, investments and benefits, but not capital gains."),
-        "parts": Chart("steps", "How yearly total spending grew from 2014 to 2026", "usd", [Series("Total spending", steps)],
-                       ["state_history", "prices_and_incomes"],
-                       note="\"Beyond that\" means growth beyond what inflation and population growth would explain. Education includes public colleges."),
-        "inside": Chart("bars", "The two-year budget for human services, July 2025 to June 2027", "usd", [Series("Budget", inside)],
-                        ["state_operating_budget"], noun="Agency",
-                        note="This is a budget, not money already spent. It includes federal money."),
-        "lawmakers": pace("Spending from the main accounts", "Spending from the main accounts", LAWMAKERS, "FY2025",
-                          "Years end in June. Leaves out federal money. 2025 is the last year with final records by area.", ["state_history", "prices_and_incomes"]),
-        "waves": Chart("lines", "Growth in the main accounts since 2014, beyond inflation and population growth", "usd",
-                       [wave("Human services", CARE), wave("K-12 schools", ("Public schools",))], ["state_history", "prices_and_incomes"],
-                       lead="Human services", noun="Year ending in June"),
-        "served": Chart("bars", "How enrollment and caseloads changed from 2020 to 2026", "percent", [Series("Change", served)], ["state_history"],
-                        plus=True, noun="Service", note="Yearly averages. Some programs count people and others count households. Child care ends in 2025, the last year with a final count."),
-        "jobs": Chart("lines", "Percent change since 2008 in paid state work and in population", "percent",
-                      [since("Paid state work", "state_fte"), since("Population", "population_april")], ["state_history", "prices_and_incomes"],
-                      lead="Paid state work", plus=True, noun="Year ending in June",
-                      note="Work is counted as full-time jobs, so two half-time jobs count as one. Local school staff are not included."),
+        "reasons": Chart("bars", "Where the main account's extra {extra} went: 2025 spending beyond what inflation and population growth explain since 2019", "usd",
+                         [Series("Extra spending", [*care, *others, learning, Point("Everything else", rest)])],
+                         ["state_spending_detail", "state_history", "prices_and_incomes"],
+                         note="The blue bars, from child care to state mental hospitals, add up to care and other help for people. Everything else includes prisons, courts and debt payments. Rounded amounts may not add up exactly."),
+        "parts": Chart("steps", "How yearly spending from the state's main account grew from 2019 to 2025", "usd", [Series("Main account", steps)],
+                       ["state_history", "state_spending_detail", "prices_and_incomes"],
+                       note="Leaves out federal money. Rounded amounts may not add up exactly."),
+        "early": Chart("columns", "Main account spending on child care and preschool", "usd",
+                       [db.series("Main account", "SELECT SUBSTR(period, 3), value FROM figures WHERE government_id = 'wa' AND measure_id = 'main_account_programs' "
+                                  "AND category = ? AND period BETWEEN ? AND ? ORDER BY period", EARLY, FIRST, LAST)],
+                       ["state_agency_detail"], noun="Year ending in June", note="Not adjusted for inflation. Leaves out federal money."),
+        "served": Chart("bars", "Change from 2020 to 2025 in how many people get care and other help", "percent", [Series("Change", served)], ["state_history"],
+                        plus=True, noun="Service", note="Yearly averages, whatever money paid for them. Counts made the same way start in 2020."),
+        "jobs": Chart("bars", "Where the added state jobs were, 2019 to 2025", "count", [Series("Jobs added", hired)], ["state_agency_detail"], noun="Agency",
+                      note="Full-time jobs worked over the year, whatever money pays for them. School district staff are not included."),
+        "types": Chart("bars", "Cents of every added dollar of state spending", "count", [Series("Cents", dollar)], ["state_spending_detail"], noun="Type of spending",
+                       suffix="¢", note="All day-to-day state spending, federal money included. Compares the two years that ended in June 2019 with the two that ended in June 2025."),
     }
-
-    return PageData(
-        topic="state",
-        figures=figures,
-        charts=charts,
-    )
+    return PageData(topic="state", figures=figures, charts=charts)

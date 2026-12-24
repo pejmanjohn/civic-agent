@@ -99,8 +99,8 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'year_spending').value, f(a, 'staff').value, 'usd', `Short by ${f(a, 'staff').period.replace(/ \d+,/, '')}`, 'Covered', `The width of this page is **${f(a, 'year_spending').display}**, what the state's main account would spend from ${f(a, 'year_spending').period}. The blue part is how far short it would be.`),
   },
   'what-the-state-spends-more-on': {
-    quick: 'Mostly human services, such as health coverage and long-term care.',
-    bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Human services', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state spent in ${f(a, 'extra').period.slice(-4)} than inflation and population growth explain since ${f(a, 'extra').period.slice(0, 4)}. Human services are blue.`),
+    quick: 'Mostly care and other help for people, such as child care, health coverage and long-term care.',
+    bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Care and other help for people', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state's main account spent in ${f(a, 'extra').period.slice(-4)} than inflation and population growth explain since ${f(a, 'extra').period.slice(0, 4)}. Care and other help for people is blue.`),
   },
   'is-crime-going-up': {
     quick: 'Property crime is at its lowest in at least {years} years.',

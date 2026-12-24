@@ -109,7 +109,7 @@ The school number covers 2017-18 to 2025-26. Most of the added state jobs were i
 
 Was any of it wasted? These records can't tell you. They show what the money paid for, not whether it was spent well. The State Auditor checks some programs each year and publishes what it finds.
 
-Two other pages go deeper: [where the school money went](/answers/fewer-students-more-spending), and [what the state is spending more on](/answers/what-the-state-spends-more-on).
+Two other pages go deeper: [where the school money went](/answers/fewer-students-more-spending), and [where the state added jobs](/answers/what-the-state-spends-more-on#did-state-government-itself-get-bigger).
 
 ## So how big is the shortfall?
 Part: Where things stand
