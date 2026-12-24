@@ -253,6 +253,7 @@ class _Checker:
             if meta.get("measures"):
                 self.fix("source", *self.in_source('"none"'), "This says there is no such record, and also has figures.",
                          'Take out "none" or the figures.')
+            self.look("none", *self.in_source('"none"'), f"No machine checked that the page says this: \"{str(meta['none'])[:200]}\"", "Open the page and find the sentence that says so.")
         for label, why in (meta.get("not_private") or {}).items() if isinstance(meta.get("not_private"), dict) else ():
             if not isinstance(why, str) or len(why) < 10:
                 self.fix("private", *self.in_source('"not_private"'), "A cleared name has no reason beside it.",
@@ -660,6 +661,7 @@ class _Checker:
 
     def _entries(self):
         seen = set()
+        hosts, known = _hosts_of(self.place), {_host(d["url"]) for d in self.documents.values() if not download.address_problem(d.get("url"))}
         for row in self.source.entries:
             at = (row.file, row.line)
             if not row["id"] or row["id"] in seen:
@@ -689,6 +691,9 @@ class _Checker:
             self._address_text("url", row["url"], *at)
             if not row["url"]:
                 self.fix("entry", *at, "This entry has no link.", "Add the official page or document.")
+            elif not self.trusted and not download.address_problem(row["url"]) and _host(row["url"]) not in known and not _is_official(_host(row["url"]), hosts):
+                self.look("host", *at, f"This entry sends people to {_host(row['url'])}, which isn't a government address or the website of its document.",
+                          "Link to the official page.")
             if row["doc"] not in self.documents and not self.older:
                 self.fix("entry", *at, f'"{row["doc"][:40]}" isn\'t a document in proof.json.' if row["doc"] else "This entry names no document.",
                          "Put the document's id in the doc column.")
