@@ -20,6 +20,21 @@ Run `python3 pipeline/answers.py <slug>`. It prints the page as a reader will se
 7. **Stops the wrong conclusion** at the point where a reader might draw it, in one plain sentence.
 8. **Ends honestly:** `how_we_know` in three or four short points, and `not_found` for what we looked for and could not establish.
 
+## Make it easy to follow
+
+Most readers have never seen a budget. These rules came from testing one page on about 100 cold readings.
+
+- **Answer the next "why" right away.** "Tax money poured in" leaves people asking why. Say it in the same breath: many services were shut, so people bought things, and Washington taxes things.
+- **Name the pot.** Every amount says which account it is in, for what date, and whose number it is. Use one name for each account from start to finish. Never bring in a new account just to be complete. Put it in the notes.
+- **Tell it in order.** How we got here, where things stand, what can be done. Group the sections with `Part:`.
+- **Start a long page with a short version.** Five or six numbered steps, each with its reason.
+- **One or two numbers to a section.** Move the accounting to **How we know**.
+- **Do not let two numbers clash.** People add up what they see. If a sum looks wrong because of rounding, or two amounts happen to match, say so right there or leave one out.
+- **Shorten the bold answers.** They sit in a narrow column, and four lines is plenty.
+- **Check the facts again after simplifying.** Plain words can turn a true sentence into a false one.
+
+To test a page, give its text to several people or models that have not seen it, with the instructions in [cold-read.md](cold-read.md). Use the list of places where they got lost, not the score. Strict readers rarely go above 8 out of 10, even for a few plain paragraphs.
+
 ## Words
 
 - Write for someone who is curious and smart and has never read a budget. Explain a term the first time or do without it. "The year ending June 2028" is better than "FY2028" in a sentence.

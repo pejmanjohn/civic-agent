@@ -14,7 +14,8 @@
     "check:data": "node scripts/check-data.mjs",
     "check:pace": "node scripts/check-pace.mjs && node scripts/check-charts.mjs",
     "check:text": "node scripts/check-text.mjs",
-    "check:layout": "scripts/check-layout.sh"
+    "check:layout": "scripts/check-layout.sh",
+    "check:pickers": "scripts/check-pickers.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

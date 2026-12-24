@@ -72,6 +72,14 @@
     "unit": "usd"
   },
   {
+    "basis": "proposed_budget",
+    "definition": "The rounded total above the second bar on page 11. It covers the shortfall and about $355 million for reserves.",
+    "id": "ofm_shortfall_covered",
+    "label": "Governor's approximate total response through FY2028",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
     "basis": "forecast",
     "definition": "Money carried into the period. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
     "id": "outlook_opening",
@@ -240,6 +248,22 @@
     "unit": "usd"
   },
   {
+    "basis": "filed_actual",
+    "definition": "Ending balance of the funds in the four-year budget outlook, after transfers in and out. Excludes the rainy day fund and the Washington Rescue Plan Transition Account, which held $1.0 billion in June 2022, $2.1 billion in June 2023 and $798 million in June 2024. Each year is taken from an outlook published after that year closed. The list of funds grew in 2020 and 2022.",
+    "id": "june_balance",
+    "label": "Money left in the state's main accounts each June",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Washington Rescue Plan Transition Account ending balance. Set aside from the main accounts in 2021 and 2023 and moved back in 2024 and 2025. Add it to neither the June balance nor the rainy day fund.",
+    "id": "rescue_plan_reserve",
+    "label": "Money in the separate pandemic reserve each June",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
     "basis": "proposed_budget",
     "definition": "Money carried into the period. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
     "id": "governor_opening",
@@ -332,6 +356,14 @@
     "definition": "Ending balance plus the rainy day fund, subject to rounding. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
     "id": "governor_reserves",
     "label": "Total reserves (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Transfers in the 2025-27 budget, from the governor's December 2026 balance sheet, lines BSA Transfers and Enacted Fund Transfers. Leaves out the yearly deposit to the rainy day fund and proposed transfers.",
+    "id": "moved_into_main_accounts",
+    "label": "Money moved into the state's main accounts",
     "source_id": "state_outlook",
     "unit": "usd"
   }

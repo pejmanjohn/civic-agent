@@ -95,13 +95,8 @@ const last = <T>(list: T[]) => list.at(-1)!;
 export const choices: Record<string, Choices> = {
   /* ---------- the long answers ---------- */
   'why-washington-has-a-deficit': {
-    quick: (a) => `It has been spending more than it takes in. Legislative staff expect it to be {staff} short by ${f(a, 'staff').period.replace(/ \d+,/, '')}.`,
-    charts: {
-      gap: () => ({ forecast: { from: '2027' } }),
-      walk: (c) => points(c, (p) => ({ highlight: p === last(c.series[0].points) })),
-      ahead: () => ({ forecast: { from: 'June 2027' } }),
-    },
-    bar: (a) => part(f(a, 'year_spending').value, f(a, 'staff').value, 'usd', `Short by ${f(a, 'staff').period.replace(/ \d+,/, '')}`, 'Covered', `The width of this page is **${f(a, 'year_spending').display}**, what the state's main accounts would spend from ${f(a, 'year_spending').period}. The blue part is how much legislative staff expect them to be short.`),
+    quick: (a) => `It spends more than it collects, and the money left over from better years is running out. It would be {staff} short by ${f(a, 'staff').period.replace(/ \d+,/, '')}.`,
+    bar: (a) => part(f(a, 'year_spending').value, f(a, 'staff').value, 'usd', `Short by ${f(a, 'staff').period.replace(/ \d+,/, '')}`, 'Covered', `The width of this page is **${f(a, 'year_spending').display}**, what the state's main account would spend from ${f(a, 'year_spending').period}. The blue part is how far short it would be.`),
   },
   'what-the-state-spends-more-on': {
     quick: 'Mostly human services, such as health coverage and long-term care.',

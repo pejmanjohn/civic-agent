@@ -63,6 +63,41 @@ class PageTest(unittest.TestCase):
                 with self.assertRaisesRegex(AnswerError, rf"page\.md:{line}:"):
                     build_answer(self.folder, self.db)
 
+    def test_parts_steps_and_quiz(self):
+        convert(self.root, self.db, write=True)
+        page = self.page.read_text().replace("Some text.", """Some text.
+
+1. First it cost {cost}.
+
+2. Then it stopped.
+
+## Do you have it?
+Part: The end
+Contents: Check yourself
+
+? What did it cost?
+- Nothing.
+* It cost {cost}.
+= We counted it.""")
+        self.page.write_text(page)
+        answer = build_answer(self.folder, self.db)
+        check(answer, {"test"})
+        self.assertEqual(answer.body[2], {"steps": ["First it cost {cost}.", "Then it stopped."]})
+        self.assertEqual(answer.body[3]["part"], "The end")
+        self.assertEqual(answer.body[4], {"quiz": [{"question": "What did it cost?", "choices": ["Nothing.", "It cost {cost}."],
+                                                    "right": 1, "why": "We counted it."}]})
+        for good, bad, words in [
+            ("* It cost {cost}.", "- It cost {cost}.", "mark the right one"),
+            ("- Nothing.", "* Nothing.", "only one choice"),
+            ("= We counted it.", "", "needs a line starting with ="),
+            ("- Nothing.", "- It cost $5.", "typed number"),
+            ("1. First it cost {cost}.", "1. First it cost $5.", "typed number"),
+        ]:
+            self.page.write_text(page.replace(good, bad))
+            with self.assertRaises(AnswerError) as caught:
+                build_answer(self.folder, self.db)
+            self.assertIn(words, str(caught.exception))
+
     def test_never_overwrite_an_edit(self):
         self.page.write_text("Keep this edit.")
         with self.assertRaisesRegex(AnswerError, "already has"):

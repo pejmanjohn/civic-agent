@@ -11,6 +11,7 @@ npm run check:data     # our number words match the pipeline's
 npm run check:pace     # the keep-up arithmetic, and the rules every chart shares
 npm run check:text     # every built page: broken links, unfilled figures, long dashes, bad data, one h1, under 150 KB
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
+npm run check:pickers  # every blank in a question: opens, picks, types and leaves. Needs agent-browser and npm run serve.
 DESIGN=1 npm run build:fast   # also makes /design (every component) and /design-deep (a long answer)
 ```
 

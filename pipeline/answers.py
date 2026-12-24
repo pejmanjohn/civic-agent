@@ -185,7 +185,9 @@ class Answer:
     answer: str          # one or two sentences with the number in them
     figures: dict[str, Figure]
     # {"text"}, {"chart"}, {"place"} or {"heading"}. A heading with an "answer" is a small
-    # question and answer of its own. Optional: "key" (the blue figure) and "contents" (short name).
+    # question and answer of its own. Optional: "key" (the blue figure), "contents" (short name) and
+    # "part" (names a group of sections, starting here). {"steps"} is a numbered list and {"quiz"} holds
+    # multiple-choice questions.
     body: list[dict]
     charts: dict[str, Chart]
     leaves_out: list[str]
@@ -234,7 +236,9 @@ PLACEHOLDER = re.compile(r"\{([a-z0-9_]+)\}")
 def check(answer: Answer, source_ids: set[str]) -> None:
     errors = []
     prose = [answer.answer, *answer.leaves_out, *(b["text"] for b in answer.body if "text" in b)]
-    prose += [b[part] for b in answer.body for part in ("heading", "answer", "contents") if part in b]
+    prose += [b[part] for b in answer.body for part in ("heading", "answer", "contents", "part") if part in b]
+    prose += [text for b in answer.body for text in b.get("steps", ())]
+    prose += [text for b in answer.body for q in b.get("quiz", ()) for text in (q["question"], *q["choices"], q["why"])]
     prose += [text for chart in answer.charts.values() for text in (chart.title, chart.note)]
     prose += [chart.ref["label"] for chart in answer.charts.values() if chart.ref]
     errors += [f"chart {key}: the site does not fill in {{figures}} in a ref label"
@@ -413,7 +417,7 @@ LISTS = {
     "Related pages": "related",
     "Dates and other fixed labels": "literals",
 }
-SECTION_FIELDS = {"Contents: ": "contents", "Key: ": "key", "> ": "answer"}
+SECTION_FIELDS = {"Contents: ": "contents", "Part: ": "part", "Key: ": "key", "> ": "answer"}
 
 
 def read_page(path: Path, data: PageData) -> Answer:
@@ -430,6 +434,7 @@ def read_page(path: Path, data: PageData) -> Answer:
     body = []
     answer = ""
     section = None
+    quiz = None
     lists = False
     current = None
     seen = set()
@@ -440,6 +445,8 @@ def read_page(path: Path, data: PageData) -> Answer:
         if not line:
             continue
         if line == "---" and not lists:
+            if quiz:
+                fail(number, "The last question needs a line starting with = to explain the answer.")
             lists = True
             continue
         if lists:
@@ -470,6 +477,8 @@ def read_page(path: Path, data: PageData) -> Answer:
             prose.append((number, line))
             continue
         if line.startswith("## ") and line[3:].strip():
+            if quiz:
+                fail(number, "The last question needs a line starting with = to explain the answer.")
             section = {"heading": line[3:].strip()}
             body.append(section)
             prose.append((number, section["heading"]))
@@ -491,6 +500,39 @@ def read_page(path: Path, data: PageData) -> Answer:
                 fail(number, "Use the Key figure in this section answer or change the key.")
             continue
         section = None
+        if line.startswith("? ") and line[2:].strip():
+            quiz = {"question": line[2:].strip(), "choices": [], "right": None, "why": ""}
+            if body and "quiz" in body[-1]:
+                body[-1]["quiz"].append(quiz)
+            else:
+                body.append({"quiz": [quiz]})
+            prose.append((number, quiz["question"]))
+            continue
+        if quiz and line.startswith(("- ", "* ", "= ")):
+            words = line[2:].strip()
+            if line.startswith("= "):
+                if len(quiz["choices"]) < 2 or quiz["right"] is None:
+                    fail(number, "Before the explanation, give at least two choices and mark the right one with *.")
+                quiz["why"] = words
+                quiz = None
+            else:
+                if line.startswith("* "):
+                    if quiz["right"] is not None:
+                        fail(number, "Mark only one choice with *.")
+                    quiz["right"] = len(quiz["choices"])
+                quiz["choices"].append(words)
+            prose.append((number, words))
+            continue
+        step = re.fullmatch(r"\d+\. (.+)", line)
+        if step and not quiz:
+            if body and "steps" in body[-1]:
+                body[-1]["steps"].append(step.group(1))
+            else:
+                body.append({"steps": [step.group(1)]})
+            prose.append((number, step.group(1)))
+            continue
+        if quiz:
+            fail(number, "Finish the question first. Give choices starting with - or *, then a line starting with = to explain.")
         if line.startswith("["):
             marker = re.fullmatch(r"\[(chart|place): ([a-zA-Z0-9_-]+)\]", line)
             if not marker:

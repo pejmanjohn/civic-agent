@@ -49,7 +49,7 @@ const count = answers().length;
   <div class="wrap front">
     <section class="lead" aria-labelledby="lead-q">
       <QA as="h1" id="lead-q" size="big" class="lead-q" question={lead.question} answer={answerParts(lead, true)} href={`/answers/${lead.slug}`} />
-      <Chart chart={drawn(lead, 'gap')} />
+      <Chart chart={drawn(lead, 'left')} />
       <div class="then">
         {next?.answer && <p class="dek">{next.answer.map((p) => <Fragment set:html={rich(p.text)} />)}</p>}
         <p class="links"><a class="btn" href={`/answers/${lead.slug}`}>Read the whole answer</a></p>

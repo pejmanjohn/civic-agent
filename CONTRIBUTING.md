@@ -58,7 +58,7 @@ The total includes park maintenance.
 - The county runs its own parks.
 ```
 
-Below a section heading, use `> ` for a short answer with a figure. Optional lines `Key: cost` and `Contents: Parks` select the figure to highlight and the short name for navigation. A place picker uses `[place: name]`.
+Below a section heading, use `> ` for a short answer with a figure. Optional lines `Key: cost` and `Contents: Parks` select the figure to highlight and the short name for navigation. A place picker uses `[place: name]`. On a long page, `Part: How we got here` groups the sections from there on. Lines starting `1.` and `2.` make a numbered list. For a self-check question, write the question after `? `, each wrong choice after `- `, the right one after `* `, and the reason after `= `.
 
 After `---`, each list starts with a `##` heading. Under **Sources**, write `- [Report title](https://example.org/report) What the report establishes.` Other lists include **What we couldn't find**, **Ask next**, **Related pages** (folder names), and **Dates and other fixed labels**. Reserve the last list for fixed text such as a year or the name of a program. A measured amount always needs a query.
 

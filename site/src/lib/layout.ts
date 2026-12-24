@@ -2,23 +2,26 @@
    Only the columns change. */
 import type { Chart, Kind } from '../charts/index.ts';
 import { drawn } from '../answers.ts';
-import type { Answer } from '../data.ts';
+import type { Answer, QuizItem } from '../data.ts';
 import type { PlaceBlock } from './place.ts';
 import { fill, parts, type Part } from './text.ts';
 
-export type Item = { text: string } | { chart: Chart } | { place: PlaceBlock };
+export type Item = { text: string } | { steps: string[] } | { chart: Chart } | { place: PlaceBlock };
 export interface Section {
   id: string;
   heading?: string;
   /** Set on a deep page, where a section is its own question and answer. */
   answer?: Part[];
   contents: string;
+  part?: string;
   items: Item[];
   chart?: Chart;
+  quiz?: QuizItem[];
 }
 
 /** Some words, then what proves them. Trailing words go under the first ones. */
-export interface Panel { before: string[]; show?: { chart: Chart } | { place: PlaceBlock }; after: string[]; wide: boolean }
+export type Words = string | { steps: string[] };
+export interface Panel { before: Words[]; show?: { chart: Chart } | { place: PlaceBlock }; after: Words[]; wide: boolean }
 
 export type Row = { kind: 'split'; section: Section } | { kind: 'notes'; sections: Section[] } | { kind: 'place'; block: PlaceBlock };
 
@@ -40,7 +43,7 @@ export function sections(a: Answer): Section[] {
       const heading = fill(block.heading, a.figures), key = block.key ?? block.answer?.match(/\{([a-z0-9_]+)\}/)?.[1];
       let id = slug(heading);
       while (out.some((s) => s.id === id)) id += '-2';
-      out.push({ id, heading, contents: block.contents ?? heading, items: [], answer: block.answer ? parts(block.answer, a.figures, key ? [key] : []) : undefined });
+      out.push({ id, heading, contents: block.contents ?? heading, part: block.part, items: [], answer: block.answer ? parts(block.answer, a.figures, key ? [key] : []) : undefined });
       continue;
     }
     const now = out.at(-1)!;
@@ -49,6 +52,10 @@ export function sections(a: Answer): Section[] {
       const place = a.places?.[block.place];
       if (!place) throw new Error(`${a.slug} has no place block named ${block.place}`);
       now.items.push({ place });
+    } else if ('steps' in block) now.items.push({ steps: block.steps.map((step) => fill(step, a.figures)) });
+    else if ('quiz' in block) {
+      const say = (text: string) => fill(text, a.figures);
+      now.quiz = block.quiz.map((q) => ({ question: say(q.question), choices: q.choices.map(say), right: q.right, why: say(q.why) }));
     } else now.items.push({ text: fill(block.text, a.figures) });
   }
   return out;
@@ -59,9 +66,10 @@ const WIDE = new Set<Kind>(['dots', 'multiples', 'pace', 'grew']);
 
 function panels(section: Section): Panel[] {
   const out: Panel[] = [];
-  let words: string[] = [];
+  let words: Words[] = [];
   for (const item of section.items) {
     if ('text' in item) { words.push(item.text); continue; }
+    if ('steps' in item) { words.push(item); continue; }
     out.push({ before: words, show: item, after: [], wide: 'place' in item || WIDE.has(item.chart.kind) });
     words = [];
   }

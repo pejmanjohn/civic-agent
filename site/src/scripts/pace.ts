@@ -54,7 +54,10 @@ document.body.append(status);
 for (const { box } of charts) {
   box.querySelector('form')?.addEventListener('change', (e) => {
     const mode = (e.target as HTMLInputElement).value as Mode, here = charts.find((c) => c.box === box)!;
+    /* Every chart is drawn again, and Safari moves the page as the ones above fill up. Put the switch back under the finger. */
+    const { top } = box.getBoundingClientRect();
     show(mode, true);
+    scrollBy(0, box.getBoundingClientRect().top - top);
     status.textContent = paceWords(pace(here.chart, here.now), here.chart);
     try { localStorage.setItem(KEY, mode); } catch { /* private window */ }
   });

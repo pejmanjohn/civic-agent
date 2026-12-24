@@ -38,8 +38,12 @@ export interface HeadingBlock {
   key?: string;
   /** A few words for the contents list. Defaults to the heading. */
   contents?: string;
+  /** Names a group of sections that starts here, such as "How we got here". */
+  part?: string;
 }
-export type Block = { text: string } | HeadingBlock | { chart: string } | { place: string };
+/** A multiple-choice question for the end of a long page. `right` counts from zero. */
+export interface QuizItem { question: string; choices: string[]; right: number; why: string }
+export type Block = { text: string } | HeadingBlock | { chart: string } | { place: string } | { steps: string[] } | { quiz: QuizItem[] };
 
 export interface Answer {
   slug: string;

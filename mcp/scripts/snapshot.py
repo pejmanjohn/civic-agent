@@ -98,6 +98,7 @@ def documents(db, folder):
                 used.update(chart["source_ids"])
             elif "place" not in block:
                 body.extend(render(block[k]) for k in ("heading", "answer", "text") if block.get(k))
+                body.extend(render(step) for step in block.get("steps", ()))
         pages.append(dict(summary=summary, body=body, figures=figures,
                           sources={s: sources[s] for s in sorted(used)},
                           leaves_out=list(map(render, page["leaves_out"])), outside=page["outside"]))

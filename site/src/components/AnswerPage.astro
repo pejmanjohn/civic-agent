@@ -16,8 +16,10 @@ import Contents from './Contents.astro';
 import Correct from './Correct.astro';
 import Prose from './Prose.astro';
 import QA from './QA.astro';
+import Quiz from './Quiz.astro';
 import Quote from './Quote.astro';
 import Related from './Related.astro';
+import Steps from './Steps.astro';
 import YourPlace from './YourPlace.astro';
 interface Props { a: Answer; path?: string; listed?: boolean }
 const { a, path = `/answers/${a.slug}`, listed = true } = Astro.props;
@@ -35,7 +37,7 @@ for (const row of rows) {
   else groups.at(-1)!.push(row);
 }
 const isQuestion = (t: string) => t.endsWith('?');
-const contents = deep?.map(({ section }) => ({ id: section.id, label: section.contents })) ?? [];
+const contents = deep?.map(({ section }) => ({ id: section.id, label: section.contents, part: section.part })) ?? [];
 ---
 <Page title={a.question} description={clip(text)} path={path} image={listed ? `/share/${a.slug}.png` : undefined} imageAlt={`${a.question} ${text}`} bar={answerBar(a)} listed={listed} fix={false}>
   <article>
@@ -58,16 +60,18 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
         <div class="stack">
           {deep.map(({ section, panels }) => (
             <section class="story" id={section.id}>
+              {section.part && <p class="part">{section.part}</p>}
               {panels.map((panel, i) => (
                 <div class:list={['panel', panel.wide ? 'across' : panel.show ? 'pair' : 'plain']} style={`--rows:${panel.before.length + panel.after.length + (i ? 0 : 1)}`}>
                   {i === 0 && (section.answer
                     ? <QA as="h2" size="m" question={section.heading} answer={section.answer} />
                     : <h2 class="qa m"><span class={isQuestion(section.heading!) ? 'q' : 'a'} set:html={rich(section.heading!)} /></h2>)}
-                  {panel.before.map((t) => <p class="say" set:html={rich(t)} />)}
+                  {panel.before.map((t) => (typeof t === 'string' ? <p class="say" set:html={rich(t)} /> : <Steps items={t.steps} />))}
                   {panel.show && ('chart' in panel.show ? <div class="shown"><Chart chart={panel.show.chart} /></div> : <div class="shown boxed"><YourPlace block={panel.show.place} size="m" as="h3" /></div>)}
-                  {panel.after.map((t) => <p class="say" set:html={rich(t)} />)}
+                  {panel.after.map((t) => (typeof t === 'string' ? <p class="say" set:html={rich(t)} /> : <Steps items={t.steps} />))}
                 </div>
               ))}
+              {section.quiz && <Quiz items={section.quiz} />}
             </section>
           ))}
         </div>
@@ -149,6 +153,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
   .rail { grid-row: 1; }
   .stack { display: grid; gap: clamp(52px, 5.5vw, 88px); min-width: 0; }
   .deep .story { scroll-margin-top: 20px; }
+  .part { margin-bottom: 14px; color: var(--ink-2); font-weight: 700; font-size: 17px; }
   .panel + .panel { margin-top: 40px; }
   .say { max-width: 40em; margin-top: 12px; }
   .panel > .say:first-child { margin-top: 0; }

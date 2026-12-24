@@ -56,8 +56,7 @@ const spent = (slug: string) => { const r = pageYear(rows('cities', slug), year)
   .place-find label { display: block; font-weight: 700; margin-bottom: 8px; }
   .place-find input { height: clamp(58px, 5vw, 72px); font-size: clamp(20px, 2vw, 28px); font-weight: 600; padding-inline: 18px; border-width: 3px; }
   .place-find input::placeholder { font-weight: 400; }
-  .place-find :global(.list) { font-size: 18px; max-height: 420px; }
-  .place-find :global(.list li) { padding-block: 12px; }
+  .place-find :global(.list) { font-size: 18px; max-height: min(420px, var(--room, 420px)); }
   #search-note { margin-top: 14px; max-width: 48em; }
   .map-part { padding-top: var(--gap); }
   .by-county { padding-block: var(--gap); }

@@ -25,6 +25,9 @@ DOCUMENTS = {
     "first_payments": ("https://www.sos.wa.gov/sites/default/files/2026-07/FIS%20-%20Initiative%20645%20-%20FINAL.pdf", 4, "793a85b65aa25dbfc486a55dce50ea4821127037f6ac81ff4d35a4b2c84f001f"),
     "final_6346": ("https://fnspublic.ofm.wa.gov/FNSPublicSearch/GetPDF?packageID=77653", 149, "b425cf75c6b5e1686aea279bb0922bbefe82b5b8f477b5372fe07609734bbe0f"),
     "november": (ERFC + "2026-11/rev20261116.pdf", 57, "3a58643d401b568b70a033dcaa629dae30112c7e62148324d36416a3a20234ee"),
+    "closed_2020": (ERFC + "2026-09/20210128_Outlook_Final.pdf", 1, "e51f513637a23d2361e64b3f516c421a6f4e3bd827c578e176f0b210518fe3e2"),
+    "closed_2022": (ERFC + "2025-03/20230613%20FY2023-25EnactedOutlook.pdf", 1, "8ac64b2e703eca7fdacba77a5578cf730d5e2eaa30a2749fda1b944c59ecd862"),
+    "closed_2024": (ERFC + "2025-06/2025%20Enacted%20Outlook%20Final.pdf", 1, "3f9d51f948c6cfecb8ad4e9f70c533cdd36b7f42f44ff8051490a3f3c4d71f97"),
     "april": (ERFC + "2026-04/20260422_Enacted_Sup_BO_Adopted.pdf", 1, "e08cbd6a3da18bf615b295f78ad07d174ba602684ff12c79d573134af1031fe2"),
     "house": (COMMITTEE + "301004", 29, "eb34a4e0edd1d8f7b0eb607706ca35f8133c988072b4df191f77528962762296"),
     "senate": (COMMITTEE + "300834", 1, "3a86811522a5e181eef6863fc803cbdb525b5f8093c01bc4dadbb82e4fa45736"),
@@ -178,10 +181,39 @@ def shortfall(pdf, measures, rows):
                             "Rounded chart amounts total $4.186 billion. They do not reconcile exactly to the $4 billion headline. They can overlap the legislative staff estimate.", "forecast"))
     measures.append(measure(ID, "ofm_shortfall_actions", "Governor's proposed response through FY2028",
                             "Rounded savings and resources on page 11. Includes about $355 million for reserves.", "proposed_budget"))
+    measures.append(measure(ID, "ofm_shortfall_covered", "Governor's approximate total response through FY2028",
+                            "The rounded total above the second bar on page 11. It covers the shortfall and about $355 million for reserves.", "proposed_budget"))
+    rows.append(figure("ofm_shortfall_covered", "FY2028", 4300000000, status="proposed"))
     for category, amount in costs.items():
         rows.append(figure("ofm_shortfall_costs", "FY2028", amount * 1000000, category, status="provisional"))
     for category, amount in actions.items():
         rows.append(figure("ofm_shortfall_actions", "FY2028", amount * 1000000, category, status="proposed"))
+
+
+def closed_years(pdf, april, staff, measures, rows):
+    """What was left each June, from the first outlook published after each two-year period had closed."""
+    # The January 2021 file prints the row as one run of digits: 1,981 then 1,378.
+    cells, _ = table(pdf["closed_2020"], "NGF-O = GF-S", 35)
+    check("June 2019 and June 2020", "2023-251,9811,3781,981" in cells[0], True)
+    cells, _ = table(pdf["closed_2022"], "4,161", 72)
+    check("June 2021 and June 2022", cells[9:11], ["4,161", "6,310"])
+    # The June 2025 file uses embedded font codes. Transcribed from its first and last lines, FY 2024:
+    # beginning balance 5,287 and projected ending balance 4,884. The April 2024 outlook also opens at 5,287.
+    left = {2019: 1981, 2020: 1378, 2021: 4161, 2022: 6310, 2023: 5287, 2024: 4884,
+            2025: april["opening"][0] // 1000000, 2026: staff["ending"][0] // 1000000}
+    check("House and April opening balances", left[2025], 2536)
+    name = "june_balance"
+    measures.append(measure(ID, name, "Money left in the state's main accounts each June",
+        "Ending balance of the funds in the four-year budget outlook, after transfers in and out. Excludes the rainy day fund and the "
+        "Washington Rescue Plan Transition Account, which held $1.0 billion in June 2022, $2.1 billion in June 2023 and $798 million in June 2024. "
+        "Each year is taken from an outlook published after that year closed. The list of funds grew in 2020 and 2022.", "filed_actual"))
+    measures.append(measure(ID, "rescue_plan_reserve", "Money in the separate pandemic reserve each June",
+        "Washington Rescue Plan Transition Account ending balance. Set aside from the main accounts in 2021 and 2023 and moved back in 2024 and 2025. "
+        "Add it to neither the June balance nor the rainy day fund.", "filed_actual"))
+    for year, amount in {2022: 1000, 2023: 2100, 2024: 798}.items():
+        rows.append(figure("rescue_plan_reserve", f"FY{year}", amount * 1000000))
+    for year, amount in left.items():
+        rows.append(figure(name, f"FY{year}", amount * 1000000, status="provisional" if year == 2026 else "final"))
 
 
 def sheet(cells, times, offsets):
@@ -232,6 +264,8 @@ def main():
               "Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
               [f"FY{y}" for y in range(2026, 2032)], staff, measures, rows)
 
+    closed_years(pdf, april, staff, measures, rows)
+
     cells, _ = table(pdf["proposal"], "November 2026 Revenue Forecast", 376)
     periods = PERIODS + ["FY2030", "FY2031", "2029-31"]
     governor = sheet(cells, periods, dict(opening=12, revenue=21, resources=171, base=180, carryforward=189,
@@ -239,6 +273,16 @@ def main():
     add_sheet("governor", "December 2026 proposal",
               "Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
               periods, governor, measures, rows)
+
+    # The same balance sheet lists money moved into the main accounts in the current budget.
+    name = "moved_into_main_accounts"
+    measures.append(measure(ID, name, "Money moved into the state's main accounts",
+        "Transfers in the 2025-27 budget, from the governor's December 2026 balance sheet, lines BSA Transfers and Enacted Fund Transfers. "
+        "Leaves out the yearly deposit to the rainy day fund and proposed transfers.", "enacted_budget"))
+    for start, line, category in [(101, "BSA Transfers", "From the rainy day fund"), (111, "Enacted Fund Transfers", "From other state accounts")]:
+        check(line, cells[start], line)
+        for i, period in enumerate(("FY2026", "FY2027", "2025-27"), start + 1):
+            rows.append(figure(name, period, dollars(cells[i]), category, status="provisional"))
 
     check("April biennial balances", april["ending"][2::3], [277000000, 653000000])
     check("April biennial reserves", april["reserves"][2::3], [1308000000, 3425000000])
@@ -251,7 +295,7 @@ def main():
               url=FORECAST, outlook_url=OUTLOOK, documents={k: v[0] for k, v in DOCUMENTS.items()},
               memo_url="https://ofm.wa.gov/wp-content/uploads/2026/11/Budget-Reductions-Instructions-for-FY27-and-27-29.pdf",
               data_through="2026-12-18", update_cadence="Quarterly forecasts, adopted outlooks after enactment and dated budget proposals",
-              covers="Outlook funds. April 22 adopted outlook, November 16 cash forecast, December 7 and 10 staff previews, and December 18 proposal. Separate March fiscal note for ESSB 6346. Fiscal years overlap biennia.",
+              covers="Outlook funds. Money left each June from 2019 to 2026, from earlier outlooks. April 22 adopted outlook, November 16 cash forecast, December 7 and 10 staff previews, and December 18 proposal. Separate March fiscal note for ESSB 6346. Fiscal years overlap biennia.",
               leaves_out="These scenarios use different assumptions. Only the April table is the adopted outlook. No final spending. Tables in millions may differ by rounding."),
          measures, rows)
 

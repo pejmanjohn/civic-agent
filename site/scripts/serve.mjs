@@ -11,7 +11,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const rules = [];
 for (const line of existsSync(join(root, '_headers')) ? readFileSync(join(root, '_headers'), 'utf8').split('\n') : []) {
   if (/^\//.test(line)) rules.push({ test: new RegExp(`^${line.trim().replaceAll('*', '.*')}$`), headers: {} });
-  else if (/^\s+\S/.test(line)) { const [, k, v] = line.match(/^\s+([^:]+):\s*(.*)$/); rules.at(-1).headers[k.toLowerCase()] = v; }
+  else if (/^\s+[^\s#]/.test(line)) { const [, k, v] = line.match(/^\s+([^:]+):\s*(.*)$/); rules.at(-1).headers[k.toLowerCase()] = v; }
 }
 /* public/_redirects: the old address, the new one and the status. */
 const moved = new Map((existsSync(join(root, '_redirects')) ? readFileSync(join(root, '_redirects'), 'utf8').split('\n') : []).filter((l) => l.startsWith('/')).map((l) => l.trim().split(/\s+/)).map(([from, to, code]) => [from, { to, code: Number(code ?? 302) }]));

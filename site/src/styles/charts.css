@@ -362,6 +362,9 @@
 /* ---------- the house chart: money over time ----------
    Green is what prices and population explain. Blue is what they do not. */
 .modes { margin-bottom: 16px; }
+.views { display: grid; }
+.views > * { grid-area: 1 / 1; min-width: 0; }
+.views > .spare { visibility: hidden; }
 .pace-gap { font: 800 clamp(20px, 5.4cqi, 26px)/1.15 var(--head); letter-spacing: -.012em; text-wrap: balance; margin-bottom: 12px; }
 .pace-gap .n, .pace .n { color: var(--blue); }
 .key i.sq-blue { width: 14px; height: 14px; background: var(--blue); }
@@ -406,10 +409,11 @@
 .pace .both b { font-size: 15px; }
 .pace .both small { display: none; font-size: 14px; }
 .pace .hits { position: absolute; left: var(--gutter); right: var(--right); top: 20px; bottom: 28px; }
-.result-title { margin: 22px 0 14px calc(-1 * var(--gutter)); font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--ink); border-top: 1px solid var(--line); padding-top: 14px; }
+.result-title { margin: 22px calc(-1 * var(--right)) 14px calc(-1 * var(--gutter)); font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--ink); border-top: 1px solid var(--line); padding-top: 14px; }
 .pace-say { margin-top: 14px; font-size: 16px; line-height: 1.45; max-width: 40em; }
 @container plot (min-width: 620px) {
   .pace-gap, .pace-key { display: none; }
+  .result-title { margin-right: 0; }
   .pace { padding-right: calc(var(--words) + 34px); --h: 310px; }
   .pace .hits { right: calc(var(--words) + 34px); }
   .pace .near { display: none; }

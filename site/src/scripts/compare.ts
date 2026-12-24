@@ -70,8 +70,16 @@ async function draw(keep = true) {
 
 /* ---------- the blanks in the question ---------- */
 const spoken: Element[] = [];
+const label = (slug: string) => all[state.kind].find((n) => n[1] === slug)![0];
+function drops() {
+  $('drops').replaceChildren(...(state.slugs.length > 2 ? state.slugs : []).map((slug, i) => {
+    const drop = Object.assign(document.createElement('button'), { type: 'button', className: 'plain', textContent: `Remove ${label(slug).replace(/ School District$/, '')}` });
+    drop.addEventListener('click', () => { state.slugs.splice(i, 1); blanks(); draw(); ($('add') as HTMLButtonElement).focus(); });
+    return drop;
+  }));
+}
 function blanks(focus?: number) {
-  const names = all[state.kind], label = (slug: string) => names.find((n) => n[1] === slug)![0], items = names.map(([name, , county]) => ({ label: name, sub: state.kind === 'county' ? '' : county.includes(',') ? county : `${county} County` }));
+  const names = all[state.kind], items = names.map(([name, , county]) => ({ label: name, sub: state.kind === 'county' ? '' : county.includes(',') ? county : `${county} County` }));
   const what = { city: 'city or town', county: 'county', school: 'school district' }[state.kind];
   /* Each box adds a line for screen readers to the page. Take away the ones from the last set. */
   spoken.splice(0).forEach((s) => s.remove());
@@ -84,20 +92,15 @@ function blanks(focus?: number) {
     box.append(ghost, input);
     return [i === 0 ? '' : i === state.slugs.length - 1 ? ' and ' : ', ', box];
   }));
-  $('drops').replaceChildren(...(state.slugs.length > 2 ? state.slugs : []).map((slug, i) => {
-    const drop = Object.assign(document.createElement('button'), { type: 'button', className: 'plain', textContent: `Remove ${label(slug).replace(/ School District$/, '')}` });
-    drop.addEventListener('click', () => { state.slugs.splice(i, 1); blanks(); draw(); ($('add') as HTMLButtonElement).focus(); });
-    return drop;
-  }));
-  state.slugs.forEach((slug, i) => {
-    const input = $<HTMLInputElement>(`pick-${i}`), box = combo(input, { items, keep: true, none: `No ${what} by that name.`, pick: (hit) => {
-      const next = names.find((n) => n[0] === hit.label)![1], twin = state.slugs.indexOf(next);
-      /* Picking a place that is already there swaps the two. */
-      if (twin >= 0 && twin !== i) { state.slugs[twin] = state.slugs[i]; state.slugs[i] = next; blanks(i); } else state.slugs[i] = next;
-      draw();
-    } });
-    box.set(label(slug));
-  });
+  drops();
+  const boxes = state.slugs.map((_, i) => combo($<HTMLInputElement>(`pick-${i}`), { items, keep: true, none: `No ${what} by that name.`, pick: (hit) => {
+    const next = names.find((n) => n[0] === hit.label)![1], twin = state.slugs.indexOf(next);
+    /* Picking a place that is already there swaps the two. */
+    if (twin >= 0 && twin !== i) { state.slugs[twin] = state.slugs[i]; boxes[twin].set(label(state.slugs[i])); }
+    state.slugs[i] = next;
+    drops();
+    draw();
+  } }));
   spoken.push(...[...document.querySelectorAll('body > .sr')].filter((s) => !before.has(s)));
   $('add').hidden = state.slugs.length >= MOST;
   if (focus !== undefined) $(`pick-${focus}`).focus();
@@ -115,6 +118,7 @@ $('add').addEventListener('click', () => {
   if (!next) return;
   state.slugs.push(next[1]);
   blanks(state.slugs.length - 1);
+  $(`pick-${state.slugs.length - 1}`).click();
   draw();
 });
 for (const id of ['tools', 'options', 'over']) $(id).addEventListener('submit', (e) => e.preventDefault());

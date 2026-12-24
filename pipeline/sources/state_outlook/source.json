@@ -1,8 +1,11 @@
 {
-  "covers": "Outlook funds. April 22 adopted outlook, November 16 cash forecast, December 7 and 10 staff previews, and December 18 proposal. Separate March fiscal note for ESSB 6346. Fiscal years overlap biennia.",
+  "covers": "Outlook funds. Money left each June from 2019 to 2026, from earlier outlooks. April 22 adopted outlook, November 16 cash forecast, December 7 and 10 staff previews, and December 18 proposal. Separate March fiscal note for ESSB 6346. Fiscal years overlap biennia.",
   "data_through": "2026-12-18",
   "documents": {
     "april": "https://erfc.wa.gov/sites/default/files/2026-04/20260422_Enacted_Sup_BO_Adopted.pdf",
+    "closed_2020": "https://erfc.wa.gov/sites/default/files/2026-09/20210128_Outlook_Final.pdf",
+    "closed_2022": "https://erfc.wa.gov/sites/default/files/2025-03/20230613%20FY2023-25EnactedOutlook.pdf",
+    "closed_2024": "https://erfc.wa.gov/sites/default/files/2025-06/2025%20Enacted%20Outlook%20Final.pdf",
     "final_6346": "https://fnspublic.ofm.wa.gov/FNSPublicSearch/GetPDF?packageID=77653",
     "first_payments": "https://www.sos.wa.gov/sites/default/files/2026-07/FIS%20-%20Initiative%20645%20-%20FINAL.pdf",
     "highlights": "https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf",

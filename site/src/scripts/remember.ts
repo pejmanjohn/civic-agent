@@ -6,7 +6,11 @@ const KEY = 'my-place';
 type Saved = Partial<Record<PlaceKind, string>> & { last?: PlaceKind };
 const KINDS: PlaceKind[] = ['city', 'school', 'county'];
 
+/** The choice when the browser will not store it. It lasts as long as the page. */
+let unsaved: Saved | undefined;
+
 export function saved(): Saved {
+  if (unsaved) return unsaved;
   try { return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Saved; } catch { return {}; }
 }
 
@@ -21,11 +25,12 @@ export function remember(place: { id: string; kind: PlaceKind; county?: string }
   now.last = place.kind;
   if (place.kind === 'city' && place.county) now.county = place.county;
   else if (place.county && !now.county) now.county = place.county;
-  try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* private window */ }
+  try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { unsaved = now; }
   document.dispatchEvent(new CustomEvent('my-place', { detail: now }));
 }
 
 export function forget() {
+  unsaved = undefined;
   try { localStorage.removeItem(KEY); } catch { /* private window */ }
   document.dispatchEvent(new CustomEvent('my-place', { detail: {} }));
 }

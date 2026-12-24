@@ -1,183 +1,280 @@
 # Why is Washington in a budget deficit?
 
-For three years the state has spent more from its main accounts than regular revenue brings in, and used leftover cash and transfers to help cover the rest. Legislative staff expect a {staff} shortfall by June 2028.
+The state spends more than it collects. Money left over from the pandemic years has covered most of the difference, and it is almost gone. By June 2028 its main account would be {staff} below zero.
 
-This is about the state's main accounts. They pay for schools, health care, colleges and prisons, mostly with state taxes, and leave out federal money. From 2014 through 2023 their regular revenue covered their spending in nine years out of ten. It hasn't since.
+Think of the main account as a checking account. Taxes go in. The cost of schools, health care, colleges and prisons comes out. This chart shows what was left in it at the end of each June, when the state closes its books for the year.
+
+[chart: left]
+
+The last bar is the deficit in the news. It hasn't happened yet. It is what lawmakers' own budget staff expect if nothing changes.
+
+## The short version
+Contents: The short version
+
+1. During the pandemic many services were shut and people had stimulus checks, so they bought things instead of services. Home sales boomed too. Washington taxes both, so tax money poured in. By June 2022 the main account had {peak} left over, enough to pay the bills for {days_peak} days.
+
+2. Then the housing boom ended and sales tax went flat, so the money coming in slowed down. Spending kept climbing, mostly on health care, long-term care and schools. The state has spent more than it collected every year since 2024.
+
+3. The leftover money has covered most of the difference. That can't last. By June 2027 there would be only enough left to pay the bills for about {days_left} days.
+
+4. So by June 2028 the account would be {staff} short. You may also hear {ofm}. That is the governor's number for the same date. It is bigger because it also counts other spending that his office considers essential. The public documents don't list all of it.
+
+5. Lawmakers need a plan, because the bills keep coming due while the account is short. The law also says each two-year budget has to end with money left over. They can spend less, raise taxes, or use the state's savings, a separate account called the rainy day fund.
+
+6. A new tax on income over $1 million will help, but not in time. It starts with money people earn in 2028, so the first payments aren't due until 2029.
+
+The rest of this page goes through those steps one at a time.
+
+## What happened during the pandemic?
+Part: How we got here
+Contents: The pandemic years
+> Money poured in. The state collected {surge} more in 2022 than in 2020.
+Key: surge
+
+Why? Washington taxes most things people buy, but not most services. In the pandemic many services were shut, and the federal government sent people stimulus checks. So people spent more of their money on things, and more of it was taxed.
+
+Home sales boomed at the same time, and the state taxes those too. The state had also just added a tax on some large businesses.
+
+Spending didn't grow as fast, so money piled up. In 2021 lawmakers also moved nearly all of the rainy day fund into the main account. By June 2022 the account had {peak} left over.
+
+## What changed after that?
+Contents: Then it turned
+> Collections slowed down and spending didn't. In the year ending June 2025 the state spent {widest} more than it collected.
+Key: widest
 
 [chart: gap]
 
-Regular revenue is mostly taxes, plus lottery money. We count leftover cash and other transfers separately.
+Why did the money slow down? The housing boom ended. By 2024 the state collected {property_drop} less from property sales than in 2022. Sales tax was flat that year, and a new tax on investment profits brought in less than it had the year before.
 
-Spending ran ahead of regular revenue by {widest} in the year ending June 2025 and by {latest} the year after. Staff expect {high} in the year ending June 2027 and {low} in the next one, before lawmakers change anything.
+Collections picked up again in 2025, and lawmakers raised several taxes that year. Spending still stayed ahead.
 
-## How has the state covered the difference so far?
-Contents: How it was covered
-> With leftover cash and money moved from other accounts. Staff expect only {cushion_left} to be left by June 2027.
-Key: cushion_left
+To cover the difference, the state has used up most of the leftover money. Lawmakers have also moved money into the main account from the rainy day fund and other state accounts. That is why the account has not fallen by as much as the state overspent since 2024.
 
-[chart: walk]
+Picture a household that has two unusually good years. Its monthly bills go up, some because prices rose and some because it signed up for more. Then the good years end, and the bills don't.
 
-The main accounts started this two-year budget with {cushion} left over. Lawmakers moved in more, some of it from the rainy day fund. Once that money is spent, it doesn't come back the next year.
-
-The last line of the chart is the deficit people are talking about. It is {share} of the {year_spending} these accounts would spend that year.
-
-## Is it spending or revenue?
-Contents: Spending or revenue?
-> Both grew much faster than prices and population, but spending grew more: {spending_up} since 2014, against {revenue_up} for revenue.
+## Wasn't that just rising prices?
+Contents: Was it just prices?
+> Only partly. From 2019 to 2025 prices and population together grew {keep_up}. Spending grew {spending_up}.
 Key: spending_up
 
 [chart: growth]
 
-Prices and population together would explain growth of {keep_up}. The starting year matters. Since 2021, revenue is up {revenue_up_21}, close to the {keep_up_21} that prices and population explain. Spending is up {spending_up_21}.
+Spending from the main account went from {spent_2019} in 2019 to {spent_2025} in 2025. If it had only kept up with prices and the number of residents, it would have grown {keep_up}. Even after the slowdown, what the state collects was up {revenue_up}. So the money coming in more than kept up too. Spending just grew faster.
 
-Sen. Chris Gildon, the Senate Republicans' budget leader, said in June that the problem is spending. He pointed out that it doubled in a decade, and that higher taxes did not end the shortfalls. In the main accounts, spending is up {spending_up_16} since 2016, before inflation. It outgrew prices and population from every starting year we tested.
-
-Sen. June Robinson, a Democrat who leads budget writing in the Senate, wrote in February that revenue was growing more slowly while services cost more and demand for them stayed high. She said federal cuts were shifting costs to the state, and that relying so much on the sales tax makes revenue less stable. The state's forecasters expect revenue to grow just {flat} in the year ending June 2028.
-
-## How did we get here?
-Contents: How we got here
-> Revenue jumped {surge} in two years during the pandemic. Spending caught up just as revenue slowed down.
+## So what did the state spend more on?
+Contents: What it paid for
+> Mostly care and schools. {human_share} of the increase went to health care and other help for people, and {schools_share} to public schools.
+Key: human_share
 
 [chart: grew]
 
-From 2021 to 2025, yearly spending grew by {added} and yearly revenue by {added_revenue}. Human services took {human_share} of the new spending. That includes health care, long-term care, child care and prisons.
+The state calls the biggest part human services. It includes health coverage for people with low incomes, long-term care for older and disabled people, child care and foster care. Prisons are counted there too, but they are a small part of it.
 
-In 2024 revenue fell {dip}, its first drop since 2010.
+Why did costs go up? The governor's office points to several reasons. More people need long-term care. Health coverage costs more for each person. Courts found that the state was not paying enough for public schools, and other court cases changed how it provides mental health care. Cuts in federal aid are pushing some costs onto the state. And during the pandemic the state used temporary money to start or expand some programs. That money is gone, but the programs still cost money.
 
-The governor's office also points to inflation, court cases, federal cuts, and new or larger programs. Some of those were paid for with pandemic money that has run out.
-
-## Why do people say $4 billion and $1.5 billion?
-Contents: $4 billion or $1.5 billion?
-> They count different costs. The governor says about {ofm}, and legislative staff say {staff}.
+## So how big is the shortfall?
+Part: Where things stand
+Contents: How big is it?
+> {staff} by lawmakers' own staff's count. The governor's office says about {ofm}.
 Key: staff
 
-Both are estimates for June 30, 2028, before anyone acts. Staff priced today's programs under today's laws. They left out raises and other changes lawmakers could choose to make, and noted that people may disagree about which of those are must-do.
+Both say how far short the main account would be on the same date, June 30, 2028. You don't add them together. The difference is what they count.
 
-[chart: parts]
+Staff asked how much money would be missing if the state just continued today's programs under today's laws. They left out raises for state workers and other increases that are up to lawmakers.
 
-The governor's office counted the cost of keeping current services plus spending it calls critically necessary. Some of that may be in staff's number too.
+The governor's office also counted other spending that it considers essential. We looked for a full list of that spending and could not find one. Lawmakers will decide how much of it to pay for.
 
-About {difference} separates them. We found no public document that shows line by line why.
+Is that a lot? {staff} is about {share} of what the main account pays out in a year.
 
-## Can the state just run a deficit?
-Contents: Is a deficit allowed?
-> Not over a full two-year budget, which by law must be written to end with money left. Staff's numbers end {recover} ahead in June 2029. The {staff} gap comes in the middle.
-Key: recover
+## Does the state have to fix it?
+Part: What can be done
+Contents: Does it have to be fixed?
+> Yes. The main account would run {staff} short partway through the next budget, before the new tax starts bringing in money.
 
-The accounts recover by then because a new income tax starts. Normally lawmakers must also show that they can afford to keep the budget's programs going for another two years. That rule is waived if they use the rainy day fund because job growth is low.
+Lawmakers write one budget for two years at a time. The next one runs from July 2027 to June 2029, and state law says it has to end with money left over. The new tax could get it there by 2029. But the shortfall comes in June 2028, and the bills have to be paid in the meantime.
 
-The gap in the middle still matters, because the state has to pay its bills along the way. If the governor expects an account to spend more over its budget period than it takes in and started with, another law calls for cuts across the board, unless lawmakers have approved a different plan.
+If the governor expects an account to run out of cash, the law generally calls for trimming every program that account pays for, unless lawmakers have set another way to make up the money.
 
-## What about the rainy day fund?
+So where could the money come from? The next questions go through the choices.
+
+## Can't it use the rainy day fund?
 Contents: The rainy day fund
-> Staff expect it to hold about {rainy} by June 2028. Using all of it would still leave the state {still_short} short.
-Key: still_short
+> Almost. The fund held {rainy_now} in June 2026, and by June 2028 it is expected to be nearly as big as the shortfall.
+Key: rainy_now
 
 [chart: rainy]
 
-In June 2020 the fund could have run the main accounts for {days_2020} days. In June 2026 it could have run them for {days_2026}. The state nearly emptied it in 2021 for pandemic costs.
+This is the state's savings account. The state has to add to it every year, but lawmakers sometimes take money out. They took nearly all of it in 2021, to help pay for the pandemic. They are taking some for the current budget too, so it won't grow much until that budget ends in June 2027.
 
-Taking money out usually needs three-fifths of the votes in both the House and the Senate. A majority of members in each is enough for a year when job growth is forecast below 1%. The November forecast meets that test for 2028, but forecasts can change.
+Using every dollar would cover all but {still_short} of the shortfall, a difference too small to see on the chart. But then the fund would be empty for the next recession or disaster.
 
-A majority can also use it after the governor declares an emergency, but only to respond to a catastrophe that threatens lives or public safety.
+It would also take a vote of the House and the Senate. Normally three of every five members have to say yes. The state constitution makes it easier in a year when job growth is forecast to be very weak. The forecast for 2028 is very weak, so more than half would be enough.
 
-## What about the new tax on income over $1 million?
+## Won't the new tax on high incomes fix it?
 Contents: The new income tax
-> It comes too late for June 2028. The first payments are due in April 2029, and the state is counting on {tax} by that June.
+> Not in time. The shortfall comes in June 2028. The first payments are due in April 2029, and the state expects to collect {tax} by June 2029.
 Key: tax
 
-That one tax is {tax_share} of the {jump} jump in revenue forecast for that year.
+Why so late? The tax starts with income people earn in 2028, and they pay it the next spring. It takes 9.9% of most income above $1 million a year. Lawmakers passed it in 2026. That November, voters rejected a measure that would have canceled it and banned other taxes on personal income.
 
-The rate is 9.9% on income above $1 million a year, starting January 1, 2028. In November 2026 voters turned down a measure to repeal it.
+So the tax can't pay the bills due in June 2028. After that it would help a lot, because people would pay it every year.
 
-## What if a court strikes the tax down?
-Contents: If a court strikes it down
-> The shortfall would last. Without the tax, the {recover} staff expect to be left in June 2029 becomes a gap of about {without}, before any other changes.
-Key: without
+But a court could still strike it down. Business and farm groups are among those suing. They say the state constitution doesn't allow it. A judge hears arguments on February 5, 2027, and the losing side can appeal.
 
-Business and farm groups are among those suing. They say the state constitution treats income as property, which can only be taxed at one low rate. The state is defending the tax. A hearing in Klickitat County is set for February 5, 2027, and the losing side can appeal.
+A lot depends on that case. With the tax, and no other changes, the main account would be back above zero by June 2029. Without the tax, we estimate it could be as much as {without} below zero on that date.
 
-Part of the loss would cancel out, because most of the tax cuts passed with the tax would end too. In March the state put the cost of all of them that year at a net {relief} in sales and business taxes, plus {credit} in larger Working Families Tax Credit payments. We don't subtract those from the gap. The estimates are older than the November forecast, and a few of the cuts would stay.
+## What does the governor want to do?
+Contents: The governor's plan
+> Mostly spend less and put off some costs. His plan covers his own number for the shortfall, {ofm}.
+Key: ofm
 
-## What do the years after 2028 look like?
-Contents: The years after 2028
-> Better, if the new tax survives. By June 2031 the governor's plan would leave {governor_2031}. Staff show {staff_2031}, with nothing new added.
-Key: governor_2031
+People would feel some of the cuts directly. For a year, the largest Washington College Grant at public colleges would be 5% smaller. Some people would no longer qualify for full long-term care, and would get a smaller set of services instead. Some immigrants with low incomes would lose state-paid hospital coverage. State workers would get no general raises under the contracts already negotiated.
 
-[chart: ahead]
+Here is where the money would come from by June 2028.
 
-Both lines use the same revenue forecast. The staff line is not a prediction, because it assumes no raises, new programs or tax changes for five years. The governor's line includes his cuts and his new spending.
+1. {cuts} from cutting programs and services.
 
-His plan closes the gap with {cuts} in spending cuts in 2028, other savings, delays, and money from other sources. It would leave {governor_2028} that June. He says it raises no taxes, though it ends a tax break for data centers. Lawmakers haven't voted on it.
+2. {efficiencies} from other savings and changes, such as smaller offices and cheaper contracts.
 
-Gildon says the plan hides costs. He objects to taking money from the state's long-term care fund, assuming no raises for state workers, and paying schools one day later so the bill lands in the next budget year. The governor says the fund's money would go to long-term care and health programs and be paid back, and that the contracts negotiated with state workers' unions have no general raises.
+3. {other_money} from other sources. The plan ends a tax break for data centers, so those companies would pay more. It uses some tax money that would otherwise go to building schools. It also uses money from WA Cares, the state's long-term care insurance program, and promises to pay it back with interest.
 
-Robinson says more cuts will be needed. She says her priority is to protect services such as health care, public schools and child care.
+4. {pauses} from temporary cuts, pauses and delays.
+
+That is about {plan_total} in all. It would cover the {ofm} and leave a little in the account.
+
+Some of the plan only moves costs to later. For example, schools would get one payment on July 1, 2028 instead of June 30. The state closes its books in between, so the cost lands in the next year.
+
+It is only a proposal. Lawmakers write the budget.
+
+## Do lawmakers agree with him?
+Contents: What lawmakers say
+> Not fully. Lawmakers need a plan for the {staff} shortfall, and then have to decide how many of his extra costs to pay for.
+Key: staff
+
+Sen. Chris Gildon leads Senate Republicans on the budget. He says the governor's plan hides costs, for example by paying schools a day late. He also says the state's real problem is spending, not a lack of tax money, and that raising taxes has not fixed it.
+
+Sen. June Robinson leads Senate Democrats on the budget. She agrees with the governor that lawmakers will have to make cuts in 2027. Her priority is to protect health care, public schools and child care. She says tax money is growing more slowly while care costs more and demand for it stays high, and that cuts in federal aid push costs onto the state. She also says the state leans too hard on the sales tax, which goes up and down.
 
 ## What happens next, and when?
 Contents: What happens next
-> Lawmakers are due to meet from January 11, 2027 to write the next two-year budget. They start with a gap of {staff} or about {ofm}, depending on who is counting.
+> Lawmakers meet from January 11, 2027 to write the next two-year budget. They need a plan for the {staff} shortfall.
 Key: staff
 
 February 5, 2027: a judge hears arguments about the new income tax.
 
-March 2027: new forecasts of revenue and of how many people will need services. House and Senate budgets are built on these, so both estimates will change.
+March 2027: the state updates its forecasts of taxes and costs, so the numbers for the shortfall may change.
 
-April 25, 2027: the last scheduled day of the session.
+April 25, 2027: the regular session is scheduled to end. Lawmakers can meet longer if they need to.
 
 July 1, 2027: the new two-year budget starts.
+
+## Could you explain it to a friend?
+Contents: Check yourself
+
+Six quick questions. Every answer is on this page.
+
+? When people say Washington has a deficit, what do they mean?
+- The state owes that much to lenders.
+- The state has already run out of money.
+* Its main account is on track to end up below zero.
+= The account still had {left_2026} in June 2026. It would drop below zero by June 2028 if nothing changes.
+
+? What did the pandemic do to the money the state collects?
+* It went up fast.
+- It fell sharply.
+- It hardly changed.
+= It was {surge} higher in 2022 than in 2020. By June 2022 the main account had {peak} left over.
+
+? Why has the leftover money kept shrinking since 2024?
+- The state refunded it to taxpayers.
+* The state has spent more each year than it collected.
+- The federal government took it back.
+= The widest difference was {widest}, in the year ending June 2025.
+
+? Is the rainy day fund already counted in the {staff} shortfall?
+- Yes. It is the same money.
+- Yes. It was subtracted first.
+* No. It is a separate savings account.
+= The fund held {rainy_now} in June 2026. Even after it grows, it would not quite cover the shortfall in June 2028.
+
+? Why doesn't the new tax on high incomes fix it?
+* The first payments come in too late.
+- Voters repealed it.
+- A court struck it down.
+= The shortfall comes in June 2028. The first payments are due in April 2029. A court case over the tax is still going on.
+
+? Why is the governor's number bigger than the one from lawmakers' budget staff?
+- It covers more years.
+* It also counts other spending his office considers essential.
+- One of them made a mistake.
+= Both are for June 2028. Staff counted what it would cost to continue today's programs under today's laws.
 
 ---
 
 ## How we know
 
-- Regular revenue is the state forecast council's cash count for the General Fund and four related accounts. It includes lottery money. We count the other money lawmakers moved between accounts separately.
-- Spending through 2025 comes from the Legislature's records. For 2026 and later it comes from the preview that legislative staff published in December 2026. House and Senate staff published the same balances.
-- The yearly gap is our comparison of those official records. The state doesn't publish it as a balance of its own.
-- Prices are US consumer prices. The 2026 figure is provisional because October 2025 prices were never published.
-- We tested every starting year from 2014 to 2025. Spending beat prices and population from all of them. Revenue did from all but one.
+- The main account is really several accounts that lawmakers budget for together, and some of the money can only be spent on certain things. The Legislature calls them the Near General Fund. Public schools are the biggest cost, at {schools} of the spending in 2025.
+- What was left each June through 2025 comes from state budget outlooks published after each year had closed. June 2026 is the closed balance that legislative staff and the governor's office both reported in December. June 2027 and June 2028 are projections by House and Senate budget staff. Both show the same balances.
+- Money moves in and out of the main account in ways that are neither taxes nor spending, so the yearly difference between the two does not match the change in what was left. Lawmakers put {set_aside} into a separate pandemic reserve in 2023. It then held {reserve}, on top of what was left in the main account, and they moved it all back in 2024 and 2025. For the two years ending in June 2027 they moved in {from_rainy} from the rainy day fund and {from_other} from smaller state accounts.
+- What the state collects is the state forecast council's cash count for the General Fund and four related accounts. It is mostly taxes, plus lottery money. Spending through 2025 comes from the Legislature's records, and later years come from the staff projections.
+- We worked out the yearly difference between spending and collections ourselves from those records.
+- In the year ending June 2028, staff expect the main account to start with {cushion_left} and spend {year_spending}, about {low} more than it collects. The rainy day deposit and other adjustments together take out another {deposit}. That leaves it {staff} short. Using all of the rainy day fund on that date would still leave {still_short} to find.
+- The income tax does not count long-term investment gains, and a married couple shares the $1 million limit.
+- The tax on property sales is the state's real estate excise tax, from Department of Revenue records. Part of it goes to other accounts, so it is not all in the main account's numbers.
+- Prices are US consumer prices. We compare 2019 with 2025 because the 2026 price figure is provisional. October 2025 prices were never published. Through 2026, spending grew {spending_up_26}, collections {revenue_up_26}, and prices and population {keep_up_26}.
+- We tested every starting year from 2014 to 2025. Spending grew faster than prices and population from all of them. It grew faster than what the state collects from every starting year through 2023.
 
 ## What we couldn't find
 
-- A public document that matches the {staff} estimate to the {ofm} one, line by line. We can't tell which of the governor's four parts staff had already counted, how his office worked out the starting deficit, or whether it counted the rainy day fund.
-- What a court ruling against the income tax would do to the whole budget. The state's estimates of the tax cuts don't answer that.
-- The balance left in these accounts each June before 2025, counted the same way.
+- A public document that matches the {staff} estimate to the {ofm} one, line by line. We can't tell which costs the two have in common, or how the rainy day fund figured into the governor's estimate. The four parts of his estimate add up to a little more than he says in all.
+- Everything in the governor's {efficiencies} of what his plan calls efficiencies and adjustments. It names some savings but doesn't add them up to that number in one place.
+- What a court ruling against the income tax would do to the whole budget. In March 2026 the state put the cost of the tax cuts passed with it at a net {relief} in the year ending June 2029, plus {credit} in larger credits for working families. Most of those would end too, but a few would stay, so we don't subtract them.
 
 ## What this leaves out
 
-- Federal money, and accounts set aside for things like roads and construction. The governor's office says transportation money is short too.
-- Neither estimate is the state's official outlook. The last official one, adopted in April 2026 with an older revenue forecast, showed a gap of {april} for June 2028.
-- The list of accounts grew in 2020 and 2022, when lawmakers added one for college and job training and one for child care. That adds to both spending and revenue.
+- Federal money, and the budgets for roads and construction. The governor's office says transportation money is short too.
+- The years after June 2029. Staff show money building up again then if the new tax survives. That assumes no raises, new programs or tax changes for five years, so it is not a prediction.
+- State law also allows some short-term cash shortages while money is on its way.
+- A second rule that asks lawmakers to show the budget would still work two years later. It has exceptions, including one for using the rainy day fund when job growth is weak.
+- The state's official outlook. The last one, adopted in April 2026 with an older revenue forecast, showed a gap of {april} for June 2028. The estimates on this page are newer but not official.
+- The list of accounts grew in 2020 and 2022, when lawmakers added one for college and job training and one for child care. That changes what is counted. The college account added to what the state collects. The child care account has not yet.
 
 ## Sources
 
-- [House Appropriations Committee staff, December 10, 2026, slides 6, 7, 10, 14 and 18](https://app.leg.wa.gov/committeeschedules/Home/Document/301004) Staff priced current programs under current law and left out changes in employee pay, optional rate increases, other policy changes and tax changes. They call the figures preliminary and note that views may differ on what is must-do. Forecasts will be updated in March 2027. Their charts join the same spending records we do.
+- [House Appropriations Committee staff, December 10, 2026, slides 3, 6, 7, 10, 14 and 18](https://app.leg.wa.gov/committeeschedules/Home/Document/301004) Staff priced current programs under current law and left out employee pay changes, optional rate increases and other policy and tax changes. They call the figures preliminary and say views may differ on what is must-do. Slide 3 shows prisons at about a tenth of human services spending.
 - [Senate Ways and Means Committee staff, 2027 Session Budget Preview, December 7, 2026](https://app.leg.wa.gov/committeeschedules/Home/Document/300834) Senate staff published the same balances. They say the figures will change, come with a larger margin of error than usual, and are not an official outlook.
-- [Governor's Proposed 2027-29 Budget and Policy Highlights, pages 3 to 5, 10, 11 and 13](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) The governor's office says the state has had a structural deficit since 2023. It lists inflation, demand for services, court cases, federal cuts and programs started or expanded with pandemic-era funds. Its estimate counts costs it considers necessary. It says its plan does not raise taxes and ends a tax break for building data centers.
+- [Governor's Proposed 2027-29 Budget and Policy Highlights, pages 3 to 14, 46 and 47](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) The governor's office says spending has outpaced revenue since 2023, and lists inflation, demand for services, court cases, federal cuts and programs started or expanded with pandemic-era funds. Its $4 billion counts current services and costs it calls critically necessary. It says its plan does not raise taxes and ends a tax break for building data centers. Savings include less office space and cheaper contracts.
+- [Economic and Revenue Forecast Council, November 2022 forecast, chapter 3](https://erfc.wa.gov/sites/default/files/2025-03/nov22pub.pdf) The state's forecasters say booms in real estate and spending on goods, and a new tax on large service and computing companies, raised revenue as a share of income in 2021 and 2022. They say shutdowns of services and stimulus payments reversed a long shift toward buying services, which are not taxed.
+- [Economic and Revenue Forecast Council, draft outlook for the governor's proposal, January 2021](https://erfc.wa.gov/sites/default/files/2026-09/20210128_Outlook_Final.pdf) The main accounts held $1,981 million in June 2019 and $1,378 million in June 2020.
+- [State of Washington Annual Comprehensive Financial Report, fiscal year 2021](https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/accounting/report/CAFR/2021/ACFR21.pdf) In fiscal year 2021 there was a one-time transfer of $1.82 billion from the rainy day fund to the General Fund to help with pandemic-related costs.
+- [Economic and Revenue Forecast Council, June 2024 forecast](https://erfc.wa.gov/sites/default/files/2025-03/jun24pub.pdf) Receipts from the capital gains tax were much lower in fiscal year 2024 than in 2023.
+- [Economic and Revenue Forecast Council, budget outlook, June 2023](https://erfc.wa.gov/sites/default/files/2025-03/20230613%20FY2023-25EnactedOutlook.pdf) The main accounts held $4,161 million in June 2021 and $6,310 million in June 2022. A separate pandemic reserve held $2,100 million in June 2023.
+- [Economic and Revenue Forecast Council, budget outlook, June 2025](https://erfc.wa.gov/sites/default/files/2025-06/2025%20Enacted%20Outlook%20Final.pdf) The main accounts held $5,287 million in June 2023 and $4,884 million in June 2024.
+- [Economic and Revenue Forecast Council, budget outlook, April 2026](https://erfc.wa.gov/sites/default/files/2026-04/20260422_Enacted_Sup_BO_Adopted.pdf) The main accounts held $2,536 million in June 2025. It also has the last official outlook for June 2028.
 - [Office of Financial Management memo to agencies, November 16, 2026](https://ofm.wa.gov/wp-content/uploads/2026/11/Budget-Reductions-Instructions-for-FY27-and-27-29.pdf) The governor's office counts current services and critically necessary investments through June 2028, and says transportation money is short too.
-- [Governor's balance sheet, December 18, 2026](https://ofm.wa.gov/wp-content/uploads/2026/12/2027-Supp-2027-29-Biennial-Highlights-Bal-Sheet.pdf) Money moved into these accounts in the current two-year budget includes $880 million from the rainy day fund and $1,011 million from other funds. The same sheet lists corrections to earlier years and the yearly deposit of 1% of general revenue into the rainy day fund.
+- [Governor's balance sheet, December 18, 2026](https://ofm.wa.gov/wp-content/uploads/2026/12/2027-Supp-2027-29-Biennial-Highlights-Bal-Sheet.pdf) Money moved into these accounts in the current two-year budget includes $880 million from the rainy day fund and $1,011 million from other funds. It also lists the yearly deposit into the rainy day fund.
 - [Sen. Chris Gildon, Senate Republican budget leader, June 9, 2026](https://chrisgildon.src.wastateleg.org/predicted-house-cards-budget-passed-majority-leads-deficit/) Gildon says state spending has doubled in the past decade, that higher taxes did not fix the problem, and that the state has a spending problem rather than a revenue problem. He calls inflation and population growth factors.
 - [Statement by Sen. Chris Gildon on the governor's proposal, as reprinted December 19, 2026](https://gorgenewscenter.com/2026/12/19/republican-budget-leaders-governors-budget-raids-trust-fund-hides-costs-cuts-help-for-the-vulnerable/) Gildon says the governor's plan raids the WA Cares fund, assumes no raises for state employees for two years, and delays a large school payment by a day.
-- [Governor's Proposed 2027-29 Budget and Policy Highlights, sections on compensation, long-term care and schools](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) The governor's plan uses a one-time $488 million from the long-term care trust for long-term care and Apple Health, and plans to replenish it. It moves a school payment from June 30 to July 1, 2028. Contracts negotiated with state workers do not include general wage increases.
+- [Governor's Proposed 2027-29 Budget and Policy Highlights, pages 70, 72, 94, 95, 119 and 120](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) The plan makes the largest Washington College Grant award at public colleges 5% smaller for the 2027-28 school year. It raises the need required for full long-term care and offers a smaller set of services to people below that. It replaces full Apple Health Expansion coverage with limited services that leave out hospital care. It keeps $468 million of capital gains tax in the operating budget in 2028. It moves a school payment to July 1, 2028. Negotiated contracts have no general raises. It uses $488 million from the long-term care trust and plans to replenish it with interest.
 - [Sen. June Robinson, chair of the Senate Ways and Means Committee, February 19, 2026](https://senatedemocrats.wa.gov/robinson/2026/02/19/where-things-stand-in-olympia/) Robinson says revenue is growing more slowly while demand for services stays high and they cost more to deliver, federal changes shift costs to the state, and heavy reliance on the sales tax makes revenue growth less stable.
 - [Sen. June Robinson, statement on the governor's proposal, December 18, 2026](https://senatedemocrats.wa.gov/robinson/2026/12/18/robinson-issues-statement-on-governors-2027-29-operating-budget-proposal/) Robinson says further reductions will be needed, and that her priority is to protect services including health care, public schools and child care.
 - [State of Washington Annual Comprehensive Financial Report, fiscal year 2026](https://ofm.wa.gov/wp-content/uploads/2026/12/2026_ACFR_State_of_Washington.pdf) The state extended the sales tax to more services and raised some business taxes. Many of the changes took effect in October 2025.
-- [Economic and Revenue Forecast Council, November 2026 forecast, tables 2.1 and 3.7](https://erfc.wa.gov/sites/default/files/2026-12/nov26pub.pdf) The November forecast counts on $3,455.6 million from the income tax in the 2027-29 budget. The first payments are due in April 2029, so all of it falls in the year ending June 2029. The forecast has Washington jobs growing less than 1% in every fiscal year from 2027 to 2031.
+- [Economic and Revenue Forecast Council, November 2026 forecast, tables 2.1 and 3.7](https://erfc.wa.gov/sites/default/files/2026-12/nov26pub.pdf) The forecast counts on $3,455.6 million from the income tax by June 2029. The first payments are due in April 2029. It has Washington jobs growing less than 1% in every fiscal year from 2027 to 2031.
 - [Washington State Department of Revenue, Income tax](https://dor.wa.gov/taxes-rates/income-tax) The tax starts January 1, 2028, and applies to individuals and married couples filing jointly with adjusted gross income above $1 million. The first returns are due in April 2029.
 - [Proclamation of certified results, December 3, 2026](https://www.sos.wa.gov/sites/default/files/2026-12/2026%20Measure%20proclamations%20sealed.pdf) Voters rejected Initiative IP26-645, which would have repealed the tax, 1,864,302 to 1,348,772.
-- [Chapter 238, Laws of 2026, sections 1, 1107 and 1202](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm) If a court of final jurisdiction strikes down the tax, most other parts of the same law are void, including sales tax exemptions, small business credits and a larger tax credit for working families. Sections 1101 to 1106, on recent sales and business tax changes, would stay.
+- [Chapter 238, Laws of 2026, sections 1, 1107 and 1202](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm) If a final court ruling strikes down the tax, most of the law ends too, including sales tax exemptions, small business credits and a larger credit for working families. Some recent tax changes would stay.
 - [Fiscal note for ESSB 6346 as passed, Department of Revenue](https://fnspublic.ofm.wa.gov/FNSPublicSearch/GetPDF?packageID=77653) In March 2026 the Department of Revenue estimated the cost of the tax cuts in the same law, year by year. It did not estimate the effect of a court ruling.
 - [Petter v. State, Klickitat County Superior Court, plaintiffs' motion for summary judgment](https://citizenactiondefense.org/wp-content/uploads/2026/12/Submitted-Motion-for-Summary-Judgment.pdf) The plaintiffs argue that income is property under the state constitution, so a tax on it must be uniform and no higher than 1%. Their motion is set for February 5, 2027.
-- [Washington State Constitution, Article VII, section 12(d)](https://leg.wa.gov/media/o3fg0ey1/washington-state-constitution.pdf) Money can be taken from the rainy day fund by three-fifths of each house. A majority of each house is enough for a fiscal year in which job growth is forecast below 1%, or after the governor declares an emergency, to respond to a catastrophic event that calls for action to protect life or public safety.
+- [Washington State Constitution, Article VII, section 12(d)](https://leg.wa.gov/media/o3fg0ey1/washington-state-constitution.pdf) Three-fifths of each house can take money from the rainy day fund. A majority is enough for a fiscal year in which job growth is forecast below 1%, or to respond to a catastrophe after the governor declares an emergency.
 - [Revised Code of Washington 43.88.055](https://app.leg.wa.gov/RCW/default.aspx?cite=43.88.055) The Legislature must pass a two-year budget that ends with money left, and the cost of continuing it must fit within expected resources for two more years. There are exceptions.
 - [Revised Code of Washington 43.88.110(10), with the definition in 43.88.050](https://app.leg.wa.gov/RCW/default.aspx?cite=43.88.110) If the governor projects a cash deficit in an account, the governor must cut spending from it across the board, unless the Legislature has directed that the deficit be paid off over a longer period.
 - [Office of Financial Management, Budget Reductions](https://ofm.wa.gov/spending/budget-reductions/) The Legislature is expected to be in session from January 11 to April 25, 2027.
 
 ## Ask next
 
-- Show regular revenue, spending and the gap for each year from 2014 to 2031.
+- Show what Washington's main accounts collected, spent and had left for each year from 2019 to 2029.
 - Which parts of spending from the state's main accounts grew fastest after 2021?
-- What would the staff projection look like each year to 2031 without the new income tax?
+- What would the staff projection look like without the new income tax?
 - How does the April 2026 official outlook differ from the December staff projection?
 
 ## Related pages
@@ -189,32 +286,36 @@ July 1, 2027: the new two-year budget starts.
 ## Dates and other fixed labels
 
 - $4 billion
-- $1.5 billion
 - $1 million
-- 9.9%
 - 1%
+- 9.9%
+- 5%
+- 2024 and 2025
 - June 30, 2028
 - January 11, 2027
 - February 5, 2027
 - April 25, 2027
 - July 1, 2027
-- January 1, 2028
+- July 1, 2028
 - November 2026
 - December 2026
 - October 2025
+- March 2026
 - March 2027
 - April 2026
 - April 2029
+- June 30
+- July 2027
 - June 2020
+- June 2022
 - June 2025
 - June 2026
 - June 2027
 - June 2028
 - June 2029
-- June 2031
 - 2010
 - 2014
-- 2016
+- 2019
 - 2020
 - 2021
 - 2022
@@ -224,4 +325,4 @@ July 1, 2027: the new two-year budget starts.
 - 2026
 - 2027
 - 2028
-- 2031
+- 2029

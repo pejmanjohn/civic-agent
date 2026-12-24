@@ -1,0 +1,14 @@
+---
+/* A short numbered list inside a long answer. */
+import { rich } from '../lib/text.ts';
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<ol class="steps">{items.map((t) => <li><span set:html={rich(t)} /></li>)}</ol>
+<style>
+  .steps { margin-top: 16px; max-width: 42em; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 1.9em minmax(0, 1fr); align-items: baseline; padding-block: 11px; border-top: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .steps li::before { content: counter(step); font: 800 19px/1 var(--head); }
+  .steps + :global(.say) { margin-top: 16px; }
+</style>

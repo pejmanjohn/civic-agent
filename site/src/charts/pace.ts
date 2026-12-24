@@ -5,7 +5,7 @@
 import { exact, short, tick, words } from '../lib/format.ts';
 import { cls, esc, inThousands, label, partialWords, pct, periodLabels, scaleSuffix, tip, ticks } from './base.ts';
 import { measure } from './measure.ts';
-import { gapWords, pace, paceWords, verb, type Mode, type Pace, type Year } from './pace-math.ts';
+import { gapWords, modes, pace, paceWords, verb, type Mode, type Pace, type Year } from './pace-math.ts';
 import { aheadBand, aheadWords, hit, pieces } from './time.ts';
 import { runs } from './timeline.ts';
 import type { Chart, Point } from './types.ts';
@@ -44,6 +44,8 @@ function settle(items: { y: number; h: number }[], height: number): number[] {
   const spill = Math.max(0, y.at(-1)! + items.at(-1)!.h / 2 - height - 14);
   return y.map((v) => v - spill);
 }
+
+const keepWords = (p: Pace) => `if it had kept up with ${p.mode === 'person' && p.against.includes('population') ? 'prices' : p.against}`;
 
 function plot(chart: Chart, p: Pace) {
   /* Years with a figure run from the first to the last. The ones missing between them keep their place. */
@@ -88,7 +90,7 @@ export function paceChart(chart: Chart, mode: Mode = 'spent'): string {
   /* ---------- words at the right edge ---------- */
   const thousands = inThousands([p.to.actual!, p.to.keep!]), brief = (v: number) => short(v, unit, { thousands });
   const tall = chart.compact ? COMPACT : SHORT, yA = (1 - at(p.to.actual!)) * tall, yK = (1 - at(p.to.keep!)) * tall, when = p.to.period.replace(/^FY/, 'fiscal ');
-  const lines = Math.ceil(measure(gap.amount + gap.rest, 15) / (WORDS * 0.86)), keepText = `if it had kept up with ${p.mode === 'person' && p.against.includes('population') ? 'prices' : p.against}`;
+  const lines = Math.ceil(measure(gap.amount + gap.rest, 15) / (WORDS * 0.86)), keepText = keepWords(p);
   const wide = [
     { id: 'own', y: yA, h: 38, html: `<b>${esc(brief(p.to.actual!))}</b> <small>${p.mode === 'person' ? `per ${esc(one)}` : did} in ${esc(when)}</small>` },
     { id: 'gap', y: (yA + yK) / 2, h: lines * 19 + 6, html: `<b class="n">${esc(gap.amount)}</b>${esc(gap.rest)}` },
@@ -116,12 +118,18 @@ export function paceChart(chart: Chart, mode: Mode = 'spent'): string {
     ? `<div class="x" style="left:${pct(i / n)};width:${pct(1 / n)};--at:50%"${tip(...said(y, i))}><i></i>${labels.html[i]}</div>`
     : hit(i, n, said(y, i).filter((t) => typeof t === 'string'), '', labels.html[i]))).join('');
   const grid = marks.map((v, i) => `<span class="${cls('gl', v === 0 && 'zero')}" style="bottom:${pct(at(v))}"><em>${esc(names[i])}</em></span>`).join('');
-  const keys = `<p class="key pace-key"><span><i class="${columns ? 'sq-blue' : 'lead'}"></i>${esc(chart.series[0].name)}</span><span><i class="two"></i>${esc(keepText[0].toUpperCase() + keepText.slice(1))}</span>${aheadWords(chart) ? `<span><i class="guess"></i>${esc(aheadWords(chart))}</span>` : ''}</p>`;
+  /* Words wrap differently in each view. Every view is there, one on top of the other, and only this one shows, so the chart keeps its height. */
+  const stack = (html: (q: Pace) => string) => `<div class="views">${modes(chart).map((m) => `<div${m.id === mode ? '' : ' class="spare" aria-hidden="true"'}>${html(pace(chart, m.id))}</div>`).join('')}</div>`;
+  const above = (q: Pace) => {
+    const { amount, rest } = gapWords(q, chart), keep = keepWords(q);
+    return `<p class="pace-gap"><b class="n">${esc(amount)}</b>${esc(rest)}</p>` +
+      `<p class="key pace-key"><span><i class="${columns ? 'sq-blue' : 'lead'}"></i>${esc(chart.series[0].name)}</span><span><i class="two"></i>${esc(keep[0].toUpperCase() + keep.slice(1))}</span>${aheadWords(chart) ? `<span><i class="guess"></i>${esc(aheadWords(chart))}</span>` : ''}</p>`;
+  };
 
-  return `<p class="pace-gap"><b class="n">${esc(gap.amount)}</b>${esc(gap.rest)}</p>${keys}` +
+  return stack(above) +
     `<div class="${cls('pace', labels.className, columns && 'as-columns', pair && 'paired', !more && 'behind', chart.compact && 'compact')}" aria-hidden="true" style="--gutter:${gutter}px;--right:${right}px;--words:${WORDS}px">` +
     `<p class="basis">${esc(p.basis)}</p><div class="area">${first > 0 ? aheadBand(columns ? first / n : x(first - 1)) : ''}${grid}${body}${words2}</div>${pair ? pair.html(x) : ''}<div class="hits">${hits}</div></div>` +
-    `<p class="pace-say">${esc(paceWords(p, chart))}${pair ? ' One does not prove the other.' : ''}</p>`;
+    stack((q) => `<p class="pace-say">${esc(paceWords(q, chart))}${pair ? ' One does not prove the other.' : ''}</p>`);
 }
 
 /** The lower panel: a result people care about, with a scale of its own. */

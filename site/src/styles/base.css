@@ -96,9 +96,10 @@ a.qa:hover .q, .qa a:hover .q { text-decoration: underline; text-decoration-thic
 .list {
   position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: max(100%, 300px); max-width: calc(100vw - 32px);
   background: var(--lift); border: 2px solid var(--ink); padding: 4px; text-align: left;
-  font: 500 16px/1.3 var(--text); letter-spacing: 0; max-height: 360px; overflow: auto;
+  font: 500 16px/1.3 var(--text); letter-spacing: 0; max-height: min(360px, var(--room, 360px)); overflow: auto; overscroll-behavior: contain;
 }
-.list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px; cursor: pointer; }
+.list.up { top: auto; bottom: calc(100% + 6px); }
+.list li { display: flex; justify-content: space-between; gap: 16px; min-height: 44px; padding: 12px 10px; cursor: pointer; }
 .list li span:last-child { color: var(--ink-2); font-size: 14px; font-weight: 400; text-align: right; flex: none; max-width: 48%; }
 .list li[aria-selected="true"] { background: var(--ink); color: var(--paper); }
 .list li[aria-selected="true"] span:last-child { color: inherit; }
@@ -108,11 +109,21 @@ a.qa:hover .q, .qa a:hover .q { text-decoration: underline; text-decoration-thic
 
 .fill { line-height: 1.3; }
 .fill .a { margin-top: .1em; }
-.blank { display: inline-grid; max-width: calc(100vw - 2 * var(--gut) - .7em); vertical-align: baseline; position: relative; font-weight: 700; margin-block: -.09em; }
-.blank > .ghost, .blank > input { grid-area: 1 / 1; font: inherit; letter-spacing: inherit; line-height: 1.42; padding: 0 .95em 0 .16em; min-width: 0; }
-.blank > .ghost { visibility: hidden; white-space: pre; overflow: hidden; }
-.blank > input { width: 100%; border: 0; border-bottom: .07em solid var(--ink); border-radius: 0; background: var(--lift); text-overflow: ellipsis; }
+.blank { display: inline-grid; max-width: calc(100% - .7em); vertical-align: baseline; position: relative; font-weight: 700; margin-block: -.09em; scroll-margin-top: 36px; }
+.blank > .ghost, .blank > input, .blank > .list, .blank::after { grid-area: 1 / 1 / 2 / 2; }
+.blank > .ghost, .blank > input { font: inherit; letter-spacing: inherit; line-height: 1.42; padding: 0 .95em 0 .16em; min-width: 0; border: 0; border-bottom: .07em solid var(--ink); border-radius: 0; background: var(--lift); }
+.blank > .ghost { white-space: normal; }
+/* Closed, the ghost shows the name, because an input cannot wrap a long one. */
+.blank > input { width: 100%; opacity: 0; }
+.blank > input::placeholder { color: var(--ink-2); font-weight: 400; opacity: 1; }
+.blank:not(.open):has(:focus-visible) > .ghost { outline: 3px solid var(--blue); outline-offset: 3px; }
 .blank::after { content: ""; position: absolute; right: .3em; top: 50%; width: .3em; height: .3em; border: solid var(--ink); border-width: 0 .075em .075em 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.blank.open { --most: calc(100vw - 2 * var(--gut)); z-index: 30; width: var(--was); max-width: none; align-content: start; grid-template-columns: max-content; }
+.blank.open > .ghost { visibility: hidden; white-space: pre; overflow: hidden; min-width: max(var(--was), min(360px, var(--most))); max-width: var(--most); }
+.blank.open > input { opacity: 1; }
+.blank > .list { width: min(100%, 460px); }
+/* Safari offers the reader's own contact card in any box about a city. */
+.combo input::-webkit-contacts-auto-fill-button, .combo input::-webkit-credentials-auto-fill-button { display: none; }
 @media (max-width: 760px) { .blank.long { font-size: .72em; } }
 
 /* Two or three choices in a row. Radio buttons underneath. */
