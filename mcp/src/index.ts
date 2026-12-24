@@ -136,7 +136,7 @@ function server(env: Env, key: string, connector: boolean) {
     {
       title: "Fetch an answer or figure",
       description:
-        "Retrieve an answer with sources and caveats, or a figure. Pass the exact id from search or find_data.answer.id. A long answer returns body_ids and outside_ids instead of body and outside. Fetch each in order for the full text and the outside sources.",
+        "Retrieve an answer with sources and caveats, or a figure. Pass the exact id from search or find_data.answer.id. A long answer returns body_ids, outside_ids or notes_ids instead of body, outside or notes. Fetch each in order for the full text, the outside sources and the side notes.",
       annotations,
       inputSchema: documentInput,
       outputSchema: documentOutput,

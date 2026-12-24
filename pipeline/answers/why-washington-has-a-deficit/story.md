@@ -1,5 +1,5 @@
 Source: Washington State budget records, December 2026
-Teaser: In 2019 the state had enough left over to pay its bills for {days_before} days. How many days three years later?
+Teaser: In 2019 the state had enough left over for {days_before} days of bills. How many in 2022?
 Picture: 4
 
 ## Why is Washington State in a budget deficit?
@@ -50,14 +50,14 @@ Ask: The state is using the {peak} to cover its deficits. How many days will be 
 Label: June 2022. Each square is one day.
 Unit: days
 Key: left by June 2027 / used up
-That is the latest forecast. The state saw it coming: the outlook for its 2023 budget already showed nearly all of the money gone by then.
+Lawmakers' staff expect about {days_left} days to be left. The outlook for the 2023 budget already showed nearly all of the money gone by then.
 
 ## If nothing changes, the money runs out by June 2028.
 [short: staff of peak]
 From: left
 Line: {cushion_left} in June 2027
 Label: short
-In 2025 the state spent {over_plan} more than expected, mainly because health care and other programs it already had cost more. Even with new taxes on businesses and some services, lawmakers' staff expect a shortfall.
+In 2025 the state spent {over_plan} more than forecast in 2023. Most of it was for programs it already had, such as health care. Even with higher business taxes and sales tax on more services, lawmakers' staff expect a shortfall.
 
 ## The good years ended. The higher costs didn't.
 [answer]

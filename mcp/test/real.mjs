@@ -139,6 +139,6 @@ test("a long answer comes in pieces, and a piece past the last one is refused", 
   const id = "answer:why-washington-has-a-deficit";
   const doc = JSON.parse((await call("fetch", { id })).text);
   assert.ok(doc.body_ids.length > 1 && doc.outside_ids.length > 1);
-  for (const wrong of [":body", ":body:0", `:body:${doc.body_ids.length + 1}`, ":notes:1"])
+  for (const wrong of [":body", ":body:0", `:body:${doc.body_ids.length + 1}`, ":figures:1"])
     await call("fetch", { id: id + wrong }, /Unknown answer/);
 });
