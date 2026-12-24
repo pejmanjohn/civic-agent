@@ -105,7 +105,13 @@ jobs:
         with:
           persist-credentials: false
       - if: needs.review.outputs.ci == 'yes'
-        run: python3 -m unittest discover -s .github/ci
+        env:
+          CIVIC_OFFLINE: "1"
+          CIVIC_SLOW: "1"
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python3 -m unittest discover -s .github/ci
+          python3 -m unittest engine.tests.contributions.__init__
 
   pages:
     name: Data, answers and website
@@ -125,7 +131,9 @@ jobs:
       - if: needs.review.outputs.engine == 'yes'
         env:
           CIVIC_OFFLINE: "1"
+          CIVIC_SLOW: "1"
         run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python3 -m unittest discover -s engine/tests
           python3 -m unittest discover -s registry
           python3 -m unittest discover -s records
