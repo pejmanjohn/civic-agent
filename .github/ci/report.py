@@ -148,6 +148,8 @@ def render(doc, success, ran="none"):
         say = lines.append
         if success and len(doc["sources"]) == 1:
             lines[0] += "\n<!-- civic-facts " + json.dumps({"sha": doc["sha"], "source": card["source"], **card["facts"]}) + " -->"
+            lines[0] += ("\n**The machine checks passed. There is nothing for you to do now.** " + ("Somebody picked by lot reads it next. While you wait, write <code>/read</code> here to be given "
+                         "one of somebody else's, and yours goes ahead of the line." if card["facts"]["reads"] else "The owner looks at it next.") + "\n")
         say(f"### {card['source']}\n")
         say(table((), [[literal(card["adds"])]]))
         if card["warnings"]:

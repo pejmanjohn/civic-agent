@@ -258,7 +258,8 @@ class Lists(World):
         self.assertEqual(self.sort(pull(1, facts=link)), {"A": [(1, "")]})
         self.assertEqual(self.sort(pull(1), reads=[done]), {"B": [(1, "")]})
         self.assertEqual(self.sort(pull(1)), {"wait": [(1, "reader")]})
-        self.assertEqual(self.sort(pull(1, talk=False)), {"wait": [(1, "check")]})
+        self.assertEqual(self.sort(pull(1, talk=False, labels=())), {"wait": [(1, "check")]})
+        self.assertIn("too long", self.sort(pull(1, talk=False))["judge"][0][1])
         self.assertEqual(self.sort(pull(1, draft=True)), {"wait": [(1, "author")]})
         judge = lambda *p, **more: self.sort(*p, reads=[done], **more)["judge"][0][1]
         self.assertIn("more than one open", judge(pull(1, facts=link, author=3), pull(2, "id/nampa/budget", facts=link, author=3)))
@@ -279,6 +280,18 @@ class Lists(World):
         self.assertIn("judge", self.sort(pull(1, **{**fix, "files": (*fix["files"], folder + "source.json")}), reads=[done]))
         self.assertIn("judge", self.sort(pull(1, **{**fix, "facts": {"changes": 11}}), reads=[done]))
         self.assertIn("less than 60 days", self.sort(pull(1, **fix), reads=[done], day=date(2027, 9, 20))["judge"][0][1])
+
+    def test_a_published_record_somebody_doubts_comes_first(self):
+        self.write("id/meridian/budget")
+        doubt = {"source": BOISE, "tree": "c" * 40, "reader_id": 5, "reader": "r", "verdict": "disputed", "known": True, "pull": None, "read": "2026-12-26T08:00:00Z",
+                 "rows": [{"matches": False}, {"matches": True}]}
+        at = ledger.when("2026-12-26T09:00:00Z")
+        say = lambda holds: today.write(today.sort([pull(1, "id/nampa/budget", facts={"kind": "link", "reads": 0})], book := {"reads": [doubt], "draws": [], "holds": holds}, self.DAY), book, {}, {}, None, {}, at)
+        body = say([])
+        self.assertLess(body.index("A reader doubts 1 published record\n- [id/boise/budget]"), body.index("### A. 1 link"))
+        self.assertIn("Readers looked up 2 numbers in 90 days. 1 matched.", body)
+        self.assertNotIn("Nothing needs you", today.write(today.sort([], {"reads": [doubt], "draws": [], "holds": []}, self.DAY), {"reads": [doubt], "draws": [], "holds": []}, {}, {}, None, {}, at))
+        self.assertNotIn("A reader doubts", say([{"source": BOISE, "held": True, "at": "x"}]))
 
     def test_an_issue_with_300_open(self):
         self.write("id/meridian/budget")

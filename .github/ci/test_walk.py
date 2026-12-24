@@ -44,6 +44,7 @@ class Walk(World):
         hub.later(minutes=4)
         self.assertEqual(self.checked(7), "")
         self.assertEqual(hub.labels(7), {"ready", "waiting for a reader"})
+        self.assertIn("There is nothing for you to do now.** Somebody picked by lot reads it next.", hub.last(7))
         now = self.live()[0]["now"]
         self.assertEqual([(n["id"], n["name"], n["step"], n["pull"]) for n in now], [(BOISE, "Boise, Idaho", "checked", 7)])
         self.assertEqual(self.live()[0]["readers_wanted"], 1)

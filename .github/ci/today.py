@@ -59,7 +59,7 @@ def sort(pulls, book, day):
         if p.draft or "waiting on contributor" in p.labels:
             found["wait"].append((p, "author"))
         elif not facts:
-            found["wait"].append((p, "check"))
+            found["judge" if p.labels & {"ready", "look closely"} else "wait"].append((p, "Its report is too long to show here." if p.labels & {"ready", "look closely"} else "check"))
         elif "two numbers" in p.labels or "disputed" in p.labels:
             found["judge"].append((p, "The document has two different numbers." if "two numbers" in p.labels else "A reader found something else in the document, or a label that misleads."))
         elif standing.label(facts, reads):
@@ -151,15 +151,17 @@ def yesterday(live_file, history, day):
     return lines + [""]
 
 
+def doubted(book, at):
+    """Published records where a reader found something else. These come before everything."""
+    odd = sorted({r["source"] for r in ledger.recent(book["reads"], "read", 90, at) if r["pull"] is None and r["verdict"] != "agrees"} - set(ledger.held(book)))
+    return [f"### A reader doubts {len(odd)} published record{'s' * (len(odd) != 1)}", *(f"- [{name}](https://civic.sh/{name})" for name in odd[:20]), ""] if odd else []
+
+
 def published(book, weekly, at):
     lately = ledger.recent(book["reads"], "read", 90, at)
     rows = [r for read in lately for r in read["rows"] if r.get("matches") is not None]
     said = [f"Readers looked up {len(rows):,} numbers in 90 days. {sum(bool(r['matches']) for r in rows):,} matched."] if rows else []
     lines = ["### Published", *said]
-    odd = {r["source"]: r for r in lately if r["pull"] is None and r["verdict"] != "agrees"}
-    if odd:
-        lines += ["", f"**{len(odd)} published record{'s' * (len(odd) != 1)} a reader doubts.** Look at these first."]
-        lines += [f"- [{name}](https://civic.sh/{name})" for name in sorted(odd)[:20]]
     if ledger.held(book):
         lines += ["", "**Taken down now:** " + ", ".join(ledger.held(book)) + ". To bring one back: `release " + ledger.held(book)[0] + "`"]
     if weekly:
@@ -188,7 +190,7 @@ def weekly_lines(found):
 def write(found, book, live_file, history, weekly, before, at):
     """The whole issue. The lists carry the commit of each pull request, and the time it first stood there."""
     since = {str(n): held for letter in before.values() for n, held in letter.items()}
-    lists, lines = {}, []
+    lists, lines = {}, doubted(book, at)
     reads = lambda p: standing.of(book["reads"], p.source, p.facts.get("tree"))
     titles = {"A": ("link", "Each opens, and each is on its government's own website. Nothing to judge."),
               "B": ("record", "A machine found the numbers, and somebody picked by lot read each one. Nothing was flagged."),
