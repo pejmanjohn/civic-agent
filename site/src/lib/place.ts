@@ -58,6 +58,12 @@ export function onlyHere(block: PlaceBlock, id: string): string[] {
   return row ? sentences(row.say).filter((t) => said.get(shape(t)) === 1) : [];
 }
 
+/** The bold answer, and the words that follow it in plain type. A very short first sentence, such as "Pay did.", takes the next one along. */
+export function sayParts(say: string): { answer: string; more: string } {
+  const all = sentences(say), n = all[0].length < 30 ? 2 : 1;
+  return { answer: all.slice(0, n).join(' '), more: all.slice(n).join(' ').replaceAll('**', '') };
+}
+
 export const fillPlace = (text: string, name: string) => text.replaceAll('{place}', name);
 
 const series = (name: string, periods: string[], values: (number | null)[], partial: string[] = []): Series => ({

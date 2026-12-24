@@ -57,11 +57,6 @@ const line = (name: string, extra: Partial<Chart> = {}) => (chart: Chart) => {
   if (!chart.series.some((s) => s.name === name)) throw new Error(`"${chart.title}" has no line named "${name}"`);
   return { lead: name, ...extra };
 };
-/** Name the marked places in ink and keep blue for the average. */
-const average = (key: string, label: string) => (chart: Chart, a: Answer) => ({
-  ...points(chart, (p) => ({ highlight: false, named: p.highlight })), ref: { value: a.figures[key].value, label, answer: true },
-});
-
 /* ---------- helpers for the bar ---------- */
 
 const share = (value: number, total: number) => `${words((value / total) * 100, 'percent')} of the width`;
