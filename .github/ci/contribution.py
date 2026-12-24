@@ -31,6 +31,8 @@ def scope(pr, names):
         folder = Path(name).parent
         if folder.name == "figures" and trusted:
             folder = folder.parent
+        if re.search(r"[^\x00-\x7f]|[A-Z]", str(folder)):
+            raise Refusal("letters")
         if (not re.fullmatch(r"places/(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", str(folder))
                 or not source.SOURCE_NAME.fullmatch(folder.name)):
             raise Refusal("folder")

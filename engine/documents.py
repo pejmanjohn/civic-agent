@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import zipfile
+import zlib
 from functools import lru_cache
 from itertools import islice
 from pathlib import Path
@@ -72,8 +73,12 @@ def unpack(path: Path, name: str, into: Path) -> Path:
                            f"Name one of these in \"file\": {listed}")
         out = into / (path.name + "-" + re.sub(r"[^A-Za-z0-9.]+", "-", found[0].filename)[-80:])
         if not out.is_file():
-            with archive.open(found[0]) as raw, out.open("wb") as copy:
-                shutil.copyfileobj(raw, copy)
+            try:
+                with archive.open(found[0]) as raw, out.open("wb") as copy:
+                    shutil.copyfileobj(raw, copy)
+            except (zipfile.BadZipFile, OSError, EOFError, zlib.error, RuntimeError, NotImplementedError):
+                out.unlink(missing_ok=True)
+                raise CannotRead("The file is damaged") from None
         return out
 
 

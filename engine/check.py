@@ -475,7 +475,9 @@ class _Checker:
     _has_through = False
 
     def _may_write(self, place, place_id, at):
-        if place is None:
+        if HIDDEN.search(place_id):
+            self.fix("place-row", *at, "The place on this line has a hidden character in it.", "Delete it and type the address again.")
+        elif place is None:
             near = registry.find(place_id.rsplit("/", 1)[-1], 2) if place_id else []
             self.fix("place-row", *at, f'"{place_id}" isn\'t the address of a government.',
                      "Did you mean " + " or ".join(p.id for p in near) + "?" if near else 'Look it up with: ./civic find "its name"')

@@ -15,6 +15,7 @@ LABELS = ("ready", "waiting on contributor", "look closely")
 FIX = {
     "shared": "Keep one source folder under places/. Remove the changes to shared files, checks and answers.",
     "folder": "Keep one source folder, such as places/id/boise/budget/. Take out the other folders.",
+    "letters": "Type the folder's address again in small letters a to z, such as places/id/boise/budget/. A capital or a letter from another alphabet makes a different address.",
     "restricted": "Leave payments and national files to maintainers. Point to the official record in an issue.",
     "files": "Remove links, downloads and extra files. Keep only the files listed in docs/format.md.",
     "missing": "Restore source.json. Record changes to published numbers in corrections.csv.",
