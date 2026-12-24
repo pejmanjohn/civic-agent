@@ -1,0 +1,18 @@
+[
+  {
+    "category": "",
+    "government_id": "city:kent",
+    "kind": "context",
+    "measure_id": "camera_tickets",
+    "note": "The text of the report says 63,354 red-light tickets. Both of its tables say 62,354, and only that adds up to the printed total.",
+    "period": "2025"
+  },
+  {
+    "category": "",
+    "government_id": "city:lake-forest-park",
+    "kind": "context",
+    "measure_id": "camera_tickets",
+    "note": "The text says 38,041 speed tickets. Both tables say 30,841, and only that adds up to the printed total.",
+    "period": "2025"
+  }
+]

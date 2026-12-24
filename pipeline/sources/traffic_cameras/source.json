@@ -1,0 +1,11 @@
+{
+  "covers": "City red-light, school zone, speed, bus lane and intersection cameras in 2025: how many, where, tickets issued, and the average cost and income of a camera in 16 cities.",
+  "data_through": "2025-12-31",
+  "id": "traffic_cameras",
+  "leaves_out": "Earlier years, school bus cameras, the state's work zone cameras, tickets that were dismissed or never paid, and city programs that ended.",
+  "publisher": "Washington Traffic Safety Commission",
+  "retrieved_at": "2026-12-24",
+  "title": "Automated Safety Enforcement, 2025",
+  "update_cadence": "Annual, since July 2026",
+  "url": "https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2026/06/2026-Automated-Safety-Enforcement-Report_WTSC.pdf"
+}

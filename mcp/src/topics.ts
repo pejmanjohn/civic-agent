@@ -132,6 +132,7 @@ const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
     asks: /\b(other states|oregon|idaho|california|rank\w*|tax burden)\b|\btaxes (are )?(high|higher|highest|too high)\b/,
     not: /property tax|tax breaks?/,
   },
+  { page: "are-police-writing-fewer-tickets", about: /\b(traffic|speeding|red.light) (tickets?|cameras?)\b|\bspeed cameras?\b/, not: /\b(money|revenue|fines?)\b/ },
   {
     page: "why-road-projects-cost-more",
     about: /\b(highways?|roads?|freeways?|bridges?|construction projects?)\b/,

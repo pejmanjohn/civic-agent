@@ -1,0 +1,58 @@
+[
+  {
+    "basis": "count",
+    "definition": "Field troopers, out of 683 the state has approved. October 1 of each year, worked out from the State Patrol's vacancy count. 2026 is the average for July to September.",
+    "id": "trooper_jobs_filled",
+    "label": "Trooper jobs filled",
+    "source_id": "state_patrol_traffic",
+    "unit": "fte"
+  },
+  {
+    "basis": "count",
+    "definition": "Officer-initiated contacts in the State Patrol's 2022 annual report. It counted differently in later reports, so they are not joined.",
+    "id": "trooper_contacts",
+    "label": "Times troopers stopped or approached someone",
+    "source_id": "state_patrol_traffic",
+    "unit": "offenses"
+  },
+  {
+    "basis": "count",
+    "definition": "Traffic infractions issued, 2022 to 2024, from the State Patrol's December 2025 report. Excludes warnings and arrests.",
+    "id": "trooper_tickets",
+    "label": "Tickets troopers wrote",
+    "source_id": "state_patrol_traffic",
+    "unit": "offenses"
+  },
+  {
+    "basis": "count",
+    "definition": "Citations, infractions and arrests, which the source cannot separate. Race and ethnicity are what the officer saw, not what the driver said.",
+    "id": "trooper_tickets_by_group",
+    "label": "Tickets and arrests by troopers, by race and ethnicity",
+    "source_id": "state_patrol_traffic",
+    "unit": "offenses"
+  },
+  {
+    "basis": "count",
+    "definition": "The population the State Patrol sets its counts against.",
+    "id": "residents_15_up",
+    "label": "Residents age 15 and up, by race and ethnicity",
+    "source_id": "state_patrol_traffic",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Case filings for speeding, counted by the Traffic Safety Commission from court records. The report does not say whether it has King County District Court.",
+    "id": "speeding_tickets",
+    "label": "Speeding tickets filed in court",
+    "source_id": "state_patrol_traffic",
+    "unit": "offenses"
+  },
+  {
+    "basis": "count",
+    "definition": "Case filings for speeding, distracted driving, seat belts and driving under the influence, counted by the Traffic Safety Commission from court records.",
+    "id": "safety_tickets",
+    "label": "Tickets and charges for four risky habits",
+    "source_id": "state_patrol_traffic",
+    "unit": "offenses"
+  }
+]

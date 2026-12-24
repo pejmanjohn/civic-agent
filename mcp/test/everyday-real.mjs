@@ -25,6 +25,8 @@ const everyday = {
   "Which insurance company gets the most state money?": "who-the-state-pays-most",
   "Is crime up in Washington?": "is-crime-going-up",
   "Are the streets safer than a few years ago?": "is-crime-going-up",
+  "are cops giving out fewer speeding tickets": "are-police-writing-fewer-tickets",
+  "Do red light cameras make roads safer?": "are-police-writing-fewer-tickets",
   "Is homelessness getting worse?": "homelessness-spending",
   "How much did Microsoft get in tax breaks?": null,
   "How much would the Interstate Bridge cost?": null,

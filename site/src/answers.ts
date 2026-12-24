@@ -9,9 +9,9 @@ import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 /* What people wonder about, and the answers to it in the order to read them. Long answers come first in each.
    An answer that is not listed here goes under the group that takes its topic. */
 export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
-  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for'] },
+  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for', 'where-state-money-comes-from', 'state-taxes-on-target'] },
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'are-taxes-high-in-washington', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
-  { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending'] },
+  { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending', 'are-police-writing-fewer-tickets'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
   { id: 'roads', name: 'Roads, bridges and ferries', slugs: ['why-road-projects-cost-more'] },
   { id: 'homelessness', name: 'Homelessness', slugs: ['homelessness-spending'] },
@@ -122,6 +122,10 @@ export const choices: Record<string, Choices> = {
   'police-spending': {
     quick: (a) => `{total} in ${f(a, 'total').period}, up {rose} since ${f(a, 'rose').period.slice(0, 4)}. Inflation and population growth would have raised it {needed}.`,
     bar: (a) => part(f(a, 'total').value, f(a, 'over').value, 'usd', 'More than inflation and population growth explain', 'What inflation and population growth explain', `The width of this page is **${f(a, 'total').display}**, what cities and counties reported spending on police and sheriffs in ${f(a, 'total').period}. The blue part is more than inflation and population growth explain since ${f(a, 'rose').period.slice(0, 4)}.`),
+  },
+  'are-police-writing-fewer-tickets': {
+    quick: (a) => `{down} fewer in ${f(a, 'now').period} than in ${f(a, 'down').period.slice(0, 4)}, but rising since ${f(a, 'low').period}. Cameras now send out more tickets than officers write.`,
+    bar: (a) => part(f(a, 'now').value + f(a, 'cameras').value, f(a, 'cameras').value, 'count', 'From cameras', 'From officers', `The width of this page is all the tickets that officers and traffic cameras gave drivers in ${f(a, 'now').period}. The blue part is the **${f(a, 'cameras').display}** that came from cameras.`),
   },
   'are-students-doing-better': {
     key: ['english_now', 'math_now'], quick: 'Spending per student rose {spending_up} after inflation, and state test scores fell.',

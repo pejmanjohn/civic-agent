@@ -1,0 +1,34 @@
+[
+  {
+    "basis": "count",
+    "definition": "Infractions issued from fixed city cameras in 2025. Excludes warnings, school bus cameras and the state's work zone cameras.",
+    "id": "camera_tickets",
+    "label": "Tickets from traffic cameras",
+    "source_id": "traffic_cameras",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Fixed city cameras operating on December 31, 2025. The category New in 2025 is part of the total.",
+    "id": "traffic_cameras",
+    "label": "Traffic cameras in use",
+    "source_id": "traffic_cameras",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "Only programs still running at the end of 2025.",
+    "id": "camera_program_start",
+    "label": "Year a city's camera program began",
+    "source_id": "traffic_cameras",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "Average for each of 228 cameras in 16 cities that ran them all year and reported all costs. The report calls it a rough estimate.",
+    "id": "camera_money",
+    "label": "Money for each traffic camera",
+    "source_id": "traffic_cameras",
+    "unit": "usd"
+  }
+]

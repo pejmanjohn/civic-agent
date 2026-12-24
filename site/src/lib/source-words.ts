@@ -18,7 +18,7 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail', 'homeless_local_detail', 'police_detail'] },
   { name: 'Schools', ids: ['school_finance', 'school_state_rules', 'teacher_pay', 'school_elections', 'school_building_money', 'school_building_costs', 'student_results', 'student_groups', 'college_enrollment', 'national_test', 'national_test_states', 'school_spending_states'] },
   { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'seattle_costs', 'average_pay', 'total_pay', 'census_places'] },
-  { name: 'What the money was for', ids: ['road_projects', 'road_costs', 'homeless_spending', 'homeless_count', 'child_safety_in_care', 'homeless_flow', 'homeless_results', 'housing_costs', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
+  { name: 'What the money was for', ids: ['road_projects', 'road_costs', 'homeless_spending', 'homeless_count', 'child_safety_in_care', 'homeless_flow', 'homeless_results', 'housing_costs', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety', 'court_tickets', 'traffic_cameras', 'state_patrol_traffic'] },
 ];
 
 const ABOUT: Record<string, About> = {
@@ -91,6 +91,9 @@ const ABOUT: Record<string, About> = {
   deaths_by_cause: { what: 'How many Washington residents were killed and how many died of a drug overdose, from death certificates.' },
   police_pay: { what: 'A Census Bureau survey of how many police officers work for state and local governments in every state, and what they were paid in March.' },
   traffic_safety: { what: 'Deaths and serious injuries on the road, and the traffic tickets filed in court.' },
+  court_tickets: { what: 'How many traffic tickets officers filed in court each year, across the state and in each city. It leaves out parking and camera tickets.' },
+  traffic_cameras: { what: 'The first statewide report on the cameras that ticket drivers for running red lights and speeding: where they are, how many tickets they sent and what a camera costs and brings in.' },
+  state_patrol_traffic: { what: 'How many State Patrol trooper jobs are filled, how many drivers troopers stop, and who gets a ticket. It also counts speeding tickets across the state.' },
 };
 /* A new source needs words before the site can be built. This names every one that is missing them. */
 {

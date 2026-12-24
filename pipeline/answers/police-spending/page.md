@@ -268,6 +268,7 @@ Tukwila spends the most of any city with more than 10,000 people, {tukwila} for 
 
 ## Related pages
 
+- are-police-writing-fewer-tickets
 - is-crime-going-up
 - city-spending-per-resident
 

@@ -295,6 +295,7 @@ Five quick questions. Every answer is on this page.
 
 ## Related pages
 
+- are-police-writing-fewer-tickets
 - police-spending
 - homelessness-spending
 
