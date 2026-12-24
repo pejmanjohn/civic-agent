@@ -22,7 +22,7 @@ This page follows the state's budget for day-to-day services, such as schools, h
 
 @ Everything else: Money for certain uses only. Hospitals pay fees that go to Medicaid, and lottery tickets pay for prizes.
 
-Sales and use tax brings in the most, about {sales} over the two years. Washington has no personal income tax yet. One on income above $1 million a year starts in 2028. Other pages show [what taxes cost a household](/answers/taxes-and-paychecks) and [where property tax goes](/answers/where-property-tax-goes).
+Sales and use tax brings in the most, about {sales} over the two years. Washington has no personal income tax yet. One on income above $1 million a year starts in 2028. Other pages show [how taxes grew compared with pay](/answers/taxes-and-paychecks) and [where property tax goes](/answers/where-property-tax-goes).
 
 ## Where does each dollar go?
 Contents: Where it goes
@@ -68,7 +68,7 @@ Key: total
 
 Some people give the main account's amount for one year, which is about half. The account spent {main_year} in the year that ended in June 2026.^
 
-^ The main account is really several accounts that lawmakers budget for together. The Legislature calls them the Near General Fund. If you hear a number in the 80s for a single year, someone is counting nearly everything the state spent, with roads and construction in it. That was {year_before} in the year that ended in June 2025, and {year_all} in the year after. It leaves out businesses the state runs, such as the lottery.
+^ The main account is really several accounts that lawmakers budget for together. The Legislature calls them the Near General Fund. If you hear a number in the 80s for a single year, someone is counting nearly everything the state spent, with roads and construction in it. That was {year_before} in the year that ended in June 2025, and {year_all} in the year after. It leaves out businesses the state runs, such as the lottery. Some state taxes go to other accounts, so you can't subtract the main account's spending from all state taxes to see what is left.
 
 New numbers are coming too. In December 2026 the governor proposed a budget for July 2027 through June 2029, with {next_main} from the main account and {next_total} in all. That is a little more than now. Lawmakers haven't voted on it.
 

@@ -144,7 +144,7 @@ const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
   { page: "are-students-doing-better", about: /\b(tests?|scores?|student results)\b/, not: /national|naep|reading|math/ },
   { page: "homelessness-spending", about: /\b(homeless\w*|unhoused)\b/, not: /rent|exit|cities|counties/ },
   { page: "taxes-and-paychecks", about: /\btax(es)?\b/, asks: /paychecks?|wages?|my pay/ },
-  { page: "city-spending-per-resident", about: /\bmy (city|town)\b/, asks: /spend|spent|savings|trouble|broke|waste/ },
+  { page: "city-spending-per-resident", about: /\bmy (city|town)\b/, asks: /spen[dt]|savings|trouble|broke|wast(e|ing)/ },
   { page: "what-cities-and-counties-spend-more-on", about: /\b(cities|counties|my county|local governments?)\b/, asks: /spend\w* more|spending (going )?up|more money|costs? (rise|rising|more)/ },
   { page: "why-washington-has-a-deficit", about: /deficit/, not: /forecast|billion/ },
   { page: "what-lawsuits-cost-the-state", about: /lawsuit|settlement/, not: /\d{4}/ },

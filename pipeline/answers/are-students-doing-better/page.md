@@ -188,7 +188,7 @@ Key: more_half
 
 Spending on each student rose {more_rise} after inflation in the typical district in the first half, and {less_rise} in the second.^
 
-^ These are the {districts} districts with at least {minimum} students. The small difference in scores between the halves goes the other way if you start in 2018-19. English shows no clear pattern either.
+^ These are the {districts} districts with at least {minimum} students in both 2017-18 and 2025-26. The small difference in scores between the halves goes the other way if you start in 2018-19. English shows no clear pattern either.
 
 On the chart each dot is a district. If money and scores moved together, the dots would climb from left to right.
 

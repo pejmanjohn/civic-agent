@@ -2,7 +2,7 @@
 
 Because more than half isn't enough. A school bond needs {bond_rule} of voters to say yes. Since 2010, {lost_majority} of {votes} school bond votes in Washington won a majority and still failed.
 
-A bond is a loan to build or fix schools, which the district pays back with property tax, usually over about {term} years. A levy is a property tax that lasts a few years. Most levies help run schools day to day, and some pay for buildings, technology or buses. A levy passes with more yes votes than no votes. If either one passes, it shows up on property tax bills.^
+A bond is a loan to build or fix schools, which the district pays back with property tax, usually over about {term} years. On this page, a levy is a local property tax for schools that voters approve for a few years. Most levies help run schools day to day, and some pay for buildings, technology or buses. A levy passes with more yes votes than no votes. If either one passes, it shows up on property tax bills.^
 
 ^ In 2025, school districts billed {levy_bill} for levies that help run schools, {bond_bill} to pay back bonds, and {building_bill} for building, technology and bus levies.
 
@@ -65,7 +65,7 @@ That is one year's tax for all the bonds the district is paying off. A few peopl
 
 And when a bond passes, nearly everyone who owns property in the district pays, including people who voted no, usually for about {term} years.^
 
-^ Homeowners who are 61 or older or have a disability, and whose income is under their county's limit, can apply to be excused from voter-approved school taxes. People just over the limit pay in full.
+^ If you own and live in your home and your income is under your county's limit, you can ask to be excused from voter-approved school taxes. You have to be 61 or older, or have a disability that keeps you from working. People just over the limit pay in full.
 
 ## How often do bonds and levies fail?
 Part: The record

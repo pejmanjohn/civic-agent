@@ -75,7 +75,7 @@ That is lower than the number at the top of the page because it is two years old
 
 By this count Washington owed the {rank}th most of the 50 states. Moody's, a firm that grades borrowers, put it higher that year, at sixth most. Moody's counts only debt that taxes stand behind. The bureau also counts bonds that are paid back only from tolls or tuition, and some other states have more of those.
 
-Why is it above the middle? In many other states, local governments pay for most school buildings and water systems, and for more of the roads. Here the state pays for a large part.^ Local governments here owe a lot too, as you will see below.
+Why is it above the middle? In many other states, local governments pay for most school buildings and water systems, and for more of the roads. Here the state pays for more of those things, though local property owners still pay most of the cost of school buildings.^ Local governments here owe a lot too, as you will see below.
 
 ^ This is the State Treasurer's explanation, from a report in 2011. We didn't find a newer study.
 
@@ -166,7 +166,7 @@ The two plans that fall short closed to new workers in 1977. They fell behind be
 
 **Health insurance for retired state workers.** The state helps pay for it. In June 2025 it put the future cost at {retiree}, with nothing set aside. Lawmakers can change this help or end it.
 
-**Lawsuits.** In June 2026 the state expected claims against it to cost {claims}. [See what lawsuits cost the state](/answers/what-lawsuits-cost-the-state).
+**Lawsuits.** In June 2026 the state listed {claims} for claims and court awards against it. [See what lawsuits cost the state](/answers/what-lawsuits-cost-the-state). That page counts only claims for harm and leaves out the University of Washington, so its number is a little lower.
 
 ## Do cities, schools and transit agencies owe money too?
 Contents: Local governments

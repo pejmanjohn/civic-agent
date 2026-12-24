@@ -14,7 +14,7 @@ Those {under} districts teach {taught} of the students. Seattle, Tacoma, Vancouv
 
 @ 2020-21: The fewest districts: {under_then}. Federal pandemic money was coming in, and districts spent less on buses and meals while many students learned at home.
 
-@ 2022-23 to 2025-26: Savings were used up. Costs kept rising, and the one-time federal money was running out.
+@ 2022-23 to 2025-26: Savings shrank. Costs kept rising, and the one-time federal money was running out.
 
 ## The short version
 Contents: The short version

@@ -174,6 +174,7 @@ Altogether, {clean} of the {cities} cities showed none of the first three signs.
 ## How we know
 
 - Every city files a yearly report with the State Auditor. We used the final reports for 2024. The reports for 2025 are early, and some are missing.
+- For a few cities, such as Lynnwood and Vancouver, the Auditor's total is a dollar or two per person more than the costs it lists. So our page on [what cities spend more on](/answers/what-cities-and-counties-spend-more-on), which adds up the costs, shows slightly less for them.
 - We count a city as paying for fire crews if it reported at least $50 for each resident. No larger city is near that line. Some cities, such as Tukwila in 2024, pay another fire department to do the work.
 - For the tax bills we added the rates of the city and of the fire, library and pool districts that cover most of it. A few neighborhoods have different districts.
 
