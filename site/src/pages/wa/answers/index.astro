@@ -1,7 +1,7 @@
 ---
 /* Every answer, under what people wonder about. The long ones come first in each group, with the small
    questions inside them, so a reader can scan for their own. */
-import { answerBar, answerParts, grouped, isLong, quickParts } from '../../../answers.ts';
+import { answerBar, grouped, isLong, quickParts } from '../../../answers.ts';
 import AskAI from '../../../components/AskAI.astro';
 import { questionUrl } from '../../../../site.config.ts';
 import QA from '../../../components/QA.astro';
@@ -35,7 +35,7 @@ const small = groups.flatMap((g) => g.answers).reduce((n, a) => n + (isLong(a) ?
           </article>
         ))}
         {g.answers.some((a) => !isLong(a)) && (
-          <ul class="short">{g.answers.filter((a) => !isLong(a)).map((a) => <li><QA as="h3" size="s" question={a.question} answer={answerParts(a, true)} href={`/wa/answers/${a.slug}`} /></li>)}</ul>
+          <ul class="short">{g.answers.filter((a) => !isLong(a)).map((a) => <li><QA as="h3" size="s" question={a.question} answer={quickParts(a)} href={`/wa/answers/${a.slug}`} /></li>)}</ul>
         )}
       </div>
     </section>

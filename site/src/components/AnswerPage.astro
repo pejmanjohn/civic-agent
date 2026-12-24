@@ -3,7 +3,7 @@
    questions and answers with a contents list. The data file decides: a heading with its own answer
    makes a page long. */
 import { site } from '../../site.config.ts';
-import { answerBar, answerParts, answerText, related } from '../answers.ts';
+import { answerBar, answerText, quickParts, related } from '../answers.ts';
 import { source, type Answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
 import { arrange, type Panel, type Row, type Words } from '../lib/layout.ts';
@@ -51,7 +51,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
 ---
 <Page title={a.question} description={clip(text)} path={path} image={listed ? `/share/${a.slug}.png` : undefined} imageAlt={`${a.question} ${text}`} bar={answerBar(a)} listed={listed} fix={false}>
   <article>
-    <div class="wrap ask"><QA as="h1" size="big" question={a.question} answer={answerParts(a)} />{a.story && <StoryLink a={a} story={a.story} />}</div>
+    <div class="wrap ask"><QA as="h1" size="big" question={a.question} answer={quickParts(a)} /><p class="dek whole">{text}</p>{a.story && <StoryLink a={a} story={a.story} />}</div>
 
     {lead.side && lead.section.chart ? (
       <div class="wrap lead beside" style={`--rows:${lead.notes.length + (intro ? 1 : 0)}`}>
@@ -138,6 +138,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
 </Page>
 
 <style>
+  .whole { margin-top: 20px; }
   .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
   .ask :global(.qa) { max-width: 24em; }
   .ask :global(.longer) { max-width: 27em; }
