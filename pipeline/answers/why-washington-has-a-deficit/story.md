@@ -1,5 +1,5 @@
 Source: Washington State budget records, December 2026
-Teaser: In 2019 the state had enough left over for {days_before} days of bills. How many in 2022?
+Teaser: In 2022 the state had enough left over for {days_peak} days of bills. By June 2027 it will have about {days_left}.
 Picture: 4
 
 ## Why is Washington State in a budget deficit?
@@ -22,11 +22,9 @@ Many services were shut, and people had stimulus checks. The state taxes most th
 
 ## Tax money grew faster than spending. By June 2022 {peak} had piled up.
 [grow: days_peak from days_before]
-Ask: In June 2019 the state had enough left over to pay its bills for {days_before} days. How many days by June 2022?
-Label: June 2019. Each square is one day.
-Unit: days
-Key: June 2019 / added by June 2022
-That would pay the bills for {days_peak} days. In 2021 lawmakers also moved in $1.8 billion from a separate savings account.
+Label: How many days it could pay the state's bills
+Key: {days_before} days in June 2019 / {days_added} more by June 2022
+That is {days_peak} days in all. Part of it came from a separate savings account: lawmakers moved in $1.8 billion in 2021.
 
 ## Then home sales fell. In 2024 the state took in less, but kept spending more.
 [gap: both]
@@ -46,18 +44,16 @@ Inflation and a growing population would account for a little more than half of 
 
 ## Deficits are using up the {peak}. By June 2027 it will be nearly gone.
 [count: days_left of days_peak]
-Ask: The state is using the {peak} to cover its deficits. How many days will be left in June 2027?
-Label: June 2022. Each square is one day.
-Unit: days
-Key: left by June 2027 / used up
-Lawmakers' staff expect about {days_left} days to be left. The outlook for the 2023 budget already showed nearly all of the money gone by then.
+Label: How many days it could pay the state's bills
+Key: about {days_left} days left in June 2027 / used up
+That is the forecast of lawmakers' staff. The state saw it coming: a forecast made in 2023 already had nearly all of it gone by then.
 
 ## If nothing changes, the money runs out by June 2028.
 [short: staff of peak]
 From: left
-Line: {cushion_left} in June 2027
+Line: {cushion_left} left in June 2027
 Label: short
-In 2025 the state spent {over_plan} more than forecast in 2023. Most of it was for programs it already had, such as health care. Even with higher business taxes and sales tax on more services, lawmakers' staff expect a shortfall.
+In 2025 the state spent {over_plan} more than it had expected two years before, mostly on programs it already had, such as health care. Lawmakers raised taxes on businesses and on more services that year. Their staff still expect a shortfall.
 
 ## The good years ended. The higher costs didn't.
 [answer]

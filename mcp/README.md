@@ -159,7 +159,7 @@ The Worker is named `public-money`. It answers for `civic.sh` and no other hostn
 
 ```sh
 python3 ../pipeline/check_privacy.py
-(cd ../site && npm run build)
+(cd ../site && npm run build && npm run video)
 npm run deploy -- --dry-run
 npm run deploy
 ```

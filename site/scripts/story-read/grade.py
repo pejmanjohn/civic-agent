@@ -2,8 +2,7 @@
 
     python3 site/scripts/story-read/grade.py <folder of slides> <beats.txt> [run name]
 
-The folder has the slides as pictures, 1.png, 2.png and so on, a question as 4-question.png, and headlines.md with one
-headline on each line. site/scripts/story-read/shoot.sh makes it. Needs the claude command line, signed in.
+The folder has the slides as pictures, 1.png, 2.png and so on, and headlines.md with one headline on each line. site/scripts/story-read/shoot.sh makes it. Needs the claude command line, signed in.
 """
 from __future__ import annotations
 
@@ -85,7 +84,7 @@ def main():
     src, beats = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
     run = sys.argv[3] if len(sys.argv) > 3 else src.name
     out = RUNS / run; shutil.rmtree(out, ignore_errors=True); (out / "cards").mkdir(parents=True)
-    order = sorted((p for p in src.iterdir() if p.suffix in (".png", ".txt")), key=lambda p: (int(re.match(r"\d+", p.stem)[0]), "question" not in p.stem))
+    order = sorted((p for p in src.iterdir() if p.suffix in (".png", ".txt")), key=lambda p: int(p.stem))
     cards = [Path(shutil.copy(p, out / "cards" / f"{i:02}{p.suffix}")) for i, p in enumerate(order, 1)]
     began = time.time()
     heads = [h for h in (src / "headlines.md").read_text().splitlines() if h.strip()]
@@ -100,13 +99,11 @@ def main():
     level = lambda b: int(re.match(r"\d", b["LOST"])[0]) if re.match(r"\d", b["LOST"]) else 2
     lost = lambda b: level(b) >= 2 or unclear(b["WHAT"]) or unclear(b["WHEN"])
     later = [b for r in good for b in r["blocks"][1:]]
-    # A slide that asks can't answer, so it doesn't count here.
-    telling = [b for r in good for b, card in list(zip(r["blocks"], order))[1:] if "question" not in card.stem]
     every = [b for r in good for b in r["blocks"]]
     parts = {
         "follows": 100 * statistics.mean(0 if lost(b) else {0: 1, 1: .7}[level(b)] for b in every),
         "links": 100 * statistics.mean(not b["LINK"].upper().startswith("NONE") for b in later),
-        "answers": 100 * statistics.mean({"Y": 1, "P": .5}.get(b["ANSWERED"][:1].upper(), 0) for b in telling),
+        "answers": 100 * statistics.mean({"Y": 1, "P": .5}.get(b["ANSWERED"][:1].upper(), 0) for b in later),
         "retold": 100 * statistics.mean(max(0, sum(marks[r["name"]]) / 10) for r in good),
         "stands": 100 * statistics.mean(x.upper().startswith("Y") for r in skims for x in r["stands"]),
         "skimmed": 100 * statistics.mean(max(0, sum(marks[r["name"]]) / 10) for r in skims),

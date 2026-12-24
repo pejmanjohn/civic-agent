@@ -203,6 +203,8 @@ def build(db: Database) -> PageData:
         "peak": balance(2022),
         "days_before": db.figure(DAYS, "june_balance", "", "FY2019", "outlook_actual_spending", "", "FY2019",
                                  unit="count", period="June 30, 2019", source_id="state_outlook"),
+        "days_added": db.figure(f"SELECT ({DAYS.removeprefix('SELECT ')}) - ({DAYS.removeprefix('SELECT ')})", "june_balance", "", "FY2022", "outlook_actual_spending", "", "FY2022",
+                                "june_balance", "", "FY2019", "outlook_actual_spending", "", "FY2019", unit="count", period="June 2019 to June 2022", source_id="state_outlook"),
         "days_peak": db.figure(DAYS, "june_balance", "", "FY2022", "outlook_actual_spending", "", "FY2022",
                                unit="count", period="June 30, 2022", source_id="state_outlook"),
         "cushion_left": total("staff_ending", "FY2027", "June 30, 2027"),

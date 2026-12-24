@@ -9,7 +9,7 @@
     "test": "node test/run.mjs",
     "fixture": "python3 -B test/fixture.py && node scripts/load.mjs --fixture",
     "build": "cf build",
-    "deploy": "PUBLIC_MONEY_LIVE=1 cf deploy",
+    "deploy": "node ../site/scripts/story-video.mjs --check && PUBLIC_MONEY_LIVE=1 cf deploy",
     "test:real": "node --test test/real.mjs",
     "test:answers": "node --test test/answers-real.mjs",
     "test:everyday": "node --test test/everyday-real.mjs",

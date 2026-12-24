@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from grade import ask, show, PEOPLE, HERE
 A, B = [Path(p).resolve() for p in sys.argv[1:3]]
-def cards(d): return sorted((p for p in d.iterdir() if p.suffix == ".png"), key=lambda p: (int(re.match(r"\d+", p.stem)[0]), "question" not in p.stem))
+def cards(d): return sorted((p for p in d.iterdir() if p.suffix == ".png"), key=lambda p: int(p.stem))
 said = lambda t: dict(type="text", text=t)
 def one(job):
     k, (name, model, who) = job; first, second = (A, B) if k % 2 == 0 else (B, A)

@@ -1,15 +1,11 @@
 #!/bin/bash
-# shoot.sh <slug> <folder>: every slide as a phone shows it, questions before their answers, and headlines.md
+# shoot.sh <slug> <folder>: every slide as a phone shows it once it has settled, and headlines.md
 # Needs agent-browser and a server on a fresh build: npm run serve      PORT changes the default
 slug=${1:?slug}; out=${2:?folder}; url="http://127.0.0.1:${PORT:-4321}/stories/$slug"; root=$(cd "$(dirname "$0")/../../.." && pwd); mkdir -p "$out"
 one() {
   s=story-read-$1
   agent-browser --session $s set viewport 390 760 >/dev/null; agent-browser --session $s set device scale 2 >/dev/null 2>&1
   agent-browser --session $s open "$url#$1" >/dev/null; agent-browser --session $s wait 3600 >/dev/null
-  if agent-browser --session $s eval "!!document.querySelector('.asking')" | grep -q true; then
-    agent-browser --session $s screenshot "$out/$1-question.png" >/dev/null
-    agent-browser --session $s eval "document.querySelector('[data-go=\"1\"]').click()" >/dev/null; agent-browser --session $s wait 5200 >/dev/null
-  fi
   agent-browser --session $s screenshot "$out/$1.png" >/dev/null; agent-browser --session $s close >/dev/null
 }
 python3 - "$root/build/answers/$slug.json" "$out/headlines.md" <<'P'

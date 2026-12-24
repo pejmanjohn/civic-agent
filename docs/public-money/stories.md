@@ -14,7 +14,7 @@ A story can use only the figures and charts of its own page. So it can't say a n
 - **Numbers must not fight.** If one slide says $23 million was expected and the next says $440 million, people stop and look for the mistake. Explain the difference or leave one out.
 - **Use a unit people can feel.** "79 days of spending, down to about 4" stays with people. Billions don't. Keep the same unit through the story.
 - **Name nothing in passing.** "Even with higher taxes" makes people ask which taxes. Say it in a few words, or leave it to the page.
-- **Ask before you tell, twice at most.** People want the next slide more when they have guessed on this one. Ask where people's first guess is usually wrong. Never ask on two slides in a row. Ask about a thing, not about what somebody once expected of it.
+- **Never quiz the reader.** A story is for watching. The picture moves by itself and shows the answer.
 - **The same money is the same block.** When two slides show the same amount, `From:` makes the block travel from one to the next. Never use it for two different amounts.
 - **Green is money the state has. Blue is money that is missing.** Never use blue for anything else. The last slide is all blue.
 - **Every slide has to make sense alone.** People send one slide without the others. It needs its dates, and it needs to say whose money it is.
@@ -44,21 +44,15 @@ Each slide is a `##` headline, one thing to show in brackets, lines that start w
 | `[steps]` | How one amount becomes another | Rows: `- {figure}: words`, `- less {figure}: words`, `- plus {figure}: words`. They have to add up |
 | `[bars: chart]` | One amount held against another. Only the two you name are drawn | `Label:`, `Mark:`, `Against:`, and `Rest:` for the part beyond it |
 | `[dollar]` | Where each dollar goes | `Label:`, and rows from largest to smallest: `- {percent figure}: words`, then `- rest: words` |
-| `[count: small of large]` | A number up to 120 as squares, or money: `Unit: $100 million` is what one square stands for | `Label:`, `Unit:`, `Ask:`, `Key: what is lit / what is not` |
-| `[grow: now from before]` | The same squares for an amount that got bigger | `Label:`, `Unit:`, `Ask:`, `Key: what was there / what was added` |
+| `[count: small of large]` | A number up to 120 as squares, or money: `Unit: $100 million` is what one square stands for | `Label:`, `Key: what is lit / what is not`, and `Unit:` for money. The pile starts full and drains |
+| `[grow: now from before]` | The same squares for an amount that got bigger | `Label:`, `Key: what was there / what was added`, and `Unit:` for money. The pile fills up |
 | `[short: figure of scale]` | An amount missing, below zero, at the scale of a level | `Label:`. `Line:` shows what was left before |
 | `[answer]` | The answer. Always last | A sentence on what happens next |
 
-Three lines work on most slides:
+Two lines work on most slides:
 
 - `From: name` carries a block over from the slide before. A name is a label on that slide's chart, `level`, `left` (the lit squares), `pile` (squares that grew) or `short`. On a `[gap]`, it is the column and its year, such as `Collected 2022`.
 - `Ground: paper` or `Ground: ink` changes the color behind the slide. It stays that way until the next `Ground:`. Change it when the story turns, not to add variety.
-- `Ask: question?` makes the reader guess first, on `[steps]`, `[dollar]`, `[count]` and `[grow]`. A sentence before the question is set small above it. On `[steps]`, add three guesses. Each line has a reply for someone who picks it. The right one starts with `*`:
-
-```text
-? Nothing: Not quite. It used up some of what it had, and some was still there.
-* Billions of dollars: Yes. A deficit is about one year.
-```
 
 ## Test it on readers
 
@@ -72,7 +66,7 @@ python3 site/scripts/story-read/grade.py build/story-read/<slug> pipeline/answer
 Eight AI readers open the slides one at a time. After each slide they say what money it is about, when, how it follows from the last one, what lost them, and what they now want to know. Four more see only the headlines. At the end everyone retells the story, and a judge marks which beats they told, without knowing what the story said. It takes about two minutes and prints:
 
 - `follows`: how often a slide was understood at once.
-- `answers`: how often a slide answered the question the reader had.
+- `answers`: how often a slide answered the question the reader had after the one before.
 - `retold` and `skimmed`: how much of the story people could tell after reading it, or after its headlines alone.
 - `stands`: how often a headline made sense to someone who reads only headlines.
 - `total`, out of 100. It moves by 2 or 3 between runs of the same story, so run it twice. The first deficit story scored about 57, and the same slides in a scrambled order about 50. The one that replaced it scored 78 twice.
@@ -86,6 +80,16 @@ python3 site/scripts/story-read/versus.py <folder of the old one> <folder of the
 The score can't tell you whether a story is fun. This can.
 
 These readers are not people. Show the story to a real one before you call it done.
+
+## The video
+
+Every story has a video that people can download: the same slides, 1080 by 1920, without sound. It is filmed from the built page, so nobody edits it.
+
+```sh
+cd site && npm run build:fast && npm run video
+```
+
+The video's name comes from everything that shapes it. When a slide changes, the old video no longer counts and the button is gone until you film again. Git ignores the videos. Publishing stops when a story has no current one.
 
 ## Check it
 

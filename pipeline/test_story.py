@@ -52,10 +52,6 @@ Mark: 2022, 2025
 
 ## It still had money.
 [steps]
-Ask: What was left?
-? Nothing: Not quite.
-* Billions: Yes.
-? Less than nothing: Not yet.
 - {start}: At first
 - less {gap}: The deficit
 - plus {moved}: Moved in
@@ -78,9 +74,7 @@ Label: Of each extra dollar
 ## It would last {days_low} days.
 [count: days_low of days_high]
 Ground: ink
-Ask: How long would it last?
 Label: One square is one day
-Unit: days
 Key: left / gone
 
 ## It would run out.
@@ -118,7 +112,7 @@ class StoryTest(unittest.TestCase):
         self.assertEqual(story["slides"][2]["mark"], ["2028"])
         # The ground stays until the story turns.
         self.assertEqual([s["ground"] for s in story["slides"]], ["ink", *["paper"] * 6, *["ink"] * 3])
-        self.assertIn((STORY.splitlines().index("? Nothing: Not quite.") + 1, "Not quite."), prose)
+        self.assertIn((STORY.splitlines().index("Lawmakers need a plan.") + 1, "Lawmakers need a plan."), prose)
 
     def test_a_story_uses_only_what_its_page_has(self):
         self.rejects("name a figure of this page", "[level: high]", "[level: higher]")
@@ -143,19 +137,14 @@ class StoryTest(unittest.TestCase):
         self.rejects("takes the years to compare", "Mark: 2022, 2025", "Mark: 2025")
         self.rejects("Use labels from the chart", "Mark: 2022, 2025", "Mark: 2022, 2031")
 
-    def test_a_guess_can_be_answered(self):
-        self.rejects("one of them right", "? Nothing: Not quite.", "* Nothing: Not quite.")
-        self.rejects("Offer three guesses", "? Less than nothing: Not yet.\n", "")
-        self.rejects("never on two slides in a row", "## Where did it go?\n[dollar]", "## Where did it go?\n[dollar]\nAsk: Which got the most?")
-        self.rejects("at most twice", "## Was it inflation? Only partly.", "## What got the most?\n[level: high]\nLabel: x\n\n## Which?\n[dollar]\nLabel: x\nAsk: Which?\n- {care}: Care\n- {schools}: Schools\n- rest: Else\n\n## Was it inflation? Only partly.")
-
     def test_squares_can_be_money(self):
-        count = "[count: days_low of days_high]\nGround: ink\nAsk: How long would it last?\nLabel: One square is one day\nUnit: days"
-        money = count.replace("days_low of days_high", "gap of high").replace("Unit: days", "Unit: $100 million")
+        count = "[count: days_low of days_high]\nGround: ink\nLabel: One square is one day"
+        money = count.replace("days_low of days_high", "gap of high") + "\nUnit: $100 million"
         for show, each in ((money, 1e8), (money.replace("[count: gap of high]", "[grow: high from gap]"), 1e8), (money.replace("$100 million", "$1 billion"), 1e9)):
             story, _ = self.read(STORY.replace(count, show))
             self.assertEqual(story["slides"][7]["each"], each)
         self.rejects("what one square stands for", count, money.replace("Unit: $100 million", "Unit: days"))
+        self.rejects("only for money", count, count + "\nUnit: $100 million")
         self.rejects("up to 120 squares", count, money.replace("$100 million", "$10 million"))
         self.rejects("an amount that got bigger", count, money.replace("[count: gap of high]", "[grow: gap from high]"))
 

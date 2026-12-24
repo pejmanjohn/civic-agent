@@ -5,8 +5,9 @@ import { answerText } from '../../answers.ts';
 import Head from '../../components/Head.astro';
 import { answers, type Answer } from '../../data.ts';
 import { clip, fill } from '../../lib/text.ts';
-import { askData, drawSlide, slideWords } from '../../stories/draw.ts';
+import { drawSlide, slideWords } from '../../stories/draw.ts';
 import type { Story } from '../../stories/types.ts';
+import { videoOf } from '../../stories/video.ts';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 import '../../styles/stories.css';
@@ -14,28 +15,28 @@ import '../../styles/player.css';
 
 export const getStaticPaths = () => answers().filter((a) => a.story).map((a) => ({ params: { slug: a.slug }, props: { a, story: a.story! } }));
 interface Props { a: Answer; story: Story }
-const { a, story } = Astro.props, home = `/answers/${a.slug}`, path = `/stories/${a.slug}`, text = answerText(a), count = story.slides.length;
+const { a, story } = Astro.props, home = `/answers/${a.slug}`, path = `/stories/${a.slug}`, text = answerText(a), count = story.slides.length, video = videoOf(a, story);
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <Head title={a.question} description={clip(text)} path={path} image={`/share/${a.slug}.png`} imageAlt={`${a.question} ${text}`} full />
   </head>
-  <body data-title={a.question} data-address={site.address + path} data-home={home}>
+  <body data-title={a.question} data-address={site.address + path} data-home={home} data-video={video.name}>
     <main>
       <h1 class="sr">{a.question} A story in {count} slides.</h1>
       <div class="tools">
         <div class="ticks" aria-hidden="true">{story.slides.map(() => <i />)}</div>
         <button type="button" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4l1.500 1.500L10.500 12l6.500 6.500-1.500 1.500-8-8z" /></svg></button>
         <button type="button" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4L7 5.500 13.500 12 7 18.500 8.500 20l8-8z" /></svg></button>
+        {video.filmed && <a id="video" href={`/video/${video.name}`} download={`civic.sh ${a.slug}.mp4`} aria-label="Download this story as a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l2.500-2.500L17 11l-5 5-5-5 1.500-1.500L11 12zM5 13h2v6h10v-6h2v8H5z" /></svg><span>Video</span></a>}
         <button type="button" id="share" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5-1.500 1.500L13 7v9h-2V7L8.500 9.500 7 8zM5 12h2v7h10v-7h2v9H5z" /></svg><span>Share</span></button>
         <a href={home} id="close" aria-label="Close the story and read the whole answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.600 4.200L12 10.600l6.400-6.400 1.400 1.400L13.400 12l6.400 6.400-1.400 1.400L12 13.400l-6.400 6.400-1.400-1.400L10.600 12 4.200 5.600z" /></svg></a>
       </div>
       <div class="stage" id="stage">
         {story.slides.map((s, i) => (
-          <section class="slide" id={`${i + 1}`} data-ground={s.ground} data-from={s.from} data-ask={askData(a, story, i)} data-question={s.ask && fill(s.ask, a.figures)} data-head={fill(s.head, a.figures)} aria-label={`Slide ${i + 1} of ${count}`}>
+          <section class="slide" id={`${i + 1}`} data-ground={s.ground} data-from={s.from} data-head={fill(s.head, a.figures)} aria-label={`Slide ${i + 1} of ${count}`}>
             <Fragment set:html={drawSlide(a, story, i, 'play')} />
-            {s.ask && <p class="sr question">{fill(s.ask, a.figures)}</p>}
             <p class="sr words">{slideWords(a, story, i)}</p>
           </section>
         ))}
