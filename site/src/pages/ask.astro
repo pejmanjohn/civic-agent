@@ -39,7 +39,7 @@ const others = [
   { name: 'Gemini', says: 'On a computer, open Settings, then Connected Apps. Paste the address under “Custom apps” and click Next. Then type @ in a chat to pick it. Google limits this to adults in the United States who use English and a personal account.', href: 'https://support.google.com/gemini/answer/17209137?hl=en&co=GENIE.Platform%3DDesktop', label: "Google's help page" },
   { name: 'Perplexity', says: 'Click Plugins, then “Add custom” and “Add MCP connector.” Choose Remote and paste the address. Under Advanced, set Authentication to None.', href: 'https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors', label: "Perplexity's help page" },
   { name: 'Claude Code', says: 'Run the command below. Then type /mcp to check that it is connected.', code: `claude mcp add --transport http civic ${mcpUrl}`, href: 'https://code.claude.com/docs/en/mcp', label: "Claude Code's guide" },
-  { name: 'Anything else', says: 'It works with any agent that can connect to a remote MCP server over HTTP. There is no key and no sign-in. Eight tools should appear.' },
+  { name: 'Anything else', says: 'It works with any agent that can connect to a remote MCP server over HTTP. There is no key and no sign-in.' },
 ];
 /* Each was run against the tools of the server before it was put here. */
 const ask = [

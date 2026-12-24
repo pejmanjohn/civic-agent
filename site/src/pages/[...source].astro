@@ -1,6 +1,6 @@
 ---
 /* One source, at the address of its folder: civic.sh/id/boise/budget. What it is, its numbers, its proof, and how to say it is wrong. */
-import { elsewhere, exact, reach, said, source, yearly } from '../country/sources.ts';
+import { elsewhere, exact, github, reach, said, source, web, yearly } from '../country/sources.ts';
 import { rows } from '../country/db.ts';
 import Proof from '../components/country/Proof.astro';
 import { record } from '../country/records.ts';
@@ -10,6 +10,7 @@ import Page from '../layouts/Page.astro';
 
 export const getStaticPaths = () => elsewhere().map((id) => ({ params: { source: id } }));
 const s = source(Astro.params.source!), { meta } = s, [home] = rows<{ name: string; kind: string }>('SELECT name, kind FROM places WHERE id = ?', s.place), covers = reach(s.id);
+const [instead] = meta.none && meta.see ? rows<{ id: string; name: string }>('SELECT id, name FROM places WHERE id = ? AND active = 1', meta.see) : [], by = github(meta.added_by);
 const kinds = meta.records.map((r) => (r === 'about' ? 'About the place' : record(r as RecordId).name)), measures = Object.entries(meta.measures ?? {});
 
 /* One place: every category by year. Many places: the newest number of the largest ones. */
@@ -30,7 +31,7 @@ const notes = s.notes.filter((n) => n.note).slice(0, 12);
     <div class="split under">
       <div>
         <p class="dek">{meta.none ?? meta.covers}</p>
-        <p class="links"><a class="btn" href={meta.url}>Open the original</a>{meta.see && <a class="more" href={`/${meta.see}`}>See who does this</a>}</p>
+        <p class="links">{web(meta.url) && <a class="btn" href={web(meta.url)}>Open the original</a>}{instead && <a class="more" href={`/${instead.id}`}>See {instead.name}</a>}</p>
       </div>
       <dl class="rows facts">
         <div><dt>Published by</dt><dd>{meta.publisher}</dd></div>
@@ -38,7 +39,7 @@ const notes = s.notes.filter((n) => n.note).slice(0, 12);
         {covers > 1 && <div><dt>It covers</dt><dd>{num(covers)} places</dd></div>}
         {meta.updates && <div><dt>New data comes</dt><dd>{meta.updates.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase())}</dd></div>}
         <div><dt>We copied it on</dt><dd>{day(meta.retrieved)}</dd></div>
-        {meta.added_by && <div><dt>Added by</dt><dd><a href={`https://github.com/${meta.added_by}`}>{meta.added_by}</a></dd></div>}
+        {by && <div><dt>Added by</dt><dd><a href={`https://github.com/${by}`}>{by}</a></dd></div>}
       </dl>
     </div>
   </div>

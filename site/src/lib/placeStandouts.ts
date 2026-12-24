@@ -1,6 +1,6 @@
-/* Turns the pipeline's findings about one place into short headlines a resident would read.
+/* Turns the engine's findings about one place into short headlines a resident would read.
    Every number comes from the finding. Only the words are written here. A kind of finding this file
-   does not know keeps the pipeline's own headline. */
+   does not know keeps the engine's own headline. */
 import type { Item } from '../components/StandsOut.astro';
 import type { Chart, Point } from '../charts/types.ts';
 import { list, sentences, words } from './format.ts';

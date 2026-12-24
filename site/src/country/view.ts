@@ -23,7 +23,7 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
   const tail = id.slice(id.indexOf('/') + 1), [neighborId, miles, stops] = near.places[tail] ?? ['', 0], from = near.said[neighborId], away = neighborId.split('/')[0];
   const inCounty = card.county.split('|').filter(Boolean).sort((a, b) => Number(b === near.homes[tail]) - Number(a === near.homes[tail]));
   const [[row], others, named] = await Promise.all([
-    sql.all<{ facts: string | null; lat: number | null; lon: number | null }>('SELECT f.json AS facts, p.lat, p.lon FROM places p LEFT JOIN facts f ON f.place = p.pk WHERE p.id = ?', id),
+    sql.all<{ facts: string | null; does: string; lat: number | null; lon: number | null }>('SELECT f.json AS facts, p.function AS does, p.lat, p.lon FROM places p LEFT JOIN facts f ON f.place = p.pk WHERE p.id = ?', id),
     sql.all<Other>(`SELECT p.id, p.name, p.kind, p.function FROM counties c JOIN places p ON p.pk = c.place
       WHERE c.county = (SELECT pk FROM places WHERE id = ?) AND p.active = 1 AND p.id != ? ORDER BY p.population IS NULL, p.population DESC, p.name`, card.kind === 'county' ? id : inCounty[0] ?? '', id),
     sql.all<Named>('SELECT id, name FROM places WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify([card.state, away, ...inCounty])),
@@ -32,7 +32,7 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
   const name = (place: string) => named.find((n) => n.id === place)?.name ?? '';
   const across = from && stops;
   return {
-    card, held: holds(card), stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : name(card.state),
+    card, held: holds(card), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : name(card.state),
     counties: inCounty.map((c) => ({ id: c, name: name(c) })),
     facts: row?.facts ? (JSON.parse(row.facts) as Fact[]) : [], others,
     neighbor: from && { id: neighborId, name: from.name, state: away, stateName: name(away), miles, said: from.said },

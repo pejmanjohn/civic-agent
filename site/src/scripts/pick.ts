@@ -7,7 +7,8 @@ const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')]
 
 for (const b of buttons) b.addEventListener('click', () => {
   const on = b.getAttribute('aria-pressed') !== 'true';
-  for (const x of buttons) x.setAttribute('aria-pressed', String(x === b && on));
+  /* A question to begin with and its square are the same record, so both show it. */
+  for (const x of buttons) x.setAttribute('aria-pressed', String(x.dataset.pick === b.dataset.pick && on));
   if (picked) picked.textContent = on ? `${first}\nStart with this record: ${b.dataset.pick}.` : first;
 });
 
@@ -17,8 +18,8 @@ if (busy && place && !place.startsWith('_')) {
     .then((r) => (r.ok ? r.json() : []))
     .then((pulls: { updated_at: string; head: { ref: string } }[]) => {
       const records = new Set(pulls.filter((p) => Date.now() - Date.parse(p.updated_at) < WEEK).map((p) => p.head.ref).filter((ref) => /^add\/[a-z0-9/-]+$/.test(ref) && ref.startsWith(`add/${place}/`)).map((ref) => ref.slice(place.length + 5).split('-')[0]));
-      const names = buttons.filter((b) => records.has((b.parentElement as HTMLElement).dataset.record!));
-      for (const b of names) b.querySelector('.top span')!.textContent = 'Someone is on it';
+      const names = buttons.filter((b) => records.has((b.parentElement as HTMLElement).dataset.record ?? ''));
+      for (const b of names) b.querySelector('.top')!.append(Object.assign(document.createElement('span'), { textContent: 'Someone is on it' }));
       if (!names.length) return;
       busy.textContent = `Somebody is working on this place now: ${names.map((b) => b.dataset.pick!.toLowerCase()).join(', ')}.`;
       busy.hidden = false;

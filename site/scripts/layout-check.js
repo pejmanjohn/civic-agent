@@ -14,13 +14,14 @@
     const el = node.parentElement;
     if (!node.textContent.trim() || el.closest(skip) || unseen(el) || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
     const range = document.createRange(); range.selectNodeContents(node);
-    const size = parseFloat(getComputedStyle(el).fontSize), scroller = el.closest('.tbl, .scroll, .inside, .tree, .addr span');
+    const size = parseFloat(getComputedStyle(el).fontSize), scroller = el.closest('.tbl, .scroll, .instate, .tree, .addr span');
     for (const r of range.getClientRects()) {
       if (r.width < 2) continue;
       /* The letters, not the line box around them. */
       const middle = (r.top + r.bottom) / 2, half = Math.min(r.height, size) * 0.36;
       if (!scroller && (r.left < -0.5 || r.right > width + 0.5)) problems.push(`off the screen: "${node.textContent.trim().slice(0, 40)}" ${name(node)} ${Math.round(r.left)} to ${Math.round(r.right)}`);
-      if (!scroller) boxes.push({ node, l: r.left, r: r.right, t: middle - half, b: middle + half });
+      /* The bar that offers a story stays at the foot of the screen, over whatever is being read. */
+      if (!scroller && !el.closest('.watch')) boxes.push({ node, l: r.left, r: r.right, t: middle - half, b: middle + half });
     }
   }
   boxes.sort((a, b) => a.t - b.t);

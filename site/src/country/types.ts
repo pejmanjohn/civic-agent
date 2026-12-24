@@ -38,6 +38,8 @@ export interface View {
   card: Card;
   held: Partial<Record<RecordId, Held>>;
   stateName: string;
+  /** What a special government does, in the Census Bureau's words. */
+  does: string;
   counties: Named[];
   facts: Fact[];
   others: Other[];

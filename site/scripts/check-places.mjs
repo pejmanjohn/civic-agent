@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 const many = Number(process.argv[2] ?? 1500), base = `http://127.0.0.1:${process.env.PORT ?? 4321}`;
+if (!(await fetch(`${base}/_place`).catch(() => undefined))?.ok) { console.error(`No pages at ${base}. Build the site first, then: npm run serve`); process.exit(1); }
 const db = new DatabaseSync(resolve(import.meta.dirname, '..', process.env.US_DB ?? '../build/us.db'), { readOnly: true });
 const ids = (sql, ...x) => db.prepare(sql).all(...x).map((r) => r.id);
 /* One of each kind, places with no spot or no county, the longest names, and every tribe's neighbors on the list. */
