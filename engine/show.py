@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from engine import github, national, records, registry, site, source
+from engine import github, national, records, registry, site, source, wanted
 
 WIDTH = 118
 
@@ -268,15 +268,18 @@ def help_most(place, found, taken=()) -> list[dict]:
     ideas = []
     state = registry.place(place.state)
     missing = [r for r in found if found[r].own != "loaded" and not found[r].inside and not found[r].elsewhere]
-    if state and place.state not in ("tribes", "us"):
+    checked = [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
+    for row in checked[:4 if place.id == place.state else 1]:
+        ideas.append({"source": row["source"], "record": row["record"], "url": row["url"], "why": wanted.says(row, place), "file": row["file"], "notes": row["notes"]})
+    if state and not checked and place.state not in ("tribes", "us"):
         idea = _statewide(place, state, found, missing)
         if idea and idea["source"] not in taken:
             ideas.append(idea)
     for start in records.first(place.kind, does(place)):
         name = f"{place.id}/{start['record']}"
-        if len(ideas) >= 3:
+        if len(ideas) >= (5 if place.id == place.state else 3):
             break
-        if start["record"] in missing and name not in taken and not any(i["source"] == name for i in ideas):
+        if start["record"] in missing and name not in taken and start["record"] not in {i["record"] for i in ideas}:
             ideas.append({"source": name, "record": start["record"], "url": "", "why": f"{start['asks'].format(place=place.name)} {start['look']}"})
     return ideas
 
@@ -380,12 +383,12 @@ def text(place) -> str:
         lines += ["", "What would help most"]
         for n, idea in enumerate(d["help_most"], 1):
             lines.append(f"  {n}. {idea['source']}  {idea['why']}")
+            lines += [f"     {idea[k]}" for k in ("url", "file", "notes") if idea.get("notes") is not None and idea.get(k)]
     more = [lead for lead in d["leads"] if lead["url"] not in {i["url"] for i in d["help_most"]}][:4]
     if more:
         lines += ["", "Found by machine, not checked yet"]
         for lead in more:
             lines.append(f"  {lead['place']} {lead['record']}: {lead['title'][:70]}  {lead['url']}")
     if d["help_most"]:
-        lines += ["", "Next: find the official page for each, and ask the person which one to add. Then start its folder, such as:",
-                  f"  ./civic new {next((i['source'] for i in d['help_most'] if i['source'].startswith(place.id + '/')), d['help_most'][0]['source'])}"]
+        lines += ["", "Next: open the official page for each, and ask the person which one to add. Then start its folder, such as:", f"  ./civic new {d['help_most'][0]['source']}"]
     return "\n".join(lines)

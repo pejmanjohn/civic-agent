@@ -5,7 +5,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from unittest import mock
 
-from engine import check, cli, github, links, preview, registry, show, site, source, verify
+from engine import check, cli, github, links, preview, registry, show, site, source, verify, wanted
 from engine.tests.sample import HAS_PDF, PAGE, Case, pdf
 
 
@@ -59,13 +59,19 @@ class Commands(Case):
         return out.getvalue() + err.getvalue()
 
     def test_show_fits_on_a_screen_and_starts_with_the_state_file(self):
-        said = self.run_civic("show", "id/boise")
-        self.assertLess(len(said.splitlines()), 40)
+        row = dict.fromkeys(wanted.FIELDS, "") | {"source": "id/spending", "record": "spending", "title": "What every city spends", "publisher": "State Controller",
+                                                  "url": "https://sco.idaho.gov/", "covers": "city|county", "places": "200", "years": "2025", "format": "xlsx", "access": "open", "notes": "Use the first sheet."}
+        with mock.patch.object(wanted, "rows", return_value=(row, {**row, "source": "id/results", "record": "results", "covers": "school"}, {**row, "source": "id/laws", "record": "laws", "format": "portal"})):
+            said = self.run_civic("show", "id/boise")
+        self.assertLess(len(said.splitlines()), 45)
         self.assertIn("Ada County Highway District (id/districts/ada-county-highway-district)", said)
-        self.assertIn("  1. id/spending  Does this cover every city, town and county? State Controller: Local government registry", said)
+        self.assertIn("  1. id/spending  What every city spends. One file, 200 places. Check that Boise is in it. State Controller, 2025, xlsx.", said)
+        self.assertNotIn("id/results", said)
+        self.assertNotIn("id/laws", said)
         self.assertLess(said.index("id/spending"), said.index("id/boise/budget"))
-        self.assertTrue(said.rstrip().endswith("./civic new id/boise/budget"))
-        said = self.run_civic("show", "oh/cleveland")
+        self.assertTrue(said.rstrip().endswith("./civic new id/spending"))
+        with mock.patch.object(wanted, "rows", return_value=()):
+            said = self.run_civic("show", "oh/cleveland")
         self.assertIn("Does Ohio publish one file with what every city, town and county spends?", said)
         self.assertNotRegex(said, r"[0-9,]+ other places")
 

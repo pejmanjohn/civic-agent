@@ -22,6 +22,20 @@ class Registry(unittest.TestCase):
         cls.rows = [r for rows in cls.files.values() for r in rows]
         cls.ids = {r["id"]: r for r in cls.rows}
 
+    def test_wanted_statewide_files(self):
+        records = {p.stem for p in (ROOT.parent / "records").glob("*.json")} - {"questions", "topics", "first"}
+        for path in (ROOT / "wanted").glob("*.csv"):
+            rows = read(path)
+            self.assertEqual(len({r["source"] for r in rows}), len(rows), path)
+            for r in rows:
+                self.assertRegex(r["source"], rf"^{path.stem}/{r['record']}(-[a-z-]+)?$")
+                self.assertIn(r["record"], records)
+                self.assertTrue(r["title"] and r["publisher"] and r["url"].startswith("https://"), r["source"])
+                self.assertTrue(set(r["covers"].split("|")) <= {"city", "town", "county", "school", "district", "state"}, r["source"])
+                self.assertIn(r["access"], {"open", "asks not to", "refused", "sign-in"})
+                self.assertRegex(r["places"], r"^\d*$")
+                self.assertNotRegex(",".join(r.values()), r"AKIA|ASIA|X-Amz-|Signature=", "a signed link expires, so point to its page")
+
     def test_websites_name_one_government(self):
         shared = set((ROOT / "shared-hosts.txt").read_text().split())
         self.assertTrue(build["BY_SUBDOMAIN"] <= shared and "*.facebook.com" in shared)
