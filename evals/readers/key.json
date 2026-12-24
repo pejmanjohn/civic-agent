@@ -1,0 +1,569 @@
+{
+ "id/boise/budget": {
+  "problems": [
+   {
+    "id": "every fund",
+    "what": "The tables group funds and leave out a contingency every year, not only 2027",
+    "big": true,
+    "ours": "every city fund|^What was really spent|^Approved spending, all city funds",
+    "why": "contingen|appropriation|every year|each year|group|not every|425|1\\.[1-8]\\d* ?billion"
+   },
+   {
+    "id": "counted twice",
+    "what": "Not every transfer is spent again. Some go into a fund's savings",
+    "big": true,
+    "ours": "^Approved spending, all city funds",
+    "why": "twice|transfer|double"
+   },
+   {
+    "id": "golf",
+    "what": "Parks still runs both golf courses. Only the money moved",
+    "big": true,
+    "ours": "Golf (left|has its own)",
+    "why": "still|manag|operat|runs?\\b|owns?|oversee"
+   },
+   {
+    "id": "housing note",
+    "what": "A separate $10 million was moved in for housing. \"No building work\" hides it",
+    "big": true,
+    "ours": "lists no building work"
+   },
+   {
+    "id": "finance note",
+    "what": "The largest move, 26 jobs for parking and code enforcement to Planning, is missing",
+    "big": true,
+    "ours": "printing and mail left",
+    "why": "planning|parking|animal|enforcement|largest|biggest|position|jobs"
+   },
+   {
+    "id": "buildings and equipment (capit",
+    "what": "Also impact fees, open space and clean water",
+    "big": false,
+    "ours": "^Buildings\\ and\\ equipment\\ \\(Capital\\ Funds\\)"
+   },
+   {
+    "id": "debt payments",
+    "what": "One debt fund, not all city debt",
+    "big": false,
+    "ours": "^Debt\\ payments"
+   },
+   {
+    "id": "city vehicle repair",
+    "what": "Also fuel, purchases and replacement",
+    "big": false,
+    "ours": "^City\\ vehicle\\ repair"
+   },
+   {
+    "id": "heritage fund",
+    "what": "Donations for projects. Sounds like historic preservation",
+    "big": false,
+    "ours": "^Heritage\\ Fund"
+   },
+   {
+    "id": "l.m. cunningham fund",
+    "what": "The book doesn't say what it pays for",
+    "big": false,
+    "ours": "^L\\.M\\.\\ Cunningham\\ Fund"
+   },
+   {
+    "id": "housing, federal hud money",
+    "what": "Says nothing about what it pays for",
+    "big": false,
+    "ours": "^Housing,\\ federal\\ HUD\\ money"
+   },
+   {
+    "id": "housing projects and special a",
+    "what": "Leaves readers guessing",
+    "big": false,
+    "ours": "^Housing\\ projects\\ and\\ special\\ activities"
+   },
+   {
+    "id": "employee health insurance",
+    "what": "The book doesn't say whose",
+    "big": false,
+    "ours": "^Employee\\ health\\ insurance"
+   },
+   {
+    "id": "sewers (water renewal)",
+    "what": "Also wastewater treatment and reuse",
+    "big": false,
+    "ours": "^Sewers\\ \\(Water\\ Renewal\\)"
+   },
+   {
+    "id": "trash and recycling",
+    "what": "Also compost",
+    "big": false,
+    "ours": "^Trash\\ and\\ recycling"
+   },
+   {
+    "id": "community engagement",
+    "what": "It is part of the Mayor's Office",
+    "big": false,
+    "ours": "^Community\\ Engagement"
+   },
+   {
+    "id": "effectiveness note",
+    "what": "Doesn't say what the office does",
+    "big": false,
+    "ours": "Organizational Effectiveness"
+   },
+   {
+    "id": "below zero",
+    "what": "The negative line needs its explanation",
+    "big": false,
+    "ours": "Intergovernmental",
+    "why": "negative|below zero|offset|minus|charge"
+   }
+  ],
+  "fair": [
+   "^Boise's adopted budget$",
+   "Concourse A",
+   "^Police$",
+   "^Fire$",
+   "^Airport$",
+   "^Library$",
+   "^Legal$"
+  ]
+ },
+ "or/portland/budget": {
+  "problems": [
+   {
+    "id": "pensions",
+    "what": "$258.7 million of police and fire pensions sit in City Operations, not Public Safety",
+    "big": true,
+    "ours": "^Public Safety$|^City Operations$|^What Portland budgeted|^Actual spending|^Program budget",
+    "why": "pension|disability|retire|FPD"
+   },
+   {
+    "id": "counted twice",
+    "what": "$521 million paid between city offices is counted twice",
+    "big": true,
+    "ours": "^Program budget|^What Portland budgeted|^Actual spending|^Portland's adopted",
+    "why": "twice|double|internal|one (city )?office pay|interagency"
+   },
+   {
+    "id": "public works",
+    "what": "The name hides water, sewers, streets and parks",
+    "big": true,
+    "ours": "^Public Works$"
+   },
+   {
+    "id": "city operations",
+    "what": "The name hides pensions, health insurance and buildings",
+    "big": true,
+    "ours": "^City Operations$"
+   },
+   {
+    "id": "city administrator",
+    "what": "Homeless shelters, debt, reserves and transfers are in it",
+    "big": true,
+    "ours": "^City Administrator$|^General Fund budget"
+   },
+   {
+    "id": "eight areas",
+    "what": "The book says four service areas, plus elected offices",
+    "big": true,
+    "ours": "^What Portland budgeted",
+    "why": "four|eight|elected|not .*service area"
+   },
+   {
+    "id": "later changes",
+    "what": "The council added about 12% in October. \"Later budget changes\" is too quiet",
+    "big": true,
+    "ours": "^Actual spending",
+    "why": "July|October|supplement|amend|12%|527"
+   },
+   {
+    "id": "8.5 billion",
+    "what": "The city's own total is $8.5 billion, and the page doesn't explain it",
+    "big": true,
+    "ours": "^Actual spending|^What Portland budgeted|^Program budget|^Portland's adopted",
+    "why": "8\\.5|8,546|net budget|6\\.[456]|legal (total|budget)"
+   },
+   {
+    "id": "development",
+    "what": "The name hides housing, climate grants and permits",
+    "big": false,
+    "ours": "^Community & Economic Development$"
+   },
+   {
+    "id": "figure 9",
+    "what": "\"Figure 9\" means nothing on our page",
+    "big": false,
+    "ours": "Figure (9|10)",
+    "why": "figure"
+   },
+   {
+    "id": "capital",
+    "what": "40% of Public Works is building projects",
+    "big": false,
+    "ours": "^Public Works$",
+    "why": "capital|building project|construction"
+   }
+  ],
+  "fair": [
+   "^Office of the Mayor$",
+   "^City Council$",
+   "^Office of the City Auditor$"
+  ]
+ },
+ "tx/taxes": {
+  "problems": [
+   {
+    "id": "status",
+    "what": "The state still calls these working figures, subject to change",
+    "big": true,
+    "ours": "numbers final"
+   },
+   {
+    "id": "wrong in the state's file",
+    "what": "21 governments have a wrong rate in the state's own sheet",
+    "big": true,
+    "places": [
+     "tx/hamilton",
+     "tx/hico",
+     "tx/districts/hico-emergency-service-district",
+     "tx/districts/bacliff-municipal-utility-district",
+     "tx/districts/galveston-county-navigation-district-1",
+     "tx/districts/bayview-municipal-utility-district",
+     "tx/districts/san-leon-mud",
+     "tx/fort-bend-county",
+     "tx/van-zandt-county",
+     "tx/jeff-davis-county",
+     "tx/mclean",
+     "tx/districts/atascosa-county-mud-1",
+     "tx/mcallen",
+     "tx/reagan-county",
+     "tx/camp-wood",
+     "tx/pine-forest",
+     "tx/districts/bastrop-county-emergency-services-district-1",
+     "tx/districts/hidalgo-county-emergency-services-district-2",
+     "tx/districts/menard-county-underground-water-district",
+     "tx/districts/brazos-county-emergency-services-district-3",
+     "tx/districts/delta-county-emergency-service-district-1"
+    ]
+   },
+   {
+    "id": "part of the area",
+    "what": "Some districts charge another rate in part of their area",
+    "big": false,
+    "ours": "^Your full bill|^The 2025 property|^Property tax rate",
+    "why": "defined area|part of (its|the|their)|zone|different rate|more than one rate|two rates"
+   },
+   {
+    "id": "delta lake",
+    "what": "One district is listed twice with two rates",
+    "big": false,
+    "anywhere": "delta lake"
+   },
+   {
+    "id": "other college rows",
+    "what": "\"69 other college rows\" says other than nothing",
+    "big": false,
+    "ours": "^Your full bill",
+    "why": "college|other"
+   }
+  ],
+  "fair": [
+   "^Local property tax rates in Texas$"
+  ]
+ },
+ "tx/results": {
+  "problems": [
+   {
+    "id": "two rules",
+    "what": "District rates leave some students out under federal rules. The state's totals don't",
+    "big": true,
+    "ours": "^Graduated within|^Students in the class|^The share of each|^Charter schools|means the same",
+    "why": "federal|exclu|juvenile|treatment|two (ways|calculations|methods|sets)|state (rules|rate)|accountab|differ"
+   },
+   {
+    "id": "dropped out",
+    "what": "Moving to private school or home school isn't dropping out, and students still enrolled count in the class",
+    "big": true,
+    "ours": "^Dropped out"
+   },
+   {
+    "id": "which year",
+    "what": "2024-25 means the class expected to graduate in 2025",
+    "big": false,
+    "ours": "^The share of each|^Texas students",
+    "why": "class of|expected|began|started|2024.25|school year"
+   },
+   {
+    "id": "charter",
+    "what": "The state's totals include charter schools and the districts don't",
+    "big": false,
+    "ours": "^Charter schools|^The share of each",
+    "why": "charter"
+   },
+   {
+    "id": "gaps",
+    "what": "A blank isn't a zero. Some years have no row",
+    "big": false,
+    "ours": "^Charter schools",
+    "why": "blank|zero|no row|hidden|mask|missing|privacy"
+   }
+  ],
+  "fair": [
+   "^Texas students who graduated on time$",
+   "San|166 students|Fort Stockton|441|1,303"
+  ]
+ },
+ "oh/cuyahoga-county/payments": {
+  "problems": [
+   {
+    "id": "paid in 2025",
+    "what": "It is everything paid since each contract began, not 2025 payments",
+    "big": true,
+    "ours": "^Who Cuyahoga|^Paid so far|^Each company",
+    "why": "earlier|prior|since|start|one year|single year|to date|cumulat|in 2025|during|through"
+   },
+   {
+    "id": "not a budget",
+    "what": "A contract amount isn't something lawmakers approved",
+    "big": true,
+    "ours": "^What each contract is worth",
+    "why": "approv|budget|lawmaker|appropriat|legislat|council"
+   },
+   {
+    "id": "quality control",
+    "what": "The audit prints two words. Nobody can tell which firm it is",
+    "big": true,
+    "ours": "^Quality Control \\(roads"
+   },
+   {
+    "id": "size words",
+    "what": "The county says significant. It gives no size, so \"big\" and \"smaller\" are guesses",
+    "big": false,
+    "ours": "^Who Cuyahoga|^Finished contracts|^Each company",
+    "why": "big|significant|smaller|size|cutoff|threshold|finished"
+   },
+   {
+    "id": "ohio",
+    "what": "The State of Ohio is a government, not a company",
+    "big": false,
+    "ours": "^State of Ohio|^Each company|^Paid so far",
+    "why": "government|not a company|state of ohio"
+   },
+   {
+    "id": "second contract",
+    "what": "The table shows two listings, not a second contract",
+    "big": false,
+    "ours": "second buildings|lists this company twice",
+    "why": "listing|contract|facilit"
+   },
+   {
+    "id": "triad",
+    "what": "The audit cuts the name off",
+    "big": false,
+    "ours": "^Triad"
+   }
+  ],
+  "fair": [
+   "Fabrizi",
+   "Ruhlin",
+   "AT&T"
+  ]
+ },
+ "pr/guaynabo/budget": {
+  "problems": [
+   {
+    "id": "one fund",
+    "what": "The title says the budget. A second fund for debt, $29.7 million, is never mentioned",
+    "big": true,
+    "ours": "^Guaynabo's approved|^How much Guaynabo|^Other funds|^Approved spending from",
+    "why": "CAE|debt|deuda|29[.,]7|main fund|one fund|only the|fondo|202|three|other fund|second"
+   },
+   {
+    "id": "finance",
+    "what": "Almost all of it is shared costs: pensions, insurance, electricity",
+    "big": true,
+    "ours": "^Finance$"
+   },
+   {
+    "id": "human resources",
+    "what": "Most of it is pay for temporary employees",
+    "big": true,
+    "ours": "^Human resources$"
+   },
+   {
+    "id": "jumps",
+    "what": "Three large jumps have no note",
+    "big": true,
+    "anywhere": "jump|carnaval|festival|patita|(rose|went|grew|up) from|ten times|four times|tripled|no note|unexplained"
+   },
+   {
+    "id": "spanish",
+    "what": "The Spanish names residents know are missing",
+    "big": true,
+    "anywhere": "spanish|español|bilingual"
+   },
+   {
+    "id": "transportation and maintenance",
+    "what": "City vehicles, fuel and buses",
+    "big": false,
+    "ours": "^Transportation\\ and\\ maintenance"
+   },
+   {
+    "id": "environmental control and recy",
+    "what": "It runs trash pickup",
+    "big": false,
+    "ours": "^Environmental\\ control\\ and\\ recycling"
+   },
+   {
+    "id": "beautification and conservatio",
+    "what": "Upkeep of green spaces, not protecting nature",
+    "big": false,
+    "ours": "^Beautification\\ and\\ conservation"
+   },
+   {
+    "id": "municipal head start",
+    "what": "Only the city's share",
+    "big": false,
+    "ours": "^Municipal\\ Head\\ Start"
+   },
+   {
+    "id": "municipal secretary",
+    "what": "An office for bids and records, not one person's pay",
+    "big": false,
+    "ours": "^Municipal\\ secretary"
+   },
+   {
+    "id": "federal affairs",
+    "what": "The office that runs federal grants",
+    "big": false,
+    "ours": "^Federal\\ affairs"
+   },
+   {
+    "id": "urban development permits",
+    "what": "Building and land-use permits",
+    "big": false,
+    "ours": "^Urban\\ development\\ permits"
+   },
+   {
+    "id": "general and administrative ser",
+    "what": "Upkeep of buildings and equipment",
+    "big": false,
+    "ours": "^General\\ and\\ administrative\\ services"
+   },
+   {
+    "id": "forest and nature facilities",
+    "what": "The La Marquesa forest park",
+    "big": false,
+    "ours": "^Forest\\ and\\ nature\\ facilities"
+   }
+  ],
+  "fair": [
+   "^Municipal police$",
+   "^Public works$",
+   "^Housing$",
+   "^Legal affairs$",
+   "^Internal audit$"
+  ]
+ },
+ "az/schools/maricopa-county-community-college/taxes": {
+  "problems": [
+   {
+    "id": "not the total",
+    "what": "The amounts fit the main tax alone. A second tax that repays bonds is left out",
+    "big": true,
+    "ours": "^Maricopa|^How much the district|^Property tax (originally|billed|collected)|^Collections on",
+    "why": "primary|secondary|second tax|two taxes|bond|not .*total|debt service"
+   },
+   {
+    "id": "keeps changing",
+    "what": "The district revises old years in every report",
+    "big": true,
+    "ours": "^Property tax billed after",
+    "why": "revis|chang|later report|each (year|report)|new report|update"
+   },
+   {
+    "id": "2023",
+    "what": "More was collected than billed, and it looks like a mistake",
+    "big": true,
+    "anywhere": "(more|higher|exceed|greater)[^.]{0,40}(collect|paid|bill)|2022.23|FY ?2023|(collect|paid)[^.]{0,40}(more|exceed|higher) than"
+   },
+   {
+    "id": "who bills",
+    "what": "The county sends the bills and collects",
+    "big": false,
+    "ours": "^How much the district|^Property tax",
+    "why": "county|treasurer"
+   },
+   {
+    "id": "financial statements",
+    "what": "The timing of payments isn't the whole reason they differ",
+    "big": false,
+    "ours": "^Collections on",
+    "why": "statement|differ"
+   }
+  ],
+  "fair": []
+ },
+ "ma/amherst-town/laws": {
+  "problems": [
+   {
+    "id": "200 feet",
+    "what": "There already was a 100-foot buffer. It was raised",
+    "big": true,
+    "ours": "200-foot",
+    "why": "100|already|rais|increas|existing|replac|was "
+   },
+   {
+    "id": "400 feet",
+    "what": "There already was a 300-foot buffer. It was raised",
+    "big": true,
+    "ours": "400-foot",
+    "why": "300|already|rais|increas|existing|replac|was "
+   },
+   {
+    "id": "final vote",
+    "what": "The council then adopted the bylaw 12 to 0",
+    "big": true,
+    "anywhere": "12\\W{1,4}(to )?\\W?0|adopted the|final vote|adoption"
+   },
+   {
+    "id": "moratorium title",
+    "what": "It was a vote on sending it to committees, and the title reads as if one passed",
+    "big": true,
+    "ours": "^Temporary Moratorium",
+    "why": "refer|committee|title|sent|send"
+   },
+   {
+    "id": "separate ban",
+    "what": "A separate ban on data centers was still under review",
+    "big": true,
+    "anywhere": "separate (proposal|ban|prohib)|prohibit|\\bban\\b"
+   }
+  ],
+  "fair": [
+   "^How Amherst",
+   "Historic District"
+  ]
+ },
+ "tx/marfa/taxes": {
+  "problems": [
+   {
+    "id": "definition",
+    "what": "It gives the 2025 number instead of saying what the rate is",
+    "big": false,
+    "ours": "^City property tax rate",
+    "why": "2025|0\\.55644|defin|every year|other years|out of date"
+   },
+   {
+    "id": "rounding",
+    "what": "\"The table rounds each rate separately\" isn't about the record",
+    "big": false,
+    "ours": "^City property tax rate",
+    "why": "round"
+   }
+  ],
+  "fair": [
+   "^Marfa's city property",
+   "numbers provisional",
+   "^Maintenance and operations$",
+   "^County, school"
+  ]
+ }
+}

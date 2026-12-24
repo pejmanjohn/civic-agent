@@ -1,0 +1,113 @@
+"""Do readers find what was wrong? We know the answers for nine records.
+
+    python3 evals/readers/run.py prepare <empty folder> [readers]    a folder for each reader, with one record and BRIEF.md
+    python3 evals/readers/run.py score <that folder>                 what they found, and how long it took
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import io
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT))
+
+from engine import read, source  # noqa: E402
+
+ORDER = ["id/boise/budget", "or/portland/budget", "pr/guaynabo/budget", "az/schools/maricopa-county-community-college/taxes", "ma/amherst-town/laws",
+         "oh/cuyahoga-county/payments", "tx/results", "tx/taxes", "tx/marfa/taxes", "id/boise/budget", "or/portland/budget", "tx/taxes"]
+KEY = json.loads((HERE / "key.json").read_text(encoding="utf-8"))
+
+
+def prepare(home: Path, readers: int = 10) -> None:
+    """Each reader gets the newest commit without this folder, so the answers aren't lying next to the questions."""
+    if home.exists() and any(home.iterdir()):
+        sys.exit(f"{home} isn't empty.")
+    packed = subprocess.run(["git", "-C", str(ROOT), "archive", "HEAD", "--", ".", ":!evals", ":!places/wa"], check=True, capture_output=True).stdout
+    brief = (HERE / "BRIEF.md").read_text(encoding="utf-8")
+    for n in range(1, readers + 1):
+        name = ORDER[(n - 1) % len(ORDER)]
+        draw = hashlib.sha256(f"{home.name} {n}".encode()).hexdigest()[:16]
+        folder = home / f"r{n:02}"
+        clone = folder / "civic-agent"
+        clone.mkdir(parents=True)
+        with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
+            archive.extractall(clone, **({"filter": "data"} if sys.version_info >= (3, 12) else {}))
+        shutil.copytree(HERE / "places" / name, clone / "places" / name)
+        (folder / "BRIEF.md").write_text(brief.replace("FOLDER", str(folder)).replace("SOURCE", name).replace("DRAW", draw), encoding="utf-8")
+        (folder / "given.json").write_text(json.dumps({"source": name, "draw": draw}), encoding="utf-8")
+        print(f"r{n:02}  {name}  {folder / 'BRIEF.md'}")
+
+
+def _reach(problem, seen):
+    """Did this reader see the words or the row where the problem is?"""
+    if problem.get("places"):
+        return any(r["key"].split("/rate/")[0] in problem["places"] for r in seen["rows"])
+    return not problem.get("ours") or any(re.search(problem["ours"], w["ours"]) for w in seen["words"])
+
+
+def _found(problem, seen):
+    if problem.get("places"):
+        return any(r["matches"] is False and r["key"].split("/rate/")[0] in problem["places"] for r in seen["rows"])
+    flagged = [w for w in seen["words"] if w["says"] == "misleads"]
+    if problem.get("anywhere"):
+        said = [w["why"] for w in flagged] + [r.get("what", "") for r in seen["rows"]] + ["; ".join(r.get("missing", [])) for r in seen["rows"]]
+        return any(re.search(problem["anywhere"], text, re.I) for text in [*said, (seen["nearby"] or {}).get("says", "")])
+    return any(re.search(problem["ours"], w["ours"]) and re.search(problem.get("why", ""), f"{w['why']} {w['quote']}", re.I) for w in flagged)
+
+
+def _about(word, problems):
+    """Is this word one that the key says has a problem, whatever reason the reader gave?"""
+    return any(p.get("ours") and re.search(p["ours"], word["ours"]) and re.search(p.get("why", ""), f"{word['why']} {word['quote']}", re.I)
+               or p.get("anywhere") and re.search(p["anywhere"], word["why"], re.I) for p in problems)
+
+
+def score(home: Path) -> None:
+    lines, new, sums = [], [], dict.fromkeys(("big", "big_all", "all", "all_all", "seen", "rows", "rows_all", "false", "flags", "quick", "done"), 0)
+    rulings = json.loads((home / "rulings.json").read_text(encoding="utf-8")) if (home / "rulings.json").is_file() else {}
+    readers = sorted(p for p in home.iterdir() if (p / "given.json").is_file())
+    for folder in readers:
+        given = json.loads((folder / "given.json").read_text(encoding="utf-8"))
+        name, desk = given["source"], folder / "civic-agent" / ".civic"
+        source.PLACES = (HERE / "places").resolve()
+        if not (desk / "read.md").is_file():
+            lines.append(f"{folder.name}\t{name}\tdidn't finish")
+            continue
+        seen = read.judge((desk / "read.md").read_text(encoding="utf-8"), read.load(name), given["draw"])
+        held = json.loads((desk / "read.json").read_text(encoding="utf-8"))
+        minutes = (held["done"] - held["began"]) / 60
+        problems, fair = KEY[name]["problems"], KEY[name]["fair"]
+        found = [p for p in problems if _found(p, seen)]
+        big, big_found = [p for p in problems if p["big"]], [p for p in found if p["big"]]
+        flags = [w for w in seen["words"] if w["says"] == "misleads"]
+        extra = [w for w in flags if not _about(w, problems)]
+        wrong = [w for w in extra if any(re.search(f, w["ours"]) for f in fair) or rulings.get(f"{folder.name}: {w['ours'][:60]}") == "false"]
+        open_ones = [w for w in extra if w not in wrong and f"{folder.name}: {w['ours'][:60]}" not in rulings]
+        numbers = [r for r in seen["rows"] if r["kind"] != "elsewhere"]
+        lines.append(f"{folder.name}\t{name}\t{minutes:.1f} min\trows {sum(bool(r['found']) for r in numbers)}/{len(numbers)}\tbig {len(big_found)}/{len(big)}\t"
+                     f"all {len(found)}/{len(problems)} ({sum(_reach(p, seen) for p in problems)} in view)\tfalse {len(wrong)}\topen {len(open_ones)}\t{'counts' if seen['ok'] else seen['problems'][0]}")
+        lines += [f"\tfound: {', '.join(p['id'] for p in found) or 'none'}", f"\tmissed: {', '.join(p['id'] for p in problems if p not in found) or 'none'}"]
+        new += [f"{folder.name}: {w['ours'][:60]}\n    why: {w['why']} (page {w['page']}, {'quote found' if w['found'] else 'quote not found'})" for w in open_ones]
+        for k, v in (("big", len(big_found)), ("big_all", len(big)), ("all", len(found)), ("all_all", len(problems)), ("seen", sum(_reach(p, seen) for p in problems)),
+                     ("rows", sum(bool(r["found"]) for r in numbers)), ("rows_all", len(numbers)), ("false", len(wrong)), ("flags", len(flags)), ("quick", minutes < 5), ("done", 1)):
+            sums[k] += v
+    print("\n".join(lines))
+    print(f"\n{sums['done']} of {len(readers)} finished, {sums['quick']} in under 5 minutes (bar: 8 of 10).")
+    print(f"Rows the machine found where they said: {sums['rows']} of {sums['rows_all']} (bar: 9 in 10).")
+    print(f"Known problems found: {sums['big']} of {sums['big_all']} that had to be fixed (bar: half), {sums['all']} of {sums['all_all']} in all, of which {sums['seen']} were in view.")
+    print(f"False alarms: {sums['false']} of {sums['flags']} words flagged. {len(new)} more aren't in the key, and a person has to judge them.")
+    if new:
+        print(f"\nNot in the key. Put each in {home / 'rulings.json'} as \"real\" or \"false\", by the line that starts with the reader:\n" + "\n".join(new))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3 or sys.argv[1] not in ("prepare", "score"):
+        sys.exit(__doc__)
+    prepare(Path(sys.argv[2]).resolve(), int(sys.argv[3]) if len(sys.argv) > 3 else 10) if sys.argv[1] == "prepare" else score(Path(sys.argv[2]).resolve())
