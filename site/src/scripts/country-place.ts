@@ -1,0 +1,77 @@
+/* An answer about the country, for one state and one place. The state comes from /where, which reads what Cloudflare
+   attached to the request. Nothing is stored, here or there. */
+import type { Item } from './find.ts';
+import { placeChart, sayParts, type PlaceBlock, type PlaceRow } from '../lib/place.ts';
+import { marked } from '../lib/text.ts';
+import { combo } from './combo.ts';
+import { say } from './dom.ts';
+import { drawPlace } from './place-chart.ts';
+
+interface Found { id: string; name: string; kind: string; county?: string }
+const json = async <T>(address: string): Promise<T> => { const reply = await fetch(address); if (!reply.ok) throw new Error(String(reply.status)); return (await reply.json()) as T; };
+const titled = (id: string) => id.split('/').at(-1)!.split('-').map((w) => (w === 'of' || w === 'and' ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+const KIND: Record<string, string> = { county: 'County', city: 'City or town', town: 'Town or township', school: 'School district', district: 'Special district' };
+
+function setUp(box: HTMLElement) {
+  const slug = box.dataset.countryPlace!, kinds = new Set((box.dataset.kinds ?? '').split(' ')), few = JSON.parse(box.dataset.few ?? '{}') as Record<string, string[]>, chart = box.dataset.chartOf && (JSON.parse(box.dataset.chartOf) as PlaceBlock['chart']);
+  const part = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, st = (id: string) => id.split('/')[0];
+  let here = st(box.dataset.id!), asked = 0;
+  const files = new Map<string, Promise<PlaceRow[]>>();
+  const held = (state: string) => files.get(state) ?? files.set(state, json<{ rows: PlaceRow[] }>(`/data/your-place/${slug}/${state}.json`).then((f) => f.rows, (error) => { files.delete(state); if (String(error.message) === '404') return []; throw error; })).get(state)!;
+
+  /* The reader's own state. */
+  const line = box.querySelector<HTMLElement>('[data-state-line]'), select = line?.querySelector('select');
+  if (line && select) {
+    const said = JSON.parse(part('states').textContent!) as Record<string, string>;
+    const show = (state: string) => {
+      if (!said[state]) return;
+      here = state;
+      select.value = state;
+      line.querySelector('.ghost')!.textContent = select.selectedOptions[0].textContent;
+      say(part('state-say'), marked(said[state]));
+    };
+    select.addEventListener('change', () => show(select.value));
+    json<{ state: string }>('/where').then(({ state }) => { if (!select.value) show(state); }, () => {});
+  }
+
+  /* Any place in the country. */
+  function draw(id: string, name: string, row?: PlaceRow) {
+    const { answer, more } = row ? sayParts(row.say) : { answer: `We have no number we trust for ${name}.`, more: 'It may be too small, or it may not have reported.' };
+    say(part('say'), marked(answer));
+    part('more').textContent = more;
+    part('more').hidden = !more;
+    const figure = box.querySelector<HTMLElement>('.fig'), go = part<HTMLAnchorElement>('go');
+    if (figure) figure.hidden = !row;
+    if (chart && row) drawPlace(box, placeChart({ chart, rows: [row] } as PlaceBlock, row.id), row.name);
+    go.href = `/${id}`;
+    go.textContent = `See more about ${name}`;
+  }
+  const item = ({ id, name, kind, county }: Found): Item => {
+    const near = (county ?? '').split('|').filter(Boolean).map((c) => titled(c).replace(/ County$/, ''));
+    return { label: `${name}, ${st(id).toUpperCase()}`, href: `/${id}`, sub: kind === 'county' || !county ? KIND[kind] ?? '' : near.length > 1 ? `${near.slice(0, 2).join(', ')}${near.length > 2 ? ' and more' : ''}` : titled(county) };
+  };
+  /* A question that only counties can answer still takes a town's name. Houston is in four, and the reader knows which is theirs. */
+  const fits = (found: Found): Item[] => {
+    if (kinds.has(found.kind)) return !few[found.kind] || few[found.kind].includes(found.id) ? [item(found)] : [];
+    if (kinds.size > 1 || !kinds.has('county') || !found.county || !['city', 'town', 'school'].includes(found.kind)) return [];
+    const counties = found.county.split('|');
+    return counties.map((id) => ({ ...item({ id, name: titled(id), kind: 'county' }), sub: `includes ${counties.length > 1 ? 'part of ' : ''}${found.name}` }));
+  };
+  const only = kinds.has('school') ? ' school' : '';
+  const ask = async (typed: string) => {
+    const tries = await Promise.all([typed, ...(only && !/school/i.test(typed) ? [typed.replace(/(,|$)/, `${only}$1`)] : [])].map((q) => json<{ places: Found[] }>(`/find?q=${encodeURIComponent(q)}`).catch(() => ({ places: [] }))));
+    const all = tries.flatMap((t) => t.places).flatMap(fits);
+    return all.filter((a, i) => all.findIndex((b) => b.href === a.href) === i);
+  };
+  combo(box.querySelector<HTMLInputElement>('#cp-place')!, {
+    /* The place that was here first stays in the list, whatever state the reader is in. */
+    items: async () => [item({ id: box.dataset.id!, name: box.dataset.name!, kind: box.dataset.kind! }), ...(await held(here)).filter((r) => r.id !== box.dataset.id).map((r) => ({ ...item({ id: r.id, name: r.name, kind: r.kind }), sub: r.sub || KIND[r.kind] || '' }))], keep: true, ask,
+    none: 'No place by that name. Try fewer letters, or add the state.', failed: 'The list did not load. Check your connection and try again.',
+    pick: async (hit) => {
+      const id = hit.href!.slice(1), name = hit.label.replace(/, [A-Z]{2}$/, ''), turn = ++asked;
+      try { const row = (await held(st(id))).find((r) => r.id === id); if (turn === asked) draw(id, row?.name ?? name, row); }
+      catch { if (turn === asked) { say(part('say'), [{ text: 'That did not load. Check your connection and pick it again.' }]); part('more').hidden = true; } }
+    },
+  });
+}
+document.querySelectorAll<HTMLElement>('[data-country-place]').forEach(setUp);

@@ -1,13 +1,13 @@
 /* Wires every "your place" block. The list of places loads when the block comes near the screen. */
-import { chartHtml, chartTable, describe, tableHtml } from '../charts/index.ts';
 import { placeChart, sayParts, type PlaceBlock, type PlaceRow } from '../lib/place.ts';
 import { marked } from '../lib/text.ts';
 import { combo } from './combo.ts';
 import { say } from './dom.ts';
+import { drawPlace } from './place-chart.ts';
 import { forget, kindsOf, remember, saved } from './remember.ts';
 
 function setUp(box: HTMLElement) {
-  const input = box.querySelector<HTMLInputElement>('input')!, plot = box.querySelector<HTMLElement>('.plot')!, first = box.dataset.id!;
+  const input = box.querySelector<HTMLInputElement>('input')!, first = box.dataset.id!;
   const part = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
   let block: PlaceBlock | undefined, shown = first, loading: Promise<PlaceBlock> | undefined;
   const load = () => (loading ??= fetch(`/data/your-place/${box.dataset.yourPlace}.json`).then(async (reply) => {
@@ -21,13 +21,7 @@ function setUp(box: HTMLElement) {
     const chart = placeChart(block!, row.id), { answer, more } = sayParts(row.say), rest = box.querySelector<HTMLElement>('[data-more]');
     say(part('say'), marked(answer));
     if (rest) { rest.textContent = more; rest.hidden = !more; }
-    /* A map keeps its shapes and only moves the blue. */
-    if (chart.kind === 'map') plot.querySelectorAll('.co').forEach((co) => co.classList.toggle('hi', co.getAttribute('data-k') === row.name.replace(/ County$/, '')));
-    else plot.innerHTML = chartHtml(chart);
-    if (chart.kind === 'map') plot.querySelectorAll('.co-name').forEach((n) => n.remove());
-    plot.setAttribute('aria-label', describe(chart));
-    part('title').textContent = chart.title;
-    part('table').innerHTML = tableHtml(chartTable(chart));
+    drawPlace(box, chart, row.name);
     const go = box.querySelector<HTMLAnchorElement>('[data-go]');
     if (go && row.link) { go.href = row.link; go.textContent = `See everything on ${row.name}`; }
   }

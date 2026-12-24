@@ -314,7 +314,7 @@ def built(place_id) -> list[dict]:
     if not BUILT.is_file():
         return []
     try:
-        with closing(sqlite3.connect(f"file:{BUILT}?mode=ro", uri=True)) as db:
+        with closing(sqlite3.connect(f"file:{BUILT}?mode=ro", uri=True, timeout=0.2)) as db:
             row = db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id=?", (place_id,)).fetchone()
     except sqlite3.Error:
         return []
