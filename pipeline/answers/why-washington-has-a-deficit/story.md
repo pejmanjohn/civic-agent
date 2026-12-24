@@ -1,6 +1,6 @@
 Source: Washington State budget records, December 2026
-Teaser: The state had {peak} left over in 2022. How much did lawmakers plan to keep?
-Picture: 7
+Teaser: In 2019 the state had enough left over to pay its bills for {days_before} days. How many days three years later?
+Picture: 4
 
 ## Why is Washington State in a budget deficit?
 [cover: left]
@@ -20,18 +20,20 @@ Label: What the state collected each year
 Mark: 2021, 2022
 Many services were shut, and people had stimulus checks. The state taxes most things you buy, and home sales.
 
-## Spending grew more slowly, so money piled up.
-[level: peak]
-Label: left over in June 2022
-Line: {left_2019} in June 2019
-The 2022 amount includes $1.8 billion that lawmakers moved in from the state's savings account.
+## Tax money grew faster than spending. By June 2022 {peak} had piled up.
+[grow: days_peak from days_before]
+Ask: In June 2019 the state had enough left over to pay its bills for {days_before} days. How many days by June 2022?
+Label: June 2019. Each square is one day.
+Unit: days
+Key: June 2019 / added by June 2022
+That would pay the bills for {days_peak} days. In 2021 lawmakers also moved in $1.8 billion from a separate savings account.
 
-## Then home sales fell. Tax money almost stopped growing, but spending didn't.
+## Then home sales fell. In 2024 the state took in less, but kept spending more.
 [gap: both]
 Ground: ink
 Label: Deficit
 Mark: 2022, 2023, 2024, 2025
-The state got half as much from the tax on home sales. Sales tax on everything else went flat.
+By 2024 the tax on property sales brought in half as much as in 2022. Sales tax barely changed from 2023.
 
 ## Why? Health care, child care and schools kept costing the state more.
 [dollar]
@@ -40,22 +42,24 @@ Label: Of each extra dollar spent, 2019 to 2025
 - {schools_share}: Public schools
 - {colleges_share}: Colleges
 - rest: Everything else
-Inflation and a growing population would account for more than half of that. Lawmakers also chose to add more, like child care help in 2021 and raises for caregivers in 2023.
+Inflation and a growing population would account for a little more than half of that. Lawmakers also chose to add more, like child care help in 2021 and raises for caregivers in 2023.
 
-## To cover the deficits, lawmakers planned to use up nearly all of the {peak}.
-[count: plan_left of peak]
-Ask: In 2023 lawmakers planned to cover deficits with the {peak}. How much did they plan to have left in June 2027?
-Label: June 2022. Each square is $100 million.
-Unit: $100 million
-Key: {plan_left} left / to be used by June 2027
-That was in the budget they passed in 2023. State law requires a budget that lasts four years, and this one just made it.
+## Deficits are using up the {peak}. By June 2027 it will be nearly gone.
+[count: days_left of days_peak]
+Ask: The state is using the {peak} to cover its deficits. How many days will be left in June 2027?
+Label: June 2022. Each square is one day.
+Unit: days
+Key: left by June 2027 / used up
+That is the latest forecast. The state saw it coming: the outlook for its 2023 budget already showed nearly all of the money gone by then.
 
-## But the state spent more than planned. By June 2028 the money would run out.
+## If nothing changes, the money runs out by June 2028.
 [short: staff of peak]
+From: left
+Line: {cushion_left} in June 2027
 Label: short
-In 2025 the same services, mostly health and other care, cost {over_same} more than expected. New decisions added {over_new}. Even with higher taxes and {moved_now} from savings and other accounts, lawmakers' staff expect a shortfall.
+In 2025 the state spent {over_plan} more than expected, mainly because health care and other programs it already had cost more. Even with new taxes on businesses and some services, lawmakers' staff expect a shortfall.
 
 ## The good years ended. The higher costs didn't.
 [answer]
 From: short
-Lawmakers meet from January 11, 2027. The governor wants mostly cuts, such as smaller college grants, less long-term care and no raise for most state workers. A new tax on incomes over $1 million is law, but it won't bring in money until 2029.
+Lawmakers meet from January 11, 2027. The governor wants to cut some college grants and long-term care. A new tax on incomes over $1 million is law, but it won't bring in money until 2029.

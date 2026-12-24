@@ -18,6 +18,8 @@ export type Slide = Common & (
   | { show: 'bars'; chart: string; label: string; mark: string[]; against: string; rest: string }
   | { show: 'dollar'; label: string; rows: Row[] }
   | /** `each` is the money one square stands for. */ { show: 'count'; figure: string; of: string; label: string; key: string; unit: string; each?: number; ask: string }
+  /** An amount that got bigger. `of` is what it was before. */
+  | { show: 'grow'; figure: string; of: string; label: string; key: string; unit: string; each?: number; ask: string }
   | { show: 'short'; figure: string; of: string; label: string; line?: string }
   | { show: 'answer'; text: string }
 );

@@ -2,7 +2,7 @@
    marked on it. Each slide is drawn both ways at build time. This moves from one to the other. */
 interface Pick { kind: 'pick'; order: number[]; words: string[]; right: number; replies?: string[]; answer?: string }
 /** With `each`, a square is that much money, and `answer` is the exact amount. */
-interface Count { kind: 'count'; all: number; now: number; unit: string; each?: number; answer?: string }
+interface Count { kind: 'count'; all: number; now: number; unit: string; each?: number; answer?: string; /** Where a pile that grows begins. Without it, the pile starts full. */ start?: number }
 const NS = 'http://www.w3.org/2000/svg', W = 1080, H = 1920, EASE = 'cubic-bezier(.6, 0, .1, 1)';
 const make = <K extends 'div' | 'button' | 'input'>(tag: K, props: Record<string, string | boolean>, into: Element): HTMLElementTagNameMap[K] => into.appendChild(Object.assign(document.createElement(tag), props));
 
@@ -63,9 +63,10 @@ export function askOn(slide: HTMLElement, calm: boolean, done: (said: string) =>
   const { all, now, unit, each } = ask, asked = [...svg.querySelectorAll<SVGRectElement>('.ask .squares rect')], final = [...shown.querySelectorAll<SVGRectElement>('.squares rect')], number = svg.querySelector<SVGTextElement>('.number')!, grip = svg.querySelector<SVGGElement>('.grip')!;
   /* The color of a lit square is read once, because a guess of zero leaves none lit. */
   const lit = svg.dataset.lit ??= place(asked[0]).fill, off = place(final[all - 1]).fill, size = place(asked[0]), pitch = 100, edge = (W - pitch * 10) / 2, rows = Math.ceil(all / 10), bottom = size.y + size.h, top = bottom - rows * pitch;
-  const amount = (n: number) => (each ? (n * each >= 1e9 ? `$${((n * each) / 1e9).toFixed(1)} billion` : `$${(n * each) / 1e6} million`) : `${n} ${n === 1 ? unit.replace(/s$/, '') : unit}`);
-  let guess = all, touched = false, hint: Animation[] = [];
-  const range = make('input', { type: 'range', min: '0', max: String(all), step: '1', value: String(all), className: 'asker-range' }, box);
+  const amount = (n: number) => (each ? (!n ? '$0' : n * each >= 1e9 ? `$${((n * each) / 1e9).toFixed(1)} billion` : `$${(n * each) / 1e6} million`) : `${n} ${n === 1 ? unit.replace(/s$/, '') : unit}`);
+  const first = ask.start ?? all;
+  let guess = first, touched = false, hint: Animation[] = [];
+  const range = make('input', { type: 'range', min: '0', max: String(all), step: '1', value: String(first), className: 'asker-range' }, box);
   range.setAttribute('aria-label', `Your guess, in ${each ? 'dollars' : unit}`);
   const bar = make('div', { className: 'asker-bar' }, box), lock = make('button', { type: 'button', textContent: 'That is my guess', className: 'main', hidden: true }, bar), skip = make('button', { type: 'button', textContent: 'Just show me' }, bar);
   const set = (n: number) => {
@@ -77,14 +78,16 @@ export function askOn(slide: HTMLElement, calm: boolean, done: (said: string) =>
     if (!touched) { touched = true; lock.hidden = false; skip.hidden = true; slide.classList.add('touched'); }
   };
   const reveal = (own = touched) => {
-    const start = own ? guess : all, pace = Math.min(34, 2300 / Math.max(1, Math.abs(start - now))), over = Math.abs(start - now) * pace + 250;
+    const start = own ? guess : first, settle = Math.min(110, 500 / Math.max(1, now)), pace = Math.min(34, 2300 / Math.max(1, Math.abs(start - now))), over = Math.abs(start - now) * pace + 250;
     if (!calm) {
       final.forEach((r, k) => {
         const to = place(r).fill, was = k < start ? lit : off;
-        if (k < now) r.animate([{ fill: was }, { fill: to }], { duration: 160, delay: over + k * 110, fill: 'backwards' });
+        /* A pile that grew fills up to where it is. */
+        if (k >= start && k < now) r.animate([{ fill: off }, { fill: to }], { duration: 120, delay: 250 + (k - start) * pace, fill: 'backwards' });
+        else if (k < now) r.animate([{ fill: was }, { fill: to }], { duration: 160, delay: over + k * settle, fill: 'backwards' });
         else if (k < start) r.animate([{ fill: lit }, { fill: off }], { duration: 90, delay: 250 + (start - 1 - k) * pace, fill: 'backwards' });
       });
-      shown.style.setProperty('--wait', `${((over + now * 110) / 1000).toFixed(2)}s`);
+      shown.style.setProperty('--wait', `${((over + now * settle) / 1000).toFixed(2)}s`);
     }
     if (own) {
       const at = Math.max(0, guess - 1), square = place(final[at]);
@@ -120,7 +123,8 @@ export function askOn(slide: HTMLElement, calm: boolean, done: (said: string) =>
   range.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); reveal(true); } });
   lock.addEventListener('click', () => reveal(true)); skip.addEventListener('click', () => reveal(false));
   if (slide.dataset.guess !== undefined) set(Number(slide.dataset.guess));
-  /* The top row goes out and comes back once, to show that it can. */
+  /* One row changes and changes back once, to show that it can. */
+  else if (!calm && ask.start) hint = asked.slice(first, Math.ceil((first + 1) / 10) * 10).map((r) => r.animate([{ fill: off }, { fill: lit, offset: 0.35 }, { fill: lit, offset: 0.65 }, { fill: off }], { duration: 750, delay: 1100 }));
   else if (!calm) hint = asked.slice(-(all % 10 || 10)).map((r) => r.animate([{ fill: lit }, { fill: off, offset: 0.35 }, { fill: off, offset: 0.65 }, { fill: lit }], { duration: 750, delay: 1100 }));
   return { reveal: () => reveal(), leave };
 }

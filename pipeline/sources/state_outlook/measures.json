@@ -281,9 +281,9 @@
   },
   {
     "basis": "forecast",
-    "definition": "Forecast revenue, with the 4.5% yearly growth that state law assumed after 2025. Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then.",
+    "definition": "Forecast revenue before separate budget adjustments, mostly taxes, with the 4.5% yearly growth that state law assumed after 2025. Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then.",
     "id": "plan_2023_revenue",
-    "label": "Tax money the 2023 outlook expected",
+    "label": "Money coming in that the 2023 outlook expected",
     "source_id": "state_outlook",
     "unit": "usd"
   },
@@ -292,6 +292,14 @@
     "definition": "The rainy day fund and the pandemic reserve together. Not part of the ending balance. Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then.",
     "id": "plan_2023_reserves",
     "label": "Separate reserves the 2023 outlook expected each June",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "State law then assumed that revenue would grow 4.5% a year in the last two years when the forecast was lower. The row Additional Revenue Based on 4.5% Growth Rate Assumption. Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then.",
+    "id": "plan_2023_growth_rule",
+    "label": "Money the 2023 outlook added by assuming 4.5% growth",
     "source_id": "state_outlook",
     "unit": "usd"
   },

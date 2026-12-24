@@ -1,7 +1,7 @@
 /* Draws every slide of every story and measures it: marks to scale, and blocks that carry on from the slide before
    there to be found. A slide whose words do not fit has already stopped the drawing. */
 import { answers } from '../src/data.ts';
-import { chartOf, compared, counted, drawSlide, partOf, TALL } from '../src/stories/draw.ts';
+import { chartOf, compared, counted, drawSlide, partOf, roomFor, TALL } from '../src/stories/draw.ts';
 
 const wrong = [];
 let marks = 0, slides = 0, stories = 0;
@@ -27,7 +27,8 @@ for (const a of answers()) {
     if (s.show === 'level') toScale(name, [keyed[0].height, TALL], [f(s.figure), f(s.figure)]);
     if (s.show === 'short') toScale(name, [keyed[0].height, TALL], [f(s.figure), f(s.of)]);
     if (s.show === 'dollar') { const cents = s.rows.map((r) => (r.figure ? f(r.figure) : 0)), rest = 100 - cents.reduce((n, c) => n + c, 0); toScale(name, all.map((r) => r.height + 6), cents.map((c, k) => (s.rows[k].figure ? c : rest))); }
-    if (s.show === 'count') { marks++; const bit = keyed.filter((r) => r.class === 'part-square'), whole = keyed.length - bit.length; if (bit.some((r) => Math.abs(r.width / r.height - partOf(a, s)) > 0.01) || bit.length !== Math.ceil(partOf(a, s))) wrong.push(`${name}: the last square is not to scale`); if (whole !== counted(a, s, s.figure) || all.length - bit.length - 2 !== counted(a, s, s.of)) wrong.push(`${name}: ${keyed.length} of ${all.length - 2} squares`); }
+    if (s.show === 'count') { marks++; const bit = keyed.filter((r) => r.class === 'part-square'), whole = keyed.length - bit.length; if (bit.some((r) => Math.abs(r.width / r.height - partOf(a, s)) > 0.01) || bit.length !== Math.ceil(partOf(a, s))) wrong.push(`${name}: the last square is not to scale`); if (whole !== counted(a, s, s.figure) || all.length - bit.length !== counted(a, s, s.of)) wrong.push(`${name}: ${keyed.length} of ${all.length - 2} squares`); }
+    if (s.show === 'grow') { marks++; const now = counted(a, s, s.figure); if (keyed.length !== now || all.length !== roomFor(now)) wrong.push(`${name}: ${keyed.length} of ${all.length} squares`); }
     if (s.from && !before.includes(`data-key="${s.from}"`)) wrong.push(`${name}: the slide before has no block called ${s.from}`);
     if (s.from && !play.includes('lands')) wrong.push(`${name}: this slide has no block to carry ${s.from} on to`);
     if (/\{[a-z_0-9]+\}|undefined|NaN/.test(play)) wrong.push(`${name}: something is not filled in`);

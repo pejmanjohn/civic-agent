@@ -201,8 +201,8 @@ def build(db: Database) -> PageData:
         # The site reads "staff" and "year_spending" for the bar at the top of the page.
         "staff": db.figure(SHORT, "staff_ending", "FY2028", **june),
         "peak": balance(2022),
-        # What was left before the pandemic, for the story.
-        "left_2019": balance(2019),
+        "days_before": db.figure(DAYS, "june_balance", "", "FY2019", "outlook_actual_spending", "", "FY2019",
+                                 unit="count", period="June 30, 2019", source_id="state_outlook"),
         "days_peak": db.figure(DAYS, "june_balance", "", "FY2022", "outlook_actual_spending", "", "FY2022",
                                unit="count", period="June 30, 2022", source_id="state_outlook"),
         "cushion_left": total("staff_ending", "FY2027", "June 30, 2027"),
@@ -290,6 +290,8 @@ def build(db: Database) -> PageData:
         # In the notes at the end.
         # What the outlook for the 2023 budget expected, and how the year ending June 2025 went past it.
         "plan_left": db.figure(ONE, "plan_2023_ending", "", "FY2027", **{**outlook, "period": "June 30, 2027"}),
+        # Without the growth that the law assumed, the same outlook would have ended below zero.
+        "plan_without": db.figure(f"SELECT (SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'plan_2023_growth_rule') - ({ONE})", "plan_2023_ending", "", "FY2027", **{**outlook, "period": "June 30, 2027"}),
         "plan_reserves": db.figure(ONE, "plan_2023_reserves", "", "FY2027", **{**outlook, "period": "June 30, 2027"}),
         "over_plan": db.figure(f"SELECT ({OUT}) - ({ONE})", "FY2025", "plan_2023_spending", "", "FY2025", **{**outlook, "period": "July 2024 to June 2025"}),
         "over_taxes": db.figure(f"SELECT ({IN}) - ({ONE})", "FY2025", "plan_2023_revenue", "", "FY2025", **{**outlook, "period": "July 2024 to June 2025"}),
@@ -485,8 +487,6 @@ def build(db: Database) -> PageData:
             note="This is the savings account, not the main account. 2027 and 2028 are projections by lawmakers' budget staff."),
     }
 
-    if figures["peak"].value < 3 * figures["left_2019"].value:
-        raise AnswerError("the leftover money no longer tripled from 2019 to 2022; rewrite the story's fourth slide")
     care_part = db.value("SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'over_plan_2025_services' AND category IN ('Health care', 'Social and health services')")
     if care_part < 0.8 * figures["over_same"].value:
         raise AnswerError("health care and other help no longer explain most of what the same services cost beyond the plan; rewrite the story's eighth slide and its section")

@@ -228,7 +228,7 @@ def plan_of_2023(measures, rows):
     detail = " Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then."
     for name, label, words in [("plan_2023_ending", "Money the 2023 outlook expected to be left each June", "Projected ending balance."),
                                ("plan_2023_spending", "Spending the 2023 outlook expected", "Revised appropriations, after money agencies were expected not to spend."),
-                               ("plan_2023_revenue", "Tax money the 2023 outlook expected", "Forecast revenue, with the 4.5% yearly growth that state law assumed after 2025."),
+                               ("plan_2023_revenue", "Money coming in that the 2023 outlook expected", "Forecast revenue before separate budget adjustments, mostly taxes, with the 4.5% yearly growth that state law assumed after 2025."),
                                ("plan_2023_reserves", "Separate reserves the 2023 outlook expected each June", "The rainy day fund and the pandemic reserve together. Not part of the ending balance.")]:
         measures.append(measure(ID, name, label, words + detail, "forecast"))
     for year, (start, revenue, changes, spending, left, rainy, pandemic) in years.items():
@@ -236,6 +236,10 @@ def plan_of_2023(measures, rows):
         check(f"the 2023 outlook carries over into {year}", start, years[year - 1][4] if year > 2024 else 4168)
         for name, value in [("plan_2023_ending", left), ("plan_2023_spending", spending), ("plan_2023_revenue", revenue), ("plan_2023_reserves", rainy + pandemic)]:
             rows.append(figure(name, f"FY{year}", value * 1000000, status="provisional"))
+    measures.append(measure(ID, "plan_2023_growth_rule", "Money the 2023 outlook added by assuming 4.5% growth",
+        "State law then assumed that revenue would grow 4.5% a year in the last two years when the forecast was lower. The row Additional Revenue Based on 4.5% Growth Rate Assumption." + detail, "forecast"))
+    for year, value in {2026: 393, 2027: 752}.items():
+        rows.append(figure("plan_2023_growth_rule", f"FY{year}", value * 1000000, status="provisional"))
     # Why the year ending June 2025 went past that plan. Each later outlook starts from the one before it and lists what it
     # added for FY 2025: the 2024 outlook, then the June 2025 one, in the maintenance, policy and reversion rows.
     planned, spent = years[2025][3], 37731
@@ -249,8 +253,8 @@ def plan_of_2023(measures, rows):
     for category, value in more.items():
         rows.append(figure(name, "FY2025", value * 1000000, category, status="provisional"))
     # The same two outlooks say which services cost more. Corrections fell by $273 million and is in the last line.
-    services = {"Health care": 193 + 301, "Social and health services": 180 + 530, "Public schools": 104 + 145, "Child welfare, child care and preschool": 131}
-    services["Everything else"] = more["The same services cost more than expected"] - sum(services.values())
+    services = {"Health care": 193 + 301, "Social and health services": 180 + 530, "Public schools": 104 + 145, "Children, Youth, and Families (2025 update only)": 131}
+    services["Other changes, net"] = more["The same services cost more than expected"] - sum(services.values())
     name = "over_plan_2025_services"
     measures.append(measure(ID, name, "Which services cost more than the 2023 plan expected in the year ending June 2025",
         "Maintenance level changes to FY 2025 in the outlooks for the 2024 and 2025 budgets. Health care is low income health care and community behavioral health. "
