@@ -131,9 +131,9 @@ def build(db: Database) -> PageData:
         return db.figure(f"SELECT 100.0 * (({WA}) / ({WA}) - 1)", "homeless_beds_outside_king", category, END, "homeless_beds_outside_king", category, START,
                          unit="percent", period=span, **results)
 
-    def bed_cost(column, period):
-        return db.figure(f"SELECT ({column}) / ({WA}) FROM ({PARTS}) WHERE category = 'Emergency shelter'", "homeless_beds_outside_king", "Emergency shelter", period,
-                         "homeless_operations", START, END, unit="usd", period=f"year ending June {period[2:]}, in 2026 dollars", **money)
+    def bed_cost(period):
+        return db.figure(f"SELECT ({WA}) * {CPI.format('?')} / {CPI.format('?')}", "homeless_shelter_bed_cost", "", period, END, period, unit="usd",
+                         period=f"year ending June {period[2:]}, in 2026 dollars", **results)
 
     def fell(category):
         """The drop outside King County from 2025 to 2026, in 2026 dollars."""
@@ -194,9 +194,7 @@ def build(db: Database) -> PageData:
         "state_share": share("homeless_funding", "State"), "local_share": share("homeless_funding", "Local"), "federal_share": share("homeless_funding", "Federal"),
         "shelter_share": share("homeless_operations", "Emergency shelter"), "supportive_share": share("homeless_operations", "Permanent supportive housing"),
         "shelter_beds_up": beds_up("Emergency shelter"), "supportive_beds_up": beds_up("Permanent supportive housing"),
-        "bed_then": bed_cost("before", START), "bed_now": bed_cost("after", END),
-        "untyped_then": db.figure(f"SELECT ({WA}) - ({KING})", "homeless_operations", "Type not reported", START, "homeless_operations", "Type not reported", START,
-                                  unit="usd", period="year ending June 2019", **money),
+        "bed_then": bed_cost(START), "bed_now": bed_cost(END),
         "own_staff": local("Pay of their own staff", "Benefits of their own staff"),
         "largest": db.figure(WA, "homeless_agencies", LARGEST, END, unit="usd", period=YEARS, **results),
         "per_night": per_person("homeless_operations", "", END, "homeless_pit", "2026", YEARS),
@@ -238,13 +236,8 @@ def build(db: Database) -> PageData:
         raise AnswerError("the share of projects that report dollars moved; rewrite what the page says about better reporting")
     if not (v["state_cents"] > 60 and v["grant_now"] > 6 * v["grant_then"] and v["state_share"] > v["local_share"] > v["federal_share"]):
         raise AnswerError("the state no longer supplied most of the added money; rewrite why spending rose")
-    if not (v["bed_now"] > 1.6 * v["bed_then"] and v["shelter_beds_up"] > 25 and v["supportive_beds_up"] > 25):
+    if not (v["bed_now"] > 1.2 * v["bed_then"] and v["shelter_beds_up"] > 25 and v["supportive_beds_up"] > 25):
         raise AnswerError("beds or the cost of a bed moved; rewrite what the money bought")
-    # If every 2019 dollar without a program type had been for shelter, a bed would still have cost much less than now.
-    lift = db.value(f"SELECT {CPI.format('?')} / {CPI.format('?')}", END, START)
-    beds = db.value(WA, "homeless_beds_outside_king", "Emergency shelter", START)
-    if v["bed_then"] + v["untyped_then"] * lift / beds > 0.85 * v["bed_now"]:
-        raise AnswerError("spending without a program type could now explain the rise in the cost of a bed")
     if not (local("Services bought from others").value > 94 and v["own_staff"] < 5 and 8 < 100 * v["largest"] / v["total"] < 12):
         raise AnswerError("who got the money changed; rewrite that section")
     drops = {r["category"]: r["drop_"] for r in db.rows(

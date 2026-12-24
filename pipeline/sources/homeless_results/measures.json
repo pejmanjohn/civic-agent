@@ -32,6 +32,14 @@
     "unit": "people"
   },
   {
+    "basis": "filed_actual",
+    "definition": "Operating dollars divided by Total Project Beds, only for emergency shelter projects that reported both. Many projects report one without the other, so do not divide the two totals.",
+    "id": "homeless_shelter_bed_cost",
+    "label": "Shelter spending for each bed, outside King County",
+    "source_id": "homeless_results",
+    "unit": "usd"
+  },
+  {
     "basis": "count",
     "definition": "People Served in the state's project workbook. One person can be counted in several projects.",
     "id": "homeless_people_served",

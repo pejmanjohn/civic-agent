@@ -42,6 +42,8 @@ MEASURES = {
     "homeless_beds": ("Beds in homeless programs by type", "people",
         "Total Project Beds in the state's project workbook, by project type. Includes projects that reported no dollars. Rapid rehousing beds are rentals in use, not buildings."),
     "homeless_beds_outside_king": ("Beds in homeless programs outside King County by type", "people", "The same without projects in King County."),
+    "homeless_shelter_bed_cost": ("Shelter spending for each bed, outside King County", "usd",
+        "Operating dollars divided by Total Project Beds, only for emergency shelter projects that reported both. Many projects report one without the other, so do not divide the two totals."),
     "homeless_people_served": ("People served by type of program", "people",
         "People Served in the state's project workbook. One person can be counted in several projects."),
     "homeless_agencies": ("Homelessness money by organization that ran the project", "usd",
@@ -82,10 +84,13 @@ def projects(year, data, add):
     letters = [p + c for p in ("", "A", "B") for c in string.ascii_uppercase]
     first = next(k for v, k in fields.items() if v.startswith(("Local Document Recording Fees", "Local Homeless Document Fees")))
     streams = {k: " ".join(header[k].split()) for k in letters[letters.index(first):letters.index(op)]}
-    sums, period = Counter(), f"FY{year}"
+    sums, period, both = Counter(), f"FY{year}", [Decimal(0), 0]
     for row in rows:
         areas = ["homeless_{}"] + ([] if row[fields["County"]].startswith("King") else ["homeless_{}_outside_king"])
         label = project_type(row.get(kind))
+        spent, places = amount(row, op) or 0, int(float(row.get(beds) or 0))
+        if label == "Emergency shelter" and len(areas) == 2 and spent > 0 and places > 0:
+            both = [both[0] + spent, both[1] + places]
         for area in areas:
             sums[area.format("beds"), label] += int(float(row.get(beds) or 0))
             for column, stream in streams.items():
@@ -101,6 +106,8 @@ def projects(year, data, add):
     check(round(gap), {2019: 1243058, 2026: 0}[year], (year, "funding columns against the total"))
     if year == 2026:
         check(sum(v for (m, _), v in sums.items() if m == "homeless_people_served"), int(printed[fields["People Served"]]), "people served")
+    add("wa", "homeless_shelter_bed_cost", "", period, round(both[0] / both[1], 2))
+    print(year, "shelter projects outside King County with dollars and beds:", both[1], "beds")
     for (measure, label), value in sums.items():
         if measure == "homeless_agencies" and value < 30_000_000 or not value:
             continue
