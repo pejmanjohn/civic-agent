@@ -143,7 +143,7 @@ export const choices: Record<string, Choices> = {
   },
   'why-road-projects-cost-more': {
     key: ['added'], quick: "Construction costs rose much faster than everyday inflation, and the state's early estimates were too low.",
-    bar: (a) => part(f(a, 'now').value, f(a, 'added').value, 'usd', 'More than first planned', 'First planned', `The width of this page is **${f(a, 'now').display}**, what lawmakers expected four big highway projects to cost in ${f(a, 'now').period}. The blue part is how much more that is than in ${f(a, 'then').period}.`),
+    bar: (a) => part(f(a, 'now').value, f(a, 'added').value, 'usd', 'More than first planned', 'First planned', `The width of this page is **${f(a, 'now').display}**, what lawmakers plan to spend on four big highway projects, as of ${f(a, 'now').period}. The blue part is how much more that is than in ${f(a, 'then').period}.`),
   },
   'why-school-bonds-fail': {
     key: ['lost_majority'], quick: 'A bond needs {bond_rule} yes votes. Since 2010, {lost_majority} of {votes} won a majority and still failed.',

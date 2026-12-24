@@ -8,7 +8,7 @@ A bond is a loan to build or fix schools, which the district pays back with prop
 
 [chart: votes]
 
-@ 50 to 55% to 55 to 60%: Most people said yes, and the bond failed. This happened {short} times.
+@ 50 to 55% to 55 to 60%: {short} bonds won a majority but fell short of 60%.
 
 ## The short version
 Contents: The short version
