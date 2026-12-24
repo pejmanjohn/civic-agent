@@ -162,7 +162,13 @@ export async function rings(
   const inState = (i: Item) => i.place.split("/")[0] === place?.state;
   const reads = (list: Item[]) => list.filter((i) => i.kind === "check" && !i.pull);
   const adds = (list: Item[]) => list.filter((i) => i.kind !== "check");
-  if (!place) return reading ? [waiting, reads(country)] : [adds(withAsked(country, wanted)), waiting];
+  if (!place) {
+    if (reading) return [waiting, reads(country)];
+    // The country's list holds 400 things. On a busy day somebody with no place in mind gets one from any state.
+    const states = [...new Set(country.map((i) => i.place.split("/")[0]))];
+    const any = states[Math.floor(Math.random() * states.length)];
+    return [adds(withAsked(country, wanted)), waiting, any ? adds(await listed(env.ASSETS, any)) : []];
+  }
   const list = await listed(env.ASSETS, place.state);
   const near = [...waiting.filter(inState), ...reads(list)];
   if (reading) return [near, waiting, reads(country)];

@@ -175,7 +175,10 @@ test("500 people in ten states in one minute get different things, and a hold en
   assert.ok(new Date(back.take.held_until) > Date.now());
   db.close();
 });
-test("50 people with no place in mind get 50 things", async () => {
-  const { got } = await everybody(Array(50).fill("/next"));
-  assert.equal(new Set(got.map((g) => g.take.id)).size, 50);
+test("450 people with no place in mind get 450 things, more than the country's list holds", async () => {
+  const db = liveDb();
+  db.exec("DELETE FROM holds");
+  db.close();
+  const { got } = await everybody(Array(450).fill("/next"));
+  assert.equal(new Set(got.map((g) => g.take.id)).size, 450);
 });
