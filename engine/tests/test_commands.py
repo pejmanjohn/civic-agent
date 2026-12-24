@@ -193,7 +193,7 @@ class Commands(Case):
         self.assertIn('"unit" of the measure "name_it" still has the question in it', self.run_civic("check", "id/boise/budget", expect=1))
 
     def test_new_refuses_with_the_right_address(self):
-        for name, hint in (("id/boise", "id/boise/budget"), ("id/boise/budget-2027", "Leave the year out"), ("id/bosie/budget", "isn't the address of a government"),
+        for name, hint in (("id/boise", "id/boise/budget"), ("id/boise/budget-2027", "Leave the year out"), ("id/bosie/budget", "isn't an address we know"),
                            ("id/boise/budget-police", "Next: ./civic new id/boise/budget"), ("id/boise/jail", "isn't a record")):
             with self.subTest(name=name):
                 self.assertIn(hint, self.run_civic("new", name, expect=2))
@@ -374,15 +374,17 @@ class Commands(Case):
         self.assertEqual(len(show.squares(registry.place("id/boise"))), 12)
 
     def test_ready(self):
-        with mock.patch.object(cli.shutil, "which", lambda name: "/bin/" + name), mock.patch.object(cli.subprocess, "run", side_effect=AssertionError("it asked GitHub")):
+        with mock.patch.object(cli.shutil, "which", lambda name: "/bin/" + name), mock.patch("subprocess.run", side_effect=AssertionError("it asked GitHub")):
             said = self.run_civic("ready")
             self.assertIn("Needed later, only to send your work", said)
-            self.assertIn("Next: ./civic show", said)
+            self.assertIn("Next: ./civic next", said)
             self.assertIn("GitHub wasn't asked", self.run_civic("ready", "--send"))
         with mock.patch.object(cli.shutil, "which", lambda name: None):
             with mock.patch.dict(os.environ):
                 del os.environ["CIVIC_OFFLINE"]
-                self.assertIn("MISSING  Signed in to GitHub", self.run_civic("ready", "--send", expect=1))
+                said = self.run_civic("ready", "--send", expect=1)
+                self.assertIn("MISSING  A sign-in to GitHub", said)
+                self.assertEqual(said.count("MISSING  Git\n"), 1)
             said = self.run_civic("ready", expect=1)
         self.assertIn("MISSING  Git", said)
         self.assertIn("You can carry on without it. GitHub will check these pages.", said)

@@ -5,20 +5,16 @@ import argparse
 import json
 import os
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 
-def main(argv: list[str] | None = None) -> int:
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8", errors="replace")
+def parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="civic", formatter_class=argparse.RawDescriptionHelpFormatter,
-        description="Find, add and check official records for any government in the United States.",
-        epilog="Start with: ./civic show \"your town\"\n\nshow asks civic.sh and GitHub's public list, with no sign-in. open, links and verify <number> ask GitHub.\n"
-               "check --online and report open the official documents. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
+        description="Find, add and check official records for any city, county, school district or state in the United States.",
+        epilog="Start with: ./civic next \"your town\"\n\nnext and show ask civic.sh, and show asks GitHub's public list, with no sign-in. open, links and verify <number> ask GitHub.\n"
+               "check --online, report and send open the official documents. Only send makes anything public. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
     sub = parser.add_subparsers(dest="command", metavar="command")
 
     def add(name, run, help, *places, **more):
@@ -32,6 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     yes = {"action": "store_true"}
     one = ("name", {"help": "such as id/boise/budget"})
     add("ready", ready, "is this computer set up, and how to fix it if not", send={**yes, "help": "also what you need to send your work to GitHub"})
+    add("next", next_, "one record for you to add, held while you work. With no place, what is needed most anywhere",
+        ("text", {"nargs": "*", "help": "a place, or anywhere"}), check={**yes, "help": "somebody else's record to read instead"},
+        drop={**yes, "help": "let go of what is held for you"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"})
     add("find", find, "which place is meant", ("text", {"nargs": "+"}), json=yes)
     add("show", show, "what a place has, what is missing, who is working on it, what would help most. Add a record to see only that one, such as: show riverton payments", ("text", {"nargs": "+"}), json=yes)
     add("new", new, "start a folder with the questions to answer", one,
@@ -44,18 +43,29 @@ def main(argv: list[str] | None = None) -> int:
         answers={"nargs": argparse.REMAINDER, "help": "what the person read, in order. This goes last"}, count={"type": int, "default": 3},
         links={**yes, "help": "only the documents and where to look, to read them before our numbers"},
         sample={"type": int, "metavar": "80", "help": "that many figures to look up in a big table, without our numbers"})
+    add("send", send, "send one finished folder to GitHub. Run it again any time: it goes on from where it stopped", one,
+        job={"default": "", "metavar": "ANSWER", "help": "do they work for the place, for a campaign, or for a company that sells to it"},
+        no_name={**yes, "help": "keep their GitHub name off civic.sh"}, agent={"default": "", "metavar": "NAME", "help": "which agent helped"},
+        second_look={**yes, "help": "somebody sent this record first: post how the two compare"}, also={**yes, "help": "somebody sent it first: send yours too"},
+        replace={**yes, "help": "your pull request was changed elsewhere: send yours over it"})
     add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
     add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
     add("links", links, "links people sent, checked and ready to add", write={**yes, "help": "make a folder for each good one"})
     add("build", None, "assemble the databases and the site's data")
+    return parser
 
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["build"]:
         return build(argv[1:])
-    args = parser.parse_args(argv)
+    args = parser().parse_args(argv)
     if not args.command:
-        parser.print_help()
+        parser().print_help()
         return 0
     try:
         return args.run(args) or 0
@@ -71,20 +81,20 @@ def _stop(says: str) -> int:
     return 2
 
 
-def _place(words):
+def _place(words, command="show"):
     """The one place a person means, or None after saying what the choices are."""
     from engine import registry
     text = " ".join(words)
     found = registry.find(text)
     if not found:
-        _stop(f'No government here is called "{text}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
+        _stop(f'No place here is called "{text}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
         return None
     typed = registry.slug(text)
     exact = found[0].id == text.strip("/") or any(part in typed for part in (registry.slug(found[0].name), found[0].id.rsplit("/", 1)[-1]))
     rivals = [p for p in found[1:] if p.name == found[0].name and p.state != found[0].state]
-    if rivals and found[0].id != text.strip("/"):
+    if rivals and found[0].kind != "state" and found[0].id != text.strip("/"):
         _list(found)
-        _stop(f"\nMore than one place has that name. Ask which one, and use the address on the left, such as: ./civic show {found[0].id}")
+        _stop(f"\nMore than one place has that name. Ask which one, and use the address on the left, such as: ./civic {command} {found[0].id}")
         return None
     if len(found) > 1 and not exact:
         print(f"Taking \"{text}\" to mean {found[0].id}. Others: {', '.join(p.id for p in found[1:4])}\n")
@@ -106,7 +116,7 @@ def find(args):
         print(json.dumps([{"id": p.id, "name": p.name, "kind": p.kind, "population": p.population, "website": p.website} for p in found], indent=2))
         return 0 if found else 1
     if not found:
-        return _stop(f'No government here is called "{" ".join(args.text)}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
+        return _stop(f'No place here is called "{" ".join(args.text)}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
     _list(found)
     print(f"\nNext: ./civic show {found[0].id}")
     return 0
@@ -124,6 +134,24 @@ def show(args):
         return 0
     print(json.dumps(page.data(place), indent=2, ensure_ascii=False) if args.json else page.text(place))
     return 0
+
+
+def next_(args):
+    from engine import next as hand
+    if args.drop:
+        print(hand.drop())
+        return 0
+    words, place = " ".join(args.text), None
+    if words.strip().lower() in ("anywhere", "any"):
+        place = ""
+    elif words:
+        found = _place(args.text, "next")
+        if found is None:
+            return 2
+        place = found.id
+    said, given = hand.hand_out(place, "check" if args.check else "", args.token)
+    print(said)
+    return 0 if given else 1
 
 
 def new(args):
@@ -216,7 +244,7 @@ def _say(results, online, full):
         if bad:
             print(f"Fix these, then run again: ./civic check{' --online' * online} {name}")
         elif not results[0].figures and results[0].source and not results[0].source.entries:
-            print(f"A link is enough. Next: ./civic ready --send, then commit places/{name}/ and open a pull request.")
+            print(f"A link is enough. Next: ./civic send {name}")
         elif online:
             print(f"Next: ./civic preview {name.rpartition('/')[0]}")
         else:
@@ -239,7 +267,7 @@ def report(args):
     d = page.data(result, seen)
     print(json.dumps(page.for_workflow(d), indent=2, ensure_ascii=False) if args.json else page.text(d))
     if not args.json:
-        print("\nNext: put this in the pull request, say what the person checked, and mark it ready. To see if this computer can send it: ./civic ready --send"
+        print(f"\nThis goes in the pull request by itself. Next: ./civic send {d['source']}"
               if d["ok"] else f"\nNext: ./civic check {d['source']}", file=sys.stderr)
     return 0 if d["ok"] else 1
 
@@ -251,9 +279,43 @@ def verify(args):
         if args.links or args.sample:
             print(blind.documents(name) if args.links else blind.sample(name, args.sample))
             return 0
-        return blind.run(name, args.answers, args.count)
+        code = blind.run(name, args.answers, args.count)
+        if not name.isdigit() and (args.answers is not None or sys.stdin.isatty()):
+            _remember(name, args, code == 0)
+        return code
     except (blind.Refused, source.SourceError) as error:
         return _stop(str(error))
+
+
+def _remember(name, args, right):
+    """Keep what the person read for ./civic send."""
+    from engine import send as out, source, verify as blind
+    name, asked = blind.questions(name, args.count)
+    says = blind.result(name, asked, args.answers or [q["printed"] for q in asked])[0] if right or args.answers else \
+        f"**A person read {len(asked)} things from the official document for {name}, and not all of them match.**"
+    out.remember(source.PLACES / name, says)
+    if right:
+        print(f"./civic send {name} puts this in the pull request for you.")
+
+
+def send(args):
+    from engine import check as rules, online, send as out
+    folders, missing = _folders([args.name])
+    if missing or len(folders) != 1:
+        return _stop(f"There is no source at places/{args.name}/. Start one with: ./civic new {args.name}" if missing else
+                     "Send one at a time: " + ", ".join(str(f.relative_to(rules.source.PLACES)) for f in folders[:6]))
+    result, seen = rules.check(folders[0], rules.survey()), None
+    if not result.fixes:
+        seen = online.kept(result) or online.check(result)
+    if result.fixes:
+        _say([result], seen is not None, True)
+        print("Nothing has been sent.")
+        return 1
+    try:
+        print(out.send(result, seen, args.job, args.agent, not args.no_name, args.second_look, args.also, args.replace))
+        return 0
+    except out.Stop as why:
+        return _stop(str(why))
 
 
 def fingerprint(args):
@@ -349,13 +411,20 @@ def ready(args):
         print("\nCIVIC_OFFLINE is set, so GitHub wasn't asked. Unset it to see if this computer can send your work.")
         after = "That is everything but GitHub. Next: unset CIVIC_OFFLINE, then ./civic ready --send"
     elif args.send:
-        gh = shutil.which("gh")
-        line(bool(gh), "GitHub's command, gh", f"{install} gh, or see https://cli.github.com")
-        signed = bool(gh) and subprocess.run([gh, "auth", "status"], capture_output=True).returncode == 0
-        line(signed, "Signed in to GitHub", "gh auth login. A free account is enough: https://github.com/signup")
-        after = "Next: commit your folder, push it to your fork, and open a pull request."
+        from engine import send as out
+        try:
+            me, missing = out.needs()
+        except out.Lost:
+            return _stop("GitHub can't be reached from here right now. Try again in a few minutes.")
+        for what, fixes in missing:
+            if what != "Git.":
+                line(False, what.rstrip("."), "\n         ".join(fixes))
+        if me:
+            line(True, f"Signed in to GitHub as {me['login']}")
+            print("\n" + out.SIGNED)
+        after = "Next: ./civic send, with the name of your folder"
     else:
         print("\nNeeded later, only to send your work: a free GitHub account. When you get there: ./civic ready --send")
-        after = 'Next: ./civic show "your town"'
+        after = 'Next: ./civic next "your town"'
     print(f"\nReady. {after}" if good else f"\nFix what is missing, then run: ./civic ready{' --send' * args.send}")
     return 0 if good else 1

@@ -43,7 +43,7 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
         raise Refused("Leave the year out of the name. Next year's numbers go in the same folder.")
     if place is None:
         near = registry.find(place_id, 3)
-        raise Refused(f'"{place_id}" isn\'t the address of a government.' + (" Did you mean " + " or ".join(p.id for p in near) + "?" if near else ""))
+        raise Refused(f'"{place_id}" isn\'t an address we know.' + (" Did you mean " + " or ".join(p.id for p in near) + "?" if near else ""))
     record, folder = match[1], source.PLACES / name
     beside = [p.name for p in folder.parent.glob(record + "*") if p != folder and (p / "source.json").is_file()] if folder.parent.is_dir() else []
     if last != record and not beside and place.kind not in ("state", "country") and record != "about":
