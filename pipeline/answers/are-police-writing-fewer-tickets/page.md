@@ -2,7 +2,7 @@
 
 Yes. Officers filed {now} traffic tickets in Washington's courts in 2025, {down} fewer than in 2015. But the number has been climbing again since 2022.
 
-Drivers also get tickets from cameras that catch speeding and red-light running. In 2025 cameras sent out {cameras}, more than all the officers in the state wrote.
+Drivers also get tickets from cameras. In 2025 cities' fixed cameras, the kind that stay in one spot, sent out {cameras}, by the state's count. That is more than all the officers in the state wrote.
 
 On this page, officers are city police, sheriff's deputies and state troopers. The traffic tickets they write go to a court, so we counted the tickets in the courts' published reports.^
 
@@ -23,13 +23,11 @@ Contents: The short version
 
 2. Since then the number has gone up {back}, partly because troopers are writing many more.
 
-3. Cameras now send out more tickets than officers write. {newer_cities} of the {camera_cities} cities with cameras have started since 2019.
+3. Cameras now send out more tickets than officers write. [Cameras have their own page](/answers/are-traffic-cameras-about-safety-or-money).
 
-4. Is it about money? For cities and counties together, tickets are less than half a cent of every dollar they take in. A few small cities with cameras get much more. In Lake Forest Park tickets are {park_cents} cents of every dollar the city takes in.
+4. Is it about money? For cities and counties together, tickets are less than half a cent of every dollar they take in.
 
-5. Is it about safety? Studies in other places found fewer injury crashes near speed cameras. The state hasn't reported yet on crashes near the cameras here.
-
-6. Did fewer tickets cause more deaths on the roads? Nobody has shown that. Many things changed at once.
+5. Did fewer tickets cause more deaths on the roads? Nobody has shown that. Many things changed at once.
 
 Here for your own city? [Look it up near the end of the page](/answers/are-police-writing-fewer-tickets#what-about-my-city).
 
@@ -59,7 +57,7 @@ Everyone has cut back. From 2015 to 2025, city police tickets fell {city_down}. 
 
 ## Why did tickets drop?
 Contents: Why they dropped
-> Officers had fewer contacts with people on the road. State troopers started {stops_low} in 2022, {stops_down} fewer than in 2019.
+> Officers had fewer contacts with people on the road. State troopers started {stops_low} of those contacts in 2022, {stops_down} fewer than in 2019.
 Key: stops_down
 
 Official records give several reasons, but not how much each one mattered.^
@@ -90,69 +88,31 @@ That is the patrol's own count, so the missing courts don't affect it. The patro
 City police are writing more too, {city_back} more in 2025 than in 2022 outside King County. We found no official reason for that.
 
 ## Are cameras taking over?
-Part: Cameras
+Part: Cameras, money and safety
 Contents: Cameras
 > They already send out more tickets than officers write. In 2025 it was {cameras} from cameras and {now} from officers.
 Key: cameras
 
 [chart: sent]
 
-At the end of 2025, {camera_cities} cities were using {in_use} cameras. {new_cameras} of those were new that year. A 2024 law lets cities use speed cameras in more places, including some road work zones.
+How fast have camera tickets grown? Nobody can say for the whole state. The first statewide count covers 2025.
 
-How fast have camera tickets grown? Nobody can say for the whole state. The first statewide count covers 2025.^
-
-^ The state has its own cameras too, where crews are working on highways. They mailed 110,459 tickets from January to October 2026, and nearly half of those carried no fine. They aren't part of the {cameras}, and neither are cameras on school buses.
-
-A camera ticket isn't the same as one from an officer. It goes to the car's owner, no matter who was driving, and it stays off the driving record. Someone who works for the city checks the pictures first.
-
-## Where are the cameras?
-Contents: Where they are
-> Seattle has the most, with {seattle_cameras}. But the city that stands out is Lake Forest Park. It has {park_people} people, and its cameras sent out {park_sent} tickets.
-Key: park_sent
-
-[chart: camera_cities]
-
-Why so many from one small city? Two of its cameras catch speeders day and night, not only when school is in session. Those extra hours brought {park_speed} of the tickets. We couldn't find out how many went to people just driving through.
-
-## Who keeps the money?
-Part: Money and safety
-Contents: Who keeps it
-> From a camera, the city. In 2025 the average camera brought in {camera_in} and cost {camera_cost} to run.
-Key: camera_in
-
-**When an officer writes the ticket,** most of the money goes to the state. A basic ticket cost $145 in 2023, and about $48 of that stayed with the city or county.
-
-**When a camera sends it,** the city gets the whole fine. State law treats it like a parking ticket, so the state takes no share. The city pays for the camera and the court.^
-
-^ The averages above come from the {sixteen} cities that ran all of their cameras all year and reported every cost.
-
-**What can the city spend it on?** A city that got its first camera in 2024 or later has to spend the money on safer streets, after it pays for the cameras. Any camera first used after June 6, 2024 has another rule. After its first four years, a quarter of what it brings in, after costs, goes to a state fund for people who walk and bike. Cities that already had cameras have more freedom. In 2025 Seattle put $2.6 million from red-light cameras into its main city budget, where most of it can be spent on anything. Its school zone money, $6.3 million, went to a street safety fund.
+A camera ticket isn't the same as one from an officer. It normally goes to the car's owner and stays off the driving record. The owner can say under oath that someone else had the car. [See where the cameras are, who gets the money and whether they work](/answers/are-traffic-cameras-about-safety-or-money).
 
 ## Are tickets just a way to make money?
 Contents: A way to make money?
-> For most places they bring in very little. Cities and counties that reported got {ticket_money} from tickets in 2024. That is less than half a cent of every dollar they took in.
+> For most places they bring in very little. Cities and counties that reported got {ticket_money} from traffic and parking fines in 2024. That is less than half a cent of every dollar they took in.
 Key: ticket_money
 
-That counts tickets from officers, cameras and parking.^ After inflation, it's {money_down} less money than in 2015.
+That counts more than the tickets above. It adds cameras, parking, and crimes such as drunk driving.^ After inflation, it's {money_down} less money than in 2015.
 
 ^ We use 2024 here because the 2025 money reports aren't final. The share is {ticket_share}.
 
-For a few cities it's real money. Lake Forest Park got {park_cents} cents of every dollar from tickets, and Fife got {fife_cents}. All ten of the cities in this chart have cameras.
+**Who keeps the money?** When an officer writes the ticket, most of the money goes to the state. In the newest official split we found, from 2019, about $48 of a $136 ticket stayed with the city or county.^ When a city's camera sent the ticket in 2025, the money went to the city.
 
-[chart: lean]
+^ A basic ticket cost $136 from July 2015 to July 2019. It has cost $145 since 2023.
 
-Is money the reason they have cameras? These records show dollars, not motives. By law a city has to show a safety need first, and it can't pay the camera company by the ticket.
-
-## Do cameras make roads safer?
-Contents: Safer roads?
-> Studies in other places say they can. But the state hasn't reported yet on crashes near the {in_use} cameras here.
-Key: in_use
-
-The federal road safety agency reviewed the studies in 2015. In the best ones, most of them from other countries, injury crashes fell by 20% to 25% where drivers could see a speed camera. Red-light cameras cut crashes from the side, which tend to be the worst, but led to more rear-end crashes.
-
-At one Tacoma camera, tickets fell by about half in its first ten months, a sign that fewer drivers were speeding there. The state's next camera reports are supposed to look at crashes.
-
-For tickets from officers, the same agency called the evidence promising but "not conclusive". Crashes fell in one test city and rose in another.
+A few small cities with cameras get much more of their money from fines. [See which ones](/answers/are-traffic-cameras-about-safety-or-money#do-cities-count-on-the-money).
 
 ## Did fewer tickets cause more road deaths?
 Contents: Road deaths
@@ -160,6 +120,8 @@ Contents: Road deaths
 Key: deaths_top
 
 The Traffic Safety Commission doesn't name one cause. In 2024 its members listed what they thought was behind the rise. Fewer police on the roads was on the list. So were drugs and alcohol, speeding, depression, too little driver training, and a lack of safe crossings. A driver who was drunk or high was involved in about half of the deaths in 2024.
+
+**Do tickets from officers make roads safer at all?** The evidence is mixed. The federal road safety agency describes three cities that sent out extra patrols and told the public about it. Crashes in the test areas fell in Milwaukee. They rose in Indianapolis and Tucson. The tests can't tell us what tickets alone do.
 
 ## Are some drivers ticketed more than others?
 Part: Drivers and cities
@@ -190,7 +152,7 @@ Key: fewer
 
 - Ticket counts come from the state courts' yearly reports. King County District Court left those reports in November 2020, so we added the counts from its own yearly reports for 2020, 2021, 2022 and 2025.
 - In 2025 the state courts changed how they report. We compared the old and new versions for 2025. For the courts in both, the counts were almost the same.
-- The camera count was made by the University of Washington for the Traffic Safety Commission. The cost and income of a camera is the report's rough estimate, from 228 cameras that ran all year.
+- The camera count was made by the University of Washington for the Traffic Safety Commission.
 - The list of cities covers places with at least {smallest} people. We compared cities that had at least 50 tickets in 2015.
 - Ticket money is what cities and counties told the State Auditor. It leaves out the state's share.
 
@@ -200,7 +162,6 @@ Key: fewer
 - King County District Court's traffic tickets for 2023 and 2024.
 - How many camera tickets there were across the state before 2025.
 - Why tickets were already falling before the pandemic.
-- How many camera tickets go to people who live in the city.
 - Numbers by race for city police or sheriffs across the state.
 
 ## What this leaves out
@@ -237,19 +198,11 @@ Key: fewer
 ### Cameras
 
 - [Traffic Safety Commission, Automated Safety Enforcement, 2025](https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2026/06/2026-Automated-Safety-Enforcement-Report_WTSC.pdf) The first annual statewide report on city camera programs.
-- [Washington State Patrol, work zone camera report, December 2026](https://wsp.wa.gov/wp-content/uploads/2026/12/WSP_Work-Zone-Speed-Safety-Camera-Program_2026.pdf) Of 110,459 infractions mailed from January through October 2026, 52,140 had no fine.
-- [Legislature, bill report on House Bill 2384](https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/House/2384-S.E%20HBR%20SA%2024.pdf) What the 2024 law changed about where cameras can go and who can review the pictures.
 
-### Who keeps it
+### A way to make money?
 
-- [Washington Courts, traffic infraction penalty calculations](https://customerservices.courts.wa.gov/support/solutions/articles/72000578053-traffic-infraction-penalty-calculations) A basic ticket is $145 from January 2023. The local share of a basic ticket with the same $48 base penalty is $47.94.
+- [Washington Courts, traffic infraction penalty calculations](https://customerservices.courts.wa.gov/support/solutions/articles/72000578053-traffic-infraction-penalty-calculations) A basic ticket is $145 from January 2023. The local share is given only for older ones: $47.94 of the $136 ticket that began in July 2015.
 - [Revised Code of Washington 3.50.100](https://app.leg.wa.gov/RCW/default.aspx?cite=3.50.100) Cities send 32% of court money to the state, but not money from parking infractions.
-- [City of Seattle, 2024-2025 camera report, pages 15 and 16](https://www.seattle.gov/documents/Departments/SDOT/VisionZero/ATSC/2024_2025_ATSC_Annual_Report.pdf) Of $2,627,991 in red-light camera money in 2025, $2,604,070 went to the General Fund. City rules leave 80% of red-light money unrestricted before June 16, 2025, and 70% after. All $6,335,419 of the school zone money went to the traffic safety camera fund.
-
-### Safer roads?
-
-- [National Highway Traffic Safety Administration, Countermeasures That Work, 8th edition, chapter 3](https://shso.vermont.gov/sites/ghsp/files/documents/CountermeasuresThatWork8thEdition%20-%20Speed%20Enforcement.pdf) Pages 20 to 26 review the studies of red-light cameras, speed cameras and publicized speeding patrols. This copy is on the State of Vermont's site.
-- [Traffic Safety Commission, Automated Safety Enforcement, 2025, pages 6 and 8](https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2026/06/2026-Automated-Safety-Enforcement-Report_WTSC.pdf) Monthly tickets at Tacoma's East Bay Street camera went from 4,913 in December 2009 to 2,308 in October 2010. Future reports will cover crashes near cameras.
 
 ### Who gets them
 
@@ -258,17 +211,18 @@ Key: fewer
 
 ### Road deaths
 
+- [National Highway Traffic Safety Administration, Countermeasures That Work, 8th edition, chapter 3](https://shso.vermont.gov/sites/ghsp/files/documents/CountermeasuresThatWork8thEdition%20-%20Speed%20Enforcement.pdf) Pages 3-26 and 3-27 describe tests in Milwaukee, Indianapolis and Tucson. This copy is on the State of Vermont's site.
 - [Traffic Safety Commission, meeting minutes, October 17, 2024](https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2025/01/Approved-Minutes-10-17-2024.pdf) What commissioners thought might be behind the rise in deaths since 2019.
 - [Traffic Safety Commission, State of the State, October 2025](https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2025/10/11_State-of-the-State_Oct2025.pdf) An impaired driver was involved in 348 of 731 deaths in 2024, by an early count.
 
 ## Ask next
 
 - How many traffic tickets did my county's courts receive each year since 2015?
-- Which cities take in the most money from fines?
 - How have road deaths changed in my county?
 
 ## Related pages
 
+- are-traffic-cameras-about-safety-or-money
 - police-spending
 - is-crime-going-up
 - city-spending-per-resident
@@ -285,17 +239,12 @@ Key: fewer
 - 2024
 - 2025
 - 2026
-- June 6, 2024
 - 2 in every 1,000
 - age 15
 - 1,000
 - 911
 - 683
-- 228
 - 50
+- $136
 - $145
 - $48
-- $2.6 million
-- $6.3 million
-- 110,459
-- 20% to 25%

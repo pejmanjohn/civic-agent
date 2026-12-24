@@ -18,7 +18,7 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_purpose_detail', 'local_account_detail', 'homeless_local_detail', 'police_detail', 'seattle_king_reports', 'fire_service', 'city_workers', 'city_service_tax_rates'] },
   { name: 'Schools', ids: ['school_finance', 'school_state_rules', 'teacher_pay', 'school_elections', 'school_building_money', 'school_building_costs', 'student_results', 'student_groups', 'college_enrollment', 'national_test', 'national_test_states', 'school_spending_states', 'school_spending_all_states', 'school_money_detail', 'school_pay_factors', 'school_disability'] },
   { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'seattle_costs', 'average_pay', 'total_pay', 'census_places'] },
-  { name: 'What the money was for', ids: ['road_projects', 'road_costs', 'homeless_spending', 'homeless_count', 'child_safety_in_care', 'homeless_flow', 'homeless_results', 'housing_costs', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety', 'court_tickets', 'traffic_cameras', 'state_patrol_traffic'] },
+  { name: 'What the money was for', ids: ['road_projects', 'road_costs', 'homeless_spending', 'homeless_count', 'child_safety_in_care', 'homeless_flow', 'homeless_results', 'housing_costs', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety', 'court_tickets', 'traffic_cameras', 'seattle_school_cameras', 'camera_city_reports', 'state_patrol_traffic'] },
 ];
 
 const ABOUT: Record<string, About> = {
@@ -102,6 +102,8 @@ const ABOUT: Record<string, About> = {
   traffic_safety: { what: 'Deaths and serious injuries on the road, and the traffic tickets filed in court.' },
   court_tickets: { what: 'How many traffic tickets officers filed in court each year, across the state and in each city. It leaves out parking and camera tickets.' },
   traffic_cameras: { what: 'The first statewide report on the cameras that ticket drivers for running red lights and speeding: where they are, how many tickets they sent and what a camera costs and brings in.' },
+  seattle_school_cameras: { what: "How many tickets each of Seattle's school zone cameras sent out every year since 2013, and how much was paid in fines." },
+  camera_city_reports: { what: 'What cities themselves say about their traffic cameras: what they cost, what the camera companies are paid, where the ticketed cars come from and how many drivers get a second ticket.' },
   state_patrol_traffic: { what: 'How many State Patrol trooper jobs are filled, how many drivers troopers stop, and who gets a ticket. It also counts speeding tickets across the state.' },
 };
 /* A new source needs words before the site can be built. This names every one that is missing them. */

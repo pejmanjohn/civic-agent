@@ -17,7 +17,23 @@
   },
   {
     "basis": "context",
-    "definition": "Only programs still running at the end of 2025.",
+    "definition": "Parts of the cameras operating on December 31, 2025. School zone cameras that also enforce the normal limit at other hours are counted apart.",
+    "id": "cameras_by_place",
+    "label": "Traffic cameras by what they watch",
+    "source_id": "traffic_cameras",
+    "unit": "index"
+  },
+  {
+    "basis": "count",
+    "definition": "Events that camera companies sent to 29 cities to check in 2025. The rest got neither a ticket nor a warning. The report's numbers do not fit together for every city. Pasco has more tickets and warnings than events.",
+    "id": "camera_reviews",
+    "label": "What cities did with what cameras flagged",
+    "source_id": "traffic_cameras",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Only programs still running at the end of 2025. Wrong for Issaquah and DuPont, which had cameras before 2025.",
     "id": "camera_program_start",
     "label": "Year a city's camera program began",
     "source_id": "traffic_cameras",

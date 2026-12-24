@@ -1,9 +1,9 @@
-"""Traffic tickets from officers and from cameras: how many, why the number moved, and where the money goes.
+"""Traffic tickets from officers: how many, why the number moved, and where the money goes.
 
 The page compares 2015 with 2025. King County District Court left the state's court reports in 2020. Its own reports fill in
 every year but 2023 and 2024, which are marked as incomplete and never compared. Camera tickets are filed as parking tickets,
 so they are not in the officers' numbers. Money uses 2024, because the 2025 reports are not final. Deaths are shown on their
-own, and the page never says that fewer tickets caused them.
+own, and the page never says that fewer tickets caused them. Cameras have a page of their own, so this one only counts them.
 """
 
 from answers import AnswerError, Chart, Database, Figure, PageData, PlaceRow, Places, Point, Series
@@ -49,7 +49,6 @@ def build(db: Database) -> PageData:
     other_kinds = lambda year: f"({one('safety_tickets', year)} - {one('speeding_tickets', year)})"
     inflation = lambda year: f"(SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = 'cpi_us' AND category = '' AND period_type = 'calendar_year' AND period = '{year}')"
     tickets_in = lambda year: f"(SELECT SUM(tickets) FROM money WHERE year = '{year}')"
-    leaning = lambda city: MONEY + f"SELECT 100 * tickets / taken_in FROM money WHERE id = '{city}' AND year = '{MONEY_YEAR}'"
     local = lambda year: f"(SELECT SUM(f.value) FROM figures f JOIN governments g ON g.id = f.government_id WHERE f.measure_id = 'police_officers' AND g.kind IN ('city', 'county') AND f.period = '{year}')"
     span = f"{FIRST} to {LAST}"
 
@@ -87,24 +86,11 @@ def build(db: Database) -> PageData:
         ("city_back", "percent", f"{LOW} to {LAST}", "court_tickets", f"SELECT 100 * ({officer(CITY, LAST)} / {officer(CITY, LOW)} - 1)"),
         # Cameras.
         ("cameras", "count", LAST, "traffic_cameras", "SELECT " + one("camera_tickets", LAST)),
-        ("in_use", "count", "December 31, 2025", "traffic_cameras", "SELECT " + one("traffic_cameras", LAST)),
-        ("new_cameras", "count", LAST, "traffic_cameras", "SELECT " + one("traffic_cameras", LAST, category="New in 2025")),
-        ("camera_cities", "count", LAST, "traffic_cameras", "SELECT COUNT(*) FROM figures WHERE measure_id = 'camera_program_start'"),
-        ("newer_cities", "count", "2019 to 2025", "traffic_cameras", "SELECT COUNT(*) FROM figures WHERE measure_id = 'camera_program_start' AND value >= 2019"),
-        ("seattle_cameras", "count", LAST, "traffic_cameras", "SELECT " + one("traffic_cameras", LAST, "city:seattle")),
-        ("park_sent", "count", LAST, "traffic_cameras", "SELECT " + one("camera_tickets", LAST, "city:lake-forest-park")),
-        ("park_people", "count", LAST, "ofm_population", "SELECT " + one("population", LAST, "city:lake-forest-park")),
-        ("park_speed", "count", LAST, "traffic_cameras", "SELECT " + one("camera_tickets", LAST, "city:lake-forest-park", "Speed cameras")),
-        ("sixteen", "count", LAST, "traffic_cameras", "SELECT 16"),
-        ("camera_in", "usd", LAST, "traffic_cameras", "SELECT " + one("camera_money", LAST, category="Collected")),
-        ("camera_cost", "usd", LAST, "traffic_cameras", "SELECT " + one("camera_money", LAST, category="Cost")),
         # Money.
         ("ticket_money", "usd", MONEY_YEAR, "local_account_detail", MONEY + "SELECT " + tickets_in(MONEY_YEAR)),
         ("ticket_share", "percent", MONEY_YEAR, "sao_filings", MONEY + f"SELECT 100 * SUM(tickets) / SUM(taken_in) FROM money WHERE year = '{MONEY_YEAR}'"),
         ("money_down", "percent", "2015 to 2024", "prices_and_incomes",
          MONEY + f"SELECT 100 * (1 - {tickets_in(MONEY_YEAR)} / {tickets_in(FIRST)} * {inflation(FIRST)} / {inflation(MONEY_YEAR)})"),
-        ("park_cents", "count", MONEY_YEAR, "sao_filings", leaning("city:lake-forest-park")),
-        ("fife_cents", "count", MONEY_YEAR, "sao_filings", leaning("city:fife")),
         # Who gets them.
         ("black", "count", LAST, "state_patrol_traffic", rate("Black")),
         ("white", "count", LAST, "state_patrol_traffic", rate("White")),
@@ -138,12 +124,6 @@ def build(db: Database) -> PageData:
     stop_unless(3 < value["speeding_share"] / (100 - value["speeding_share"]) < 3.3, "speeding is no longer about three times the other three kinds")
     stop_unless(value["ticket_share"] < 0.5, "ticket money is no longer less than half a cent of every dollar")
     stop_unless(1.9 < value["black"] / value["white"] < 2.2, "the rate for Black drivers is no longer about twice the rate for white drivers")
-    top = db.rows(MONEY + f"SELECT id, name, 100 * tickets / taken_in AS cents FROM money WHERE year = '{MONEY_YEAR}' AND kind = 'city' AND taken_in > 0 ORDER BY cents DESC LIMIT 10")
-    with_cameras = {r["id"] for r in db.rows("SELECT government_id AS id FROM figures WHERE measure_id = 'camera_program_start'")}
-    stop_unless({r["id"] for r in top} <= with_cameras and top[0]["id"] == "city:lake-forest-park", "the ten cities that lean most on ticket money no longer all have cameras")
-    sent = db.rows("SELECT g.id, g.name, f.value, n.value AS residents FROM figures f JOIN governments g ON g.id = f.government_id JOIN figures n ON n.government_id = g.id AND n.measure_id = 'population' "
-                   f"AND n.category = '' AND n.period = '{LAST}' WHERE f.measure_id = 'camera_tickets' AND f.category = '' AND g.kind = 'city' ORDER BY f.value DESC")
-    stop_unless(sent[0]["id"] == "city:seattle" and max(sent, key=lambda r: r["value"] / r["residents"])["id"] == "city:lake-forest-park", "Seattle or Lake Forest Park no longer leads")
     # If a court began to file camera tickets as traffic tickets, a camera city's officers would seem to write a flood of them.
     mixed = db.rows(CITIES, 0)
     stop_unless(not [r["id"] for r in mixed if r["cameras"] and r["now"] and r["now"] > 0.6 * r["cameras"] and r["before"] and r["now"] > 3 * r["before"]], "a city's camera tickets may be in its traffic count")
@@ -160,13 +140,7 @@ def build(db: Database) -> PageData:
                          note="City police, sheriffs and state troopers. Leaves out warnings, parking, crimes and camera tickets."),
         "sent": Chart("bars", "Where drivers' tickets came from in 2025", "count",
                       [Series("Tickets", [Point("From officers", value["now"])] + [Point(label, n, highlight=True, part_of="From cameras") for label, n in of_cameras.items()])],
-                      ["traffic_cameras", "court_tickets"], note="Officers are city police, sheriffs and state troopers. Cameras are the ones cities run."),
-        "camera_cities": Chart("bars", "Cities whose cameras sent the most tickets in 2025", "count",
-                               [Series("Camera tickets", [Point(r["name"], r["value"], highlight=r["id"] == "city:lake-forest-park", link="/places/" + r["id"].split(":")[1]) for r in sent[:10]])],
-                               ["traffic_cameras"]),
-        "lean": Chart("bars", "Cents of every dollar a city took in that came from tickets, 2024", "count",
-                      [Series("Cents", [Point(r["name"], round(r["cents"], 1), highlight=r["id"] == "city:lake-forest-park", link="/places/" + r["id"].split(":")[1]) for r in top])],
-                      ["local_account_detail", "sao_filings"], suffix="\u00a2", note="The ten highest cities. Tickets from officers, cameras and parking. What a city took in is everything, including taxes, grants and utility bills."),
+                      ["traffic_cameras", "court_tickets"], note="Officers are city police, sheriffs and state troopers. Cameras are cities' fixed cameras, by the state's report."),
         "groups": Chart("bars", "Tickets and arrests by state troopers in 2025, for every 1,000 residents of each group", "count",
                         [Series("Tickets", [Point(g, n, highlight=g == "Black") for g, n in groups])], ["state_patrol_traffic"],
                         note="Residents age 15 and up. The patrol's records don't separate tickets from arrests. Another {other_group}, for people the trooper listed as Other, aren't shown."),

@@ -14,5 +14,21 @@
     "measure_id": "camera_tickets",
     "note": "The text says 38,041 speed tickets. Both tables say 30,841, and only that adds up to the printed total.",
     "period": "2025"
+  },
+  {
+    "category": "",
+    "government_id": "city:issaquah",
+    "kind": "likely_error",
+    "measure_id": "camera_program_start",
+    "note": "A 2020 state report lists Issaquah among the cities using speed cameras, and the city reported camera or parking fines of about $1 million a year before 2025.",
+    "period": "2025"
+  },
+  {
+    "category": "",
+    "government_id": "city:dupont",
+    "kind": "likely_error",
+    "measure_id": "camera_program_start",
+    "note": "DuPont reported about $2 million in camera or parking fines for 2024, before the start year in this report.",
+    "period": "2025"
   }
 ]
