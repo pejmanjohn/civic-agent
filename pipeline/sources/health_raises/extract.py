@@ -115,9 +115,8 @@ def main():
         dict(id="health_all_money", source_id=SID, label="Health and long-term care spending, all money", unit="usd", basis="filed_actual",
              definition="Fiscal WA Expenditure History by Agency, Total Budgeted (TOT-B). Includes federal money and other accounts. Leaves out the cost of running the Health Care Authority."),
         dict(id="health_added", source_id=SID, label="Raises and new services in one year's budget, added since 2019", unit="usd", basis="enacted_budget",
-             definition="Our estimate, for a year at 2025 levels. State money from the main accounts. Where the final 2023-25 budget law, chapter 424, Laws of 2025, sets an amount for the year ending June 2025, we use it. For the rest we "
-                        "add up single items of $4 million or more in the Legislative Budget Notes from 2019 to 2025 and divide each by the months it covered. It leaves out lines that mix raises with other things, lines that only pay for more "
-                        "people, lines that replace federal money or fines, one-time money, and openings in stages. Some raises for state workers include one-time bonuses. These are amounts set aside, not spending. They overlap with growth in the number of people."),
+             definition="Our rough estimate, for one year. State money from the main accounts. It uses 25 amounts that the final 2023-25 budget law, chapter 424, Laws of 2025, sets for the year ending June 2025, and 121 changes of at least $4 million picked from the Legislative Budget Notes from 2019 to 2025, each divided by the months it covered. "
+                        "Some include bonuses, other costs, gradual openings or one-time changes. These are amounts set aside, not spending. They overlap with growth in the number of people."),
         dict(id="health_programs", source_id=SID, label="What some new or bigger health programs were budgeted for a year", unit="usd", basis="enacted_budget",
              definition="From the same lines. Coverage for some immigrants, Olympic Heritage, recovery navigators, state hospital beds and crisis teams are what the final law set aside for the year ending June 2025. "
                         "More paid hours of home care is the yearly average in the 2021-23 budget. Letting people in home care keep more income is the year ending June 2023."),

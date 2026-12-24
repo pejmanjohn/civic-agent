@@ -16,7 +16,7 @@ This page counts medical care, treatment for mental illness and addiction, long-
 
 @ Care for people with developmental disabilities: Group homes and help at home for people with lifelong conditions such as autism or cerebral palsy.
 
-@ State mental hospitals: Many patients are there because a court sent them.
+@ State mental hospitals: Many patients are there because a court sent them. This also pays for some treatment homes and for court evaluations.
 
 ## The short version
 Contents: The short version
@@ -25,7 +25,7 @@ Contents: The short version
 
 2. A small part of that is more people. Most of it is more spent on each person.
 
-3. Lawmakers raised pay and rates for the people and places that give care. That took about {raises} a year more from the main account by 2025. New or bigger programs, such as hospital beds and more home care, took about {services}.
+3. Lawmakers raised pay and rates for the people and places that give care. In the budgets we checked, that adds up to about {raises} a year. New or bigger programs, such as hospital beds and more home care, add up to about {services}. What the state really spent on them may differ.
 
 4. The federal government now pays a smaller share for adults who were added to Medicaid in 2014. That cost the state about {adults_cost} in 2025. Bigger federal cuts come later.
 
@@ -52,7 +52,7 @@ Long-term care had {ltc_people} more people in 2025 than in 2019. But the main a
 
 ## Which programs expanded, and what did it cost?
 Contents: What was expanded
-> Raises cost the most, about {raises} a year by 2025. New or bigger programs cost about {services} a year.
+> Raises got the most: about {raises} a year in the budgets we checked. New or bigger programs got about {services}.
 Key: raises
 
 [chart: programs]
@@ -71,24 +71,24 @@ Key: raises
 
 @ Mental health crisis teams: Teams that go to people in a crisis.
 
-**Who got the raises?** About {raises_ltc} went to long-term care, mostly for home caregivers and care homes. About {raises_dd} went to care for people with developmental disabilities, mostly for group homes and home caregivers. The rest went to mental health and drug treatment, state mental hospitals and medical care.^
+**Who got the raises?** In those budgets, about {raises_ltc} went to long-term care, mostly for home caregivers and care homes. About {raises_dd} went to care for people with developmental disabilities, mostly for group homes and home caregivers. The rest went to mental health and drug treatment, state mental hospitals and medical care.^
 
-^ We added up budget items since 2019 and turned each into a yearly amount. These are amounts in the budget, not a count of what was spent.
+^ We picked the bigger budget items since 2019 and turned each into a yearly amount. These are rough estimates of what lawmakers set aside, not a count of what was spent.
 
 Here is one example. State law caps the average amount Medicaid pays nursing homes for a day of care. The cap went from {nursing_then} in 2019 to {nursing_now} in 2025, federal money included.^
 
 ^ It leaves out a separate payment tied to a fee that nursing homes pay.
 
-**Why so many raises?** A state board sets the rate for home caregivers who don't work for an agency. By law, home care agencies then get money to pay their own caregivers the same. Unions bargain for state hospital workers and others. The budget notes say how big each raise was, but rarely why it was needed.
+**Why so many raises?** A state board proposes how much the state pays for the wages and benefits of home caregivers who don't work for an agency. By law, home care agencies then get money for raises and benefits too. Unions bargain for state hospital workers and others. The budget notes say how big each raise was, but rarely why it was needed.
 
-## How much less did the federal government pay?
+## What did the smaller federal share cost?
 Contents: Federal money
-> About {adults_cost} less in 2025, for the one change we could put a number on.
+> About {adults_cost} in 2025, for the one change we could put a number on.
 Key: adults_cost
 
-In 2014 Apple Health opened to more adults. The federal share of their costs went from about {adults_then} cents of each dollar in 2019 to {adults_now} in 2025, as a 2010 law planned. So the state had to pay more.^
+In 2014 Apple Health opened to more adults. The federal share of their costs went from about {adults_then} cents of each dollar in 2019 to {adults_now} in 2025, as a 2010 law planned. Federal dollars still went up, but the state had to pay a bigger part.^
 
-^ This is what the state would have saved at the old share, counting all of its accounts. We couldn't find a total for every federal change. These adults are less than a third of Medicaid spending here. Across everyone on Medicaid, federal money paid about {fed_cents} cents of each dollar of care in both years. Extra pandemic money came and went in between.
+^ This is what the state would have saved at the old share, counting all of its accounts. We couldn't find a total for every federal change. These adults are less than a third of Medicaid spending here. Across everyone on Medicaid, federal money paid about {fed_cents} cents of each dollar of care in both years. A temporary raise in that share during the pandemic ended in December 2023.
 
 **Medicare costs the state more too.** Medicare is federal insurance, mostly for older people. It bills the state for part of the medicine of about {bill_people} people who are also on Medicaid. The bill went from about {bill_then} a month for each person in 2019 to {bill_now} in 2025. We estimate that is {bill_more} more a year than at the old rate, separate from the {adults_cost}.
 
@@ -109,7 +109,7 @@ Contents: Waste or fraud?
 > Nobody has measured how much. The latest state audit found {overpaid} in wrong payments, but it can't tell you how much of the rise is waste.
 Key: overpaid
 
-**Overpaid ambulance companies.** That {overpaid} is federal money that a computer error paid out in early 2025. The state found the error before the auditor did, and says it is getting the money back.
+**Ambulance overpayments.** That {overpaid} is extra federal money that a state computer error paid out for ambulance trips. The state found the error before the auditor did, and says it is working to get the money back.
 
 **Weak checks.** The auditor also said the state doesn't do enough to check whether care was needed. And the state didn't send investigators every believable report of fraud in long-term care. It skipped most cases under $1,000 until March 2025.
 
@@ -117,7 +117,7 @@ Key: overpaid
 
 ## Is it insurers' profits, or office costs?
 Contents: Insurers and offices
-> The insurers lost money in 2025. The five that run Apple Health plans lost {loss} together, counting all the insurance they sell.
+> The insurers lost money in 2025. The five that run Apple Health plans lost {loss} together from January to December, counting all the insurance they sell.
 Key: loss
 
 They had made {earlier_profit} over the four years before. We couldn't find what they made on Apple Health alone. The page on [who the state pays most](/answers/who-the-state-pays-most) shows how each one did.
@@ -138,7 +138,7 @@ Contents: Other states
 > About the same. Counting federal money, Medicaid spending on care grew {here_total} from 2019 to 2025, both here and across the country.
 Key: here_total
 
-In 2024 Medicaid spent {here_member} on each person it covered here and {there_member} on average across the country.^
+In 2024 a full year of Medicaid cost {here_member} for each person here and {there_member} on average across the country.^
 
 ^ These years end in September. Washington's reported spending jumps up and down from year to year, so small differences don't mean much.
 
@@ -158,12 +158,12 @@ The bad news: in a 2025 survey, {rated} of adults on Apple Health rated their pl
 ## Will it keep rising?
 Part: What comes next
 Contents: Will it keep rising?
-> Probably. The state expects {ahead_people} more people in long-term care by 2029 than in 2025.
+> Probably. The state's forecasters expect {ahead_people} more people in long-term care by 2029 than in 2025.
 Key: ahead_people
 
 October 2026: nearly 10,000 immigrants who are here legally lost Medicaid, under a federal law passed in July 2025.
 
-January 2027: the usual deadline for states to start work rules for some adults, under the same law. The governor's office says about {must_file} people here would have to prove they work, study or volunteer, and {could_lose} could lose coverage. Most of the savings would go to the federal government, which pays most of the cost for them. Washington is one of the states suing to stop the rules.
+January 2027: the usual deadline for states to start work rules for some adults, under the same law. The governor's office says about {must_file} people here would face checks on whether they work, study or volunteer, and {could_lose} could lose coverage. The federal government pays most of the cost of their care. We don't know what the state would save. Washington is one of the states suing to stop the rules.
 
 July 2027: the next two-year budget starts. The governor's office expects Washington to lose {coming} in federal money over those two years, for health care and other help such as food aid.
 
@@ -189,15 +189,15 @@ Five quick questions. Every answer is on this page.
 - Fraud.
 = More people explain only about {people_low} to {people_high} cents of each extra dollar.
 
-? Which cost more, raises or new programs?
+? Which got more in the budgets we checked?
 * Raises and higher rates.
 - New or bigger programs.
 - The page doesn't say.
-= Raises cost about {raises} a year by 2025. New or bigger programs cost about {services}.
+= Raises got about {raises} a year. New or bigger programs got about {services}.
 
-? How much of the rise came from the federal government paying less?
+? How much of the rise can we trace to a smaller federal share?
 - Nearly all of it.
-* A small part that we can count, about {adults_cost}.
+* A small part, about {adults_cost}.
 - None of it.
 = That is one change, for adults covered since 2014. Bigger federal cuts come later.
 
@@ -217,10 +217,9 @@ Five quick questions. Every answer is on this page.
 
 ## How we know
 
-- More people: we took what the main account spent on each program and split it by the growth in the number of people. It treats everyone in a program as costing the same. For disability services we counted people who get personal care, and for mental health treatment people seen outside hospitals.
-- Raises and programs: where the final 2023-25 budget law sets an amount for the year ending June 2025, we use it. For the rest we added up single items of $4 million or more in the Legislature's budget notes from 2019 to 2025, and turned each into a yearly amount. We left out items that mix raises with other things, only pay for more people, replace federal money, or were one-time.
+- More people: we took what the main account spent on each program and split it by the growth in the number of people. It treats everyone in a program as costing the same. For disability services we counted people who get personal care, for mental health treatment people seen outside hospitals, and for the state hospitals only patients in them.
+- Raises and programs: we used 25 amounts from the final budget for the year ending June 2025. We also picked 121 changes of at least $4 million each from earlier budgets and updates, and turned them into yearly amounts. Some include bonuses, other costs, gradual openings or one-time changes. So the totals give a rough idea of size.
 - In the chart of programs, the two changes to home care are yearly amounts from the budgets for 2021 to 2023. The rest are for the year ending June 2025.
-- Some raises for state workers include bonuses, and higher rates for companies cover some of their office costs.
 - Medicare's drug bill: we multiplied the change in the monthly rate by the number of people. Medicare published the rates for 2020 on, and we worked back to 2018 and 2019 from its yearly increases.
 
 ## What we couldn't find
@@ -239,7 +238,7 @@ Five quick questions. Every answer is on this page.
 ## Sources
 
 - [Fiscal WA, spending history by agency and program](https://fiscal.wa.gov/Spending/SpendHistFundAgency.aspx) Yearly spending from the main accounts and from all money for each program of the Health Care Authority and the Department of Social and Health Services.
-- [Legislative Budget Notes, 2025-27, workload history tables, pages 247, 256, 266, 297 and 314 of the file](https://fiscal.wa.gov/lbns/2025LBN.pdf#page=266) How many people got each kind of care since 2018. The numbers for the year ending June 2025 are estimates. We use the Caseload Forecast Council's closed counts for that year where it has them.
+- [Legislative Budget Notes, 2025-27, workload history tables, pages 247, 256, 266, 297 and 314 of the file](https://fiscal.wa.gov/lbns/2025LBN.pdf#page=266) How many people got each kind of care since 2018. The numbers for the year ending June 2025 are estimates. For medical and long-term care we use the Caseload Forecast Council's final counts for that year.
 
 ### More people?
 
@@ -249,7 +248,7 @@ Five quick questions. Every answer is on this page.
 ### What was expanded
 
 - [Chapter 424, Laws of 2025, sections 1202 to 1204, 1211 and 1215](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5167-S.SL.htm) The final 2023-25 budget. It sets amounts for the year ending June 2025 for raises, hospital beds, crisis teams, recovery navigators and coverage for some immigrants. Section 1204(1) caps the average daily rate for nursing homes at $376.54.
-- [Legislative Budget Notes, 2023-25, Long-Term Care, page 287 of the file](https://fiscal.wa.gov/lbns/2023LBN.pdf#page=287) A state board sets the rate for home caregivers, and the law gives home care agencies money to match it. The notes for 2019 to 2025 are on the same site.
+- [Legislative Budget Notes, 2023-25, Long-Term Care, page 287 of the file](https://fiscal.wa.gov/lbns/2023LBN.pdf#page=287) A state board proposes the rate for home caregivers, and the law gives home care agencies money for raises and benefits. The notes for 2019 to 2025 are on the same site.
 - [Legislative Budget Notes, 2021-23, Long-Term Care, item 15, page 215 of the file](https://fiscal.wa.gov/lbns/2021LBN.pdf#page=215) More paid hours of home care after a rule about caregivers who live with their client changed. Item 34 on page 209 is the same change for people with developmental disabilities.
 - [Legislative Budget Notes, 2022 supplemental, Long-Term Care, item 14, page 239 of the file](https://fiscal.wa.gov/lbns/2022LBN.pdf#page=239) People who get care at home can keep more of their income.
 - [Chapter 415, Laws of 2019, long-term care](https://lawfilesext.leg.wa.gov/biennium/2019-20/Htm/Bills/Session%20Laws/House/1109-S.SL.htm) The cap on the average Medicaid daily rate for nursing homes was $216.64 in the year ending June 2019.
@@ -323,6 +322,9 @@ Five quick questions. Every answer is on this page.
 - 38
 - $1,000
 - $4 million
+- 25
+- 121
+- December 2023
 - 2023-25
 - 10,000
 - July 2024

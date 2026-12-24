@@ -149,13 +149,13 @@ def build(db: Database) -> PageData:
         "rated_us": db.figure("SELECT value FROM figures WHERE measure_id = 'plan_survey_us' AND category = 'Rated their plan highly' AND period = '2025'", unit="percent", period="2024", source_id="health_plans"),
         # What comes next.
         "ahead_people": percent(f"{one('long_term_care_forecast', '', 'FY2029')} / {PATIENTS['long_term'][2]} - 1", "2025 to 2029", "medicaid_facts", **estimate),
-        "must_file": fact("work_rule_people", "Would have to file", "FY2027", "2027", unit="count", **estimate),
+        "must_file": fact("work_rule_people", "Facing checks", "FY2027", "2027", unit="count", **estimate),
         "could_lose": fact("work_rule_people", "Could lose coverage", "FY2027", "2027", unit="count", **estimate),
         "coming": fact("care_federal_loss", "", "2027-29", ahead, source_id="care_costs", **estimate),
         "plan_total": db.figure("SELECT SUM(value) FROM figures WHERE measure_id = 'governor_health_savings'", unit="usd", period=ahead, source_id="medicaid_facts", status="proposed"),
         **{key: fact("governor_health_savings", name, "2027-29", ahead, status="proposed") for key, name in (
             ("plan_immigrants", "Smaller plan for some immigrants"), ("plan_care", "Higher bar for long-term care"),
-            ("plan_drugs", "Buying medicine directly"), ("plan_medicare", "Savings test for help with Medicare"))},
+            ("plan_drugs", "Paying pharmacies at state rates"), ("plan_medicare", "Savings test for help with Medicare"))},
     }
 
     def value(sql):

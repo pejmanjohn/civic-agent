@@ -147,7 +147,7 @@
     "basis": "context",
     "definition": "Department of Social and Health Services, monthly reports of August 2019 and August 2025 for the court case over long waits in jail for treatment. Waits that ended in June of each year, all hospitals together. A wait can also end because the order was withdrawn or dismissed.",
     "id": "jail_wait_days",
-    "label": "Average days in jail before treatment, people too ill to stand trial",
+    "label": "Average wait in jail for court-ordered treatment, people too ill to stand trial",
     "source_id": "medicaid_facts",
     "unit": "index"
   },

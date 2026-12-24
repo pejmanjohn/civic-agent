@@ -160,9 +160,9 @@ def main():
     rate[2018] = rate[2019] / (1 + grew[2019] / 100)
     for year in (2019, 2025):
         monthly = (rate[year - 1] + rate[year]) / 2
-        add("medicare_drug_bill_rate", f"FY{year}", round(monthly, 2))
+        add("medicare_drug_bill_rate", f"FY{year}", round(monthly, 2), status="provisional")
         add("medicare_and_medicaid", f"FY{year}", round(duals[f"FY{year}"]))
-        add("medicare_drug_bill", f"FY{year}", round(monthly * 12 * duals[f"FY{year}"]))
+        add("medicare_drug_bill", f"FY{year}", round(monthly * 12 * duals[f"FY{year}"]), status="provisional")
     late = re.search(r"176\. Part D Belated Claim ([\d,]+) 0 ([\d,]+)", flat["budget notes 2025"])
     says("budget notes 2025", "One-time funding is provided for Part D claims from FY 2024 that were paid in FY 2025.")
     add("medicare_drug_bill_late", "FY2025", int(late[1].replace(",", "")) * 1000)
@@ -216,10 +216,10 @@ def main():
     add("long_term_care_forecast", "FY2029", sum(forecast), status="provisional")
     says("governor's book", "($68 million General Fund-State savings)", "($33 million General Fund-State savings; $75", "($24 million General Fund-State savings; $25 million")
     check("long-term care savings", "($35.7 million General Fund-State savings; $41.7" in flat["governor's book"], True)
-    for name, value in (("Higher bar for long-term care", 35.7e6), ("Smaller plan for some immigrants", 68e6), ("Buying medicine directly", 33e6), ("Savings test for help with Medicare", 24e6)):
+    for name, value in (("Higher bar for long-term care", 35.7e6), ("Smaller plan for some immigrants", 68e6), ("Paying pharmacies at state rates", 33e6), ("Savings test for help with Medicare", 24e6)):
         add("governor_health_savings", "2027-29", value, name, "proposed")
     check("work rules", all(w in flat["governor's book"] for w in ("around 600,000 residents would", "120,000 residents would be vulnerable to", "hospitals by $800 million through 2031")), True)
-    add("work_rule_people", "FY2027", 600_000, "Would have to file", "provisional")
+    add("work_rule_people", "FY2027", 600_000, "Facing checks", "provisional")
     add("work_rule_people", "FY2027", 120_000, "Could lose coverage", "provisional")
     add("hospital_payment_cut", "FY2031", 800e6, status="provisional")
 
@@ -244,7 +244,7 @@ def main():
         m("medicaid_two_states", "Premiums paid each year for people who had moved to another state", "usd", "context", "State Auditor, October 2024. The auditor's estimate for an average year from 2019 to 2022, all money. It counts only people in insurers' plans who lived in one of seven other states for a long time."),
         m("medicaid_overpaid_found", "Medicaid money the State Auditor found was wrongly charged", "usd", "context", "State of Washington Single Audit 2025, finding 2025-041. The federal part of 5,592 ambulance payments worked out the wrong way from January 1 to April 24, 2025. The state found the error before the audit and was getting the money back."),
         m("medicaid_fraud_recovered", "Money owed to Medicaid from the state fraud unit's cases", "usd", "context", "Office of Inspector General, US Department of Health and Human Services, statistical chart for federal budget year 2025. What defendants have to pay under judgments and settlements, not what was collected. Most of it is from civil cases by a group of states."),
-        m("jail_wait_days", "Average days in jail before treatment, people too ill to stand trial", "index", "context", "Department of Social and Health Services, monthly reports of August 2019 and August 2025 for the court case over long waits in jail for treatment. Waits that ended in June of each year, all hospitals together. A wait can also end because the order was withdrawn or dismissed."),
+        m("jail_wait_days", "Average wait in jail for court-ordered treatment, people too ill to stand trial", "index", "context", "Department of Social and Health Services, monthly reports of August 2019 and August 2025 for the court case over long waits in jail for treatment. Waits that ended in June of each year, all hospitals together. A wait can also end because the order was withdrawn or dismissed."),
         m("jail_wait_on_time", "Waits in jail for treatment that ended within seven days", "percent", "context", "Same reports. Counted from the day the judge signed the order."),
         m("uninsured_rate", "People without health insurance", "percent", "context", "Office of Financial Management, research brief 118, January 2025. Calendar years 2019 and 2023."),
         m("state_paid_children", "Children with state-paid coverage because of their immigration status", "people", "count", "Legislative Budget Notes 2025-27, Low-Income Medical Assistance workload history. 2025 is an estimate."),
