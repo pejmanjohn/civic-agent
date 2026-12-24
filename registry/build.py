@@ -468,6 +468,11 @@ def puerto_rico(raw, county):
         yield row
 
 
+STATES = """Alabama Alaska Arizona Arkansas California Colorado Connecticut Florida Idaho Indiana Iowa Kansas Louisiana Maine Massachusetts
+Michigan Minnesota Mississippi Montana Nebraska Nevada Oklahoma Oregon Texas Utah Virginia Washington Wisconsin Wyoming""".split() + [
+    "New Mexico", "New York", "North Carolina", "North Dakota", "Rhode Island", "South Carolina", "South Dakota"]
+
+
 def tribes(raw):
     def key(name):
         return slug(name.split(" (")[0]).replace("-", "")
@@ -476,11 +481,14 @@ def tribes(raw):
            if (a := feature["attributes"])["tribalcomponent"] == "Tribe"}
     names = [" ".join("".join(x.itertext()).split()) for x in ET.parse(raw / "tribes.xml").findall(".//FP")]
     assert len(names) == len(bia) == 577 and set(map(key, names)) == set(bia)
+    states = "|".join(STATES)
+    short = {full: re.sub(rf",(?: (?:{states}|and|&),?)+$", "", re.split(r" \(", full)[0]) for full in names}
+    uses = Counter(short.values())
     for full in names:
         if full.startswith(("Pribilof Islands Aleut Communities of", "Native Village of Venetie Tribal Government (")):
             continue
         a = bia[key(full)]
-        name = re.split(r" \((?:[Ss]ee |previously listed|formerly |aka |also known)", full)[0]
+        name = short[full] if uses[short[full]] == 1 else re.split(r" \(", full)[0]
         yield dict(kind="tribal", plain_name=name, latitude=a["latitude"], longitude=a["longitude"],
                    website=site(a["website"]))
 
