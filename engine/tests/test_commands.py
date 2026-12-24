@@ -6,7 +6,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from engine import check, cli, github, links, preview, registry, show, site, source, verify, wanted
+from engine import check, cli, github, links, national, preview, registry, show, site, source, verify, wanted
 from engine.tests.sample import HAS_PDF, PAGE, Case, pdf
 
 
@@ -106,8 +106,10 @@ class Commands(Case):
                 first["say"], "(Census Bureau, year ending June 2022)", "What we can't tell you: what the power company took in.", ""])
 
     def test_show_opens_without_the_site_or_a_build(self):
+        counts = [{"measure": "population", "category": "", "period": year, "value": n} for year, n in (("2020", "137407"), ("2025", "136688"))]
         with mock.patch.object(show, "BUILT", Path("/nowhere")):
-            self.assertIn("136,688 people lived in Dayton in 2025, 719 fewer than in 2020.\n(Census Bureau, July 2025)", self.run_civic("show", "oh/dayton"))
+            with mock.patch.object(national, "rows_for", return_value=counts):
+                self.assertEqual(show.opening(registry.place("oh/dayton"))[0], ["136,688 people lived in Dayton in 2025, 719 fewer than in 2020.", "(Census Bureau, July 2025)"])
             self.assertIn("Adams Township is one of 36 townships in Walsh County.", self.run_civic("show", "nd/adams-township"))
 
     def test_offline_asks_nobody(self):
