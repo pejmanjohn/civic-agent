@@ -1,0 +1,143 @@
+"""One record handed to one person, and what happens when civic.sh doesn't answer."""
+import io
+import json
+import os
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime, timedelta, timezone
+from unittest import mock
+
+from engine import cli, download, next as hand, wanted
+from engine.tests.sample import Case
+
+SOON = (datetime.now(timezone.utc) + timedelta(minutes=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
+GIVEN = {"place": {"id": "or/eugene", "name": "Eugene", "state": "Oregon"}, "say": "Eugene spent $1,100 for each person who lives there.",
+         "take": {"id": "or/eugene/budget", "place": "or/eugene", "record": "budget", "kind": "load", "title": "Eugene's adopted budget", "why": "How much did Eugene approve for next year?",
+                  "lights": 1, "where": "https://www.eugene-or.gov/budget", "known": "found", "asked": 42, "held_until": SOON, "token": "k3v"},
+         "or": {"id": "or/taxes", "kind": "load", "title": "Tax rates of every city and county", "why": "What is my tax rate?", "lights": 276, "file": "https://example.oregon.gov/rates.xlsx", "asked": 2},
+         "busy": [{"id": "or/audits", "state": "held", "since": (datetime.now(timezone.utc) - timedelta(minutes=12)).strftime("%Y-%m-%dT%H:%M:%SZ")}], "then": "…"}
+
+
+class Next(Case):
+    def setUp(self):
+        super().setUp()
+        env = mock.patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+        os.environ.pop("CIVIC_OFFLINE", None)
+        self.asked, real = [], download.fetch
+
+        def fetch(url, *args, **more):
+            if url.startswith("https://civic.sh/next"):
+                self.asked.append(url.partition("?")[2])
+                self.web.setdefault(url, self.answer)
+            return real(url, *args, **more)
+        self.answer = json.dumps(GIVEN).encode()
+        patch = mock.patch.object(download, "fetch", fetch)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def next(self, *args, expect=0):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = cli.main(["next", *args])
+        self.assertEqual(code, expect, out.getvalue() + err.getvalue())
+        return out.getvalue() + err.getvalue()
+
+    def silent(self):
+        self.web = {}
+        self.answer = b"<html>an error page</html>"
+
+    def test_it_says_something_true_and_offers_two(self):
+        said = self.next("eugene, oregon")
+        order = ["Eugene spent $1,100", "Yours to take: or/eugene/budget", 'It would answer "How much did Eugene approve for next year?"', "42 people looked for this", "A machine found this page",
+                 "https://www.eugene-or.gov/budget", "Nobody else has it. It is held for you until ", "Or, bigger: or/taxes", "One file, 276 governments.",
+                 "or/audits, picked up 12 minutes ago", "./civic new or/eugene/budget", "./civic next --drop"]
+        spots = [said.index(words) for words in order]
+        self.assertEqual(spots, sorted(spots))
+        self.assertNotIn("2 people looked", said.replace("42 people looked", ""))
+        self.assertEqual(self.asked, ["for=or/eugene"])
+
+    def test_the_same_person_gets_the_same_thing_back(self):
+        self.next("or/eugene")
+        self.next()
+        self.next("eugene oregon")
+        self.assertEqual(self.asked[1:], ["for=or/eugene&token=k3v"] * 2)
+
+    def test_what_the_website_held_is_kept(self):
+        self.next("or/eugene", "--token", "from-the-web")
+        self.assertEqual(self.asked, ["for=or/eugene&token=from-the-web"])
+        self.assertEqual(hand.held()["token"], "k3v")
+
+    def test_another_place_lets_go_of_the_first(self):
+        self.next("or/eugene")
+        self.next("anywhere")
+        self.assertEqual(self.asked[1:], ["drop=or/eugene/budget&token=k3v", ""])
+
+    def test_letting_go(self):
+        self.next("or/eugene")
+        self.assertIn("Let go of or/eugene/budget. Somebody else can take it now.", self.next("--drop"))
+        self.assertEqual((self.asked[-1], hand.held()), ("drop=or/eugene/budget&token=k3v", {"for": "or/eugene"}))
+        self.assertIn("Nothing is held for you", self.next("--drop"))
+        self.next("or/eugene")
+        self.silent()
+        self.assertRegex(self.next("--drop"), r"it frees itself at \d+:\d\d [ap]m\.")
+
+    def test_something_to_read(self):
+        self.answer = json.dumps({"take": {"id": "id/boise/budget", "kind": "check", "title": "Boise's adopted budget", "pull": 214, "token": "r", "held_until": SOON}}).encode()
+        said = self.next("--check")
+        self.assertIn("Yours to check: id/boise/budget, pull request 214", said)
+        self.assertIn("skills/check-a-source/SKILL.md with pull request 214", said)
+        self.assertEqual(self.asked, ["kind=check"])
+        self.silent()
+        self.assertIn("there is no list of what is waiting", self.next("--check", expect=1))
+
+    def test_two_places_with_one_name(self):
+        said = self.next("portland", expect=2)
+        self.assertIn("./civic next or/portland", said)
+        self.assertEqual(self.asked, [])
+        self.answer = json.dumps({"which": [{"id": "or/portland", "name": "Portland, Oregon"}, {"id": "me/portland", "name": "Portland, Maine"}]}).encode()
+        self.assertIn("./civic next me/portland    Portland, Maine", self.next("anywhere", expect=1))
+        self.assertEqual(hand.held(), {})
+
+    def test_what_civic_sh_says_is_only_text(self):
+        self.answer = json.dumps({**GIVEN, "say": "One.\n\x1b[31mTwo\u0007."}).encode()
+        self.assertIn("One. [31mTwo .\n", self.next("or/eugene"))
+
+    # When civic.sh can't be reached
+
+    ROW = dict.fromkeys(wanted.FIELDS, "") | {"record": "taxes", "title": "Every tax rate", "publisher": "The state", "url": "https://x.oregon.gov/", "covers": "city", "format": "csv", "access": "open"}
+
+    def listed(self, *given):
+        return mock.patch.object(wanted, "rows", lambda state: tuple({**self.ROW, **g} for g in given) if state == "or" else ())
+
+    def test_without_civic_sh_it_picks_from_the_copy_and_says_so(self):
+        self.silent()
+        with self.listed({"source": "or/taxes", "places": "240"}, {"source": "or/spending", "places": "3", "access": "sign-in"}):
+            said = self.next("or/eugene")
+            self.assertRegex(said, r"Yours to take: or/eugene/(budget|laws|results)\n")
+            self.assertIn("Or, bigger: or/taxes", said)
+            self.assertIn("Check that Eugene is in it.", said)
+            self.assertIn("civic.sh didn't answer, so this comes from your own copy, by chance from the best few. Nothing is held for you.", said)
+            os.environ["CIVIC_OFFLINE"] = "1"
+            before = len(self.asked)
+            self.assertIn("CIVIC_OFFLINE is set, so this comes from your own copy", self.next("oregon"))
+            self.assertEqual(len(self.asked), before)
+        self.assertNotIn("token", hand.held())
+
+    def test_people_who_ask_at_the_same_moment_get_different_things(self):
+        self.silent()
+        os.environ["CIVIC_OFFLINE"] = "1"
+        with self.listed(*({"source": f"or/taxes-{n}", "places": str(size)} for n, size in enumerate((400, 300, 200, 100, 90, 2)))):
+            first = [self.next("anywhere").split("Yours to take: ")[1].split("\n")[0] for _ in range(60)]
+        self.assertGreater(len(set(first)), 2)
+        self.assertNotIn("or/taxes-5", first)      # Not among the best few.
+        self.assertGreater(first.count("or/taxes-0"), first.count("or/taxes-4"))
+
+    def test_the_notebook_stays_out_of_git(self):
+        self.next("or/eugene")
+        self.assertEqual((self.home / ".civic/.gitignore").read_text(), "*\n")
+
+
+if __name__ == "__main__":
+    unittest.main()
