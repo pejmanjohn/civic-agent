@@ -2,13 +2,15 @@
 
 It depends where you live. Harris County, Texas has {harris} local governments. Fairfax County, Virginia has {fairfax}.
 
+By a government we mean any public body with its own budget and its own leaders. That can be a county, a city, a school district, or a small district that only runs the water.
+
 Nobody lives under all {harris}. Most of them cover only part of the county. A home in the city of Houston, for example, has eight names on its property tax bill.^ Add the state and the country and that makes ten. In most of Fairfax County the bill has one name, the county.
 
 ^ In the Houston school district they are Harris County, its flood control district, its hospital district, its department of education, the Port of Houston, the city, the school district and Houston City College. In Fairfax County, homes in the towns of Vienna and Herndon also pay their town.
 
 [chart: two]
 
-Most of the difference is special districts. A special district is a government set up to do one job, or a few. It has its own budget and its own board. Voters elect some boards, and officials appoint others.
+Most of the difference is special districts. A special district is a government set up to do one job, or a few, such as water or fire protection. Voters elect some of their boards, and officials appoint others.
 
 More governments doesn't mean more waste, or better service. The count tells you how many separate governments share the work, not what the work costs.
 
