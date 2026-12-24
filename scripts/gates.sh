@@ -6,6 +6,16 @@ cd "$(dirname "$0")/.."
 unset $(git rev-parse --local-env-vars)
 python3 -I registry/test_registry.py
 python3 -I records/test_records.py
-python3 -m unittest discover -s engine/tests
-python3 civic check
-echo "All gates pass."
+# These don't depend on each other, so they run side by side.
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
+python3 -m unittest discover -s engine/tests > "$logs/engine tests" 2>&1 & tests=$!
+python3 -m unittest discover -s .github/ci > "$logs/comment and publishing tests" 2>&1 & ci=$!
+python3 civic check > "$logs/every source" 2>&1 & sources=$!
+failed=0
+wait $tests || { cat "$logs/engine tests"; failed=1; }
+wait $ci || { cat "$logs/comment and publishing tests"; failed=1; }
+wait $sources || { cat "$logs/every source"; failed=1; }
+# How many planted mistakes the checks catch. It takes four processors by itself, and skips sources that aren't here.
+python3 -I engine/tests/mutations.py || failed=1
+test $failed = 0 && echo "All gates pass."

@@ -7,6 +7,7 @@ import { stateSearch, type Result } from "./search";
 import { pages } from "./routes";
 import { UserError } from "./errors";
 import type { Databases } from "./data";
+import { notHere, wantedHere, type Visit } from "./help";
 
 const records = [
   "officials",
@@ -418,7 +419,12 @@ async function reported(db: D1Database | undefined, result?: Result) {
   return results;
 }
 
-export async function place(env: Databases, input: Input) {
+/** A square with nothing of the place's own. */
+const empty = (report: Report, record?: string) => !!record && report.squares.not_in.includes(record);
+const answers = (report: Report, record?: string) =>
+  report.facts.some((f) => f.record === record) || report.national.some((f) => f.record === record);
+
+export async function place(env: Databases, input: Input, visit: Visit) {
   const notice = immediate(input.place + " " + (input.text ?? ""));
   if (notice) return { summary: notice };
   const db = env.DB_us;
@@ -427,16 +433,25 @@ export async function place(env: Databases, input: Input) {
   if (!chosen || found.missing)
     throw new UserError(found.missing ?? "No matching government. Try a shorter name and state.");
   const local = env[`DB_${chosen.id.split("/")[0]}`];
-  const [report, items, available] = await Promise.all([
+  const [report, items, available, needs] = await Promise.all([
     readPlace(env, chosen.id, input.text, input.record, true),
     entries(env, chosen.id, input),
     input.record && local && chosen.id !== "us"
       ? localRecords(local, chosen, input.text ?? "", input.record, input.date?.slice(0, 4))
       : undefined,
+    wantedHere(env, visit, chosen.id).catch(() => undefined),
   ]);
+  const missed =
+    empty(report, input.record) &&
+    !items.entries.length &&
+    !available?.figures?.length &&
+    !answers(report, input.record)
+      ? await notHere(env, visit, { place: chosen.id, record: input.record! }).catch(() => undefined)
+      : undefined;
   return {
-    summary:
-      input.text && !items.entries.length
+    summary: missed
+      ? missed.say
+      : input.text && !items.entries.length
         ? "No matching entries for this text in " + chosen.name + "."
         : headline(
             report,
@@ -444,6 +459,8 @@ export async function place(env: Databases, input: Input) {
             !!(items.entries.length || available?.figures?.length),
             input.text ?? "",
           ),
+    ...needs,
+    ...(missed && { help: missed.help }),
     reported: await reported(local, available),
     ...available,
     ...report,
@@ -569,7 +586,7 @@ function inferredRecord(query: string) {
   return records.find((r) => r === record);
 }
 
-export async function findData(env: Databases, query: string) {
+export async function findData(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
   const db = env.DB_us;
@@ -711,6 +728,20 @@ export async function findData(env: Databases, query: string) {
       "No exact answer here. Check the dated national figures, missing records and official links.";
   }
   const alternatives = matches.filter((m) => m.id !== id);
+  // A question that could mean two places says nothing about what either one is missing.
+  const missed =
+    other &&
+    !alternatives.length &&
+    !correction &&
+    empty(report, record) &&
+    !answers(report, record) &&
+    !result.answer &&
+    !result.figures?.length &&
+    !result.payments &&
+    !result.vendors?.length &&
+    !items.entries.length
+      ? await notHere(env, visit, { place: id, record: record! }).catch(() => undefined)
+      : undefined;
   const assumption = !other ? "Assuming Washington because this matches its state records." : undefined;
   const text = headline(
     report,
@@ -771,7 +802,7 @@ export async function findData(env: Databases, query: string) {
         : (ambiguity ??
           (nearby
             ? text + " The nearest record covers " + report.place.state_name + " in " + nearby.period + "."
-            : text)));
+            : (missed?.say ?? text))));
   const note = result.figures?.[0]?.measure_id.endsWith("/school_ballot_passed")
     ? "A result of 100 means passed, 0 means failed. Check the status and yes vote needed."
     : result.figures?.[0]?.measure_id.includes("/results-crime/")
@@ -827,6 +858,7 @@ export async function findData(env: Databases, query: string) {
     alternatives,
     record,
     note,
+    ...(missed && { not_here: record, help: missed.help }),
     ...(nearby && {
       broader_area: { note: "Statewide violent crime is a different measure and area.", ...nearby },
     }),

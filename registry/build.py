@@ -374,7 +374,7 @@ def states(raw):
 
 # Anyone can make a page on these, so an address there says nothing about who runs it.
 BY_PATH = set("""google.com facebook.com instagram.com twitter.com x.com linkedin.com youtube.com geocities.com wikipedia.org manta.com
-answers.com familyeducation.com myschoolonline.com edline.net eboard.com youseemore.com""".split())
+answers.com familyeducation.com myschoolonline.com edline.net eboard.com youseemore.com tinyurl.com""".split())
 BY_SUBDOMAIN = set("""angelfire.com tripod.com wordpress.com blogspot.com weebly.com wix.com wixsite.com squarespace.com godaddysites.com
 yolasite.com webs.com homestead.com freeservers.com""".split())
 

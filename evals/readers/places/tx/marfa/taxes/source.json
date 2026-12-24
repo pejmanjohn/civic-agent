@@ -1,0 +1,21 @@
+{
+  "title": "Marfa's city property tax rates",
+  "publisher": "Texas Comptroller of Public Accounts",
+  "url": "https://comptroller.texas.gov/taxes/property-tax/rates/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Marfa's city tax rate for each year from 2021 to 2025 and the portions for city operations and debt payments. The rates are percentages of taxable property value.",
+  "leaves_out": "County, school and other district taxes, individual tax bills and how much the city collected.",
+  "updates": "Annually by January 1, with revisions by August 31.",
+  "retrieved": "2026-12-24",
+  "measures": {
+    "rate": {
+      "record": "taxes",
+      "label": "City property tax rate",
+      "unit": "percent",
+      "basis": "levy",
+      "definition": "In 2025, the city rate was $0.55644 per $100 of taxable value. The table rounds each rate separately. The state labels these figures as working versions."
+    }
+  }
+}

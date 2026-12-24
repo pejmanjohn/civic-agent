@@ -103,6 +103,7 @@ def read(folder: Path, figures: bool = True) -> Source:
 
 
 TEXT, WORDS, NUMBER, BLOCK = "text in quotes", "a list of words in quotes", "text or a number", "a { } block"
+MARK = "the 64 letters and numbers that ./civic fingerprint prints"
 _PLACE_IN_FILE = {**dict.fromkeys(("doc", "measure", "category", "period", "period_type", "place", "kind", "near", "says", "sheet", "file"), TEXT),
                   **dict.fromkeys(("page", "times", "as_printed", "cell", "row", "column"), NUMBER)}
 _REPLAY = {**dict.fromkeys(("doc", "id_column", "matches", "period", "period_as", "period_column", "sheet", "file", "kind"), TEXT),
@@ -111,15 +112,26 @@ SHAPES = {
     "source.json": {
         **dict.fromkeys(("title", "publisher", "url", "covers", "leaves_out", "updates", "next", "retrieved", "license", "year_ends",
                          "beside", "added_by", "none", "see"), TEXT),
-        "records": WORDS, "not_private": {"*": TEXT}, "files": {"url": TEXT, "sha256": TEXT, "name": TEXT},
+        "headline": {"asks": TEXT, "answers": TEXT},
+        "records": WORDS, "not_private": {"*": TEXT}, "files": {"url": TEXT, "sha256": MARK, "name": TEXT},
         "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists", "whose"), TEXT)},
     },
     "proof.json": {
-        "documents": [dict.fromkeys(("id", "url", "sha256", "official", "official_url", "archived", "approved_by", "approved_url", "changes"), TEXT)],
+        "documents": [{**dict.fromkeys(("id", "url", "official", "official_url", "archived", "approved_by", "approved_url", "changes"), TEXT), "sha256": MARK}],
         "totals": [{**_PLACE_IN_FILE, "adds_up": _PLACE_IN_FILE}], "checks": [_PLACE_IN_FILE], "replay": _REPLAY,
     },
     "notes.json": [dict.fromkeys(("place", "measure", "category", "period", "kind", "note"), TEXT)],
 }
+
+
+HEX = re.compile(r"[0-9a-fA-F]{64}")
+
+
+def kept_document(doc: dict) -> Path | None:
+    """Where an official document is kept on this computer, by its fingerprint. A stranger wrote the fingerprint, so
+    nothing but a fingerprint may become the name of a file."""
+    mark = str(doc.get("sha256") or "")
+    return CACHE / "documents" / mark.lower() if HEX.fullmatch(mark) else None
 
 
 def _shape(path, data, shape, name=""):
@@ -134,6 +146,8 @@ def _shape(path, data, shape, name=""):
         good, want = isinstance(data, list) and all(isinstance(d, str) for d in data), WORDS
     elif shape == BLOCK:
         good, want = isinstance(data, dict), BLOCK
+    elif shape == MARK:      # Empty, or still the question from ./civic new, is said more kindly later.
+        good, want = isinstance(data, str) and (data[:1] in ("", "?") or bool(HEX.fullmatch(data))), MARK
     else:
         good, want = isinstance(data, str) or shape == NUMBER and type(data) in (int, float), shape
     if not good:
@@ -329,8 +343,14 @@ def _json(path, kind):
         return None
     if path.stat().st_size > 5_000_000:
         raise SourceError(shown(path), None, "this file is over 5 MB. It should be a short description")
+    return parse_small(path.read_bytes(), path, kind)
+
+
+def parse_small(raw: bytes, path, kind=dict):
+    """source.json, proof.json or notes.json, from a folder or from a pull request. Everything after this can trust its shape."""
+    path = Path(path)
     try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=_once)
+        data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_once)
     except UnicodeDecodeError:
         raise SourceError(shown(path), None, "this file isn't plain text in UTF-8") from None
     except json.JSONDecodeError as error:

@@ -1,28 +1,63 @@
-name: Weekly source review
+name: Prove every record again
 on:
   schedule:
     - cron: "17 13 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 concurrency:
   group: weekly
   cancel-in-progress: false
 
 jobs:
-  review:
+  before:
+    name: What last week found
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
           persist-credentials: false
-      - run: python3 -I .github/ci/weekly.py > "$RUNNER_TEMP/weekly.md"
-      - run: python3 -I .github/ci/weekly.py post < "$RUNNER_TEMP/weekly.md"
+      - run: python3 -I .github/ci/weekly.py before "$RUNNER_TEMP/weekly.json"
         env:
           GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: before
+          path: ${{ runner.temp }}/weekly.json
+          overwrite: true
+          retention-days: 1
+
+  # Opens documents from hundreds of websites, so it holds no token.
+  review:
+    name: Open every document again
+    needs: before
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: before
+          path: ${{ runner.temp }}
+      - run: python3 -I .github/ci/weekly.py review "$RUNNER_TEMP/weekly.json"
+      # "Today" picks this up. It holds counts, file names and short fingerprints of links.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: weekly
+          path: ${{ runner.temp }}/weekly.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 15

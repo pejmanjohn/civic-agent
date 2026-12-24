@@ -32,9 +32,9 @@ def _pull(number):
         raise Refused(f"Pull request {number} couldn't be read, or it has no proof.json." + (f" {github.silent()}" if github.pulls() is None else ""))
     name = next((p["source"] for p in github.pulls() or () if p["number"] == number), f"pull request {number}")
     try:
-        meta, given = map(json.loads, found)
-    except ValueError:
-        raise Refused(f"A file in pull request {number} isn't valid JSON.") from None
+        meta, given = source.parse_small(found[0], "source.json"), source.parse_small(found[1], "proof.json")
+    except source.SourceError as error:
+        raise Refused(f"A file in pull request {number} can't be read. {error}.") from None
     items = github.pull_file(number, "entries.csv")
     return meta, given, source.parse_entries(items, "entries.csv") if items else [], name
 
@@ -105,8 +105,8 @@ def questions(name: str, count: int = 3) -> tuple[str, list[dict]]:
 
 def _page(c, docs) -> str:
     """The page this number is on, when an online check has already saved the document. Otherwise nothing."""
-    page, kept = str(c.get("page") or ""), source.CACHE / "documents" / str(docs[c["doc"]].get("sha256") or "none").lower()
-    if not page.isdigit() or not kept.is_file():
+    page, kept = str(c.get("page") or ""), source.kept_document(docs[c["doc"]])
+    if not page.isdigit() or not kept or not kept.is_file():
         return ""
     try:
         return pages.page(kept, int(page)) if pages.kind(kept) == "pdf" else pages.text(kept)

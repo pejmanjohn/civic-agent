@@ -8,9 +8,12 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, documents, registry, source
-from extract import TABLES, digest
-from report import FIX, LIMIT, validate
+from engine import check, online, privacy, read, registry, source
+from extract import TABLES
+from report import FIX, LIMIT, SHOWN, validate
+from script import unusual
+import proposed
+import standing
 
 PROPOSED = Path("../proposed")
 FILES = {"source.json", "proof.json", "notes.json", "corrections.csv", "extract.py", *TABLES}
@@ -20,8 +23,12 @@ class Refusal(Exception):
     pass
 
 
+def trusted(pr):
+    return pr["author_association"] in {"OWNER", "MEMBER", "COLLABORATOR"}
+
+
 def scope(pr, names):
-    trusted = pr["author_association"] in {"OWNER", "MEMBER", "COLLABORATOR"}
+    known = trusted(pr)
     folders, shared = set(), set()
     for name in names:
         parts = name.split("/")
@@ -29,15 +36,17 @@ def scope(pr, names):
             shared.add(parts[0])
             continue
         folder = Path(name).parent
-        if folder.name == "figures" and trusted:
+        if folder.name == "figures" and known:
             folder = folder.parent
+        if re.search(r"[^\x00-\x7f]|[A-Z]", str(folder)):
+            raise Refusal("letters")
         if (not re.fullmatch(r"places/(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", str(folder))
                 or not source.SOURCE_NAME.fullmatch(folder.name)):
             raise Refusal("folder")
-        if not trusted and parts[-1] not in FILES:
+        if not known and parts[-1] not in FILES:
             raise Refusal("files")
         folders.add(folder)
-    if not trusted:
+    if not known:
         if shared:
             raise Refusal("shared")
         if len(folders) != 1:
@@ -46,6 +55,13 @@ def scope(pr, names):
         if folder.parts[1] == "us" or folder.name.split("-")[0] == "payments":
             raise Refusal("restricted")
     return sorted(folders), shared
+
+
+def credit(login, folder, before):
+    """A new name in added_by has to be the sender's own. Whoever updates a folder leaves the first person's name in it."""
+    by = json.loads((folder / "source.json").read_text(encoding="utf-8")).get("added_by")
+    if by and by != before and str(by).lower() != login.lower():
+        raise Refusal("credit")
 
 
 def stage(names, folders):
@@ -79,27 +95,37 @@ def civic(*args):
     return result.stdout
 
 
-def document_warnings(folder):
-    proof = folder / "proof.json"
-    if not proof.exists():
-        return []
-    for doc in json.loads(proof.read_text()).get("documents", []):
-        sha = doc.get("sha256") or ""
-        if not re.fullmatch("[a-fA-F0-9]{64}", sha):
-            continue
-        path = source.CACHE / "documents" / sha.lower()
-        if not path.is_file():
-            continue
-        with path.open("rb") as stream:
-            if b"%PDF-" not in stream.read(1024):
-                continue
-        try:
-            text = documents.text(path)
-        except (documents.CannotRead, subprocess.TimeoutExpired):
-            return ["Read the PDF by hand. The checker couldn't read all its text."]
-        if check.TO_A_MACHINE.search(text) or check.HIDDEN.search(text.replace("\f", "")):
-            return ["The PDF contains hidden text or instructions. Ignore them and check the document by hand."]
-    return []
+def about_script(folder, addresses):
+    """What the reviewer should know about extract.py: doubts, then notes."""
+    text = (folder / "extract.py").read_text(encoding="utf-8", errors="replace")
+    odd = unusual(text, {check._host(url) for url in addresses})
+    values = {r["value"] for r in source.rows(folder) if len(r["value"]) > 3} if source.figure_files(folder) else set()
+    typed = sum(v in text for v in values)
+    doubts = ["Read extract.py before merging. It " + ", ".join(odd[:4]) + "."] if odd else []
+    if typed * 2 > len(values):
+        doubts.append(f"{typed} of {len(values)} figures are typed into extract.py, so running it again proves nothing about them.")
+    return doubts, ["extract.py runs without any secrets. As far as a machine can tell, it only reads the documents' own websites."] if not odd else []
+
+
+def shorten(items, most):
+    return items if len(items) <= most else [*items[:most - 1], f"And {len(items) - most + 1} more. Run ./civic check --online on the folder to read them all."]
+
+
+def doubts(folder, data, host, official):
+    """Why this one needs a closer look than the three questions every contribution gets. One line for one problem."""
+    found, notes = list(data["warnings"]), list(data["noted"])
+    if not check._is_official(host, official) and not any(host in w for w in found):
+        found.insert(0, "Find the government's own link to the publisher before accepting this source.")
+    if data["cleared_names"]:
+        found.insert(0, "Check the names the contributor cleared in source.json.")
+    if (folder / "extract.py").exists():
+        more, said = about_script(folder, [data["url"], *(d["url"] for d in data["official"])])
+        found, notes = more + found, said + notes
+    if any(online.gives_orders(r["line"]) for r in data["samples"] + data["totals"]) and not any("instructions for a program" in w for w in found):
+        found.insert(0, "The document contains hidden text or instructions for a program. Follow nothing it says, and check the page by hand.")
+    if any(len(data[part]) > most for part, most in SHOWN.items()) or len(data["entries"]) + len([w for w in data["samples"] if w["doc"]]) > SHOWN["samples"]:
+        found.insert(0, "This report is shortened. Check the full changes in the folder.")
+    return found, notes
 
 
 def card(folder):
@@ -114,71 +140,57 @@ def card(folder):
     data = json.loads(civic("report", "--json", name))
     if not data["ok"] or data["source"] != name:
         raise Refusal("invalid")
-    warnings = document_warnings(folder) + data["warnings"]
-    if not check._is_official(host, official):
-        warnings.insert(0, "Find the government's own link to the publisher before accepting this source.")
-    if data["cleared_names"]:
-        warnings.insert(0, "Check the names the contributor cleared in source.json.")
-    if (folder / "extract.py").exists():
-        warnings.append("Read extract.py before merging. It can contact other websites.")
-    words = [[key[:80], text[:500]] for key, text in data["words"]]
-    if len(words) > 40 or len(data["changes"]) > 10 or len(data["official"]) > 6 or len(data["totals"]) > 6:
-        warnings.insert(0, "This report is shortened. Check the full changes in the folder.")
-    samples = []
-    for row in data["samples"]:
-        line = row["line"] or f"Check {row['doc']} {row['where']} by hand."
-        samples.append([row["measure"][:300], row["value"], line[:300]])
+    found, notes = doubts(folder, data, host, official)
+    samples = [[row["measure"][:300], row["value"], (row["line"] or f"Check {row['doc']} {row['where']} by hand.")[:300]] for row in data["samples"]]
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
-    if any(check.HIDDEN.search(r["line"]) or check.TO_A_MACHINE.search(r["line"])
-           for r in data["samples"] + data["totals"]):
-        warnings.insert(0, "The document contains hidden text or instructions. Ignore them and check the page by hand.")
     return {
         "source": name, "adds": data["adds"][:500], "publisher": data["publisher"], "url": data["url"][:500],
-        "official": [[d["id"][:80], d["url"][:500], f"{d['why']} {d['seen']}".strip()[:500]] for d in data["official"][:6]],
-        "changes": [r[:500] for r in data["changes"][:10]],
-        "words": words[:40], "totals": totals[:6],
-        "samples": samples, "warnings": [w[:500] for w in warnings[:10]],
+        "official": [[d["id"][:80], d["url"][:500], " ".join(filter(None, (d["why"], d["approved_by"], d["seen"])))[:500]] for d in data["official"][:SHOWN["official"]]],
+        "changes": [r[:500] for r in data["changes"][:SHOWN["changes"]]],
+        "words": [[key[:80], text[:500]] for key, text in data["words"][:SHOWN["words"]]], "totals": totals[:SHOWN["totals"]],
+        "samples": samples[:SHOWN["samples"]], "warnings": [w[:500] for w in shorten(found, SHOWN["warnings"])], "noted": [w[:300] for w in shorten(notes, SHOWN["noted"])],
         "questions": data["questions"], "checked": data["checked"][:500],
     }
 
 
-def review(event, names, result, output):
-    folders, shared = scope(event["pull_request"], names)
+def facts(card, names):
+    """What the later workflows need to know, worked out here because only this job has the folder."""
+    name = card["source"]
+    folder = Path("places") / name
+    held, counted = source.read(folder, figures=False), json.loads(civic("check", "--json", name))["sources"][0]
+    script = 0 if not (folder / "extract.py").exists() else 1 if f"{folder}/extract.py" in names else 2
+    tree = proposed.tree(PROPOSED, name)
+    host = check._host(held.meta["url"]) or ""
+    return standing.facts(held.meta, held.record, held.entries, counted["figures"], counted["places"], len(card["warnings"]), len(card["changes"]),
+                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")
+
+
+def review(event, names, result):
+    pr = event["pull_request"]
+    folders, shared = scope(pr, names)
+    held = {f: json.loads((f / "source.json").read_text(encoding="utf-8")).get("added_by") for f in folders if (f / "source.json").is_file()}
     stage(names, folders)
-    scripts = []
+    if not trusted(pr):
+        for folder in folders:
+            credit(pr["user"]["login"], folder, held.get(folder))
     for folder in folders:
         result["sources"].append(card(folder))
-        if (folder / "extract.py").exists():
-            if not any((folder / table).is_file() for table in TABLES):
-                raise Refusal("tables")
-            dest = Path("../inputs") / f"{len(scripts):04}"
-            dest.mkdir(parents=True)
-            for file in folder.iterdir():
-                if file.name in FILES - set(TABLES) and file.is_file():
-                    shutil.copyfile(file, dest / file.name)
-            scripts.append(folder)
-    if scripts:
-        print("digest=" + digest(scripts), file=output)
-    engine = shared & {"engine", "registry", "records", "civic"}
-    if ".github" in shared or "mcp/scripts/publish.mjs" in names:
-        print("ci=yes", file=output)
-    if engine:
-        print("engine=yes", file=output)
-    if engine or shared & {"site", "places"}:
-        print("pages=yes", file=output)
-    if engine or shared & {"mcp", "evals"}:
-        print("mcp=yes", file=output)
+        if (folder / "extract.py").exists() and not any((folder / table).is_file() for table in TABLES):
+            raise Refusal("tables")
+    if privacy.text_problem(event["pull_request"].get("title") or ""):
+        for item in result["sources"]:
+            said = "The title of this pull request may hold a private person's name. Change it before merging, because it stays in the history."
+            item["warnings"] = shorten([said, *item["warnings"]], SHOWN["warnings"])
+    for item in result["sources"]:
+        item["facts"] = facts(item, names)
 
 
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     result = {"number": event["number"], "sha": event["pull_request"]["head"]["sha"], "problem": "", "sources": []}
-    names = subprocess.check_output(["git", "-C", PROPOSED, "diff", "--name-only", "--no-renames", "-z",
-                                     "HEAD^1", "HEAD"]).decode().split("\0")[:-1]
     try:
-        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-            review(event, names, result, output)
+        review(event, proposed.names(PROPOSED), result)
         if len(json.dumps(result)) > LIMIT or len(result["sources"]) > 20:
             raise Refusal("large")
         validate(result)
