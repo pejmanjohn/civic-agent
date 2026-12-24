@@ -20,8 +20,12 @@ class Refusal(Exception):
     pass
 
 
+def trusted(pr):
+    return pr["author_association"] in {"OWNER", "MEMBER", "COLLABORATOR"}
+
+
 def scope(pr, names):
-    trusted = pr["author_association"] in {"OWNER", "MEMBER", "COLLABORATOR"}
+    known = trusted(pr)
     folders, shared = set(), set()
     for name in names:
         parts = name.split("/")
@@ -29,17 +33,17 @@ def scope(pr, names):
             shared.add(parts[0])
             continue
         folder = Path(name).parent
-        if folder.name == "figures" and trusted:
+        if folder.name == "figures" and known:
             folder = folder.parent
         if re.search(r"[^\x00-\x7f]|[A-Z]", str(folder)):
             raise Refusal("letters")
         if (not re.fullmatch(r"places/(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", str(folder))
                 or not source.SOURCE_NAME.fullmatch(folder.name)):
             raise Refusal("folder")
-        if not trusted and parts[-1] not in FILES:
+        if not known and parts[-1] not in FILES:
             raise Refusal("files")
         folders.add(folder)
-    if not trusted:
+    if not known:
         if shared:
             raise Refusal("shared")
         if len(folders) != 1:
@@ -48,6 +52,13 @@ def scope(pr, names):
         if folder.parts[1] == "us" or folder.name.split("-")[0] == "payments":
             raise Refusal("restricted")
     return sorted(folders), shared
+
+
+def credit(login, folder, before):
+    """A new name in added_by has to be the sender's own. Whoever updates a folder leaves the first person's name in it."""
+    by = json.loads((folder / "source.json").read_text(encoding="utf-8")).get("added_by")
+    if by and by != before and str(by).lower() != login.lower():
+        raise Refusal("credit")
 
 
 def stage(names, folders):
@@ -124,8 +135,13 @@ def card(folder):
 
 
 def review(event, names, result, output):
-    folders, shared = scope(event["pull_request"], names)
+    pr = event["pull_request"]
+    folders, shared = scope(pr, names)
+    held = {f: json.loads((f / "source.json").read_text(encoding="utf-8")).get("added_by") for f in folders if (f / "source.json").is_file()}
     stage(names, folders)
+    if not trusted(pr):
+        for folder in folders:
+            credit(pr["user"]["login"], folder, held.get(folder))
     scripts = []
     for folder in folders:
         result["sources"].append(card(folder))
