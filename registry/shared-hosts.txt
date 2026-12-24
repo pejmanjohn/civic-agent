@@ -1,3 +1,19 @@
+*.answers.com
+*.eboard.com
+*.edline.net
+*.facebook.com
+*.familyeducation.com
+*.geocities.com
+*.google.com
+*.instagram.com
+*.linkedin.com
+*.manta.com
+*.myschoolonline.com
+*.twitter.com
+*.wikipedia.org
+*.x.com
+*.youseemore.com
+*.youtube.com
 aahra.org
 access25md.live
 agriculture.state.ia.us
@@ -71,6 +87,7 @@ frommco.us
 frontrangeairparkmds.com
 geocities.com
 godaddysites.com
+google.com
 granarymd.live
 grandviewreservemd1-4.com
 greatwesternmd.live
@@ -148,7 +165,6 @@ sdaco.org
 sdconservation.org
 sdsinc.org
 shoresonplumcreekmetrodistrict.com
-sites.google.com
 sklawdistrictdata.org
 skyways.lib.ks.us
 squarespace.com

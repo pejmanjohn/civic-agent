@@ -363,13 +363,19 @@ def states(raw):
 
 
 # Anyone can make a page on these, so an address there says nothing about who runs it.
-PLATFORMS = set("""sites.google.com facebook.com instagram.com twitter.com x.com linkedin.com youtube.com geocities.com angelfire.com
-tripod.com wordpress.com blogspot.com weebly.com wix.com wixsite.com squarespace.com godaddysites.com yolasite.com webs.com homestead.com
-freeservers.com wikipedia.org manta.com answers.com familyeducation.com myschoolonline.com edline.net eboard.com youseemore.com""".split())
+BY_PATH = set("""google.com facebook.com instagram.com twitter.com x.com linkedin.com youtube.com geocities.com wikipedia.org manta.com
+answers.com familyeducation.com myschoolonline.com edline.net eboard.com youseemore.com""".split())
+BY_SUBDOMAIN = set("""angelfire.com tripod.com wordpress.com blogspot.com weebly.com wix.com wixsite.com squarespace.com godaddysites.com
+yolasite.com webs.com homestead.com freeservers.com""".split())
 
 
 def bare(host):
     return re.sub(r"^www\d?\.", "", host.lower())
+
+
+def platform(host):
+    host = bare(host)
+    return host in BY_SUBDOMAIN or any(host == p or host.endswith("." + p) for p in BY_PATH)
 
 
 def site(v):
@@ -384,18 +390,18 @@ def site(v):
     except ValueError:
         return ""
     host = parts.hostname or ""
-    if parts.scheme in ("http", "https") and re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", host) and bare(host) not in PLATFORMS:
+    if parts.scheme in ("http", "https") and re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", host) and not platform(host):
         return parts.geturl()
     return ""
 
 
 def shared_hosts(data):
-    """Platforms, and hosts that several governments list. None of them proves whose page it is."""
+    """Platforms, and hosts that several governments list. None of them proves whose page it is. A star covers every subdomain."""
     users = defaultdict(set)
     for x in data:
         if x.get("website"):
             users[bare(urlsplit(x["website"]).hostname)].add(x["id"])
-    return sorted(PLATFORMS | {host for host, ids in users.items() if len(ids) > 3})
+    return sorted(BY_SUBDOMAIN | BY_PATH | {"*." + p for p in BY_PATH} | {host for host, ids in users.items() if len(ids) > 3})
 
 
 def text_rows(file, encoding="utf8", delimiter=","):

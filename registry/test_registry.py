@@ -24,12 +24,13 @@ class Registry(unittest.TestCase):
 
     def test_websites_name_one_government(self):
         shared = set((ROOT / "shared-hosts.txt").read_text().split())
-        self.assertTrue(build["PLATFORMS"] <= shared)
+        self.assertTrue(build["BY_SUBDOMAIN"] <= shared and "*.facebook.com" in shared)
         listed = Counter(build["bare"](urlsplit(r["website"]).hostname) for r in self.rows if r["website"])
-        self.assertFalse(build["PLATFORMS"] & set(listed))
+        self.assertFalse([host for host in listed if build["platform"](host)])
         self.assertFalse([host for host, n in listed.items() if n > 3 and host not in shared])
-        for bad in ("https://sites.google.com/view/marfa", "https://city.gov@evil.com", "https://evil.com\\.city.gov", "javascript:alert(1)"):
+        for bad in ("https://sites.google.com/view/marfa", "https://m.facebook.com/marfa", "https://en.wikipedia.org/wiki/Marfa", "https://weebly.com/marfa", "https://city.gov@evil.com", "https://evil.com\\.city.gov", "javascript:alert(1)"):
             self.assertEqual(build["site"](bad), "")
+        self.assertEqual(build["site"]("https://townofalma.wordpress.com"), "https://townofalma.wordpress.com")
         self.assertEqual(build["site"]("www.cityofboise.org"), "https://www.cityofboise.org")
 
     def test_routes(self):
