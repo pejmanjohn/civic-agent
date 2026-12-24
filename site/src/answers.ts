@@ -134,9 +134,11 @@ export const choices: Record<string, Choices> = {
     },
   },
   'who-raised-my-property-tax': {
-    quick: "Mostly schools, above all the state's own school levy.",
-    charts: { over_time: () => ({ verb: 'billed' }) },
-    bar: (a) => part(f(a, 'beyond').value, f(a, 'beyond_schools').value, 'usd', 'Schools', 'Everyone else', `The width of this page is **${f(a, 'beyond').display}**, how much more property tax was billed in ${f(a, 'beyond').period.slice(-4)} than inflation and population growth explain since ${f(a, 'beyond').period.slice(0, 4)}. The part for schools is blue.`),
+    quick: "Mostly schools, and most of all the state. Its own school tax took {state} cents of every extra dollar.",
+    bar: (a) => {
+      const all = drawn(a, 'added').series[0].points;
+      return { total: 100, caption: `The width of this page is **every extra dollar** of property tax billed in ${f(a, 'schools').period.slice(-4)} compared with ${f(a, 'schools').period.slice(0, 4)}. The part for schools is blue.`, slices: all.map((p) => ({ value: p.value, label: p.label, answer: p.highlight, tip: [`${words(p.value, 'count')} cents`, p.label] })) };
+    },
   },
   'taxes-and-paychecks': {
     quick: 'In the past year, yes. Since 2019 they come out about even.',
