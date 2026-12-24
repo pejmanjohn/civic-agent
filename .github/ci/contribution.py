@@ -8,7 +8,7 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, documents, registry, source
+from engine import check, documents, privacy, registry, source
 from extract import TABLES, digest
 from report import FIX, LIMIT, validate
 
@@ -158,6 +158,10 @@ def review(event, names, result, output):
                 if file.name in FILES - set(TABLES) and file.is_file():
                     shutil.copyfile(file, dest / file.name)
             scripts.append(folder)
+    if privacy.text_problem(event["pull_request"].get("title") or ""):
+        for item in result["sources"]:
+            said = "The title of this pull request may hold a private person's name. Change it before merging, because it stays in the history."
+            item["warnings"] = [said, *item["warnings"]][:10]
     if scripts:
         print("digest=" + digest(scripts), file=output)
     engine = shared & {"engine", "registry", "records", "civic"}

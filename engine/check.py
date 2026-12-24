@@ -198,6 +198,7 @@ class _Checker:
         elif re.search(r"(?:^|-)(?:fy)?(?:19|20)?\d{2}(?:-|$)", name):
             self.fix("name", shown, None, "The folder name has a year in it.",
                      "Take the year out. Next year's numbers go in the same folder.")
+        self._id((shown, None), "The folder's name", name)
         self.place = registry.place(self.source.place) if self.source.place else None
         if self.place is None:
             now = registry.was(self.source.place)
@@ -243,10 +244,12 @@ class _Checker:
         if meta.get("year_ends") and not re.fullmatch(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", str(meta["year_ends"])):
             self.fix("source", *self.in_source('"year_ends"'), '"year_ends" isn\'t a day of the year.',
                      "Write the month and day, such as 06-30.")
+        if (meta.get("none") or meta.get("see")) and registry.place(str(meta.get("see") or "none")) is None:
+            self.fix("source", *self.in_source('"see"' if meta.get("see") else '"none"'), '"see" has to name the government that does this instead.',
+                     "Use its address, such as id/ada-county.")
+        if meta.get("added_by") and not re.fullmatch(r"(?=.{1,39}$)[A-Za-z0-9]+(-[A-Za-z0-9]+)*", str(meta["added_by"])):
+            self.fix("source", *self.in_source('"added_by"'), '"added_by" isn\'t a GitHub name.', "Use letters, numbers and single hyphens, as in your profile's address, or leave it out.")
         if meta.get("none"):
-            if not meta.get("see") or registry.place(str(meta["see"])) is None:
-                self.fix("source", *self.in_source('"none"'), '"see" has to name the government that does this instead.',
-                         "Use its address, such as id/ada-county.")
             if meta.get("measures"):
                 self.fix("source", *self.in_source('"none"'), "This says there is no such record, and also has figures.",
                          'Take out "none" or the figures.')
@@ -262,6 +265,7 @@ class _Checker:
             at = self.in_source(f'"{name}"')
             if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
                 self.fix("measure", *at, f'"{name}" can\'t be the name of a measure.', "Use small letters, numbers and _.")
+            self._id(at, "The name of a measure", name)
             for part in ("record", "label", "unit", "basis", "definition"):
                 if not m.get(part):
                     self.fix("measure", *at, f'The measure "{name}" has no "{part}".', WHAT[part])
@@ -317,6 +321,8 @@ class _Checker:
             if not name or name in self.documents:
                 self.fix("proof", shown, line, "Each document needs its own id.", 'Give it a short name, such as "book-2027".')
             self.documents[name] = doc
+            self._id((shown, line), "The id of a document", name)
+            self._quoted((shown, line), "id", name)
             url = doc.get("url")
             if not url:
                 self.fix("proof", shown, line, f"The document {name} has no url.", "Add the address of the file itself.")
@@ -544,6 +550,20 @@ class _Checker:
         self.fix("private", *at, f"{what} {problem}.",
                  'Take it out. If it is a company or a public office, add the exact words to "not_private" in source.json with how you know.')
 
+    def _id(self, at, what, id):
+        """An id is read as words, so a name can't hide behind hyphens."""
+        problem = None if self.older else privacy.text_problem(str(id), self.cleared) or privacy.text_problem(re.sub(r"[\W_]+", " ", str(id)).title(), self.cleared)
+        if problem:
+            self._private(at, what, problem)
+
+    def _quoted(self, at, what, said):
+        """Words copied from a document are printed on the site as well. They may take a side, because the document does."""
+        if HIDDEN.search(said) or MARKUP.search(said) or TO_A_MACHINE.search(said):
+            self.fix("words", *at, f'"{what}" has hidden characters, a link or an instruction in it.', "Copy only the words beside the number.")
+        problem = privacy.text_problem(said, self.cleared)
+        if problem:
+            self._private(at, f'"{what}"', problem)
+
     def _safe(self, label):
         return "a category" if privacy.text_problem(label, self.cleared) else label[:60]
 
@@ -644,6 +664,12 @@ class _Checker:
                 self.fix("entry", *at, "Each entry needs its own id." if not row["id"] else f'The id "{row["id"][:40]}" is used twice.',
                          "Use the publisher's own number if there is one.")
             seen.add(row["id"])
+            if row["record"] != "officials":
+                self._id(at, "The id of this entry", row["id"])
+                if not any(privacy.text_problem(row[p], self.cleared) for p in ("title", "text")):
+                    problem = privacy.text_problem(f"{row['title']} {row['text']}", self.cleared)
+                    if problem and not self.trusted:
+                        self._private(at, "The title and the text on this line, read together,", problem)
             place = registry.place(row["place"]) if row["place"] else None
             self._may_write(place, row["place"], at)
             if row["record"] not in (self.meta.get("records") or []):
@@ -754,6 +780,9 @@ class _Checker:
             old = ' It is called "sum_of" here.' if "sum_of" in item else ""
             self.fix("proof", shown, line, f'A total has no "adds_up".{old}', "Say which measure, period and category should add up to it.")
             return None
+        for part, said in {**item, **about}.items() if not self.older else ():
+            if isinstance(said, str):
+                self._quoted((shown, line), part, said)
         number = proof.printed_number(item.get("as_printed", ""))
         if number is None:
             self.fix("proof", shown, line, '"as_printed" isn\'t a number the way a document prints it.', 'Copy it exactly, such as "612,345", and put 1000 in "times" if the table is in thousands.')
