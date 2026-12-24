@@ -13,6 +13,9 @@ from pathlib import Path
 from unittest import mock
 
 os.environ["CIVIC_OFFLINE"] = "1"
+# Inside a Git hook these point every git command at the real repository.
+for name in [n for n in os.environ if n.startswith("GIT_")]:
+    del os.environ[name]
 
 from engine import check, documents, download, online, source
 
