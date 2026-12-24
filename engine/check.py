@@ -22,9 +22,6 @@ OLDER = Path(__file__).resolve().parent / "older.txt"
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
          "notes.json", "extract.py", ".DS_Store"}
 NEEDED = ("title", "publisher", "url", "records", "covers", "leaves_out", "retrieved")
-KNOWN = {*NEEDED, "updates", "next", "license", "measures", "year_ends", "beside", "added_by", "none", "see", "files",
-         "not_private", "was", "data_through"}
-MEASURE_KNOWN = {"record", "label", "unit", "basis", "definition", "same_as", "topic", "kind", "lists", "whose"}
 LENGTHS = {"title": 120, "publisher": 120, "covers": 300, "leaves_out": 300}
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\u00ad\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f]")
 MARKUP = re.compile(r"</?[a-zA-Z!]|\]\(|https?:|javascript:", re.I)
@@ -198,10 +195,10 @@ class _Checker:
         for name in NEEDED:
             if meta.get(name) in (None, "", []):
                 self.fix("source", self.json, None, f'"{name}" is missing.', WHAT[name])
-        for name in sorted(set(meta) - KNOWN):
-            if not self.trusted:
-                self.look("source-extra", *self.in_source(f'"{name}"'), f'"{name}" isn\'t a field civic.sh reads.',
-                          "Check its spelling in docs/format.md, or take it out.")
+        for file, data in (("source.json", meta), ("proof.json", self.source.proof), ("notes.json", self.source.notes)):
+            for name in sorted(set(_extras(data, source.SHAPES[file]))) if not self.trusted else ():
+                self.fix("source-extra", source.shown(self.folder / file), source.line_of(self.folder / file, f'"{name}"'),
+                         f'"{name}" isn\'t a field in docs/format.md, so nobody would check what it says.', "Check its spelling, or take it out.")
         for name in ("title", "publisher", "covers", "leaves_out", "updates", "license", "beside", "none"):
             if meta.get(name):
                 self._words(self.json, name, meta[name], LENGTHS.get(name, 200))
@@ -961,6 +958,20 @@ WHAT = {
     "basis": "Say what kind of number it is: " + ", ".join(records.BASES) + ".",
     "definition": "Say in one sentence what is counted and what isn't.",
 }
+
+
+def _extras(data, shape):
+    """Names of fields the format doesn't have, at any depth."""
+    if isinstance(shape, list):
+        for item in data or ():
+            yield from _extras(item, shape[0])
+    elif isinstance(shape, dict) and isinstance(data, dict):
+        for name, value in data.items():
+            inside = shape.get("*", shape.get(name))
+            if inside is None:
+                yield name
+            else:
+                yield from _extras(value, inside)
 
 
 def covers(owner, place) -> bool:
