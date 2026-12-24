@@ -1,0 +1,119 @@
+name: Run what a change brings
+on:
+  # Runs code from the pull request, so it has no secret, can't write, and waits for the owner's approval when the author is new here.
+  pull_request:
+    branches: [main]
+    paths: [.github/**, civic, engine/**, registry/**, records/**, site/**, mcp/**, evals/**, places/*/answers/**, places/*/stories/**, places/**/extract.py]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-${{ github.event.number }}
+  cancel-in-progress: true
+
+env:
+  CF_TELEMETRY_DISABLED: "1"
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  plan:
+    name: What to run
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      extract: ${{ steps.plan.outputs.extract }}
+      ci: ${{ steps.plan.outputs.ci }}
+      engine: ${{ steps.plan.outputs.engine }}
+      pages: ${{ steps.plan.outputs.pages }}
+      mcp: ${{ steps.plan.outputs.mcp }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: plan
+        run: python3 -I .github/ci/changed.py
+
+  extract:
+    name: extract.py makes the same tables
+    needs: plan
+    if: needs.plan.outputs.extract == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: trusted
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github/ci
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: proposed
+          fetch-depth: 2
+          persist-credentials: false
+      - run: python3 -I trusted/.github/ci/extract.py proposed
+
+  ci:
+    name: Tests of the workflows
+    needs: plan
+    if: needs.plan.outputs.ci == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s .github/ci
+
+  pages:
+    name: Data, answers and website
+    needs: plan
+    if: needs.plan.outputs.pages == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: ./civic build
+      - if: needs.plan.outputs.engine == 'yes'
+        env:
+          CIVIC_OFFLINE: "1"
+        run: |
+          python3 -m unittest discover -s engine/tests
+          python3 -m unittest discover -s registry
+          python3 -m unittest discover -s records
+      - working-directory: site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm run check:data
+          npm run check:pace
+          npm run check:stories
+          npm run check:text
+
+  mcp:
+    name: MCP with sample data
+    needs: plan
+    if: needs.plan.outputs.mcp == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - working-directory: mcp
+        run: |
+          npm ci --no-audit --no-fund
+          npm run check
+          npm test
