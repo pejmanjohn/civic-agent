@@ -15,7 +15,6 @@ from engine import download, records, registry, show, site, source, wanted
 EASE = {"csv": 1, "xlsx": 1, "xls": 1, "api": 1, "pdf": .5, "html": .5}      # Anything else has to be clicked through.
 BEST = 5
 ENOUGH_ASKED = 5
-ADDRESS = re.compile(r"[a-z0-9-]+(?:/[a-z0-9-]+)*")
 
 
 def notebook() -> Path:
@@ -41,14 +40,18 @@ def ask(path: str, **query) -> dict | None:
     return _plain(found) if isinstance(found, dict) else None
 
 
-def _named(given) -> bool:
-    """Does it have an address and nothing else for an id? The id goes into a line somebody will run."""
-    return isinstance(given, dict) and isinstance(given.get("id"), str) and bool(ADDRESS.fullmatch(given["id"])) and type(given.get("pull") or 0) is int
-
-
 def _item(given) -> dict | None:
-    """Something to take: a record in a place. None when it isn't one."""
-    return given if _named(given) and "/" in given["id"] else None
+    """A record in a place we know, or None. Its address goes into a line somebody will run, so nothing else may be in it."""
+    if not isinstance(given, dict) or not isinstance(given.get("id"), str) or type(given.get("pull") or 0) is not int:
+        return None
+    place, _, record = given["id"].rpartition("/")
+    return given if source.SOURCE_NAME.fullmatch(record) and registry.place(place) else None
+
+
+def _places(given) -> list:
+    """The places civic.sh asks us to choose from, by our own names for them."""
+    ids = [p.get("id") for p in given if isinstance(p, dict)] if isinstance(given, list) else []
+    return [p for p in (registry.place(id) for id in ids[:8] if isinstance(id, str)) if p]
 
 
 def _plain(data):
@@ -125,9 +128,10 @@ def hand_out(place: str | None = None, kind: str = "", token: str = "") -> tuple
     if before.get("id") and not same:
         ask("next", drop=before["id"], token=before.get("token"))
     given = ask("next", **{"for": place, "kind": kind, "token": token or (before.get("token") if same else "")})
-    if given and given.get("which"):
+    choices = _places((given or {}).get("which"))
+    if choices:
         return "\n".join(["More than one place has that name. Ask which one, then run the line beside it.", ""]
-                         + [f"  ./civic next {p.get('id')}    {p.get('name')}" for p in given["which"][:8] if _named(p)]), False
+                         + [f"  ./civic next {p.id}    {p.name}, {registry.place(p.state).name}" for p in choices]), False
     take = _item((given or {}).get("take"))
     if take:
         _keep(**{"for": place, "kind": kind, "id": take["id"], "token": take.get("token"), "until": take.get("held_until")})

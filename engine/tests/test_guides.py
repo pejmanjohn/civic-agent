@@ -48,7 +48,7 @@ class Guides(unittest.TestCase):
 
     def test_github_comes_last(self):
         text = (ROOT / ADD).read_text(encoding="utf-8")
-        steps = [text.index(words) for words in ("./civic next ", "./civic new ", "./civic check --online", "./civic preview", "./civic verify", "./civic ready --send", "./civic send ", "./civic next --check")]
+        steps = [text.index(words) for words in ("./civic next ", "./civic new ", "./civic check --online", "./civic preview", "./civic verify", "./civic send ", "./civic next --check")]
         self.assertEqual(steps, sorted(steps))
 
 

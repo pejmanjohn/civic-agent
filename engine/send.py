@@ -239,7 +239,7 @@ def send(result, seen, job: str = "", credit: str = "", agent: str = "", second:
     except SignedOut:
         raise Stop(f"GitHub's sign-in has run out. {so_far[-1]} Next: gh auth login --hostname github.com --web\nThen: {again}") from None
     except Refused as error:
-        raise Stop(f"GitHub said no: {error}. {so_far[-1]} Your work is saved here. When that is settled, run the same line again:\n  {again}") from None
+        raise Stop(f"{'Git' if str(error).startswith(('fatal', 'error')) else 'GitHub'} said no: {str(error).rstrip('.')}. {so_far[-1]} Your work is saved here. When that is settled, run the same line again:\n  {again}") from None
 
 
 def _deliver(result, seen, me, mine, job, credit, agent, replace, so_far) -> str:
@@ -272,7 +272,7 @@ def _deliver(result, seen, me, mine, job, credit, agent, replace, so_far) -> str
     _git("update-ref", f"refs/civic/sent/{s.id}", tip)
     page = _open(s, _title(s, now), _text(result, seen, job, agent), f"{me['login']}:{branch}", mine)
     hand.done_with(s.id)
-    return _ending(result, page, bool(mine), bool(now))
+    return _ending(result, page, "Sent" if not mine else "Sent again" if len(so_far) > 1 else "Already sent, and nothing has changed since", bool(now))
 
 
 def _ready_words(result) -> str:
@@ -293,10 +293,15 @@ def _not_yet(s, ready, missing, asks, again) -> str:
                       f"It can wait. places/{s.id}/ stays as it is, and that line sends it any day."])
 
 
+def lists_payees(s) -> bool:
+    """Does this source hold a list of who got paid, whatever its folder is called?"""
+    said = {s.record, *(s.meta.get("records") or []), *(m.get("record") for m in s.measures.values()), *(e["record"] for e in s.entries)}
+    return "payments" in said or any(m.get("lists") == "payees" for m in s.measures.values())
+
+
 def _allowed(s):
     """Two kinds of record can name private people or cover the country, so only somebody who can merge adds them."""
-    payees = "payments" in {s.record, *(s.meta.get("records") or []), *(m.get("record") for m in s.measures.values()), *(e["record"] for e in s.entries)} \
-        or any(m.get("lists") == "payees" for m in s.measures.values())
+    payees = lists_payees(s)
     if not payees and not s.id.startswith("us/"):
         return
     if not (_gh(f"repos/{github.REPO}").get("permissions") or {}).get("push"):
@@ -542,11 +547,11 @@ def _page(s) -> str:
     return f"{site.HOME}/{s.place}"
 
 
-def _ending(result, page, updated, published) -> str:
+def _ending(result, page, done, published) -> str:
     s, live = result.source, hand.ask("live.json") or {}
     counts = live.get("counts") if isinstance(live.get("counts"), dict) else {}
     place = registry.place(s.place)
-    lines = [f"{'Sent again' if updated else 'Sent'}. {page}"]
+    lines = [f"{done}. {page}"]
     if result.figures or s.entries:
         lines += [f"The page changes when it goes in: {_page(s)}" if published else f"In a few minutes {place.name} shows on the map as being added: {_page(s)}",
                   "Next a machine opens the document and looks for each number. Then somebody else reads it. "

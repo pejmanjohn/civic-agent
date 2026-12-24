@@ -87,11 +87,11 @@ class Sending(Case):
         self.write()
         self.send()
         first = self.hub.branch(f"add/{NAME}")
-        self.assertIn("Sent again.", self.send())
+        self.assertIn("Already sent, and nothing has changed since.", self.send())
         self.assertEqual((self.hub.branch(f"add/{NAME}"), len(self.pulls())), (first, 1))
         self.meta["covers"] = "What the council approved for three departments and one transfer, 2026 and 2027."
         self.write()
-        self.send()
+        self.assertIn("Sent again.", self.send())
         self.assertEqual(len(self.pulls()), 1)
         self.assertIn("one transfer", self.pulls()[0]["body"])
         self.assertEqual(self.pulls()[0]["body"].count(send.START), 1)
