@@ -287,6 +287,7 @@ Five quick questions. Every answer is on this page.
 
 ## Dates and other fixed labels
 
+- age 18
 - June 6, 2024
 - June 30, 2026
 - April 2024 to March 2025
@@ -312,7 +313,7 @@ Five quick questions. Every answer is on this page.
 - 100,000
 - 10.1 children
 - target of 6
-- 1,000 children
+- 1,000 years
 - 10%
 - June 2029
 - 10 years
