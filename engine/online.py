@@ -10,6 +10,7 @@ import tempfile
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from decimal import Decimal
 from functools import lru_cache
 from html.parser import HTMLParser
@@ -70,6 +71,8 @@ def check(result: Result) -> dict:
                 if line:
                     say("look", "cover", f'"{name}"', f"The first pages of {name} call it a proposal" + ("." if orders else f": \"{' '.join(line.split())[:120]}\""),
                         "Use the adopted budget, or say in approved_by when this one passed.")
+        if s.meta.get("year_ends") and s.place != "us":
+            _year_end(paths, s.meta["year_ends"], say)
         for n, want in enumerate(result.wants):
             if want.doc in paths:
                 evidence["lines"][n] = _look(want, paths[want.doc], Path(folder), s, say, evidence)
@@ -330,6 +333,7 @@ def _on_page(want, path, spot, s, say, evidence):
         say("look", "unseen", want.line, f"{want.printed} for \"{want.says}\" can't be seen on {f'page {number}' if pdf else 'that page'}. The file holds it as text that isn't shown, and a program reads it.",
             "Open the document and read the number with your own eyes.")
     where = "The page" if not pdf else f"Page {number}"
+    _row_says(want, lines, n, start, end, where, s, say)
     times = Decimal(str(want.spot.get("times", 1)))
     mine_is_long = abs(proof.printed_number(want.printed)[0]) >= 1_000_000
     for words, size, said in ((THOUSANDS, 1000, "thousands"), (MILLIONS, 1_000_000, "millions")):
@@ -347,6 +351,24 @@ def _on_page(want, path, spot, s, say, evidence):
     else:
         _heading(want, str(spot["column"]), s, say)
     return " ".join(lines[n].split())[:200]
+
+
+def _row_says(want, lines, n, start, end, where, s, say):
+    """What stands right beside or above the number: a minus sign, another year, or the word proposed."""
+    left, right = lines[n][:start], lines[n][end:]
+    if want.number > 0 and ((left.rstrip(" $").endswith("(") and right.lstrip().startswith(")"))
+                            or re.search(r"(?:^|\s)[−-]\$?$", left)):
+        say("look", "sign", want.line, f"{where} appears to show a negative number for {want.printed}.",
+            "Check for parentheses or a minus sign. Keep the sign in both the table and the proof.")
+    if want.period.startswith("FY"):
+        year = re.match(r"\s*((?:19|20)\d\d)[-/](\d\d)\s", lines[n])
+        if year and (int(year[1]) + 1) % 100 == int(year[2]) and want.period != f"FY{int(year[1])+1}":
+            say("look", "row-year", want.line, f'{where} lists {want.printed} on the row for {year[0].strip()}, '
+                f'but the figure says {want.period}.', "Check the row label and the year the period ends.")
+    if s.measures[want.measure].get("basis") == "enacted_budget" and any(
+            re.fullmatch(r"\s*\(?proposed\)?\s*", line, re.I) for line in lines[max(0, n-3):n]):
+        say("look", "proposal", want.line, f'{where} says "proposed" just above {want.printed}.',
+            "Check that this line was adopted. Otherwise use the approved amount or mark it proposed.")
 
 
 class _Unshown(HTMLParser):
@@ -390,13 +412,21 @@ def gives_orders(said):
 
 def _orders(path, spots, folder):
     """What a document hides from a person or says to an AI, or None. In a zip, only the files the proof uses."""
+    try:
+        files = {_inside(path, spot, folder)[0] for spot in spots} if documents.kind(path) == "zip" else {path}
+    except (documents.CannotRead, documents.NotThere):
+        return None      # Its numbers couldn't be read either, and that is said.
+    return next(filter(None, map(_file_orders, files)), None)
+
+
+@lru_cache(maxsize=64)
+def _file_orders(path):
     what = documents.kind(path)
     try:
-        files = {_inside(path, spot, folder)[0] for spot in spots} if what == "zip" else {path}
-        said = [documents.cells(p) if documents.kind(p) == "xlsx" else documents.text(p) for p in files]
-    except (documents.CannotRead, documents.NotThere, subprocess.TimeoutExpired):
-        return "has text the checker couldn't read" if what == "pdf" else None      # For another kind, its numbers couldn't be read either, and that is said.
-    return "contains hidden text or instructions for a program" if any(map(gives_orders, said)) else None
+        said = documents.cells(path) if what == "xlsx" else documents.text(path)
+    except (documents.CannotRead, subprocess.TimeoutExpired):
+        return "has text the checker couldn't read" if what == "pdf" else None
+    return "contains hidden text or instructions for a program" if gives_orders(said) else None
 
 
 def _try_page(path, number):
@@ -404,6 +434,23 @@ def _try_page(path, number):
         return documents.page(path, number)
     except (documents.NotThere, documents.CannotRead):
         return ""
+
+
+def _year_end(paths, expected, say):
+    for name, path in paths.items():
+        if documents.kind(path) != "pdf":
+            continue
+        end = re.search(r"\bfiscal year end(?:ed|ing)\s+([a-z]+ \d{1,2},? \d{4})\b", _try_page(path, 1), re.I)
+        if not end:
+            continue
+        try:
+            day = datetime.strptime(end[1].replace(",", ""), "%B %d %Y").strftime("%m-%d")
+        except ValueError:
+            continue
+        if day != expected:
+            say("look", "year-end", f'"{name}"', f'The cover says "{end[0]}" but year_ends is {expected}.',
+                "Check the fiscal year end in source.json against the report.")
+            break
 
 
 def _nearest(found, lines, near):
@@ -525,9 +572,12 @@ def _by_first_word(state, kind):
     return found
 
 
-def _whose_name(cell, place):
-    """Another government of the same kind that this cell names, or None."""
-    listed = _by_first_word(place.state, place.kind)
+SCHOOL = re.compile(r"\b(?:[cu]?isd|school district)$", re.I)
+
+
+def _whose_name(cell, place, kind):
+    """Another government of this kind that the cell names, or None."""
+    listed = _by_first_word(place.state, kind)
     near = (p for word in registry._short(registry.slug(cell)).split("-") for p in listed.get(word, ()))
     return next((p for p in near if p.id != place.id and _says_name(cell, p)), None)
 
@@ -535,16 +585,19 @@ def _whose_name(cell, place):
 def _misnamed(matched):
     """Rows that carry another government's name, and rows that only spell ours another way, or None when no column
     names the governments. The column that names the most of them is the one to read."""
-    names = Counter(k for place, row in matched[:300] for k, v in row.items() if k and _says_name(v, place))
+    some = matched[::len(matched) // 100 + 1]
+    names = Counter(k for place, row in some for k, v in row.items() if k and re.search("[A-Za-z]{2}", str(v)) and _says_name(v, place))
     column, times = (names.most_common(1) or [("", 0)])[0]
-    if times * 2 < len(matched[:300]):
+    if times * 2 < len(some):
         return None
     wrong, spelled = [], []
     for place, row in matched:
         cell = " ".join(str(row.get(column, "")).split())
-        if not _says_name(cell, place):
-            other = _whose_name(cell, place)
-            (wrong if other else spelled).append((_squeeze(cell)[:40], place.id, other.id if other else ""))
+        kind = "school" if SCHOOL.search(cell) else place.kind
+        if kind != place.kind or not _says_name(cell, place):
+            other = _whose_name(cell, place, kind)
+            names = other.id if other else "a school district" if kind != place.kind else ""
+            (wrong if names else spelled).append((_squeeze(cell)[:40], place.id, names))
     return wrong, spelled
 
 
@@ -557,7 +610,7 @@ def _say_misnamed(matched, by_hand, say):
     for rule, rows, says in (("replay-names", found[0], "matched to a government whose name isn't in the row"), ("replay-spelled", found[1], "spelled another way than here")):
         if rows:
             say("look", rule, '"replay"', f"{len(rows):,} row{'s are' if len(rows) != 1 else ' is'} {says}, such as "
-                + ", ".join(f'"{cell}" to {place}' + f", and that names {other}" * bool(other) for cell, place, other in rows[:3]) + ".", "Look at each of these.")
+                + ", ".join(f'"{cell}" to {place}' + f", and that names {names}" * bool(names) for cell, place, names in rows[:3]) + ".", "Look at each of these.")
 
 
 def _plain(name):
@@ -741,6 +794,8 @@ def _item(row, text, path, say, seen):
     number = entries.page(row["where"])
     spot = f"page {number} of {row['doc']}" if number else row["doc"]
     vote = entries.vote(row["text"])
+    if vote and number and documents.kind(path) == "pdf":
+        _meeting(row, path, say)
     names = [(side, name) for side, listed in (vote.names if vote else {}).items() for name in listed]
     start, end = _tally(vote, names, text) if vote else (0, 0)
     around = _squeeze(text[max(0, start - 600):end + 1500] if end else text)
@@ -777,6 +832,20 @@ def _item(row, text, path, say, seen):
         seen["found"] += found
         if not found:
             say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "If the title is in your own words, that's fine. A reviewer has to read it.", row.file)
+
+
+def _meeting(row, path, say):
+    """Do these minutes start with another date than the item says?"""
+    header = "\n".join(_try_page(path, 1).splitlines()[:10])
+    dates = set(re.findall(r"\b[A-Z][a-z]+ \d{1,2}, \d{4}\b", header))
+    if len(dates) == 1 and re.search(r"\bminutes\b", header, re.I):
+        try:
+            meeting = datetime.strptime(dates.pop(), "%B %d, %Y").date().isoformat()
+        except ValueError:
+            meeting = None
+        if meeting and meeting != row["date"]:
+            say("look", "meeting-date", row.line, f'The minutes start with {meeting}. This entry says {row["date"]}.',
+                "Check the meeting date against the first page, including the year.", row.file)
 
 
 def _tally(vote, names, text):

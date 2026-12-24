@@ -1,6 +1,7 @@
 """What a machine can check about a source folder without opening the official document."""
 from __future__ import annotations
 
+import calendar
 import hashlib
 import json
 import os
@@ -296,6 +297,23 @@ class _Checker:
             for part, most in (("label", 80), ("definition", 200)):
                 if m.get(part):
                     self._words(self.json, part, m[part], most)
+            if not self.trusted:
+                self._fits(name, m, at)
+
+    def _fits(self, name, m, at):
+        """Do the label, the unit and the kind of number go together?"""
+        basis, unit = m.get("basis"), m.get("unit")
+        if basis in ("enacted_budget", "proposed_budget") and re.search(
+                r"\b(?:spent|actual (?:spending|expenditures)|paid out)\b", m.get("label") or "", re.I):
+            self.look("budget-label", *at, f'The label for "{name}" describes spending that happened, but this is a budget.',
+                      "Say what was approved or proposed. Use a spending report for what was spent.")
+        if (basis == "count" and unit == "usd") or (basis in ("enacted_budget", "proposed_budget", "levy",
+                "payment", "contract", "filed_actual") and unit == "count"):
+            self.look("unit", *at, f'Check the unit for "{name}". Its basis is {basis} and its unit is {unit}.',
+                      "Compare the heading with the measure. Use usd for dollars and a count unit for people or things.")
+        if basis == "context" and unit == "usd" and re.match(r"(?:the )?(?:share|percentage|percent)\b", m.get("definition") or "", re.I):
+            self.look("unit", *at, f'The definition for "{name}" describes a share, but the unit is dollars.',
+                      "Check whether the table gives a dollar amount or a percent.")
 
     # Documents and addresses
 
@@ -464,6 +482,8 @@ class _Checker:
                 self.look("parts", *at, f"The categories for {key[0]}, {key[2]} add up to {proof.money(parts[key], 'usd')}, "
                           f"more than their total, {proof.money(value, 'usd')}.", "Look for a subtotal counted with its parts.")
         if not self.trusted:
+            self._coverage(periods)
+            self._rate_parts(keep)
             self._same_years(keep)
             self._shared_rates(keep)
             self._gaps(keep)
@@ -474,6 +494,25 @@ class _Checker:
                               'Add "year_ends" to source.json, such as "09-30".')
 
     _has_through = False
+
+    def _coverage(self, periods):
+        if not periods or any(t == "biennium" for t, _ in periods):
+            return
+        years = {_year(kind, period) for kind, period in periods}
+        covers = self.meta.get("covers") or ""
+        end = self.meta.get("year_ends")
+        if end and re.fullmatch(r"(0[1-9]|1[0-2])-\d\d", end) and all(t == "fiscal_year" for t, _ in periods) and not any(
+                row[2] == "partial" for row in self.result.values.values()):
+            month = re.search(r"\b(?:year ends? (?:in )?|through )([A-Za-z]+) (?:\d{4}|\d\d?)\b", covers, re.I)
+            if month and month[1].title() in calendar.month_name and month[1].title() != calendar.month_name[int(end[:2])]:
+                self.look("end-month", *self.in_source('"year_ends"'), f'"covers" says {month[0]}, but year_ends is {end}.',
+                          "Check the last day of the fiscal year and correct the date or description.")
+        for start, end in re.findall(r"\b(?:FY)?((?:19|20)\d\d)\s+(?:to|through)\s+(?:FY)?((?:19|20)\d\d)\b", covers, re.I):
+            if int(start) < min(years) or int(end) > max(years) + int(any(t == "school_year" for t, _ in periods)):
+                self.look("coverage", *self.in_source('"covers"'), f'"covers" says {start} to {end}. The table runs from '
+                          f'{self.result.periods[0]} to {self.result.periods[-1]}.',
+                          "Give the years loaded here or add the missing figures.")
+                break
 
     def _may_write(self, place, place_id, at):
         if HIDDEN.search(place_id):
@@ -623,6 +662,33 @@ class _Checker:
                       f"{' and '.join(who[:4])} have the same number in {period}, to the last digit: {value}.",
                       "The official file may have copied one into the other. Look at last year's file, its other columns or their own websites.")
 
+    def _rate_parts(self, values):
+        """Only compare parts of a tax rate if this table usually adds them up."""
+        rates = {name for name, m in self.source.measures.items() if m.get("basis") == "levy" and m.get("unit") == "percent"}
+        if not rates:
+            return
+        groups = defaultdict(dict)
+        for (place, name, category, kind, period), (value, line, status, *_) in values.items():
+            if name in rates and status != "partial":
+                group = groups[place, name, kind].setdefault(period, {})
+                group[category] = (_number(value), line)
+        for (place, name, _), years in groups.items():
+            matched, off = 0, []
+            for period, figures in years.items():
+                if "" not in figures or len(figures) < 2:
+                    continue
+                total, line = figures[""]
+                parts = sum(v for c, (v, _) in figures.items() if c)
+                if len(figures) >= 3 and parts == total and total > 0:
+                    matched += 1
+                elif total > 0 and abs(parts - total) > total / 100:
+                    off.append((period, line, total, parts))
+            if matched >= 3 and len(off) == 1:
+                period, line, total, parts = off[0]
+                self.look("rate-parts", source.shown(self.folder / "figures.csv"), line,
+                          f"{place}, {name}: the parts add up in {matched} other years. In {period} they give {parts}% against {total}%.",
+                          "Check for missing or repeated categories and confirm the total rate.")
+
     def _gaps(self, values):
         years = defaultdict(set)
         for (place, name, category, kind, period) in values:
@@ -729,6 +795,13 @@ class _Checker:
 
     def _vote(self, row, at):
         vote = entries.vote(row["text"]) if row["record"] != "officials" else None
+        if vote and vote.names and not re.search(r"two.thirds|supermajority|requires?|required", row["text"], re.I):
+            outcome = re.search(r"\b(passed|failed|adopted|rejected),?\s+" + entries.TALLY.pattern, row["text"], re.I)
+            if outcome and (vote.yes, vote.no) == (int(outcome[2]), int(outcome[3])) and vote.yes != vote.no:
+                passed = outcome[1].lower() in ("passed", "adopted")
+                if passed != (vote.yes > vote.no):
+                    self.look("vote-outcome", *at, f'This says "{outcome[0]}". The outcome and the majority disagree.',
+                              "Check the motion and the vote in the minutes. Say if a special majority was required.")
         for side, count in (("yes", vote.yes), ("no", vote.no)) if vote else ():
             named = len(vote.names.get(side, ()))
             if named and named != count:
@@ -851,6 +924,7 @@ class _Checker:
             return
         totals = [w for w in self.wants if w.kind == "total"]
         checks = [w for w in self.wants if w.kind == "check"]
+        self._samples(totals, checks, shown)
         adds = any(m.get("unit") not in records.CANNOT_ADD for m in self.source.measures.values())
         need = (min(2, self.result.figures) if adds else 0, min(5 if adds else 10, self.result.figures))
         if len({(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in totals}) < need[0]:
@@ -893,6 +967,20 @@ class _Checker:
                 self.fix("proposal", shown, source.line_of(self.folder / "proof.json", f'"{doc_id}"'),
                          f"The document {doc_id} seems to be a proposal, and its figures are labeled as approved.",
                          'Use the adopted budget. If this is the one that passed, add "approved_by" to the document, such as "Ordinance 45-26, September 16, 2026", and its address in "approved_url" if there is one.')
+
+    def _samples(self, totals, checks, shown):
+        """Do the printed numbers speak for the right year, and for more than one page?"""
+        for w in totals:
+            other = self.elsewhere.get(w.measure, {}).get(w.number)
+            if (w.matches and w.category == "*" and other and other[:2] == (w.place, "") and other[2] != w.period
+                    and not any(k[:3] == (w.place, w.measure, "") and k[4] == w.period for k in self.result.values)):
+                self.look("total-year", shown, w.line, f"The parts for {w.period} match the total row for {other[2]}.",
+                          "Check the period on the total row in figures.csv.")
+        pages = {(w.doc, w.spot.get("page")) for w in checks}
+        if (not self.trusted and len(pages) == 1 and len(checks) >= 5 and len(checks) < self.result.figures
+                and checks[0].spot.get("page") and any(w.spot.get("page") and (w.doc, w.spot["page"]) not in pages for w in totals)):
+            self.look("sample-pages", shown, None, "All the single figures are from one page. The totals use other pages.",
+                      "Include figures from other pages too if the table spans several pages.")
 
     # What was published before
 

@@ -18,6 +18,20 @@ def _doubts(result):
     return sorted((f for f in result.looks if f.rule not in MILD and f.rule != "changed"), key=lambda f: rank.get(f.rule, len(rank)))
 
 
+def _few(findings, most):
+    """No more than this many lines of one kind, so ten small things can't bury a large one."""
+    seen, said = {}, []
+    for f in findings:
+        seen.setdefault(f.rule, []).append(f)
+    for f in findings:
+        same = seen[f.rule]
+        at = next(n for n, other in enumerate(same) if other is f)
+        if at < most:
+            left = len(same) - most
+            said.append(f"{f.where}: {f.says}" + f" ({left} more like this.)" * (at == most - 1 and left > 0))
+    return said
+
+
 def data(result, evidence: dict | None) -> dict:
     s = result.source
     place = registry.place(s.place) if s.place else None
@@ -42,7 +56,7 @@ def data(result, evidence: dict | None) -> dict:
         "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": " ".join(filter(None, (d.get("official"), d.get("official_url")))), "approved_by": " ".join(filter(None, (d.get("approved_by"), d.get("approved_url")))),
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
         "totals": totals, "samples": samples[:10], "entries": items, "words": _words(s, result), "cleared_names": len(s.meta.get("not_private") or {}),
-        "warnings": [f"{f.where}: {f.says}" for f in _doubts(result)], "noted": [f"{f.where}: {f.says}" for f in result.looks if f.rule in MILD],
+        "warnings": _few(_doubts(result), 3), "noted": _few([f for f in result.looks if f.rule in MILD], 1),
         "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
         "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
     }
