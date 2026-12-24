@@ -5,6 +5,8 @@
     "dev": "cf dev",
     "check": "tsc --noEmit",
     "load": "node scripts/load.mjs",
+    "test:intent": "node --test test/intent.mjs",
+    "test:states": "node --test test/states.mjs",
     "test:places": "python3 -I test/questions.py",
     "test": "node test/run.mjs",
     "fixture": "python3 -B test/fixture.py && node scripts/load.mjs --fixture",

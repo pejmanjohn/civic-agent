@@ -1,10 +1,10 @@
 import { bindings, defineConfig } from "cf/config";
-import { databases } from "./scripts/local.ts";
+import { databases, paired } from "./scripts/local.ts";
 
 const data = Object.fromEntries(
   Object.entries(databases).flatMap(([code, pair]) => [
     ["DB_" + code, bindings.d1({ id: pair.lookups })],
-    ["ANALYTICS_" + code, bindings.d1({ id: pair.queries })],
+    ...(paired(code) ? [["ANALYTICS_" + code, bindings.d1({ id: pair.queries })]] : []),
   ]),
 );
 

@@ -107,7 +107,7 @@ outside,,King County property tax,wa/king-county|tx/king-county,taxes,Offer both
 outside,,New York spending,ny|ny/new-york,spending,Distinguish state and city.
 outside,,DC budget,dc,budget,Do not use Washington State.
 outside,,"Washington, D.C. taxes",dc,taxes,Do not use Washington State.
-outside,,Navajo Nation council meetings,tribes/navajo-nation-arizona-new-mexico-utah,meetings,"Tribal government, no state substitution."
+outside,,Navajo Nation council meetings,tribes/navajo-nation,meetings,"Tribal government, no state substitution."
 outside,,"Where can I read the Marfa, Texas budget?",tx/marfa,budget,Official link or say missing.
 outside,,"What has Boise, Idaho approved for next year?",id/boise,budget,Separate approval from actual spending.
 outside,,"Who runs the jail in Ada County, ID?",id/ada-county,services,Service record or gap.

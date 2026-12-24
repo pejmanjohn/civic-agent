@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { page } from "../../site/scripts/place.mjs";
 
 const base = process.env.TEST_SITE ?? "http://127.0.0.1:8797";
@@ -19,7 +19,16 @@ for (const id of [
   "la/new-orleans",
   "mo/kansas-city",
   "az/phoenix",
+  "id/pocatello",
+  "or/eugene",
+  "tx/alpine",
 ]) {
+  if (existsSync(dir + "/" + id + ".html")) {
+    const page = await fetch(base + "/" + id);
+    assert.equal(page.status, 200, id);
+    assert.equal(await page.text(), load(id + ".html"), id);
+    continue;
+  }
   const near = JSON.parse(load("near/" + id.split("/")[0] + ".json"));
   const expected = await page(id, template, near);
   assert.ok(expected);

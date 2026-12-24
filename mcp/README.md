@@ -8,6 +8,8 @@ Use Node.js 24 and Python 3.11 or newer. Run these commands from `mcp/`. The loc
 
 ```sh
 npm ci
+npm ci --prefix ../site
+npm run build:fast --prefix ../site
 npm run load
 npm run dev
 ```
@@ -15,9 +17,9 @@ npm run dev
 Open <http://127.0.0.1:8797/>. The MCP endpoint is `http://127.0.0.1:8797/mcp`. Connect an MCP client to that URL. An ordinary browser GET returns 405.
 
 - Build the database, checked answers and site data first. The loader reads the actual payee paths in `../build/site/payments` and checks each payee against the publishing policy. A missing privacy label or unpublished name stops the import. For an isolated synthetic dataset, use `npm run fixture`.
-- Build the data with [the engine](../docs/build.md). The loader discovers two-letter database names in `../build`. For a change to one database, including its checked answers, use `node scripts/load.mjs --local wa` or `node scripts/load.mjs --local us`. Set `MCP_LOCAL_STATE` for a separate local directory when loading and serving.
+- Build the data with [the engine](../docs/build.md). The loader discovers two-letter database names in `../build`. For a change to one database, including its checked answers, use `node scripts/load.mjs --local wa` or `node scripts/load.mjs --local us`. Set `MCP_BUILD` to read another build folder and `MCP_LOCAL_STATE` for a separate local directory when loading and serving. Set `SITE_DIR` to that build’s site output.
 - Stop the dev server before loading. Both commands replace the local D1 tables. If a load stops partway through, repeat it before starting the Worker.
-- [Vite](vite.config.ts) serves `../site/dist` when it contains an index page. Otherwise it uses [a local placeholder](placeholder/index.html). Restart after building the site. [Route rules](src/routes.ts) link each figure to its place, school, district, state, vendor or source page.
+- [Vite](vite.config.ts) serves `../site/dist` when it contains an index page. Otherwise it uses [a local placeholder](placeholder/index.html). The placeholder has no place cards. Build the site after every data change and restart the Worker. [Route rules](src/routes.ts) link each figure to its place, school, district, state, vendor or source page.
 - `npm run dev` uses `cf dev` on loopback. `npm run build` runs `cf build` and writes local output under `.cloudflare/output/`. Neither publishes anything.
 
 Read a place card from `GET /<place>.json` (for example `/id/boise.json`) with its facts, coverage, nearby governments, leads and sources. It supports cross-origin reads and caches successful replies for one day.
@@ -126,7 +128,9 @@ The test runner loads an isolated fixture under `.local/test-state` and starts `
 
 | Command | Check |
 | --- | --- |
-| `npm run test:pages` | Compare 12 Worker responses with the site renderer and verify Washington comparison data. Set `TEST_SITE` and `SITE_DIR` to the local origin and site build. |
+| `npm run test:pages` | Compare dynamic Worker responses with the site renderer, check prebuilt place pages and verify Washington comparison data. Set `TEST_SITE` and `SITE_DIR` to the local origin and site build. |
+| `npm run test:states` | Check Amherst, Austin, Houston ISD and Boise when those records are present. |
+| `npm run test:intent` | Check ambiguous names, comparisons, emergencies, private votes and evidence selection. |
 | `npm run test:places` | Check 100 landscape and 40 outside questions against the built national database. Set `TEST_URL` to your local MCP endpoint. |
 | `npm run test:real` | Source values and five timed client calls per example |
 | `npm run test:answers` | Check every finished question against the loaded search and fetch results |
@@ -149,12 +153,12 @@ The Worker accepts one JSON-RPC object up to 16 KiB per POST at `/mcp` or `/mcp/
 
 Cloudflare rate limit bindings count requests per IPv4 address or IPv6 /64 per minute per location. The limits are 120 requests, 30 combined rank and query calls and 6 large SQL calls. The [documented Anthropic connector networks](https://platform.claude.com/docs/en/api/ip-addresses), `160.79.104.0/21` and `153.61.216.0/21`, share higher limits of 240, 60 and 8 respectively per address. Only Cloudflare's edge-set client IP qualifies. Forwarded headers and client names do not qualify. Worker subrequests do not receive the higher limit.
 
-Large SQL calls use more than three base reads or a combined input above one small allowance (300 figure rows, 600 raw payment rows or 500 vendor candidates, prorated). The loader records indexed slice sizes so the Worker can refuse oversized reads before sorting or grouping. Windows and extra joins reduce the available budget on large payments. SQL and rankings use a separate D1 binding so their queue cannot block lookups. Rate limits are approximate and local to a Cloudflare location. They are not a global spending cap. The [paid D1 read price](https://developers.cloudflare.com/d1/platform/pricing/) after the monthly allowance is $0.001 per million rows. Multiply rows read per call by calls per minute and 60, then divide by one billion for marginal dollars per hour.
+Large SQL calls use more than three base reads or a combined input above one small allowance (300 figure rows, 600 raw payment rows or 500 vendor candidates, prorated). The loader records indexed slice sizes so the Worker can refuse oversized reads before sorting or grouping. Windows and extra joins reduce the available budget on large payments. For Washington and national data, SQL and rankings use a separate D1 binding so their queue cannot block lookups. Rate limits are approximate and local to a Cloudflare location. They are not a global spending cap. The [paid D1 read price](https://developers.cloudflare.com/d1/platform/pricing/) after the monthly allowance is $0.001 per million rows. Multiply rows read per call by calls per minute and 60, then divide by one billion for marginal dollars per hour.
 
 SQL input is limited to 2,400 characters, 240 tokens, 24 opening parentheses, 30 commas and 10 levels of nesting. One statement can have six SELECT scopes and seven base reads, including at most four figures reads and one raw payments read. Results stop at 100 rows or 12,000 bytes including row links. The overall tool text limit is 20,000 bytes before MCP framing. A four-second response timeout cannot cancel a D1 statement. CPU time is separately capped in [cloudflare.config.ts](cloudflare.config.ts).
 
 ## Database versions
 
-[The loader](scripts/load.mjs) copies each database into two D1 bindings, one for lookups and one for SQL and rankings. It replays the checked answers, validates payee privacy, checks counts and payment cents, and rebuilds indexes and the national figures view. Use `node scripts/load.mjs --hash us` to print the first twelve hexadecimal characters of the import digest. This command uses local files only.
+[The loader](scripts/load.mjs) uses two D1 bindings each for Washington and the United States. Other states share one binding between lookups and analysis. The national import excludes cards, coverage, links, local sources, local measures and local entries. Local records come from the state databases. The site supplies coverage and sources in 64 card files per state under `/cards`, and neighbors under `/near`. It replays the checked answers, validates payee privacy, checks counts and payment cents, and rebuilds indexes and the national figures view. Use `node scripts/load.mjs --hash us` to print the first twelve hexadecimal characters of the import digest. This command uses local files only.
 
 The [publisher](scripts/publish.mjs) supplies `PUBLIC_MONEY_LIVE=1` and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. The remote loader accepts only the matching `civic-<code>-<digest>-lookups` or `civic-<code>-<digest>-rankings` database. Each batch records its step in the same transaction so an interrupted import can resume. Never change a live database in place.

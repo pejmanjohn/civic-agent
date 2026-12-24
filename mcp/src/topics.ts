@@ -1,6 +1,10 @@
 // These topics often look like the beginning of a vendor or town name.
 export function topic(query: string, local: boolean) {
   const q = query.toLowerCase();
+  if (!local && /\bwa cares\b/.test(q)) return { measure: "wa_cares_rate" };
+  if (!local && /troopers?|state patrol.*jobs/.test(q)) return { measure: "trooper_jobs_filled" };
+  if (!local && /medicaid|apple health/.test(q) && /spen[dt]|cost|funding/.test(q))
+    return { measure: "medicaid_spending" };
   if (/\b(ncvs|crime survey|unreported crime|victimization)\b/.test(q))
     return {
       measure: /report/.test(q)

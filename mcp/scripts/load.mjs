@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -24,7 +24,7 @@ if (!mode || (fixture && !target)) {
 }
 const { lookups: localId, queries: sqlId } = localPair(code);
 const national = code === "us";
-const folder = (mode === "--local" && process.env.MCP_BUILD) || "../build";
+const folder = process.env.MCP_BUILD || "../build";
 const path = fixture ? (national ? ".local/us.db" : ".local/fixture.db") : join(folder, code + ".db");
 const db = new DatabaseSync(path, { readOnly: true });
 const names = new DatabaseSync(":memory:");
@@ -42,19 +42,44 @@ const snapshot =
       );
 if (code === "wa" && snapshot.label !== "Name withheld (may be a person)")
   throw new Error("Privacy label changed. Check the Worker before loading.");
+const excluded = national ? ["cards", "coverage", "links"] : [];
+const filters = national
+  ? {
+      sources: " WHERE id LIKE 'us/%'",
+      measures: " WHERE id LIKE 'us/%'",
+      entries: " WHERE source IN (SELECT pk FROM sources WHERE id LIKE 'us/%')",
+    }
+  : {};
+// Source keys in the build depend on folder order. Number the national rows
+// separately so adding a town leaves every national reference unchanged.
+function nationalKeys(table) {
+  if (!national) return;
+  return new Map(
+    db
+      .prepare("SELECT pk FROM " + table + filters[table] + " ORDER BY pk")
+      .all()
+      .map(({ pk }, i) => [pk, i + 1]),
+  );
+}
+const sourceKeys = nationalKeys("sources"),
+  measureKeys = nationalKeys("measures");
 const tables = db
   .prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid")
   .all()
-  .map((row) => row.name);
-const counts = Object.fromEntries(tables.map((t) => [t, db.prepare(`SELECT count(*) n FROM ${t}`).get().n]));
+  .map((row) => row.name)
+  .filter((t) => !excluded.includes(t));
+const counts = Object.fromEntries(
+  tables.map((t) => [t, db.prepare("SELECT count(*) n FROM " + t + (filters[t] ?? "")).get().n]),
+);
 const indexes = ["name_index"];
 if (national) for (const t of indexes) counts[t] = names.prepare("SELECT count(*) n FROM " + t).get().n;
-if (!national && !counts.figures) throw new Error("No figures to load.");
+if (code === "wa" && !counts.figures) throw new Error("No Washington figures to load.");
 const groups =
   code === "wa" && !fixture
     ? JSON.parse(readFileSync("../places/wa/payments/vendor_aliases.json", "utf8"))
     : [];
 const derived = [
+  "measure_links",
   "price_indexes",
   "vendor_pages",
   "answers",
@@ -183,7 +208,13 @@ function* copy(from, tables) {
     const prefix = `INSERT INTO ${table} VALUES `;
     let sql = prefix;
     let bytes = prefix.length;
-    for (const row of from.prepare(`SELECT * FROM ${table}`).iterate()) {
+    for (const row of from.prepare("SELECT * FROM " + table + (filters[table] ?? "")).iterate()) {
+      if (national) {
+        if (table === "sources") row.pk = sourceKeys.get(row.pk);
+        if (table === "measures") row.pk = measureKeys.get(row.pk);
+        if (table === "measures" || table === "entries") row.source = sourceKeys.get(row.source);
+        if (table === "observations" || table === "notes") row.measure = measureKeys.get(row.measure);
+      }
       const tuple = "(" + Object.values(row).map(literal).join(",") + ")";
       const size = Buffer.byteLength(tuple) + 1;
       if (size + prefix.length > 80000) throw new Error(`Oversized row in ${table}`);
@@ -197,10 +228,10 @@ function* copy(from, tables) {
     }
     if (sql !== prefix) yield sql;
   }
-  for (const { sql } of from
-    .prepare("SELECT sql FROM main.sqlite_schema WHERE type='index' AND sql IS NOT NULL")
+  for (const { sql, tbl_name } of from
+    .prepare("SELECT sql,tbl_name FROM main.sqlite_schema WHERE type='index' AND sql IS NOT NULL")
     .iterate())
-    yield sql;
+    if (tables.includes(tbl_name)) yield sql;
 }
 
 function* statements(local) {
@@ -210,7 +241,7 @@ function* statements(local) {
       yield "DROP VIEW IF EXISTS figures";
     }
     if (!national) for (const table of derived) yield `DROP TABLE IF EXISTS ${table}`;
-    for (const table of tables.toReversed()) yield `DROP TABLE IF EXISTS ${table}`;
+    for (const table of [...excluded, ...tables.toReversed()]) yield `DROP TABLE IF EXISTS ${table}`;
   }
   yield* copy(db, tables);
   if (national) {
@@ -219,6 +250,15 @@ function* statements(local) {
     yield db.prepare("SELECT sql FROM sqlite_schema WHERE type='view' AND name='figures'").get().sql;
     yield "CREATE INDEX period_label ON periods(period,period_type)";
     return;
+  }
+  yield "CREATE TABLE measure_links(id TEXT PRIMARY KEY,same_as TEXT NOT NULL) WITHOUT ROWID";
+  if (!fixture && existsSync(join(folder, "us.db"))) {
+    const us = new DatabaseSync(join(folder, "us.db"), { readOnly: true });
+    for (const { id, same_as } of us
+      .prepare("SELECT id,same_as FROM measures WHERE id LIKE ? AND same_as<>'' ORDER BY id")
+      .iterate(code + "/%"))
+      yield "INSERT INTO measure_links VALUES (" + literal(id) + "," + literal(same_as) + ")";
+    us.close();
   }
   yield "CREATE INDEX place_kinds ON governments(kind COLLATE NOCASE,id)";
   yield "CREATE INDEX government_kind ON governments(kind,id)";
@@ -374,7 +414,9 @@ async function localLoad() {
     ],
   });
   try {
-    const databases = await Promise.all(["DB", "ANALYTICS"].map((name) => mf.getD1Database(name)));
+    const databases = await Promise.all(
+      (localId === sqlId ? ["DB"] : ["DB", "ANALYTICS"]).map((name) => mf.getD1Database(name)),
+    );
     await Promise.all(
       databases.map(async (d1) => {
         let batch = [];

@@ -17,7 +17,7 @@ export const pages = {
     name === "Name withheld (may be a person)"
       ? publicBase + "/wa/sources/payments"
       : publicBase + (path ? "/wa/payments/" + path : "/wa/payments?q=" + encodeURIComponent(name)),
-  source: (id: string) => pages.government(id.replace(/^([a-z]{2})\//, "$1/sources/")),
+  source: (id: string) => pages.government(id === "wa/payments" ? "wa/sources/payments" : id),
   answer: (name: string, state = "wa") => publicBase + "/" + state + "/answers/" + slug(name),
 };
 

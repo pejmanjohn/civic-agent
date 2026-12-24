@@ -1,15 +1,16 @@
-type Card = { id: string; name: string; kind: string; county: string };
+import { cardFor } from "./cards";
 
-export async function machineCard(db: D1Database, id: string) {
+export async function machineCard(db: D1Database, assets: Fetcher, id: string) {
+  const card = await cardFor(assets, id);
   const row = await db
     .prepare(
-      `SELECT c.json,p.pk,t.json facts FROM cards c JOIN places p ON p.id=c.id
-    LEFT JOIN facts t ON t.place=p.pk WHERE c.id=?`,
+      `SELECT p.pk,t.json facts FROM places p
+    LEFT JOIN facts t ON t.place=p.pk WHERE p.id=?`,
     )
     .bind(id)
-    .first<{ json: string; pk: number; facts: string | null }>();
+    .first<{ pk: number; facts: string | null }>();
   if (!row) return;
-  const card: Card = JSON.parse(row.json);
+  const sourceIds = Object.values({ ...card.squares, about: card.about }).flatMap((s) => s.sources ?? []);
   const counties = card.kind === "county" ? [id] : card.county.split("|").filter(Boolean);
   const [other, sources] = await db.batch([
     db
@@ -23,9 +24,14 @@ export async function machineCard(db: D1Database, id: string) {
     db
       .prepare(
         `SELECT id,title,publisher,url,retrieved,covers,leaves_out,updates FROM sources
-      WHERE pk IN (SELECT source FROM coverage WHERE place=?) ORDER BY id`,
+      WHERE id IN (SELECT value FROM json_each(?)) ORDER BY id`,
       )
-      .bind(row.pk),
+      .bind(JSON.stringify(sourceIds)),
   ]);
-  return { ...card, facts: JSON.parse(row.facts ?? "[]"), other: other.results, sources: sources.results };
+  return {
+    ...card,
+    facts: JSON.parse(row.facts ?? "[]"),
+    other: other.results,
+    sources: [...card.sources, ...sources.results],
+  };
 }

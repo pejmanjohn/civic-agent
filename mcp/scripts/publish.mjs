@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { paired } from "./local.ts";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -44,8 +45,10 @@ function states() {
 
 function prepare() {
   if (!existsSync("../site/dist/index.html")) throw Error("Run the site build first.");
-  const placeholders = Object.fromEntries(states().map(code =>
-    [code, { lookups: randomUUID(), queries: randomUUID() }]));
+  const placeholders = Object.fromEntries(states().map(code => {
+    const lookups=randomUUID();
+    return [code, { lookups, queries: paired(code)?randomUUID():lookups }];
+  }));
   run("cf", ["build"], { ...clean, PUBLIC_MONEY_LIVE: "1", CIVIC_DATABASES: JSON.stringify(placeholders) });
   writeFileSync("../build/bindings.json", JSON.stringify(placeholders));
 }
@@ -111,7 +114,7 @@ async function publish() {
   const placeholders = JSON.parse(readFileSync("../build/bindings.json"));
   const bindings = Object.values(output.env).filter(b => b.type === "d1");
   const codes = states();
-  const targets = codes.flatMap(code => Object.keys(roles).map(key => {
+  const targets = codes.flatMap(code => (paired(code)?Object.keys(roles):["lookups"]).map(key => {
     const slot = bindings.find(b => b.id === placeholders[code]?.[key]);
     if (!slot) throw Error(`Missing binding for ${code} ${key}.`);
     return { code, key, slot };
@@ -131,6 +134,7 @@ async function publish() {
     for (const { key, slot } of targets.filter(t => t.code === code)) {
       slot.id = databases[code][key] = await database(all, keep, code, hash, roles[key]);
     }
+    databases[code].queries ??= databases[code].lookups;
   }
   if (await deployment() !== previous) throw Error("Another release went live. Rebuild from main.");
   const original = readFileSync(config);

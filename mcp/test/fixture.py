@@ -104,6 +104,8 @@ folder.mkdir(exist_ok=True)
     outside=[dict(title="Test",claim="Test",url="https://example.org/fixture")]
 )))
 
+import shutil
+from engine import build
 from engine.build import US_SCHEMA, directory, cards
 us = path.parent / "us.db"
 us.unlink(missing_ok=True)
@@ -134,6 +136,9 @@ db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/marfa"], json.dumps([dict(
     id="visits", record="services", question="How many visits were reported?", say="The test office estimated 100 visits in 2024.",
     through="2024-12-31", short="100", label="visits in 2024", source="us/services", by="Test office", url="https://example.org"
 )])))
-db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places))
+db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, {}))
+build.BUILD = path.parent / "assets"
+shutil.copytree("placeholder", build.BUILD, dirs_exist_ok=True)
+build.write_cards(db)
 db.commit()
 db.close()

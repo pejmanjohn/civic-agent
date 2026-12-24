@@ -1,10 +1,10 @@
 import { UserError } from "./errors";
 
-export type Databases = Record<string, D1Database>;
+export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Database> & { ASSETS: Fetcher };
 
 export function database(env: Databases, id: string, analysis = false) {
   const code = id.split("/")[0];
-  const db = env[(analysis ? "ANALYTICS_" : "DB_") + code];
+  const db = (analysis ? env[`ANALYTICS_${code}`] : undefined) ?? env[`DB_${code}`];
   if (!db)
     throw new UserError(
       "No state database for this source. Available states: " +

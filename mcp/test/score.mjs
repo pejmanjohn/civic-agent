@@ -10,7 +10,8 @@ const set = process.argv.includes("--topics")
     ? "holdout"
     : "discovery";
 const cases = readFileSync(`test/${set}.tsv`, "utf8").trim().split("\n");
-let correct = 0, direct = 0;
+let correct = 0,
+  direct = 0;
 for (const line of cases) {
   const [query, id, target, category = "", period] = line.split("\t");
   let r = await call("find_data", { query });
@@ -38,8 +39,7 @@ for (const line of cases) {
   if (hit) {
     correct++;
     if (!clarified) direct++;
-  }
-  else
+  } else
     console.log(
       query,
       "=>",
@@ -47,5 +47,15 @@ for (const line of cases) {
       sql || [k?.government_id, k?.measure_id, k?.category, k?.period].join("|"),
     );
 }
-console.log(set, direct, "/", cases.length, "direct,", correct, "/", cases.length, "with Washington context on request");
+console.log(
+  set,
+  direct,
+  "/",
+  cases.length,
+  "direct,",
+  correct,
+  "/",
+  cases.length,
+  "with Washington context on request",
+);
 if (correct / cases.length < 0.9) process.exitCode = 1;

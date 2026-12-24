@@ -3,6 +3,7 @@ import { Buffer } from "node:buffer";
 import { bucket } from "./buckets";
 import { resolve } from "./lookup";
 import { pages } from "./routes";
+import { cardFor } from "./cards";
 import { machineCard } from "./machine";
 import { view, type Near } from "../../site/src/country/view";
 import { slots, nameOnly } from "../../site/src/country/slots";
@@ -38,6 +39,7 @@ async function pageSlots(db: D1Database, assets: Fetcher, url: URL, id: string) 
     },
     id,
     near,
+    await cardFor(assets, id),
   );
   return v && slots(v, near);
 }
@@ -48,6 +50,11 @@ function render(template: Response, id: string, name: string, content?: ReturnTy
   const { title, description } = fields,
     url = pages.government(id);
   const html = new HTMLRewriter()
+    .on('body[class="night"]', {
+      element(e) {
+        if (!fields.ground) e.removeAttribute("class");
+      },
+    })
     .on("title", {
       element(e) {
         e.setInnerContent(title + " | civic.sh");
@@ -154,7 +161,7 @@ export async function site(request: Request, assets: Fetcher, db: D1Database, ct
   if (machine) {
     // Washington's comparison picker already reads years from these URLs.
     const [card, comparison] = await Promise.all([
-      available(machineCard(db, id)),
+      available(machineCard(db, assets, id)),
       original.ok ? original.json<Record<string, unknown>>() : undefined,
     ]);
     if (!card)

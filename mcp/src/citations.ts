@@ -36,7 +36,7 @@ export async function searchFigures(db: Databases, query: string) {
   const data = await findData(db, query);
   if (!("place" in data))
     return {
-      results: data.alternatives.map((p) => ({
+      results: (data.alternatives ?? []).map((p) => ({
         id: "place:" + p.id,
         title: p.name,
         url: pages.government(p.id),
@@ -87,7 +87,7 @@ type Part = (typeof parts)[number];
 
 export async function fetchFigure(db: Databases, id: string) {
   if (id.startsWith("place:")) {
-    const report = await readPlace(db.DB_us, id.slice(6));
+    const report = await readPlace(db, id.slice(6));
     return { id, title: report.place.name, url: report.place.page, text: JSON.stringify(report) };
   }
   if (id.startsWith("answer:")) {

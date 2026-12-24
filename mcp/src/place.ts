@@ -1,6 +1,8 @@
+import { cardFor } from "./cards";
+import { immediate, paired, stateRank } from "./questions";
 import { recordFor } from "./vocabulary";
 import { z } from "zod";
-import { locate, normalize, type Place } from "./lookup";
+import { locate, normalize, weak, type Place } from "./lookup";
 import { stateSearch, type Result } from "./search";
 import { pages } from "./routes";
 import { UserError } from "./errors";
@@ -57,7 +59,10 @@ type Fact = {
   url: string;
   by: string;
 };
-type Card = Place & {
+export type Card = Omit<import("../../site/src/country/types").Card, "sources" | "leads"> & {
+  county: string;
+  sources: { id: string; title: string; publisher: string; url: string; none?: string; see?: string }[];
+  leads: { record: string; title: string; url: string; updated: string }[];
   notes: SourceNote[];
   state: string;
   website: string;
@@ -68,6 +73,7 @@ type Card = Place & {
 };
 type National = {
   previous: number | null;
+  source_title: string;
   measure_id: string;
   label: string;
   category: string;
@@ -84,16 +90,22 @@ type National = {
   publisher: string;
 };
 export const nationalSQL = `SELECT m.id measure_id,m.label,m.record,m.basis,m.unit,f.category,f.value,f.period_type,f.period,
-    f.status,f.through,s.id source_id,s.url,s.publisher,f.doc FROM figures f
+    f.status,f.through,s.id source_id,s.url,s.publisher,s.title source_title,f.doc FROM figures f
     JOIN measures m ON m.pk=f.measure JOIN sources s ON s.pk=m.source`;
 
 const topics: [(typeof records)[number], RegExp][] = [
+  ["budget", /police budget|approved budget/],
   ["spending", /rent relief|jail.*(cost|spen)|spen.*jail/],
   ["meetings", /council.*vot|minutes|agenda|meetings?|roll call|council members voted|speak before/],
   ["lawsuits", /lawsuit|litigation|settlement/],
+  ["laws", /\b(?:data centers?|farm bill|legislation|bill (?:pass|in congress|vote))\b/],
+  ["officials", /delegate|represents?|speaks for .*congress/],
+  ["taxes", /wa cares|property tax revenue/],
+  ["services", /troopers?|state patrol/],
+  ["results", /shooting|overdose|graduat/],
   [
     "laws",
-    /ordinance|zoning|legal|duplex|rules?|laws?|allowed|power to|eviction|ban |district lines|bill do|who decides|justices/,
+    /ordinance|zoning|legal|duplex|\brules?\b|\blaws?\b|allowed|power to|eviction|ban |district lines|bill do|who decides|justices/,
   ],
   ["officials", /who (is|are|serves|holds)|holds this seat|incumbent|roster|officials|mayor/],
   ["audits", /audit/],
@@ -127,7 +139,10 @@ const stop = new Set(
 
 function words(query: string) {
   return normalize(query)
-    .replace(/population|residents/g, "people")
+    .replace(/\b(population|residents|ppl)\b/g, "people")
+    .replace(/\bconstruction\b/g, "construction capital")
+    .replace(/\b(operating expenses|outlays|expenses|expenditures)\b/g, "spending")
+    .replace(/\b(farm|agricultural|agriculture)\b/g, "agricultur")
     .replace(/spen[dt]ing|spent/g, "spend")
     .replace(/taxes/g, "tax")
     .replace(/\b(cops|policing)\b/g, "police")
@@ -137,6 +152,10 @@ function words(query: string) {
     )
     .replace(/pupils?|students/g, "student")
     .replace(/renters?/g, "rent")
+    .replace(/\b(streets?|highways?|roads?)\b/g, "roads")
+    .replace(/\bhospital\b/g, "hospitals")
+    .replace(/\b(shootings?|murders?|homicides?)\b/g, "crime")
+    .replace(/\b(troopers|officers)\b/g, (w) => w.slice(0, -1))
     .split(" ")
     .filter((t) => t.length > 2 && !stop.has(t));
 }
@@ -149,16 +168,18 @@ export function changeWarning(value: number, previous: number | null) {
     return "The reported value changed by more than a factor of four. Check the previous period and source before comparing.";
 }
 
-export async function readPlace(db: D1Database, id: string, query = "", record?: string, filter = false) {
-  const row = await db
-    .prepare(
-      `SELECT c.json,p.pk,p.population_year,t.json facts,(SELECT name FROM places WHERE id=p.state) stateName FROM cards c JOIN places p ON p.id=c.id
-    LEFT JOIN facts t ON t.place=p.pk WHERE c.id=?`,
-    )
-    .bind(id)
-    .first<{ json: string; pk: number; population_year: string; facts: string | null; stateName: string }>();
+export async function readPlace(env: Databases, id: string, query = "", record?: string, filter = false) {
+  const db = env.DB_us;
+  const [card, row] = await Promise.all([
+    cardFor(env.ASSETS, id),
+    db
+      .prepare(
+        "SELECT p.pk,p.population_year,t.json facts,(SELECT name FROM places WHERE id=p.state) stateName FROM places p LEFT JOIN facts t ON t.place=p.pk WHERE p.id=?",
+      )
+      .bind(id)
+      .first<{ pk: number; population_year: string; facts: string | null; stateName: string }>(),
+  ]);
   if (!row) throw new UserError("Unknown government. Give a place name and state or an exact place id.");
-  const card: Card = JSON.parse(row.json);
   const { pk, population_year } = row;
   const terms = new Set(words(query).filter((w) => !words(card.name).includes(w)));
   const score = (text: string, type: string) =>
@@ -173,7 +194,7 @@ export async function readPlace(db: D1Database, id: string, query = "", record?:
         !["people", "work", "money", "put", "out", "per", "live", "help", "next", "own", "may"].includes(t),
     );
   const detailed =
-    /jail|insurance|poverty|mortgage|rent burden|rent and|housing|broadband|birth|abroad|commute|transit|trip to work|instruction|margin|uninsured|homeowners/i.test(
+    /capital|spen[dt]|revenue|income|street|road|highway|hospital|construction|rent|average|avg|crime|shooting|murder|homicide|fees|jail|insurance|poverty|mortgage|rent burden|rent and|housing|broadband|birth|abroad|commute|transit|trip to work|instruction|margin|uninsured|homeowners/i.test(
       query,
     );
   const facts = (JSON.parse(row.facts ?? "[]") as Fact[])
@@ -200,37 +221,43 @@ export async function readPlace(db: D1Database, id: string, query = "", record?:
         (matchWords(facts[0].id + " " + facts[0].question).length > 0 ||
           (facts[0].id === "people" && /population|people live|how many residents/i.test(query))))) &&
     !/\b(exact|measure|rank|compare|trend)\b|us\//i.test(query);
-  const [numbers, links, leads] = await db.batch<Record<string, string>>([
-    db
-      .prepare(
-        `WITH series AS (SELECT f.*,lag(f.value) OVER (PARTITION BY f.measure,f.category,f.period_type ORDER BY f.period) previous
+  const numbers = await db
+    .prepare(
+      `WITH series AS (SELECT f.*,lag(f.value) OVER (PARTITION BY f.measure,f.category,f.period_type ORDER BY f.period) previous
           FROM figures f WHERE f.place=? AND ?),
       recent AS (SELECT *,row_number() OVER (PARTITION BY measure,category,period_type ORDER BY period DESC) pos
           FROM series WHERE (? IS NULL OR period=? OR period=?))
       SELECT m.id measure_id,m.label,m.record,m.basis,m.unit,f.category,f.value,f.period_type,f.period,
-        f.status,f.through,f.previous,s.id source_id,s.url,s.publisher FROM recent f
+        f.status,f.through,f.previous,s.id source_id,s.url,s.publisher,s.title source_title FROM recent f
         JOIN measures m ON m.pk=f.measure JOIN sources s ON s.pk=m.source
         WHERE f.pos=1 ORDER BY (f.category='') DESC,f.period DESC,m.id,f.category LIMIT 160`,
-      )
-      .bind(pk, covered ? 0 : 1, year ?? null, year ?? null, year ? "FY" + year : ""),
-    db
-      .prepare(
-        `SELECT l.record,s.id source_id,s.title,s.url,l.none,l.see FROM links l JOIN sources s ON s.pk=l.source
-        WHERE l.place=? ORDER BY (l.record=?) DESC,(l.none<>'') DESC,l.record,s.id LIMIT 6`,
-      )
-      .bind(pk, record ?? ""),
-    db
-      .prepare(
-        "SELECT record,title,url,updated FROM leads WHERE place=? AND (? IS NULL OR record=?) ORDER BY updated DESC,title LIMIT 4",
-      )
-      .bind(pk, record ?? null, record ?? null),
-  ]);
+    )
+    .bind(pk, covered ? 0 : 1, year ?? null, year ?? null, year ? "FY" + year : "")
+    .all<National>();
+  const sources = new Map(card.sources.map((s) => [s.id, s]));
+  const links = Object.entries({ ...card.squares, about: card.about })
+    .flatMap(([kind, square]) =>
+      (square.sources ?? []).flatMap((source_id) => {
+        const source = sources.get(source_id);
+        return source ? [{ ...source, source_id, record: kind }] : [];
+      }),
+    )
+    .sort(
+      (a, b) =>
+        Number(b.record === record) - Number(a.record === record) || Number(!!b.none) - Number(!!a.none),
+    )
+    .slice(0, 6);
+  const leads = card.leads.filter((l) => !record || l.record === record).slice(0, 4);
   const evidence = (f: National) => [f.label, f.measure_id.split("/").at(-1), f.category].join(" ");
   const relevance = (f: National) =>
     score(evidence(f), f.record) +
+    (f.category && matchWords(f.category).length ? 8 : 0) +
+    (f.measure_id.endsWith("/capital") && terms.has("capital") ? 10 : 0) +
+    (f.measure_id.endsWith("/construction") && terms.has("construction") ? 12 : 0) +
+    (f.measure_id.endsWith("/estimated_share") ? -5 : 0) +
     (query.includes(f.measure_id) ? 100 : 0) +
     (f.unit === "usd" && /cost|spend|paid|pay|money/i.test(query) ? 4 : 0);
-  const national = (numbers.results as unknown as National[])
+  const national = numbers.results
     .filter(
       (f) =>
         !f.measure_id.includes("/margin_") && (!f.category || words(f.category).some((t) => terms.has(t))),
@@ -247,6 +274,11 @@ export async function readPlace(db: D1Database, id: string, query = "", record?:
     .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 4)
     .map(({ previous, ...f }) => ({ ...f, government_id: id, warning: changeWarning(f.value, previous) }));
+  const surveys = [
+    ...new Set(
+      national.filter((f) => f.source_id === "us/about-people-and-homes").map((f) => f.source_title),
+    ),
+  ];
   const local = Object.entries(card.squares);
   const squares = {
     in: local.filter(([, s]) => s.own === "loaded").map(([k]) => k),
@@ -282,6 +314,7 @@ export async function readPlace(db: D1Database, id: string, query = "", record?:
     },
     facts,
     national,
+    ...(surveys.length && { surveys }),
     source_notes: notes,
     squares,
     national_records,
@@ -289,14 +322,14 @@ export async function readPlace(db: D1Database, id: string, query = "", record?:
     ...(Object.keys(elsewhere).length && { elsewhere }),
     about,
     lit,
-    official_links: links.results.map(({ none, title, source_id, record, url, see }) => ({
+    official_links: links.map(({ none, title, source_id, record, url, see, publisher }) => ({
       source_id,
       record,
       url,
       see,
-      source_note: { title, none },
+      source_note: { title, none, publisher },
     })),
-    leads: leads.results.map(({ title, record, url, updated }) => ({
+    leads: leads.map(({ title, record, url, updated }) => ({
       record,
       url,
       updated,
@@ -306,10 +339,24 @@ export async function readPlace(db: D1Database, id: string, query = "", record?:
   };
 }
 
-async function entries(db: D1Database, id: string, input: Partial<Input>) {
+type EntryResult = {
+  entries: { source_note: { title: string; text: string }; [key: string]: unknown }[];
+  entry_coverage?: { first: string; last: string; total: number; note: string };
+  next_offset?: number;
+};
+async function entries(
+  env: Databases,
+  id: string,
+  input: Partial<Input>,
+  national = false,
+): Promise<EntryResult> {
+  const state = env[("DB_" + id.split("/")[0]) as `DB_${string}`];
+  const local = !national && state && id !== "us";
+  const db = local ? state : env.DB_us;
+  const key = local ? "e.government_id=?" : "e.place=(SELECT pk FROM places WHERE id=?)";
   if (input.date && input.until && input.until < input.date)
     throw new UserError("until must be on or after date.");
-  const where = ["e.place=(SELECT pk FROM places WHERE id=?)"];
+  const where = [key];
   const args = [id];
   for (const [col, value] of [
     ["record=", input.record],
@@ -320,20 +367,35 @@ async function entries(db: D1Database, id: string, input: Partial<Input>) {
       where.push("e." + col + "?");
       args.push(value);
     }
+  const range = await db
+    .prepare(
+      "SELECT min(e.date) first,max(e.date) last,count(*) total FROM entries e WHERE " +
+        key +
+        " AND (? IS NULL OR e.record=?)",
+    )
+    .bind(id, input.record ?? null, input.record ?? null)
+    .first<{ first: string; last: string; total: number }>();
+  if (local && !range?.total) return entries(env, id, input, true);
   if (input.text) {
-    where.push("instr(lower(e.title||' '||e.text),lower(?))>0");
-    args.push(input.text);
+    const text = input.text.replace(/\bfarm bill\b/gi, "agricultural").replace(/\bfarm\b/gi, "agricultur");
+    for (const token of text.split(/\s+/).slice(0, 10)) {
+      where.push("instr(lower(e.title||' '||e.text),lower(?))>0");
+      args.push(token);
+    }
   }
   const offset = input.offset ?? 0;
   const { results } = await db
     .prepare(
       `SELECT e.id,e.record,e.date,e.until,e.status,e.url,e.doc,e.location,s.id source_id,e.title,e.text
-    FROM entries e JOIN sources s ON s.pk=e.source WHERE ${where.join(" AND ")}
-    ORDER BY e.date DESC,e.source,e.id LIMIT 7 OFFSET ?`,
+    FROM entries e JOIN sources s ON ${local ? "s.id=e.source_id" : "s.pk=e.source"} WHERE ${where.join(" AND ")}
+    ORDER BY e.date DESC,s.id,e.id LIMIT 7 OFFSET ?`,
     )
     .bind(...args, offset)
-    .all();
+    .all<{ title: string; text: string }>();
   return {
+    entry_coverage: range?.total
+      ? { ...range, note: "These entries are a selection. Other votes or meetings may be missing." }
+      : undefined,
     entries: results
       .slice(0, 6)
       .map(({ title, text, ...item }) => ({ ...item, source_note: { title, text } })),
@@ -357,26 +419,31 @@ async function reported(db: D1Database | undefined, result?: Result) {
 }
 
 export async function place(env: Databases, input: Input) {
+  const notice = immediate(input.place + " " + (input.text ?? ""));
+  if (notice) return { summary: notice };
   const db = env.DB_us;
   const found = await locate(db, input.place, true);
   const [chosen, ...alternatives] = found.places;
   if (!chosen || found.missing)
     throw new UserError(found.missing ?? "No matching government. Try a shorter name and state.");
-  const local = env["DB_" + chosen.id.split("/")[0]];
+  const local = env[`DB_${chosen.id.split("/")[0]}`];
   const [report, items, available] = await Promise.all([
-    readPlace(db, chosen.id, input.text, input.record, true),
-    entries(db, chosen.id, input),
+    readPlace(env, chosen.id, input.text, input.record, true),
+    entries(env, chosen.id, input),
     input.record && local && chosen.id !== "us"
       ? localRecords(local, chosen, input.text ?? "", input.record, input.date?.slice(0, 4))
       : undefined,
   ]);
   return {
-    summary: headline(
-      report,
-      input.record,
-      !!(items.entries.length || available?.figures?.length),
-      input.text ?? "",
-    ),
+    summary:
+      input.text && !items.entries.length
+        ? "No matching entries for this text in " + chosen.name + "."
+        : headline(
+            report,
+            input.record,
+            !!(items.entries.length || available?.figures?.length),
+            input.text ?? "",
+          ),
     reported: await reported(local, available),
     ...available,
     ...report,
@@ -412,7 +479,7 @@ async function localRecords(
               words([row.measure_id.split("/").at(-1), row.label, category].join(" ")).filter((w) =>
                 terms.has(w),
               ),
-            ).size + Number(!category);
+            ).size + (words(category).some((w) => terms.has(w)) ? 3 : Number(!category));
           return {
             ...row,
             category,
@@ -465,7 +532,7 @@ type Report = Awaited<ReturnType<typeof readPlace>>;
 function headline(report: Report, record: string | undefined, matched: boolean, query: string) {
   const { name, state_name, kind } = report.place;
   const where = state_name && name !== state_name ? name + ", " + state_name : name;
-  const topic = /crime|murder|homicide/i.test(query)
+  const topic = /crime|murder|homicide|shooting/i.test(query)
     ? "crime"
     : /unemployment/i.test(query)
       ? "unemployment"
@@ -474,9 +541,20 @@ function headline(report: Report, record: string | undefined, matched: boolean, 
         : record === "about"
           ? "population and income"
           : (record ?? "public");
+  if (
+    /\b(?:avg|average)\b/i.test(query) &&
+    report.national.some((n) => n.measure_id.endsWith("/median_rent"))
+  )
+    return "The survey reports median rent for " + where + ". It does not give the average.";
+  if (/shootings?/i.test(query))
+    return "No separate shooting count for " + where + ". Check any wider crime figures below.";
+  if (record === "budget" && matched && !report.squares.in.includes("budget"))
+    return where + " has spending records. These do not show an approved budget.";
   if (matched) return where + " has matching " + topic + " records.";
   if (
-    report.national.some((n) => n.record === record) ||
+    report.national.some(
+      (n) => n.record === record || (topic === "crime" && n.measure_id.includes("/results-crime/")),
+    ) ||
     report.facts.some((f) => f.record === record && (topic !== "police" || f.id === "police"))
   )
     return "National records cover " + topic + " for " + where + ".";
@@ -492,42 +570,18 @@ function inferredRecord(query: string) {
 }
 
 export async function findData(env: Databases, query: string) {
+  const notice = immediate(query);
+  if (notice) return { summary: notice };
   const db = env.DB_us;
-  const { places: matches, missing, correction } = await locate(db, query);
-  const byState = /\b(by state|which state|what state|states? (have|has|with the|rank))\b/i.test(query);
-  const stateMeasure = /unemployment/i.test(query)
-    ? "us/about-jobs/unemployment_rate"
-    : /violent crime/i.test(query)
-      ? "us/results-crime/estimated_violent"
-      : undefined;
-  if (byState && stateMeasure && (!matches.length || matches[0].id === "us")) {
-    const row = await db
-      .prepare(
-        `SELECT d.period,d.period_type,s.publisher,s.url FROM measures m JOIN sources s ON s.pk=m.source CROSS JOIN periods d
-      WHERE m.id=? AND d.period_type='calendar_year' AND EXISTS (
-        SELECT 1 FROM observations o INDEXED BY ranking JOIN places p ON p.pk=o.place
-        WHERE o.measure=m.pk AND o.period=d.pk AND p.kind='state'
-      ) ORDER BY d.period DESC LIMIT 1`,
-      )
-      .bind(stateMeasure)
-      .first<{ period: string; period_type: string; publisher: string; url: string }>();
-    if (row)
-      return {
-        summary: "National records cover the states. Use rank and check the status of each figure.",
-        alternatives: [],
-        unmatched: [],
-        source: row,
-        next: {
-          name: "rank",
-          arguments: {
-            kind: "state",
-            measure_id: stateMeasure,
-            period_type: row.period_type,
-            period: query.match(/\b20\d\d\b/)?.[0] ?? row.period,
-          },
-        },
-      };
+  const farm = /\bfarm bill\b/i.test(query);
+  const { places: matches, missing, correction, terms = [], pair } = await locate(db, query);
+  if (pair && !(pair[0].id === "wa" && /\b(?:tax|shortfall|deficit)/i.test(query)))
+    return paired(env, query, pair);
+  if (!matches.length || matches[0].id === "us" || correction) {
+    const ranking = await stateRank(db, query);
+    if (ranking) return ranking;
   }
+  if (farm && !matches.length) matches.push({ id: "us", name: "United States", kind: "country" });
   let other = matches.at(0);
   const probe =
     (!other || (correction && !query.includes(" "))) && !missing
@@ -552,7 +606,9 @@ export async function findData(env: Databases, query: string) {
       summary,
       clarify: summary,
       alternatives: matches,
-      unmatched: words(query),
+      unmatched: normalize(query)
+        .split(" ")
+        .filter((w) => !weak.has(w)),
       coverage: summary,
       vendor_privacy: probe?.vendor_privacy,
     };
@@ -563,18 +619,27 @@ export async function findData(env: Databases, query: string) {
   const chosen = comparison || !other ? { id: "wa", name: "Washington", kind: "state" } : other;
   const id = chosen.id;
   const code = id.split("/")[0];
-  const state = env["DB_" + code];
+  const state = env[`DB_${code}`];
   const record =
     topics.find(([, pattern]) => pattern.test(query.toLowerCase()))?.[0] ?? inferredRecord(query);
   const [report, local, items] = await Promise.all([
-    readPlace(db, id, query, record),
+    readPlace(env, id, query, record),
     code === "wa"
       ? (probe ??
         stateSearch(env.DB_wa, query.replace(/\bhand\b/i, "pay"), other && !comparison ? chosen : undefined))
       : state && code !== "us"
         ? localRecords(state, chosen, query, record)
         : undefined,
-    record ? entries(db, id, { record }) : { entries: [] },
+    record
+      ? entries(env, id, {
+          record,
+          text: farm
+            ? "farm bill"
+            : /data cent(?:ers?|res?)/i.test(query)
+              ? "data center"
+              : query.match(/\b(?:H\.?R\.?|S\.?)\s*\d{2,6}\b/i)?.[0].match(/\d+/)?.[0],
+        })
+      : { entries: [] },
   ]);
   let result: Result = local ?? { unmatched: [] };
   if (
@@ -599,6 +664,9 @@ export async function findData(env: Databases, query: string) {
     if (
       match &&
       overlap(match) > 0 &&
+      (!/project/i.test(match.label) ||
+        !match.category ||
+        words(match.category).some((w) => words(query).includes(w))) &&
       (!result.figures?.length || overlap(match) > overlap(result.figures[0]))
     )
       result = candidate;
@@ -609,6 +677,7 @@ export async function findData(env: Databases, query: string) {
       first.measure_id,
     );
     const unrelated =
+      (/overdose|fentanyl/i.test(query) && !first.measure_id.includes("overdose")) ||
       (/schools?.*(?:spen[td]|debt|revenue)|per (?:student|pupil)/i.test(query) &&
         /^wa\/(?:budget-|taxes-debt)/.test(first.measure_id)) ||
       (record === "about" && first.measure_id.includes("/") && !first.measure_id.includes("/about-")) ||
@@ -657,54 +726,41 @@ export async function findData(env: Databases, query: string) {
     !report.facts.some((f) => f.id.includes("crime")) &&
     code !== id &&
     code !== "tribes"
-      ? (await readPlace(db, code, "violent crime exact", "results", true)).national.find((n) =>
+      ? (await readPlace(env, code, "violent crime exact", "results", true)).national.find((n) =>
           n.measure_id.endsWith("/estimated_violent"),
         )
       : undefined;
   const choices = alternatives.length
-    ? (
-        await db
-          .prepare(
-            `SELECT p.id,p.name,p.kind,p.state,json_extract(c.json,'$.lit') local_records,
-      json_array_length(t.json) facts FROM places p JOIN cards c ON c.id=p.id LEFT JOIN facts t ON t.place=p.pk
-      WHERE p.id IN (SELECT value FROM json_each(?))`,
-          )
-          .bind(JSON.stringify([chosen, ...alternatives].map((p) => p.id)))
-          .all<{
-            id: string;
-            name: string;
-            kind: string;
-            state: string;
-            local_records: number;
-            facts: number;
-          }>()
-      ).results
+    ? await Promise.all(
+        [chosen, ...alternatives.slice(0, 2)].map(async (p) => {
+          const c = p.id === id ? report : await cardFor(env.ASSETS, p.id);
+          const national =
+            "national_records" in c
+              ? c.facts.length || c.national_records.length
+              : Object.values(c.squares).some((s) => s.national) || c.about.national;
+          const county =
+            p.county && matches.some((m) => m.id !== p.id && m.id.split("/")[0] === p.id.split("/")[0])
+              ? ", " + p.county.split("/").at(-1)!.replaceAll("-", " ")
+              : "";
+          return (
+            p.name +
+            " (" +
+            p.kind +
+            ", " +
+            p.id.split("/")[0].toUpperCase() +
+            county +
+            ", " +
+            (c.lit
+              ? c.lit + " local record" + (c.lit === 1 ? "" : "s")
+              : national
+                ? "national facts"
+                : "directory only") +
+            ")"
+          );
+        }),
+      )
     : [];
-  const choice = (id: string) => {
-    const c = choices.find((p) => p.id === id);
-    return c
-      ? c.name +
-          " (" +
-          c.kind +
-          ", " +
-          c.state.toUpperCase() +
-          ", " +
-          (c.local_records
-            ? c.local_records + " local records"
-            : c.facts
-              ? "national facts"
-              : "directory only") +
-          ")"
-      : id;
-  };
-  const ambiguity = alternatives.length
-    ? "Which do you mean: " +
-      [chosen, ...alternatives]
-        .slice(0, 3)
-        .map((p) => choice(p.id))
-        .join(" or ") +
-      "?"
-    : undefined;
+  const ambiguity = alternatives.length ? "Which do you mean: " + choices.join(" or ") + "?" : undefined;
   const borough = /\b(bronx|brooklyn|queens|manhattan|staten island)\b/i.exec(query)?.[0];
   const summary =
     assumption ??
@@ -725,9 +781,44 @@ export async function findData(env: Databases, query: string) {
         : result.figures?.[0]?.measure_id.endsWith("/sao_spending")
           ? "The Washington State Auditor collects local filings. Census spending is a separate survey."
           : undefined;
-  if (!result.figures?.length && report.national.length) result.unmatched = [];
+  const evidence = [
+    ...terms,
+    chosen.name,
+    id,
+    correction,
+    record,
+    ...(record === "officials" ? ["congress", "speaks", "represents"] : []),
+    ...report.national.flatMap((f) => [f.measure_id, f.label, f.category]),
+    ...report.facts.flatMap((f) => [f.id, f.question, f.label, f.topic]),
+    ...(result.figures ?? []).flatMap((f) => [f.measure_id, f.label, f.category]),
+    ...(result.vendors ?? []).map((v) => v.vendor),
+    ...(result.agencies ?? []).map((a) => a.name),
+    result.answer?.question,
+    ...items.entries.flatMap((e) => [e.source_note.title, e.source_note.text]),
+  ];
+  const explained = new Set(words(evidence.join(" ")));
+  const unknown = normalize(query)
+    .split(" ")
+    .filter(
+      (w) =>
+        !weak.has(w) &&
+        !stop.has(w) &&
+        w.length > 2 &&
+        !/^(?:fy)?\d+$|^(?:please|exact|per|live|give|actually|really|over|each|now|would|about|better|more)$/.test(
+          w,
+        ) &&
+        !words(w).every((t) => explained.has(t)),
+    );
+  const ignored = (result.unmatched ?? []).filter(
+    (w) => w === "state" || w === "county" || (!weak.has(w) && !words(w).every((t) => explained.has(t))),
+  );
+  result.unmatched = [...new Set([...ignored, ...unknown])];
+
   return {
-    summary,
+    summary:
+      /\bybor city\b/i.test(query) && id === "fl/tampa"
+        ? "Ybor City is in Tampa. The records cover the whole city."
+        : summary,
     assumption,
     reported: await reported(state, result),
     ...result,

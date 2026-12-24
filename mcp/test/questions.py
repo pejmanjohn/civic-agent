@@ -1,5 +1,6 @@
 """Score place resolution and evidence through the local MCP, against a separate SQLite reader."""
 import csv
+from functools import cache
 import json
 import os
 from pathlib import Path
@@ -9,8 +10,14 @@ import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
-db = sqlite3.connect(f"file:{ROOT}/build/us.db?mode=ro", uri=True)
+BUILD = Path(os.environ.get("MCP_BUILD", ROOT / "build"))
+db = sqlite3.connect(f"file:{BUILD}/us.db?mode=ro", uri=True)
 url = os.environ.get("TEST_URL", "http://127.0.0.1:8797/mcp")
+
+
+@cache
+def state_db(code):
+    return sqlite3.connect(f"file:{BUILD}/{code}.db?mode=ro", uri=True)
 
 
 def ask(question, number):
@@ -43,6 +50,17 @@ def check(row, data):
         assert not data.get("answer"), "wrong state answer"
     for f in data.get("figures", []):
         assert f["government_id"] == place, "wrong place"
+    for i, report in enumerate(data.get("reported", [])):
+        key = data["figures"][i]
+        source = state_db(place.split("/")[0])
+        original = source.execute("""
+            SELECT f.measure_id,f.period,f.category,f.value,m.unit,f.status,s.publisher,s.url
+            FROM figures f JOIN measures m ON m.id=f.measure_id JOIN sources s ON s.id=m.source_id
+            WHERE f.government_id=:government_id AND f.measure_id=:measure_id
+              AND f.category=:category AND f.period_type=:period_type AND f.period=:period
+        """, key).fetchone()
+        fields = ("measure_id", "period", "category", "value", "unit", "status", "publisher", "url")
+        assert tuple(report[k] for k in fields) == original, "local evidence"
     pk, card = db.execute("SELECT p.pk,c.json FROM places p JOIN cards c ON c.id=p.id WHERE p.id=?", (place,)).fetchone()
     card = json.loads(card)
     assert data["place"]["website"] == card["website"], "website"
@@ -86,14 +104,17 @@ if __name__ == "__main__":
             time.sleep(61)
         subset = [r for r in rows if r["set"] == group]
         assert len(subset) == {"landscape": 100, "outside": 40}[group]
-        passed = 0
+        passed = matched = 0
         for i, row in enumerate(subset, 1):
             q = (row["context"] + ": " if row["context"] else "") + row["question"]
             try:
-                check(row, ask(q, i))
+                data = ask(q, i)
+                matched += data.get("record") == row["record"]
+                check(row, data)
                 passed += 1
             except Exception as error:
                 print(i, q, str(error)[:150], flush=True)
-        print(group, passed, "/", len(subset), flush=True)
+        print(group, "place and evidence", passed, "/", len(subset),
+              "record type", matched, "/", len(subset), flush=True)
         failed += len(subset) - passed
     sys.exit(bool(failed))

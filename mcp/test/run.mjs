@@ -5,7 +5,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import assert from "node:assert/strict";
 
 process.env.FIXTURE_TEST = "1";
-process.env.SITE_DIR = "placeholder";
+process.env.SITE_DIR = ".local/assets";
 delete process.env.PUBLIC_MONEY_LIVE;
 execFileSync("python3", ["-B", "test/privacy_check.py"], { stdio: "inherit" });
 execFileSync("npm", ["run", "fixture"], { stdio: "inherit" });

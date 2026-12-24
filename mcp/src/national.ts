@@ -104,20 +104,22 @@ export async function comparePlaces(env: Databases, input: z.infer<typeof compar
   if (input.per === "student" || input.inflation || input.keep_up)
     throw new UserError("Compare the published units across states. Omit per, inflation and keep_up.");
   const ids = [...new Set(items.map((k) => k.measure_id))];
-  const { results } = await env.DB_us.prepare(
-    "SELECT id,same_as FROM measures WHERE id IN (SELECT value FROM json_each(?))",
-  )
-    .bind(JSON.stringify(ids))
-    .all<{ id: string; same_as: string }>();
-  if (
-    !(ids.length === 1 && ids[0].startsWith("us/")) &&
-    (results.length !== ids.length ||
-      !results[0]?.same_as ||
-      results.some((r) => r.same_as !== results[0].same_as))
-  )
-    throw new UserError(
-      "These records have no shared measure. Choose the same national measure or measures with the same same_as.",
+  if (!(ids.length === 1 && ids[0].startsWith("us/"))) {
+    const links = await Promise.all(
+      ids.map((id) => {
+        const code = id.split("/")[0];
+        const table = code === "us" ? "measures" : "measure_links";
+        return env[`DB_${code}`]
+          ?.prepare("SELECT same_as FROM " + table + " WHERE id=?")
+          .bind(id)
+          .first<string>("same_as");
+      }),
     );
+    if (!links[0] || links.some((link) => link !== links[0]))
+      throw new UserError(
+        "These records have no shared measure. Choose the same national measure or measures with the same same_as.",
+      );
+  }
   const figures = await Promise.all(items.map((k) => figure(env, { ...k, per: input.per })));
   const rows: Record<string, unknown>[] = figures;
   for (const field of ["unit", "basis", "period_type", "category"])
