@@ -103,6 +103,7 @@ def build(db: Database) -> PageData:
         "followed": count("1 = 1"),
         "higher": count(HIGHER),
         "close": count(f"NOT ({HIGHER}) AND NOT ({LOWER})"),
+        "not_higher": count(f"NOT ({HIGHER})"),
         "finished": one("finished_projects", "", "2021", "2003 to June 2021", unit="count"),
         "on_budget": one("finished_on_budget", "", "2021", "2003 to June 2021", unit="percent"),
         "ramp_then": amount("L1000110", FIRST),
@@ -165,14 +166,14 @@ def build(db: Database) -> PageData:
 
     charts = {
         "projects": Chart(
-            kind="lines", title="Full expected cost of four projects, each year", unit="usd", lead="I-90 to Easton",
+            kind="lines", title="What lawmakers planned to spend on four projects, each year", unit="usd", lead="I-90 to Easton",
             series=[Series(name, db.series(name, HISTORY, pin).points) for name, pin in BIG.values()],
             source_ids=["road_projects"], note="From the list lawmakers update each year. These are the amounts as listed. The next chart compares them with inflation."),
         "costs": Chart(
             kind="lines", title="Percent change since 2015", unit="percent", lead="The four projects", plus=True,
             series=[db.series("Highway construction costs", since("highway_cost_index")), four, db.series("Everyday inflation", since("cpi_us"))],
             source_ids=["road_costs", "road_projects", "prices_and_incomes"],
-            note="Construction costs and inflation are for the whole country. There is no official construction figure for Washington alone."),
+            note="Construction costs and inflation are for the whole country."),
         "bridge": Chart(
             kind="bars", title="The Interstate Bridge, then and now", unit="usd",
             series=[Series("Cost", [

@@ -1,10 +1,10 @@
 # Why do big road projects keep costing more?
 
-Building roads got much more expensive, and the state's early estimates for its largest projects were too low. Four big projects in a 2015 law are now expected to cost {now} in all, {added} more than first planned.
+Building roads got much more expensive, and the state's early estimates for its largest projects were too low. The plan for four big projects in a 2015 law has grown to {now}, {added} more than first planned.
 
-The four are I-90 east of Snoqualmie Pass, SR 520 in Seattle, the new freeway through Spokane, and two new highways, SR 167 and SR 509, near the ports of Tacoma and Seattle. In 2015 Washington's lawmakers raised the gas tax to pay for dozens of projects. These are four of the biggest.
+The four are I-90 east of Snoqualmie Pass, SR 520 in Seattle, the new freeway through Spokane, and two new highways, SR 167 and SR 509, near the ports of Tacoma and Seattle. In 2015 Washington's lawmakers raised the gas tax to pay for dozens of projects. These are four of the biggest, and most others didn't grow this much.
 
-Every year since then, lawmakers have updated a list with the full expected cost of each project, from start to finish.^
+Each year since then, lawmakers have listed how much they plan to spend on each project in all, in past and future years. Some projects are only part of a road, and the plans can change.^
 
 ^ The list shows what lawmakers have agreed to pay, so it can move a year or two after the state learns that a project will cost more. We left out I-405 from Renton to Bellevue. The 2015 law ran it to Lynnwood, so its cost then ({i405_then}) and now ({i405_now}) are for different roads.
 
@@ -23,15 +23,15 @@ Contents: The short version
 
 1. The cost of building highways across the country rose {cost_up} from 2015 to 2025. Everyday inflation was {inflation}. Materials and workers got more expensive.
 
-2. The state guessed too low. On its large contracts in 2023 and 2024, the prices companies offered came to {large_over} more than the state's own estimates.
+2. The state often guessed too low. On jobs where one team designs and builds the road, winning bids in 2023 and 2024 came to {large_over} more than the state expected.
 
 3. Some projects also grew or ran late. Engineers found soil problems, and a court order made the state fix streams under its roads so salmon can get through.
 
 4. Drivers pay much of it. In 2025 the gas tax went up six cents, to about {gas_tax} cents a gallon.
 
-5. That still isn't enough, so projects wait. The governor wants to put off {put_off} of work until after June 2029. More than a third of the I-90 work to Easton would have no date at all.
+5. That still isn't enough, so projects wait. The governor wants to put off {put_off} of work until after June 2029. He lists {i90_waits} for I-90 under "Future", with no exact year.
 
-6. Not every project went up. About half of all the projects in the 2015 law are close to the first amount or below it.
+6. Not every project went up. Of the {followed} projects from the 2015 law that we could track, {not_higher} are close to the first amount or below it.
 
 ## Which projects, and how much more?
 Part: Why the four cost more
@@ -45,7 +45,7 @@ Key: now
 
 **SR 167 and SR 509.** {gateway_then} became {gateway_now}. These two new highways will link the ports to I-5. The state said the jump in 2022 came from rising costs, streams it had to fix for fish, and changes to the plans for its final stages.
 
-**North Spokane Corridor.** {spokane_then} became {spokane_now}. The state said the first jump, in 2023, came from supply problems, rising costs and a shortage of workers. It gave no reason for the second, in 2025.
+**North Spokane Corridor.** {spokane_then} became {spokane_now}. The state said the first jump, in 2023, came from supply problems, rising costs and a shortage of workers. It gave no reason for the second, in 2025. This is only the part still being built. The north half of the freeway opened by 2012, and the state puts the whole road at about $1.9 billion.
 
 ## Isn't that just inflation?
 Contents: Is it inflation?
@@ -64,10 +64,10 @@ No official report splits the {added} into higher costs, bigger projects and bad
 
 ## Did the state guess too low?
 Contents: Were the guesses too low?
-> On its large contracts, yes. In 2023 and 2024 the winning bids came to {large_over} more than the state's estimates.
+> Often, yes. On jobs where one team designs and builds the road, winning bids in 2023 and 2024 came to {large_over} more than the state's estimates.
 Key: large_over
 
-On these contracts one team designs and builds the project for a set price. The state makes its estimate before the design is a third done, so it is partly a guess. On ordinary contracts the design is finished first. In 2024 those bids came to only {standard_over} more than the estimates in total.^
+On these jobs the team agrees to a set price. The state makes its estimate before the design is a third done, so it is partly a guess. The team also takes on more of the risk, and it charges for that. On ordinary contracts the design is finished first. In 2024 those bids came to only {standard_over} more than the estimates in total.^
 
 ^ That total hides big misses in both directions. A 2025 study for lawmakers found that in every year from 2017 to 2024, fewer than half of the winning bids on ordinary contracts were within 10% of the state's estimate. Federal guidelines say at least half should be.
 
@@ -84,7 +84,7 @@ Contents: Fish and the court order
 > A court ordered the state to fix streams under its highways so salmon can get through. The estimate went from {culverts_then} in 2012 to at least {culverts_low} in 2023.
 Key: culverts_low
 
-Many old highways cross streams on top of narrow pipes, called culverts, that salmon can't swim through. Treaties promise tribes the right to fish. So in 2013 a federal court ordered the state to reopen 90% of the blocked stream habitat by 2030.^ It adds to the cost of some of the four projects too.
+Many old highways cross streams on top of narrow pipes, called culverts, that salmon can't swim through. Treaties promise tribes the right to fish. So in 2013 a federal court gave the state until 2030 to reopen 90% of the habitat behind certain highway culverts in western Washington.^ It adds to the cost of some of the four projects too.
 
 ^ The US Supreme Court left that order in place in 2018.
 
@@ -117,9 +117,9 @@ Why, right after a gas tax increase? People buy fewer gallons as cars use less g
 
 Projects that haven't started would wait. Repairs, ferries and the fish work would keep their money.
 
-**What about I-90?** The state had planned to finish the road to Easton in 2033. The governor's list gives no date for {i90_waits} of the work, more than a third of the whole cost. That is mostly separate from the {put_off}.^ The list doesn't say which part of the road that is. The stretch crews are working on now is due to be done in 2030.
+**What about I-90?** The state had planned to finish the road to Easton in 2033. The governor's list puts {i90_waits} of the money, more than a third of the whole cost, in a last column called Future. That is after June 2043, with no exact year. It is mostly separate from the {put_off}.^ The list doesn't say which part of the road that is. The stretch crews are working on now is due to be done in 2030.
 
-^ The {put_off} covers just July 2027 to June 2029, and most of this I-90 money had been planned for later. On the list it is in a last column called Future, after the one for 2041 to 2043. SR 18 near Issaquah has {sr18_waits} there.
+^ The {put_off} covers just July 2027 to June 2029, and most of this I-90 money had been planned for later. SR 18 near Issaquah has {sr18_waits} in the Future column too.
 
 This is only a proposal. Lawmakers write the budget, starting in January 2027. And if construction costs keep rising, the same road costs more later.
 
@@ -131,7 +131,7 @@ Key: higher
 
 [chart: all]
 
-I-5 past Joint Base Lewis-McChord, one of the largest, is among the {close} that stayed close. The Marvin Road interchange in Lacey went from {marvin_then} to {marvin_now}, mostly because of a cheaper design.^
+I-5 past Joint Base Lewis-McChord, one of the largest, is among the {close} that stayed close. The Marvin Road interchange in Lacey went from {marvin_then} to {marvin_now}. A cheaper design and a low bid both helped.^
 
 ^ These are the projects that a later list still shows, leaving out ongoing programs. Some first amounts paid for only part of a project, so a rise doesn't always mean a surprise.
 
@@ -148,7 +148,7 @@ Key: bridge_now
 
 This is a separate project, shared by Washington and Oregon. It covers five miles of I-5.
 
-In 2022 it was supposed to be done in 2034. Now it is 2045. Why? A federal environmental review took two years longer, partly to study a drawbridge. And after hearing from contractors, planners split the work into more than two dozen contracts instead of building it all at once. More years mean more inflation.
+In 2022 it was supposed to be done in 2034. Now planners expect to finish in 2045, if they get the money. Why? A federal environmental review took two years longer, partly to study a drawbridge. And after hearing from contractors, planners split the work into more than two dozen contracts instead of building it all at once. More years mean more inflation.
 
 Planners give other reasons too. Construction costs rose. The first estimate used old measurements from an earlier plan that was never built. And they left more room for surprises this time.^ They don't say how much each reason added.
 
@@ -229,6 +229,7 @@ Five quick questions. Every answer is on this page.
 - [Department of Transportation, quarterly project report, February 2025](https://wsdot.wa.gov/sites/default/files/2025-02/Section-312-Report-23-25-Q6.pdf) I-90 needed $227 million more and the North Spokane Corridor $277 million more, each because of a recently completed estimate. No other reason is given.
 - [Puget Sound Gateway executive committee, December 2021, slides 7 to 9](https://wsdot.wa.gov/sites/default/files/2021-12/Puget%20Sound%20Gateway%20Executive%20Committee%20presentation%202021_12_02_2.pdf) The estimate for SR 167 and SR 509 rose because of the construction market, fish passage barriers and changes to the final contracts.
 - [Department of Transportation, I-90 Snoqualmie Pass East](https://wsdot.wa.gov/construction-planning/major-projects/i-90-snoqualmie-pass-east-project) The 2015 law provided $426 million for the remaining eight miles, from the Stampede Pass interchange to Easton. The timeline runs to 2033.
+- [Department of Transportation, North Spokane Corridor](https://wsdot.wa.gov/construction-planning/major-projects/north-spokane-corridor) The whole road is 10.5 miles, with $1.9 billion in funding. The north half fully opened in October 2012.
 
 ### Is it inflation?
 
@@ -246,7 +247,8 @@ Five quick questions. Every answer is on this page.
 
 - [Department of Transportation, fish passage briefing, December 2023](https://app.leg.wa.gov/committeeschedules/Home/Document/263056) It lists the 2012, 2018 and 2023 estimates and gives the reasons for the last increase.
 - [Department of Transportation, fish passage cost report, December 2024](https://app.leg.wa.gov/ReportsToTheLegislature/Home/GetPDF?fileName=Fish-Passage-Cost-Management-Report-December2024_6d139a38-d51a-419a-8be3-88270ec04be4.pdf) It covers the 2013 order, treaty fishing rights, short work periods in streams and the need for more money.
-- [US Supreme Court, Washington v. United States, June 11, 2018](https://www.supremecourt.gov/opinions/17pdf/17-269_3eb4.pdf) An evenly divided court left the lower court's judgment in place.
+- [US Supreme Court, case 17-269, decided June 11, 2018](https://www.supremecourt.gov/docket/docketfiles/html/public/17-269.html) An evenly divided court left the lower court's judgment in place.
+- [US Court of Appeals, case 13-35474, pages 48 and 49](https://cdn.ca9.uscourts.gov/datastore/opinions/2017/03/02/13-35474.pdf) The 2013 order covers culverts under state highways in the western Washington area of the case. It gives the state 17 years to open 90% of the habitat behind the ones that block at least 200 meters of stream.
 - [Department of Transportation, State of Transportation 2026, slide 19](https://wsdot.wa.gov/sites/default/files/2026-03/2026-wa-state-of-transportation.pdf) As of June 2025, 176 barriers were corrected and access improved to 55% of blocked habitat. More funding is needed to meet the order.
 
 ### Who pays
@@ -266,7 +268,7 @@ Five quick questions. Every answer is on this page.
 
 - [Department of Transportation, Gray Notebook, June 2021, pages 34 and 35](https://wsdot.wa.gov/publications/fulltext/graynotebook/gray-notebook-Jun21.pdf) The department finished 383 projects paid for by the 2003 and 2005 gas taxes, 91% of them on budget. On budget means within 5% of the last approved budget.
 - [Department of Transportation, completed projects](https://wsdot.wa.gov/about/data/gray-notebook/gnbhome/stewardship/completedproject/default.htm) The I-405 interchange at NE 132nd Street cost $85.6 million, 1.6% over its last approved budget. An earlier $8 million increase paid for a fish barrier.
-- [Department of Transportation, practical design savings, July 2025](https://wsdot.wa.gov/sites/default/files/2025-08/Semi-Annual-Practical-Design-Savings-Report-2025-July.pdf) It lists $23.5 million in design savings for the Marvin Road interchange.
+- [Department of Transportation, practical design savings, July 2025](https://wsdot.wa.gov/sites/default/files/2025-08/Semi-Annual-Practical-Design-Savings-Report-2025-July.pdf) It lists $23.5 million in design savings for the Marvin Road interchange. The department's page on completed projects says the winning bid was also 20.4% below the state's estimate.
 - [Governor's office, July 1, 2025](https://governor.wa.gov/news/2025/governor-ferguson-selects-eastern-shipbuilding-group-construct-new-ferries) The chosen bid for three ferries, $714.5 million, was 6% lower than the state's own estimate.
 
 ### The Interstate Bridge
@@ -289,6 +291,8 @@ Five quick questions. Every answer is on this page.
 
 ## Dates and other fixed labels
 
+- June 2043
+- $1.9 billion
 - 2015 to 2025
 - 2003 to 2021
 - 2017 to 2024

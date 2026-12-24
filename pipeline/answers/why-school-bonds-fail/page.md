@@ -1,6 +1,6 @@
 # Why do school bonds fail when most people vote yes?
 
-Because more than half isn't enough. A school bond needs {bond_rule} of voters to say yes. Since 2010, {short} of {votes} school bond votes in Washington won a majority and still failed.
+Because more than half isn't enough. A school bond needs {bond_rule} of voters to say yes. Since 2010, {lost_majority} of {votes} school bond votes in Washington won a majority and still failed.
 
 A bond is a loan to build or fix schools, which the district pays back with property tax, usually over about {term} years. A levy is a property tax that lasts a few years. Most levies help run schools day to day, and some pay for buildings, technology or buses. A levy passes with more yes votes than no votes. If either one passes, it shows up on property tax bills.^
 
@@ -23,7 +23,7 @@ Contents: The short version
 
 5. A failed levy hurts sooner, because it can take away money for running schools the next year. Nearly every district wins one back, usually the same year.
 
-6. Local property owners pay for most school buildings. The state helps with some of the cost, but only after a district has raised money of its own.
+6. Local property owners pay for most school buildings. The state helps with some of the cost. Its main program pays only after a district has raised money of its own.
 
 ## Why do bonds need 60%?
 Part: The rule
@@ -63,7 +63,7 @@ Key: home_bond
 
 That is one year's tax for all the bonds the district is paying off. A few people told lawmakers why they or their neighbors vote no. They want taxes to go down. Districts don't explain well how the money will be spent. School buildings cost too much. Schools aren't doing well enough.
 
-And when a bond passes, everyone who owns property in the district pays, including people who voted no, usually for about {term} years.^
+And when a bond passes, nearly everyone who owns property in the district pays, including people who voted no, usually for about {term} years.^
 
 ^ Homeowners who are 61 or older or have a disability, and whose income is under their county's limit, can apply to be excused from voter-approved school taxes. People just over the limit pay in full.
 
@@ -97,7 +97,7 @@ Key: large
 
 **Richer and poorer.** This made little difference either. The half of districts with less property to tax for each student passed {less_property} of their bonds. The other half passed {more_property}.
 
-**Districts that never ask.** Of {districts} districts, {never} have not held a bond vote since 2010. Nearly all have fewer than 1,000 students.
+**Districts that never ask.** Of the {districts} districts in the voting records, {never} have not asked for a bond since 2010. Nearly all have fewer than 1,000 students.
 
 ## What happens after a bond fails?
 Part: After a loss
@@ -109,18 +109,18 @@ Key: won_later
 
 A district can ask up to twice a year. For those that won, it typically took about {wait} years from the first loss.
 
-Waiting usually makes a school cost more. Across the country, the price of putting up the same school building rose {build_price} from 2010 to 2025. Inflation was {inflation}. The records don't show how much waiting added to any one project here.
+**Does waiting cost more?** It can. Across the country, putting up the same school building cost {build_price} more in 2025 than in 2010. Inflation was {inflation}. The records don't show how much waiting added to any one project here.
 
 ## What happens when a levy fails?
 Contents: After a levy fails
-> Schools usually have less to spend on each student than before. That happened {spent_less} of the time after a district lost every levy vote in a year, and {won_spent_less} of the time where every levy passed.
-Key: spent_less
+> Schools often spend less on each student afterward. After inflation, that happened in {cases_less} of the {cases} cases we could check. Where every levy passed, it happened {won_spent_less} of the time.
+Key: cases_less
 
-This is about levies that help run schools.^ Local taxes bring in about {local_share} cents of every dollar schools get for day-to-day costs. By law, the money is for extras beyond the basic education the state pays for, such as sports, clubs and extra staff. In districts with less property to tax, the state adds money to go with the levy. Without a levy, that money goes away too.
+This is about levies that help run schools.^ Each case is a year when a district lost all of its votes on one. With so few cases, other changes may explain some of the drop. Local taxes bring in about {local_share} cents of every dollar schools get for day-to-day costs. By law, the money is for extras beyond the basic education the state pays for, such as sports, clubs and extra staff. In districts with less property to tax, the state adds money to go with the levy. Without a levy, that money goes away too.
 
 ^ We looked at votes from 2020 to 2024, because our staff records start in 2019-20. We compared the school year before each vote with the one after it, and took out inflation. Spending can fall for other reasons too, such as federal pandemic money running out, so it also fell in some places where levies passed.
 
-**School jobs** didn't always fall. Of the {cases} times a district lost every vote from 2020 to 2024, its schools ended up with fewer workers {cut_jobs} times and more workers {added_jobs} times. One-time federal pandemic money was still arriving after the votes in 2020 to 2022, and it may have covered some of the loss. The two districts that lost in 2024, when most of that money was gone, had the biggest drops.
+**School jobs** didn't always fall. In those {cases} cases, schools ended up with fewer workers {cut_jobs} times and more workers {added_jobs} times. One-time federal pandemic money was still arriving after the votes in 2020 to 2022, and it may have covered some of the loss. The two districts that lost in 2024, when most of that money was gone, had the biggest drops.
 
 **Moses Lake** had {moses_lake} fewer school jobs two years later. The levy wasn't the only reason. The State Auditor found that the district's own money decisions led to a big shortfall, and it also had fewer students. Voters passed a levy in February 2025.
 
@@ -131,14 +131,14 @@ Most districts don't wait that long. Since 2010 there have been {runs} losing st
 ## Who pays for school buildings in the end?
 Part: Who pays
 Contents: Who pays
-> Mostly local property owners. Since the 2011-12 school year, the state has put in about {state_cents} cents of every dollar for school buildings.
+> Mostly local property owners. Since the 2011-12 school year, the state has supplied about {state_cents} cents of every dollar that came in for school buildings.
 Key: state_cents
 
 [chart: money]
 
 Why so little? The state doesn't help with every project. It helps when a district is running out of room or a building is at least 30 years old. It also doesn't count every cost. Land and stadiums are left out, and there is a limit on the price per square foot. Of what it does count, it pays from 20% to 100%, with more for districts that have less property to tax.
 
-The district also has to raise its own part first. So when a bond fails, the state's money may wait too.
+For this main program, the district also has to raise its own part first. So when a bond fails, the state's money may wait too. Some state grants for districts with 1,000 students or fewer don't need local money.
 
 **Building levies now bring in more than bonds.** They need only a majority but can last no more than six years. Over all the years in the chart, bonds brought in the most. But in 2024-25 bonds brought in {sales_now}, and local taxes for buildings, mostly from these levies, brought in {tax_now}. In 2011-12 it was {sales_then} from bonds and {tax_then} from those taxes.
 
@@ -175,7 +175,7 @@ Four quick questions. Every answer is on this page.
 
 ## How we know
 
-- The votes come from the state school office, which lists every levy and bond that districts put to voters. For nearly all of them we used the counties' official vote counts instead of the percentages in the state's file.
+- The votes come from the state school office, which lists every levy and bond that districts put to voters. We used the counties' official vote counts for nearly all of the bonds and about seven in ten of the levies. For the rest we used the percentages in the state's file.
 - The state's file lists five bonds as passed that failed. Two in Deer Park and one in North Kitsap did not reach 60%. One in Renton and one in Puyallup did, but too few people voted. We count all five as failed.
 - We checked the 60% test for every bond. We could not check turnout for every bond that passed, so for those we rely on the state's list.
 - Each try counts as one vote, so a district that asked four times is counted four times.
@@ -220,6 +220,7 @@ Four quick questions. Every answer is on this page.
 
 ### Who pays
 - [State manual for school construction help](https://ospi.k12.wa.us/book/export/html/84319) Which projects qualify, the 20% to 100% range, the 30-year rule, and the need for local money first.
+- [State grants to modernize schools in small districts](https://ospi.k12.wa.us/policy-funding/school-buildings-facilities/grants-funding-resources-non-scap/small-school-district-modernization-grant) For districts with 1,000 students or fewer. The state does not require matching money from the district.
 - [House staff analysis of the construction program](https://lawfilesext.leg.wa.gov/biennium/2019-20/Htm/Bill%20Reports/House/5853-S.E%20HBA%20CB%2019.htm) Land and stadiums are paid for with local money, and the state sets the most it will count per square foot.
 - [RCW 84.52.053](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.053) Levies to run schools last up to four years, and building levies up to six.
 

@@ -109,6 +109,7 @@ def build(db: Database) -> PageData:
         "short": votes("SELECT COUNT(*) FROM v WHERE kind = 'bond' AND yes > 50 AND yes < 60"),
         "bonds_won": votes("SELECT SUM(won) FROM v WHERE kind = 'bond'"),
         "turnout": votes("SELECT COUNT(*) FROM v WHERE kind = 'bond' AND yes >= 60 AND NOT won"),
+        "lost_majority": votes("SELECT COUNT(*) FROM v WHERE kind = 'bond' AND yes > 50 AND NOT won"),
         "majority": votes("SELECT COUNT(*) FROM v WHERE kind = 'bond' AND yes > 50"),
         "at_55": votes("SELECT COUNT(*) FROM v WHERE kind = 'bond' AND yes >= 55 AND yes < 60"),
         "term": votes("SELECT 5 * ROUND(AVG(CAST(SUBSTR(c, INSTR(c, '(') + 1, 2) AS INTEGER)) / 5) FROM v WHERE kind = 'bond' AND c LIKE '%(%y%'"),
@@ -136,7 +137,7 @@ def build(db: Database) -> PageData:
         "local_share": db.figure("SELECT 100.0 * SUM(CASE WHEN category = 'Local property taxes and other local taxes' THEN value END) / SUM(CASE WHEN category = '' THEN value END) "
                                  "FROM figures WHERE government_id = 'wa' AND measure_id = 'school_revenue' AND period = '2025-26'", unit="count", period="2025-26", source_id="school_finance"),
         "cases": votes("SELECT COUNT(*) FROM around WHERE wins = 0", sql=AROUND, period=staff),
-        "spent_less": votes("SELECT 100.0 * SUM(per_student < 0) / COUNT(*) FROM around WHERE wins = 0", sql=AROUND, unit="percent", period=staff, source_id="school_finance"),
+        "cases_less": votes("SELECT SUM(per_student < 0) FROM around WHERE wins = 0", sql=AROUND, period=staff, source_id="school_finance"),
         "cut_jobs": votes("SELECT COUNT(*) FROM around WHERE wins = 0 AND jobs < 0", sql=AROUND, period=staff, source_id="school_finance"),
         "added_jobs": votes("SELECT COUNT(*) FROM around WHERE wins = 0 AND jobs > 0", sql=AROUND, period=staff, source_id="school_finance"),
         "won_spent_less": votes("SELECT 100.0 * SUM(per_student < 0) / COUNT(*) FROM around WHERE wins = n", sql=AROUND, unit="percent", period=staff, source_id="school_finance"),
@@ -169,7 +170,7 @@ def build(db: Database) -> PageData:
         raise AnswerError("the record after a lost bond changed")
     if db.value(RUNS + "SELECT COUNT(*) FROM (SELECT l.g, l.wins FROM o l WHERE NOT l.won GROUP BY l.g, l.wins HAVING COUNT(*) = 1)") < 0.6 * f["runs"]:
         raise AnswerError("most losing streaks are no longer one vote long")
-    if f["spent_less"] < 1.5 * f["won_spent_less"]:
+    if 100 * f["cases_less"] / f["cases"] < 1.5 * f["won_spent_less"]:
         raise AnswerError("spending no longer falls clearly more often after a lost levy; rewrite that section")
     if f["runs"] - db.value(RUNS + "SELECT COUNT(won_y) FROM run") != 1 or f["runs_same_year"] / f["runs"] < 0.6 or f["build_price"] < f["inflation"] + 15:
         raise AnswerError("levy runs or building prices changed")
@@ -215,7 +216,7 @@ def build(db: Database) -> PageData:
         "after": Chart("shares", f"What happened by November {END} to the districts that lost a bond vote from {START} to {SPLIT}", "count", [Series("Districts", after)], elections),
         "money": Chart("shares", "Money for school buildings in Washington, 2011-12 to 2025-26", "usd",
                        [Series("Money", sorted((Point(MONEY[c], v, highlight=c == "State") for c, v in paid.items()), key=lambda p: -p.value))], ["school_building_money"],
-                       note="Not adjusted for inflation. Districts pay bonds back later with local property tax. Those payments are not shown, so nothing is counted twice."),
+                       note="Not adjusted for inflation. Districts pay bonds back later with local property tax. Those payments are not shown, so nothing is counted twice. This money also pays for land and technology."),
     }
     return PageData("schools", figures, charts, {"school-votes": districts(db)})
 
