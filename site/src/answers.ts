@@ -9,7 +9,7 @@ import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 /* What people wonder about, and the answers to it in the order to read them. Long answers come first in each.
    An answer that is not listed here goes under the group that takes its topic. */
 export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
-  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for', 'where-state-money-comes-from', 'state-taxes-on-target'] },
+  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for'] },
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'are-taxes-high-in-washington', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
   { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending', 'are-police-writing-fewer-tickets'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
