@@ -1,0 +1,16 @@
+place,measure,category,period_type,period,value,status,through,doc
+tx/marfa,rate,,tax_year,2025,0.55644,provisional,,city-2025
+tx/marfa,rate,Maintenance and operations,tax_year,2025,0.17716,provisional,,city-2025
+tx/marfa,rate,Debt payments,tax_year,2025,0.37928,provisional,,city-2025
+tx/marfa,rate,,tax_year,2024,0.32825,provisional,,city-2024
+tx/marfa,rate,Maintenance and operations,tax_year,2024,0.18022,provisional,,city-2024
+tx/marfa,rate,Debt payments,tax_year,2024,0.14803,provisional,,city-2024
+tx/marfa,rate,,tax_year,2023,0.32307,provisional,,city-2023
+tx/marfa,rate,Maintenance and operations,tax_year,2023,0.1848,provisional,,city-2023
+tx/marfa,rate,Debt payments,tax_year,2023,0.13827,provisional,,city-2023
+tx/marfa,rate,,tax_year,2022,0.371255,provisional,,city-2022
+tx/marfa,rate,Maintenance and operations,tax_year,2022,0.203836,provisional,,city-2022
+tx/marfa,rate,Debt payments,tax_year,2022,0.167419,provisional,,city-2022
+tx/marfa,rate,,tax_year,2021,0.362749,provisional,,city-2021
+tx/marfa,rate,Maintenance and operations,tax_year,2021,0.236861,provisional,,city-2021
+tx/marfa,rate,Debt payments,tax_year,2021,0.125888,provisional,,city-2021

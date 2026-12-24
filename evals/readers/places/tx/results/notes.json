@@ -1,0 +1,58 @@
+[
+ {
+  "place": "tx",
+  "measure": "texas_graduation",
+  "period": "2020-21",
+  "kind": "other",
+  "note": "Texas changed what seniors had to do to graduate in 2020-21. The state's report says so on page 50 of the file."
+ },
+ {
+  "place": "tx/schools/san-marcos",
+  "measure": "class",
+  "period": "2021-22",
+  "kind": "as_filed",
+  "note": "The state's file has 166 students in this class. The classes before and after it have 567 and 580. The file doesn't say why."
+ },
+ {
+  "place": "tx/schools/san-marcos",
+  "measure": "graduation",
+  "period": "2021-22",
+  "kind": "as_filed",
+  "note": "This rate covers 166 students. The classes before and after it have 567 and 580. The file doesn't say why."
+ },
+ {
+  "place": "tx/schools/fort-stockton",
+  "measure": "class",
+  "period": "2023-24",
+  "kind": "as_filed",
+  "note": "The state's file has 441 students in this class, up from 212 the year before. The file doesn't say why."
+ },
+ {
+  "place": "tx/schools/fort-stockton",
+  "measure": "class",
+  "period": "2024-25",
+  "kind": "as_filed",
+  "note": "The state's file has 1,303 students in this class, up from 441 the year before. The file doesn't say why."
+ },
+ {
+  "place": "tx/schools/grape-creek",
+  "measure": "class",
+  "period": "2023-24",
+  "kind": "as_filed",
+  "note": "The state's file has 5 students in this class. The classes before and after it have 61 and 74. The file doesn't say why."
+ },
+ {
+  "place": "tx/schools/tuloso-midway",
+  "measure": "class",
+  "period": "2020-21",
+  "kind": "as_filed",
+  "note": "The state's file has 55 students in this class. The next class has 273. The file doesn't say why."
+ },
+ {
+  "place": "tx/schools/tuloso-midway",
+  "measure": "class",
+  "period": "2021-22",
+  "kind": "as_filed",
+  "note": "The state's file has 273 students in this class, up from 55 the year before. The file doesn't say why."
+ }
+]

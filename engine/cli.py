@@ -44,6 +44,10 @@ def main(argv: list[str] | None = None) -> int:
         answers={"nargs": argparse.REMAINDER, "help": "what the person read, in order. This goes last"}, count={"type": int, "default": 3},
         links={**yes, "help": "only the documents and where to look, to read them before our numbers"},
         sample={"type": int, "metavar": "80", "help": "that many figures to look up in a big table, without our numbers"})
+    add("read", read, "read somebody else's record against the document, before you see their answer",
+        ("name", {"nargs": "?", "default": "", "help": "a source, or a pull request number. With none, one by lot to practice on"}),
+        answer={**yes, "help": "take what you wrote, and show what comes next"}, draw={"default": "", "help": "the letters and digits you were given with it"},
+        find={"default": "", "metavar": "WORDS", "help": "search the documents of the record you are reading"})
     add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
     add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
@@ -253,6 +257,15 @@ def verify(args):
             return 0
         return blind.run(name, args.answers, args.count)
     except (blind.Refused, source.SourceError) as error:
+        return _stop(str(error))
+
+
+def read(args):
+    from engine import read as reading, source
+    try:
+        print(reading.find(args.find) if args.find else reading.answer() if args.answer else reading.begin(args.name, args.draw))
+        return 0
+    except (reading.Refused, source.SourceError) as error:
         return _stop(str(error))
 
 
