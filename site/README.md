@@ -9,6 +9,7 @@ npm run build          # type check, then dist/
 npm run serve          # dist/ as Cloudflare will serve it, on 4321
 npm run check:data     # our number words match the pipeline's
 npm run check:pace     # the keep-up arithmetic, the rules every chart shares, and that every mark is drawn to scale
+npm run check:stories  # every slide of every story: words that fit, marks drawn to scale, blocks that carry over
 npm run check:text     # every built page: broken links, unfilled figures, long dashes, bad data, one h1, under 150 KB
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
 npm run check:pickers  # every blank in a question: opens, picks, types and leaves. Needs agent-browser and npm run serve.
@@ -54,7 +55,8 @@ Use one `h1`. Links have no `.html` and no slash at the end. Search and the site
 | `Sections` | A few of the small questions inside a long answer, with links to them | `a` `names` (their `contents`) |
 | `Correct` | "See something wrong?" with a form that knows the page. `Page` adds it above the footer. Pass `fix={false}` to `Page` and place it beside the sources when the page has a spot for it | `path` `slug` (adds "Edit this page") |
 | `Blank` | A blank in a question that the reader can change | `id` `value` `label` |
-| `Quote` | Words to paste, and a copy button | `text` `id` |
+| `StoryLink`, `StoryCard` | The two ways from an answer page into its story | `a` `story` |
+| `Quote` | Words to paste, and a copy button. A page with a story has `StoryCard` instead | `text` `id` |
 | `AskAI` | The dark band with questions and the connector address | `questions` `question` `missing` (asks "Is your question missing?" and links the form) |
 | `Related` | Three answers to read next | `answers` |
 | `Prose` | A section of an answer: heading and paragraphs | `section` `size` `dek` |
@@ -148,6 +150,17 @@ Text can link to another page of the site with `[the words](/answers/slug)`. Onl
 - `key` names the blue figures. Each must be in the answer's opening words. Leave it out to use the first figure.
 - `quick` is the answer in a few words, for the front page and the index. It must say nothing the page does not. "No." and other short openings are added from the answer itself.
 - `bar` is what the bar across the page stands for. `charts` changes how a chart is drawn, by its id.
+
+## Stories
+
+`/stories/<slug>` tells an answer in slides. The words are in `pipeline/answers/<slug>/story.md`, and [stories.md](../docs/public-money/stories.md) says how to write one.
+
+- `src/stories/draw.ts` draws each kind of slide at rest, on a sheet 1080 by 1920. `board.ts` sets the type and stops the build when words don't fit.
+- `src/scripts/story.ts` plays them. A block marked `lands` starts where the block named in `From:` was on the slide before.
+- `src/scripts/guess.ts` runs the slides that ask first. Each is drawn twice, before and after the answer.
+- `src/styles/player.css` sizes the slide to the screen. Bands of color run past the slide to the edges of any screen.
+
+Without scripts, and on a phone held sideways, a story is a column of slides to scroll, with every answer showing.
 
 ## Your place
 
