@@ -19,7 +19,6 @@ import { short, words } from '../lib/format.ts';
 import { sections } from '../lib/layout.ts';
 import { payeeStory, type PayeeRow } from '../lib/payees.ts';
 import { fill, rich } from '../lib/text.ts';
-import { madeBlock } from '../places.ts';
 
 const says = (slug: string, i: number) => { const a = answer(slug), texts = a.body.flatMap((b) => ('text' in b ? [b.text] : [])); return fill(texts[i], a.figures); };
 
@@ -64,8 +63,8 @@ const count = answers().length;
 
   <div class="wrap stories">
     <Story slug="what-the-state-spends-more-on" chart="parts" span={12} parts={['Is that a lot?', 'What did the money buy?']} />
-    <Story slug="is-crime-going-up" chart="property" span={7} size="l" parts={['The last few years', 'Car theft']} />
-    <Story slug="police-spending" chart="over_time" span={5} parts={['Officers']} />
+    <Story slug="is-crime-going-up" chart="property" span={7} size="l" parts={['Why it feels worse', 'Where I live']} />
+    <Story slug="police-spending" chart="over_time" span={5} parts={['Defunded?', 'Where the money went']} />
   </div>
 
   <section class="field" aria-labelledby="students-q">
@@ -80,9 +79,9 @@ const count = answers().length;
   </section>
 
   <div class="wrap stories">
-    <Story slug="who-raised-my-property-tax" chart="added" span={5} parts={['The 1% limit']} />
-    <Story slug="taxes-and-paychecks" chart="share" span={7} size="l" parts={['The typical household', 'Average pay']} />
-    <Story slug="homelessness-spending" chart="growth" span={7} size="l" parts={['How many people are homeless?', 'Where I live']} />
+    <Story slug="who-raised-my-property-tax" chart="added" span={5} parts={['Your county', 'Did voters approve it?']} />
+    <Story slug="taxes-and-paychecks" chart="share" span={7} size="l" parts={['Where your raise went', 'Out of your paycheck']} />
+    <Story slug="homelessness-spending" chart="growth" span={7} size="l" parts={['Was it wasted?', 'Where I live']} />
     <Story slug="what-lawsuits-cost-the-state" chart="payouts" span={5}>
       <p class="dek" slot="text" style="margin-top:12px" set:html={rich(says('what-lawsuits-cost-the-state', 0))} />
     </Story>
@@ -105,7 +104,7 @@ const count = answers().length;
 
   <section class="field" aria-label="Your place">
     <div class="wrap">
-      <YourPlace block={madeBlock(answer('city-spending-per-resident'))!} />
+      <YourPlace block={answer('city-spending-per-resident').places!['my-city']} brief />
       <p class="elsewhere"><a class="more" href="/places">Find your county or school district</a><a class="more" href="/compare">Compare two places</a></p>
     </div>
   </section>

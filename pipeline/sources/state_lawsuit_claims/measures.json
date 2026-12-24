@@ -1,0 +1,90 @@
+[
+  {
+    "basis": "count",
+    "definition": "Tort claims filed with the Office of Risk Management in the fiscal year. Counts claims or incidents, not lawsuits. Many claims are settled or denied before anyone sues.",
+    "id": "lawsuit_claims_filed",
+    "label": "Claims filed against the state",
+    "source_id": "state_lawsuit_claims",
+    "unit": "claims"
+  },
+  {
+    "basis": "count",
+    "definition": "Claims about the Department of Children, Youth, and Families, and about the same programs before it was formed in July 2018. Child welfare includes foster care. Other parts include juvenile rehabilitation. Counts claims or incidents, not lawsuits. Many claims are settled or denied before anyone sues.",
+    "id": "lawsuit_claims_children",
+    "label": "Claims filed about the children's department",
+    "source_id": "state_lawsuit_claims",
+    "unit": "claims"
+  },
+  {
+    "basis": "payment",
+    "definition": "Already included in settlements and judgments paid. Juvenile rehabilitation is in the other parts.",
+    "id": "lawsuit_payouts_children",
+    "label": "Settlements and judgments about each part of the children's department",
+    "source_id": "state_lawsuit_claims",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Incidents with settlements or judgments over $100,000 paid in the year. One incident can lead to several claims.",
+    "id": "lawsuit_large_incidents",
+    "label": "Incidents that cost the state more than $100,000",
+    "source_id": "state_lawsuit_claims",
+    "unit": "claims"
+  },
+  {
+    "basis": "payment",
+    "definition": "Already included in settlements and judgments paid.",
+    "id": "lawsuit_large_payouts",
+    "label": "Paid on incidents that cost more than $100,000",
+    "source_id": "state_lawsuit_claims",
+    "unit": "usd"
+  },
+  {
+    "basis": "payment",
+    "definition": "Private lawyers appointed as special assistant attorneys general. Already included in the cost of defending the state.",
+    "id": "lawsuit_outside_lawyers",
+    "label": "Outside lawyers defending the state",
+    "source_id": "state_lawsuit_claims",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. Sorted by the first date of harm the report gives.",
+    "id": "lawsuit_big_children_count",
+    "label": "Large payouts about the children's department, by decade of the harm",
+    "source_id": "state_lawsuit_claims",
+    "unit": "claims"
+  },
+  {
+    "basis": "payment",
+    "definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. Sorted by the first date of harm the report gives. Three largest is part of the 2010s and 2020s.",
+    "id": "lawsuit_big_children_paid",
+    "label": "Dollars in large payouts about the children's department, by decade of the harm",
+    "source_id": "state_lawsuit_claims",
+    "unit": "usd"
+  },
+  {
+    "basis": "payment",
+    "definition": "The largest settlement or judgment the report describes, about any agency.",
+    "id": "lawsuit_largest_payout",
+    "label": "Largest single payout of the year",
+    "source_id": "state_lawsuit_claims",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. A payout counts as including sexual abuse when the report's description says so.",
+    "id": "lawsuit_big_children_kind",
+    "label": "Large payouts about the children's department, by kind of harm",
+    "source_id": "state_lawsuit_claims",
+    "unit": "claims"
+  },
+  {
+    "basis": "payment",
+    "definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. A payout counts as including sexual abuse when the report's description says so.",
+    "id": "lawsuit_big_children_kind_paid",
+    "label": "Dollars in large payouts about the children's department, by kind of harm",
+    "source_id": "state_lawsuit_claims",
+    "unit": "usd"
+  }
+]

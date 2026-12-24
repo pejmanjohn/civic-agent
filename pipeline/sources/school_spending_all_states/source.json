@@ -1,0 +1,14 @@
+{
+  "covers": "Day-to-day public school spending per student in every state, the District of Columbia and the country in 2023-24.",
+  "data_through": "2023-24",
+  "files": {
+    "tables": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/elsec24_sumtables.xlsx"
+  },
+  "id": "school_spending_all_states",
+  "leaves_out": "Construction, debt and payments to other school systems. Charter schools run by groups outside government. Costs differ between states, and these figures do not adjust for that.",
+  "publisher": "U.S. Census Bureau",
+  "retrieved_at": "2026-12-24",
+  "title": "Annual Survey of School System Finances, every state",
+  "update_cadence": "Yearly",
+  "url": "https://www.census.gov/programs-surveys/school-finances.html"
+}

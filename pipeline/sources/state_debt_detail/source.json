@@ -1,0 +1,24 @@
+{
+  "covers": "What state bonds paid for, bonds approved and sold, and what the state owes for retiree health care, legal claims and injured workers.",
+  "data_through": "2026-06-30",
+  "files": {
+    "2026a": "https://tre.wa.gov/sites/default/files/2025-08/2026a_-_bond_sale_summary_-_final.pdf",
+    "2026b": "https://tre.wa.gov/sites/default/files/2025-08/2026b_-_bond_sale_summary_-_final.pdf",
+    "2026c": "https://tre.wa.gov/sites/default/files/2026-02/2026c_-_bond_sale_summary_-_final.pdf",
+    "2026d": "https://tre.wa.gov/sites/default/files/2026-02/2026d_-_bond_sale_summary_-_final.pdf",
+    "2026e": "https://tre.wa.gov/sites/default/files/2026-06/2026e_-_bond_sale_summary_-_final.pdf",
+    "2026f": "https://tre.wa.gov/sites/default/files/2026-06/2026f_-_bond_sale_summary_-_final.pdf",
+    "2026t": "https://tre.wa.gov/sites/default/files/2025-08/2026t_-_bond_sale_summary_-_final.pdf",
+    "2026t-2": "https://tre.wa.gov/sites/default/files/2026-02/2026t-2_-_bond_sale_summary_-_final.pdf",
+    "2026t-3": "https://tre.wa.gov/sites/default/files/2026-06/2026t-3_-_bond_sale_summary_-_final.pdf",
+    "analysis": "https://tre.wa.gov/sites/default/files/2026-01/Debt%20and%20Credit%20Analysis%20-%20FY%202026%20-%20Web%20-%20vFinal_0.pdf",
+    "annual report": "https://ofm.wa.gov/wp-content/uploads/2026/12/2026_ACFR_State_of_Washington.pdf"
+  },
+  "id": "state_debt_detail",
+  "leaves_out": "Debt of cities, counties, school districts and other local governments. The Treasurer's totals leave out college bonds, bond premiums and most leases, so they are smaller than the debt in the annual report.",
+  "publisher": "Washington State Treasurer and Office of Financial Management",
+  "retrieved_at": "2026-12-24",
+  "title": "State Treasurer's debt analysis and the state's annual report",
+  "update_cadence": "Yearly",
+  "url": "https://tre.wa.gov/financing-and-debt/state-debt-information/state-financial-statements-forecasts-and-reports"
+}

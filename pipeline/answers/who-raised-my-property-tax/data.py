@@ -1,18 +1,17 @@
-"""Which governments added the most property tax beyond prices and population, statewide and by county."""
+"""Which taxes make up the extra property tax billed since 2015, who approved them, and what a typical homeowner paid."""
 
 from answers import PageData, AnswerError, Chart, Database, PlaceRow, Places, Point, Series
 
 
-START, END, FIRST = "2015", "2025", "2002"
-# The last starting year from which something other than schools explains the growth.
+START, END = "2015", "2025"
+# The state's school tax went back under the 1% limit this year.
 RECENT = "2022"
-SOURCES = ["property_tax", "prices_and_incomes"]
-# Every tax in every place and year, as billed and per resident in 2025 dollars. The gap between two years
-# of "each_now" is what was added beyond prices and population. Part "all" is the published total.
+SOURCES = ["property_tax"]
+# Every tax in every place and year, as billed. Part "all" is the published total.
 TAXES = """
-    WITH raw AS (
-        SELECT f.government_id AS place, f.period AS year, f.value, p.value AS people, c.value AS price,
-               CASE f.category
+    WITH taxes AS (
+        SELECT government_id AS place, period AS year, SUM(value) AS billed,
+               CASE category
                    WHEN '' THEN 'all'
                    WHEN 'State schools' THEN 'state'
                    WHEN 'Local school districts' THEN 'local'
@@ -21,289 +20,272 @@ TAXES = """
                    WHEN 'Cities and towns' THEN 'city'
                    WHEN 'County government' THEN 'county'
                    WHEN 'County roads' THEN 'county'
-                   WHEN 'Sound Transit' THEN 'transit'
                    ELSE 'other'
                END AS part
-        FROM figures f
-        JOIN figures p ON p.government_id = f.government_id AND p.measure_id = 'population_april' AND p.category = ''
-             AND p.period_type = 'fiscal_year' AND p.period = 'FY' || f.period
-        JOIN figures c ON c.government_id = 'wa' AND c.measure_id = 'cpi_us' AND c.category = ''
-             AND c.period_type = 'calendar_year' AND c.period = f.period
-        WHERE f.measure_id = 'property_tax_billed'
-    ), taxes AS (
-        SELECT place, year, part, SUM(value) AS billed, people, price,
-               SUM(value) / people * (SELECT MAX(price) FROM raw WHERE year = '2025') / price AS each_now
-        FROM raw GROUP BY place, year, part
+        FROM figures WHERE measure_id = 'property_tax_billed' GROUP BY 1, 2, 4
     )
 """
 PARTS = {
-    "state": "State school levy",
-    "local": "Local school levies and bonds",
+    "state": "The state's school tax",
+    "local": "Local school taxes",
     "fire": "Fire and ambulance",
-    "city": "Cities and towns",
     "county": "County government and roads",
-    "transit": "Sound Transit",
-    "other": "Parks, hospitals, libraries, ports and other",
+    "city": "Cities and towns",
+    "other": "Everything else",
 }
-BY_TYPE = "SELECT 100.0 * SUM(CASE WHEN category LIKE 'School %' OR category = 'Other voted bonds' THEN value END) " \
-          "/ SUM(CASE WHEN category = '' THEN value END) FROM figures " \
-          "WHERE government_id = 'wa' AND measure_id = 'property_tax_billed_by_type' AND period = ?"
-# The types of local school tax the 2017 law did and did not limit, and regular levies with the city increases that
-# Seattle began to bill under a separate code in 2025.
-KINDS = {
-    "enrichment": ("School enrichment levies",),
-    "buildings": ("School building, technology and bus levies", "School bonds"),
-    "regular": ("Regular local levies", "City levy increases billed separately"),
-}
+NOT_VOTED = ("State school tax", "Other local levies")
+ENRICHMENT = "School enrichment levies"
+VALUE = "SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = ? AND category = ? AND period = ?"
 GROWTH = """
-    SELECT 100.0 * (b.value - a.value) / a.value FROM figures a
+    SELECT 100.0 * (b.value / a.value - 1) FROM figures a
     JOIN figures b ON b.government_id = a.government_id AND b.measure_id = a.measure_id AND b.category = a.category
     WHERE a.government_id = 'wa' AND a.measure_id = ? AND a.category = ? AND a.period = ? AND b.period = ?
 """
+# How much a tax would have grown if it had only kept up with inflation and the number of residents.
+NEEDED = """
+    SELECT 100.0 * (p.value / q.value * c.value / d.value - 1) FROM figures p
+    JOIN figures q ON q.government_id = p.government_id AND q.measure_id = p.measure_id AND q.category = '' AND q.period = 'FY' || ?
+    JOIN figures c ON c.government_id = 'wa' AND c.measure_id = 'cpi_us' AND c.category = '' AND c.period_type = 'calendar_year' AND c.period = ?
+    JOIN figures d ON d.government_id = 'wa' AND d.measure_id = 'cpi_us' AND d.category = '' AND d.period_type = 'calendar_year' AND d.period = ?
+    WHERE p.government_id = ? AND p.measure_id = 'population_april' AND p.category = '' AND p.period = 'FY' || ?
+"""
+
+
+def among(parts) -> str:
+    return ", ".join(f"'{part}'" for part in parts)
+
+
+def cents_sql(parts) -> str:
+    """Cents of every extra dollar billed in a place. Takes the end year, the start year and the place."""
+    change = "CASE year WHEN ? THEN billed WHEN ? THEN -billed END"
+    return (TAXES + f"SELECT 100.0 * SUM(CASE WHEN part IN ({among(parts)}) THEN gap END) / SUM(CASE WHEN part = 'all' THEN gap END) "
+            f"FROM (SELECT part, SUM({change}) AS gap FROM taxes WHERE place = ? GROUP BY part)")
+
+
+def voted_sql() -> str:
+    """The same for taxes that voters approved. Takes the end year, the start year and the place."""
+    change = "CASE period WHEN ? THEN value WHEN ? THEN -value END"
+    return (f"SELECT 100.0 * SUM(CASE WHEN category NOT IN ('', {among(NOT_VOTED)}) THEN gap END) / SUM(CASE WHEN category = '' THEN gap END) "
+            f"FROM (SELECT category, SUM({change}) AS gap FROM figures WHERE government_id = ? AND measure_id = 'property_tax_by_approval' GROUP BY category)")
 
 
 def build(db: Database) -> PageData:
     span = f"{START} to {END}"
 
-    def tax(query, *params, unit, period=span, exact=False):
-        return db.figure(TAXES + query, *params, unit=unit, period=period, source_id="property_tax", exact=exact)
+    def cents(*parts, start=START, place="wa"):
+        return db.figure(cents_sql(parts), END, start, place, unit="count", period=f"{start} to {END}", source_id="property_tax")
 
-    def each(year, *parts, place="wa"):
-        """Dollars per resident at 2025 prices."""
-        inside = ", ".join(f"'{part}'" for part in parts)
-        return tax(f"SELECT SUM(each_now) FROM taxes WHERE place = ? AND year = ? AND part IN ({inside})",
-                   place, year, unit="usd_per_person", period=year)
+    def voted(start=START, place="wa"):
+        return db.figure(voted_sql(), END, start, place, unit="count", period=f"{start} to {END}", source_id="property_tax_votes")
 
-    def added(*parts, place="wa", sign=1):
-        inside = ", ".join(f"'{part}'" for part in parts)
-        return tax(f"SELECT {sign} * SUM(CASE year WHEN ? THEN each_now WHEN ? THEN -each_now END) FROM taxes "
-                   f"WHERE place = ? AND part IN ({inside})", END, START, place, unit="usd_per_person")
+    def room(cause):
+        """Cents of every extra dollar that the growth limit let other local levies add."""
+        return db.figure(
+            "SELECT 100.0 * (SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'property_tax_growth_room' AND category = ? AND period > ?) "
+            f"/ (({VALUE}) - ({VALUE}))", cause, START, "property_tax_billed", "", END, "property_tax_billed", "", START,
+            unit="count", period=span, source_id="property_tax_votes")
 
-    def moved(start, *parts, sign=1):
-        """Change per resident from a later starting year, at 2025 prices."""
-        inside = ", ".join(f"'{part}'" for part in parts)
-        return tax(f"SELECT {sign} * SUM(CASE year WHEN ? THEN each_now WHEN ? THEN -each_now END) FROM taxes "
-                   f"WHERE place = 'wa' AND part IN ({inside})", END, start, unit="usd_per_person", period=f"{start} to {END}")
+    def billed(year, *parts):
+        return db.figure(TAXES + f"SELECT SUM(billed) FROM taxes WHERE place = 'wa' AND year = ? AND part IN ({among(parts)})", year,
+                         unit="usd", period=year, source_id="property_tax")
 
-    def by_type(kind, start, end, sign=""):
-        inside = ", ".join(f"'{category}'" for category in KINDS[kind])
-        return db.figure(f"SELECT {sign}100.0 * (SUM(CASE period WHEN ? THEN value END) / SUM(CASE period WHEN ? THEN value END) - 1) FROM figures "
-                         f"WHERE government_id = 'wa' AND measure_id = 'property_tax_billed_by_type' AND category IN ({inside})", end, start,
-                         unit="percent", period=f"{start} to {end}", source_id="property_tax")
+    def rose(*parts, start=START, end=END):
+        return db.figure(TAXES + "SELECT 100.0 * (SUM(CASE year WHEN ? THEN billed END) / SUM(CASE year WHEN ? THEN billed END) - 1) FROM taxes "
+                         f"WHERE place = 'wa' AND part IN ({among(parts)})", end, start, unit="percent", period=f"{start} to {end}", source_id="property_tax")
 
-    def school_share(start):
-        return tax("SELECT 100.0 * SUM(CASE WHEN part IN ('state', 'local') THEN gap END) / SUM(CASE WHEN part = 'all' THEN gap END) "
-                   "FROM (SELECT part, SUM(CASE year WHEN ? THEN each_now WHEN ? THEN -each_now END) AS gap FROM taxes "
-                   "WHERE place = 'wa' GROUP BY part)", END, start, unit="percent", period=f"{start} to {END}")
+    def amount(measure, year, category="", unit="usd", source_id="homeowner_tax", exact=False):
+        return db.figure(VALUE, measure, category, year, unit=unit, period=year.removeprefix("FY"), source_id=source_id, exact=exact)
 
-    rise = "SELECT 100.0 * (b.billed / a.billed - 1) FROM taxes a JOIN taxes b ON b.place = a.place AND b.part = a.part " \
-           "WHERE a.place = ? AND a.part = 'all' AND a.year = ? AND b.year = ?"
-    needed = rise.replace("b.billed / a.billed", "(b.people / a.people) * (b.price / a.price)")
-    over = "FROM taxes a JOIN taxes b ON b.place = a.place AND b.part = a.part WHERE a.place = 'wa' AND a.year = ? AND b.year = ?"
-    keep = "a.billed * (b.people / a.people) * (b.price / a.price)"
+    def of_property(use, year):
+        return db.figure(f"SELECT 100.0 * ({VALUE}) / ({VALUE})", "real_property_value", use, year, "real_property_value", "", year,
+                         unit="percent", period=year, source_id="property_tax_votes")
+
+    def lifted(year):
+        """The part of fire and ambulance taxes that voters let grow faster than 1%."""
+        return db.figure(TAXES + f"SELECT 100.0 * ({VALUE}) / SUM(billed) FROM taxes WHERE place = 'wa' AND part = 'fire' AND year = ?",
+                         "fire_tax_above_limit", "", year, year, unit="percent", period=year, source_id="property_tax_votes")
 
     figures = {
-        "schools": school_share(START),
-        "schools_first": school_share(FIRST),
-        "schools_2019": school_share("2019"),
-        "all_2019": moved("2019", "all"),
-        "local_2019": moved("2019", "local"),
-        "schools_fell": moved(RECENT, "state", "local", sign=-1),
-        "rest_rose": moved(RECENT, *(part for part in PARTS if part not in ("state", "local"))),
-        "fire_recent": moved(RECENT, "fire"),
-        "state_recent": moved(RECENT, "state", sign=-1),
-        "local_recent": moved(RECENT, "local"),
-        "start": tax("SELECT billed FROM taxes WHERE place = 'wa' AND part = 'all' AND year = ?", START, unit="usd", period=START),
-        "end": tax("SELECT billed FROM taxes WHERE place = 'wa' AND part = 'all' AND year = ?", END, unit="usd", period=END),
-        "keep_up": tax(f"SELECT {keep} {over} AND a.part = 'all'", START, END, unit="usd"),
-        "beyond": tax(f"SELECT b.billed - {keep} {over} AND a.part = 'all'", START, END, unit="usd"),
-        "beyond_schools": tax(f"SELECT SUM(b.billed - {keep}) {over} AND a.part IN ('state', 'local')", START, END, unit="usd"),
-        "state_added": added("state"),
-        "local_fell": added("local", sign=-1),
-        "all_added": added("all"),
-        "state_jump": db.figure(GROWTH, "property_tax_billed", "State schools", "2017", "2018",
-                                unit="percent", period="2017 to 2018", source_id="property_tax"),
-        "local_drop": by_type("enrichment", "2018", "2019", sign="-"),
-        "state_year": db.figure(GROWTH, "property_tax_billed", "State schools", "2024", END,
-                                unit="percent", period="2024 to 2025", source_id="property_tax"),
-        "regular_year": by_type("regular", "2024", END),
-        "both_before": each("2017", "state", "local"),
-        "both_now": each(END, "state", "local"),
-        "total_2018": each("2018", "all"),
-        "total_peak": each("2020", "all"),
-        "total_now": each(END, "all"),
-        "fire_then": each(START, "fire"),
-        "fire_now": each(END, "fire"),
-        "fire_first": each(FIRST, "fire"),
-        "city_fire_then": each(START, "fire", "city"),
-        "city_fire_now": each(END, "fire", "city"),
-        "voted": db.figure(BY_TYPE, END, unit="percent", period=END, source_id="property_tax"),
+        "schools": cents("state", "local"),
+        "state": cents("state"),
+        "bill_then": amount("homeowner_tax", START),
+        "bill_now": amount("homeowner_tax", END),
+        "bill_keep": db.figure(f"SELECT ({VALUE}) * ({VALUE}) / ({VALUE})", "homeowner_tax", "", START, "cpi_us", "", END, "cpi_us", "", START,
+                               unit="usd", period=END, source_id="prices_and_incomes"),
+        "voters": voted(),
+        # Home values and the 1% limit.
         "value_up": db.figure(GROWTH, "assessed_value", "", START, END, unit="percent", period=span, source_id="property_tax"),
-        "tax_up": db.figure(GROWTH, "property_tax_billed", "", START, END, unit="percent", period=span, source_id="property_tax"),
-        "rate_then": db.figure("SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = 'property_tax_average_rate' "
-                               "AND category = '' AND period = ?", START, unit="usd_per_1000_av", period=START, source_id="property_tax"),
-        "rate_now": db.figure("SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = 'property_tax_average_rate' "
-                              "AND category = '' AND period = ?", END, unit="usd_per_1000_av", period=END, source_id="property_tax"),
-        "led": tax("SELECT COUNT(*) FROM (SELECT part, RANK() OVER (PARTITION BY place ORDER BY gap DESC) AS spot FROM ("
-                   "SELECT place, CASE part WHEN 'transit' THEN 'other' ELSE part END AS part, "
-                   "SUM(CASE year WHEN ? THEN each_now WHEN ? THEN -each_now END) AS gap FROM taxes "
-                   "WHERE place LIKE 'county:%' AND part <> 'all' GROUP BY 1, 2)) WHERE part = 'state' AND spot = 1",
-                   END, START, unit="count"),
-        "counties": tax("SELECT COUNT(DISTINCT place) FROM taxes WHERE place LIKE 'county:%' AND year = ?", END, unit="count", period=END),
-        "school_part": tax("SELECT 100.0 * SUM(CASE WHEN part IN ('state', 'local') THEN billed END) / SUM(CASE WHEN part = 'all' "
-                           "THEN billed END) FROM taxes WHERE place = 'wa' AND year = ?", END, unit="percent", period=END),
+        "tax_up": rose("all"),
+        "rate_then": amount("property_tax_average_rate", START, unit="usd_per_1000_av", source_id="property_tax"),
+        "rate_now": amount("property_tax_average_rate", END, unit="usd_per_1000_av", source_id="property_tax"),
+        "houses_then": of_property("Houses", START),
+        "houses_now": of_property("Houses", END),
+        "yearly": db.figure(f"SELECT 100.0 * (POWER(({VALUE}) / ({VALUE}), 1.0 / 10) - 1)", "property_tax_billed", "", END, "property_tax_billed", "", START,
+                            unit="percent", period=span, source_id="property_tax"),
+        "state_2017": billed("2017", "state"),
+        "state_2021": billed("2021", "state"),
+        "state_since": rose("state", start=RECENT),
+        "inflation_since": db.figure(GROWTH, "cpi_us", "", RECENT, END, unit="percent", period=f"{RECENT} to {END}", source_id="prices_and_incomes"),
+        # Who raised it.
+        "start": billed(START, "all"),
+        "end": billed(END, "all"),
+        "needed": db.figure(NEEDED, START, END, START, "wa", END, unit="percent", period=span, source_id="prices_and_incomes"),
+        "keep_up": db.figure(f"SELECT ({VALUE}) * (1 + ({NEEDED}) / 100)", "property_tax_billed", "", START, START, END, START, "wa", END,
+                             unit="usd", period=END, source_id="prices_and_incomes"),
+        "schools_beyond": db.figure(
+            TAXES + f"SELECT 100.0 * SUM(CASE WHEN part IN ('state', 'local') THEN gap END) / SUM(CASE WHEN part = 'all' THEN gap END) FROM ("
+            f"SELECT part, SUM(CASE year WHEN ? THEN billed WHEN ? THEN -billed * (1 + ({NEEDED}) / 100) END) AS gap FROM taxes WHERE place = 'wa' GROUP BY part)",
+            END, START, START, END, START, "wa", END, unit="percent", period=span, source_id="property_tax"),
+        "state_up": rose("state"),
+        "fire_up": rose("fire"),
+        "local_up": rose("local"),
+        "state_jump": rose("state", start="2017", end="2018"),
+        "both_2017": billed("2017", "state", "local"),
+        "both_now": billed(END, "state", "local"),
+        "unknown": db.figure(voted_sql().replace(f"category NOT IN ('', {among(NOT_VOTED)})", "category = 'Other local levies'"), END, START, "wa",
+                             unit="count", period=span, source_id="property_tax_votes"),
+        "one": room("The yearly 1%"),
+        "building": room("New construction"),
+        "lift_now": lifted(END),
+        "local_recent": cents("local", start=RECENT),
+        "state_recent": cents("state", start=RECENT),
+        "fire_recent": cents("fire", start=RECENT),
+        "city_recent": cents("city", start=RECENT),
+        # Your own bill.
+        "led": db.figure(TAXES + "SELECT COUNT(*) FROM (SELECT part, RANK() OVER (PARTITION BY place ORDER BY gap DESC) AS spot FROM ("
+                         "SELECT place, part, SUM(CASE year WHEN ? THEN billed WHEN ? THEN -billed END) AS gap FROM taxes "
+                         "WHERE place LIKE 'county:%' AND part <> 'all' GROUP BY 1, 2)) WHERE part = 'state' AND spot = 1", END, START,
+                         unit="count", period=span, source_id="property_tax"),
+        "counties": db.figure(TAXES + "SELECT COUNT(DISTINCT place) FROM taxes WHERE place LIKE 'county:%' AND year = ?", END,
+                              unit="count", period=END, source_id="property_tax"),
+        "bill_year": db.figure(f"SELECT ({VALUE}) - ({VALUE})", "homeowner_tax", "", END, "homeowner_tax", "", "2024", unit="usd", period=f"2024 to {END}", source_id="homeowner_tax"),
+        "relief_households": amount("senior_relief_households", END, unit="count", source_id="property_tax_votes"),
+        "relief_each": db.figure(f"SELECT ({VALUE}) / ({VALUE})", "senior_relief_saved", "", END, "senior_relief_households", "", END,
+                                 unit="usd", period=END, source_id="property_tax_votes"),
+        "rank": amount("tax_rank_per_1000_income", "FY2022", "Property", unit="count", source_id="tax_comparison"),
+        "more_than_us": db.figure(f"SELECT ({VALUE}) - ({VALUE})", "homeowner_tax", "", END, "homeowner_tax_us", "", END, unit="usd", period=END, source_id="homeowner_tax"),
+        "per_wa": amount("tax_wa_per_1000_income", "FY2022", "Property", source_id="tax_comparison"),
+        "per_us": amount("tax_us_per_1000_income", "FY2022", "Property", source_id="tax_comparison"),
     }
-
-    gaps = {row["part"]: row["gap"] for row in db.rows(
-        TAXES + "SELECT part, SUM(CASE year WHEN ? THEN each_now WHEN ? THEN -each_now END) AS gap FROM taxes "
-        "WHERE place = 'wa' GROUP BY part", END, START)}
-    total = gaps.pop("all")
-    if abs(sum(gaps.values()) - total) > 0.01 or set(gaps) != set(PARTS):
-        raise AnswerError("the taxes do not add up to the total billed")
-    order = sorted(gaps, key=gaps.get, reverse=True)
-    if order[:2] != ["state", "fire"] or order[-1] != "local" or gaps["local"] >= 0:
-        raise AnswerError(f"the order of who added most changed: {order}")
     f = {key: figure.value for key, figure in figures.items()}
-    if min(school_share(year).value for year in [*map(str, range(2002, 2018)), "2019"]) <= 50:
-        raise AnswerError("schools are not more than half of the growth from every starting year; rewrite the section on later years")
-    if max(moved(year, "all").value for year in ("2018", "2020", "2021")) > 0:
-        raise AnswerError("property tax now beats prices and population from 2018, 2020 or 2021; rewrite how we know")
-    if min(moved(year, "state", "local", sign=-1).value for year in (RECENT, "2023")) <= 0 or f["rest_rose"] <= 0:
-        raise AnswerError("school taxes no longer fell since 2022; rewrite the section on later years")
-    if not (0.98 < f["total_now"] / f["total_2018"] < 1.02 and f["total_peak"] > f["total_now"] and f["both_now"] > f["both_before"]):
-        raise AnswerError("the story since 2018 changed; rewrite that section")
+
+    # ---- stop the build when a sentence on the page would stop being true
+
+    def gap(part, start=START, place="wa"):
+        return db.value(TAXES + "SELECT COALESCE(SUM(CASE year WHEN ? THEN billed WHEN ? THEN -billed END), 0) FROM taxes WHERE place = ? AND part = ?",
+                        END, start, place, part)
+
+    gaps = {part: gap(part) for part in PARTS}
+    recent = {part: gap(part, RECENT) for part in PARTS}
+    if abs(sum(gaps.values()) - gap("all")) > 1:
+        raise AnswerError("the taxes do not add up to the total billed")
+    if max(gaps, key=gaps.get) != "state" or f["schools"] < 51 or f["state_up"] <= 100:
+        raise AnswerError("the state's school tax no longer added the most, or has not doubled")
+    if min(recent["local"], recent["fire"], recent["city"]) <= recent["state"] or f["state_since"] >= f["inflation_since"]:
+        raise AnswerError("the state added more than local taxes since 2022; rewrite that section and the words on the main chart")
+    if not (f["local_up"] < f["needed"] < f["local_up"] + 10 and f["state_up"] > f["fire_up"] > f["needed"] < rose("city", "fire").value):
+        raise AnswerError("which taxes beat inflation and population growth changed")
+    if f["schools_beyond"] < 51 or gaps["state"] - f["needed"] / 100 * db.value(VALUE, "property_tax_billed", "State schools", START) < f["schools_beyond"] / 100 * (f["end"] - f["keep_up"]):
+        raise AnswerError("the note on growth beyond inflation is no longer true")
+    if round(f["voters"]) + round(f["state"]) + round(f["unknown"]) != 100:
+        raise AnswerError("the cents by who approved them no longer add up as printed")
+    if lifted(START).value > 3 or f["lift_now"] < 25:
+        raise AnswerError("voters' part in how fast fire taxes may grow changed")
+    if f["one"] + f["building"] >= f["unknown"]:
+        raise AnswerError("the 1% and new buildings are more than the levies they are part of")
+    if not (round(f["rank"]) == 27 and f["per_wa"] < f["per_us"] and f["more_than_us"] > 0):
+        raise AnswerError("the comparison with other states changed")
+    local = [db.value(TAXES + "SELECT billed FROM taxes WHERE place = 'wa' AND part = 'local' AND year = ?", year) for year in ("2018", "2019", END)]
+    if not local[1] < local[0] < local[2]:
+        raise AnswerError("local school taxes no longer fell in 2019 and grew back")
+    shops = [of_property("Stores, offices and other commercial property", year).value for year in (START, END)]
+    if not (f["houses_now"] > f["houses_then"] + 1 and shops[1] < shops[0]):
+        raise AnswerError("houses are no longer a larger part of property value")
+
+    # ---- charts
+
+    order = ["state", "local", *sorted((p for p in PARTS if p not in ("state", "local", "other")), key=gaps.get, reverse=True), "other"]
+    total = gap("all")
+    voted_gaps = {r["category"]: r["gap"] for r in db.rows(
+        "SELECT category, SUM(CASE period WHEN ? THEN value WHEN ? THEN -value END) AS gap FROM figures WHERE government_id = 'wa' "
+        "AND measure_id = 'property_tax_by_approval' AND category <> '' GROUP BY category", END, START)}
+    if abs(sum(voted_gaps.values()) - total) > 1:
+        raise AnswerError("the two ways to split the extra tax have different totals")
+    names = {"Local school levies and bonds": "Local school taxes", "Other increases voters approved, billed on their own line": "City and county increases",
+             "Ambulance levies": "Ambulance taxes", "Sound Transit": "Sound Transit", "Bonds of other local governments": "Repaying loans for local projects"}
+    if set(voted_gaps) != set(names) | set(NOT_VOTED):
+        raise AnswerError(f"the kinds of approval changed: {set(voted_gaps)}")
 
     def line(name, *parts):
-        inside = ", ".join(f"'{part}'" for part in parts)
-        return db.series(name, TAXES + f"SELECT year, SUM(each_now) FROM taxes WHERE place = 'wa' AND part IN ({inside}) "
-                         "GROUP BY year ORDER BY year")
-
-    def last_blue(series):
-        return Series(series.name, [Point(p.label, p.value, highlight=p is series.points[-1]) for p in series.points])
-
-    in_years = "AND period BETWEEN ? AND ? ORDER BY period"
-    recent = {part: moved(RECENT, part).value for part in PARTS}
-    lately = sorted(recent, key=recent.get, reverse=True)
-    if lately[0] != "fire" or lately[-1] != "state" or recent["local"] <= 0:
-        raise AnswerError(f"the order of who added most since {RECENT} changed: {lately}")
-
-    def kind_line(name, *categories):
-        inside = ", ".join(f"'{category}'" for category in categories)
-        return db.series(name, TAXES + "SELECT f.period, SUM(f.value) / t.people * (SELECT MAX(price) FROM raw WHERE year = '2025') / t.price "
-                         "FROM figures f JOIN taxes t ON t.place = f.government_id AND t.year = f.period AND t.part = 'all' WHERE f.government_id = 'wa' "
-                         f"AND f.measure_id = 'property_tax_billed_by_type' AND f.category IN ({inside}) GROUP BY f.period ORDER BY f.period")
+        return db.series(name, TAXES + f"SELECT year, SUM(billed) FROM taxes WHERE place = 'wa' AND part IN ({among(parts)}) AND year BETWEEN ? AND ? "
+                         "GROUP BY year ORDER BY year", START, END)
 
     charts = {
-        "over_time": Chart(
-            "pace", "Property tax billed in Washington, against inflation and population growth", "usd",
-            [db.series("Property tax", "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'property_tax_billed' "
-                       f"AND category = '' {in_years}", START, END)], SOURCES,
-            prices=db.prices("calendar_year"), verb="billed",
-            people=db.series("Population", "SELECT SUBSTR(period, 3), value FROM figures WHERE government_id = 'wa' AND "
-                             "measure_id = 'population_april' AND period_type = 'fiscal_year' ORDER BY period")),
+        "bill": Chart(
+            "lines", "Yearly property tax on the typical Washington home", "usd",
+            [db.series("What the typical homeowner paid", "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'homeowner_tax' ORDER BY period"),
+             db.series("If it had kept up with inflation", f"SELECT period, value / ({VALUE}) * ({VALUE}) FROM figures WHERE government_id = 'wa' "
+                       "AND measure_id = 'cpi_us' AND category = '' AND period_type = 'calendar_year' AND period BETWEEN ? AND ? ORDER BY period",
+                       "cpi_us", "", START, "homeowner_tax", "", START, START, END)],
+            ["homeowner_tax", "prices_and_incomes"], lead="What the typical homeowner paid", noun="Year",
+            note="Homes that their owners live in. The Census Bureau has no figure for 2020. The second line is the 2015 bill raised by US inflation."),
         "added": Chart(
-            "bars", "Change in each tax per resident from 2015 to 2025, after inflation", "usd_per_person",
-            [Series("Added per resident", [Point(PARTS[part], gaps[part], highlight=part in ("state", "local")) for part in order])], SOURCES,
-            note="In 2025 dollars. School taxes are blue. Sound Transit began billing property tax in 2017, in King, Pierce and Snohomish counties only.", plus=True),
+            "bars", "Where each extra dollar of property tax went, 2015 to 2025, in cents", "count",
+            [Series("Cents of each extra dollar", [Point(PARTS[part], 100 * gaps[part] / total, highlight=part in ("state", "local"),
+                                                         part_of="Schools" if part in ("state", "local") else "") for part in order])], SOURCES,
+            note="School taxes are blue. Everything else is mostly parks, hospitals, libraries and Sound Transit, the train and bus agency in the Seattle area."),
         "swap": Chart(
-            "lines", "School property taxes per resident, in 2025 dollars", "usd_per_person",
-            [line("State school levy", "state"), kind_line("Local enrichment levies", *KINDS["enrichment"]),
-             kind_line("Local bonds and building levies", *KINDS["buildings"])], SOURCES, lead="State school levy", noun="Year",
-            note="The {state_jump} and {local_drop} are changes in total dollars billed, before inflation. Before 2019, enrichment levies were called "
-                 "maintenance and operations levies. Building levies include technology and buses."),
-        "recent": Chart(
-            "bars", "Change in each tax per resident from 2022 to 2025, after inflation", "usd_per_person",
-            [Series("Change per resident", [Point(PARTS[part], recent[part], highlight=part in ("state", "local")) for part in lately])], SOURCES,
-            note="In 2025 dollars. School taxes are blue.", plus=True),
-        "long": Chart(
-            "lines", "All property tax billed per resident, in 2025 dollars", "usd_per_person",
-            [line("Property tax per resident", "all")], SOURCES, lead="Property tax per resident", noun="Year"),
-        "fire": Chart(
-            "columns", "Fire and ambulance levies per resident, in 2025 dollars", "usd_per_person",
-            [last_blue(line("Fire and ambulance levies", "fire"))], SOURCES, noun="Year",
-            note="Adds fire districts, regional fire authorities and separate ambulance levies. Leaves out fire departments that a city "
-                 "pays for from its own budget."),
-        "limit": limit_chart(db),
+            "lines", "School property taxes billed each year", "usd",
+            [line("The state's school tax", "state"), line("Local school taxes", "local")], SOURCES, lead="The state's school tax", noun="Year",
+            note="Not adjusted for inflation."),
+        "approved": Chart(
+            "bars", "Who approved each extra dollar of property tax, 2015 to 2025, in cents", "count",
+            [Series("Cents of each extra dollar", [
+                *(Point(names[c], 100 * voted_gaps[c] / total, highlight=True, part_of="Voters approved") for c in sorted(names, key=voted_gaps.get, reverse=True)),
+                Point("State lawmakers set", 100 * voted_gaps["State school tax"] / total),
+                Point("The records don't say", 100 * voted_gaps["Other local levies"] / total)])], ["property_tax_votes"],
+            note="Taxes voters approved are blue."),
     }
 
-    dor = ("Property tax: How the 1% property tax levy limit works, Washington State Department of Revenue",
-           "https://dor.wa.gov/forms-publications/publications-subject/tax-topics/property-tax-how-1-property-tax-levy-limit-works")
-    funding = ("Funding education, Washington State Department of Revenue",
-               "https://dor.wa.gov/forms-publications/publications-subject/tax-topics/funding-education")
-
-    return PageData(
-        topic="taxes",
-        figures=figures,
-        charts=charts,
-        places={"who-raised-my-property-tax": counties(db, tax, added, rise, needed)},
-    )
+    return PageData(topic="taxes", figures=figures, charts=charts, places={"who-raised-my-property-tax": counties(db, cents, voted)})
 
 
-def limit_chart(db: Database) -> Chart:
-    types = {
-        "Regular local levies": "Local regular levies",
-        "State school levy": "State school levy",
-        "City levy increases billed separately": "City increases voters approved above the limit",
-        "School enrichment levies": "Local school levies and bonds, outside the limit",
-        "School building, technology and bus levies": "Local school levies and bonds, outside the limit",
-        "School bonds": "Local school levies and bonds, outside the limit",
-        "Other voted bonds": "Other voter-approved bonds, outside the limit",
-        "Other special levies": "Other special levies",
-    }
-    rows = {row["category"]: row["value"] for row in db.rows(
-        "SELECT category, value FROM figures WHERE government_id = 'wa' AND measure_id = 'property_tax_billed_by_type' AND period = ?", END)}
-    total = rows.pop("")
-    if set(rows) != set(types):
-        raise AnswerError("a new type of levy appeared; decide whether the limit covers it")
-    shares: dict[str, float] = {}
-    for category, value in rows.items():
-        shares[types[category]] = shares.get(types[category], 0) + 100 * value / total
-    names = list(dict.fromkeys(types.values()))
-    return Chart(
-        "shares", "Property tax billed in Washington in 2025, by type of levy", "percent",
-        [Series("Share of all property tax", [Point(name, shares[name], highlight="outside the limit" in name) for name in names])],
-        ["property_tax"],
-        note="Local regular levies also include some increases that voters approved. The records do not separate them.")
-
-
-def counties(db: Database, tax, added, rise, needed) -> Places:
-    """One row for each county: what each tax added per resident beyond prices."""
-    parts = {part: PARTS[part] for part in PARTS if part != "transit"}
-    transit = {row["place"] for row in db.rows(TAXES + "SELECT place FROM taxes WHERE part = 'transit' AND year = ?", END)}
-    names = {"state": "the state school levy", "fire": "fire and ambulance levies", "local": "local school levies", "city": "city levies",
-             "county": "county levies", "other": "smaller districts"}
+def counties(db: Database, cents, voted) -> Places:
+    """One row for each county: how much the total grew, which tax added the most and what voters approved."""
+    names = {"state": "The state's school tax", "fire": "Fire and ambulance taxes", "local": "Local school taxes", "city": "City taxes",
+             "county": "County taxes", "other": "Smaller districts"}
+    rise = TAXES + "SELECT {sign}100.0 * (SUM(CASE year WHEN ? THEN billed END) / SUM(CASE year WHEN ? THEN billed END) - 1) FROM taxes WHERE place = ? AND part = 'all'"
+    transit = {r["government_id"] for r in db.rows("SELECT DISTINCT government_id FROM figures WHERE measure_id = 'property_tax_billed' AND category = 'Sound Transit'")}
+    led: dict[str, list[str]] = {}
     rows = []
     for county in db.rows("SELECT id, name FROM governments WHERE kind = 'county' ORDER BY name"):
-        gaps = dict.fromkeys(parts, 0.0)
-        for row in db.rows(TAXES + "SELECT part, SUM(CASE year WHEN ? THEN each_now WHEN ? THEN -each_now END) AS gap FROM taxes "
-                           "WHERE place = ? AND part <> 'all' GROUP BY part", END, START, county["id"]):
-            gaps[row["part"] if row["part"] in gaps else "other"] += row["gap"] or 0  # billed only in years between
+        place, name = county["id"], county["id"].removeprefix("county:") + "-county"
+        gaps = {part: 0.0 for part in PARTS}
+        for row in db.rows(TAXES + "SELECT part, SUM(CASE year WHEN ? THEN billed WHEN ? THEN -billed END) AS gap FROM taxes WHERE place = ? AND part <> 'all' GROUP BY part", END, START, place):
+            gaps[row["part"]] = row["gap"] or 0  # a tax billed only in the years between
         order = sorted(gaps, key=gaps.get, reverse=True)
-        top = order[0]
-        up, enough = db.value(TAXES + rise, county["id"], START, END), db.value(TAXES + needed, county["id"], START, END)
-        figures = {
-            "rise": tax(rise if up >= 0 else rise.replace("100.0 *", "-100.0 *"), county["id"], START, END, unit="percent"),
-            "needed": tax(needed, county["id"], START, END, unit="percent"),
-        }
-        if gaps[top] >= 0.5:
-            figures["top"] = added(*(("other", "transit") if top == "other" else (top,)), place=county["id"])
-        largest = f" The largest increase was in {names[top]}, up {{top}} per resident after inflation."
-        kept = "Keeping up with inflation and population growth would have meant"
+        top, up = order[0], db.value(rise.format(sign=""), END, START, place)
+        needed = db.figure(NEEDED, START, END, START, place, END, unit="percent", period=f"{START} to {END}", source_id="prices_and_incomes")
+        figures = {"rise": db.figure(rise.format(sign="" if up >= 0 else "-"), END, START, place, unit="percent", period=f"{START} to {END}", source_id="property_tax"),
+                   "needed": needed}
         if up < 0:
-            say = f"Property tax billed here fell **{{rise}}** from 2015 to 2025. {kept} a rise of {{needed}}."
-        elif up < enough:
-            say = f"Property tax billed here rose **{{rise}}** from 2015 to 2025. {kept} more, {{needed}}.{largest}"
+            say = "All property tax billed here fell **{rise}** from 2015 to 2025. Inflation and population growth alone would have raised it {needed}."
         else:
-            say = f"Property tax billed here rose **{{rise}}** from 2015 to 2025. {kept} {{needed}}.{largest}"
-        rows.append(PlaceRow(
-            id=county["id"].removeprefix("county:") + "-county", kind="county", name=county["name"], county=county["id"].removeprefix("county:") + "-county",
-            link="/places/" + county["id"].removeprefix("county:") + "-county", figures=figures,
-            say=say,
-            bars=[Point("Sound Transit, parks, hospitals and other" if part == "other" and county["id"] in transit else parts[part], gaps[part], highlight=part == top and gaps[top] >= 0.5) for part in order]))
+            led.setdefault(top, []).append(county["name"].removesuffix(" County"))
+            figures["top"] = cents(top, place=place)
+            say = ("All property tax billed here rose **{rise}** from 2015 to 2025. Inflation and population growth alone would have raised it {needed}. "
+                   f"{names[top]} added the most, {{top}} cents of every extra dollar.")
+            by_vote = voted(place=place)
+            if by_vote.value >= 1:
+                figures["by_vote"] = by_vote
+                say += " Taxes that voters approved took about {by_vote} cents."
+        rows.append(PlaceRow(id=name, kind="county", name=county["name"], county=name, link="/places/" + name, figures=figures, say=say,
+                             bars=[Point("Sound Transit and everything else" if part == "other" and place in transit else PARTS[part], gaps[part], highlight=part == top and up >= 0) for part in order]))
+    if (led.get("local"), led.get("county"), sum(map(len, led.values()))) != (["Benton", "Franklin", "Thurston"], ["Columbia"], 38):
+        raise AnswerError(f"which tax added the most changed in some counties: { {k: v for k, v in led.items() if k != 'state'} }")
     return Places(
         question="What changed in {place}?", start="king-county", rows=rows,
-        sentence="Property tax billed here rose **{rise}** from 2015 to 2025.",
-        chart={"kind": "bars", "unit": "usd_per_person", "plus": True, "source_ids": SOURCES, "noun": "Tax", "series_name": "Change per resident",
-               "title": "Change in each tax per resident in {place} from 2015 to 2025, after inflation",
-               "note": "In 2025 dollars. Per resident divides all property tax by the people who live there, so counties with many second homes "
-                       "or large businesses look high."})
+        sentence="All property tax billed here rose **{rise}** from 2015 to 2025.",
+        chart={"kind": "bars", "unit": "usd", "plus": True, "source_ids": SOURCES, "noun": "Tax", "series_name": "Change in what was billed",
+               "title": "How much more each tax billed in {place} in 2025 than in 2015",
+               "note": "Not adjusted for inflation. Everything else includes hospitals, parks, libraries and ports."})

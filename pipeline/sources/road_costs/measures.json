@@ -1,0 +1,138 @@
+[
+  {
+    "basis": "context",
+    "definition": "Federal Highway Administration, National Highway Construction Cost Index. It follows what state transportation departments pay for the same kinds of road work, from winning bids. Average of four quarters. The first quarter of 2003 is 1. It covers the whole country, with no figure for Washington.",
+    "id": "highway_cost_index",
+    "label": "What highway construction costs in the US",
+    "source_id": "road_costs",
+    "unit": "index"
+  },
+  {
+    "basis": "forecast",
+    "definition": "The likely cost the agency gave that year, with future inflation. The Interstate Bridge is for both states. Its 2022 figure had a 60% chance of being enough and the 2026 one a 70% chance. The 2012 and 2018 culvert estimates are for the program as a whole and the 2023 one is the first built up site by site.",
+    "id": "project_estimate",
+    "label": "Estimated cost of a project or program",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Low end of the range published with the estimate.",
+    "id": "project_estimate_low",
+    "label": "Estimated cost, low end",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "High end of the range published with the estimate.",
+    "id": "project_estimate_high",
+    "label": "Estimated cost, high end",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Contract price only. Sales tax, supervision and money held for surprises come on top.",
+    "id": "winning_bid",
+    "label": "Price from the best proposal",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "What the program calls committed funding in October 2026, including money already spent. Tolls are a projection.",
+    "id": "bridge_money",
+    "label": "Money lined up for the Interstate Bridge",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "State highway culverts corrected in the area the federal court order covers, as of June.",
+    "id": "culverts_fixed",
+    "label": "Culverts fixed under the court order",
+    "source_id": "road_costs",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "Share of the blocked salmon and steelhead habitat in the court order that fish can reach again, as of June. The order requires 90% by 2030.",
+    "id": "habitat_open",
+    "label": "Blocked habitat reopened",
+    "source_id": "road_costs",
+    "unit": "percent"
+  },
+  {
+    "basis": "context",
+    "definition": "All bids of that kind added up, against all of the state's own estimates added up.",
+    "id": "bids_over_estimate",
+    "label": "How far winning bids came in over the state's estimates",
+    "source_id": "road_costs",
+    "unit": "percent"
+  },
+  {
+    "basis": "count",
+    "definition": "Construction projects paid for by the 2003 and 2005 gas tax increases and finished by June 2021.",
+    "id": "finished_projects",
+    "label": "Projects finished since 2003",
+    "source_id": "road_costs",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "On budget means within 5% of the last budget lawmakers approved. It does not compare with the first budget.",
+    "id": "finished_on_budget",
+    "label": "Finished projects the state counts as on budget",
+    "source_id": "road_costs",
+    "unit": "percent"
+  },
+  {
+    "basis": "forecast",
+    "definition": "The total adds equipment the state buys itself, supervision, crew training and money held for surprises.",
+    "id": "new_ferries",
+    "label": "Three new ferries",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Six-year estimate for the taxes and fees in ESSB 5801, passed in 2025.",
+    "id": "transportation_tax_package",
+    "label": "Taxes and fees raised for transportation",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "49.4 cents plus the 6 cents added on July 1, 2025. From July 2026 the rate rises 2% a year.",
+    "id": "gas_tax",
+    "label": "State gas tax for each gallon",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "November 2026 forecast through June 2029, against the February 2026 forecast behind the current budget.",
+    "id": "transportation_revenue_drop",
+    "label": "Drop in expected transportation revenue",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Governor's proposal of December 18, 2026. Lawmakers write the budget.",
+    "id": "governor_transportation",
+    "label": "Governor's transportation plan",
+    "source_id": "road_costs",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "The Future column of the governor's 16-year list, after the column for 2041-43.",
+    "id": "governor_no_date",
+    "label": "Project money the governor lists after June 2043",
+    "source_id": "road_costs",
+    "unit": "usd"
+  }
+]

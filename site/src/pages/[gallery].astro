@@ -46,7 +46,7 @@ const blocks = allBlocks(answers()), lawsuits = answer('what-lawsuits-cost-the-s
 const items = [
   { headline: `Tukwila spends **${words(pick('tukwila').core, 'usd_per_person')}** per resident`, text: 'That is far more than other cities its size. Its police and streets also serve shoppers and workers who live elsewhere.', chart: { ...drawn(answer('police-spending'), 'highest'), title: 'Police spending per resident' } },
   { headline: `The state paid **${lawsuits.figures.payouts.display}** in lawsuits last year`, text: 'The most in any year on record.', chart: { ...drawn(lawsuits, 'payouts'), title: 'Payouts by fiscal year' } },
-  { headline: `**${reserves.figures.under.display}** school districts have less than a month saved`, text: 'Seattle and Vancouver are two of them.', chart: { ...drawn(reserves, 'history'), title: 'Savings as a share of spending' } },
+  { headline: `**${reserves.figures.under.display}** school districts have less than a month saved`, text: 'Seattle and Vancouver are two of them.', chart: drawn(reserves, 'history') },
 ];
 
 /* ---------- a long answer, with sample words ---------- */

@@ -1,0 +1,42 @@
+[
+  {
+    "basis": "context",
+    "definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. The category is the state. Income is the Bureau of Economic Analysis's personal income.",
+    "id": "states_tax_per_1000_income",
+    "label": "State and local taxes per $1,000 of personal income, every state",
+    "source_id": "state_tax_ranks",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. The category is the state.",
+    "id": "states_tax_per_person",
+    "label": "State and local taxes per person, every state",
+    "source_id": "state_tax_ranks",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. Number 1 is the highest. The rank for sales taxes per person is the one the office prints. It covers general and selective sales taxes, such as those on gas and alcohol. The office does not say whether it counts the business and occupation tax.",
+    "id": "states_tax_rank",
+    "label": "Washington's rank among the 50 states for taxes",
+    "source_id": "state_tax_ranks",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington Department of Revenue, Comparative State and Local Taxes 2022, Table 5. Number 1 is the highest.",
+    "id": "states_income_rank",
+    "label": "Washington's rank among the 50 states for income per person",
+    "source_id": "state_tax_ranks",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. Sales and gross receipts taxes include the business and occupation tax and taxes on single goods, such as gas and alcohol. The total is our sum.",
+    "id": "state_local_taxes_by_kind",
+    "label": "State and local taxes in Washington, by kind",
+    "source_id": "state_tax_ranks",
+    "unit": "usd"
+  }
+]

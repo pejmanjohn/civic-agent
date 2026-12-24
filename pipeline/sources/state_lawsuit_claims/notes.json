@@ -1,0 +1,18 @@
+[
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_claims_filed",
+    "note": "The report says the increase this year was primarily due to the governor's vaccine mandate for employees.",
+    "period": "FY2023"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_claims_filed",
+    "note": "Includes 534 claims about the agency the report calls DOE, up from 5 the year before. The report does not say why.",
+    "period": "FY2026"
+  }
+]

@@ -112,22 +112,53 @@ export function topic(query: string, local: boolean) {
     };
 }
 
-export function answerTopic(q: string) {
-  if (/\bcrime\b/.test(q) && !/theft|burglary|murder|police spending|survey|unreported/.test(q))
-    return "is-crime-going-up";
-  if (/\b(tests?|scores?|student results)\b/.test(q) && !/national|naep|reading|math/.test(q))
-    return "are-students-doing-better";
-  if (/\b(homeless\w*|unhoused)\b/.test(q) && !/rent|exit|cities|counties/.test(q))
-    return "homelessness-spending";
-  if (/\b(tax|taxes)\b/.test(q) && /paychecks?|wages?|my pay/.test(q)) return "taxes-and-paychecks";
-  if (/deficit/.test(q) && !/forecast|billion/.test(q)) return "why-washington-has-a-deficit";
-  if (/lawsuit|settlement/.test(q) && !/\d{4}/.test(q)) return "what-lawsuits-cost-the-state";
-  if (/spend|spent/.test(q) && /inflation|more on|used to/.test(q)) return "what-the-state-spends-more-on";
-  if (/property tax/.test(q) && /raised|higher|going up|increas/.test(q) && !/limit/.test(q))
-    return "who-raised-my-property-tax";
-  if (/police|cops/.test(q) && /spend|spent|cost/.test(q) && !/cities|per resident/.test(q))
-    return "police-spending";
-}
+// Everyday questions and the page that answers them. The first row that fits wins.
+// The figures the question matches come back too, so a page never hides them.
+const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
+  { page: "why-school-bonds-fail", about: /\b(bonds?|levy|levies)\b/, asks: /\bwhy\b|\b60\b|majority|how often/, not: /\bstate (debt|bonds?)\b/ },
+  {
+    page: "school-reserves",
+    about: /\bschools?\b/,
+    asks: /\b(broke|clos(e|es|ed|ing|ures?)|run(ning)? (out|low)|insolven\w*|binding conditions|financial trouble|layoffs?|laying off)\b/,
+  },
+  {
+    page: "what-the-state-owes",
+    about: /\b(debt|owes?|owed|bankrupt\w*|credit rating|borrow\w*)\b/,
+    not: /\b(schools?|districts?|cit(y|ies)|count(y|ies)|lawsuits?|claims|per (person|capita|resident)|payments?)\b/,
+  },
+  {
+    page: "are-taxes-high-in-washington",
+    about: /\btax(es)?\b/,
+    asks: /\b(other states|oregon|idaho|california|rank\w*|tax burden)\b|\btaxes (are )?(high|higher|highest|too high)\b/,
+    not: /property tax|tax breaks?/,
+  },
+  { page: "are-police-writing-fewer-tickets", about: /\b(traffic|speeding|red.light) (tickets?|cameras?)\b|\bspeed cameras?\b/, not: /\b(money|revenue|fines?)\b/ },
+  {
+    page: "why-road-projects-cost-more",
+    about: /\b(highways?|roads?|freeways?|bridges?|construction projects?)\b/,
+    asks: /\bwhy\b|over budget|so (much|expensive)|overruns?/,
+    not: /death|crash|killed|toll/,
+  },
+  { page: "what-tax-breaks-cost", about: /\btax (breaks?|incentives?|exemptions?|preferences?)\b|\bloopholes?\b/, not: /\b(microsoft|boeing|amazon|claim\w*)\b/ },
+  { page: "is-crime-going-up", about: /\b(crime|safer|less safe|more dangerous)\b/, not: /theft|burglary|murder|police spending|survey|unreported/ },
+  { page: "are-students-doing-better", about: /\b(tests?|scores?|student results)\b/, not: /national|naep|reading|math/ },
+  { page: "homelessness-spending", about: /\b(homeless\w*|unhoused)\b/, not: /rent|exit|cities|counties/ },
+  { page: "taxes-and-paychecks", about: /\btax(es)?\b/, asks: /paychecks?|wages?|my pay/ },
+  { page: "city-spending-per-resident", about: /\bmy (city|town)\b/, asks: /spen[dt]|savings|trouble|broke|wast(e|ing)/ },
+  { page: "what-cities-and-counties-spend-more-on", about: /\b(cities|counties|my county|local governments?)\b/, asks: /spend\w* more|spending (going )?up|more money|costs? (rise|rising|more)/ },
+  { page: "why-washington-has-a-deficit", about: /deficit/, not: /forecast|billion/ },
+  { page: "what-lawsuits-cost-the-state", about: /lawsuit|settlement/, not: /\d{4}/ },
+  { page: "what-the-state-spends-more-on", about: /spend|spent/, asks: /inflation|more on|used to/ },
+  { page: "who-raised-my-property-tax", about: /property tax/, asks: /raised|higher|going up|increas/, not: /limit/ },
+  { page: "where-property-tax-goes", about: /property tax/, asks: /\bwhere\b|\bgo(es)?\b|pays? for/ },
+  { page: "police-spending", about: /police|cops/, asks: /spend|spent|cost/, not: /cities|per resident/ },
+  { page: "who-the-state-pays-most", about: /\bstate\b/, asks: /\b(gets?|paid|pays?|receives?)\b.*\bmost\b/, not: /tax|county|counties|cities|per (person|resident)/ },
+  { page: "state-budget-what-it-pays-for", about: /\btax (money|dollars)\b/, asks: /spen[dt]|used|\bgo(es)?\b/, not: /property/ },
+  { page: "state-budget-what-it-pays-for", about: /\bstate('s)? (budget|money)\b/, asks: /\bwhere\b|\bgo(es)?\b|pays? for|come from/ },
+];
+
+export const answerTopic = (q: string) =>
+  pages.find((p) => p.about.test(q) && (!p.asks || p.asks.test(q)) && !p.not?.test(q))?.page;
 
 export const levyResults = `WITH votes AS (
  SELECT government_id, category, value,

@@ -1,0 +1,16 @@
+{
+  "covers": "The hourly rate the state pays the employer of home caregivers, caregivers' base pay in January 2026, and the monthly cost of six kinds of long-term care.",
+  "data_through": "FY2027",
+  "id": "home_care_rates",
+  "leaves_out": "What the employer really spent, and the care needs of people in each setting. People in nursing homes usually need more care.",
+  "publisher": "Washington Department of Social and Health Services",
+  "reports": {
+    "monthly costs": "https://www.dshs.wa.gov/sites/default/files/2026-09/Briefing%20Book%207-15-26.pdf",
+    "rates": "https://www.dshs.wa.gov/sites/default/files/ALTSA/stakeholders/documents/CDE/Briefing%20Book%208-30-2024.pdf",
+    "wages": "https://www.dshs.wa.gov/sites/default/files/2026-08/Briefing%20Book%2006-10-26.pdf"
+  },
+  "retrieved_at": "2026-12-24",
+  "title": "Home care rates and costs",
+  "update_cadence": "Every two years, when the board meets",
+  "url": "https://www.dshs.wa.gov/altsa/stakeholders/consumer-directed-employer-rate-setting-board"
+}

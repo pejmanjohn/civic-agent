@@ -1,0 +1,17 @@
+{
+  "covers": "Estimated state and local taxes at different household incomes: the state's models for 2014 and 2017-19, and a 2023 example family in Seattle, Portland and Boise.",
+  "data_through": "2023",
+  "files": {
+    "cities": "https://ora-cfo.dc.gov/sites/default/files/dc/sites/ora-cfo/documents/2023%2051City%20Study_FINAL.pdf",
+    "model": "https://dor.wa.gov/sites/default/files/2022-02/HouseholdTaxBurdenModelReview_20200220.pdf",
+    "notes": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupTechnicalNotes2020.pdf",
+    "report": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupPrelimReport2020.pdf"
+  },
+  "id": "household_taxes",
+  "leaves_out": "Federal taxes, taxes that businesses pass on in what they charge, the tax on capital gains, and the yearly credit for working families.",
+  "publisher": "Washington Department of Revenue and District of Columbia Office of Revenue Analysis",
+  "retrieved_at": "2026-12-24",
+  "title": "What households pay in taxes, by income",
+  "update_cadence": "Not regular. The state has published no newer table with its method",
+  "url": "https://dor.wa.gov/about/tax-structure-work-group-archives"
+}

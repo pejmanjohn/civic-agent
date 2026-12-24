@@ -1,0 +1,20 @@
+{
+  "covers": "Kinds of theft, and the share of reported crimes that police solved, for the whole state from 2019 to 2025.",
+  "data_through": "2025",
+  "id": "crime_state_table",
+  "leaves_out": "Single cities. Thefts nobody reported, including shoplifting that stores did not report.",
+  "publisher": "Washington Association of Sheriffs and Police Chiefs",
+  "reports": {
+    "2019": "https://www.waspc.org/assets/CJIS/Crime%20in%20Washington%202019-small_111620.pdf",
+    "2020": "https://www.waspc.org/assets/CJIS/Crime%20In%20Washington%202020-small.pdf",
+    "2021": "https://www.waspc.org/assets/CJIS/Crime%20in%20Washington%202021-%20small2.pdf",
+    "2022": "https://www.waspc.org/assets/Crime%20in%20Washington%202022-compressed.pdf%2007-2023.pdf",
+    "2023": "https://www.waspc.org/assets/Crime%20in%20Washington%202023-compressed.pdf",
+    "2024": "https://waspc.memberclicks.net/assets/CJIS/2024%20Crime%20in%20Washington-compressed%208-2025.pdf",
+    "2025": "https://www.waspc.org/assets/CJIS/2025%20Crime%20in%20Washington-compressed.pdf"
+  },
+  "retrieved_at": "2026-12-23",
+  "title": "Crime in Washington, statewide pages",
+  "update_cadence": "Annual",
+  "url": "https://www.waspc.org/crime-statistics-reports"
+}

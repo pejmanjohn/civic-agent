@@ -1,0 +1,18 @@
+[
+  {
+    "basis": "context",
+    "definition": "Offenses that city police reported to the FBI for January through August, before the FBI's yearly estimates. Counts can still change. Compare only the same cities in both years.",
+    "id": "fbi_to_date_property_crime",
+    "label": "Property crime from January to August",
+    "source_id": "fbi_this_year",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Offenses that city police reported to the FBI for January through August, before the FBI's yearly estimates. Counts can still change. Compare only the same cities in both years.",
+    "id": "fbi_to_date_violent_crime",
+    "label": "Violent crime from January to August",
+    "source_id": "fbi_this_year",
+    "unit": "offenses"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "basis": "count",
+    "definition": "By where the child spent at least three quarters of their time in care. April 2024 to March 2025, stored under fiscal year 2025. Counts harm by anyone, including parents during visits, relatives, caregivers and other children. Some harm may have happened before the child came into care, because the date recorded can be the date it was reported.",
+    "id": "children_harmed_in_care",
+    "label": "Children abused or neglected while in state care",
+    "source_id": "child_safety_in_care",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "Worked out from the state's table. April 2024 to March 2025, stored under fiscal year 2025. Counts harm by anyone, including parents during visits, relatives, caregivers and other children. Some harm may have happened before the child came into care, because the date recorded can be the date it was reported.",
+    "id": "child_harm_rate_in_care",
+    "label": "Children abused or neglected for every 100,000 days in state care",
+    "source_id": "child_safety_in_care",
+    "unit": "index"
+  },
+  {
+    "basis": "context",
+    "definition": "For every 100,000 days in care, or less.",
+    "id": "child_harm_rate_target",
+    "label": "Federal target for children abused or neglected in state care",
+    "source_id": "child_safety_in_care",
+    "unit": "index"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "covers": "January to August of 2025 and 2026 in the nine largest cities whose police reported every month: Seattle, Spokane, Tacoma, Vancouver, Bellevue, Everett, Spokane Valley, Federal Way, Yakima.",
+  "data_through": "2026-08",
+  "id": "fbi_this_year",
+  "leaves_out": "The rest of the state, including Kent and Renton, where at least one month was missing or far too low. Not a full year.",
+  "publisher": "Federal Bureau of Investigation",
+  "retrieved_at": "2026-12-24",
+  "title": "Crime so far this year in Washington's largest cities",
+  "update_cadence": "Monthly",
+  "url": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/explorer/crime/crime-trend"
+}

@@ -71,6 +71,10 @@ class CheckerTest(unittest.TestCase):
         self.rejects("starting place", lambda a: setattr(a.places["mine"], "start", "nowhere"))
         self.rejects("differ from those defined", lambda a: a.body.pop())
 
+    def test_a_query_that_would_break_on_one_line_is_rejected(self):
+        with self.assertRaisesRegex(A.AnswerError, "comments"):
+            self.db.figure("SELECT COUNT(*) -- every source\nFROM sources", unit="count", period="2024", source_id="sao_filings")
+
     def test_a_real_zero_is_kept(self):
         block = A.place_block("mine", self.good.places["mine"])
         self.assertEqual(block["rows"][0]["value"], 0.0)

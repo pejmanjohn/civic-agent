@@ -1,0 +1,28 @@
+{
+  "covers": "Traffic infractions filed in district and municipal courts, 2015 to 2025, from the state courts' yearly report and King County District Court's own reports.",
+  "data_through": "2025-12-31",
+  "id": "court_tickets",
+  "leaves_out": "Warnings, parking, camera tickets, crimes such as drunk driving, tribal and federal courts, and what each ticket was for. King County District Court's count for 2023 and 2024 was not published.",
+  "publisher": "Washington Courts and King County District Court",
+  "retrieved_at": "2026-12-24",
+  "title": "Traffic tickets filed in court",
+  "update_cadence": "Annual",
+  "url": "https://www.courts.wa.gov/caseload/?fa=caseload.showIndex&level=d&freq=a",
+  "urls": {
+    "2015": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2015.pdf",
+    "2016": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2016.pdf",
+    "2017": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2017.pdf",
+    "2018": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2018.pdf",
+    "2019": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2019.pdf",
+    "2020": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2020.pdf",
+    "2021": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2021.pdf",
+    "2022": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2022.pdf",
+    "2023": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2023.pdf",
+    "2024": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2024.pdf",
+    "2025": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2025.pdf",
+    "excel": "https://www.courts.wa.gov/caseload/content/edr/clj/annual/RPT01Annual.xlsx",
+    "king2021": "http://cosweb.ci.shoreline.wa.us/uploads/attachments/cmo/councilupdatesattachements/2022/20220311/kcdc.pdf",
+    "king2022": "http://cosweb.ci.shoreline.wa.us/uploads/attachments/cmo/councilupdatesattachements/2023/20230203/kcdcreport.pdf",
+    "king2025": "https://cdn.kingcounty.gov/-/media/king-county/courts/district-court/misc-documents/king-county-district-court-2025-annual-report.pdf"
+  }
+}

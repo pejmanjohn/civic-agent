@@ -1,0 +1,19 @@
+{
+  "covers": "Trooper jobs filled, 2017 to 2023 and 2026. Stops and other contacts, 2019 to 2022. Trooper tickets, 2022 to 2025, by race and ethnicity. Speeding tickets statewide, 2019 to 2024.",
+  "data_through": "2026-09-30",
+  "id": "state_patrol_traffic",
+  "leaves_out": "City police and sheriffs, except in the statewide speeding count. Tickets for having no insurance or expired tabs are not published.",
+  "publisher": "Washington State Patrol and Washington Traffic Safety Commission",
+  "retrieved_at": "2026-12-24",
+  "title": "State troopers, traffic stops and speeding tickets",
+  "update_cadence": "Annual and quarterly reports",
+  "url": "https://wsp.wa.gov/legislative-reports/",
+  "urls": {
+    "contacts": "https://www.wsp.wa.gov/wp-content/uploads/2023/04/2022_Annual-Report_WSP.pdf",
+    "drivers": "https://wsp.wa.gov/wp-content/uploads/2026/10/Traffic-Demographic-Report_2026.pdf",
+    "earlier": "https://wsp.wa.gov/wp-content/uploads/2025/12/WSP_Traffic-Stop-Demographic-Report_2025.pdf",
+    "filled": "https://wsp.wa.gov/wp-content/uploads/2026/10/Quarterly-Report-on-Field-Force-Attrition-Q1-FY27.pdf",
+    "speeding": "https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2026/09/20_Traffic-Safety-Case-Filings_Feb2025.pdf",
+    "vacant": "https://wsp.wa.gov/wp-content/uploads/2023/12/Transportation-recruitment_retention-report-2023-10.pdf"
+  }
+}

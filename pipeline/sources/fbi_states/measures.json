@@ -1,0 +1,42 @@
+[
+  {
+    "basis": "context",
+    "definition": "FBI estimate for each state. The category is the state. Use this to work out rates.",
+    "id": "fbi_state_population",
+    "label": "Population used by the FBI, by state",
+    "source_id": "fbi_states",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location.",
+    "id": "fbi_state_property_crime",
+    "label": "Property crime, by state",
+    "source_id": "fbi_states",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location.",
+    "id": "fbi_state_violent_crime",
+    "label": "Violent crime, by state",
+    "source_id": "fbi_states",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location.",
+    "id": "fbi_state_homicide",
+    "label": "Murder and nonnegligent manslaughter, by state",
+    "source_id": "fbi_states",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location.",
+    "id": "fbi_state_motor_vehicle_theft",
+    "label": "Motor vehicle theft, by state",
+    "source_id": "fbi_states",
+    "unit": "offenses"
+  }
+]

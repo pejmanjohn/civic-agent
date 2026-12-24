@@ -1,0 +1,15 @@
+{
+  "covers": "How much the state adds to its share of school salaries in each district in 2025-26.",
+  "data_through": "2025-26",
+  "files": {
+    "budget": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5167-S.SL.htm",
+    "factors": "https://fiscal.wa.gov/leapdocs/2024C3.xlsx"
+  },
+  "id": "school_pay_factors",
+  "leaves_out": "What districts pay. Each one bargains with its own staff and can add local money. Entries with no match in school_finance: 0.",
+  "publisher": "Washington Legislature (LEAP)",
+  "retrieved_at": "2026-12-24",
+  "title": "K-12 regionalization factors, LEAP Document 3",
+  "update_cadence": "With the state budget",
+  "url": "https://fiscal.wa.gov/statebudgets/K12RegionalizationFactors"
+}

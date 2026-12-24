@@ -1,0 +1,18 @@
+{
+  "covers": "Full-time police officers and local government workers in every state, and what they were paid in March 2015 and March 2024.",
+  "data_through": "2024",
+  "files": {
+    "2015": "https://www2.census.gov/programs-surveys/apes/datasets/2015/annual-apes/2015_downloadable_data.zip",
+    "2023": "https://www2.census.gov/programs-surveys/apes/datasets/2023/2023_individual_unit_files.zip",
+    "2024": "https://www2.census.gov/programs-surveys/apes/datasets/2024/2024_individual_unit_files.zip",
+    "population_2015": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv",
+    "population_2024": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv"
+  },
+  "id": "police_pay",
+  "leaves_out": "Benefits, tribal police and pay by city. 2015 and 2024 are samples of governments, so small differences between states mean little.",
+  "publisher": "US Census Bureau",
+  "retrieved_at": "2026-12-23",
+  "title": "Police officers and their pay by state",
+  "update_cadence": "Yearly, about a year after the March it covers",
+  "url": "https://www.census.gov/programs-surveys/apes.html"
+}

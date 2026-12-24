@@ -1,0 +1,10 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "Current spending on elementary and secondary schools divided by fall enrollment. Students are counted by head, so Washington's figure does not match OSPI's, which counts full-time students.",
+    "id": "school_spending_by_state",
+    "label": "School spending per student in every state",
+    "source_id": "school_spending_all_states",
+    "unit": "usd"
+  }
+]

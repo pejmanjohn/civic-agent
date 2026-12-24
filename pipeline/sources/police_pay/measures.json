@@ -1,0 +1,50 @@
+[
+  {
+    "basis": "count",
+    "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. People with power of arrest, item 062. Leaves out tribal and federal officers.",
+    "id": "police_officers_by_state",
+    "label": "Police officers in state and local government",
+    "source_id": "police_pay",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. Item 062, local governments only.",
+    "id": "local_officers_by_state",
+    "label": "Local police officers",
+    "source_id": "police_pay",
+    "unit": "people"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. Item 062, local governments only. Gross pay including overtime, before deductions. Leaves out benefits.",
+    "id": "local_officer_pay_march",
+    "label": "Pay of local police officers for the month of March",
+    "source_id": "police_pay",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. All jobs, including schools.",
+    "id": "local_workers",
+    "label": "Local government workers",
+    "source_id": "police_pay",
+    "unit": "people"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. All jobs, including schools. Gross pay including overtime.",
+    "id": "local_worker_pay_march",
+    "label": "Pay of local government workers for the month of March",
+    "source_id": "police_pay",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Census Bureau population estimate for the same year. Each category is a state or the United States.",
+    "id": "census_population",
+    "label": "Residents on July 1",
+    "source_id": "police_pay",
+    "unit": "people"
+  }
+]

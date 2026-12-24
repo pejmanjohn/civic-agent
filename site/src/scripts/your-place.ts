@@ -1,6 +1,6 @@
 /* Wires every "your place" block. The list of places loads when the block comes near the screen. */
 import { chartHtml, chartTable, describe, tableHtml } from '../charts/index.ts';
-import { placeChart, type PlaceBlock, type PlaceRow } from '../lib/place.ts';
+import { placeChart, sayParts, type PlaceBlock, type PlaceRow } from '../lib/place.ts';
 import { marked } from '../lib/text.ts';
 import { combo } from './combo.ts';
 import { say } from './dom.ts';
@@ -18,8 +18,9 @@ function setUp(box: HTMLElement) {
   function draw(row: PlaceRow) {
     if (row.id === shown) return;
     shown = row.id;
-    const chart = placeChart(block!, row.id);
-    say(part('say'), marked(row.say));
+    const chart = placeChart(block!, row.id), { answer, more } = sayParts(row.say), rest = box.querySelector<HTMLElement>('[data-more]');
+    say(part('say'), marked(answer));
+    if (rest) { rest.textContent = more; rest.hidden = !more; }
     /* A map keeps its shapes and only moves the blue. */
     if (chart.kind === 'map') plot.querySelectorAll('.co').forEach((co) => co.classList.toggle('hi', co.getAttribute('data-k') === row.name.replace(/ County$/, '')));
     else plot.innerHTML = chartHtml(chart);

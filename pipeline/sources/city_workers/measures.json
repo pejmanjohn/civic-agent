@@ -1,0 +1,18 @@
+[
+  {
+    "basis": "count",
+    "definition": "Census Bureau American Community Survey table B08604, five-year estimate. The year is the last of five survey years. People 16 and over by the place where they worked last week, wherever they live. Includes people who work from home there. Counts each person once, at the main job, so it runs below counts of jobs. Leaves out shoppers and visitors.",
+    "id": "city_workers",
+    "label": "People who work in the city",
+    "source_id": "city_workers",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Census Bureau American Community Survey table B08604, five-year estimate. The year is the last of five survey years. 90% confidence. Add or subtract this from the same city's estimate. It is wide for small towns.",
+    "id": "city_workers_moe",
+    "label": "Margin of error for people who work in the city",
+    "source_id": "city_workers",
+    "unit": "people"
+  }
+]

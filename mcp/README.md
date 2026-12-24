@@ -120,6 +120,7 @@ The test runner loads an isolated fixture under `.local/test-state` and starts `
 | --- | --- |
 | `npm run test:real` | Source values and five timed client calls per example |
 | `npm run test:answers` | Check every finished question against the loaded search and fetch results |
+| `npm run test:everyday` | Ask questions the way people do and check which page comes first |
 | `npm run test:expanded` | Check comparison refusals, national pairs and unrounded calculations against Python |
 | `npm run test:questions` | Ten questions through the MCP SDK with checked follow-up calls |
 | `npm run test:links -- /path/to/build` | Verify every distinct local page against its built HTML, payee search strings and the 404 response. Start the server with `SITE_DIR=/path/to/build npm run dev`. |

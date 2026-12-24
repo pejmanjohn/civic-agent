@@ -83,7 +83,7 @@ class Files:
         print(counts, privacy)
 
 
-COUNTED = {"people", "students", "fte", "households", "offenses"}
+COUNTED = {"people", "students", "fte", "households", "offenses", "claims"}
 
 
 def shown(value, unit="usd"):

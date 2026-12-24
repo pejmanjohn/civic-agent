@@ -1,0 +1,20 @@
+{
+  "covers": "State project workbooks for the years ending June 2019 and June 2026. People homeless during the years ending June 2024 and June 2025. Needs of adults in January 2026 and of single adults from 2019 to 2023.",
+  "data_through": "2026-06-30",
+  "id": "homeless_results",
+  "leaves_out": "People who never use a program or public aid. What each organization spent on its own offices is not reported.",
+  "publisher": "Washington State Departments of Commerce and Social and Health Services, and the State Auditor",
+  "retrieved_at": "2026-12-24",
+  "title": "Homeless programs and people's needs in Washington",
+  "update_cadence": "Annual",
+  "url": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_2669758429678",
+  "urls": {
+    "audit": "https://sao.wa.gov/wp-content/uploads/Tabs/PerformanceAudit/PA_Contracted_Homeless_Services_ar-1031310.pdf",
+    "january_2026": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661198671345",
+    "needs": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=ww7rgnbw493crqla1a679nvql3izi83w&file_id=f_1965365514043",
+    "projects_2019": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1700357639487",
+    "projects_2026": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_2669758429678",
+    "year_2024": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_1931356991833",
+    "year_2025": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2169480594415"
+  }
+}
