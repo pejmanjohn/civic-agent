@@ -141,6 +141,7 @@ School taxes make up the rest of the difference. On that home they were {school_
 
 ## Related pages
 
+- what-cities-and-counties-spend-more-on
 - city-spending-per-resident
 - are-taxes-high-in-washington
 - who-raised-my-property-tax

@@ -250,6 +250,7 @@ Altogether, {clean} of the {cities} cities showed none of the first three signs.
 
 ## Related pages
 
+- what-cities-and-counties-spend-more-on
 - police-spending
 - where-property-tax-goes
 - who-raised-my-property-tax

@@ -1,0 +1,34 @@
+[
+  {
+    "basis": "count",
+    "definition": "A count of calls in the National Fire Incident Reporting System. 2015 to 2019 are the nine regions added together. Rescue and medical is its own incident type. Not every department reports, so these are not all calls.",
+    "id": "fire_calls",
+    "label": "Calls reported by fire departments",
+    "source_id": "fire_service",
+    "unit": "index"
+  },
+  {
+    "basis": "count",
+    "definition": "A count of active fire departments and districts, and of those that sent the state any calls that year.",
+    "id": "fire_agencies",
+    "label": "Fire departments and how many reported their calls",
+    "source_id": "fire_service",
+    "unit": "index"
+  },
+  {
+    "basis": "count",
+    "definition": "Active members of the Law Enforcement Officers' and Fire Fighters' Retirement System Plan 2 on June 30. Firefighters include emergency medical technicians.",
+    "id": "police_fire_pension_members",
+    "label": "Police officers and firefighters in the state pension plan",
+    "source_id": "fire_service",
+    "unit": "people"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Average yearly pay of all active members on June 30, police and fire together. The reports do not split it by job for 2024.",
+    "id": "police_fire_pension_pay",
+    "label": "Average pay of police officers and firefighters in the state pension plan",
+    "source_id": "fire_service",
+    "unit": "usd"
+  }
+]

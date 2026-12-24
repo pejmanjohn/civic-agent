@@ -1,0 +1,17 @@
+{
+  "covers": "Ten-year tables of spending from governmental funds by function, 2015 to 2024, in the 2024 annual reports: Table S-4 for Seattle and Changes in Fund Balances for King County. Seattle's 2015 is from its 2016 report and 2016 to 2020 from its 2020 report, because the table in its 2024 report is a year off from 2021 back. Seattle has no 2021.",
+  "data_through": "2024",
+  "files": {
+    "king": "https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/financial-management/financial-reports/acfr/2024-acfr-en.pdf?rev=2d1410c497ab417495239b50e0bd94f1&hash=EE9FA4868252CBB05DBEFCA7DFDFD87D",
+    "seattle": "https://seattle.gov/documents/departments/cityfinance/financialservices/cafr/2024%20annual%20rep%20-%20city%20of%20seattle.pdf",
+    "seattle_2016": "https://www.seattle.gov/documents/Departments/CityFinance/FinancialServices/CAFR/comprehensive-annual-financial-report-2016.pdf",
+    "seattle_2020": "https://www.seattle.gov/documents/Departments/CityFinance/FinancialServices/CAFR/comprehensive-annual-financial-report-2020.pdf"
+  },
+  "id": "seattle_king_reports",
+  "leaves_out": "Businesses such as power, water, sewer, garbage, the airport and Metro buses, and debt payments. Some lines moved between functions around 2016.",
+  "publisher": "City of Seattle and King County",
+  "retrieved_at": "2026-12-24",
+  "title": "Seattle and King County audited yearly reports",
+  "update_cadence": "Yearly",
+  "url": "https://seattle.gov/city-finance/financial-and-audit-reports/annual-financial-reports/annual-comprehensive-financial-report"
+}

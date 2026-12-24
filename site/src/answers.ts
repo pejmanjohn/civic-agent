@@ -16,7 +16,7 @@ export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] 
   { id: 'roads', name: 'Roads, bridges and ferries', slugs: ['why-road-projects-cost-more'] },
   { id: 'homelessness', name: 'Homelessness', slugs: ['homelessness-spending'] },
   { id: 'paid', name: 'Who the state pays', topic: 'payments', slugs: ['who-the-state-pays-most', 'what-lawsuits-cost-the-state'] },
-  { id: 'places', name: 'Cities and counties', topic: 'places', slugs: ['city-spending-per-resident'] },
+  { id: 'places', name: 'Cities and counties', topic: 'places', slugs: ['what-cities-and-counties-spend-more-on', 'city-spending-per-resident'] },
 ];
 /** A long answer is a stack of small ones: its headings have answers of their own. */
 export const isLong = (a: Answer) => a.body.some((b) => 'heading' in b && b.answer);
@@ -101,6 +101,11 @@ export const choices: Record<string, Choices> = {
   'what-the-state-spends-more-on': {
     quick: 'Mostly care and other help for people, such as child care, health coverage and long-term care.',
     bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Care and other help for people', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state's main account spent in ${f(a, 'extra').period.slice(-4)} than inflation and population growth explain since ${f(a, 'extra').period.slice(0, 4)}. Care and other help for people is blue.`),
+  },
+  'what-cities-and-counties-spend-more-on': {
+    key: ['city_more', 'county_more'],
+    quick: 'Cities: construction and police. Counties: help with homelessness and housing, and their own offices. After inflation, cities spend {city_more} more for each resident than in 2015.',
+    bar: (a) => part(f(a, 'city_now').value, f(a, 'city_more').value, 'usd_per_person', `More than in ${f(a, 'city_more').period.slice(0, 4)}, after inflation`, `As much as in ${f(a, 'city_more').period.slice(0, 4)}, after inflation`, `The width of this page is **${f(a, 'city_now').display}**, what cities outside Seattle spent for each resident in ${f(a, 'city_now').period}. The blue part is how much more that is than in ${f(a, 'city_more').period.slice(0, 4)}, after inflation.`),
   },
   'is-crime-going-up': {
     quick: 'It jumped in 2021 and 2022, then fell. Property crime is at its lowest in at least {years} years.',

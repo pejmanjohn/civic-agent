@@ -245,6 +245,7 @@ The typical Washington homeowner paid {more_than_us} more in 2025 than the typic
 
 ## Related pages
 
+- what-cities-and-counties-spend-more-on
 - city-spending-per-resident
 - are-taxes-high-in-washington
 - why-school-bonds-fail
