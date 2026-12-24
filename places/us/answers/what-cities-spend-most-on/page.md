@@ -35,7 +35,7 @@ Contents: The short version
 
 4. Schools are rarely the biggest bill, because in most places a separate school district pays for them.
 
-5. The answer can change. When the Census Bureau asked some cities again in 2024, a different bill came first in {moved} of them.
+5. The answer can change. We can also see 2024 for some cities, and a different bill came first in {moved} of them.
 
 ## Why do water and sewers cost so much?
 Contents: Why water?
@@ -96,7 +96,7 @@ We didn't find an official reason why water comes first so often in Montana, or 
 
 ## Will it be the same next year?
 Contents: Next year
-> Not always. In 2024 the Census Bureau asked {checked} of these cities again, mostly larger ones. In {moved} of them, a different bill came first.
+> Not always. We can also see 2024 for {checked} of these cities, mostly larger ones. In {moved} of them, a different bill came first.
 Key: moved
 
 One big project can do it. The year a city builds a fire station or a water plant, the cost of building it counts too. So read your city's line as one year, not a habit.
