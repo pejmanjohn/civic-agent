@@ -4,7 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { reviewed } from "./reviewed.mjs";
 import assert from "node:assert/strict";
 const { call } = await connect();
-const db = new DatabaseSync("../build/public-money.db", { readOnly: true });
+const db = new DatabaseSync("../build/wa.db", { readOnly: true });
 const { code } = db
   .prepare(
     "SELECT a.code,count(*) n FROM payment_rows p JOIN agencies a ON p.agency_id=a.id GROUP BY a.code HAVING n<=16000 ORDER BY n DESC LIMIT 1",

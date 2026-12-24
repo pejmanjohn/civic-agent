@@ -1,12 +1,12 @@
 import { bindings, defineConfig } from "cf/config";
-import { localId, sqlId } from "./scripts/local.ts";
+import { databases } from "./scripts/local.ts";
 
-// Two copies of the sixth 2026-12-24 snapshot. For new data, load two new databases and change both ids.
-const live = {
-  lookups: "e7da8dad-fb7e-4342-90e2-0aa094750fa3",
-  queries: "9b1e5520-828d-40f5-b5eb-4c3933098667",
-};
-const data = process.env.PUBLIC_MONEY_LIVE === "1" ? live : { lookups: localId, queries: sqlId };
+const data = Object.fromEntries(
+  Object.entries(databases).flatMap(([code, pair]) => [
+    ["DB_" + code, bindings.d1({ id: pair.lookups })],
+    ["ANALYTICS_" + code, bindings.d1({ id: pair.queries })],
+  ]),
+);
 
 export default defineConfig({
   worker: {
@@ -18,14 +18,13 @@ export default defineConfig({
     compatibilityDate: "2026-12-17",
     compatibilityFlags: ["nodejs_compat"],
     assets: {
-      runWorkerFirst: ["/", "/mcp", "/mcp/"],
+      runWorkerFirst: true,
       htmlHandling: "drop-trailing-slash",
       notFoundHandling: "404-page",
     },
     env: {
       ASSETS: bindings.assets(),
-      DB: bindings.d1({ id: data.lookups }),
-      ANALYTICS: bindings.d1({ id: data.queries }),
+      ...data,
       REQUESTS: bindings.rateLimit({ namespace: "82601", simple: { limit: 120, period: 60 } }),
       QUERIES: bindings.rateLimit({ namespace: "82602", simple: { limit: 30, period: 60 } }),
       CONNECTOR_REQUESTS: bindings.rateLimit({ namespace: "82603", simple: { limit: 240, period: 60 } }),

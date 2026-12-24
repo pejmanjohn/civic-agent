@@ -4,7 +4,7 @@ import { reviewed } from "./reviewed.mjs";
 import { DatabaseSync } from "node:sqlite";
 import assert from "node:assert/strict";
 const { call } = await connect();
-const db = new DatabaseSync("../build/public-money.db", { readOnly: true });
+const db = new DatabaseSync("../build/wa.db", { readOnly: true });
 reviewed(db);
 const { vendor, n } = db
   .prepare(
@@ -57,8 +57,8 @@ for (let i = 0; i < 5; i++) {
   await new Promise((resolve) => setTimeout(resolve, 8));
   const begin = performance.now();
   const f = await call("get_figures", {
-    government_id: "city:spokane",
-    measure_id: "sao_spending",
+    government_id: "wa/spokane",
+    measure_id: "wa/spending-cities-and-counties/sao_spending",
     period: "2024",
   });
   lookups.push(Math.round(performance.now() - begin));

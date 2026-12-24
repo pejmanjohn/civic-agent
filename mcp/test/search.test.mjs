@@ -4,31 +4,31 @@ import { connect } from "./client.mjs";
 
 const { call } = await connect();
 for (const [query, government_id, measure_id, category, period] of [
-  ["Spokane police", "city:spokane", "spending", "Police", "2024"],
-  ["Spokane police spending per resident", "city:spokane", "spending", "Police", "2024"],
-  ["Tacoma spending", "city:tacoma", "spending", ""],
-  ["Spokan polcie", "city:spokane", "spending", "Police"],
+  ["Spokane police", "wa/spokane", "spending", "Police", "2024"],
+  ["Spokane police spending per resident", "wa/spokane", "spending", "Police", "2024"],
+  ["Tacoma spending", "wa/tacoma", "spending", ""],
+  ["Spokan polcie", "wa/spokane", "spending", "Police"],
   [
     "How much did Seattle spend on fire protection in 2023?",
-    "city:seattle",
+    "wa/seattle",
     "spending",
     "Fire protection",
     "2023",
   ],
-  ["Seatt police 2024", "city:seattle", "spending", "Police", "2024"],
-  ["Tacoma revenue", "city:tacoma", "income"],
-  ["King County sheriff", "county:king", "spending", "Sheriff"],
-  ["Bellevue property taxes", "city:bellevue", "levy"],
-  ["Walla Walla spending 2023", "city:walla-walla", "spending", "", "2023"],
-  ["Spokane County spending 2024", "county:spokane", "spending", "", "2024"],
-  ["Tacoma residents", "city:tacoma", "population"],
-  ["Seattle population 2023", "city:seattle", "population", "", "2023"],
-  ["Spokane schools enrollment", "school:32081", "students"],
-  ["school expenditures 2023-24", "school:32081", "education"],
+  ["Seatt police 2024", "wa/seattle", "spending", "Police", "2024"],
+  ["Tacoma revenue", "wa/tacoma", "income"],
+  ["King County sheriff", "wa/king-county", "spending", "Sheriff"],
+  ["Bellevue property taxes", "wa/bellevue", "levy"],
+  ["Walla Walla spending 2023", "wa/walla-walla", "spending", "", "2023"],
+  ["Spokane County spending 2024", "wa/spokane-county", "spending", "", "2024"],
+  ["Tacoma residents", "wa/tacoma", "population"],
+  ["Seattle population 2023", "wa/seattle", "population", "", "2023"],
+  ["Spokane schools enrollment", "wa/schools/spokane", "students"],
+  ["Spokane school expenditures 2023-24", "wa/schools/spokane", "education"],
   ["Washington state operating budget 2025-27", "wa", "budget", ""],
   ["WA revenue forecast", "wa", "outlook"],
-  ["Spokane FY2024", "city:spokane", "spending", "", "FY2024"],
-  ["King County tax levy", "county:king", "levy"],
+  ["Spokane FY2024", "wa/spokane", "spending", "", "FY2024"],
+  ["King County tax levy", "wa/king-county", "levy"],
 ])
   test("search " + query, async () => {
     const data = await call("find_data", { query });
@@ -64,6 +64,25 @@ for (const query of [
     const result = await call("find_data", { query });
     assert.ok(!result.figures && result.coverage);
   });
+
+for (const [query, state] of [
+  ["Why does California have a budget shortfall?", "California"],
+  ["state budget shortfall in New York", "New York"],
+  ["Texas shortfall forecast", "Texas"],
+  ["Washington, DC budget shortfall", "District of Columbia"],
+])
+  test("never answers with Washington for " + query, async () => {
+    const result = await call("find_data", { query });
+    assert.ok(!result.answer && !result.figures);
+    assert.equal(result.place.name, state);
+    assert.equal((await call("search", { query })).results[0].id, "place:" + result.place.id);
+  });
+test("another state beside an explicitly named Washington gets its comparison", async () => {
+  const { answer } = await call("find_data", {
+    query: "Is Washington’s budget shortfall worse than Oregon?",
+  });
+  assert.equal(answer.answer, "The gap is $2 billion.");
+});
 
 test("answers precede figures and carry the original periods, sources and caveats", async () => {
   const query = "state budget shortfall forecast";

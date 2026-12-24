@@ -1,4 +1,5 @@
 import { figurePages, pages, vendorPaths } from "./routes";
+import { weak } from "./lookup";
 import { z } from "zod";
 import { answerTopic, levyResults, topic } from "./topics";
 
@@ -120,7 +121,7 @@ function matchAnswer(query: string, rows: { summary: string }[], local: boolean)
   return { id: "answer:" + item.slug, ...item, page: pages.answer(item.slug) };
 }
 
-type Result = {
+export type Result = {
   answer?: ReturnType<typeof matchAnswer>;
   vendor_privacy?: string;
   figures?: Hit[];
@@ -138,10 +139,6 @@ type Result = {
 function figureKey({ government_id, measure_id, period_type, period, category }: Hit) {
   return { government_id, measure_id, period_type, period, category };
 }
-
-// Words in place names that questions also use for other things. "Do school bonds pass?" has not named White Pass School District,
-// and "Where does the health care money go?" has not named Vashon Health Care District.
-const ordinary = new Set("school district county city town pass health care long term federal".split(" "));
 
 const filler = new Set(
   "a an the by to and on in of for how much many what which is with last did does was who are do has from show me work get per resident capita year years annual most top biggest largest department total cost costs spending budget washington state wa city county district school payments payment pay paid vendor vendors contracts contractors agency agencies checkbook s".split(
@@ -162,42 +159,6 @@ const service: Record<string, string> = {
   ferries: "ferry",
 };
 const quote = (s: string) => "'" + s.replaceAll("'", "''") + "'";
-
-function government(govs: Gov[], terms: string[], school: boolean) {
-  const candidates = govs.filter(
-    (g) =>
-      (school ? g.kind === "school" : g.kind !== "school") &&
-      (!g.id.startsWith("special:police-") ||
-        terms.some((t) => ["tribal", "university", "port", "campus", "tribe"].includes(t))),
-  );
-  const ranked = rank(candidates, (g) => g.name.replace(/\s*\(.+\)$/, "") + " " + g.kind, terms);
-  for (const x of ranked) {
-    const { name, kind } = x.item;
-    const tokens = words(name.replace(/\s*\(.+\)$/, "")).filter(
-      (t) =>
-        !["the", "of", "public", "school", "district", "county", "city", "state", "department"].includes(t),
-    );
-    const hits = tokens.filter((t) =>
-      terms.some((q) => q === t || (!filler.has(q) && q.length >= 4 && (near(q, t) || t.startsWith(q)))),
-    ).length;
-    if (
-      !hits ||
-      (kind === "special" && hits < tokens.length && (hits === 1 || terms.includes("washington"))) ||
-      (kind === "county" && terms.includes("ferry") && !terms.includes("county"))
-    ) {
-      x.score = -1;
-      continue;
-    }
-    x.score =
-      hits * 20 -
-      (tokens.length - hits) * 12 +
-      (terms.includes(kind) ? 9 : 0) +
-      (kind === "city" ? 3 : 0) +
-      (kind === "state" && terms.some((t) => t === "state" || t === "washington") ? 5 : 0) +
-      x.scores.reduce((a, b) => a + b, 0) / 10;
-  }
-  return ranked.filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
-}
 
 function preferred(kind: string, terms: string[], plain: string) {
   const has = (...ts: string[]) => ts.some((t) => terms.includes(t));
@@ -263,6 +224,7 @@ function scoreEntries(entries: Entry[], wanted: string, terms: string[]) {
         "levy",
         "property",
         "protection",
+        "exemptions",
       ].includes(t),
   );
   if (wanted === "sao_revenue" && terms.includes("property")) subject.push("property");
@@ -274,7 +236,8 @@ function scoreEntries(entries: Entry[], wanted: string, terms: string[]) {
     subject.push("public", "school");
   if (terms.includes("ferry") && !terms.includes("capital")) subject.push("operations");
   const ranked = entries.map((item) => {
-    const id = equivalents[item.measure_id] ?? item.measure_id;
+    const short = item.measure_id.split("/").at(-1)!;
+    const id = equivalents[short] ?? short;
     const cat = words(item.category),
       label = words(item.label + " " + id);
     const match = (q: string, ts: string[]) => ts.some((t) => t === q || near(q, t));
@@ -323,7 +286,7 @@ async function vendorMatches(db: D1Database, names: string[]) {
     .map((x) => ({ vendor: x.item.vendor }));
 }
 
-export async function findData(db: D1Database, query: string): Promise<Result> {
+export async function stateSearch(db: D1Database, query: string, place?: Gov): Promise<Result> {
   const datePattern = /\b(?:FY\s*)?(?:19|20)\d\d(?:-\d\d)?\b/i;
   const date = query.match(datePattern)?.[0].toUpperCase().replace(/\s/g, "");
   const plain = query.replace(datePattern, "").replace(/\bper (resident|capita)\b/gi, "");
@@ -335,14 +298,28 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
   const messages: string[] = [];
   if (/\b(arrests?|311|permits?|ridership|trips?)\b/i.test(query))
     return { coverage: scope, vendor_privacy: privacy, unmatched: terms.filter((t) => !filler.has(t)) };
-  const [gov, agency, years, answers] = await db.batch([
-    db.prepare("SELECT places FROM directory"),
-    db.prepare("SELECT code,name FROM agencies"),
+  const local = !!place && place.kind !== "state";
+  const page = local ? undefined : answerTopic(query.toLowerCase());
+  const code = terms.map((t) => (Object.hasOwn(codes, t) ? codes[t] : t)).find((t) => /^\d{3}$/.test(t));
+  const [agency, years, answers] = await db.batch([
+    db
+      .prepare(
+        "SELECT code,name FROM agencies WHERE code=? OR id IN (SELECT id FROM agency_words WHERE word IN (SELECT value FROM json_each(?))) LIMIT 12",
+      )
+      .bind(code ?? "", JSON.stringify(terms.filter((t) => !filler.has(t)))),
     db.prepare("SELECT fiscal_year FROM payment_periods ORDER BY 1 DESC LIMIT 30"),
-    db.prepare("SELECT summary FROM answers ORDER BY slug"),
+    db
+      .prepare(
+        "SELECT summary FROM answers WHERE slug IN (SELECT slug FROM answer_words WHERE word IN (SELECT value FROM json_each(?))) OR slug IN (?, ?, ?) LIMIT 20",
+      )
+      .bind(
+        JSON.stringify(terms.filter((t) => !filler.has(t))),
+        page ?? "",
+        "state-shortfall",
+        "why-washington-has-a-deficit",
+      ),
   ]);
-  const page = answerTopic(query.toLowerCase());
-  if (!page && has("levy", "bond") && /fail|lost|reject|defeat|vot|pass/i.test(query)) {
+  if (!local && !page && has("levy", "bond") && /fail|lost|reject|defeat|vot|pass/i.test(query)) {
     return {
       unmatched: [],
       coverage:
@@ -355,19 +332,13 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
     (has("school", "teachers", "enrollment", "student", "pupil", "enrolled") ||
       !!broad?.measure.startsWith("student_")) &&
     !has("state");
-  const places = JSON.parse((gov.results[0] as { places: string }).places) as Gov[];
-  const locations = government(places, terms, school).filter(
-    ({ item }) =>
-      (!broad && !page) ||
-      item.kind === "state" ||
-      words(item.name).some((w) => w.length > 2 && !filler.has(w) && !ordinary.has(w) && terms.includes(w)),
-  );
-  const local = !!locations[0] && locations[0].item.kind !== "state";
   const subject = topic(query, local);
-  const answer = matchAnswer(query, answers.results as { summary: string }[], local);
+  const answer = local ? undefined : matchAnswer(query, answers.results as { summary: string }[], false);
   const result: Result = { answer, unmatched: [] };
-  const state = places.find((g) => g.id === "wa")!;
-  const code = terms.map((t) => (Object.hasOwn(codes, t) ? codes[t] : t)).find((t) => /^\d{3}$/.test(t));
+  const state = { id: "wa", name: "Washington", kind: "state" };
+  const locations = place
+    ? [{ item: place, scores: terms.map((t) => (words(place.name).includes(t) ? 1 : 0)) }]
+    : [];
   const pay =
     !subject &&
     has(
@@ -382,9 +353,9 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
       "vendors",
       "vendor",
     );
-  const names = terms.filter((t) => !filler.has(t));
-  if (!page && has("oregon", "california", "idaho") && !pay && !has("health", "university", "univ", "inc", "llc"))
-    return { coverage: scope, vendor_privacy: privacy, unmatched: names };
+  const names = terms.filter(
+    (t) => !filler.has(t) && !weak.has(t) && !["hand", "money", "more", "much"].includes(t),
+  );
   const agencyMatches = code
     ? (agency.results as Agency[]).filter((a) => a.code === code)
     : has("agency", "agencies")
@@ -393,7 +364,8 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
   const year = date?.replace(/^FY/, "");
   const filter = year && /^\d{4}$/.test(year) ? "fiscal_year=" + year : "";
   const ranking = pay && !names.length && !has("checkbook");
-  const needsVendor = pay && !has("checkbook", "debt") && !agencyMatches.length && (names.length || ranking);
+  const needsVendor =
+    !local && pay && !has("checkbook", "debt") && !agencyMatches.length && (names.length || ranking);
   const candidate = locations[0]?.item;
   const wantsState =
     !!subject ||
@@ -417,11 +389,11 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
       "budget",
     );
   const vendors =
-    needsVendor || (!candidate && !wantsState && !school && !code && names.length)
+    needsVendor || (!candidate && !wantsState && !school && !code && names.length && terms.length <= 3)
       ? await vendorMatches(db, names)
       : [];
   if (pay || vendors.length || !answer) result.vendor_privacy = privacy;
-  if (agencyMatches.length || vendors.length || ranking) {
+  if (!local && (agencyMatches.length || vendors.length || ranking)) {
     result.payments = {
       fiscal_years: (years.results as { fiscal_year: number }[]).map((y) => y.fiscal_year),
       hint: "State payments only. Recipients include agencies and intermediaries. A payment does not prove a contract. Vendor names group reviewed spellings.",
@@ -472,7 +444,7 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
         ${filter ? "AND period=?" : ""} ORDER BY period DESC LIMIT 5`,
         )
         .bind(
-          recipient ? "state_payments_vendor" : "state_payments_agency",
+          recipient ? "wa/payments/state_payments_vendor" : "wa/payments/state_payments_agency",
           recipient || agencyMatches[0].name,
           ...(filter ? ["FY" + year] : []),
         )
@@ -482,7 +454,11 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
     }
     return result;
   }
-  const schools = places.filter((g) => g.kind === "school");
+  const schools =
+    school && !candidate && !subject
+      ? (await db.prepare("SELECT id,name,kind FROM governments WHERE kind='school' LIMIT 2").all<Gov>())
+          .results
+      : [];
   const g =
     candidate ?? (school && schools.length === 1 && !subject ? schools[0] : wantsState ? state : undefined);
   if (!g)
@@ -493,7 +469,7 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
     };
   result.governments = [g, ...locations.slice(1, 4).map((x) => x.item)];
   if (g.kind !== "state" && has("budget"))
-    messages.push("Local budgets are not in this data. Filed actual spending is available.");
+    messages.push("Local budgets and filed actual spending are different. These figures show spending.");
   let wanted =
     subject?.measure ??
     (g.kind === "state" &&
@@ -516,6 +492,14 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
   if (wanted === "general_fund_tax_actual") specific.push("general_fund_actual");
   const exactId = query.toLowerCase().match(/\b[a-z]+_[a-z_0-9]+\b/)?.[0];
   if (exactId) specific.push(exactId);
+  const choices = (
+    await db
+      .prepare(
+        "SELECT id FROM measures WHERE (substr(id,length(source_id)+2) IN (SELECT value FROM json_each(?)) AND source_id NOT LIKE 'us/%') OR id IN (SELECT value FROM json_each(?))",
+      )
+      .bind(JSON.stringify(specific), JSON.stringify(specific))
+      .all<{ id: string }>()
+  ).results.map((r) => r.id);
   const available = date
     ? (
         await db
@@ -524,7 +508,7 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
     FROM figures f JOIN measures m ON m.id=f.measure_id WHERE government_id=?
     AND f.measure_id IN (SELECT value FROM json_each(?)) AND period IN (${periods.map(() => "?")})`,
           )
-          .bind(g.id, JSON.stringify(specific), ...periods)
+          .bind(g.id, JSON.stringify(choices), ...periods)
           .all<Entry>()
       ).results
     : (
@@ -533,7 +517,7 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
             `SELECT c.entries,c.measure_id,m.label,m.basis FROM catalogue c JOIN measures m ON m.id=c.measure_id
       WHERE c.government_id=? AND c.measure_id IN (SELECT value FROM json_each(?))`,
           )
-          .bind(g.id, JSON.stringify(specific))
+          .bind(g.id, JSON.stringify(choices))
           .all<Pick<Entry, "measure_id" | "basis" | "label"> & { entries: string }>()
       ).results.flatMap(({ entries, ...m }) =>
         (JSON.parse(entries) as string[][]).map(([category, period_type, period, status]) => ({
@@ -544,10 +528,11 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
           status,
         })),
       );
-  if (exactId && available.some((e) => e.measure_id === exactId)) wanted = equivalents[exactId] ?? exactId;
+  if (exactId && available.some((e) => e.measure_id.split("/").at(-1) === exactId))
+    wanted = equivalents[exactId] ?? exactId;
   else if (g.kind === "state") {
     const text = " " + words(plain).join(" ") + " ";
-    const measures = new Set(available.map((e) => e.measure_id));
+    const measures = new Set(available.map((e) => e.measure_id.split("/").at(-1)!));
     const exact = [...measures]
       .sort((a, b) => b.length - a.length)
       .find((id) => text.includes(" " + id.replaceAll("_", " ") + " "));

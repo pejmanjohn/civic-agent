@@ -115,7 +115,12 @@ export function topic(query: string, local: boolean) {
 // Everyday questions and the page that answers them. The first row that fits wins.
 // The figures the question matches come back too, so a page never hides them.
 const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
-  { page: "why-school-bonds-fail", about: /\b(bonds?|levy|levies)\b/, asks: /\bwhy\b|\b60\b|majority|how often/, not: /\bstate (debt|bonds?)\b/ },
+  {
+    page: "why-school-bonds-fail",
+    about: /\b(bonds?|levy|levies)\b/,
+    asks: /\bwhy\b|\b60\b|majority|how often/,
+    not: /\bstate (debt|bonds?)\b/,
+  },
   {
     page: "school-reserves",
     about: /\bschools?\b/,
@@ -123,7 +128,8 @@ const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
   },
   {
     page: "is-there-enough-for-public-pensions",
-    about: /\b(pensions?|retirement (plans?|system)|leoff|(pers|trs) ?[123]?)\b|\bretired (state workers?|teachers?|troopers?|firefighters?|police)\b/,
+    about:
+      /\b(pensions?|retirement (plans?|system)|leoff|(pers|trs) ?[123]?)\b|\bretired (state workers?|teachers?|troopers?|firefighters?|police)\b/,
     not: /social security|per (person|capita|resident)/,
   },
   {
@@ -139,38 +145,83 @@ const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
   },
   {
     page: "are-traffic-cameras-about-safety-or-money",
-    about: /\b(red.light|speed|speeding|traffic|school.zone|photo) (enforcement )?cameras?\b|\bcameras? (tickets?|fines?)\b/,
+    about:
+      /\b(red.light|speed|speeding|traffic|school.zone|photo) (enforcement )?cameras?\b|\bcameras? (tickets?|fines?)\b/,
     not: /\bbody cameras?\b/,
   },
-  { page: "are-police-writing-fewer-tickets", about: /\b(traffic|speeding) tickets?\b/, not: /\b(money|revenue|fines?)\b/ },
+  {
+    page: "are-police-writing-fewer-tickets",
+    about: /\b(traffic|speeding) tickets?\b/,
+    not: /\b(money|revenue|fines?)\b/,
+  },
   {
     page: "why-road-projects-cost-more",
     about: /\b(highways?|roads?|freeways?|bridges?|construction projects?)\b/,
     asks: /\bwhy\b|over budget|so (much|expensive)|overruns?/,
     not: /death|crash|killed|toll/,
   },
-  { page: "what-tax-breaks-cost", about: /\btax (breaks?|incentives?|exemptions?|preferences?)\b|\bloopholes?\b/, not: /\b(microsoft|boeing|amazon|claim\w*)\b/ },
-  { page: "is-crime-going-up", about: /\b(crime|safer|less safe|more dangerous)\b/, not: /theft|burglary|murder|police spending|survey|unreported/ },
-  { page: "are-students-doing-better", about: /\b(tests?|scores?|student results)\b/, not: /national|naep|reading|math/ },
+  {
+    page: "what-tax-breaks-cost",
+    about: /\btax (breaks?|incentives?|exemptions?|preferences?)\b|\bloopholes?\b/,
+    not: /\b(microsoft|boeing|amazon|claim\w*)\b/,
+  },
+  {
+    page: "is-crime-going-up",
+    about: /\b(crime|safer|less safe|more dangerous)\b/,
+    not: /theft|burglary|murder|police spending|survey|unreported/,
+  },
+  {
+    page: "are-students-doing-better",
+    about: /\b(tests?|scores?|student results)\b/,
+    not: /national|naep|reading|math/,
+  },
   { page: "homelessness-spending", about: /\b(homeless\w*|unhoused)\b/, not: /rent|exit|cities|counties/ },
   { page: "taxes-and-paychecks", about: /\btax(es)?\b/, asks: /paychecks?|wages?|my pay/ },
-  { page: "city-spending-per-resident", about: /\bmy (city|town)\b/, asks: /spen[dt]|savings|trouble|broke|wast(e|ing)/ },
-  { page: "what-cities-and-counties-spend-more-on", about: /\b(cities|counties|my county|local governments?)\b/, asks: /spend\w* more|spending (going )?up|more money|costs? (rise|rising|more)/ },
+  {
+    page: "city-spending-per-resident",
+    about: /\bmy (city|town)\b/,
+    asks: /spen[dt]|savings|trouble|broke|wast(e|ing)/,
+  },
+  {
+    page: "what-cities-and-counties-spend-more-on",
+    about: /\b(cities|counties|my county|local governments?)\b/,
+    asks: /spend\w* more|spending (going )?up|more money|costs? (rise|rising|more)/,
+  },
   { page: "why-washington-has-a-deficit", about: /deficit/, not: /forecast|billion/ },
   {
     page: "why-state-health-costs-are-rising",
-    about: /\b(medicaid|medicare|apple health|health ?care|health (costs?|spending|money|budget)|long.term care|nursing homes?)\b/,
+    about:
+      /\b(medicaid|medicare|apple health|health ?care|health (costs?|spending|money|budget)|long.term care|nursing homes?)\b/,
     asks: /\bwhy\b|\bwhere\b|cost|spen[dt]|expensive|fraud|wast(e|ed|ing)|insurers|profit|immigrants?|federal|other states|\bcuts?\b|going up|ris(e|es|ing)/,
     not: /deficit|shortfall|\bmost\b|\d{4}|counties|cities|\bcounty\b|\bcity\b|employees|retire/,
   },
   { page: "what-lawsuits-cost-the-state", about: /lawsuit|settlement/, not: /\d{4}/ },
   { page: "what-the-state-spends-more-on", about: /spend|spent/, asks: /inflation|more on|used to/ },
-  { page: "who-raised-my-property-tax", about: /property tax/, asks: /raised|higher|going up|increas/, not: /limit/ },
+  {
+    page: "who-raised-my-property-tax",
+    about: /property tax/,
+    asks: /raised|higher|going up|increas/,
+    not: /limit/,
+  },
   { page: "where-property-tax-goes", about: /property tax/, asks: /\bwhere\b|\bgo(es)?\b|pays? for/ },
   { page: "police-spending", about: /police|cops/, asks: /spend|spent|cost/, not: /cities|per resident/ },
-  { page: "who-the-state-pays-most", about: /\bstate\b/, asks: /\b(gets?|paid|pays?|receives?)\b.*\bmost\b/, not: /tax|county|counties|cities|per (person|resident)/ },
-  { page: "state-budget-what-it-pays-for", about: /\btax (money|dollars)\b/, asks: /spen[dt]|used|\bgo(es)?\b/, not: /property/ },
-  { page: "state-budget-what-it-pays-for", about: /\bstate('s)? (budget|money)\b/, asks: /\bwhere\b|\bgo(es)?\b|pays? for|come from/ },
+  {
+    page: "who-the-state-pays-most",
+    about: /\bstate\b/,
+    asks: /\b(gets?|paid|pays?|receives?)\b.*\bmost\b/,
+    not: /tax|county|counties|cities|per (person|resident)/,
+  },
+  {
+    page: "state-budget-what-it-pays-for",
+    about: /\btax (money|dollars)\b/,
+    asks: /spen[dt]|used|\bgo(es)?\b/,
+    not: /property/,
+  },
+  {
+    page: "state-budget-what-it-pays-for",
+    about: /\bstate('s)? (budget|money)\b/,
+    asks: /\bwhere\b|\bgo(es)?\b|pays? for|come from/,
+  },
 ];
 
 export const answerTopic = (q: string) =>
@@ -180,5 +231,5 @@ export const levyResults = `WITH votes AS (
  SELECT government_id, category, value,
  lead(category) OVER (PARTITION BY government_id ORDER BY category) AS next_levy,
  lead(value) OVER (PARTITION BY government_id ORDER BY category) AS next_passed
- FROM figures WHERE measure_id='school_ballot_passed' AND category LIKE '%levy%' AND likely_error=0
+ FROM figures WHERE measure_id='wa/elections-schools/school_ballot_passed' AND category LIKE '%levy%' AND likely_error=0
 ) SELECT government_id,category,next_levy,next_passed FROM votes WHERE value=0 ORDER BY category DESC LIMIT 30`;

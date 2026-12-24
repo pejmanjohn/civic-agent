@@ -5,14 +5,15 @@ from pathlib import Path
 import sqlite3
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "pipeline"))
-from answers import PLACEHOLDER
-from privacy import LABEL, check_answer, organization
-from prices import _index, price_note
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from engine.answers import PLACEHOLDER
+from engine.privacy import LABEL, check_answer
+from engine.older.payments import organization
+from engine.prices import _index, price_note
 
 
 def price_indexes(db):
-    periods = set(db.execute("SELECT period_type,period FROM figures WHERE measure_id='cpi_us' AND status IN ('final','provisional')"))
+    periods = set(db.execute("SELECT period_type,period FROM figures WHERE measure_id='wa/about-income-and-inflation/cpi_us' AND status IN ('final','provisional')"))
     for kind, period in sorted(periods):
         value, status = _index(period, kind)
         yield kind, period, value, status, price_note(period) or ""
@@ -63,7 +64,7 @@ def documents(db, folder):
     pages = []
     for path in sorted(folder.glob("*.json")):
         page = json.loads(path.read_text())
-        check_answer(db, page)
+        check_answer(db, page, organization)
         figures = page["figures"]
         all_inputs = set()
         used = set()
@@ -115,9 +116,9 @@ def documents(db, folder):
 
 def check_payees(db):
     if not db.execute("SELECT 1 FROM vendors WHERE name=?", (LABEL,)).fetchone():
-        raise ValueError("Missing shared privacy label. Rebuild the database with pipeline/build.py")
+        raise ValueError("Missing shared privacy label. Rebuild the database with the engine")
     for table, column in [("vendors", "name"), ("figures", "category"), ("notes", "category")]:
-        where = "" if table == "vendors" else " WHERE measure_id='state_payments_vendor'"
+        where = "" if table == "vendors" else " WHERE measure_id IN ('wa/payments/state_payments_vendor','state_payments_vendor')"
         for name, in db.execute(f"SELECT DISTINCT {column} FROM {table}{where}"):
             if name != LABEL and not organization(name):
                 raise ValueError(f"Unpublished payee in {table}. Rebuild the public snapshot before loading D1")

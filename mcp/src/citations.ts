@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { getFigures, key, UserError } from "./figures";
-import { findData } from "./search";
+import { key, UserError } from "./figures";
+import { findData, readPlace } from "./place";
+import { figure } from "./national";
+import type { Databases } from "./data";
 import { pages } from "./routes";
 
 const citation = z.object({ id: z.string(), title: z.string(), url: z.string() });
@@ -30,10 +32,21 @@ export const listOutput = z.object({
 export const documentOutput = citation.extend({ text: z.string() });
 export const documentInput = z.strictObject({ id: z.string().min(1).max(1600) });
 
-export async function searchFigures(db: D1Database, query: string) {
+export async function searchFigures(db: Databases, query: string) {
   const data = await findData(db, query);
+  if (!("place" in data))
+    return {
+      results: data.alternatives.map((p) => ({
+        id: "place:" + p.id,
+        title: p.name,
+        url: pages.government(p.id),
+      })),
+    };
   return {
     results: [
+      ...(!data.answer && !data.figures?.length
+        ? [{ id: "place:" + data.place.id, title: data.place.name, url: data.place.page }]
+        : []),
       ...(data.answer
         ? [
             {
@@ -54,6 +67,16 @@ export async function searchFigures(db: D1Database, query: string) {
           url: data.pages![i],
         };
       }),
+      ...data.national.map(({ government_id, measure_id, period_type, period, category, label, status }) => ({
+        id: JSON.stringify({ government_id, measure_id, period_type, period, category }),
+        title: [government_id, label, category, period, status].filter(Boolean).join(" · "),
+        url: data.place.page,
+      })),
+      ...data.alternatives.map((p) => ({
+        id: "place:" + p.id,
+        title: p.name + " (" + p.id + ")",
+        url: pages.government(p.id),
+      })),
     ],
   };
 }
@@ -62,16 +85,20 @@ export async function searchFigures(db: D1Database, query: string) {
 const parts = ["body", "outside", "notes"] as const;
 type Part = (typeof parts)[number];
 
-export async function fetchFigure(db: D1Database, id: string) {
+export async function fetchFigure(db: Databases, id: string) {
+  if (id.startsWith("place:")) {
+    const report = await readPlace(db.DB_us, id.slice(6));
+    return { id, title: report.place.name, url: report.place.page, text: JSON.stringify(report) };
+  }
   if (id.startsWith("answer:")) {
     const [, slug = "", part, number] = id.split(":");
-    const row = await db
-      .prepare("SELECT document,body,outside,notes FROM answers WHERE slug=?")
+    const row = await db.DB_wa.prepare("SELECT document,body,outside,notes FROM answers WHERE slug=?")
       .bind(slug)
       .first<{ document: string } & Record<Part, string | null>>();
     const pieces = parts.includes(part as Part) ? row?.[part as Part] : null;
     const piece = pieces ? (JSON.parse(pieces) as unknown[][])[Number(number) - 1] : undefined;
-    if (!row || (part !== undefined && !piece)) throw new UserError("Unknown answer. Use the exact id from search.");
+    if (!row || (part !== undefined && !piece))
+      throw new UserError("Unknown answer. Use the exact id from search.");
     const { summary, ...detail } = JSON.parse(row.document);
     return {
       id,
@@ -85,13 +112,13 @@ export async function fetchFigure(db: D1Database, id: string) {
     k = key.parse(JSON.parse(id));
   } catch {
     throw new UserError(
-      "Use the exact id returned by search, not a page URL or source id. For a source, query SELECT * FROM sources WHERE id='state_outlook'. For a school, use find_data with its name.",
+      "Use the exact id returned by search, not a page URL or source id. For a source, query SELECT * FROM sources WHERE id='wa/budget-operating'. For a school, use find_data with its name.",
     );
   }
-  const f = await getFigures(db, k);
+  const f = await figure(db, k);
   return {
     id,
-    title: [f.name, f.measure_id, f.category, f.period].filter(Boolean).join(" · "),
+    title: [k.government_id, f.measure_id, f.category, f.period].filter(Boolean).join(" · "),
     url: f.page,
     text: JSON.stringify(f),
   };

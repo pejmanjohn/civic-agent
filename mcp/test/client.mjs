@@ -3,9 +3,9 @@ import { after } from "node:test";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 
 export const url = new URL(process.env.TEST_URL ?? "http://127.0.0.1:8797/mcp");
-export const spokane = { government_id: "city:spokane", measure_id: "spending", period: "2024" };
-export const seattle = { ...spokane, government_id: "city:seattle" };
-export const school = { government_id: "school:32081", measure_id: "education", period: "2023-24" };
+export const spokane = { government_id: "wa/spokane", measure_id: "spending", period: "2024" };
+export const seattle = { ...spokane, government_id: "wa/seattle" };
+export const school = { government_id: "wa/schools/spokane", measure_id: "education", period: "2023-24" };
 
 export async function connect() {
   const requests = [];

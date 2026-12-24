@@ -6,39 +6,54 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { Miniflare } from "miniflare";
-import { localId, sqlId, state } from "./local.ts";
+import { databases, localPair, state } from "./local.ts";
+import { indexNames } from "./names.mjs";
 
 const mode = process.argv[2];
 const target = process.argv[3];
-if (
-  process.argv.length > (["--remote", "--answers"].includes(mode) ? 4 : 3) ||
-  ![undefined, "--fixture", "--remote", "--answers"].includes(mode)
-)
-  throw new Error("Use no flag, --fixture, --answers [database id] or --remote <database id>.");
-const path = mode === "--fixture" ? ".local/fixture.db" : "../build/public-money.db";
+const fixture = mode === "--fixture";
+const code = (mode === "--remote" ? process.argv[4] : target) ?? "wa";
+if (![undefined, "--fixture", "--remote", "--hash", "--local"].includes(mode) || !/^[a-z]{2}$/.test(code))
+  throw new Error("Use --fixture, --local <code>, --hash <code> or --remote <id> <code>.");
+if (!mode || (fixture && !target)) {
+  for (const name of fixture ? ["wa", "us"] : Object.keys(databases))
+    execFileSync(process.execPath, ["scripts/load.mjs", fixture ? "--fixture" : "--local", name], {
+      stdio: "inherit",
+    });
+  process.exit(0);
+}
+const { lookups: localId, queries: sqlId } = localPair(code);
+const national = code === "us";
+const folder = (mode === "--local" && process.env.MCP_BUILD) || "../build";
+const path = fixture ? (national ? ".local/us.db" : ".local/fixture.db") : join(folder, code + ".db");
 const db = new DatabaseSync(path, { readOnly: true });
-const snapshot = JSON.parse(
-  execFileSync("python3", ["-B", "scripts/snapshot.py", path], {
-    encoding: "utf8",
-    maxBuffer: 32 * 1024 * 1024,
-  }),
-);
-if (snapshot.label !== "Name withheld (may be a person)")
+const names = new DatabaseSync(":memory:");
+if (national) {
+  indexNames(names, db.prepare("SELECT id,name,kind FROM places ORDER BY id").iterate().map(Object.values));
+}
+const snapshot =
+  code !== "wa"
+    ? { pages: [], slugs: {}, prices: [] }
+    : JSON.parse(
+        execFileSync("python3", ["-I", "-B", "scripts/snapshot.py", path], {
+          encoding: "utf8",
+          maxBuffer: 32 * 1024 * 1024,
+        }),
+      );
+if (code === "wa" && snapshot.label !== "Name withheld (may be a person)")
   throw new Error("Privacy label changed. Check the Worker before loading.");
-const tables = [
-  "sources",
-  "governments",
-  "measures",
-  "figures",
-  "notes",
-  "agencies",
-  "vendors",
-  "payment_kinds",
-  "payment_rows",
-];
+const tables = db
+  .prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid")
+  .all()
+  .map((row) => row.name);
 const counts = Object.fromEntries(tables.map((t) => [t, db.prepare(`SELECT count(*) n FROM ${t}`).get().n]));
-if (!counts.figures) throw new Error("No figures to load.");
-const groups = JSON.parse(readFileSync("../pipeline/sources/state_payments/vendor_aliases.json", "utf8"));
+const indexes = ["name_index"];
+if (national) for (const t of indexes) counts[t] = names.prepare("SELECT count(*) n FROM " + t).get().n;
+if (!national && !counts.figures) throw new Error("No figures to load.");
+const groups =
+  code === "wa" && !fixture
+    ? JSON.parse(readFileSync("../places/wa/payments/vendor_aliases.json", "utf8"))
+    : [];
 const derived = [
   "price_indexes",
   "vendor_pages",
@@ -55,7 +70,8 @@ const derived = [
   "figure_sizes",
   "category_sizes",
   "vendor_grams",
-  "directory",
+  "answer_words",
+  "agency_words",
 ];
 
 // A leading wildcard cannot use SQLite's prefix index. Keep a short posting
@@ -95,6 +111,7 @@ function* vendorIndex() {
 }
 
 function literal(value) {
+  if (value === null) return "NULL";
   if (typeof value === "number" && Number.isFinite(value)) return String(value);
   if (typeof value !== "string" || value.includes("\0")) throw new Error("Unexpected cell in snapshot.");
   return "'" + value.replaceAll("'", "''") + "'";
@@ -159,19 +176,14 @@ const createAnswers =
   "CREATE TABLE answers(slug TEXT PRIMARY KEY,summary TEXT NOT NULL,document TEXT NOT NULL,body TEXT,outside TEXT,notes TEXT)";
 const answerStatements = snapshot.pages.map(answerInsert);
 
-function* statements(local) {
-  if (local) {
-    yield "DROP VIEW IF EXISTS payments";
-    for (const table of derived) yield `DROP TABLE IF EXISTS ${table}`;
-    for (const table of tables.toReversed()) yield `DROP TABLE IF EXISTS ${table}`;
-  }
-  const schema = db.prepare("SELECT sql FROM main.sqlite_schema WHERE name = ?");
+function* copy(from, tables) {
+  const schema = from.prepare("SELECT sql FROM main.sqlite_schema WHERE name = ?");
   for (const table of tables) {
     yield schema.get(table).sql;
     const prefix = `INSERT INTO ${table} VALUES `;
     let sql = prefix;
     let bytes = prefix.length;
-    for (const row of db.prepare(`SELECT * FROM ${table}`).iterate()) {
+    for (const row of from.prepare(`SELECT * FROM ${table}`).iterate()) {
       const tuple = "(" + Object.values(row).map(literal).join(",") + ")";
       const size = Buffer.byteLength(tuple) + 1;
       if (size + prefix.length > 80000) throw new Error(`Oversized row in ${table}`);
@@ -185,30 +197,79 @@ function* statements(local) {
     }
     if (sql !== prefix) yield sql;
   }
-  for (const { sql } of db
+  for (const { sql } of from
     .prepare("SELECT sql FROM main.sqlite_schema WHERE type='index' AND sql IS NOT NULL")
     .iterate())
     yield sql;
+}
+
+function* statements(local) {
+  if (local) {
+    if (!national) yield "DROP VIEW IF EXISTS payments";
+    else {
+      yield "DROP VIEW IF EXISTS figures";
+    }
+    if (!national) for (const table of derived) yield `DROP TABLE IF EXISTS ${table}`;
+    for (const table of tables.toReversed()) yield `DROP TABLE IF EXISTS ${table}`;
+  }
+  yield* copy(db, tables);
+  if (national) {
+    if (local) for (const t of indexes) yield "DROP TABLE IF EXISTS " + t;
+    yield* copy(names, indexes);
+    yield db.prepare("SELECT sql FROM sqlite_schema WHERE type='view' AND name='figures'").get().sql;
+    yield "CREATE INDEX period_label ON periods(period,period_type)";
+    return;
+  }
+  yield "CREATE INDEX place_kinds ON governments(kind COLLATE NOCASE,id)";
+  yield "CREATE INDEX government_kind ON governments(kind,id)";
+  yield "CREATE INDEX government_county ON governments(county COLLATE NOCASE)";
+  yield "CREATE INDEX government_detail ON governments(detail COLLATE NOCASE)";
+  yield "CREATE INDEX measure_names ON measures(id COLLATE NOCASE)";
+  yield "CREATE INDEX agency_codes ON agencies(code COLLATE NOCASE)";
+  yield "CREATE INDEX agency_names ON agencies(name COLLATE NOCASE)";
+  yield "CREATE INDEX payment_categories ON payment_kinds(category COLLATE NOCASE)";
+  yield "CREATE INDEX payment_subcategories ON payment_kinds(subcategory COLLATE NOCASE)";
+  yield "CREATE INDEX place_labels ON governments(name COLLATE NOCASE)";
+  yield "CREATE INDEX place_ids ON governments(id COLLATE NOCASE)";
+  yield "CREATE INDEX short_measures ON measures(substr(id,length(source_id)+2))";
   yield "CREATE INDEX series_notes ON notes(measure_id,category,kind,period,government_id)";
   yield "CREATE TABLE price_indexes(kind TEXT,period TEXT,cpi REAL,status TEXT,note TEXT,PRIMARY KEY(kind,period)) WITHOUT ROWID";
   if (snapshot.prices.length)
-    yield "INSERT INTO price_indexes VALUES " +
-      snapshot.prices.map((p) => "(" + p.map(literal).join(",") + ")").join(",");
+    yield (
+      "INSERT INTO price_indexes VALUES " +
+      snapshot.prices.map((p) => "(" + p.map(literal).join(",") + ")").join(",")
+    );
   yield createAnswers;
   yield* answerStatements;
+  yield "CREATE TABLE answer_words(word TEXT,slug TEXT,PRIMARY KEY(word,slug)) WITHOUT ROWID";
+  for (const {
+    summary: { slug, question },
+  } of snapshot.pages)
+    for (const word of new Set((slug + " " + question).toLowerCase().match(/[a-z0-9]{3,}/g)))
+      yield "INSERT INTO answer_words VALUES (" + literal(word) + "," + literal(slug) + ")";
+  yield "CREATE TABLE agency_words(word TEXT,id INTEGER,PRIMARY KEY(word,id)) WITHOUT ROWID";
+  if (code === "wa")
+    for (const { id, name } of db.prepare("SELECT id,name FROM agencies").iterate())
+      for (const word of new Set(name.toLowerCase().match(/[a-z0-9]{3,}/g)))
+        yield "INSERT INTO agency_words VALUES (" + literal(word) + "," + id + ")";
   yield "CREATE TABLE vendor_pages(vendor TEXT PRIMARY KEY,slug TEXT NOT NULL) WITHOUT ROWID";
   const slugs = Object.entries(snapshot.slugs);
   for (let i = 0; i < slugs.length; i += 200)
-    yield "INSERT INTO vendor_pages VALUES " +
+    yield (
+      "INSERT INTO vendor_pages VALUES " +
       slugs
         .slice(i, i + 200)
         .map(([n, s]) => `(${literal(n)},${literal(s)})`)
-        .join(",");
+        .join(",")
+    );
   yield "CREATE TABLE vendor_aliases(raw_vendor TEXT PRIMARY KEY, vendor TEXT NOT NULL)";
   if (mode !== "--fixture")
     for (const { display_name, raw_names } of groups)
-      yield "INSERT INTO vendor_aliases VALUES " +
-        raw_names.map((name) => `(${literal(name)},${literal(display_name)})`).join(",");
+      yield (
+        "INSERT INTO vendor_aliases VALUES " +
+        raw_names.map((name) => `(${literal(name)},${literal(display_name)})`).join(",")
+      );
+  if (code !== "wa") yield "CREATE INDEX IF NOT EXISTS empty_agencies ON agencies(code)";
   yield "ALTER TABLE vendors ADD COLUMN vendor TEXT";
   yield "UPDATE vendors SET vendor=coalesce((SELECT vendor FROM vendor_aliases WHERE raw_vendor=vendors.name),name)";
   yield "CREATE INDEX grouped_vendor ON vendors(vendor)";
@@ -224,7 +285,7 @@ function* statements(local) {
   yield "CREATE UNIQUE INDEX figure_series ON figures(measure_id,category,period,government_id)";
   yield "CREATE TABLE category_sizes AS SELECT measure_id,category,period,count(*) n FROM figures GROUP BY measure_id,category,period";
   yield "CREATE UNIQUE INDEX category_slice ON category_sizes(measure_id,category,period)";
-  yield `CREATE TABLE directory AS SELECT json_group_array(json_object('id',id,'name',name,'kind',kind) ORDER BY name) AS places FROM governments`;
+
   yield `CREATE TABLE catalogue AS SELECT government_id,measure_id,
     json_group_array(json_array(category,period_type,period,status)) AS entries
     FROM (SELECT government_id,measure_id,category,period_type,max(period) AS period,status FROM figures
@@ -259,8 +320,9 @@ function* statements(local) {
     (SELECT government_id,measure_id,category,period FROM notes WHERE kind='likely_error')`;
   yield `CREATE TABLE payment_periods AS SELECT y.fiscal_year, f.status, f.data_through
     FROM (SELECT DISTINCT fiscal_year FROM payment_rows) y LEFT JOIN figures f
-    ON f.government_id='wa' AND f.measure_id='state_payments_total' AND f.category=''
+    ON f.government_id='wa' AND f.measure_id='wa/payments/state_payments_total' AND f.category=''
     AND f.period_type='fiscal_year' AND f.period='FY'||y.fiscal_year`;
+  yield "CREATE UNIQUE INDEX known_years ON payment_periods(fiscal_year)";
 }
 
 // Compare a loaded copy with the snapshot. `value` runs one query and returns its column n.
@@ -270,6 +332,10 @@ async function verify(value) {
   };
   for (const [table, count] of Object.entries(counts))
     await same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
+  if (national) {
+    await same("SELECT count(*) n FROM figures", counts.observations, "National figures view is incomplete.");
+    return;
+  }
   await same("SELECT count(*) n FROM payments", counts.payment_rows, "Payments view is incomplete.");
   await same("SELECT count(*) n FROM answers", snapshot.pages.length, "Incomplete answer catalogue.");
   const cents = "SELECT sum(cast(round(amount*100) AS INTEGER)) n FROM payment_rows";
@@ -311,17 +377,6 @@ async function localLoad() {
     const databases = await Promise.all(["DB", "ANALYTICS"].map((name) => mf.getD1Database(name)));
     await Promise.all(
       databases.map(async (d1) => {
-        if (mode === "--answers") {
-          await d1.batch(["DROP TABLE IF EXISTS answers", createAnswers, ...answerStatements].map((sql) => d1.prepare(sql)));
-          const rows = await d1.prepare("SELECT slug,summary FROM answers ORDER BY slug").all();
-          if (
-            rows.results.length !== snapshot.pages.length ||
-            rows.results.some((r, i) => r.summary !== JSON.stringify(snapshot.pages[i].summary))
-          )
-            throw new Error("Answer catalogue mismatch.");
-          console.log("Verified local answers", rows.results.length);
-          return;
-        }
         let batch = [];
         for (const sql of statements(true)) {
           batch.push(d1.prepare(sql));
@@ -371,13 +426,15 @@ function remote(id) {
   const cf = (...args) =>
     JSON.parse(
       execFileSync("cf", ["d1", ...args], {
+        env: { ...process.env, NODE_OPTIONS: "--network-family-autoselection-attempt-timeout=5000" },
         encoding: "utf8",
         maxBuffer: 64 * 1024 * 1024,
         stdio: ["ignore", "pipe", "pipe"],
       }),
     );
   const { name } = cf("get", id);
-  if (!name?.startsWith("public-money-")) throw new Error("Refusing to change a database named " + name);
+  if (![`civic-${code}-${version}-lookups`, `civic-${code}-${version}-rankings`].includes(name))
+    throw new Error("Refusing to change a database named " + name);
   const send = (list) => {
     const folder = mkdtempSync(join(tmpdir(), "public-money-"));
     try {
@@ -402,31 +459,10 @@ function remote(id) {
   return { name, send, value };
 }
 
-// Replace the words of the answers in a loaded database. The figures must be the ones it already holds.
-async function remoteAnswers(id) {
-  const { name, send, value } = remote(id);
-  await verify(value);
-  send(["DROP TABLE answers", createAnswers, ...answerStatements]);
-  const rows = send(["SELECT slug,summary FROM answers ORDER BY slug"])[0];
-  if (
-    rows.length !== snapshot.pages.length ||
-    rows.some((r, i) => r.summary !== JSON.stringify(snapshot.pages[i].summary))
-  )
-    throw new Error("Answer catalogue mismatch.");
-  console.log("Replaced the answers in", name, rows.length);
-}
-
 // Load one new database. Each request commits with its step number, so a stopped load continues where
 // it left off. A database holding anything else is refused.
 async function remoteLoad(id) {
   const { name, send, value } = remote(id);
-  const hash = createHash("sha256");
-  let total = 0;
-  for (const group of requests()) {
-    for (const sql of group) hash.update(sql + ";");
-    total++;
-  }
-  const version = hash.digest("hex");
   const held = send([
     "SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE '\\_cf%' ESCAPE '\\'",
   ])[0];
@@ -457,7 +493,18 @@ async function remoteLoad(id) {
   console.log("Verified", name, counts);
 }
 
-if (mode === "--remote") await remoteLoad(target);
-else if (mode === "--answers" && target) await remoteAnswers(target);
+function digest() {
+  const hash = createHash("sha256");
+  for (const group of requests()) {
+    total++;
+    for (const sql of group) hash.update(sql + ";");
+  }
+  return hash.digest("hex").slice(0, 12);
+}
+let total = 0;
+const version = ["--remote", "--hash"].includes(mode) ? digest() : "";
+if (mode === "--hash") console.log(version);
+else if (mode === "--remote") await remoteLoad(target);
 else await localLoad();
 db.close();
+names.close();

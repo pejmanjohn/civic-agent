@@ -62,6 +62,16 @@ export async function suggestions(b: Budget, reads: Read[]) {
       const value = values[0].startsWith("'") ? literal(values[0]) : values[0];
       if (!value) continue;
       let options: string[] = [];
+      const prefix = value.slice(0, Math.max(1, value.length - 3)).replace(/[%_].*$/, "");
+      const choices = async (table: string, col: string) =>
+        prefix
+          ? (
+              await b.rows<{ v: string }>(
+                `SELECT DISTINCT ${col} v FROM ${table} WHERE ${col} LIKE ? LIMIT 50`,
+                prefix + "%",
+              )
+            ).map((r) => r.v)
+          : [];
       if (field === "vendor") {
         options = await vendorSuggestions(b, value);
       } else if (field === "fiscal_year") {
@@ -69,11 +79,9 @@ export async function suggestions(b: Budget, reads: Read[]) {
           (r) => String(r.fiscal_year),
         );
       } else if (field === "agency" || field === "agency_code") {
-        options = (
-          await b.rows<{ v: string }>(`SELECT ${field === "agency" ? "name" : "code"} v FROM agencies`)
-        ).map((r) => r.v);
+        options = await choices("agencies", field === "agency" ? "name" : "code");
       } else if (field === "measure_id" || (read.table === "measures" && field === "id")) {
-        options = (await b.rows<{ id: string }>("SELECT id FROM measures")).map((m) => m.id);
+        options = await choices("measures", "id");
       } else if (field === "category" && measure?.startsWith("'")) {
         options = (
           await b.rows<{ category: string }>(
@@ -82,13 +90,9 @@ export async function suggestions(b: Budget, reads: Read[]) {
           )
         ).map((r) => r.category);
       } else if (["category", "subcategory"].includes(field) && read.table.startsWith("payments")) {
-        options = (await b.rows<{ v: string }>(`SELECT DISTINCT ${field} v FROM payment_kinds`)).map(
-          (r) => r.v,
-        );
+        options = await choices("payment_kinds", field);
       } else if (read.table === "governments" && ["county", "detail"].includes(field)) {
-        options = (
-          await b.rows<{ v: string }>(`SELECT DISTINCT ${field} v FROM governments WHERE ${field}<>''`)
-        ).map((r) => r.v);
+        options = await choices("governments", field);
       } else if (field === "period") {
         options = (
           await b.rows<{ value: string }>(
@@ -100,9 +104,8 @@ export async function suggestions(b: Budget, reads: Read[]) {
         field === "government_id" ||
         (read.table === "governments" && ["id", "name", "kind"].includes(field))
       ) {
-        const [row] = await b.rows<{ places: string }>("SELECT places FROM directory");
-        const places = JSON.parse(row.places) as { id: string; name: string; kind: string }[];
-        options = places.map((g) => (field === "name" ? g.name : field === "kind" ? g.kind : g.id));
+        const col = field === "government_id" ? "id" : field;
+        options = await choices("governments", col);
       }
       if (options.length && !options.includes(value)) {
         hints.push(`For ${field} try ${nearest(value, options).join(", ")}.`);

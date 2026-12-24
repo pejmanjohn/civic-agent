@@ -7,7 +7,8 @@ const { call } = await connect();
 const everyday = {
   "Are taxes higher in Washington than Oregon?": "are-taxes-high-in-washington",
   "How do Washington taxes compare to other states?": "are-taxes-high-in-washington",
-  "do we pay more taxes than people in idaho": "are-taxes-high-in-washington",
+  "do we pay more taxes than people in idaho": null,
+  "do we pay more taxes in Washington than people in idaho": "are-taxes-high-in-washington",
   "How much debt does Washington State have?": "what-the-state-owes",
   "Can Washington go bankrupt?": "what-the-state-owes",
   "Why did my school bond fail?": "why-school-bonds-fail",
@@ -40,7 +41,8 @@ const everyday = {
   "Where is the health care money going?": "why-state-health-costs-are-rising",
   "How much do we spend on health care for immigrants?": "why-state-health-costs-are-rising",
   "Why did long-term care costs double?": "why-state-health-costs-are-rising",
-  "Did the federal government stop paying its share of Medicaid?": "why-state-health-costs-are-rising",
+  "Did the federal government stop paying its share of Medicaid?": null,
+  "Washington State: Did the federal government stop paying its share of Medicaid?": "why-state-health-costs-are-rising",
   "Is health care the reason for the deficit?": "why-washington-has-a-deficit",
   "Is it all Medicaid fraud?": "why-state-health-costs-are-rising",
   "Are insurers getting rich off Medicaid?": "why-state-health-costs-are-rising",
@@ -57,6 +59,10 @@ const everyday = {
   "What is the debt of Tacoma?": null,
   "How much did King County collect in property tax?": null,
   "How many people died in crashes on state roads?": null,
+  "Why does California have a deficit?": null,
+  "why are taxes so high in new jersey": null,
+  "Is crime going up in Texas?": null,
+  "Why do school bonds fail in Idaho?": null,
 };
 test("everyday questions reach their page", async () => {
   const wrong = [];

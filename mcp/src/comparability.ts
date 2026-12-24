@@ -1,13 +1,15 @@
 type Point = { measure_id: string; period: string; status: string; government_id: string; category: string };
 
 export function series(id: string) {
+  id = id.split("/").at(-1)!;
   if (/^fbi_us_/.test(id)) return id.replace("fbi_us_", "fbi_wa_");
   if (/^naep_(score|proficient)_us$/.test(id)) return id.slice(0, -3);
   return id;
 }
 
 export function invalidPeriod(f: Point, start: string, end: string) {
-  const { measure_id: id, period } = f;
+  const { period } = f;
+  const id = f.measure_id.split("/").at(-1)!;
   if (id === "city_median_household_income" && start !== end && Number(end) - Number(start) < 5)
     return "Use nonoverlapping five-year Census estimates.";
   if (id.startsWith("fbi_us_") && period === "2021")
@@ -21,7 +23,7 @@ export function invalidPeriod(f: Point, start: string, end: string) {
     return "OFM changed its household income model after 2010.";
   if (
     id === "homeless_pit" &&
-    ["wa", "county:king"].includes(f.government_id) &&
+    ["wa", "wa/king-county"].includes(f.government_id) &&
     f.category !== "Sheltered" &&
     start < "2022" &&
     end >= "2022"
@@ -33,7 +35,7 @@ export function invalidPeriod(f: Point, start: string, end: string) {
       id.startsWith("crime_") &&
       period >= "2012" &&
       period <= "2018" &&
-      /^(wa$|county:)/.test(f.government_id)
+      /^(wa$|wa\/.*-county$)/.test(f.government_id)
     )
       return "Reporting agencies switched crime systems during 2012 to 2018. Use a stable reporting period.";
   }
@@ -45,6 +47,7 @@ export function prohibitedBreak(note: string) {
 
 // Inspect actual input measures across all SQL scopes, including aliases and CTEs.
 export function sqlConflict(ids: string[]) {
+  ids = ids.map((id) => id.split("/").at(-1)!);
   const systems = new Set(
     ids.flatMap((id) => {
       if (/^crime_srs_early/.test(id)) return ["early"];

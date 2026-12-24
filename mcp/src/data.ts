@@ -1,0 +1,18 @@
+import { UserError } from "./errors";
+
+export type Databases = Record<string, D1Database>;
+
+export function database(env: Databases, id: string, analysis = false) {
+  const code = id.split("/")[0];
+  const db = env[(analysis ? "ANALYTICS_" : "DB_") + code];
+  if (!db)
+    throw new UserError(
+      "No state database for this source. Available states: " +
+        Object.keys(env)
+          .filter((k) => /^DB_[a-z]{2}$/.test(k) && k !== "DB_us")
+          .map((k) => k.slice(3))
+          .join(", ") +
+        ". Use find_data for national records.",
+    );
+  return db;
+}

@@ -4,10 +4,9 @@ import sqlite3
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "pipeline"))
-from build import SCHEMA
-from contract import FIGURE_FIELDS, check_figure
-from privacy import LABEL
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from engine.build import SCHEMA
+from engine.privacy import LABEL
 
 path = Path(".local/fixture.db")
 path.parent.mkdir(exist_ok=True)
@@ -19,14 +18,14 @@ db.execute("""INSERT INTO sources VALUES ('fixture','Synthetic public accounts',
     'Excludes federal spending. Test data only.','Annual')""")
 govs = [
     ("wa", "Washington State", "state", "", ""),
-    ("city:spokane", "Spokane", "city", "Spokane", ""),
-    ("county:spokane", "Spokane County", "county", "Spokane", ""),
-    ("county:king", "King County", "county", "King", ""),
-    ("city:seattle", "Seattle", "city", "King", "Runs an electric utility."),
-    ("city:tacoma", "Tacoma", "city", "Pierce", "Runs an electric utility."),
-    ("city:bellevue", "Bellevue", "city", "King", ""),
-    ("city:walla-walla", "Walla Walla", "city", "Walla Walla", ""),
-    ("school:32081", "Spokane Public Schools", "school", "Spokane", ""),
+    ("wa/spokane", "Spokane", "city", "Spokane", ""),
+    ("wa/spokane-county", "Spokane County", "county", "Spokane", ""),
+    ("wa/king-county", "King County", "county", "King", ""),
+    ("wa/seattle", "Seattle", "city", "King", "Runs an electric utility."),
+    ("wa/tacoma", "Tacoma", "city", "Pierce", "Runs an electric utility."),
+    ("wa/bellevue", "Bellevue", "city", "King", ""),
+    ("wa/walla-walla", "Walla Walla", "city", "Walla Walla", ""),
+    ("wa/schools/spokane", "Spokane Public Schools", "school", "Spokane", ""),
 ]
 db.executemany("INSERT INTO governments VALUES (?,?,?,?,?)", govs)
 measures = [
@@ -48,7 +47,6 @@ for key, label, basis, unit in measures:
 
 def add(gov, measure, amount, period="2024", kind="calendar_year", category="", status="final"):
     row = (gov, measure, category, kind, period, amount, status, "2025-06" if status == "partial" else "")
-    check_figure(dict(zip(FIGURE_FIELDS, row)))
     db.execute("INSERT INTO figures VALUES (?,?,?,?,?,?,?,?)", row)
 
 
@@ -62,23 +60,23 @@ for i, (gov, _, kind, *_) in enumerate(govs):
         add(gov, "spending", i * 150000, year, category="Fire protection")
         add(gov, "income", i * 900000, year)
         add(gov, "levy", i * 200000, year, "tax_year")
-        if year == "2023" or gov != "city:walla-walla":
+        if year == "2023" or gov != "wa/walla-walla":
             add(gov, "population", i * (9000 if year == "2023" else 10000), year)
-add("city:spokane", "spending", 1, "FY2024", "fiscal_year")
-add("city:spokane", "spending", 500000, "2025", status="partial")
-add("city:tacoma", "spending", 600000, "2025", status="partial")
-db.execute("UPDATE figures SET data_through='2025-05' WHERE government_id='city:tacoma' AND period='2025'")
+add("wa/spokane", "spending", 1, "FY2024", "fiscal_year")
+add("wa/spokane", "spending", 500000, "2025", status="partial")
+add("wa/tacoma", "spending", 600000, "2025", status="partial")
+db.execute("UPDATE figures SET data_through='2025-05' WHERE government_id='wa/tacoma' AND period='2025'")
 for year in range(1990, 2023):
-    add("city:bellevue", "income", 50000, str(year))
-add("city:spokane", "budget", 1450000)
+    add("wa/bellevue", "income", 50000, str(year))
+add("wa/spokane", "budget", 1450000)
 db.executemany("INSERT INTO notes VALUES (?,?,?,?,?,?)", [
-    ("city:tacoma", "spending", "", "2023", "likely_error", "Test filing may include a misplaced decimal."),
-    ("city:tacoma", "spending", "", "2023", "context", "This value is shown as reported."),
-    ("city:tacoma", "spending", "", "2024", "series_break", "Reporting changed in 2024."),
+    ("wa/tacoma", "spending", "", "2023", "likely_error", "Test filing may include a misplaced decimal."),
+    ("wa/tacoma", "spending", "", "2023", "context", "This value is shown as reported."),
+    ("wa/tacoma", "spending", "", "2024", "series_break", "Reporting changed in 2024."),
 ])
-add("school:32081", "education", 30000000, "2023-24", "school_year")
-add("school:32081", "students", 2500, "2023-24", "school_year")
-add("school:32081", "education", 31000000, "2024-25", "school_year")
+add("wa/schools/spokane", "education", 30000000, "2023-24", "school_year")
+add("wa/schools/spokane", "students", 2500, "2023-24", "school_year")
+add("wa/schools/spokane", "education", 31000000, "2024-25", "school_year")
 add("wa", "budget", 80000000000, "2025-27", "biennium")
 add("wa", "budget", 100000000, "2025-27", "biennium", "Washington State Patrol")
 add("wa", "outlook", 78000000000, "2025-27", "biennium", status="provisional")
@@ -105,3 +103,37 @@ folder.mkdir(exist_ok=True)
     body=[dict(text="The forecast leaves {gap} uncovered.")],leaves_out=["Reserves."],
     outside=[dict(title="Test",claim="Test",url="https://example.org/fixture")]
 )))
+
+from engine.build import US_SCHEMA, directory, cards
+us = path.parent / "us.db"
+us.unlink(missing_ok=True)
+db = sqlite3.connect(us)
+db.executescript(US_SCHEMA)
+db.execute("CREATE TABLE IF NOT EXISTS facts(place INTEGER PRIMARY KEY,json TEXT NOT NULL)")
+places, ids = directory(db)
+db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(1,'us/services',?,'Fixture','https://example.org','Test office')", (ids["us"],))
+db.execute("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(1,'us/services/visits',1,'services','Visits','count','count')")
+db.execute("INSERT INTO categories VALUES(1,'')")
+db.execute("INSERT INTO periods VALUES(1,'fiscal_year','FY2024')")
+db.execute("INSERT INTO periods VALUES(2,'fiscal_year','FY2023')")
+db.execute("INSERT INTO editions VALUES(10,'final','2023-06-30','report')")
+db.execute("INSERT INTO observations VALUES(?,1,1,2,5,10)", (ids["or/portland"],))
+for place, value, status, through in [
+    ("or/portland", 42, "final", "2024-06-30"),
+    ("me/portland", 61, "final", "2024-12-31"),
+    ("tx/marfa", 100, "estimated", "2024-12-31"),
+]:
+    edition = db.execute("INSERT INTO editions VALUES(NULL,?,?,'report')",(status,through)).lastrowid
+    db.execute("INSERT INTO observations VALUES(?,1,1,1,?,?)", (ids[place], value, edition))
+    db.execute("INSERT INTO coverage VALUES(?,'services',1,'none','FY2024','FY2024',1,'')", (ids[place],))
+db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
+for key, day, status in [("a", "2024-06-02", "done"), ("b", "2024-06-03", "cancelled")]:
+    db.execute("INSERT INTO entries VALUES(1,?,?,'meetings',?,'','Budget hearing','<b>Notice</b>',?,'https://example.org','agenda','page 1')",
+               (key, ids["tx/marfa"], day, status))
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/marfa"], json.dumps([dict(
+    id="visits", record="services", question="How many visits were reported?", say="The test office estimated 100 visits in 2024.",
+    through="2024-12-31", short="100", label="visits in 2024", source="us/services", by="Test office", url="https://example.org"
+)])))
+db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places))
+db.commit()
+db.close()

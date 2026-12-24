@@ -51,7 +51,10 @@ for (const file of readdirSync("../build/answers").filter((name) => name.endsWit
     assert.doesNotMatch(JSON.stringify(doc), /\{\w+\}/);
     const outside = await whole(doc, "outside");
     // Which section a source supports is for the website only.
-    assert.deepEqual(outside, page.outside.map(({ section, ...source }) => source));
+    assert.deepEqual(
+      outside,
+      page.outside.map(({ section, ...source }) => source),
+    );
     assert.equal(doc.leaves_out.length, page.leaves_out.length);
     assert.equal((await whole(doc, "notes")).length, page.body.flatMap((block) => block.notes ?? []).length);
     assert.deepEqual(first.inputs, doc.inputs);
@@ -67,8 +70,8 @@ test("the client's original shortfall query leads to both FY2028 estimates", asy
   const r = await call("find_data", { query: "state budget shortfall forecast" });
   const doc = JSON.parse((await call("fetch", { id: r.answer.id })).text);
   for (const [key, measure_id] of [
-    ["staff", "staff_ending"],
-    ["ofm", "ofm_shortfall"],
+    ["staff", "wa/budget-outlook/staff_ending"],
+    ["ofm", "wa/budget-outlook/ofm_shortfall"],
   ])
     assert.deepEqual(inputs(doc, doc.figures[key]), [
       { measure_id, period_type: "fiscal_year", period: "FY2028" },

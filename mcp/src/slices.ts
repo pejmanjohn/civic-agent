@@ -89,10 +89,10 @@ export class Budget {
       min(f.measure_id) first_measure,max(f.measure_id) last_measure,
       group_concat(DISTINCT f.measure_id) measures,
       min(f.period) first_period,max(f.period) last_period,
-      max((f.measure_id GLOB 'fbi_us_*' AND f.period='2021')
-       OR (f.measure_id GLOB 'ncvs_us_*' AND f.period='2006')
-       OR (f.measure_id GLOB 'crime_*' AND f.status='partial')) invalid,
-      max(f.measure_id IN ('student_math','student_ela') AND f.period='2020-21') fall_test
+      max((f.measure_id GLOB '*/fbi_us_*' AND f.period='2021')
+       OR (f.measure_id GLOB '*/ncvs_us_*' AND f.period='2006')
+       OR (f.measure_id GLOB '*/crime_*' AND f.status='partial')) invalid,
+      max(f.measure_id IN ('wa/results-schools/student_math','wa/results-schools/student_ela') AND f.period='2020-21') fall_test
       FROM (${source}) f JOIN measures m ON m.id=f.measure_id GROUP BY m.basis,f.status`),
     );
   }

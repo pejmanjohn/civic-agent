@@ -7,7 +7,7 @@ test("the same reviewed Molina amount, raw spellings and link on both surfaces",
   const category = "Molina Healthcare of Washington";
   const f = await call("get_figures", {
     government_id: "wa",
-    measure_id: "state_payments_vendor",
+    measure_id: "wa/payments/state_payments_vendor",
     category,
     period: "FY2025",
   });
@@ -43,48 +43,48 @@ test("raw selections require a bounded input, not an output limit", async () => 
 });
 test("warn based on the matching input rows", async () => {
   const mixed = await sql(
-    "SELECT sum(value) AS dollars FROM figures WHERE government_id=='city:spokane' AND measure_id='sao_spending' AND period='2024'",
+    "SELECT sum(value) AS dollars FROM figures WHERE government_id=='wa/spokane' AND measure_id='wa/spending-cities-and-counties/sao_spending' AND period='2024'",
   );
   assert.match(mixed.warnings.join(" "), /double.count.*category\s*=\s*''/i);
   const r = await sql(
-    "SELECT government_id,value/1e9 as billions FROM figures WHERE measure_id='sao_spending' AND category='Water' AND period='2015' ORDER BY value DESC LIMIT 5",
+    "SELECT government_id,value/1e9 as billions FROM figures WHERE measure_id='wa/spending-cities-and-counties/sao_spending' AND category='Water' AND period='2015' ORDER BY value DESC LIMIT 5",
   );
   assert.match(r.warnings.join(" "), /likely_error.*likely_error\s*=\s*0/);
   const clean = await sql(
-    "SELECT value FROM figures WHERE measure_id='sao_spending' AND category='Water' AND period='2015' AND likely_error=0 ORDER BY value DESC",
+    "SELECT value FROM figures WHERE measure_id='wa/spending-cities-and-counties/sao_spending' AND category='Water' AND period='2015' AND likely_error=0 ORDER BY value DESC",
   );
   assert.deepEqual(clean.warnings, []);
 });
 for (const [name, ids, category, measure_id, pattern, periods, per] of [
-  ["revenue", ["city:tacoma", "city:spokane"], "", "sao_revenue", /utilit/],
+  ["revenue", ["wa/tacoma", "wa/spokane"], "", "wa/spending-cities-and-counties/sao_revenue", /utilit/],
   [
     "districts",
-    ["special:0987", "special:0669"],
+    ["wa/districts/sound-transit", "wa/districts/spokane-conservation-district"],
     "",
-    "sao_spending",
+    "wa/spending-cities-and-counties/sao_spending",
     /Transportation Authority.*Conservation District/,
   ],
   [
     "city service",
-    ["city:kent", "city:everett"],
+    ["wa/kent", "wa/everett"],
     "Fire and emergency medical services",
-    "sao_spending",
+    "wa/spending-cities-and-counties/sao_spending",
     /separate.*district/i,
   ],
   [
     "county denominator",
-    ["city:yakima", "county:yakima"],
+    ["wa/yakima", "wa/yakima-county"],
     "Police and sheriff",
-    "sao_spending",
+    "wa/spending-cities-and-counties/sao_spending",
     /includes city residents.*89,635/,
     undefined,
     "resident",
   ],
   [
     "intermediate break",
-    ["city:aberdeen", "city:aberdeen"],
+    ["wa/aberdeen", "wa/aberdeen"],
     "Federal grants and awards",
-    "sao_revenue",
+    "wa/spending-cities-and-counties/sao_revenue",
     /2019.*series break.*fourfold/i,
     ["2020", "2018"],
   ],
@@ -101,15 +101,19 @@ for (const [name, ids, category, measure_id, pattern, periods, per] of [
   });
 test("school count matches OSPI enrollment, no double division", async () => {
   const k = {
-    government_id: "school:17001",
-    measure_id: "school_spending",
+    government_id: "wa/schools/seattle",
+    measure_id: "wa/spending-schools/school_spending",
     period: "2023-24",
     per: "student",
   };
   const r = await call("get_figures", k);
-  assert.equal(r.count.measure_id, "school_enrollment");
-  assert.match(r.page, /schools\/17001$/);
-  await call("get_figures", { ...k, measure_id: "school_spending_per_student" }, /already/);
+  assert.equal(r.count.measure_id, "wa/spending-schools/school_enrollment");
+  assert.match(r.page, /schools\/seattle$/);
+  await call(
+    "get_figures",
+    { ...k, measure_id: "wa/spending-schools/school_spending_per_student" },
+    /already/,
+  );
 });
 test("coverage, partial matches and dates", async () => {
   const r = await call("find_data", { query: "Seattle police overtime budget" });
@@ -122,8 +126,10 @@ test("state topics stay at the state level when the specific service is missing"
   const housing = await call("find_data", { query: "how much does the state spend on homelessness" });
   assert.equal(housing.next.arguments.government_id, "wa");
   assert.ok(housing.unmatched.length);
-  const tax = await call("find_data", { query: "capital gains tax revenue" });
-  assert.equal(tax.next.arguments.measure_id, "general_fund_actual");
+  const unspecified = await call("find_data", { query: "capital gains tax revenue" });
+  assert.ok(unspecified.clarify && !unspecified.place && !unspecified.figures);
+  const tax = await call("find_data", { query: "Washington State: capital gains tax revenue" });
+  assert.equal(tax.next.arguments.measure_id, "wa/budget-revenue/general_fund_actual");
   assert.ok(tax.unmatched.includes("gains"));
 });
 test("indexed rankings across years match reported totals", async () => {
@@ -152,9 +158,9 @@ test("vendor citation and aggregate link use the same reviewed recipient", async
 });
 test("measure words alone cannot select a subcategory or a partial district name", async () => {
   for (const [query, government_id, measure_id, category = ""] of [
-    ["Tacoma capital spending", "city:tacoma", "sao_capital"],
-    ["King County debt payments 2024", "county:king", "sao_debt_payments"],
-    ["Washington general fund forecast", "wa", "erfc_revenue", "General Fund-State"],
+    ["Tacoma capital spending", "wa/tacoma", "wa/spending-cities-and-counties/sao_capital"],
+    ["King County debt payments 2024", "wa/king-county", "wa/spending-cities-and-counties/sao_debt_payments"],
+    ["Washington general fund forecast", "wa", "wa/budget-outlook/erfc_revenue", "General Fund-State"],
   ]) {
     const { next } = await call("find_data", { query });
     assert.deepEqual(

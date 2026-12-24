@@ -1,11 +1,11 @@
 import { spawn, execFileSync } from "node:child_process";
 import { once } from "node:events";
-import { createServer } from "node:net";
+
 import { setTimeout as delay } from "node:timers/promises";
 import assert from "node:assert/strict";
-import { rmSync } from "node:fs";
 
 process.env.FIXTURE_TEST = "1";
+process.env.SITE_DIR = "placeholder";
 delete process.env.PUBLIC_MONEY_LIVE;
 execFileSync("python3", ["-B", "test/privacy_check.py"], { stdio: "inherit" });
 execFileSync("npm", ["run", "fixture"], { stdio: "inherit" });
@@ -13,13 +13,10 @@ execFileSync("npm", ["run", "fixture"], { stdio: "inherit" });
 for (const files of [
   ["test/protocol.test.mjs", "test/limits.test.mjs", "test/sql.test.mjs"],
   ["test/figures.test.mjs", "test/search.test.mjs", "test/rank.test.mjs"],
-  ["test/grammar.test.mjs"],
+  ["test/grammar.test.mjs", "test/places.test.mjs"],
 ]) {
-  rmSync(".local/test-state/v3/ratelimit", { recursive: true, force: true });
-  const listener = createServer().listen(0, "127.0.0.1");
-  await once(listener, "listening");
-  const { port } = listener.address();
-  listener.close();
+  if (process.env.TEST_URL) await delay(61000);
+  const port = Number(process.env.MCP_TEST_PORT || 4641);
   process.env.TEST_URL = `http://127.0.0.1:${port}/mcp`;
   const server = spawn("cf", ["dev", "--port", String(port), "--bypass-lock"], {
     detached: true,
