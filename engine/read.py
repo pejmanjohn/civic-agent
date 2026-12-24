@@ -11,9 +11,11 @@ import re
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
@@ -32,8 +34,9 @@ BLANKS = {"row": ("page", "near", "as_printed"), "twin": ("page", "near", "as_pr
           "holds": ("page", "near"), "item": ("page", "near", "as_printed", "what"), "missing": ("all",), "says": ("url", "near")}
 CAREFUL = re.compile(
     r"double[- ]count\w*|counts? [^.]{0,40}twice|excludes?|excluding|excluded|(?:does|do|did|is|are|will) not (?:include|match|reflect|represent)\w*|"
-    r"not included|replaced by|information only|subject to (?:change|revision)|preliminary|unaudited|not (?:yet )?final|differs? from|"
-    r"two (?:taxes|rates|totals)|in addition to|separate(?:ly)? (?:fund|tax|budget|levy|vote|proposal)", re.I)
+    r"not included|replaced by|information only|subject to (?:change|revision)|(?:may|will) (?:change|be (?:updated|revised))|preliminary|unaudited|not (?:yet )?final|differs? from|"
+    r"two (?:taxes|rates|totals)|separate(?:ly)? (?:fund|tax|budget|levy|vote|proposal)", re.I)
+LOOSE = re.compile(r"subject to|preliminary|unaudited|working|revis|updat|final", re.I)
 TELLS = (r"accounts? for|provides|(?:is|are) used|supports|includes?|consists|pays|manages|oversees|(?:is|are) responsible|"
          r"(?:was|were) (?:established|created)|administers|operates|records|collects|maintains|receives")
 
@@ -101,6 +104,9 @@ def questions(s: source.Source, draw: str) -> list[Question]:
         asked = [Question("twin", r["doc"], r) for r in _twins(fresh, order)[:2]]
         asked += [Question("elsewhere", r["doc"], r) for r in _odd(fresh, order)[:3 - len(asked)]]
         free = free[:1]
+    if free and not _documents(s):      # The reader has to find the document first, and the newest is the easiest to find.
+        last = max(records.period_year(r["period_type"], r["period"]) or 0 for r in free)
+        free = [r for r in free if (records.period_year(r["period_type"], r["period"]) or 0) == last][:2]
     asked += [Question("row", r["doc"], r) for r in _spread(free, 3 - len(asked))]
     if len(asked) < 3 and figures and not replayed:
         printed = {str(c.get("doc")) for c in s.proof.get("checks") or [] if c.get("page")}      # A spreadsheet has no page that explains a row.
@@ -242,14 +248,17 @@ class Papers:
             for column in spec.get("columns") or {}:
                 self.times[str(spec.get("doc")), column.partition("/")[0]] = proof.scale(spec.get("times", 1))
 
+    def open(self, names):
+        """Side by side, because a government's website can take half a minute for each."""
+        new = [n for n in dict.fromkeys(names) if n in self.docs and n not in self.opened]
+        with ThreadPoolExecutor(4) as pool:
+            for name, (path, _, says, _) in zip(new, pool.map(lambda n: online._open(self.docs[n], self.folder), new)):
+                self.opened[name] = path, says
+
     def path(self, doc):
         """(the file or None, what was odd about opening it)"""
-        if doc not in self.opened:
-            if doc not in self.docs:
-                return None, "This record names no document for it."
-            path, _, says, _ = online._open(self.docs[doc], self.folder)
-            self.opened[doc] = path, says
-        return self.opened[doc]
+        self.open([doc])
+        return self.opened.get(doc, (None, "This record names no document for it."))
 
     def kind(self, doc):
         path = self.path(doc)[0]
@@ -295,7 +304,7 @@ class Papers:
         for sheet in sorted(listed):
             try:
                 for _, cells in online.documents._sheet(path, sheet):
-                    if any(online._loose(v) == number for v in cells.values()):
+                    if any(_equal(v, number) for v in cells.values()):
                         words = next((v for v in cells.values() if re.search(r"[^\W\d_]{2}", v)), "")
                         if words:
                             return sheet, words
@@ -333,13 +342,37 @@ class Papers:
         for doc, number in near:
             pages = self.prose(self.path(doc)[0])
             for n in (number, number - 1, number + 1) if isinstance(number, int) else (1,):
-                for hit in CAREFUL.finditer(pages[n - 1]) if 0 < n <= len(pages) else ():
-                    before, after = pages[n - 1][max(0, hit.start() - 200):hit.start()].partition(" ")[2], pages[n - 1][hit.start():hit.end() + 160]
-                    sentence = re.split(r"(?<=[.*:]) (?=[A-Z*(])", before)[-1] + re.split(r"(?<=\.) (?=[A-Z*(])", after)[0]
+                for sentence in _warnings(pages[n - 1]) if 0 < n <= len(pages) else ():
                     if _plain(sentence)[-60:] not in seen:
                         seen.add(_plain(sentence)[-60:])
-                        found.append((doc, n, _clean(sentence, 360)))
+                        found.append(f"{_clean(doc, 60)}, page {n}: \"{sentence}\"")
         return found[:6]
+
+    def front(self):
+        """The words of the publisher's own page, or "" when it doesn't open."""
+        if "front" not in self.texts:
+            try:
+                path = download.read(self.s.meta["url"], self.folder, limit=5_000_000, seconds=15).path
+                self.texts["front"] = " ".join(documents.text(path).split()) if documents.kind(path) == "html" else ""
+            except (KeyError, download.DownloadError, documents.CannotRead):
+                self.texts["front"] = ""
+        return self.texts["front"]
+
+    def publisher(self):
+        """The same from the page that lists the documents. A workbook has no room to say its numbers may change."""
+        whole = [w for w in dict.fromkeys(_warnings(self.front())) if w[:1].isupper()]      # A menu runs on without a beginning.
+        return [f"The publisher's page: \"{w}\"" for w in sorted(whole, key=lambda w: not LOOSE.search(w))[:4]]
+
+
+def _warnings(text):
+    ends = 0
+    for hit in CAREFUL.finditer(text):
+        if hit.start() < ends:
+            continue
+        before, after = text[max(0, hit.start() - 200):hit.start()].partition(" ")[2], text[hit.start():hit.end() + 160]
+        rest = re.split(r"(?<=\.) (?=[A-Z*(])", after)[0]
+        ends = hit.start() + len(rest)
+        yield _clean(re.split(r"(?<=[.*:]) (?=[A-Z*(])", before)[-1] + rest, 360)
 
 
 def _printed(number):
@@ -365,6 +398,18 @@ def _row_words(text, at):
         words = above
     words = re.split(r"\s{3,}", words)[0]
     return _clean(words, 120) if re.search(r"[^\W\d_]{2}|\d{4}", words) else ""
+
+
+def _equal(cell, number):
+    """A spreadsheet keeps 0.6427 as 0.64270000000000005."""
+    value = online._loose(cell)
+    return value is not None and abs(value - number) <= abs(number) / 10**9
+
+
+def _cells(cells):
+    """A spreadsheet's row the way a person sees it."""
+    plain = lambda v: f"{Decimal(v).quantize(Decimal(1).scaleb(-10)).normalize():f}" if re.fullmatch(r"-?\d*\.\d+(?:E-?\d+)?|-?\d+(?:\.\d+)?E-?\d+", v) else v
+    return _clean(" | ".join(plain(v) for v in cells.values() if v), 220)
 
 
 def _plain(text):
@@ -413,6 +458,7 @@ def judge(answer: str, s: source.Source, draw: str = "") -> dict:
     given = {str(a.get("key")): a for a in given[:10] if isinstance(a, dict)}
     with tempfile.TemporaryDirectory() as folder:
         papers = Papers(s, folder)
+        papers.open([q.doc for q in asked] + list(papers.docs)[:4])
         found["kind"] = "items" if s.entries else "file" if any(q.kind == "twin" for q in asked) else asked[0].kind
         found["rows"] = [_judge_row(q, given.get(_clean(q.key, 200)) or {}, s, papers) for q in asked]
         found["title_seen"] = _clean(said.get("title_seen") or "", 200)
@@ -510,8 +556,8 @@ def _judge_number(q, row, path, s, papers):
         row["slipped"] = row["found"] and "column" in rules
     if row["found"]:
         rate = s.measures.get(ours["measure"], {}).get("unit") in records.CANNOT_ADD
-        loose = q.kind == "elsewhere" and not rate and places == 0
-        row["matches"] = online._same(ours["value"], number * times, rate, times) or loose and abs(Decimal(ours["value"]) - number) <= 1
+        tries = [times] if q.doc and q.kind != "elsewhere" or rate else [Decimal(1), Decimal(1000), Decimal(1_000_000)]      # Another page may print thousands.
+        row["matches"] = any(online._same(ours["value"], number * n, rate, n) for n in tries)
         if q.kind == "twin" and row["matches"]:
             ids = [k for spec in online._replays(s.proof) for k, place in (spec.get("places") or {}).items() if place == ours["place"]]
             if ids and not any(_plain(i) in _plain(row["line"]) for i in ids):
@@ -527,8 +573,8 @@ def _in_sheet(path, sheet, near, number):
     chosen = [n for n in names if sheet and _plain(n) == _plain(sheet)] or list(names)[:6]
     for name in chosen:
         for _, cells in documents._sheet(path, name):
-            if any(online._loose(v) == number for v in cells.values()) and online._has(near, _plain(" ".join(cells.values()))):
-                return _clean(" | ".join(v for v in cells.values() if v), 200)
+            if any(_equal(v, number) for v in cells.values()) and online._has(near, _plain(" ".join(cells.values()))):
+                return _cells(cells)
     return ""
 
 
@@ -553,6 +599,10 @@ def _quote_there(words, page, doc, papers):
     text += f" {_plain(' '.join(papers.prose(path)[max(0, n - 2):n + 1]))} "
     if len(text) < 40:
         return None
+    return _said(words, text)
+
+
+def _said(words, text):
     pieces = [_plain(p) for p in re.split(r"\.\.\.|…|\[|\]", str(words)) if len(_plain(p)) > 5]
     return bool(pieces) and all(f" {p} " in text or _most(p, text) for p in pieces)
 
@@ -639,7 +689,7 @@ def _judge_words(given, s, papers) -> list[dict]:
                     judged.update(found=True, doc=name)
                     break
             else:
-                judged["found"] = False
+                judged["found"] = len(_plain(judged["quote"])) > 5 and _said(judged["quote"], f" {_plain(papers.front())} ")
         found.append(judged)
     return found
 
@@ -660,10 +710,12 @@ def _sum_up(found):
     flags = [w for w in words if w["says"] == "misleads"]
     found["verdict"] = ("disputed" if any(not r.get("ours_there") for r in off) else "two numbers" if off else
                         "words" if any(w["found"] for w in flags) or any(r.get("missing") for r in rows) else "agrees")
-    numbers = [r for r in rows if r["kind"] in ("row", "twin", "elsewhere", "item")]
+    numbers = [r for r in rows if r["kind"] in ("row", "twin", "item") or r["kind"] == "elsewhere" and r["as_printed"] != NOT_THERE]
     there, same = sum(bool(r["found"]) for r in numbers), sum(bool(r["matches"]) for r in numbers)
     said = [f"{there} of {len(numbers)} are in the document where they said. {same} match ours."] if numbers else []
     for r in rows:
+        if r["kind"] == "elsewhere" and r["as_printed"] == NOT_THERE:
+            said.append(f"They looked for {_safe(r['key'], 100)} on another official page and didn't find it.")
         if r["matches"] is False:
             said.append(f"They read {_safe(r['as_printed'], 40)} for {_safe(r['key'], 100)}" + (", under another heading." if r.get("slipped") else ", and we have another number."))
         if r.get("missing"):
@@ -717,7 +769,7 @@ def _any() -> str:
 
 def begin(name: str = "", draw: str = "") -> str:
     """The questions, without a word of our answers."""
-    held = _desk("read.json")
+    began, held = time.time(), _desk("read.json")
     if not name and held and held["stage"] != "done":
         name, draw = str(held.get("pull") or held["source"]), held["draw"]
     if draw and not DRAW.fullmatch(draw):
@@ -739,6 +791,9 @@ def begin(name: str = "", draw: str = "") -> str:
     with tempfile.TemporaryDirectory() as folder:
         papers = Papers(s, folder)
         used = list(dict.fromkeys(q.doc for q in asked if q.doc))
+        if any(not (source.CACHE / "documents" / str(papers.docs[d].get("sha256") or "none").lower()).is_file() for d in used if d in papers.docs):
+            print("Opening the official documents. Some websites take a minute or two.", file=sys.stderr, flush=True)
+        papers.open(used)
         for doc in used:
             path, says = papers.path(doc)
             saved = f"\n     Saved at {path}" if path and path.is_relative_to(source.CACHE) else f"\n     {says}" if says else ""
@@ -758,7 +813,7 @@ def begin(name: str = "", draw: str = "") -> str:
               "Pages count from the first page of the file. \"near\" is the first words of the row, as printed. Not there? Write \"not there\".",
               f"To search the documents: ./civic read --find \"some words\"", f"Write your answers in {_shown(DESK / 'answer.json')}", "Next: ./civic read --answer"]
     blanks[str(n)], blanks[str(n + 1)] = {"page": "", "near": "", "what": ""}, {"expected": ""}
-    _put("read.json", {"source": name, "pull": pull, "draw": draw, "practice": practice, "mark": mark(s.folder), "stage": "numbers", "began": time.time()})
+    _put("read.json", {"source": name, "pull": pull, "draw": draw, "practice": practice, "mark": mark(s.folder), "stage": "numbers", "began": began, "opened": time.time()})
     _put("answer.json", blanks)
     return "\n".join(lines)
 
@@ -836,6 +891,11 @@ def _numbers(held, given, s):
     rows, again = [], []
     with tempfile.TemporaryDirectory() as folder:
         papers = Papers(s, folder)
+        listed = statements(s, held["draw"])
+        with ThreadPoolExecutor(1) as pool:
+            page = pool.submit(papers.publisher)
+            papers.open([q.doc for q in asked] + [item["row"]["doc"] for item in listed if "row" in item])
+            publisher = page.result()
         for n, q in enumerate(asked, 2):
             a = given.get(str(n)) if isinstance(given.get(str(n)), dict) else {}
             if isinstance(a.get("all"), list):
@@ -857,15 +917,14 @@ def _numbers(held, given, s):
             lines.append(f"  {n}. {_beside(q, r['seen'], papers)}")
         lines += ["", "The words. Read each as a neighbor would, beside the document. Is it fair, does it mislead, or can't you tell?", ""]
         spots = [(q.doc, r["seen"]["page"]) for q, r in zip(asked, rows) if q.doc and r["seen"]["found"]]
-        listed = statements(s, held["draw"])
         wrote = {q.key: r["seen"]["what"] for q, r in zip(asked, rows) if r["seen"].get("what")}
         for n, item in enumerate(listed, 1):
             lines += _show(n, item, papers, spots)
             if "item" in item and item["item"]["id"] in wrote:
                 lines.append(f"     You wrote: {wrote[item['item']['id']]}")
-        careful = papers.careful(list(dict.fromkeys(spots)))
+        careful = papers.careful(list(dict.fromkeys(spots))) + publisher
         if careful:
-            lines += ["", "The document itself says this near the numbers. Do our words say it too?"] + [f"  {doc}, page {n}: \"{said}\"" for doc, n, said in careful]
+            lines += ["", "The publisher itself says this near the numbers. Do our words say it too?"] + [f"  {said}" for said in careful]
         hints = list(dict.fromkeys(records.load(r).get("misleads", "") for r in s.meta.get("records") or []))
         lines += ["", f"What misleads in records like this: {' '.join(filter(None, hints))}", f"You expected: \"{_clean(expected, 200)}\". Does \"leaves out\" say it isn't here?"]
         if held["nearby"]:
@@ -959,8 +1018,9 @@ def find(words: str) -> str:
         raise Refused("Give a few letters to look for.")
     with tempfile.TemporaryDirectory() as folder:
         papers = Papers(s, folder)
-        docs = [q.doc for q in questions(s, held["draw"]) if q.doc]
-        for doc in dict.fromkeys([*docs, *papers.docs]):
+        docs = list(dict.fromkeys([*(q.doc for q in questions(s, held["draw"]) if q.doc), *papers.docs]))
+        papers.open(docs)
+        for doc in docs:
             path = papers.path(doc)[0]
             if not path:
                 continue
@@ -971,7 +1031,7 @@ def find(words: str) -> str:
 
 def _hits(path, want, papers):
     if documents.kind(path) == "xlsx":
-        return [(f"sheet {name}, row {n}", _clean(" | ".join(v for v in cells.values() if v), 220)) for name in documents.sheets(path)
+        return [(f"sheet {name}, row {n}", _cells(cells)) for name in documents.sheets(path)
                 for n, cells in documents._sheet(path, name) if want in _plain(" ".join(cells.values()))]
     found = [(f"page {n}", _clean(line, 220)) for n, text in enumerate(papers.pages(path), 1) for line in text.split("\n") if want in _plain(line)]
     return sorted(found, key=lambda hit: not re.search(r"\d,?\d{3}", hit[1]))

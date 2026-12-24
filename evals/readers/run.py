@@ -41,9 +41,19 @@ def prepare(home: Path, readers: int = 10) -> None:
         with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
             archive.extractall(clone, **({"filter": "data"} if sys.version_info >= (3, 12) else {}))
         shutil.copytree(HERE / "places" / name, clone / "places" / name)
+        _lend(name, folder / "cache" / "documents")
         (folder / "BRIEF.md").write_text(brief.replace("FOLDER", str(folder)).replace("SOURCE", name).replace("DRAW", draw), encoding="utf-8")
         (folder / "given.json").write_text(json.dumps({"source": name, "draw": draw}), encoding="utf-8")
         print(f"r{n:02}  {name}  {folder / 'BRIEF.md'}")
+
+
+def _lend(name: str, cache: Path) -> None:
+    """Documents this computer already has, so the test times reading and not a slow website."""
+    cache.mkdir(parents=True)
+    for doc in json.loads((HERE / "places" / name / "proof.json").read_text(encoding="utf-8"))["documents"]:
+        kept = source.CACHE / "documents" / doc["sha256"].lower()
+        if kept.is_file():
+            shutil.copyfile(kept, cache / kept.name)
 
 
 def _reach(problem, seen):
