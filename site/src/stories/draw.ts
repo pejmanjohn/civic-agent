@@ -159,27 +159,26 @@ class Drawing {
     }
   }
 
-  /** What the state took in as columns, what it spent as a line, and blue where the line is above. Both start at zero. */
+  /** What came in beside what went out, in two years. What went out beyond that is blue. */
   gap(slide: SlideOf<'gap'>) {
-    const { b, ink } = this, chart = chartOf(this.a, slide.chart), [line, columns] = chart.series, count = columns.points.length, wide = W / count;
-    const top = this.small(slide.label, this.head(slide.head, 400) + 4) + 100, zero = FLOOR - 84, unit = (zero - top) / Math.max(...line.points.map((p) => p.value), ...columns.points.map((p) => p.value)), y = (v: number) => zero - v * unit;
-    if (zero - top < 700) b.fail('the words leave no room for the chart. Use fewer.');
-    const each = 0.09, path: string[] = [];
-    columns.points.forEach((p, k) => {
-      const spent = line.points[k].value, x = k * wide, at = 0.05 + k * each, marked = slide.mark.includes(p.label), over = spent > p.value, year = bold(Math.min(40, wide * 0.36), over ? ink.text : ink.soft);
-      b.rect(x, y(p.value), wide + (k < count - 1 ? 0.5 : 0), zero - y(p.value), ink.mid, { at, from: 'bottom', long: 0.45, name: 'column' });
-      if (over) b.rect(x, y(spent), wide + (k < count - 1 ? 0.5 : 0), y(p.value) - y(spent), ink.blue, { at: at + 0.4, from: 'bottom', long: 0.3, key: p.label, name: 'over' });
-      if (marked) { const value = short(Math.abs(p.value - spent), chart.unit), look = loud(Math.min(44, (wide - 16) / (b.wide(value, loud(100, ink.text)) / 100)), ink.onBlue); b.line(b.one(value, look), x + wide / 2 - b.wide(value, look) / 2, (y(spent) + y(p.value)) / 2 + look.size * 0.35, { at: at + 0.7 }); }
-      b.line(b.one(p.label, year), x + wide / 2 - b.wide(p.label, year) / 2, FLOOR - 26);
-      path.push(`${k ? 'V' : `M${-2600} `}${y(spent).toFixed(1)}H${k === count - 1 ? 3700 : (x + wide).toFixed(1)}`);
+    const { b, ink } = this, chart = chartOf(this.a, slide.chart), [took, spent] = chart.series, wide = 236, space = 12, pair = wide * 2 + space, side = (W - pair * 2) / 4;
+    const zero = FLOOR - 92, at = (name: string, points: Point[]) => points.find((p) => p.label === name)!.value, most = Math.max(...slide.mark.flatMap((m) => [at(m, took.points), at(m, spent.points)]));
+    const top = this.small(slide.label, this.head(slide.head, 400) + 4) + 120, unit = (zero - top) / most;
+    if (zero - top < 700) b.fail('the words leave no room for the columns. Use fewer.');
+    slide.mark.forEach((year, k) => {
+      const x = side + k * (pair + side * 2), into = at(year, took.points), out = at(year, spent.points), when = 0.1 + k * 0.5, y = (v: number) => zero - v * unit;
+      ([[took.name, into, x, ink.mid, ink.onMid, when], [spent.name, out, x + wide + space, ink.text, ink.ground, when + 0.15]] as const).forEach(([name, value, left, paint, on, start]) => {
+        const over = out > into && value === out, number = short(value, chart.unit), look = loud(62, ink.text), called = loud(Math.min(52, 51 * ((wide - 24) / b.wide(name, loud(51, on)))), on);
+        b.rect(left, y(over ? into : value), wide, (over ? into : value) * unit, paint, { at: start, from: 'bottom', long: 0.5, name: 'column' });
+        if (over) b.rect(left, y(out), wide, (out - into) * unit, ink.blue, { at: start + 0.5, from: 'bottom', long: 0.35, key: year, name: 'over' });
+        b.line(b.one(number, look), left + (wide - b.wide(number, look)) / 2, y(value) - 22, { at: start + 0.4 });
+        b.line(b.one(name, called), left + (wide - b.wide(name, called)) / 2, y(Math.min(into, value)) + 74, { at: start + 0.3 });
+      });
+      if (out > into) { const more = short(out - into, chart.unit), look = loud(Math.min(56, (out - into) * unit * 0.8), ink.onBlue); b.line(b.one(more, look), x + wide + space + (wide - b.wide(more, look)) / 2, y((into + out) / 2) + look.size * 0.36, { at: when + 1 }); }
+      const under = `${chart.noun ?? ''} ${year}`.trim(), look = bold(40, ink.text);
+      b.line(b.one(under, look), x + (pair - b.wide(under, look)) / 2, FLOOR - 34, { at: when });
     });
-    b.add(`<path${b.use === 'play' ? ' class="trace"' : ''} d="M0 ${y(line.points[0].value).toFixed(1)}${path.join('').replace(/^M-2600 [\d.]+/, '').replace('H3700', `H${W}`)}" stroke="${ink.text}" stroke-width="10" fill="none" pathLength="1"/>`);
     b.band(zero - 3, 6, ink.text, { name: 'zero' });
-    /* Each amount is named where it is: the line above it, the columns inside them. */
-    const high = Math.min(...line.points.slice(0, 3).map((p, k) => y(Math.max(p.value, columns.points[k].value))));
-    b.line(b.one(line.name, loud(64, ink.text)), EDGE, high - 34, { at: 0.5 });
-    b.line(b.one(columns.name, loud(64, ink.onMid)), EDGE, Math.max(...columns.points.slice(0, 3).map((p) => y(p.value))) + 88, { at: 0.5 });
-    b.block(b.words(this.say(slide.note), bold(46, ink.onMid), ROOM), EDGE, zero - 46 * 1.22 * b.words(this.say(slide.note), bold(46, ink.onMid), ROOM).length - 36, 1.22, { at: count * each + 0.6 });
   }
 
   /** What the reader needs to know, in a line or two, and the question. */
@@ -198,19 +197,16 @@ class Drawing {
     const from = under + lines * 66 + 110, to = FLOOR - 170, high = Math.max(...rows.map((r) => r.value)), unit = (to - from) / high, wide = W / rows.length;
     if (to - from < 420) b.fail('the words leave no room for the steps. Use fewer.');
     const large = high >= 1e9, told = (v: number) => (large ? `$${(tenths(v) / 10).toFixed(1)}B` : short(v, this.f(rows[0].figure!).unit));
-    /* A reader who adds up rounded steps and misses by a little should hear why from us. */
-    if (large && tenths(rows.at(-1)!.value) !== rows.slice(0, -1).reduce((n, r) => n + (r.sign === 'less' ? -1 : 1) * tenths(r.value), 0)) {
-      const lines = b.words('Rounded, so adding them up is a little off', text(36, ink.soft), wide * 2 - 50);
-      if (from + lines.length * 43 > to - rows.at(-1)!.value * unit - 90) b.fail('there is no room to say that the steps are rounded.');
-      b.block(lines, W - wide * 2 + 18, from - 50, 1.18, { at: 1.3 });
-    }
+    /* Rounded steps don't always add up. Then what was added is drawn to scale but not printed, so nobody is left with a
+       sum that misses by a little. The page and the words for listeners have the exact amount. */
+    const adds = !large || tenths(rows.at(-1)!.value) === rows.slice(0, -1).reduce((n, r) => n + (r.sign === 'less' ? -1 : 1) * tenths(r.value), 0);
     let level = 0;
     rows.forEach((r, k) => {
       const last = k === rows.length - 1, whole = !r.sign, at = 0.3 + k * 0.28, x = k * wide, down = r.sign === 'less', top = whole ? r.value : down ? level : level + r.value, h = r.value * unit, y = to - top * unit;
       b.rect(x + (k ? 5 : 0), y, wide - (k ? 5 : 0) - (last ? 0 : 5), h, last ? ink.mid : down ? ink.blue : whole ? ink.mid : ink.low, { at, from: down ? 'top' : 'bottom', long: 0.45, lands: down && !slide.ask, key: r.words, name: down ? 'drop' : undefined });
       level = whole ? r.value : level + (down ? -r.value : r.value);
       const value = (down ? '\u2212' : r.sign === 'plus' ? '+' : '') + told(r.value), look = loud(Math.min(last ? 78 : 66, (wide - 34) / (b.wide(value, loud(100, ink.text)) / 100)), down ? ink.blue : ink.text), w = b.wide(value, look);
-      b.line(b.one(value, look), x + wide / 2 - w / 2, down ? y + h + 62 : y - 20, { at: at + 0.3 });
+      if (adds || r.sign !== 'plus') b.line(b.one(value, look), x + wide / 2 - w / 2, down ? y + h + 62 : y - 20, { at: at + 0.3 });
       b.block(b.words(r.words, bold(36, last || k === 0 ? ink.text : ink.soft), wide - 30), x + 18, to + 20, 1.16, { at: at + 0.15 });
     });
     b.band(to - 3, 6, ink.text);
@@ -353,7 +349,7 @@ export function slideWords(a: Answer, story: Story, i: number): string {
   if (s.show === 'answer') out.unshift(a.question);
   if (s.show === 'level' || s.show === 'short') out.push(`${f[s.figure].display} ${say(s.label)}.`, ...(s.line ? [`It was ${say(s.line)}.`] : []));
   if (s.show === 'cover' || s.show === 'columns' || s.show === 'bars') { const c = chartOf(a, s.chart); out.push(`${say(s.label)}${/[.:]$/.test(s.label) ? '' : ':'} ${(s.show === 'bars' ? compared(s, values(a, s.chart)) : values(a, s.chart)).map((p) => `${p.label}, ${short(p.value, c.unit)}`).join('; ')}.`); }
-  if (s.show === 'gap') { const [line, columns] = chartOf(a, s.chart).series; out.push(`${say(s.label)}. ${columns.points.map((p, k) => `${p.label}: ${columns.name.toLowerCase()} ${short(p.value, 'usd')}, ${line.name.toLowerCase()} ${short(line.points[k].value, 'usd')}`).join('; ')}. ${say(s.note)}`); }
+  if (s.show === 'gap') { const c = chartOf(a, s.chart); out.push(say(s.label), ...s.mark.map((year) => `${c.noun} ${year}: ${c.series.map((x) => `${x.name.toLowerCase()} ${short(x.points.find((p) => p.label === year)!.value, c.unit)}`).join(', ')}.`)); }
   if (s.show === 'columns' && s.note) out.push(`${say(s.note)}: ${s.mark.join(', ')}.`);
   if (s.show === 'steps') out.push(s.rows.map((r) => row(r, `${r.sign === 'less' ? 'minus ' : r.sign === 'plus' ? 'plus ' : ''}${f[r.figure!].display}`)).join('. ') + '.');
   if (s.show === 'dollar') { const rest = 100 - s.rows.reduce((n, r) => n + (r.figure ? f[r.figure].value : 0), 0); out.push(s.rows.map((r) => row(r, `${Math.round(r.figure ? f[r.figure].value : rest)} cents`)).join('. ') + '.'); }

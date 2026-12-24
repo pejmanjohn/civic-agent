@@ -15,7 +15,7 @@ SHOWS = {
     "cover": "chart",      # the first slide: a chart under the question
     "level": "figure",     # an amount as the height of the slide
     "columns": "chart",    # one amount for each year
-    "gap": "chart",        # two amounts for each year, and what is between them
+    "gap": "chart",        # what came in beside what went out, in two years
     "steps": "",           # how one amount becomes another: "- {figure}: words", "- less {figure}: words", ...
     "bars": "chart",       # a few amounts side by side, against one of them
     "dollar": "",          # one dollar cut into cents: "- {percent figure}: words", and "- rest: words"
@@ -28,10 +28,10 @@ ROW = re.compile(r"(?:(less|plus) )?(?:\{(\w+)\}|rest)")
 # Lines that add to a slide, and the slides that take them.
 FIELDS = {
     "Label": set(SHOWS) - {"dollar", "steps", "answer"},  # finishes the big number, or says what a chart shows
-    "Mark": {"columns", "bars", "gap"},          # the columns or bar the slide is about, or the year whose gap is named
+    "Mark": {"columns", "bars", "gap"},          # the columns or bar the slide is about, or the two years to compare
     "Against": {"bars"},                         # the bar the marked one is held against
     "Rest": {"bars"},                            # words for the part beyond it
-    "Note": {"columns", "gap"},                  # what the marked columns, or the blue between two amounts, mean
+    "Note": {"columns"},                         # words beside the marked columns
     "Line": {"level", "short"},                  # an earlier amount to compare with: "{figure} in June 2019"
     "Key": {"count"},                            # what a lit and an unlit square are: "lit words / unlit words"
     "Unit": {"count"},                           # what the squares are, such as days
@@ -40,7 +40,7 @@ FIELDS = {
     "Ground": set(SHOWS) - {"cover", "answer"},  # ink or paper, when the story turns
 }
 TOP = ("Source", "Teaser", "Picture")
-NEEDS = {"cover": ["label"], "level": ["label"], "columns": ["label", "mark"], "gap": ["label", "mark", "note"], "bars": ["label", "mark", "against", "rest"],
+NEEDS = {"cover": ["label"], "level": ["label"], "columns": ["label", "mark"], "gap": ["label", "mark"], "bars": ["label", "mark", "against", "rest"],
          "count": ["label", "key", "unit", "ask", "of"], "short": ["label", "of"], "answer": ["text"]}
 
 
@@ -130,8 +130,10 @@ def check_story(story: dict, slides: list[dict], figures: dict, charts: dict, fa
             if show == "gap":
                 pair = charts[slide["chart"]].series
                 if len(pair) != 2 or [p.label for p in pair[1].points] != labels:
-                    fail(i, "A gap needs a chart with two series over the same years. The first is the line, the second the columns.")
-                slide["mark"] = [slide["mark"]]
+                    fail(i, "A gap needs a chart with two series over the same years: what came in, then what went out.")
+                slide["mark"] = slide["mark"].split(", ")
+                if len(slide["mark"]) != 2:
+                    fail(i, "Mark: takes the two years to compare, such as 2022, 2025.")
             elif show == "columns":
                 marks = [p.label for p in charts[slide["chart"]].series[0].points if p.value < 0] if slide["mark"] == "below zero" else slide["mark"].split(", ")
                 slide["mark"] = marks

@@ -21,7 +21,7 @@ for (const a of answers()) {
     const name = `${a.slug}, slide ${i + 1}`, f = (k) => a.figures[k].value, play = drawSlide(a, a.story, i, 'play'), shown = play.includes('class="shown"') ? play.slice(play.indexOf('class="shown"')) : play;
     const all = rects(shown).filter((r) => r.class !== 'ground' && r.height !== 6 && r.width !== 6 && r.class !== 'last'), keyed = all.filter((r) => 'data-key' in r), points = 'chart' in s ? chartOf(a, s.chart).series[0].points : [];
     if (s.show === 'cover' || s.show === 'columns') toScale(name, keyed.map((r) => r.height), points.map((p) => p.value));
-    if (s.show === 'gap') { const [line, columns] = chartOf(a, s.chart).series, over = columns.points.map((p, k) => line.points[k].value - p.value); toScale(name, [...all.filter((r) => /column/.test(r.class)).map((r) => r.height), ...all.filter((r) => /over/.test(r.class)).map((r) => r.height)], [...columns.points.map((p) => p.value), ...over.filter((v) => v > 0)]); }
+    if (s.show === 'gap') { const [took, spent] = chartOf(a, s.chart).series.map((x) => s.mark.map((y) => x.points.find((p) => p.label === y).value)); toScale(name, all.map((r) => r.height), s.mark.flatMap((_, k) => [took[k], Math.min(took[k], spent[k]), ...(spent[k] > took[k] ? [spent[k] - took[k]] : [])])); }
     if (s.show === 'steps') toScale(name, keyed.map((r) => r.height), s.rows.map((r) => f(r.figure)));
     if (s.show === 'bars') { const up = compared(s, points); toScale(name, up.flatMap((p, k) => all[k + (k > up.findIndex((q) => s.mark.includes(q.label)) ? 1 : 0)].width + all[0].x), up.map((p) => p.value)); }
     if (s.show === 'level') toScale(name, [keyed[0].height, TALL], [f(s.figure), f(s.figure)]);

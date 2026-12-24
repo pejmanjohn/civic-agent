@@ -17,9 +17,8 @@ Pandemic shopping and a housing boom brought in more tax money. Lawmakers also m
 ## Then the boom ended. Spending kept climbing.
 [gap: both]
 Ground: ink
-Label: Main account, each year ending in June
-Mark: 2025
-Note: Blue is a deficit. It spent more than it collected that year.
+Label: Blue is a deficit. It has had one every year since 2024.
+Mark: 2022, 2025
 
 ## It still had {left_2025}.
 [steps]
