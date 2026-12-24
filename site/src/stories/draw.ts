@@ -26,6 +26,9 @@ const values = (a: Answer, id: string): Point[] => drawn(a, id).series[0].points
 /** Billions to one decimal, so that amounts a reader adds up are all rounded alike. */
 const tenths = (v: number) => Math.round(v / 1e8);
 
+/** The bars a slide compares, from the shortest. */
+export const compared = (s: SlideOf<'bars'>, points: Point[]) => points.filter((p) => p.label === s.against || s.mark.includes(p.label)).sort((p, q) => p.value - q.value);
+
 /** The order guesses are offered in. It turns on the question's own words, so the answer isn't always first. */
 export const mixed = <T>(items: T[], seed: string, right: number): T[] => {
   const turn = [...seed].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % items.length, all = [...items.slice(turn), ...items.slice(0, turn)];
@@ -176,8 +179,10 @@ class Drawing {
   }
 
   bars(slide: SlideOf<'bars'>) {
-    const { b, ink } = this, chart = drawn(this.a, slide.chart), against = chart.series[0].points.find((p) => p.label === slide.against)!, points = [...chart.series[0].points].sort((p, q) => p.value - q.value), most = points.at(-1)!.value;
-    const from = this.small(slide.label, this.head(slide.head, 420) + 4) + 50, each = (FLOOR - 40 - from) / points.length, thick = Math.min(210, each - 104), wide = (v: number) => (v / most) * (W - EDGE / 2), mark = wide(against.value);
+    const { b, ink } = this, chart = drawn(this.a, slide.chart), against = chart.series[0].points.find((p) => p.label === slide.against)!, points = compared(slide, chart.series[0].points), most = points.at(-1)!.value;
+    /* Two or three bars, each as thick as it can be. The words under them say what the bars leave out. */
+    const lines = slide.text ? b.words(this.say(slide.text), text(49, ink.text)).length : 0, to = FLOOR - 40 - (lines ? lines * 66 + 30 : 0);
+    const from = this.small(slide.label, this.head(slide.head, 420) + 4) + 50, each = (to - from) / points.length, thick = Math.min(270, each - 104), wide = (v: number) => (v / most) * (W - EDGE / 2), mark = wide(against.value);
     if (thick < 80) b.fail('too many bars for one slide.');
     points.forEach((p, k) => {
       const y = from + k * each + 72, hot = slide.mark.includes(p.label), at = 0.4 + k * 0.7, value = short(p.value, chart.unit), look = loud(thick * 0.72, ink.onMid);
@@ -190,6 +195,7 @@ class Drawing {
       } else b.band(y, thick, p === against ? ink.mid : ink.low, { at, from: 'left', long: 0.6 }, wide(p.value));
       b.line(b.one(value, p === against || hot ? look : { ...look, color: ink.onLow }), EDGE, y + thick * 0.75, { at: at + 0.35 });
     });
+    this.para(slide.text, to + 24, { at: 0.4 + points.length * 0.7 + 0.5 });
   }
 
   dollar(slide: SlideOf<'dollar'>) {
@@ -305,7 +311,7 @@ export function slideWords(a: Answer, story: Story, i: number): string {
   const s = story.slides[i], f = a.figures, say = (t: string) => fill(t, f), out = [say(s.head)], row = (r: Row, words: string) => `${words}: ${say(r.words)}`;
   if (s.show === 'answer') out.unshift(a.question);
   if (s.show === 'level' || s.show === 'short') out.push(`${f[s.figure].display} ${say(s.label)}.`, ...(s.line ? [`It was ${say(s.line)}.`] : []));
-  if (s.show === 'cover' || s.show === 'columns' || s.show === 'bars') { const c = drawn(a, s.chart); out.push(`${say(s.label)}${/[.:]$/.test(s.label) ? '' : ':'} ${values(a, s.chart).map((p) => `${p.label}, ${short(p.value, c.unit)}`).join('; ')}.`); }
+  if (s.show === 'cover' || s.show === 'columns' || s.show === 'bars') { const c = drawn(a, s.chart); out.push(`${say(s.label)}${/[.:]$/.test(s.label) ? '' : ':'} ${(s.show === 'bars' ? compared(s, values(a, s.chart)) : values(a, s.chart)).map((p) => `${p.label}, ${short(p.value, c.unit)}`).join('; ')}.`); }
   if (s.show === 'columns' && s.note) out.push(`${say(s.note)}: ${s.mark.join(', ')}.`);
   if (s.show === 'steps') out.push(s.rows.map((r) => row(r, `${r.sign === 'less' ? 'minus ' : r.sign === 'plus' ? 'plus ' : ''}${f[r.figure!].display}`)).join('. ') + '.');
   if (s.show === 'dollar') { const rest = 100 - s.rows.reduce((n, r) => n + (r.figure ? f[r.figure].value : 0), 0); out.push(s.rows.map((r) => row(r, `${Math.round(r.figure ? f[r.figure].value : rest)} cents`)).join('. ') + '.'); }

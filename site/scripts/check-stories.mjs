@@ -2,7 +2,7 @@
    there to be found. A slide whose words do not fit has already stopped the drawing. */
 import { answers } from '../src/data.ts';
 import { drawn } from '../src/answers.ts';
-import { drawSlide, TALL } from '../src/stories/draw.ts';
+import { compared, drawSlide, TALL } from '../src/stories/draw.ts';
 
 const wrong = [];
 let marks = 0, slides = 0, stories = 0;
@@ -23,7 +23,7 @@ for (const a of answers()) {
     const all = rects(shown).filter((r) => r.class !== 'ground' && r.height !== 6 && r.width !== 6), keyed = all.filter((r) => 'data-key' in r), points = 'chart' in s ? drawn(a, s.chart).series[0].points : [];
     if (s.show === 'cover' || s.show === 'columns') toScale(name, keyed.map((r) => r.height), points.map((p) => p.value));
     if (s.show === 'steps') toScale(name, keyed.map((r) => r.height), s.rows.map((r) => f(r.figure)));
-    if (s.show === 'bars') { const up = [...points].sort((p, q) => p.value - q.value); toScale(name, up.flatMap((p, k) => all[k + (k > up.findIndex((q) => s.mark.includes(q.label)) ? 1 : 0)].width + all[0].x), up.map((p) => p.value)); }
+    if (s.show === 'bars') { const up = compared(s, points); toScale(name, up.flatMap((p, k) => all[k + (k > up.findIndex((q) => s.mark.includes(q.label)) ? 1 : 0)].width + all[0].x), up.map((p) => p.value)); }
     if (s.show === 'level') toScale(name, [keyed[0].height, TALL], [f(s.figure), f(s.figure)]);
     if (s.show === 'short') toScale(name, [keyed[0].height, TALL], [f(s.figure), f(s.of)]);
     if (s.show === 'dollar') { const cents = s.rows.map((r) => (r.figure ? f(r.figure) : 0)), rest = 100 - cents.reduce((n, c) => n + c, 0); toScale(name, all.map((r) => r.height + 6), cents.map((c, k) => (s.rows[k].figure ? c : rest))); }

@@ -103,6 +103,6 @@ export class Board {
   }
 
   svg(ground = this.inks.ground): string {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect class="ground" x="${-BLEED}" y="${-BLEED}" width="${W + BLEED * 2}" height="${H + BLEED * 2}" fill="${ground}"/>${this.out.join('')}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="sheet" aria-hidden="true"><rect class="ground" x="${-BLEED}" y="${-BLEED}" width="${W + BLEED * 2}" height="${H + BLEED * 2}" fill="${ground}"/>${this.out.join('')}</svg>`;
   }
 }

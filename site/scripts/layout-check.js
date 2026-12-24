@@ -5,7 +5,8 @@
   const problems = [], width = document.documentElement.clientWidth;
   const name = (el) => { const e = el.nodeType === 3 ? el.parentElement : el; return `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''}`; };
   if (document.documentElement.scrollWidth > width) problems.push(`page scrolls sideways: ${document.documentElement.scrollWidth} in ${width}`);
-  const skip = '.sr, .ghost, .list, .tip, script, style, noscript, option';
+  /* A slide of a story measures its own words when it is drawn. */
+  const skip = '.sr, .ghost, .list, .tip, script, style, noscript, option, svg.sheet';
   /* The words of a chart are listed under it for screen readers alone when they are already on it. */
   const unseen = (el) => ['.told-list', '.told-list li'].some((q) => { const e = el.closest(q); return e && getComputedStyle(e).clipPath !== 'none'; });
   const boxes = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

@@ -34,7 +34,7 @@ Each slide is a `##` headline, one thing to show in brackets, lines that start w
 | `[level: figure]` | An amount as the height of the slide | `Label:` finishes the number. `Line:` adds an earlier amount to compare with |
 | `[columns: chart]` | One amount for each year | `Label:`, `Mark:` (labels with commas, or `below zero`). `Note:` goes beside the marked columns |
 | `[steps]` | How one amount becomes another | Rows: `- {figure}: words`, `- less {figure}: words`, `- plus {figure}: words`. They have to add up |
-| `[bars: chart]` | One amount held against another | `Label:`, `Mark:`, `Against:`, and `Rest:` for the part beyond it |
+| `[bars: chart]` | One amount held against another. Only the two you name are drawn | `Label:`, `Mark:`, `Against:`, and `Rest:` for the part beyond it |
 | `[dollar]` | Where each dollar goes | Rows from largest to smallest: `- {percent figure}: words`, then `- rest: words` |
 | `[count: small of large]` | A number up to 120 as squares | `Label:`, `Unit:`, `Ask:`, `Key: what is lit / what is not` |
 | `[short: figure of scale]` | An amount missing, below zero, at the scale of a level | `Label:`. `Line:` shows what was left before |

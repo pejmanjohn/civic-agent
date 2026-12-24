@@ -40,6 +40,7 @@ Label: Growth from 2019 to 2025
 Mark: What the state spends
 Against: Inflation and population growth together
 Rest: more than inflation and more people explain
+What the state collects grew {revenue_up}. That beat inflation too, but it didn't keep up with spending.
 
 ## Where did the extra money go? Mostly to care and schools.
 [dollar]
