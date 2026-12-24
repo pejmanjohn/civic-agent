@@ -207,7 +207,7 @@ Four quick questions. Every answer is on this page.
 - The {total} is all debt of the state itself in its annual financial report for the year ending June 2026. It counts bonds, leases, equipment bought over time and software contracts. The Treasurer's total for June 2025, {treasurer}, is smaller than the report's. It leaves out most leases, the bonds that colleges repay themselves, and the money that lenders paid up front.
 - Inflation is the change in US consumer prices. The 2026 figure is provisional, because prices for October 2025 were never published. Debt grew more slowly than inflation and population growth together from every starting year from 2012 to 2021, up to 2025.
 - The state checks the limit every December, using the debt from the June before. The annual report for 2026 prints the December 2025 check and describes it as June 2026. We use the date on the Treasurer's signed certificate.
-- Pension numbers are for each whole plan in June 2026, from the state retirement department's annual report. Each plan covers more than state workers, so the gaps are not all the state's to close.
+- Pension numbers are for each whole plan in June 2026, from the state retirement department's annual report. Both plans that fall short cover local workers too, so the gaps are not all the state's to close.
 - The number for local governments is a survey estimate. The bureau asks every large government and a sample of small ones.
 
 ## What we couldn't find

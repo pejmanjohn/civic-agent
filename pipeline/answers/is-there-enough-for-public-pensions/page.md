@@ -37,9 +37,9 @@ Key: paid_people
 
 They are teachers, police officers and other government workers, or survivors of ones who died.
 
-The old plans that closed in 1977 are called Plan 1. Most people hired since are in Plan 2. It pays 2% of your pay for each year you worked, so a full pension after 30 years is 60% of your pay.^ Others are in Plan 3. It pays half as much, and their own payments go into an investment account that belongs to them.
+The old plans that closed in 1977 are called Plan 1. Most people hired since are in Plan 2. For teachers and most other public workers it pays 2% of their pay for each year they worked, so a full pension after 30 years is 60% of their pay.^ Some police officers and firefighters get 65%. Others are in Plan 3. It pays half as much, and their own payments go into an investment account that belongs to them.
 
-^ Your pay is averaged over your five best-paid years in a row.
+^ That is their average pay over their five best-paid years in a row.
 
 In March 2026, {private} of private workers across the country had access to a pension at work. For state and local government workers, it was {public}.
 
@@ -59,7 +59,7 @@ Key: over
 
 [chart: sizes]
 
-About a third of the large ones, {police}, went to retired police officers, firefighters and state troopers or their survivors. Their pay is higher. Many also get a pension instead of Social Security. The state retirement department says that is true of about half of police officers here and most firefighters. Teachers and state workers generally earn both.
+About a third of the large ones, {police}, went to retired police officers, firefighters and state troopers or their survivors. Their pay is higher. Many also earn no Social Security from those jobs. The state retirement department says that is true of about half of police officers here and most firefighters. Teachers and state workers generally earn both.
 
 ## Who pays for pensions?
 Part: Who pays
@@ -105,7 +105,9 @@ That isn't a forecast. It is the same pensions and the same money on the same da
 
 @ 2009: The financial crisis. Investments lost {crash} in a year.
 
-A gap by itself doesn't make anyone's monthly check smaller. But if investments stay low for years, employers may have to pay in more. So may most workers in Plan 2. Workers in Plan 1 and Plan 3 can't be asked to, and state troopers already pay the most they can be charged.
+A gap by itself doesn't make anyone's monthly check smaller. But if investments stay low for years, employers may have to pay in more. So may most workers in Plan 2. Workers in Plan 3 can't be asked to. State troopers, and teachers and public employees in Plan 1, already pay the most they can be charged.^
+
+^ Members of the old police and firefighter plan pay nothing now, and neither do their employers. If that plan ever fell short, each side would have to pay 6% of pay again.
 
 The State Actuary sees a {chance_low} to {chance_high} chance that the two old plans will need extra payments in the 2030s, beyond the ones already planned.
 
@@ -146,7 +148,7 @@ Key: moved
 
 **Where the money would go.** Into a special account. Lawmakers may move it to the general fund in the budget that runs from July 2027 to June 2029. The governor proposes putting {rainy} of it in the rainy day fund, the state's savings account. We found no plan yet for the rest.^
 
-^ If federal tax rules require it, the state has to put money back, with interest. That review wasn't finished in June 2026.
+^ If federal tax rules require it, the state has to put money back, with interest. The state retirement department expects to ask the IRS about the change in early 2027, and says it can't go ahead without a yes.
 
 **What happens to the retirees.** They would move to a new plan with the same pensions, which starts with 110 cents for each dollar of pensions.
 
@@ -164,7 +166,7 @@ Key: old_workers
 
 ^ Newer police officers and firefighters can get one at 53. Some other workers can at 62. They need 30 years of work and must have been hired before May 2013.
 
-**People already in a plan.** Pension rights generally start the day someone is hired. A change that hurts them generally has to come with something about as good in return, and a court can ask if it was reasonable and necessary.
+**People already in a plan.** Pension rights generally start the day someone is hired. A change that hurts them has to help keep the pension system sound, and it generally has to come with something about as good in return. If the harm is large, a court can ask if it was reasonable and necessary.
 
 **Extras.** The two old plans used to give an automatic raise every year, under a law that said lawmakers could end it. In 2011 they did, for most retirees. In 2014 the court said that was allowed.
 
@@ -287,9 +289,11 @@ Five quick questions. Every answer is on this page.
 - [Chapter 261, Laws of 2026, sections 101, 105, 109 and 112](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/2034-S2.SL.htm) The Legislature says members have a constitutional right to their benefits, but not to assets beyond what is needed to pay them. Lawmakers can move money from the new account to the general fund during the 2027-29 budget. If federal tax rules require it, money goes back with interest.
 - [State Actuary's fiscal note, E2SHB 2034 as passed, April 3, 2026](https://fnspublic.ofm.wa.gov/FNSPublicSearch/GetPDF?packageID=77672) About $3.9 billion would move. The plan fell short by 2045 in 5% of 2,000 simulated futures under the old law and 40% under the new one. The state has to pay if it does.
 - [Select Committee on Pension Policy, LEOFF 1 Study, November 2025, pages 3 and 8 to 10](https://app.leg.wa.gov/committeeschedules/Home/Document/289864) The state paid in 77% of the money from 1971 to 2000. Pensions in this plan go up with inflation, without a limit. Inflation in the 1980s was lower than expected, so the state paid in more than the plan needed.
-- [Governor's Proposed 2027-29 Budget, page 17](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) $1.88 billion from the pension surplus account goes into the rainy day fund in the year ending June 2029. The budget lawmakers passed in 2026 counted on $880 million.
+- [Governor's Proposed 2027-29 Budget, page 17](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) $1.88 billion from the pension surplus account goes into the rainy day fund in the year ending June 2029. The state's April 2026 outlook counted on $880 million.
 - [S&P Global Ratings, December 3, 2026](https://tre.wa.gov/sites/default/files/2026-12/r-2027c_-_2026.12.3_-_sp_report.pdf) The state changed the plan to refill its savings, and several outside approvals are still needed.
 - [Fitch Ratings, December 7, 2026](https://tre.wa.gov/sites/default/files/2026-12/r-2027c_-_2026.12.07_-_fitch_long_report.pdf) Page 3 says plan members' lawsuits are pending, and that state leaders had not set the money aside for anything besides the rainy day fund. Fitch puts the amount at about $2.5 billion.
+- [Department of Retirement Systems, LEOFF Plan 1, updated December 11, 2026](https://www.drs.wa.gov/plan/leoff1/) The department expects to send its request to the IRS in early 2027. No changes can be made until the IRS rules in favor.
+- [Revised Code of Washington 41.26.080](https://app.leg.wa.gov/RCW/default.aspx?cite=41.26.080) If the plan has a gap, members and employers each pay 6% of basic pay.
 - [Retirees' court filing, hosted by the LEOFF 1 Coalition, August 11, 2026](https://www.leoff1coalition.org/wp-content/uploads/2026/08/2026-08-11-16-Opposition-to-Motion-to-Dismiss-in-LEOFF.pdf) The retirees' side of Dawson v. Leathers, case 2:26-cv-01469 in federal court in Seattle. It gives their arguments and quotes some of the state's.
 
 ### Can they be cut?
@@ -298,7 +302,7 @@ Five quick questions. Every answer is on this page.
 
 - [Department of Retirement Systems, PERS Plan 1](https://www.drs.wa.gov/plan/pers1/) Active members can retire at any age with 30 years of work.
 - [Department of Retirement Systems, PERS Plan 2, early retirement](https://www.drs.wa.gov/plan/pers2/) People with 30 years of work can get a full pension at 62, unless they were hired on or after May 1, 2013.
-- [Department of Retirement Systems, LEOFF Plan 2](https://www.drs.wa.gov/plan/leoff2/) Police officers and firefighters can retire with a full pension at 53.
+- [Department of Retirement Systems, LEOFF Plan 2](https://www.drs.wa.gov/plan/leoff2/) Police officers and firefighters can retire with a full pension at 53. The newer formula adds half a percent of pay for each year from 15 to 25.
 
 ### Three city plans
 
@@ -323,7 +327,11 @@ Five quick questions. Every answer is on this page.
 
 - 2% of your pay
 - Plan 1
-- 60% of your pay
+- 60% of their pay
+- 2% of their pay
+- 65%
+- early 2027
+- 6%
 - instead of 7%
 - 7% a year
 - recommended 7%
