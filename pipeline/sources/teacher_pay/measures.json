@@ -1,0 +1,34 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars. Total final salary, which adds contracts for extra days and duties such as coaching. Leaves out benefits. OSPI says the average can be overstated for part-time teachers with extra contracts.",
+    "id": "teacher_pay",
+    "label": "Average teacher pay, including extra contracts",
+    "source_id": "teacher_pay",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars. Do not compare years before 2018-19 with later ones. Districts moved extra pay into base pay that year.",
+    "id": "teacher_base_pay",
+    "label": "Average teacher base pay",
+    "source_id": "teacher_pay",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars. What the district pays for health insurance, pensions, Social Security and other required benefits.",
+    "id": "teacher_benefits",
+    "label": "Average cost of a teacher's benefits",
+    "source_id": "teacher_pay",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Full-time equivalent classroom teachers in the same table. Matches the teachers in school_staff.",
+    "id": "teacher_jobs",
+    "label": "Teaching jobs",
+    "source_id": "teacher_pay",
+    "unit": "fte"
+  }
+]

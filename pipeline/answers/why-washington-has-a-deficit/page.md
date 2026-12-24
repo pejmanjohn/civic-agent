@@ -111,22 +111,39 @@ In 2024-25, pay and benefits were {pay_level} of what districts spent on running
 
 Schools took a big part of the increase because they are the state's biggest cost. They were already {schools_2019} of the main account's spending in 2019. Their costs grew more slowly than the rest of the budget.
 
-Special education was a big part of the increase. It made up {sped_share} of the rise in state spending on schools.
+**Special education.** It made up {sped_share} of the rise in state spending on schools. More students is only a small part of the reason. The number in special education rose {sped_students} from 2019-20 to 2024-25. Mostly, the state now pays more for each one. Lawmakers raised that amount in 2019 and again in 2023. They also agreed to pay for a larger share of each district's students.^
+
+^ The law requires schools to serve every child with a disability who needs special education. The state's payment is a multiple of the basic amount it pays for every student, so it also goes up when staff pay does. The state paid this for up to 13.5% of a district's students until 2023, and for up to 16% in 2024-25. The limit ended in September 2025. A state audit found that in 2022-23 districts still spent at least 26% more on special education than state and federal money covered.
 
 There was also a big jump just before this. In the year ending June 2019, state spending on schools went up {jump_2019}, after the state Supreme Court ruled that the state wasn't providing enough for schools. The {schools_up} came on top of that.
 
 ## Did the money go to school administrators?
 Contents: School administrators?
-> Some of it. Principals, supervisors and district offices took {admin_share} of the extra money districts spent. Teaching and school activities took {teaching_share}.
+> Some of it. Of every extra dollar districts spent, {admin_share} cents went to principals, supervisors and district offices. Teaching and school activities got {teaching_share} cents.
 Key: admin_share
 
 [chart: districts]
+
+Those cents are shares of the extra money, not the size of anyone's raise. Teaching was already {teaching_before} of what districts spent in 2018-19, so it takes a big part of any increase.
 
 What about the number of administrators? Those whose jobs require a state certificate, such as principals, were {admins} of school staff in both 2019-20 and 2025-26. Some other managers are counted with office staff.^
 
 ^ The school district chart covers the daily costs of running schools, paid with state, local and federal money. It leaves out construction. Supervisors of meals, buses and building upkeep are counted with those services, and adding them would raise the share for administration a little. Staff counts are full-time jobs, counted each fall.
 
-Other jobs changed more. Over those years schools lost {teachers_lost} teaching jobs. Teaching still cost more, because pay and benefits went up. Schools added {specialists_added} counselors, nurses and other specialists, and {support_added} aides, drivers, cooks and office staff. [See more about school spending](/answers/fewer-students-more-spending).
+Other jobs changed more. Over those years schools lost {teachers_lost} teaching jobs. That is {teachers_lost_share} of them. The number of students fell by even more. Schools added {specialists_added} counselors, nurses and other specialists, and {support_added} aides, drivers, cooks and office staff. [See more about school spending](/answers/fewer-students-more-spending).
+
+## Did teachers get big raises?
+Contents: Teacher pay
+> Yes. Average teacher pay is up {pay_long} since 2017-18, and inflation is {inflation_long}. The biggest raise, {pay_jump}, came in one year, after the court ruling.
+Key: pay_long
+
+[chart: teachers]
+
+For a full-time teacher, average pay went from {pay_then} in 2017-18 to {pay_now} in 2024-25. That counts extra contracts, such as coaching, but not health insurance and other benefits.^
+
+^ These are averages, so they also change when the mix of teachers changes. They can't show how much came from new contracts and how much from teachers having more experience. Benefits cost districts {benefits_up} more for each teacher over the same years. From 2018-19 on, when the other school numbers here start, pay rose {pay_up} and inflation was {pay_inflation}.
+
+Why faster than inflation? The state raises its part of school pay to keep up with inflation. But each school board sets the real pay after bargaining with its teachers. Districts can add to it with local property taxes that voters approve.
 
 ## Did state government itself get bigger?
 Contents: State jobs
@@ -344,9 +361,21 @@ Six quick questions. Every answer is on this page.
 
 ### Why schools cost more
 
+- [Final bill report, E2SSB 5091, 2019](https://lawfilesext.leg.wa.gov/biennium/2019-20/Pdf/Bill%20Reports/Senate/5091-S2.E%20SBR%20FBR%2019.pdf) The state multiplies its basic amount for each student by a set rate to pay for special education, for up to 13.5% of a district's students. The law raised the rate from 0.9609 to 0.995 or 1.0075.
+- [Final bill report, ESHB 1436, 2023](https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/House/1436-S.E%20HBR%20FBR%2023.pdf) The law raised the rates to 1.06 and 1.12 and the limit to 15% of a district's students.
+- [Final bill report, SHB 2180, 2024](https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/House/2180-S%20HBR%20FBR%2024.pdf) The law raised the limit from 15% to 16%.
+- [Final bill report, E2SSB 5263, 2025](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/5263-S2.E%20SBR%20FBR%2025.htm) The law removed the limit and raised the rate to 1.16, starting with the 2025-26 school year.
+- [Revised Code of Washington 28A.155.010](https://app.leg.wa.gov/RCW/default.aspx?cite=28A.155.010) All children with disabilities must have the opportunity for an appropriate education at public expense, under the state constitution and federal law.
+- [Joint Legislative Audit and Review Committee, special education audit, part 2, January 2025](https://leg.wa.gov/jlarc/reports/2024/SPED/f_01/PrintVersionpart2.pdf) School districts spend at least 26% more per student in special education than they receive from state and federal sources, based on 2022-23 data.
 - [Revised Code of Washington 28A.400.205](https://app.leg.wa.gov/RCW/default.aspx?cite=28A.400.205) School district employees get a yearly salary increase tied to an inflation index, applied to the pay the state funds.
 - [Washington Supreme Court, McCleary v. State, order of June 7, 2018](https://www.courts.wa.gov/content/publicUpload/McCleary/843627PublicOrderOther06072018.pdf) The court held in 2012 that the state was failing its constitutional duty to provide enough for schools. It set a deadline of September 1, 2018 to fix that.
 - [Chapter 266, Laws of 2018](https://lawfilesext.leg.wa.gov/biennium/2017-18/Htm/Bills/Session%20Laws/Senate/6362-S2.SL.htm) Lawmakers moved up the increase in what the state pays toward school salaries to the 2018-19 school year.
+
+### Teacher pay
+
+- [OSPI, Personnel Summary Reports, Table 19](https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/personnel-summary-reports) The statewide line gives average base pay, total pay and benefits for a full-time classroom teacher in each year. Total pay adds extra contracts.
+- [Revised Code of Washington 28A.400.200](https://app.leg.wa.gov/RCW/default.aspx?cite=28A.400.200) Each school board sets the pay of its employees, within limits, and can sign extra contracts for added time, responsibility and enrichment.
+- [Revised Code of Washington 41.59, Educational Employment Relations Act](https://app.leg.wa.gov/RCW/default.aspx?cite=41.59) School districts bargain with the organizations that represent their teachers.
 
 ### State jobs
 
@@ -413,6 +442,13 @@ Six quick questions. Every answer is on this page.
 - 2019-20
 - 2023-25
 - 2024-25
+- 2018-19
+- 2022-23
+- 2017-18
+- 13.5%
+- 16%
+- 26%
+- September 2025
 - 2025-26
 - 2018-19 to 2024-25
 - 9.9%

@@ -16,7 +16,7 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts'] },
   { name: 'Taxes', ids: ['property_tax', 'tax_comparison', 'tax_breaks'] },
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail'] },
-  { name: 'Schools', ids: ['school_finance', 'school_elections', 'student_results', 'national_test'] },
+  { name: 'Schools', ids: ['school_finance', 'teacher_pay', 'school_elections', 'student_results', 'national_test'] },
   { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'average_pay', 'census_places'] },
   { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'crime_other', 'fbi_crime', 'crime_survey', 'traffic_safety'] },
 ];
@@ -38,6 +38,7 @@ const ABOUT: Record<string, About> = {
   sao_filings: { what: 'The financial report that each city, county and special district files with the State Auditor every year.', see: { href: '/places', label: 'Look up a place' } },
   local_account_detail: { what: 'A closer look at a few kinds of income in those same reports, such as fines and money the state shares with cities and counties.', see: { href: '/places', label: 'Look up a place' } },
   school_finance: { what: 'What every school district took in, spent and saved, how many students it had, and how many people it employed.', see: { href: '/places', label: 'Look up a school district' } },
+  teacher_pay: { what: "The state's yearly count of what full-time classroom teachers are paid on average, with and without extra contracts, and what their benefits cost." },
   school_elections: { what: 'The levies and bonds that school districts asked voters to approve, and how the votes came out.' },
   student_results: { what: "The state's own numbers on test scores, attendance and graduation for each district." },
   national_test: { what: 'A national test given to a sample of students in every state, sometimes called the Nation\'s Report Card. It lets you compare Washington with the country.' },

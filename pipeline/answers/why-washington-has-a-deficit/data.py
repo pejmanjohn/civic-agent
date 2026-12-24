@@ -96,6 +96,7 @@ SCHOOLS = """
     SELECT SUM(CASE period WHEN '2024-25' THEN value ELSE -value END) FROM figures
     WHERE government_id LIKE 'school:%' AND measure_id = 'school_spending' AND category = ? AND period IN ('2018-19', '2024-25')
 """
+DISTRICTS_ON = "SELECT SUM(value) FROM figures WHERE government_id LIKE 'school:%' AND measure_id = 'school_spending' AND category = ? AND period = '2018-19'"
 DISTRICTS_TYPE = "SELECT SUM(value) FROM figures WHERE government_id LIKE 'school:%' AND measure_id = 'school_spending_by_type' AND category = '' AND period = '2024-25'"
 DISTRICTS_PAY = DISTRICTS_TYPE.replace("category = ''", "(category LIKE 'Salaries of %' OR category = 'Employee benefits')")
 STUDENTS = "SELECT SUM(value) FROM figures WHERE measure_id = 'school_enrollment_k12' AND category = '' AND government_id LIKE 'school:%' AND period = ?"
@@ -141,6 +142,7 @@ def build(db: Database) -> PageData:
     state = {**closed, "unit": "percent"}
     detail = {"unit": "percent", "source_id": "state_spending_detail", "status": "final", "period": "2017-19 to 2023-25"}
     district = {"unit": "percent", "source_id": "school_finance", "status": "final", "period": "2018-19 to 2024-25"}
+    pay = {"unit": "percent", "source_id": "teacher_pay", "status": "final", "period": "2018-19 to 2024-25"}
     jobs = {"unit": "count", "source_id": "school_finance", "status": "final", "period": "2019-20 to 2025-26"}
 
     def more(measure, start, end, **kind):
@@ -177,13 +179,26 @@ def build(db: Database) -> PageData:
         "sped_share": db.figure(f"SELECT 100.0 * (({ONE}) - ({ONE})) / (({ONE}) - ({ONE}))",
                                 *[p for m, c in (("outlook_agency_spending", "Special Education"), ("outlook_actual_spending", "Public schools"))
                                   for y in ("FY2025", "FY2019") for p in (m, c, y)], **{**state, "source_id": "state_spending_detail", "period": "2019 to 2025"}),
+        "sped_students": more("special_education_students", "2019-20", "2024-25", **{**state, "period": "2019-20 to 2024-25"}),
         "jump_2019": db.figure(f"SELECT 100.0 * (({ONE}) / ({ONE}) - 1)", "outlook_actual_spending", "Public schools", "FY2019",
                                "outlook_actual_spending", "Public schools", "FY2018", **{**state, "period": "2018 to 2019"}),
         "teachers_lost": db.figure(f"SELECT ({STAFF}) - ({STAFF})", "Teachers", "2019-20", "Teachers", "2025-26", **jobs),
         "specialists_added": added_jobs("Other professional staff, including counselors and nurses"),
         "support_added": added_jobs("Support staff, including aides, drivers and cooks"),
-        "admin_share": db.figure(f"SELECT 100.0 * (({SCHOOLS}) + ({SCHOOLS})) / ({SCHOOLS})", *ADMINISTRATION, "", **district),
-        "teaching_share": db.figure(f"SELECT 100.0 * ({SCHOOLS}) / ({SCHOOLS})", "Teaching", "", **district),
+        # Cents of every extra dollar. A percent here read like the size of a raise.
+        "admin_share": db.figure(f"SELECT 100.0 * (({SCHOOLS}) + ({SCHOOLS})) / ({SCHOOLS})", *ADMINISTRATION, "", **{**district, "unit": "count"}),
+        "teaching_share": db.figure(f"SELECT 100.0 * ({SCHOOLS}) / ({SCHOOLS})", "Teaching", "", **{**district, "unit": "count"}),
+        "teaching_before": db.figure(f"SELECT 100.0 * ({DISTRICTS_ON}) / ({DISTRICTS_ON})", "Teaching", "", **{**district, "period": "2018-19"}),
+        "teachers_lost_share": db.figure(f"SELECT 100.0 * (1 - ({STAFF}) / ({STAFF}))", "Teachers", "2025-26", "Teachers", "2019-20", **{**jobs, "unit": "percent"}),
+        # Teacher pay.
+        "pay_up": more("teacher_pay", "2018-19", "2024-25", **pay),
+        "pay_inflation": more("cpi_us", "2018-19", "2024-25", **{**pay, "source_id": "prices_and_incomes"}),
+        "pay_then": db.figure(ONE, "teacher_pay", "", "2017-18", **{**pay, "unit": "usd", "period": "2017-18"}),
+        "pay_now": db.figure(ONE, "teacher_pay", "", "2024-25", **{**pay, "unit": "usd", "period": "2024-25"}),
+        "benefits_up": more("teacher_benefits", "2017-18", "2024-25", **{**pay, "period": "2017-18 to 2024-25"}),
+        "pay_jump": more("teacher_pay", "2017-18", "2018-19", **{**pay, "period": "2017-18 to 2018-19"}),
+        "pay_long": more("teacher_pay", "2017-18", "2024-25", **{**pay, "period": "2017-18 to 2024-25"}),
+        "inflation_long": more("cpi_us", "2017-18", "2024-25", **{**pay, "source_id": "prices_and_incomes", "period": "2017-18 to 2024-25"}),
         "admins": staff_share("Principals and administrators", "2019-20"),
         # State government.
         "jobs_up": more("state_fte", "FY2019", "FY2025", **{**state, "period": "2019 to 2025"}),
@@ -306,6 +321,12 @@ def build(db: Database) -> PageData:
     pieces.append(Point("Everything else", rest))
     if figures["schools_up"].value - figures["prices_up"].value > 8:
         raise AnswerError("school spending rose much faster than prices; rewrite why")
+    if 100 * (1 - db.value(STUDENTS, "2025-26") / db.value(STUDENTS, "2019-20")) < figures["teachers_lost_share"].value + 1:
+        raise AnswerError("students no longer fell by clearly more than teaching jobs")
+    if not 0 < figures["pay_up"].value - figures["pay_inflation"].value < 8:
+        raise AnswerError("teacher pay no longer rose a little faster than inflation")
+    if figures["sped_students"].value > 6:
+        raise AnswerError("students in special education grew faster; rewrite why it costs more")
     activities = [r["category"] for r in db.rows("SELECT DISTINCT category FROM figures WHERE measure_id = 'school_spending' AND category <> ''")]
     districts = ranked(Point(ACTIVITY.get(c, c), 100 * db.value(SCHOOLS, c) / db.value(SCHOOLS, ""), highlight=c in ADMINISTRATION,
                              part_of="Administration" if c in ADMINISTRATION else "") for c in activities)
@@ -353,6 +374,13 @@ def build(db: Database) -> PageData:
             "bars", "Where school districts' extra spending went, 2018-19 to 2024-25", "percent",
             [Series("Share of the increase", districts)], ["school_finance"],
             note="School activities include sports. Payments to other districts are counted with teaching. Construction is not included."),
+        "teachers": Chart(
+            "lines", "Average pay for a full-time teacher", "usd",
+            [db.series("Average pay", "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'teacher_pay' AND period <= '2024-25' ORDER BY period"),
+             db.series("If it had kept up with inflation", f"SELECT c.period, c.value / ({ONE}) * ({ONE}) FROM figures c WHERE c.government_id = 'wa' "
+                       "AND c.measure_id = 'cpi_us' AND c.period_type = 'school_year' AND c.period BETWEEN '2017-18' AND '2024-25' ORDER BY c.period",
+                       "cpi_us", "", "2017-18", "teacher_pay", "", "2017-18")],
+            ["teacher_pay", "prices_and_incomes"], noun="School year", note="Classroom teachers in public schools, with extra contracts and without benefits. The second line is 2017-18 pay raised by US inflation."),
         "growth": Chart(
             "bars", "Percent change from 2019 to 2025", "percent",
             [Series("Change", [
