@@ -1,2 +1,3 @@
 export const displayName = "Public Money";
-export const publicBase = "http://127.0.0.1:8797";
+/** Links in results always point at the public site, including during local development. */
+export const publicBase = "https://civic.sh";

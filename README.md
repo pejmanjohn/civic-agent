@@ -1,5 +1,7 @@
 # Public Money
 
+**[civic.sh](https://civic.sh)**
+
 Plain answers to the questions Washington residents have about public money, worked out from official records.
 
 - Why is Washington in a budget deficit?
@@ -12,7 +14,7 @@ Government sites publish the numbers, but they are hard to find, hard to read, a
 There are two ways to use it.
 
 - **The website** answers questions that have already been worked out and checked. It has a page for each city, county and school district, a compare tool, and a search of who the state pays. It has no chat box and runs no AI.
-- **The MCP server** lets you add the same data to Claude, ChatGPT or another AI agent and ask your own questions. See [mcp/README.md](mcp/README.md).
+- **The MCP server** lets you add the same data to Claude, ChatGPT or another AI agent and ask your own questions. The address is `https://civic.sh/mcp` and it needs no key. See [mcp/README.md](mcp/README.md).
 
 This is an independent project. It is not a government website.
 
@@ -55,4 +57,10 @@ This repository began as Civic Agent, a set of skills that taught AI agents how 
 
 ## License
 
-The code is under the [MIT License](LICENSE). The government records behind the data are public and are not ours to license.
+You may copy, change and share all of this.
+
+- **Code.** [MIT License](LICENSE).
+- **Writing and charts.** [CC BY 4.0](licenses/CC-BY-4.0.txt). Credit Public Money and link to the page.
+- **Our copies of the data.** [CC0](licenses/CC0-1.0.txt). No conditions.
+
+The original government records are not ours to license. [licenses/README.md](licenses/README.md) says which part is which.

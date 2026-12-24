@@ -1,6 +1,6 @@
 ---
 /* What this is, who checks it, and how to say it is wrong. */
-import { correctionUrl, privateUrl, questionUrl, site } from '../../site.config.ts';
+import { correctionUrl, licenseUrl, privateUrl, questionUrl, site } from '../../site.config.ts';
 import QA from '../components/QA.astro';
 import { answers, load, sources } from '../data.ts';
 import Page from '../layouts/Page.astro';
@@ -56,6 +56,13 @@ const privacy = load<{ vendor_privacy: { removed: number } }>('manifest.json').v
         <p class="dek">The site has checks of its own. If the numbers on a page do not match the data, they refuse the page, whoever wrote it.</p>
         <p class="dek">You need a GitHub account for all three. It is free. What you write there is public, and so is the name on your account.</p>
         <p class="dek">If the official record is wrong, only the agency that published it can correct it. Each <a href="/sources">source page</a> links to the original.</p>
+      </div>
+    </section>
+    <section class="story s12 split" id="reuse">
+      <h2 class="qa m"><span class="q">Can I use this?</span> <span class="a">Yes. Copy it, quote it, build on it.</span></h2>
+      <div>
+        <p class="dek">You may reuse the words and charts anywhere, even to make money. Say they came from {site.name}, link to the page, and say so if you changed them. That is a <a href={licenseUrl('CC-BY-4.0.txt')}>Creative Commons license</a>.</p>
+        <p class="dek">Our copies of the numbers come with <a href={licenseUrl('CC0-1.0.txt')}>no conditions</a>. The code is <a href={`${site.repo}/blob/main/LICENSE`}>free to use</a> too. The original records belong to the public, and each <a href="/sources">source page</a> links to them.</p>
       </div>
     </section>
     <section class="story s12 split" id="private">

@@ -1,6 +1,6 @@
 # Public Money MCP server
 
-The Worker serves the built website and a public, read-only MCP endpoint at `/mcp`. Both use the same Washington public finance snapshot. There is no API key. The display name and base URL live in [src/config.ts](src/config.ts). The checked-in URL is for local use.
+The Worker serves the built website and a public, read-only MCP endpoint at `/mcp`. Both use the same Washington public finance snapshot. There is no API key. The public address is `https://civic.sh/mcp`. The display name and base URL live in [src/config.ts](src/config.ts). Links in results always point to civic.sh, including during local development.
 
 ## Run locally
 
@@ -22,14 +22,14 @@ Open <http://127.0.0.1:8797/>. The MCP endpoint is `http://127.0.0.1:8797/mcp`. 
 
 ## Connect a client
 
-For hosted clients, use the final public HTTPS URL with the full `/mcp` path. The loopback URL works for clients on the same machine. Hosted services cannot reach it directly. Workspace policies may restrict custom connectors.
+Use `https://civic.sh/mcp`. For a local server, use `http://127.0.0.1:8797/mcp` from a client on the same machine. Hosted services cannot reach that one. Workspace policies may restrict custom connectors.
 
 - **[Claude](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)**. Open Connectors, select **+ Add** and **Add custom connector**, enter the name and HTTPS URL, then add it without authentication. An organization owner may need to add the web connector in Organization settings first.
 - **[ChatGPT](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt/)**. Open [Plugins](https://chatgpt.com/plugins), select **+** and **Add custom MCP server**. Enter a name and description, set Connection to the public URL and choose no authentication. Review the warning and select **Create as a plugin**. Check that all seven tools appear.
-- **[Claude Code](https://code.claude.com/docs/en/mcp)**. Run the command below and check the connection with `/mcp`. Replace the local URL with the HTTPS URL for a hosted install.
+- **[Claude Code](https://code.claude.com/docs/en/mcp)**. Run the command below and check the connection with `/mcp`.
 
 ```sh
-claude mcp add --transport http public-money http://127.0.0.1:8797/mcp
+claude mcp add --transport http public-money https://civic.sh/mcp
 ```
 
 The [Cloudflare stateless handler](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/) creates a fresh SDK v2 server per request. [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) clients use `server/discover` without a session. The same endpoint accepts legacy initialization for previous clients.
@@ -146,16 +146,36 @@ SQL input is limited to 2,400 characters, 240 tokens, 24 opening parentheses, 30
 
 [The loader](scripts/load.mjs) streams inserts of at most 80,000 bytes into two local Miniflare databases. It builds the search catalogue, slice counts, filing flags and payment summaries from the snapshot. The [reviewed names](../pipeline/sources/state_payments/vendor_aliases.json) match the pipeline's annual vendor figures. The loader checks table counts, payment counts and total cents in both copies. It reports used bytes. Local SQLite files can retain free pages from earlier loads.
 
-[Cloudflare's D1 limits](https://developers.cloudflare.com/d1/platform/limits/) are 100,000 bytes per SQL statement, 100 bound parameters per statement, 5 GB per import and 500 MB per free database or 10 GB per paid database. Check the resulting database size including indexes. `cf d1 raw --local` works for spot checks. `cf d1 query` targets small remote queries. Use the [bulk import API](https://developers.cloudflare.com/d1/best-practices/import-export-data/) for a full snapshot.
+[Cloudflare's D1 limits](https://developers.cloudflare.com/d1/platform/limits/) are 100,000 bytes per SQL statement, 100 bound parameters per statement, 5 GB per import and 500 MB per free database or 10 GB per paid database. Check the resulting database size including indexes. `cf d1 raw --local` works for spot checks.
+
+## Publish
+
+Only a maintainer signed in to the project's Cloudflare account can publish. Merging a pull request does not publish anything.
+
+The Worker is named `public-money`. It answers for `civic.sh` and no other hostname. Other sites, such as grads.civic.sh, run as separate Workers in the same zone. Do not add a wildcard route, change a setting for the whole zone, or send a security header with `includeSubDomains`.
+
+**When only words, charts or code changed**, build the site and deploy. If an answer changed, load new data too, because the MCP server reads answers from the database.
 
 ```sh
-npm run load -- --export
+python3 ../pipeline/check_privacy.py
+(cd ../site && npm run build)
+npm run deploy -- --dry-run
+npm run deploy
 ```
 
-This command only writes `.local/import.sql`. It contains no reset statements. To import remotely in a future release, use a new empty D1 database. Provide `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID` and a D1 edit token in `CLOUDFLARE_API_TOKEN` through a secure environment. The following command writes to that remote database. It does not deploy the Worker.
+**When the data or an answer changed**, load two new databases first. The live ones keep serving until the deploy.
 
-```sh
-npm run load -- --remote
-```
+1. Create them. The loader accepts only names that start with `public-money-`.
 
-The loader targets one empty database per remote invocation. Use the same snapshot for two independent databases, passing each target as `D1_DATABASE_ID` in turn. The loader verifies the upload checksum and polls D1 for completion. If interrupted, inspect the import status before retrying. Verify both remote counts before switching traffic. Set the final HTTPS base URL and build with distinct `D1_DATABASE_ID` (lookups) and `D1_SQL_ID` (analytics). Leave both unset during local development. Check that the site build is present and that figure links reach the intended page.
+   ```sh
+   npx cf d1 create --name public-money-lookups-2027-01-15 --primary-location-hint wnam
+   npx cf d1 create --name public-money-queries-2027-01-15 --primary-location-hint wnam
+   ```
+
+2. Load both at once, each with its own id. The loader uses the CLI's sign-in and needs no separate token. It refuses a database that holds anything else, continues where it stopped if you run it again, and finishes by checking every count and the total payment dollars.
+
+   ```sh
+   npm run load -- --remote <id>
+   ```
+
+3. Put both ids in [cloudflare.config.ts](cloudflare.config.ts), then build and deploy as above. Keep the previous pair until the new one has been checked. To go back, restore the old ids and deploy again.

@@ -171,12 +171,16 @@ function server(env: Env, key: string, connector: boolean) {
   return mcp;
 }
 
-const origin = new URL(publicBase);
-const allowed = origin.protocol === "http:" ? ["localhost", "127.0.0.1"] : [origin.hostname];
+const publicHost = new URL(publicBase).hostname;
+const allowed = [publicHost, "localhost", "127.0.0.1"];
 const connectorOrigins = ["https://claude.ai", "https://chatgpt.com"];
 
 async function handle(request: Request, env: Env, ctx: ExecutionContext) {
   const url = new URL(request.url);
+  if (url.protocol === "http:" && url.hostname === publicHost) {
+    url.protocol = "https:";
+    return Response.redirect(url.href, 308);
+  }
   if (!["/mcp", "/mcp/"].includes(url.pathname)) return env.ASSETS.fetch(request);
   const { key, connector } = clientLimit(request.headers);
   if (!(await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success)

@@ -1,15 +1,20 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, openAsBlob, createReadStream, createWriteStream, readFileSync } from "node:fs";
-import { once } from "node:events";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { Miniflare } from "miniflare";
 import { localId, sqlId, state } from "./local.ts";
 
 const mode = process.argv[2];
-if (process.argv.length > 3 || ![undefined, "--fixture", "--remote", "--export", "--answers"].includes(mode))
-  throw new Error("Use no flag, --fixture, --answers, --export or --remote.");
+const target = process.argv[3];
+if (
+  process.argv.length > (mode === "--remote" ? 4 : 3) ||
+  ![undefined, "--fixture", "--remote", "--answers"].includes(mode)
+)
+  throw new Error("Use no flag, --fixture, --answers or --remote <database id>.");
 const path = mode === "--fixture" ? ".local/fixture.db" : "../build/public-money.db";
 const db = new DatabaseSync(path, { readOnly: true });
 const snapshot = JSON.parse(
@@ -166,29 +171,23 @@ function* statements(local) {
   yield "CREATE INDEX series_notes ON notes(measure_id,category,kind,period,government_id)";
   yield "CREATE TABLE price_indexes(kind TEXT,period TEXT,cpi REAL,status TEXT,note TEXT,PRIMARY KEY(kind,period)) WITHOUT ROWID";
   if (snapshot.prices.length)
-    yield (
-      "INSERT INTO price_indexes VALUES " +
-      snapshot.prices.map((p) => "(" + p.map(literal).join(",") + ")").join(",")
-    );
+    yield "INSERT INTO price_indexes VALUES " +
+      snapshot.prices.map((p) => "(" + p.map(literal).join(",") + ")").join(",");
   yield "CREATE TABLE answers(slug TEXT PRIMARY KEY,summary TEXT NOT NULL,document TEXT NOT NULL,body TEXT)";
   yield* answerStatements;
   yield "CREATE TABLE vendor_pages(vendor TEXT PRIMARY KEY,slug TEXT NOT NULL) WITHOUT ROWID";
   const slugs = Object.entries(snapshot.slugs);
   for (let i = 0; i < slugs.length; i += 200)
-    yield (
-      "INSERT INTO vendor_pages VALUES " +
+    yield "INSERT INTO vendor_pages VALUES " +
       slugs
         .slice(i, i + 200)
         .map(([n, s]) => `(${literal(n)},${literal(s)})`)
-        .join(",")
-    );
+        .join(",");
   yield "CREATE TABLE vendor_aliases(raw_vendor TEXT PRIMARY KEY, vendor TEXT NOT NULL)";
   if (mode !== "--fixture")
     for (const { display_name, raw_names } of groups)
-      yield (
-        "INSERT INTO vendor_aliases VALUES " +
-        raw_names.map((name) => `(${literal(name)},${literal(display_name)})`).join(",")
-      );
+      yield "INSERT INTO vendor_aliases VALUES " +
+        raw_names.map((name) => `(${literal(name)},${literal(display_name)})`).join(",");
   yield "ALTER TABLE vendors ADD COLUMN vendor TEXT";
   yield "UPDATE vendors SET vendor=coalesce((SELECT vendor FROM vendor_aliases WHERE raw_vendor=vendors.name),name)";
   yield "CREATE INDEX grouped_vendor ON vendors(vendor)";
@@ -243,6 +242,31 @@ function* statements(local) {
     AND f.period_type='fiscal_year' AND f.period='FY'||y.fiscal_year`;
 }
 
+// Compare a loaded copy with the snapshot. `value` runs one query and returns its column n.
+async function verify(value) {
+  const same = async (sql, expected, problem) => {
+    if ((await value(sql)) !== expected) throw new Error(problem);
+  };
+  for (const [table, count] of Object.entries(counts))
+    await same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
+  await same("SELECT count(*) n FROM payments", counts.payment_rows, "Payments view is incomplete.");
+  await same("SELECT count(*) n FROM answers", snapshot.pages.length, "Incomplete answer catalogue.");
+  const cents = "SELECT sum(cast(round(amount*100) AS INTEGER)) n FROM payment_rows";
+  await same(cents, db.prepare(cents).get().n, "Payment dollars changed during import.");
+  for (const table of [
+    "payments_by_year",
+    "payments_by_agency",
+    "payments_by_category",
+    "payments_by_vendor",
+    "vendor_totals",
+  ])
+    await same(
+      `SELECT coalesce(sum(row_count),0) n FROM ${table}`,
+      counts.payment_rows,
+      `Wrong payment count in ${table}`,
+    );
+}
+
 async function localLoad() {
   const mf = new Miniflare({
     resourcePersistencePath: `${state}/v3`,
@@ -286,28 +310,8 @@ async function localLoad() {
           }
         }
         if (batch.length) await d1.batch(batch);
-        for (const [table, count] of Object.entries(counts)) {
-          const actual = await d1.prepare(`SELECT count(*) n FROM ${table}`).first("n");
-          if (actual !== count) throw new Error(`Wrong row count for ${table}`);
-        }
-        const joined = await d1.prepare("SELECT count(*) n FROM payments").first("n");
-        if (joined !== counts.payment_rows) throw new Error("Payments view is incomplete.");
-        if ((await d1.prepare("SELECT count(*) n FROM answers").first("n")) !== snapshot.pages.length)
-          throw new Error("Incomplete answer catalogue.");
-        const cents = "SELECT sum(cast(round(amount*100) AS INTEGER)) cents FROM payment_rows";
-        if ((await d1.prepare(cents).first("cents")) !== db.prepare(cents).get().cents)
-          throw new Error("Payment dollars changed during import.");
-        for (const table of [
-          "payments_by_year",
-          "payments_by_agency",
-          "payments_by_category",
-          "payments_by_vendor",
-          "vendor_totals",
-        ]) {
-          const n = await d1.prepare(`SELECT coalesce(sum(row_count),0) n FROM ${table}`).first("n");
-          if (n !== counts.payment_rows) throw new Error(`Wrong payment count in ${table}`);
-        }
-        console.log("Verified local D1", counts, "payment cents", db.prepare(cents).get().cents);
+        await verify((sql) => d1.prepare(sql).first("n"));
+        console.log("Verified local D1", counts);
         console.log("Database bytes", (await d1.prepare("SELECT 1").all()).meta.size_after);
       }),
     );
@@ -316,60 +320,92 @@ async function localLoad() {
   }
 }
 
-async function exportFile(file) {
-  mkdirSync(".local", { recursive: true });
-  const out = createWriteStream(file);
+// Group inserts into requests of about a megabyte. Slow statements get a request each.
+function* requests() {
+  let group = [];
+  let bytes = 0;
   for (const sql of statements(false)) {
-    if (!out.write(sql + ";\n")) await once(out, "drain");
+    const insert = sql.startsWith("INSERT INTO") && !sql.includes(" SELECT ");
+    if (group.length && (!insert || bytes + sql.length > 1_000_000)) {
+      yield group;
+      group = [];
+      bytes = 0;
+    }
+    group.push(sql);
+    bytes += sql.length;
+    if (!insert) {
+      yield group;
+      group = [];
+      bytes = 0;
+    }
   }
-  out.end();
-  await once(out, "finish");
-  if (out.bytesWritten > 5_000_000_000) throw new Error("SQL exceeds D1 import limit.");
-  console.log("SQL bytes", out.bytesWritten, counts);
+  if (group.length) yield group;
 }
 
-// D1 bulk import requires an empty target. Never send local reset statements.
-async function remoteLoad(file) {
-  const { CLOUDFLARE_ACCOUNT_ID: account, D1_DATABASE_ID: id, CLOUDFLARE_API_TOKEN: token } = process.env;
-  if (!account || !id || id === localId || !token) throw new Error("Set remote D1 credentials first.");
-  const agent = { "User-Agent": "civic-data-client/1.0" };
-  async function request(action, payload) {
-    const response = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${account}/d1/database/${id}/import`,
-      {
-        method: "POST",
-        redirect: "error",
-        headers: { ...agent, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ action, ...payload }),
-      },
+// Load one new database through the Cloudflare CLI's own sign-in. Each request commits with its
+// step number, so a stopped load continues where it left off. A database holding anything else is
+// refused, because the same account can hold unrelated databases.
+async function remoteLoad(id) {
+  if (!/^[0-9a-f-]{36}$/.test(id ?? "") || id === localId || id === sqlId)
+    throw new Error("Give the id of a remote D1 database.");
+  const cf = (...args) =>
+    JSON.parse(
+      execFileSync("cf", ["d1", ...args], {
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+        stdio: ["ignore", "pipe", "pipe"],
+      }),
     );
-    const { success, result } = await response.json();
-    if (!response.ok || !success || result.status === "error" || result.success === false)
-      throw new Error(`D1 ${action} failed`);
-    return result;
+  const { name } = cf("get", id);
+  if (!name?.startsWith("public-money-")) throw new Error("Refusing to load a database named " + name);
+  const folder = mkdtempSync(join(tmpdir(), "public-money-"));
+  const send = (list) => {
+    const file = join(folder, "request.json");
+    writeFileSync(file, JSON.stringify(list.map((sql) => ({ sql }))));
+    return cf("query", id, "--batch:file", file).map((r) => r.results);
+  };
+  const value = (sql) => send([sql])[0][0].n;
+  const hash = createHash("sha256");
+  let total = 0;
+  for (const group of requests()) {
+    for (const sql of group) hash.update(sql + ";");
+    total++;
   }
-  const hash = createHash("md5");
-  for await (const chunk of createReadStream(file)) hash.update(chunk);
-  const etag = hash.digest("hex");
-  const { upload_url, filename } = await request("init", { etag });
-  const upload = await fetch(upload_url, { method: "PUT", headers: agent, body: await openAsBlob(file) });
-  if (!upload.ok || upload.headers.get("ETag")?.replaceAll('"', "") !== etag)
-    throw new Error("Upload failed.");
-  let result = await request("ingest", { etag, filename });
-  while (result.status !== "complete") {
-    if (!result.at_bookmark) throw new Error("Check D1 import status.");
-    await delay(1500);
-    result = await request("poll", { current_bookmark: result.at_bookmark });
+  const version = hash.digest("hex");
+  const held = send([
+    "SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE '\\_cf%' ESCAPE '\\'",
+  ])[0];
+  if (!held.length) send(["CREATE TABLE load_steps(step INTEGER PRIMARY KEY, version TEXT NOT NULL)"]);
+  else if (!held.some((t) => t.name === "load_steps")) throw new Error(name + " is not empty.");
+  else if (value(`SELECT count(*) n FROM load_steps WHERE version<>'${version}'`))
+    throw new Error(name + " holds part of another snapshot. Start with a new database.");
+  const finished = () => value("SELECT coalesce(max(step),0) n FROM load_steps");
+  let done = finished();
+  let step = 0;
+  try {
+    for (const group of requests()) {
+      if (++step <= done) continue;
+      const list = [...group, `INSERT INTO load_steps VALUES(${step},'${version}')`];
+      for (let attempt = 1; done < step; attempt++) {
+        try {
+          send(list);
+          done = step;
+        } catch (error) {
+          if (attempt === 4) throw new Error(`Step ${step} failed. ${String(error.stderr).slice(0, 600)}`);
+          await delay(attempt * 3000);
+          done = finished();
+        }
+      }
+      if (step % 20 === 0 || step === total) console.log(name, step, "of", total);
+    }
+    await verify(value);
+    send(["DROP TABLE load_steps"]);
+    console.log("Verified", name, counts);
+  } finally {
+    rmSync(folder, { recursive: true });
   }
-  console.log("D1 import complete. Verify remote counts before switching traffic.");
 }
 
-if (mode === "--export" || mode === "--remote") {
-  const file = ".local/import.sql";
-  await exportFile(file);
-  if (mode === "--remote")
-    await remoteLoad(file).catch(() => {
-      throw new Error("Remote import failed. Check D1 status before retrying.");
-    });
-} else await localLoad();
+if (mode === "--remote") await remoteLoad(target);
+else await localLoad();
 db.close();

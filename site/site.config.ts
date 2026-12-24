@@ -1,4 +1,4 @@
-/* The one place for the site's name and public address. Neither is final.
+/* The one place for the site's name and public address.
    Set SITE_ADDRESS when you build to try another address without editing this file. */
 const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
 
@@ -7,7 +7,7 @@ const repo = 'https://github.com/pejmanjohn/civic-agent';
 
 export const site = {
   name: 'Public Money',
-  address: (env.SITE_ADDRESS ?? 'https://publicmoney.example').replace(/\/$/, ''),
+  address: (env.SITE_ADDRESS ?? 'https://civic.sh').replace(/\/$/, ''),
   tagline: "Plain questions about Washington's public money, answered from official records.",
   description: 'Is crime going up? Are taxes? What did the money buy? Plain questions about public money in Washington State, answered over many years and after inflation.',
   repo,
@@ -36,3 +36,4 @@ export const questionUrl = form('question');
 /** Only the people who run the project can read what is sent here. */
 export const privateUrl = `${site.repo}/security/advisories/new`;
 export const editUrl = (slug: string) => `${site.repo}/edit/main/pipeline/answers/${slug}/page.md`;
+export const licenseUrl = (file: string) => `${site.repo}/blob/main/licenses/${file}`;

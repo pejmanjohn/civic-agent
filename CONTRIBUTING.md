@@ -11,8 +11,6 @@ You can help even if you have never used GitHub. [Report a mistake](https://gith
 3. Change the words. Keep names in braces such as `{cost}` where the number belongs. The site fills them in from the public records.
 4. Choose **Commit changes**, write a short description, and follow GitHub's prompts to propose the change and open a pull request. A pull request lets others check the edit before it appears on the site.
 
-If the folder still has only `answer.py`, use the correction form or edit the sentence inside its quotation marks. We are moving these pages to Markdown.
-
 ## Fix a number, source or chart
 
 Tell us which year, place, and unit you checked. A link to the official table and its page or row number helps us reproduce the result. For a chart, tell us which bar, line, or label looks wrong.
@@ -29,6 +27,8 @@ For a supporting statement, edit the link and claim under **Sources**. For an er
 - Compare the same time spans and definitions. Separate proposed budgets, approved budgets, payments and actual spending. Mark partial years. Never add a total to its parts.
 - Check for changes in reporting, missing years, inflation and population growth. Leave gaps visible. A change in spending alongside a change in results does not establish a cause.
 - Identify an organization only when the records support it. Keep possible personal names and uncertain payees under the shared label. Never try to identify someone from an amount.
+
+Your name stays on your change in the project's public history. By proposing a change, you agree to share it under [the same terms as the rest of the project](licenses/README.md).
 
 When people disagree, maintainers compare the cited records and calculations. They explain the decision in the pull request. If the evidence supports more than one reading, describe the difference. If a claim cannot be checked, leave it out. A new official record is a reason to reopen the discussion.
 
@@ -80,7 +80,5 @@ python3 pipeline/export_site.py
 For one question, run `python3 pipeline/answers.py home-care-payments`. To see the site locally after exporting, run `cd site && npm run dev`. The [site guide](site/README.md) and [MCP guide](mcp/README.md) cover more checks. The server tests use sample data.
 
 The build uses the [public payment file](pipeline/sources/state_payments/README.md) in a fresh checkout. Never upload `build/`, the original checkbook, a local database, withheld names or hashes of those names. Maintainers run `python3 pipeline/check_privacy.py` privately before publishing. Fork checks cannot compare prose with a private list of payees.
-
-Maintainers can preview the page migration with `python3 pipeline/convert_pages.py`. Add `--write` after all page edits are finished. The converter compares the old and new JSON for every question before replacing any original.
 
 For the older skill and plugin, see the [original contribution guide](docs/contributing-skills.md). Its checks run separately.

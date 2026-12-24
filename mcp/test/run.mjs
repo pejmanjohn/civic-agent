@@ -6,8 +6,7 @@ import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
 
 process.env.FIXTURE_TEST = "1";
-delete process.env.D1_DATABASE_ID;
-delete process.env.D1_SQL_ID;
+delete process.env.PUBLIC_MONEY_LIVE;
 execFileSync("python3", ["-B", "test/privacy_check.py"], { stdio: "inherit" });
 execFileSync("npm", ["run", "fixture"], { stdio: "inherit" });
 // Miniflare uses one client address for loopback. Keep each group within the real quota.

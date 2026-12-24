@@ -56,7 +56,7 @@ jobs:
         working-directory: site
         run: |
           npm run build || { echo "::error::Open the file named above. If you added a source, also describe it and add it to a group in site/src/lib/source-words.ts."; exit 1; }
-          npm run check:data && npm run check:pace || { echo "::error::Check the reported link, number or price comparison against the page's source."; exit 1; }
+          npm run check:data && npm run check:pace && npm run check:text || { echo "::error::Check the reported link, number or price comparison against the page's source."; exit 1; }
 
   mcp:
     name: MCP with sample data

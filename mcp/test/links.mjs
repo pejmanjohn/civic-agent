@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { pages } from "../src/routes.ts";
 import { publicBase } from "../src/config.ts";
 
+const served = process.env.TEST_SITE ?? "http://127.0.0.1:8797";
 const site = process.argv[2] ?? process.env.SITE_DIR ?? "../site/dist";
 const paths = new Map();
 const files = globSync(".cloudflare/state/v3/d1/*/*.sqlite").filter((f) => !f.endsWith("metadata.sqlite"));
@@ -51,7 +52,7 @@ async function check() {
     const url = queue.pop();
     try {
       const file = readFileSync(site + url.pathname + ".html");
-      const response = await fetch(url, { redirect: "manual" });
+      const response = await fetch(served + url.pathname + url.search, { redirect: "manual" });
       assert.equal(response.status, 200);
       const actual = Buffer.from(await response.arrayBuffer());
       if (!actual.equals(file)) throw new Error("content mismatch");
@@ -61,7 +62,7 @@ async function check() {
   }
 }
 await Promise.all(Array.from({ length: 8 }, check));
-const missing = await fetch(publicBase + "/unknown/address-for-link-check");
+const missing = await fetch(served + "/unknown/address-for-link-check");
 assert.equal(missing.status, 404);
 assert.ok(Buffer.from(await missing.arrayBuffer()).equals(readFileSync(site + "/404.html")));
 console.log({
