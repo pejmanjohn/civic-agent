@@ -1,7 +1,7 @@
 """What would help most: the checked statewide files, each place's missing squares, and records nobody has read again.
 
 `left`, `covering` and `says` serve `./civic show`. `write` makes build/site/wanted/<st>.json and us.json for the site and
-the Worker, and covers.json, which says what kinds of place each statewide file is for. mcp/src/wanted.ts makes the same item for any place that is not in these files. Keep the two alike.
+the Worker, and about.json: the kinds of place each statewide file is for, and the states with a light. mcp/src/wanted.ts makes the same item for any place that is not in these files. Keep the two alike.
 """
 from __future__ import annotations
 
@@ -225,7 +225,7 @@ def write(build: Path, ledger=None, live=None) -> None:
             count += len(found)
             best += found[:BEST]
     covers = {r["source"]: r["covers"].split("|") for state in registry.states() for r in rows(state)}
-    (folder / "covers.json").write_text(encode(covers), encoding="utf-8")
+    (folder / "about.json").write_text(encode({"covers": covers, "lit": sorted(lit.states)}), encoding="utf-8")
     best.sort(key=lambda i: (-i["score"], i["kind"], i["id"]))
     (folder / "us.json").write_text(encode(best[:BEST]), encoding="utf-8")
     print(f"Wrote {count:,} wanted records", flush=True)

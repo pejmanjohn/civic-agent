@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { Miniflare } from "miniflare";
-import { databases, localPair, state } from "./local.ts";
+import { databases, liveId, liveTables, localPair, state } from "./local.ts";
 import { indexNames } from "./names.mjs";
 
 const mode = process.argv[2];
@@ -408,12 +408,14 @@ async function localLoad() {
             mainModule: "load.js",
             modules: { "load.js": { type: "esm", contents: "export default {}" } },
           },
-          env: { DB: { type: "d1", id: localId }, ANALYTICS: { type: "d1", id: sqlId } },
+          env: { DB: { type: "d1", id: localId }, ANALYTICS: { type: "d1", id: sqlId }, LIVE: { type: "d1", id: liveId } },
         },
       },
     ],
   });
   try {
+    const live = await mf.getD1Database("LIVE");
+    await live.batch(liveTables.map((sql) => live.prepare(sql)));
     const databases = await Promise.all(
       (localId === sqlId ? ["DB"] : ["DB", "ANALYTICS"]).map((name) => mf.getD1Database(name)),
     );

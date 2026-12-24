@@ -61,7 +61,7 @@ class Wanted(unittest.TestCase):
         self.assertAlmostEqual(dark["id/taxes"]["score"], 3 * lit["id/taxes"]["score"], delta=1)
         self.assertEqual(lit["id/boise/laws"]["known"], "found")
         self.assertEqual(lit["id/boise/laws"]["where"], "https://boise.example/minutes")
-        self.assertEqual(made["covers"], {"id/taxes": ["county", "city"]})
+        self.assertEqual(made["about"], {"covers": {"id/taxes": ["county", "city"]}, "lit": ["id"]})
         self.assertEqual([i["score"] for i in made["us"]], sorted((i["score"] for i in made["us"]), reverse=True))
 
     def test_payments_and_sign_ins_are_never_offered_and_a_refusal_needs_a_person(self):
