@@ -73,7 +73,7 @@ def build(db: Database) -> PageData:
     records = {"source_id": "state_history"}
     detail = {"source_id": "state_spending_detail"}
     agencies = {"source_id": "state_agency_detail"}
-    year = {FIRST: "July 2018 to June 2019", LAST: "July 2024 to June 2025"}
+    year = {FIRST: "July 2018 to June 2019", "FY2020": "July 2019 to June 2020", LAST: "July 2024 to June 2025"}
 
     def spent(measure, category, period, **source):
         return db.figure(ONE, measure, category, period, unit="usd", period=year[period], **source)
@@ -111,9 +111,11 @@ def build(db: Database) -> PageData:
         "children_now": spent(AGENCY, "Children, Youth, and Families", LAST, **detail),
         "early_cents": db.figure(f"SELECT 100.0 * (({ONE}) - ({ONE})) / (({ONE}) - ({ONE}))", "main_account_programs", EARLY, LAST, "main_account_programs", EARLY, FIRST,
                                  AGENCY, "Children, Youth, and Families", LAST, AGENCY, "Children, Youth, and Families", FIRST, unit="count", period=SPAN, **agencies),
-        "early_all_then": spent("all_funds_programs", EARLY, FIRST, **agencies),
+        "early_all_then": spent("all_funds_programs", EARLY, "FY2020", **agencies),
+        "moved": db.figure(f"SELECT ({ONE}) - ({ONE})", AGENCY, "Economic Services Administration", FIRST, AGENCY, "Economic Services Administration", "FY2020",
+                           unit="usd", period="2019 to 2020", **detail),
         "early_all_now": spent("all_funds_programs", EARLY, LAST, **agencies),
-        "insurance": db.figure("SELECT SUM(amount) FROM payments WHERE agency = 'Children, Youth, and Families' AND subcategory = 'Insurance' AND fiscal_year = 2025",
+        "insurance": db.figure("SELECT SUM(amount) FROM payments WHERE agency = 'Children, Youth, and Families' AND vendor = 'DES RISK MGMT SELF INSUR CLAIM' AND fiscal_year = 2025",
                                unit="usd", period=year[LAST], source_id="state_payments"),
         "insurance_added": db.figure(ONE, "operating_dcyf_liability_premium", "", "2025-27", unit="usd", period="July 2025 to June 2027", source_id="state_operating_budget"),
         # Health, long-term care and the rest.
@@ -187,8 +189,8 @@ def build(db: Database) -> PageData:
     early = {y: (value("main_account_programs", EARLY, f"FY{y}"), value("all_funds_programs", EARLY, f"FY{y}")) for y in range(2019, 2026)}
     if not (early[2022][0] / early[2022][1] < 0.4 and early[2025][0] / early[2025][1] > 0.75):
         raise AnswerError("the main account no longer took over child care from other money after 2022")
-    if early[2025][1] / early[2019][1] < 3.5:
-        raise AnswerError("child care and preschool no longer about quadrupled with federal money included")
+    if early[2025][1] / early[2020][1] < 2.4 or figures["moved"].value > 0.1 * (early[2025][0] - early[2019][0]):
+        raise AnswerError("child care grew less, or the program that moved explains more of it")
     if value(AGENCY, "Mental Health", LAST) / value(AGENCY, "Mental Health", FIRST) < 1.7 or value(AGENCY, "Department of Health", LAST) < 3.5 * value(AGENCY, "Department of Health", FIRST):
         raise AnswerError("state hospitals or public health grew less than the page says")
     staff = "state_staff_by_agency"
@@ -278,7 +280,7 @@ def build(db: Database) -> PageData:
         "parts": Chart("steps", "How yearly spending from the state's main account grew from 2019 to 2025", "usd", [Series("Main account", steps)],
                        ["state_history", "state_spending_detail", "prices_and_incomes"],
                        note="Leaves out federal money. Rounded amounts may not add up exactly."),
-        "early": Chart("columns", "Main account spending on child care and preschool", "usd",
+        "early": Chart("columns", "What the children's department spent on child care and preschool from the main account", "usd",
                        [db.series("Main account", "SELECT SUBSTR(period, 3), value FROM figures WHERE government_id = 'wa' AND measure_id = 'main_account_programs' "
                                   "AND category = ? AND period BETWEEN ? AND ? ORDER BY period", EARLY, FIRST, LAST)],
                        ["state_agency_detail"], noun="Year ending in June", note="Not adjusted for inflation. Leaves out federal money."),

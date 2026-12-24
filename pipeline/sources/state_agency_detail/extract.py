@@ -24,6 +24,11 @@ STAFF, STAFF_PROGRAM = "Staffing/StaffHistory.aspx", "Staffing/StaffHistoryByAge
 CONTRACTS, PROGRAMS = "Spending/SpendHistObjectStatewide.aspx", "Spending/SpendHistFundAgency.aspx"
 MAIN = "Funds Subject to Outlook (NGF-O)"
 YEARS = [f"FY {y}" for y in range(2014, 2026)]
+TWICE = {
+    "Children, Youth, and Families": ["Children and Families Services", "Early Learning", "Juvenile Rehabilitation", "Program Support"],
+    "WA State Health Care Authority": ["Administration", "Mental Health", "Alcohol And Substance Abuse", "Medical Assistance", "Information Technology",
+                                       "Public Emp Benefits Administration", "School Employees Benefit Board"],
+}
 BIENNIA = ["2013-15", "2015-17", "2017-19", "2019-21", "2021-23", "2023-25"]
 # Headings in the statewide reports, in order. Each total comes before the agencies it covers.
 AREAS = ["Legislative", "Judicial", "Governmental Operations", "Other Human Services", "DSHS", "Natural Resources", "Transportation",
@@ -126,11 +131,14 @@ def main():
             add("university_staff_by_program", period, values[j], name)
 
     contracts, total = statewide(export(CONTRACTS, "Operating", "Professional Service Contracts"), BIENNIA)
+    # This report lists two agencies and then their programs, and its total counts both. Keep the agencies.
+    for programs_of in TWICE.values():
+        for name in programs_of:
+            total = [t - v for t, v in zip(total, contracts.pop(name))]
     printed = {r["period"]: float(r["value"]) for r in detail if r["measure_id"] == "state_spending_by_type" and r["category"] == "Professional contracts"}
     for j, period in enumerate(BIENNIA):
-        # The report by type is narrower. Fiscal WA does not say what it leaves out, so the two totals never share a sentence.
-        if not 1 <= float(total[j]) * 1000 / printed[period] < 1.17:
-            raise ValueError(f"{period}: contracts are too far from state_spending_detail")
+        if abs(float(total[j]) * 1000 - printed[period]) > 2000:
+            raise ValueError(f"{period}: contracts do not match state_spending_detail")
         for name, values in [*contracts.items(), ("", total)]:
             add("professional_contracts_by_agency", period, (values[j] * 1000).quantize(Decimal(".01")), name)
 
@@ -156,7 +164,7 @@ def main():
                         "sorted its staff into programs differently from then on, so compare 2023-25 with earlier years only for the total and with care for hospitals."),
         dict(id="professional_contracts_by_agency", source_id=SID, label="Professional contracts by agency", unit="usd", basis="filed_actual",
              definition="Fiscal WA Expenditure History by Object, Professional Service Contracts, operating money for two years. Consultants and other experts hired "
-                        "for a set task. The total is 9% to 16% higher than professional contracts in state_spending_by_type, a narrower report. The University of Washington changed accounting systems in mid-2023, so its 2023-25 amount may not be comparable."),
+                        "for a set task. Adds up to professional contracts in state_spending_by_type. The University of Washington changed accounting systems in mid-2023, so its 2023-25 amount may not be comparable."),
         dict(id="main_account_programs", source_id=SID, label="Main account spending by program", unit="usd", basis="filed_actual",
              definition="Fiscal WA Expenditure History by Agency, Funds Subject to Outlook (NGF-O), operating and capital. Agency and program. The programs of an "
                         "agency add up to outlook_agency_spending."),

@@ -55,7 +55,7 @@ Inflation was {inflation}, and there were {people} more residents.^ Spending out
 
 ^ Costs that are {inflation} higher for each person, for {people} more people, come to {keep_up} more in all.
 
-Counting federal money doesn't change the answer. All state spending rose the same {all_rose}, from {all_then} to {all_now}, and care grew the most.
+Counting federal money doesn't change the answer. The state's government funds, federal money included, also spent {all_rose} more, from {all_then} to {all_now}, and care grew the most.
 
 Spending also grew faster than the money the state collects. Since 2024 the state has spent more each year than it took in. See [why Washington has a budget deficit](/answers/why-washington-has-a-deficit).
 
@@ -72,13 +72,15 @@ Key: children_now
 
 @ 2024 to 2025: The main account takes over. The pandemic money ran out, and the program kept growing.
 
-**What changed?** Lawmakers passed the Fair Start for Kids Act in 2021 to make child care cheaper and easier to find. Families can earn more and still get help, and they pay less of the bill. The state pays child care providers more for each child.^
+**What changed?** Lawmakers passed the Fair Start for Kids Act in 2021 to make child care cheaper and easier to find. Families can earn more and still get help, and they pay less of the bill. The state pays child care providers more for each child.^ A small part of the rise is a program that moved here from another department in July 2019.^
 
-^ Counting federal money too, spending on child care and preschool went from {early_all_then} in 2019 to {early_all_now} in 2025. So this is not only a bill that moved from federal money to the main account.
+^ Counting federal money too, spending on child care and preschool went from {early_all_then} in 2020 to {early_all_now} in 2025. So this is not only a bill that moved from federal money to the main account.
 
-**What about lawsuits?** They were a small part of the growth through 2025. The bigger bill came in 2026, after the years this page covers. Lawmakers added {insurance_added}, nearly all of it one time.^ Court rulings have made it easier for people to sue over abuse they suffered as children in state care, even decades later. See [what lawsuits cost the state](/answers/what-lawsuits-cost-the-state).
+^ It helps families pay for child care. The department it came from spent {moved} less from the main account the next year, so the move explains no more than that.
 
-^ The money goes into the fund that pays people who sue the state. The department paid {insurance} into it in 2025. The 2026 amount was added to the department's two-year budget.
+**What about lawsuits?** They were a small part of the growth through 2025. The bigger bill came in 2026, after the years this page covers. Lawmakers added {insurance_added} for claims, nearly all of it one time.^ Court rulings have made it easier for people to sue over abuse they suffered as children in state care, even decades later. See [what lawsuits cost the state](/answers/what-lawsuits-cost-the-state).
+
+^ The money goes into the fund that pays people who sue the state. The department paid {insurance} into it in 2025. The 2026 amount was added to the department's two-year budget. The main account paid $952 million of it.
 
 **Will it keep growing?** Probably, but more slowly. In 2026 lawmakers canceled a plan to let in families with higher incomes, and cut what providers will be paid from July 2027.
 
@@ -87,7 +89,7 @@ Contents: Health and long-term care
 > More people need some of it, and each person costs more. The main account's spending on health coverage and long-term care went from {care_two_then} in 2019 to {care_two_now} in 2025.
 Key: care_two_now
 
-**Health coverage.** This is mostly Apple Health, Washington's name for Medicaid, which covers people with low incomes. The federal government pays for most of it. The main account's part went from {health_then} to {health_now}. The number of people covered jumped in the pandemic and has fallen since 2023, so it explains only a little. What rose is the cost of each person. The governor's office says people are using more care.^ Lawmakers also raised rates for mental health and drug treatment, and spending on that treatment more than doubled.
+**Health coverage.** This is mostly Apple Health, Washington's name for Medicaid, which covers people with low incomes. The federal government pays for most of it. The main account's part went from {health_then} to {health_now}. The number of people covered jumped in the pandemic and has fallen since 2023, so it explains only a little. What rose is the spending for each person. The governor's office says people are using more care.^ Lawmakers also raised rates for mental health and drug treatment, and spending on that treatment more than doubled.
 
 ^ The governor's office compares the two-year budgets for 2021-23 and 2025-27. It expects the number of people covered to be down by nearly 5% and spending for each of them to be up by nearly 44%.
 
@@ -120,9 +122,9 @@ Contents: Choice or not?
 > Both. Child care was a choice, and it is the main reason the children's department now costs {children_now} a year. The faster care in state mental hospitals was a court order.
 Key: children_now
 
-**Mostly a choice.** Child care, tax credits, shelter grants, college aid and higher rates for treatment. Lawmakers can cut these back.
+**Mostly a choice.** Child care, tax credits, shelter grants, college aid and higher rates for treatment. Lawmakers chose to expand these. Cutting them back can mean changing a law or a contract.
 
-**Mostly not a choice.** The state has to follow court orders, and it has to pay when it loses a lawsuit. The state constitution says paying for schools comes first. Debt has to be paid.
+**Mostly not a choice.** The state has to follow court orders, and it has to pay when it loses a lawsuit. The state constitution says paying for basic education comes first. Debt has to be paid.
 
 **In between.** A state can stay out of Medicaid. Once it joins, federal rules say who it has to cover and with what care. Medicaid pays for much of long-term care too.
 
@@ -167,9 +169,9 @@ Key: pay_cents
 
 This part counts all state spending, because the state doesn't sort the main account this way. State workers include nurses, professors and prison guards. The records don't show how many are managers.
 
-**Outside experts.** These are contracts with consultants, lawyers, computer specialists and others. They tripled, from {contracts_then} for the two years that ended in 2019 to {contracts_now} for the two that ended in 2025. The University of Washington reported about half of the rise, for medical care and research. Part of that may only be a change in how it was recorded.^ At other agencies contracts more than doubled. The biggest increases were for housing and other grants, public health, and lawyers for renters who face eviction, which a 2021 law pays for.
+**Outside experts.** These are contracts with consultants, lawyers, computer specialists and others. They tripled, from {contracts_then} for the two years that ended in 2019 to {contracts_now} for the two that ended in 2025. The University of Washington reported about half of the rise, for medical care and research. The university changed how it keeps its books in 2023, and we don't know how much that changed the numbers.^ At other agencies contracts more than doubled. The biggest increases were for housing and other grants, public health, and lawyers for renters who face eviction, which a 2021 law pays for.
 
-^ In the state's records the university's contracts went from {uw_then} to {uw_now}. Its own financial reports show what it pays for all outside services rising by about 50%. It changed accounting systems in 2023.
+^ In the state's records the university's contracts went from {uw_then} to {uw_now}. Its own financial reports show what it pays for all outside services rising by about 50%.
 
 **Was any of it wasted?** These records can't tell you. They show what the money paid for, not whether it was spent well. The State Auditor checks some programs each year and publishes what it finds.
 
@@ -210,14 +212,14 @@ Four quick questions. Every answer is on this page.
 - To find growth beyond inflation and population growth, we raise 2019 spending by the US consumer price index and by the number of residents, and subtract that from what was spent in 2025.
 - Care and other help for people is six agencies or parts of agencies: the Health Care Authority, the Department of Children, Youth, and Families, and four parts of the Department of Social and Health Services. It leaves out prisons and public health, which the state counts as human services too.
 - Jobs by agency, contracts by agency and spending by program come from the Legislature's records. The change in all state jobs comes from the state's yearly financial report. The two counts of jobs differ by less than 1%. The share of new university jobs at its hospitals compares two-year averages.
-- The two-year reports on contracts don't agree on the total. The one sorted by agency runs up to 16% higher than the one sorted by type of spending. We use the lower one for the total.
+- The report on contracts by agency lists two agencies and then their programs, and counts both in its total. We counted each once. The total then matches the report by type of spending.
 
 ## What we couldn't find
 
 - What the $367 million increase for food and cash help in 2025 was for.
 - What the state pays for each person in each program. Without that, we can't say how much of the growth is more people and how much is higher cost.
 - Counts of people served before 2020 that were measured the same way.
-- How much of the jump in the University of Washington's contracts is new spending, and how much is a change in how it was recorded.
+- How much of the jump in the University of Washington's contracts is new spending, and how much comes from its new accounting system.
 - Why state jobs in education fell in 2026.
 
 ## What this leaves out
@@ -305,6 +307,8 @@ Four quick questions. Every answer is on this page.
 
 ## Dates and other fixed labels
 
+- $952 million
+- July 2019
 - 2017-19
 - 2021-23
 - 2023-25
