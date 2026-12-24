@@ -264,6 +264,54 @@
     "unit": "usd"
   },
   {
+    "basis": "forecast",
+    "definition": "Projected ending balance. Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then.",
+    "id": "plan_2023_ending",
+    "label": "Money the 2023 outlook expected to be left each June",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Revised appropriations, after money agencies were expected not to spend. Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then.",
+    "id": "plan_2023_spending",
+    "label": "Spending the 2023 outlook expected",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Forecast revenue, with the 4.5% yearly growth that state law assumed after 2025. Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then.",
+    "id": "plan_2023_revenue",
+    "label": "Tax money the 2023 outlook expected",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "The rainy day fund and the pandemic reserve together. Not part of the ending balance. Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then.",
+    "id": "plan_2023_reserves",
+    "label": "Separate reserves the 2023 outlook expected each June",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Changes to FY 2025 in the outlooks for the 2024 and 2025 budgets, which start from the June 2023 outlook. Maintenance level is the cost of continuing current services under current law. Policy level is new decisions. Money left unspent is the change in expected reversions. The parts add up to the spending expected in June 2025, $37,731 million. The final figure was $37,728 million.",
+    "id": "over_plan_2025",
+    "label": "Why spending in the year ending June 2025 was above the 2023 plan",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Maintenance level changes to FY 2025 in the outlooks for the 2024 and 2025 budgets. Health care is low income health care and community behavioral health. Social and health services is the Department of Social and Health Services: long-term care, developmental disabilities, cash aid and state hospitals. The 2024 outlook has no separate line for the Department of Children, Youth, and Families.",
+    "id": "over_plan_2025_services",
+    "label": "Which services cost more than the 2023 plan expected in the year ending June 2025",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
     "basis": "proposed_budget",
     "definition": "Money carried into the period. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
     "id": "governor_opening",

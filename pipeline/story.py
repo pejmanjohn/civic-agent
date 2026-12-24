@@ -15,11 +15,11 @@ SHOWS = {
     "cover": "chart",      # the first slide: a chart under the question
     "level": "figure",     # an amount as the height of the slide
     "columns": "chart",    # one amount for each year
-    "gap": "chart",        # what came in beside what went out, in two years
+    "gap": "chart",        # what came in beside what went out, in two to four years
     "steps": "",           # how one amount becomes another: "- {figure}: words", "- less {figure}: words", ...
     "bars": "chart",       # a few amounts side by side, against one of them
     "dollar": "",          # one dollar cut into cents: "- {percent figure}: words", and "- rest: words"
-    "count": "figure",     # a small number as squares, out of a larger one
+    "count": "figure",     # a small number as squares, out of a larger one. "Unit: $100 million" makes each square that much
     "short": "figure",     # an amount missing, hanging below zero. "of" sets the scale
     "answer": "",          # the last slide
 }
@@ -27,7 +27,7 @@ SHOW = re.compile(r"\[(\w+)(?:: (\w+)(?: of (\w+))?)?\]")
 ROW = re.compile(r"(?:(less|plus) )?(?:\{(\w+)\}|rest)")
 # Lines that add to a slide, and the slides that take them.
 FIELDS = {
-    "Label": set(SHOWS) - {"dollar", "steps", "answer"},  # finishes the big number, or says what a chart shows
+    "Label": set(SHOWS) - {"steps", "answer"},   # finishes the big number, or says what a chart shows
     "Mark": {"columns", "bars", "gap"},          # the columns or bar the slide is about, or the two years to compare
     "Against": {"bars"},                         # the bar the marked one is held against
     "Rest": {"bars"},                            # words for the part beyond it
@@ -40,7 +40,9 @@ FIELDS = {
     "Ground": set(SHOWS) - {"cover", "answer"},  # ink or paper, when the story turns
 }
 TOP = ("Source", "Teaser", "Picture")
-NEEDS = {"cover": ["label"], "level": ["label"], "columns": ["label", "mark"], "gap": ["label", "mark"], "bars": ["label", "mark", "against", "rest"],
+# What one square of a count of money can stand for.
+EACH = {"$10 million": 1e7, "$100 million": 1e8, "$1 billion": 1e9}
+NEEDS = {"cover": ["label"], "level": ["label"], "columns": ["label"], "dollar": ["label"], "gap": ["label", "mark"], "bars": ["label", "mark", "against", "rest"],
          "count": ["label", "key", "unit", "ask", "of"], "short": ["label", "of"], "answer": ["text"]}
 
 
@@ -132,9 +134,9 @@ def check_story(story: dict, slides: list[dict], figures: dict, charts: dict, fa
                 if len(pair) != 2 or [p.label for p in pair[1].points] != labels:
                     fail(i, "A gap needs a chart with two series over the same years: what came in, then what went out.")
                 slide["mark"] = slide["mark"].split(", ")
-                if len(slide["mark"]) != 2:
-                    fail(i, "Mark: takes the two years to compare, such as 2022, 2025.")
-            elif show == "columns":
+                if not 2 <= len(slide["mark"]) <= 4:
+                    fail(i, "Mark: takes the years to compare, from two to four of them, such as 2022, 2025.")
+            elif show == "columns" and "mark" in slide:
                 marks = [p.label for p in charts[slide["chart"]].series[0].points if p.value < 0] if slide["mark"] == "below zero" else slide["mark"].split(", ")
                 slide["mark"] = marks
             elif "mark" in slide:
@@ -157,5 +159,11 @@ def check_story(story: dict, slides: list[dict], figures: dict, charts: dict, fa
             fail(i, "Offer three guesses under Ask:, one of them right.")
         if "ask" in slide and show == "steps" and "guesses" not in slide:
             fail(i, "Offer three guesses under Ask:, one of them right.")
-        if show == "count" and not (0 < round(figures[slide["figure"]].value) < round(figures[slide["of"]].value) <= 120 and " / " in slide["key"]):
-            fail(i, "Count up to 120 squares, and write Key: what a lit square is / what an unlit one is.")
+        if show == "count":
+            if figures[slide["of"]].unit == "usd":
+                if slide["unit"] not in EACH:
+                    fail(i, f"Unit: for money is what one square stands for: {', '.join(EACH)}.")
+                slide["each"] = EACH[slide["unit"]]
+            few, many = (figures[slide[key]].value / slide.get("each", 1) for key in ("figure", "of"))
+            if not (0 < few < many <= 120 and " / " in slide["key"]) or ("each" not in slide and round(few) < 1):
+                fail(i, "Count up to 120 squares, and write Key: what a lit square is / what an unlit one is.")

@@ -1,72 +1,61 @@
 Source: Washington State budget records, December 2026
-Teaser: The state spent {widest} more than it collected in a year. How much was left?
+Teaser: The state had {peak} left over in 2022. How much did lawmakers plan to keep?
 Picture: 7
 
-## Why is Washington in a budget deficit?
+## Why is Washington State in a budget deficit?
 [cover: left]
-Label: Left each June in the account where most state taxes go. The last two are forecasts.
+Label: Left over in the state's main account each June. The last two are forecasts.
 
-## The leftover money more than tripled.
-[level: peak]
-From: 2022
+## Since 2024 the state has spent more every year than it collected. That is a deficit.
+[gap: both]
+Label: Blue is how much more it spent.
+Mark: 2022, 2025
+How did it get here? It starts with two very good years.
+
+## In the pandemic people bought more things and more homes. Tax money poured in.
+[columns: poured]
+From: Collected 2022
 Ground: paper
-Label: left in the state's main account in June 2022
-Line: {left_2019} in June 2019
-Pandemic shopping and a housing boom brought in more tax money. Lawmakers also moved in most of the state's savings.
+Label: What the state collected each year
+Mark: 2021, 2022
+Many services were shut, and people had stimulus checks. The state taxes most things you buy, and home sales.
 
-## Then tax money slowed. Spending didn't.
+## Spending grew more slowly, so money piled up.
+[level: peak]
+Label: left over in June 2022
+Line: {left_2019} in June 2019
+The 2022 amount includes $1.8 billion that lawmakers moved in from the state's savings account.
+
+## Then home sales fell. Tax money almost stopped growing, but spending didn't.
 [gap: both]
 Ground: ink
-Label: Blue is the deficit. There has been one every year since 2024.
-Mark: 2022, 2025
+Label: Deficit
+Mark: 2022, 2023, 2024, 2025
+The state got half as much from the tax on home sales. Sales tax on everything else went flat.
 
-## It still had {left_2025}.
-[steps]
-From: 2025
-Ask: In the year ending June 2025 the state spent {widest} more than it collected. What was left?
-? Less than nothing: You said less than nothing. But a deficit is about one year, and the state started it with {left_2024}.
-? Nothing: You said nothing. But a deficit is about one year, and the state started it with {left_2024}.
-* Billions of dollars: You got it. A deficit is about one year, and the state started it with {left_2024}.
-- {left_2024}: June 2024
-- less {widest}: The deficit
-- plus {moved_2025}: Moved in from other accounts
-- {left_2025}: June 2025
-A deficit is about one year, and the state started it with {left_2024}.
-
-## Is inflation why spending grew? Only partly.
-[bars: growth]
-Ground: paper
-Label: Growth from 2019 to 2025
-Mark: What the state spends
-Against: Inflation and population growth together
-Rest: not explained by inflation or more people
-
-## Where did the extra money go? Mostly to care and schools.
+## Why? Health care, child care and schools kept costing the state more.
 [dollar]
-From: What the state spends
+Label: Of each extra dollar spent, 2019 to 2025
 - {care_share}: Health care, child care and other help for people
 - {schools_share}: Public schools
 - {colleges_share}: Colleges
 - rest: Everything else
-Of each extra dollar spent, 2019 to 2025
+Inflation and a growing population would account for more than half of that. Lawmakers also chose to add more, like child care help in 2021 and raises for caregivers in 2023.
 
-## From {days_peak} days of spending to about {days_left}.
-[count: days_left of days_peak]
-Ground: ink
-Ask: How many days of spending will be left in June 2027?
-Label: June 2022: {days_peak} days. Each square is one.
-Unit: days
-Key: left by June 2027 / gone since June 2022
-That is a forecast. Taxes keep coming in, so the state would stay open, but almost nothing would be left to cover a deficit.
+## To cover the deficits, lawmakers planned to use up nearly all of the {peak}.
+[count: plan_left of peak]
+Ask: In 2023 lawmakers planned to cover deficits with the {peak}. How much did they plan to have left in June 2027?
+Label: June 2022. Each square is $100 million.
+Unit: $100 million
+Key: {plan_left} left / to be used by June 2027
+That was in the budget they passed in 2023. State law requires a budget that lasts four years, and this one just made it.
 
-## By June 2028 the account would be below zero.
+## But the state spent more than planned. By June 2028 the money would run out.
 [short: staff of peak]
-From: left
-Line: {cushion_left} in June 2027
 Label: short
-That is the forecast of lawmakers' own budget staff, if nothing changes. The governor's office counts more costs and says {ofm}.
+In 2025 the same services, mostly health and other care, cost {over_same} more than expected. New decisions added {over_new}. Even with higher taxes and {moved_now} from savings and other accounts, lawmakers' staff expect a shortfall.
 
-## Tax money slowed. Spending didn't. The leftover money is running out.
+## The good years ended. The higher costs didn't.
 [answer]
 From: short
-Lawmakers meet from January 11, 2027 to write the next budget. They need a plan for the {staff} shortfall.
+Lawmakers meet from January 11, 2027. The governor wants mostly cuts, such as smaller college grants, less long-term care and no raise for most state workers. A new tax on incomes over $1 million is law, but it won't bring in money until 2029.

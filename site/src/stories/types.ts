@@ -12,12 +12,12 @@ export interface Guess { words: string; reply: string; right: boolean }
 export type Slide = Common & (
   | { show: 'cover'; chart: string; label: string }
   | { show: 'level'; figure: string; label: string; line?: string }
-  | { show: 'columns'; chart: string; label: string; mark: string[]; note?: string }
+  | { show: 'columns'; chart: string; label: string; mark?: string[]; note?: string }
   | { show: 'gap'; chart: string; label: string; mark: string[] }
   | { show: 'steps'; rows: Row[]; guesses?: Guess[] }
   | { show: 'bars'; chart: string; label: string; mark: string[]; against: string; rest: string }
-  | { show: 'dollar'; rows: Row[] }
-  | { show: 'count'; figure: string; of: string; label: string; key: string; unit: string; ask: string }
+  | { show: 'dollar'; label: string; rows: Row[] }
+  | /** `each` is the money one square stands for. */ { show: 'count'; figure: string; of: string; label: string; key: string; unit: string; each?: number; ask: string }
   | { show: 'short'; figure: string; of: string; label: string; line?: string }
   | { show: 'answer'; text: string }
 );

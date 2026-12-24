@@ -72,6 +72,19 @@ To cover the deficits, the state has used up most of the leftover money. Lawmake
 
 Picture a household that has two unusually good years. Its monthly bills go up, some because of inflation and some because it signed up for more. Then the good years end, and the bills don't.
 
+## Did lawmakers see this coming?
+Contents: Did they see it coming?
+> Partly. The budget they passed in 2023 planned to run the leftover money down to {plan_left} by June 2027. But the state spent more than they planned.
+Key: plan_left
+
+State law requires a four-year outlook with each budget, and the money has to last. The outlook for the 2023 budget had the main account falling from {peak} in June 2022 to almost nothing five years later.^ So using up the leftover money was the plan. A shortfall was not.
+
+^ That doesn't count two separate reserves, the rainy day fund and the pandemic reserve. The outlook expected them to hold {plan_reserves} together by then. By law, an outlook leaves out raises that lawmakers haven't approved yet, unless a law already requires them.
+
+What went differently? Not the tax money. In the year ending June 2025 the state collected {over_taxes} more than that outlook expected. But it spent {over_plan} more. The same services cost {over_same} more than expected, mostly health care, long-term care and other help for people. New decisions by lawmakers added {over_new}. Agencies also left {over_unspent} more unspent than expected, which brought it down a little.
+
+To keep the account above zero, lawmakers raised several taxes in 2025. They are also moving in {moved_now} from the rainy day fund and other state accounts. That is why {cushion_left} is still expected to be left in June 2027. A year later it would be gone.
+
 ## Wasn't that just inflation?
 Contents: Was it just inflation?
 > Only partly. Inflation and population growth would have raised spending {keep_up} from 2019 to 2025. It rose {spending_up}.
@@ -338,6 +351,8 @@ Six quick questions. Every answer is on this page.
 - [Governor's Proposed 2027-29 Budget and Policy Highlights, pages 3 to 14, 20, 46 and 47](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) The governor's office says spending has outpaced revenue since 2023, and lists inflation, demand for services, court cases, federal cuts and programs started or expanded with pandemic-era funds. Its $4 billion counts current services and costs it calls critically necessary. It says its plan does not raise taxes and ends a tax break for building data centers. Savings include less office space and cheaper contracts. Page 20 says a classroom with fewer students may still need the same teacher and facilities.
 - [Economic and Revenue Forecast Council, draft outlook for the governor's proposal, January 2021](https://erfc.wa.gov/sites/default/files/2026-09/20210128_Outlook_Final.pdf) The main accounts held $1,981 million in June 2019 and $1,378 million in June 2020.
 - [Economic and Revenue Forecast Council, budget outlook, June 2023](https://erfc.wa.gov/sites/default/files/2025-03/20230613%20FY2023-25EnactedOutlook.pdf) The main accounts held $4,161 million in June 2021 and $6,310 million in June 2022. A separate pandemic reserve held $2,100 million in June 2023.
+- [Economic and Revenue Forecast Council, budget outlook, 2024](https://erfc.wa.gov/sites/default/files/2025-03/FY%202024%20Enacted%20Outlook_Final.pdf) For the year ending June 2025 it added $538 million to keep the same services going and $1,105 million for new decisions. The June 2025 outlook added $855 million more for the same services and took $57 million off new decisions.
+- [State Budget Outlook Work Group, accuracy report, September 2024](https://erfc.wa.gov/sites/default/files/2025-06/20240913_BO_Accuracy_Report.pdf) The law says a budget must leave money at the end, and that the cost of current services has to fit the money expected for two more years. An outlook leaves out raises that lawmakers have not approved, unless a law requires them.
 - [Economic and Revenue Forecast Council, budget outlook, June 2025](https://erfc.wa.gov/sites/default/files/2025-06/2025%20Enacted%20Outlook%20Final.pdf) The main accounts held $5,287 million in June 2023 and $4,884 million in June 2024.
 - [Economic and Revenue Forecast Council, budget outlook, April 2026](https://erfc.wa.gov/sites/default/files/2026-04/20260422_Enacted_Sup_BO_Adopted.pdf) The main accounts held $2,536 million in June 2025. It also has the last official outlook for June 2028.
 - [University of Washington 2023 financial report](https://finance.uw.edu/uco/files/uwar/annualreport2023.pdf) Northwest Hospital became part of UW Medical Center on January 1, 2020, and the university was moving to the Workday accounting system.
@@ -457,6 +472,8 @@ Six quick questions. Every answer is on this page.
 - July 2025
 - $4 billion
 - $1 million
+- $1.8 billion
+- $100 million
 - 1%
 - 2017-19
 - 2019-20

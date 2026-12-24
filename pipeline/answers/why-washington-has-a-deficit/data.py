@@ -21,6 +21,7 @@ YEARS = """
     WHERE r.government_id = 'wa' AND r.category = '' AND r.period_type = 'fiscal_year' AND r.period >= 'FY2014'
       AND r.measure_id = CASE WHEN r.period < 'FY2027' THEN 'outlook_cash_revenue' ELSE 'governor_revenue' END
 """
+IN, OUT = (f"SELECT {column} FROM ({YEARS}) WHERE period = ?" for column in ("revenue", "spending"))
 GAP = f"SELECT SUM(spending - revenue) FROM ({YEARS}) WHERE period BETWEEN ? AND ?"
 GROWTH = f"SELECT 100.0 * (b.{{0}} / a.{{0}} - 1) FROM ({YEARS}) a, ({YEARS}) b WHERE a.period = ? AND b.period = ?"
 # What prices and population together would have added, in percent.
@@ -200,12 +201,8 @@ def build(db: Database) -> PageData:
         # The site reads "staff" and "year_spending" for the bar at the top of the page.
         "staff": db.figure(SHORT, "staff_ending", "FY2028", **june),
         "peak": balance(2022),
-        # What was left before, during and after the year with the widest deficit. The story takes them one step at a time.
+        # What was left before the pandemic, for the story.
         "left_2019": balance(2019),
-        "left_2024": balance(2024),
-        "left_2025": balance(2025),
-        "moved_2025": db.figure(f"SELECT ({ONE}) - ({ONE}) + ({GAP})", "june_balance", "", "FY2025", "june_balance", "", "FY2024", "FY2025", "FY2025",
-                                **{**closed, "period": "July 2024 to June 2025", "source_id": "state_outlook"}),
         "days_peak": db.figure(DAYS, "june_balance", "", "FY2022", "outlook_actual_spending", "", "FY2022",
                                unit="count", period="June 30, 2022", source_id="state_outlook"),
         "cushion_left": total("staff_ending", "FY2027", "June 30, 2027"),
@@ -291,6 +288,15 @@ def build(db: Database) -> PageData:
         "pauses": plan_part("Temporary pauses, cuts and delays"),
         "efficiencies": plan_part("Efficiencies and adjustments"),
         # In the notes at the end.
+        # What the outlook for the 2023 budget expected, and how the year ending June 2025 went past it.
+        "plan_left": db.figure(ONE, "plan_2023_ending", "", "FY2027", **{**outlook, "period": "June 30, 2027"}),
+        "plan_reserves": db.figure(ONE, "plan_2023_reserves", "", "FY2027", **{**outlook, "period": "June 30, 2027"}),
+        "over_plan": db.figure(f"SELECT ({OUT}) - ({ONE})", "FY2025", "plan_2023_spending", "", "FY2025", **{**outlook, "period": "July 2024 to June 2025"}),
+        "over_taxes": db.figure(f"SELECT ({IN}) - ({ONE})", "FY2025", "plan_2023_revenue", "", "FY2025", **{**outlook, "period": "July 2024 to June 2025"}),
+        "over_same": db.figure(ONE, "over_plan_2025", "The same services cost more than expected", "FY2025", **{**outlook, "period": "July 2024 to June 2025"}),
+        "over_new": db.figure(ONE, "over_plan_2025", "New decisions by lawmakers", "FY2025", **{**outlook, "period": "July 2024 to June 2025"}),
+        "over_unspent": db.figure("SELECT -value FROM figures WHERE government_id = 'wa' AND measure_id = 'over_plan_2025' AND category = 'More money left unspent' AND period = 'FY2025'", **{**outlook, "period": "July 2024 to June 2025"}),
+        "moved_now": db.figure("SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'moved_into_main_accounts' AND period = '2025-27'", **{**outlook, "period": "July 2025 to June 2027"}),
         "from_rainy": moved("From the rainy day fund"),
         "from_other": moved("From other state accounts"),
         "low": db.figure(GAP, "FY2028", "FY2028", **{**outlook, "period": "July 2027 to June 2028"}),
@@ -480,9 +486,17 @@ def build(db: Database) -> PageData:
     }
 
     if figures["peak"].value < 3 * figures["left_2019"].value:
-        raise AnswerError("the leftover money no longer tripled from 2019 to 2022; rewrite the story's second slide")
+        raise AnswerError("the leftover money no longer tripled from 2019 to 2022; rewrite the story's fourth slide")
+    care_part = db.value("SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'over_plan_2025_services' AND category IN ('Health care', 'Social and health services')")
+    if care_part < 0.8 * figures["over_same"].value:
+        raise AnswerError("health care and other help no longer explain most of what the same services cost beyond the plan; rewrite the story's eighth slide and its section")
+    if not 0.5 < figures["keep_up"].value / figures["spending_up"].value < 0.75:
+        raise AnswerError("inflation and population no longer account for a little more than half of the growth in spending; rewrite the story's sixth slide")
     # What came in, then what went out. The story compares two of the years.
     both = Chart("columns", "What the state's main account collected and spent each year", "usd",
                  [Series("Collected", [Point(name(y["period"]), y["revenue"]) for y in recent]), Series("Spent", [Point(name(y["period"]), y["spending"]) for y in recent])],
                  ["state_history", "state_outlook"], noun="Year ending June")
-    return PageData(topic="state", figures=figures, charts=charts, story_charts={"both": both})
+    # What came in, up to the peak of the pandemic years.
+    poured = Chart("columns", "What the state's main account collected each year", "usd",
+                   [Series("Collected", [Point(name(y["period"]), y["revenue"]) for y in recent if y["period"] <= "FY2022"])], ["state_history"], noun="Year ending June")
+    return PageData(topic="state", figures=figures, charts=charts, story_charts={"both": both, "poured": poured})

@@ -1,7 +1,8 @@
 /* The slides that ask first. The reader taps a part or slides to an amount, then sees the real one with the guess
    marked on it. Each slide is drawn both ways at build time. This moves from one to the other. */
 interface Pick { kind: 'pick'; order: number[]; words: string[]; right: number; replies?: string[]; answer?: string }
-interface Count { kind: 'count'; all: number; now: number; unit: string }
+/** With `each`, a square is that much money, and `answer` is the exact amount. */
+interface Count { kind: 'count'; all: number; now: number; unit: string; each?: number; answer?: string }
 const NS = 'http://www.w3.org/2000/svg', W = 1080, H = 1920, EASE = 'cubic-bezier(.6, 0, .1, 1)';
 const make = <K extends 'div' | 'button' | 'input'>(tag: K, props: Record<string, string | boolean>, into: Element): HTMLElementTagNameMap[K] => into.appendChild(Object.assign(document.createElement(tag), props));
 
@@ -59,13 +60,13 @@ export function askOn(slide: HTMLElement, calm: boolean, done: (said: string) =>
   }
 
   /* A count: the squares up to the finger stay lit. */
-  const { all, now, unit } = ask, asked = [...svg.querySelectorAll<SVGRectElement>('.ask .squares rect')], final = [...shown.querySelectorAll<SVGRectElement>('.squares rect')], number = svg.querySelector<SVGTextElement>('.number')!, grip = svg.querySelector<SVGGElement>('.grip')!;
+  const { all, now, unit, each } = ask, asked = [...svg.querySelectorAll<SVGRectElement>('.ask .squares rect')], final = [...shown.querySelectorAll<SVGRectElement>('.squares rect')], number = svg.querySelector<SVGTextElement>('.number')!, grip = svg.querySelector<SVGGElement>('.grip')!;
   /* The color of a lit square is read once, because a guess of zero leaves none lit. */
   const lit = svg.dataset.lit ??= place(asked[0]).fill, off = place(final[all - 1]).fill, size = place(asked[0]), pitch = 100, edge = (W - pitch * 10) / 2, rows = Math.ceil(all / 10), bottom = size.y + size.h, top = bottom - rows * pitch;
-  const amount = (n: number) => `${n} ${n === 1 ? unit.replace(/s$/, '') : unit}`;
+  const amount = (n: number) => (each ? (n * each >= 1e9 ? `$${((n * each) / 1e9).toFixed(1)} billion` : `$${(n * each) / 1e6} million`) : `${n} ${n === 1 ? unit.replace(/s$/, '') : unit}`);
   let guess = all, touched = false, hint: Animation[] = [];
   const range = make('input', { type: 'range', min: '0', max: String(all), step: '1', value: String(all), className: 'asker-range' }, box);
-  range.setAttribute('aria-label', `Your guess, in ${unit}`);
+  range.setAttribute('aria-label', `Your guess, in ${each ? 'dollars' : unit}`);
   const bar = make('div', { className: 'asker-bar' }, box), lock = make('button', { type: 'button', textContent: 'That is my guess', className: 'main', hidden: true }, bar), skip = make('button', { type: 'button', textContent: 'Just show me' }, bar);
   const set = (n: number) => {
     hint.forEach((a) => a.cancel()); hint = [];
@@ -87,9 +88,9 @@ export function askOn(slide: HTMLElement, calm: boolean, done: (said: string) =>
     }
     if (own) {
       const at = Math.max(0, guess - 1), square = place(final[at]);
-      tag(shown, square.y + square.h / 2, `You said ${guess}`, at % 10 > 6, guess ? square : undefined);
+      tag(shown, square.y + square.h / 2, `You said ${each ? amount(guess).replace(' billion', 'B').replace(' million', 'M') : guess}`, at % 10 > (each ? 4 : 6), guess ? square : undefined);
     }
-    finish(`${own ? `You said ${amount(guess)}. ` : ''}The answer is ${amount(now)}.`);
+    finish(`${own ? `You said ${amount(guess)}. ` : ''}The answer is ${ask.answer ?? amount(now)}.`);
   };
   const area = make('div', { className: 'asker-area' }, box);
   /* A drag can start anywhere above the buttons, because a finger lands where the words are. */
