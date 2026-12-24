@@ -584,6 +584,8 @@ def read_page(path: Path, data: PageData) -> Answer:
             if section is None or field in section:
                 fail(number, f"Put {prefix.strip()} once below a ## section heading.")
             section[field] = line[len(prefix):].strip()
+            if field == "answer" and "^" in section[field]:
+                fail(number, "A section answer can't carry a side note. Put the ^ on a sentence below it.")
             if field == "answer" and not PLACEHOLDER.search(section[field]):
                 fail(number, "Include a {figure} in this section answer.")
             if field == "key":

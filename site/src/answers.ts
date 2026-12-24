@@ -9,7 +9,7 @@ import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 /* What people wonder about, and the answers to it in the order to read them. Long answers come first in each.
    An answer that is not listed here goes under the group that takes its topic. */
 export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
-  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for', 'where-state-money-comes-from', 'state-taxes-on-target'] },
+  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for'] },
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'are-taxes-high-in-washington', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
   { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
@@ -153,6 +153,11 @@ export const choices: Record<string, Choices> = {
     key: ['lost_majority'], quick: 'A bond needs {bond_rule} yes votes. Since 2010, {lost_majority} of {votes} won a majority and still failed.',
     bar: (a) => part(f(a, 'votes').value, f(a, 'lost_majority').value, 'count', 'Won a majority and failed', 'Every other bond vote', `The width of this page is **${f(a, 'votes').display} school bond votes**, every one on file from ${f(a, 'votes').period}. The ${f(a, 'lost_majority').display} that won a majority and still failed are blue.`),
   },
+  'state-budget-what-it-pays-for': {
+    key: ['federal_cents'], take: 'cents',
+    quick: 'About half is state taxes. Nearly half goes to health coverage and public schools.',
+    bar: (a) => part(f(a, 'total').value, f(a, 'general').value, 'usd', "The state's main account", 'Federal money and money set aside for one use', `The width of this page is **${f(a, 'total').display}**, the state's budget for day-to-day services from ${f(a, 'total').period}. The main account, which is mostly state taxes, is blue.`),
+  },
   'taxes-and-paychecks': {
     quick: 'Since 2019 they come out about even.',
     bar: (a) => part(f(a, 'income').value, f(a, 'taxes').value, 'usd', 'State taxes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, all the income of Washington residents from ${f(a, 'income').period}. State taxes are blue.`),
@@ -180,20 +185,6 @@ export const choices: Record<string, Choices> = {
         slices: years.map((p) => ({ value: p.value, label: p.label, answer: p === last, tip: [exact(p.value), `Paid out in ${p.label}`, share(p.value, total)] })),
       };
     },
-  },
-  'state-budget-what-it-pays-for': {
-    bar: (a) => fromChart(a, 'all', f(a, 'total').value, `The width of this page is the **${f(a, 'total').display}** operating budget. The Health Care Authority and public schools are blue.`),
-  },
-  'state-taxes-on-target': {
-    charts: { plan: line('Taxes', { plus: true, noun: 'Two-year budget' }) },
-    bar: (a) => part(f(a, 'taxes').value, f(a, 'over').value, 'usd', 'More than the estimate', 'What the state expected', `The width of this page is **${f(a, 'taxes').display}**, the taxes collected from ${f(a, 'taxes').period}. The blue sliver is how much of that was more than expected.`),
-  },
-  'where-state-money-comes-from': {
-    charts: {
-      sources: (c) => points(c, (p) => ({ highlight: !/^(Federal government|Everything else)/.test(p.label) })),
-      trend: line('Taxes', { noun: 'Two-year budget' }),
-    },
-    bar: (a) => fromChart(a, 'sources', f(a, 'total').value, `The width of this page is **${f(a, 'total').display}**, the General Fund's money from ${f(a, 'total').period}. Taxes are blue.`),
   },
   'where-property-tax-goes': {
     key: ['schools'], quick: 'Mostly to schools. They get {cents} cents of every dollar.',

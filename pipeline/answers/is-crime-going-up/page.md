@@ -69,7 +69,7 @@ Violent crime was {this_year_violent} lower. It didn't fall everywhere. In Seatt
 
 The nine are Seattle, Spokane, Tacoma, Vancouver, Bellevue, Everett, Spokane Valley, Federal Way and Yakima. We have numbers from their police for every month, but some may still be low.^
 
-^ They are the largest cities where that is true. We left out Bellingham, because its number for June 2026 looks incomplete.
+^ They are the nine largest cities where that is true.
 
 ## So why does it feel worse?
 Part: Why it can feel worse
@@ -229,7 +229,7 @@ Five quick questions. Every answer is on this page.
 - City and county numbers come from the yearly reports of the Washington Association of Sheriffs and Police Chiefs. We start in 2019, when every department had moved to the new way of counting, and use only full years with no gap. We never join them to the FBI's lines. The King County Sheriff and the cities it polices sent more 2025 numbers after the report was printed. We compared nearly every city here with what the FBI has now. The gaps were large only in cities that sheriff polices, so we stop those at 2024. King County's own box stops at 2024 too.
 - Drug crimes, vandalism, fraud, arson and minor assaults come from the same reports and the state's own download of them. The two agree on nearly every count. Drug crimes include sales and equipment as well as possession.
 - The FBI's 2021 numbers for the whole country can't be compared with other years, so we leave that year out.
-- The numbers for 2026 are what the nine police departments had sent the FBI by December 15, 2026. Kent and Renton are larger than some of the nine, but at least one month was missing. Bellingham's number of property crimes for June 2026 was less than a tenth of the one a year earlier, so we left that city out.
+- The numbers for 2026 are what the nine police departments had sent the FBI by December 15, 2026. Kent and Renton are larger than some of the nine, but at least one month was missing.
 - The survey of victims is the federal government's National Crime Victimization Survey. Its numbers for Washington are averages of three years, because it talks to too few people here to say anything about one year.
 
 ## What we couldn't find

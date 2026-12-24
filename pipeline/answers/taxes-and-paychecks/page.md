@@ -176,6 +176,7 @@ Most property tax is local, not state. We have [a page on who raised it](/answer
 - what-tax-breaks-cost
 - who-raised-my-property-tax
 - why-washington-has-a-deficit
+- state-budget-what-it-pays-for
 
 ## Dates and other fixed labels
 

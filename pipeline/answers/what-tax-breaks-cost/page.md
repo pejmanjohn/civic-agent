@@ -305,7 +305,7 @@ Four quick questions. Every answer is on this page.
 - are-taxes-high-in-washington
 - why-washington-has-a-deficit
 - taxes-and-paychecks
-- where-state-money-comes-from
+- state-budget-what-it-pays-for
 
 ## Dates and other fixed labels
 

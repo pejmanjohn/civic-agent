@@ -117,7 +117,7 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
       <div>
         <QA size="l" question="What does it buy?" answer={[{ text: 'Mostly human services and education. They take ' }, { text: percent(bothShare), n: true }, { text: ' of it.' }]} />
         <p class="dek gap">The agency with the largest budget is the Health Care Authority, which runs Apple Health, Washington's Medicaid program. Public schools are next. Then comes Social and Health Services, which mostly pays for long-term care, help for people with disabilities and state psychiatric hospitals.</p>
-        <p class="links"><a class="more" href="/answers/state-budget-what-it-pays-for">What each agency gets</a><a class="more" href="/payments">Who the money goes to</a></p>
+        <p class="links"><a class="more" href="/answers/state-budget-what-it-pays-for">Where each dollar goes</a><a class="more" href="/payments">Who the money goes to</a></p>
       </div>
       <Chart chart={bought} />
     </section>
@@ -148,7 +148,7 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
         <div>
           <QA id="from-h" size="l" question="Where does the money come from?" answer={[{ text: 'State taxes bring in ' }, { text: percent(taxShare), n: true }, { text: `. The federal government sends ${percent(federal)}.` }]} />
           <p class="dek gap">Most of the federal money in the state's main account comes from the U.S. Department of Health and Human Services. It shares the cost of Medicaid with the state.</p>
-          <p class="links"><a class="more" href="/answers/where-state-money-comes-from">More about where it comes from</a></p>
+          <p class="links"><a class="more" href="/answers/state-budget-what-it-pays-for">Where each dollar comes from</a></p>
         </div>
         <Chart chart={income1} />
       </div>
@@ -175,7 +175,7 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
     </section>
     <section class="story s4">
       <QA question="How much does it owe?" answer={[{ text: debt.periods[last].display!, n: true }, { text: `, or ${owed.periods[last].display} for each resident.` }]} />
-      <p class="tell">Measured against incomes, that is less than it was in {debtHigh}. The law limits payments on most state bonds. The state uses {percent(at(limitUsed, last))} of that limit, down from {percent(at(limitUsed, usedHigh))} in {usedHigh}. Since FY2022 the total also counts leases.</p>
+      <p class="tell">Measured against incomes, that is less than it was in {debtHigh}. The law limits payments on most state bonds. In its latest check the state was using {percent(at(limitUsed, last))} of that limit, down from {percent(at(limitUsed, usedHigh))} in the {usedHigh} check. The latest one leaves out what it borrowed after June 2025. Since FY2022 the total also counts leases.</p>
       <Chart chart={debtLine} />
     </section>
     <section class="story s4">

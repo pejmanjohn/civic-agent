@@ -223,6 +223,14 @@ def main():
                     note="Schedule 10 totals $36.001 billion. The financial overview reports $36.000 billion with premiums shown separately. Both tables round to millions.",
                 )
             )
+        if key == "used" and year == 2026:
+            notes.append(
+                dict(
+                    **target,
+                    kind="context",
+                    note="The financial report dates this calculation June 30, 2026. The State Treasurer's signed certificate for fiscal year 2026 dates the same numbers June 30, 2025, so they leave out what the state borrowed after that.",
+                )
+            )
         if key == "limit" and year in (2010, 2015):
             notes.append(
                 dict(

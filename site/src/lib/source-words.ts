@@ -12,7 +12,7 @@ interface About {
 }
 
 export const GROUPS: { name: string; ids: string[] }[] = [
-  { name: 'The state budget and state spending', ids: ['state_history', 'state_spending_detail', 'state_agency_detail', 'state_operating_budget', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt', 'state_debt_detail', 'census_debt'] },
+  { name: 'The state budget and state spending', ids: ['state_history', 'state_spending_detail', 'state_agency_detail', 'state_operating_budget', 'state_budget_sources', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt', 'state_debt_detail', 'census_debt'] },
   { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts', 'health_plans', 'home_care_rates', 'state_contracts', 'state_lawsuit_claims', 'state_lawsuit_costs_ahead'] },
   { name: 'Taxes', ids: ['property_tax', 'state_tax_ranks', 'property_tax_votes', 'homeowner_tax', 'tax_comparison', 'household_taxes', 'paycheck_premiums', 'tax_law_estimates', 'tax_breaks'] },
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail', 'homeless_local_detail', 'police_detail'] },
@@ -26,6 +26,7 @@ const ABOUT: Record<string, About> = {
   state_spending_detail: { what: "The Legislature's records of what each state agency spent from the main account each year, and what kinds of things all state operating money paid for, such as pay, contracts and grants." },
   state_agency_detail: { what: "The Legislature's records of how many people work at each state agency, which agencies hire outside experts, and what the children's department and the health coverage agency spend on each program." },
   state_operating_budget: { what: 'The plan lawmakers pass for day-to-day services such as health care, schools and prisons. It covers two years at a time.', see: { href: '/state', label: 'The state on one page' } },
+  state_budget_sources: { what: 'Which accounts pay for the budget for day-to-day services, how much of it is federal money, and what each big state tax is expected to bring in.', see: { href: '/state', label: 'The state on one page' } },
   state_transportation_budget: { what: 'The separate plan for highways, ferries and most of the State Patrol.', see: { href: '/state', label: 'The state on one page' } },
   state_capital_budget: { what: 'The separate plan for building and repairing things, such as schools, parks and state offices.', see: { href: '/places', label: 'Projects in your county' } },
   state_revenue: { what: "Money coming into the General Fund, the state's main account, next to what the state planned for." },

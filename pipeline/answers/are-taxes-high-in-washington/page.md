@@ -205,7 +205,7 @@ Contents: Check yourself
 
 - taxes-and-paychecks
 - who-raised-my-property-tax
-- where-state-money-comes-from
+- state-budget-what-it-pays-for
 
 ## Dates and other fixed labels
 

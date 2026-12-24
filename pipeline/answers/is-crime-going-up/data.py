@@ -109,8 +109,8 @@ VIOLENT = ON_TIME + """, both AS (
         FROM on_time c JOIN runs a ON a.id = c.id AND a.year = c.start JOIN runs b ON b.id = c.id AND b.year = 2025
         WHERE c.start = 2019 AND MIN(a.violent, b.violent) >= 100)
 """
-# The largest cities whose police have sent the FBI every month so far this year. Bellingham's June 2026 is far too low to be complete.
-THIS_YEAR = "SELECT 100 * (1 - SUM(value * (period = '2026')) / SUM(value * (period = '2025'))) FROM figures WHERE measure_id = ? AND government_id <> 'city:bellingham'"
+# The largest cities whose police have sent the FBI every month so far this year.
+THIS_YEAR = "SELECT 100 * (1 - SUM(value * (period = '2026')) / SUM(value * (period = '2025'))) FROM figures WHERE measure_id = ?"
 COVERED = 0.9
 # People found outside or in cars on one January night. King County changed how it counts in 2022.
 OUTSIDE = "SELECT w.value - k.value FROM figures w JOIN figures k USING (measure_id, category, period) WHERE w.government_id = 'wa' " \
