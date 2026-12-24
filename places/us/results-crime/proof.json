@@ -329,6 +329,11 @@
    "id": "monthly-2022",
    "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files/reta/reta-2022.zip",
    "sha256": "57a2b2b8423f2672e23bdfc444f034bb8725ba1dbb93317420aef9aed904447b"
+  },
+  {
+   "id": "explorer",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/NY0303000/V?from=01-2025&to=12-2025",
+   "changes": "The FBI adds late reports to this page every month. Each department has its own page, by its number."
   }
  ],
  "totals": [

@@ -1,0 +1,5866 @@
+[
+ {
+  "place": "ak/buckland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 26 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/coffman-cove",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 7 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/elim",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 7 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/emmonak",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 10 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/hydaburg",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ak/kake",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ak/kasaan",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ak/kivalina",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 21 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/klawock",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ak/kotzebue",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 30 of these 40 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ak/scammon-bay",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/selawik",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 25 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ak/shageluk",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/shaktoolik",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/thorne-bay",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ak/wales",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "al/alabaster",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "al/brookwood",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "al/chickasaw",
+  "measure": "health_violations",
+  "category": "Water system AL0001015",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "al/pine-hill",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "al/prichard",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "al/sweet-water",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/adona",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/arkansas-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/aubrey",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/belleville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/berryville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/blue-mountain",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/bodcaw",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/branch",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/casa",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/caulksville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/cotton-plant",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/danville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 21 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/dyer",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/east-camden",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/el-dorado",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/elkins",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/fairfield-bay",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/greers-ferry",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/haynes",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/higden",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/huntsville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/lagrange",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/mansfield",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/mcnab",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/moro",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/mount-ida",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/oden",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/ola",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/paris",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/plainview",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/prairie-grove",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/prescott",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/ratcliff",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/rondo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/russellville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/shirley",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ar/subiaco",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ar/wooster",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "az/goodyear",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "az/san-luis",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "az/tombstone",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "az/wellton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 31 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "az/williams",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ca/avenal",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ca/dos-palos",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ca/hughson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ca/huron",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ca/lemoore",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ca/lindsay",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 38 of these 41 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ca/st-helena",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ca/westmorland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "co/cheraw",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "co/dove-creek",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "co/genoa",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "co/holly",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 20 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "co/manzanola",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 22 of these 30 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "co/ouray",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "co/ovid",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "co/pritchett",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "co/two-buttes",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "co/walsenburg",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "co/walsh",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/apalachicola",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/dundee",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/eatonville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "fl/fellsmere",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/indiantown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/lake-clarke-shores",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/lake-hamilton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/lauderhill",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/malone",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "fl/mexico-beach",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/mulberry",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "fl/palm-beach-shores",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "fl/palmetto",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "fl/perry",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "fl/port-richey",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "fl/riviera-beach",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "fl/sopchoppy",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "fl/yankeetown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/buena-vista",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/camak",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 15 of these 24 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/east-point",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ga/hazlehurst",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/kingsland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 5 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ga/lexington",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/mitchell",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/mount-vernon",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/oak-park",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/porterdale",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ga/reynolds",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 10 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/scotland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/social-circle",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ga/tallulah-falls",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ga/thomson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/valdosta",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/warrenton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ga/willacoochee",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 10 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ia/altoona",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ia/boone",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ia/bristow",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ia/dawson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ia/grinnell",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 14 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ia/lamoni",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ia/schaller",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "id/fruitland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "id/preston",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "id/salmon",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "id/troy",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "il/ashkum",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/buffalo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/camargo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "il/emington",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/genoa",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/genoa-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/golconda",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "il/huntley",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/longview",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "il/maple-park",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "il/mechanicsburg",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/new-douglas",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "il/south-elgin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/south-wilmington",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "il/steeleville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "il/stockton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "il/vermont",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "in/anderson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "in/anderson-township-madison-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "in/country-club-heights",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "in/glenwood",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "in/kingman",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "in/lawrence",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "in/lawrence-township",
+  "measure": "health_violations",
+  "category": "Water system IN5249005",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "in/montezuma",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "in/river-forest",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "in/van-buren",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "in/westport",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "in/woodlawn-heights",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/arlington",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/asherville-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/barnard",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/beloit",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/beloit-township",
+  "measure": "health_violations",
+  "category": "Water system KS2012302",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/beloit-township",
+  "measure": "health_violations",
+  "category": "Water system KS2012309",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/beverly",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/bloomfield-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/blue-hill-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/carr-creek-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/cawker-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/copeland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/coyville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/custer-township-mitchell-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/eureka-township-mitchell-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/ford",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/glen-elder-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/hamilton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/herington",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/horace",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/iuka",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/jewell",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/logan-township-mitchell-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/neodesha",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-1-township-rooks-county",
+  "measure": "health_violations",
+  "category": "Water system KS2016308",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-10-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-12-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-2-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-4-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-5-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-6-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-7-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-8-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/number-9-township-rooks-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/oakley",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/pittsburg-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/plum-creek-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/pratt",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/randall",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/round-springs-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/rush-center",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 10 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/salt-creek-township-mitchell-county",
+  "measure": "health_violations",
+  "category": "Water system KS2012309",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/salt-creek-township-mitchell-county",
+  "measure": "health_violations",
+  "category": "Water system KS2012302",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/satanta",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/scottsville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/simpson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/solomon-rapids-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/st-george",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/sylvia",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/toronto",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/toronto-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/turkey-creek-township-mitchell-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/turon",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/verdigris-township",
+  "measure": "health_violations",
+  "category": "Water system KS2020506",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/virgil",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/walnut-creek-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/west-mineral",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ks/yates-center",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 25 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ks/zurich",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 12 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ky/morganfield",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ky/providence",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 32 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ky/sturgis",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ky/tompkinsville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ky/uniontown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/bernice",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/bonita",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/cankton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/chatham",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/clarence",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/clayton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/dubach",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/farmerville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 25 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/ferriday",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 33 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/franklin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 31 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/georgetown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/gramercy",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/harrisonburg",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/henderson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/marion",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/monroe",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "la/newellton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 44 of these 46 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/palmetto",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/patterson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/richmond",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/ridgecrest",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 23 of these 25 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/ringgold",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 5 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "la/shreveport",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/sterlington",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/tallulah",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "la/tullos",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 38 of these 38 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/agawam-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/bellingham-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/blandford-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/chelmsford-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ma/chester-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/cohasset-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/danvers-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ma/dartmouth-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ma/dighton-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/middleton-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/norton-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/palmer-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/plainville-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/raynham-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ma/scituate-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/somerset-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/springfield",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 23 of these 23 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/swansea-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ma/westminster-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "md/baltimore",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mi/albion",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mi/benton-harbor",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mi/burton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mi/clare",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mi/eaton-rapids",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mi/flat-rock",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mi/richland-township-saginaw-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mi/thompsonville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mn/amboy",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/brook-park",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/dennison",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/ely",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mn/elysian",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/eveleth",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/geneva",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/glenville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/granada",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/hayward",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/inver-grove-heights",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 22 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/lafayette",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/lake-lillian",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/lexington",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mn/lyle",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mn/meadowlands",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mn/rosemount",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/savage",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/stewart",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/thief-river-falls",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mn/twin-lakes",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mn/waldorf",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/amoret",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/amsterdam",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mo/arrow-rock",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/baker-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/benton-township-linn-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/bethany",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/blairstown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/blodgett",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/concordia",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/emma",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/enterprise-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/freeman",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/gilman",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/grantsville-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/hannibal",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mo/ironton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/jefferson-township-linn-county",
+  "measure": "health_violations",
+  "category": "Water system MO2024346",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/keytesville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/locust-creek-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/maysville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/memphis",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mo/merwin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mo/monroe-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/purdin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/rich-hill",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/trenton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mo/turney",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mo/vandalia",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mo/west-point-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mo/yellow-creek-township-linn-county",
+  "measure": "health_violations",
+  "category": "Water system MO2024346",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ms/byram",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 16 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ms/florence",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ms/jackson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 16 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ms/new-augusta",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ms/waynesboro",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mt/denton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 54 of these 54 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mt/harlem",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mt/havre",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mt/hysham",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mt/miles-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "mt/philipsburg",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 25 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "mt/whitehall",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nc/elm-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nc/enfield",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nc/franklinton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nc/middlesex",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nc/mount-pleasant",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 21 of these 23 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nc/rockingham",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nd/max",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/allen",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/beemer",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/burr",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/dix",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/genoa",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/goehner",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ne/grand-island",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/humphrey",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/laurel",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/lebanon",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/orchard",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/phillips",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 32 of these 32 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/plainview",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 14 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/steele-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 14 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ne/weeping-water",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ne/west-point",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ne/wisner",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nh/enfield-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nj/branchville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nj/east-windsor-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/edison-township",
+  "measure": "health_violations",
+  "category": "Water system NJ1205001",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/ewing-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/hamilton-township-mercer-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/jefferson-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nj/lawrence-township-mercer-county",
+  "measure": "health_violations",
+  "category": "Water system NJ1111001",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/lincoln-park",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nj/milltown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nj/montville-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nj/new-brunswick",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/nutley-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/paulsboro",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/perth-amboy",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nj/trenton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "nj/west-caldwell-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nj/woodbine",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nm/bosque-farms",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nm/cimarron",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nm/jemez-springs",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nm/lordsburg",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 29 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nm/springer",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 21 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "nm/tularosa",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/carthage",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ny/catskill",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ny/cohoes",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ny/delanson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/fleischmanns",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/florida",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/lloyd-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ny/lowville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/lowville-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/syracuse",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/tupper-lake",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/watertown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ny/west-carthage",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "oh/bowling-green",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "oh/cadiz",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 7 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "oh/cadiz-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 7 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "oh/fultonham",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "oh/hamler",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "oh/nelsonville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "oh/ottawa",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "oh/ottawa-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "oh/racine",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "oh/van-wert",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 8 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/afton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/albion",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/alderson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/aline",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/altus",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/amber",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/antlers",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/apache",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/asher",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 38 of these 39 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/atoka",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 23 of these 30 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/avant",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 35 of these 37 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/barnsdall",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 76 of these 77 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/bartlesville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/beggs",
+  "measure": "health_violations",
+  "category": "Water system OK1020707",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 64 of these 65 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/beggs",
+  "measure": "health_violations",
+  "category": "Water system OK3005611",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/boswell",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 50 of these 50 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/boynton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 25 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/braman",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/broken-arrow",
+  "measure": "health_violations",
+  "category": "Water system OK1021529",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 32 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/brooksville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/calumet",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/canadian",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/carlton-landing",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 22 of these 28 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/checotah",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/chickasha",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/clearview",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/cleveland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 57 of these 58 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/coalgate",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/comanche",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 10 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/copan",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 50 of these 53 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/council-hill",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 27 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/coweta",
+  "measure": "health_violations",
+  "category": "Water system OK1021509",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 30 of these 34 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/cromwell",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/crowder",
+  "measure": "health_violations",
+  "category": "Water system OK1020603",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/crowder",
+  "measure": "health_violations",
+  "category": "Water system OK3006110",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/davenport",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/davidson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/deer-creek",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/delaware",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/devol",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/dewar",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/dickson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 40 of these 41 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/dill-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/durant",
+  "measure": "health_violations",
+  "category": "Water system OK1010604",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/eakly",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 36 of these 37 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/east-duke",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/fairfax",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 31 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/fairview",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 8 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/fort-coffee",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 31 of these 32 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/fort-towson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/foyil",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 16 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/frederick",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 10 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/friendship",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/garvin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/gene-autry",
+  "measure": "health_violations",
+  "category": "Water system OK1010830",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 40 of these 41 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/grandfield",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 24 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/grayson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/grove",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/hartshorne",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 20 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/haskell",
+  "measure": "health_violations",
+  "category": "Water system OK1021529",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 32 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/haworth",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/headrick",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/heavener",
+  "measure": "health_violations",
+  "category": "Water system OK1020101",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/henryetta",
+  "measure": "health_violations",
+  "category": "Water system OK1020709",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/henryetta",
+  "measure": "health_violations",
+  "category": "Water system OK3005605",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/hoffman",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/holdenville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 29 of these 30 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/hominy",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 155 of these 161 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/horntown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/hugo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 52 of these 56 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/idabel",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 69 of these 70 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/indiahoma",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/indianola",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/inola",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/kellyville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/kendrick",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/keota",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 42 of these 43 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/kingfisher",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/kinta",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 21 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/kiowa",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 24 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/krebs",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/lamar",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/liberty",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/lone-chimney",
+  "measure": "health_violations",
+  "category": "Water system OK1021221",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 8 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/lookeba",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/loveland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/madill",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 36 of these 36 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/manitou",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 10 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/martha",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/maysville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 79 of these 80 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/mcalester",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/mccurtain",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 26 of these 27 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/mead",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/meno",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/millerton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/moore",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/morris",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/mounds",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/mountain-park",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/muskogee",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/new-cordell",
+  "measure": "health_violations",
+  "category": "Water system OK2007502",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/nowata",
+  "measure": "health_violations",
+  "category": "Water system OK1021503",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/oakland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 41 of these 41 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/okarche",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/okay",
+  "measure": "health_violations",
+  "category": "Water system OK1221626",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/okemah",
+  "measure": "health_violations",
+  "category": "Water system OK1020706",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/okmulgee",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/oktaha",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 26 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/olustee",
+  "measure": "health_violations",
+  "category": "Water system OK3003309",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 31 of these 31 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/olustee",
+  "measure": "health_violations",
+  "category": "Water system OK2003306",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/panama",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/pawhuska",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/pawnee",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 14 of these 24 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/pittsburg",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 39 of these 39 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/pocola",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 29 of these 29 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/porter",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/poteau",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/quinton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/randlett",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/rattan",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 68 of these 69 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/red-oak",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/red-rock",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/rentiesville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 25 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/ryan",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 49 of these 50 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/sawyer",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 27 of these 27 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/schulter",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/shawnee",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/silo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/snyder",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 14 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/spiro",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/springer",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 40 of these 41 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/stringtown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 58 of these 59 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/summit",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 26 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/taft",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 14 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/tamaha",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 21 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/tecumseh",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 41 of these 41 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/temple",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 36 of these 36 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/tipton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 15 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/tishomingo",
+  "measure": "health_violations",
+  "category": "Water system OK1010815",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 23 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/tonkawa",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/tullahassee",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/tushka",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 25 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/valley-park",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 16 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/wainwright",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/wanette",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 16 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/watonga",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/waynoka",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/welch",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/weleetka",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/wetumka",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 40 of these 41 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/whitefield",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 21 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ok/wilburton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 9 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "ok/winchester",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "or/adrian",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 10 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "or/amity",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "or/monroe",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/blacklick-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/braddock-hills",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/chalfant",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/churchill",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/conemaugh-township-cambria-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/daisytown",
+  "measure": "health_violations",
+  "category": "Water system PA4110041",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/donegal-township-washington-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/east-deer-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/east-pittsburgh",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/edgewood",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/fawn-township-allegheny-county",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/forest-hills",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/frazer-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/girardville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/gordon",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/kulpmont",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/marion-heights",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/millheim",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/mount-carmel",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/nanty-glo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/north-braddock",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/penn-hills",
+  "measure": "health_violations",
+  "category": "Water system PA5020056",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/pitcairn",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/polk",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/rankin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/shamokin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/south-buffalo-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 12 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/swissvale",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/tarentum",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/tidioute",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/trafford",
+  "measure": "health_violations",
+  "category": "Water system PA5020056",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/turtle-creek",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/vintondale",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "pa/westover",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/wilkins-township",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "pa/wilkinsburg",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "sc/charleston",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/denmark",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "sc/georgetown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/gilbert",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "sc/hanahan",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/hollywood",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/james-island",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/lockhart",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/meggett",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/north-charleston",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/pickens",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "sc/ravenel",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "sc/summit",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "sc/williams",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "sd/fairburn",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tn/byrdstown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tn/church-hill",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tn/cumberland-gap",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tn/mount-carmel",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tn/spencer",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 29 of these 30 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tn/tracy-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/ackerly",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/angus",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/arp",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 18 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/aspermont",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/bartlett",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/benavides",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 34 of these 35 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/big-spring",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 7 of these 17 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/blanco",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/bryson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/bulverde",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/burkburnett",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/byers",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/chester",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 9 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/childress",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/chillicothe",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/clarendon",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/crowell",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/diboll",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/earth",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/east-tawakoni",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 10 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/el-cenizo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/emory",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/flatonia",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/florence",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/freer",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/gary",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/georgetown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/groveton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 3 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/hedley",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/henderson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/hudson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 16 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/huxley",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 30 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/idalou",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/jersey-village",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/junction",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/karnes-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/lake-bridgeport",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/lakeview",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/laredo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/leroy",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 19 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/los-indios",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/lueders",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 10 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/marlin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/mason",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 6 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/new-home",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 20 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/novice",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/opdyke-west",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 24 of these 26 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/overton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/pine-forest",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 22 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/plains",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 23 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/port-lavaca",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 14 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/quanah",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/quintana",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/quitaque",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/rankin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 4 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/riesel",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 38 of these 39 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/rio-bravo",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 13 of these 15 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/riverside",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/robstown",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 8 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/ropesville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/rose-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 36 of these 76 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/rotan",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 11 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "tx/runaway-bay",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/seagraves",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 38 of these 38 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/silverton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 14 of these 19 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/smyer",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 38 of these 38 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/star-harbor",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 9 of these 12 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/surfside-beach",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 23 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/texline",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 20 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/timpson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 20 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/turkey",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 19 of these 20 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/vidor",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 22 of these 22 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "tx/wilson",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "ut/rockville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "va/bowling-green",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 23 of these 23 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "va/pulaski",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wa/pe-ell",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wa/westport",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wi/ashland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wi/bloomfield",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 4 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wi/fairchild",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wi/hustisford",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wi/lomira",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wi/pewaukee-waukesha-county-140778",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wi/pewaukee-waukesha-county-177272",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 21 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wi/randolph",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wi/ridgeway",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wi/tomah",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wv/bayard",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 5 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/charles-town",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wv/cowen",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wv/fort-gay",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 7 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/gauley-bridge",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 5 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/harrisville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wv/mabscott",
+  "measure": "health_violations",
+  "category": "Water system WV3304140",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 11 of these 11 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/oceana",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 17 of these 18 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/paden-city",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 4 of these 21 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/pullman",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 2 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wv/rainelle",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 6 of these 13 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/ronceverte",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 2 of these 6 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/valley-grove",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 15 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wv/wardensville",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 3 of these 35 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wv/weirton",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wv/west-hamlin",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wy/baggs",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 8 of these 14 and doesn't say whether they were fixed."
+ },
+ {
+  "place": "wy/dixon",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 21 and doesn't say whether it was fixed."
+ },
+ {
+  "place": "wy/wheatland",
+  "measure": "health_violations",
+  "category": "",
+  "period": "2026-09",
+  "kind": "other",
+  "note": "EPA has archived 1 of these 3 and doesn't say whether it was fixed."
+ }
+]

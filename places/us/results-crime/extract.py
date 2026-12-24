@@ -15,6 +15,7 @@ import unicodedata
 import zipfile
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -274,6 +275,28 @@ def off(a, b):
     return abs(a - b) > max(20, max(a, b) / 5)
 
 
+def explorer(cache, docs, numbers, year):
+    """What the FBI's own web page says today for these departments: violent and property crimes in a year."""
+    path = cache / f"explorer-{year}.json"
+    held = json.loads(path.read_text()) if path.exists() else {}
+
+    def ask(job):
+        ori, kind = job
+        url = API + f"summarized/agency/{ori}/{kind}?from=01-{year}&to=12-{year}"
+        with urlopen(Request(url, headers={"User-Agent": "civic-data-client/1.0"}), timeout=60) as response:
+            series = json.load(response)["offenses"]["actuals"]
+        months = next((list(v.values()) for k, v in series.items() if k.endswith("Offenses")), [])
+        return ori, kind, sum(months) if len(months) == 12 and None not in months else None
+
+    with ThreadPoolExecutor(6) as pool:
+        for ori, kind, count in pool.map(ask, [(o, k) for o in numbers if o not in held for k in "VP"]):
+            held.setdefault(ori, {})[kind] = count
+    path.write_text(json.dumps(held))
+    docs.append(dict(id="explorer", url=API + f"summarized/agency/NY0303000/V?from=01-{year}&to=12-{year}",
+                     changes="The FBI adds late reports to this page every month. Each department has its own page, by its number."))
+    return held
+
+
 def build(cache):
     docs, checks, totals, notes, rows, seen = [], [], [], [], defaultdict(list), {}
     audit = (cache / "crime-exclusions.csv").open("w", newline="")
@@ -305,9 +328,14 @@ def build(cache):
             raise ValueError(text)
         notes.append(dict(place=place, measure=measure, category=category, period=str(year), kind=kind, note=text))
 
+    def withdraw(place, scope, year):
+        gone = {(place, scope + "_violent", str(year)), (place, scope + "_property", str(year))}
+        rows[place[:2]] = [r for r in rows[place[:2]] if (r[0], r[1], r[4]) not in gone]
+        checks[:] = [c for c in checks if (c["place"], c["measure"], c["period"]) not in gone]
+
     series(cache, docs, states, add, prove, note, totals)
-    matched, sizes = {}, {}
-    local(cache, docs, states, governments, agencies, add, prove, note, omitted, matched, sizes)
+    matched = {}
+    local(cache, docs, states, governments, agencies, add, prove, note, withdraw, omitted, matched)
     audit.close()
     (HERE / "figures").mkdir(exist_ok=True)
     for st, figures in rows.items():
@@ -324,12 +352,12 @@ def build(cache):
                "estimated_property/Theft": "larceny", "estimated_property/Vehicle theft": "motor_vehicle_theft"}
     replay = [dict(everywhere, columns=c) for c in (printed, {"estimated_violent/" + NEW_RAPE: "rape_revised"},
                                                     {"estimated_violent/" + OLD_RAPE: "rape_legacy"})]
-    used = {c["doc"] for c in checks} | {r[-1] for f in rows.values() for r in f} | {"employees", "census-places", "census-towns", "participation"}
+    used = {c["doc"] for c in checks} | {r[-1] for f in rows.values() for r in f} | {"employees", "census-places", "census-towns", "participation", "explorer"}
     proof = dict(documents=[d for d in docs if d["id"] in used or d["id"].startswith(("directory", "monthly"))],
                  totals=totals, checks=checks, replay=replay, agencies=dict(sorted(matched.items())))
     (HERE / "proof.json").write_text(json.dumps(proof, indent=1) + "\n")
     (HERE / "notes.json").write_text(json.dumps(sorted(notes, key=lambda n: (n["place"], n["measure"], n["category"], n["period"])), indent=1, ensure_ascii=False) + "\n")
-    print(len(seen), "figures", len(checks), "checks", len(matched), "agencies", len(notes), "notes")
+    print(sum(map(len, rows.values())), "figures", len(checks), "checks", len(matched), "agencies", len(notes), "notes")
 
 
 def series(cache, docs, states, add, prove, note, totals):
@@ -424,7 +452,7 @@ def series(cache, docs, states, add, prove, note, totals):
                  + (" Don't compare 2021 with other years." if few else ""))
 
 
-def local(cache, docs, states, governments, agencies, add, prove, note, omitted, matched, sizes):
+def local(cache, docs, states, governments, agencies, add, prove, note, withdraw, omitted, matched):
     """One police department or sheriff at a time, newest year first, so a name is settled once."""
     show = {"ny/new-york", "tx/houston", "pa/philadelphia", "oh/columbus", "wa/seattle", "ca/los-angeles", "il/chicago", "az/phoenix", "ga/atlanta", "ma/boston",
             "fl/jacksonville", "nc/charlotte", "tn/nashville", "al/abbeville", "va/fairfax-county", "wa/king-county", "ct/hartford", "id/boise"}
@@ -482,6 +510,19 @@ def local(cache, docs, states, governments, agencies, add, prove, note, omitted,
                     add(place, measure, "", year, value, "final", doc)
                     if place in show and year in (2022, 2025) or place == "ca/los-angeles" and year == 2024:
                         prove(place, measure, "", year, doc, loc[0], f"{col}{loc[1]}", str(value), loc[4], ori)
+    # The newest table closes early. For large places, compare it with the FBI's web page, which takes late reports.
+    newest = max(YEARS)
+    large = {v[3]: (place, scope) for place, years in held.items() if int(governments.all[place]["population"] or 0) >= 100000
+             for (scope, year), v in years.items() if year == newest and scope != "sheriff"}
+    for ori, now in explorer(cache, docs, sorted(large), newest).items():
+        if ori not in large or None in now.values():
+            continue
+        place, scope = large[ori]
+        violent, stolen, people, _ = held[place][scope, newest]
+        if off(violent, now["V"]) or off(stolen, now["P"]):
+            omitted.writerow([newest, place[:2].upper(), "City", governments.all[place]["name"], people, violent, stolen, ori, f"the FBI's web page now says {now['V']} and {now['P']}"])
+            withdraw(place, scope, newest)
+            del held[place][scope, newest]
     if agree[2025, False] or agree[2025, True] < 10000:
         raise ValueError("Yearly and monthly counts for 2025 disagree, so an agency number may be wrong")
     print({f"{y} {'same' if same else 'revised'}": n for (y, same), n in sorted(agree.items())})
@@ -495,7 +536,7 @@ def local(cache, docs, states, governments, agencies, add, prove, note, omitted,
                 elif ori in SAYS:
                     note(place, measure, "", year, "other", SAYS[ori])
                 elif scope == "police" and people and lived and not 0.8 <= people / lived <= 1.25:
-                    note(place, measure, "", year, "other", f"The FBI puts {people:,} people in this department's area. {g['name']} itself has {lived:,}.")
+                    note(place, measure, "", year, "other", f"The FBI puts {people:,} people in this department's area. {g['name']} has {lived:,}.")
                 beside = [years[k][which] for k in (next(((scope, y) for y in range(year + step, 2022 - 1 if step < 0 else 2026, step) if (scope, y) in years), None) for step in (-1, 1)) if k]
                 far = len(beside) == 2 and (value < 0.6 * min(beside) or value > 1.67 * max(beside)) or beside and (value < min(beside) / 3 or value > max(beside) * 3)
                 if far and max(beside + [value]) >= 200:
