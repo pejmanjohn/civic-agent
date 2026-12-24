@@ -955,6 +955,7 @@
   "how": "Extracted from the publisher’s records. See commit 91f6214, source road_projects, extract.py.",
   "not_private": {
     "Concrete Rehab on I-5 In Pierce, King, & Snohomish Co. (CONCRETE)": "This is the name of an interstate project in the state transportation project list. It identifies a road project.",
-    "I-90/Lacey V. Murrow and Homer Hadley - UPS (109024F)": "This is the name of an interstate project in the state transportation project list. It identifies a road project."
+    "I-90/Lacey V. Murrow and Homer Hadley - UPS (109024F)": "This is the name of an interstate project in the state transportation project list. It identifies a road project.",
+    "SR 6/WILLAPA ROVER-LILLY WHEATON (000655A)": "The title of a highway project, as the state prints it."
   }
 }
