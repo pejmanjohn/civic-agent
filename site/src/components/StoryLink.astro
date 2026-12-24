@@ -13,7 +13,7 @@ const chart = drawSlide(a, story, 0, 'still').replace('viewBox="0 0 1080 1920"',
 ---
 <a class="watch" href={`/stories/${a.slug}`}>
   <span class="cover" set:html={chart} />
-  <span class="words"><span>{fill(story.teaser, a.figures)}</span> <b>See it in {story.slides.length} slides</b></span>
+  <span class="words"><span>{fill(story.teaser, a.figures)}</span> <b>Take a guess, in {story.slides.length} slides</b></span>
 </a>
 <style>
   .watch { position: sticky; z-index: 5; bottom: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 14px; max-width: 480px; margin-top: 24px; padding: 10px 16px; background: var(--slab); color: var(--slab-ink); text-decoration: none; font-size: 16px; line-height: 1.3; }

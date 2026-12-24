@@ -1,8 +1,7 @@
 /* Draws every slide of every story and measures it: marks to scale, and blocks that carry on from the slide before
    there to be found. A slide whose words do not fit has already stopped the drawing. */
 import { answers } from '../src/data.ts';
-import { drawn } from '../src/answers.ts';
-import { compared, drawSlide, TALL } from '../src/stories/draw.ts';
+import { chartOf, compared, drawSlide, TALL } from '../src/stories/draw.ts';
 
 const wrong = [];
 let marks = 0, slides = 0, stories = 0;
@@ -20,8 +19,9 @@ for (const a of answers()) {
   a.story.slides.forEach((s, i) => {
     slides++;
     const name = `${a.slug}, slide ${i + 1}`, f = (k) => a.figures[k].value, play = drawSlide(a, a.story, i, 'play'), shown = play.includes('class="shown"') ? play.slice(play.indexOf('class="shown"')) : play;
-    const all = rects(shown).filter((r) => r.class !== 'ground' && r.height !== 6 && r.width !== 6), keyed = all.filter((r) => 'data-key' in r), points = 'chart' in s ? drawn(a, s.chart).series[0].points : [];
+    const all = rects(shown).filter((r) => r.class !== 'ground' && r.height !== 6 && r.width !== 6 && r.class !== 'last'), keyed = all.filter((r) => 'data-key' in r), points = 'chart' in s ? chartOf(a, s.chart).series[0].points : [];
     if (s.show === 'cover' || s.show === 'columns') toScale(name, keyed.map((r) => r.height), points.map((p) => p.value));
+    if (s.show === 'gap') { const [line, columns] = chartOf(a, s.chart).series, over = columns.points.map((p, k) => line.points[k].value - p.value); toScale(name, [...all.filter((r) => /column/.test(r.class)).map((r) => r.height), ...all.filter((r) => /over/.test(r.class)).map((r) => r.height)], [...columns.points.map((p) => p.value), ...over.filter((v) => v > 0)]); }
     if (s.show === 'steps') toScale(name, keyed.map((r) => r.height), s.rows.map((r) => f(r.figure)));
     if (s.show === 'bars') { const up = compared(s, points); toScale(name, up.flatMap((p, k) => all[k + (k > up.findIndex((q) => s.mark.includes(q.label)) ? 1 : 0)].width + all[0].x), up.map((p) => p.value)); }
     if (s.show === 'level') toScale(name, [keyed[0].height, TALL], [f(s.figure), f(s.figure)]);
@@ -33,7 +33,7 @@ for (const a of answers()) {
     if (/\{[a-z_0-9]+\}|undefined|NaN/.test(play)) wrong.push(`${name}: something is not filled in`);
     before = play;
   });
-  drawSlide(a, a.story, a.story.picture, 'still');
+  drawSlide(a, a.story, a.story.picture, 'question');
 }
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
 console.log(`${stories} ${stories === 1 ? 'story' : 'stories'}, ${slides} slides, ${marks} marks to scale. No words off a slide or on top of each other.`);

@@ -15,6 +15,7 @@ SHOWS = {
     "cover": "chart",      # the first slide: a chart under the question
     "level": "figure",     # an amount as the height of the slide
     "columns": "chart",    # one amount for each year
+    "gap": "chart",        # two amounts for each year, and what is between them
     "steps": "",           # how one amount becomes another: "- {figure}: words", "- less {figure}: words", ...
     "bars": "chart",       # a few amounts side by side, against one of them
     "dollar": "",          # one dollar cut into cents: "- {percent figure}: words", and "- rest: words"
@@ -26,11 +27,11 @@ SHOW = re.compile(r"\[(\w+)(?:: (\w+)(?: of (\w+))?)?\]")
 ROW = re.compile(r"(?:(less|plus) )?(?:\{(\w+)\}|rest)")
 # Lines that add to a slide, and the slides that take them.
 FIELDS = {
-    "Label": set(SHOWS) - {"dollar", "steps"},   # finishes the big number, or says what a chart shows
-    "Mark": {"columns", "bars"},                 # the columns or bar the slide is about
+    "Label": set(SHOWS) - {"dollar", "steps", "answer"},  # finishes the big number, or says what a chart shows
+    "Mark": {"columns", "bars", "gap"},          # the columns or bar the slide is about, or the year whose gap is named
     "Against": {"bars"},                         # the bar the marked one is held against
     "Rest": {"bars"},                            # words for the part beyond it
-    "Note": {"columns"},                         # words beside the marked columns
+    "Note": {"columns", "gap"},                  # what the marked columns, or the blue between two amounts, mean
     "Line": {"level", "short"},                  # an earlier amount to compare with: "{figure} in June 2019"
     "Key": {"count"},                            # what a lit and an unlit square are: "lit words / unlit words"
     "Unit": {"count"},                           # what the squares are, such as days
@@ -39,8 +40,8 @@ FIELDS = {
     "Ground": set(SHOWS) - {"cover", "answer"},  # ink or paper, when the story turns
 }
 TOP = ("Source", "Teaser", "Picture")
-NEEDS = {"cover": ["label"], "level": ["label"], "columns": ["label", "mark"], "bars": ["label", "mark", "against", "rest"],
-         "count": ["label", "key", "unit", "ask", "of"], "short": ["label", "of"], "answer": ["label"]}
+NEEDS = {"cover": ["label"], "level": ["label"], "columns": ["label", "mark"], "gap": ["label", "mark", "note"], "bars": ["label", "mark", "against", "rest"],
+         "count": ["label", "key", "unit", "ask", "of"], "short": ["label", "of"], "answer": ["text"]}
 
 
 def read_story(path: Path, figures: dict, charts: dict, fail) -> tuple[dict, list]:
@@ -114,18 +115,24 @@ def check_story(story: dict, slides: list[dict], figures: dict, charts: dict, fa
         fail(0, "A story opens with [cover: chart], ends with [answer], and has at least two slides between.")
     if not story["picture"].isdigit() or not 1 <= int(story["picture"]) <= len(slides):
         fail(0, "Picture: is the number of the slide to show on the answer page.")
-    if sum("ask" in slide for slide in slides) > 3:
-        fail(0, "Ask at most three times in one story.")
+    asks = [i for i, slide in enumerate(slides) if "ask" in slide]
+    if len(asks) > 2 or any(b - a == 1 for a, b in zip(asks, asks[1:])):
+        fail(asks[-1], "Ask at most twice in one story, and never on two slides in a row.")
     for i, slide in enumerate(slides):
         show, rows = slide["show"], slide.get("rows", [])
         for need in NEEDS.get(show, []):
             if need not in slide:
-                fail(i, f"This slide needs {'[' + show + ': one of another]' if need == 'of' else need.capitalize() + ':'}. A picture of it has to make sense by itself.")
+                fail(i, f"This slide needs {'[' + show + ': one of another]' if need == 'of' else 'a sentence' if need == 'text' else need.capitalize() + ':'}. A picture of it has to make sense by itself.")
         if slide.get("ground", "ink") not in {"ink", "paper"}:
             fail(i, "Ground: is ink or paper.")
         if "chart" in slide:
             labels = [p.label for p in charts[slide["chart"]].series[0].points]
-            if show == "columns":
+            if show == "gap":
+                pair = charts[slide["chart"]].series
+                if len(pair) != 2 or [p.label for p in pair[1].points] != labels:
+                    fail(i, "A gap needs a chart with two series over the same years. The first is the line, the second the columns.")
+                slide["mark"] = [slide["mark"]]
+            elif show == "columns":
                 marks = [p.label for p in charts[slide["chart"]].series[0].points if p.value < 0] if slide["mark"] == "below zero" else slide["mark"].split(", ")
                 slide["mark"] = marks
             elif "mark" in slide:

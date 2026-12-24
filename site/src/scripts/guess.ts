@@ -1,6 +1,6 @@
 /* The slides that ask first. The reader taps a part or slides to an amount, then sees the real one with the guess
    marked on it. Each slide is drawn both ways at build time. This moves from one to the other. */
-interface Pick { kind: 'pick'; order: number[]; words: string[]; right: number; replies?: string[] }
+interface Pick { kind: 'pick'; order: number[]; words: string[]; right: number; replies?: string[]; answer?: string }
 interface Count { kind: 'count'; all: number; now: number; unit: string }
 const NS = 'http://www.w3.org/2000/svg', W = 1080, H = 1920, EASE = 'cubic-bezier(.6, 0, .1, 1)';
 const make = <K extends 'div' | 'button' | 'input'>(tag: K, props: Record<string, string | boolean>, into: Element): HTMLElementTagNameMap[K] => into.appendChild(Object.assign(document.createElement(tag), props));
@@ -19,43 +19,57 @@ export interface Asking { reveal: () => void; leave: () => void }
 
 /** Sets a slide up to be guessed. `done` runs once, when its answer shows, with the words to say aloud. */
 export function askOn(slide: HTMLElement, calm: boolean, done: (said: string) => void): Asking {
-  const ask = JSON.parse(slide.dataset.ask!) as Pick | Count, svg = slide.querySelector('svg')!, shown = svg.querySelector<SVGGElement>('.shown')!, box = make('div', { className: 'asker' }, slide), bar = make('div', { className: 'asker-bar' }, box);
+  const ask = JSON.parse(slide.dataset.ask!) as Pick | Count, svg = slide.querySelector('svg')!, shown = svg.querySelector<SVGGElement>('.shown')!, box = make('div', { className: 'asker' }, slide);
   const leave = () => { slide.classList.remove('asking', 'touched'); box.remove(); };
   /* The keyboard was on something that is about to go, so it moves to the story's own Next. */
   const finish = (said: string) => { const had = box.contains(document.activeElement); leave(); done(said); if (had) document.querySelector<HTMLElement>('.tools [data-go="1"]')?.focus(); };
+  const arrived = performance.now();
   slide.classList.add('asking');
 
   if (ask.kind === 'pick') {
     const bands = new Map([...svg.querySelectorAll<SVGGElement>('.pick')].map((g) => [Number(g.dataset.row), place(g.querySelector('rect')!)]));
     const reveal = (picked?: number) => {
       const parts = [...shown.querySelectorAll<SVGGElement>('.part')];
+      const known = svg.querySelector('.known'), drop = shown.querySelector<SVGRectElement>('.drop');
+      if (!calm && known && drop) carry(drop, place(known), 700, 60);
       if (!calm) parts.forEach((g) => { const own = place(g.querySelector('rect')!); carry(g.querySelector('rect')!, bands.get(Number(g.dataset.row)) ?? { ...own, y: own.y + own.h, h: 1 }, 1000); });
       if (picked !== undefined && parts.length) { const p = place(parts[picked].querySelector('rect')!); tag(shown, p.y + Math.min(p.h / 2, 84), 'Your guess'); }
       if (picked !== undefined && ask.replies) { shown.querySelector('.said')?.classList.add('off'); shown.querySelector(`.reply-${picked}`)?.classList.add('mine'); }
       const right = ask.words[ask.right];
-      finish(picked === undefined ? `The answer is ${right}.` : ask.replies ? `You said ${ask.words[picked]}. ${ask.replies[picked]}` : picked === ask.right ? `Yes, ${right}.` : `You said ${ask.words[picked]}. It was ${right}.`);
+      finish(ask.replies ? `${ask.answer}. ${picked === undefined ? '' : ask.replies[picked]}` : picked === undefined ? `The answer is ${right}.` : picked === ask.right ? `Yes, ${right}.` : `You said ${ask.words[picked]}. It was ${right}.`);
     };
     for (const row of ask.order) {
       const { y, h } = bands.get(row)!, button = make('button', { type: 'button', className: 'asker-pick' }, box);
       button.setAttribute('aria-label', ask.words[row]);
       button.style.top = `${(y / H) * 100}%`; button.style.height = `${(h / H) * 100}%`;
-      button.addEventListener('click', () => reveal(row));
+      button.addEventListener('click', (e) => {
+        /* A press from the keyboard has no detail and is always meant. */
+        if (e.detail && performance.now() - arrived < 700) return;
+        const band = svg.querySelector<SVGGElement>(`.pick[data-row="${row}"]`)!, ink = getComputedStyle(document.documentElement);
+        band.querySelector('rect')!.setAttribute('fill', ink.getPropertyValue('--on').trim()); band.querySelectorAll('text').forEach((t) => t.setAttribute('fill', ink.getPropertyValue('--around').trim()));
+        box.style.pointerEvents = 'none';
+        /* The tap is felt first, and then the answer comes. */
+        setTimeout(() => reveal(row), calm || !e.detail ? 0 : 140);
+      });
     }
-    make('button', { type: 'button', textContent: 'Just show me' }, bar).addEventListener('click', () => reveal());
+    make('button', { type: 'button', textContent: 'Just show me' }, make('div', { className: 'asker-bar' }, box)).addEventListener('click', () => reveal());
     return { reveal: () => reveal(), leave };
   }
 
   /* A count: the squares up to the finger stay lit. */
-  const { all, now, unit } = ask, asked = [...svg.querySelectorAll<SVGRectElement>('.ask .squares rect')], final = [...shown.querySelectorAll<SVGRectElement>('.squares rect')], number = svg.querySelector<SVGTextElement>('.number')!;
-  const lit = place(asked[0]).fill, off = place(final[all - 1]).fill, size = place(asked[0]), pitch = W / 10, rows = Math.ceil(all / 10), bottom = size.y + size.h, top = bottom - rows * pitch;
+  const { all, now, unit } = ask, asked = [...svg.querySelectorAll<SVGRectElement>('.ask .squares rect')], final = [...shown.querySelectorAll<SVGRectElement>('.squares rect')], number = svg.querySelector<SVGTextElement>('.number')!, grip = svg.querySelector<SVGGElement>('.grip')!;
+  /* The color of a lit square is read once, because a guess of zero leaves none lit. */
+  const lit = svg.dataset.lit ??= place(asked[0]).fill, off = place(final[all - 1]).fill, size = place(asked[0]), pitch = 100, edge = (W - pitch * 10) / 2, rows = Math.ceil(all / 10), bottom = size.y + size.h, top = bottom - rows * pitch;
+  const amount = (n: number) => `${n} ${n === 1 ? unit.replace(/s$/, '') : unit}`;
   let guess = all, touched = false;
   const range = make('input', { type: 'range', min: '0', max: String(all), step: '1', value: String(all), className: 'asker-range' }, box);
-  range.setAttribute('aria-label', `${slide.dataset.question} Move to your guess, then press Enter.`);
-  const lock = make('button', { type: 'button', textContent: 'That is my guess', className: 'main', hidden: true }, bar), skip = make('button', { type: 'button', textContent: 'Just show me' }, bar);
+  range.setAttribute('aria-label', `Your guess, in ${unit}`);
+  const bar = make('div', { className: 'asker-bar' }, box), lock = make('button', { type: 'button', textContent: 'That is my guess', className: 'main', hidden: true }, bar), skip = make('button', { type: 'button', textContent: 'Just show me' }, bar);
   const set = (n: number) => {
     guess = Math.min(all, Math.max(0, n));
     asked.forEach((r, k) => r.setAttribute('fill', k < guess ? lit : off));
-    number.textContent = `${guess} ${unit}?`; range.value = String(guess); range.setAttribute('aria-valuetext', `${guess} ${unit}`);
+    grip.setAttribute('transform', `translate(0 ${guess ? bottom + 4 - Math.ceil(guess / 10) * pitch : bottom + 4})`);
+    number.textContent = `${amount(guess)}?`; range.value = String(guess); range.setAttribute('aria-valuetext', amount(guess)); slide.dataset.guess = String(guess);
     if (!touched) { touched = true; lock.hidden = false; skip.hidden = true; slide.classList.add('touched'); }
   };
   const reveal = (own = touched) => {
@@ -70,21 +84,30 @@ export function askOn(slide: HTMLElement, calm: boolean, done: (said: string) =>
     }
     if (own) {
       const at = Math.max(0, guess - 1), square = place(final[at]);
-      tag(shown, square.y + square.h / 2, `You said ${guess}`, at % 10 > 6, square);
+      tag(shown, square.y + square.h / 2, `You said ${guess}`, at % 10 > 6, guess ? square : undefined);
     }
-    finish(`${own ? `You said ${guess} ${unit}. ` : ''}The answer is ${now} ${unit}.`);
+    finish(`${own ? `You said ${amount(guess)}. ` : ''}The answer is ${amount(now)}.`);
   };
   const area = make('div', { className: 'asker-area' }, box);
-  area.style.top = `${((top - 30) / H) * 100}%`; area.style.height = `${((bottom - top + 60) / H) * 100}%`;
+  /* A drag can start anywhere above the buttons, because a finger lands where the words are. */
+  area.style.top = '0'; area.style.height = `${(1745 / H) * 100}%`;
+  const inside = (e: PointerEvent) => { const r = slide.getBoundingClientRect(), y = ((e.clientY - r.top) / r.height) * H; return y > top - 70 && y < bottom + 40; };
   const move = (e: PointerEvent) => {
     const r = slide.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
-    set(y > bottom ? 0 : Math.floor((bottom - y) / pitch) * 10 + Math.min(10, Math.max(1, Math.floor(x / pitch) + 1)));
+    set(y > bottom ? 0 : Math.floor((bottom - y) / pitch) * 10 + Math.min(10, Math.max(1, Math.floor((x - edge) / pitch) + 1)));
   };
-  area.addEventListener('pointerdown', (e) => { if (e.button) return; e.stopPropagation(); area.setPointerCapture(e.pointerId); move(e); });
-  area.addEventListener('pointermove', (e) => { if (area.hasPointerCapture(e.pointerId)) move(e); });
+  /* One finger guesses. A second one, or any finger on a page that is zoomed in, moves the page instead. */
+  let before = all;
+  area.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary || (window.visualViewport?.scale ?? 1) > 1.05) return; e.stopPropagation(); before = guess; area.setPointerCapture(e.pointerId); if (inside(e)) move(e); });
+  area.addEventListener('pointercancel', (e) => { if (e.isPrimary && touched) set(before); });
+  area.addEventListener('pointermove', (e) => { if (area.hasPointerCapture(e.pointerId) && (touched || inside(e))) move(e); });
   range.addEventListener('input', () => set(Number(range.value)));
-  range.addEventListener('keydown', (e) => { if (e.key === 'Enter') reveal(); });
+  /* Enter is used up here. Left alone, the same press would go on to the button that gets the focus next. */
+  range.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); reveal(true); } });
   lock.addEventListener('click', () => reveal(true)); skip.addEventListener('click', () => reveal(false));
+  if (slide.dataset.guess !== undefined) set(Number(slide.dataset.guess));
+  /* The top row goes out and comes back once, to show that it can. */
+  else if (!calm) asked.slice(-(all % 10 || 10)).forEach((r) => r.animate([{ fill: lit }, { fill: off, offset: 0.35 }, { fill: off, offset: 0.65 }, { fill: lit }], { duration: 750, delay: 1100 }));
   return { reveal: () => reveal(), leave };
 }
 

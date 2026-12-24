@@ -7,7 +7,7 @@ A story can use only the figures and charts of its own page. So it can't say a n
 ## What makes one work
 
 - **One chain of reasons.** Write the argument as one sentence for each slide. If a slide can be taken out without breaking the chain, take it out.
-- **One idea for each slide.** The headline says it. The picture proves it. The words under it are for the one thing a reader would get wrong.
+- **One idea for each slide.** The headline says it. The picture proves it. Above the picture there is only the headline and at most one line under it. If a slide needs more, it is two slides, or the picture isn't doing its job.
 - **The same money is the same block.** When two slides show the same amount, `From:` makes the block travel from one to the next. Never use it for two different amounts.
 - **Ask before you tell, up to three times.** Ask where people's first guess is usually wrong. That is where the answer sticks. Never ask for something a reader can only shrug at.
 - **Head off the wrong ending.** Decide what a careless reader would tell a neighbor, and use a slide to stop it. In the deficit story that is slide 4: a yearly deficit is not an empty account.

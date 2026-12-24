@@ -330,4 +330,10 @@ def build(db: Database) -> PageData:
             note="This is the savings account, not the main account. 2027 and 2028 are projections by lawmakers' budget staff."),
     }
 
-    return PageData(topic="state", figures=figures, charts=charts)
+    if figures["peak"].value < 3 * figures["left_2019"].value:
+        raise AnswerError("the leftover money no longer tripled from 2019 to 2022; rewrite the story's second slide")
+    # The first is drawn as a line and the second as columns. Blue between them is a deficit.
+    both = Chart("columns", "What the state's main account collected and spent each year", "usd",
+                 [Series("Spent", [Point(name(y["period"]), y["spending"]) for y in recent]), Series("Collected", [Point(name(y["period"]), y["revenue"]) for y in recent])],
+                 ["state_history", "state_outlook"], noun="Year ending in June")
+    return PageData(topic="state", figures=figures, charts=charts, story_charts={"both": both})

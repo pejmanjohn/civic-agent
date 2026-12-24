@@ -28,7 +28,7 @@ const { a, story } = Astro.props, home = `/answers/${a.slug}`, path = `/stories/
         <div class="ticks" aria-hidden="true">{story.slides.map(() => <i />)}</div>
         <button type="button" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4l1.500 1.500L10.500 12l6.500 6.500-1.500 1.500-8-8z" /></svg></button>
         <button type="button" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4L7 5.500 13.500 12 7 18.500 8.500 20l8-8z" /></svg></button>
-        <button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5-1.500 1.500L13 7v9h-2V7L8.500 9.500 7 8zM5 12h2v7h10v-7h2v9H5z" /></svg><span>Share</span></button>
+        <button type="button" id="share" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 5-1.500 1.500L13 7v9h-2V7L8.500 9.500 7 8zM5 12h2v7h10v-7h2v9H5z" /></svg><span>Share</span></button>
         <a href={home} id="close" aria-label="Close the story and read the whole answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.600 4.200L12 10.600l6.400-6.400 1.400 1.400L13.400 12l6.400 6.400-1.400 1.400L12 13.400l-6.400 6.400-1.400-1.400L10.600 12 4.200 5.600z" /></svg></a>
       </div>
       <div class="stage" id="stage">
@@ -39,7 +39,7 @@ const { a, story } = Astro.props, home = `/answers/${a.slug}`, path = `/stories/
             <p class="sr words">{slideWords(a, story, i)}</p>
           </section>
         ))}
-        <a class="end" id="end" href={home}>Read the whole answer</a>
+        <div class="end" id="end"><a href={home}>Read the whole answer</a><button type="button" data-share><span>Send this</span></button></div>
       </div>
       <p class="sr" id="said" aria-live="polite"></p>
     </main>

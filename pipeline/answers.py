@@ -277,6 +277,11 @@ def check(answer: Answer, source_ids: set[str]) -> None:
             errors.append(f"long dash in: {text[:110]!r}")
     if not PLACEHOLDER.search(answer.answer):
         errors.append("the answer has no figure in it")
+    for key, chart in answer.story.get("charts", {}).items():
+        if key in answer.charts or chart.unit not in UNITS or not chart.source_ids or set(chart.source_ids) - source_ids:
+            errors.append(f"story chart {key}: give it a name of its own, a unit and a source")
+        if key not in {slide.get("chart") for slide in answer.story["slides"]}:
+            errors.append(f"story chart {key} is never used")
     if answer.topic not in TOPICS:
         errors.append(f"unknown topic {answer.topic}")
     for key, figure in answer.figures.items():
@@ -489,6 +494,7 @@ class PageData:
     figures: dict[str, Figure]
     charts: dict[str, Chart]
     places: dict[str, Places] = field(default_factory=dict)
+    story_charts: dict[str, Chart] = field(default_factory=dict)  # drawn only on the slides of story.md
 
 
 LISTS = {
@@ -703,7 +709,8 @@ def read_page(path: Path, data: PageData) -> Answer:
         def stop(line, reason):
             raise AnswerError(f"{slides}:{line}: {reason}")
 
-        story, words = read_story(slides, data.figures, data.charts, stop)
+        story, words = read_story(slides, data.figures, {**data.charts, **data.story_charts}, stop)
+        story["charts"] = data.story_charts
         for number, text in words:
             if bare_digits(text, values["literals"]):
                 stop(number, "Replace the typed number with a {figure}. List dates in page.md.")
@@ -789,6 +796,8 @@ def build_answer(folder: Path, db: Database) -> Answer:
 def page_json(answer: Answer) -> str:
     page = asdict(answer)
     page["charts"] = prune(page["charts"])
+    if page["story"]:
+        page["story"]["charts"] = prune(page["story"]["charts"])
     page["places"] = {key: place_block(key, block) for key, block in answer.places.items()}
     for name in ("places", "how_we_know", "not_found", "story"):
         if not page[name]:

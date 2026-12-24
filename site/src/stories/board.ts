@@ -6,7 +6,7 @@ import type { Ground } from './types.ts';
 
 export const W = 1080, H = 1920, EDGE = 84, ROOM = W - EDGE * 2;
 /** Where words start, and zero on every slide that has it at the bottom. The name and the source go under it. */
-export const TOP = 200, FLOOR = 1740;
+export const TOP = 140, FLOOR = 1740;
 /** Bands of color run this far past the sheet, to the edges of any screen. */
 const BLEED = 2600;
 
@@ -23,8 +23,9 @@ export const loud = (size: number, color: string): Style => ({ font: besley[800]
 export const text = (size: number, color: string): Style => ({ font: franklin[500], size, color });
 export const bold = (size: number, color: string): Style => ({ font: franklin[700], size, color });
 
-/** What a slide is drawn for. `play` moves. `still` is for the small copies on a page. */
-export type Use = 'play' | 'still';
+/** What a slide is drawn for. `play` moves. `still` and `question` are for the small copies on a page. A question is a
+    slide before its answer shows. */
+export type Use = 'play' | 'still' | 'question';
 interface Box { left: number; right: number; top: number; bottom: number; words: string }
 
 /** How a block arrives. `at` is when, in seconds. `key` names it, so the next slide can carry it on. `lands` marks the
@@ -45,7 +46,7 @@ export class Board {
   band(y: number, h: number, fill: string, move: Move = {}, to = W) { this.rect(-BLEED, y, BLEED + to + (to === W ? BLEED : 0), h, fill, move, 0); }
 
   rect(x: number, y: number, w: number, h: number, fill: string, move: Move = {}, left = x) {
-    const n = (v: number) => +v.toFixed(1), edge = move.from === 'top' ? y : move.from === 'left' ? left : y + h, still = this.use === 'still';
+    const n = (v: number) => +v.toFixed(1), edge = move.from === 'top' ? y : move.from === 'left' ? left : y + h, still = this.use !== 'play';
     const moves = move.from && !still ? ` style="--at:${move.at ?? 0}s;--edge:${n(edge)}px${move.long ? `;--long:${move.long}s` : ''}"` : '';
     const names = [move.name, moves && (move.from === 'left' ? 'across' : 'grow'), move.lands && !still && 'lands'].filter(Boolean).join(' ');
     this.add(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${fill}"${names ? ` class="${names}"` : ''}${move.key && !still ? ` data-key="${esc(move.key)}"` : ''}${moves}/>`);
@@ -60,7 +61,7 @@ export class Board {
     const look = (r: Style, more = '') => `class="${NAMES.get(r.font)}${more}" fill="${r.color}" font-size="${+r.size.toFixed(1)}"${r.tracking ? ` letter-spacing="${(r.tracking * r.size).toFixed(2)}"` : ''}`;
     const inside = runs.length === 1 ? esc(runs[0].text) : runs.map((r) => `<tspan ${look(r.style)}>${esc(r.text)}</tspan>`).join('');
     const svg = `<text x="${+(end ? x : left).toFixed(1)}" y="${+y.toFixed(1)}"${end ? ' text-anchor="end"' : ''} xml:space="preserve" ${look(words[0].style, name && ` ${name}`)}>${inside}</text>`;
-    this.add(at === undefined || this.use === 'still' ? svg : `<g class="up" style="--at:${at.toFixed(2)}s">${svg}</g>`);
+    this.add(at === undefined || this.use !== 'play' ? svg : `<g class="up" style="--at:${at.toFixed(2)}s">${svg}</g>`);
     return width;
   }
 
