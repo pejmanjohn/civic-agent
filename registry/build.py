@@ -24,7 +24,7 @@ KINDS = dict(federal="country", territory="state", district_of_columbia="state",
              municipio="city", municipality="city", township="town", special="district", tribal="tribe")
 CITIES = {"175728": "Nashville", "164911": "Kansas City", "165831": "Lexington",
           "165866": "Louisville", "166054": "Baton Rouge", "194679": "Augusta",
-          "161834": "Athens", "175805": "Lynchburg", "175834": "Hartsville"}
+          "161834": "Athens", "175805": "Lynchburg", "175834": "Hartsville", "194805": "New York City"}
 
 
 def slug(name):
@@ -126,11 +126,17 @@ def readable(name):
     return re.sub(r"[A-Z]+", word, name).replace("'S ", "'s ").replace("..", ".")
 
 
+NEW_ENGLAND = {"CT", "MA", "ME", "NH", "RI", "VT"}
+
+
 def display(x):
     if x["census_id"] in CITIES:
         return CITIES[x["census_id"]]
     if x["kind"] == "municipality":
         geo = re.sub(r" (city and borough|city|village|town|borough|municipality|corporation)$", "", x["geo_name"])
+        roster = readable(x["name"].split(" OF ", 1)[-1])
+        if geo.lower() in (roster.lower() + " city", roster.lower() + " town"):
+            return roster  # the map says "Boise City" and "Amherst Town", residents and the roster don't
         if geo and geo != x["geo_name"]:
             return geo
         return readable(x["name"].split(" OF ", 1)[-1])
@@ -139,7 +145,10 @@ def display(x):
         geo = re.sub(r" (charter township|township|town|plantation)$", "", x["geo_name"])
         if geo and geo == x["geo_name"]:
             return geo
-        return (geo or readable(name)) + " " + typ.title()
+        name = geo or readable(name)
+        if typ == "TOWN":
+            return name if x["state"] in NEW_ENGLAND else "Town of " + name
+        return name + " " + typ.title()
     if x["kind"] == "special" or (x["kind"] == "school" and not x["geo_name"]):
         name = x["name"]
         if x["state"] == "TX":

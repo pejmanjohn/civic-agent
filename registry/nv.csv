@@ -1,6 +1,6 @@
 id,name,kind,county,population,population_year,lat,lon,website,census_id,geoid,nces_id,function,active,aka
 nv,Nevada,state,,3291983,2026,+39.3310928,-116.6151469,https://nv.gov/,226090,32,,,Y,
-nv/boulder,Boulder City,city,nv/clark-county,15029,2024,35.853875,-114.913341,http://www.bcnv.org,130691,3206500,,City,Y,
+nv/boulder,Boulder,city,nv/clark-county,15029,2024,35.853875,-114.913341,http://www.bcnv.org,130691,3206500,,City,Y,
 nv/caliente,Caliente,city,nv/lincoln-county,964,2024,37.645755,-114.492926,,139229,3208500,,City,Y,
 nv/carlin,Carlin,city,nv/elko-county,2000,2024,40.71924,-116.108278,http://www.cityofcarlin.com,169989,3208900,,City,Y,
 nv/carson-city,Carson City,city,,58148,2024,39.15306,-119.747368,http://www.carson.org,194943,3209700,,City,Y,

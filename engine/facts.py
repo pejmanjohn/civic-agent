@@ -1,0 +1,519 @@
+"""What national records say about a place, as sentences a resident would read.
+
+Each fact is worked out once, when the national database is built. The site, the MCP and
+`./civic show` all print the same words. A number the publisher mostly filled in is left out,
+because it describes places like this one, not this one.
+
+    python3 -m engine.facts or/portland     print one place's facts from build/us.db
+"""
+from __future__ import annotations
+
+import json
+import math
+import sqlite3
+import sys
+from bisect import bisect_left
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+MONTHS = "January February March April May June July August September October November December".split()
+BY = {
+    "U.S. Census Bureau": "Census Bureau", "Federal Bureau of Investigation": "FBI",
+    "U.S. Environmental Protection Agency": "EPA", "U.S. Bureau of Labor Statistics": "Bureau of Labor Statistics",
+    "U.S. Census Bureau and National Center for Education Statistics": "Census Bureau",
+    "National Center for Education Statistics": "National Center for Education Statistics",
+}
+MONEY, JOBS = "us/spending-governments/", "us/services-government-jobs/"
+PEOPLE, HOMES = "us/about-population/population", "us/about-people-and-homes/"
+SCHOOL, STUDENTS, SCORES = "us/spending-schools/", "us/services-schools/", "us/results-schools/"
+CRIME, WORK, WATER = "us/results-crime/", "us/about-jobs/", "us/results-drinking-water/"
+WANTED = {
+    PEOPLE: [""], HOMES + "median_income": [""], HOMES + "median_rent": [""], HOMES + "rent_burden": [""],
+    MONEY + "spending": None, MONEY + "revenue": ["", "Property tax", "From the state"], MONEY + "debt": [""],
+    MONEY + "estimated_share": None, JOBS + "full_time": [""], JOBS + "estimated_share": None,
+    SCHOOL + "current": [""], STUDENTS + "students": [""], STUDENTS + "students_per_teacher": [""],
+    SCORES + "reading4": [""], SCORES + "math8": [""], SCORES + "graduation": [""],
+    CRIME + "police_violent": [""], CRIME + "police_property": [""], CRIME + "estimated_violent": [""],
+    CRIME + "estimated_property": [""], CRIME + "sheriff_violent": [""],
+    WORK + "unemployment_rate": [""], WORK + "weekly_pay": [""],
+    WATER + "people_served": None, WATER + "health_violations": None, WATER + "still_open": None,
+}
+STEADY = [(MONEY + "spending", ""), (MONEY + "spending", "Police"), (MONEY + "revenue", "Property tax")]
+# Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared.
+EXTRA = {"Schools": "schools", "Electricity and gas": "its own power company", "Health and hospitals": "hospitals and health care",
+         "Transit": "transit", "Colleges": "a college"}
+NOT_A_PURPOSE = {"", "Interest on debt", "Payments to other governments", "Other services"}
+BIG = {"Police": "police", "Fire": "fire protection", "Roads": "roads", "Parks and libraries": "parks and libraries",
+       "Water and sewer": "water and sewers", "Jails and courts": "jails and courts", "Health and hospitals": "health and hospitals",
+       "Schools": "schools", "Housing": "housing", "Public assistance": "help for people with low incomes",
+       "Electricity and gas": "electricity and gas", "Transit": "transit", "Colleges": "colleges",
+       "Running the government": "running the government"}
+NOUN = {"city": "the city", "county": "the county", "town": "the town", "school": "the district", "district": "the district",
+        "state": "the state", "tribe": "the government", "country": "the federal government"}
+PLURAL = {"city": "cities", "county": "counties", "town": "towns", "school": "school districts", "district": "districts", "state": "states"}
+
+
+def money(v, exact=False):
+    v = abs(v)
+    for size, word in ((1e12, "trillion"), (1e9, "billion"), (1e6, "million")):
+        if v >= size * 0.9995:
+            n = v / size
+            return f"${n:.0f} {word}" if n >= 99.5 else f"${n:.1f} {word}".replace(".0 ", " ")
+    return f"${v:,.0f}" if exact or v < 10000 else f"${round(v, -3):,.0f}"
+
+
+def each(v):
+    return f"${v:,.0f}" if v >= 10 else f"${v:,.2f}"
+
+
+def count(v):
+    return f"{v:,.0f}"
+
+
+def percent(v):
+    return f"{v:.1f}%" if v < 10 and round(v, 1) % 1 else f"{v:.0f}%"
+
+
+def when(through):
+    y, m = int(through[:4]), int(through[5:7])
+    return f"In {y}" if m == 12 else f"In the year ending {MONTHS[m - 1]} {y}"
+
+
+def whole(state):
+    return state["name"] + (" State" if state["id"] in ("ny", "wa") else "")
+
+
+def lower(text):
+    return text[0].lower() + text[1:]
+
+
+class Facts:
+    def __init__(self, db: sqlite3.Connection):
+        self.db = db
+        self.places = {r[0]: dict(zip(("pk", "id", "name", "kind", "state", "population", "lat", "lon", "active"), r))
+                       for r in db.execute("SELECT pk,id,name,kind,state,population,lat,lon,active FROM places")}
+        self.by_id = {p["id"]: p for p in self.places.values()}
+        self.sources = {i: dict(id=i, by=BY.get(publisher, publisher), url=url)
+                        for i, publisher, url in db.execute("SELECT id,publisher,url FROM sources")}
+        self.rows = defaultdict(lambda: defaultdict(list))
+        for measure, categories in WANTED.items():
+            pk = db.execute("SELECT pk FROM measures WHERE id=?", (measure,)).fetchone()
+            if not pk:
+                continue
+            for place, category, kind, period, value, status, through in db.execute(
+                    "SELECT place,category,period_type,period,value,status,through FROM figures WHERE measure=?", pk):
+                if categories is None or category in categories:
+                    self.rows[measure, category][place].append((through or period, period, value, status))
+        for held in self.rows.values():
+            for rows in held.values():
+                rows.sort()
+        self.editions = {}
+        self.purposes = sorted({c for m, c in self.rows if m == MONEY + "spending"} - NOT_A_PURPOSE)
+        self._neighborhood()
+
+    # finding numbers
+
+    def newest(self, place, measure, category=""):
+        rows = self.rows[measure, category].get(place["pk"])
+        return rows[-1] if rows else None
+
+    def at(self, place, measure, category, period):
+        return next((r for r in self.rows[measure, category].get(place["pk"], ()) if r[1] == period), None)
+
+    def people(self, place, through):
+        """Residents on the July 1 closest to the middle of the year that ended then."""
+        year = int(through[:4]) - (int(through[5:7]) < 6)
+        rows = self.rows[PEOPLE, ""].get(place["pk"])
+        if rows:
+            best = min(rows, key=lambda r: abs(int(r[1][:4]) - year))
+            if abs(int(best[1][:4]) - year) <= 2:
+                return best[2]
+        return place["population"] if place["kind"] in ("city", "town", "county", "state") else None
+
+    def guessed(self, place, measure, period, what):
+        """Did the publisher fill in more than half of this total?"""
+        row = self.at(place, measure + "estimated_share", what, period)
+        return bool(row and row[2] > 50)
+
+    def edition(self, place):
+        """The newest year of money figures that hangs together with the one before it.
+
+        Some federal files miss whole lines: Cuyahoga County's property tax falls from $386 million to $14 million."""
+        if place["pk"] not in self.editions:
+            periods = sorted({r[1] for c in ("", *self.purposes) for r in self.rows[MONEY + "spending", c].get(place["pk"], ())}, reverse=True)
+            kept = None
+            for new, old in zip(periods, [*periods[1:], None]):
+                if old is None or not any(self._jumps(place, m, c, new, old) for m, c in STEADY):
+                    kept = new
+                    break
+            self.editions[place["pk"]] = kept
+        return self.editions[place["pk"]]
+
+    def _broken(self, place, period):
+        """A newer file than the one we trust for this place."""
+        return bool(self.edition(place) and period > self.edition(place))
+
+    def _jumps(self, place, measure, category, new, old):
+        after, before = self.at(place, measure, category, new), self.at(place, measure, category, old)
+        if not before or before[2] < 1e6:
+            return bool(after and after[2] > 4e6 and before and before[2] > 0 and after[2] > 20 * before[2])
+        return not after or not before[2] / 4 <= after[2] <= before[2] * 4
+
+    # places to compare with
+
+    def _neighborhood(self):
+        self.size, self.grid = defaultdict(list), defaultdict(list)
+        for p in self.places.values():
+            if p["active"] and p["population"]:
+                self.size[p["kind"], p["state"]].append((p["population"], p["pk"]))
+                self.size[p["kind"], ""].append((p["population"], p["pk"]))
+                if p["lat"] is not None and p["lat"] != "":
+                    self.grid[p["kind"], int(float(p["lat"])), int(float(p["lon"]))].append(p["pk"])
+        for held in self.size.values():
+            held.sort()
+
+    def similar(self, place, value):
+        """The middle value among places of the same kind with half to twice the residents."""
+        if not place["population"]:
+            return None
+        for state, said in ((place["state"], f"{self.by_id[place['state']]['name']} " if place["state"] in self.by_id else ""), ("", "U.S. ")):
+            held = self.size[place["kind"], state]
+            low, high = (bisect_left(held, (place["population"] * x, 0)) for x in (0.5, 2))
+            if high - low > 400:
+                middle = bisect_left(held, (place["population"], 0))
+                low, high = max(low, middle - 200), min(high, middle + 200)
+            found = [v for v in (value(self.places[pk]) for _, pk in held[low:high] if pk != place["pk"]) if v is not None]
+            if len(found) >= 8:
+                return median(found), f"{said}{PLURAL[place['kind']]} of similar size", len(found)
+        return None
+
+    def near(self, place, value, most=2):
+        """The closest places of the same kind that are not far bigger or smaller."""
+        if place["lat"] in (None, "") or not place["population"]:
+            return []
+        lat, lon = float(place["lat"]), float(place["lon"])
+        found = []
+        for reach in (1, 3):
+            for y in range(int(lat) - reach, int(lat) + reach + 1):
+                for x in range(int(lon) - reach, int(lon) + reach + 1):
+                    for pk in self.grid.get((place["kind"], y, x), ()):
+                        p = self.places[pk]
+                        if pk != place["pk"] and place["population"] / 5 <= p["population"] <= place["population"] * 5:
+                            far = math.hypot(float(p["lat"]) - lat, (float(p["lon"]) - lon) * math.cos(math.radians(lat)))
+                            found.append((far, pk))
+            kept = []
+            for _, pk in sorted(set(found)):
+                v = value(self.places[pk])
+                if v is not None:
+                    kept.append((self.places[pk], v))
+                if len(kept) == most:
+                    return kept
+        return kept
+
+    # sentences
+
+    def fact(self, key, record, question, say, measure, through, short="", label="", topic="", bars=None):
+        source = self.sources[measure.rsplit("/", 1)[0]]
+        made = dict(id=key, record=record, question=question, say=say, short=short, label=label, source=source["id"], by=source["by"],
+                    url=source["url"], through=through)
+        if topic:
+            made["topic"] = topic
+        if bars:
+            made["bars"] = bars
+        return made
+
+    def of(self, place):
+        kind = place["kind"]
+        if not place["active"]:
+            return []
+        if kind == "school":
+            order = (self.enrolled, self.per_student, self.class_size, self.school_staff, self.debt)
+        elif kind == "district":
+            order = (self.spent, self.taxed, self.debt, self.staffed)
+        elif kind == "state":
+            order = (self.residents, self.income, self.spent, self.biggest, self.per_student, self.scores, self.graduated,
+                     self.crime, self.unemployment, self.taxed, self.debt)
+        else:
+            order = (self.residents, self.income, self.policed, self.spent, self.biggest, self.taxed, self.debt, self.staffed,
+                     self.crime, self.rent, self.unemployment, self.water)
+        return [f for f in (make(place) for make in order) if f]
+
+    def residents(self, p):
+        rows = self.rows[PEOPLE, ""].get(p["pk"])
+        if not rows:
+            return None
+        now = rows[-1]
+        year = now[1][:4]
+        since = {r[1][:4]: r for r in rows}
+        first, second = since.get("2020"), since.get("2021")
+        # In 2020 students and others were away, so some towns look half empty that July.
+        then = second if first and second and first[2] and abs(second[2] / first[2] - 1) > 0.05 else first
+        say = f"{count(now[2])} people lived in {p['name']} in July {year}."
+        if then and then is not now and then[2]:
+            change = now[2] - then[2]
+            say += (f" That is the same as in {then[1][:4]}." if not change else
+                    f" That is {count(abs(change))} {'more' if change > 0 else 'fewer'} than in {then[1][:4]}.")
+        return self.fact("people", "about", "How many people live here?", say, PEOPLE, now[0], count(now[2]), f"people, July {year}")
+
+    def income(self, p):
+        row, state = self.newest(p, HOMES + "median_income"), self.by_id.get(p["state"])
+        if not row:
+            return None
+        say = f"The middle household in {p['name']} made {each(row[2])} a year, in a survey from 2020 to 2024."
+        there = state and state is not p and self.newest(state, HOMES + "median_income")
+        if there:
+            say += f" For all of {whole(state)} it was {each(there[2])}."
+        return self.fact("income", "about", "What do people earn?", say, HOMES + "median_income", row[0], each(row[2]),
+                         "a year in the middle household, 2020 to 2024", "jobs")
+
+    def rent(self, p):
+        row, burden = self.newest(p, HOMES + "median_rent"), self.newest(p, HOMES + "rent_burden")
+        if not row:
+            return None
+        say = f"Rent and utilities typically cost {each(row[2])} a month in {p['name']}, in a survey from 2020 to 2024."
+        if burden:
+            say += f" {percent(burden[2])} of renters spent at least 30% of their income on housing."
+        return self.fact("rent", "about", "What does it cost to rent?", say, HOMES + "median_rent", row[0], each(row[2]),
+                         "a month for rent and utilities, 2020 to 2024", "housing")
+
+    def extras(self, p, period, total):
+        """The unusual services that make up a tenth or more of spending."""
+        rows = ((c, self.at(p, MONEY + "spending", c, period)) for c in EXTRA)
+        return [EXTRA[c] for c, r in rows if r and r[2] >= 0.1 * total]
+
+    def _per_resident(self, measure, category, period):
+        def value(p):
+            row = self.at(p, measure, category, period)
+            if row and not category and self.extras(p, period, row[2]):
+                return None
+            if not row or row[2] <= 0 or period != self.edition(p) and self._broken(p, period) or self.guessed(p, MONEY, period, {"revenue": "Money in", "debt": "Debt"}.get(measure.rsplit("/", 1)[1], "Spending")):
+                return None
+            people = self.people(p, row[0])
+            return row[2] / people if people else None
+        return value
+
+    def _money(self, p, measure, category, what):
+        if measure == MONEY + "debt":
+            rows = self.rows[measure, category].get(p["pk"], [])
+            row = rows[-1] if rows else None
+            if len(rows) > 1 and rows[-2][2] >= 1e6 and not rows[-2][2] / 4 <= row[2] <= rows[-2][2] * 4:
+                row = rows[-2]
+        else:
+            row = self.at(p, measure, category, self.edition(p))
+        if not row or row[2] <= 0 or self.guessed(p, MONEY, row[1], what):
+            return None
+        people = self.people(p, row[0]) if p["kind"] in ("city", "town", "county", "state") else None
+        return row, (row[2] / people if people and people >= 50 else None)
+
+    def spent(self, p):
+        if p["kind"] == "school":
+            return None
+        found = self._money(p, MONEY + "spending", "", "Spending")
+        if not found:
+            return None
+        row, per = found
+        who = p["name"] if p["kind"] != "state" else f"{p['name']}'s state government"
+        say = f"{when(row[0])}, {who} spent {money(row[2])}"
+        say += f", or {each(per)} for each resident." if per else "."
+        extras = self.extras(p, row[1], row[2]) if per and p["kind"] != "state" else []
+        if extras:
+            say += f" That includes {' and '.join([', '.join(extras[:-1]), extras[-1]] if extras[1:] else extras)}, which many {PLURAL[p['kind']]} don't run."
+        elif per and p["kind"] != "state":
+            typical = self.similar(p, self._per_resident(MONEY + "spending", "", row[1]))
+            if typical:
+                say += f" The middle among {typical[1]} was {each(typical[0])}."
+        return self.fact("spending", "spending", f"What did {NOUN[p['kind']]} spend?", say, MONEY + "spending", row[0],
+                         each(per) if per else money(row[2]), f"for each resident, {lower(when(row[0]))}" if per else f"spent {lower(when(row[0]))}")
+
+    def biggest(self, p):
+        total = self._money(p, MONEY + "spending", "", "Spending")
+        if not total:
+            return None
+        period = total[0][1]
+        parts = sorted(((r[2], c) for c in self.purposes for r in [self.at(p, MONEY + "spending", c, period)] if r and r[2] > 0), reverse=True)
+        if len(parts) < 3 or parts[0][0] / total[0][2] < 0.1:
+            return None
+        first, second = parts[0], parts[1]
+        share = 100 * first[0] / total[0][2]
+        say = (f"The largest share of that spending, {percent(share)}, went to {BIG.get(first[1], first[1].lower())}: {money(first[0])}. "
+               f"Next came {BIG.get(second[1], second[1].lower())}, with {money(second[0])}.")
+        return self.fact("biggest", "spending", "Where did the most money go?", say, MONEY + "spending", total[0][0], percent(share),
+                         f"of spending went to {BIG.get(first[1], first[1].lower())}")
+
+    def policed(self, p):
+        category = "Police"
+        found = self._money(p, MONEY + "spending", category, "Spending")
+        if not found or not found[1]:
+            return None
+        row, per = found
+        value = self._per_resident(MONEY + "spending", category, row[1])
+        what = "its sheriff and police" if p["kind"] == "county" else "police"
+        say = f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}, or {each(per)} for each resident."
+        typical = self.similar(p, value)
+        if typical:
+            say += f" The middle among {typical[1]} was {each(typical[0])}."
+        near = self.near(p, value)
+        bars = [dict(id=q["id"], name=f"{q['name']}, {self.by_id[q['state']]['name']}", value=round(v), through=self.at(q, MONEY + "spending", category, row[1])[0])
+                for q, v in [(p, per), *near]] if near else None
+        return self.fact("police", "spending", f"What did {NOUN[p['kind']]} spend on {'the sheriff and police' if p['kind'] == 'county' else 'police'}?", say, MONEY + "spending", row[0], each(per),
+                         f"for each resident on police, {lower(when(row[0]))}", "safety", bars)
+
+    def taxed(self, p):
+        found = self._money(p, MONEY + "revenue", "Property tax", "Money in")
+        if not found or found[0][2] < 1000:
+            return None
+        row, per = found
+        say = f"{when(row[0])}, {p['name']} collected {money(row[2])} in property tax" + (f", or {each(per)} for each resident." if per else ".")
+        return self.fact("property-tax", "taxes", "How much property tax did it collect?", say, MONEY + "revenue", row[0], money(row[2]),
+                         f"in property tax, {lower(when(row[0]))}")
+
+    def debt(self, p):
+        school = p["kind"] == "school"
+        found = self._money(p, MONEY + "debt", "", "Debt")
+        if not found or found[0][2] < 1000:
+            return None
+        row, per = found
+        y, m = int(row[0][:4]), int(row[0][5:7])
+        who = p["name"] if p["kind"] != "state" else f"{p['name']}'s state government"
+        say = f"{who} owed {money(row[2])} at the end of {MONTHS[m - 1]} {y}" + (f", or {each(per)} for each resident." if per else ".")
+        return self.fact("debt", "taxes", f"What does {NOUN[p['kind']]} owe?", say, MONEY + "debt", row[0], money(row[2]),
+                         f"owed at the end of {MONTHS[m - 1]} {y}", "schools" if school else "")
+
+    def staffed(self, p):
+        row = self.newest(p, JOBS + "full_time")
+        if not row or row[2] < 1 or self.guessed(p, JOBS, row[1], "Employees"):
+            return None
+        y, m = row[0][:4], int(row[0][5:7])
+        people = "person" if row[2] == 1 else "people"
+        say = f"{count(row[2])} {people} worked full time for {p['name']} in {MONTHS[m - 1]} {y}."
+        return self.fact("staff", "services", f"How many people work for {NOUN[p['kind']]}?", say, JOBS + "full_time", row[0], count(row[2]),
+                         f"full-time workers, {MONTHS[m - 1]} {y}", "jobs")
+
+    school_staff = staffed
+
+    def crime(self, p):
+        kind = "estimated" if p["kind"] == "state" else "police"
+        if p["kind"] == "county":
+            return None
+        violent, theft = self.newest(p, CRIME + kind + "_violent"), self.newest(p, CRIME + kind + "_property")
+        if not violent or not theft or violent[1] != theft[1]:
+            return None
+        year = violent[1]
+        before = self.at(p, CRIME + kind + "_violent", "", str(int(year) - 1))
+        people = self.people(p, f"{year}-12-31")
+        if not people or people < 1000:
+            return None
+        who = f"The FBI estimates that police in {p['name']} heard about" if kind == "estimated" else f"Police in {p['name']} reported"
+        say = (f"{who} {count(violent[2])} violent crimes and {count(theft[2])} property crimes in {year}. "
+               f"That is {violent[2] / people * 1000:.1f} violent crimes for every 1,000 residents.")
+        if before and before[2] >= 20:
+            change = 100 * (violent[2] / before[2] - 1)
+            if abs(change) >= 1:
+                say += f" The number of violent crimes went {'up' if change > 0 else 'down'} {percent(abs(change))} from {int(year) - 1}."
+        return self.fact("crime", "results", "How much crime is reported?", say, CRIME + kind + "_violent", violent[0],
+                         f"{violent[2] / people * 1000:.1f}", f"violent crimes reported for every 1,000 residents, {year}", "safety")
+
+    def unemployment(self, p):
+        row = self.newest(p, WORK + "unemployment_rate")
+        if not row:
+            return None
+        say = f"{row[2]:.1f}% of workers in {p['name']} were unemployed, on average, in {row[1]}."
+        state = self.by_id.get(p["state"])
+        there = state and state is not p and self.at(state, WORK + "unemployment_rate", "", row[1])
+        if there:
+            say += f" For all of {whole(state)} it was {there[2]:.1f}%."
+        return self.fact("unemployment", "about", "How many people are out of work?", say, WORK + "unemployment_rate", row[0],
+                         f"{row[2]:.1f}%", f"of workers unemployed, {row[1]}", "jobs")
+
+    def water(self, p):
+        systems = [c for m, c in self.rows if m == WATER + "health_violations" and p["pk"] in self.rows[m, c]]
+        if len(systems) != 1:
+            return None
+        bad, still = self.newest(p, WATER + "health_violations", systems[0]), self.newest(p, WATER + "still_open", systems[0])
+        n = bad[2]
+        say = (f"The EPA lists no health violations at the water system {p['name']} is served by, from October 2021 to September 2026." if not n else
+               f"The EPA lists {count(n)} health violation{'s' * (n != 1)} at the water system {p['name']} is served by, from October 2021 to September 2026.")
+        if n and still:
+            say += " None is still open." if not still[2] else f" {count(still[2])} {'is' if still[2] == 1 else 'are'} still open."
+        return self.fact("water", "results", "Did the drinking water meet health rules?", say, WATER + "health_violations", bad[0],
+                         count(n), "health violations in five years", "water")
+
+    def enrolled(self, p):
+        rows = self.rows[STUDENTS + "students", ""].get(p["pk"])
+        if not rows or rows[-1][2] < 1:
+            return None
+        now, then = rows[-1], rows[0]
+        say = f"{count(now[2])} students were enrolled in {p['name']} in the fall of {now[1][:4]}."
+        if then[1] != now[1] and then[2] >= 20:
+            change = 100 * (now[2] / then[2] - 1)
+            say += (f" That is about the same as in {then[1][:4]}." if abs(change) < 1 else
+                    f" That is {percent(abs(change))} {'more' if change > 0 else 'fewer'} than in {then[1][:4]}.")
+        return self.fact("students", "services", "How many students are there?", say, STUDENTS + "students", now[0], count(now[2]),
+                         f"students, fall {now[1][:4]}", "schools")
+
+    def per_student(self, p):
+        row = self.newest(p, SCHOOL + "current")
+        if not row or row[3] == "estimated" and p["kind"] == "school" or row[2] <= 0:
+            return None
+        year = f"the {row[1][:4]}-{row[1][-2:]} school year"
+        who = p["name"] if p["kind"] == "school" else f"Public schools in {p['name']}"
+        say = f"{who} spent {each(row[2])} on each student in {year}, not counting buildings and debt."
+        bars = None
+        if p["kind"] == "school":
+            def value(q):
+                r = self.at(q, SCHOOL + "current", "", row[1])
+                return r[2] if r and r[2] > 0 else None
+            typical = self.similar(p, value)
+            if typical:
+                say += f" The middle among {typical[1]} was {each(typical[0])}."
+            near = self.near(p, value)
+            bars = [dict(id=q["id"], name=q["name"], value=round(v), through=row[0]) for q, v in [(p, row[2]), *near]] if near else None
+        return self.fact("per-student", "spending", "What is spent on each student?", say, SCHOOL + "current", row[0], each(row[2]),
+                         f"for each student, {row[1]}", "schools", bars)
+
+    def class_size(self, p):
+        row = self.newest(p, STUDENTS + "students_per_teacher")
+        if not row or not 2 <= row[2] <= 60:
+            return None
+        say = f"{p['name']} had one full-time teacher for every {row[2]:.0f} students in the fall of {row[1][:4]}. Classes can be larger or smaller."
+        return self.fact("teachers", "services", "How many students for each teacher?", say, STUDENTS + "students_per_teacher", row[0],
+                         f"{row[2]:.0f}", f"students for each full-time teacher, fall {row[1][:4]}", "schools")
+
+    def scores(self, p):
+        rows, us = self.rows[SCORES + "reading4", ""].get(p["pk"]), self.by_id.get("us")
+        if not rows:
+            return None
+        there = us and self.at(us, SCORES + "reading4", "", rows[-1][1])
+        say = f"Fourth graders in {p['name']} scored {rows[-1][2]:.0f} out of 500 in reading on the national test in {rows[-1][1]}."
+        if there:
+            say += f" The national average was {there[2]:.0f}."
+        return self.fact("reading", "results", "Are children learning to read?", say, SCORES + "reading4", rows[-1][0],
+                         f"{rows[-1][2]:.0f}", f"of 500 in fourth-grade reading, {rows[-1][1]}", "schools")
+
+    def graduated(self, p):
+        row = self.newest(p, SCORES + "graduation")
+        if not row:
+            return None
+        say = f"{percent(row[2])} of high school students in {p['name']} graduated in four years, in the class of {int(row[1][:4]) + 1}."
+        return self.fact("graduation", "results", "How many students finish high school?", say, SCORES + "graduation", row[0], percent(row[2]),
+                         f"graduated in four years, class of {int(row[1][:4]) + 1}", "schools")
+
+
+def write(db: sqlite3.Connection) -> int:
+    """Fill the facts table. One row per place that has any."""
+    made = Facts(db)
+    db.execute("DROP TABLE IF EXISTS facts")
+    db.execute("CREATE TABLE facts (place INTEGER PRIMARY KEY, json TEXT NOT NULL)")
+    rows = ((p["pk"], json.dumps(f, ensure_ascii=False, separators=(",", ":"))) for p in made.places.values() for f in [made.of(p)] if f)
+    db.executemany("INSERT INTO facts VALUES (?,?)", rows)
+    return db.execute("SELECT COUNT(*) FROM facts").fetchone()[0]
+
+
+if __name__ == "__main__":
+    build = sqlite3.connect(f"file:{Path(__file__).resolve().parents[1] / 'build' / 'us.db'}?mode=ro", uri=True)
+    held = Facts(build)
+    for name in sys.argv[1:]:
+        print(f"\n{name}")
+        for f in held.of(held.by_id[name]):
+            print(f"  [{f['id']}] {f['say']}  ({f['by']})" + (f"\n      {' · '.join(b['name'] + ' $' + format(b['value'], ',') for b in f['bars'])}" if f.get("bars") else ""))
