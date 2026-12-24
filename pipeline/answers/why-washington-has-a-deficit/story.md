@@ -14,10 +14,10 @@ Label: left in the state's main account in June 2022
 Line: {left_2019} in June 2019
 Pandemic shopping and a housing boom brought in more tax money. Lawmakers also moved in most of the state's savings.
 
-## Then the boom ended. Spending kept climbing.
+## Then tax money slowed. Spending didn't.
 [gap: both]
 Ground: ink
-Label: Blue is a deficit. It has had one every year since 2024.
+Label: Blue is the deficit. There has been one every year since 2024.
 Mark: 2022, 2025
 
 ## It still had {left_2025}.
@@ -40,7 +40,6 @@ Label: Growth from 2019 to 2025
 Mark: What the state spends
 Against: Inflation and population growth together
 Rest: not explained by inflation or more people
-What the state collects grew {revenue_up}. That beat inflation too, but it didn't keep up with spending.
 
 ## Where did the extra money go? Mostly to care and schools.
 [dollar]
@@ -67,7 +66,7 @@ Line: {cushion_left} in June 2027
 Label: short
 That is the forecast of lawmakers' own budget staff, if nothing changes. The governor's office counts more costs and says {ofm}.
 
-## The tax boom ended. Spending kept rising. The leftover money is running out.
+## Tax money slowed. Spending didn't. The leftover money is running out.
 [answer]
 From: short
 Lawmakers meet from January 11, 2027 to write the next budget. They need a plan for the {staff} shortfall.

@@ -22,6 +22,8 @@ FIGURES = {
 }
 CHARTS = {
     "left": A.Chart("columns", "Left each June", "usd", [A.Series("Left", [A.Point("2022", 6e9), A.Point("2025", 3e9), A.Point("2028", -2e9)])], ["test"]),
+    "both": A.Chart("columns", "In and out", "usd", [A.Series(name, [A.Point("2022", a), A.Point("2025", b)]) for name, a, b in (("In", 5e9, 6e9), ("Out", 4e9, 8e9))], ["test"], noun="Year"),
+    "one": A.Chart("columns", "In", "usd", [A.Series("In", [A.Point("2022", 5e9), A.Point("2025", 6e9)])], ["test"]),
     "growth": A.Chart("bars", "Growth", "percent", [A.Series("Growth", [A.Point("Spending", 59), A.Point("Inflation", 35)])], ["test"]),
 }
 STORY = """Source: state budget records
@@ -42,6 +44,11 @@ Label: left in June
 [columns: left]
 Label: Left each June
 Mark: below zero
+
+## Then more went out than came in.
+[gap: both]
+Label: Blue is the deficit
+Mark: 2022, 2025
 
 ## It still had money.
 [steps]
@@ -82,7 +89,7 @@ Label: short
 
 ## Spending outgrew taxes.
 [answer]
-Label: {short} short
+Lawmakers need a plan.
 """
 
 
@@ -105,11 +112,11 @@ class StoryTest(unittest.TestCase):
     def test_a_good_story_is_read(self):
         story, prose = self.read(STORY)
         self.assertEqual([s["show"] for s in story["slides"]],
-                         ["cover", "level", "columns", "steps", "bars", "dollar", "count", "short", "answer"])
+                         ["cover", "level", "columns", "gap", "steps", "bars", "dollar", "count", "short", "answer"])
         self.assertEqual(story["picture"], 1)
         self.assertEqual(story["slides"][2]["mark"], ["2028"])
         # The ground stays until the story turns.
-        self.assertEqual([s["ground"] for s in story["slides"]], ["ink", *["paper"] * 5, *["ink"] * 3])
+        self.assertEqual([s["ground"] for s in story["slides"]], ["ink", *["paper"] * 6, *["ink"] * 3])
         self.assertIn((STORY.splitlines().index("? Nothing: Not quite.") + 1, "Not quite."), prose)
 
     def test_a_story_uses_only_what_its_page_has(self):
@@ -128,12 +135,18 @@ class StoryTest(unittest.TestCase):
         self.rejects("needs Label", "From: 2022\nGround: paper\nLabel: left in June", "From: 2022\nGround: paper")
         self.rejects("needs Rest", "Rest: more than inflation\n", "")
         self.rejects("Say what to look at", "[answer]\n", "")
+        self.rejects("needs a sentence", "Lawmakers need a plan.\n", "")
+
+    def test_two_years_are_compared_in_two_amounts(self):
+        self.rejects("two series over the same years", "[gap: both]", "[gap: one]")
+        self.rejects("takes the two years", "Mark: 2022, 2025", "Mark: 2025")
+        self.rejects("Use labels from the chart", "Mark: 2022, 2025", "Mark: 2022, 2031")
 
     def test_a_guess_can_be_answered(self):
         self.rejects("one of them right", "? Nothing: Not quite.", "* Nothing: Not quite.")
         self.rejects("Offer three guesses", "? Less than nothing: Not yet.\n", "")
-        self.rejects("at most three", "## Where did it go?\n[dollar]", "## Where did it go?\n[dollar]\nAsk: Which got the most?\n- {care}: Care\n- rest: Else\n\n"
-                     "## Again?\n[dollar]\nAsk: Which got the most now?")
+        self.rejects("never on two slides in a row", "## Where did it go?\n[dollar]", "## Where did it go?\n[dollar]\nAsk: Which got the most?")
+        self.rejects("at most twice", "## Was it inflation? Only partly.", "## What got the most?\n[level: high]\nLabel: x\n\n## Which?\n[dollar]\nAsk: Which?\n- {care}: Care\n- {schools}: Schools\n- rest: Else\n\n## Was it inflation? Only partly.")
 
     def test_the_story_opens_and_ends_the_same_way(self):
         self.rejects("opens with", "[cover: left]", "[columns: left]\nMark: 2028")
