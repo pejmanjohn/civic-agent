@@ -1,0 +1,39 @@
+---
+/* One answer in brief with one of its charts, linked to its page. For the front page and other pages that
+   want to show an answer inside their own. */
+import { answerParts, drawn } from '../answers.ts';
+import { answer } from '../data.ts';
+import Chart from './Chart.astro';
+import QA from './QA.astro';
+import Sections from './Sections.astro';
+interface Props {
+  slug: string;
+  /** The chart to show. Or put your own in the slot. */
+  chart?: string;
+  /** How many of the 12 columns it takes. 12 puts the words beside the chart. */
+  span: 5 | 6 | 7 | 12;
+  size?: 'm' | 'l';
+  /** Parts of a long answer worth naming, by their short names in its contents list. Each links to its place on the page. */
+  parts?: string[];
+}
+const { slug, chart, span, size = 'm', parts = [] } = Astro.props;
+const a = answer(slug);
+---
+<article class:list={['story', `s${span}`, span === 12 && 'split']}>
+  <div>
+    <QA size={size} question={a.question} answer={answerParts(a, true)} href={`/answers/${slug}`} />
+    <slot name="text" />
+  </div>
+  <div class="shown">{chart ? <Chart chart={drawn(a, chart)} /> : <slot />}</div>
+  <div>
+    <Sections a={a} names={parts} />
+    {span === 12 && <p class="links"><a class="btn" href={`/answers/${slug}`}>Read the whole answer</a></p>}
+  </div>
+</article>
+<style>
+  /* On a wide screen the chart sits beside both. On a phone it comes right after the answer. */
+  @media (min-width: 961px) {
+    .split { grid-template-rows: auto 1fr; row-gap: 0; }
+    .split > .shown { grid-column: 2; grid-row: 1 / span 2; }
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+/* A special district: what kind it is, what it took in and spent, and others like it. Short on purpose. */
+import type { Chart as Spec, MoneyBar } from '../../charts/index.ts';
+import Chart from '../../components/Chart.astro';
+import PlaceClose from '../../components/PlaceClose.astro';
+import PlaceNotes from '../../components/PlaceNotes.astro';
+import QA from '../../components/QA.astro';
+import { load } from '../../data.ts';
+import Page from '../../layouts/Page.astro';
+import { exact, list, words } from '../../lib/format.ts';
+import { countyWords, gaps, type DistrictFile } from '../../lib/placeData.ts';
+import { districts, kindOf, withArticle } from '../../lib/placeDistricts.ts';
+
+export const getStaticPaths = () => districts().map((d) => ({ params: { mcag: d.mcag } }));
+const { mcag } = Astro.params, district = load<DistrictFile>(`districts/${mcag}.json`), { name } = district, kind = kindOf(district.type), path = `/districts/${mcag}`;
+const filed = Object.entries(district.years).filter(([, y]) => y.spending !== null || y.revenue !== null), complete = filed.filter(([, y]) => y.status === 'final'), [year, now] = complete.at(-1) ?? filed.at(-1)!;
+const newest = Object.entries(district.years).filter(([, y]) => y.status === 'final').at(-1)![0], stale = year !== newest && now.status === 'final', plain = (y: string) => y.replace(/^FY/, 'fiscal year ');
+const question = `What does ${name} spend?`, spent = now.spending ?? 0, took = now.revenue;
+const answer = [...(spent < 0 ? [{ text: 'A net credit of ' }] : []), { text: spent ? words(Math.abs(spent)) : 'Nothing', n: true }, { text: ` in ${plain(year)}${stale ? ', the last year it reported' : now.status === 'provisional' ? ', in an early report' : ''}.${took === null ? '' : took === 0 ? ' It took in nothing.' : ` It took in ${words(took)}.`}` }], plainAnswer = answer.map((p) => p.text).join('');
+
+/* ---------- over time ---------- */
+const early = (s: string) => (s === 'provisional' ? { partial: true, note: 'an early report that may change' } : {});
+const line = (title: string, key: 'spending' | 'revenue') => ({ name: title, points: filed.flatMap(([label, y]) => (y[key] === null ? [] : [{ label, value: y[key]!, ...early(y.status) }])) });
+const both = [line('Spent', 'spending'), line('Took in', 'revenue')].filter((s) => s.points.length > 1);
+const chart: Spec | undefined = both.length && filed.length > 2 ? { kind: 'lines', title: 'What it spent and took in each year', unit: 'usd', noun: 'Year', lead: 'Spent', source_ids: ['sao_filings'], series: both, note: 'Not adjusted for inflation.' } : undefined;
+const missing = gaps(filed.map(([y]) => y)), sums = complete.flatMap(([y, v]) => (v.spending ? [{ y, v: v.spending }] : [])), jump = sums.flatMap((s, i) => (i && Math.max(s.v / sums[i - 1].v, sums[i - 1].v / s.v) > 3 ? [s.y] : []));
+const notes = [
+  spent < 0 ? 'A net credit means refunds or corrections came to more than it spent that year.' : '',
+  missing.length ? `There is no report for ${list(missing)}, so the chart has a gap there.` : '',
+  stale ? `Nothing complete is on file after ${plain(year)}. It may have closed, joined another district, or not filed yet.` : '',
+  jump.length ? `Spending more than tripled, or fell by more than two thirds, in ${list(jump.map(plain).slice(-3))}. In a district this can be one project, a loan paid off or a change in how it reports.` : '',
+  ...district.notes.map((n) => n.note),
+].filter(Boolean);
+
+/* ---------- others like it ---------- */
+const same = districts().filter((d) => d.type === district.type && d.mcag !== mcag), rivals = same.filter((d) => d.year?.replace('FY', '') === year.replace('FY', '') && d.spending !== null), lower = rivals.filter((d) => d.spending! < spent).length;
+const near = [...rivals].filter((d) => d.spending! > 0).sort((a, b) => Math.abs(Math.log(a.spending! / (spent || 1))) - Math.abs(Math.log(b.spending! / (spent || 1)))).slice(0, 6), neighbors = same.filter((d) => d.county.split(', ').some((c) => district.county.split(', ').includes(c)));
+const beside: Spec | undefined = near.length >= 3 && spent > 0 ? {
+  kind: 'bars', title: `What ${kind.many} of about the same budget spent in ${plain(year)}`, unit: 'usd', noun: 'District', source_ids: ['sao_filings'],
+  series: [{ name: 'Spent', points: [{ label: name, value: spent, highlight: true }, ...near.map((d) => ({ label: d.name, value: d.spending!, link: `/districts/${d.mcag}`, sub: countyWords(d.county) }))].sort((a, b) => b.value - a.value) }],
+} : undefined;
+const total = rivals.reduce((n, d) => n + d.spending!, 0) + spent, share = spent / total;
+const bar: MoneyBar | undefined = rivals.length > 1 && share >= 0.004 ? {
+  total, slices: [{ value: spent, label: name, answer: true, tip: [exact(spent), name] }], rest: [exact(total - spent), `The other ${rivals.length} ${kind.many}`],
+  caption: `The width of this page is **${words(total)}**, what ${rivals.length + 1} ${kind.many} spent in ${plain(year)}. This one is blue.`,
+} : undefined;
+---
+<Page title={`${name}: what it spends`} description={`${name} is ${withArticle(kind.one, false)} in ${countyWords(district.county)}. It spent ${plainAnswer}`} path={path} fix={false} bar={bar}>
+  <div class="wrap ask">
+    <QA as="h1" size="big" question={question} answer={answer} />
+    <div class="under split">
+      <div>
+        <p class="dek">It is {withArticle(kind.one, false)} based in <a href={`/places/${district.county_slug}`}>{countyWords(district.county)}</a>. {withArticle(kind.one)} {kind.does}.</p>
+        <p class="dek">It files its own report, separate from any city or county.</p>
+      </div>
+      <PlaceNotes notes={notes} />
+    </div>
+  </div>
+  <div class="wrap stories">
+    {chart && <section class:list={['story', beside ? 's7' : 's12']}><h2 class="qa m"><span class="a">{filed.length} years of reports</span></h2><Chart chart={chart} leavesOut={['A breakdown by service. Districts file totals only in these records.', 'Loans and money moved between its own funds.']} /></section>}
+    {beside && <section class:list={['story', chart ? 's5' : 's12']}><QA size="m" question="Is that a big one?" answer={[{ text: 'It spent more than ' }, { text: `${lower} of the ${rivals.length}`, n: true }, { text: ` other ${kind.many} that reported.` }]} /><Chart chart={beside} /></section>}
+    {!chart && !beside && <section class="story s12"><h2 class="qa m"><span class="a">What it reported</span></h2>
+      <table class="plain"><thead><tr><th scope="col">Year</th><th scope="col">Spent</th><th scope="col">Took in</th></tr></thead><tbody>{filed.map(([y, v]) => <tr><th scope="row">{plain(y).replace(/^f/, 'F')}</th><td>{v.spending === null ? 'No figure' : words(v.spending)}</td><td>{v.revenue === null ? 'No figure' : words(v.revenue)}</td></tr>)}</tbody></table></section>}
+    <section class="story s12">
+      <h2 class="qa m"><span class="a">{neighbors.length ? `Other ${kind.many} in ${countyWords(district.county)}` : same.length ? `No other ${kind.one} is based in ${countyWords(district.county)}` : 'The only one of its kind'}</span></h2>
+      {neighbors.length > 0 ? <ul class="names">{neighbors.map((d) => <li><a href={`/districts/${d.mcag}`}>{d.name}</a>{d.spending !== null && <span>{words(d.spending)}</span>}</li>)}</ul>
+        : same.length > 0 ? <><p class="dek">{same.length === 1 ? 'There is one elsewhere in Washington.' : `There are ${same.length} elsewhere in Washington.`}{same.length > 12 && ' These are some of them.'}</p><ul class="names">{(near.length >= 6 ? near : same.slice(0, 12)).map((d) => <li><a href={`/districts/${d.mcag}`}>{d.name}</a><span>{countyWords(d.county)}</span></li>)}</ul></>
+        : <p class="dek">No other {kind.one} files with the State Auditor.</p>}
+      <p class="note"><a href={`/places/${district.county_slug}#districts`}>Every special district in {countyWords(district.county.split(', ')[0])}</a></p>
+    </section>
+  </div>
+  <PlaceClose path={path} sources={['sao_filings']} next={['who-raised-my-property-tax', 'where-property-tax-goes', 'city-spending-per-resident']} quote={`${question} ${plainAnswer}`}
+    leavesOut={['What the money bought. Districts file totals only, with no breakdown by service.', 'How many people it serves. The records do not say, so there is no figure per resident.', 'The State Auditor publishes these reports as filed. They are not budgets.']}
+    questions={[`How has spending by ${name} changed over the years?`, `Which ${kind.many} in Washington spend the most?`, `How much property tax goes to separate districts in ${countyWords(district.county.split(', ')[0])}?`]} />
+</Page>
+<style>
+  .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  .ask :global(.qa) { max-width: 24em; }
+  .ask :global(.longer) { max-width: 27em; }
+  .under { margin-top: 20px; }
+  .under :global(.cautions) { margin-top: 4px; }
+  .names { columns: 3 17em; column-gap: var(--col); margin-top: 16px; }
+  .names li { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-top: 1px solid var(--line); break-inside: avoid; }
+  .names span { flex: none; color: var(--ink-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .story .dek { margin-top: 10px; }
+  .story .note { margin-top: 14px; }
+  .plain { border-collapse: collapse; margin-top: 14px; min-width: min(100%, 420px); }
+  .plain th, .plain td { text-align: right; padding: 8px 0 8px 24px; border-top: 1px solid var(--line); }
+  .plain th:first-child { text-align: left; padding-left: 0; font-weight: 500; }
+  .plain thead th { border-top: 0; font-size: 14px; color: var(--ink-2); font-weight: 600; }
+</style>

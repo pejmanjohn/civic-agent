@@ -1,0 +1,166 @@
+/* What the site says about each source in plain words, and what it can work out about one from the data:
+   how far back it goes, its known problems and which answers use it. Build time only. */
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { answers, load, sources, type Answer, type Source } from '../data.ts';
+
+interface About {
+  /** One or two sentences for someone who has never heard of it. No numbers. */
+  what: string;
+  /** Where the site shows it, besides the answers. */
+  see?: { href: string; label: string };
+}
+
+export const GROUPS: { name: string; ids: string[] }[] = [
+  { name: 'The state budget and state spending', ids: ['state_history', 'state_operating_budget', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt'] },
+  { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts'] },
+  { name: 'Taxes', ids: ['property_tax', 'tax_comparison', 'tax_breaks'] },
+  { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail'] },
+  { name: 'Schools', ids: ['school_finance', 'school_elections', 'student_results', 'national_test'] },
+  { name: 'People, prices and pay', ids: ['ofm_population', 'prices_and_incomes', 'average_pay', 'census_places'] },
+  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'fbi_crime', 'crime_survey', 'traffic_safety'] },
+];
+
+const ABOUT: Record<string, About> = {
+  state_history: { what: "What the state really spent and took in each year, from its audited yearly reports and the Legislature's records. It also counts state workers and the people served by large programs.", see: { href: '/state', label: 'The state on one page' } },
+  state_operating_budget: { what: 'The plan lawmakers pass for day-to-day services such as health care, schools and prisons. It covers two years at a time.', see: { href: '/state', label: 'The state on one page' } },
+  state_transportation_budget: { what: 'The separate plan for highways, ferries and most of the State Patrol.', see: { href: '/state', label: 'The state on one page' } },
+  state_capital_budget: { what: 'The separate plan for building and repairing things, such as schools, parks and state offices.', see: { href: '/places', label: 'Projects in your county' } },
+  state_revenue: { what: "Money coming into the General Fund, the state's main account, next to what the state planned for." },
+  state_outlook: { what: "The official forecasts of the state's money, and the estimates that legislative staff and the governor's office made for the next budget." },
+  state_debt: { what: 'What the state owes on bonds and leases, and how much of what it promised in pensions is already set aside.', see: { href: '/state', label: 'The state on one page' } },
+  state_payments: { what: "The state's online checkbook. It lists payments to companies, nonprofits, local governments and other state agencies.", see: { href: '/payments', label: 'Search who got paid' } },
+  state_lawsuit_payouts: { what: 'What the state paid to settle claims against it and to pay court judgments, and what it cost to defend itself.' },
+  property_tax: { what: 'Every property tax that every local government and the state billed, district by district.', see: { href: '/places', label: 'Property tax where you live' } },
+  tax_comparison: { what: "How Washington's state and local taxes compare with other states, from Census Bureau records that the state Department of Revenue puts together." },
+  tax_breaks: { what: "The state's study of what its tax exemptions are worth, and the reports that companies must file when they use certain tax breaks." },
+  sao_filings: { what: 'The financial report that each city, county and special district files with the State Auditor every year.', see: { href: '/places', label: 'Look up a place' } },
+  local_account_detail: { what: 'A closer look at a few kinds of income in those same reports, such as fines and money the state shares with cities and counties.', see: { href: '/places', label: 'Look up a place' } },
+  school_finance: { what: 'What every school district took in, spent and saved, how many students it had, and how many people it employed.', see: { href: '/places', label: 'Look up a school district' } },
+  school_elections: { what: 'The levies and bonds that school districts asked voters to approve, and how the votes came out.' },
+  student_results: { what: "The state's own numbers on test scores, attendance and graduation for each district." },
+  national_test: { what: 'A national test given to a sample of students in every state, sometimes called the Nation\'s Report Card. It lets you compare Washington with the country.' },
+  ofm_population: { what: "The state's official count or estimate of how many people live in each city and county every April." },
+  prices_and_incomes: { what: 'How fast prices rose and how much people here earn. We use it to tell whether a bigger number is really bigger.' },
+  average_pay: { what: 'What jobs in Washington pay, from the records employers file for unemployment insurance.' },
+  census_places: { what: 'Where each city and town is, so we can put it on the map.' },
+  road_projects: { what: 'The lists of highway and ferry projects that lawmakers attach to each transportation budget, with what each project was expected to cost.' },
+  homeless_spending: { what: 'What each county and its service providers say they spent on shelter, housing and prevention, and who paid for it.' },
+  homeless_count: { what: 'Two counts of people without a home. One is made by volunteers on a single night. The other comes from state records of people who used services.' },
+  crime: { what: 'Crimes reported to police in Washington, and how many officers each department has.' },
+  fbi_crime: { what: "The FBI's yearly estimate of crime in Washington and the whole country. It fills in for police departments that did not report." },
+  crime_survey: { what: 'A yearly survey that asks households across the country whether they were victims of a crime. It counts crimes that nobody reported to the police.' },
+  traffic_safety: { what: 'Deaths and serious injuries on the road, and the traffic tickets filed in court.' },
+};
+/* A new source needs words before the site can be built. This names every one that is missing them. */
+{
+  const listed = GROUPS.flatMap((g) => g.ids), lost = sources().filter((s) => !ABOUT[s.id] || !listed.includes(s.id));
+  if (lost.length) throw new Error(`${lost.length === 1 ? 'A source has' : `${lost.length} sources have`} no description on the site. Open site/src/lib/source-words.ts and do two things for each:
+${lost.map((s) => `
+  ${s.id} ("${s.title}", ${s.publisher})
+${ABOUT[s.id] ? '' : `    - Add it to ABOUT:   ${s.id}: { what: 'One or two sentences for someone who has never heard of it. No numbers.' },\n`}${listed.includes(s.id) ? '' : `    - Add '${s.id}' to the group it belongs to in GROUPS.\n`}`).join('')}
+If its address in the data opens a raw file or code, also add the page for people to READER_URL in site/src/data.ts.`);
+}
+export const about = (id: string): About => ABOUT[id];
+
+/* ---------- what a measure means ---------- */
+
+const ALL_FUNDS = 'It covers nearly everything the state runs with taxes, fees and federal money. It leaves out parts that pay their own way, such as the lottery, and money held for others, such as pensions.';
+const STATE_SHARE = 'It leaves out federal money.';
+/** Plain words for measures whose own definition is written in accounting codes. The page shows both. */
+const MEANS: Record<string, string> = {
+  sao_spending: 'Everything the government spent in a year to run its services. It leaves out construction, debt payments and transfers between its own accounts.',
+  sao_revenue: 'Everything the government took in during a year, such as taxes, fees, utility bills and grants. Borrowed money is not counted.',
+  sao_capital: 'What it spent on building and buying things that last, such as streets, pipes and trucks. This is not part of total spending.',
+  sao_debt_payments: 'What it paid on its loans and bonds in the year. This is not part of total spending.',
+  sao_debt_load: 'Out of all the money it took in, the share that went to debt payments.',
+  sao_general_coverage: 'How long the main account could keep paying its costs if no more money came in. We show it in days on this site.',
+  sao_governmental_coverage: 'The same test for all of its tax-supported accounts together.',
+  sao_enterprise_coverage: 'The same test for each service that charges its customers, such as water or garbage.',
+  sao_enterprise_debt_load: "For each service that charges its customers, the share of that service's income that goes to debt payments.",
+  sao_margin: 'What was left of the money it took in after paying its costs and its debt, as a share of that money.',
+  local_fines: 'Money from traffic tickets, parking tickets, court fines and late fees, one line for each kind.',
+  local_shared_state: 'Money the state collects and passes on to cities and counties, such as part of the gas tax.',
+  local_utilities: 'What customers paid for city or county services such as water, sewer, garbage and power.',
+  debt_total: 'Everything the state owed on bonds, leases and similar deals on June 30. It is a balance, so do not add one year to the next.',
+  debt_per_person: "The state's debt divided by the number of people who live here.",
+  debt_income_share: "The state's debt compared with the income of everyone who lives here.",
+  debt_payments: 'What the state paid in a year on what it owes, both the amount borrowed and the interest.',
+  debt_limit: 'The most the law lets the state pay in one year on the bonds the limit covers.',
+  debt_peak: 'The largest payment the state expects to make in any one year on the bonds it already has.',
+  debt_available: 'How much room is left under the limit.',
+  debt_used: 'How much of the limit is taken up by the bonds the state already has.',
+  debt_rate: 'The limit is a share of what the state usually takes in. This is that share.',
+  governmental_spending: `What the state spent in a year. ${ALL_FUNDS}`,
+  governmental_revenue: `What the state took in during a year, not counting borrowed money. ${ALL_FUNDS}`,
+  governmental_taxes: `State taxes collected in a year, by kind. ${ALL_FUNDS}`,
+  acfr_general_spending: "What the state spent from its main account, including the federal money that passes through it.",
+  acfr_general_revenue: 'What came into that main account, including federal money.',
+  acfr_general_taxes: 'The taxes that went into that main account, by kind.',
+  gfs_spending: `What the state spent from its own share of its main account. ${STATE_SHARE}`,
+  gfs_cash_revenue: `What came into the state's own share of its main account. ${STATE_SHARE}`,
+  gfs_fte: "State jobs paid from the state's own share of its main account.",
+  outlook_actual_spending: `What the state spent from its main account and a few related ones. This is the group most people mean by "the state budget." ${STATE_SHARE}`,
+  outlook_cash_revenue: `What came into its main account and a few related ones. ${STATE_SHARE}`,
+  budgeted_spending: 'What agencies really spent from every account that a state budget controls, including federal money, construction and roads.',
+  state_fte: 'State jobs, counted as full-time. Two half-time jobs count as one. Teachers and others who work for school districts are not included.',
+  budget_stabilization: "What was in the state's rainy day fund on June 30.",
+  cpi_us: 'How prices for everyday things changed across the country. This is what we use to take inflation out of a number.',
+  cpi_seattle: 'The same measure for the Seattle area only.',
+  pce_ipd: 'Another measure of prices, which the state uses in its own budget work.',
+  personal_income: 'All the income of everyone who lives here, including wages, business income, interest and benefits such as Social Security.',
+  state_payments_total: 'Every payment in the checkbook for the year, added up.',
+  average_annual_pay: 'All wages paid divided by the number of jobs. A few very high salaries pull it up, so most jobs pay less.',
+  covered_jobs: 'How many jobs there are, not how many people work. Someone with two jobs counts twice.',
+};
+export const means = (id: string) => MEANS[id];
+
+/* ---------- how far back ---------- */
+
+/** The year a period starts or ends in, to put different kinds of year in order. */
+const year = (p: string) => Number(p.match(/\d{4}/)?.[0] ?? 0);
+const ends = (periods: string[]): [string, string] | undefined => {
+  const sorted = periods.filter((p) => year(p)).sort((a, b) => year(a) - year(b));
+  return sorted.length ? [sorted[0], sorted.at(-1)!] : undefined;
+};
+/** The first and last period of one measure. */
+export const span = (m: Source['measures'][number]) => ends([m.first_period, m.last_period].filter((p) => p !== undefined && p !== null));
+/** The first and last period of anything in a source. */
+export const reach = (s: Source): [string, string] | undefined => ends(s.measures.flatMap((m) => span(m) ?? []));
+export const spanWords = (e?: [string, string]) => (!e ? undefined : e[0] === e[1] ? e[0] : `${e[0]} to ${e[1]}`);
+
+/* ---------- known problems ---------- */
+
+interface Note { measure_id: string; period: string; category: string; kind: 'series_break' | 'likely_error' | 'context'; note: string }
+export interface Problem { text: string; kind: Note['kind']; when: string; count: number; about?: string }
+let filed: Map<string, Note[]> | undefined;
+function everyNote(): Map<string, Note[]> {
+  if (filed) return filed;
+  filed = new Map();
+  const of = new Map(sources().flatMap((s) => s.measures.map((m) => [m.id, s.id] as const)));
+  const root = resolve(process.env.SITE_DATA ?? '../build/site');
+  const all = [...load<{ notes: Note[] }>('state.json').notes, ...['places', 'schools', 'districts'].flatMap((d) => readdirSync(resolve(root, d)).filter((f) => f.endsWith('.json')).flatMap((f) => load<{ notes?: Note[] }>(`${d}/${f}`).notes ?? []))];
+  for (const n of all) { const id = of.get(n.measure_id); if (id) { if (!filed.has(id)) filed.set(id, []); filed.get(id)!.push(n); } }
+  return filed;
+}
+/** Each different note once, the ones about the state first. Notes that differ only in a year are one. */
+export function problems(id: string): Problem[] {
+  const seen = new Map<string, { text: string; kind: Note['kind']; years: Set<string>; parts: Set<string>; count: number }>();
+  for (const n of everyNote().get(id) ?? []) {
+    const text = n.note.replace(/changed more than (\w+) from (?:FY)?\d{4}\b/, 'changed more than $1 from one year to the next'), key = `${n.kind}|${text}`;
+    const row = seen.get(key) ?? { text, kind: n.kind, years: new Set<string>(), parts: new Set<string>(), count: 0 };
+    row.count++; row.years.add(n.period); row.parts.add(n.category); seen.set(key, row);
+  }
+  return [...seen.values()].map((r) => { const e = ends([...r.years]); const [part] = r.parts; return { text: r.text, kind: r.kind, count: r.count, about: r.parts.size === 1 && part && !r.text.includes(part) ? part.replace(/ \([^)]*\d{3,}[^)]*\)$/, '') : undefined, when: e ? spanWords(e)! : [...r.years][0] ?? '' }; });
+}
+
+/* ---------- who uses it ---------- */
+
+const usedBy = (a: Answer) => new Set([...Object.values(a.figures).map((f) => f.source_id), ...Object.values(a.charts).flatMap((c) => [...(c.source_ids ?? []), ...(c.result?.source_ids ?? [])])]);
+export const usedIn = (id: string) => answers().filter((a) => usedBy(a).has(id));
+
+const BASIS: Record<string, string> = {
+  enacted_budget: 'A budget lawmakers passed', proposed_budget: 'A proposed budget', filed_actual: 'Reported after the year ended', forecast: 'A forecast or estimate', payment: 'Payments made', levy: 'Amounts billed', count: 'A count', context: 'For comparison',
+};
+/** What kind of figure it is. A budget, a payment and a forecast are never mixed. */
+export const basis = (id?: string) => (id && BASIS[id] ? BASIS[id] : undefined);

@@ -1,0 +1,26 @@
+---
+/* The heart of the design. The question in regular weight, the answer in heavy weight,
+   and the key number in blue. Sizes: xl home lead, big page title, l section, m story, s list.
+   Pass `answer` as a string or as parts, with n: true on the number.
+   Or leave out the props and write <span class="q"> and <span class="a"> in the slot. */
+import { rich, type Part } from '../lib/text.ts';
+interface Props {
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'div';
+  size?: 'xl' | 'big' | 'l' | 'm' | 's';
+  question?: string;
+  answer?: string | Part[];
+  href?: string;
+  /** Start the answer on its own line. */
+  stack?: boolean;
+  id?: string;
+  class?: string;
+}
+const { as: Tag = 'h2', size = 'm', question, answer = [], href, stack = size === 'xl' || size === 'big', id, class: extra } = Astro.props;
+const runs = typeof answer === 'string' ? [{ text: answer }] : answer;
+const length = (question ?? '').length + runs.reduce((n, r) => n + r.text.length, 0);
+const html = question === undefined ? '' :
+  `<span class="q">${rich(question)}</span> <span class="a">${runs.map((r) => (r.n ? `<span class="n">${rich(r.text)}</span>` : rich(r.text))).join('')}</span>`;
+---
+<Tag id={id} class:list={['qa', size, stack && 'stack', length > 225 ? 'longest' : length > 145 && 'longer', extra]}>
+  {question === undefined ? <slot /> : href ? <a href={href} set:html={html} /> : <Fragment set:html={html} />}
+</Tag>

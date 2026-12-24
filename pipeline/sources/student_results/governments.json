@@ -1,0 +1,2276 @@
+[
+  {
+    "county": "Adams",
+    "detail": "School district",
+    "id": "school:01109",
+    "kind": "school",
+    "name": "Washtucna School District"
+  },
+  {
+    "county": "Adams",
+    "detail": "School district",
+    "id": "school:01122",
+    "kind": "school",
+    "name": "Benge School District"
+  },
+  {
+    "county": "Adams",
+    "detail": "School district",
+    "id": "school:01147",
+    "kind": "school",
+    "name": "Othello School District"
+  },
+  {
+    "county": "Adams",
+    "detail": "School district",
+    "id": "school:01158",
+    "kind": "school",
+    "name": "Lind School District"
+  },
+  {
+    "county": "Adams",
+    "detail": "School district",
+    "id": "school:01160",
+    "kind": "school",
+    "name": "Ritzville School District"
+  },
+  {
+    "county": "Asotin",
+    "detail": "School district",
+    "id": "school:02250",
+    "kind": "school",
+    "name": "Clarkston School District"
+  },
+  {
+    "county": "Asotin",
+    "detail": "School district",
+    "id": "school:02420",
+    "kind": "school",
+    "name": "Asotin-Anatone School District"
+  },
+  {
+    "county": "Benton",
+    "detail": "School district",
+    "id": "school:03017",
+    "kind": "school",
+    "name": "Kennewick School District"
+  },
+  {
+    "county": "Benton",
+    "detail": "School district",
+    "id": "school:03050",
+    "kind": "school",
+    "name": "Paterson School District"
+  },
+  {
+    "county": "Benton",
+    "detail": "School district",
+    "id": "school:03052",
+    "kind": "school",
+    "name": "Kiona-Benton City School District"
+  },
+  {
+    "county": "Benton",
+    "detail": "School district",
+    "id": "school:03053",
+    "kind": "school",
+    "name": "Finley School District"
+  },
+  {
+    "county": "Benton",
+    "detail": "School district",
+    "id": "school:03116",
+    "kind": "school",
+    "name": "Prosser School District"
+  },
+  {
+    "county": "Benton",
+    "detail": "School district",
+    "id": "school:03400",
+    "kind": "school",
+    "name": "Richland School District"
+  },
+  {
+    "county": "Chelan",
+    "detail": "School district",
+    "id": "school:04019",
+    "kind": "school",
+    "name": "Manson School District"
+  },
+  {
+    "county": "Chelan",
+    "detail": "School district",
+    "id": "school:04069",
+    "kind": "school",
+    "name": "Stehekin School District"
+  },
+  {
+    "county": "Chelan",
+    "detail": "School district",
+    "id": "school:04127",
+    "kind": "school",
+    "name": "Entiat School District"
+  },
+  {
+    "county": "Chelan",
+    "detail": "School district",
+    "id": "school:04129",
+    "kind": "school",
+    "name": "Lake Chelan School District"
+  },
+  {
+    "county": "Chelan",
+    "detail": "School district",
+    "id": "school:04222",
+    "kind": "school",
+    "name": "Cashmere School District"
+  },
+  {
+    "county": "Chelan",
+    "detail": "School district",
+    "id": "school:04228",
+    "kind": "school",
+    "name": "Cascade School District"
+  },
+  {
+    "county": "Chelan",
+    "detail": "School district",
+    "id": "school:04246",
+    "kind": "school",
+    "name": "Wenatchee School District"
+  },
+  {
+    "county": "Chelan",
+    "detail": "Charter school",
+    "id": "school:04901",
+    "kind": "school",
+    "name": "Pinnacles Prep Charter School"
+  },
+  {
+    "county": "Clallam",
+    "detail": "School district",
+    "id": "school:05121",
+    "kind": "school",
+    "name": "Port Angeles School District"
+  },
+  {
+    "county": "Clallam",
+    "detail": "School district",
+    "id": "school:05313",
+    "kind": "school",
+    "name": "Crescent School District"
+  },
+  {
+    "county": "Clallam",
+    "detail": "School district",
+    "id": "school:05323",
+    "kind": "school",
+    "name": "Sequim School District"
+  },
+  {
+    "county": "Clallam",
+    "detail": "School district",
+    "id": "school:05401",
+    "kind": "school",
+    "name": "Cape Flattery School District"
+  },
+  {
+    "county": "Clallam",
+    "detail": "School district",
+    "id": "school:05402",
+    "kind": "school",
+    "name": "Quillayute Valley School District"
+  },
+  {
+    "county": "Clallam",
+    "detail": "Tribal compact school",
+    "id": "school:05903",
+    "kind": "school",
+    "name": "Quileute Tribal School"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06037",
+    "kind": "school",
+    "name": "Vancouver School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06098",
+    "kind": "school",
+    "name": "Hockinson School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06101",
+    "kind": "school",
+    "name": "La Center School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06103",
+    "kind": "school",
+    "name": "Green Mountain School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06112",
+    "kind": "school",
+    "name": "Washougal School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06114",
+    "kind": "school",
+    "name": "Evergreen School District (Clark County)"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06117",
+    "kind": "school",
+    "name": "Camas School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06119",
+    "kind": "school",
+    "name": "Battle Ground School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06122",
+    "kind": "school",
+    "name": "Ridgefield School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "Charter school",
+    "id": "school:06901",
+    "kind": "school",
+    "name": "Rooted School Washington"
+  },
+  {
+    "county": "Columbia",
+    "detail": "School district",
+    "id": "school:07002",
+    "kind": "school",
+    "name": "Dayton School District"
+  },
+  {
+    "county": "Columbia",
+    "detail": "School district",
+    "id": "school:07035",
+    "kind": "school",
+    "name": "Starbuck School District"
+  },
+  {
+    "county": "Cowlitz",
+    "detail": "School district",
+    "id": "school:08122",
+    "kind": "school",
+    "name": "Longview School District"
+  },
+  {
+    "county": "Cowlitz",
+    "detail": "School district",
+    "id": "school:08130",
+    "kind": "school",
+    "name": "Toutle Lake School District"
+  },
+  {
+    "county": "Cowlitz",
+    "detail": "School district",
+    "id": "school:08401",
+    "kind": "school",
+    "name": "Castle Rock School District"
+  },
+  {
+    "county": "Cowlitz",
+    "detail": "School district",
+    "id": "school:08402",
+    "kind": "school",
+    "name": "Kalama School District"
+  },
+  {
+    "county": "Cowlitz",
+    "detail": "School district",
+    "id": "school:08404",
+    "kind": "school",
+    "name": "Woodland School District"
+  },
+  {
+    "county": "Cowlitz",
+    "detail": "School district",
+    "id": "school:08458",
+    "kind": "school",
+    "name": "Kelso School District"
+  },
+  {
+    "county": "Douglas",
+    "detail": "School district",
+    "id": "school:09013",
+    "kind": "school",
+    "name": "Orondo School District"
+  },
+  {
+    "county": "Douglas",
+    "detail": "School district",
+    "id": "school:09075",
+    "kind": "school",
+    "name": "Bridgeport School District"
+  },
+  {
+    "county": "Douglas",
+    "detail": "School district",
+    "id": "school:09102",
+    "kind": "school",
+    "name": "Palisades School District"
+  },
+  {
+    "county": "Douglas",
+    "detail": "School district",
+    "id": "school:09206",
+    "kind": "school",
+    "name": "Eastmont School District"
+  },
+  {
+    "county": "Douglas",
+    "detail": "School district",
+    "id": "school:09207",
+    "kind": "school",
+    "name": "Mansfield School District"
+  },
+  {
+    "county": "Douglas",
+    "detail": "School district",
+    "id": "school:09209",
+    "kind": "school",
+    "name": "Waterville School District"
+  },
+  {
+    "county": "Ferry",
+    "detail": "School district",
+    "id": "school:10003",
+    "kind": "school",
+    "name": "Keller School District"
+  },
+  {
+    "county": "Ferry",
+    "detail": "School district",
+    "id": "school:10050",
+    "kind": "school",
+    "name": "Curlew School District"
+  },
+  {
+    "county": "Ferry",
+    "detail": "School district",
+    "id": "school:10065",
+    "kind": "school",
+    "name": "Orient School District"
+  },
+  {
+    "county": "Ferry",
+    "detail": "School district",
+    "id": "school:10070",
+    "kind": "school",
+    "name": "Inchelium School District"
+  },
+  {
+    "county": "Ferry",
+    "detail": "School district",
+    "id": "school:10309",
+    "kind": "school",
+    "name": "Republic School District"
+  },
+  {
+    "county": "Franklin",
+    "detail": "School district",
+    "id": "school:11001",
+    "kind": "school",
+    "name": "Pasco School District"
+  },
+  {
+    "county": "Franklin",
+    "detail": "School district",
+    "id": "school:11051",
+    "kind": "school",
+    "name": "North Franklin School District"
+  },
+  {
+    "county": "Franklin",
+    "detail": "School district",
+    "id": "school:11056",
+    "kind": "school",
+    "name": "Kahlotus School District"
+  },
+  {
+    "county": "Garfield",
+    "detail": "School district",
+    "id": "school:12110",
+    "kind": "school",
+    "name": "Pomeroy School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13073",
+    "kind": "school",
+    "name": "Wahluke School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13144",
+    "kind": "school",
+    "name": "Quincy School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13146",
+    "kind": "school",
+    "name": "Warden School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13151",
+    "kind": "school",
+    "name": "Coulee-Hartline School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13156",
+    "kind": "school",
+    "name": "Soap Lake School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13160",
+    "kind": "school",
+    "name": "Royal School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13161",
+    "kind": "school",
+    "name": "Moses Lake School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13165",
+    "kind": "school",
+    "name": "Ephrata School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13167",
+    "kind": "school",
+    "name": "Wilson Creek School District"
+  },
+  {
+    "county": "Grant",
+    "detail": "School district",
+    "id": "school:13301",
+    "kind": "school",
+    "name": "Grand Coulee Dam School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14005",
+    "kind": "school",
+    "name": "Aberdeen School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14028",
+    "kind": "school",
+    "name": "Hoquiam School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14064",
+    "kind": "school",
+    "name": "North Beach School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14065",
+    "kind": "school",
+    "name": "McCleary School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14066",
+    "kind": "school",
+    "name": "Montesano School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14068",
+    "kind": "school",
+    "name": "Elma School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14077",
+    "kind": "school",
+    "name": "Taholah School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14097",
+    "kind": "school",
+    "name": "Lake Quinault School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14099",
+    "kind": "school",
+    "name": "Cosmopolis School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14104",
+    "kind": "school",
+    "name": "Satsop School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14117",
+    "kind": "school",
+    "name": "Wishkah Valley School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14172",
+    "kind": "school",
+    "name": "Ocosta School District"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "School district",
+    "id": "school:14400",
+    "kind": "school",
+    "name": "Oakville School District"
+  },
+  {
+    "county": "Island",
+    "detail": "School district",
+    "id": "school:15201",
+    "kind": "school",
+    "name": "Oak Harbor School District"
+  },
+  {
+    "county": "Island",
+    "detail": "School district",
+    "id": "school:15204",
+    "kind": "school",
+    "name": "Coupeville School District"
+  },
+  {
+    "county": "Island",
+    "detail": "School district",
+    "id": "school:15206",
+    "kind": "school",
+    "name": "South Whidbey School District"
+  },
+  {
+    "county": "Jefferson",
+    "detail": "School district",
+    "id": "school:16020",
+    "kind": "school",
+    "name": "Queets-Clearwater School District"
+  },
+  {
+    "county": "Jefferson",
+    "detail": "School district",
+    "id": "school:16046",
+    "kind": "school",
+    "name": "Brinnon School District"
+  },
+  {
+    "county": "Jefferson",
+    "detail": "School district",
+    "id": "school:16048",
+    "kind": "school",
+    "name": "Quilcene School District"
+  },
+  {
+    "county": "Jefferson",
+    "detail": "School district",
+    "id": "school:16049",
+    "kind": "school",
+    "name": "Chimacum School District"
+  },
+  {
+    "county": "Jefferson",
+    "detail": "School district",
+    "id": "school:16050",
+    "kind": "school",
+    "name": "Port Townsend School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17001",
+    "kind": "school",
+    "name": "Seattle School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17210",
+    "kind": "school",
+    "name": "Federal Way School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17216",
+    "kind": "school",
+    "name": "Enumclaw School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17400",
+    "kind": "school",
+    "name": "Mercer Island School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17401",
+    "kind": "school",
+    "name": "Highline School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17402",
+    "kind": "school",
+    "name": "Vashon Island School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17403",
+    "kind": "school",
+    "name": "Renton School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17404",
+    "kind": "school",
+    "name": "Skykomish School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17405",
+    "kind": "school",
+    "name": "Bellevue School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17406",
+    "kind": "school",
+    "name": "Tukwila School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17407",
+    "kind": "school",
+    "name": "Riverview School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17408",
+    "kind": "school",
+    "name": "Auburn School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17409",
+    "kind": "school",
+    "name": "Tahoma School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17410",
+    "kind": "school",
+    "name": "Snoqualmie Valley School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17411",
+    "kind": "school",
+    "name": "Issaquah School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17412",
+    "kind": "school",
+    "name": "Shoreline School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17414",
+    "kind": "school",
+    "name": "Lake Washington School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17415",
+    "kind": "school",
+    "name": "Kent School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17417",
+    "kind": "school",
+    "name": "Northshore School District"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17901",
+    "kind": "school",
+    "name": "First Place Charter School"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17902",
+    "kind": "school",
+    "name": "Summit Public School: Sierra"
+  },
+  {
+    "county": "King",
+    "detail": "Tribal compact school",
+    "id": "school:17903",
+    "kind": "school",
+    "name": "Muckleshoot Tribal School"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17905",
+    "kind": "school",
+    "name": "Summit Public School: Atlas"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17906",
+    "kind": "school",
+    "name": "Green Dot Excel Charter School"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17908",
+    "kind": "school",
+    "name": "Rainier Prep Charter School"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17910",
+    "kind": "school",
+    "name": "Rainier Valley Leadership Academy"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17911",
+    "kind": "school",
+    "name": "Impact Puget Sound Elementary"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17916",
+    "kind": "school",
+    "name": "Impact Salish Sea Elementary"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17917",
+    "kind": "school",
+    "name": "Why Not You Academy"
+  },
+  {
+    "county": "King",
+    "detail": "Charter school",
+    "id": "school:17919",
+    "kind": "school",
+    "name": "Impact Black River Elementary"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "School district",
+    "id": "school:18100",
+    "kind": "school",
+    "name": "Bremerton School District"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "School district",
+    "id": "school:18303",
+    "kind": "school",
+    "name": "Bainbridge Island School District"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "School district",
+    "id": "school:18400",
+    "kind": "school",
+    "name": "North Kitsap School District"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "School district",
+    "id": "school:18401",
+    "kind": "school",
+    "name": "Central Kitsap School District"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "School district",
+    "id": "school:18402",
+    "kind": "school",
+    "name": "South Kitsap School District"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "Charter school",
+    "id": "school:18901",
+    "kind": "school",
+    "name": "Catalyst Public Schools"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "Tribal compact school",
+    "id": "school:18902",
+    "kind": "school",
+    "name": "Chief Kitsap Academy (Suquamish)"
+  },
+  {
+    "county": "Kittitas",
+    "detail": "School district",
+    "id": "school:19007",
+    "kind": "school",
+    "name": "Damman School District"
+  },
+  {
+    "county": "Kittitas",
+    "detail": "School district",
+    "id": "school:19028",
+    "kind": "school",
+    "name": "Easton School District"
+  },
+  {
+    "county": "Kittitas",
+    "detail": "School district",
+    "id": "school:19400",
+    "kind": "school",
+    "name": "Thorp School District"
+  },
+  {
+    "county": "Kittitas",
+    "detail": "School district",
+    "id": "school:19401",
+    "kind": "school",
+    "name": "Ellensburg School District"
+  },
+  {
+    "county": "Kittitas",
+    "detail": "School district",
+    "id": "school:19403",
+    "kind": "school",
+    "name": "Kittitas School District"
+  },
+  {
+    "county": "Kittitas",
+    "detail": "School district",
+    "id": "school:19404",
+    "kind": "school",
+    "name": "Cle Elum-Roslyn School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20094",
+    "kind": "school",
+    "name": "Wishram School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20203",
+    "kind": "school",
+    "name": "Bickleton School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20215",
+    "kind": "school",
+    "name": "Centerville School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20400",
+    "kind": "school",
+    "name": "Trout Lake School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20401",
+    "kind": "school",
+    "name": "Glenwood School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20402",
+    "kind": "school",
+    "name": "Klickitat School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20403",
+    "kind": "school",
+    "name": "Roosevelt School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20404",
+    "kind": "school",
+    "name": "Goldendale School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20405",
+    "kind": "school",
+    "name": "White Salmon School District"
+  },
+  {
+    "county": "Klickitat",
+    "detail": "School district",
+    "id": "school:20406",
+    "kind": "school",
+    "name": "Lyle School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21014",
+    "kind": "school",
+    "name": "Napavine School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21036",
+    "kind": "school",
+    "name": "Evaline School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21206",
+    "kind": "school",
+    "name": "Mossyrock School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21214",
+    "kind": "school",
+    "name": "Morton School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21226",
+    "kind": "school",
+    "name": "Adna School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21232",
+    "kind": "school",
+    "name": "Winlock School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21234",
+    "kind": "school",
+    "name": "Boistfort School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21237",
+    "kind": "school",
+    "name": "Toledo School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21300",
+    "kind": "school",
+    "name": "Onalaska School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21301",
+    "kind": "school",
+    "name": "Pe Ell School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21302",
+    "kind": "school",
+    "name": "Chehalis School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21303",
+    "kind": "school",
+    "name": "White Pass School District"
+  },
+  {
+    "county": "Lewis",
+    "detail": "School district",
+    "id": "school:21401",
+    "kind": "school",
+    "name": "Centralia School District"
+  },
+  {
+    "county": "Lincoln",
+    "detail": "School district",
+    "id": "school:22008",
+    "kind": "school",
+    "name": "Sprague School District"
+  },
+  {
+    "county": "Lincoln",
+    "detail": "School district",
+    "id": "school:22009",
+    "kind": "school",
+    "name": "Reardan-Edwall School District"
+  },
+  {
+    "county": "Lincoln",
+    "detail": "School district",
+    "id": "school:22017",
+    "kind": "school",
+    "name": "Almira School District"
+  },
+  {
+    "county": "Lincoln",
+    "detail": "School district",
+    "id": "school:22073",
+    "kind": "school",
+    "name": "Creston School District"
+  },
+  {
+    "county": "Lincoln",
+    "detail": "School district",
+    "id": "school:22105",
+    "kind": "school",
+    "name": "Odessa School District"
+  },
+  {
+    "county": "Lincoln",
+    "detail": "School district",
+    "id": "school:22200",
+    "kind": "school",
+    "name": "Wilbur School District"
+  },
+  {
+    "county": "Lincoln",
+    "detail": "School district",
+    "id": "school:22204",
+    "kind": "school",
+    "name": "Harrington School District"
+  },
+  {
+    "county": "Lincoln",
+    "detail": "School district",
+    "id": "school:22207",
+    "kind": "school",
+    "name": "Davenport School District"
+  },
+  {
+    "county": "Mason",
+    "detail": "School district",
+    "id": "school:23042",
+    "kind": "school",
+    "name": "Southside School District"
+  },
+  {
+    "county": "Mason",
+    "detail": "School district",
+    "id": "school:23054",
+    "kind": "school",
+    "name": "Grapeview School District"
+  },
+  {
+    "county": "Mason",
+    "detail": "School district",
+    "id": "school:23309",
+    "kind": "school",
+    "name": "Shelton School District"
+  },
+  {
+    "county": "Mason",
+    "detail": "School district",
+    "id": "school:23311",
+    "kind": "school",
+    "name": "Mary M. Knight School District"
+  },
+  {
+    "county": "Mason",
+    "detail": "School district",
+    "id": "school:23402",
+    "kind": "school",
+    "name": "Pioneer School District"
+  },
+  {
+    "county": "Mason",
+    "detail": "School district",
+    "id": "school:23403",
+    "kind": "school",
+    "name": "North Mason School District"
+  },
+  {
+    "county": "Mason",
+    "detail": "School district",
+    "id": "school:23404",
+    "kind": "school",
+    "name": "Hood Canal School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "School district",
+    "id": "school:24014",
+    "kind": "school",
+    "name": "Nespelem School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "School district",
+    "id": "school:24019",
+    "kind": "school",
+    "name": "Omak School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "School district",
+    "id": "school:24105",
+    "kind": "school",
+    "name": "Okanogan School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "School district",
+    "id": "school:24111",
+    "kind": "school",
+    "name": "Brewster School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "School district",
+    "id": "school:24122",
+    "kind": "school",
+    "name": "Pateros School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "School district",
+    "id": "school:24350",
+    "kind": "school",
+    "name": "Methow Valley School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "School district",
+    "id": "school:24404",
+    "kind": "school",
+    "name": "Tonasket School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "School district",
+    "id": "school:24410",
+    "kind": "school",
+    "name": "Oroville School District"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "Tribal compact school",
+    "id": "school:24915",
+    "kind": "school",
+    "name": "Paschal Sherman Tribal School"
+  },
+  {
+    "county": "Pacific",
+    "detail": "School district",
+    "id": "school:25101",
+    "kind": "school",
+    "name": "Ocean Beach School District"
+  },
+  {
+    "county": "Pacific",
+    "detail": "School district",
+    "id": "school:25116",
+    "kind": "school",
+    "name": "Raymond School District"
+  },
+  {
+    "county": "Pacific",
+    "detail": "School district",
+    "id": "school:25118",
+    "kind": "school",
+    "name": "South Bend School District"
+  },
+  {
+    "county": "Pacific",
+    "detail": "School district",
+    "id": "school:25155",
+    "kind": "school",
+    "name": "Naselle-Grays River Valley School District"
+  },
+  {
+    "county": "Pacific",
+    "detail": "School district",
+    "id": "school:25160",
+    "kind": "school",
+    "name": "Willapa Valley School District"
+  },
+  {
+    "county": "Pacific",
+    "detail": "School district",
+    "id": "school:25200",
+    "kind": "school",
+    "name": "North River School District"
+  },
+  {
+    "county": "Pend Oreille",
+    "detail": "School district",
+    "id": "school:26056",
+    "kind": "school",
+    "name": "Newport School District"
+  },
+  {
+    "county": "Pend Oreille",
+    "detail": "School district",
+    "id": "school:26059",
+    "kind": "school",
+    "name": "Cusick School District"
+  },
+  {
+    "county": "Pend Oreille",
+    "detail": "School district",
+    "id": "school:26070",
+    "kind": "school",
+    "name": "Selkirk School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27001",
+    "kind": "school",
+    "name": "Steilacoom Historical School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27003",
+    "kind": "school",
+    "name": "Puyallup School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27010",
+    "kind": "school",
+    "name": "Tacoma School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27019",
+    "kind": "school",
+    "name": "Carbonado School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27083",
+    "kind": "school",
+    "name": "University Place School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27320",
+    "kind": "school",
+    "name": "Sumner-Bonney Lake School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27343",
+    "kind": "school",
+    "name": "Dieringer School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27344",
+    "kind": "school",
+    "name": "Orting School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27400",
+    "kind": "school",
+    "name": "Clover Park School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27401",
+    "kind": "school",
+    "name": "Peninsula School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27402",
+    "kind": "school",
+    "name": "Franklin Pierce School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27403",
+    "kind": "school",
+    "name": "Bethel School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27404",
+    "kind": "school",
+    "name": "Eatonville School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27416",
+    "kind": "school",
+    "name": "White River School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "School district",
+    "id": "school:27417",
+    "kind": "school",
+    "name": "Fife School District"
+  },
+  {
+    "county": "Pierce",
+    "detail": "Tribal compact school",
+    "id": "school:27901",
+    "kind": "school",
+    "name": "Chief Leschi Schools"
+  },
+  {
+    "county": "Pierce",
+    "detail": "Charter school",
+    "id": "school:27902",
+    "kind": "school",
+    "name": "Impact Commencement Bay Elementary"
+  },
+  {
+    "county": "Pierce",
+    "detail": "Charter school",
+    "id": "school:27904",
+    "kind": "school",
+    "name": "Green Dot Destiny Charter School"
+  },
+  {
+    "county": "Pierce",
+    "detail": "Charter school",
+    "id": "school:27905",
+    "kind": "school",
+    "name": "Summit Public School: Olympus"
+  },
+  {
+    "county": "Pierce",
+    "detail": "Charter school",
+    "id": "school:27909",
+    "kind": "school",
+    "name": "SOAR Academy Charter School"
+  },
+  {
+    "county": "San Juan",
+    "detail": "School district",
+    "id": "school:28010",
+    "kind": "school",
+    "name": "Shaw Island School District"
+  },
+  {
+    "county": "San Juan",
+    "detail": "School district",
+    "id": "school:28137",
+    "kind": "school",
+    "name": "Orcas Island School District"
+  },
+  {
+    "county": "San Juan",
+    "detail": "School district",
+    "id": "school:28144",
+    "kind": "school",
+    "name": "Lopez Island School District"
+  },
+  {
+    "county": "San Juan",
+    "detail": "School district",
+    "id": "school:28149",
+    "kind": "school",
+    "name": "San Juan Island School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29011",
+    "kind": "school",
+    "name": "Concrete School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29100",
+    "kind": "school",
+    "name": "Burlington-Edison School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29101",
+    "kind": "school",
+    "name": "Sedro-Woolley School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29103",
+    "kind": "school",
+    "name": "Anacortes School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29311",
+    "kind": "school",
+    "name": "La Conner School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29317",
+    "kind": "school",
+    "name": "Conway School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29320",
+    "kind": "school",
+    "name": "Mount Vernon School District"
+  },
+  {
+    "county": "Skamania",
+    "detail": "School district",
+    "id": "school:30002",
+    "kind": "school",
+    "name": "Skamania School District"
+  },
+  {
+    "county": "Skamania",
+    "detail": "School district",
+    "id": "school:30029",
+    "kind": "school",
+    "name": "Mount Pleasant School District"
+  },
+  {
+    "county": "Skamania",
+    "detail": "School district",
+    "id": "school:30031",
+    "kind": "school",
+    "name": "Mill A School District"
+  },
+  {
+    "county": "Skamania",
+    "detail": "School district",
+    "id": "school:30303",
+    "kind": "school",
+    "name": "Stevenson-Carson School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31002",
+    "kind": "school",
+    "name": "Everett School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31004",
+    "kind": "school",
+    "name": "Lake Stevens School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31006",
+    "kind": "school",
+    "name": "Mukilteo School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31015",
+    "kind": "school",
+    "name": "Edmonds School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31016",
+    "kind": "school",
+    "name": "Arlington School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31025",
+    "kind": "school",
+    "name": "Marysville School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31063",
+    "kind": "school",
+    "name": "Index School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31103",
+    "kind": "school",
+    "name": "Monroe School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31201",
+    "kind": "school",
+    "name": "Snohomish School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31306",
+    "kind": "school",
+    "name": "Lakewood School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31311",
+    "kind": "school",
+    "name": "Sultan School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31330",
+    "kind": "school",
+    "name": "Darrington School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31332",
+    "kind": "school",
+    "name": "Granite Falls School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31401",
+    "kind": "school",
+    "name": "Stanwood-Camano School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32081",
+    "kind": "school",
+    "name": "Spokane Public Schools"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32123",
+    "kind": "school",
+    "name": "Orchard Prairie School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32312",
+    "kind": "school",
+    "name": "Great Northern School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32325",
+    "kind": "school",
+    "name": "Nine Mile Falls School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32326",
+    "kind": "school",
+    "name": "Medical Lake School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32354",
+    "kind": "school",
+    "name": "Mead School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32356",
+    "kind": "school",
+    "name": "Central Valley School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32358",
+    "kind": "school",
+    "name": "Freeman School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32360",
+    "kind": "school",
+    "name": "Cheney School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32361",
+    "kind": "school",
+    "name": "East Valley School District (Spokane County)"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32362",
+    "kind": "school",
+    "name": "Liberty School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32363",
+    "kind": "school",
+    "name": "West Valley School District (Spokane County)"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32414",
+    "kind": "school",
+    "name": "Deer Park School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "School district",
+    "id": "school:32416",
+    "kind": "school",
+    "name": "Riverside School District"
+  },
+  {
+    "county": "Spokane",
+    "detail": "Charter school",
+    "id": "school:32901",
+    "kind": "school",
+    "name": "Spokane International Academy"
+  },
+  {
+    "county": "Spokane",
+    "detail": "Charter school",
+    "id": "school:32903",
+    "kind": "school",
+    "name": "Lumen High School"
+  },
+  {
+    "county": "Spokane",
+    "detail": "Charter school",
+    "id": "school:32907",
+    "kind": "school",
+    "name": "PRIDE Prep School"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33030",
+    "kind": "school",
+    "name": "Onion Creek School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33036",
+    "kind": "school",
+    "name": "Chewelah School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33049",
+    "kind": "school",
+    "name": "Wellpinit School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33070",
+    "kind": "school",
+    "name": "Valley School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33115",
+    "kind": "school",
+    "name": "Colville School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33183",
+    "kind": "school",
+    "name": "Loon Lake School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33202",
+    "kind": "school",
+    "name": "Summit Valley School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33205",
+    "kind": "school",
+    "name": "Evergreen School District (Stevens County)"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33206",
+    "kind": "school",
+    "name": "Columbia School District (Stevens County)"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33207",
+    "kind": "school",
+    "name": "Mary Walker School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33211",
+    "kind": "school",
+    "name": "Northport School District"
+  },
+  {
+    "county": "Stevens",
+    "detail": "School district",
+    "id": "school:33212",
+    "kind": "school",
+    "name": "Kettle Falls School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34002",
+    "kind": "school",
+    "name": "Yelm School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34003",
+    "kind": "school",
+    "name": "North Thurston Public Schools"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34033",
+    "kind": "school",
+    "name": "Tumwater School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34111",
+    "kind": "school",
+    "name": "Olympia School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34307",
+    "kind": "school",
+    "name": "Rainier School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34324",
+    "kind": "school",
+    "name": "Griffin School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34401",
+    "kind": "school",
+    "name": "Rochester School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34402",
+    "kind": "school",
+    "name": "Tenino School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "Tribal compact school",
+    "id": "school:34901",
+    "kind": "school",
+    "name": "Wa He Lut Indian School"
+  },
+  {
+    "county": "Wahkiakum",
+    "detail": "School district",
+    "id": "school:35200",
+    "kind": "school",
+    "name": "Wahkiakum School District"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "School district",
+    "id": "school:36101",
+    "kind": "school",
+    "name": "Dixie School District"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "School district",
+    "id": "school:36140",
+    "kind": "school",
+    "name": "Walla Walla School District"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "School district",
+    "id": "school:36250",
+    "kind": "school",
+    "name": "College Place School District"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "School district",
+    "id": "school:36300",
+    "kind": "school",
+    "name": "Touchet School District"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "School district",
+    "id": "school:36400",
+    "kind": "school",
+    "name": "Columbia School District (Walla Walla County)"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "School district",
+    "id": "school:36401",
+    "kind": "school",
+    "name": "Waitsburg School District"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "School district",
+    "id": "school:36402",
+    "kind": "school",
+    "name": "Prescott School District"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "Charter school",
+    "id": "school:36901",
+    "kind": "school",
+    "name": "Willow Charter School"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "School district",
+    "id": "school:37501",
+    "kind": "school",
+    "name": "Bellingham School District"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "School district",
+    "id": "school:37502",
+    "kind": "school",
+    "name": "Ferndale School District"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "School district",
+    "id": "school:37503",
+    "kind": "school",
+    "name": "Blaine School District"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "School district",
+    "id": "school:37504",
+    "kind": "school",
+    "name": "Lynden School District"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "School district",
+    "id": "school:37505",
+    "kind": "school",
+    "name": "Meridian School District"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "School district",
+    "id": "school:37506",
+    "kind": "school",
+    "name": "Nooksack Valley School District"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "School district",
+    "id": "school:37507",
+    "kind": "school",
+    "name": "Mount Baker School District"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "Charter school",
+    "id": "school:37902",
+    "kind": "school",
+    "name": "Whatcom Intergenerational High School"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "Tribal compact school",
+    "id": "school:37903",
+    "kind": "school",
+    "name": "Lummi Nation School"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38126",
+    "kind": "school",
+    "name": "LaCrosse School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38264",
+    "kind": "school",
+    "name": "Lamont School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38265",
+    "kind": "school",
+    "name": "Tekoa School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38267",
+    "kind": "school",
+    "name": "Pullman School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38300",
+    "kind": "school",
+    "name": "Colfax School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38301",
+    "kind": "school",
+    "name": "Palouse School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38302",
+    "kind": "school",
+    "name": "Garfield School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38304",
+    "kind": "school",
+    "name": "Steptoe School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38306",
+    "kind": "school",
+    "name": "Colton School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38308",
+    "kind": "school",
+    "name": "Endicott School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38320",
+    "kind": "school",
+    "name": "Rosalia School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38322",
+    "kind": "school",
+    "name": "St. John School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "School district",
+    "id": "school:38324",
+    "kind": "school",
+    "name": "Oakesdale School District"
+  },
+  {
+    "county": "Whitman",
+    "detail": "Charter school",
+    "id": "school:38901",
+    "kind": "school",
+    "name": "Pullman Community Montessori"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39002",
+    "kind": "school",
+    "name": "Union Gap School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39003",
+    "kind": "school",
+    "name": "Naches Valley School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39007",
+    "kind": "school",
+    "name": "Yakima School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39090",
+    "kind": "school",
+    "name": "East Valley School District (Yakima County)"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39119",
+    "kind": "school",
+    "name": "Selah School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39120",
+    "kind": "school",
+    "name": "Mabton School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39200",
+    "kind": "school",
+    "name": "Grandview School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39201",
+    "kind": "school",
+    "name": "Sunnyside School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39202",
+    "kind": "school",
+    "name": "Toppenish School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39203",
+    "kind": "school",
+    "name": "Highland School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39204",
+    "kind": "school",
+    "name": "Granger School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39205",
+    "kind": "school",
+    "name": "Zillah School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39207",
+    "kind": "school",
+    "name": "Wapato School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39208",
+    "kind": "school",
+    "name": "West Valley School District (Yakima County)"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39209",
+    "kind": "school",
+    "name": "Mount Adams School District"
+  },
+  {
+    "county": "",
+    "id": "wa",
+    "kind": "state",
+    "name": "Washington"
+  }
+]

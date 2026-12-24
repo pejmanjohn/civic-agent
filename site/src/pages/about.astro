@@ -1,0 +1,80 @@
+---
+/* What this is, who checks it, and how to say it is wrong. */
+import { correctionUrl, privateUrl, questionUrl, site } from '../../site.config.ts';
+import QA from '../components/QA.astro';
+import { answers, load, sources } from '../data.ts';
+import Page from '../layouts/Page.astro';
+import { dateWords, words } from '../lib/format.ts';
+
+const count = words(sources().length, 'count'), copied = dateWords(sources().map((s) => s.retrieved_at).sort().at(-1)!);
+const privacy = load<{ vendor_privacy: { removed: number } }>('manifest.json').vendor_privacy;
+---
+<Page title={`About ${site.name}`} path="/about" description={`${site.name} is an independent site about public money in Washington State. It is not a government website. See how the answers are made and checked, and how to report a mistake.`}>
+  <div class="wrap top"><QA as="h1" size="big" question={`What is ${site.name}?`} answer="Plain answers about public money in Washington State, worked out from official records." /></div>
+  <div class="wrap stories">
+    <section class="story s12 split">
+      <h2 class="qa m"><span class="q">Who is behind it?</span> <span class="a">Not the government.</span></h2>
+      <div>
+        <p class="dek">This is an independent project. No state agency, city or school district runs it, pays for it or reviews what it says. We do not take a side on what the government should spend.</p>
+        <p class="dek">It is also open. Everything behind it is public, and anyone can help make it better.</p>
+        <p class="dek">The records are public, but they sit in {count} different places and take work to read. We put them together so you can get an answer without that work.</p>
+      </div>
+    </section>
+    <section class="story s12 split">
+      <h2 class="qa m"><span class="q">How is an answer made?</span> <span class="a">From the records, in four steps.</span></h2>
+      <ol class="rows steps">
+        <li><b>Copy.</b> We copy the official file and write down where it came from and when. The latest copies are from {copied}.</li>
+        <li><b>Add it up again.</b> We compare our totals with totals the source publishes. If they differ, we stop and find out why.</li>
+        <li><b>Work out the answer.</b> Each number on a page is calculated from the copied records. Nobody types one in. If a figure is missing, we say so and leave it out.</li>
+        <li><b>Check it.</b> We look for an ordinary reason a number could fool you, such as a renamed account or a change in how something was counted. When we find one, the page says so.</li>
+      </ol>
+    </section>
+    <section class="story s12 split">
+      <h2 class="qa m"><span class="q">Did AI make this?</span> <span class="a">Mostly, yes. It can be wrong.</span></h2>
+      <div>
+        <p class="dek">AI models did most of the work of collecting the records, writing the code, designing the pages and drafting the answers. A person directs the project. Different AI models then checked the {words(answers().length, 'count')} written answers against the official records. They found mistakes, and we fixed the ones they found.</p>
+        <p class="dek">No accountant or outside auditor has reviewed the site. If you plan to rely on a number, open its source first. Every chart links to one.</p>
+        <p class="dek">The site itself runs no AI. Nothing is made up while you read, and everyone sees the same page. You can also <a href="/use-your-ai">connect the data to your own AI</a>.</p>
+      </div>
+    </section>
+    <section class="story s12 split">
+      <h2 class="qa m"><span class="q">What about private people?</span> <span class="a">We do not show their names.</span></h2>
+      <div>
+        <p class="dek">The state's payment records include people such as foster parents and caregivers. We show a name only when it is clearly an organization. {words(privacy.removed, 'count')} names are hidden because they could belong to a person, or because we could not tell. Their payments still count in the totals.</p>
+        <p class="dek">So some real companies are hidden too. If yours is one and you want it listed, <a href="#mistake">suggest a correction</a>. If you see a private person's name, <a href="#private">tell us in private</a> and we will take it down.</p>
+      </div>
+    </section>
+    <section class="story s12 split" id="mistake">
+      <h2 class="qa m"><span class="q">Did we get something wrong?</span> <span class="a">Tell us, or fix it yourself.</span></h2>
+      <div>
+        <p class="dek">Anyone can see how each number is worked out. The code, the steps and the words of every answer are kept in one public place, on a website called GitHub. You do not have to know how it works to use the first two of these.</p>
+        <ol class="rows ways">
+          <li><b>Suggest a correction.</b> Use the link near the bottom of any page. It opens a short form that already knows which page you were on. Say which number or sentence is wrong, and where you saw a different one. <a href={correctionUrl('/about')}>Open the form</a></li>
+          <li><b>Suggest a question.</b> Tell us what you wanted to know and could not find here. <a href={questionUrl}>Open the form</a></li>
+          <li><b>Make the change yourself.</b> Each answer has a link called “Edit this page.” Change the words and send them to us. GitHub calls this a pull request. Nothing changes on the site until we have read it and said yes. <a href={site.repo}>See the code</a></li>
+        </ol>
+        <p class="dek">The site has checks of its own. If the numbers on a page do not match the data, they refuse the page, whoever wrote it.</p>
+        <p class="dek">You need a GitHub account for all three. It is free. What you write there is public, and so is the name on your account.</p>
+        <p class="dek">If the official record is wrong, only the agency that published it can correct it. Each <a href="/sources">source page</a> links to the original.</p>
+      </div>
+    </section>
+    <section class="story s12 split" id="private">
+      <h2 class="qa m"><span class="q">Is a private person's name on this site?</span> <span class="a">Tell us in private.</span></h2>
+      <div>
+        <p class="dek">Please do not use the correction form for this. That form is public, so it would show the name to even more people. This one can be read only by the people who run the project.</p>
+        <p class="dek">Paste in the address of the page and say which name should not be there. The form was made for security problems, so some of its boxes will not fit. Leave those empty. You need a GitHub account for this too.</p>
+        <p class="links"><a class="btn" href={privateUrl}>Tell us in private</a></p>
+      </div>
+    </section>
+  </div>
+</Page>
+<style>
+  .top { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  .top :global(.qa) { max-width: 20em; }
+  .steps { counter-reset: s; font-size: 18px; line-height: 1.5; }
+  .steps li { max-width: 42em; }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+  .ways { margin-block: 20px; font-size: 18px; line-height: 1.5; }
+  .ways li { max-width: 42em; }
+  @media (max-width: 760px) { .steps, .ways { font-size: 17px; } }
+</style>

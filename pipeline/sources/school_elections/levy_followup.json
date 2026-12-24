@@ -1,0 +1,3324 @@
+{
+  "columns": [
+    "General fund spending",
+    "Staff FTE",
+    "Enrollment FTE",
+    "Spending per student"
+  ],
+  "tax_columns": [
+    "Total district levy billed",
+    "Enrichment levy billed"
+  ],
+  "tax_years": [
+    "Election year",
+    "Following year"
+  ],
+  "cases": [
+    {
+      "code": "03017",
+      "district": "Kennewick School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.011395,
+        48.972248
+      ],
+      "before": [
+        281237842.77,
+        2026.58,
+        18584.14,
+        15133.22
+      ],
+      "after": [
+        311306708.61,
+        2094.18,
+        19039.23,
+        16350.8
+      ],
+      "tax": [
+        [
+          39633139.0,
+          18187156.0
+        ],
+        [
+          21450000.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "03052",
+      "district": "Kiona-Benton City School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-08-04"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        43.932039,
+        49.21273
+      ],
+      "before": [
+        20885270.87,
+        169.08,
+        1394.91,
+        14972.49
+      ],
+      "after": [
+        22466621.06,
+        162.1,
+        1408.02,
+        15956.18
+      ],
+      "tax": [
+        [
+          2648908.0,
+          1500000.0
+        ],
+        [
+          1127554.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "03053",
+      "district": "Finley School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.261745,
+        47.482014
+      ],
+      "before": [
+        14374355.63,
+        112.97,
+        853.66,
+        16838.5
+      ],
+      "after": [
+        14848076.74,
+        106.18,
+        867.05,
+        17124.82
+      ],
+      "tax": [
+        [
+          1852100.0,
+          1176197.0
+        ],
+        [
+          665255.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "08404",
+      "district": "Woodland School District",
+      "year": 2023,
+      "periods": [
+        "2022-23",
+        "2024-25"
+      ],
+      "cpi_factor": 1.0591651020623956,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2023-02-14",
+        "2023-04-25"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        43.799241,
+        49.914195
+      ],
+      "before": [
+        46854477.17,
+        353.43,
+        2411.32,
+        19431.05
+      ],
+      "after": [
+        47824344.94,
+        319.65,
+        2399.09,
+        19934.37
+      ],
+      "tax": [
+        [
+          9415448.0,
+          5962793.0
+        ],
+        [
+          3462520.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "13161",
+      "district": "Moses Lake School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.002578,
+        45.766079
+      ],
+      "before": [
+        156563517.06,
+        1035.83,
+        8750.39,
+        17892.18
+      ],
+      "after": [
+        144601687.94,
+        882.78,
+        8435.73,
+        17141.57
+      ],
+      "tax": [
+        [
+          14088969.0,
+          7739765.0
+        ],
+        [
+          6607881.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "21401",
+      "district": "Centralia School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-08-04"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        30.998653,
+        49.615289
+      ],
+      "before": [
+        52888306.02,
+        422.73,
+        3558.97,
+        14860.57
+      ],
+      "after": [
+        52229493.23,
+        371.77,
+        3391.29,
+        15401.07
+      ],
+      "tax": [
+        [
+          7097879.0,
+          3484999.0
+        ],
+        [
+          4106670.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "21401",
+      "district": "Centralia School District",
+      "year": 2023,
+      "periods": [
+        "2022-23",
+        "2024-25"
+      ],
+      "cpi_factor": 1.0591651020623956,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2023-02-14",
+        "2023-04-25"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.84654,
+        49.324949
+      ],
+      "before": [
+        61508670.45,
+        389.1,
+        3442.41,
+        17867.91
+      ],
+      "after": [
+        60348894.61,
+        396.81,
+        3340.89,
+        18063.72
+      ],
+      "tax": [
+        [
+          9007520.0,
+          4561859.0
+        ],
+        [
+          4489016.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "23403",
+      "district": "North Mason School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-04-28"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        45.056006,
+        49.264565
+      ],
+      "before": [
+        35378101.25,
+        283.03,
+        2387.96,
+        14815.2
+      ],
+      "after": [
+        36437769.15,
+        259.96,
+        2268.37,
+        16063.42
+      ],
+      "tax": [
+        [
+          6713202.0,
+          4634287.0
+        ],
+        [
+          2911820.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "25160",
+      "district": "Willapa Valley School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-08-04"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        44.8,
+        43.978102
+      ],
+      "before": [
+        6493900.81,
+        52.59,
+        351.71,
+        18463.79
+      ],
+      "after": [
+        6903436.11,
+        48.43,
+        361.92,
+        19074.48
+      ],
+      "tax": [
+        [
+          753959.0,
+          526004.0
+        ],
+        [
+          255090.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "31025",
+      "district": "Marysville School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        40.717039,
+        45.760211
+      ],
+      "before": [
+        189701491.9,
+        1062.62,
+        9999.94,
+        18970.26
+      ],
+      "after": [
+        189957747.51,
+        1080.48,
+        9596.13,
+        19795.25
+      ],
+      "tax": [
+        [
+          41698004.0,
+          26498820.0
+        ],
+        [
+          9499592.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "31306",
+      "district": "Lakewood School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-08-04"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        44.989274,
+        46.137066
+      ],
+      "before": [
+        36389700.7,
+        265.13,
+        2561.35,
+        14207.23
+      ],
+      "after": [
+        40479888.74,
+        270.73,
+        2553.38,
+        15853.45
+      ],
+      "tax": [
+        [
+          11356794.0,
+          6189613.0
+        ],
+        [
+          4919977.0,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "31330",
+      "district": "Darrington School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-08-04"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        42.962963,
+        42.113955
+      ],
+      "before": [
+        6873800.86,
+        53.33,
+        423.55,
+        16229.02
+      ],
+      "after": [
+        8271153.36,
+        58.86,
+        414.26,
+        19966.09
+      ],
+      "tax": [
+        [
+          744716.0,
+          463726.0
+        ],
+        [
+          787953.0,
+          479755.0
+        ]
+      ]
+    },
+    {
+      "code": "34002",
+      "district": "Yelm School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        false
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        46.28274,
+        48.466258
+      ],
+      "before": [
+        100242473.5,
+        665.09,
+        5769.8,
+        17373.65
+      ],
+      "after": [
+        95014055.52,
+        573.85,
+        5397.9,
+        17602.04
+      ],
+      "tax": [
+        [
+          20120910.0,
+          12661635.0
+        ],
+        [
+          7347206.0,
+          null
+        ]
+      ]
+    }
+  ],
+  "other_years_with_a_loss": [
+    {
+      "code": "03116",
+      "district": "Prosser School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        false,
+        true
+      ],
+      "votes": [
+        44.82,
+        51.068791
+      ],
+      "before": [
+        40841334.12,
+        296.69,
+        2456.87,
+        16623.32
+      ],
+      "after": [
+        44772416.71,
+        304.35,
+        2456.82,
+        18223.73
+      ],
+      "tax": [
+        [
+          8065960.0,
+          3668960.0
+        ],
+        [
+          8243032.0,
+          3782032.0
+        ]
+      ]
+    },
+    {
+      "code": "06098",
+      "district": "Hockinson School District",
+      "year": 2019,
+      "periods": [
+        "2018-19",
+        "2020-21"
+      ],
+      "cpi_factor": 1.0449977478221388,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2019-02-12",
+        "2019-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        47.462578,
+        52.254873
+      ],
+      "before": [
+        24963399.89,
+        null,
+        1967.29,
+        12689.23
+      ],
+      "after": [
+        24945003.47,
+        171.27,
+        1815.85,
+        13737.37
+      ],
+      "tax": [
+        [
+          5493194.0,
+          2368285.0
+        ],
+        [
+          5737265.0,
+          2530115.0
+        ]
+      ]
+    },
+    {
+      "code": "06101",
+      "district": "La Center School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-08-02"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        47.246066,
+        51.481577
+      ],
+      "before": [
+        24890513.05,
+        175.32,
+        1680.63,
+        14810.23
+      ],
+      "after": [
+        29151885.99,
+        186.5,
+        1805.46,
+        16146.51
+      ],
+      "tax": [
+        [
+          6451089.0,
+          2460954.0
+        ],
+        [
+          6123826.0,
+          2633434.0
+        ]
+      ]
+    },
+    {
+      "code": "06112",
+      "district": "Washougal School District",
+      "year": 2023,
+      "periods": [
+        "2022-23",
+        "2024-25"
+      ],
+      "cpi_factor": 1.0591651020623956,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2023-02-14",
+        "2023-04-25"
+      ],
+      "matched": [
+        true,
+        false
+      ],
+      "votes": [
+        46.633185,
+        57.22
+      ],
+      "before": [
+        51730273.46,
+        356.34,
+        2841.71,
+        18203.92
+      ],
+      "after": [
+        49224618.07,
+        296.66,
+        2691.6,
+        18288.24
+      ],
+      "tax": [
+        [
+          16009383.0,
+          8566520.0
+        ],
+        [
+          16451603.0,
+          8743803.0
+        ]
+      ]
+    },
+    {
+      "code": "06114",
+      "district": "Evergreen School District (Clark County)",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        42.852662,
+        54.433816
+      ],
+      "before": [
+        400044237.66,
+        2746.31,
+        23213.82,
+        17233.02
+      ],
+      "after": [
+        416164650.38,
+        2514.99,
+        22730.92,
+        18308.31
+      ],
+      "tax": [
+        [
+          86293646.0,
+          38649609.0
+        ],
+        [
+          95694166.0,
+          42899759.0
+        ]
+      ]
+    },
+    {
+      "code": "06119",
+      "district": "Battle Ground School District",
+      "year": 2021,
+      "periods": [
+        "2020-21",
+        "2022-23"
+      ],
+      "cpi_factor": 1.135347695529896,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2021-02-09",
+        "2021-11-02"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        47.582498,
+        54.500136
+      ],
+      "before": [
+        172478772.97,
+        1234.09,
+        11791.65,
+        14627.2
+      ],
+      "after": [
+        205090923.15,
+        1311.63,
+        12257.27,
+        16732.19
+      ],
+      "tax": [
+        [
+          35089650.0,
+          28228461.0
+        ],
+        [
+          33735420.0,
+          26642603.0
+        ]
+      ]
+    },
+    {
+      "code": "08401",
+      "district": "Castle Rock School District",
+      "year": 2021,
+      "periods": [
+        "2020-21",
+        "2022-23"
+      ],
+      "cpi_factor": 1.135347695529896,
+      "price_note": null,
+      "passed": [
+        false
+      ],
+      "dates": [
+        "2021-02-09"
+      ],
+      "matched": [
+        false
+      ],
+      "votes": [
+        40.06
+      ],
+      "before": [
+        19610355.3,
+        161.73,
+        1374.52,
+        14267.06
+      ],
+      "after": [
+        23475201.04,
+        173.78,
+        1453.5,
+        16150.81
+      ],
+      "tax": [
+        [
+          2471592.0,
+          2286941.0
+        ],
+        [
+          2959928.0,
+          2494618.0
+        ]
+      ]
+    },
+    {
+      "code": "08402",
+      "district": "Kalama School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-04-28"
+      ],
+      "matched": [
+        true,
+        false
+      ],
+      "votes": [
+        46.184561,
+        62.35
+      ],
+      "before": [
+        13789570.09,
+        88.22,
+        1041.51,
+        13239.98
+      ],
+      "after": [
+        16065191.61,
+        96.13,
+        1045.22,
+        15370.15
+      ],
+      "tax": [
+        [
+          5121140.0,
+          2177080.0
+        ],
+        [
+          5374188.0,
+          2301005.0
+        ]
+      ]
+    },
+    {
+      "code": "08404",
+      "district": "Woodland School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-04-28"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        44.780305,
+        55.210946
+      ],
+      "before": [
+        38511206.46,
+        316.74,
+        2516.87,
+        15301.23
+      ],
+      "after": [
+        42444029.66,
+        324.77,
+        2359.8,
+        17986.28
+      ],
+      "tax": [
+        [
+          7971027.0,
+          4844176.0
+        ],
+        [
+          8795749.0,
+          5286823.0
+        ]
+      ]
+    },
+    {
+      "code": "10065",
+      "district": "Orient School District",
+      "year": 2014,
+      "periods": [
+        "2013-14",
+        "2015-16"
+      ],
+      "cpi_factor": 1.0125761079406834,
+      "price_note": null,
+      "passed": [
+        false
+      ],
+      "dates": [
+        "2014-08-05"
+      ],
+      "matched": [
+        false
+      ],
+      "votes": [
+        47.88
+      ],
+      "before": [
+        1561518.47,
+        null,
+        104.74,
+        14908.52
+      ],
+      "after": [
+        1101738.38,
+        null,
+        71.94,
+        15314.68
+      ],
+      "tax": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "10065",
+      "district": "Orient School District",
+      "year": 2015,
+      "periods": [
+        "2014-15",
+        "2016-17"
+      ],
+      "cpi_factor": 1.0280589104838838,
+      "price_note": null,
+      "passed": [
+        false
+      ],
+      "dates": [
+        "2015-02-10"
+      ],
+      "matched": [
+        true
+      ],
+      "votes": [
+        47.607656
+      ],
+      "before": [
+        1140633.74,
+        null,
+        73.6,
+        15497.74
+      ],
+      "after": [
+        1076046.94,
+        null,
+        61.73,
+        17431.51
+      ],
+      "tax": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "code": "10065",
+      "district": "Orient School District",
+      "year": 2018,
+      "periods": [
+        "2017-18",
+        "2019-20"
+      ],
+      "cpi_factor": 1.03386016133074,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2018-04-24",
+        "2018-11-06"
+      ],
+      "matched": [
+        true,
+        false
+      ],
+      "votes": [
+        48.942598,
+        50.77
+      ],
+      "before": [
+        1178632.93,
+        null,
+        70.28,
+        16770.53
+      ],
+      "after": [
+        1280493.04,
+        9.1,
+        48.91,
+        26180.6
+      ],
+      "tax": [
+        [
+          55627.0,
+          55627.0
+        ],
+        [
+          55316.0,
+          55316.0
+        ]
+      ]
+    },
+    {
+      "code": "10309",
+      "district": "Republic School District",
+      "year": 2021,
+      "periods": [
+        "2020-21",
+        "2022-23"
+      ],
+      "cpi_factor": 1.135347695529896,
+      "price_note": null,
+      "passed": [
+        false
+      ],
+      "dates": [
+        "2021-11-02"
+      ],
+      "matched": [
+        false
+      ],
+      "votes": [
+        49.15
+      ],
+      "before": [
+        6044448.6,
+        42.45,
+        374.59,
+        16136.17
+      ],
+      "after": [
+        7040462.86,
+        47.91,
+        382.99,
+        18382.89
+      ],
+      "tax": [
+        [
+          488408.0,
+          488408.0
+        ],
+        [
+          482347.0,
+          482347.0
+        ]
+      ]
+    },
+    {
+      "code": "13073",
+      "district": "Wahluke School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.869565,
+        55.029586
+      ],
+      "before": [
+        45084111.55,
+        339.3,
+        2413.06,
+        18683.38
+      ],
+      "after": [
+        46331643.26,
+        328.9,
+        2381.75,
+        19452.77
+      ],
+      "tax": [
+        [
+          2119597.0,
+          2119597.0
+        ],
+        [
+          2162929.0,
+          2162929.0
+        ]
+      ]
+    },
+    {
+      "code": "13156",
+      "district": "Soap Lake School District",
+      "year": 2016,
+      "periods": [
+        "2015-16",
+        "2017-18"
+      ],
+      "cpi_factor": 1.0445472919224468,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2016-02-09",
+        "2016-04-26"
+      ],
+      "matched": [
+        true,
+        false
+      ],
+      "votes": [
+        34.158416,
+        55.54
+      ],
+      "before": [
+        6493699.62,
+        null,
+        506.73,
+        12814.91
+      ],
+      "after": [
+        7102057.13,
+        null,
+        504.89,
+        14066.54
+      ],
+      "tax": [
+        [
+          923494.0,
+          803494.0
+        ],
+        [
+          939758.0,
+          823560.0
+        ]
+      ]
+    },
+    {
+      "code": "13161",
+      "district": "Moses Lake School District",
+      "year": 2021,
+      "periods": [
+        "2020-21",
+        "2022-23"
+      ],
+      "cpi_factor": 1.135347695529896,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2021-08-03",
+        "2021-11-02"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        47.941854,
+        53.070492
+      ],
+      "before": [
+        122357836.6,
+        901.33,
+        8196.88,
+        14927.37
+      ],
+      "after": [
+        153360663.43,
+        993.91,
+        8650.48,
+        17728.57
+      ],
+      "tax": [
+        [
+          11952565.0,
+          6952565.0
+        ],
+        [
+          13474820.0,
+          6134665.0
+        ]
+      ]
+    },
+    {
+      "code": "13301",
+      "district": "Grand Coulee Dam School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-11-08"
+      ],
+      "matched": [
+        false,
+        false
+      ],
+      "votes": [
+        43.87,
+        54.61
+      ],
+      "before": [
+        12443139.77,
+        102.09,
+        722.33,
+        17226.39
+      ],
+      "after": [
+        13903297.41,
+        102.96,
+        705.15,
+        19716.79
+      ],
+      "tax": [
+        [
+          1357117.0,
+          838791.0
+        ],
+        [
+          721364.0,
+          721364.0
+        ]
+      ]
+    },
+    {
+      "code": "14065",
+      "district": "McCleary School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-11-03"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.519231,
+        52.04941
+      ],
+      "before": [
+        5287937.23,
+        42.41,
+        329.32,
+        16057.14
+      ],
+      "after": [
+        5373204.54,
+        41.24,
+        292.17,
+        18390.68
+      ],
+      "tax": [
+        [
+          1223746.0,
+          695823.0
+        ],
+        [
+          1320758.0,
+          783329.0
+        ]
+      ]
+    },
+    {
+      "code": "14065",
+      "district": "McCleary School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-11-08"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        45.102781,
+        54.0
+      ],
+      "before": [
+        5373204.54,
+        41.24,
+        292.17,
+        18390.68
+      ],
+      "after": [
+        6723834.28,
+        42.63,
+        324.95,
+        20691.9
+      ],
+      "tax": [
+        [
+          1517708.0,
+          928386.0
+        ],
+        [
+          1455125.0,
+          866269.0
+        ]
+      ]
+    },
+    {
+      "code": "14400",
+      "district": "Oakville School District",
+      "year": 2016,
+      "periods": [
+        "2015-16",
+        "2017-18"
+      ],
+      "cpi_factor": 1.0445472919224468,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2016-02-09",
+        "2016-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        50.0,
+        56.726457
+      ],
+      "before": [
+        4044847.57,
+        null,
+        230.62,
+        17539.01
+      ],
+      "after": [
+        3702578.77,
+        null,
+        241.17,
+        15352.57
+      ],
+      "tax": [
+        [
+          340204.0,
+          340204.0
+        ],
+        [
+          338518.0,
+          338518.0
+        ]
+      ]
+    },
+    {
+      "code": "16048",
+      "district": "Quilcene School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.454883,
+        60.990099
+      ],
+      "before": [
+        10481119.02,
+        64.75,
+        632.53,
+        16570.15
+      ],
+      "after": [
+        11342868.7,
+        69.76,
+        656.99,
+        17264.9
+      ],
+      "tax": [
+        [
+          605633.0,
+          605633.0
+        ],
+        [
+          886483.0,
+          886483.0
+        ]
+      ]
+    },
+    {
+      "code": "17409",
+      "district": "Tahoma School District",
+      "year": 2018,
+      "periods": [
+        "2017-18",
+        "2019-20"
+      ],
+      "cpi_factor": 1.03386016133074,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2018-02-13",
+        "2018-04-24"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        46.621496,
+        63.861735
+      ],
+      "before": [
+        96451634.8,
+        null,
+        8572.35,
+        11251.48
+      ],
+      "after": [
+        120446453.83,
+        830.75,
+        9156.0,
+        13154.92
+      ],
+      "tax": [
+        [
+          35037916.0,
+          18398799.0
+        ],
+        [
+          24945759.0,
+          10712316.0
+        ]
+      ]
+    },
+    {
+      "code": "17409",
+      "district": "Tahoma School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.675197,
+        55.926531
+      ],
+      "before": [
+        162908149.82,
+        959.26,
+        9067.03,
+        17967.09
+      ],
+      "after": [
+        173348234.5,
+        935.31,
+        9022.66,
+        19212.54
+      ],
+      "tax": [
+        [
+          41648148.0,
+          21310454.0
+        ],
+        [
+          47923637.0,
+          28314175.0
+        ]
+      ]
+    },
+    {
+      "code": "18401",
+      "district": "Central Kitsap School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.568956,
+        50.474474
+      ],
+      "before": [
+        184342456.39,
+        1271.35,
+        11251.76,
+        16383.43
+      ],
+      "after": [
+        196856949.82,
+        1282.34,
+        11028.35,
+        17850.08
+      ],
+      "tax": [
+        [
+          31093964.0,
+          16527510.0
+        ],
+        [
+          34837060.0,
+          19517933.0
+        ]
+      ]
+    },
+    {
+      "code": "18401",
+      "district": "Central Kitsap School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.587764,
+        50.355744
+      ],
+      "before": [
+        196856949.82,
+        1282.34,
+        11028.35,
+        17850.08
+      ],
+      "after": [
+        217262022.29,
+        1271.63,
+        11042.63,
+        19674.84
+      ],
+      "tax": [
+        [
+          35649949.0,
+          19991621.0
+        ],
+        [
+          35120097.0,
+          20985106.0
+        ]
+      ]
+    },
+    {
+      "code": "20403",
+      "district": "Roosevelt School District",
+      "year": 2018,
+      "periods": [
+        "2017-18",
+        "2019-20"
+      ],
+      "cpi_factor": 1.03386016133074,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2018-02-13",
+        "2018-04-24"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        47.5,
+        55.932203
+      ],
+      "before": [
+        485630.79,
+        null,
+        24.5,
+        19821.66
+      ],
+      "after": [
+        664522.92,
+        4.6,
+        31.95,
+        20798.84
+      ],
+      "tax": [
+        [
+          60000.0,
+          60000.0
+        ],
+        [
+          60000.0,
+          60000.0
+        ]
+      ]
+    },
+    {
+      "code": "21237",
+      "district": "Toledo School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        42.471042,
+        54.364641
+      ],
+      "before": [
+        14563552.36,
+        96.54,
+        859.88,
+        16936.73
+      ],
+      "after": [
+        16137865.82,
+        100.67,
+        922.62,
+        17491.35
+      ],
+      "tax": [
+        [
+          1138775.0,
+          1138775.0
+        ],
+        [
+          1562168.0,
+          1562168.0
+        ]
+      ]
+    },
+    {
+      "code": "23042",
+      "district": "Southside School District",
+      "year": 2018,
+      "periods": [
+        "2017-18",
+        "2019-20"
+      ],
+      "cpi_factor": 1.03386016133074,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2018-02-13",
+        "2018-04-24"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        44.385027,
+        54.828151
+      ],
+      "before": [
+        2737992.94,
+        null,
+        215.5,
+        12705.3
+      ],
+      "after": [
+        3048037.46,
+        25.04,
+        202.11,
+        15081.08
+      ],
+      "tax": [
+        [
+          1002570.0,
+          718643.0
+        ],
+        [
+          633724.0,
+          350178.0
+        ]
+      ]
+    },
+    {
+      "code": "23042",
+      "district": "Southside School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-04-26",
+        "2022-11-08"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        44.672897,
+        56.855576
+      ],
+      "before": [
+        3679984.24,
+        26.36,
+        199.6,
+        18436.79
+      ],
+      "after": [
+        4267243.57,
+        26.92,
+        213.4,
+        19996.46
+      ],
+      "tax": [
+        [
+          1018777.0,
+          607784.0
+        ],
+        [
+          752634.0,
+          640433.0
+        ]
+      ]
+    },
+    {
+      "code": "24111",
+      "district": "Brewster School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.209139,
+        54.119318
+      ],
+      "before": [
+        16802970.49,
+        130.45,
+        1016.53,
+        16529.73
+      ],
+      "after": [
+        18124065.85,
+        127.33,
+        984.27,
+        18413.71
+      ],
+      "tax": [
+        [
+          2680676.0,
+          1495851.0
+        ],
+        [
+          2793967.0,
+          1598947.0
+        ]
+      ]
+    },
+    {
+      "code": "24404",
+      "district": "Tonasket School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-11-08"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        47.674419,
+        56.013746
+      ],
+      "before": [
+        19123058.31,
+        143.72,
+        1137.53,
+        16811.04
+      ],
+      "after": [
+        20110566.23,
+        142.13,
+        1105.24,
+        18195.66
+      ],
+      "tax": [
+        [
+          1668093.0,
+          916578.0
+        ],
+        [
+          1808704.0,
+          1045219.0
+        ]
+      ]
+    },
+    {
+      "code": "24410",
+      "district": "Oroville School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-11-08"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.279835,
+        60.250298
+      ],
+      "before": [
+        10516698.34,
+        70.35,
+        511.53,
+        20559.3
+      ],
+      "after": [
+        12244599.52,
+        75.65,
+        492.61,
+        24856.58
+      ],
+      "tax": [
+        [
+          1228154.0,
+          1228154.0
+        ],
+        [
+          1227714.0,
+          1227714.0
+        ]
+      ]
+    },
+    {
+      "code": "27344",
+      "district": "Orting School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-04-28"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.842569,
+        58.557284
+      ],
+      "before": [
+        35063593.21,
+        261.56,
+        2747.99,
+        12759.72
+      ],
+      "after": [
+        41371692.93,
+        266.7,
+        2625.83,
+        15755.66
+      ],
+      "tax": [
+        [
+          8208946.0,
+          3914712.0
+        ],
+        [
+          7308847.0,
+          3894206.0
+        ]
+      ]
+    },
+    {
+      "code": "27403",
+      "district": "Bethel School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        43.926761,
+        56.370507
+      ],
+      "before": [
+        319649824.83,
+        2311.54,
+        20362.18,
+        15698.21
+      ],
+      "after": [
+        364645625.55,
+        2279.53,
+        21096.64,
+        17284.54
+      ],
+      "tax": [
+        [
+          94001475.0,
+          39052966.0
+        ],
+        [
+          98837510.0,
+          40965840.0
+        ]
+      ]
+    },
+    {
+      "code": "27416",
+      "district": "White River School District",
+      "year": 2019,
+      "periods": [
+        "2018-19",
+        "2020-21"
+      ],
+      "cpi_factor": 1.0449977478221388,
+      "price_note": null,
+      "passed": [
+        false
+      ],
+      "dates": [
+        "2019-11-05"
+      ],
+      "matched": [
+        true
+      ],
+      "votes": [
+        46.933016
+      ],
+      "before": [
+        52386636.46,
+        null,
+        3962.92,
+        13219.2
+      ],
+      "after": [
+        54897843.74,
+        418.89,
+        3959.96,
+        13863.23
+      ],
+      "tax": [
+        [
+          14363280.0,
+          4725260.0
+        ],
+        [
+          14998038.0,
+          5059211.0
+        ]
+      ]
+    },
+    {
+      "code": "29311",
+      "district": "La Conner School District",
+      "year": 2016,
+      "periods": [
+        "2015-16",
+        "2017-18"
+      ],
+      "cpi_factor": 1.0445472919224468,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2016-02-09",
+        "2016-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        43.246671,
+        61.422018
+      ],
+      "before": [
+        10241263.0,
+        null,
+        617.65,
+        16581.01
+      ],
+      "after": [
+        11254914.85,
+        null,
+        596.38,
+        18872.05
+      ],
+      "tax": [
+        [
+          3083763.0,
+          1347103.0
+        ],
+        [
+          2520691.0,
+          1008689.0
+        ]
+      ]
+    },
+    {
+      "code": "30002",
+      "district": "Skamania School District",
+      "year": 2014,
+      "periods": [
+        "2013-14",
+        "2015-16"
+      ],
+      "cpi_factor": 1.0125761079406834,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2014-02-11",
+        "2014-08-05"
+      ],
+      "matched": [
+        true,
+        false
+      ],
+      "votes": [
+        49.763033,
+        51.0
+      ],
+      "before": [
+        896010.88,
+        null,
+        77.1,
+        11621.41
+      ],
+      "after": [
+        1073190.34,
+        null,
+        73.56,
+        14589.32
+      ],
+      "tax": [
+        [
+          155439.0,
+          155439.0
+        ],
+        [
+          155538.0,
+          155538.0
+        ]
+      ]
+    },
+    {
+      "code": "30029",
+      "district": "Mount Pleasant School District",
+      "year": 2014,
+      "periods": [
+        "2013-14",
+        "2015-16"
+      ],
+      "cpi_factor": 1.0125761079406834,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2014-02-11",
+        "2014-11-04"
+      ],
+      "matched": [
+        true,
+        false
+      ],
+      "votes": [
+        44.086022,
+        55.26
+      ],
+      "before": [
+        691071.21,
+        null,
+        58.9,
+        11732.96
+      ],
+      "after": [
+        749906.66,
+        null,
+        52.65,
+        14243.24
+      ],
+      "tax": [
+        [
+          null,
+          null
+        ],
+        [
+          154435.0,
+          154435.0
+        ]
+      ]
+    },
+    {
+      "code": "30303",
+      "district": "Stevenson-Carson School District",
+      "year": 2017,
+      "periods": [
+        "2016-17",
+        "2018-19"
+      ],
+      "cpi_factor": 1.0436521767991895,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2017-04-25",
+        "2017-08-01"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.333333,
+        53.510896
+      ],
+      "before": [
+        11907451.12,
+        null,
+        911.48,
+        13063.86
+      ],
+      "after": [
+        13958625.49,
+        null,
+        906.44,
+        15399.39
+      ],
+      "tax": [
+        [
+          744895.0,
+          744895.0
+        ],
+        [
+          1928276.0,
+          1928276.0
+        ]
+      ]
+    },
+    {
+      "code": "30303",
+      "district": "Stevenson-Carson School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-11-03"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.667672,
+        54.342692
+      ],
+      "before": [
+        13507206.08,
+        100.21,
+        895.29,
+        15086.96
+      ],
+      "after": [
+        15129117.23,
+        96.75,
+        780.95,
+        19372.71
+      ],
+      "tax": [
+        [
+          1843960.0,
+          1843960.0
+        ],
+        [
+          1991374.0,
+          1991374.0
+        ]
+      ]
+    },
+    {
+      "code": "31103",
+      "district": "Monroe School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-11-08"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        46.707617,
+        52.188552
+      ],
+      "before": [
+        99386725.37,
+        591.24,
+        5831.7,
+        17042.5
+      ],
+      "after": [
+        105388038.41,
+        603.6,
+        5554.29,
+        18974.17
+      ],
+      "tax": [
+        [
+          23030229.0,
+          15787233.0
+        ],
+        [
+          23347922.0,
+          15951895.0
+        ]
+      ]
+    },
+    {
+      "code": "31306",
+      "district": "Lakewood School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.33528,
+        54.106029
+      ],
+      "before": [
+        48439196.81,
+        311.38,
+        2616.95,
+        18509.79
+      ],
+      "after": [
+        54031052.48,
+        304.17,
+        2719.81,
+        19865.75
+      ],
+      "tax": [
+        [
+          11632739.0,
+          6833236.0
+        ],
+        [
+          15756208.0,
+          7565001.0
+        ]
+      ]
+    },
+    {
+      "code": "31311",
+      "district": "Sultan School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        47.156398,
+        53.802497
+      ],
+      "before": [
+        33378344.87,
+        232.02,
+        1957.29,
+        17053.35
+      ],
+      "after": [
+        39006793.55,
+        237.6,
+        2079.5,
+        18757.78
+      ],
+      "tax": [
+        [
+          4667532.0,
+          3491363.0
+        ],
+        [
+          6361704.0,
+          3893290.0
+        ]
+      ]
+    },
+    {
+      "code": "31330",
+      "district": "Darrington School District",
+      "year": 2018,
+      "periods": [
+        "2017-18",
+        "2019-20"
+      ],
+      "cpi_factor": 1.03386016133074,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2018-02-13",
+        "2018-04-24"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        46.045198,
+        62.938882
+      ],
+      "before": [
+        7753788.95,
+        null,
+        403.53,
+        19214.9
+      ],
+      "after": [
+        6873800.86,
+        53.33,
+        423.55,
+        16229.02
+      ],
+      "tax": [
+        [
+          1478274.0,
+          1184269.0
+        ],
+        [
+          755891.0,
+          467548.0
+        ]
+      ]
+    },
+    {
+      "code": "31332",
+      "district": "Granite Falls School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        46.5,
+        50.982533
+      ],
+      "before": [
+        38093750.57,
+        245.1,
+        2228.32,
+        17095.28
+      ],
+      "after": [
+        41305626.12,
+        247.07,
+        2304.53,
+        17923.67
+      ],
+      "tax": [
+        [
+          9413976.0,
+          4395298.0
+        ],
+        [
+          10111370.0,
+          4955009.0
+        ]
+      ]
+    },
+    {
+      "code": "32354",
+      "district": "Mead School District",
+      "year": 2019,
+      "periods": [
+        "2018-19",
+        "2020-21"
+      ],
+      "cpi_factor": 1.0449977478221388,
+      "price_note": null,
+      "passed": [
+        false
+      ],
+      "dates": [
+        "2019-11-05"
+      ],
+      "matched": [
+        false
+      ],
+      "votes": [
+        44.24
+      ],
+      "before": [
+        139004976.59,
+        null,
+        10685.08,
+        13009.26
+      ],
+      "after": [
+        144263652.28,
+        1048.81,
+        10226.12,
+        14107.37
+      ],
+      "tax": [
+        [
+          21302793.0,
+          9323342.0
+        ],
+        [
+          22553648.0,
+          9950990.0
+        ]
+      ]
+    },
+    {
+      "code": "33202",
+      "district": "Summit Valley School District",
+      "year": 2021,
+      "periods": [
+        "2020-21",
+        "2022-23"
+      ],
+      "cpi_factor": 1.135347695529896,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2021-04-27",
+        "2021-11-02"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        49.390244,
+        53.913043
+      ],
+      "before": [
+        1245891.43,
+        8.93,
+        64.3,
+        19376.23
+      ],
+      "after": [
+        1385908.97,
+        10.3,
+        75.8,
+        18283.76
+      ],
+      "tax": [
+        [
+          88103.0,
+          88103.0
+        ],
+        [
+          89717.0,
+          89717.0
+        ]
+      ]
+    },
+    {
+      "code": "33207",
+      "district": "Mary Walker School District",
+      "year": 2019,
+      "periods": [
+        "2018-19",
+        "2020-21"
+      ],
+      "cpi_factor": 1.0449977478221388,
+      "price_note": null,
+      "passed": [
+        false
+      ],
+      "dates": [
+        "2019-02-12"
+      ],
+      "matched": [
+        true
+      ],
+      "votes": [
+        37.169518
+      ],
+      "before": [
+        7559016.67,
+        null,
+        462.47,
+        16344.88
+      ],
+      "after": [
+        6500480.9,
+        40.05,
+        424.2,
+        15324.09
+      ],
+      "tax": [
+        [
+          462541.0,
+          272215.0
+        ],
+        [
+          273654.0,
+          273654.0
+        ]
+      ]
+    },
+    {
+      "code": "33207",
+      "district": "Mary Walker School District",
+      "year": 2021,
+      "periods": [
+        "2020-21",
+        "2022-23"
+      ],
+      "cpi_factor": 1.135347695529896,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2021-02-09",
+        "2021-04-27"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.069241,
+        56.692057
+      ],
+      "before": [
+        6500480.9,
+        40.05,
+        424.2,
+        15324.09
+      ],
+      "after": [
+        8100295.26,
+        57.68,
+        496.69,
+        16308.55
+      ],
+      "tax": [
+        [
+          275167.0,
+          275167.0
+        ],
+        [
+          328849.0,
+          328849.0
+        ]
+      ]
+    },
+    {
+      "code": "36101",
+      "district": "Dixie School District",
+      "year": 2024,
+      "periods": [
+        "2023-24",
+        "2025-26"
+      ],
+      "cpi_factor": 1.059073366725089,
+      "price_note": "Provisional US CPI-U comparison. BLS did not publish October 2025. We applied the change across the same 11 published months in both years to the prior full year's index. No October value was estimated.",
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2024-02-13",
+        "2024-04-23"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        50.0,
+        68.811881
+      ],
+      "before": [
+        833269.08,
+        6.42,
+        19.0,
+        43856.27
+      ],
+      "after": [
+        737367.26,
+        6.21,
+        14.0,
+        52669.09
+      ],
+      "tax": [
+        [
+          169557.0,
+          94690.0
+        ],
+        [
+          178720.0,
+          103835.0
+        ]
+      ]
+    },
+    {
+      "code": "37502",
+      "district": "Ferndale School District",
+      "year": 2020,
+      "periods": [
+        "2019-20",
+        "2021-22"
+      ],
+      "cpi_factor": 1.1091394111859945,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2020-02-11",
+        "2020-11-03"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        43.808982,
+        62.785893
+      ],
+      "before": [
+        71101802.78,
+        542.21,
+        4828.95,
+        14724.07
+      ],
+      "after": [
+        79488564.47,
+        536.45,
+        4416.85,
+        17996.66
+      ],
+      "tax": [
+        [
+          18850716.0,
+          11396753.0
+        ],
+        [
+          15803766.0,
+          8272208.0
+        ]
+      ]
+    },
+    {
+      "code": "38264",
+      "district": "Lamont School District",
+      "year": 2019,
+      "periods": [
+        "2018-19",
+        "2020-21"
+      ],
+      "cpi_factor": 1.0449977478221388,
+      "price_note": null,
+      "passed": [
+        true,
+        false
+      ],
+      "dates": [
+        "2019-02-12",
+        "2019-11-05"
+      ],
+      "matched": [
+        false,
+        false
+      ],
+      "votes": [
+        66.67,
+        46.51
+      ],
+      "before": [
+        874099.89,
+        null,
+        35.0,
+        24974.28
+      ],
+      "after": [
+        829526.7,
+        6.38,
+        41.41,
+        20032.04
+      ],
+      "tax": [
+        [
+          71200.0,
+          71200.0
+        ],
+        [
+          85000.0,
+          85000.0
+        ]
+      ]
+    },
+    {
+      "code": "38264",
+      "district": "Lamont School District",
+      "year": 2021,
+      "periods": [
+        "2020-21",
+        "2022-23"
+      ],
+      "cpi_factor": 1.135347695529896,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2021-02-09",
+        "2021-04-27"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        46.153846,
+        55.555556
+      ],
+      "before": [
+        829526.7,
+        6.38,
+        41.41,
+        20032.04
+      ],
+      "after": [
+        1139014.58,
+        7.41,
+        27.65,
+        41194.02
+      ],
+      "tax": [
+        [
+          90000.0,
+          90000.0
+        ],
+        [
+          126496.0,
+          126496.0
+        ]
+      ]
+    },
+    {
+      "code": "39119",
+      "district": "Selah School District",
+      "year": 2021,
+      "periods": [
+        "2020-21",
+        "2022-23"
+      ],
+      "cpi_factor": 1.135347695529896,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2021-02-09",
+        "2021-04-27"
+      ],
+      "matched": [
+        true,
+        false
+      ],
+      "votes": [
+        47.238989,
+        54.8
+      ],
+      "before": [
+        52894511.32,
+        397.41,
+        3612.05,
+        14643.9
+      ],
+      "after": [
+        59925116.71,
+        410.55,
+        3740.57,
+        16020.32
+      ],
+      "tax": [
+        [
+          7784477.0,
+          3333102.0
+        ],
+        [
+          8123537.0,
+          3573553.0
+        ]
+      ]
+    },
+    {
+      "code": "39200",
+      "district": "Grandview School District",
+      "year": 2022,
+      "periods": [
+        "2021-22",
+        "2023-24"
+      ],
+      "cpi_factor": 1.0878321254405054,
+      "price_note": null,
+      "passed": [
+        false,
+        true
+      ],
+      "dates": [
+        "2022-02-08",
+        "2022-04-26"
+      ],
+      "matched": [
+        true,
+        true
+      ],
+      "votes": [
+        48.165138,
+        62.710878
+      ],
+      "before": [
+        58480041.53,
+        420.68,
+        3515.04,
+        16637.09
+      ],
+      "after": [
+        64618825.1,
+        433.96,
+        3606.91,
+        17915.29
+      ],
+      "tax": [
+        [
+          4596889.0,
+          1867889.0
+        ],
+        [
+          4782769.0,
+          2011130.0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+@media print {
+  :root, :root[data-theme], :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --paper: #fff; --field: #fff; --lift: #fff; --bg: #fff;
+    --ink: #000; --ink-2: #333; --line: #bbb;
+    --blue: #1f35d6; --on-blue: #fff; --mid: #5c7c67; --rest: #dde5da; --on-mid: #fff;
+    --r1: #8baa95; --r2: #6f917b; --r3: #547560; --r4: #395946; --r5: #1f3e2d;
+  }
+  @page { margin: 16mm 14mm; }
+  body { font-size: 11pt; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .mast nav, .mast .find, .slab, .next, .foot nav, .foot button, .btn, .skip, .tip, .src details:not([open]), .links, .choice, .jump, .fix { display: none !important; }
+  .mast { padding-block: 0 10px; grid-template-columns: auto 1fr; }
+  .wrap { padding-inline: 0; }
+  .field { padding-block: 16px; border-top: 1px solid #000; }
+  .stories { padding-block: 20px; gap: 24px; }
+  .big, .xl, .big.longer, .big.longest { font-size: 28pt; }
+  .story, .fig, .bars li, .rows > *, .cite { break-inside: avoid; }
+  h2, h3, figcaption { break-after: avoid; }
+  .print-in .scale { animation: none; }
+  .tbl { max-height: none; overflow: visible; }
+  /* A printed link is no use without its address. */
+  .outside a::after { content: " " attr(href); font-size: 9pt; word-break: break-all; }
+}

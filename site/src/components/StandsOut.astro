@@ -1,0 +1,35 @@
+---
+/* "What stands out" at the top of a place, school or county page. Each item is a headline with its
+   number, a sentence or two, and a small chart. Put the most surprising one first. */
+import type { Chart as Spec } from '../charts/index.ts';
+import { marked, rich, type Part } from '../lib/text.ts';
+import Chart from './Chart.astro';
+export interface Item {
+  /** "Police took **$41 of every $100**". The bold words are blue. */
+  headline: string | Part[];
+  text: string;
+  chart?: Spec;
+  link?: { href: string; label: string };
+}
+interface Props { items: Item[]; heading?: string }
+const { items, heading = 'What stands out' } = Astro.props;
+const span = items.length % 3 === 0 || items.length === 5 ? 's4' : items.length === 1 ? 's12' : 's6';
+---
+<section class="stands-out" aria-labelledby="stands-out-h">
+  <h2 class="qa m" id="stands-out-h"><span class="a">{heading}</span></h2>
+  <ol class="stories">
+    {items.map((item) => (
+      <li class:list={['story', span]}>
+        <h3 class="qa s"><span class="a">{(typeof item.headline === 'string' ? marked(item.headline) : item.headline).map((p) => (p.n ? <span class="n" set:html={rich(p.text)} /> : <Fragment set:html={rich(p.text)} />))}</span></h3>
+        <p class="tell" set:html={rich(item.text)} />
+        {item.chart && <Chart chart={item.chart} small />}
+        {item.link && <p class="links"><a class="more" href={item.link.href}>{item.link.label}</a></p>}
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .stories { padding-block: 22px 0; }
+  .tell { margin-top: 10px; max-width: 38em; }
+  .links { margin-top: 14px; }
+</style>

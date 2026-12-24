@@ -1,0 +1,190 @@
+---
+/* The front page. One lead with its chart, seven more questions answered in a line beside it, then each of
+   them again with room for its best chart. After that the money itself: lawsuits, the largest payee, the
+   reader's own place, and who got paid. */
+import { answerBar, answerParts, checkbook, drawn, quickParts } from '../answers.ts';
+import AskAI from '../components/AskAI.astro';
+import Blank from '../components/Blank.astro';
+import Chart from '../components/Chart.astro';
+import MoneyBar from '../components/MoneyBar.astro';
+import QA from '../components/QA.astro';
+import Sections from '../components/Sections.astro';
+import Story from '../components/Story.astro';
+import YourPlace from '../components/YourPlace.astro';
+import { site } from '../../site.config.ts';
+import { chartHtml, describe, tableHtml } from '../charts/index.ts';
+import { answer, answers, paymentYear, source, sources } from '../data.ts';
+import Page from '../layouts/Page.astro';
+import { short, words } from '../lib/format.ts';
+import { sections } from '../lib/layout.ts';
+import { payeeStory, type PayeeRow } from '../lib/payees.ts';
+import { fill, rich } from '../lib/text.ts';
+import { madeBlock } from '../places.ts';
+
+const says = (slug: string, i: number) => { const a = answer(slug), texts = a.body.flatMap((b) => ('text' in b ? [b.text] : [])); return fill(texts[i], a.figures); };
+
+/* ---------- the lead ---------- */
+const lead = answer('why-washington-has-a-deficit'), next = sections(lead).find((s) => s.contents === 'What happens next');
+const OTHERS = ['is-crime-going-up', 'taxes-and-paychecks', 'are-students-doing-better', 'homelessness-spending', 'what-the-state-spends-more-on', 'police-spending', 'who-raised-my-property-tax'].map(answer);
+
+/* ---------- the largest payee ---------- */
+const molina = answer('who-the-state-pays-most'), top = molina.charts.top.series[0].points[0], [, year] = paymentYear(), f = molina.figures;
+if (!top.label.startsWith('Molina')) throw new Error('The largest recipient changed. Rewrite its part of the home page.');
+const bar = checkbook(top.label), largest = [{ text: 'Molina Healthcare, a health insurer. It got ' }, { text: f.molina.display, n: true }, { text: ` last fiscal year, about $1 of every $${Math.round(year.total / f.molina.value)}.` }];
+const drops: { at: number; name: string; amount: string; phone: boolean }[] = [];
+let at = 0;
+const NAMED = 6;
+bar.vendors.slice(0, NAMED).forEach((v, i) => { drops.push({ at, name: v.label.replace(/ (of|Network) Washington$| Washington$/, ''), amount: short(v.value), phone: i === 0 }); at += v.value; });
+const others = bar.vendors.slice(NAMED), rest = others.reduce((n, v) => n + v.value, 0);
+drops.push({ at, name: `The next ${others.length}`, amount: short(rest), phone: false });
+const everyone = year.total - at - rest;
+
+/* ---------- payees ---------- */
+const payees: PayeeRow[] = year.top_vendors.map((v) => [v.name, v.slug ?? '', v.amount]);
+const PAYEE = 'King County', payee = payeeStory(payees, year.total, PAYEE);
+
+const count = answers().length;
+---
+<Page path="/" description={site.description} bar={answerBar(lead)}>
+  <div class="wrap front">
+    <section class="lead" aria-labelledby="lead-q">
+      <QA as="h1" id="lead-q" size="big" class="lead-q" question={lead.question} answer={answerParts(lead, true)} href={`/answers/${lead.slug}`} />
+      <Chart chart={drawn(lead, 'gap')} />
+      <div class="then">
+        {next?.answer && <p class="dek">{next.answer.map((p) => <Fragment set:html={rich(p.text)} />)}</p>}
+        <p class="links"><a class="btn" href={`/answers/${lead.slug}`}>Read the whole answer</a></p>
+      </div>
+    </section>
+    <nav class="rail" aria-labelledby="rail-h">
+      <h2 id="rail-h">Seven more, answered</h2>
+      <ol>{OTHERS.map((a) => <li><QA as="h3" size="s" question={a.question} answer={quickParts(a)} href={`/answers/${a.slug}`} /></li>)}</ol>
+      <p><a class="more" href="/answers">See all {count} answers</a></p>
+    </nav>
+  </div>
+
+  <div class="wrap stories">
+    <Story slug="what-the-state-spends-more-on" chart="parts" span={12} parts={['Is that a lot?', 'What did the money buy?']} />
+    <Story slug="is-crime-going-up" chart="property" span={7} size="l" parts={['The last few years', 'Car theft']} />
+    <Story slug="police-spending" chart="over_time" span={5} parts={['Officers']} />
+  </div>
+
+  <section class="field" aria-labelledby="students-q">
+    <div class="wrap">
+      <QA id="students-q" size="l" class="wide-q" question={answer('are-students-doing-better').question} answer={answerParts(answer('are-students-doing-better'), true)} href="/answers/are-students-doing-better" />
+      <Chart chart={drawn(answer('are-students-doing-better'), 'main')} />
+      <div class="split under-band">
+        <p class="links"><a class="btn" href="/answers/are-students-doing-better">Read the whole answer</a></p>
+        <Sections a={answer('are-students-doing-better')} names={['Are scores coming back?', 'Did more spending help?']} />
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stories">
+    <Story slug="who-raised-my-property-tax" chart="added" span={5} parts={['The 1% limit']} />
+    <Story slug="taxes-and-paychecks" chart="share" span={7} size="l" parts={['The typical household', 'Average pay']} />
+    <Story slug="homelessness-spending" chart="growth" span={7} size="l" parts={['How many people are homeless?', 'Where I live']} />
+    <Story slug="what-lawsuits-cost-the-state" chart="payouts" span={5}>
+      <p class="dek" slot="text" style="margin-top:12px" set:html={rich(says('what-lawsuits-cost-the-state', 0))} />
+    </Story>
+  </div>
+
+  <section class="payee-lead" aria-labelledby="most-q">
+    <div class="wrap"><div class="story"><QA id="most-q" size="l" class="wide-q" question={molina.question} answer={largest} href="/answers/who-the-state-pays-most" /></div></div>
+    <MoneyBar tall animate bar={{ ...bar, caption: `The width of this page is **${year.display}**, every payment in the state's checkbook from ${f.molina.period}.` }}>
+      <span class="bar-in first" aria-hidden="true">Molina<b>{f.molina.display}</b></span>
+      <span class="bar-in last" aria-hidden="true">Everyone else<b>{words(everyone)}</b></span>
+    </MoneyBar>
+    <div class="under">
+      <div class="drop" aria-hidden="true">{drops.map((d, i) => <span class:list={[d.phone && 'phone']} style={`left:${((d.at / year.total) * 100).toFixed(2)}%;height:${(drops.length - i) * 20 + 4}px`}>{d.name}<b>{d.amount}</b></span>)}</div>
+      <div class="say">
+        <p class="dek" set:html={rich(says('who-the-state-pays-most', 0))} />
+        <p class="links"><a class="btn" href="/answers/who-the-state-pays-most">Read the whole answer</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field" aria-label="Your place">
+    <div class="wrap">
+      <YourPlace block={madeBlock(answer('city-spending-per-resident'))!} />
+      <p class="elsewhere"><a class="more" href="/places">Find your county or school district</a><a class="more" href="/compare">Compare two places</a></p>
+    </div>
+  </section>
+
+  <section class="wrap paid" aria-labelledby="paid-h" id="paid">
+    <h2 class="sr" id="paid-h">How much did the state pay a company or government?</h2>
+    <div class="qa l fill">
+      <p class="q">How much did the state pay <span class="nb"><Blank id="payee" value={PAYEE} label="Company, nonprofit or government" />?</span></p>
+      <p class="a" id="payee-answer" aria-live="polite">{payee.answer.map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</p>
+    </div>
+    <div class="split" style="margin-top:28px">
+      <div>
+        <p class="dek">Pick from the largest recipients in the year ending June {f.molina.period.slice(-4)}. Some are other parts of government, because the checkbook includes payments between state agencies.</p>
+        <p class="links"><a class="btn" id="payee-go" href="/payments/king-county">See every year for {PAYEE}</a><a class="more" href="/payments">Search every recipient</a></p>
+      </div>
+      <figure class="fig">
+        <figcaption id="payee-title">{payee.chart.title}</figcaption>
+        <div class="plot" id="payee-plot" data-chart="bars" role="group" aria-label={describe(payee.chart)} set:html={chartHtml(payee.chart)} />
+        <div class="src">
+          <p>Source: <a href="/sources/state_payments">{source('state_payments').title}</a>, {f.molina.period}.</p>
+          <details><summary>See the numbers</summary><div class="tbl" role="region" tabindex="0" aria-label="Table: the largest recipients"><Fragment set:html={tableHtml({ head: ['Recipient', f.molina.period], rows: year.top_vendors.map((v) => [v.name, v.display]) })} /></div></details>
+        </div>
+      </figure>
+    </div>
+    <script type="application/json" id="payee-data" set:html={JSON.stringify({ total: year.total, rows: payees })} />
+  </section>
+
+  <section class="wrap trust" aria-labelledby="trust-h">
+    <div class="story split">
+      <QA id="trust-h" question="Can you trust these numbers?" answer={[{ text: 'Check them. They come from ' }, { text: `${sources().length} official sources`, n: true }, { text: ', and every chart links to its own.' }]} />
+      <div>
+        <p class="dek">We copy the records, add them up again and compare our totals with the ones the government prints. When a figure is missing, we say so and leave it out. The code and the data are public too, so anyone can see how a number was worked out and suggest a fix.</p>
+        <p class="links"><a class="more" href="/sources">See the sources</a><a class="more" href="/about">How we check</a></p>
+      </div>
+    </div>
+  </section>
+
+  <AskAI missing questions={['why-washington-has-a-deficit', 'taxes-and-paychecks', 'is-crime-going-up'].map((s) => answer(s).ask_next[0])} />
+</Page>
+
+<script>import '../scripts/home.ts';</script>
+
+<style>
+  .front { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 40px var(--col); padding-top: clamp(22px, 2.6vw, 38px); align-items: start; }
+  .front :global(.lead-q) { font-size: clamp(27px, 3.1vw, 52px); line-height: 1.06; max-width: 21em; }
+  .lead :global(.fig) { margin-top: clamp(20px, 2.2vw, 32px); }
+  .then { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 36px; align-items: end; margin-top: 22px; }
+  .then .links { margin-top: 0; }
+  .rail { border-left: 1px solid var(--line); padding-left: var(--col); }
+  .rail h2 { font-size: 17px; line-height: 1.3; }
+  .rail ol { margin: 10px 0 4px; }
+  .rail li { border-top: 1px solid var(--line); padding-block: 13px 15px; }
+  .rail li:first-child { border-top: 5px solid var(--ink); }
+  .rail li :global(.qa) { font-size: clamp(20px, 1.5vw, 23px); line-height: 1.17; text-wrap: pretty; }
+  .rail li :global(.q), .rail li :global(.a) { display: block; }
+  .rail p { border-top: 1px solid var(--line); padding-top: 14px; }
+  .stories :global(.l), .field :global(.wide-q) { font-size: clamp(27px, 3.05vw, 48px); line-height: 1.07; }
+  .field :global(.wide-q) { max-width: 27em; }
+  .payee-lead :global(.wide-q) { max-width: 21em; }
+  .under-band { margin-top: 26px; align-items: center; }
+  .under-band .links { margin-top: 0; }
+  .under-band :global(.inside) { margin-top: 0; }
+
+  .payee-lead { padding-bottom: var(--gap); }
+  .payee-lead :global(.width) { padding-block: clamp(20px, 2.4vw, 34px) 10px; }
+  .under { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .under > * { grid-area: 1 / 1; }
+  .say { margin-left: 53%; padding: 18px var(--gut) 0 0; }
+  .elsewhere { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 16px; }
+  .paid { padding-block: var(--gap); }
+  .trust { padding-bottom: var(--gap); }
+  @media (max-width: 1000px) {
+    .front { grid-template-columns: minmax(0, 1fr); }
+    .rail { border-left: 0; padding-left: 0; }
+    .rail ol { columns: 2; column-gap: var(--col); }
+    .rail li { break-inside: avoid; }
+    .rail li:first-child { border-top: 1px solid var(--line); }
+    .rail ol { border-top: 5px solid var(--ink); }
+    .under { display: block; } .say { margin-left: 0; padding: 18px var(--gut) 0; }
+  }
+  @media (max-width: 760px) { .rail ol { columns: 1; } .then { grid-template-columns: minmax(0, 1fr); } }
+</style>

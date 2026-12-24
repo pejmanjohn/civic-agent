@@ -1,0 +1,402 @@
+[
+  {
+    "category": "2019-04-23 Capital levy",
+    "government_id": "school:03050",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_request",
+    "note": "Apparent duplicate of district 24122. Only that district has matching returns. Exclude this row.",
+    "period": "2019"
+  },
+  {
+    "category": "2019-04-23 Capital levy",
+    "government_id": "school:03050",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Apparent duplicate of district 24122. Only that district has matching returns. Exclude this row.",
+    "period": "2019"
+  },
+  {
+    "category": "2020-04-28 Enrichment levy",
+    "government_id": "school:08404",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2020"
+  },
+  {
+    "category": "2020-04-28 Enrichment levy",
+    "government_id": "school:08404",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2020"
+  },
+  {
+    "category": "2016-11-08 Bond (20 yrs) $157,000,000",
+    "government_id": "school:27402",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Reviewed attribution from OSPI 11051 on 2016-11-08. Pierce lists Franklin Pierce, same amount and date.",
+    "period": "2016"
+  },
+  {
+    "category": "2016-11-08 Bond (20 yrs) $157,000,000",
+    "government_id": "school:27402",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Reviewed attribution from OSPI 11051 on 2016-11-08. Pierce lists Franklin Pierce, same amount and date.",
+    "period": "2016"
+  },
+  {
+    "category": "2024-02-13 Capital levy",
+    "government_id": "school:13073",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "OSPI repeats a collection year with different amounts. Both are in the request.",
+    "period": "2024"
+  },
+  {
+    "category": "2024-02-13 Capital levy",
+    "government_id": "school:13073",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "OSPI repeats a collection year with different amounts. Both are in the request.",
+    "period": "2024"
+  },
+  {
+    "category": "2016-02-09 Maintenance and operations levy",
+    "government_id": "school:14400",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 205 yes and 205 no. A levy requires more yes votes than no votes.",
+    "period": "2016"
+  },
+  {
+    "category": "2016-02-09 Maintenance and operations levy",
+    "government_id": "school:14400",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 205 yes and 205 no. A levy requires more yes votes than no votes.",
+    "period": "2016"
+  },
+  {
+    "category": "2012-04-17 Bond $97,000,000",
+    "government_id": "school:17403",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 10,395 yes and 6,767 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2012"
+  },
+  {
+    "category": "2012-04-17 Bond $97,000,000",
+    "government_id": "school:17403",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 10,395 yes and 6,767 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2012"
+  },
+  {
+    "category": "2019-02-12 Bond (21 yrs) $249,600,000",
+    "government_id": "school:17403",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "King County counted 17,190 ballots. The minimum was 18,578.",
+    "period": "2019"
+  },
+  {
+    "category": "2019-02-12 Bond (21 yrs) $249,600,000",
+    "government_id": "school:17403",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "King County counted 17,190 ballots. The minimum was 18,578.",
+    "period": "2019"
+  },
+  {
+    "category": "2022-04-26 Capital levy (Tech)",
+    "government_id": "school:17411",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2022"
+  },
+  {
+    "category": "2022-04-26 Capital levy (Tech)",
+    "government_id": "school:17411",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2022"
+  },
+  {
+    "category": "2014-02-11 Capital levy (Tech)",
+    "government_id": "school:17417",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2014"
+  },
+  {
+    "category": "2014-02-11 Capital levy (Tech)",
+    "government_id": "school:17417",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2014"
+  },
+  {
+    "category": "2022-02-08 Bond (21 yrs) $425,000,000",
+    "government_id": "school:17417",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 18,935 yes and 12,006 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2022"
+  },
+  {
+    "category": "2022-02-08 Bond (21 yrs) $425,000,000",
+    "government_id": "school:17417",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 18,935 yes and 12,006 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2022"
+  },
+  {
+    "category": "2024-02-13 Bond (20 yrs) $242,138,000",
+    "government_id": "school:18400",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 6,044 yes and 10,542 no. Bonds need at least 60%.",
+    "period": "2024"
+  },
+  {
+    "category": "2024-02-13 Bond (20 yrs) $242,138,000",
+    "government_id": "school:18400",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 6,044 yes and 10,542 no. Bonds need at least 60%.",
+    "period": "2024"
+  },
+  {
+    "category": "2026-02-10 Capital levy",
+    "government_id": "school:19403",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 455 yes and 454 no. A levy requires more yes votes than no votes.",
+    "period": "2026"
+  },
+  {
+    "category": "2026-02-10 Capital levy",
+    "government_id": "school:19403",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 455 yes and 454 no. A levy requires more yes votes than no votes.",
+    "period": "2026"
+  },
+  {
+    "category": "2025-02-11 Bond (21 yrs) $800,000,000",
+    "government_id": "school:27003",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "period": "2025"
+  },
+  {
+    "category": "2025-02-11 Bond (21 yrs) $800,000,000",
+    "government_id": "school:27003",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "period": "2025"
+  },
+  {
+    "category": "2025-04-22 Bond (21 years) $800,000,000",
+    "government_id": "school:27003",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "period": "2025"
+  },
+  {
+    "category": "2025-04-22 Bond (21 years) $800,000,000",
+    "government_id": "school:27003",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "period": "2025"
+  },
+  {
+    "category": "2021-08-03 Capital levy",
+    "government_id": "school:28144",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2021"
+  },
+  {
+    "category": "2021-08-03 Capital levy",
+    "government_id": "school:28144",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2021"
+  },
+  {
+    "category": "2011-11-08 Maintenance and operations levy",
+    "government_id": "school:30002",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 148 yes and 164 no. A levy requires more yes votes than no votes.",
+    "period": "2011"
+  },
+  {
+    "category": "2011-11-08 Maintenance and operations levy",
+    "government_id": "school:30002",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 148 yes and 164 no. A levy requires more yes votes than no votes.",
+    "period": "2011"
+  },
+  {
+    "category": "2015-04-28 Bond (20 yrs) $56,500,000",
+    "government_id": "school:39208",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Reviewed attribution from OSPI 32363 on 2015-02-10. Yakima lists West Valley No. 208 in April, same amount and share.",
+    "period": "2015"
+  },
+  {
+    "category": "2015-04-28 Bond (20 yrs) $56,500,000",
+    "government_id": "school:39208",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Reviewed attribution from OSPI 32363 on 2015-02-10. Yakima lists West Valley No. 208 in April, same amount and share.",
+    "period": "2015"
+  },
+  {
+    "category": "2024-02-13 Bond (21 yrs) $62,000,000",
+    "government_id": "school:32414",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 1,976 yes and 2,020 no. Bonds need at least 60%.",
+    "period": "2024"
+  },
+  {
+    "category": "2024-02-13 Bond (21 yrs) $62,000,000",
+    "government_id": "school:32414",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 1,976 yes and 2,020 no. Bonds need at least 60%.",
+    "period": "2024"
+  },
+  {
+    "category": "2024-11-05 Bond (27 yrs) $55,100,000",
+    "government_id": "school:32414",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 4,012 yes and 3,727 no. Bonds need at least 60%.",
+    "period": "2024"
+  },
+  {
+    "category": "2024-11-05 Bond (27 yrs) $55,100,000",
+    "government_id": "school:32414",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 4,012 yes and 3,727 no. Bonds need at least 60%.",
+    "period": "2024"
+  },
+  {
+    "category": "2026-02-10 Capital levy (Tech)",
+    "government_id": "school:34033",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2026"
+  },
+  {
+    "category": "2026-02-10 Capital levy (Tech)",
+    "government_id": "school:34033",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2026"
+  },
+  {
+    "category": "2017-02-14 Bond (6 yrs) $4,500,000",
+    "government_id": "school:36400",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Reviewed attribution from OSPI 36140 on 2017-02-14. Walla Walla County lists Columbia No. 400, same date and share.",
+    "period": "2017"
+  },
+  {
+    "category": "2017-02-14 Bond (6 yrs) $4,500,000",
+    "government_id": "school:36400",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Reviewed attribution from OSPI 36140 on 2017-02-14. Walla Walla County lists Columbia No. 400, same date and share.",
+    "period": "2017"
+  },
+  {
+    "category": "2022-02-08 Bond (20 yrs) $122,000,000",
+    "government_id": "school:37501",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Returns show 16,625 yes and 10,808 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2022"
+  },
+  {
+    "category": "2022-02-08 Bond (20 yrs) $122,000,000",
+    "government_id": "school:37501",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Returns show 16,625 yes and 10,808 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2022"
+  },
+  {
+    "category": "2011-11-08 Capital levy",
+    "government_id": "school:38126",
+    "kind": "context",
+    "measure_id": "school_ballot_request",
+    "note": "Identical collection year and amount repeated. Counted once.",
+    "period": "2011"
+  },
+  {
+    "category": "2011-11-08 Capital levy",
+    "government_id": "school:38126",
+    "kind": "context",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Identical collection year and amount repeated. Counted once.",
+    "period": "2011"
+  },
+  {
+    "category": "2013-02-12 Maintenance and operations levy",
+    "government_id": "school:38265",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_request",
+    "note": "Apparent duplicate of district 38264. Only that district has matching returns. Exclude this row.",
+    "period": "2013"
+  },
+  {
+    "category": "2013-02-12 Maintenance and operations levy",
+    "government_id": "school:38265",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Apparent duplicate of district 38264. Only that district has matching returns. Exclude this row.",
+    "period": "2013"
+  },
+  {
+    "category": "2014-02-11 Bond (20 yrs) $8,500,000",
+    "government_id": "school:39201",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_request",
+    "note": "Apparent duplicate of district 39203. Only that district has matching returns. Exclude this row.",
+    "period": "2014"
+  },
+  {
+    "category": "2014-02-11 Bond (20 yrs) $8,500,000",
+    "government_id": "school:39201",
+    "kind": "likely_error",
+    "measure_id": "school_ballot_ospi_passed",
+    "note": "Apparent duplicate of district 39203. Only that district has matching returns. Exclude this row.",
+    "period": "2014"
+  }
+]

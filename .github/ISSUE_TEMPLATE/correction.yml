@@ -1,0 +1,34 @@
+name: Correct a page
+description: Tell us about a mistake in the words, numbers, chart or source.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. If a page identifies a private person, stop here.
+        [Send a private report](https://github.com/pejmanjohn/civic-agent/security/advisories/new) with the page address and where to look.
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: Copy the address from your browser.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Point to the sentence, figure or chart.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say?
+      description: A suggested sentence or the figure you expected is helpful.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: Link to the official record if you have it. Leave this blank for a typo.

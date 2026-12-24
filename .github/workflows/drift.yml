@@ -1,18 +1,23 @@
 name: Source drift (manual fallback)
 
 # Local-first ops: the daily drift check runs on the maintainer's machine via
-# launchd (scripts/drift-notify.sh; see CONTRIBUTING.md Local Ops). This
+# launchd (scripts/drift-notify.sh; see docs/contributing-skills.md Local Ops). This
 # workflow is kept as a manual fallback only - no scheduled GH compute.
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   drift:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 

@@ -1,0 +1,33 @@
+{
+  "covers": "Main NAEP public school math and reading in grades 4 and 8. National public (NP) and Washington (WA), all students. NAEP tests each gap and every pair of Washington years. R2 samples did not allow accommodations. R3 samples did. Keep the two versions separate.",
+  "data_through": "2024",
+  "files": {
+    "mathematics4_proficient_juris": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossjuris&subject=mathematics&grade=4&subscale=MRPCM&variable=TOTAL&jurisdiction=WA,NP&stattype=ALC:AP&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "mathematics4_proficient_year": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossyear&subject=mathematics&grade=4&subscale=MRPCM&variable=TOTAL&jurisdiction=WA&stattype=ALC:AP&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "mathematics4_score_juris": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossjuris&subject=mathematics&grade=4&subscale=MRPCM&variable=TOTAL&jurisdiction=WA,NP&stattype=MN:MN&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "mathematics4_score_year": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossyear&subject=mathematics&grade=4&subscale=MRPCM&variable=TOTAL&jurisdiction=WA&stattype=MN:MN&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "mathematics4_snapshot": "https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024219WA4.pdf",
+    "mathematics8_proficient_juris": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossjuris&subject=mathematics&grade=8&subscale=MRPCM&variable=TOTAL&jurisdiction=WA,NP&stattype=ALC:AP&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "mathematics8_proficient_year": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossyear&subject=mathematics&grade=8&subscale=MRPCM&variable=TOTAL&jurisdiction=WA&stattype=ALC:AP&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "mathematics8_score_juris": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossjuris&subject=mathematics&grade=8&subscale=MRPCM&variable=TOTAL&jurisdiction=WA,NP&stattype=MN:MN&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "mathematics8_score_year": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossyear&subject=mathematics&grade=8&subscale=MRPCM&variable=TOTAL&jurisdiction=WA&stattype=MN:MN&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "mathematics8_snapshot": "https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024219WA8.pdf",
+    "reading4_proficient_juris": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossjuris&subject=reading&grade=4&subscale=RRPCM&variable=TOTAL&jurisdiction=WA,NP&stattype=ALC:AP&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "reading4_proficient_year": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossyear&subject=reading&grade=4&subscale=RRPCM&variable=TOTAL&jurisdiction=WA&stattype=ALC:AP&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "reading4_score_juris": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossjuris&subject=reading&grade=4&subscale=RRPCM&variable=TOTAL&jurisdiction=WA,NP&stattype=MN:MN&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "reading4_score_year": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossyear&subject=reading&grade=4&subscale=RRPCM&variable=TOTAL&jurisdiction=WA&stattype=MN:MN&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "reading4_snapshot": "https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024220WA4.pdf",
+    "reading8_proficient_juris": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossjuris&subject=reading&grade=8&subscale=RRPCM&variable=TOTAL&jurisdiction=WA,NP&stattype=ALC:AP&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "reading8_proficient_year": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossyear&subject=reading&grade=8&subscale=RRPCM&variable=TOTAL&jurisdiction=WA&stattype=ALC:AP&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "reading8_score_juris": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossjuris&subject=reading&grade=8&subscale=RRPCM&variable=TOTAL&jurisdiction=WA,NP&stattype=MN:MN&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "reading8_score_year": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=sigacrossyear&subject=reading&grade=8&subscale=RRPCM&variable=TOTAL&jurisdiction=WA&stattype=MN:MN&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3",
+    "reading8_snapshot": "https://nces.ed.gov/nationsreportcard/subject/publications/stt2024/pdf/2024220WA8.pdf"
+  },
+  "id": "national_test",
+  "leaves_out": "No private schools, individual pupils or untested years. A sample of students takes each assessment. An insignificant gap does not establish equal performance.",
+  "publisher": "National Center for Education Statistics",
+  "retrieved_at": "2026-12-23",
+  "title": "National Assessment of Educational Progress",
+  "update_cadence": "Usually every two years",
+  "url": "https://www.nationsreportcard.gov/api_documentation.aspx"
+}

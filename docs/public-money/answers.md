@@ -1,0 +1,44 @@
+# Writing an answer
+
+Read [brief.md](brief.md) and [interesting.md](interesting.md) first.
+
+Each question has a folder, `pipeline/answers/<slug>/`, with two files:
+
+- `page.md` holds the words. Figures appear as names in braces, such as `{total}`, and charts as `[chart: name]`. [CONTRIBUTING.md](../../CONTRIBUTING.md) shows the format.
+- `data.py` holds the queries behind those figures and the charts. `pipeline/answers.py` defines what it can return, and [site/README.md](../../site/README.md) lists the charts.
+
+Run `python3 pipeline/answers.py <slug>`. It prints the page as a reader will see it. Read it aloud. Then look at it on the real site.
+
+## What a good page does
+
+1. **Settles the question in the first sentence, with a number.** The question appears right before it in lighter type, so do not repeat it. Two sentences at most.
+2. **Shows it.** The main chart comes next. For money over time that is the `pace` chart: the amount as spent against what prices and population explain.
+3. **Reads like a stack of small answers.** Each section is a question a resident would ask next, a one-sentence answer with a number in it, and one chart or a short paragraph. Someone who reads only the headings and their answers still learns the whole story.
+4. **Goes deep enough to be worth ten minutes.** Expect 600 to 1,500 words, four to eight charts, and at least one thing the reader did not know they wanted to know. Stop when it stops being interesting.
+5. **Answers "is that a lot?", "what grew?" and "what did we get?"** wherever they apply.
+6. **Stays at the right level.** Most pages are about the whole state. Add a "your place" block only when the local answer is really different and the data is good.
+7. **Stops the wrong conclusion** at the point where a reader might draw it, in one plain sentence.
+8. **Ends honestly:** `how_we_know` in three or four short points, and `not_found` for what we looked for and could not establish.
+
+## Words
+
+- Write for someone who is curious and smart and has never read a budget. Explain a term the first time or do without it. "The year ending June 2028" is better than "FY2028" in a sentence.
+- Short sentences. No long dashes. No hype, no scolding, no hinting at blame.
+- Say what the numbers show. If the reason is not proven, say that.
+- People on every side of an issue should find the page fair. Give the strongest version of each side where there is a real argument.
+
+## Rules
+
+- Every number comes from SQL on `build/public-money.db`. Dates and names such as "2024" go in `literals`. A number from an official page that is not in the database cannot be used until someone adds it to a source.
+- A fact the data cannot prove goes in `outside`, with a primary source you opened yourself.
+- Check the `notes` table for every series. Leave out `likely_error`. Never present a `series_break` as a real change. Never join two counting systems into one line.
+- Never add a total (category is empty) to its own parts.
+- Never compare budgets with actual spending, or a partial year with a full one.
+- Use the national CPI-U through `db.prices(...)` for every inflation comparison, so pages agree with each other. The newest fiscal and school year is provisional because October 2025 prices were never published. Say so once on the page.
+- Per-person figures use the population of the same year.
+- Test your main claim from several starting years. If the answer changes, say so on the page.
+- Put spending and results in separate panels on the same years, and say plainly that one does not prove the other.
+
+## Check your own work
+
+Recompute the main figure a second way, for example from the official file. Report both values.

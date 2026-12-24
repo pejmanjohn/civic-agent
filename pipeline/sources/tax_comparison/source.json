@@ -1,0 +1,14 @@
+{
+  "covers": "Table 6 from 1960. Washington state and local splits from 2013. All states from 2018 for income, 2019 for per person and property, 2022 for sales. See comparison.json.",
+  "data_through": "FY2022",
+  "household_model": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupTechnicalNotes2020.pdf",
+  "household_report": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupPrelimReport2020.pdf",
+  "id": "tax_comparison",
+  "leaves_out": "No Census local data in 2001 or 2003. Chart 3 disagrees with Table 7 and marks values in missing years. We use the tables. Tables 3 and 9 can differ from the main series. Collections include businesses and visitors. These are not household bills.",
+  "publisher": "Washington Department of Revenue",
+  "report": "https://dor.wa.gov/sites/default/files/2025-06/Comparative_2022_1.pdf",
+  "retrieved_at": "2026-12-23",
+  "title": "Comparative State and Local Taxes",
+  "update_cadence": "Annual, with a lag",
+  "url": "https://dor.wa.gov/sites/default/files/2025-06/Comparative_2022.xlsx"
+}

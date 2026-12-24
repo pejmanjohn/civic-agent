@@ -1,0 +1,162 @@
+[
+  {
+    "basis": "context",
+    "definition": "Washington. Use this denominator for rates per 100,000 in this series.",
+    "id": "fbi_wa_population",
+    "label": "Washington population used by the FBI",
+    "source_id": "fbi_crime",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules. Includes murder and nonnegligent manslaughter, rape, robbery and aggravated assault.",
+    "id": "fbi_wa_violent_crime",
+    "label": "Washington violent crime",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_wa_homicide",
+    "label": "Washington murder and nonnegligent manslaughter",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules. The FBI broadened the definition in 2013. See the series break.",
+    "id": "fbi_wa_rape",
+    "label": "Washington rape",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_wa_robbery",
+    "label": "Washington robbery",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_wa_aggravated_assault",
+    "label": "Washington aggravated assault",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules. Includes burglary, larceny and motor vehicle theft. Excludes arson.",
+    "id": "fbi_wa_property_crime",
+    "label": "Washington property crime",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_wa_burglary",
+    "label": "Washington burglary",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules. Excludes motor vehicle theft.",
+    "id": "fbi_wa_larceny",
+    "label": "Washington larceny and theft",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_wa_motor_vehicle_theft",
+    "label": "Washington motor vehicle theft",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States. Use this denominator for rates per 100,000 in this series.",
+    "id": "fbi_us_population",
+    "label": "United States population used by the FBI",
+    "source_id": "fbi_crime",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules. Includes murder and nonnegligent manslaughter, rape, robbery and aggravated assault.",
+    "id": "fbi_us_violent_crime",
+    "label": "United States violent crime",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_us_homicide",
+    "label": "United States murder and nonnegligent manslaughter",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules. The FBI broadened the definition in 2013. See the series break.",
+    "id": "fbi_us_rape",
+    "label": "United States rape",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_us_robbery",
+    "label": "United States robbery",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_us_aggravated_assault",
+    "label": "United States aggravated assault",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules. Includes burglary, larceny and motor vehicle theft. Excludes arson.",
+    "id": "fbi_us_property_crime",
+    "label": "United States property crime",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_us_burglary",
+    "label": "United States burglary",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules. Excludes motor vehicle theft.",
+    "id": "fbi_us_larceny",
+    "label": "United States larceny and theft",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "United States estimated offenses known to police under FBI summary rules.",
+    "id": "fbi_us_motor_vehicle_theft",
+    "label": "United States motor vehicle theft",
+    "source_id": "fbi_crime",
+    "unit": "offenses"
+  }
+]

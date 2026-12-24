@@ -1,0 +1,92 @@
+---
+/* The component gallery, at /design, and a long sample answer, at /design-deep. Neither is in a
+   normal build. DESIGN=1 npm run build:fast makes them. The money-over-time samples are made up and
+   say so. Everything else uses real figures. */
+import type { Chart as Spec } from '../charts/index.ts';
+import { drawn } from '../answers.ts';
+import AnswerPage from '../components/AnswerPage.astro';
+import Chart from '../components/Chart.astro';
+import QA from '../components/QA.astro';
+import StandsOut from '../components/StandsOut.astro';
+import YourPlace from '../components/YourPlace.astro';
+import { answer, answers, cities, load, type Answer } from '../data.ts';
+import Page from '../layouts/Page.astro';
+import { words } from '../lib/format.ts';
+import { allBlocks } from '../places.ts';
+import * as sample from '../samples.ts';
+
+export const getStaticPaths = () => (process.env.DESIGN ? ['design', 'design-deep'] : []).map((gallery) => ({ params: { gallery } }));
+const deep = Astro.params.gallery === 'design-deep';
+
+/* ---------- real figures ---------- */
+interface Table { columns: string[]; periods: Record<string, { status: string }>; rows: { name: string; slug: string; years: Record<string, (number | null)[]> }[] }
+const table = load<Table>('compare/cities.json'), { year, cities: all } = cities(), core = table.columns.indexOf('per_resident_without_utilities');
+const biggest = [...all].sort((a, b) => b.population - a.population).slice(0, 12), finals = Object.entries(table.periods).filter(([, p]) => p.status === 'final').map(([y]) => y);
+const multiples: Spec = {
+  kind: 'multiples', title: `Spending per resident in the twelve largest cities, ${finals[0]} to ${finals.at(-1)}, without utilities`, unit: 'usd_per_person', source_ids: ['sao_filings', 'ofm_population'], lead: 'Seattle', note: 'Not adjusted for inflation.',
+  series: biggest.map((c) => { const r = table.rows.find((x) => x.slug === c.slug)!; return { name: c.name, link: `/places/${c.slug}`, points: finals.flatMap((y) => (r.years[y]?.[core] == null ? [] : [{ label: y, value: r.years[y][core]! }])) }; }),
+};
+const scatter: Spec = {
+  kind: 'scatter', title: `City size and spending per resident in ${year}, without utilities`, unit: 'usd_per_person', measure: 'Spending per resident', x: { label: 'Residents', unit: 'count', log: true }, source_ids: ['sao_filings', 'ofm_population'],
+  series: [{ name: 'Spending per resident', points: all.map((c) => ({ label: c.name, value: c.core, x: c.population, link: `/places/${c.slug}`, highlight: c.slug === 'seattle', named: ['tacoma', 'spokane', 'vancouver', 'medina', 'farmington', 'tukwila', 'leavenworth'].includes(c.slug) })) }],
+};
+const counties = load<Table>('compare/counties.json'), countyColumn = counties.columns.indexOf('per_resident_without_utilities');
+const map: Spec = {
+  kind: 'map', title: `County government spending per resident in ${year}, without utilities`, unit: 'usd_per_person', source_ids: ['sao_filings', 'ofm_population'],
+  series: [{ name: 'Per resident', points: counties.rows.flatMap((r) => { const v = r.years[year]?.[countyColumn]; return v == null ? [] : [{ label: r.name.replace(/ County$/, ''), value: v, link: `/places/${r.slug}`, named: ['king-county', 'spokane-county'].includes(r.slug) }]; }) }],
+};
+const pick = (slug: string) => all.find((c) => c.slug === slug)!, [one, two] = [pick('kennewick'), pick('pasco')];
+const versus: Spec = {
+  kind: 'versus', title: `${one.name} and ${two.name}, ${year}`, unit: 'usd', source_ids: ['sao_filings', 'ofm_population'],
+  series: [one, two].map((c) => ({ name: c.name, link: `/places/${c.slug}`, points: [
+    { label: 'Residents', value: c.population, unit: 'count' }, { label: 'Spent per resident', sub: 'Without utilities', value: c.core, unit: 'usd_per_person' }, { label: 'Spent per resident', sub: 'With utilities', value: c.all, unit: 'usd_per_person' }, { label: 'Spent in all', value: c.all * c.population, unit: 'usd' },
+  ].map((p) => ({ ...p, label: p.sub ? `${p.label}, ${p.sub.toLowerCase()}` : p.label, sub: undefined })) as Spec['series'][number]['points'] })),
+};
+const blocks = allBlocks(answers()), lawsuits = answer('what-lawsuits-cost-the-state'), reserves = answer('school-reserves');
+const items = [
+  { headline: `Tukwila spends **${words(pick('tukwila').core, 'usd_per_person')}** per resident`, text: 'That is far more than other cities its size. Its police and streets also serve shoppers and workers who live elsewhere.', chart: { ...drawn(answer('police-spending'), 'highest'), title: 'Police spending per resident' } },
+  { headline: `The state paid **${lawsuits.figures.payouts.display}** in lawsuits last year`, text: 'The most in any year on record.', chart: { ...drawn(lawsuits, 'payouts'), title: 'Payouts by fiscal year' } },
+  { headline: `**${reserves.figures.under.display}** school districts have less than a month saved`, text: 'Seattle and Vancouver are two of them.', chart: { ...drawn(reserves, 'history'), title: 'Savings as a share of spending' } },
+];
+
+/* ---------- a long answer, with sample words ---------- */
+const base = answer('city-spending-per-resident'), words1 = 'This is sample text to show how a long page reads. It stands in for a short paragraph that explains the chart in plain words and stops the wrong conclusion.', words2 = 'A second sample paragraph. It says what the number does not show, or why the obvious explanation is wrong.';
+const long: Answer = {
+  ...base, slug: 'design-deep', question: 'SAMPLE: What does a long answer look like?', answer: 'Like a stack of small ones. Each section asks a question and answers it, and the first is worth {adjusted} per resident.',
+  charts: { ...base.charts, over: sample.paired, grew: sample.whatGrew, multiples, scatter, map, versus }, places: { mine: { ...blocks[0], id: blocks[0].id } },
+  body: [
+    { text: words1 },
+    { heading: 'Is that a lot?', answer: 'Yes. It is far more than {seattle_core}, which is what prices alone would explain.', contents: 'Is that a lot?' }, { text: words1 }, { chart: 'over' }, { text: words2 },
+    { heading: 'What grew?', answer: 'Mostly four things. One of them grew {share}.' }, { text: words1 }, { chart: 'grew' },
+    { heading: 'Do big cities spend more?', answer: 'Not by much. Of {cities} cities, the highest spenders are small.' }, { text: words1 }, { text: words2 }, { chart: 'scatter' },
+    { heading: 'What does your city spend?', answer: 'Pick it here. Half spend less than {before} thousand dollars per resident.', contents: 'Your city' }, { place: 'mine' },
+    { heading: 'How do two neighbors compare?', answer: 'They are the same size, but one spends more. The gap is {sewer_before}.' }, { text: words1 }, { chart: 'versus' }, { text: words2 },
+    { heading: 'Is it the same across the state?', answer: 'No. It ranges widely, up to {full}.' }, { text: words1 }, { chart: 'map' }, { text: words2 }, { chart: 'adjusted' },
+    { heading: 'How did the largest cities change?', answer: 'Every one of them went up. Seattle rose the most, to {adjusted}.' }, { text: words1 }, { chart: 'multiples' },
+  ],
+  how_we_know: [words1, words2], not_found: ['Sample item: why the filing changed that year.', 'Sample item: how much of the rise was one project.'],
+};
+---
+{deep ? <AnswerPage a={long} path="/design-deep" listed={false} /> : (
+  <Page title="Component gallery" path="/design" description="Every chart and component, for the people building the site." listed={false}>
+    <div class="wrap top"><QA as="h1" size="big" question="What is in the box?" answer="Every chart and component. Anything marked SAMPLE is made up." /></div>
+    <div class="wrap stories">
+      <section class="story s12"><Chart chart={sample.policing} /></section>
+      <section class="story s12"><Chart chart={sample.libraries} /></section>
+      <section class="story s7"><Chart chart={sample.crossing} /></section>
+      <section class="story s5"><Chart chart={sample.students} /></section>
+      <section class="story s12"><Chart chart={sample.recent} /></section>
+      <section class="story s12"><Chart chart={sample.paired} /></section>
+      <section class="story s7"><Chart chart={sample.broken} /></section>
+      <section class="story s5"><Chart chart={sample.survey} /></section>
+      <section class="story s12"><Chart chart={sample.whatGrew} /></section>
+      <section class="story s12"><Chart chart={multiples} /></section>
+      <section class="story s12"><Chart chart={scatter} /></section>
+      <section class="story s7"><Chart chart={map} /></section>
+      <section class="story s5"><Chart chart={versus} /></section>
+    </div>
+    <div class="wrap"><StandsOut items={items} /></div>
+    {blocks.map((b) => <section class="field" style="margin-top:60px"><div class="wrap"><YourPlace block={b} /></div></section>)}
+  </Page>
+)}
+<style>.top { padding-top: 40px; }</style>

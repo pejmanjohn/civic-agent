@@ -1,0 +1,26 @@
+[
+  {
+    "basis": "context",
+    "definition": "BLS QCEW avg_annual_pay. Total annual wages including bonuses and overtime divided by annual average employment, in current dollars. All industries and owners by workplace. Part-time jobs count. High pay can pull up the average.",
+    "id": "average_annual_pay",
+    "label": "Average annual pay per covered job",
+    "source_id": "average_pay",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "QCEW annual_avg_emplvl. Average monthly count of jobs covered by state or federal unemployment insurance, by workplace. People with two jobs count twice. A part-time job counts as one. State totals include jobs without an assigned county.",
+    "id": "covered_jobs",
+    "label": "Average number of covered jobs",
+    "source_id": "average_pay",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "Washington ESD. Middle hourly rate among nonfederal unemployment insurance records for jobs of 30 or more hours a week paying at least minimum wage. Quarterly wages divided by hours worked. Each job counts separately. Current dollars per hour.",
+    "id": "median_hourly_wage",
+    "label": "Median hourly wage for jobs of at least 30 hours a week",
+    "source_id": "average_pay",
+    "unit": "usd"
+  }
+]

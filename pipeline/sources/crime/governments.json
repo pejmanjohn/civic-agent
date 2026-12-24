@@ -1,0 +1,2306 @@
+[
+  {
+    "county": "Grays Harbor",
+    "id": "city:aberdeen",
+    "kind": "city",
+    "name": "Aberdeen"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:airway-heights",
+    "kind": "city",
+    "name": "Airway Heights"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:albion",
+    "kind": "city",
+    "name": "Albion"
+  },
+  {
+    "county": "King",
+    "id": "city:algona",
+    "kind": "city",
+    "name": "Algona"
+  },
+  {
+    "county": "Lincoln",
+    "id": "city:almira",
+    "kind": "city",
+    "name": "Almira"
+  },
+  {
+    "county": "Skagit",
+    "id": "city:anacortes",
+    "kind": "city",
+    "name": "Anacortes"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:arlington",
+    "kind": "city",
+    "name": "Arlington"
+  },
+  {
+    "county": "Asotin",
+    "id": "city:asotin",
+    "kind": "city",
+    "name": "Asotin"
+  },
+  {
+    "county": "King, Pierce",
+    "id": "city:auburn",
+    "kind": "city",
+    "name": "Auburn"
+  },
+  {
+    "county": "Kitsap",
+    "id": "city:bainbridge-island",
+    "kind": "city",
+    "name": "Bainbridge Island"
+  },
+  {
+    "county": "Clark",
+    "id": "city:battle-ground",
+    "kind": "city",
+    "name": "Battle Ground"
+  },
+  {
+    "county": "King",
+    "id": "city:beaux-arts-village",
+    "kind": "city",
+    "name": "Beaux Arts Village"
+  },
+  {
+    "county": "King",
+    "id": "city:bellevue",
+    "kind": "city",
+    "name": "Bellevue"
+  },
+  {
+    "county": "Whatcom",
+    "id": "city:bellingham",
+    "kind": "city",
+    "name": "Bellingham"
+  },
+  {
+    "county": "Benton",
+    "id": "city:benton-city",
+    "kind": "city",
+    "name": "Benton City"
+  },
+  {
+    "county": "Klickitat",
+    "id": "city:bingen",
+    "kind": "city",
+    "name": "Bingen"
+  },
+  {
+    "county": "King",
+    "id": "city:black-diamond",
+    "kind": "city",
+    "name": "Black Diamond"
+  },
+  {
+    "county": "Whatcom",
+    "id": "city:blaine",
+    "kind": "city",
+    "name": "Blaine"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:bonney-lake",
+    "kind": "city",
+    "name": "Bonney Lake"
+  },
+  {
+    "county": "King, Snohomish",
+    "id": "city:bothell",
+    "kind": "city",
+    "name": "Bothell"
+  },
+  {
+    "county": "Kitsap",
+    "id": "city:bremerton",
+    "kind": "city",
+    "name": "Bremerton"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:brewster",
+    "kind": "city",
+    "name": "Brewster"
+  },
+  {
+    "county": "Douglas",
+    "id": "city:bridgeport",
+    "kind": "city",
+    "name": "Bridgeport"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:brier",
+    "kind": "city",
+    "name": "Brier"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:buckley",
+    "kind": "city",
+    "name": "Buckley"
+  },
+  {
+    "county": "Thurston",
+    "id": "city:bucoda",
+    "kind": "city",
+    "name": "Bucoda"
+  },
+  {
+    "county": "King",
+    "id": "city:burien",
+    "kind": "city",
+    "name": "Burien"
+  },
+  {
+    "county": "Skagit",
+    "id": "city:burlington",
+    "kind": "city",
+    "name": "Burlington"
+  },
+  {
+    "county": "Clark",
+    "id": "city:camas",
+    "kind": "city",
+    "name": "Camas"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:carbonado",
+    "kind": "city",
+    "name": "Carbonado"
+  },
+  {
+    "county": "King",
+    "id": "city:carnation",
+    "kind": "city",
+    "name": "Carnation"
+  },
+  {
+    "county": "Chelan",
+    "id": "city:cashmere",
+    "kind": "city",
+    "name": "Cashmere"
+  },
+  {
+    "county": "Cowlitz",
+    "id": "city:castle-rock",
+    "kind": "city",
+    "name": "Castle Rock"
+  },
+  {
+    "county": "Wahkiakum",
+    "id": "city:cathlamet",
+    "kind": "city",
+    "name": "Cathlamet"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:centralia",
+    "kind": "city",
+    "name": "Centralia"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:chehalis",
+    "kind": "city",
+    "name": "Chehalis"
+  },
+  {
+    "county": "Chelan",
+    "id": "city:chelan",
+    "kind": "city",
+    "name": "Chelan"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:cheney",
+    "kind": "city",
+    "name": "Cheney"
+  },
+  {
+    "county": "Stevens",
+    "id": "city:chewelah",
+    "kind": "city",
+    "name": "Chewelah"
+  },
+  {
+    "county": "Asotin",
+    "id": "city:clarkston",
+    "kind": "city",
+    "name": "Clarkston"
+  },
+  {
+    "county": "Kittitas",
+    "id": "city:cle-elum",
+    "kind": "city",
+    "name": "Cle Elum"
+  },
+  {
+    "county": "King",
+    "id": "city:clyde-hill",
+    "kind": "city",
+    "name": "Clyde Hill"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:colfax",
+    "kind": "city",
+    "name": "Colfax"
+  },
+  {
+    "county": "Walla Walla",
+    "id": "city:college-place",
+    "kind": "city",
+    "name": "College Place"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:colton",
+    "kind": "city",
+    "name": "Colton"
+  },
+  {
+    "county": "Stevens",
+    "id": "city:colville",
+    "kind": "city",
+    "name": "Colville"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:conconully",
+    "kind": "city",
+    "name": "Conconully"
+  },
+  {
+    "county": "Skagit",
+    "id": "city:concrete",
+    "kind": "city",
+    "name": "Concrete"
+  },
+  {
+    "county": "Franklin",
+    "id": "city:connell",
+    "kind": "city",
+    "name": "Connell"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "city:cosmopolis",
+    "kind": "city",
+    "name": "Cosmopolis"
+  },
+  {
+    "county": "Grant",
+    "id": "city:coulee-city",
+    "kind": "city",
+    "name": "Coulee City"
+  },
+  {
+    "county": "Douglas, Grant, Okanogan",
+    "id": "city:coulee-dam",
+    "kind": "city",
+    "name": "Coulee Dam"
+  },
+  {
+    "county": "Island",
+    "id": "city:coupeville",
+    "kind": "city",
+    "name": "Coupeville"
+  },
+  {
+    "county": "King",
+    "id": "city:covington",
+    "kind": "city",
+    "name": "Covington"
+  },
+  {
+    "county": "Lincoln",
+    "id": "city:creston",
+    "kind": "city",
+    "name": "Creston"
+  },
+  {
+    "county": "Pend Oreille",
+    "id": "city:cusick",
+    "kind": "city",
+    "name": "Cusick"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:darrington",
+    "kind": "city",
+    "name": "Darrington"
+  },
+  {
+    "county": "Lincoln",
+    "id": "city:davenport",
+    "kind": "city",
+    "name": "Davenport"
+  },
+  {
+    "county": "Columbia",
+    "id": "city:dayton",
+    "kind": "city",
+    "name": "Dayton"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:deer-park",
+    "kind": "city",
+    "name": "Deer Park"
+  },
+  {
+    "county": "King",
+    "id": "city:des-moines",
+    "kind": "city",
+    "name": "Des Moines"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:dupont",
+    "kind": "city",
+    "name": "DuPont"
+  },
+  {
+    "county": "King",
+    "id": "city:duvall",
+    "kind": "city",
+    "name": "Duvall"
+  },
+  {
+    "county": "Douglas",
+    "id": "city:east-wenatchee",
+    "kind": "city",
+    "name": "East Wenatchee"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:eatonville",
+    "kind": "city",
+    "name": "Eatonville"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:edgewood",
+    "kind": "city",
+    "name": "Edgewood"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:edmonds",
+    "kind": "city",
+    "name": "Edmonds"
+  },
+  {
+    "county": "Grant",
+    "id": "city:electric-city",
+    "kind": "city",
+    "name": "Electric City"
+  },
+  {
+    "county": "Kittitas",
+    "id": "city:ellensburg",
+    "kind": "city",
+    "name": "Ellensburg"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "city:elma",
+    "kind": "city",
+    "name": "Elma"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:elmer-city",
+    "kind": "city",
+    "name": "Elmer City"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:endicott",
+    "kind": "city",
+    "name": "Endicott"
+  },
+  {
+    "county": "Chelan",
+    "id": "city:entiat",
+    "kind": "city",
+    "name": "Entiat"
+  },
+  {
+    "county": "King, Pierce",
+    "id": "city:enumclaw",
+    "kind": "city",
+    "name": "Enumclaw"
+  },
+  {
+    "county": "Grant",
+    "id": "city:ephrata",
+    "kind": "city",
+    "name": "Ephrata"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:everett",
+    "kind": "city",
+    "name": "Everett"
+  },
+  {
+    "county": "Whatcom",
+    "id": "city:everson",
+    "kind": "city",
+    "name": "Everson"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:fairfield",
+    "kind": "city",
+    "name": "Fairfield"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:farmington",
+    "kind": "city",
+    "name": "Farmington"
+  },
+  {
+    "county": "King",
+    "id": "city:federal-way",
+    "kind": "city",
+    "name": "Federal Way"
+  },
+  {
+    "county": "Whatcom",
+    "id": "city:ferndale",
+    "kind": "city",
+    "name": "Ferndale"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:fife",
+    "kind": "city",
+    "name": "Fife"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:fircrest",
+    "kind": "city",
+    "name": "Fircrest"
+  },
+  {
+    "county": "Clallam",
+    "id": "city:forks",
+    "kind": "city",
+    "name": "Forks"
+  },
+  {
+    "county": "San Juan",
+    "id": "city:friday-harbor",
+    "kind": "city",
+    "name": "Friday Harbor"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:garfield",
+    "kind": "city",
+    "name": "Garfield"
+  },
+  {
+    "county": "Grant",
+    "id": "city:george",
+    "kind": "city",
+    "name": "George"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:gig-harbor",
+    "kind": "city",
+    "name": "Gig Harbor"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:gold-bar",
+    "kind": "city",
+    "name": "Gold Bar"
+  },
+  {
+    "county": "Klickitat",
+    "id": "city:goldendale",
+    "kind": "city",
+    "name": "Goldendale"
+  },
+  {
+    "county": "Grant",
+    "id": "city:grand-coulee",
+    "kind": "city",
+    "name": "Grand Coulee"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:grandview",
+    "kind": "city",
+    "name": "Grandview"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:granger",
+    "kind": "city",
+    "name": "Granger"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:granite-falls",
+    "kind": "city",
+    "name": "Granite Falls"
+  },
+  {
+    "county": "Skagit",
+    "id": "city:hamilton",
+    "kind": "city",
+    "name": "Hamilton"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:harrah",
+    "kind": "city",
+    "name": "Harrah"
+  },
+  {
+    "county": "Lincoln",
+    "id": "city:harrington",
+    "kind": "city",
+    "name": "Harrington"
+  },
+  {
+    "county": "Grant",
+    "id": "city:hartline",
+    "kind": "city",
+    "name": "Hartline"
+  },
+  {
+    "county": "Adams",
+    "id": "city:hatton",
+    "kind": "city",
+    "name": "Hatton"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "city:hoquiam",
+    "kind": "city",
+    "name": "Hoquiam"
+  },
+  {
+    "county": "King",
+    "id": "city:hunts-point",
+    "kind": "city",
+    "name": "Hunts Point"
+  },
+  {
+    "county": "Pacific",
+    "id": "city:ilwaco",
+    "kind": "city",
+    "name": "Ilwaco"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:index",
+    "kind": "city",
+    "name": "Index"
+  },
+  {
+    "county": "Pend Oreille",
+    "id": "city:ione",
+    "kind": "city",
+    "name": "Ione"
+  },
+  {
+    "county": "King",
+    "id": "city:issaquah",
+    "kind": "city",
+    "name": "Issaquah"
+  },
+  {
+    "county": "Franklin",
+    "id": "city:kahlotus",
+    "kind": "city",
+    "name": "Kahlotus"
+  },
+  {
+    "county": "Cowlitz",
+    "id": "city:kalama",
+    "kind": "city",
+    "name": "Kalama"
+  },
+  {
+    "county": "Cowlitz",
+    "id": "city:kelso",
+    "kind": "city",
+    "name": "Kelso"
+  },
+  {
+    "county": "King",
+    "id": "city:kenmore",
+    "kind": "city",
+    "name": "Kenmore"
+  },
+  {
+    "county": "Benton",
+    "id": "city:kennewick",
+    "kind": "city",
+    "name": "Kennewick"
+  },
+  {
+    "county": "King",
+    "id": "city:kent",
+    "kind": "city",
+    "name": "Kent"
+  },
+  {
+    "county": "Stevens",
+    "id": "city:kettle-falls",
+    "kind": "city",
+    "name": "Kettle Falls"
+  },
+  {
+    "county": "King",
+    "id": "city:kirkland",
+    "kind": "city",
+    "name": "Kirkland"
+  },
+  {
+    "county": "Kittitas",
+    "id": "city:kittitas",
+    "kind": "city",
+    "name": "Kittitas"
+  },
+  {
+    "county": "Grant",
+    "id": "city:krupp",
+    "kind": "city",
+    "name": "Krupp"
+  },
+  {
+    "county": "Clark",
+    "id": "city:la-center",
+    "kind": "city",
+    "name": "La Center"
+  },
+  {
+    "county": "Skagit",
+    "id": "city:la-conner",
+    "kind": "city",
+    "name": "La Conner"
+  },
+  {
+    "county": "Thurston",
+    "id": "city:lacey",
+    "kind": "city",
+    "name": "Lacey"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:lacrosse",
+    "kind": "city",
+    "name": "LaCrosse"
+  },
+  {
+    "county": "King",
+    "id": "city:lake-forest-park",
+    "kind": "city",
+    "name": "Lake Forest Park"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:lake-stevens",
+    "kind": "city",
+    "name": "Lake Stevens"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:lakewood",
+    "kind": "city",
+    "name": "Lakewood"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:lamont",
+    "kind": "city",
+    "name": "Lamont"
+  },
+  {
+    "county": "Island",
+    "id": "city:langley",
+    "kind": "city",
+    "name": "Langley"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:latah",
+    "kind": "city",
+    "name": "Latah"
+  },
+  {
+    "county": "Chelan",
+    "id": "city:leavenworth",
+    "kind": "city",
+    "name": "Leavenworth"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:liberty-lake",
+    "kind": "city",
+    "name": "Liberty Lake"
+  },
+  {
+    "county": "Adams",
+    "id": "city:lind",
+    "kind": "city",
+    "name": "Lind"
+  },
+  {
+    "county": "Pacific",
+    "id": "city:long-beach",
+    "kind": "city",
+    "name": "Long Beach"
+  },
+  {
+    "county": "Cowlitz",
+    "id": "city:longview",
+    "kind": "city",
+    "name": "Longview"
+  },
+  {
+    "county": "Skagit",
+    "id": "city:lyman",
+    "kind": "city",
+    "name": "Lyman"
+  },
+  {
+    "county": "Whatcom",
+    "id": "city:lynden",
+    "kind": "city",
+    "name": "Lynden"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:lynnwood",
+    "kind": "city",
+    "name": "Lynnwood"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:mabton",
+    "kind": "city",
+    "name": "Mabton"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:malden",
+    "kind": "city",
+    "name": "Malden"
+  },
+  {
+    "county": "Douglas",
+    "id": "city:mansfield",
+    "kind": "city",
+    "name": "Mansfield"
+  },
+  {
+    "county": "King",
+    "id": "city:maple-valley",
+    "kind": "city",
+    "name": "Maple Valley"
+  },
+  {
+    "county": "Stevens",
+    "id": "city:marcus",
+    "kind": "city",
+    "name": "Marcus"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:marysville",
+    "kind": "city",
+    "name": "Marysville"
+  },
+  {
+    "county": "Grant",
+    "id": "city:mattawa",
+    "kind": "city",
+    "name": "Mattawa"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "city:mccleary",
+    "kind": "city",
+    "name": "McCleary"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:medical-lake",
+    "kind": "city",
+    "name": "Medical Lake"
+  },
+  {
+    "county": "King",
+    "id": "city:medina",
+    "kind": "city",
+    "name": "Medina"
+  },
+  {
+    "county": "King",
+    "id": "city:mercer-island",
+    "kind": "city",
+    "name": "Mercer Island"
+  },
+  {
+    "county": "Franklin",
+    "id": "city:mesa",
+    "kind": "city",
+    "name": "Mesa"
+  },
+  {
+    "county": "Pend Oreille",
+    "id": "city:metaline",
+    "kind": "city",
+    "name": "Metaline"
+  },
+  {
+    "county": "Pend Oreille",
+    "id": "city:metaline-falls",
+    "kind": "city",
+    "name": "Metaline Falls"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:mill-creek",
+    "kind": "city",
+    "name": "Mill Creek"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:millwood",
+    "kind": "city",
+    "name": "Millwood"
+  },
+  {
+    "county": "King, Pierce",
+    "id": "city:milton",
+    "kind": "city",
+    "name": "Milton"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:monroe",
+    "kind": "city",
+    "name": "Monroe"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "city:montesano",
+    "kind": "city",
+    "name": "Montesano"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:morton",
+    "kind": "city",
+    "name": "Morton"
+  },
+  {
+    "county": "Grant",
+    "id": "city:moses-lake",
+    "kind": "city",
+    "name": "Moses Lake"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:mossyrock",
+    "kind": "city",
+    "name": "Mossyrock"
+  },
+  {
+    "county": "Skagit",
+    "id": "city:mount-vernon",
+    "kind": "city",
+    "name": "Mount Vernon"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:mountlake-terrace",
+    "kind": "city",
+    "name": "Mountlake Terrace"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:moxee",
+    "kind": "city",
+    "name": "Moxee"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:mukilteo",
+    "kind": "city",
+    "name": "Mukilteo"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:naches",
+    "kind": "city",
+    "name": "Naches"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:napavine",
+    "kind": "city",
+    "name": "Napavine"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:nespelem",
+    "kind": "city",
+    "name": "Nespelem"
+  },
+  {
+    "county": "King",
+    "id": "city:newcastle",
+    "kind": "city",
+    "name": "Newcastle"
+  },
+  {
+    "county": "Pend Oreille",
+    "id": "city:newport",
+    "kind": "city",
+    "name": "Newport"
+  },
+  {
+    "county": "Whatcom",
+    "id": "city:nooksack",
+    "kind": "city",
+    "name": "Nooksack"
+  },
+  {
+    "county": "King",
+    "id": "city:normandy-park",
+    "kind": "city",
+    "name": "Normandy Park"
+  },
+  {
+    "county": "King",
+    "id": "city:north-bend",
+    "kind": "city",
+    "name": "North Bend"
+  },
+  {
+    "county": "Skamania",
+    "id": "city:north-bonneville",
+    "kind": "city",
+    "name": "North Bonneville"
+  },
+  {
+    "county": "Stevens",
+    "id": "city:northport",
+    "kind": "city",
+    "name": "Northport"
+  },
+  {
+    "county": "Island",
+    "id": "city:oak-harbor",
+    "kind": "city",
+    "name": "Oak Harbor"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:oakesdale",
+    "kind": "city",
+    "name": "Oakesdale"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "city:oakville",
+    "kind": "city",
+    "name": "Oakville"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "city:ocean-shores",
+    "kind": "city",
+    "name": "Ocean Shores"
+  },
+  {
+    "county": "Lincoln",
+    "id": "city:odessa",
+    "kind": "city",
+    "name": "Odessa"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:okanogan",
+    "kind": "city",
+    "name": "Okanogan"
+  },
+  {
+    "county": "Thurston",
+    "id": "city:olympia",
+    "kind": "city",
+    "name": "Olympia"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:omak",
+    "kind": "city",
+    "name": "Omak"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:oroville",
+    "kind": "city",
+    "name": "Oroville"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:orting",
+    "kind": "city",
+    "name": "Orting"
+  },
+  {
+    "county": "Adams",
+    "id": "city:othello",
+    "kind": "city",
+    "name": "Othello"
+  },
+  {
+    "county": "King, Pierce",
+    "id": "city:pacific",
+    "kind": "city",
+    "name": "Pacific"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:palouse",
+    "kind": "city",
+    "name": "Palouse"
+  },
+  {
+    "county": "Franklin",
+    "id": "city:pasco",
+    "kind": "city",
+    "name": "Pasco"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:pateros",
+    "kind": "city",
+    "name": "Pateros"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:pe-ell",
+    "kind": "city",
+    "name": "Pe Ell"
+  },
+  {
+    "county": "Garfield",
+    "id": "city:pomeroy",
+    "kind": "city",
+    "name": "Pomeroy"
+  },
+  {
+    "county": "Clallam",
+    "id": "city:port-angeles",
+    "kind": "city",
+    "name": "Port Angeles"
+  },
+  {
+    "county": "Kitsap",
+    "id": "city:port-orchard",
+    "kind": "city",
+    "name": "Port Orchard"
+  },
+  {
+    "county": "Jefferson",
+    "id": "city:port-townsend",
+    "kind": "city",
+    "name": "Port Townsend"
+  },
+  {
+    "county": "Kitsap",
+    "id": "city:poulsbo",
+    "kind": "city",
+    "name": "Poulsbo"
+  },
+  {
+    "county": "Walla Walla",
+    "id": "city:prescott",
+    "kind": "city",
+    "name": "Prescott"
+  },
+  {
+    "county": "Benton",
+    "id": "city:prosser",
+    "kind": "city",
+    "name": "Prosser"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:pullman",
+    "kind": "city",
+    "name": "Pullman"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:puyallup",
+    "kind": "city",
+    "name": "Puyallup"
+  },
+  {
+    "county": "Grant",
+    "id": "city:quincy",
+    "kind": "city",
+    "name": "Quincy"
+  },
+  {
+    "county": "Thurston",
+    "id": "city:rainier",
+    "kind": "city",
+    "name": "Rainier"
+  },
+  {
+    "county": "Pacific",
+    "id": "city:raymond",
+    "kind": "city",
+    "name": "Raymond"
+  },
+  {
+    "county": "Lincoln",
+    "id": "city:reardan",
+    "kind": "city",
+    "name": "Reardan"
+  },
+  {
+    "county": "King",
+    "id": "city:redmond",
+    "kind": "city",
+    "name": "Redmond"
+  },
+  {
+    "county": "King",
+    "id": "city:renton",
+    "kind": "city",
+    "name": "Renton"
+  },
+  {
+    "county": "Ferry",
+    "id": "city:republic",
+    "kind": "city",
+    "name": "Republic"
+  },
+  {
+    "county": "Benton",
+    "id": "city:richland",
+    "kind": "city",
+    "name": "Richland"
+  },
+  {
+    "county": "Clark",
+    "id": "city:ridgefield",
+    "kind": "city",
+    "name": "Ridgefield"
+  },
+  {
+    "county": "Adams",
+    "id": "city:ritzville",
+    "kind": "city",
+    "name": "Ritzville"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:riverside",
+    "kind": "city",
+    "name": "Riverside"
+  },
+  {
+    "county": "Douglas",
+    "id": "city:rock-island",
+    "kind": "city",
+    "name": "Rock Island"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:rockford",
+    "kind": "city",
+    "name": "Rockford"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:rosalia",
+    "kind": "city",
+    "name": "Rosalia"
+  },
+  {
+    "county": "Kittitas",
+    "id": "city:roslyn",
+    "kind": "city",
+    "name": "Roslyn"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:roy",
+    "kind": "city",
+    "name": "Roy"
+  },
+  {
+    "county": "Grant",
+    "id": "city:royal-city",
+    "kind": "city",
+    "name": "Royal City"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:ruston",
+    "kind": "city",
+    "name": "Ruston"
+  },
+  {
+    "county": "King",
+    "id": "city:sammamish",
+    "kind": "city",
+    "name": "Sammamish"
+  },
+  {
+    "county": "King",
+    "id": "city:seatac",
+    "kind": "city",
+    "name": "SeaTac"
+  },
+  {
+    "county": "King",
+    "id": "city:seattle",
+    "kind": "city",
+    "name": "Seattle"
+  },
+  {
+    "county": "Skagit",
+    "id": "city:sedro-woolley",
+    "kind": "city",
+    "name": "Sedro-Woolley"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:selah",
+    "kind": "city",
+    "name": "Selah"
+  },
+  {
+    "county": "Clallam",
+    "id": "city:sequim",
+    "kind": "city",
+    "name": "Sequim"
+  },
+  {
+    "county": "Mason",
+    "id": "city:shelton",
+    "kind": "city",
+    "name": "Shelton"
+  },
+  {
+    "county": "King",
+    "id": "city:shoreline",
+    "kind": "city",
+    "name": "Shoreline"
+  },
+  {
+    "county": "King",
+    "id": "city:skykomish",
+    "kind": "city",
+    "name": "Skykomish"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:snohomish",
+    "kind": "city",
+    "name": "Snohomish"
+  },
+  {
+    "county": "King",
+    "id": "city:snoqualmie",
+    "kind": "city",
+    "name": "Snoqualmie"
+  },
+  {
+    "county": "Grant",
+    "id": "city:soap-lake",
+    "kind": "city",
+    "name": "Soap Lake"
+  },
+  {
+    "county": "Pacific",
+    "id": "city:south-bend",
+    "kind": "city",
+    "name": "South Bend"
+  },
+  {
+    "county": "Kittitas",
+    "id": "city:south-cle-elum",
+    "kind": "city",
+    "name": "South Cle Elum"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:south-prairie",
+    "kind": "city",
+    "name": "South Prairie"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:spangle",
+    "kind": "city",
+    "name": "Spangle"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:spokane",
+    "kind": "city",
+    "name": "Spokane"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:spokane-valley",
+    "kind": "city",
+    "name": "Spokane Valley"
+  },
+  {
+    "county": "Lincoln",
+    "id": "city:sprague",
+    "kind": "city",
+    "name": "Sprague"
+  },
+  {
+    "county": "Stevens",
+    "id": "city:springdale",
+    "kind": "city",
+    "name": "Springdale"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:st-john",
+    "kind": "city",
+    "name": "St. John"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:stanwood",
+    "kind": "city",
+    "name": "Stanwood"
+  },
+  {
+    "county": "Columbia",
+    "id": "city:starbuck",
+    "kind": "city",
+    "name": "Starbuck"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:steilacoom",
+    "kind": "city",
+    "name": "Steilacoom"
+  },
+  {
+    "county": "Skamania",
+    "id": "city:stevenson",
+    "kind": "city",
+    "name": "Stevenson"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:sultan",
+    "kind": "city",
+    "name": "Sultan"
+  },
+  {
+    "county": "Whatcom",
+    "id": "city:sumas",
+    "kind": "city",
+    "name": "Sumas"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:sumner",
+    "kind": "city",
+    "name": "Sumner"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:sunnyside",
+    "kind": "city",
+    "name": "Sunnyside"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:tacoma",
+    "kind": "city",
+    "name": "Tacoma"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:tekoa",
+    "kind": "city",
+    "name": "Tekoa"
+  },
+  {
+    "county": "Thurston",
+    "id": "city:tenino",
+    "kind": "city",
+    "name": "Tenino"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:tieton",
+    "kind": "city",
+    "name": "Tieton"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:toledo",
+    "kind": "city",
+    "name": "Toledo"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:tonasket",
+    "kind": "city",
+    "name": "Tonasket"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:toppenish",
+    "kind": "city",
+    "name": "Toppenish"
+  },
+  {
+    "county": "King",
+    "id": "city:tukwila",
+    "kind": "city",
+    "name": "Tukwila"
+  },
+  {
+    "county": "Thurston",
+    "id": "city:tumwater",
+    "kind": "city",
+    "name": "Tumwater"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:twisp",
+    "kind": "city",
+    "name": "Twisp"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:union-gap",
+    "kind": "city",
+    "name": "Union Gap"
+  },
+  {
+    "county": "Whitman",
+    "id": "city:uniontown",
+    "kind": "city",
+    "name": "Uniontown"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:university-place",
+    "kind": "city",
+    "name": "University Place"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:vader",
+    "kind": "city",
+    "name": "Vader"
+  },
+  {
+    "county": "Clark",
+    "id": "city:vancouver",
+    "kind": "city",
+    "name": "Vancouver"
+  },
+  {
+    "county": "Walla Walla",
+    "id": "city:waitsburg",
+    "kind": "city",
+    "name": "Waitsburg"
+  },
+  {
+    "county": "Walla Walla",
+    "id": "city:walla-walla",
+    "kind": "city",
+    "name": "Walla Walla"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:wapato",
+    "kind": "city",
+    "name": "Wapato"
+  },
+  {
+    "county": "Grant",
+    "id": "city:warden",
+    "kind": "city",
+    "name": "Warden"
+  },
+  {
+    "county": "Clark",
+    "id": "city:washougal",
+    "kind": "city",
+    "name": "Washougal"
+  },
+  {
+    "county": "Adams",
+    "id": "city:washtucna",
+    "kind": "city",
+    "name": "Washtucna"
+  },
+  {
+    "county": "Douglas",
+    "id": "city:waterville",
+    "kind": "city",
+    "name": "Waterville"
+  },
+  {
+    "county": "Spokane",
+    "id": "city:waverly",
+    "kind": "city",
+    "name": "Waverly"
+  },
+  {
+    "county": "Chelan",
+    "id": "city:wenatchee",
+    "kind": "city",
+    "name": "Wenatchee"
+  },
+  {
+    "county": "Benton",
+    "id": "city:west-richland",
+    "kind": "city",
+    "name": "West Richland"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "city:westport",
+    "kind": "city",
+    "name": "Westport"
+  },
+  {
+    "county": "Klickitat",
+    "id": "city:white-salmon",
+    "kind": "city",
+    "name": "White Salmon"
+  },
+  {
+    "county": "Lincoln",
+    "id": "city:wilbur",
+    "kind": "city",
+    "name": "Wilbur"
+  },
+  {
+    "county": "Pierce",
+    "id": "city:wilkeson",
+    "kind": "city",
+    "name": "Wilkeson"
+  },
+  {
+    "county": "Grant",
+    "id": "city:wilson-creek",
+    "kind": "city",
+    "name": "Wilson Creek"
+  },
+  {
+    "county": "Lewis",
+    "id": "city:winlock",
+    "kind": "city",
+    "name": "Winlock"
+  },
+  {
+    "county": "Okanogan",
+    "id": "city:winthrop",
+    "kind": "city",
+    "name": "Winthrop"
+  },
+  {
+    "county": "King",
+    "id": "city:woodinville",
+    "kind": "city",
+    "name": "Woodinville"
+  },
+  {
+    "county": "Clark, Cowlitz",
+    "id": "city:woodland",
+    "kind": "city",
+    "name": "Woodland"
+  },
+  {
+    "county": "Snohomish",
+    "id": "city:woodway",
+    "kind": "city",
+    "name": "Woodway"
+  },
+  {
+    "county": "Clark",
+    "id": "city:yacolt",
+    "kind": "city",
+    "name": "Yacolt"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:yakima",
+    "kind": "city",
+    "name": "Yakima"
+  },
+  {
+    "county": "King",
+    "id": "city:yarrow-point",
+    "kind": "city",
+    "name": "Yarrow Point"
+  },
+  {
+    "county": "Thurston",
+    "id": "city:yelm",
+    "kind": "city",
+    "name": "Yelm"
+  },
+  {
+    "county": "Yakima",
+    "id": "city:zillah",
+    "kind": "city",
+    "name": "Zillah"
+  },
+  {
+    "county": "Adams",
+    "id": "county:adams",
+    "kind": "county",
+    "name": "Adams County"
+  },
+  {
+    "county": "Asotin",
+    "id": "county:asotin",
+    "kind": "county",
+    "name": "Asotin County"
+  },
+  {
+    "county": "Benton",
+    "id": "county:benton",
+    "kind": "county",
+    "name": "Benton County"
+  },
+  {
+    "county": "Chelan",
+    "id": "county:chelan",
+    "kind": "county",
+    "name": "Chelan County"
+  },
+  {
+    "county": "Clallam",
+    "id": "county:clallam",
+    "kind": "county",
+    "name": "Clallam County"
+  },
+  {
+    "county": "Clark",
+    "id": "county:clark",
+    "kind": "county",
+    "name": "Clark County"
+  },
+  {
+    "county": "Columbia",
+    "id": "county:columbia",
+    "kind": "county",
+    "name": "Columbia County"
+  },
+  {
+    "county": "Cowlitz",
+    "id": "county:cowlitz",
+    "kind": "county",
+    "name": "Cowlitz County"
+  },
+  {
+    "county": "Douglas",
+    "id": "county:douglas",
+    "kind": "county",
+    "name": "Douglas County"
+  },
+  {
+    "county": "Ferry",
+    "id": "county:ferry",
+    "kind": "county",
+    "name": "Ferry County"
+  },
+  {
+    "county": "Franklin",
+    "id": "county:franklin",
+    "kind": "county",
+    "name": "Franklin County"
+  },
+  {
+    "county": "Garfield",
+    "id": "county:garfield",
+    "kind": "county",
+    "name": "Garfield County"
+  },
+  {
+    "county": "Grant",
+    "id": "county:grant",
+    "kind": "county",
+    "name": "Grant County"
+  },
+  {
+    "county": "Grays Harbor",
+    "id": "county:grays-harbor",
+    "kind": "county",
+    "name": "Grays Harbor County"
+  },
+  {
+    "county": "Island",
+    "id": "county:island",
+    "kind": "county",
+    "name": "Island County"
+  },
+  {
+    "county": "Jefferson",
+    "id": "county:jefferson",
+    "kind": "county",
+    "name": "Jefferson County"
+  },
+  {
+    "county": "King",
+    "id": "county:king",
+    "kind": "county",
+    "name": "King County"
+  },
+  {
+    "county": "Kitsap",
+    "id": "county:kitsap",
+    "kind": "county",
+    "name": "Kitsap County"
+  },
+  {
+    "county": "Kittitas",
+    "id": "county:kittitas",
+    "kind": "county",
+    "name": "Kittitas County"
+  },
+  {
+    "county": "Klickitat",
+    "id": "county:klickitat",
+    "kind": "county",
+    "name": "Klickitat County"
+  },
+  {
+    "county": "Lewis",
+    "id": "county:lewis",
+    "kind": "county",
+    "name": "Lewis County"
+  },
+  {
+    "county": "Lincoln",
+    "id": "county:lincoln",
+    "kind": "county",
+    "name": "Lincoln County"
+  },
+  {
+    "county": "Mason",
+    "id": "county:mason",
+    "kind": "county",
+    "name": "Mason County"
+  },
+  {
+    "county": "Okanogan",
+    "id": "county:okanogan",
+    "kind": "county",
+    "name": "Okanogan County"
+  },
+  {
+    "county": "Pacific",
+    "id": "county:pacific",
+    "kind": "county",
+    "name": "Pacific County"
+  },
+  {
+    "county": "Pend Oreille",
+    "id": "county:pend-oreille",
+    "kind": "county",
+    "name": "Pend Oreille County"
+  },
+  {
+    "county": "Pierce",
+    "id": "county:pierce",
+    "kind": "county",
+    "name": "Pierce County"
+  },
+  {
+    "county": "San Juan",
+    "id": "county:san-juan",
+    "kind": "county",
+    "name": "San Juan County"
+  },
+  {
+    "county": "Skagit",
+    "id": "county:skagit",
+    "kind": "county",
+    "name": "Skagit County"
+  },
+  {
+    "county": "Skamania",
+    "id": "county:skamania",
+    "kind": "county",
+    "name": "Skamania County"
+  },
+  {
+    "county": "Snohomish",
+    "id": "county:snohomish",
+    "kind": "county",
+    "name": "Snohomish County"
+  },
+  {
+    "county": "Spokane",
+    "id": "county:spokane",
+    "kind": "county",
+    "name": "Spokane County"
+  },
+  {
+    "county": "Stevens",
+    "id": "county:stevens",
+    "kind": "county",
+    "name": "Stevens County"
+  },
+  {
+    "county": "Thurston",
+    "id": "county:thurston",
+    "kind": "county",
+    "name": "Thurston County"
+  },
+  {
+    "county": "Wahkiakum",
+    "id": "county:wahkiakum",
+    "kind": "county",
+    "name": "Wahkiakum County"
+  },
+  {
+    "county": "Walla Walla",
+    "id": "county:walla-walla",
+    "kind": "county",
+    "name": "Walla Walla County"
+  },
+  {
+    "county": "Whatcom",
+    "id": "county:whatcom",
+    "kind": "county",
+    "name": "Whatcom County"
+  },
+  {
+    "county": "Whitman",
+    "id": "county:whitman",
+    "kind": "county",
+    "name": "Whitman County"
+  },
+  {
+    "county": "Yakima",
+    "id": "county:yakima",
+    "kind": "county",
+    "name": "Yakima County"
+  },
+  {
+    "county": "Kittitas",
+    "detail": "Law enforcement agency",
+    "id": "special:police-centralwashingtonuniversitypd",
+    "kind": "special",
+    "name": "Central Washington University Police Department"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "Law enforcement agency",
+    "id": "special:police-chehalistribalpd",
+    "kind": "special",
+    "name": "Chehalis Tribal Police Department"
+  },
+  {
+    "county": "Okanogan",
+    "detail": "Law enforcement agency",
+    "id": "special:police-colvilletribalpd",
+    "kind": "special",
+    "name": "Colville Tribal Police Department"
+  },
+  {
+    "county": "Clark",
+    "detail": "Law enforcement agency",
+    "id": "special:police-cowlitztribalpd",
+    "kind": "special",
+    "name": "Cowlitz Tribal Police Department"
+  },
+  {
+    "county": "Spokane",
+    "detail": "Law enforcement agency",
+    "id": "special:police-easternwashingtonuniversitypd",
+    "kind": "special",
+    "name": "Eastern Washington University Police Department"
+  },
+  {
+    "county": "Thurston",
+    "detail": "Law enforcement agency",
+    "id": "special:police-evergreenstatecollegepd",
+    "kind": "special",
+    "name": "Evergreen State College Police Department"
+  },
+  {
+    "county": "Clallam",
+    "detail": "Law enforcement agency",
+    "id": "special:police-hohtribalpd",
+    "kind": "special",
+    "name": "Hoh Tribal Police Department"
+  },
+  {
+    "county": "Pend Oreille",
+    "detail": "Law enforcement agency",
+    "id": "special:police-kalispeltribalpd",
+    "kind": "special",
+    "name": "Kalispel Tribal Police Department"
+  },
+  {
+    "county": "Clallam",
+    "detail": "Law enforcement agency",
+    "id": "special:police-lapushtribalpd",
+    "kind": "special",
+    "name": "La Push Tribal Police Department"
+  },
+  {
+    "county": "Clallam",
+    "detail": "Law enforcement agency",
+    "id": "special:police-lowerelwhatribalpd",
+    "kind": "special",
+    "name": "Lower Elwha Tribal Police Department"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "Law enforcement agency",
+    "id": "special:police-lummitribalpd",
+    "kind": "special",
+    "name": "Lummi Tribal Police Department"
+  },
+  {
+    "county": "Clallam",
+    "detail": "Law enforcement agency",
+    "id": "special:police-makahtribalpd",
+    "kind": "special",
+    "name": "Makah Tribal Police Department"
+  },
+  {
+    "county": "King",
+    "detail": "Law enforcement agency",
+    "id": "special:police-muckleshoottribalpd",
+    "kind": "special",
+    "name": "Muckleshoot Tribal Police Department"
+  },
+  {
+    "county": "Thurston",
+    "detail": "Law enforcement agency",
+    "id": "special:police-nisquallytribalpd",
+    "kind": "special",
+    "name": "Nisqually Tribal Police Department"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "Law enforcement agency",
+    "id": "special:police-nooksacktribalpd",
+    "kind": "special",
+    "name": "Nooksack Tribal Police Department"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-officeofinsurancecommissioner",
+    "kind": "special",
+    "name": "WA State Office of Insurance Commissioner"
+  },
+  {
+    "county": "Pierce",
+    "detail": "Law enforcement agency",
+    "id": "special:police-piercetransitpd",
+    "kind": "special",
+    "name": "Pierce Transit Police Department"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "Law enforcement agency",
+    "id": "special:police-pointnopointtribalpd",
+    "kind": "special",
+    "name": "Point No Point Tribal Police Department"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "Law enforcement agency",
+    "id": "special:police-portgamblesklallamtribalpd",
+    "kind": "special",
+    "name": "Port Gamble S'Klallam Tribal Police Department"
+  },
+  {
+    "county": "Franklin",
+    "detail": "Law enforcement agency",
+    "id": "special:police-portofpascopd",
+    "kind": "special",
+    "name": "Port of Pasco Police Department"
+  },
+  {
+    "county": "King",
+    "detail": "Law enforcement agency",
+    "id": "special:police-portofseattlepd",
+    "kind": "special",
+    "name": "Port of Seattle Police Department"
+  },
+  {
+    "county": "Pierce",
+    "detail": "Law enforcement agency",
+    "id": "special:police-puyalluptribalpd",
+    "kind": "special",
+    "name": "Puyallup Tribal Police Department"
+  },
+  {
+    "county": "Clallam",
+    "detail": "Law enforcement agency",
+    "id": "special:police-quileutetribalpd",
+    "kind": "special",
+    "name": "Quileute Tribal Police Department"
+  },
+  {
+    "county": "Grays Harbor",
+    "detail": "Law enforcement agency",
+    "id": "special:police-quinaulttribalpd",
+    "kind": "special",
+    "name": "Quinault Tribal Police Department"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "Law enforcement agency",
+    "id": "special:police-sauksuiattletribalpd",
+    "kind": "special",
+    "name": "Sauk-Suiattle Tribal Police Department"
+  },
+  {
+    "county": "Pacific",
+    "detail": "Law enforcement agency",
+    "id": "special:police-shoalwaterbaytribalpd",
+    "kind": "special",
+    "name": "Shoalwater Bay Tribal Police Department"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-skagitdrugtaskforce",
+    "kind": "special",
+    "name": "Skagit County Interlocal Drug Task Force"
+  },
+  {
+    "county": "Skagit",
+    "detail": "Law enforcement agency",
+    "id": "special:police-skagittribalpd",
+    "kind": "special",
+    "name": "Skagit Tribal Police Department"
+  },
+  {
+    "county": "Mason",
+    "detail": "Law enforcement agency",
+    "id": "special:police-skokomishtribalpd",
+    "kind": "special",
+    "name": "Skokomish Tribal Police Department"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-snohomishcountyautotheft",
+    "kind": "special",
+    "name": "Snohomish Auto Theft Task"
+  },
+  {
+    "county": "King",
+    "detail": "Law enforcement agency",
+    "id": "special:police-snoqualmietribalpd",
+    "kind": "special",
+    "name": "Snoqualmie Tribal Police Department"
+  },
+  {
+    "county": "Spokane",
+    "detail": "Law enforcement agency",
+    "id": "special:police-spokaneinternationalairportspd",
+    "kind": "special",
+    "name": "Spokane International Airports Police Department"
+  },
+  {
+    "county": "Stevens",
+    "detail": "Law enforcement agency",
+    "id": "special:police-spokanetribalpd",
+    "kind": "special",
+    "name": "Spokane Tribal Police Department"
+  },
+  {
+    "county": "Mason",
+    "detail": "Law enforcement agency",
+    "id": "special:police-squaxinislandtribalpd",
+    "kind": "special",
+    "name": "Squaxin Island Tribal Police Department"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "Law enforcement agency",
+    "id": "special:police-stillaguamishtribalpd",
+    "kind": "special",
+    "name": "Stillaguamish Tribal Police Department"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "Law enforcement agency",
+    "id": "special:police-suquamishtribalpd",
+    "kind": "special",
+    "name": "Suquamish Tribal Police Department"
+  },
+  {
+    "county": "Skagit",
+    "detail": "Law enforcement agency",
+    "id": "special:police-swinomishtribalpd",
+    "kind": "special",
+    "name": "Swinomish Tribal Police Department"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "Law enforcement agency",
+    "id": "special:police-tulaliptribalpd",
+    "kind": "special",
+    "name": "Tulalip Tribal Police Department"
+  },
+  {
+    "county": "King",
+    "detail": "Law enforcement agency",
+    "id": "special:police-universityofwashingtonpd",
+    "kind": "special",
+    "name": "University of Washington Police Department"
+  },
+  {
+    "county": "Skagit",
+    "detail": "Law enforcement agency",
+    "id": "special:police-upperskagittribalpd",
+    "kind": "special",
+    "name": "Upper Skagit Tribal Police Department"
+  },
+  {
+    "county": "Whitman",
+    "detail": "Law enforcement agency",
+    "id": "special:police-washingtonstateuniversitypd",
+    "kind": "special",
+    "name": "WA State University Police Department - Pullman"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wastatedepartmentoffishandwildlife",
+    "kind": "special",
+    "name": "WA State Department of Fish and Wildlife"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wastatedepartmentofnaturalresources",
+    "kind": "special",
+    "name": "WA State Department of Natural Resources"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wastategamblingcommission",
+    "kind": "special",
+    "name": "WA State Gambling Commission"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wastateliquorandcannabisboard",
+    "kind": "special",
+    "name": "WA State Liquor and Cannabis Board"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wastateliquorcontrolboard",
+    "kind": "special",
+    "name": "WA State Liquor Control Board"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wastatelotterycommission",
+    "kind": "special",
+    "name": "WA State Lottery Commission"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wastateparksandrecreationcommission",
+    "kind": "special",
+    "name": "WA State Parks and Recreation Commission"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wastatepatrol",
+    "kind": "special",
+    "name": "WA State Patrol"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "Law enforcement agency",
+    "id": "special:police-westernwashingtonuniversitypd",
+    "kind": "special",
+    "name": "Western WA University Police Department"
+  },
+  {
+    "county": "Kitsap",
+    "detail": "Law enforcement agency",
+    "id": "special:police-winslowpd",
+    "kind": "special",
+    "name": "Winslow Police Department"
+  },
+  {
+    "county": "Clark",
+    "detail": "Law enforcement agency",
+    "id": "special:police-wsupdvancouver",
+    "kind": "special",
+    "name": "WA State University Police Department - Vancouver"
+  },
+  {
+    "county": "Yakima",
+    "detail": "Law enforcement agency",
+    "id": "special:police-yakamanationtribalpd",
+    "kind": "special",
+    "name": "Yakama Nation Tribal Police Department"
+  },
+  {
+    "county": "",
+    "detail": "Law enforcement agency",
+    "id": "special:police-yakimaleadtaskforce",
+    "kind": "special",
+    "name": "YAKIMA LEAD TASK FORCE"
+  },
+  {
+    "county": "",
+    "id": "wa",
+    "kind": "state",
+    "name": "Washington"
+  }
+]

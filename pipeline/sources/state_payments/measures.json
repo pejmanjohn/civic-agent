@@ -1,0 +1,50 @@
+[
+  {
+    "basis": "payment",
+    "definition": "Net payments shown in the checkbook, including credits and transfers. This is a subset of spending.",
+    "id": "state_payments_total",
+    "label": "State checkbook payments",
+    "source_id": "state_payments",
+    "unit": "usd"
+  },
+  {
+    "basis": "payment",
+    "definition": "Each payment appears once under its published spending category.",
+    "id": "state_payments_category",
+    "label": "Payments by category",
+    "source_id": "state_payments",
+    "unit": "usd"
+  },
+  {
+    "basis": "payment",
+    "definition": "Each payment appears once under its spending category and subcategory. Similar labels may change between years.",
+    "id": "state_payments_subcategory",
+    "label": "Payments by subcategory",
+    "source_id": "state_payments",
+    "unit": "usd"
+  },
+  {
+    "basis": "payment",
+    "definition": "The agency making the payment, grouped by three-digit code under its latest published name. Duties can move between agencies.",
+    "id": "state_payments_agency",
+    "label": "Payments by agency",
+    "source_id": "state_payments",
+    "unit": "usd"
+  },
+  {
+    "basis": "payment",
+    "definition": "Spending categories for the 25 agencies with the largest net payments across the full series, including the partial year.",
+    "id": "state_payments_agency_category",
+    "label": "Payments by agency and category",
+    "source_id": "state_payments",
+    "unit": "usd"
+  },
+  {
+    "basis": "payment",
+    "definition": "Annual net payments ranked after grouping documented name variants. Within each year's top 100, amounts for uncertain or personal names are combined under one label. Recipients include agencies, local governments and payment processors. A name may be shortened or shared.",
+    "id": "state_payments_vendor",
+    "label": "Top 100 checkbook recipients each year",
+    "source_id": "state_payments",
+    "unit": "usd"
+  }
+]

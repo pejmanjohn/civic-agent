@@ -1,0 +1,600 @@
+{
+  "2003": {
+    "url": "https://fiscal.wa.gov/leapdocs/ht0305projlists.pdf",
+    "sha256": "bb8ab4e32be121a9c4fb61c77317b54312ab0aca4c6cd0e7c3b4b827a388f7e4",
+    "pages": 27,
+    "rows": 1273,
+    "printed_biennia": [
+      "2003-05",
+      "2005-07",
+      "2007-09",
+      "2009-11",
+      "2011-13"
+    ],
+    "includes_prior": false,
+    "future_column": false,
+    "differences": {},
+    "totals": {
+      "I New Law": 3230545000,
+      "P New Law": 144600000,
+      "W New Law": 297851000,
+      "I Current Law": 1389954000,
+      "T Current Law": 534000000,
+      "P Current Law": 2576108000,
+      "W Current Law": 1041720000
+    }
+  },
+  "2005": {
+    "url": "https://fiscal.wa.gov/leapdocs/ht0507nlprojlist0424.pdf",
+    "sha256": "37ee1e281d81c9795b22965edbdc0f7724103f14a8b7d8a78b25a1a6166bec0a",
+    "pages": 20,
+    "rows": 393,
+    "printed_biennia": [
+      "05-07",
+      "07-09",
+      "09-11",
+      "11-13",
+      "13-15"
+    ],
+    "includes_prior": false,
+    "future_column": true,
+    "differences": {
+      "I": 5000,
+      "P": -1000
+    },
+    "totals": {
+      "I": 8900942000,
+      "W": 349997000,
+      "P": 651024000
+    }
+  },
+  "2006": {
+    "url": "https://fiscal.wa.gov/leapdocs/t2006LEAPDoc2006-1f.pdf",
+    "sha256": "76a7b9d760ece040f266a4cc83aca3afd2cb05f207bd22aef33333d9fafa733a",
+    "pages": 37,
+    "rows": 397,
+    "printed_biennia": [
+      "2005-07",
+      "2007-09",
+      "2009-11",
+      "2011-13",
+      "2013-15"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "W": 676407000,
+      "I": 10658403000,
+      "P": 1014067000
+    }
+  },
+  "2007": {
+    "url": "https://fiscal.wa.gov/leapdocs/LEAPlist-1hwyferries.pdf",
+    "sha256": "2a93803838a23c338cc096fb1274e0dcd1981fcd9656ee27b036dfee85c8bad9",
+    "pages": 46,
+    "rows": 311,
+    "printed_biennia": [
+      "07-09",
+      "09-11",
+      "11-13",
+      "13-15",
+      "15-17"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "W": 1196564000,
+      "I": 12273452000,
+      "P": 1054808000
+    }
+  },
+  "2008": {
+    "url": "https://fiscal.wa.gov/leapdocs/TranspoLEAPDocAllProjects2008.pdf",
+    "sha256": "1482041acdde7029fee36498487964a19311c26e32cb31b6caaa2892bb69e990",
+    "pages": 43,
+    "rows": 1364,
+    "printed_biennia": [
+      "2007-09",
+      "2009-11",
+      "2011-13",
+      "2013-15",
+      "2015-17"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "W": 2499528000,
+      "I": 17315662000,
+      "D": 23352000,
+      "P": 5419723000,
+      "Q": 150920000
+    }
+  },
+  "2009": {
+    "url": "https://fiscal.wa.gov/leapdocs/ht0911leapdoc20092_0424.pdf",
+    "sha256": "deda6d1c0fdff274c7fd802065e0ace89e13e92a45500445bc13502869b7b2ab",
+    "pages": 48,
+    "rows": 748,
+    "printed_biennia": [
+      "2009-11",
+      "2011-13",
+      "2013-15",
+      "2015-17",
+      "2017-19"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "W": 2561819000,
+      "I": 16372930000,
+      "D": 49401000,
+      "P": 5569108000,
+      "Q": 125431000
+    }
+  },
+  "2010": {
+    "url": "https://fiscal.wa.gov/leapdocs/htAllProjects0308.pdf",
+    "sha256": "e96b1cd1def3d23f4ce50c0b4888dbc8e7a4280c567cd30fc5739395ea439de1",
+    "pages": 44,
+    "rows": 817,
+    "printed_biennia": [
+      "2009-11",
+      "2011-13",
+      "2013-15",
+      "2015-17",
+      "2017-19"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 49332000,
+      "I": 17774771000,
+      "P": 5648668000,
+      "Q": 139109000,
+      "W": 2581361000
+    }
+  },
+  "2011": {
+    "url": "https://fiscal.wa.gov/leapdocs/stLEAPDoc2011-2_0422.pdf",
+    "sha256": "d6d9757112df59007b40fbaea29af90a365d0c43e71a7881abf286b99eaca21e",
+    "pages": 47,
+    "rows": 816,
+    "printed_biennia": [
+      "2009-11",
+      "2011-13",
+      "2013-15",
+      "2015-17",
+      "2017-19",
+      "2019-21"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 62431000,
+      "I": 17834773000,
+      "P": 5895012000,
+      "Q": 104615000,
+      "W": 3347575000
+    }
+  },
+  "2012": {
+    "url": "https://fiscal.wa.gov/leapdocs/ctLEAPDoc2012-1-0308.pdf",
+    "sha256": "12766609ff2848d7e1f5f5c03816e566c821ba2b5bfd356f05da26052d47e8f9",
+    "pages": 46,
+    "rows": 810,
+    "printed_biennia": [
+      "2011-13",
+      "2013-15",
+      "2015-17",
+      "2017-19",
+      "2019-21"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {
+      "I": 1000,
+      "W": 1000
+    },
+    "totals": {
+      "D": 77363000,
+      "I": 18782176000,
+      "P": 6041700000,
+      "Q": 89829000,
+      "W": 3176247000
+    }
+  },
+  "2013": {
+    "url": "https://fiscal.wa.gov/leapdocs/2013LEAPTranspoDoc2013-2.pdf",
+    "sha256": "5fb9971f583c6d192c71fb5c5ba348156389aa0a2e090d4202e353e5f762bd22",
+    "pages": 38,
+    "rows": 705,
+    "printed_biennia": [
+      "2013-15",
+      "2015-17",
+      "2017-19",
+      "2019-21",
+      "2021-23"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {
+      "I": 4000,
+      "P": 6000,
+      "Q": 1000,
+      "W": 1000
+    },
+    "totals": {
+      "D": 81116000,
+      "I": 18096930000,
+      "P": 5168944000,
+      "Q": 109864000,
+      "W": 4118146000
+    }
+  },
+  "2014": {
+    "url": "https://fiscal.wa.gov/leapdocs/2014LEAPTranspoDoc2014-2.pdf",
+    "sha256": "1b4fa1ebd8e9eb03551b9ce69f4df61b622333aabb23e763bf4274a87c3443f0",
+    "pages": 41,
+    "rows": 532,
+    "printed_biennia": [
+      "2013-15",
+      "2015-17",
+      "2017-19",
+      "2019-21",
+      "2021-23"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 82238000,
+      "I": 17173406000,
+      "P": 5046409000,
+      "Q": 98143000,
+      "W": 4235393000
+    }
+  },
+  "2015": {
+    "url": "https://fiscal.wa.gov/leapdocs/2015LEAPTranspoDoc2015-2.pdf",
+    "sha256": "5f509b43fbf3931311172ac4d22a601cb4aa855b13baa08bd6cbf8e99010bdb3",
+    "pages": 45,
+    "rows": 510,
+    "printed_biennia": [
+      "2013-15",
+      "2015-17",
+      "2017-19",
+      "2019-21",
+      "2021-23",
+      "2023-25"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 79544000,
+      "I": 15759927000,
+      "P": 4826223000,
+      "Q": 85984000,
+      "W": 4650249000
+    }
+  },
+  "2015NL1": {
+    "url": "https://fiscal.wa.gov/leapdocs/2015LEAPTranspoDoc2015NL1.pdf",
+    "sha256": "fd6030860956a3564a4bebdbc9fb01c72cec81a5f14093ed78aecc4aabb12bbc",
+    "pages": 20,
+    "rows": 81,
+    "printed_biennia": [
+      "2015-17",
+      "2017-19",
+      "2019-21",
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29",
+      "2029-31"
+    ],
+    "includes_prior": false,
+    "future_column": false,
+    "differences": {},
+    "totals": {
+      "D": 52000000,
+      "I": 9201933000,
+      "P": 1258483000,
+      "W": 319000000
+    }
+  },
+  "2016": {
+    "url": "https://fiscal.wa.gov/statebudgets/2016proposals/Documents/CTLEAPDoc2016-2-0307.pdf",
+    "sha256": "50491258c039e479be2f0920e5a1bf4614e131d532d400b1de5dc6bc2736558f",
+    "pages": 56,
+    "rows": 599,
+    "printed_biennia": [
+      "2015-17",
+      "2017-19",
+      "2019-21",
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29",
+      "2029-31"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 131704000,
+      "I": 24903251000,
+      "P": 7025385000,
+      "Q": 85279000,
+      "W": 4845137000
+    }
+  },
+  "2017": {
+    "url": "https://fiscal.wa.gov/statebudgets/2017proposals/Documents/ctLEAPDoc2017-2_0420.pdf",
+    "sha256": "2ed87dda45838d302a50c49f4ef35d8561fb9d60c61bf256bcd60edff3434217",
+    "pages": 71,
+    "rows": 515,
+    "printed_biennia": [
+      "2015-17",
+      "2017-19",
+      "2019-21",
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29",
+      "2029-31",
+      "2031-33"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 144534000,
+      "I": 24019898000,
+      "P": 9524819000,
+      "Q": 76106000,
+      "W": 4754139000
+    }
+  },
+  "2018": {
+    "url": "https://fiscal.wa.gov/statebudgets/2018proposals/Documents/CTLEAPDoc2018-2_0307.pdf",
+    "sha256": "4f851d6e19e5e495c39015f5191c24536a3fdba6b4705b596db4a0f8589f41f5",
+    "pages": 78,
+    "rows": 523,
+    "printed_biennia": [
+      "2017-19",
+      "2019-21",
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29",
+      "2029-31",
+      "2031-33"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 208974000,
+      "I": 24104534000,
+      "P": 9649816000,
+      "Q": 76999000,
+      "W": 4832806000
+    }
+  },
+  "2019": {
+    "url": "https://fiscal.wa.gov/leapdocs/CTLEAPDoc2019-2_0428.pdf",
+    "sha256": "dab847ed696524c5f8de2a3ef1784018c84a74b3383edc7059b56ed2ae63750b",
+    "pages": 73,
+    "rows": 419,
+    "printed_biennia": [
+      "2017-19",
+      "2019-21",
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29",
+      "2029-31",
+      "2031-33"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 206317000,
+      "I": 24007293000,
+      "P": 9512907000,
+      "Q": 71953000,
+      "W": 4084181000
+    }
+  },
+  "2020": {
+    "url": "https://fiscal.wa.gov/statebudgets/2020proposals/Documents/ctLEAPDoc2020-2_0311.pdf",
+    "sha256": "85db3596b12c7122311550cf98f537ecb4fcd1b9bcd3d9dc26b8332000c36983",
+    "pages": 70,
+    "rows": 394,
+    "printed_biennia": [
+      "2019-21",
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29",
+      "2029-31",
+      "2031-33",
+      "2033-35"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 192611000,
+      "I": 24577803000,
+      "P": 10398819000,
+      "Q": 57753000,
+      "W": 3712233000
+    }
+  },
+  "2021": {
+    "url": "https://fiscal.wa.gov/statebudgets/2021proposals/Documents/ctLEAPTransportationDocument2021-2AllProjects.pdf",
+    "sha256": "8df6b057374e1d44503c12b6922191093737312f031192c0fdd05e6d76ec9710",
+    "pages": 71,
+    "rows": 372,
+    "printed_biennia": [
+      "2019-21",
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29",
+      "2029-31",
+      "2031-33",
+      "2033-35"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 228363000,
+      "I": 24261932000,
+      "P": 12880983000,
+      "Q": 104272000,
+      "W": 3763033000
+    }
+  },
+  "2022": {
+    "url": "https://fiscal.wa.gov/statebudgets/2022proposals/Documents/ctLEAPDocument2022-2-030922.pdf",
+    "sha256": "ef07e7d9a4149c054b6eab66045eaf7e588e49e396920885ae2354e4c4441e59",
+    "pages": 65,
+    "rows": 320,
+    "printed_biennia": [
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29",
+      "2029-31",
+      "2031-33",
+      "2033-35",
+      "2035-37",
+      "2037-39"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 230549000,
+      "I": 24005005000,
+      "P": 12768933000,
+      "Q": 101224000,
+      "W": 3254885000
+    }
+  },
+  "2022NL1": {
+    "url": "https://fiscal.wa.gov/statebudgets/2022proposals/Documents/ctLEAPDocument2022NL-1-030922.pdf",
+    "sha256": "28ee0d968b6effc6fe5183d888eb0957433b6543439b50ff6756f040df82c4d8",
+    "pages": 2,
+    "rows": 23,
+    "printed_biennia": [],
+    "includes_prior": false,
+    "future_column": false,
+    "differences": {},
+    "totals": {
+      "I": 3867572000,
+      "P": 58511000,
+      "Q": 20000000
+    }
+  },
+  "2023": {
+    "url": "https://fiscal.wa.gov/statebudgets/2023proposals/Documents/ct/ctLEAPTransportationDocument2023-2AllProjects-042123.pdf",
+    "sha256": "2d0eb7107084ccf9b911cbd01eb11a45064bdd6d7c446e9f00faf9a6ccf22baf",
+    "pages": 50,
+    "rows": 329,
+    "printed_biennia": [
+      "2021-23",
+      "2023-25",
+      "2025-27",
+      "2027-29"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 390767000,
+      "I": 31865172000,
+      "P": 15249961000,
+      "Q": 103770000,
+      "W": 5310534000
+    }
+  },
+  "2024": {
+    "url": "https://fiscal.wa.gov/statebudgets/2024proposals/Documents/ct/ctLEAPTransportationDocument2024-2-%20ALLPROJECTS.pdf",
+    "sha256": "2f9760127a37fa21bf579018ffbb50ab7a6c50986f4688f3494c8c733de7027c",
+    "pages": 42,
+    "rows": 298,
+    "printed_biennia": [
+      "2023-25",
+      "2025-27",
+      "2027-29"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {
+      "W": 1000
+    },
+    "totals": {
+      "D": 373645000,
+      "I": 30132657000,
+      "P": 15061332000,
+      "Q": 102929000,
+      "W": 5680623000
+    }
+  },
+  "2025": {
+    "url": "https://fiscal.wa.gov/statebudgets/2025proposals/Documents/ct/LEAPDoc2025-2.pdf",
+    "sha256": "68ed975b646cd0e2f11ede4265944151c9d04ce1668ba3ba6fb561213594c4e5",
+    "pages": 43,
+    "rows": 259,
+    "printed_biennia": [
+      "2023-25",
+      "2025-27",
+      "2027-29"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {
+      "W": -1000
+    },
+    "totals": {
+      "D": 284757000,
+      "I": 34455357000,
+      "P": 15394505000,
+      "Q": 102181000,
+      "W": 6123827000
+    }
+  },
+  "2026": {
+    "url": "https://fiscal.wa.gov/statebudgets/2026proposals/Documents/ct/stLEAPTranspoDoc20262.pdf",
+    "sha256": "4345d0039def9848393fed1bde4bf158a1849ff954653cadf05057d6010720a2",
+    "pages": 31,
+    "rows": 224,
+    "printed_biennia": [
+      "2025-27",
+      "2027-29",
+      "2029-31"
+    ],
+    "includes_prior": true,
+    "future_column": true,
+    "differences": {},
+    "totals": {
+      "D": 272322000,
+      "I": 34161040000,
+      "P": 16739046000,
+      "Q": 92037000,
+      "W": 6768810000
+    }
+  }
+}

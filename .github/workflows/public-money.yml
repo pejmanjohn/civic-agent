@@ -1,0 +1,85 @@
+name: Public Money
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-money-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+  CF_TELEMETRY_DISABLED: "1"
+
+jobs:
+  pages:
+    name: Data, answers and website
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Check the public records and build the database
+        run: |
+          if git ls-files --error-unmatch build/payments.csv.gz >/dev/null 2>&1; then
+            echo "::error::The private payments file is in Git. Stop and notify the maintainers privately."
+            exit 1
+          fi
+          python3 pipeline/build.py || { echo "::error::Check the source, dates and units listed above. Restore the public payments file if missing."; exit 1; }
+      - name: Read every question and check the figures
+        run: |
+          python3 pipeline/answers.py || { echo "::error::Open the page listed above. Check its figure names, chart markers and source links. See CONTRIBUTING.md."; exit 1; }
+      - name: Run all pipeline tests, including tests inside source folders
+        run: |
+          find pipeline -name 'test*.py' -type f -print0 | xargs -0 python3 -m unittest || { echo "::error::Look for FAIL or ERROR above. Check the reported totals or ask a maintainer to help with the failing example."; exit 1; }
+      - name: Export the data used by the site
+        run: |
+          python3 pipeline/export_site.py || { echo "::error::Check the page or source named above. Did a source name, link or payment total change?"; exit 1; }
+      - name: Install website dependencies
+        run: |
+          npm ci --prefix site --no-audit --no-fund || { echo "::error::Check that site/package-lock.json matches site/package.json. Retry a network failure."; exit 1; }
+      - name: Type-check and build every website page
+        working-directory: site
+        run: |
+          npm run build || { echo "::error::Open the file named above. If you added a source, also describe it and add it to a group in site/src/lib/source-words.ts."; exit 1; }
+          npm run check:data && npm run check:pace || { echo "::error::Check the reported link, number or price comparison against the page's source."; exit 1; }
+
+  mcp:
+    name: MCP with sample data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - name: Install local server dependencies
+        run: |
+          npm ci --no-audit --no-fund || { echo "::error::Check that mcp/package-lock.json matches mcp/package.json. Retry a network failure."; exit 1; }
+      - name: Check the server and run its sample questions
+        run: |
+          npm run check && npm test || { echo "::error::Check the first failed example above against the sample data in mcp/test/fixture.py. No Cloudflare account is needed."; exit 1; }

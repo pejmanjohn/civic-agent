@@ -1,0 +1,14 @@
+[
+  {
+    "county": "",
+    "id": "special:0987",
+    "kind": "special",
+    "name": "Sound Transit"
+  },
+  {
+    "county": "",
+    "id": "wa",
+    "kind": "state",
+    "name": "Washington"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true, "types": ["node"], "lib": ["ES2023", "DOM", "DOM.Iterable"] },
+  "include": [".astro/types.d.ts", "src/**/*", "site.config.ts", "env.d.ts"],
+  "exclude": ["dist"]
+}

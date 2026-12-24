@@ -1,0 +1,50 @@
+[
+  {
+    "category": "",
+    "government_id": "city:tacoma",
+    "kind": "likely_error",
+    "measure_id": "sao_spending",
+    "note": "Tacoma's 2015 filing lists $3.3 billion for water. Its water spending was $75 million the next year. The State Auditor publishes the total as filed.",
+    "period": "2015"
+  },
+  {
+    "category": "Water",
+    "government_id": "city:tacoma",
+    "kind": "likely_error",
+    "measure_id": "sao_spending",
+    "note": "Tacoma's 2015 filing lists $3.3 billion for water. The next year it was $75 million. The State Auditor publishes the figure as filed.",
+    "period": "2015"
+  },
+  {
+    "category": "",
+    "government_id": "city:kahlotus",
+    "kind": "likely_error",
+    "measure_id": "sao_general_coverage",
+    "note": "Kahlotus filed no beginning or ending balances for 2024, so the zero shown by the State Auditor's tool is a missing entry, not an empty account.",
+    "period": "2024"
+  },
+  {
+    "category": "Storm drainage",
+    "government_id": "city:seattle",
+    "kind": "series_break",
+    "measure_id": "sao_spending",
+    "note": "Seattle's storm drainage and sewer amounts may be swapped. Drainage rose from $180 million in 2023 to $354 million in 2024 while sewer fell from $343 million to $168 million. Both amounts remain as filed.",
+    "period": "2024"
+  },
+  {
+    "category": "Sewer and reclaimed water",
+    "government_id": "city:seattle",
+    "kind": "series_break",
+    "measure_id": "sao_spending",
+    "note": "Seattle's storm drainage and sewer amounts may be swapped. Drainage rose from $180 million in 2023 to $354 million in 2024 while sewer fell from $343 million to $168 million. Both amounts remain as filed.",
+    "period": "2024"
+  },
+  {
+    "category": "Police and sheriff",
+    "government_id": "city:seattle",
+    "kind": "series_break",
+    "measure_id": "sao_spending",
+    "note": "Seattle reported $67 million for police administration (521.10) in 2017, $164 million in 2018 and $104 million in 2019. Part of the jump may be a change in reporting. The reason is unknown.",
+    "period": "2018"
+  }
+]

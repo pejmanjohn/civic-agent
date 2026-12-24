@@ -1,0 +1,10 @@
+---
+/* "Quote this answer": the words to paste, with the source and the address. */
+interface Props { text: string; id?: string }
+const { text, id = 'quote' } = Astro.props;
+---
+<div>
+  <h2 class="qa m" style="font-weight:800">Quote this answer</h2>
+  <blockquote class="cite" id={id} style="margin:16px 0 0">{text}</blockquote>
+  <button class="btn" type="button" data-copy={`#${id}`} style="margin-top:12px">Copy</button>
+</div>

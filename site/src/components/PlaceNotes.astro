@@ -1,0 +1,11 @@
+---
+/* Cautions, right beside the number they are about. */
+import { rich } from '../lib/text.ts';
+interface Props { notes: string[] }
+const { notes } = Astro.props;
+---
+{notes.length > 0 && <ul class="cautions">{notes.map((n) => <li set:html={rich(n)} />)}</ul>}
+<style>
+  .cautions { margin-top: 14px; border-left: 5px solid var(--mid); padding-left: 14px; font-size: 15px; line-height: 1.45; max-width: 44em; }
+  .cautions li + li { margin-top: 8px; }
+</style>

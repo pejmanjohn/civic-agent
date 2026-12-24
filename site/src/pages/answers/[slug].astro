@@ -1,0 +1,7 @@
+---
+import AnswerPage from '../../components/AnswerPage.astro';
+import { answers, type Answer } from '../../data.ts';
+export const getStaticPaths = () => answers().map((a) => ({ params: { slug: a.slug }, props: { a } }));
+interface Props { a: Answer }
+---
+<AnswerPage a={Astro.props.a} />

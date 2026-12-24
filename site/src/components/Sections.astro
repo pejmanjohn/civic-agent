@@ -1,0 +1,17 @@
+---
+/* A few of the small questions inside a long answer, each with its own answer and a link to it. */
+import type { Answer } from '../data.ts';
+import { sections } from '../lib/layout.ts';
+import { rich } from '../lib/text.ts';
+interface Props { a: Answer; /** Their short names in the page's contents list. One that is gone is left out. */ names: string[] }
+const { a, names } = Astro.props, all = sections(a), found = names.flatMap((n) => all.find((s) => s.contents === n && s.answer) ?? []);
+if (found.length < names.length) console.warn(`${a.slug} has no section called ${names.filter((n) => !found.some((s) => s.contents === n)).join(' or ')}`);
+---
+{found.length > 0 && <ul class="inside">{found.map((s) => <li><a href={`/answers/${a.slug}#${s.id}`}><span class="q">{s.heading}</span> <b>{s.answer!.map((p) => <Fragment set:html={rich(p.text)} />)}</b></a></li>)}</ul>}
+<style>
+  .inside { margin-top: 22px; border-bottom: 1px solid var(--line); }
+  .inside li { border-top: 1px solid var(--line); }
+  .inside a { display: block; padding-block: 11px; text-decoration: none; line-height: 1.4; }
+  .inside a:hover .q { text-decoration: underline; text-underline-offset: .2em; }
+  .inside b { font-weight: 700; }
+</style>

@@ -1,0 +1,15 @@
+Is violent crime getting worse?	answer	is-crime-going-up
+Stolen cars in Tacoma in 2023	city:tacoma	crime_nibrs	Motor vehicle theft	2023
+How many murders in Spokane?	city:spokane	crime_nibrs	Murder
+How are our kids doing on tests?	answer	are-students-doing-better
+How many people sleep outside in King County?	county:king	homeless_pit	Unsheltered
+Washington state debt in 2024	wa	debt_total		FY2024
+King County hourly wages	county:king	median_hourly_wage
+tax exemptions in Washington	wa	tax_break_state_savings
+What did Washington pay Microsoft?	vendor	MICROSOFT CORPORATION
+How much to replace the Interstate Bridge?	wa	ibr_cost	I-5 Interstate Bridge, full five miles
+Which school levies did voters reject?	query	school_ballot_passed
+How many people died in car crashes last year?	wa	traffic_deaths
+Tacoma schools attendance	school:27010	student_attendance
+Does higher spending mean fewer homeless people?	answer	homelessness-spending
+state lawsuit payouts in FY2022	wa	lawsuit_payouts		FY2022

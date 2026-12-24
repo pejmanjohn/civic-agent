@@ -1,0 +1,90 @@
+[
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "debt_limit",
+    "note": "A constitutional amendment changed the rate and moved from a three-year to a six-year average of revenues.",
+    "period": "FY2015"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "debt_limit",
+    "note": "The statutory limit changed to match the constitutional limit.",
+    "period": "FY2010"
+  },
+  {
+    "category": "General obligation bonds",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "debt_total",
+    "note": "Schedule 10 reports the carrying amount. Note 7 reports $25,403,068,000 in principal separately from premiums and accreted interest.",
+    "period": "FY2026"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "debt_total",
+    "note": "Schedule 10 totals $36.001 billion. The financial overview reports $36.000 billion with premiums shown separately. Both tables round to millions.",
+    "period": "FY2026"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "debt_income_share",
+    "note": "OFM used 2025 income because 2026 income was unavailable.",
+    "period": "FY2026"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "debt_total",
+    "note": "GASB 96 added technology subscription obligations.",
+    "period": "FY2023"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "debt_per_person",
+    "note": "GASB 96 added technology subscription obligations.",
+    "period": "FY2023"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "debt_income_share",
+    "note": "GASB 96 added technology subscription obligations.",
+    "period": "FY2023"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "debt_total",
+    "note": "GASB 87 changed lease reporting. The balance now includes leases shown separately.",
+    "period": "FY2022"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "debt_per_person",
+    "note": "GASB 87 changed lease reporting. The balance now includes leases shown separately.",
+    "period": "FY2022"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "debt_income_share",
+    "note": "GASB 87 changed lease reporting. The balance now includes leases shown separately.",
+    "period": "FY2022"
+  }
+]

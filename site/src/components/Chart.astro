@@ -1,0 +1,34 @@
+---
+/* Any chart, with everything the design asks for under it: the note, the source, what it leaves
+   out, and the numbers as a table. */
+import { chartHtml, chartTable, describe, tableHtml, type Chart } from '../charts/index.ts';
+import { load, source } from '../data.ts';
+import type { Shapes } from '../charts/index.ts';
+import Pace from './Pace.astro';
+import { dateWords } from '../lib/format.ts';
+import { rich } from '../lib/text.ts';
+interface Props {
+  chart: Chart;
+  /** Hide the title when a heading right above says the same thing. Screen readers still get it. */
+  title?: boolean;
+  /** Opens under the chart. For pages with no section of their own for this. */
+  leavesOut?: string[];
+  id?: string;
+  /** Shorter, for a chart inside a small item. */
+  small?: boolean;
+}
+const { title = true, leavesOut, id, small = false } = Astro.props, chart: Chart = small ? { ...Astro.props.chart, compact: true } : Astro.props.chart;
+const from = [...new Set([...(chart.source_ids ?? []), ...(chart.result?.source_ids ?? [])])].map(source);
+const shapes = chart.kind === 'map' ? load<Shapes>('map.json') : undefined;
+---
+<figure class:list={['fig', small && 'small']} id={id}>
+  <figcaption class:list={[!title && 'sr']}><Fragment set:html={rich(chart.title)} /></figcaption>
+  {chart.kind === 'pace' ? <Pace chart={chart} /> : <div class="plot" data-chart={chart.kind} role="group" aria-label={describe(chart)} set:html={chartHtml(chart, shapes)} />}
+  <slot name="under" />
+  <div class="src">
+    {chart.note && <p set:html={rich(chart.note)} />}
+    {from.length > 0 && <p>{from.length > 1 ? 'Sources' : 'Source'}: {from.map((s, i) => <>{i > 0 && ' '}<a href={`/sources/${s.id}`}>{s.title}</a>, data through {dateWords(s.data_through)}.</>)}</p>}
+    {leavesOut && <details><summary>What it leaves out</summary><ul>{leavesOut.map((t) => <li set:html={rich(t)} />)}</ul></details>}
+    <details><summary>See the numbers</summary><div class="tbl" role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
+  </div>
+</figure>

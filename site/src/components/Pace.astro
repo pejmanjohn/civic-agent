@@ -1,0 +1,17 @@
+---
+/* Money over time, with the control that takes prices and then people out of it. Chart.astro uses this
+   for kind "pace". Without JavaScript the control is not there and the reader sees dollars as spent. */
+import { describe, type Chart } from '../charts/index.ts';
+import { modes } from '../charts/pace-math.ts';
+import { paceChart } from '../charts/pace.ts';
+interface Props { chart: Chart }
+const { chart } = Astro.props, views = modes(chart), name = `dollars-${chart.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`;
+---
+<div data-pace>
+  {views.length > 1 && <form class="modes"><fieldset class="choice"><legend class="sr">Show the money</legend>
+    {views.map((m, i) => <label><input type="radio" name={name} value={m.id} checked={i === 0} />{m.label}</label>)}</fieldset></form>}
+  <div class="plot" data-chart="pace" role="group" aria-label={describe(chart)} set:html={paceChart(chart)} />
+  <script type="application/json" set:html={JSON.stringify(chart).replaceAll('<', '\\u003c')} is:inline />
+</div>
+<noscript><style is:inline>.modes { display: none }</style></noscript>
+<script>import '../scripts/pace.ts';</script>

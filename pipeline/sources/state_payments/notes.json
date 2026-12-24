@@ -1,0 +1,4330 @@
+[
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_total",
+    "note": "The downloadable workbook leaves out some commission payments shown on the Fiscal WA dashboard. This figure follows the workbook.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Seattle-King County Health Department",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Washington State Consolidated Technology Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "DSHS Economic Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2014"
+  },
+  {
+    "category": "North Sound Regional Support Network",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Greater Columbia Behavioral Health (HEAL…)",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "King County Natural Resources",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Snohomish County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Commerce general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Pierce County Budget and Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Spokane Public School District 81",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Employment Security general fund",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Public Hospital District 1, Skag…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Office of Administrative Hearings",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2014"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_total",
+    "note": "The downloadable workbook leaves out some commission payments shown on the Fiscal WA dashboard. This figure follows the workbook.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Seattle-King County Health Department",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2015"
+  },
+  {
+    "category": "North Sound Regional Support Network",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Washington State Consolidated Technology Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Greater Columbia Behavioral Health (HEAL…)",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "DSHS Economic Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Pasco School District 1",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Central Puget Sound Transit Authority",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Natural Resources deposit account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Spokane Public School District 81",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Snohomish County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Fish and Wildlife general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Employment Security general fund",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Commerce general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Washington State University",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Pierce County Budget and Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Public Hospital District 1, Skag…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Stillaguamish Tribe of Indians",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2015"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2015"
+  },
+  {
+    "category": "USDA FOREST SERVICE",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a federal government recipient.",
+    "period": "FY2015"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_total",
+    "note": "The downloadable workbook leaves out some commission payments shown on the Fiscal WA dashboard. This figure follows the workbook.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Public Partnerships",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2016"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2016"
+  },
+  {
+    "category": "North Sound Regional Support Network",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Greater Columbia Behavioral Health (HEAL…)",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "DSHS Economic Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Commerce general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Stillaguamish Tribe of Indians",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Snohomish County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "King County Natural Resources",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Central Puget Sound Transit Authority",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Spokane Public School District 81",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Pierce County Budget and Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Fish and Wildlife general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "King County Public Hospital District…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Public Hospital District 1, Skag…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Spokane County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2016"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2016"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_total",
+    "note": "The downloadable workbook leaves out some commission payments shown on the Fiscal WA dashboard. This figure follows the workbook.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Public Partnerships",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2017"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2017"
+  },
+  {
+    "category": "North Sound Regional Support Network",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Greater Columbia Behavioral Health (HEAL…)",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "DSHS Economic Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Central Puget Sound Transit Authority",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Great Rivers Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Kennewick School District 17",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Stillaguamish Tribe of Indians",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Fish and Wildlife general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Health Care Authority administrative accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Central Valley School District 356",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Spokane County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Seattle solid waste utility",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Public Hospital District 1, Skag…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Commerce general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "City of Spokane",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2017"
+  },
+  {
+    "category": "Public Partnerships",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2018"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2018"
+  },
+  {
+    "category": "North Sound Regional Support Network",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "DSHS Economic Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Greater Columbia Behavioral Health (HEAL…)",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Great Rivers Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Kennewick School District 17",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Central Valley School District 356",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Stillaguamish Tribe of Indians",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Commerce general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "US DISTRICT COURT CLERK",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a federal government recipient.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Health Care Authority administrative accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Spokane County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Natural Resources deposit account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Central Puget Sound Transit Authority",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Department of Health grants",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Greater Columbia Behavioral Health (HLTH)",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Employment Security general fund",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Recreation and Conservation Funding Board capital projects",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Public Hospital District 1, Skag…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2018"
+  },
+  {
+    "category": "DSHS FSO interagency account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2018"
+  },
+  {
+    "category": "Health Care Authority",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "state_payments_agency",
+    "note": "The authority took over behavioral health purchasing duties from Social and Health Services in July 2018.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Social and Health Services",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "state_payments_agency",
+    "note": "Behavioral health and child welfare duties moved to other agencies in July 2018.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "state_payments_agency",
+    "note": "This agency took over early learning and child welfare duties in July 2018.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Public Partnerships",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2019"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2019"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "North Sound Regional Support Network",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2019"
+  },
+  {
+    "category": "DSHS FSO interagency account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "DSHS Economic Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Great Rivers Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Stillaguamish Tribe of Indians",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Greater Columbia Behavioral Health (HEAL…)",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "City of Spokane",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Commerce general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Spokane County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Public Hospital District 1, Skag…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Fish and Wildlife general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Department of Health grants",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Swinomish Indian Tribal Community",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Greater Columbia Behavioral Health (HLTH)",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Employment Security general fund",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Kennewick School District 17",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "state_payments_agency",
+    "note": "Juvenile justice duties moved here from Social and Health Services in July 2019.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Public Partnerships",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2020"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Department of Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "DSHS Economic Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Seattle Department of Transportation",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Stillaguamish Tribe of Indians",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Office of Financial Management enterprise systems fee",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Great Rivers Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "DSHS FSO interagency account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Fish and Wildlife general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Swinomish Indian Tribal Community",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Washington State Community Colleges District 17",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Commerce general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Department of Health grants",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Pasco School District 1",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2020"
+  },
+  {
+    "category": "Public Partnerships",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Department of Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Enterprise Services administrative services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Submittable Holdings",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "Commerce used this contractor to help distribute grants. The amount can include money for grant recipients.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Washington State Department of Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Department of Health grants",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Seattle Department of Transportation",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Kennewick School District 17",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "King County Housing and Community Development",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Stillaguamish Tribe of Indians",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Snohomish County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "King County Natural Resources",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2021"
+  },
+  {
+    "category": "DSHS Economic Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Superintendent of Public Instruction general fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Office of Financial Management enterprise systems fee",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Office of Administrative Hearings",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Swinomish Indian Tribal Community",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Natural Resources deposit account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Central Valley School District 356",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Health Care Authority administrative accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Pierce County Housing Programs",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Pierce County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2021"
+  },
+  {
+    "category": "Public Partnerships",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Public Partnerships",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "state_payments_vendor",
+    "note": "Home care payroll began moving to Consumer Direct Care Network Washington during this year.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Consumer Direct Care Network Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Consumer Direct Care Network Washington",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "state_payments_vendor",
+    "note": "Home care payroll moved to this employer. Earlier records include payments to Public Partnerships.",
+    "period": "FY2022"
+  },
+  {
+    "category": "King County Housing and Community Development",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Department of Health grants",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2022"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Department of Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Snohomish County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Pierce County Housing Programs",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Seattle solid waste utility",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Office of Financial Management core financial systems",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Federal Way Public Schools",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Tacoma-Pierce County Health Department",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2022"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Office of Administrative Hearings",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Spokane County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Superintendent of Public Instruction general fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Clark County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Office of Financial Management enterprise systems fee",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Evergreen School District 114",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2022"
+  },
+  {
+    "category": "King County Natural Resources",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Spokane Public School District 81",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Spokane Regional Health District",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Seattle Department of Transportation",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Stillaguamish Tribe of Indians",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2022"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Fish and Wildlife general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "DSHS Aging and Adult Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Consumer Direct Care Network Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Department of Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2023"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "King County Housing and Community Development",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Snohomish County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Submittable Holdings",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "Commerce used this contractor to help distribute grants. The amount can include money for grant recipients.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Evergreen School District 114",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2023"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "DSHS Aging and Adult Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges, Fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "DSHS FSO interagency account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Spokane County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Seattle solid waste utility",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Office of Financial Management enterprise systems fee",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Fish and Wildlife general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Clark County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Pierce County Housing Programs",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "City of Pasco",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Seattle Department of Transportation",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Office of Administrative Hearings",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Commerce general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Pierce County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Superintendent of Public Instruction general fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Recreation and Conservation Funding Board capital projects",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Spokane Regional Health District",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Consumer Direct Care Network Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Washington State Department of Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2024"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Department of Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "King County Natural Resources",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2024"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "US DISTRICT COURT CLERK",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a federal government recipient.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Seattle Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Snohomish County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "DSHS Aging and Adult Services headquarters",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Washington State Housing Finance Commission",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the commission as a public body.",
+    "period": "FY2024"
+  },
+  {
+    "category": "King County Housing and Community Development",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Consolidated Technology Services account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Superintendent of Public Instruction general fund 001",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "City of Spokane",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Office of Financial Management core financial systems",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "University of Washington grant and contract accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Office of Financial Management enterprise systems fee",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Spokane County Community Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Public Hospital District 1 of Ki…",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Pierce County Human Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2024"
+  },
+  {
+    "category": "Consumer Direct Care Network Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2025"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "state_payments_vendor",
+    "note": "Payments under this name rose as separate county department names declined. Avoid treating this name alone as the county total.",
+    "period": "FY2025"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Department of Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Washington State Consolidated Technology Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "City of Seattle",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Snohomish County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Office of Financial Management core financial systems",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Pierce County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Washington State Housing Finance Commission",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the commission as a public body.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Natural Resources deposit account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Washington State Department of Social and Health Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "King County Finance",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Washington State Department of Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Consolidated Technology Services allocations",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Fish and Wildlife general account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Employment Security general fund",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Quinault Indian Nation",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "City of Pasco",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "King County Housing and Community Development",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Pasco School District 1",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Office of Financial Management enterprise systems fee",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "King County Public Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Clark County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Recreation and Conservation Funding Board capital projects",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Health Care Authority administrative accounting",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2025"
+  },
+  {
+    "category": "Consumer Direct Care Network Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2026"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Department of Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Department of Revenue non-tax payments",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Washington State Consolidated Technology Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Snohomish County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Pierce County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Office of Financial Management",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "City of Seattle",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Washington State Department of Social and Health Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "City of Tacoma",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Clark County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Bethel School District 403",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Washington State Department of Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Employment Security general fund",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Washington State Housing Finance Commission",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the commission as a public body.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Lummi Indian Business Council",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Whatcom County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Puget Sound Educational Service District 121",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a public education recipient. Fiscal WA excludes regular state school apportionments.",
+    "period": "FY2026"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Department of Health grants",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Puyallup Tribal Health Authority",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a tribal recipient. The payment record does not show how it spent the money.",
+    "period": "FY2026"
+  },
+  {
+    "category": "Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_agency",
+    "note": "The first five months include $1.20 billion paid into a state self-insurance account.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Consumer Direct Care Network Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name covers home care payroll services. The amount may include money paid to individual workers.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Enterprise Services self-insurance claims",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "King County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Washington State Department of Health",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Office of Financial Management",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "U.S. Bank purchasing card program",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "The card program handles purchases for many agencies. Its total includes purchases from other sellers.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Washington State Consolidated Technology Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "University of Washington",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This is a payment to a public university. Fiscal WA excludes payments made by universities.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Washington Health Benefit Exchange",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "State law establishes the exchange as a public-private partnership separate from the state.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Attorney General legal services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Snohomish County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Department of Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "City of Seattle",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Pierce County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Natural Resources deposit account",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "State Board for Community and Technical Colleges",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Washington State Department of Social and Health Services",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Kitsap County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Spokane County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Clark County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Correctional Industries",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Department of Revenue excise tax",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "North Sound Behavioral Health Organization",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Thurston County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Enterprise Services risk management division",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Whatcom County",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This payment goes to a local public body. The recipient may use it to pay others.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Enterprise Services office facilities",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Enterprise Services motor transport",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Department of Health grants",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "Enterprise Services consolidated mail",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  },
+  {
+    "category": "State Patrol general fund",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "state_payments_vendor",
+    "note": "This name identifies a state agency or account. Payments can move money within state government.",
+    "period": "FY2027"
+  }
+]

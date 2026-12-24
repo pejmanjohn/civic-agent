@@ -1,0 +1,6 @@
+---
+/* A blank inside a question that the reader can change. Wire it with combo() and keep: true. */
+interface Props { id: string; value: string; label: string }
+const { id, value, label } = Astro.props;
+---
+<span class:list={['combo', 'blank', value.length > 15 && 'long']}><span class="ghost" aria-hidden="true">{value}</span><input id={id} type="text" size="1" value={value} aria-label={label} readonly /></span>

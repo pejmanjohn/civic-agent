@@ -1,0 +1,257 @@
+---
+/* The state's money on one page, for someone who has never looked. One ledger all the way down: the
+   audited yearly reports. Budgets come last, and are called budgets. */
+import { site } from '../../site.config.ts';
+import { answerParts, drawn } from '../answers.ts';
+import type { Chart as Spec } from '../charts/index.ts';
+import AskAI from '../components/AskAI.astro';
+import Chart from '../components/Chart.astro';
+import MoneyBar from '../components/MoneyBar.astro';
+import QA from '../components/QA.astro';
+import Quote from '../components/Quote.astro';
+import Related from '../components/Related.astro';
+import { answer, source } from '../data.ts';
+import Page from '../layouts/Page.astro';
+import { dateWords, exact, words } from '../lib/format.ts';
+import {
+  BUYS, TAX, at, debt, debtShare, few, growth, income, limitUsed, measure, named, owed, part, parts, people, percent, prices, revenue, savings, series, spending, staff, taxHere, taxPerPerson, taxRank, taxThere, taxes, years,
+} from '../lib/state-data.ts';
+import { fill, rich } from '../lib/text.ts';
+
+const all = years(spending), first = all[0], last = all.at(-1)!, total = spending.periods[last].display!, pop = at(people, last);
+const ending = (y: string) => `June ${y.slice(2)}`, each = (v: number) => words(v / pop, 'usd_per_person');
+const each1000 = (v: number) => words(Math.round(v / 100) * 100, 'usd_per_person');
+
+/* ---------- the lead ---------- */
+const buys = parts(spending, last), two = buys.slice(0, 2), bothShare = ((two[0].value + two[1].value) / at(spending, last)) * 100;
+if (two.map((p) => p.name).join() !== 'Human services,Education') throw new Error('The two largest parts of state spending changed. Rewrite the lead on /state.');
+const lead = [{ text: total, n: true }, { text: `, or about ${each1000(at(spending, last) / pop)} for each person who lives here.` }];
+const bar = {
+  total: at(spending, last), caption: `The width of this page is **${total}**, everything the state spent from July ${Number(last.slice(2)) - 1} to ${ending(last)}. Human services and education are blue.`,
+  slices: two.map((p) => ({ value: p.value, label: named(BUYS, p.name), answer: true, tip: [exact(p.value), named(BUYS, p.name), `${percent((p.value / at(spending, last)) * 100)} of the width`] })),
+};
+const leftOf = (i: number) => (buys.slice(0, i).reduce((n, p) => n + p.value, 0) / at(spending, last)) * 100;
+const other = at(spending, last) - two[0].value - two[1].value;
+const hero = { ...bar, slices: [...bar.slices, { value: other, label: 'Everything else', tip: [exact(other), 'Everything else', 'Roads, debt, natural resources, buildings and running the government'] }] };
+
+/* ---------- what it buys ---------- */
+const bought: Spec = { kind: 'shares', unit: 'usd', title: `What the state spent, ${last}`, noun: 'Part', source_ids: ['state_history'], series: [{ name: 'Spent', points: few(buys, 7, BUYS, 'Everything else', 2) }] };
+
+/* ---------- is that a lot ---------- */
+const longView: Spec = {
+  kind: 'pace', unit: 'usd', title: `State spending each fiscal year, ${first} to ${last}`, source_ids: ['state_history', 'prices_and_incomes'],
+  series: [series('State spending', spending)], prices: series('Prices', prices, first), people: series('People', people, first),
+};
+const needed = at(spending, first) * (at(prices, last) / at(prices, first)) * (pop / at(people, first)), beyond = at(spending, last) - needed;
+const slice = (y: string) => (at(spending, y) / at(income, y)) * 100, high = all.reduce((a, y) => (slice(y) > slice(a) ? y : a)), low = all.reduce((a, y) => (slice(y) < slice(a) ? y : a));
+const perPerson = ((at(income, last) / pop) / (at(income, first) / at(people, first)) - 1) * 100;
+const one = (v: number) => `${v.toFixed(1)}%`;
+const ofIncome: Spec = {
+  kind: 'lines', unit: 'count', suffix: '%', title: "State spending as a share of residents' total income", noun: 'Fiscal year', source_ids: ['state_history', 'prices_and_incomes'],
+  series: [{ name: 'Share of income', points: all.map((y) => ({ label: y, value: Math.round(slice(y) * 10) / 10 })) }],
+};
+
+/* ---------- what grew ---------- */
+const then = parts(spending, first), priceGrowth = growth(prices, first, last), popGrowth = growth(people, first, last);
+const grewBy = (name: string) => (part(spending, last, name).value / part(spending, first, name).value - 1) * 100;
+const added = at(spending, last) - at(spending, first), fromHuman = ((part(spending, last, 'Human services').value - part(spending, first, 'Human services').value) / added) * 100;
+const whatGrew: Spec = {
+  kind: 'grew', unit: 'usd', title: `Growth in each part of state spending, ${first} to ${last}`, ref: { value: priceGrowth, label: `Prices rose ${percent(priceGrowth)}` }, source_ids: ['state_history', 'prices_and_incomes'],
+  note: `The population also grew ${percent(popGrowth)} in these years.`,
+  series: [first, last].map((y, i) => ({ name: y, points: (i ? buys : then).map((p) => ({ label: named(BUYS, p.name), value: p.value })) })),
+};
+
+/* ---------- where it comes from ---------- */
+const comes = parts(revenue, last), taxShare = (part(revenue, last, 'Taxes').value / at(revenue, last)) * 100, federal = (part(revenue, last, 'Federal grants').value / at(revenue, last)) * 100;
+const FROM: Record<string, string> = { Taxes: 'State taxes', 'Federal grants': 'The federal government', 'Charges and miscellaneous revenue': 'Charges for services and other income', 'Licenses, permits, and fees': 'Licenses, permits and fees', 'Investment income or loss': 'Investments' };
+const income1: Spec = { kind: 'shares', unit: 'usd', title: `Where the state's ${revenue.periods[last].display} came from, ${last}`, noun: 'Source', source_ids: ['state_history'], note: 'Borrowed money is not counted here.', series: [{ name: 'Revenue', points: few(comes, 5, FROM, 'Everything else', 1) }] };
+const kinds = parts(taxes, last), salesShare = (part(taxes, last, 'Retail sales and use').value / at(taxes, last)) * 100;
+const plainTaxes = kinds.filter((p) => p.name !== 'Other taxes'), byTax: Spec = {
+  kind: 'bars', unit: 'usd', title: `State taxes by kind, ${last}`, noun: 'Tax', measure: last, source_ids: ['state_history'],
+  series: [{ name: 'Collected', points: [...few(plainTaxes, 7, TAX, 'x', 1).slice(0, 7), { label: 'All other taxes', value: at(taxes, last) - plainTaxes.slice(0, 7).reduce((n, p) => n + p.value, 0) }] }],
+};
+const taxYears = years(taxHere), taxYear = taxYears.at(-1)!, rank = at(taxRank, taxYear), above = at(taxHere, taxYear) > at(taxThere, taxYear), lastAbove = taxYears.filter((y) => at(taxHere, y) > at(taxThere, y)).at(-1)!;
+const salesRank = part(taxRank, taxYear, 'General sales and gross receipts').value;
+const nth = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
+const burden: Spec = {
+  kind: 'lines', unit: 'usd', title: 'State and local taxes for every $1,000 of income', noun: 'Fiscal year', lead: 'Washington', source_ids: ['tax_comparison'],
+  note: 'State and local taxes together, including what businesses and visitors pay. No figures for 2001 or 2003.',
+  series: [series('Washington', taxHere), series('United States', taxThere)],
+};
+
+/* ---------- savings, debt and staff ---------- */
+const saved = years(savings), most = saved.reduce((a, y) => (at(savings, y) > at(savings, a) ? y : a)), least = saved.reduce((a, y) => (at(savings, y) < at(savings, a) ? y : a));
+const fund: Spec = { kind: 'columns', unit: 'usd', title: 'In the rainy day fund each June', noun: 'Fiscal year', source_ids: ['state_history'], series: [{ name: 'Balance', points: series('', savings).points.map((p) => ({ ...p, highlight: p.label === last })) }] };
+const debtYears = years(debtShare), debtHigh = debtYears.reduce((a, y) => (at(debtShare, y) > at(debtShare, a) ? y : a)), usedHigh = years(limitUsed).reduce((a, y) => (at(limitUsed, y) > at(limitUsed, a) ? y : a));
+const debtLine: Spec = { kind: 'lines', unit: 'count', suffix: '%', title: "State debt as a share of residents' total income", noun: 'Fiscal year', source_ids: ['state_debt'], series: [series('Debt', debtShare)] };
+const perThousand = (y: string) => (at(staff, y) / at(people, y)) * 1000, staffYears = years(staff), staffLow = staffYears.reduce((a, y) => (perThousand(y) < perThousand(a) ? y : a));
+const crew: Spec = { kind: 'lines', unit: 'count', title: 'State jobs for every 1,000 residents', noun: 'Fiscal year', source_ids: ['state_history', 'prices_and_incomes'], note: 'Counted as full-time jobs, so two half-time jobs are one. Teachers and other local school staff are not included.', series: [{ name: 'State jobs', points: staffYears.map((y) => ({ label: y, value: Math.round(perThousand(y) * 10) / 10 })) }] };
+
+/* ---------- the budget, which is a plan ---------- */
+const budget = answer('state-budget-what-it-pays-for'), gap = answer('why-washington-has-a-deficit'), f = budget.figures;
+const plan = measure('operating_budget', 'operating_total_proposed').periods, next = Object.keys(plan).at(-1)!;
+const says = (a: typeof gap, i: number) => fill(a.body.flatMap((b) => ('text' in b ? [b.text] : []))[i], a.figures);
+const proposed = dateWords(source('state_operating_budget').data_through);
+const [startsOn, endsOn] = f.total.period.split(' to ');
+
+const quote = `What does Washington State spend in a year? ${lead.map((p) => p.text).join('')} Source: ${source('state_history').title}, ${last}. Worked out by ${site.name}: ${site.address}/state`;
+const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', 'What grew'], ['from', 'Where it comes from'], ['put-by', 'Savings, debt and staff'], ['fight', 'The deficit'], ['works', 'How a budget works']];
+---
+<Page title="What Washington State spends" path="/state" description={`Washington State spent ${total} in the year ending ${ending(last)}, about ${each1000(at(spending, last) / pop)} for each resident. See what it buys, where it comes from, how it grew, and what the state saves and owes.`}>
+  <section aria-labelledby="lead-q">
+    <div class="wrap lead"><QA as="h1" id="lead-q" size="xl" question="What does Washington State spend in a year?" answer={lead} /></div>
+    <div class="hero">
+      <MoneyBar tall animate bar={hero}>
+        {two.map((p, i) => <span class="in" aria-hidden="true" style={`left:${leftOf(i).toFixed(2)}%;width:${((p.value / at(spending, last)) * 100).toFixed(2)}%`}>{p.name}<b>{p.display}</b></span>)}
+        <span class="in rest" aria-hidden="true" style={`left:${leftOf(2).toFixed(2)}%`}>Everything else<b>{words(other)}</b></span>
+      </MoneyBar>
+    </div>
+    <div class="wrap split intro">
+      <p class="dek">That is the year from July {Number(last.slice(2)) - 1} through {ending(last)}. It includes money the federal government sends for the state to spend. It does not include what cities, counties and school districts raise themselves.</p>
+      <nav aria-label="On this page"><ul>{jumps.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul></nav>
+    </div>
+  </section>
+
+  <div class="wrap stories">
+    <section class="story s12 split" id="buys">
+      <div>
+        <QA size="l" question="What does it buy?" answer={[{ text: 'Mostly human services and education. They take ' }, { text: percent(bothShare), n: true }, { text: ' of it.' }]} />
+        <p class="dek gap">The agency with the largest budget is the Health Care Authority, which runs Apple Health, Washington's Medicaid program. Public schools are next. Then comes Social and Health Services, which mostly pays for long-term care, help for people with disabilities and state psychiatric hospitals.</p>
+        <p class="links"><a class="more" href="/answers/state-budget-what-it-pays-for">What each agency gets</a><a class="more" href="/payments">Who the money goes to</a></p>
+      </div>
+      <Chart chart={bought} />
+    </section>
+
+    <section class="story s12" id="a-lot">
+      <QA class="cap" size="l" question="Is that a lot?" answer={[{ text: 'It is ' }, { text: words(Math.abs(beyond)), n: true }, { text: beyond > 0 ? ` more than prices and population explain since ${first}.` : ` less than it takes to keep up with prices and population since ${first}.` }]} />
+      <Chart chart={longView} />
+    </section>
+
+    <section class="story s12 split">
+      <div>
+        <QA size="l" question="Is it growing faster than what people earn?" answer={[{ text: slice(last) - slice(first) > 1 ? 'Yes. It now equals ' : 'Hardly. It equals ' }, { text: one(slice(last)), n: true }, { text: ` of all income here. In ${first} it was ${one(slice(first))}.` }]} />
+        <p class="dek gap">Income per person rose {percent(perPerson)} in these years, and prices rose {percent(growth(prices, first, last))}. So the state could spend more after inflation and still match about the same share of what people make. The share has stayed between {one(slice(low))} and {one(slice(high))}.</p>
+      </div>
+      <Chart chart={ofIncome} />
+    </section>
+
+    <section class="story s12" id="grew">
+      <QA class="cap" size="l" question="What grew the most?" answer={[{ text: 'Human services, by far. They are ' }, { text: percent(fromHuman), n: true }, { text: ` of the whole increase since ${first}.` }]} />
+      <p class="dek gap">General government grew faster in percent, up {percent(grewBy('General government'))}, but it started small. It includes the Department of Commerce, which hands out grants for things such as housing. Education grew {percent(grewBy('Education'))}. The report does not say how much of each rise came from more people served, higher prices or new programs.</p>
+      <Chart chart={whatGrew} />
+    </section>
+  </div>
+
+  <section class="field" id="from" aria-labelledby="from-h">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <QA id="from-h" size="l" question="Where does the money come from?" answer={[{ text: 'State taxes bring in ' }, { text: percent(taxShare), n: true }, { text: `. The federal government sends ${percent(federal)}.` }]} />
+          <p class="dek gap">Most of the federal money in the state's main account comes from the U.S. Department of Health and Human Services. It shares the cost of Medicaid with the state.</p>
+          <p class="links"><a class="more" href="/answers/where-state-money-comes-from">More about where it comes from</a></p>
+        </div>
+        <Chart chart={income1} />
+      </div>
+      <div class="pair">
+        <section>
+          <QA question="Which tax raises the most?" answer={[{ text: 'The sales tax, with ' }, { text: percent(salesShare), n: true }, { text: ' of state taxes.' }]} />
+          <Chart chart={byTax} />
+        </section>
+        <section>
+          <QA question="Are taxes here higher than in other states?" answer={[{ text: above ? 'Yes, for our incomes. ' : 'Not for our incomes. ' }, { text: 'Washington ranked ' }, { text: nth(rank), n: true }, { text: ` in ${taxYear}.` }]} />
+          <Chart chart={burden} />
+          <p class="dek gap">{!above && `Washington was last above the national figure in ${lastAbove}. `}Per resident, it ranked {nth(at(taxPerPerson, taxYear))}. It leans hard on one kind of tax: for sales and business receipts, it ranked {nth(salesRank)} for our incomes.</p>
+        </section>
+      </div>
+      <p class="links"><a class="more" href="/answers/where-property-tax-goes">Where property tax goes</a><a class="more" href="/answers/who-raised-my-property-tax">Who raised it</a></p>
+    </div>
+  </section>
+
+  <div class="wrap stories" id="put-by">
+    <section class="story s4">
+      <QA question="How much has it saved?" answer={[{ text: savings.periods[last].display!, n: true }, { text: ` in the rainy day fund, or ${each(at(savings, last))} for each resident.` }]} />
+      <p class="tell">The most in these years was {savings.periods[most].display} in {ending(most)}. The fund fell to {savings.periods[least].display} in {ending(least)}, when the state moved most of it out to pay for the pandemic.</p>
+      <Chart chart={fund} />
+    </section>
+    <section class="story s4">
+      <QA question="How much does it owe?" answer={[{ text: debt.periods[last].display!, n: true }, { text: `, or ${owed.periods[last].display} for each resident.` }]} />
+      <p class="tell">Measured against incomes, that is less than it was in {debtHigh}. The law limits payments on most state bonds. The state uses {percent(at(limitUsed, last))} of that limit, down from {percent(at(limitUsed, usedHigh))} in {usedHigh}. Since FY2022 the total also counts leases.</p>
+      <Chart chart={debtLine} />
+    </section>
+    <section class="story s4">
+      <QA question="Are there more state workers?" answer={[{ text: 'Yes. For every 1,000 residents there are ' }, { text: perThousand(last).toFixed(1), n: true }, { text: ` state jobs, about as many as in ${first}.` }]} />
+      <p class="tell">The state had {words(at(staff, last), 'count')} full-time jobs in {last}. That is {percent(growth(staff, first, last))} more than in {first}, and the population grew {percent(popGrowth)}. But the count for our size fell to {perThousand(staffLow).toFixed(1)} by {staffLow}, and jobs have grown faster than the population since. The largest group works in education, at places such as state colleges and universities.</p>
+      <Chart chart={crew} />
+    </section>
+  </div>
+
+  <section class="wrap" id="fight" aria-labelledby="fight-h">
+    <div class="story split">
+      <div>
+        <QA id="fight-h" size="l" question={gap.question} answer={answerParts(gap, true)} />
+        <p class="dek gap" set:html={rich(says(gap, 0))} />
+        <p class="links"><a class="btn" href={`/answers/${gap.slug}`}>Read the whole answer</a></p>
+      </div>
+      <Chart chart={drawn(gap, 'gap')} />
+    </div>
+  </section>
+
+  <section class="field" id="works" aria-labelledby="works-h">
+    <div class="wrap split">
+      <div>
+        <h2 class="qa l" id="works-h"><span class="q">How does a budget work?</span> <span class="a">It is a plan for two years, in three parts.</span></h2>
+        <p class="dek gap">Everything above is money already spent. A budget is what lawmakers allow agencies to spend. So its totals cover two years and do not match a year of spending.</p>
+      </div>
+      <dl class="rows facts">
+        <div><dt>Operating</dt><dd><b set:html={rich(f.total.display)} />. Day-to-day services such as health care, schools, colleges and prisons.</dd></div>
+        <div><dt>Transportation</dt><dd><b set:html={rich(f.roads.display)} />. Highways, ferries and most of the State Patrol.</dd></div>
+        <div><dt>Capital</dt><dd><b set:html={rich(f.building.display)} /> in new money. Buildings, including money for schools.</dd></div>
+        <div><dt>The years</dt><dd>These three run from {startsOn} through {endsOn}. Lawmakers often change them partway through. These totals include the changes from {dateWords('2026-04')}.</dd></div>
+        <div><dt>What is next</dt><dd>The governor proposed a budget for {next} on {proposed}. It is <span set:html={rich(plan[next].display!)} /> for day-to-day services. Lawmakers have not voted on it.</dd></div>
+        <div><dt>“General Fund”</dt><dd>The state's main account. When people say the budget is <span set:html={rich(f.general.display)} />, they mean this account's state money and a few related accounts. It leaves out federal money.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap split ends">
+    <div>
+      <h2 class="qa m"><span class="a">What this page leaves out</span></h2>
+      <ul class="rows">
+        <li>Parts of the state that pay their own way, such as the lottery, workers' compensation and the hospitals and dorms at state universities.</li>
+        <li>Money the state holds for others, such as pension funds. The debt total leaves out pensions too.</li>
+        <li>A closer look inside each part. The report has one line for all human services, from Medicaid to prisons, and one for all education.</li>
+        <li>What cities, counties and school districts spend from their own money. <a href="/places">Look up a place</a></li>
+      </ul>
+      <p class="note used">Sources: {['state_history', 'state_debt', 'prices_and_incomes', 'tax_comparison', 'state_operating_budget', 'state_outlook'].map((id) => source(id)).map((s, i) => <>{i > 0 && ', '}<a href={`/sources/${s.id}`}>{s.title}</a></>)}. The way the state counts leases and software changed in FY2022 and FY2023, which moved some amounts between lines. Prices are national consumer prices. FY2026 prices compare 11 months, because one month was never published.</p>
+    </div>
+    <Quote text={quote} />
+  </section>
+  <Related answers={['what-the-state-spends-more-on', 'taxes-and-paychecks', 'what-lawsuits-cost-the-state'].map(answer)} />
+  <AskAI questions={[...gap.ask_next.slice(0, 1), ...budget.ask_next.slice(0, 1), 'How has state debt per resident changed each year since FY2008?']} />
+</Page>
+
+<style>
+  .lead { padding-block: clamp(14px, 2vw, 30px) 0; }
+  .lead :global(.qa) { max-width: 15em; }
+  .hero :global(.width) { padding-block: clamp(20px, 2.4vw, 34px) 10px; }
+  .in { position: absolute; z-index: 1; top: 0; pointer-events: none; padding: 12px 14px; font-size: 15px; line-height: 1.25; font-weight: 600; color: var(--on-blue); }
+  .in:first-of-type { padding-left: var(--gut); }
+  .in b { display: block; font: 800 clamp(20px, 1.8vw, 30px)/1.1 var(--head); letter-spacing: -.02em; }
+  .in.rest { color: var(--on-mid); }
+  .intro { padding-top: 24px; }
+  .intro nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .intro nav a { display: inline-block; padding-block: 4px; font-weight: 700; font-size: 16px; }
+  .stories, #fight, #from, #works, .story { scroll-margin-top: 16px; }
+  .gap { margin-top: 16px; }
+  .tell { margin-top: 10px; max-width: 38em; }
+  .cap { max-width: 22em; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px var(--col); margin-top: var(--band); }
+  .pair > * { padding-top: 16px; border-top: 5px solid var(--ink); min-width: 0; }
+  #fight { padding-bottom: var(--gap); }
+  .field .facts { font-size: 16px; }
+  .ends { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--col); padding-block: var(--gap) 0; }
+  .ends .rows { margin-top: 16px; }
+  .used { margin-top: 18px; }
+  @media (max-width: 960px) { .pair, .ends { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .in { padding: 9px 8px; font-size: 14px; } .in.rest { display: none; } }
+</style>

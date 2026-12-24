@@ -1,0 +1,338 @@
+[
+  {
+    "basis": "forecast",
+    "definition": "Cash forecast for the five Outlook funds. November 16, 2026. Excludes federal receipts. Positive changes increase expected revenue.",
+    "id": "erfc_revenue",
+    "label": "November 2026 revenue forecast",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Cash forecast for the five Outlook funds. November 16, 2026. Excludes federal receipts. Positive changes increase expected revenue.",
+    "id": "erfc_change",
+    "label": "Change from the September 2026 forecast",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "ERFC November 2026, tables 3.5 and 3.7. General Fund cash before other tax changes. The first payments are due in April 2029 (OFM Initiative 645 statement, page 2), so all 2027-29 receipts fall in FY2029. Do not add fiscal years to biennia. Table 3.9 combines later receipts with other taxes.",
+    "id": "erfc_individual_income_tax",
+    "label": "November revenue forecast for the tax on income over $1 million",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Tax on income over $1 million before the accompanying changes. Department of Revenue fiscal note for ESSB 6346 as passed, March 2026, ten-year analysis page 1. State funds only. These estimates predate the November forecast.",
+    "id": "dor_income_tax",
+    "label": "Income tax receipts in the March fiscal note",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Sales tax losses less net business and occupation tax gains. Positive amounts cost the state revenue. Excludes local taxes and Working Families Tax Credit payments. This does not estimate the effect of a court ruling. Department of Revenue fiscal note for ESSB 6346 as passed, March 2026, ten-year analysis page 1. State funds only. These estimates predate the November forecast.",
+    "id": "dor_tax_relief",
+    "label": "Net state revenue lost to other tax changes in ESSB 6346",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "DOR fiscal note for ESSB 6346, part II.C. Additional payments to eligible applicants. Excludes administration. The state counts these as spending, separate from lost tax revenue.",
+    "id": "dor_working_families_credit",
+    "label": "Additional Working Families Tax Credit payments",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Rounded estimate before the proposed changes. Includes costs OFM considers necessary. Shown as a positive funding need.",
+    "id": "ofm_shortfall",
+    "label": "Governor's approximate operating gap through FY2028",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Rounded chart amounts total $4.186 billion. They do not reconcile exactly to the $4 billion headline. They can overlap the legislative staff estimate.",
+    "id": "ofm_shortfall_costs",
+    "label": "Governor's estimated costs through FY2028",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Rounded savings and resources on page 11. Includes about $355 million for reserves.",
+    "id": "ofm_shortfall_actions",
+    "label": "Governor's proposed response through FY2028",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Money carried into the period. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_opening",
+    "label": "Opening balance (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Revenue before transfers and other resource changes. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_revenue",
+    "label": "Forecast revenue (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Includes transfers and adjustments. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_changes",
+    "label": "Other resource changes (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Already includes the opening balance. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_resources",
+    "label": "Available resources (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Spending before changes to maintain services or set new policy. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_base",
+    "label": "Base appropriations (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Additional costs or savings under current law. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_maintenance",
+    "label": "Cost changes to maintain services (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Net spending changes from policy decisions. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_policy",
+    "label": "Policy changes (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Reductions to spending for expected unused authority. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_reversions",
+    "label": "Expected unspent amounts (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "After expected unused authority. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_spending",
+    "label": "Net spending (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "A negative amount is a projected gap before counting the rainy day fund. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_ending",
+    "label": "Ending balance (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Budget Stabilization Account ending balance, held separately. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_rainy_day",
+    "label": "Rainy day fund (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Ending balance plus the rainy day fund, subject to rounding. ERFC's adopted four-year outlook for the 2026 supplemental, using February revenue projections. Covers Outlook funds.",
+    "id": "outlook_reserves",
+    "label": "Total reserves (April 2026 official outlook)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Money carried into the period. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_opening",
+    "label": "Opening balance (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Already includes the opening balance. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_resources",
+    "label": "Available resources (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Spending before changes to maintain services or set new policy. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_base",
+    "label": "Base appropriations (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Additional costs or savings under current law. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_maintenance",
+    "label": "Cost changes to maintain services (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Reductions to spending for expected unused authority. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_reversions",
+    "label": "Expected unspent amounts (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "After expected unused authority. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_spending",
+    "label": "Net spending (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "A negative amount is a projected gap before counting the rainy day fund. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_ending",
+    "label": "Ending balance (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Budget Stabilization Account ending balance, held separately. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_rainy_day",
+    "label": "Rainy day fund (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Ending balance plus the rainy day fund, subject to rounding. Preliminary Outlook funds scenario. Uses the November forecast and includes carryforward in the base. Excludes new policy.",
+    "id": "staff_reserves",
+    "label": "Total reserves (December 2026 legislative preview)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Money carried into the period. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_opening",
+    "label": "Opening balance (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Revenue before transfers and other resource changes. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_revenue",
+    "label": "Forecast revenue (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Already includes the opening balance. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_resources",
+    "label": "Available resources (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Spending before changes to maintain services or set new policy. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_base",
+    "label": "Base appropriations (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Changes to continue enacted programs in the next budget. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_carryforward",
+    "label": "Carryforward adjustments (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Additional costs or savings under current law. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_maintenance",
+    "label": "Cost changes to maintain services (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Net spending changes from policy decisions. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_policy",
+    "label": "Policy changes (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Reductions to spending for expected unused authority. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_reversions",
+    "label": "Expected unspent amounts (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "After expected unused authority. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_spending",
+    "label": "Net spending (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "A negative amount is a projected gap before counting the rainy day fund. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_ending",
+    "label": "Ending balance (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Budget Stabilization Account ending balance, held separately. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_rainy_day",
+    "label": "Rainy day fund (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "Ending balance plus the rainy day fund, subject to rounding. Governor's Outlook funds balance sheet after proposed changes. Includes projections beyond the proposed budget.",
+    "id": "governor_reserves",
+    "label": "Total reserves (December 2026 proposal)",
+    "source_id": "state_outlook",
+    "unit": "usd"
+  }
+]

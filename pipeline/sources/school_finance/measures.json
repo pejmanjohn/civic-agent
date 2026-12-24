@@ -1,0 +1,82 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "General fund spending divided by students. The general fund pays for running schools: staff, supplies, utilities, meals and bus service. It leaves out construction, bond payments, buying school buses and student club accounts. Divided by OSPI's total enrollment for the same year: average full-time-equivalent K-12 students, plus transition to kindergarten, Running Start, dropout reengagement, skill centers, students in state institutions and special education children from birth to five. That count is a few percent higher than K-12 enrollment, so dividing by K-12 enrollment gives a larger number. It includes state and federal money. Very small districts show very large figures. Not adjusted for inflation.",
+    "id": "school_spending_per_student",
+    "label": "Spending per student",
+    "source_id": "school_finance",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "General fund revenue divided by students, from all sources, including other financing sources such as loans and asset sales. Divided by OSPI's total enrollment for the same year: average full-time-equivalent K-12 students, plus transition to kindergarten, Running Start, dropout reengagement, skill centers, students in state institutions and special education children from birth to five. That count is a few percent higher than K-12 enrollment, so dividing by K-12 enrollment gives a larger number. ",
+    "id": "school_revenue_per_student",
+    "label": "Revenue per student",
+    "source_id": "school_finance",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "What the district reported spending from its general fund in the school year. The general fund pays for running schools: staff, supplies, utilities, meals and bus service. It leaves out construction, bond payments, buying school buses and student club accounts. Categories follow OSPI's activity groups. Teaching covers classroom teaching, extracurricular activities and payments to other districts. Student and teacher support covers counseling, health, libraries, safety, training and curriculum. Central administration covers the board, superintendent, business, personnel and public relations offices. A category can be negative when costs are charged to other programs.",
+    "id": "school_spending",
+    "label": "Total spending, general fund",
+    "source_id": "school_finance",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "The same general fund spending as Total spending, split by what the money bought instead of by activity. Categories follow the objects of expenditure in OSPI's accounting manual. Certificated staff are in jobs that require a state education certificate, such as teachers, principals and counselors. Classified staff are in jobs that do not. Purchased services covers contractors, utilities, insurance, rentals and similar costs. Add both salary lines and employee benefits to get the cost of pay and benefits. Starts in 2019-20.",
+    "id": "school_spending_by_type",
+    "label": "Spending by what it paid for, general fund",
+    "source_id": "school_finance",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Money the general fund took in during the school year, by source. State combines general and special purpose funding. Local property taxes here come mainly from the voter-approved enrichment levy. Levies for buildings and bonds go to other funds. The total includes loans, asset sales and transfers in, as OSPI's district totals do.",
+    "id": "school_revenue",
+    "label": "Total revenue, general fund",
+    "source_id": "school_finance",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Spending from all five governmental funds: general, capital projects, debt service, transportation vehicle and permanent. A building paid for with bonds counts once when it is built and again as the bonds are repaid, so do not read a multi-year sum as the cost of schooling. Student club accounts and trust funds are left out.",
+    "id": "school_spending_all_funds",
+    "label": "Total spending, including construction and debt",
+    "source_id": "school_finance",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Ending total fund balance of the general fund on August 31. It includes money that is restricted or set aside, so not all of it is free to spend. A negative figure means the fund ended the year in deficit.",
+    "id": "school_fund_balance",
+    "label": "Year-end savings, general fund",
+    "source_id": "school_finance",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "OSPI's total enrollment used for per-student finance. Average full-time-equivalent K-12 students plus transition to kindergarten, Running Start, dropout reengagement, skill centers, state institutions and special education children from birth to five. A half-time student counts as half, except that the youngest special education children are counted by head.",
+    "id": "school_enrollment",
+    "label": "Students, as counted for per-student figures",
+    "source_id": "school_finance",
+    "unit": "students"
+  },
+  {
+    "basis": "count",
+    "definition": "Average full-time-equivalent students in kindergarten through grade 12 for the year, from the P-223 report, including alternative learning programs. It leaves out Running Start and transition to kindergarten. A half-time student counts as half. Until about 2016-17 many kindergartners attended half days and counted as half, which makes earlier years look smaller. OSPI's final 2019-20 figures use actual counts through March and projections after schools closed. Use this for enrollment trends.",
+    "id": "school_enrollment_k12",
+    "label": "K-12 students",
+    "source_id": "school_finance",
+    "unit": "students"
+  },
+  {
+    "basis": "count",
+    "definition": "Full-time-equivalent jobs held on October 1, from OSPI's final personnel summary reports (tables 19, 34B, 36B and 38B). A half-time job counts as half. Contracted professional staff, such as some therapists, are counted. People hired after October 1 and certificated staff on paid leave are left out.",
+    "id": "school_staff",
+    "label": "Staff, full-time equivalent",
+    "source_id": "school_finance",
+    "unit": "fte"
+  }
+]
