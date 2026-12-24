@@ -373,7 +373,12 @@ async function verify(value) {
   for (const [table, count] of Object.entries(counts))
     await same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
   if (national) {
-    await same("SELECT count(*) n FROM figures", counts.observations, "National figures view is incomplete.");
+    // Joining every national figure in one query can run past D1's time limit, so count the places in slices.
+    const last = db.prepare("SELECT max(place) n FROM observations").get().n, size = Math.ceil((last + 1) / 24);
+    let seen = 0;
+    for (let from = 0; from <= last; from += size)
+      seen += await value(`SELECT count(*) n FROM figures WHERE place>=${from} AND place<${from + size}`);
+    if (seen !== counts.observations) throw new Error("National figures view is incomplete.");
     return;
   }
   await same("SELECT count(*) n FROM payments", counts.payment_rows, "Payments view is incomplete.");
