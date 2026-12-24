@@ -96,6 +96,9 @@ def build(db: Database) -> PageData:
     part = lambda *kinds: f"((SELECT SUM(value) FROM types WHERE type IN {kinds + ('',)} AND period = '{LAST}') - (SELECT SUM(value) FROM types WHERE type IN {kinds + ('',)} AND period = '{FIRST}'))"
     cents = lambda *kinds: LOCAL + f"SELECT 100 * {part(*kinds)} / {extra}"
     duty = lambda kind, year: f"(SELECT SUM(value) FROM activity WHERE type = '{kind}' AND period = '{year}')"
+    # Vancouver and Kitsap County moved most of their police costs into administration in 2024.
+    office = lambda year: ("SELECT 100 * SUM(a.value * (a.type = 'Administration')) / (SELECT SUM(value) FROM spent WHERE category = '" + POLICE + f"' AND period = '{year}' "
+                           f"AND id NOT IN ('{SEATTLE}', 'city:vancouver', 'county:kitsap')) FROM activity a WHERE a.period = '{year}' AND a.id NOT IN ('city:vancouver', 'county:kitsap')")
     staff = lambda year, where="1 = 1": f"(SELECT SUM(value) FROM officers WHERE period = '{year}' AND {where})"
     in_seattle, elsewhere = f"id = '{SEATTLE}'", f"id <> '{SEATTLE}'"
     received = lambda year: f"(SELECT SUM(value) FROM figures WHERE measure_id = 'local_police_for_others' AND period = '{year}')"
@@ -163,13 +166,12 @@ def build(db: Database) -> PageData:
         ("seattle_now", "count", LAST, "crime", (LOCAL + "SELECT " + staff(LAST, in_seattle),)),
         ("rose_without_late", "percent", span, "sao_filings", (LOCAL + f"SELECT 100 * (({at('everywhere', LAST)} - {LATE_RAISES}) / {at('everywhere', FIRST)} - 1)",)),
         # Administration, outside Seattle.
-        ("admin_then", "percent", FIRST, "police_detail", (LOCAL + f"SELECT 100 * {duty('Administration', FIRST)} / {at('rest', FIRST)}",)),
-        ("admin_now", "percent", LAST, "police_detail", (LOCAL + f"SELECT 100 * {duty('Administration', LAST)} / {at('rest', LAST)}",)),
+        ("admin_now", "percent", LAST, "police_detail", (LOCAL + office(LAST),)),
+        ("admin_all", "percent", LAST, "police_detail", (LOCAL + f"SELECT 100 * {duty('Administration', LAST)} / {at('rest', LAST)}",)),
         # Cuts after 2020.
         ("steady", "count", span, "sao_filings", (STEADY + "SELECT COUNT(DISTINCT id) FROM steady",)),
         ("size", "count", LAST, "ofm_population", ("SELECT ?", OF_NOTE)),
         ("fewer_2021", "count", "2019 to 2021", "sao_filings", (fell.format("value"), "2021")),
-        ("fewer_2024", "count", "2019 to 2024", "sao_filings", (fell.format("value"), LAST)),
         ("behind_2024", "count", "2019 to 2024", "sao_filings", (fell.format("rate"), LAST)),
         ("tacoma_fell", "percent", "2019 to 2021", "sao_filings", (LOCAL + fell_by, "city:tacoma", "city:tacoma")),
         ("lynnwood_fell", "percent", "2019 to 2021", "sao_filings", (LOCAL + fell_by, "city:lynnwood", "city:lynnwood")),
@@ -217,7 +219,7 @@ def build(db: Database) -> PageData:
                                   f"AND n.measure_id = 'fbi_{who}_population' AND period = '{LAST}'") for who in ("wa", "us") for m in ("violent", "property")}
     stop_unless(compare["wa", "violent"] < compare["us", "violent"] and compare["wa", "property"] > compare["us", "property"], "Washington's crime rates changed places with the country's")
     stop_unless(5 < value["officer_pay_rose"] - value["inflation"] < 12 and value["officer_pay_rose"] < value["typical_wage"], "officer pay no longer sits between inflation and the typical wage")
-    stop_unless(value["admin_now"] > value["admin_then"] + 1, "administration no longer grew faster than the rest")
+    stop_unless(abs(value["admin_now"] - db.value(LOCAL + office(FIRST))) < 0.5, "administration no longer takes about the same share as in 2015")
     stop_unless(value["rest_rose"] > value["rest_needed"], "outside Seattle, spending no longer beat inflation and population growth")
     stop_unless(value["worker_premium"] > value["officer_premium"], "officers' pay is now further above the nation's than other local workers' pay")
     stop_unless(value["seattle_lost"] > 0 and value["rest_gained"] > 0, "Seattle no longer lost officers while the rest of the state gained")

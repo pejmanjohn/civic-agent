@@ -4,9 +4,9 @@ Cities and counties reported spending {total} on police and sheriffs in 2024, ab
 
 Most of the extra money went to pay, and to benefits such as health insurance. It didn't buy many more officers. There are only {officers_rose} more than in 2015.
 
-This page counts city police and county sheriffs. It leaves out the State Patrol, which covers the highways, and jails, courts and most 911 centers. The total isn't exact. Some shared policing is counted twice, which adds at most {for_others}.^
+This page counts city police and county sheriffs. It leaves out the State Patrol, which covers the highways, and jails, courts and most 911 centers. The total isn't exact, because some shared policing is counted twice.^
 
-^ When a city hires the sheriff, both report the cost. The {for_others} is everything governments said they were paid for police work in 2024. It hardly changes how fast spending grew. King County first reported its contracts this way in 2017. Since then police spending rose {since_2017}, or {since_2017_once} without these payments. In the other direction, {missing} cities and counties have no 2024 report.
+^ When a city hires the sheriff, both report the cost. The records don't say how much that adds. Governments reported being paid {for_others} for police work in 2024, which also includes things like event security and fingerprinting. It hardly changes how fast spending grew. King County first reported its contracts this way in 2017. Since then police spending rose {since_2017}, or {since_2017_once} without these payments. In the other direction, {missing} cities and counties have no 2024 report.
 
 [chart: over_time]
 
@@ -25,11 +25,11 @@ Contents: The short version
 
 3. Of every extra dollar, {people_cents} cents went to pay and benefits for the people who work there. The average officer's pay rose {officer_pay_rose}, and inflation was {inflation}.
 
-4. Seattle has {seattle_people} of the state's people but made up {seattle_part} of the rise, partly because it twice paid raises that were years late. Without Seattle, police spending still grew faster than inflation and the population.
+4. Seattle has {seattle_people} of the state's people but made up {seattle_part} of the rise. It twice paid years of late raises all at once. Without Seattle, police spending still grew faster than inflation and the population.
 
-5. Were police defunded? In Seattle and some other cities, for a while. By 2024 almost every city spent more dollars than before the pandemic. After inflation, many still spent less for each resident than in 2019.
+5. Were police defunded? In Seattle and some other cities, for a while. By 2024 every city we could compare spent more dollars than before the pandemic. After inflation, many still spent less for each resident than in 2019.
 
-6. Is it too much? These records can't settle that. Washington has the fewest officers for each resident of any state, and it pays them more than almost any other state.
+6. Is it too much? These records can't settle that. Washington has the fewest officers for each resident of any state, and its officers are among the best paid.
 
 Here for your own city? [Look it up near the end of the page](/answers/police-spending#what-does-my-city-spend).
 
@@ -54,16 +54,18 @@ That doesn't tell you whether it's enough, or how safe a place is. In 2024 polic
 
 ## Were police defunded?
 Contents: Defunded?
-> In some places, for a while. Of {steady} cities, {fewer_2021} spent fewer dollars on police in 2021 than in 2019. By 2024 only {fewer_2024} did.
+> In some places, for a while. Of {steady} cities, {fewer_2021} spent fewer dollars on police in 2021 than in 2019. By 2024 none did.
 Key: fewer_2021
 
-Those are the cities with at least {size} people that reported every year. We start from 2019 here because it was the last year before the pandemic and the protests of 2020.
+Those are the cities with at least {size} people that reported every year. We start from 2019 here because it was the last year before the pandemic and the protests of 2020.^
+
+^ Sultan's report looks like a cut, but its budget says it paid for police with about $963,000 in federal pandemic aid that year and listed that money somewhere else.
 
 **Seattle** is where the budget really was cut. The city took $35 million out of its police budget for 2021, mostly pay for jobs that were empty. It also moved 911, parking officers and some other work to other departments.^ By 2022 Seattle was spending more than in 2019.
 
 ^ That work came to about $23 million. Other police costs went up by about $11 million, so the 2021 budget was $46 million smaller than the one for 2020, or 11%.
 
-**Other cities** had smaller drops. Tacoma spent {tacoma_fell} less in 2021 than in 2019, and Lynnwood {lynnwood_fell} less. The reports don't say why. The one city still below 2019 is Sultan. Its figure fell by more than half in 2024, and we couldn't find out why.
+**Other cities** cut fewer dollars, and few explain why in these reports. Tacoma spent {tacoma_fell} less in 2021 than in 2019, and Lynnwood {lynnwood_fell} less.
 
 **After inflation** the dip was deeper and lasted longer. For each resident of the state, police spending didn't get back above its 2019 level until 2024. Even then, {behind_2024} of the {steady} cities spent less for each resident than in 2019, after inflation.
 
@@ -96,12 +98,12 @@ Those cents show how the extra money was split. They are not the size of anyone'
 
 ## Did the money go to police administration?
 Contents: Administration
-> Some of it. Outside Seattle, administration went from {admin_then} of police spending in 2015 to {admin_now} in 2024.
+> No more than before. Outside Seattle, administration was about {admin_now} of police spending in 2024, the same as in 2015.
 Key: admin_now
 
-So it grew faster than the rest. The reports don't say why, or whether any of it was wasted. Administration means general costs that aren't tied to one kind of police work. Each department decides what to count.^
+Administration means general costs that aren't tied to one kind of police work. Each department decides what to count.^ These reports can't show whether any of it was wasted.
 
-^ We leave out Seattle because its administration costs jump up and down from year to year.
+^ We leave out Seattle because its administration costs jump up and down from year to year. We also leave out Vancouver and Kitsap County, which moved most of their police costs into administration in 2024. Counting them, the share would be {admin_all}.
 
 ## Did officers get big raises?
 Contents: Officer pay
@@ -110,7 +112,7 @@ Key: officer_pay_rose
 
 [chart: pay]
 
-The average full-time city or county officer was paid about {officer_pay_now} a month in 2024, counting overtime but not benefits. In 2015 it was {officer_pay_then}.^ Only two states paid officers more.
+The average full-time city or county officer was paid about {officer_pay_now} a month in 2024, counting overtime but not benefits. In 2015 it was {officer_pay_then}.^ California and Hawaii paid officers clearly more, and Alaska about the same.
 
 ^ These are our estimates from a Census Bureau survey taken each March. California and Hawaii paid more, and Alaska and the District of Columbia were nearly tied with Washington. The numbers don't include Seattle's 2024 raise, which came two months later. A state survey of hourly police pay shows a similar rise.
 
@@ -124,7 +126,7 @@ Why did police pay beat inflation? No record gives one cause. But official docum
 
 ## Why is Seattle such a big part of it?
 Contents: Seattle
-> Partly because it paid raises that were years late, twice. Its police spending rose {seattle_rose} from 2015 to 2024. Everywhere else it rose {rest_rose}.
+> Late raises are one reason. Seattle's police spending rose {seattle_rose} from 2015 to 2024. Everywhere else it rose {rest_rose}.
 Key: seattle_rose
 
 [chart: seattle]
@@ -154,7 +156,7 @@ Contents: Is it too much?
 > These records can't settle that. After inflation, police spending for each resident went from {real_then} in 2015 to {each} in 2024. That is {real} more.
 Key: real
 
-**What points to too much.** Spending rose faster than inflation and population growth. It bought few extra officers. And only two states pay officers more.^
+**What points to too much.** Spending rose faster than inflation and population growth. It bought few extra officers. And officers here are among the best paid in the country.^
 
 ^ The {real} is the same rise as at the top of the page, with inflation and population growth taken out.
 
@@ -169,7 +171,7 @@ Contents: Spending and crime
 > These records can't tell you. From 2015 to 2024, while police spending rose, reported violent crime in Washington rose {violent} for each resident and property crime fell {property}.
 Key: violent
 
-A city may spend more because crime went up. And crime rose and fell across the whole country in these years, whatever each city spent. [Our page on crime](/answers/is-crime-going-up) shows what happened.
+A city may spend more because crime went up. And crime rose and fell across the whole country in these years, not just here. A national study found that hiring more officers prevents some killings, and also leads to more arrests for minor offenses. But spending more isn't the same as hiring more officers. Here the number of officers hardly grew. [Our page on crime](/answers/is-crime-going-up) shows what happened.
 
 ## What does my city spend?
 Contents: My city
@@ -244,8 +246,13 @@ Tukwila spends the most of any city with more than 10,000 people, {tukwila} for 
 
 ### Defunded?
 
+- [City of Sultan, 2026 budget](https://www.ci.sultan.wa.us/Archive.aspx?ADID=189) In 2024 police services were paid for using federal relief funds of $962,944 plus tax revenues, for a total of $1.5 million.
 - [City of Seattle, 2021 adopted budget, Seattle Police Department](https://www.seattle.gov/documents/Departments/FinanceDepartment/21adoptedbudget/SPD.pdf) The budget went from $409.1 million to $363.0 million. The document lists each move and each cut.
 - [City of Seattle, 2022 adopted budget, Community Safety and Communications Center](https://www.seattle.gov/documents/departments/financedepartment/22adoptedbudget/cscc.pdf) Seattle's 911 center moved out of the police department on June 1, 2021.
+
+### Spending and crime
+
+- [National Bureau of Economic Research, working paper 28202](https://www.nber.org/papers/w28202) The study found that each added officer prevents about 0.1 homicides, and that larger forces make more arrests for low-level offenses.
 
 ### My city
 
@@ -266,6 +273,7 @@ Tukwila spends the most of any city with more than 10,000 people, {tukwila} for 
 
 ## Dates and other fixed labels
 
+- $963,000
 - 1980
 - 2015
 - 2017
