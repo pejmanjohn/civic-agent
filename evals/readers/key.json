@@ -391,7 +391,8 @@
     "id": "jumps",
     "what": "Three large jumps have no note",
     "big": true,
-    "anywhere": "jump|carnaval|festival|patita|(rose|went|grew|up) from|ten times|four times|tripled|no note|unexplained"
+    "anywhere": "jump|carnaval|festival|patita|(rose|went|grew|up) from|ten times|four times|tripled|no note|unexplained",
+    "ours": "No note says why"
    },
    {
     "id": "spanish",

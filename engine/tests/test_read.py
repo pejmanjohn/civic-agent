@@ -74,6 +74,12 @@ class Questions(Reading):
         words = lambda draw: [i["ours"] for i in read.statements(self.load(), draw)]
         self.assertEqual(words(DRAW), words(DRAW))
 
+    def test_a_big_change_that_no_note_explains_is_one_of_the_words(self):
+        self.row("Clerk", "FY2026")[5] = "9999999"
+        jumps = lambda s: [i["ours"] for i in read.statements(s) if i["what"] == "jump"]
+        self.assertEqual(jumps(self.load()), ["Clerk: $9,999,999 for fiscal year 2026, $2,049,799 for fiscal year 2027. No note says why."])
+        self.assertEqual(jumps(self.load(**{"notes.json": [{"category": "Clerk", "period": "FY2027", "kind": "moved", "note": "Records moved to Finance."}]})), [])
+
     def test_no_row_to_find_is_in_the_proof(self):
         known = {(c["category"], c["period"]) for c in self.proof["checks"]} | {("", "FY2026"), ("", "FY2027")}
         for n in range(40):
@@ -157,6 +163,14 @@ class Judging(Reading):
         self.assertIn("the draw that was given", read.judge(self.said(), self.source, OTHER)["says"])
         self.assertFalse(read.judge(self.said(practice=True), self.source, DRAW)["ok"])
 
+    def test_line_ends_from_windows_do_not_change_the_record(self):
+        before, path = read.mark(self.source.folder), self.source.folder / "figures.csv"
+        path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+        self.assertEqual(read.mark(self.source.folder), before)
+
+    def test_rows_from_an_older_copy_of_the_project(self):
+        self.assertIn("aren't the rows that were drawn", read.judge(self.said(rows={n: {"key": f"x{n}"} for n in range(3)}), self.source, DRAW)["says"])
+
     def test_words_that_mislead_need_a_page_that_shows_it(self):
         words = [{"ours": i["ours"], "says": "fair"} for i in read.statements(self.source, DRAW)]
         label = next(w for w in words if w["ours"] == "City vehicle repair")
@@ -191,13 +205,58 @@ class Judging(Reading):
             for value in (None, 7, -1, "x", [], [None], {"a": 1}, [[1]], "9" * 5000, True):
                 broken.append(f"```json\n{json.dumps({**good, key: value})}\n```")
         for key in ("page", "near", "as_printed", "key"):
-            for value in (None, 10**30, [1], {"a": 1}, "\x00", "٣", "-5", "9" * 400, "(((", "1e999", "nan"):
+            for value in (None, 10**30, [1], {"a": 1}, "\x00", "٣", "²", "-5", "9" * 400, "(((", "1e999", "nan"):
                 broken.append(self.said(rows={0: {key: value}}))
         for text in broken:
             with self.subTest(text=str(text)[:80]):
                 seen = read.judge(text, self.source, DRAW)
                 self.assertIsInstance(seen["says"], str)
                 json.dumps(seen)
+
+    def test_a_fingerprint_can_not_point_at_another_file(self):
+        secret = self.home / "secret"
+        secret.write_text("Library 20,164,159")
+        (self.home / "cache/documents").mkdir(parents=True, exist_ok=True)
+        for sha in ("../../secret", str(secret), "a" * 63, "g" * 64):
+            self.proof["documents"][0]["sha256"] = sha
+            s = self.load()
+            self.assertEqual(read._documents(s), {})
+            self.assertIn("nobody should open", self.civic("read", "id/boise/budget", "--draw", DRAW, expect=2))
+            seen = read.judge(f"```json\n{json.dumps({'read': 1, 'source': s.id, 'draw': DRAW, 'mark': read.mark(s.folder)})}\n```", s, DRAW)
+            self.assertFalse(seen["ok"])
+
+    def test_a_read_the_machine_could_not_follow_does_not_count(self):
+        said = self.said()
+        self.web.clear()
+        read.shutil.rmtree(self.home / "cache", ignore_errors=True)
+        seen = read.judge(said, self.source, DRAW)
+        self.assertEqual([r["found"] for r in seen["rows"]], [None] * 3)
+        self.assertFalse(seen["ok"])
+        self.assertIn("a person has to decide", seen["problems"][0])
+
+    def test_a_record_that_names_no_document_needs_the_readers_own(self):
+        for r in self.rows:
+            r[8] = ""
+        s = self.load(**{"proof.json": None})
+        self.web["https://www.cityofboise.org/book.pdf"] = self.web[PDF]
+        self.assertIn("The document's address?", self.civic("read", "id/boise/budget", "--draw", DRAW))
+        self.assertFalse(read.judge(self.said(s), s, DRAW)["ok"])
+        url = {n: {"url": "https://www.cityofboise.org/book.pdf"} for n in range(len(read.questions(s, DRAW)))}
+        seen = read.judge(self.said(s, rows=url), s, DRAW)
+        self.assertTrue(seen["ok"], seen["problems"])
+        self.assertEqual({(r["found"], r["matches"]) for r in seen["rows"]}, {(True, True)})
+
+    def test_another_page_in_thousands_has_to_say_so(self):
+        row = {**next(r for r in self.source.figures if r["category"] == "Clerk" and r["period"] == "FY2026")}
+        page = "<html><body><p>{} City Clerk {} for the year, says the city of Boise in its own report.</p></body></html>"
+        with read.tempfile.TemporaryDirectory() as folder:
+            papers = read.Papers(self.source, folder)
+            for n, (head, printed, matches) in enumerate((("Amounts in thousands.", "1,998", True), ("", "1,998", False), ("Amounts in millions.", "0", False), ("Amounts in millions.", "2", False),
+                                                          ("Amounts in thousands.", "2,100", False), ("", "1,998,204", True))):
+                url = f"https://www.cityofboise.org/{n}"
+                self.web[url] = page.format(head, printed).encode()
+                seen = read._judge_row(read.Question("elsewhere", "book", row), {"url": url, "near": "City Clerk", "as_printed": printed}, self.source, papers)
+                self.assertEqual((seen["found"], seen["matches"]), (True, matches), (head, printed))
 
     def test_a_page_elsewhere_has_to_be_official_and_another_document(self):
         self.web["https://www.cityofboise.org/news"] = b"<html><body><p>The library will get 20,164,159 dollars next year from the city of Boise.</p></body></html>"
@@ -245,6 +304,19 @@ class Tables(Reading):
             for place, (near, printed) in {"tx/clarksville": ("Clarksville 194-104-03", "0.682358"), "tx/clarksville-city": ("Clarksville 092-101-03", "0.66701")}.items():
                 seen = read._judge_row(q, {"page": "All", "near": near, "as_printed": printed}, self.source, papers)
                 self.assertEqual((seen["found"], seen["matches"]), (True, place == q.row["place"]))
+
+
+    def test_odd_cells_do_not_stop_it(self):
+        url = "https://comptroller.texas.gov/odd.xlsx"
+        self.publish(xlsx({"All": [["Name", "ID", "Rate"], ["Odd", "NaN", "1E30"], ["Odder", "Infinity", "1E-400"], ["Abilene", "221-101-03", 0.7542], ["Clarksville", "194-104-03", 0.6823580000000001]]}), url)
+        s = self.load("tx/taxes")
+        with read.tempfile.TemporaryDirectory() as folder:
+            papers = read.Papers(s, folder)
+            seen = read._judge_row(read.Question("twin", "rates", s.figures[0]), {"page": "All", "near": "Clarksville 194-104-03", "as_printed": "0.682358"}, s, papers)
+            self.assertEqual((seen["found"], seen["matches"]), (True, True))
+            self.assertEqual(papers.locate(s.figures[0]), ("All", "Clarksville", "Rate"))
+        self.civic("read", "tx/taxes", "--draw", DRAW)
+        self.assertIn("1E30", self.civic("read", "--find", "odd"))
 
 
 class Votes(Reading):

@@ -41,9 +41,19 @@ def prepare(home: Path, readers: int = 10) -> None:
         with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
             archive.extractall(clone, **({"filter": "data"} if sys.version_info >= (3, 12) else {}))
         shutil.copytree(HERE / "places" / name, clone / "places" / name)
+        _lend(name, folder / "cache" / "documents")
         (folder / "BRIEF.md").write_text(brief.replace("FOLDER", str(folder)).replace("SOURCE", name).replace("DRAW", draw), encoding="utf-8")
         (folder / "given.json").write_text(json.dumps({"source": name, "draw": draw}), encoding="utf-8")
         print(f"r{n:02}  {name}  {folder / 'BRIEF.md'}")
+
+
+def _lend(name: str, cache: Path) -> None:
+    """Documents this computer already has, so the test times reading and not a slow website."""
+    cache.mkdir(parents=True)
+    for doc in json.loads((HERE / "places" / name / "proof.json").read_text(encoding="utf-8"))["documents"]:
+        kept = source.CACHE / "documents" / doc["sha256"].lower()
+        if kept.is_file():
+            shutil.copyfile(kept, cache / kept.name)
 
 
 def _reach(problem, seen):
@@ -59,13 +69,16 @@ def _found(problem, seen):
     flagged = [w for w in seen["words"] if w["says"] == "misleads"]
     if problem.get("anywhere"):
         said = [w["why"] for w in flagged] + [r.get("what", "") for r in seen["rows"]] + ["; ".join(r.get("missing", [])) for r in seen["rows"]]
-        return any(re.search(problem["anywhere"], text, re.I) for text in [*said, (seen["nearby"] or {}).get("says", "")])
-    return any(re.search(problem["ours"], w["ours"]) and re.search(problem.get("why", ""), f"{w['why']} {w['quote']}", re.I) for w in flagged)
+        if any(re.search(problem["anywhere"], text, re.I) for text in [*said, (seen["nearby"] or {}).get("says", "")]):
+            return True
+        if not problem.get("ours"):
+            return False
+    return any(re.search(problem["ours"], w["ours"]) and re.search(problem.get("why", ""), w["why"], re.I) for w in flagged)
 
 
 def _about(word, problems):
     """Is this word one that the key says has a problem, whatever reason the reader gave?"""
-    return any(p.get("ours") and re.search(p["ours"], word["ours"]) and re.search(p.get("why", ""), f"{word['why']} {word['quote']}", re.I)
+    return any(p.get("ours") and re.search(p["ours"], word["ours"]) and re.search(p.get("why", ""), word["why"], re.I)
                or p.get("anywhere") and re.search(p["anywhere"], word["why"], re.I) for p in problems)
 
 
