@@ -10,10 +10,31 @@ from engine.tests.sample import PDF, Case, single, total
 
 
 class Numbers(Case):
+    def test_description_matches_the_figures(self):
+        self.meta["covers"] = "Budget figures for 2025 through 2027."
+        self.meta["measures"]["approved"].update(label="Money spent", unit="count")
+        result = self.check()
+        self.passes(result)
+        self.assertEqual({f.rule for f in result.looks}, {"coverage", "budget-label", "unit"})
+
     def test_a_true_source_passes_with_nothing_to_say(self):
         result = self.check()
         self.assertEqual(result.findings, [])
         self.assertEqual((result.figures, result.places, result.periods), (8, 1, ["FY2026", "FY2027"]))
+
+    def test_total_in_another_year_and_checks_from_one_page(self):
+        self.row("")[4] = "FY2028"
+        self.proof["totals"][1]["page"] = 3
+        result = self.check()
+        self.passes(result)
+        self.assertIn("total row for FY2028", self.says(result, "look"))
+        self.assertIn("other pages", self.says(result, "look"))
+
+    def test_fiscal_month_is_not_inferred_from_a_partial_period(self):
+        self.meta["covers"] = "Figures through June 2027."
+        self.assertIn("year_ends is 09-30", self.says(self.check(), "look"))
+        self.row("Police")[6:8] = ["partial", "2027-06-30"]
+        self.assertNotIn("year_ends is", self.says(self.check(), "look"))
 
     def test_a_value_ten_times_too_big(self):
         self.row("Police")[5] = "1051179800"
@@ -205,6 +226,22 @@ class Words(Case):
         self.assertIn("id/boise, total: 0.9% in 2024 is 1.8 times the year before (0.5% in 2023)", said)
         self.assertIn("id/nampa, total: 0.02% in 2024 is 2.5 times smaller than the year before", said)
         self.assertNotIn("id/meridian", said)
+
+    def test_missing_rate_component_only_when_other_years_add_up(self):
+        self.meta.update(records=["taxes"], measures={"rate": {"record": "taxes", "label": "Property tax rate",
+                         "unit": "percent", "basis": "levy", "definition": "For each $100."}})
+        self.rows, self.proof["checks"], self.proof["totals"] = [], [], []
+        for y in range(2021, 2025):
+            for part, rate in (("", "0.50"), ("Debt", "0.30"), ("Operations", "0.20")):
+                self.rows.append(["id/boise", "rate", part, "tax_year", str(y), rate, "final", "", "book"])
+                self.proof["checks"].append(single(part, "Boise", str(y), rate, place="id/boise", measure="rate"))
+        self.rows[-1][5] = self.proof["checks"][-1]["as_printed"] = "0.1999"
+        self.assertNotIn("parts add up", self.says(self.check("id/boise/taxes"), "look"))
+        self.rows.pop()
+        self.proof["checks"].pop()
+        result = self.check("id/boise/taxes")
+        self.passes(result)
+        self.assertIn("parts add up in 3 other years", self.says(result, "look"))
 
     def test_two_neighbors_with_the_same_rate_to_the_last_digit(self):
         copied = [("id/boise", "2025", "0.6608"), ("id/meridian", "2025", "0.6608"), ("id/nampa", "2025", "0.6608"), ("id/kuna", "2025", "0.5"), ("id/eagle", "2025", "0.5")]

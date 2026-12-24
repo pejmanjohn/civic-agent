@@ -41,16 +41,21 @@ def scripts(root):
     return [root / n for n in changed if n.startswith("places/") and n.endswith("/extract.py") and (root / n).is_file()]
 
 
+def alone(folder, copy):
+    """The script and its notes in a folder of their own, without the tables it has to make."""
+    copy.mkdir()
+    for name in GIVEN:
+        if (folder / name).is_symlink():
+            raise SystemExit("A source folder holds files, not links.")
+        if (folder / name).is_file():
+            shutil.copyfile(folder / name, copy / name)
+
+
 def main(root):
     for script in scripts(root):
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / "source"
-            copy.mkdir()
-            for name in GIVEN:
-                if (script.parent / name).is_symlink():
-                    raise SystemExit("A source folder holds files, not links.")
-                if (script.parent / name).is_file():
-                    shutil.copyfile(script.parent / name, copy / name)
+            alone(script.parent, copy)
             try:
                 run(copy)
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired):

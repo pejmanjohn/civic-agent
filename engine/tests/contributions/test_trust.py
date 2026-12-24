@@ -23,58 +23,51 @@ class SecondCopy(PullRequest):
 class Report(PullRequest):
     """The comment job, with GitHub's answers made up."""
 
-    def post(self, doc, files, more=0):
+    def post(self, doc, **more):
         import report
         sha = self.got.doc["sha"]
-        run = {"event": "pull_request", "path": ".github/workflows/check.yml", "head_sha": sha, "head_branch": "add/id/boise/budget",
-               "head_repository": {"id": 1, "owner": {"login": "neighbor"}}, "pull_requests": [], "conclusion": "success", "id": 5, "run_attempt": 1}
-        pull = {"number": 7, "state": "open", "base": {"ref": "main"}, "labels": [{"name": "ready"}], "author_association": "CONTRIBUTOR", "user": {"login": "neighbor"},
-                "head": {"ref": run["head_branch"], "sha": sha, "repo": {"id": 1}}, "changed_files": len(files) + more}
-        said = {"label": "ready", "body": "The older report, which said ready."}
+        run = {"event": "pull_request_target", "path": ".github/workflows/check.yml", "head_sha": sha, "head_branch": "add/id/boise/budget",
+               "head_repository": {"id": 1, "owner": {"login": "neighbor"}}, "conclusion": "success", "id": 5, "run_attempt": 1, **more}
+        pull = {"number": 7, "state": "open", "base": {"ref": "main"}, "labels": [{"name": "ready"}], "head": {"ref": run["head_branch"], "sha": sha, "repo": {"id": 1}}}
+        said = {"labels": {"look closely"}, "body": "The older report."}
 
         def api(path, method="GET", data=None, binary=False):
             if method == "POST" and path.endswith("/comments"):
                 said["body"] = data["body"]
             elif method == "POST":
-                said["label"] = data["labels"][0]
-                return None
-            if path.endswith("/labels"):
-                return [{"name": said["label"]}]
-            return pull if path == "pulls/7" else [pull] if "pulls?" in path else [{"filename": f} for f in files] if "/files" in path else []
+                said["labels"] |= set(data["labels"])
+            elif method == "DELETE":
+                said["labels"].discard(path.rsplit("/", 1)[1].replace("%20", " "))
+            if path.endswith("/labels") or "/labels?" in path:
+                return [{"name": n} for n in said["labels"]]
+            return pull if path == "pulls/7" else [pull] if "pulls?" in path else []
 
         def artifact(run):
             if doc is None:
                 raise ValueError("Missing or oversized report.")
             return report.validate(doc)
 
-        with mock.patch.object(report, "artifact", artifact), mock.patch.object(report, "api", api):
+        with mock.patch.object(report, "artifact", artifact), mock.patch.object(report, "api", api), mock.patch.object(report.ledger, "newest", lambda: {"reads": []}):
             report.post(run)
         return said
 
     def test_a_report_the_pull_request_wrote_itself(self):
+        """GitHub runs a changed check.yml as pull_request. Only the one on main can run as pull_request_target, and only that one is believed."""
         self.send()
         forged = json.loads((self.home / "report.json").read_text())
-        forged["sources"][0]["words"] = [["title", "Boise's adopted budget"]]
-        said = self.post(forged, ["places/id/boise/budget/source.json", ".github/workflows/check.yml"])
-        self.assertNotEqual(said["label"], "ready", "MISSED. The owner reads: " + said["body"].splitlines()[-1])
-        self.assertNotIn("Every machine check passed", said["body"])
-        self.assertIn(".github/workflows/check.yml", said["body"])
+        self.assertEqual(self.post(forged, event="pull_request"), {"labels": {"look closely"}, "body": "The older report."})
 
-    def test_a_changed_workflow_that_sends_no_report(self):
+    def test_a_pull_request_that_changes_the_checks(self):
+        self.stopped(self.send(self.files() | {".github/workflows/code.yml": "name: Run what a change brings\n"}), "Remove the changes to shared files, checks and answers")
+
+    def test_a_check_that_leaves_no_report(self):
         self.send()
-        self.assertNotEqual(self.post(None, ["places/id/boise/budget/source.json"])["label"], "ready", "MISSED. The label from an older commit stays ready")
+        self.assertEqual(self.post(None)["labels"], {"waiting on contributor"})
 
-    def test_more_files_than_github_lists(self):
+    def test_an_honest_report_says_ready_and_asks_for_a_reader(self):
         self.send()
-        self.assertNotEqual(self.post(self.got.doc, ["places/id/boise/budget/source.json"], more=3000)["label"], "ready", "MISSED")
+        self.assertEqual(self.post(json.loads((self.home / "report.json").read_text()))["labels"], {"ready", "waiting for a reader"})
 
-    def test_an_honest_report_still_says_ready(self):
-        self.send()
-        said = self.post(json.loads((self.home / "report.json").read_text()), ["places/id/boise/budget/source.json", "places/id/boise/budget/figures.csv", "places/id/boise/budget/proof.json"])
-        self.assertEqual(said["label"], "ready")
-
-    def test_a_report_that_does_not_say_what_it_checked(self):
+    def test_a_report_says_which_commit_it_checked(self):
         got = self.send()
-        said = self.post(got.doc, ["places/id/boise/budget/source.json"])
-        self.assertIn(got.doc["sha"][:7], said["body"], "MISSED. After another push the old report still says ready, and nothing in it tells the two apart")
-
+        self.assertIn(got.doc["sha"][:7], self.post(got.doc)["body"])

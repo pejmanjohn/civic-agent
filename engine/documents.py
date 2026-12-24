@@ -341,8 +341,14 @@ def _largest_list(data, depth=0):
 
 
 def cells(path: Path) -> str:
-    """Every word in a workbook, on all its sheets."""
-    return "\n".join(v for name in sheets(path) for _, row in islice(_sheet(path, name), MOST_ROWS) for v in row.values() if not v[:1].isdigit())
+    """Every word in a workbook: the ones all sheets share, and the ones written in a cell or made by a formula."""
+    found = list(_strings(path))
+    with _zip(path) as archive:
+        for name in sheets(path).values():
+            raw = archive.read(name) if name in archive.namelist() else b""
+            if b"inlineStr" in raw or b't="str"' in raw:
+                found += [html.unescape(t.decode("utf-8", "replace")) for t in re.findall(rb"<(?:\w+:)?[tv]\b[^>]*>([^<]*[A-Za-z][^<]*)<", raw)]
+    return "\n".join(found)
 
 
 def row_value(path: Path, spec: dict) -> tuple[str, str]:

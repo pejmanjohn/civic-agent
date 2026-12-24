@@ -71,7 +71,7 @@ jobs:
         run: |
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python3 -m unittest discover -s .github/ci
-          python3 -m unittest engine.tests.contributions.__init__
+          python3 -m unittest engine.tests.contributions
 
   pages:
     name: Data, answers and website

@@ -139,7 +139,7 @@ class PullRequest(unittest.TestCase):
             except SystemExit as error:
                 stopped = str(error)
         doc = report.validate(json.loads((self.home / "report.json").read_text()))
-        body, label = report.render(doc, not stopped)
+        body, label = report.render(doc, not stopped, "success")      # As if extract.py had made the same tables.
         self.got = Outcome(bool(stopped), stopped, self.said, body, label, doc)
         return self.got
 
