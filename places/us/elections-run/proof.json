@@ -1,0 +1,372 @@
+{
+ "documents": [
+  {
+   "id": "eavs-2024",
+   "url": "https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_nolabel_V2_csv.zip",
+   "sha256": "4073b9f48e1791d44a78ddc543379f6c040c31ce733dfa47676330b4d7f6d6df"
+  },
+  {
+   "id": "eavs-2020",
+   "url": "https://www.eac.gov/sites/default/files/2023-12/2020_EAVS_for_Public_Release_nolabel_V1.2_CSV.zip",
+   "sha256": "c7a4041364cb14f0bb0679db68dd0ed7449feaf52ccfccd8f1052afa6ac94bc6"
+  },
+  {
+   "id": "eavs-2016",
+   "url": "https://www.eac.gov/sites/default/files/2023-12/EAVS_2016_for_Public_Release_nolabel_V1.1_CSV.zip",
+   "sha256": "c57397219382eb28c274c828a0a0ecd47c6eac85b66cb7cb926d63740bdcf659"
+  },
+  {
+   "id": "citizens-2024",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b29001.dat",
+   "sha256": "af870e65b597098d778b72f66b561cb3f95360e8de7002e8871eb53507d8b9dd"
+  },
+  {
+   "id": "report-2024",
+   "url": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf",
+   "sha256": "72c0cc1a1b197bd3751dbaf4249f6dbd911f6de4818873c4e5ca875e7cf9bb7e"
+  },
+  {
+   "id": "report-2020",
+   "url": "https://www.eac.gov/sites/default/files/document_library/files/2020_EAVS_Report_Final_508c.pdf",
+   "sha256": "953e45016444f7cb3e3fb7a15445685b47a46e4a843ab8b8668d094984c5476e"
+  }
+ ],
+ "totals": [
+  {
+   "says": "Total voter turnout, U.S. total",
+   "doc": "report-2024",
+   "page": 10,
+   "near": "U.S. Total",
+   "as_printed": "158,211,780",
+   "adds_up": {
+    "place": "us",
+    "measure": "voted",
+    "period": "2024"
+   }
+  },
+  {
+   "says": "Total active registered voters, U.S. total",
+   "doc": "report-2024",
+   "page": 10,
+   "near": "U.S. Total",
+   "as_printed": "211,144,275",
+   "adds_up": {
+    "place": "us",
+    "measure": "registered_active",
+    "period": "2024"
+   }
+  },
+  {
+   "says": "Total voter turnout, U.S. total",
+   "doc": "report-2020",
+   "page": 38,
+   "near": "U.S. Total",
+   "as_printed": "161,303,109",
+   "adds_up": {
+    "place": "us",
+    "measure": "voted",
+    "period": "2020"
+   }
+  },
+  {
+   "says": "Total voter turnout, Washington",
+   "doc": "report-2024",
+   "page": 10,
+   "near": "Washington",
+   "as_printed": "3,949,810",
+   "adds_up": {
+    "place": "wa",
+    "measure": "voted",
+    "period": "2024"
+   }
+  },
+  {
+   "says": "Total voter turnout, Washington",
+   "doc": "report-2020",
+   "page": 38,
+   "near": "Washington",
+   "as_printed": "4,116,055",
+   "adds_up": {
+    "place": "wa",
+    "measure": "voted",
+    "period": "2020"
+   }
+  },
+  {
+   "says": "Total active registered voters, Texas",
+   "doc": "report-2024",
+   "page": 10,
+   "near": "Texas",
+   "as_printed": "16,611,078",
+   "adds_up": {
+    "place": "tx",
+    "measure": "registered_active",
+    "period": "2024"
+   }
+  },
+  {
+   "says": "Total voter turnout, Alaska",
+   "doc": "report-2024",
+   "page": 9,
+   "near": "Alaska",
+   "as_printed": "340,981",
+   "adds_up": {
+    "place": "ak",
+    "measure": "voted",
+    "period": "2024"
+   }
+  },
+  {
+   "says": "Total mail ballots returned, Washington",
+   "doc": "report-2024",
+   "page": 54,
+   "near": "Washington",
+   "as_printed": "3,927,132",
+   "adds_up": {
+    "place": "wa",
+    "measure": "mail_returned",
+    "period": "2024"
+   }
+  },
+  {
+   "says": "In-person early voters, Florida",
+   "doc": "report-2024",
+   "page": 60,
+   "near": "Florida",
+   "as_printed": "5,364,821",
+   "adds_up": {
+    "place": "fl",
+    "measure": "voted_by",
+    "period": "2024",
+    "category": "In person before election day"
+   }
+  },
+  {
+   "says": "In-person early voters, percent, North Carolina",
+   "doc": "report-2024",
+   "page": 60,
+   "near": "North Carolina",
+   "as_printed": "73.4%",
+   "adds_up": {
+    "place": "nc",
+    "measure": "voted_by_share",
+    "period": "2024",
+    "category": "In person before election day"
+   }
+  },
+  {
+   "says": "Total active registered voters, Georgia",
+   "doc": "report-2020",
+   "page": 37,
+   "near": "Georgia",
+   "as_printed": "7,194,889",
+   "adds_up": {
+    "place": "ga",
+    "measure": "registered_active",
+    "period": "2020"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "place": "wa/king-county",
+   "measure": "voted",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "5303300000",
+   "column": "F1a",
+   "as_printed": "1143082"
+  },
+  {
+   "place": "wa/ferry-county",
+   "measure": "registered",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "5301900000",
+   "column": "A1a",
+   "as_printed": "5767"
+  },
+  {
+   "place": "ca/los-angeles-county",
+   "measure": "voted_by",
+   "category": "In person on election day",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "0603700000",
+   "column": "F1b",
+   "as_printed": "608063"
+  },
+  {
+   "place": "tx/loving-county",
+   "measure": "voted",
+   "period": "2020",
+   "doc": "eavs-2020",
+   "row": "4830100000",
+   "column": "F1a",
+   "as_printed": "67"
+  },
+  {
+   "place": "ca/san-francisco",
+   "measure": "mail_returned",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "0607500000",
+   "column": "C1b",
+   "as_printed": "342247"
+  },
+  {
+   "place": "va/alexandria",
+   "measure": "election_day_places",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "5151000000",
+   "column": "D3a",
+   "as_printed": "32"
+  },
+  {
+   "place": "dc",
+   "measure": "provisional_cast",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "1100100000",
+   "column": "E1a",
+   "as_printed": "1015"
+  },
+  {
+   "place": "ak",
+   "measure": "registered",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "0200000000",
+   "column": "A1a",
+   "as_printed": "611078"
+  },
+  {
+   "place": "ct/bridgeport",
+   "measure": "registered",
+   "period": "2020",
+   "doc": "eavs-2020",
+   "row": "0900108070",
+   "column": "A1a",
+   "as_printed": "81605"
+  },
+  {
+   "place": "ma/barnstable",
+   "measure": "voted",
+   "period": "2020",
+   "doc": "eavs-2020",
+   "row": "2500103600",
+   "column": "F1a",
+   "as_printed": "28684"
+  },
+  {
+   "place": "tn/nashville",
+   "measure": "voted",
+   "period": "2016",
+   "doc": "eavs-2016",
+   "row": "4703700000",
+   "column": "F1a",
+   "as_printed": "252830"
+  },
+  {
+   "place": "nh/northfield-town",
+   "measure": "voted",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "NORTHFIELD 00",
+   "column": "F1a",
+   "as_printed": "2808"
+  },
+  {
+   "place": "wi/abrams-town",
+   "measure": "voted",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "TOWN OF ABRAMS - OCONTO COUNTY",
+   "column": "F1a",
+   "as_printed": "1400"
+  },
+  {
+   "place": "la/baton-rouge",
+   "measure": "provisional_rejected",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "2203300000",
+   "column": "E1d",
+   "as_printed": "577"
+  },
+  {
+   "place": "ga/athens",
+   "measure": "mail_rejected",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "1305900000",
+   "column": "C9a",
+   "as_printed": "0"
+  },
+  {
+   "place": "sd/oglala-lakota-county",
+   "measure": "registered",
+   "period": "2024",
+   "doc": "eavs-2024",
+   "row": "4610200000",
+   "column": "A1a",
+   "as_printed": "8789"
+  },
+  {
+   "place": "co/denver",
+   "measure": "voted_by",
+   "category": "In person before election day",
+   "period": "2020",
+   "doc": "eavs-2020",
+   "row": "0803100000",
+   "column": "F1f",
+   "as_printed": "11630"
+  },
+  {
+   "place": "mn/hennepin-county",
+   "measure": "voted",
+   "period": "2016",
+   "doc": "eavs-2016",
+   "row": "2705300000",
+   "column": "F1a",
+   "as_printed": "686811"
+  },
+  {
+   "place": "wa",
+   "measure": "adult_citizens",
+   "period": "2024",
+   "doc": "citizens-2024",
+   "row": "0400000US53",
+   "column": "B29001_E001",
+   "as_printed": "5726747"
+  },
+  {
+   "place": "ny/new-york",
+   "measure": "adult_citizens",
+   "period": "2024",
+   "doc": "citizens-2024",
+   "row": "1600000US3651000",
+   "column": "B29001_E001",
+   "as_printed": "5639153"
+  },
+  {
+   "place": "wi/milwaukee",
+   "measure": "adult_citizens",
+   "period": "2024",
+   "doc": "citizens-2024",
+   "row": "1600000US5553000",
+   "column": "B29001_E001",
+   "as_printed": "387424"
+  },
+  {
+   "place": "wa/spokane-county",
+   "measure": "adult_citizens",
+   "period": "2024",
+   "doc": "citizens-2024",
+   "row": "0500000US53063",
+   "column": "B29001_E001",
+   "as_printed": "427710"
+  }
+ ]
+}

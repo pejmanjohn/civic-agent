@@ -1,0 +1,128 @@
+{
+  "title": "How the last elections were run",
+  "publisher": "U.S. Election Assistance Commission",
+  "url": "https://www.eac.gov/research-and-data/studies-and-reports",
+  "records": [
+    "elections"
+  ],
+  "covers": "Who was registered, who voted, how they voted, and polling places, as local election offices reported them for 2024 and 2020, with voters in 2016. The office is usually the county. In New England and Wisconsin it is the city or town.",
+  "leaves_out": "Who won. A missing number means none we could use, not zero. Where the official file mixes up rows, we left them out: Vermont 2020 and 2024, voters in Rhode Island 2020, registration in Illinois 2020 and Connecticut 2024. Kansas City, Missouri. North Dakota has no registration.",
+  "updates": "every two years, the summer after a general election",
+  "next": "2027-06-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "registered": {
+      "record": "elections",
+      "label": "People registered to vote",
+      "unit": "people",
+      "basis": "count",
+      "definition": "Everyone on the voter list, including inactive voters whose address must be checked. People who moved can stay on the list for years, so it can be more than the adults living here."
+    },
+    "registered_active": {
+      "record": "elections",
+      "label": "Active registered voters",
+      "unit": "people",
+      "basis": "count",
+      "definition": "People on the list who had nothing more to do before voting. Some states don't keep a separate inactive list, so there this equals everyone registered."
+    },
+    "voted": {
+      "record": "elections",
+      "label": "People who voted",
+      "unit": "people",
+      "basis": "count",
+      "definition": "People whose ballot was counted in the November general election. A few offices count people credited with voting instead."
+    },
+    "voted_by": {
+      "record": "elections",
+      "label": "How people voted",
+      "unit": "people",
+      "basis": "count",
+      "definition": "People who voted, by how. Mail includes ballots mailed to every voter and left in a drop box. In person before election day includes in-person absentee voting. A missing way means it wasn't reported."
+    },
+    "voted_by_share": {
+      "record": "elections",
+      "label": "Share who voted this way",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Percent of people who voted. The 2020 election was held during the COVID-19 pandemic, so compare it with care."
+    },
+    "adult_citizens": {
+      "record": "elections",
+      "label": "Adult citizens living here",
+      "unit": "people",
+      "basis": "context",
+      "definition": "The Census Bureau's 2024 estimate of citizens 18 and older, from a survey. It includes some people who may not vote, such as some people in prison. Only for places with 65,000 people or more."
+    },
+    "adult_citizens_margin": {
+      "record": "elections",
+      "label": "Margin of error, adult citizens",
+      "unit": "people",
+      "basis": "context",
+      "definition": "Plus or minus. The Census asks some households, not all, so the true number is probably within this distance of the estimate, 9 times in 10."
+    },
+    "turnout": {
+      "record": "elections",
+      "label": "Share of adult citizens who voted",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "People who voted, divided by the Census estimate of adult citizens for the same year. Only 2024 and places with 65,000 people or more, because the Census has no one-year estimate for smaller ones."
+    },
+    "turnout_margin": {
+      "record": "elections",
+      "label": "Margin of error, share who voted",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Plus or minus, in percentage points. It comes from the Census estimate of adult citizens, which is a survey."
+    },
+    "provisional_cast": {
+      "record": "elections",
+      "label": "Provisional ballots cast",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Ballots set aside until the office could check that the person was allowed to vote."
+    },
+    "provisional_counted": {
+      "record": "elections",
+      "label": "Provisional ballots counted in full",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Provisional ballots where every vote counted. Some states also count part of a ballot, and those are not in this number."
+    },
+    "provisional_rejected": {
+      "record": "elections",
+      "label": "Provisional ballots rejected",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Provisional ballots where no vote counted."
+    },
+    "election_day_places": {
+      "record": "elections",
+      "label": "Polling places on election day",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Places where people could vote in person on election day, including election offices. States that vote by mail may have none."
+    },
+    "early_places": {
+      "record": "elections",
+      "label": "Places to vote early in person",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Places where people could vote in person before election day, including election offices."
+    },
+    "mail_returned": {
+      "record": "elections",
+      "label": "Mail ballots sent back",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Mail ballots voters returned by mail, drop box or in person. Ballots from the military and overseas are not included."
+    },
+    "mail_rejected": {
+      "record": "elections",
+      "label": "Mail ballots rejected",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Mail ballots that came back but were not counted. Ballots from the military and overseas are not included."
+    }
+  }
+}

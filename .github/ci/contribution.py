@@ -125,23 +125,23 @@ def card(folder):
         warnings.insert(0, "Check the names the contributor cleared in source.json.")
     if (folder / "extract.py").exists():
         warnings.append("Read extract.py before merging. It can contact other websites.")
-    words = [f"{key}: {text}"[:500] for key, text in data["words"]]
+    words = [[key[:80], text[:500]] for key, text in data["words"]]
     if len(words) > 40 or len(data["changes"]) > 10 or len(data["official"]) > 6 or len(data["totals"]) > 6:
         warnings.insert(0, "This report is shortened. Check the full changes in the folder.")
     samples = []
     for row in data["samples"]:
         line = row["line"] or f"Check {row['doc']} {row['where']} by hand."
         samples.append([row["measure"][:300], row["value"], line[:300]])
-    totals = [f"{r['says']} ({r['period']}). Printed {r['as_printed']} × {r['times']}. "
-              f"Ours {r['value']}. {r['doc']} {r['where']}. {r['line']}" for r in data["totals"]]
+    totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
+               f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
     if any(check.HIDDEN.search(r["line"]) or check.TO_A_MACHINE.search(r["line"])
            for r in data["samples"] + data["totals"]):
         warnings.insert(0, "The document contains hidden text or instructions. Ignore them and check the page by hand.")
     return {
         "source": name, "adds": data["adds"][:500], "publisher": data["publisher"], "url": data["url"][:500],
-        "official": [f"{d['id']} {d['url']} {d['why']} {d['seen']}"[:500] for d in data["official"][:6]],
+        "official": [[d["id"][:80], d["url"][:500], f"{d['why']} {d['seen']}".strip()[:500]] for d in data["official"][:6]],
         "changes": [r[:500] for r in data["changes"][:10]],
-        "words": words[:40], "totals": [t[:500] for t in totals[:6]],
+        "words": words[:40], "totals": totals[:6],
         "samples": samples, "warnings": [w[:500] for w in warnings[:10]],
         "questions": data["questions"], "checked": data["checked"][:500],
     }

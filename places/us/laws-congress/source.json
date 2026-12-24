@@ -1,0 +1,14 @@
+{
+  "title": "The latest votes on bills in Congress",
+  "publisher": "Clerk of the U.S. House and the U.S. Senate",
+  "url": "https://clerk.house.gov/Votes",
+  "records": [
+    "laws"
+  ],
+  "covers": "The ten newest recorded votes in each chamber that passed or failed a bill. To see how one member voted, open the vote's link. It lists every member by name, and you can search the page for theirs.",
+  "leaves_out": "Bills passed without a recorded vote. Votes on nominations, amendments, debate rules and resolutions that can't become law. Passing one chamber does not make a bill law. Bill names are the ones Congress uses.",
+  "updates": "every day Congress votes",
+  "next": "2027-01-08",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

@@ -2,6 +2,7 @@ import io
 import hashlib
 import json
 import os
+import re
 import tempfile
 import unittest
 import zipfile
@@ -18,7 +19,7 @@ import weekly
 def card():
     return {"source": "id/boise/budget", "publisher": "City of Boise", "url": "https://example.gov",
             "adds": "One record", "checked": "One document opened",
-            "changes": [], "official": [], "words": ["What the city approved."], "totals": [],
+            "changes": [], "official": [], "words": [["covers", "What the city approved."]], "totals": [],
             "samples": [["approved", "10", "Total 10"]], "warnings": [], "questions": ["What did it cost?"]}
 
 
@@ -102,7 +103,7 @@ class Workflows(unittest.TestCase):
                       {"report.json": json.dumps(doc), "other": "extra"},
                       {"report.json": json.dumps(dict(doc, command="stop"))},
                       {"report.json": json.dumps(dict(doc, number=True))},
-                      {"report.json": json.dumps(dict(doc, sources=[dict(card(), words=[{}])]))}]:
+                      {"report.json": json.dumps(dict(doc, sources=[dict(card(), words=[["covers"]])]))}]:
             blob = archive(files)
             with patch("report.api", side_effect=[{"artifacts": [{"size_in_bytes": len(blob), "id": 2}]}, blob]):
                 with self.assertRaises(ValueError):
@@ -110,11 +111,17 @@ class Workflows(unittest.TestCase):
 
     def test_render(self):
         data = document()
-        data["sources"][0]["words"] = ["\x60\x60\x60\n@person <https://example.gov>\u202e#42"]
+        data["sources"][0]["words"] = [["covers", "\x60\x60\x60\n</code>@person <https://example.gov>\u202e#42"]]
         body, label = report.render(report.validate(data), True)
         self.assertEqual(label, "ready")
-        for bad in ("@person", "https:", "\u202e", "#42", "\x60\x60\x60\n@"):
-            self.assertNotIn(bad, body)
+        cell = "<code>&#96;&#96;&#96; &lt;/code&gt;@person &lt;https://example.gov&gt; #42</code>"
+        self.assertIn(cell, body)
+        self.assertNotIn("\u202e", body)
+        outside = re.sub("<code>.*?</code>", "", body)
+        for bad in ("@", "#42", "\x60", "person"):
+            self.assertNotIn(bad, outside)
+        self.assertNotIn("<a ", report.link('https://city.gov/"onclick="x'))
+        self.assertNotIn("<a ", report.link("https://city.gov@evil.com/a"))
         data["sources"][0]["warnings"] = ["Check the publisher"]
         self.assertEqual(report.render(data, True)[1], "look closely")
         self.assertEqual(report.render(data, False)[1], "waiting on contributor")

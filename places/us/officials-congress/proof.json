@@ -1,0 +1,34 @@
+{
+ "documents": [
+  {
+   "id": "house",
+   "url": "https://clerk.house.gov/xml/lists/MemberData.xml",
+   "sha256": "9e86e5b543004ad7653c67c684f47ac4cdac1e9095f9534a61e375824f839152"
+  },
+  {
+   "id": "house-terms",
+   "url": "https://clerk.house.gov/member_info/Terms_of_Service.pdf",
+   "sha256": "5f3814b89df6721ae94f58926dc0fe7b1a3d576eb902da8e756fccd0e4f7cbd2"
+  },
+  {
+   "id": "house-empty",
+   "url": "https://clerk.house.gov/Members/ViewVacancies",
+   "sha256": "ccc584baf9466fbfd5943eff15e4309df7d4801ba521b69d0d49f5a20c6acacc"
+  },
+  {
+   "id": "senate",
+   "url": "https://www.senate.gov/general/contact_information/senators_cfm.xml",
+   "sha256": "22665303ee9602e06ac6e09e307b4afa1f4e1305c2313ec910b71d9732ccb548"
+  },
+  {
+   "id": "senate-today",
+   "url": "https://www.senate.gov/legislative/LIS_MEMBER/cvc_member_data.xml",
+   "sha256": "3a55225698e7cce66f1e10c8a9c30ce491fcabad468e1c9a562754c8b7ccba92"
+  },
+  {
+   "id": "senate-terms",
+   "url": "https://www.senate.gov/artandhistory/history/resources/pdf/chronlist.pdf",
+   "sha256": "17f908134f25b3ebbc732d20f8bdae40df27b4c83b107d17d4c0321a00acb165"
+  }
+ ]
+}

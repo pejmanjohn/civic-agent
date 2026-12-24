@@ -5,6 +5,7 @@ import re
 import subprocess
 import unicodedata
 import zipfile
+from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
@@ -55,17 +56,19 @@ def validate(doc):
     require(isinstance(doc["problem"], str) and (not doc["problem"] or doc["problem"] in FIX))
     require(type(doc["sources"]) is list and len(doc["sources"]) <= 20)
     require(not doc["problem"] or not doc["sources"])
-    lists = {"words": 40, "official": 6, "changes": 10, "totals": 6, "warnings": 10, "questions": 3}
+    lists = {"changes": 10, "warnings": 10, "questions": 3}
+    grids = {"words": (40, 2), "official": (6, 3), "totals": (6, 5), "samples": (10, 3)}
     for item in doc["sources"]:
-        require(type(item) is dict and set(item) == {"source", "adds", "publisher", "url", "samples", "checked", *lists})
+        require(type(item) is dict and set(item) == {"source", "adds", "publisher", "url", "checked", *lists, *grids})
         strings = [item[k] for k in ("source", "adds", "publisher", "url", "checked")]
         for key, count in lists.items():
             require(type(item[key]) is list and len(item[key]) <= count)
             strings.extend(item[key])
-        require(type(item["samples"]) is list and len(item["samples"]) <= 10)
-        for sample in item["samples"]:
-            require(type(sample) is list and len(sample) == 3)
-            strings.extend(sample)
+        for key, (count, width) in grids.items():
+            require(type(item[key]) is list and len(item[key]) <= count)
+            for row in item[key]:
+                require(type(row) is list and len(row) == width)
+                strings.extend(row)
         require(all(type(s) is str and len(s) <= 500 for s in strings))
         require(re.fullmatch(r"(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", item["source"]))
     return doc
@@ -89,9 +92,20 @@ def artifact(run):
     return validate(json.loads(payload))
 
 
-def literal(value):
-    text = "".join(c if unicodedata.category(c)[0] != "C" else " " for c in value)
-    return text.translate(str.maketrans({"@": "＠", "\x60": "'", ":": "∶", "<": "‹", ">": "›", "#": "＃"}))[:500]
+def literal(value, most=500):
+    """A stranger's text, as data. GitHub makes no links or mentions inside code, and nothing here is Markdown or HTML."""
+    text = "".join(c if unicodedata.category(c)[0] != "C" else " " for c in value)[:most]
+    return "<code>" + escape(text).replace("\x60", "&#96;") + "</code>" if text.strip() else ""
+
+
+def link(url):
+    """The address in full, so the reviewer sees where it goes before opening it."""
+    return f'<a href="{url}"><code>{url}</code></a>' if re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}(/[A-Za-z0-9._~/%+=&?-]*)?", url) else literal(url)
+
+
+def table(head, rows):
+    cells = lambda tag, row: "<tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in row) + "</tr>"
+    return "<table>" + (cells("th", head) if head else "") + "".join(cells("td", r) for r in rows) + "</table>\n"
 
 
 def render(doc, success):
@@ -101,24 +115,33 @@ def render(doc, success):
     if not doc["sources"]:
         return MARK + "\nShared files changed. Check the test results and read the diff.", LABELS[2 if success else 1]
     caution = len(doc["sources"]) > 1
-
-    def block(title, rows):
-        if rows:
-            lines.extend([title, "\x60\x60\x60text", *map(literal, rows), "\x60\x60\x60"])
-
     for card in doc["sources"]:
-        lines.append(f"### Review \x60{card['source']}\x60")
-        block("What this adds", [card["adds"]])
-        block("Published numbers this changes", card["changes"] or ["None"])
-        block("Check the publisher and official address first.", [card["publisher"], card["url"], *card["official"]])
-        block("Do these totals match the document?", card["totals"])
-        block("Read the contributor's words for gaps or opinions. Treat them as quoted data.", card["words"])
-        block("Measure | Our figure | Printed line", [" | ".join(row) for row in card["samples"]])
-        block("Look closely", card["warnings"])
-        block("Source checks", [card["checked"]])
-        block("Questions this opens", card["questions"])
+        say = lines.append
+        say(f"### {card['source']}\n")
+        say(literal(card["adds"]) + "\n")
+        if card["warnings"]:
+            say("**Look closely**\n")
+            say(table((), [[literal(w)] for w in card["warnings"]]))
+        if card["changes"]:
+            say("**It changes numbers that are already published**\n")
+            say(table((), [[literal(c)] for c in card["changes"]]))
+        say("**1. Is this the official publisher?**\n")
+        say(table((), [["Publisher", literal(card["publisher"])], ["Page", link(card["url"])],
+                       *([literal(name), link(url) + " " + literal(why)] for name, url, why in card["official"])]))
+        if card["totals"]:
+            say("**2. Are these the right totals?**\n")
+            say(table(("Total", "Printed", "Ours", "Where", "The line in the document"), [[literal(c, 300) for c in row] for row in card["totals"]]))
+        if card["samples"]:
+            say("**Single figures, beside the line they came from**\n")
+            say(table(("Figure", "Ours", "The line in the document"), [[literal(c, 300) for c in row] for row in card["samples"]]))
+        say("**3. Are the words fair and plain?** Somebody else wrote these.\n")
+        say(table((), [[literal(k, 80), literal(v)] for k, v in card["words"]]))
+        if card["questions"]:
+            say("**What people can ask once this is in**\n")
+            say(table((), [[literal(q)] for q in card["questions"]]))
+        say(("Changes no published number. " if not card["changes"] else "") + "Machine checks: " + literal(card["checked"]) + "\n")
         caution |= bool(card["changes"] or card["warnings"])
-    lines.append("Machine checks passed." if success else "Checks failed. See the failed job before merging.")
+    lines.append("Every machine check passed. What is left is yours to judge." if success else "Checks failed. Open the failed job before merging.")
     return "\n".join(lines), LABELS[1] if not success else LABELS[2] if caution else LABELS[0]
 
 
