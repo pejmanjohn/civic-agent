@@ -55,7 +55,7 @@ D = f"""
     ), big AS (
         SELECT * FROM district WHERE students >= {MINIMUM}
     ), ranked AS (
-        -- Four groups with about the same number of students, from the fewest low-income students to the most.
+        /* Four groups with about the same number of students, from the fewest low-income students to the most. */
         SELECT *, MIN(4, 1 + CAST(4.0 * (SUM(students) OVER (ORDER BY low_income, id) - students) / SUM(students) OVER () AS INTEGER)) AS part FROM big
     )
 """

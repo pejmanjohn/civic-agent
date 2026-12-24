@@ -114,7 +114,7 @@ def build(db: Database) -> PageData:
     must(figures["own_fire"].value * 2 == figures["cities"].value, "exactly half pay for fire service")
     add("typical_workers", "SELECT workers FROM middle", "count", source="city_workers")
     add("tukwila_workers", "SELECT workers FROM larger WHERE id = 'city:tukwila'", "count", source="city_workers")
-    add("quarter", f"SELECT {QUARTER}", "count")
+    figures["quarter"] = db.figure(f"SELECT {QUARTER}", unit="count", period=YEAR, source_id="sao_filings")
     top, bottom = ranked[:QUARTER], ranked[-QUARTER:]
     must(all(r["fire"] or r["busy"] for r in top), "every top spender has at least one of the two")
     must(not any(r["fire"] and r["busy"] for r in bottom), "no low spender has both")
@@ -182,7 +182,7 @@ def build(db: Database) -> PageData:
     # Savings.
     low = db.rows(CITIES + "SELECT * FROM larger WHERE days < ? ORDER BY days", RECOMMENDED)
     must([r["name"] for r in low] == ["Sunnyside", "Airway Heights", "Grandview", "Pullman", "Des Moines", "Spokane", "Edmonds"], "the seven cities with little saved")
-    add("recommended", f"SELECT {RECOMMENDED}", "count")
+    figures["recommended"] = db.figure(f"SELECT {RECOMMENDED}", unit="count", period=YEAR, source_id="sao_filings")
     add("short", f"SELECT COUNT(*) FROM larger WHERE days < {RECOMMENDED}", "count")
     add("typical_days", "SELECT days FROM middle", "count")
     add("top_short", f"SELECT COUNT(*) FROM larger WHERE days < {RECOMMENDED} AND place <= {QUARTER}", "count")
@@ -205,7 +205,7 @@ def build(db: Database) -> PageData:
     must(flagged(lambda r: r["debt"] > DEBT_LIMIT) == ["lynden", "mount-vernon", "ridgefield"], "the three cities with big debt payments")
     figures["falling"] = db.figure(SIGNS + "SELECT SUM(falling) FROM signs", unit="count", period="2021 to 2024", source_id="sao_filings")
     figures["clean"] = db.figure(SIGNS + f"SELECT COUNT(*) FROM signs WHERE NOT falling AND days >= {RECOMMENDED} AND margin >= 0 AND debt <= {DEBT_LIMIT}", unit="count", period=YEAR, source_id="sao_filings")
-    add("debt_limit", f"SELECT {DEBT_LIMIT}", "percent")
+    figures["debt_limit"] = db.figure(f"SELECT {DEBT_LIMIT}", unit="percent", period=YEAR, source_id="sao_filings")
     add("lynden_days", "SELECT days FROM larger WHERE id = 'city:lynden'", "count")
     figures["lynden_debt"] = db.figure(SIGNS + "SELECT debt FROM signs WHERE id = 'city:lynden'", unit="percent", period=YEAR, source_id="sao_filings")
     must(figures["lynden_days"].value >= RECOMMENDED, "Lynden is above the recommended level")

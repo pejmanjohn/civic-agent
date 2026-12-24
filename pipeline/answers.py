@@ -222,6 +222,8 @@ class Database:
         return float(rows[0][0])
 
     def figure(self, sql: str, *params, unit: str, period: str, source_id: str, status: str = "final", exact: bool = False) -> Figure:
+        if re.search(r"(^|\s)--", sql):
+            raise AnswerError("write SQL comments as /* */. Queries are kept on one line, where -- would hide the rest")
         return Figure(self.value(sql, *params), unit, period, source_id, " ".join(sql.split()), params, status, exact)
 
 
