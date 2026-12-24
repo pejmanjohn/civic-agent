@@ -16,7 +16,7 @@ replay = []
 # Until 2000 some samples left out students who needed accommodations, such as more time. NCES marks those years with a footnote.
 LEFT_OUT = "Without accommodations"
 YEARS = {"mathematics": "1990R2,1992R2,1996R2,1996R3,2000R2,2000R3", ("reading", 4): "1992R2,1994R2,1998R2,1998R3,2000R2,2000R3,2002R3",
-         ("reading", 8): "1998R2,1998R3,2002R3"}
+         ("reading", 8): "1992R2,1994R2,1998R2,1998R3,2002R3"}
 SINCE = ",2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3"
 for subject, scale in (("mathematics", "MRPCM"), ("reading", "RRPCM")):
     for grade in (4, 8):
