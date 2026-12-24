@@ -1,85 +1,151 @@
-"""Shares of the property tax bill by who gets the money, statewide and by county."""
+"""Where the property tax on one example home goes, statewide and in each county, and who decides each part."""
 
-from answers import PageData, AnswerError, Chart, Database, Point, Series
+from answers import PageData, AnswerError, Chart, Database, PlaceRow, Places, Point, Series
 
 
 YEAR = "2025"
-SHARES = """
-    WITH shares AS (
-        SELECT g.id, REPLACE(g.name, ' County', '') AS name, g.kind, f.category,
-               100.0 * f.value / t.value AS share, f.value
-        FROM figures f
-        JOIN figures t ON t.government_id = f.government_id AND t.measure_id = f.measure_id
-             AND t.period = f.period AND t.category = ''
-        JOIN governments g ON g.id = f.government_id
-        WHERE f.measure_id = 'property_tax_billed' AND f.category <> '' AND f.period = ?
-    ), schools AS (
-        SELECT id, name, kind, SUM(share) AS share FROM shares
-        WHERE category IN ('State schools', 'Local school districts') GROUP BY id
-    )
-"""
-# Shown one by one. Everything smaller is added into one last piece.
-SHOWN = ["Local school districts", "State schools", "Cities and towns", "County government",
-         "Fire protection", "County roads", "Emergency medical services", "Libraries"]
-LABELS = {"State schools": "State levy for public schools"}
-NAMED = {"King", "Pierce", "Spokane", "Columbia", "Franklin"}
+HOME = 500_000  # the example home. The page says so in words.
+SCHOOLS = {"Local school taxes": ("Local school districts",), "The state's school tax": ("State schools",)}
+MAIN = {
+    "County government and roads": ("County government", "County roads"),
+    "Cities and towns": ("Cities and towns",),
+    "Fire and ambulance": ("Fire protection", "Emergency medical services"),
+}
+SMALL = {
+    "Libraries": ("Libraries",), "Hospitals": ("Hospital districts",), "Parks": ("Parks",), "Ports": ("Ports",),
+    "Sound Transit": ("Sound Transit",), "Flood control": ("Flood control",), "Cemeteries, water and other": ("Other districts",),
+}
+ALL = {**SCHOOLS, **MAIN, **SMALL}
+SCHOOL = tuple(c for part in SCHOOLS.values() for c in part)
+# Not decided by voters, as far as the records say. Everything else in property_tax_by_approval was.
+NOT_VOTED = ("State school tax", "Other local levies")
+AUBURN, FEDERAL_WAY, PASCO = "school:17408", "school:17210", "school:11001"
+BONDS = "School bonds"
+
+
+def among(names) -> str:
+    return ", ".join("'" + name.replace("'", "''") + "'" for name in names)
+
+
+def part_sql(where: str, measure: str = "property_tax_billed") -> str:
+    """The part of the example home's bill that goes to some taxes: the area's average rate, split the way its tax was split."""
+    return (f"SELECT {HOME // 1000} * r.value * SUM(f.value) / t.value FROM figures f "
+            "JOIN figures t ON t.government_id = f.government_id AND t.measure_id = f.measure_id AND t.period = f.period AND t.category = '' "
+            "JOIN figures r ON r.government_id = f.government_id AND r.measure_id = 'property_tax_average_rate' AND r.period = f.period AND r.category = '' "
+            f"WHERE f.measure_id = '{measure}' AND f.category <> '' AND f.government_id = ? AND f.period = ? AND {where}")
 
 
 def build(db: Database) -> PageData:
-    counties = db.rows(SHARES + "SELECT id, name, share FROM schools WHERE kind = 'county' ORDER BY share", YEAR)
-    if len(counties) != 39 or counties[0]["name"] != "Columbia" or counties[-1]["name"] != "Franklin":
-        raise AnswerError("the county range changed; rewrite the section on counties")
-    transit = {row["name"] for row in db.rows(
-        SHARES + "SELECT name FROM shares WHERE kind = 'county' AND category = 'Sound Transit'", YEAR)}
-    if transit != {"King", "Pierce", "Snohomish"}:
+    def bill(place="wa", *categories, but=(), measure="property_tax_billed", unit="usd", source_id="property_tax"):
+        where = f"f.category IN ({among(categories)})" if categories else f"f.category NOT IN ({among(but)})" if but else "1"
+        return db.figure(part_sql(where, measure), place, YEAR, unit=unit, period=YEAR, source_id=source_id)
+
+    def share(place, unit="percent"):
+        """What schools get of all property tax billed in a place, in percent or in cents of every dollar."""
+        return db.figure(
+            f"SELECT 100.0 * SUM(CASE WHEN category IN ({among(SCHOOL)}) THEN value END) / SUM(CASE WHEN category = '' THEN value END) "
+            "FROM figures WHERE measure_id = 'property_tax_billed' AND government_id = ? AND period = ?", place, YEAR, unit=unit, period=YEAR, source_id="property_tax")
+
+    def school_tax(district):
+        return db.figure(f"SELECT {HOME // 1000} * value FROM figures WHERE measure_id = 'property_tax_own_rate' AND category = '' AND government_id = ? AND period = ?",
+                         district, YEAR, unit="usd", period=YEAR, source_id="property_tax")
+
+    def typical_county(order):
+        """County government and roads on the example home: the middle of the ten counties with the fewest or the most people."""
+        return db.figure(
+            "SELECT AVG(tax) FROM (SELECT tax, ROW_NUMBER() OVER (ORDER BY tax) AS spot FROM ("
+            f"SELECT ({part_sql('f.category IN (' + among(MAIN['County government and roads']) + ')').replace('f.government_id = ? AND f.period = ?', 'f.government_id = p.government_id AND f.period = ?')}) AS tax "
+            "FROM figures p WHERE p.measure_id = 'population_april' AND p.category = '' AND p.period = 'FY' || ? AND p.government_id LIKE 'county:%' "
+            f"ORDER BY p.value {order} LIMIT 10)) WHERE spot IN (5, 6)", YEAR, YEAR, unit="usd", period=YEAR, source_id="property_tax")
+
+    school_where = f"f.category IN ({among(SCHOOL)})"
+    by_type = dict(measure="property_tax_billed_by_type")
+    figures = {
+        "bill": bill(),
+        "schools": bill("wa", *SCHOOL),
+        "cents": share("wa", unit="count"),
+        "state": bill("wa", "State schools"),
+        "local": bill("wa", "Local school districts"),
+        "extras": bill("wa", "School enrichment levies", **by_type),
+        "loans": bill("wa", BONDS, **by_type),
+        "buildings": bill("wa", "School building, technology and bus levies", **by_type),
+        # Who decides.
+        "voters": bill("wa", but=NOT_VOTED, measure="property_tax_by_approval", source_id="property_tax_votes"),
+        "councils": bill("wa", "Other local levies", measure="property_tax_by_approval", source_id="property_tax_votes"),
+        # Counties.
+        "columbia": share("county:columbia"),
+        "franklin": share("county:franklin"),
+        "school_gap": db.figure(f"SELECT ({part_sql(school_where)}) - ({part_sql(school_where)})", "county:franklin", YEAR, "county:columbia", YEAR,
+                                unit="usd", period=YEAR, source_id="property_tax"),
+        "columbia_rest": bill("county:columbia", but=SCHOOL),
+        "franklin_rest": bill("county:franklin", but=SCHOOL),
+        "columbia_people": db.figure("SELECT value FROM figures WHERE measure_id = 'population_april' AND category = '' AND government_id = 'county:columbia' AND period = 'FY' || ?",
+                                     YEAR, unit="count", period=YEAR, source_id="ofm_population"),
+        "few_people": typical_county("ASC"),
+        "many_people": typical_county("DESC"),
+        # Across the street.
+        "auburn": school_tax(AUBURN),
+        "federal_way": school_tax(FEDERAL_WAY),
+    }
+    f = {key: figure.value for key, figure in figures.items()}
+
+    def bars(place):
+        amounts = {name: bill_part(place, categories) for name, categories in ALL.items()}
+        if abs(sum(amounts.values()) - db.value(part_sql("1"), place, YEAR)) > 0.01:
+            raise AnswerError(f"the parts of the bill in {place} do not add up to the bill")
+        points = [Point(name, amounts[name], highlight=True, part_of="Schools") for name in sorted(SCHOOLS, key=amounts.get, reverse=True)]
+        points += [Point(name, amounts[name]) for name in sorted(MAIN, key=amounts.get, reverse=True) if amounts[name]]
+        last = "Cemeteries, water and other"
+        small = [name for name in sorted(SMALL, key=lambda n: (n != last, amounts[n]), reverse=True) if amounts[name]]
+        return points + [Point(name, amounts[name], part_of="Everything else") for name in small]
+
+    def bill_part(place, categories):
+        found = db.rows(part_sql(f"f.category IN ({among(categories)})").replace("SELECT ", "SELECT COUNT(*) AS n, ", 1).replace(" FROM", " AS tax FROM", 1), place, YEAR)[0]
+        return found["tax"] if found["n"] else 0.0
+
+    # ---- one row for each county
+    counties = db.rows("SELECT id, name FROM governments WHERE kind = 'county' ORDER BY name")
+    rows, rest, part = [], {}, {}
+    for county in counties:
+        place, name = county["id"], county["id"].removeprefix("county:") + "-county"
+        mine = {"home_bill": bill(place), "school_part": bill(place, *SCHOOL), "school_cents": share(place, unit="count")}
+        rest[county["name"]], part[county["name"]] = mine["home_bill"].value - mine["school_part"].value, mine["school_cents"].value
+        rows.append(PlaceRow(
+            id=name, kind="county", name=county["name"], county=name, link="/places/" + name, figures=mine, bars=bars(place),
+            say="At the average tax rate here in 2025, a home valued at $500,000 would owe **{home_bill}**. Schools would get {school_part} of it, or {school_cents} cents of every dollar."))
+
+    # ---- stop the build when a sentence on the page would stop being true
+    if len(rows) != 39 or min(part, key=part.get) != "Columbia County" or max(part, key=part.get) != "Franklin County":
+        raise AnswerError("the counties where schools get the smallest and largest part changed")
+    if max(rest, key=rest.get) != "Columbia County" or min(rest, key=rest.get) != "Franklin County":
+        raise AnswerError("Columbia and Franklin no longer have the highest and lowest taxes for everything else")
+    if f["columbia_rest"] - f["franklin_rest"] < 2 * f["school_gap"]:
+        raise AnswerError("the gap between the two counties is no longer mostly other taxes")
+    if f["few_people"] < 1.75 * f["many_people"]:
+        raise AnswerError("county taxes in small counties are no longer about twice those in large ones")
+    loans = [bill(place, BONDS, **by_type).value for place in ("county:franklin", "county:columbia")]
+    if loans[0] - loans[1] < 0.75 * f["school_gap"]:
+        raise AnswerError("building loans are no longer most of the gap in school taxes between the two counties")
+    passed = [r["period"] for r in db.rows("SELECT period FROM figures WHERE measure_id = 'school_ballot_passed' AND government_id = ? AND category LIKE '%Bond%' "
+                                           "AND value = 100 AND period BETWEEN '2014' AND ? ORDER BY period", PASCO, YEAR)]
+    if passed != ["2017", "2023"]:
+        raise AnswerError(f"the years Pasco voters approved school loans changed: {passed}")
+    if round(f["voters"]) + round(f["state"]) + round(f["councils"]) != round(f["bill"]) or round(f["local"]) + round(f["state"]) != round(f["schools"]):
+        raise AnswerError("the parts of the bill no longer add up as printed")
+    if round(f["extras"]) + round(f["loans"]) + round(f["buildings"]) != round(f["local"]):
+        raise AnswerError("the parts of local school taxes no longer add up as printed")
+    transit = {r["government_id"] for r in db.rows("SELECT DISTINCT government_id FROM figures WHERE measure_id = 'property_tax_billed' AND category = 'Sound Transit' AND period = ?", YEAR)}
+    if transit != {"wa", "county:king", "county:pierce", "county:snohomish"}:
         raise AnswerError(f"Sound Transit counties changed: {transit}")
 
-    gap = {row["category"]: row["gap"] for row in db.rows(
-        SHARES + "SELECT category, SUM(CASE name WHEN 'Franklin' THEN share WHEN 'Columbia' THEN -share END) AS gap FROM shares "
-        "WHERE category IN ('State schools', 'Local school districts') GROUP BY category", YEAR)}
-    if gap["Local school districts"] < 0.6 * sum(gap.values()):
-        raise AnswerError("local school taxes no longer make up most of the gap between counties; rewrite that section")
-
-    def figure(query, *params, unit="percent"):
-        return db.figure(SHARES + query, YEAR, *params, unit=unit, period=YEAR, source_id="property_tax")
-
-    one = "SELECT share FROM shares WHERE name = ? AND category = ?"
-    school = "SELECT share FROM schools WHERE name = ?"
-    figures = {
-        "schools": figure(school, "Washington"),
-        "total": figure("SELECT SUM(value) FROM shares WHERE id = 'wa'", unit="usd"),
-        "local": figure(one, "Washington", "Local school districts"),
-        "state": figure(one, "Washington", "State schools"),
-        "cities": figure(one, "Washington", "Cities and towns"),
-        "county": figure(one, "Washington", "County government"),
-        "fire": figure(one, "Washington", "Fire protection"),
-        "columbia": figure(school, "Columbia"),
-        "franklin": figure(school, "Franklin"),
-        "king": figure(school, "King"),
-        "franklin_local": figure(one, "Franklin", "Local school districts"),
-        "columbia_local": figure(one, "Columbia", "Local school districts"),
-        "columbia_county": figure("SELECT SUM(share) FROM shares WHERE name = ? AND category IN ('County government', 'County roads')",
-                                  "Columbia"),
-        "transit": figure(one, "King", "Sound Transit"),
-    }
-
-    pieces = {row["category"]: row["share"] for row in db.rows(SHARES + "SELECT category, share FROM shares WHERE id = 'wa'", YEAR)}
-    rest = sum(share for category, share in pieces.items() if category not in SHOWN)
-    points = [Point(LABELS.get(category, category), pieces[category], highlight="school" in category.lower()) for category in SHOWN]
-    points.append(Point("Hospitals, parks, ports, transit, flood control and other", rest))
-    if abs(sum(point.value for point in points) - 100) > 0.001:
-        raise AnswerError("shares do not add up to the whole")
-
+    note = "School taxes are blue. This is an average. A home pays a city tax or a county road tax, not both."
     return PageData(
         topic="taxes",
         figures=figures,
-        charts={
-            "shares": Chart("shares", "Who gets property tax in Washington, 2025", "percent",
-                            [Series("Share of all property tax billed", points)], ["property_tax"]),
-            "counties": Chart(
-                "dots", "Share of property tax that goes to schools in each county, 2025", "percent",
-                [Series("State and local school taxes", [
-                    Point(row["name"], row["share"], highlight=row["name"] in NAMED) for row in counties])],
-                ["property_tax"]),
-        },
+        charts={"shares": Chart("bars", "Where the average bill on a $500,000 home went, 2025", "usd", [Series("Part of the bill", bars("wa"))], ["property_tax"], note=note)},
+        places={"where-property-tax-goes": Places(
+            question="Where does it go in {place}?", start="king-county", rows=rows,
+            sentence="At the average tax rate here in 2025, a home valued at $500,000 would owe **{home_bill}**.",
+            chart={"kind": "bars", "unit": "usd", "source_ids": ["property_tax"], "noun": "Tax", "series_name": "Part of the bill",
+                   "title": "Where the average bill on a $500,000 home in {place} went, 2025", "note": note})},
     )

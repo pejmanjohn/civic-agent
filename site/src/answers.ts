@@ -9,7 +9,7 @@ import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 /* What people wonder about, and the answers to it in the order to read them. Long answers come first in each.
    An answer that is not listed here goes under the group that takes its topic. */
 export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
-  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for', 'where-state-money-comes-from', 'state-taxes-on-target'] },
+  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for', 'where-state-money-comes-from', 'state-taxes-on-target'] },
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'are-taxes-high-in-washington', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
   { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
@@ -98,6 +98,10 @@ export const choices: Record<string, Choices> = {
   'why-washington-has-a-deficit': {
     quick: (a) => `It spends more than it collects, and the money left over from better years is running out. It would be {staff} short by ${f(a, 'staff').period.replace(/ \d+,/, '')}.`,
     bar: (a) => part(f(a, 'year_spending').value, f(a, 'staff').value, 'usd', `Short by ${f(a, 'staff').period.replace(/ \d+,/, '')}`, 'Covered', `The width of this page is **${f(a, 'year_spending').display}**, what the state's main account would spend from ${f(a, 'year_spending').period}. The blue part is how far short it would be.`),
+  },
+  'what-the-state-owes': {
+    quick: '{total}, or {person} for each resident. Most of it went into things that last, such as roads, bridges and buildings.',
+    bar: (a) => part(f(a, 'income').value, f(a, 'total').value, 'usd', 'What the state owes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, everything Washington residents earned in ${f(a, 'income').period}. What the state owed on ${f(a, 'total').period} is blue.`),
   },
   'what-the-state-spends-more-on': {
     quick: 'Mostly care and other help for people, such as child care, health coverage and long-term care.',
@@ -192,8 +196,8 @@ export const choices: Record<string, Choices> = {
     bar: (a) => fromChart(a, 'sources', f(a, 'total').value, `The width of this page is **${f(a, 'total').display}**, the General Fund's money from ${f(a, 'total').period}. Taxes are blue.`),
   },
   'where-property-tax-goes': {
-    charts: { counties: average('schools', 'Statewide') },
-    bar: (a) => fromChart(a, 'shares', f(a, 'total').value, `The width of this page is **${f(a, 'total').display}**, all the property tax billed in ${f(a, 'total').period}. The part for schools is blue.`),
+    key: ['schools'], quick: 'Mostly to schools. They get {cents} cents of every dollar.',
+    bar: (a) => fromChart(a, 'shares', 0, `The width of this page is **${f(a, 'bill').display}**, the average ${f(a, 'bill').period} property tax bill on a home valued at $500,000. The part for schools is blue.`),
   },
   'city-spending-per-resident': {
     key: ['adjusted'],

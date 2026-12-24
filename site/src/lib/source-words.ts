@@ -12,7 +12,7 @@ interface About {
 }
 
 export const GROUPS: { name: string; ids: string[] }[] = [
-  { name: 'The state budget and state spending', ids: ['state_history', 'state_spending_detail', 'state_agency_detail', 'state_operating_budget', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt'] },
+  { name: 'The state budget and state spending', ids: ['state_history', 'state_spending_detail', 'state_agency_detail', 'state_operating_budget', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt', 'state_debt_detail', 'census_debt'] },
   { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts', 'health_plans', 'home_care_rates', 'state_contracts', 'state_lawsuit_claims', 'state_lawsuit_costs_ahead'] },
   { name: 'Taxes', ids: ['property_tax', 'state_tax_ranks', 'property_tax_votes', 'homeowner_tax', 'tax_comparison', 'household_taxes', 'paycheck_premiums', 'tax_law_estimates', 'tax_breaks'] },
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail', 'homeless_local_detail', 'police_detail'] },
@@ -31,6 +31,8 @@ const ABOUT: Record<string, About> = {
   state_revenue: { what: "Money coming into the General Fund, the state's main account, next to what the state planned for." },
   state_outlook: { what: "The official forecasts of the state's money, and the estimates that legislative staff and the governor's office made for the next budget." },
   state_debt: { what: 'What the state owes on bonds and leases, and how much of what it promised in pensions is already set aside.', see: { href: '/state', label: 'The state on one page' } },
+  state_debt_detail: { what: "What the state's bonds paid for, how much it borrowed last year and how much lawmakers have approved, from the State Treasurer. It also has what the state expects to pay for retiree health care, legal claims and injured workers." },
+  census_debt: { what: 'A Census Bureau survey of what state and local governments owe in every state. It shows how Washington compares, and which local governments here owe the most.' },
   state_payments: { what: "The state's online checkbook. It lists payments to companies, nonprofits, local governments and other state agencies.", see: { href: '/payments', label: 'Search who got paid' } },
   state_lawsuit_payouts: { what: 'What the state paid to settle claims against it and to pay court judgments, and what it cost to defend itself.' },
   state_lawsuit_claims: { what: 'How many claims people filed against the state, how many cost a lot, and when the harm happened in the largest ones. We keep no names.' },
