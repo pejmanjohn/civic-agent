@@ -111,9 +111,9 @@ In 2024-25, pay and benefits were {pay_level} of what districts spent on running
 
 Schools took a big part of the increase because they are the state's biggest cost. They were already {schools_2019} of the main account's spending in 2019. Their costs grew more slowly than the rest of the budget.
 
-**Special education.** It made up {sped_share} of the rise in state spending on schools. More students is only a small part of the reason. The number in special education rose {sped_students} from 2019-20 to 2024-25. Mostly, the state now pays more for each one. Lawmakers raised that amount in 2019 and again in 2023. They also agreed to pay for a larger share of each district's students.^
+**Special education.** It made up {sped_share} of the rise in state spending on schools. More students is only a small part of the reason. The number the state paid for rose {sped_students} from 2019-20 to 2024-25. Mostly, the state now pays more for each one. That amount goes up when staff pay does, and lawmakers also raised it in 2019 and again in 2023. They agreed to pay for a larger share of each district's students too.^
 
-^ The law requires schools to serve every child with a disability who needs special education. The state's payment is a multiple of the basic amount it pays for every student, so it also goes up when staff pay does. The state paid this for up to 13.5% of a district's students until 2023, and for up to 16% in 2024-25. The limit ended in September 2025. A state audit found that in 2022-23 districts still spent at least 26% more on special education than state and federal money covered.
+^ The law requires schools to serve every child with a disability who needs special education. The number of students fell during the pandemic, then grew again, and the rules for who counted changed along the way. The state's payment is a multiple of the basic amount it pays for every student. The state paid this for up to 13.5% of a district's students until 2023, and for up to 16% in 2024-25. The limit ended in September 2025. A state audit found that in 2022-23 districts still spent at least 26% more on special education than state and federal money covered.
 
 There was also a big jump just before this. In the year ending June 2019, state spending on schools went up {jump_2019}, after the state Supreme Court ruled that the state wasn't providing enough for schools. The {schools_up} came on top of that.
 
@@ -143,7 +143,7 @@ For a full-time teacher, average pay went from {pay_then} in 2017-18 to {pay_now
 
 ^ These are averages, so they also change when the mix of teachers changes. They can't show how much came from new contracts and how much from teachers having more experience. Benefits cost districts {benefits_up} more for each teacher over the same years. From 2018-19 on, when the other school numbers here start, pay rose {pay_up} and inflation was {pay_inflation}.
 
-Why faster than inflation? The state raises its part of school pay to keep up with inflation. But each school board sets the real pay after bargaining with its teachers. Districts can add to it with local property taxes that voters approve.
+Why faster than inflation? The state raises its part of school pay each year to keep up with inflation, though it uses a different measure than we do. Each school board then bargains with its teachers over what they are really paid. More experience and more degrees can raise pay too. Local property taxes that voters approve can pay for extra work, such as coaching.
 
 ## Did state government itself get bigger?
 Contents: State jobs

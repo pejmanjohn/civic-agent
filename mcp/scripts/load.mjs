@@ -100,11 +100,15 @@ function literal(value) {
   return "'" + value.replaceAll("'", "''") + "'";
 }
 
+// Bytes a part takes in a reply, which holds it as text inside JSON. The server refuses replies over 20,000.
+const replyLimit = 19000;
+const replyBytes = (part) => Buffer.byteLength(JSON.stringify(JSON.stringify(part)));
+
 function answerInsert(page) {
   const { slug, inputs } = page.summary;
   let body = "NULL";
-  const size = () => Buffer.byteLength(JSON.stringify(JSON.stringify(page)));
-  if (size() > 19000) {
+  const parts = { page, body: page.body, outside: page.outside };
+  if (replyBytes(page) > replyLimit) {
     body = literal(JSON.stringify(page.body));
     delete page.body;
     page.body_id = "answer:" + slug + ":body";
@@ -132,19 +136,15 @@ function answerInsert(page) {
     }
   }
   let outside = "NULL";
-  if (size() > 19000) {
+  if (replyBytes(page) > replyLimit) {
     outside = literal(JSON.stringify(page.outside));
     delete page.outside;
     page.outside_id = "answer:" + slug + ":outside";
   }
   const sql = `INSERT INTO answers VALUES (${literal(slug)},${literal(JSON.stringify(page.summary))},${literal(JSON.stringify(page))},${body},${outside})`;
-  if (
-    size() > 19000 ||
-    Buffer.byteLength(body) > 18000 ||
-    Buffer.byteLength(outside) > 18000 ||
-    Buffer.byteLength(sql) > 80000
-  )
-    throw new Error("Answer exceeds response or import limit: " + slug);
+  for (const [name, part] of Object.entries(parts))
+    if (replyBytes(part) > replyLimit) throw new Error(`The ${name} of ${slug} is too long for one reply.`);
+  if (Buffer.byteLength(sql) > 80000) throw new Error("Answer exceeds the import limit: " + slug);
   return sql;
 }
 const createAnswers =
