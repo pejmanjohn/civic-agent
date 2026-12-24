@@ -19,7 +19,7 @@ def card():
     return {"source": "id/boise/budget", "publisher": "City of Boise", "url": "https://example.gov",
             "adds": "One record", "checked": "One document opened",
             "changes": [], "official": [], "words": [["covers", "What the city approved."]], "totals": [],
-            "samples": [["approved", "10", "Total 10"]], "warnings": [], "questions": ["What did it cost?"]}
+            "samples": [["approved", "10", "Total 10"]], "warnings": [], "noted": [], "questions": ["What did it cost?"]}
 
 
 def document():

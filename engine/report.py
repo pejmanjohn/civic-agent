@@ -6,6 +6,18 @@ import textwrap
 from engine import check, entries, national, online, proof, records, registry, show, source
 
 
+# Worth knowing, and no reason to doubt the work. Every other remark earns "look closely", and the contributor can answer it.
+MILD = {"words", "zeros", "gap", "year-ends", "proof-doc", "proof-years", "settled", "online-replay-unknown", "online-replay-left", "online-replay-spelled"}
+# What somebody hides or fakes comes before what somebody got wrong.
+FIRST = ("online-orders", "online-unseen", "lookalike", "host", "online-document", "online-link", "none", "proposal", "online-cover", "online-replay-names", "unproven")
+
+
+def _doubts(result):
+    """Remarks for a person, the gravest first. What a pull request changes has a list of its own."""
+    rank = {rule: n for n, rule in enumerate(FIRST)}
+    return sorted((f for f in result.looks if f.rule not in MILD and f.rule != "changed"), key=lambda f: rank.get(f.rule, len(rank)))
+
+
 def data(result, evidence: dict | None) -> dict:
     s = result.source
     place = registry.place(s.place) if s.place else None
@@ -29,8 +41,9 @@ def data(result, evidence: dict | None) -> dict:
         "publisher": s.meta.get("publisher", ""), "url": s.meta.get("url", ""),
         "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": " ".join(filter(None, (d.get("official"), d.get("official_url")))), "approved_by": " ".join(filter(None, (d.get("approved_by"), d.get("approved_url")))),
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
-        "totals": totals, "samples": samples[:10], "entries": items[:10], "words": _words(s, result), "cleared_names": len(s.meta.get("not_private") or {}),
-        "warnings": [f"{f.where}: {f.says}" for f in sorted(result.looks, key=lambda f: f.rule in ("words", "sides", "zeros", "gap", "year-ends"))], "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
+        "totals": totals, "samples": samples[:10], "entries": items, "words": _words(s, result), "cleared_names": len(s.meta.get("not_private") or {}),
+        "warnings": [f"{f.where}: {f.says}" for f in _doubts(result)], "noted": [f"{f.where}: {f.says}" for f in result.looks if f.rule in MILD],
+        "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
         "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
     }
 
@@ -194,6 +207,9 @@ def text(d: dict) -> str:
     if d["warnings"]:
         lines += ["", "**Worth a look**", ""] + [f"- {_quote(w, 260)}" for w in d["warnings"][:7]]
         lines += [f"- and {len(d['warnings']) - 7} more"] * (len(d["warnings"]) > 7)
+    if d["noted"]:
+        lines += ["", "**Also noted**", ""] + [f"- {_quote(w, 200)}" for w in d["noted"][:4]]
+        lines += [f"- and {len(d['noted']) - 4} more"] * (len(d["noted"]) > 4)
     lines += ["", f"**Machine checks:** {d['checked']}"]
     if d["not_checked"]:
         lines.append(f"**Not checked by a machine:** {d['not_checked']}")
@@ -207,4 +223,4 @@ def for_workflow(d: dict) -> dict:
     samples = [{**s, "measure": f"{s['category'] or s['measure']}, {s['period']}"} for s in d["samples"]]
     samples += [{"measure": f"{e['title']}, {e['date']}", "value": e["text"], "as_printed": "", "matches": bool(e["line"]), "line": e["line"] or e["where"],
                  "category": "", "period": e["date"], "place": "", "where": e["where"], "doc": "", "says": "", "times": "1"} for e in d["entries"]]
-    return {**d, "samples": samples[:10], "checked": d["checked"] + (f" Not checked by a machine: {d['not_checked']}" if d["not_checked"] else "")}
+    return {**d, "samples": samples[:30], "checked": d["checked"] + (f" Not checked by a machine: {d['not_checked']}" if d["not_checked"] else "")}

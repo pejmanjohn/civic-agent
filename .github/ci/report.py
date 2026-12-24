@@ -11,6 +11,7 @@ from urllib.parse import quote
 
 LIMIT = 60_000
 MARK = "<!-- civic-source-review -->"
+SHOWN = {"changes": 20, "warnings": 10, "noted": 10, "questions": 3, "words": 60, "official": 10, "totals": 10, "samples": 30}     # The most lines of each that fit.
 LABELS = ("ready", "waiting on contributor", "look closely")
 FIX = {
     "shared": "Keep one source folder under places/. Remove the changes to shared files, checks and answers.",
@@ -57,8 +58,8 @@ def validate(doc):
     require(isinstance(doc["problem"], str) and (not doc["problem"] or doc["problem"] in FIX))
     require(type(doc["sources"]) is list and len(doc["sources"]) <= 20)
     require(not doc["problem"] or not doc["sources"])
-    lists = {"changes": 10, "warnings": 10, "questions": 3}
-    grids = {"words": (40, 2), "official": (6, 3), "totals": (6, 5), "samples": (10, 3)}
+    lists = {k: SHOWN[k] for k in ("changes", "warnings", "noted", "questions")}
+    grids = {k: (SHOWN[k], width) for k, width in (("words", 2), ("official", 3), ("totals", 5), ("samples", 3))}
     for item in doc["sources"]:
         require(type(item) is dict and set(item) == {"source", "adds", "publisher", "url", "checked", *lists, *grids})
         strings = [item[k] for k in ("source", "adds", "publisher", "url", "checked")]
@@ -140,6 +141,9 @@ def render(doc, success):
         if card["questions"]:
             say("**What people can ask once this is in**\n")
             say(table((), [[literal(q)] for q in card["questions"]]))
+        if card["noted"]:
+            say("**Also noted**\n")
+            say(table((), [[literal(n, 300)] for n in card["noted"]]))
         say(table((), [["Published things changed", literal(str(len(card["changes"])) if card["changes"] else "None")], ["Machine checks", literal(card["checked"])]]))
         caution |= bool(card["changes"] or card["warnings"])
     lines.append("Every machine check passed. What is left is yours to judge." if success else "Checks failed. Open the failed job before merging.")
@@ -168,7 +172,8 @@ def judge(run, pr, files):
         doc = artifact(run)
         if (doc["number"], doc["sha"]) != (pr["number"], run["head_sha"]):
             raise ValueError("This report is about something else.")
-        return render(doc, run["conclusion"] == "success")
+        body, label = render(doc, run["conclusion"] == "success")
+        return (body, label) if len(body) < LIMIT else (MARK + "\nThis report is too long for a comment. Read the folder itself.", LABELS[1] if label == LABELS[1] else LABELS[2])
     except (ValueError, KeyError, zipfile.BadZipFile):
         return MARK + "\nThe checks left no report. Open the failed job before merging.", LABELS[1]
 

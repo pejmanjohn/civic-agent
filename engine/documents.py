@@ -114,19 +114,22 @@ def unseen(path: Path, number: int, printed: str) -> bool | None:
             return None
         if printed not in html.unescape(re.sub(r"<[^>]+>", "", shown.stdout.decode("utf-8", "replace"))):
             return True
-        for box in re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>', words.stdout.decode("utf-8", "replace")):
-            if printed in html.unescape(box[5]):
-                left, top, right, bottom = (int(float(n) * 100 / 72) for n in box.groups()[:4])
-                drawn = subprocess.run(["pdftoppm", "-gray", "-r", "100", *on_page, "-x", str(left), "-y", str(top), "-W", str(right - left + 1), "-H", str(bottom - top + 1),
-                                        str(path)], capture_output=True, timeout=60).stdout
-                head = re.match(rb"P5\s+\d+\s+\d+\s+\d+\s", drawn)
-                if not head or len(drawn) == head.end():
-                    return None
-                if max(drawn[head.end():]) - min(drawn[head.end():]) < 40:
-                    return True
+        boxes = [b for b in re.finditer(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">([^<]*)</word>', words.stdout.decode("utf-8", "replace"))
+                 if printed in html.unescape(b[5])]
+        ink = [_ink(path, on_page, [float(n) * 100 / 72 for n in b.groups()[:4]]) for b in boxes[:5]]
     except (OSError, subprocess.TimeoutExpired):
         return None
-    return False
+    return None if None in ink or not ink else min(ink) < 40
+
+
+def _ink(path, on_page, box) -> int | None:
+    """How far the darkest and the lightest spot are apart where a word should be, or None when nothing can be drawn there."""
+    left, top, right, bottom = (max(0, min(int(n), 5000)) for n in box)
+    drawn = subprocess.run(["pdftoppm", "-gray", "-r", "100", *on_page, "-x", str(left), "-y", str(top), "-W", str(right - left + 1), "-H", str(bottom - top + 1),
+                            str(path)], capture_output=True, timeout=60).stdout
+    head = re.match(rb"P5\s+\d+\s+\d+\s+\d+\s", drawn)
+    dots = drawn[head.end():] if head else b""
+    return max(dots) - min(dots) if dots else None
 
 
 @lru_cache(maxsize=16)
@@ -314,6 +317,11 @@ def _largest_list(data, depth=0):
     if isinstance(data, dict) and depth < 6:
         return max((_largest_list(v, depth + 1) for v in data.values()), key=len, default=[]) or [data]
     return []
+
+
+def cells(path: Path) -> str:
+    """Every word in a workbook, on all its sheets."""
+    return "\n".join(v for name in sheets(path) for _, row in islice(_sheet(path, name), MOST_ROWS) for v in row.values() if not v[:1].isdigit())
 
 
 def row_value(path: Path, spec: dict) -> tuple[str, str]:
