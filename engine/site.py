@@ -28,10 +28,16 @@ def card(place_id: str) -> dict | None:
 
 
 def facts(place_id: str) -> list[dict]:
-    """[{"say", "by", "record", "id"}], in the order a resident would want them."""
-    listed = (card(place_id) or {}).get("facts")
-    clean = [{k: re.sub(r"[\s\x00-\x1f\x7f-\x9f]+", " ", str(f.get(k) or ""))[:400] for k in ("id", "record", "say", "by")}
+    """[{"say", "by", "record", "id", …}], in the order a resident would want them."""
+    return ordered((card(place_id) or {}).get("facts"))
+
+
+def ordered(listed) -> list[dict]:
+    """The facts of one place with the opening first, as plain text. They may come from the network, so nothing is trusted."""
+    clean = [{k: re.sub(r"[\s\x00-\x1f\x7f-\x9f]+", " ", str(f.get(k) or ""))[:400] for k in ("id", "record", "say", "by", "through", "beside", "unknown", "add")}
              for f in listed if isinstance(f, dict) and f.get("say")] if isinstance(listed, list) else []
+    if clean and clean[0]["id"] == "opening":
+        return clean
     # First something the government did, then something about the people there. Its population is said elsewhere.
     did = [f for f in clean if f["record"] != "about"]
     is_like = [f for f in clean if f["record"] == "about" and f["id"] != "people"]

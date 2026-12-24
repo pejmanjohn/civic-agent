@@ -18,6 +18,8 @@ It works the same way, with four differences.
 - **The answer under the question has at most 20 words.** The next paragraph says the rest. A test score or a change in one has the unit `index`, which keeps a tenth of a point.
 - **"Your place" comes second.** Put `[place: mine]` in the page once. The site shows it right under the first picture. One block holds every place and also each state's own line, which readers in that state see without typing.
 
+Inflation is in `f` too, for the country: `id = 'us' AND measure = 'about-inflation/cpi_us'`, by `calendar_year`, `fiscal_year` and `school_year`. `db.prices("school_year")` gives the line for a chart.
+
 `db.place_rows()` makes the rows from a query with an `id` and one column for each figure. Names, kinds and counties come from the registry. Leave out places whose number can't be trusted: a reader who picks one is told that we have nothing for it.
 
 ```python
