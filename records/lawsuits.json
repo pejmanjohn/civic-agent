@@ -2,12 +2,13 @@
   "id": "lawsuits",
   "tab": "services",
   "order": 12,
-  "name": "Claims and lawsuits",
+  "name": "Courts and claims",
+  "line": "Lawsuits, settlements, court and jail counts.",
   "question": "What claims did the government face?",
   "opens": [
     "How much did {place} pay to settle claims?",
     "How many cases are still open in {place}?",
-    "How long does {place} take to release records?"
+    "How many people are in jail in {place}?"
   ],
   "who_has_it": [
     "country",
@@ -53,22 +54,6 @@
         "county",
         "city",
         "town",
-        "tribe"
-      ]
-    },
-    {
-      "id": "public-records",
-      "name": "Public records requests",
-      "question": "How can I ask for a public document?",
-      "where_to_look": "Find the records officer’s instructions, fee schedule and response times.",
-      "misleads": "A first reply may only confirm receipt. Keep requesters and their attachments private.",
-      "who_has_it": [
-        "country",
-        "state",
-        "county",
-        "city",
-        "town",
-        "school",
         "tribe"
       ]
     }

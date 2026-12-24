@@ -115,7 +115,7 @@ class Commands(Case):
     def test_a_state_says_how_many_places_its_file_fills(self):
         self.statewide()
         said = self.run_civic("show", "id")
-        self.assertIn("Taxes and debt: 2 places in Idaho have it, such as Boise (id/boise)", said)
+        self.assertIn("Taxes, fees and debt: 2 places in Idaho have it, such as Boise (id/boise)", said)
         self.assertNotIn("Nobody has loaded it yet", said)
         page = preview.page(registry.place("id"))
         for words in ("2 places in Idaho have it", "For example, Boise (id/boise)", "0.55644%"):

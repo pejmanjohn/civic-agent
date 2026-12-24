@@ -2,7 +2,9 @@
 
 [Three questions](questions.json) group twelve kinds of records. [About the place](about.json) sits beside them. Population or rent alone cannot fill a government record.
 
-Each file starts with a question for a resident. Its `look_for` list describes the documents that could answer it. Read `who_has_it` as a starting point. A school board may hold its own votes while a county counts the ballots. For a small district start with people in office, meetings, spending, taxes, services and audits.
+Each file starts with the name people see and one `line` on what belongs in it. We tested five wordings on 200 real documents and 100 questions, and these put the most of them in the right square. Change them only with a test.
+
+Then comes a question for a resident. Its `look_for` list describes the documents that could answer it. Read `who_has_it` as a starting point. A school board may hold its own votes while a county counts the ballots. For a small district start with people in office, meetings, spending, taxes, services and audits.
 
 [First](first.json) is the short list: what to look for before anything else in a county, a city, a school district or a water district, and where it usually is. `./civic show` reads it. If your state does it differently, tell us.
 
