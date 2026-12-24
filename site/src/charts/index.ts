@@ -1,7 +1,7 @@
 /* Draw any chart, describe it aloud, and lay out its numbers as a table. */
 import { exact } from '../lib/format.ts';
 import { esc, label } from './base.ts';
-import { bars, steps } from './bars.ts';
+import { bars, steps, withTotals } from './bars.ts';
 import { dots } from './dots.ts';
 import { mapChart, type Shapes } from './map.ts';
 import { multiples } from './multiples.ts';
@@ -73,7 +73,8 @@ export function chartTable(chart: Chart): Table {
     };
   }
   const points = chart.kind === 'dots' || chart.kind === 'map' ? [...chart.series[0].points].sort((a, b) => b.value - a.value) : chart.series[0].points;
-  return { head: [noun, chart.measure ?? chart.series[0].name], rows: points.map((p) => [p.label + (p.partial ? ' (partial)' : ''), say(p.value)]) };
+  const rows = chart.kind === 'bars' ? withTotals(points) : points.map((point) => ({ point, role: undefined }));
+  return { head: [noun, chart.measure ?? chart.series[0].name], rows: rows.map(({ point: p, role }) => [p.label + (role === 'sum' ? ', all together' : p.partial ? ' (partial)' : ''), say(p.value)]) };
 }
 
 export const tableHtml = (table: Table) =>

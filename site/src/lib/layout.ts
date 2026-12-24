@@ -2,11 +2,15 @@
    Only the columns change. */
 import type { Chart, Kind } from '../charts/index.ts';
 import { drawn } from '../answers.ts';
-import type { Answer, QuizItem } from '../data.ts';
+import type { Answer, Outside, QuizItem } from '../data.ts';
 import type { PlaceBlock } from './place.ts';
 import { fill, parts, type Part } from './text.ts';
 
-export type Item = { text: string } | { steps: string[] } | { chart: Chart } | { place: PlaceBlock };
+/** A paragraph. With notes it comes in pieces, and each note belongs right after its piece. */
+export interface Paragraph { text: string; pieces?: string[]; notes?: { id: string; text: string }[] }
+/** Two or more paragraphs in a row that open with a date and a colon: what happens, and when. */
+export interface Dates { dates: { when: string; what: string }[] }
+export type Item = Paragraph | { steps: string[] } | { chart: Chart } | { place: PlaceBlock };
 export interface Section {
   id: string;
   heading?: string;
@@ -17,10 +21,12 @@ export interface Section {
   items: Item[];
   chart?: Chart;
   quiz?: QuizItem[];
+  /** Pages elsewhere that support this section. */
+  outside: Outside[];
 }
 
 /** Some words, then what proves them. Trailing words go under the first ones. */
-export type Words = string | { steps: string[] };
+export type Words = Paragraph | Dates | { steps: string[] };
 export interface Panel { before: Words[]; show?: { chart: Chart } | { place: PlaceBlock }; after: Words[]; wide: boolean }
 
 export type Row = { kind: 'split'; section: Section } | { kind: 'notes'; sections: Section[] } | { kind: 'place'; block: PlaceBlock };
@@ -37,13 +43,14 @@ const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 
 /** A long answer's sections, in order. The first is the top of the page. */
 export function sections(a: Answer): Section[] {
-  const out: Section[] = [{ id: 'top', contents: '', items: [] }];
+  const out: Section[] = [{ id: 'top', contents: '', items: [], outside: [] }], words = (text: string) => fill(text, a.figures);
+  let note = 0;
   for (const block of a.body) {
     if ('heading' in block) {
       const heading = fill(block.heading, a.figures), key = block.key ?? block.answer?.match(/\{([a-z0-9_]+)\}/)?.[1];
       let id = slug(heading);
       while (out.some((s) => s.id === id)) id += '-2';
-      out.push({ id, heading, contents: block.contents ?? heading, part: block.part, items: [], answer: block.answer ? parts(block.answer, a.figures, key ? [key] : []) : undefined });
+      out.push({ id, heading, contents: block.contents ?? heading, part: block.part, items: [], outside: a.outside.filter((o) => o.section === (block.contents ?? block.heading)), answer: block.answer ? parts(block.answer, a.figures, key ? [key] : []) : undefined });
       continue;
     }
     const now = out.at(-1)!;
@@ -56,7 +63,12 @@ export function sections(a: Answer): Section[] {
     else if ('quiz' in block) {
       const say = (text: string) => fill(text, a.figures);
       now.quiz = block.quiz.map((q) => ({ question: say(q.question), choices: q.choices.map(say), right: q.right, why: say(q.why) }));
-    } else now.items.push({ text: fill(block.text, a.figures) });
+    } else {
+      const { text, notes } = block, cuts = notes?.map((n) => n.at) ?? [];
+      now.items.push(!notes?.length ? { text: words(text) } : {
+        text: words(text), pieces: [...cuts, text.length].map((end, i) => words(text.slice(cuts[i - 1] ?? 0, end))), notes: notes.map((n) => ({ id: `note-${++note}`, text: words(n.text) })),
+      });
+    }
   }
   return out;
 }
@@ -64,17 +76,30 @@ export function sections(a: Answer): Section[] {
 /* These need the full width to be read. The rest sit beside their words. */
 const WIDE = new Set<Kind>(['dots', 'multiples', 'pace', 'grew']);
 
+const DATED = /^((?:January|February|March|April|May|June|July|August|September|October|November|December)(?: \d{1,2},)? \d{4}): (.+)$/;
+/** Put dated lines that follow each other into one list. */
+function dated(words: Words[]): Words[] {
+  const out: Words[] = [];
+  for (const w of words) {
+    const m = 'text' in w && !w.notes ? w.text.match(DATED) : null, last = out.at(-1);
+    if (!m) out.push(w);
+    else if (last && 'dates' in last) last.dates.push({ when: m[1], what: m[2] });
+    else out.push({ dates: [{ when: m[1], what: m[2] }] });
+  }
+  const upper = (text: string) => text[0].toUpperCase() + text.slice(1);
+  return out.map((w) => (!('dates' in w) ? w : w.dates.length < 2 ? { text: `${w.dates[0].when}: ${w.dates[0].what}` } : { dates: w.dates.map((d) => ({ ...d, what: upper(d.what) })) }));
+}
+
 function panels(section: Section): Panel[] {
   const out: Panel[] = [];
   let words: Words[] = [];
   for (const item of section.items) {
-    if ('text' in item) { words.push(item.text); continue; }
-    if ('steps' in item) { words.push(item); continue; }
-    out.push({ before: words, show: item, after: [], wide: 'place' in item || WIDE.has(item.chart.kind) });
+    if ('text' in item || 'steps' in item) { words.push(item); continue; }
+    out.push({ before: dated(words), show: item, after: [], wide: 'place' in item || WIDE.has(item.chart.kind) });
     words = [];
   }
-  if (!out.length) return [{ before: words, after: [], wide: false }];
-  out.at(-1)!.after = words;
+  if (!out.length) return [{ before: dated(words), after: [], wide: false }];
+  out.at(-1)!.after = dated(words);
   return out;
 }
 

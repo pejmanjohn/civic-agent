@@ -14,9 +14,9 @@ Salaries and benefits are {pay_now} of the cost of running schools. Average base
 
 Purchased services took another {services_added}. That covers contractors, utilities, insurance and similar costs.
 
-## Prices rose about as much
+## Inflation was about as high
 
-National consumer prices rose by more than a quarter over the same years. Seattle-area prices rose by about a third. So after inflation, total spending was up slightly by the national measure and down slightly by the Seattle one.
+National inflation was more than a quarter over the same years. In the Seattle area it was about a third. So after inflation, total spending was up slightly by the national measure and down slightly by the Seattle one.
 
 Spending per student rose {per_student_up}, faster than either. Part of that is arithmetic: fewer students share the total.
 
@@ -46,8 +46,8 @@ The biggest one-year jump since 2013-14 came just before this period. In 2018-19
 
 - [Table 1, Historical Comparison of Statewide School District Personnel, Office of Superintendent of Public Instruction](https://ospi.k12.wa.us/sites/default/files/2026-02/table_01-06_historical_comparison_of_statewide_school_district_personnel_2025-26.xlsx) Average base salaries rose by close to a third from 2019-20 to 2025-26, for certificated and for classified staff.
 - [RCW 28A.400.205, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=28A.400.205) The state gives each district money for a yearly salary increase tied to an inflation index. Districts distribute it under their collective bargaining agreements and compensation policies.
-- [Consumer Price Index for All Urban Consumers, U.S. Bureau of Labor Statistics](https://data.bls.gov/timeseries/CUUR0000SA0) National consumer prices rose by more than a quarter between the 2019-20 and 2025-26 school years.
-- [Consumer Price Index for All Urban Consumers, Seattle-Tacoma-Bellevue, U.S. Bureau of Labor Statistics](https://data.bls.gov/timeseries/CUURS49DSA0) Seattle-area consumer prices rose by about a third between the 2019-20 and 2025-26 school years.
+- [Consumer Price Index for All Urban Consumers, U.S. Bureau of Labor Statistics](https://data.bls.gov/timeseries/CUUR0000SA0) National inflation was more than a quarter between the 2019-20 and 2025-26 school years.
+- [Consumer Price Index for All Urban Consumers, Seattle-Tacoma-Bellevue, U.S. Bureau of Labor Statistics](https://data.bls.gov/timeseries/CUURS49DSA0) Seattle-area inflation was about a third between the 2019-20 and 2025-26 school years.
 - [Tables 28 and 34B, School District Personnel Summary Profiles, Office of Superintendent of Public Instruction](https://ospi.k12.wa.us/sites/default/files/2026-02/table_15-40_school_district_personnel_summary_profiles_2025-26.xlsx) The count of certificated instructional staff includes contractors.
 - [Historical Enrollment Summary, Office of Superintendent of Public Instruction](https://ospi.k12.wa.us/sites/default/files/2024-11/historical-enrollment-summary-2001-02.xlsx) Final 2019-20 enrollment uses actual counts through March and projections after that.
 - [RCW 28A.150.260, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=28A.150.260) The state's school funding formula is based on the number of students.

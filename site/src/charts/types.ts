@@ -25,6 +25,8 @@ export interface Point {
   more?: string[];
   /** Scatter only. Where the point sits from left to right. The value sets its height. */
   x?: number;
+  /** Bars only. The name of the total this bar is a part of. The total is added up and drawn above its parts. */
+  part_of?: string;
   /** Versus only. Each row can have its own unit. */
   unit?: Unit;
 }
@@ -43,6 +45,9 @@ export interface Mark {
   answer?: boolean;
 }
 
+/** Words over the years they are about. The first sentence is the headline. In page.md: `@ 2021 to 2022: Prices jumped.` */
+export interface Callout { from: string; to?: string; text: string }
+
 export interface Chart {
   kind: Kind;
   title: string;
@@ -50,7 +55,7 @@ export interface Chart {
   series: Series[];
   source_ids?: string[];
   note?: string;
-  /** A dashed line across the chart: an average, a median, a recommended level. */
+  /** A dashed line across the chart: an average, a median, a recommended level, an amount to hold the bars against. */
   ref?: Mark;
   /** Columns, lines and pace. The first period that has not happened yet. That one and every later one are
       drawn as a forecast. `note` says whose: "staff projections". */
@@ -59,6 +64,10 @@ export interface Chart {
   compact?: boolean;
   /** Lines only. The name of the series drawn in blue. */
   lead?: string;
+  /** Shares only. Amounts to hold the whole against, on the same scale, such as how much is needed. */
+  marks?: Mark[];
+  /** Columns and lines. On bars and shares the words go under the label, as `sub`. */
+  callouts?: Callout[];
   /** Show a plus sign on gains. For changes and differences, never for amounts. */
   plus?: boolean;
   /** Words after each value, such as " days". */

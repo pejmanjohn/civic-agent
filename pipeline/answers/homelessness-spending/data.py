@@ -250,7 +250,7 @@ def build(db: Database) -> PageData:
             "pace", "Reported spending on homelessness outside King County, and the January count", "usd", [spending],
             ["homeless_spending", "prices_and_incomes", "ofm_population"], prices=prices, people=residents, look="columns",
             note="Spending years end in June. The state did not collect spending for 2020, and there was no full count in January 2021. "
-                 "In 2022 pandemic rent help moved to a separate sheet, which is not included. The newest price figure is provisional, because October 2025 prices were never published.",
+                 "In 2022 pandemic rent help moved to a separate sheet, which is not included. The newest inflation figure is provisional, because October 2025 prices were never published.",
             result={"title": "People counted as homeless outside King County on one January night", "unit": "count",
                     "series": [Series("People counted", [Point(year, counted[year]) for year in sorted(counted) if year >= "2018"])], "source_ids": ["homeless_count"]}),
         "reporting": Chart(

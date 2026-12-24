@@ -49,13 +49,13 @@ function write(f: Finding, who: string, kind: string): { headline: string; text:
   const [, ...rest] = sentences(f.context), caution = rest.join(' ');
 
   if (f.type === 'growth') {
-    const rose = f.figures.growth_percent!, keep = f.figures.keep_up_percent!, against = person === 'student' ? 'prices and enrollment' : 'prices and population';
+    const rose = f.figures.growth_percent!, keep = f.figures.keep_up_percent!, size = f.figures.size!, against = `inflation and ${person === 'student' ? 'enrollment' : 'population'} ${size.at(-1)! < size[0] ? 'change' : 'growth'}`;
     const name = category === '' ? 'Spending' : category === 'Police and sheriff' ? 'Police spending' : `Spending on ${SPENT[category] ?? category}`;
     if (/peaked at|went from/.test(f.headline)) return { headline: f.headline.replace(/^Spending on (.+?) (peaked at|went from)/, `${name} $2`).replace(/(\$[\d.,]+(?: million| billion)?)(?!.*\$)/, '**$1**'), text: f.context };
     if (Math.abs(rose - keep) < 3) return { headline: `${name} rose **${words(rose, 'percent')}**, about as fast as ${against}`, text: f.context };
     if (rose > 0 && rose >= keep && keep > 0) return { headline: `${name} rose **${words(rose, 'percent')}**. ${upper(against)} explain ${words(keep, 'count')} points of that`, text: f.context };
-    if (rose > 0) return { headline: `${name} rose **${words(rose, 'percent')}**, ${keep > rose ? `less than ${against} together` : `while ${against} together fell`}`, text: f.context };
-    return { headline: `${name} fell **${words(-rose, 'percent')}** while ${against} together ${keep > 0 ? 'rose' : 'fell'} ${words(Math.abs(keep), 'percent')}`, text: f.context };
+    if (rose > 0) return { headline: `${name} rose **${words(rose, 'percent')}**, ${keep > rose ? `less than ${against} together` : `while ${against} together would have lowered it`}`, text: f.context };
+    return { headline: `${name} fell **${words(-rose, 'percent')}** while ${against} together would have ${keep > 0 ? 'raised' : 'lowered'} it ${words(Math.abs(keep), 'percent')}`, text: f.context };
   }
   if (!local || mid === undefined) return undefined;
 
@@ -135,7 +135,7 @@ function redraw(f: Finding, kind: string): Chart | undefined {
   const school = kind.includes('chool'), noun = school ? 'School year' : 'Year';
   if (f.type === 'growth') {
     /* The spending line can run a year past the price index. Both stop together here. */
-    return { ...raw, noun, lead: first.name, series: [{ ...first, points: first.points.filter((p) => years.includes(p.label)) }, second], note: `The second line is the ${years[0]} amount if it had only kept up with national prices and local ${school ? 'enrollment' : 'population'}.` };
+    return { ...raw, noun, lead: first.name, series: [{ ...first, points: first.points.filter((p) => years.includes(p.label)) }, second], note: `The second line is the ${years[0]} amount if it had only kept up with national inflation and local ${school ? 'enrollment' : 'population'}.` };
   }
   if (raw.kind === 'lines') return { ...raw, noun, lead: first.name, series: [first, { ...second, name: similar! }], note: 'Not adjusted for inflation.' };
   const label = (p: Point) => (p.label === 'Peer median' ? similar! : shortSchool(p.label));

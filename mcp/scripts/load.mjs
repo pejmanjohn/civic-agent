@@ -11,10 +11,10 @@ import { localId, sqlId, state } from "./local.ts";
 const mode = process.argv[2];
 const target = process.argv[3];
 if (
-  process.argv.length > (mode === "--remote" ? 4 : 3) ||
+  process.argv.length > (["--remote", "--answers"].includes(mode) ? 4 : 3) ||
   ![undefined, "--fixture", "--remote", "--answers"].includes(mode)
 )
-  throw new Error("Use no flag, --fixture, --answers or --remote <database id>.");
+  throw new Error("Use no flag, --fixture, --answers [database id] or --remote <database id>.");
 const path = mode === "--fixture" ? ".local/fixture.db" : "../build/public-money.db";
 const db = new DatabaseSync(path, { readOnly: true });
 const snapshot = JSON.parse(
@@ -100,11 +100,15 @@ function literal(value) {
   return "'" + value.replaceAll("'", "''") + "'";
 }
 
+// Bytes a part takes in a reply, which holds it as text inside JSON. The server refuses replies over 20,000.
+const replyLimit = 19000;
+const replyBytes = (part) => Buffer.byteLength(JSON.stringify(JSON.stringify(part)));
+
 function answerInsert(page) {
   const { slug, inputs } = page.summary;
   let body = "NULL";
-  const size = () => Buffer.byteLength(JSON.stringify(JSON.stringify(page)));
-  if (size() > 19000) {
+  const parts = { page, body: page.body, outside: page.outside };
+  if (replyBytes(page) > replyLimit) {
     body = literal(JSON.stringify(page.body));
     delete page.body;
     page.body_id = "answer:" + slug + ":body";
@@ -132,19 +136,15 @@ function answerInsert(page) {
     }
   }
   let outside = "NULL";
-  if (size() > 19000) {
+  if (replyBytes(page) > replyLimit) {
     outside = literal(JSON.stringify(page.outside));
     delete page.outside;
     page.outside_id = "answer:" + slug + ":outside";
   }
   const sql = `INSERT INTO answers VALUES (${literal(slug)},${literal(JSON.stringify(page.summary))},${literal(JSON.stringify(page))},${body},${outside})`;
-  if (
-    size() > 19000 ||
-    Buffer.byteLength(body) > 18000 ||
-    Buffer.byteLength(outside) > 18000 ||
-    Buffer.byteLength(sql) > 80000
-  )
-    throw new Error("Answer exceeds response or import limit: " + slug);
+  for (const [name, part] of Object.entries(parts))
+    if (replyBytes(part) > replyLimit) throw new Error(`The ${name} of ${slug} is too long for one reply.`);
+  if (Buffer.byteLength(sql) > 80000) throw new Error("Answer exceeds the import limit: " + slug);
   return sql;
 }
 const createAnswers =
@@ -355,10 +355,9 @@ function* requests() {
   if (group.length) yield group;
 }
 
-// Load one new database through the Cloudflare CLI's own sign-in. Each request commits with its
-// step number, so a stopped load continues where it left off. A database holding anything else is
-// refused, because the same account can hold unrelated databases.
-async function remoteLoad(id) {
+// One remote database, through the Cloudflare CLI's own sign-in. The same account can hold unrelated
+// databases, so the name has to match.
+function remote(id) {
   if (!/^[0-9a-f-]{36}$/.test(id ?? "") || id === localId || id === sqlId)
     throw new Error("Give the id of a remote D1 database.");
   const cf = (...args) =>
@@ -370,12 +369,16 @@ async function remoteLoad(id) {
       }),
     );
   const { name } = cf("get", id);
-  if (!name?.startsWith("public-money-")) throw new Error("Refusing to load a database named " + name);
-  const folder = mkdtempSync(join(tmpdir(), "public-money-"));
+  if (!name?.startsWith("public-money-")) throw new Error("Refusing to change a database named " + name);
   const send = (list) => {
-    const file = join(folder, "request.json");
-    writeFileSync(file, JSON.stringify(list.map((sql) => ({ sql }))));
-    return cf("query", id, "--batch:file", file).map((r) => r.results);
+    const folder = mkdtempSync(join(tmpdir(), "public-money-"));
+    try {
+      const file = join(folder, "request.json");
+      writeFileSync(file, JSON.stringify(list.map((sql) => ({ sql }))));
+      return cf("query", id, "--batch:file", file).map((r) => r.results);
+    } finally {
+      rmSync(folder, { recursive: true });
+    }
   };
   // A read changes nothing, so try it again when the database is briefly busy.
   const value = async (sql) => {
@@ -388,6 +391,27 @@ async function remoteLoad(id) {
       }
     }
   };
+  return { name, send, value };
+}
+
+// Replace the words of the answers in a loaded database. The figures must be the ones it already holds.
+async function remoteAnswers(id) {
+  const { name, send, value } = remote(id);
+  await verify(value);
+  send(["DROP TABLE answers", createAnswers, ...answerStatements]);
+  const rows = send(["SELECT slug,summary FROM answers ORDER BY slug"])[0];
+  if (
+    rows.length !== snapshot.pages.length ||
+    rows.some((r, i) => r.summary !== JSON.stringify(snapshot.pages[i].summary))
+  )
+    throw new Error("Answer catalogue mismatch.");
+  console.log("Replaced the answers in", name, rows.length);
+}
+
+// Load one new database. Each request commits with its step number, so a stopped load continues where
+// it left off. A database holding anything else is refused.
+async function remoteLoad(id) {
+  const { name, send, value } = remote(id);
   const hash = createHash("sha256");
   let total = 0;
   for (const group of requests()) {
@@ -405,30 +429,27 @@ async function remoteLoad(id) {
   const finished = () => value("SELECT coalesce(max(step),0) n FROM load_steps");
   let done = await finished();
   let step = 0;
-  try {
-    for (const group of requests()) {
-      if (++step <= done) continue;
-      const list = [...group, `INSERT INTO load_steps VALUES(${step},'${version}')`];
-      for (let attempt = 1; done < step; attempt++) {
-        try {
-          send(list);
-          done = step;
-        } catch (error) {
-          if (attempt === 4) throw new Error(`Step ${step} failed. ${String(error.stderr).slice(0, 600)}`);
-          await delay(attempt * 3000);
-          done = await finished();
-        }
+  for (const group of requests()) {
+    if (++step <= done) continue;
+    const list = [...group, `INSERT INTO load_steps VALUES(${step},'${version}')`];
+    for (let attempt = 1; done < step; attempt++) {
+      try {
+        send(list);
+        done = step;
+      } catch (error) {
+        if (attempt === 4) throw new Error(`Step ${step} failed. ${String(error.stderr).slice(0, 600)}`);
+        await delay(attempt * 3000);
+        done = await finished();
       }
-      if (step % 20 === 0 || step === total) console.log(name, step, "of", total);
     }
-    await verify(value);
-    send(["DROP TABLE load_steps"]);
-    console.log("Verified", name, counts);
-  } finally {
-    rmSync(folder, { recursive: true });
+    if (step % 20 === 0 || step === total) console.log(name, step, "of", total);
   }
+  await verify(value);
+  send(["DROP TABLE load_steps"]);
+  console.log("Verified", name, counts);
 }
 
 if (mode === "--remote") await remoteLoad(target);
+else if (mode === "--answers" && target) await remoteAnswers(target);
 else await localLoad();
 db.close();

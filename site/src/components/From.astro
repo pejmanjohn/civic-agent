@@ -1,0 +1,8 @@
+---
+/* Where a chart's numbers come from: each source, linked to its page, and how far it goes. */
+import type { Source } from '../data.ts';
+import { dateWords } from '../lib/format.ts';
+interface Props { sources: Source[] }
+const { sources } = Astro.props;
+---
+{sources.length > 1 ? 'Sources' : 'Source'}: {sources.map((s, i) => <>{i > 0 && ' '}<a href={`/sources/${s.id}`}>{s.title}</a>, through {dateWords(s.data_through)}.</>)}

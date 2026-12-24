@@ -1,4 +1,4 @@
-name: Public Money
+name: civic.sh
 
 on:
   pull_request:

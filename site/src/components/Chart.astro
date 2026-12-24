@@ -5,7 +5,7 @@ import { chartHtml, chartTable, describe, tableHtml, type Chart } from '../chart
 import { load, source } from '../data.ts';
 import type { Shapes } from '../charts/index.ts';
 import Pace from './Pace.astro';
-import { dateWords } from '../lib/format.ts';
+import From from './From.astro';
 import { rich } from '../lib/text.ts';
 interface Props {
   chart: Chart;
@@ -27,8 +27,9 @@ const shapes = chart.kind === 'map' ? load<Shapes>('map.json') : undefined;
   <slot name="under" />
   <div class="src">
     {chart.note && <p set:html={rich(chart.note)} />}
-    {from.length > 0 && <p>{from.length > 1 ? 'Sources' : 'Source'}: {from.map((s, i) => <>{i > 0 && ' '}<a href={`/sources/${s.id}`}>{s.title}</a>, data through {dateWords(s.data_through)}.</>)}</p>}
+    {from.length > 0 && <p class="from"><From sources={from} /></p>}
     {leavesOut && <details><summary>What it leaves out</summary><ul>{leavesOut.map((t) => <li set:html={rich(t)} />)}</ul></details>}
-    <details><summary>See the numbers</summary><div class="tbl" role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
+    {/* On a phone the names of the sources can take five lines, so there they open with the numbers. */}
+    <details><summary><span class="long">See the numbers</span><span class="brief">{from.length > 1 ? 'Sources and numbers' : from.length ? 'Source and numbers' : 'See the numbers'}</span></summary>{from.length > 0 && <p class="brief"><From sources={from} /></p>}<div class="tbl" role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
   </div>
 </figure>

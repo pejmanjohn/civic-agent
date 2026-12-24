@@ -20,7 +20,7 @@ export interface Finding {
   figures: {
     local?: Compared; comparison?: number; unit: string; periods: string[]; status: string;
     inputs: { measure_id: string; category: string }[];
-    growth_percent?: number; keep_up_percent?: number; difference?: number;
+    growth_percent?: number; keep_up_percent?: number; size?: number[]; difference?: number;
   };
   comparison: { name: string; count: number; members: (Compared | { id: string; name: string; period: string })[]; size_period?: string };
 }
@@ -142,7 +142,7 @@ export const prices = (periods: string[]): Series => ({ name: 'Prices', points: 
 /** Turns dollars of one period into dollars of another. */
 export const inDollarsOf = (to: string, from: string) => priceIndex()[to].value / priceIndex()[from].value;
 /** The state's index for the last school year skips a month that was never published. */
-export const priceNote = (last: string) => (priceIndex()[last]?.status === 'provisional' ? `Prices for ${last} are provisional, because no index was published for October 2025.` : '');
+export const priceNote = (last: string) => (priceIndex()[last]?.status === 'provisional' ? `Inflation for ${last} is provisional, because no index was published for October 2025.` : '');
 
 /* ---------- small helpers ---------- */
 

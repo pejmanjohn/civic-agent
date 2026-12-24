@@ -6,19 +6,20 @@ const env = (globalThis as { process?: { env: Record<string, string | undefined>
 const repo = 'https://github.com/pejmanjohn/civic-agent';
 
 export const site = {
-  name: 'Public Money',
+  name: 'civic.sh',
   address: (env.SITE_ADDRESS ?? 'https://civic.sh').replace(/\/$/, ''),
   tagline: "Plain questions about Washington's public money, answered from official records.",
   description: 'Is crime going up? Are taxes? What did the money buy? Plain questions about public money in Washington State, answered over many years and after inflation.',
   repo,
   mcpPath: '/mcp',
+  /* `brief` is for a phone, where the links have to fit on one line. */
   nav: [
     { label: 'Answers', href: '/answers' },
     { label: 'Places', href: '/places' },
     { label: 'Compare', href: '/compare' },
     { label: 'Who got paid', href: '/payments' },
-    { label: 'Use your AI', href: '/use-your-ai' },
-  ],
+    { label: 'Use your AI', brief: 'Your AI', href: '/use-your-ai' },
+  ] as { label: string; brief?: string; href: string }[],
   more: [
     { label: 'The state', href: '/state' },
     { label: 'Where the numbers come from', href: '/sources' },

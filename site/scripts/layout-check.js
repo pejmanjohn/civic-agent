@@ -6,10 +6,12 @@
   const name = (el) => { const e = el.nodeType === 3 ? el.parentElement : el; return `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''}`; };
   if (document.documentElement.scrollWidth > width) problems.push(`page scrolls sideways: ${document.documentElement.scrollWidth} in ${width}`);
   const skip = '.sr, .ghost, .list, .tip, script, style, noscript, option';
+  /* The words of a chart are listed under it for screen readers alone when they are already on it. */
+  const unseen = (el) => ['.told-list', '.told-list li'].some((q) => { const e = el.closest(q); return e && getComputedStyle(e).clipPath !== 'none'; });
   const boxes = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node; (node = walker.nextNode());) {
     const el = node.parentElement;
-    if (!node.textContent.trim() || el.closest(skip) || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    if (!node.textContent.trim() || el.closest(skip) || unseen(el) || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
     const range = document.createRange(); range.selectNodeContents(node);
     const size = parseFloat(getComputedStyle(el).fontSize), scroller = el.closest('.tbl, .addr span');
     for (const r of range.getClientRects()) {
@@ -28,7 +30,7 @@
     }
   });
   for (const el of document.querySelectorAll('body *')) {
-    if (el.closest(skip) || !el.checkVisibility()) continue;
+    if (el.closest(skip) || unseen(el) || !el.checkVisibility()) continue;
     const s = getComputedStyle(el);
     if (!el.closest('[data-cut]') && /hidden|clip/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1 && el.textContent.trim()) problems.push(`cut off: ${name(el)} "${el.textContent.trim().slice(0, 40)}"`);
     if (el.tagName === 'INPUT' && el.type === 'text') {

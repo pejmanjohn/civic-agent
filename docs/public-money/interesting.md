@@ -15,7 +15,7 @@ Their questions are ordinary facts of life:
 So a question can be simple. What makes the page worth reading is an answer they could not get cleanly anywhere else. Every page about money over time follows these rules:
 
 1. **Take the long view.** Show as many years as the source allows, not two points.
-2. **Always answer "is that a lot?"** Compare growth with prices, population and, where it fits, incomes. The house chart draws a second line: what the amount would be if it had only kept up with prices and population. The gap is the story. Say it in words too: "Police spending rose 74%. Prices and population together explain 45 points of that."
+2. **Always answer "is that a lot?"** Compare growth with inflation, population and, where it fits, incomes. The house chart draws a second line: what the amount would be if it had only kept up with prices and population. The gap is the story. Say it in words too: "Police spending rose 74%. Prices and population together explain 45 points of that."
 3. **Say what grew.** Break the change into parts, so the reader learns which one did it.
 4. **Say what we got.** Put spending next to the result people care about, such as crime, test scores or the number of people without homes. Show both and say plainly that one does not prove the other.
 5. **Answer at the right level.** Most questions are about Washington as a whole: the deficit, taxes, schools, crime, homelessness, health care. Answer those for the state first. Use counties for what counties do, such as jails, courts, public health and property tax. Use cities for what cities do, such as police, streets and parks. Use school districts for schools. Offer "see it where you live" only when the local answer is really different and the data is good. Never turn a state question into a city ranking.
@@ -30,7 +30,7 @@ We hold data nobody else has put together: 7.8 million state payments since 2013
 ## A finding is good enough when all five are true
 
 1. **It stops you.** A resident would read it out loud to someone.
-2. **You could not have got a clean answer.** The question can be ordinary, but the answer takes our data: many years lined up, prices taken out, sources joined, every place compared, or thousands of records read. If a web search gives the same answer in five minutes, it is background.
+2. **You could not have got a clean answer.** The question can be ordinary, but the answer takes our data: many years lined up, inflation taken out, sources joined, every place compared, or thousands of records read. If a web search gives the same answer in five minutes, it is background.
 3. **It is true, and we can prove it.** It survives a second calculation, the notes table, and an honest search for a boring explanation: a coding change, a merged agency, a missing filing, a tiny population, a one-time payment, a pass-through, inflation.
 4. **It leads somewhere.** It raises the next three questions, and our data can answer them. That is what makes a page worth ten minutes.
 5. **It is fair.** The people and places in it would call it accurate, even if they do not like it.

@@ -589,7 +589,7 @@ def main():
         )
     source = dict(
         id=SID,
-        title="Prices, population and resident incomes",
+        title="Inflation, population and resident incomes",
         publisher="BLS, BEA, Washington OFM and US Census Bureau",
         url="https://ofm.wa.gov/data-research/economy/inflation/",
         files=URLS,

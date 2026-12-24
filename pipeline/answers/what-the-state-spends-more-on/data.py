@@ -188,8 +188,8 @@ def build(db: Database) -> PageData:
     start_total, end_total = db.value(ONE, ALL, "", first), db.value(ONE, ALL, "", last)
     prices = start_total * (db.value(f"SELECT {ratio('cpi_us', first, last)}") - 1)
     people = start_total * (db.value(f"SELECT {kept_up(first, last)}") - 1) - prices
-    named = {"Human services": "Human services, beyond prices and population", "Education": "Education, beyond prices and population", "General government": "General government, beyond prices and population"}
-    steps = [Point("2014", start_total, note="Total"), Point("Higher prices", prices), Point("More people", people),
+    named = {"Human services": "Human services, beyond inflation and population growth", "Education": "Education, beyond inflation and population growth", "General government": "General government, beyond inflation and population growth"}
+    steps = [Point("2014", start_total, note="Total"), Point("Inflation", prices), Point("More people", people),
              *(Point(label, db.value(beyond(ALL, (area,), first, last)), highlight=area == "Human services") for area, label in named.items()),
              Point("Everything else, beyond that", db.value(beyond(ALL, tuple(a for a in areas if a not in named), first, last))),
              Point("2026", end_total, note="Total")]
@@ -234,13 +234,13 @@ def build(db: Database) -> PageData:
                         note="Income is before taxes. It counts wages, business income, investments and benefits, but not capital gains."),
         "parts": Chart("steps", "How yearly total spending grew from 2014 to 2026", "usd", [Series("Total spending", steps)],
                        ["state_history", "prices_and_incomes"],
-                       note="\"Beyond that\" means growth beyond what prices and population would explain. Education includes public colleges."),
+                       note="\"Beyond that\" means growth beyond what inflation and population growth would explain. Education includes public colleges."),
         "inside": Chart("bars", "The two-year budget for human services, July 2025 to June 2027", "usd", [Series("Budget", inside)],
                         ["state_operating_budget"], noun="Agency",
                         note="This is a budget, not money already spent. It includes federal money."),
         "lawmakers": pace("Spending from the main accounts", "Spending from the main accounts", LAWMAKERS, "FY2025",
                           "Years end in June. Leaves out federal money. 2025 is the last year with final records by area.", ["state_history", "prices_and_incomes"]),
-        "waves": Chart("lines", "Growth in the main accounts since 2014, beyond prices and population", "usd",
+        "waves": Chart("lines", "Growth in the main accounts since 2014, beyond inflation and population growth", "usd",
                        [wave("Human services", CARE), wave("K-12 schools", ("Public schools",))], ["state_history", "prices_and_incomes"],
                        lead="Human services", noun="Year ending in June"),
         "served": Chart("bars", "How enrollment and caseloads changed from 2020 to 2026", "percent", [Series("Change", served)], ["state_history"],

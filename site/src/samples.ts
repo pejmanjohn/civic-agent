@@ -33,7 +33,7 @@ export const survey: Chart = {
   series: [{ name: 'New survey', points: YEARS.slice(9).filter((y) => y !== '2020').map((label, i) => ({ label, value: 16.4 - i * 0.35 })) }, { name: 'Old survey', points: YEARS.slice(0, 9).map((label, i) => ({ label, value: 19 - i * 0.2 })) }],
 };
 export const whatGrew: Chart = {
-  kind: 'grew', title: 'SAMPLE: what grew in city spending, 2015 to 2025', unit: 'usd', ref: { value: 38, label: 'Prices rose 38%' }, note: 'Sample numbers, not real.',
+  kind: 'grew', title: 'SAMPLE: what grew in city spending, 2015 to 2025', unit: 'usd', ref: { value: 38, label: 'Inflation was 38%' }, note: 'Sample numbers, not real.',
   series: [
     { name: '2015', points: [['Homeless services', 61e6], ['Police', 1.21e9], ['Fire and medical', 905e6], ['Streets', 640e6], ['Libraries', 188e6], ['Parks', 402e6], ['City halls and administration', 780e6], ['Jails', 96e6]].map(([label, value]) => ({ label: label as string, value: value as number })) },
     { name: '2025', points: [['Homeless services', 217e6], ['Police', 2.1e9], ['Fire and medical', 1.49e9], ['Streets', 885e6], ['Libraries', 231e6], ['Parks', 561e6], ['City halls and administration', 1.09e9], ['Jails', 88e6]].map(([label, value]) => ({ label: label as string, value: value as number })) },

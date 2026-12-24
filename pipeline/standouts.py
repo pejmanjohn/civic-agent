@@ -712,45 +712,46 @@ def growth(g, name, group, data, basis, ids, index):
     pace = 100 * (baseline[-1] / baseline[0] - 1)
     delta = amounts[-1] - baseline[-1]
     span = f"from {years[0]} to {years[-1]}"
+    crowd = f"{size} {'growth' if counts[-1] >= counts[0] else 'change'}"
     peak = amounts.index(max(amounts))
     if amounts[peak] > 1.25 * amounts[-1] and peak not in (0, len(years)-1):
         headline = f"Spending on {m.label} peaked at {dollars(amounts[peak])} in {years[peak]}"
     elif abs(actual - pace) < 3:
-        headline = f"Spending on {m.label} roughly tracked prices and {size} {span}"
+        headline = f"Spending on {m.label} roughly tracked inflation and {crowd} {span}"
     elif abs(actual) > 300 or min(counts) < 500:
         headline = f"Spending on {m.label} went from {dollars(amounts[0])} to {dollars(amounts[-1])}"
     elif m.topic == "teaching" and counts[-1] < .94 * counts[0]:
         headline = f"Teaching costs {movement(actual, 'percent')} as the school finance count fell {100*(1-counts[-1]/counts[0]):.1f}%"
     elif actual > 0 and delta < 0:
-        headline = f"Spending on {m.label} rose {actual:.1f}% but fell short of the pace of prices and {size}"
+        headline = f"Spending on {m.label} rose {actual:.1f}% but fell short of the pace of inflation and {crowd}"
     elif actual > 0 and actual > 2 * pace > 0:
-        headline = f"Spending on {m.label} grew {actual:.1f}%, more than twice the pace of prices and {size} combined"
+        headline = f"Spending on {m.label} grew {actual:.1f}%, more than twice the pace of inflation and {crowd} combined"
     elif delta > 0 and actual > pace > 0:
-        headline = f"Spending on {m.label} rose {actual:.1f}%, against {pace:.1f}% for prices and {size} together"
+        headline = f"Spending on {m.label} rose {actual:.1f}%, against {pace:.1f}% for inflation and {crowd} together"
     else:
         headline = f"Spending on {m.label} {movement(actual, 'percent')} {span}"
-    comparison = f"Prices and {size}"
+    comparison = f"Inflation and {crowd}"
     if "peaked" in headline:
         context = (f"By {years[-1]} it was down to {dollars(amounts[-1])}, {dollars(abs(delta))} "
                    f"{'above' if delta >= 0 else 'below'} the {dollars(baseline[-1])} needed to keep pace with "
-                   f"prices and {size} since {years[0]}.")
+                   f"inflation and {crowd} since {years[0]}.")
     elif min(counts) < 500 or abs(actual) > 300:
-        context = (f"At the {years[0]} pace adjusted for prices and {size}, spending in {years[-1]} "
+        context = (f"At the {years[0]} pace adjusted for inflation and {crowd}, spending in {years[-1]} "
                    f"would have been {dollars(baseline[-1])}, {dollars(abs(delta))} "
                    f"{'less' if delta >= 0 else 'more'} than reported.")
-    elif size in headline:
+    elif crowd in headline:
         context = (f"From {years[0]} to {years[-1]}, spending went from {dollars(amounts[0])} to "
                    f"{dollars(amounts[-1])}, {dollars(abs(delta))} {'above' if delta >= 0 else 'below'} "
                    f"the {dollars(baseline[-1])} needed to keep pace.")
     else:
         context = (f"In {years[-1]}, spending was {dollars(amounts[-1])}, {dollars(abs(delta))} "
                    f"{'above' if delta >= 0 else 'below'} the {dollars(baseline[-1])} needed to keep up "
-                   f"with prices and {size} since {years[0]}.")
+                   f"with inflation and {crowd} since {years[0]}.")
     context += " " + m.caution
-    note = (f"Starting with {dollars(amounts[0])} in {years[0]}, the second line follows national consumer prices "
+    note = (f"Starting with {dollars(amounts[0])} in {years[0]}, the second line follows national inflation "
             f"and local {size}. " + ("Enrollment uses the state's full finance count."
                                     if school else "This excludes capital purchases and separate districts."))
-    note += " Consumer prices can differ from the cost of providing services."
+    note += " The cost of providing services can rise faster or slower than inflation."
     if int(years[-1][:4]) < max(dates) - int(school):
         note += " More recent filings do not form a continuous, comparable series."
     reported = [Point(y, v) for y, v in zip(years, amounts)]
@@ -758,7 +759,7 @@ def growth(g, name, group, data, basis, ids, index):
         latest = data.get((measure, m.category, "2025-26"))
         if latest and latest > 0:
             reported.append(Point("2025-26", latest))
-            note += " The price comparison stops in 2024-25 because the October 2025 index is missing."
+            note += " The inflation comparison stops in 2024-25 because the October 2025 index is missing."
     if min(counts) < 500 or len(years) < 5:
         note += " One project or staffing change can move a short series or a small budget."
     sources = sorted(set(m.sources(ids) + ["prices_and_incomes"]))
@@ -774,7 +775,7 @@ def growth(g, name, group, data, basis, ids, index):
                              size=list(counts), cpi=list(cpis), growth_percent=actual,
                              keep_up_percent=pace, difference=delta,
                              price_measure="cpi_us", price_url="https://downloadt.bls.gov/pub/time.series/cu/cu.data.1.AllItems"),
-                comparison=dict(name=f"{name} at {years[0]} spending per {'student' if school else 'resident'}, adjusted for prices",
+                comparison=dict(name=f"{name} at {years[0]} spending per {'student' if school else 'resident'}, adjusted for inflation",
                                 count=1, members=[dict(id=g, name=name, period=years[0])], size_measure=denom))
 
 

@@ -7,9 +7,10 @@ const here = (href: string) => (path === href ? 'page' : path.startsWith(`${href
 <header class="wrap mast">
   <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
   <p class:list={['what', path !== '/' && 'inner']}>{site.tagline}</p>
-  <nav aria-label="Main"><ul>{site.nav.map((n) => <li><a href={n.href} aria-current={here(n.href)}>{n.label}</a></li>)}</ul></nav>
+  <nav aria-label="Main"><ul>{site.nav.map((n) => <li><a href={n.href} aria-current={here(n.href)} aria-label={n.brief && n.label}>{n.brief ? <><span class="long">{n.label}</span><span class="brief">{n.brief}</span></> : n.label}</a></li>)}</ul></nav>
   <div class="combo find" role="search" aria-label="This site">
     <label class="sr" for="find">Find a city, county, school district, payee or answer</label>
-    <input id="find" type="text" placeholder="Find a city, school or payee" readonly />
+    <input id="find" type="text" placeholder=" " readonly />
+    <span class="hint" aria-hidden="true"><span class="long">Find a city, school or payee</span><span class="brief">Search</span></span>
   </div>
 </header>

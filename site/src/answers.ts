@@ -100,7 +100,7 @@ export const choices: Record<string, Choices> = {
   },
   'what-the-state-spends-more-on': {
     quick: 'Mostly human services, such as health coverage and long-term care.',
-    bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Human services', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state spent in ${f(a, 'extra').period.slice(-4)} than prices and population explain since ${f(a, 'extra').period.slice(0, 4)}. Human services are blue.`),
+    bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Human services', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state spent in ${f(a, 'extra').period.slice(-4)} than inflation and population growth explain since ${f(a, 'extra').period.slice(0, 4)}. Human services are blue.`),
   },
   'is-crime-going-up': {
     quick: 'Property crime is at its lowest in at least {years} years.',
@@ -115,8 +115,8 @@ export const choices: Record<string, Choices> = {
     },
   },
   'police-spending': {
-    quick: (a) => `{total} in ${f(a, 'total').period}, up {rose} since ${f(a, 'rose').period.slice(0, 4)}. Prices and population together grew {needed}.`,
-    bar: (a) => part(f(a, 'total').value, f(a, 'over').value, 'usd', 'More than prices and population explain', 'What prices and population explain', `The width of this page is **${f(a, 'total').display}**, what cities and counties reported spending on police and sheriffs in ${f(a, 'total').period}. The blue part is more than prices and population explain since ${f(a, 'rose').period.slice(0, 4)}.`),
+    quick: (a) => `{total} in ${f(a, 'total').period}, up {rose} since ${f(a, 'rose').period.slice(0, 4)}. Inflation and population growth would have raised it {needed}.`,
+    bar: (a) => part(f(a, 'total').value, f(a, 'over').value, 'usd', 'More than inflation and population growth explain', 'What inflation and population growth explain', `The width of this page is **${f(a, 'total').display}**, what cities and counties reported spending on police and sheriffs in ${f(a, 'total').period}. The blue part is more than inflation and population growth explain since ${f(a, 'rose').period.slice(0, 4)}.`),
   },
   'are-students-doing-better': {
     key: ['english_now', 'math_now'], quick: 'Spending per student rose {spending_up} after inflation, and state test scores fell.',
@@ -136,10 +136,10 @@ export const choices: Record<string, Choices> = {
   'who-raised-my-property-tax': {
     quick: "Mostly schools, above all the state's own school levy.",
     charts: { over_time: () => ({ verb: 'billed' }) },
-    bar: (a) => part(f(a, 'beyond').value, f(a, 'beyond_schools').value, 'usd', 'Schools', 'Everyone else', `The width of this page is **${f(a, 'beyond').display}**, how much more property tax was billed in ${f(a, 'beyond').period.slice(-4)} than prices and population explain since ${f(a, 'beyond').period.slice(0, 4)}. The part for schools is blue.`),
+    bar: (a) => part(f(a, 'beyond').value, f(a, 'beyond_schools').value, 'usd', 'Schools', 'Everyone else', `The width of this page is **${f(a, 'beyond').display}**, how much more property tax was billed in ${f(a, 'beyond').period.slice(-4)} than inflation and population growth explain since ${f(a, 'beyond').period.slice(0, 4)}. The part for schools is blue.`),
   },
   'taxes-and-paychecks': {
-    quick: "Not overall. But prices used up most of the typical household's raise since 2019.",
+    quick: "Not overall. But inflation used up most of the typical household's raise since 2019.",
     bar: (a) => part(f(a, 'income').value, f(a, 'taxes').value, 'usd', 'State taxes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, all the income of Washington residents from ${f(a, 'income').period}. State taxes are blue.`),
   },
 
@@ -256,7 +256,7 @@ export function drawn(a: Answer, id: string): Chart {
   /* Mark the bar the answer talks about when the file does not mark one. */
   const said = [...a.answer.matchAll(/\{([a-z0-9_]+)\}/g)].map((m) => a.figures[m[1]].value);
   const series = marked || chart.kind === 'lines' ? chart.series : chart.series.map((s) => ({ ...s, points: s.points.map((p, i, all) => ({ ...p, highlight: said.includes(p.value) && !(chart.kind === 'steps' && (!i || i === all.length - 1)) })) }));
-  return { ...chart, series, title: say(raw.title), note: say(raw.note) };
+  return { ...chart, series, title: say(raw.title), note: say(raw.note), ...(raw.callouts && { callouts: raw.callouts.map((c) => ({ ...c, text: say(c.text) })) }) };
 }
 
 /** Related answers first, then others on the same topic, then the rest, so there are always three. */

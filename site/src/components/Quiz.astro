@@ -31,17 +31,17 @@ const { items } = Astro.props;
 </script>
 <style>
   .quiz { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 0 var(--col); }
-  .quiz > li { border-top: 1px solid var(--line); padding-block: 22px 16px; }
-  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; }
-  legend { font-weight: 700; font-size: 19px; line-height: 1.35; padding: 0; margin-bottom: 12px; text-wrap: balance; }
-  label { position: relative; display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 2px solid var(--line); line-height: 1.4; cursor: pointer; }
-  label:hover { border-color: var(--ink); }
-  label:has(:checked) { border-color: var(--ink); background: var(--lift); font-weight: 600; }
+  .quiz > li { border-top: 1px solid var(--line); padding-block: 16px 10px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; }
+  legend { font-weight: 700; font-size: 17px; line-height: 1.35; padding: 0; margin-bottom: 4px; text-wrap: balance; }
+  label { position: relative; display: flex; gap: 12px; align-items: baseline; min-height: 44px; padding: 10px 8px; margin-inline: -8px; line-height: 1.45; cursor: pointer; }
+  label:hover { background: var(--field); }
+  label:has(:checked) { background: var(--lift); font-weight: 600; }
   label:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
   input { flex: none; margin: 0; width: 17px; height: 17px; accent-color: var(--ink); outline: 0; transform: translateY(2px); }
   .quiz > li[data-state='right'] label:has(:checked) { background: var(--ink); color: var(--paper); }
   .quiz > li[data-state='right'] input { accent-color: var(--blue); }
-  .verdict { max-width: 40em; margin-top: 12px; line-height: 1.5; min-height: 1.5em; }
+  .verdict { max-width: 40em; margin-top: 4px; line-height: 1.5; min-height: 1.5em; }
   details { margin-top: 4px; }
   summary { cursor: pointer; font-weight: 600; }
   @media print { .quiz { display: none; } }

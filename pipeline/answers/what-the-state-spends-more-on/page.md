@@ -1,6 +1,6 @@
 # What is the state spending more on than it used to?
 
-Mostly human services, such as health coverage, long-term care and prisons. Counting federal money, they make up {care_share} of the growth since 2014 that prices and population don't explain.
+Mostly human services, such as health coverage, long-term care and prisons. Counting federal money, they make up {care_share} of the growth since 2014 that inflation and population growth don't explain.
 
 This page uses two counts. Total spending includes federal money. The main accounts leave it out and run mostly on state taxes. They are the ones lawmakers have to balance.
 
@@ -10,7 +10,7 @@ Total spending was {spent} in the year ending June 2026, {rose} more than in 201
 
 ## Is that a lot?
 Contents: Is that a lot?
-> Compared with prices and population, yes. Compared with residents' incomes, not much: total spending went from {income_then} of income in 2014 to {income_now} in 2026.
+> Compared with inflation and population growth, yes. Compared with residents' incomes, not much: total spending went from {income_then} of income in 2014 to {income_now} in 2026.
 Key: income_now
 
 [chart: income]
@@ -20,7 +20,7 @@ Both comparisons are fair. The first shows that the state spends much more for e
 The share was highest in 2010, at {income_peak}, when a recession had cut incomes and federal aid was up. Federal grants were {federal} of the revenue in the same accounts in 2026.
 
 ## Which parts grew?
-> Human services most of all. It took {care_extra} of the {extra} that total spending grew beyond prices and population.
+> Human services most of all. It took {care_extra} of the {extra} that total spending grew beyond inflation and population growth.
 Key: care_extra
 
 [chart: parts]
@@ -29,7 +29,7 @@ Education, from schools to public universities, took {school_extra}.
 
 General government grew fastest in percentage terms, {general_rose}, but from a small base: {general_then} to {general_now}. It covers agencies such as the Department of Revenue. The report doesn't say which of them grew.
 
-Construction and debt payments grew more slowly than prices and population.
+Construction and debt payments grew more slowly than inflation and population growth together.
 
 ## What is inside human services?
 Contents: Inside human services
@@ -46,14 +46,14 @@ Among the five agencies named here, Children, Youth, and Families grew fastest. 
 
 ## What if you leave out federal money?
 Contents: Without federal money
-> Then schools matter almost as much. In the main accounts, human services took {law_care} of the growth beyond prices and population from 2014 to 2025, and K-12 schools took {law_school}.
+> Then schools matter almost as much. In the main accounts, human services took {law_care} of the growth beyond inflation and population growth from 2014 to 2025, and K-12 schools took {law_school}.
 Key: law_care
 
 The main accounts are the ones with [the shortfall](/answers/why-washington-has-a-deficit). They grew faster than total spending: {law_rose} from 2014 to 2025, against {all_rose_2025}.
 
 [chart: lawmakers]
 
-The growth came in two waves. Schools came first. The state Supreme Court had ruled that the state wasn't paying enough for basic education, and most of the new money had arrived by 2019. Since then, what the main accounts spend on schools has grown a little less than prices and population.
+The growth came in two waves. Schools came first. The state Supreme Court had ruled that the state wasn't paying enough for basic education, and most of the new money had arrived by 2019. Since then, what the main accounts spend on schools has grown a little less than inflation and population growth together.
 
 [chart: waves]
 
@@ -73,7 +73,7 @@ Washington's population grew {people} over the same years, so population alone i
 
 Apple Health for low-income adults isn't on the chart because its count changed in 2025. It went from {adults_2020} people in 2020 to {adults_2023} in 2023, then down to {adults_2024} in 2024.
 
-Total spending on human services rose {care_rose_2020} from 2020 to 2026, while prices rose {prices_2020}. We can't say how much of the difference came from serving more people and how much from higher costs or new services. These counts overlap, and they cover only some programs.
+Total spending on human services rose {care_rose_2020} from 2020 to 2026, while inflation was {prices_2020}. We can't say how much of the difference came from serving more people and how much from higher costs or new services. These counts overlap, and they cover only some programs.
 
 ## Did the state pay for more work?
 Contents: The state's workforce
@@ -92,11 +92,11 @@ Education, which includes public colleges and universities, accounts for {colleg
 Contents: Does the start year matter?
 > Not for the main answer. Start in any year from 2008 to 2024 and human services is still the biggest part, at about {care_share} of the extra growth in total spending or more.
 
-It matters for schools. In the main accounts, start in 2019 instead of 2014 and human services goes from {law_care} of the extra growth to {law_care_2019}. K-12 schools add nothing beyond prices and population.
+It matters for schools. In the main accounts, start in 2019 instead of 2014 and human services goes from {law_care} of the extra growth to {law_care_2019}. K-12 schools add nothing beyond inflation and population growth.
 
 It matters for health coverage. Medicaid was opened to more adults halfway through our first year. Start one year later and human services' part of the extra growth in total spending is {care_extra_2015} instead of {care_extra}.
 
-And the latest year is different. From 2025 to 2026 total spending grew {last_year}, a little less than the {last_keep} that prices and population explain.
+And the latest year is different. From 2025 to 2026 total spending grew {last_year}, a little less than the {last_keep} that inflation and population growth explain.
 
 ---
 
@@ -104,8 +104,8 @@ And the latest year is different. From 2025 to 2026 total spending grew {last_ye
 
 - Total spending comes from the state's yearly financial reports. We used the tables that cover all governmental funds, including federal money. They leave out self-supporting programs such as the lottery and unemployment insurance.
 - Spending from the main accounts comes from the Legislature's records. The two counts are never added together.
-- To find growth beyond prices and population, we raise 2014 spending by US consumer prices and by the number of residents, and subtract that from what was spent.
-- Prices in the Seattle area rose faster. Using them instead, total spending grew {extra_seattle} beyond prices and population, not {extra}. Human services is still the largest part.
+- To find growth beyond inflation and population growth, we raise 2014 spending by the US consumer price index and by the number of residents, and subtract that from what was spent.
+- Inflation in the Seattle area was higher. Using it instead, total spending grew {extra_seattle} beyond inflation and population growth, not {extra}. Human services is still the largest part.
 
 ## What we couldn't find
 

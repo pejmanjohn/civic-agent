@@ -6,11 +6,12 @@ import { site } from '../../site.config.ts';
 import { answerBar, answerParts, answerText, related } from '../answers.ts';
 import { source, type Answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
-import { arrange, type Row } from '../lib/layout.ts';
+import { arrange, type Panel, type Row, type Words } from '../lib/layout.ts';
 import { dateWords } from '../lib/format.ts';
-import { clip, fill, rich, richBold } from '../lib/text.ts';
+import { clip, fill, rich } from '../lib/text.ts';
 import { madeBlock } from '../places.ts';
 import AskAI from './AskAI.astro';
+import Beside from './Beside.astro';
 import Chart from './Chart.astro';
 import Contents from './Contents.astro';
 import Correct from './Correct.astro';
@@ -19,7 +20,7 @@ import QA from './QA.astro';
 import Quiz from './Quiz.astro';
 import Quote from './Quote.astro';
 import Related from './Related.astro';
-import Steps from './Steps.astro';
+import Say from './Say.astro';
 import YourPlace from './YourPlace.astro';
 interface Props { a: Answer; path?: string; listed?: boolean }
 const { a, path = `/answers/${a.slug}`, listed = true } = Astro.props;
@@ -37,6 +38,14 @@ for (const row of rows) {
   else groups.at(-1)!.push(row);
 }
 const isQuestion = (t: string) => t.endsWith('?');
+/* Where the notes of each paragraph sit: from its own row to the row of the next paragraph that has some. */
+const noted = (words: Words[]) => words.some((w) => 'text' in w && w.notes);
+const rowsOf = (panel: Panel, first: number) => {
+  const start = [...panel.before.map((_, i) => first + i), ...panel.after.map((_, i) => first + panel.before.length + (panel.show ? 1 : 0) + i)], all = [...panel.before, ...panel.after];
+  return all.map((_, i) => ({ row: start[i], until: start[all.findIndex((w, j) => j > i && 'text' in w && w.notes)] ?? start.at(-1)! + 1 }));
+};
+/* Sources that support one section are listed with it. The rest stay at the end. */
+const elsewhere = deep ? a.outside.filter((o) => !o.section) : a.outside;
 const contents = deep?.map(({ section }) => ({ id: section.id, label: section.contents, part: section.part })) ?? [];
 ---
 <Page title={a.question} description={clip(text)} path={path} image={listed ? `/share/${a.slug}.png` : undefined} imageAlt={`${a.question} ${text}`} bar={answerBar(a)} listed={listed} fix={false}>
@@ -50,7 +59,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
         {lead.notes.map((section) => <div><Prose section={section} size="note" /></div>)}
       </div>
     ) : lead.section.items.length > 0 && (
-      <div class="wrap lead"><Prose section={lead.section} dek><Chart chart={lead.section.chart!} /></Prose></div>
+      <div class:list={['wrap', 'lead', noted(lead.section.items.filter((i) => 'text' in i)) && 'noted']}><Prose section={lead.section} dek><Chart chart={lead.section.chart!} /></Prose></div>
     )}
 
     {deep ? (
@@ -59,19 +68,20 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
         <div class="rail"><Contents sections={contents} where="side" /></div>
         <div class="stack">
           {deep.map(({ section, panels }) => (
-            <section class="story" id={section.id}>
+            <section class:list={['story', section.part && 'opens']} id={section.id}>
               {section.part && <p class="part">{section.part}</p>}
-              {panels.map((panel, i) => (
-                <div class:list={['panel', panel.wide ? 'across' : panel.show ? 'pair' : 'plain']} style={`--rows:${panel.before.length + panel.after.length + (i ? 0 : 1)}`}>
+              {panels.map((panel, i) => { const rows = rowsOf(panel, i ? 1 : 2), under = panel.show && !panel.wide, words = [...panel.before, ...panel.after], say = (t: Words, k: number) => <Say words={t} bare={under} {...rows[k]} />; return (
+                <div class:list={['panel', panel.wide ? 'across' : panel.show ? 'pair' : 'plain', !under && noted(words) && 'noted']} style={`--rows:${panel.before.length + panel.after.length + (i ? 0 : 1)}`}>
                   {i === 0 && (section.answer
                     ? <QA as="h2" size="m" question={section.heading} answer={section.answer} />
                     : <h2 class="qa m"><span class={isQuestion(section.heading!) ? 'q' : 'a'} set:html={rich(section.heading!)} /></h2>)}
-                  {panel.before.map((t) => (typeof t === 'string' ? <p class="say" set:html={richBold(t)} /> : <Steps items={t.steps} />))}
-                  {panel.show && ('chart' in panel.show ? <div class="shown"><Chart chart={panel.show.chart} /></div> : <div class="shown boxed"><YourPlace block={panel.show.place} size="m" as="h3" /></div>)}
-                  {panel.after.map((t) => (typeof t === 'string' ? <p class="say" set:html={richBold(t)} /> : <Steps items={t.steps} />))}
+                  {panel.before.map(say)}
+                  {panel.show && ('chart' in panel.show ? <div class="shown"><Chart chart={panel.show.chart} />{under && noted(words) && <Beside words={words} />}</div> : <div class="shown boxed"><YourPlace block={panel.show.place} size="m" as="h3" /></div>)}
+                  {panel.after.map((t, k) => say(t, panel.before.length + k))}
                 </div>
-              ))}
+              ); })}
               {section.quiz && <Quiz items={section.quiz} />}
+              {section.outside.length > 0 && <details class="proof"><summary>Documents behind this part</summary><ul class="outside">{section.outside.map((o) => <li><a href={o.url}>{o.title}</a> <span set:html={rich(o.claim)} /></li>)}</ul></details>}
             </section>
           ))}
         </div>
@@ -114,9 +124,9 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
       <ul class="rows open outside">
         {used.map((s) => <li><a href={s.url}>{s.title}</a><span class="note">{s.publisher}. Data through {dateWords(s.data_through)}. We copied it on {dateWords(s.retrieved_at)}. <a href={`/sources/${s.id}`}>What it covers</a></span></li>)}
       </ul>
-      {a.outside.length > 0 && <><h3>What the numbers cannot show by themselves</h3>
+      {elsewhere.length > 0 && <><h3>What the numbers cannot show by themselves</h3>
       <ul class="rows open outside">
-        {a.outside.map((o) => <li><span set:html={rich(o.claim)} /><span class="note"><a href={o.url}>{o.title}</a></span></li>)}
+        {elsewhere.map((o) => <li><span set:html={rich(o.claim)} /><span class="note"><a href={o.url}>{o.title}</a></span></li>)}
       </ul></>}
     </div>
     <div class="fix-line"><Correct path={path} slug={a.slug} /></div>
@@ -154,16 +164,35 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
   .stack { display: grid; gap: clamp(52px, 5.5vw, 88px); min-width: 0; }
   .deep .story { scroll-margin-top: 20px; }
   .part { margin-bottom: 14px; color: var(--ink-2); font-weight: 700; font-size: 17px; }
+  /* The heavy rule opens the page's questions, and each part of them. A light one is enough between two questions. */
+  .stack > .story:not(.opens, :first-child) { border-top: 1px solid var(--ink); padding-top: 18px; }
   .panel + .panel { margin-top: 40px; }
-  .say { max-width: 40em; margin-top: 12px; }
-  .panel > .say:first-child { margin-top: 0; }
+  .panel :global(.say), .notes .say { max-width: 40em; margin-top: 12px; }
+  .panel > :global(.say:first-child) { margin-top: 0; }
+  .panel :global(.dates) { max-width: 42em; margin-top: 16px; border-bottom: 1px solid var(--line); }
+  .panel :global(.dates div) { display: grid; grid-template-columns: 9.2em minmax(0, 1fr); gap: 4px 18px; padding-block: 9px; border-top: 1px solid var(--line); }
+  .panel :global(.dates dt) { font-weight: 700; }
+  /* Notes stand beside their own paragraph. The next note starts on the row of its own. */
+  @media (min-width: 961px) {
+    .noted { display: grid; grid-template-columns: minmax(0, 40em) minmax(0, 21em) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 64px); align-content: start; }
+    .noted > :global(*) { grid-column: 1; }
+    .noted > :global(.qa), .noted > :global(.fig), .noted > .shown { grid-column: 1 / -1; }
+    .noted > :global(.beside) { grid-column: 2; margin-top: 14px; }
+    .lead.noted > :global(.beside) { margin-top: 3px; }
+  }
+  .proof { margin-top: 20px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .proof summary { width: max-content; max-width: 100%; cursor: pointer; padding-block: 10px; margin-block: -10px; font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; list-style: none; }
+  .proof summary::-webkit-details-marker { display: none; }
+  .proof summary:hover { text-decoration-thickness: 2px; }
+  .proof li { max-width: 46em; margin-top: 12px; }
+  .proof a { color: var(--ink); font-weight: 600; }
   .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--rows), auto) 1fr; column-gap: var(--col); align-items: start; }
   .pair > :global(*) { grid-column: 1; }
   .pair > .shown { grid-column: 2; grid-row: 1 / span calc(var(--rows) + 1); }
   .pair :global(.fig) { margin-top: 0; }
   .across > :global(.qa), .plain > :global(.qa) { max-width: 26em; }
   .across > .shown { margin-top: 26px; }
-  .across > .shown + .say { margin-top: 22px; }
+  .across > .shown + :global(.say) { margin-top: 22px; }
   .boxed { --bg: var(--field); --blue: var(--field-blue); background: var(--field); padding: clamp(18px, 2.4vw, 32px) clamp(16px, 2.4vw, 32px); }
 
   .follows { border-top: 1px solid var(--line); }
@@ -176,6 +205,14 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
   .where li { display: grid; gap: 2px; }
   .where .note { font-size: 15px; }
   .fix-line { margin-top: 30px; }
+  /* Beside a chart the answer has a narrow column, so it is set a little smaller and takes fewer lines. */
+  @media (min-width: 961px) { .pair > :global(.qa) { font-size: clamp(24px, 2.1vw, 33px); } }
+  @media (max-width: 760px) {
+    .stack { gap: 40px; }
+    .panel :global(.dates div) { display: block; }
+    .panel :global(.dates dt), .panel :global(.dates dd) { display: inline; }
+    .panel :global(.dates dt) { margin-right: .35em; }
+  }
   @media (max-width: 1100px) {
     .deep { grid-template-columns: minmax(0, 1fr); }
     .rail { display: none; }

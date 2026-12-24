@@ -1,4 +1,4 @@
-# How Public Money works
+# How civic.sh works
 
 ## What we are building
 

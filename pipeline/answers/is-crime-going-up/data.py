@@ -1,5 +1,8 @@
 """Reported crime since 1979, from the FBI's estimates, and by place since 2019 from police reports.
 
+Drug crimes, vandalism, fraud, arson and simple assault are not in the FBI's estimates. They come from crime_other and
+crime_nibrs, and use the same steady agencies as the statewide line in the city block.
+
 Two police counts appear on this page and never share a line. fbi_crime covers the whole period, but
 violent crime starts a new line in 2013, when the FBI widened its definition of rape. The city and
 county block uses only crime_nibrs, 2019 to 2025. The national victim survey is a third source.
@@ -7,7 +10,7 @@ county block uses only crime_nibrs, 2019 to 2025. The national victim survey is 
 police-spending imports CITIES, so both pages leave out the same cities.
 """
 
-from answers import PageData, Chart, Database, Figure, PlaceRow, Places, Point, Series
+from answers import AnswerError, PageData, Chart, Database, Figure, PlaceRow, Places, Point, Series
 
 
 THOUSAND, HUNDRED_THOUSAND, MILLION = 1_000, 100_000, 1_000_000
@@ -69,6 +72,19 @@ COUNTIES = RETURNS + """, counties AS (
         FROM fixed WHERE county <> '' GROUP BY county, year
     )
 """
+# Offenses for every 1,000 residents, from the agencies whose returns are complete in all seven years.
+OTHER = RETURNS + """, rates AS (
+        SELECT CAST(r.year AS TEXT) AS period, SUM(o.value) * 1000.0 / SUM(r.residents) AS rate, COUNT(*) AS agencies FROM fixed r
+        JOIN figures o ON o.government_id = r.id AND o.period = CAST(r.year AS TEXT) AND o.category = ? AND o.status = 'final'
+             AND o.measure_id = ? || CASE r.kind WHEN 'sheriff' THEN '_sheriff' ELSE '' END
+        GROUP BY r.year
+    )
+"""
+OTHERS = {"Vandalism": "crime_other", "Drug crimes": "crime_other", "Fraud": "crime_other", "Arson": "crime_nibrs", "Simple assault": "crime_other"}
+# The same count for one place, without one agency, or from the agencies that also reported every month since 2016.
+SEATTLE = OTHER.replace("FROM fixed r", "FROM (SELECT * FROM fixed WHERE id = 'city:seattle') r")
+NO_KING_SHERIFF = OTHER.replace("FROM fixed r", "FROM (SELECT * FROM fixed WHERE NOT (id = 'county:king' AND kind = 'sheriff')) r")
+SINCE_2016 = OTHER.replace("BETWEEN '2019' AND '2025'", "BETWEEN '2016' AND '2025'").replace("COUNT(*) = 7", "COUNT(*) = 10")
 SMALLEST = 2_500
 COVERED = 0.9
 KEEP_COUNTS_UNDER = 100
@@ -97,6 +113,15 @@ def build(db: Database) -> PageData:
     theft_share = f"SELECT 100 * ({RATE} - {RATE}) / ({RATE} - {RATE})"
     theft_params = [p for offense in ("larceny", "property_crime") for place in ("wa", "us")
                     for p in (THOUSAND, f"fbi_{place}_population", f"fbi_{place}_{offense}", LAST)]
+
+    def other(offense, start, end, sign=1, who=OTHER):
+        return (who + "SELECT ? * 100 * (b.rate / a.rate - 1) FROM rates a, rates b WHERE a.period = ? AND b.period = ?",
+                offense, OTHERS[offense], sign, start, end)
+
+    def fewer(offense):
+        """How many fewer offenses the steady agencies recorded in the last year than in 2019."""
+        return OTHER.replace("SUM(o.value) * 1000.0 / SUM(r.residents)", "SUM(o.value)") + \
+            "SELECT a.rate - b.rate FROM rates a, rates b WHERE a.period = '2019' AND b.period = '2025'", offense, OTHERS.get(offense, "crime_other")
 
     figures = {}
     for key, unit, period, source, (sql, *params) in [
@@ -134,6 +159,16 @@ def build(db: Database) -> PageData:
         ("survey_2025", "percent", "2024 to 2025", "crime_survey", (survey_fall, "ncvs_us_property_rate_redesign", "2024", LAST)),
         ("violent_fbi", "count", LAST, "fbi_crime", (one, "fbi_wa_violent_crime", "", LAST)),
         ("violent_state", "count", LAST, "crime", (one, "crime_nibrs", "Violent crime", LAST)),
+        ("vandal_rise", "percent", "2019 to 2022", "crime_other", other("Vandalism", "2019", "2022")),
+        ("vandal_fall", "percent", "2019 to 2025", "crime_other", other("Vandalism", "2019", LAST, -1)),
+        ("drug_low", "percent", "2019 to 2022", "crime_other", other("Drug crimes", "2019", "2022", -1)),
+        ("seattle_vandalism", "percent", "2019 to 2025", "crime_other", other("Vandalism", "2019", LAST, who=SEATTLE)),
+        ("seattle_drugs", "percent", "2019 to 2025", "crime_other", other("Drug crimes", "2019", LAST, who=SEATTLE)),
+        ("seattle_arson", "percent", "2019 to 2025", "crime", other("Arson", "2019", LAST, who=SEATTLE)),
+        ("steady_2016", "count", "2016 to 2025", "crime_other", (SINCE_2016 + "SELECT MIN(agencies) FROM rates", "Fraud", "crime_other")),
+        ("steady", "count", "2019 to 2025", "crime_other", (OTHER + "SELECT MIN(agencies) FROM rates", "Vandalism", "crime_other")),
+        ("steady_share", "percent", LAST, "crime_other", (RETURNS + "SELECT 100 * SUM(residents) / (SELECT value FROM figures WHERE government_id = 'wa' "
+                                                          "AND measure_id = 'population' AND period = '2025') FROM fixed WHERE year = 2025",)),
         ("old_2011", "count", "2011", "crime", (one, "crime_srs", "Property crime", "2011")),
         ("old_2018", "count", "2018", "crime", (one, "crime_srs", "Property crime", "2018")),
     ]:
@@ -148,6 +183,35 @@ def build(db: Database) -> PageData:
         points = yearly(name, "wa", offense, THOUSAND, WIDER).points
         base = next(p.value for p in points if p.label == "2019")
         return Series(name, [Point(p.label, 100 * (p.value / base - 1)) for p in points])
+
+    def beside_2019(offense):
+        rows = db.rows(OTHER + "SELECT * FROM rates ORDER BY period", offense, OTHERS[offense])
+        if [r["period"] for r in rows] != [str(y) for y in range(2019, 2026)] or {r["agencies"] for r in rows} != {figures["steady"].value}:
+            raise AnswerError(f"{offense} does not have the same agencies in every year")
+        return Series(offense, [Point(r["period"], 100 * (r["rate"] / rows[0]["rate"] - 1)) for r in rows])
+
+    others = {offense: beside_2019(offense) for offense in OTHERS}
+    peak = lambda offense: max(others[offense].points, key=lambda p: p.value).label
+    # The words lean on these facts, so stop if one changes.
+    if any(s.points[-1].value >= 0 for s in others.values()):
+        raise AnswerError("one of the other crimes is no longer below 2019; rewrite that section")
+    if (peak("Arson"), peak("Vandalism"), peak("Fraud")) != ("2021", "2022", "2020") or others["Fraud"].points[1].value <= 100:
+        raise AnswerError("the worst year for vandalism, arson or fraud changed")
+    drugs = {p.label: p.value for p in others["Drug crimes"].points}
+    for offense, year in (*((o, peak(o)) for o in ("Vandalism", "Fraud", "Arson")), ("Drug crimes", "2022")):
+        next(p for p in others[offense].points if p.label == year).highlight = True
+    if min(drugs, key=drugs.get) != "2022" or (100 + drugs["2025"]) / (100 + drugs["2022"]) <= 2:
+        raise AnswerError("drug crimes no longer hit bottom in 2022 or have not doubled since")
+
+    if any(db.value(*other(o, "2019", LAST, who=SEATTLE)) >= 0 for o in ("Fraud", "Simple assault")):
+        raise AnswerError("Seattle no longer has less fraud and simple assault than in 2019")
+    if abs(db.value(*other("Arson", "2019", LAST, who=NO_KING_SHERIFF))) > 2:
+        raise AnswerError("the drop in arson no longer comes from the King County Sheriff")
+    if any(db.value(*other(o, "2016", LAST, who=SINCE_2016)) >= 0 for o in OTHERS):
+        raise AnswerError("one of the other crimes is no longer below 2016")
+    equipment = db.value(*fewer("Drug equipment")) / db.value(*fewer("Drug crimes"))
+    if not 0.65 < equipment < 0.8:
+        raise AnswerError(f"drug equipment is now {equipment:.0%} of the drop in drug crimes; rewrite that sentence")
 
     fbi = ["fbi_crime"]
     no_2021 = "The FBI says its 2021 national estimate cannot be compared with other years, so that year is blank."
@@ -165,8 +229,7 @@ def build(db: Database) -> PageData:
                           note="Property crime means burglary, car theft and other theft."),
         "violent": Chart("lines", "Violent crimes reported for every 100,000 residents of Washington", "count",
                          [yearly("Old definition", "wa", "violent_crime", HUNDRED_THOUSAND, end=str(int(WIDER) - 1)),
-                          yearly("New definition", "wa", "violent_crime", HUNDRED_THOUSAND, WIDER)], fbi, lead="New definition", noun="Year",
-                         note="In 2013 the FBI began to count rape more broadly, so the two lines do not join."),
+                          yearly("New definition", "wa", "violent_crime", HUNDRED_THOUSAND, WIDER)], fbi, lead="New definition", noun="Year"),
         "since_2019": Chart("lines", "Reported crime per resident, compared with 2019", "percent",
                             [since_2019("Violent crime", "violent_crime"), since_2019("Property crime", "property_crime")],
                             fbi, lead="Violent crime", plus=True, noun="Year"),
@@ -175,6 +238,9 @@ def build(db: Database) -> PageData:
                                    "'fbi_wa_motor_vehicle_theft' ORDER BY period")], fbi, noun="Year"),
         "murder": Chart("lines", "Murders for every million residents of Washington", "count",
                         [yearly("Murders", "wa", "homicide", MILLION)], fbi, noun="Year"),
+        "others": Chart("multiples", "Reported crimes for each resident, compared with 2019", "percent", list(others.values()),
+                        ["crime_other", "crime"], lead="Vandalism", plus=True, noun="Year",
+                        note="The laws on drugs changed in 2021 and 2023. Nearly all of the drop in arson comes from one agency."),
         "us_property": Chart("lines", "Property crimes reported for every 1,000 residents", "count",
                              [yearly("Washington", "wa", "property_crime", THOUSAND),
                               yearly("United States", "us", "property_crime", THOUSAND, skip="2021")],
