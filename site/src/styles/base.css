@@ -180,3 +180,9 @@ a.qa:hover .q, .qa a:hover .q { text-decoration: underline; text-decoration-thic
 .next h2 { grid-column: 1 / -1; font-size: 17px; margin-bottom: -12px; }
 .next .qa { border-top: 5px solid var(--ink); padding-top: 14px; }
 @media (max-width: 960px) { .next { grid-template-columns: minmax(0, 1fr); } }
+
+/* In one column the text comes right after a chart's small print. It has to look like the story starting again. */
+@media (max-width: 960px) {
+  .say:not(.note), .para, .dek, .steps, .tell { font-size: 19px; line-height: 1.5; overflow-wrap: anywhere; }
+  .shown:has(+ .say, + .para, + .dek, + .steps), .fig:has(+ .dek) { padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+}
