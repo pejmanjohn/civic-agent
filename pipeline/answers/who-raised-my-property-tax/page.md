@@ -245,6 +245,7 @@ The typical Washington homeowner paid {more_than_us} more in 2025 than the typic
 
 ## Related pages
 
+- why-school-bonds-fail
 - where-property-tax-goes
 - fewer-students-more-spending
 - taxes-and-paychecks

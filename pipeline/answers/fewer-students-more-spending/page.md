@@ -210,6 +210,7 @@ Four quick questions. Every answer is on this page.
 
 ## Related pages
 
+- why-school-bonds-fail
 - are-students-doing-better
 - school-spending-per-student
 - school-reserves

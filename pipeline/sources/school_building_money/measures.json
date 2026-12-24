@@ -1,0 +1,18 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "Money that came into the capital projects funds of all school districts, charter schools and tribal compact schools. The fund pays for land, new schools, major repairs and technology. Bond sales are what districts borrowed. Local covers property tax from building levies, interest, developer fees and gifts. State is mostly construction help and includes other state grants. Other includes transfers from a district's own funds. Leaves out the property taxes that pay bonds back, which go to a separate fund.",
+    "id": "school_building_money",
+    "label": "Money for school buildings",
+    "source_id": "school_building_money",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Line 1000 of the capital projects fund. Mostly property tax from voter-approved building and technology levies. Part of the local money in school_building_money, so never add the two. The 2025-26 report does not show it separately.",
+    "id": "school_building_taxes",
+    "label": "Local taxes paid straight into building funds",
+    "source_id": "school_building_money",
+    "unit": "usd"
+  }
+]

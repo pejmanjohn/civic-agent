@@ -12,7 +12,7 @@ export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] 
   { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for', 'where-state-money-comes-from', 'state-taxes-on-target'] },
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
   { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending'] },
-  { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'school-reserves'] },
+  { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
   { id: 'roads', name: 'Roads, bridges and ferries', slugs: ['why-road-projects-cost-more'] },
   { id: 'homelessness', name: 'Homelessness', slugs: ['homelessness-spending'] },
   { id: 'paid', name: 'Who the state pays', topic: 'payments', slugs: ['who-the-state-pays-most', 'what-lawsuits-cost-the-state', 'home-care-payments', 'why-state-payments-grew'] },
@@ -144,6 +144,10 @@ export const choices: Record<string, Choices> = {
   'why-road-projects-cost-more': {
     key: ['added'], quick: "Construction costs rose much faster than everyday inflation, and the state's early estimates were too low.",
     bar: (a) => part(f(a, 'now').value, f(a, 'added').value, 'usd', 'More than first planned', 'First planned', `The width of this page is **${f(a, 'now').display}**, what lawmakers expected four big highway projects to cost in ${f(a, 'now').period}. The blue part is how much more that is than in ${f(a, 'then').period}.`),
+  },
+  'why-school-bonds-fail': {
+    key: ['short'], quick: 'A bond needs {bond_rule} yes votes, not half. Since 2010, {short} of {votes} won a majority and still failed.',
+    bar: (a) => part(f(a, 'votes').value, f(a, 'short').value, 'count', 'Won a majority and failed', 'Every other bond vote', `The width of this page is **${f(a, 'votes').display} school bond votes**, every one on file from ${f(a, 'votes').period}. The ${f(a, 'short').display} that won a majority but fell short of ${f(a, 'bond_rule').display} are blue.`),
   },
   'taxes-and-paychecks': {
     quick: 'In the past year, yes. Since 2019 they come out about even.',

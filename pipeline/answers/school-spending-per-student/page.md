@@ -47,6 +47,7 @@ Mostly the state. It provided {state_paid} per student, or {state_share} of what
 
 ## Related pages
 
+- why-school-bonds-fail
 - fewer-students-more-spending
 - school-reserves
 - where-property-tax-goes

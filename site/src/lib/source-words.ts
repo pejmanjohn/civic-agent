@@ -16,7 +16,7 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts', 'state_lawsuit_claims', 'state_lawsuit_costs_ahead'] },
   { name: 'Taxes', ids: ['property_tax', 'property_tax_votes', 'homeowner_tax', 'tax_comparison', 'household_taxes', 'paycheck_premiums', 'tax_law_estimates', 'tax_breaks'] },
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail', 'homeless_local_detail', 'police_detail'] },
-  { name: 'Schools', ids: ['school_finance', 'teacher_pay', 'school_elections', 'student_results', 'student_groups', 'college_enrollment', 'national_test', 'national_test_states', 'school_spending_states'] },
+  { name: 'Schools', ids: ['school_finance', 'teacher_pay', 'school_elections', 'school_building_money', 'school_building_costs', 'student_results', 'student_groups', 'college_enrollment', 'national_test', 'national_test_states', 'school_spending_states'] },
   { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'seattle_costs', 'average_pay', 'census_places'] },
   { name: 'What the money was for', ids: ['road_projects', 'road_costs', 'homeless_spending', 'homeless_count', 'child_safety_in_care', 'homeless_flow', 'homeless_results', 'housing_costs', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
 ];
@@ -50,6 +50,8 @@ const ABOUT: Record<string, About> = {
   school_finance: { what: 'What every school district took in, spent and saved, how many students it had, and how many people it employed.', see: { href: '/places', label: 'Look up a school district' } },
   teacher_pay: { what: "The state's yearly count of what full-time classroom teachers are paid on average, with and without extra contracts, and what their benefits cost." },
   school_elections: { what: 'The levies and bonds that school districts asked voters to approve, and how the votes came out.' },
+  school_building_money: { what: 'Where the money for new schools and major repairs comes from across the state, such as bonds, local taxes and the state.' },
+  school_building_costs: { what: 'How fast the price of putting up a new school building has risen across the country. It is national because nobody publishes one for Washington.' },
   student_results: { what: "The state's own numbers on test scores, attendance and graduation for each district." },
   national_test: { what: 'A national test given to a sample of students in every state, sometimes called the Nation\'s Report Card. It lets you compare Washington with the country.' },
   student_groups: { what: "The state's own test scores for each grade and for groups such as girls, boys and children learning English. It also counts students who missed a lot of school." },
