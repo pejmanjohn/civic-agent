@@ -163,6 +163,8 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
+The name scan prints places and districts that look like names, and exits with an error when it finds any. Read each match before you go on.
+
 **When the data or an answer changed**, load two new databases first. The live ones keep serving until the deploy.
 
 1. Create them. The loader accepts only names that start with `public-money-`.
