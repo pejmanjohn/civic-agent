@@ -9,7 +9,7 @@ class Honest(PullRequest):
         self.welcome(self.send())
 
     def test_only_a_link(self):
-        for part in ("measures", "year_ends"):
+        for part in ("measures", "year_ends", "headline"):
             self.meta.pop(part)
         self.web[self.meta["url"]] = b"<html>Budget</html>"
         self.welcome(self.send(self.files(**{"proof.json": None, "figures.csv": None})))

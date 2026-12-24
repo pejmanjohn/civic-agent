@@ -178,7 +178,7 @@ class Votes(Case):
 
     def item(self, text=TEXT, title="Send the historic district to a committee", where="page 2, item 8c", record="laws", id="130-8c"):
         from engine import source
-        self.meta["records"], self.meta["measures"] = [record], None
+        self.meta.update(records=[record], measures=None, headline={"asks": "What did the council do?", "answers": "It voted."})
         self.proof = {"documents": self.proof["documents"]}
         row = [id, "id/boise", record, "2026-09-28", "", title, text, "done", self.URL, "book", where]
         return self.online(name=f"id/boise/{record}", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]})

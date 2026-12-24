@@ -20,7 +20,8 @@ class State(PullRequest):
         super().setUp()
         self.title, self.branch = "Add what Idaho's cities spent", "add/id/spending"
         self.meta.update(title="What Idaho's cities spent", publisher="State of Idaho", url="https://www.idaho.gov/reports", records=["spending"],
-                         covers="What eight cities spent in 2025.", leaves_out="Every other city.")
+                         covers="What eight cities spent in 2025.", leaves_out="Every other city.",
+                         headline={"asks": "How much did Idaho's largest city spend?", "answers": "Boise spent $612 million in 2025."})
         self.meta["measures"] = {"spent": {"record": "spending", "label": "Money spent", "unit": "usd", "basis": "filed_actual", "definition": "All funds."}}
         self.rows = [[f"id/{id}", "spent", "", "fiscal_year", "FY2025", str(v), "final", "", "cities"] for id, _, v in CITIES]
         whole = f"{sum(c[2] for c in CITIES):,}"
