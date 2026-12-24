@@ -124,6 +124,8 @@ class _Checker:
             self._proof()
             self._changes()
             self._beside()
+            if not done.fixes and (not self.trusted or self.older and done.changes):
+                self._loads()
         except source.SourceError as error:
             self.fix("read", error.file, error.line, error.says[0].upper() + error.says[1:] + ".", "")
         for finding in done.findings:
@@ -147,6 +149,23 @@ class _Checker:
 
     def in_source(self, text):
         return self.json, source.line_of(self.folder / "source.json", text)
+
+    def _loads(self):
+        """One folder the build can't load stops the site for everyone, so load it here first."""
+        import sqlite3
+        from engine import build
+        ids = defaultdict(lambda: len(ids) + 1)
+        for schema, load in ((build.US_SCHEMA, lambda db: build.catalog(db, self.source, ids, {})),
+                             (build.SCHEMA, lambda db: build.insert_source(db, self.source, self.source.place.partition("/")[0]))):
+            db = sqlite3.connect(":memory:")
+            try:
+                db.executescript(schema)
+                load(db)
+            except (sqlite3.Error, ValueError, KeyError, TypeError) as error:
+                return self.fix("loads", source.shown(self.folder), None, f"The site can't load this folder ({error}).",
+                                "Look in source.json and notes.json for something listed twice, or a field that says null.")
+            finally:
+                db.close()
 
     # The folder
 
