@@ -83,7 +83,7 @@ python3 pipeline/export_site.py
 (cd mcp && npm ci && npm run check && npm test)
 ```
 
-For one question, run `python3 pipeline/answers.py home-care-payments`. To see the site locally after exporting, run `cd site && npm run dev`. The [site guide](site/README.md) and [MCP guide](mcp/README.md) cover more checks. The server tests use sample data.
+For one question, run `python3 pipeline/answers.py who-the-state-pays-most`. To see the site locally after exporting, run `cd site && npm run dev`. The [site guide](site/README.md) and [MCP guide](mcp/README.md) cover more checks. The server tests use sample data.
 
 The build uses the [public payment file](pipeline/sources/state_payments/README.md) in a fresh checkout. Never upload `build/`, the original checkbook, a local database, withheld names or hashes of those names. Maintainers run `python3 pipeline/check_privacy.py` privately before publishing. Fork checks cannot compare prose with a private list of payees.
 

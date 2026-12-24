@@ -1,0 +1,26 @@
+{
+  "covers": "The 13 school districts that OSPI's page lists as under binding conditions, or released from them, since 2023, and the reasons in the first letter to each.",
+  "data_through": "2026-12",
+  "id": "school_state_rules",
+  "leaves_out": "Districts with low savings that never needed the state's permission, and how much each reason cost. Sorting the reasons is our reading of the letters.",
+  "letters": {
+    "Bellevue": "https://ospi.k12.wa.us/sites/default/files/2025-07/bellevueschooldistrictbindingconditionsnoticejuly102025signed.pdf",
+    "Burlington-Edison": "https://ospi.k12.wa.us/sites/default/files/2026-09/burlingtonedisonbindingconditionsnotice.pdf",
+    "Kiona-Benton City": "https://ospi.k12.wa.us/sites/default/files/2026-06/kionabentonschooldistrictbindingconditionsnoticejune302026.pdf",
+    "La Conner": "https://ospi.k12.wa.us/sites/default/files/2024-06/la-conner-binding-conditions-letter.pdf",
+    "Mabton": "https://ospi.k12.wa.us/sites/default/files/2025-06/mabtonapprovalofbindingconditionsletterjune42025signed.pdf",
+    "Marysville": "https://ospi.k12.wa.us/sites/default/files/2024-06/marysville-binding-conditions-letter_0.pdf",
+    "Mount Baker": "https://ospi.k12.wa.us/sites/default/files/2024-06/mount-baker-binding-conditions-letter.pdf",
+    "Prescott": "https://ospi.k12.wa.us/sites/default/files/2024-06/prescott-binding-conditions-letter_0.pdf",
+    "Prosser": "https://ospi.k12.wa.us/sites/default/files/2026-09/prosserschooldistrictbindingconditionsnoticeseptember22026.pdf",
+    "Shelton": "https://ospi.k12.wa.us/sites/default/files/2025-01/sheltonschooldistrictbindingconditionsnoticejanuary102025forposting.pdf",
+    "Tukwila": "https://ospi.k12.wa.us/sites/default/files/2024-06/tukwila-binding-conditions-letter.pdf",
+    "Vancouver": "https://ospi.k12.wa.us/sites/default/files/2026-09/vancouverpublicschoolsbindingconditionsnoticeaugust272026.pdf",
+    "Yelm": "https://ospi.k12.wa.us/sites/default/files/2024-09/yelmschooldistrictbindingconditionsnoticeseptember2024topost.pdf"
+  },
+  "publisher": "Washington Office of Superintendent of Public Instruction (OSPI)",
+  "retrieved_at": "2026-12-24",
+  "title": "State letters to school districts that could not balance their budgets",
+  "update_cadence": "When OSPI adds a letter",
+  "url": "https://ospi.k12.wa.us/policy-funding/school-apportionment/guidance-and-tools/school-district-budget-challenges-and-financial-insolvency"
+}

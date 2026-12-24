@@ -38,5 +38,45 @@
     "label": "State and local taxes for an example family in Seattle, by income",
     "source_id": "household_taxes",
     "unit": "percent"
+  },
+  {
+    "basis": "context",
+    "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. The category is the city and the family's yearly income.",
+    "id": "city_family_tax",
+    "label": "State and local taxes for an example family in Seattle, Portland and Boise",
+    "source_id": "household_taxes",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. This is the income tax. Below zero is a refund.",
+    "id": "city_family_tax_income",
+    "label": "Example family in Seattle, Portland and Boise: income tax",
+    "source_id": "household_taxes",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. This is the property tax, or part of rent. Below zero is a refund.",
+    "id": "city_family_tax_property",
+    "label": "Example family in Seattle, Portland and Boise: property tax, or part of rent",
+    "source_id": "household_taxes",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. This is the sales tax. Below zero is a refund.",
+    "id": "city_family_tax_sales",
+    "label": "Example family in Seattle, Portland and Boise: sales tax",
+    "source_id": "household_taxes",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. This is the gas and car taxes. Below zero is a refund.",
+    "id": "city_family_tax_car",
+    "label": "Example family in Seattle, Portland and Boise: gas and car taxes",
+    "source_id": "household_taxes",
+    "unit": "usd"
   }
 ]

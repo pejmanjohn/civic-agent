@@ -25,6 +25,8 @@ FILES = {
 }
 LATER = [0, 17000, 30000, 44000, 58000, 74000, 92000, 115000, 146000, 208000]   # 2017 income, Exhibit 26
 EARLIER = [0, 15000, 25000, 35000, 45000, 55000, 70000, 85000, 105000, 140000]   # 2014 income, Table A2
+CITIES = [("Seattle", "WA"), ("Portland", "OR"), ("Boise", "ID")]
+PARTS = {"income": "income tax", "property": "property tax, or part of rent", "sales": "sales tax", "car": "gas and car taxes"}
 CITY = {25000: (7288, 29.2), 50000: (7862, 15.7), 75000: (5907, 7.9), 100000: (7173, 7.2), 150000: (9270, 6.2), 250000: (13799, 5.5)}
 
 
@@ -90,6 +92,19 @@ def main():
             raise ValueError(f"Seattle at {income}: the columns moved")
         add("seattle_family_tax_share", f"${income:,}", "calendar_year", "2023", line[-1])
 
+    # The same tables for the largest city in each state next door. Dashes mean the state has no such tax. Parentheses are refunds.
+    for city, state in CITIES:
+        lines = re.findall(rf"\n\s*\d+\s+{city}\s+{state}\s([^\n]*%)[ ]*(?=\n)", pages["cities"])
+        for income, line in zip(CITY, lines, strict=True):
+            cells = [-float(c.strip("()").replace(",", "")) if "(" in c else 0.0 if c == "-" else float(c.replace(",", ""))
+                     for c in re.findall(r"\([\d,]+\)|[\d,]+(?:\.\d+)?(?=%|\s)|(?<=\s)-(?=\s)", " " + line)]
+            check(f"{city} at {income}: columns", len(cells), 6)
+            if abs(sum(cells[:4]) - cells[4]) > 2 or abs(100 * cells[4] / income - cells[5]) > 0.06:
+                raise ValueError(f"{city} at {income}: the columns do not add up")
+            add("city_family_tax", f"{city}, ${income:,}", "calendar_year", "2023", cells[4])
+            for part, value in zip(PARTS, cells):
+                add(f"city_family_tax_{part}", f"{city}, ${income:,}", "calendar_year", "2023", value)
+
     dor = "Washington Department of Revenue model for the Tax Structure Work Group. "
     left_out = "It counts sales, property, gas, alcohol, tobacco, insurance and utility taxes. It leaves out taxes that businesses pay and pass on, and property tax that landlords pass on in rent. "
     measures = [
@@ -109,11 +124,19 @@ def main():
                         "sales and car taxes. The study treats part of rent as property tax and assumes the families with $25,000 and $50,000 rent. "
                         "It is not an average of real households."),
     ]
+    family = ("District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city "
+              "where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the "
+              "median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, "
+              "utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. ")
+    measures.append(dict(id="city_family_tax", source_id=SID, label="State and local taxes for an example family in Seattle, Portland and Boise", unit="usd", basis="context",
+                         definition=family + "The category is the city and the family's yearly income."))
+    measures += [dict(id=f"city_family_tax_{part}", source_id=SID, label=f"Example family in Seattle, Portland and Boise: {words}", unit="usd", basis="context",
+                      definition=family + f"This is the {words}. Below zero is a refund.") for part, words in PARTS.items()]
     source = dict(
         id=SID, title="What households pay in taxes, by income", publisher="Washington Department of Revenue and District of Columbia Office of Revenue Analysis",
         url="https://dor.wa.gov/about/tax-structure-work-group-archives", files=FILES, retrieved_at=date.today().isoformat(), data_through="2023",
         update_cadence="Not regular. The state has published no newer table with its method",
-        covers="Estimated state and local taxes at different household incomes: the state's models for 2014 and 2017-19, and a 2023 example family in Seattle.",
+        covers="Estimated state and local taxes at different household incomes: the state's models for 2014 and 2017-19, and a 2023 example family in Seattle, Portland and Boise.",
         leaves_out="Federal taxes, taxes that businesses pass on in what they charge, the tax on capital gains, and the yearly credit for working families.")
     folder = contract.write_source(source, measures, rows, [dict(id="wa", kind="state", name="Washington", county="")], [])
     check("contract", contract.problems([contract.read_source(folder)]), [])

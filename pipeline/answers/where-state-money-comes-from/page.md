@@ -53,6 +53,7 @@ The state keeps money in hundreds of other accounts, which these charts leave ou
 
 ## Related pages
 
+- are-taxes-high-in-washington
 - state-taxes-on-target
 - where-property-tax-goes
 

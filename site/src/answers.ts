@@ -10,12 +10,12 @@ import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
    An answer that is not listed here goes under the group that takes its topic. */
 export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
   { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for', 'where-state-money-comes-from', 'state-taxes-on-target'] },
-  { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
+  { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'are-taxes-high-in-washington', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
   { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
   { id: 'roads', name: 'Roads, bridges and ferries', slugs: ['why-road-projects-cost-more'] },
   { id: 'homelessness', name: 'Homelessness', slugs: ['homelessness-spending'] },
-  { id: 'paid', name: 'Who the state pays', topic: 'payments', slugs: ['who-the-state-pays-most', 'what-lawsuits-cost-the-state', 'home-care-payments', 'why-state-payments-grew'] },
+  { id: 'paid', name: 'Who the state pays', topic: 'payments', slugs: ['who-the-state-pays-most', 'what-lawsuits-cost-the-state'] },
   { id: 'places', name: 'Cities and counties', topic: 'places', slugs: ['city-spending-per-resident', 'cities-with-thin-reserves'] },
 ];
 /** A long answer is a stack of small ones: its headings have answers of their own. */
@@ -150,25 +150,21 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'votes').value, f(a, 'lost_majority').value, 'count', 'Won a majority and failed', 'Every other bond vote', `The width of this page is **${f(a, 'votes').display} school bond votes**, every one on file from ${f(a, 'votes').period}. The ${f(a, 'lost_majority').display} that won a majority and still failed are blue.`),
   },
   'taxes-and-paychecks': {
-    quick: 'In the past year, yes. Since 2019 they come out about even.',
+    quick: 'Last year, yes. Since 2019 they come out about even.',
     bar: (a) => part(f(a, 'income').value, f(a, 'taxes').value, 'usd', 'State taxes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, all the income of Washington residents from ${f(a, 'income').period}. State taxes are blue.`),
   },
   'what-tax-breaks-cost': {
     quick: 'They save people and businesses about {savings} a year in state taxes. Ending them all would bring in much less, about {repeal}.',
     bar: (a) => part(f(a, 'savings').value, f(a, 'repeal').value, 'usd', 'What ending them would bring in', "What the state couldn't collect", `The width of this page is **${f(a, 'savings').display}**, what tax breaks save people and businesses in state taxes from ${f(a, 'savings').period}. The blue part is what the state expects it could collect if it ended them all.`),
   },
+  'are-taxes-high-in-washington': {
+    quick: 'About in the middle as a share of income, number {rank} of the 50 states. Higher per person, at number {rank_person}.',
+    bar: (a) => part(1000, f(a, 'wa_income').value, 'usd', 'State and local taxes', 'The rest of the income', `The width of this page is **$1,000** of income in Washington. The blue part is what state and local taxes took in the ${f(a, 'wa_income').period.replace('Year', 'year')}: ${f(a, 'wa_income').display}.`),
+  },
 
   /* ---------- the short ones ---------- */
   'who-the-state-pays-most': {
     bar: (a) => ({ ...checkbook(a.charts.top.series[0].points[0].label), caption: `The width of this page is **${paymentYear()[1].display}**, every payment in the state's checkbook from ${f(a, 'molina').period}. Molina's part is blue.` }),
-  },
-  'why-state-payments-grew': {
-    charts: { steps: blue('Health insurers, home care companies and other service providers') },
-    bar: (a) => fromChart(a, 'steps', 0, `The width of this page is **${f(a, 'after').display}**, every payment in the state's checkbook from ${f(a, 'after').period}. The blue part is what service providers got beyond ${f(a, 'care').period.split(' to ')[0]}.`),
-  },
-  'home-care-payments': {
-    charts: { switch: line('Consumer Direct Care Network') },
-    bar: (a) => ({ ...checkbook('Consumer Direct Care Network Washington'), caption: `The width of this page is **${paymentYear()[1].display}**, every payment in the state's checkbook from ${f(a, 'now').period}. Consumer Direct's part is blue.` }),
   },
   /* Payouts only. Money going into the fund is a different thing and never shares a chart or a bar with them. */
   'what-lawsuits-cost-the-state': {
@@ -209,7 +205,12 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'benchmark').value, f(a, 'sunnyside').value, 'count', 'Days Sunnyside could cover', 'More days to reach the recommended level', `The width of this page is **${f(a, 'benchmark').display} days** of costs, the cushion the State Auditor recommends. Sunnyside's ${f(a, 'sunnyside').display} days are blue.`),
   },
   'school-reserves': {
-    charts: { history: line('Vancouver', { noun: 'School year' }), lowest: () => ({ noun: 'School district' }) },
+    key: ['under'],
+    quick: 'Costs grew faster than the money coming in. {under} districts have less than a month saved.',
+    charts: {
+      history: () => ({ noun: 'School year' }), size: () => ({ noun: 'Size of district' }), reasons: () => ({ noun: 'Reason' }),
+      neighbors: line('Kennewick', { noun: 'School year', suffix: ' days' }),
+    },
     bar: (a) => part(f(a, 'all').value, f(a, 'under').value, 'count', 'Districts with less than a month of savings', 'Districts with more', `The width of this page is the state's **${f(a, 'all').display} school districts**. The ${f(a, 'under').display} with less than a month of savings are blue.`),
   },
   'school-spending-per-student': {

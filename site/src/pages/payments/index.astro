@@ -41,7 +41,7 @@ const small = (p: typeof care, year = last): Spec => ({
   series: [{ name: 'Paid', points: [...FULL().map((y) => ({ label: y, value: amount(p, y), highlight: y === year })), ...(p === claims ? [{ label: now.year, value: amount(p, now.year), partial: true, note: now.words }] : [])] }],
 });
 const unknown = [
-  { p: care, says: `It is the legal employer of caregivers who help people in their own homes. The state pays it by the hour of care.`, more: { href: '/answers/home-care-payments', label: 'What it does' } },
+  { p: care, says: `It is the legal employer of caregivers who help people in their own homes. The state pays it by the hour of care.`, more: { href: '/answers/who-the-state-pays-most#what-is-consumer-direct-care-network', label: 'What it does' } },
   { p: pcg, says: more(pcg).text, more: { href: more(pcg).href, label: more(pcg).label } },
   { p: cards, says: 'Agencies buy supplies with cards from this program. The checkbook shows the bank, not the store.' },
   { p: claims, says: `This is an account inside state government. Agencies pay into it to cover claims against the state.${claimsNow > claimsBefore ? ` From ${now.words} it took in ${claims.years[now.year].display}, more than in the last five full years put together.` : ''}`, more: { href: '/answers/what-lawsuits-cost-the-state', label: 'What lawsuits cost the state' } },
@@ -180,7 +180,7 @@ const tries = ['Microsoft', 'YMCA', 'Yakama', 'Children’s Hospital', 'Port of 
     </section>
 
     <div class="wrap stories">
-      <Story slug="why-state-payments-grew" chart="steps" span={7} />
+      <Story slug="who-the-state-pays-most" chart="steps" span={7} parts={['Why the total grew', 'What they keep']} />
       <Story slug="what-lawsuits-cost-the-state" chart="payouts" span={5} />
     </div>
   </div>

@@ -1,7 +1,8 @@
-"""State taxes against paychecks: all income, the typical household, what is taken out of pay, and who pays how much.
+"""State taxes against paychecks: all the pay in the state, the typical household, and what is taken out of pay.
 
-The page starts at 2019 throughout. Household and pay figures end in 2025. State taxes run one year further, to the year
-ending June 2026, because that is when the 2025 tax increases reached the books.
+The page starts at 2019 throughout. Household and county figures end in 2025. State taxes and total pay run one year further,
+to the year ending June 2026, because that is when the 2025 tax increases reached the books. Total pay is wages and salaries.
+Income is wider and is used only for the share. Who pays, and other states, are on are-taxes-high-in-washington.
 """
 
 from answers import PageData, AnswerError, Chart, Database, PlaceRow, Places, Point, Series, display
@@ -28,6 +29,7 @@ REAL = f"""
 # Household income is the Census Bureau's one-year survey everywhere on this page, except where the page says it is the state's model.
 TAX, PAY, HOME, INCOME, MODEL = ("property_tax_billed", "average_annual_pay", "acs_median_household_income", "personal_income_per_capita",
                                  "median_household_income")
+STATE_TAX, TOTAL_PAY = "governmental_taxes", "total_pay"
 CHANGE = "SELECT {sign}100.0 * (b.real / a.real - 1) FROM amounts a JOIN amounts b ON b.place = a.place AND b.measure = a.measure " \
          "WHERE a.place = ? AND a.measure = ? AND a.year = ? AND b.year = ?"
 # Real change in household income between two survey years, moved by some part of the margin of error of that change. The margin
@@ -81,8 +83,6 @@ KINDS = {
     "Excise taxes": "Taxes on selling property, investments and more",
     "Motor vehicle and fuel": "Gas tax and other vehicle taxes",
 }
-# Household groups in the state's model of 2017 to 2019. The middle one holds the typical household income of 2017.
-LOW, MIDDLE, HIGH = "$17,000 to $30,000", "$58,000 to $74,000", "Over $208,000"
 
 
 def build(db: Database) -> PageData:
@@ -108,16 +108,6 @@ def build(db: Database) -> PageData:
     def premium(pay, year):
         return db.figure(PREMIUM, pay, year, unit="usd", period=year, source_id="paycheck_premiums")
 
-    def per_1000(group, measure="household_state_tax_share", kind="biennium", period="2017-19"):
-        """These are printed as percents of income. One percent is $10 of every $1,000."""
-        return db.figure(ONE.replace("SELECT value", "SELECT 10.0 * value"), measure, group, kind, period, unit="usd",
-                         period="2017 to 2019" if kind == "biennium" else period, source_id="household_taxes")
-
-    def paid(group):
-        """One year of a two-year total, to the nearest $100."""
-        return db.figure(ONE.replace("SELECT value", "SELECT 100.0 * ROUND(value / 200)"), "household_state_taxes", group, "biennium", "2017-19", unit="usd",
-                         period="A year, 2017 to 2019", source_id="household_taxes")
-
     def home_premium(year):
         return db.figure(f"SELECT ({ONE}) * ({PREMIUM})", HOME, "", "calendar_year", year, 1, year, unit="usd", period=year, source_id="paycheck_premiums")
 
@@ -137,25 +127,20 @@ def build(db: Database) -> PageData:
         return db.figure("SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'tax_law_estimate' AND period = ?", year,
                          unit="usd", period=year.replace("FY", "Year ending June "), source_id="tax_law_estimates", status="provisional")
 
-    def compared(measure, unit):
-        return one(measure, "", "fiscal_year", "FY2022", unit=unit, source="tax_comparison", when="Year ending June 2022")
-
     def ahead(start):
         return {row["place"].removeprefix("county:").replace("-", " ").title() for row in db.rows(AHEAD, start, END)}
 
-    all_income = change(INCOME, START, END, source="prices_and_incomes").value
     figures = {
         # The answer.
-        "share_start": share(FY_START),
-        "share_high": share("FY2022"),
-        "share_before": share(FY_BEFORE),
         "share_now": share(FY_END),
         "year_up": growth("governmental_taxes", "", "fiscal_year", FY_BEFORE, FY_END, source="state_history"),
-        "income_year_up": growth("personal_income", "", "fiscal_year", FY_BEFORE, FY_END, source="prices_and_incomes"),
+        "pay_year_up": growth(TOTAL_PAY, "", "fiscal_year", FY_BEFORE, FY_END, source="total_pay"),
+        "taxes_up": growth(STATE_TAX, "", "fiscal_year", FY_START, FY_END, source="state_history"),
+        "taxes_up_before": growth(STATE_TAX, "", "fiscal_year", FY_START, FY_BEFORE, source="state_history"),
+        "all_pay_up": growth(TOTAL_PAY, "", "fiscal_year", FY_START, FY_END, source="total_pay"),
         "taxes": one("governmental_taxes", "", "fiscal_year", FY_END, unit="usd", source="state_history", when="July 2025 to June 2026"),
         "income": one("personal_income", "", "fiscal_year", FY_END, unit="usd", source="prices_and_incomes", when="July 2025 to June 2026"),
         # The raise.
-        "home_2017": one(HOME, "", "calendar_year", "2017", unit="usd", source="prices_and_incomes"),
         "home_then": one(HOME, "", "calendar_year", START, unit="usd", source="prices_and_incomes"),
         "home_now": one(HOME, "", "calendar_year", END, unit="usd", source="prices_and_incomes"),
         "raise": db.figure(RAISE, unit="usd", period="2019 to 2025", source_id="prices_and_incomes"),
@@ -163,7 +148,6 @@ def build(db: Database) -> PageData:
         "raise_left": db.figure(f"SELECT ({RAISE}) - ({KEEP_UP})", unit="usd", period="2019 to 2025", source_id="prices_and_incomes"),
         "home_raise": growth(HOME, "", "calendar_year", START, END, source="prices_and_incomes"),
         "inflation": growth("cpi_us", "", "calendar_year", START, END, source="prices_and_incomes"),
-        "inflation_before": growth("cpi_us", "", "calendar_year", "2013", START, source="prices_and_incomes"),
         "seattle": growth("cpi_seattle", "", "calendar_year", START, END, source="prices_and_incomes"),
         # The typical household against taxes, after inflation.
         "home_up": change(HOME, START, END, source="prices_and_incomes"),
@@ -171,59 +155,22 @@ def build(db: Database) -> PageData:
         "home_high": survey(START, END, 1),
         "model_behind": change(MODEL, START, END, source="prices_and_incomes", sign="-"),
         "state_up": each(FY_BEFORE, "final"),
-        "state_up_26": each(FY_END, "provisional"),
-        "pay_up": change(PAY, START, END, source="average_pay"),
         # Out of the paycheck.
         "premium_then": premium(1000, START),
         "premium_now": premium(1000, END),
         "premium_26": premium(1000, "2026"),
-        "premium_sum": cents(PREMIUM, 1000, END, year=END),
         # What the typical household would pay if all of its income were wages.
         "premium_home_then": home_premium(START),
         "premium_home": home_premium(END),
         "leave_then": cents(LEAVE, START, year=START),
         "leave_now": cents(LEAVE, END, year=END),
         "cares": cents(ONE.replace("SELECT value", "SELECT 10.0 * value"), "wa_cares_rate", "", "calendar_year", END, year=END),
-        # Who pays.
-        "low": per_1000(LOW),
-        "middle": per_1000(MIDDLE),
-        "high": per_1000(HIGH),
-        "low_paid": paid(LOW),
-        "high_paid": paid(HIGH),
-        "both_low": per_1000("$15,000 to $25,000", "household_all_tax_share", "calendar_year", "2014"),
-        "both_high": per_1000("Over $140,000", "household_all_tax_share", "calendar_year", "2014"),
-        "city_low": per_1000("$25,000", "seattle_family_tax_share", "calendar_year", "2023"),
-        "city_high": per_1000("$150,000", "seattle_family_tax_share", "calendar_year", "2023"),
-        # Which taxes.
-        "sales_part": share(FY_END, category="Retail sales and use"),
-        "business_part": share(FY_END, category="Business and occupation"),
-        "property_local": db.figure(f"SELECT 100.0 * (1 - ({ONE}) / ({ONE}))", TAX, "State schools", "tax_year", END, TAX, "", "tax_year", END,
-                                    unit="count", period=END, source_id="property_tax"),
-        "everything": compared("tax_wa_per_1000_income", "usd"),
-        "everything_us": compared("tax_us_per_1000_income", "usd"),
-        # Last year's jump, and the new income tax.
+        # Last year's jump.
         "jump": added(""),
-        "keep_pace": db.figure(f"SELECT ({ONE}) * (({ONE}) / ({ONE}) - 1)", "governmental_taxes", "", "fiscal_year", FY_BEFORE, "personal_income", "", "fiscal_year", FY_END,
-                               "personal_income", "", "fiscal_year", FY_BEFORE, unit="usd", period="2025 to 2026", source_id="state_history"),
         "laws_first": laws("FY2026"),
-        "unexplained": db.figure(f"SELECT 1e8 * ROUND((({ONE}) - ({ONE}) * ({ONE}) / ({ONE}) - (SELECT SUM(value) FROM figures WHERE measure_id = 'tax_law_estimate' AND period = ?)) / 1e8)",
-                                 "governmental_taxes", "", "fiscal_year", FY_END, "governmental_taxes", "", "fiscal_year", FY_BEFORE, "personal_income", "", "fiscal_year", FY_END,
-                                 "personal_income", "", "fiscal_year", FY_BEFORE, FY_END, unit="usd", period="2025 to 2026", source_id="state_history", status="provisional"),
         "laws_next": laws("FY2027"),
-        "income_tax": one("erfc_individual_income_tax", "", "fiscal_year", "FY2029", unit="usd", source="state_outlook", when="April to June 2029", status="provisional"),
-        "with_income_tax": db.figure(f"SELECT 1000.0 * (({ONE}) + ({ONE}) - ({ONE}) - ({ONE})) / ({ONE})", "governmental_taxes", "", "fiscal_year", FY_END,
-                                     "erfc_individual_income_tax", "", "fiscal_year", "FY2029", "dor_tax_relief", "", "fiscal_year", "FY2030",
-                                     "dor_working_families_credit", "", "fiscal_year", "FY2030", "personal_income", "", "fiscal_year", FY_END, unit="usd",
-                                     period="Year ending June 2026, with the new law's forecasts added",
-                                     source_id="state_outlook", status="provisional"),
-        # Other starting years, other states, other counties.
-        "share_2008": share("FY2008"),
-        "share_2014": share("FY2014"),
-        "rank": compared("tax_rank_per_1000_income", "count"),
         "ahead": db.figure(AHEAD.replace("SELECT place FROM (SELECT place, MAX", "SELECT COUNT(*) FROM (SELECT place, MAX"), START, END,
                            unit="count", period="2019 to 2025", source_id="property_tax"),
-        "spokane_tax": change(TAX, START, END, source="property_tax", place="county:spokane"),
-        "spokane_pay": change(PAY, START, END, source="average_pay", place="county:spokane"),
         "counties": db.figure("SELECT COUNT(*) FROM governments WHERE kind = 'county'", unit="count", period=END, source_id="property_tax"),
     }
     f = {key: figure.value for key, figure in figures.items()}
@@ -234,29 +181,24 @@ def build(db: Database) -> PageData:
         if not true:
             raise AnswerError(f"this is no longer true, so rewrite it: {sentence}")
 
-    stop_unless(say["share_start"] == say["share_now"], "the state takes the same part of income as in 2019")
-    stop_unless(f["year_up"] > 1.5 * f["income_year_up"], "state taxes grew clearly faster than income in the past year")
-    stop_unless(f["share_before"] < f["share_start"] - 2, "the state took a smaller part in 2025 than in 2019")
-    stop_unless(0 < f["home_low"] < f["home_up"] < f["state_up"] < all_income < f["pay_up"],
-                "the typical household gained least, then state taxes per person, then all income and average pay")
+    stop_unless(display(share(FY_START)) == say["share_now"], "the state takes the same part of income as in 2019")
+    stop_unless(f["year_up"] > 2 * f["pay_year_up"], "state taxes grew clearly faster than total pay in the past year")
+    stop_unless(abs(f["taxes_up"] - f["all_pay_up"]) < 4, "state taxes and total pay have grown about the same since 2019")
+    since_2014 = [growth(measure, "", "fiscal_year", "FY2014", FY_END, source="state_history").value for measure in (STATE_TAX, TOTAL_PAY)]
+    stop_unless(abs(since_2014[0] - since_2014[1]) < 5, "starting in 2014 gives about the same answer")
+    since_2008 = [growth(measure, "", "fiscal_year", "FY2008", FY_END, source="state_history").value for measure in (STATE_TAX, TOTAL_PAY)]
+    stop_unless(since_2008[1] > since_2008[0] + 15, "since 2008 pay has clearly grown more than taxes")
+    stop_unless(f["home_low"] < f["state_up"] < f["home_high"], "state taxes per resident are within the survey's margin of the typical household's gain")
+    stop_unless(f["model_behind"] > 0, "the state's own model puts the typical household behind inflation")
+    stop_unless(f["laws_first"] < f["jump"] / 3, "the three laws were expected to bring in less than a third of the jump")
+    stop_unless(each(FY_END, "provisional").value < f["taxes_up"] / 3, "most of the growth in taxes only kept up with inflation and population")
     # Both sides in 2025 dollars.
     more = f["premium_home"] - f["premium_home_then"] * (1 + f["inflation"] / 100)
     stop_unless(1 / 3 < more / f["raise_left"] < 0.4, "the two programs used up more than a third of what was left of the raise")
-    stop_unless(1.9 < f["laws_next"] / f["laws_first"] < 2.4, "the 2025 laws bring in about twice as much in their second year")
-    stop_unless(f["home_high"] > f["state_up"], "state taxes per resident are within the survey's margin of the typical household's gain")
     stop_unless(say["seattle"] == say["home_raise"], "inflation near Seattle was as big as the typical raise")
-    stop_unless(f["inflation_before"] < f["inflation"] / 2, "inflation was less than half as high in the six years before 2019")
     stop_unless(abs(f["leave_now"] + f["cares"] - f["premium_now"]) < 0.001, "the two premiums add up")
-    stop_unless(say["share_high"] == display(share("FY2023")), "the share peaked in 2022 and 2023")
     stop_unless(change(TAX, "2018", END, source="property_tax").value < 1, "property tax has not outgrown inflation since 2018")
-    model = db.rows("SELECT category, value FROM figures WHERE measure_id = 'household_state_tax_share'")
-    order = sorted(model, key=lambda row: (row["category"].startswith("Over"), int(row["category"].split()[-3 if " to " in row["category"] else -1].strip("$").replace(",", ""))))
-    stop_unless([row["value"] for row in order] == sorted((row["value"] for row in order), reverse=True), "the higher the income, the smaller the part that goes to state taxes")
-    stop_unless(f["keep_pace"] + f["laws_first"] < 0.9 * f["jump"], "income growth and the new laws together do not explain all of last year's jump")
-    stop_unless(f["laws_first"] > 0.4 * (f["jump"] - f["keep_pace"]), "the new laws are a large part of why taxes grew faster than income")
-    stop_unless(58000 < db.value(ONE, HOME, "", "calendar_year", "2017") < 74000, "the middle group holds the typical household")
     stop_unless(ahead(START) == NAMED and ahead("2015") & NAMED == NAMED_2015, "the counties named on the page")
-    stop_unless(f["share_2014"] < f["share_now"] - 2 < f["share_2008"] - 4, "the starting year changes the answer")
 
     def by_kind(value):
         """The five largest taxes, then the rest in one bar."""
@@ -264,62 +206,38 @@ def build(db: Database) -> PageData:
         rest = value("") - sum(p.value for p in points)
         return sorted(points, key=lambda p: -p.value) + [Point("All other state taxes", rest)]
 
-    kinds = by_kind(lambda category: share(FY_END, category=category).value)
     jumps = by_kind(lambda category: added(category).value)
     stop_unless(jumps[-1].value < min(p.value for p in jumps[:3]), "sales, business and investment taxes brought in most of the jump")
     stop_unless([p.label for p in jumps[:3]] == ["Sales tax", KINDS["Business and occupation"], KINDS["Excise taxes"]], "the three taxes that grew most in 2026")
-    kinds[0].highlight = True
     for point in jumps[:3]:
         point.highlight = True
 
-    costs = sorted((Point(row["category"], cost(row["category"]).value) for row in db.rows(
-        "SELECT DISTINCT category FROM figures WHERE measure_id = 'seattle_costs' AND category <> ''")), key=lambda p: -p.value)
-    for point in costs:
-        point.highlight = point.value > f["home_raise"]
-    stop_unless([p.label for p in costs[:3]] == ["Eating out", "Gasoline", "Housing"], "eating out, gasoline and housing rose most")
+    costs = {row["category"]: cost(row["category"]).value for row in db.rows("SELECT DISTINCT category FROM figures WHERE measure_id = 'seattle_costs' AND category <> ''")}
+    stop_unless(all(costs[name] > max(f["home_raise"], f["seattle"]) for name in ("Eating out", "Gasoline", "Housing")), "eating out, gasoline and housing rose more than the typical raise")
 
-    def shares(first):
-        rows = db.rows("SELECT REPLACE(t.period, 'FY', '') AS year, 1000.0 * t.value / i.value AS share FROM figures t JOIN figures i ON i.government_id = t.government_id "
-                       "AND i.period = t.period AND i.period_type = 'fiscal_year' AND i.measure_id = 'personal_income' AND i.category = '' "
-                       "WHERE t.government_id = 'wa' AND t.measure_id = 'governmental_taxes' AND t.category = '' AND t.period >= ? ORDER BY t.period", first)
-        return {row["year"]: row["share"] for row in rows}
+    def since(name, measure):
+        """Growth since 2019, one point a year. The first year is zero."""
+        rows = db.rows("SELECT REPLACE(period, 'FY', '') AS year, 100.0 * (value / (SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = ? AND category = '' "
+                       "AND period = ?) - 1) AS up FROM figures WHERE government_id = 'wa' AND measure_id = ? AND category = '' AND period_type = 'fiscal_year' AND period >= ? "
+                       "ORDER BY period", measure, FY_START, measure, FY_START)
+        return Series(name, [Point(row["year"], row["up"], highlight=row["year"] == "2026") for row in rows])
 
-    recent, long = shares(FY_START), shares("FY2008")
-    stop_unless(min(recent, key=recent.get) == "2025" and max(recent, key=recent.get) == "2022", "the part the state takes was highest in 2022 and lowest in 2025")
+    race = [since("State taxes", STATE_TAX), since("Total pay", TOTAL_PAY)]
+    ahead_in = {tax.label for tax, pay in zip(race[0].points, race[1].points) if tax.value > pay.value}
+    stop_unless(ahead_in == {"2021", "2022", "2023"}, "taxes were ahead of pay from 2021 to 2023 only")
 
     charts = {
+        # The front page draws this chart by this name.
         "share": Chart(
-            "columns", "State taxes for every $1,000 of income in Washington", "usd",
-            [Series("State taxes", [Point(year, value, highlight=year == "2026") for year, value in recent.items()])],
-            ["state_history", "prices_and_incomes"], noun="Year ending in June",
-            note="All state taxes, divided by the income of everyone who lives here. Local taxes are not included. Years end in June, so 2026 runs from July 2025 to June 2026."),
+            "lines", "Growth since 2019: state taxes and total pay", "percent", race, ["state_history", "total_pay"], lead="State taxes", plus=True, noun="Year ending in June",
+            note="Not adjusted for inflation. Total pay is all wages and salaries paid at jobs in Washington. Local taxes are not included. Years end in June."),
         "raise": Chart(
             "shares", "The typical household's {raise} raise, 2019 to 2025", "usd",
             [Series("Amount", [Point("What it took to keep up with inflation", f["raise_inflation"]), Point("What was left, before taxes", f["raise_left"], highlight=True)])],
             ["prices_and_incomes"], note="Yearly income in 2025 compared with 2019."),
-        "costs": Chart(
-            "bars", "How much everyday costs rose in the Seattle area, 2019 to 2025", "percent", [Series("Change", costs)], ["seattle_costs"],
-            ref={"value": f["home_raise"], "label": "typical household's raise"},
-            note="Seattle is the only part of Washington that the Bureau of Labor Statistics measures. Housing is rent, and what owners would pay to rent their home."),
-        "since": Chart(
-            "bars", "Growth from 2019 to 2025, after inflation", "percent",
-            [Series("Change", [Point("All income in the state, per person", all_income), Point("State taxes, per person", f["state_up"]),
-                               Point("The typical household's income", f["home_up"], highlight=True)])],
-            ["prices_and_incomes", "state_history"], plus=True, note="State taxes are for years ending in June."),
-        "burden": Chart(
-            "bars", "State taxes for every $1,000 a household makes, by yearly income", "usd",
-            [Series("State taxes", [Point(row["category"], 10 * row["value"], highlight=row["category"] in (LOW, MIDDLE, HIGH)) for row in order])], ["household_taxes"],
-            note="State estimate for 2017 to 2019, by 2017 income. State taxes only. It has no figure for households under $17,000."),
-        "kinds": Chart(
-            "bars", "Where the {share_now} comes from, year ending June 2026", "usd", [Series("Of every $1,000 of income", kinds)], ["state_history", "prices_and_incomes"],
-            note="Other taxes include those on insurance, utilities, estates, tobacco and alcohol."),
         "jump": Chart(
             "bars", "Where the extra {jump} came from, 2025 to 2026", "usd", [Series("More than the year before", jumps)], ["state_history"], plus=True,
             note="Years end in June. Not adjusted for inflation."),
-        "long": Chart(
-            "lines", "State taxes for every $1,000 of income, since 2008", "usd",
-            [Series("State taxes", [Point(year, value, highlight=year in ("2008", "2014", "2019", "2026")) for year, value in long.items()])],
-            ["state_history", "prices_and_incomes"], lead="State taxes", noun="Year ending in June"),
     }
     return PageData(topic="taxes", figures=figures, charts=charts, places={"taxes-and-paychecks": counties(db, change)})
 

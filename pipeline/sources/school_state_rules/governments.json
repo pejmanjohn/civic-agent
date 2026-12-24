@@ -1,0 +1,93 @@
+[
+  {
+    "county": "Benton",
+    "detail": "School district",
+    "id": "school:03052",
+    "kind": "school",
+    "name": "Kiona-Benton City School District"
+  },
+  {
+    "county": "Benton",
+    "detail": "School district",
+    "id": "school:03116",
+    "kind": "school",
+    "name": "Prosser School District"
+  },
+  {
+    "county": "Clark",
+    "detail": "School district",
+    "id": "school:06037",
+    "kind": "school",
+    "name": "Vancouver School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17405",
+    "kind": "school",
+    "name": "Bellevue School District"
+  },
+  {
+    "county": "King",
+    "detail": "School district",
+    "id": "school:17406",
+    "kind": "school",
+    "name": "Tukwila School District"
+  },
+  {
+    "county": "Mason",
+    "detail": "School district",
+    "id": "school:23309",
+    "kind": "school",
+    "name": "Shelton School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29100",
+    "kind": "school",
+    "name": "Burlington-Edison School District"
+  },
+  {
+    "county": "Skagit",
+    "detail": "School district",
+    "id": "school:29311",
+    "kind": "school",
+    "name": "La Conner School District"
+  },
+  {
+    "county": "Snohomish",
+    "detail": "School district",
+    "id": "school:31025",
+    "kind": "school",
+    "name": "Marysville School District"
+  },
+  {
+    "county": "Thurston",
+    "detail": "School district",
+    "id": "school:34002",
+    "kind": "school",
+    "name": "Yelm School District"
+  },
+  {
+    "county": "Walla Walla",
+    "detail": "School district",
+    "id": "school:36402",
+    "kind": "school",
+    "name": "Prescott School District"
+  },
+  {
+    "county": "Whatcom",
+    "detail": "School district",
+    "id": "school:37507",
+    "kind": "school",
+    "name": "Mount Baker School District"
+  },
+  {
+    "county": "Yakima",
+    "detail": "School district",
+    "id": "school:39120",
+    "kind": "school",
+    "name": "Mabton School District"
+  }
+]

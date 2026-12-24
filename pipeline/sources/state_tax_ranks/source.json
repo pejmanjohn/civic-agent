@@ -1,0 +1,16 @@
+{
+  "covers": "State and local taxes in all 50 states for the year ending June 2023, per person and per $1,000 of income, and Washington's taxes by kind.",
+  "data_through": "FY2023",
+  "files": {
+    "income per person": "https://dor.wa.gov/sites/default/files/2025-06/Comparative_2022.xlsx",
+    "per $1,000 of income": "https://ofm.wa.gov/wp-content/uploads/2026/03/mapdata505.xlsx",
+    "per person": "https://ofm.wa.gov/wp-content/uploads/2026/03/mapdata504.xlsx"
+  },
+  "id": "state_tax_ranks",
+  "leaves_out": "Federal taxes. Who pays: the totals mix households, businesses and visitors. Tax changes after June 2023.",
+  "publisher": "Washington Office of Financial Management",
+  "retrieved_at": "2026-12-24",
+  "title": "How Washington's taxes rank among the states, 2023",
+  "update_cadence": "Yearly, about two years behind",
+  "url": "https://ofm.wa.gov/washington-data-research/statewide-data/washington-trends/revenue-expenditures-trends/state-local-taxes-1000-personal-income"
+}

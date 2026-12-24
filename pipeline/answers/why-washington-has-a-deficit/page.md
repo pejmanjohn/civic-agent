@@ -366,6 +366,7 @@ Six quick questions. Every answer is on this page.
 
 ## Related pages
 
+- are-taxes-high-in-washington
 - why-road-projects-cost-more
 - what-tax-breaks-cost
 - what-the-state-spends-more-on

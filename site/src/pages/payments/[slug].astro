@@ -89,7 +89,7 @@ const ask = [
           {extra && <p class="say">{extra.text} <a href={extra.href}>{extra.label}</a></p>}
           {inside && <p class="say">This is one part of the state paying another, so the money has not left state government.</p>}
           {cautions.map((t) => <p class="say" set:html={rich(t)} />)}
-          {p.kind === 'home care' && p.flag && <p class="say"><a href="/answers/home-care-payments">What this company does</a></p>}
+          {p.kind === 'home care' && p.flag && <p class="say"><a href="/answers/who-the-state-pays-most#what-is-consumer-direct-care-network">What this company does</a></p>}
           {own && <p class="say"><a href={own.href}>See everything on {own.name}</a></p>}
         </section>
         <section aria-label="The amounts in brief">
@@ -140,7 +140,7 @@ const ask = [
     </div>
   </section>
 
-  <p class="wrap links again"><a class="btn" href="/payments">Look up someone else</a><a class="more" href="/answers/who-the-state-pays-most">Who the state pays the most</a><a class="more" href="/answers/why-state-payments-grew">Why payments more than doubled</a></p>
+  <p class="wrap links again"><a class="btn" href="/payments">Look up someone else</a><a class="more" href="/answers/who-the-state-pays-most">Who the state pays the most</a><a class="more" href="/answers/who-the-state-pays-most#why-did-all-payments-grow-so-much">Why payments more than doubled</a></p>
   <AskAI questions={ask} />
 </Page>
 

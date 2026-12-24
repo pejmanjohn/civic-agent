@@ -285,6 +285,7 @@ Five quick questions. Every answer is on this page.
 
 ## Related pages
 
+- who-the-state-pays-most
 - why-washington-has-a-deficit
 - what-the-state-spends-more-on
 - what-lawsuits-cost-the-state
