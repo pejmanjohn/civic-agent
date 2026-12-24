@@ -1,0 +1,178 @@
+"""Look up governments in registry/<state>.csv."""
+from __future__ import annotations
+
+import csv
+import re
+import unicodedata
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+FOLDER = Path(__file__).resolve().parent.parent / "registry"
+
+
+@dataclass(frozen=True)
+class Place:
+    id: str
+    name: str
+    kind: str
+    state: str
+    counties: tuple[str, ...]
+    population: int | None
+    lat: float | None
+    lon: float | None
+    website: str
+    census_id: str
+    geoid: str
+    nces_id: str
+    function: str
+    active: bool
+    aka: tuple[str, ...]
+    population_year: str = ""
+
+
+def slug(text: str) -> str:
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", plain.replace("'", "").replace("&", " and ")).strip("-")
+
+
+def states() -> list[str]:
+    """Every file in the registry: 50 states, dc, the territories, tribes and us."""
+    return sorted(p.stem for p in FOLDER.glob("*.csv") if p.stem != "changes")
+
+
+def place(id: str) -> Place | None:
+    return places(id.split("/")[0]).get(id)
+
+
+@lru_cache(maxsize=None)
+def places(state: str) -> dict[str, Place]:
+    return {row["id"]: _place(row) for row in _rows(state)}
+
+
+@lru_cache(maxsize=None)
+def _old_ids(state):
+    return {old: p.id for p in places(state).values() for old in p.aka if old != p.id}
+
+
+def was(old_id: str) -> str | None:
+    """The address a government has now, from an id or address it had before."""
+    return _old_ids(old_id.split("/")[0] if "/" in old_id else "wa").get(old_id)
+
+
+def inside(place_id: str) -> list[Place]:
+    """The governments in a county, or the others in the same county as this one. Largest first."""
+    here = place(place_id)
+    if here is None or here.kind in ("state", "country", "tribe"):
+        return []
+    around = set(here.counties) or {place_id}
+    found = [p for p in places(here.state).values()
+             if p.id != place_id and p.active and (p.id in around or around.intersection(p.counties))]
+    return sorted(found, key=lambda p: (-(p.population or 0), p.id))
+
+
+def find(text: str, limit: int = 8) -> list[Place]:
+    """The governments a person might mean, best first."""
+    exact = _by_id(text.strip().lower().strip("/"))
+    if exact:
+        return [exact]
+    said = slug(text)
+    said = ALSO_CALLED.get(said, said)
+    names = {slug(_rows(s)[0]["name"]): s for s in states() if s not in ("us", "tribes") and _rows(s)}
+    readings = [(said, "")]
+    for name, st in [*names.items(), *((s, s) for s in names.values())]:
+        if said in (name, st, f"state-of-{name}", f"{name}-state"):
+            readings.append((st, st))
+        elif said.endswith("-" + name) or said.endswith("-" + st):
+            readings.append((said[:-len(name if said.endswith("-" + name) else st) - 1], st))
+        elif said.startswith(name + "-") and said[len(name) + 1:] not in KINDS:
+            readings.append((said[len(name) + 1:], st))
+    best = {}
+    for words, state in readings:
+        words = re.sub(r"^(?:the-)?(?:(?:city|town|village|borough|township|municipality)-of-)?", "", words)
+        kind = next((k for ending, k in KINDS.items() if words.endswith("-" + ending)), "")
+        for st in [state] if state else states():
+            for row in _rows(st):
+                if state and row["id"] == state != words:
+                    continue
+                score = _score(words, kind, row, st)
+                if score and state:
+                    score += 50
+                if score > best.get(row["id"], (0,))[0]:
+                    best[row["id"]] = (score, row)
+    ranked = sorted(best.values(), key=lambda b: (-b[0], RANK.get(b[1]["kind"], 9),
+                                                  -int(b[1]["population"] or 0), b[1]["id"]))
+    if ranked and ranked[0][0] >= 90:
+        ranked = [b for b in ranked if b[0] >= 60]
+    return [_place(row) for _, row in ranked[:limit]]
+
+
+ALSO_CALLED = {"nyc": "new-york-ny", "new-york-city": "new-york-ny", "la": "los-angeles-ca", "sf": "san-francisco-ca",
+               "washington-dc": "dc", "usa": "us", "united-states": "us", "philly": "philadelphia-pa"}
+KINDS = {"school-district": "school", "public-schools": "school", "schools": "school", "county": "county",
+         "parish": "county", "township": "town", "town": "town", "district": "district", "city": "city"}
+RANK = {"state": 0, "country": 0, "city": 1, "county": 1, "town": 2, "tribe": 2, "school": 3, "district": 4}
+SHORT = {"saint": "st", "mount": "mt", "fort": "ft"}
+
+
+def _by_id(text):
+    if re.fullmatch(r"[a-z]+(/[a-z0-9-]+)+|[a-z]{2}", text) and (FOLDER / f"{text.split('/')[0]}.csv").is_file():
+        return place(text) or place(was(text) or "")
+    return place(was(text) or "") if ":" in text else None
+
+
+def _short(words):
+    return "-".join(SHORT.get(w, w) for w in words.split("-"))
+
+
+def _score(words, kind, row, st):
+    if not words:
+        return 0
+    if words == st == row["id"]:
+        return 110
+    address = row["id"].rsplit("/", 1)[-1]
+    first = words.split("-", 1)[0]
+    if first[:2] not in address and first[:1] not in row["name"][:1].lower():
+        return 0
+    want, address, name = _short(words), _short(address), _short(slug(row["name"]))
+    if want in (address, name):
+        score = 100
+    elif kind and kind == row["kind"] and _bare(want) in (_bare(address), _bare(name)):
+        score = 95
+    elif _bare(name) == want or _bare(address) == want:
+        score = 80
+    elif name.startswith(want + "-") or address.startswith(want + "-"):
+        score = 60
+    elif set(want.split("-")) <= set(name.split("-")) | set(address.split("-")):
+        score = 40
+    elif len(want) > 3 and name.startswith(want):
+        score = 20
+    else:
+        return 0
+    return score - (0 if row["active"] != "N" else 30)
+
+
+def _bare(name):
+    return re.sub(r"(?:-(?:school-district|public-schools|schools|county|parish|borough|township|town|city|district))+$",
+                  "", name)
+
+
+@lru_cache(maxsize=None)
+def _rows(state):
+    path = FOLDER / f"{state}.csv"
+    if not re.fullmatch(r"[a-z]+", state) or not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def _place(row):
+    return Place(
+        id=row["id"], name=row["name"], kind=row["kind"], state=row["id"].split("/")[0],
+        counties=tuple(filter(None, row["county"].split("|"))),
+        population=int(row["population"]) if row["population"] else None,
+        lat=float(row["lat"]) if row["lat"] else None, lon=float(row["lon"]) if row["lon"] else None,
+        website=row["website"], census_id=row["census_id"], geoid=row["geoid"], nces_id=row["nces_id"],
+        function=row["function"], active=row["active"] != "N", aka=tuple(filter(None, row["aka"].split("|"))),
+        population_year=row.get("population_year", ""),
+    )

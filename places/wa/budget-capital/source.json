@@ -1,0 +1,43 @@
+{
+  "checks_url": "https://fiscal.wa.gov/lbns/2026LBN.pdf",
+  "county_url": "https://fiscal.wa.gov/statebudgets/CapitalCountyMap.aspx",
+  "covers": "2025-27 capital budget including the enacted 2026 supplemental. New and renewed funding by agency. Separate project map for 39 counties.",
+  "data_through": "2026-04-01",
+  "leaves_out": "No actual payments. Map entries total $9.094454 billion with repeated locations, including $4.369755 billion tagged statewide, excluded from county figures. New budget authority totals $8.459039 billion.",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "title": "Washington capital budget and project locations",
+  "url": "https://fiscal.wa.gov/statebudgets/Capitalsummarygraphicprior.aspx",
+  "retrieved": "2026-12-23",
+  "updates": "At enactment",
+  "measures": {
+    "capital_new": {
+      "basis": "enacted_budget",
+      "definition": "Total budgeted new authority after the April 2026 supplemental. Includes $76 million in certificates of participation. Excludes prior funding renewed for unfinished projects.",
+      "label": "Capital budget, new funding by agency",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "general"
+    },
+    "capital_reappropriated": {
+      "basis": "enacted_budget",
+      "definition": "Previously approved authority renewed for unfinished work, across all budgeted funds. Excludes new funding.",
+      "label": "Capital budget, renewed funding by agency",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "general"
+    },
+    "capital_county_map": {
+      "basis": "enacted_budget",
+      "definition": "New authority on Fiscal WA's project map. A project can appear in full at several locations, even within one county. Do not sum counties or treat this as money paid to county government.",
+      "label": "State capital projects shown in this county",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "general"
+    }
+  },
+  "records": [
+    "budget"
+  ],
+  "beside": "Alongside wa/budget-health, this source covers washington capital budget and project locations.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_capital_budget, extract.py."
+}

@@ -1,0 +1,94 @@
+{
+  "covers": "Unaudited budgeted payments through the state's Agency Financial Reporting System (AFRS), July 2013 through November 2026. Includes payments to other public agencies and intermediaries. This is only part of state spending.",
+  "data_through": "2026-11",
+  "disclaimer_url": "https://fiscal.wa.gov/Spending/DisclaimerWAVendorCB.pdf",
+  "leaves_out": "Fiscal WA lists six exclusions: state employee salaries and benefits, payments exempt from disclosure under state and federal law, state apportionment payments to local school districts, state debt service payments, payments made through other state payment systems, and revenue refunds.",
+  "publisher": "Washington Office of Financial Management and Legislative Evaluation and Accountability Program Committee",
+  "reports": [
+    "https://fiscal.wa.gov/Spending/Checkbook1315.aspx",
+    "https://fiscal.wa.gov/Spending/Checkbook1517.aspx",
+    "https://fiscal.wa.gov/Spending/Checkbook1719.aspx",
+    "https://fiscal.wa.gov/Spending/Checkbook1921.aspx",
+    "https://fiscal.wa.gov/Spending/Checkbook2123.aspx",
+    "https://fiscal.wa.gov/Spending/Checkbook2325.aspx",
+    "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  ],
+  "spending_url": "https://fiscal.wa.gov/Spending/SpendHistFundYearChart.aspx",
+  "title": "Washington State Open Checkbook",
+  "url": "https://fiscal.wa.gov/Spending/Checkbook.aspx",
+  "retrieved": "2026-12-23",
+  "updates": "Monthly for the previous month",
+  "publications": [
+    "https://fiscal.wa.gov/Spending/VendorPayments1315.xlsx",
+    "https://fiscal.wa.gov/Spending/VendorPayments1517.xlsx",
+    "https://fiscal.wa.gov/Spending/VendorPayments1719.xlsx",
+    "https://fiscal.wa.gov/Spending/VendorPayments1921.xlsx",
+    "https://fiscal.wa.gov/Spending/VendorPayments2123.xlsx",
+    "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx",
+    "https://fiscal.wa.gov/Spending/VendorPayments2527.xlsx"
+  ],
+  "full_covers": "Unaudited budgeted payments through the state's Agency Financial Reporting System (AFRS), July 2013 through November 2026. Includes payments to other public agencies and intermediaries. This is only part of state spending. For FY2025 the checkbook shows $40.88 billion, compared with $85.27 billion in reported operating and capital spending including transportation.",
+  "full_leaves_out": "Fiscal WA lists six exclusions: state employee salaries and benefits, payments exempt from disclosure under state and federal law, state apportionment payments to local school districts, state debt service payments, payments made through other state payment systems, and revenue refunds. Other systems include lottery prizes, workers' compensation, payments by higher education institutions and certain DSHS client and client service payments. Some rows still carry debt service or benefit labels. The checkbook does not identify the final recipient of every payment. The downloads also omit Charter School Commission payments in 2013-15 and 2015-17 and Turf Grass Seed Commission payments in 2013-15 that appear on the dashboards.",
+  "measures": {
+    "state_payments_total": {
+      "basis": "payment",
+      "definition": "Net payments shown in the checkbook, including credits and transfers. This is a subset of spending.",
+      "label": "State checkbook payments",
+      "unit": "usd",
+      "record": "payments",
+      "topic": "general",
+      "lists": "departments"
+    },
+    "state_payments_category": {
+      "basis": "payment",
+      "definition": "Each payment appears once under its published spending category.",
+      "label": "Payments by category",
+      "unit": "usd",
+      "record": "payments",
+      "topic": "general",
+      "lists": "departments"
+    },
+    "state_payments_subcategory": {
+      "basis": "payment",
+      "definition": "Each payment appears once under its spending category and subcategory. Similar labels may change between years.",
+      "label": "Payments by subcategory",
+      "unit": "usd",
+      "record": "payments",
+      "topic": "general",
+      "lists": "departments"
+    },
+    "state_payments_agency": {
+      "basis": "payment",
+      "definition": "The agency making the payment, grouped by three-digit code under its latest published name. Duties can move between agencies.",
+      "label": "Payments by agency",
+      "unit": "usd",
+      "record": "payments",
+      "topic": "general",
+      "lists": "departments"
+    },
+    "state_payments_agency_category": {
+      "basis": "payment",
+      "definition": "Spending categories for the 25 agencies with the largest net payments across the full series, including the partial year.",
+      "label": "Payments by agency and category",
+      "unit": "usd",
+      "record": "payments",
+      "topic": "general",
+      "lists": "departments"
+    },
+    "state_payments_vendor": {
+      "basis": "payment",
+      "definition": "Annual net payments ranked after grouping documented name variants. Within each year's top 100, amounts for uncertain or personal names are combined under one label.",
+      "label": "Top 100 checkbook recipients each year",
+      "unit": "usd",
+      "record": "payments",
+      "topic": "general",
+      "full_definition": "Annual net payments ranked after grouping documented name variants. Within each year's top 100, amounts for uncertain or personal names are combined under one label. Recipients include agencies, local governments and payment processors. A name may be shortened or shared.",
+      "lists": "payees"
+    }
+  },
+  "records": [
+    "payments"
+  ],
+  "beside": "Alongside wa/payments-contracts, this source covers washington State Open Checkbook.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_payments, extract.py."
+}

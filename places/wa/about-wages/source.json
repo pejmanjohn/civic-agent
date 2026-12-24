@@ -1,0 +1,26 @@
+{
+  "covers": "All wages and salaries paid at jobs in Washington, for years ending June 1949 to June 2026.",
+  "data_through": "FY2026",
+  "leaves_out": "Income that is not pay, such as Social Security, interest and dividends. Pay earned in other states.",
+  "publisher": "U.S. Bureau of Economic Analysis",
+  "title": "Total pay in Washington",
+  "url": "https://apps.bea.gov/regional/zip/SQINC.zip",
+  "retrieved": "2026-12-24",
+  "updates": "Every quarter, with revisions",
+  "measures": {
+    "total_pay": {
+      "basis": "context",
+      "definition": "Bureau of Economic Analysis, table SQINC4, line 50. The average of four quarterly amounts at yearly rates, July to June. Before taxes, as paid. Counted where the job is, not where the worker lives.",
+      "label": "Total wages and salaries paid in Washington",
+      "unit": "usd",
+      "record": "about",
+      "topic": "jobs",
+      "full_definition": "Bureau of Economic Analysis, table SQINC4, line 50. The average of four quarterly amounts at yearly rates, July to June. Before taxes, as paid. Counted where the job is, not where the worker lives. It leaves out employer payments for health and retirement plans, business owners' profits, benefits, interest and dividends. It grows when more people work, so it is not the raise one worker got."
+    }
+  },
+  "records": [
+    "about"
+  ],
+  "beside": "Alongside wa/about-pay, this source covers total pay in Washington.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source total_pay, extract.py."
+}

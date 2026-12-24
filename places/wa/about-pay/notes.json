@@ -1,0 +1,402 @@
+[
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2015",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2015",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2015",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2015",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2015",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2016",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2016",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2016",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2016",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2016",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2017",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2017",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2017",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2017",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2017",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2018",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2018",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2018",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2018",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2018",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2019",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2019",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2019",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2019",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2019",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2020",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2020",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2020",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2020",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2020",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2021",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2021",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2021",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2021",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2021",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2022",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2022",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2022",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2022",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2022",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2023",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2023",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2023",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2023",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2023",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2024",
+    "place": "wa/adams-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2024",
+    "place": "wa/asotin-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2024",
+    "place": "wa/benton-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2024",
+    "place": "wa/chelan-county",
+    "measure": "median_hourly_wage"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "ESD publishes identical averages and medians to full precision for all ten years. Exclude from comparisons.",
+    "period": "2024",
+    "place": "wa/clallam-county",
+    "measure": "median_hourly_wage"
+  }
+]

@@ -1,0 +1,960 @@
+{
+  "agencies": [
+    {
+      "dollars": 3350000000,
+      "measure": "wsdot_cost",
+      "status": "Completed, 2007 to 2025",
+      "title": "Alaskan Way Viaduct replacement",
+      "url": "https://wsdot.wa.gov/construction-planning/major-projects/alaskan-way-viaduct-replacement-program",
+      "year": 2026
+    },
+    {
+      "dollars": 6000000000,
+      "measure": "wsdot_cost",
+      "status": "Program",
+      "title": "Ferry system electrification",
+      "url": "https://wsdot.wa.gov/construction-planning/major-projects/ferry-system-electrification",
+      "year": 2026
+    },
+    {
+      "dollars": 5690000000,
+      "measure": "wsdot_funding",
+      "status": "Construction through 2031",
+      "title": "SR 520 bridge and HOV program",
+      "url": "https://wsdot.wa.gov/construction-planning/major-projects/sr-520-bridge-replacement-and-hov-program",
+      "year": 2026
+    },
+    {
+      "dollars": 2830000000,
+      "measure": "wsdot_funding",
+      "status": "Construction through 2030",
+      "title": "Puget Sound Gateway",
+      "url": "https://wsdot.wa.gov/construction-planning/major-projects/puget-sound-gateway-program",
+      "year": 2026
+    },
+    {
+      "dollars": 1900000000,
+      "measure": "wsdot_funding",
+      "status": "Construction through 2030",
+      "title": "North Spokane Corridor",
+      "url": "https://wsdot.wa.gov/construction-planning/major-projects/north-spokane-corridor",
+      "year": 2026
+    },
+    {
+      "dollars": 426000000,
+      "measure": "wsdot_funding",
+      "status": "First two corridor phases completed by 2019. Full corridor timeline through 2033.",
+      "title": "I-90 from Stampede Pass interchange to Easton",
+      "url": "https://wsdot.wa.gov/construction-planning/major-projects/i-90-snoqualmie-pass-east-project",
+      "year": 2015
+    },
+    {
+      "dollars": 1400000000,
+      "measure": "wsdot_funding",
+      "status": "Completed",
+      "title": "I-5 Tacoma HOV program",
+      "url": "https://wsdot.wa.gov/construction-planning/major-projects/i-5-sr-16-tacomapierce-county-hov-program",
+      "year": 2026
+    },
+    {
+      "county": "King",
+      "dollars": 85600000,
+      "measure": "wsdot_completion",
+      "operational_date": "2024-04-30",
+      "pin": "L1000110",
+      "status": "Operational 2024-04-30",
+      "title": "I-405 at NE 132nd Street (L1000110)",
+      "url": "https://wsdot.wa.gov/about/data/gray-notebook/gnbhome/stewardship/completedproject/default.htm",
+      "year": 2024
+    },
+    {
+      "county": "King",
+      "dollars": 74800000,
+      "measure": "wsdot_completion",
+      "operational_date": "2023-12-04",
+      "pin": "L1100101",
+      "status": "Operational 2023-12-04",
+      "title": "SR 520 Overlake ramp (L1100101)",
+      "url": "https://wsdot.wa.gov/about/data/gray-notebook/gnbhome/stewardship/completedproject/default.htm",
+      "year": 2023
+    },
+    {
+      "county": "King",
+      "dollars": 73000000,
+      "measure": "wsdot_completion",
+      "operational_date": "2022-07-11",
+      "pin": "L2000201",
+      "status": "Operational 2022-07-11",
+      "title": "I-90 Eastgate to SR 900 (L2000201)",
+      "url": "https://wsdot.wa.gov/about/data/gray-notebook/gnbhome/stewardship/completedproject/default.htm",
+      "year": 2022
+    },
+    {
+      "dollars": 14400000000,
+      "measure": "ibr_cost",
+      "status": "70th percentile, both states. Full completion timeline through 2045",
+      "title": "I-5 Interstate Bridge, full five miles",
+      "url": "https://www.interstatebridge.org/CostEstimate",
+      "year": 2026
+    },
+    {
+      "dollars": 7090000000,
+      "measure": "ibr_cost",
+      "status": "Subset of the full program",
+      "title": "I-5 Interstate Bridge, core projects",
+      "url": "https://www.interstatebridge.org/CostEstimate",
+      "year": 2026
+    },
+    {
+      "dollars": 1500000000,
+      "measure": "sound_transit_low",
+      "status": "Early estimate",
+      "title": "Lynnwood Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/lynnwood-link-light-rail-extension-completes-environmental",
+      "year": 2015
+    },
+    {
+      "dollars": 1700000000,
+      "measure": "sound_transit_high",
+      "status": "Early estimate",
+      "title": "Lynnwood Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/lynnwood-link-light-rail-extension-completes-environmental",
+      "year": 2015
+    },
+    {
+      "dollars": 1500000000,
+      "measure": "sound_transit_low",
+      "status": "Design",
+      "title": "Lynnwood Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/lynnwood-link-moves-final-design",
+      "year": 2016
+    },
+    {
+      "dollars": 1700000000,
+      "measure": "sound_transit_high",
+      "status": "Design",
+      "title": "Lynnwood Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/lynnwood-link-moves-final-design",
+      "year": 2016
+    },
+    {
+      "dollars": 2300000000,
+      "measure": "sound_transit_cost",
+      "status": "Including 34 cars and part of a maintenance facility",
+      "title": "Lynnwood Link with supporting vehicles and facility",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/lynnwood-link-moves-final-design",
+      "year": 2016
+    },
+    {
+      "dollars": 2900000000,
+      "measure": "sound_transit_budget",
+      "status": "Groundbreaking",
+      "title": "Lynnwood Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-breaks-ground-lynnwood-link-extension",
+      "year": 2019
+    },
+    {
+      "dollars": 2900000000,
+      "measure": "sound_transit_budget",
+      "status": "Construction",
+      "title": "Lynnwood Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/construction-progress-marks-anniversary-lynnwood-link",
+      "year": 2020
+    },
+    {
+      "dollars": 3100000000,
+      "measure": "sound_transit_budget",
+      "status": "Construction",
+      "title": "Lynnwood Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/construction-lynnwood-link-extension-reaches-fifty-percent",
+      "year": 2021
+    },
+    {
+      "dollars": 3100000000,
+      "measure": "sound_transit_budget",
+      "status": "Opened 2024-08-30",
+      "title": "Lynnwood Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/light-rail-to-lynnwood-opens",
+      "year": 2024
+    },
+    {
+      "dollars": 3100000000,
+      "measure": "sound_transit_budget",
+      "status": "Groundbreaking",
+      "title": "Federal Way Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-breaks-ground-federal-way-link-extension",
+      "year": 2020
+    },
+    {
+      "dollars": 3100000000,
+      "measure": "sound_transit_budget",
+      "status": "Construction",
+      "title": "Federal Way Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/construction-federal-way-link-extensions-first-elevated",
+      "year": 2021
+    },
+    {
+      "dollars": 6700000000,
+      "measure": "sound_transit_low",
+      "status": "Alternative selection",
+      "title": "West Seattle Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-board-selects-final-west-seattle-link",
+      "year": 2024
+    },
+    {
+      "dollars": 7100000000,
+      "measure": "sound_transit_high",
+      "status": "Alternative selection",
+      "title": "West Seattle Link",
+      "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-board-selects-final-west-seattle-link",
+      "year": 2024
+    }
+  ],
+  "covers": "All Projects documents for 2003 and 2005 to 2026 and the 2015 and 2022 NL-1 packages. Highway improvements, preservation, facilities, traffic operations and ferry capital. Session year, in nominal dollars. The printed total is not an appropriation for that year or a final bill.",
+  "data_through": "2026",
+  "leaves_out": "No 2004 all-project list on the index. Excludes local programs, transit and rail sections. No county or completion column. Funding horizons change. Project type is a screening rule. Only selected agency updates and changes in scope were reviewed.",
+  "lists": {
+    "2003": {
+      "differences": {},
+      "future_column": false,
+      "includes_prior": false,
+      "pages": 27,
+      "printed_biennia": [
+        "2003-05",
+        "2005-07",
+        "2007-09",
+        "2009-11",
+        "2011-13"
+      ],
+      "rows": 1273,
+      "sha256": "bb8ab4e32be121a9c4fb61c77317b54312ab0aca4c6cd0e7c3b4b827a388f7e4",
+      "totals": {
+        "I Current Law": 1389954000,
+        "I New Law": 3230545000,
+        "P Current Law": 2576108000,
+        "P New Law": 144600000,
+        "T Current Law": 534000000,
+        "W Current Law": 1041720000,
+        "W New Law": 297851000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/ht0305projlists.pdf"
+    },
+    "2005": {
+      "differences": {
+        "I": 5000,
+        "P": -1000
+      },
+      "future_column": true,
+      "includes_prior": false,
+      "pages": 20,
+      "printed_biennia": [
+        "05-07",
+        "07-09",
+        "09-11",
+        "11-13",
+        "13-15"
+      ],
+      "rows": 393,
+      "sha256": "37ee1e281d81c9795b22965edbdc0f7724103f14a8b7d8a78b25a1a6166bec0a",
+      "totals": {
+        "I": 8900942000,
+        "P": 651024000,
+        "W": 349997000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/ht0507nlprojlist0424.pdf"
+    },
+    "2006": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 37,
+      "printed_biennia": [
+        "2005-07",
+        "2007-09",
+        "2009-11",
+        "2011-13",
+        "2013-15"
+      ],
+      "rows": 397,
+      "sha256": "76a7b9d760ece040f266a4cc83aca3afd2cb05f207bd22aef33333d9fafa733a",
+      "totals": {
+        "I": 10658403000,
+        "P": 1014067000,
+        "W": 676407000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/t2006LEAPDoc2006-1f.pdf"
+    },
+    "2007": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 46,
+      "printed_biennia": [
+        "07-09",
+        "09-11",
+        "11-13",
+        "13-15",
+        "15-17"
+      ],
+      "rows": 311,
+      "sha256": "2a93803838a23c338cc096fb1274e0dcd1981fcd9656ee27b036dfee85c8bad9",
+      "totals": {
+        "I": 12273452000,
+        "P": 1054808000,
+        "W": 1196564000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/LEAPlist-1hwyferries.pdf"
+    },
+    "2008": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 43,
+      "printed_biennia": [
+        "2007-09",
+        "2009-11",
+        "2011-13",
+        "2013-15",
+        "2015-17"
+      ],
+      "rows": 1364,
+      "sha256": "1482041acdde7029fee36498487964a19311c26e32cb31b6caaa2892bb69e990",
+      "totals": {
+        "D": 23352000,
+        "I": 17315662000,
+        "P": 5419723000,
+        "Q": 150920000,
+        "W": 2499528000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/TranspoLEAPDocAllProjects2008.pdf"
+    },
+    "2009": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 48,
+      "printed_biennia": [
+        "2009-11",
+        "2011-13",
+        "2013-15",
+        "2015-17",
+        "2017-19"
+      ],
+      "rows": 748,
+      "sha256": "deda6d1c0fdff274c7fd802065e0ace89e13e92a45500445bc13502869b7b2ab",
+      "totals": {
+        "D": 49401000,
+        "I": 16372930000,
+        "P": 5569108000,
+        "Q": 125431000,
+        "W": 2561819000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/ht0911leapdoc20092_0424.pdf"
+    },
+    "2010": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 44,
+      "printed_biennia": [
+        "2009-11",
+        "2011-13",
+        "2013-15",
+        "2015-17",
+        "2017-19"
+      ],
+      "rows": 817,
+      "sha256": "e96b1cd1def3d23f4ce50c0b4888dbc8e7a4280c567cd30fc5739395ea439de1",
+      "totals": {
+        "D": 49332000,
+        "I": 17774771000,
+        "P": 5648668000,
+        "Q": 139109000,
+        "W": 2581361000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/htAllProjects0308.pdf"
+    },
+    "2011": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 47,
+      "printed_biennia": [
+        "2009-11",
+        "2011-13",
+        "2013-15",
+        "2015-17",
+        "2017-19",
+        "2019-21"
+      ],
+      "rows": 816,
+      "sha256": "d6d9757112df59007b40fbaea29af90a365d0c43e71a7881abf286b99eaca21e",
+      "totals": {
+        "D": 62431000,
+        "I": 17834773000,
+        "P": 5895012000,
+        "Q": 104615000,
+        "W": 3347575000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/stLEAPDoc2011-2_0422.pdf"
+    },
+    "2012": {
+      "differences": {
+        "I": 1000,
+        "W": 1000
+      },
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 46,
+      "printed_biennia": [
+        "2011-13",
+        "2013-15",
+        "2015-17",
+        "2017-19",
+        "2019-21"
+      ],
+      "rows": 810,
+      "sha256": "12766609ff2848d7e1f5f5c03816e566c821ba2b5bfd356f05da26052d47e8f9",
+      "totals": {
+        "D": 77363000,
+        "I": 18782176000,
+        "P": 6041700000,
+        "Q": 89829000,
+        "W": 3176247000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/ctLEAPDoc2012-1-0308.pdf"
+    },
+    "2013": {
+      "differences": {
+        "I": 4000,
+        "P": 6000,
+        "Q": 1000,
+        "W": 1000
+      },
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 38,
+      "printed_biennia": [
+        "2013-15",
+        "2015-17",
+        "2017-19",
+        "2019-21",
+        "2021-23"
+      ],
+      "rows": 705,
+      "sha256": "5fb9971f583c6d192c71fb5c5ba348156389aa0a2e090d4202e353e5f762bd22",
+      "totals": {
+        "D": 81116000,
+        "I": 18096930000,
+        "P": 5168944000,
+        "Q": 109864000,
+        "W": 4118146000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/2013LEAPTranspoDoc2013-2.pdf"
+    },
+    "2014": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 41,
+      "printed_biennia": [
+        "2013-15",
+        "2015-17",
+        "2017-19",
+        "2019-21",
+        "2021-23"
+      ],
+      "rows": 532,
+      "sha256": "1b4fa1ebd8e9eb03551b9ce69f4df61b622333aabb23e763bf4274a87c3443f0",
+      "totals": {
+        "D": 82238000,
+        "I": 17173406000,
+        "P": 5046409000,
+        "Q": 98143000,
+        "W": 4235393000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/2014LEAPTranspoDoc2014-2.pdf"
+    },
+    "2015": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 45,
+      "printed_biennia": [
+        "2013-15",
+        "2015-17",
+        "2017-19",
+        "2019-21",
+        "2021-23",
+        "2023-25"
+      ],
+      "rows": 510,
+      "sha256": "5f509b43fbf3931311172ac4d22a601cb4aa855b13baa08bd6cbf8e99010bdb3",
+      "totals": {
+        "D": 79544000,
+        "I": 15759927000,
+        "P": 4826223000,
+        "Q": 85984000,
+        "W": 4650249000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/2015LEAPTranspoDoc2015-2.pdf"
+    },
+    "2015NL1": {
+      "differences": {},
+      "future_column": false,
+      "includes_prior": false,
+      "pages": 20,
+      "printed_biennia": [
+        "2015-17",
+        "2017-19",
+        "2019-21",
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29",
+        "2029-31"
+      ],
+      "rows": 81,
+      "sha256": "fd6030860956a3564a4bebdbc9fb01c72cec81a5f14093ed78aecc4aabb12bbc",
+      "totals": {
+        "D": 52000000,
+        "I": 9201933000,
+        "P": 1258483000,
+        "W": 319000000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/2015LEAPTranspoDoc2015NL1.pdf"
+    },
+    "2016": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 56,
+      "printed_biennia": [
+        "2015-17",
+        "2017-19",
+        "2019-21",
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29",
+        "2029-31"
+      ],
+      "rows": 599,
+      "sha256": "50491258c039e479be2f0920e5a1bf4614e131d532d400b1de5dc6bc2736558f",
+      "totals": {
+        "D": 131704000,
+        "I": 24903251000,
+        "P": 7025385000,
+        "Q": 85279000,
+        "W": 4845137000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2016proposals/Documents/CTLEAPDoc2016-2-0307.pdf"
+    },
+    "2017": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 71,
+      "printed_biennia": [
+        "2015-17",
+        "2017-19",
+        "2019-21",
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29",
+        "2029-31",
+        "2031-33"
+      ],
+      "rows": 515,
+      "sha256": "2ed87dda45838d302a50c49f4ef35d8561fb9d60c61bf256bcd60edff3434217",
+      "totals": {
+        "D": 144534000,
+        "I": 24019898000,
+        "P": 9524819000,
+        "Q": 76106000,
+        "W": 4754139000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2017proposals/Documents/ctLEAPDoc2017-2_0420.pdf"
+    },
+    "2018": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 78,
+      "printed_biennia": [
+        "2017-19",
+        "2019-21",
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29",
+        "2029-31",
+        "2031-33"
+      ],
+      "rows": 523,
+      "sha256": "4f851d6e19e5e495c39015f5191c24536a3fdba6b4705b596db4a0f8589f41f5",
+      "totals": {
+        "D": 208974000,
+        "I": 24104534000,
+        "P": 9649816000,
+        "Q": 76999000,
+        "W": 4832806000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2018proposals/Documents/CTLEAPDoc2018-2_0307.pdf"
+    },
+    "2019": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 73,
+      "printed_biennia": [
+        "2017-19",
+        "2019-21",
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29",
+        "2029-31",
+        "2031-33"
+      ],
+      "rows": 419,
+      "sha256": "dab847ed696524c5f8de2a3ef1784018c84a74b3383edc7059b56ed2ae63750b",
+      "totals": {
+        "D": 206317000,
+        "I": 24007293000,
+        "P": 9512907000,
+        "Q": 71953000,
+        "W": 4084181000
+      },
+      "url": "https://fiscal.wa.gov/leapdocs/CTLEAPDoc2019-2_0428.pdf"
+    },
+    "2020": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 70,
+      "printed_biennia": [
+        "2019-21",
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29",
+        "2029-31",
+        "2031-33",
+        "2033-35"
+      ],
+      "rows": 394,
+      "sha256": "85db3596b12c7122311550cf98f537ecb4fcd1b9bcd3d9dc26b8332000c36983",
+      "totals": {
+        "D": 192611000,
+        "I": 24577803000,
+        "P": 10398819000,
+        "Q": 57753000,
+        "W": 3712233000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2020proposals/Documents/ctLEAPDoc2020-2_0311.pdf"
+    },
+    "2021": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 71,
+      "printed_biennia": [
+        "2019-21",
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29",
+        "2029-31",
+        "2031-33",
+        "2033-35"
+      ],
+      "rows": 372,
+      "sha256": "8df6b057374e1d44503c12b6922191093737312f031192c0fdd05e6d76ec9710",
+      "totals": {
+        "D": 228363000,
+        "I": 24261932000,
+        "P": 12880983000,
+        "Q": 104272000,
+        "W": 3763033000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2021proposals/Documents/ctLEAPTransportationDocument2021-2AllProjects.pdf"
+    },
+    "2022": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 65,
+      "printed_biennia": [
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29",
+        "2029-31",
+        "2031-33",
+        "2033-35",
+        "2035-37",
+        "2037-39"
+      ],
+      "rows": 320,
+      "sha256": "ef07e7d9a4149c054b6eab66045eaf7e588e49e396920885ae2354e4c4441e59",
+      "totals": {
+        "D": 230549000,
+        "I": 24005005000,
+        "P": 12768933000,
+        "Q": 101224000,
+        "W": 3254885000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2022proposals/Documents/ctLEAPDocument2022-2-030922.pdf"
+    },
+    "2022NL1": {
+      "differences": {},
+      "future_column": false,
+      "includes_prior": false,
+      "pages": 2,
+      "printed_biennia": [],
+      "rows": 23,
+      "sha256": "28ee0d968b6effc6fe5183d888eb0957433b6543439b50ff6756f040df82c4d8",
+      "totals": {
+        "I": 3867572000,
+        "P": 58511000,
+        "Q": 20000000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2022proposals/Documents/ctLEAPDocument2022NL-1-030922.pdf"
+    },
+    "2023": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 50,
+      "printed_biennia": [
+        "2021-23",
+        "2023-25",
+        "2025-27",
+        "2027-29"
+      ],
+      "rows": 329,
+      "sha256": "2d0eb7107084ccf9b911cbd01eb11a45064bdd6d7c446e9f00faf9a6ccf22baf",
+      "totals": {
+        "D": 390767000,
+        "I": 31865172000,
+        "P": 15249961000,
+        "Q": 103770000,
+        "W": 5310534000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2023proposals/Documents/ct/ctLEAPTransportationDocument2023-2AllProjects-042123.pdf"
+    },
+    "2024": {
+      "differences": {
+        "W": 1000
+      },
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 42,
+      "printed_biennia": [
+        "2023-25",
+        "2025-27",
+        "2027-29"
+      ],
+      "rows": 298,
+      "sha256": "2f9760127a37fa21bf579018ffbb50ab7a6c50986f4688f3494c8c733de7027c",
+      "totals": {
+        "D": 373645000,
+        "I": 30132657000,
+        "P": 15061332000,
+        "Q": 102929000,
+        "W": 5680623000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2024proposals/Documents/ct/ctLEAPTransportationDocument2024-2-%20ALLPROJECTS.pdf"
+    },
+    "2025": {
+      "differences": {
+        "W": -1000
+      },
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 43,
+      "printed_biennia": [
+        "2023-25",
+        "2025-27",
+        "2027-29"
+      ],
+      "rows": 259,
+      "sha256": "68ed975b646cd0e2f11ede4265944151c9d04ce1668ba3ba6fb561213594c4e5",
+      "totals": {
+        "D": 284757000,
+        "I": 34455357000,
+        "P": 15394505000,
+        "Q": 102181000,
+        "W": 6123827000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2025proposals/Documents/ct/LEAPDoc2025-2.pdf"
+    },
+    "2026": {
+      "differences": {},
+      "future_column": true,
+      "includes_prior": true,
+      "pages": 31,
+      "printed_biennia": [
+        "2025-27",
+        "2027-29",
+        "2029-31"
+      ],
+      "rows": 224,
+      "sha256": "4345d0039def9848393fed1bde4bf158a1849ff954653cadf05057d6010720a2",
+      "totals": {
+        "D": 272322000,
+        "I": 34161040000,
+        "P": 16739046000,
+        "Q": 92037000,
+        "W": 6768810000
+      },
+      "url": "https://fiscal.wa.gov/statebudgets/2026proposals/Documents/ct/stLEAPTranspoDoc20262.pdf"
+    }
+  },
+  "programs": {
+    "D": "Highway facilities",
+    "I": "Highway improvements",
+    "P": "Highway preservation",
+    "Q": "Traffic operations",
+    "T": "Tacoma Narrows",
+    "W": "Ferries"
+  },
+  "publisher": "Washington Legislature, WSDOT, Interstate Bridge Replacement Program and Sound Transit",
+  "title": "Highway and ferry project lists and selected agency estimates",
+  "url": "https://fiscal.wa.gov/statebudgets/TransportationEnactedProjectLists.aspx",
+  "retrieved": "2026-12-23",
+  "updates": "After each session. Review the PDF and agency citations before refreshing.",
+  "measures": {
+    "road_project_list": {
+      "basis": "enacted_budget",
+      "definition": "Total printed in the enacted list for this project number, including future years. Scope and funding sources can change.",
+      "label": "Listed project total",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "road_program_list": {
+      "basis": "enacted_budget",
+      "definition": "Ongoing work, recurring preservation, packages and reserves. The number of years funded can change.",
+      "label": "Listed program or reserve",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "road_other_list": {
+      "basis": "enacted_budget",
+      "definition": "Unclassified or administrative amounts. Excluded from project comparisons.",
+      "label": "Other transportation lines",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "road_2003_new": {
+      "basis": "enacted_budget",
+      "definition": "New law through 2011-13. A number can also appear under current law.",
+      "label": "2003 new law, state funds only",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "road_2003_current": {
+      "basis": "enacted_budget",
+      "definition": "Current law through 2011-13. Do not join to a new law line as one cost.",
+      "label": "2003 current law",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "road_2015_package": {
+      "basis": "enacted_budget",
+      "definition": "2015 NL-1 funding through 2029-31. Separate from the earlier May list. The same number can appear in both.",
+      "label": "Connecting Washington package",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "road_2022_package": {
+      "basis": "enacted_budget",
+      "definition": "2022 NL-1 non-CCA funding over 16 years. May add money to existing projects. Line numbers apply only to this document.",
+      "label": "Move Ahead WA package",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "wsdot_cost": {
+      "basis": "forecast",
+      "definition": "Estimate displayed on the program website in the observation year.",
+      "label": "WSDOT cost estimate",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "wsdot_funding": {
+      "basis": "context",
+      "definition": "Funding shown on a program page in the observation year. May cover several project numbers.",
+      "label": "WSDOT funding",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "wsdot_completion": {
+      "basis": "filed_actual",
+      "definition": "Rounded cost WSDOT reported at operational completion. Closeout work can continue.",
+      "label": "Cost at opening",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "ibr_cost": {
+      "basis": "forecast",
+      "definition": "Joint Washington and Oregon year-of-expenditure estimate, shown under Washington for context. The core is part of the full program.",
+      "label": "Interstate Bridge estimate",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "sound_transit_budget": {
+      "basis": "enacted_budget",
+      "definition": "Budget reported in a dated Sound Transit release. Years without observations are omitted.",
+      "label": "Sound Transit project budget",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "sound_transit_cost": {
+      "basis": "forecast",
+      "definition": "Estimated cost including supporting vehicles and maintenance facilities.",
+      "label": "Sound Transit project estimate",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "sound_transit_low": {
+      "basis": "forecast",
+      "definition": "Lower end of the published estimate range at the named stage.",
+      "label": "Sound Transit estimate, low end",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "sound_transit_high": {
+      "basis": "forecast",
+      "definition": "Upper end of the published estimate range at the named stage.",
+      "label": "Sound Transit estimate, high end",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    }
+  },
+  "records": [
+    "budget"
+  ],
+  "beside": "Alongside wa/budget-health, this source covers highway and ferry project lists and selected agency estimates.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source road_projects, extract.py.",
+  "not_private": {
+    "Concrete Rehab on I-5 In Pierce, King, & Snohomish Co. (CONCRETE)": "This is the name of an interstate project in the state transportation project list. It identifies a road project.",
+    "I-90/Lacey V. Murrow and Homer Hadley - UPS (109024F)": "This is the name of an interstate project in the state transportation project list. It identifies a road project."
+  }
+}

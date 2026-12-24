@@ -1,0 +1,1194 @@
+[
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022. King expanded survey sites. Fewer emergency beds also affected the sheltered count.",
+    "period": "2026",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022. King expanded survey sites. Fewer emergency beds also affected the sheltered count.",
+    "period": "2026",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022. King expanded survey sites. Fewer emergency beds also affected the sheltered count.",
+    "period": "2026",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022. King expanded survey sites. Fewer emergency beds also affected the sheltered count.",
+    "period": "2026",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022. King expanded survey sites. Fewer emergency beds also affected the sheltered count.",
+    "period": "2026",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022. King expanded survey sites. Fewer emergency beds also affected the sheltered count.",
+    "period": "2026",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2025",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2025",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2024",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2024",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2024",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2024",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2024",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2024",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2023",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "King County skipped the unsheltered count in 2023 and 2025. Compare overall counts for 2022, 2024 and 2026 only. King changed its unsheltered counting method in 2022.",
+    "period": "2023",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year. King County switched to a survey-based estimate for unsheltered people in 2022. Its housing inventory also began including tiny home villages.",
+    "period": "2022",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/adams-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/asotin-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/benton-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/chelan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/clallam-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/clark-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/columbia-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/cowlitz-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/douglas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/ferry-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/franklin-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/garfield-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/grant-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/grays-harbor-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/island-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/jefferson-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year. King County switched to a survey-based estimate for unsheltered people in 2022. Its housing inventory also began including tiny home villages.",
+    "period": "2022",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/kitsap-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/kittitas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/klickitat-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/lewis-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/lincoln-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/mason-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/okanogan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pacific-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pend-oreille-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pierce-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/san-juan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/skagit-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/skamania-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/snohomish-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/spokane-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/stevens-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/thurston-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/wahkiakum-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/walla-walla-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/whatcom-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/whitman-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/yakima-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year. King County switched to a survey-based estimate for unsheltered people in 2022. Its housing inventory also began including tiny home villages.",
+    "period": "2022",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/adams-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/asotin-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/benton-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/chelan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/clallam-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/clark-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/columbia-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/cowlitz-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/douglas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/ferry-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/franklin-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/garfield-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/grant-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/grays-harbor-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/island-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/jefferson-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year. King County switched to a survey-based estimate for unsheltered people in 2022. Its housing inventory also began including tiny home villages.",
+    "period": "2022",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/kitsap-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/kittitas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/klickitat-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/lewis-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/lincoln-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/mason-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/okanogan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pacific-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pend-oreille-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pierce-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/san-juan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/skagit-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/skamania-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/snohomish-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/spokane-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/stevens-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/thurston-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/wahkiakum-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/walla-walla-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/whatcom-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/whitman-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/yakima-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year. King County switched to a survey-based estimate for unsheltered people in 2022. Its housing inventory also began including tiny home villages.",
+    "period": "2022",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/adams-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/asotin-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/benton-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/chelan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/clallam-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/clark-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/columbia-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/cowlitz-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/douglas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/ferry-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/franklin-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/garfield-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/grant-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/grays-harbor-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/island-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/jefferson-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year. King County switched to a survey-based estimate for unsheltered people in 2022. Its housing inventory also began including tiny home villages.",
+    "period": "2022",
+    "place": "wa/king-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/kitsap-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/kittitas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/klickitat-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/lewis-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/lincoln-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/mason-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/okanogan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pacific-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pend-oreille-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/pierce-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/san-juan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/skagit-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/skamania-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/snohomish-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/spokane-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/stevens-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/thurston-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/wahkiakum-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/walla-walla-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/whatcom-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/whitman-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2022",
+    "place": "wa/yakima-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "No unsheltered count in 2021 due to COVID-19. Commerce published only a statewide sheltered count that year.",
+    "period": "2021",
+    "place": "wa",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/benton-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/chelan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/douglas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Sheltered",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/franklin-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/benton-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/chelan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/douglas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "Unsheltered",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/franklin-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/benton-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/chelan-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/douglas-county",
+    "measure": "homeless_pit"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Commerce previously combined Benton with Franklin and Chelan with Douglas.",
+    "period": "2019",
+    "place": "wa/franklin-county",
+    "measure": "homeless_pit"
+  }
+]

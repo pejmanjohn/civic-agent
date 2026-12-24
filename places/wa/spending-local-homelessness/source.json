@@ -1,0 +1,30 @@
+{
+  "covers": "FIT snapshot 34, BARS account 565.40, homeless services, every city and county that filed an amount, by object of spending.",
+  "data_through": "2024-12-31",
+  "leaves_out": "Special districts and the regional homelessness authority. Money can be counted twice when one government pays another. It does not show what the paid groups spent on their own offices.",
+  "publisher": "Washington State Auditor's Office",
+  "title": "City and county homeless services by kind of cost",
+  "url": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20ne%20null%20and%20subElementId%20eq%20null%20and%20year%20in%20(2019,2024)%20and%20fsSectionId%20eq%2030%20and%20subAccountId%20eq%209243%20and%20elementId%20eq%20null&$select=mcag,year,expenditureObjectId,totalAmountExclIntlSrvc&$count=true",
+  "urls": {
+    "detail": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/detail",
+    "objects": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20ne%20null%20and%20subElementId%20eq%20null%20and%20year%20in%20(2019,2024)%20and%20fsSectionId%20eq%2030%20and%20subAccountId%20eq%209243%20and%20elementId%20eq%20null&$select=mcag,year,expenditureObjectId,totalAmountExclIntlSrvc&$count=true"
+  },
+  "retrieved": "2026-12-23",
+  "updates": "Annual filings with revisions",
+  "measures": {
+    "local_homeless_costs": {
+      "basis": "filed_actual",
+      "definition": "BARS 565.40 in calendar years, cities and counties added together.",
+      "label": "City and county homeless services by kind of cost",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "homelessness",
+      "full_definition": "BARS 565.40 in calendar years, cities and counties added together. Object 10 is salaries, 20 is benefits, 30 is supplies and 40/50 is services, which includes contracts and payments to other governments. Not adjusted for payments between governments."
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers city and county homeless services by kind of cost.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source homeless_local_detail, extract.py."
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The state now assumes investments earn 7.25% a year instead of 7%, which makes the promise look smaller than in earlier years.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "pension_promised"
+  },
+  {
+    "category": "Public employees (PERS) Plan 1",
+    "kind": "moved",
+    "note": "From 2022 on, this counts yearly raises that lawmakers have not passed but are expected to keep giving. Earlier years do not, so they look better by comparison.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "pension_promised"
+  },
+  {
+    "category": "Teachers (TRS) Plan 1",
+    "kind": "moved",
+    "note": "From 2022 on, this counts yearly raises that lawmakers have not passed but are expected to keep giving. Earlier years do not, so they look better by comparison.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "pension_promised"
+  }
+]

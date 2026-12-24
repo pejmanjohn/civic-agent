@@ -1,0 +1,8 @@
+place,measure,category,period_type,period,value,status,through,doc
+wa,states_school_spending,Louisiana,school_year,2012-13,10489.97,final,,
+wa,states_school_spending,Louisiana,school_year,2023-24,15580.65,final,,
+wa,states_school_spending,Mississippi,school_year,2012-13,8130.33,final,,
+wa,states_school_spending,Mississippi,school_year,2023-24,12324.39,final,,
+wa,states_school_spending,United States,school_year,2023-24,17619.39,final,,
+wa,states_school_spending,Washington,school_year,2012-13,9671.66,final,,
+wa,states_school_spending,Washington,school_year,2023-24,18564.37,final,,

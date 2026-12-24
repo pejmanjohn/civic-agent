@@ -1,0 +1,79 @@
+{
+  "covers": "Full-time police officers and local government workers in every state, and what they were paid in March 2015 and March 2024.",
+  "data_through": "2024",
+  "leaves_out": "Benefits, tribal police and pay by city. 2015 and 2024 are samples of governments, so small differences between states mean little.",
+  "publisher": "US Census Bureau",
+  "title": "Police officers and their pay by state",
+  "url": "https://www.census.gov/programs-surveys/apes.html",
+  "retrieved": "2026-12-23",
+  "updates": "Yearly, about a year after the March it covers",
+  "publications": {
+    "2015": "https://www2.census.gov/programs-surveys/apes/datasets/2015/annual-apes/2015_downloadable_data.zip",
+    "2023": "https://www2.census.gov/programs-surveys/apes/datasets/2023/2023_individual_unit_files.zip",
+    "2024": "https://www2.census.gov/programs-surveys/apes/datasets/2024/2024_individual_unit_files.zip",
+    "population_2015": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/state/totals/nst-est2020-alldata.csv",
+    "population_2024": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv"
+  },
+  "measures": {
+    "police_officers_by_state": {
+      "basis": "count",
+      "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States.",
+      "label": "Police officers in state and local government",
+      "unit": "people",
+      "record": "services",
+      "topic": "safety",
+      "full_definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. People with power of arrest, item 062. Leaves out tribal and federal officers."
+    },
+    "local_officers_by_state": {
+      "basis": "count",
+      "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States.",
+      "label": "Local police officers",
+      "unit": "people",
+      "record": "services",
+      "topic": "safety",
+      "full_definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. Item 062, local governments only."
+    },
+    "local_officer_pay_march": {
+      "basis": "filed_actual",
+      "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States.",
+      "label": "Pay of local police officers for the month of March",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "safety",
+      "full_definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. Item 062, local governments only. Gross pay including overtime, before deductions. Leaves out benefits."
+    },
+    "local_workers": {
+      "basis": "count",
+      "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States.",
+      "label": "Local government workers",
+      "unit": "people",
+      "record": "services",
+      "topic": "safety",
+      "full_definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. All jobs, including schools."
+    },
+    "local_worker_pay_march": {
+      "basis": "filed_actual",
+      "definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States.",
+      "label": "Pay of local government workers for the month of March",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "safety",
+      "full_definition": "Full-time workers in March, Census Annual Survey of Public Employment & Payroll. Each category is a state or the United States. Our estimate from the unit files, each government weighted by its chance of being picked. All jobs, including schools. Gross pay including overtime."
+    },
+    "census_population": {
+      "basis": "count",
+      "definition": "Census Bureau population estimate for the same year. Each category is a state or the United States.",
+      "label": "Residents on July 1",
+      "unit": "people",
+      "record": "about",
+      "topic": "safety"
+    }
+  },
+  "records": [
+    "spending",
+    "services",
+    "about"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers police officers and their pay by state.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source police_pay, extract.py."
+}

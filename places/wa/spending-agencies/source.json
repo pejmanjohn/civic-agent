@@ -1,0 +1,67 @@
+{
+  "covers": "Full-time jobs by agency each year since 2014, professional contracts by agency for each two-year budget since 2013-15, and yearly spending by program for the children's department and the Health Care Authority.",
+  "data_through": "2025-06",
+  "leaves_out": "Enacted budgets, which can plan for fewer jobs than agencies end up filling. Who the contractors were. Programs of other agencies.",
+  "object_definitions": "https://fiscal.wa.gov/Spending/ObjectSubObjectDefinitions.pdf",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "reports": {
+    "contracts": "https://fiscal.wa.gov/Spending/SpendHistObjectStatewide.aspx",
+    "programs": "https://fiscal.wa.gov/Spending/SpendHistFundAgency.aspx",
+    "staff": "https://fiscal.wa.gov/Staffing/StaffHistory.aspx",
+    "university staff": "https://fiscal.wa.gov/Staffing/StaffHistoryByAgency.aspx"
+  },
+  "title": "Washington state jobs, contracts and programs by agency",
+  "url": "https://fiscal.wa.gov/Staffing/StaffHistory.aspx",
+  "retrieved": "2026-12-23",
+  "updates": "Yearly actuals, revised by reporting agencies",
+  "measures": {
+    "state_staff_by_agency": {
+      "basis": "count",
+      "definition": "Fiscal WA Staff History, operating and capital. Annual paid hours in full-time jobs, whatever money pays for them. Some large agencies are split into programs.",
+      "label": "State jobs by agency",
+      "unit": "fte",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "Fiscal WA Staff History, operating and capital. Annual paid hours in full-time jobs, whatever money pays for them. Some large agencies are split into programs. Includes state universities and their hospitals. Leaves out school district staff. Close to state_fte in state_history, which comes from another report and can differ by up to 1%."
+    },
+    "university_staff_by_program": {
+      "basis": "count",
+      "definition": "Fiscal WA Staff History by Agency. Yearly average for each two-year budget.",
+      "label": "University of Washington jobs by program",
+      "unit": "fte",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "Fiscal WA Staff History by Agency. Yearly average for each two-year budget. The university changed accounting systems in mid-2023 and sorted its staff into programs differently from then on, so compare 2023-25 with earlier years only for the total and with care for hospitals."
+    },
+    "professional_contracts_by_agency": {
+      "basis": "filed_actual",
+      "definition": "Fiscal WA Expenditure History by Object, Professional Service Contracts, operating money for two years. Consultants and other experts hired for a set task.",
+      "label": "Professional contracts by agency",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "Fiscal WA Expenditure History by Object, Professional Service Contracts, operating money for two years. Consultants and other experts hired for a set task. Adds up to professional contracts in state_spending_by_type. The University of Washington changed accounting systems in mid-2023, so its 2023-25 amount may not be comparable."
+    },
+    "main_account_programs": {
+      "basis": "filed_actual",
+      "definition": "Fiscal WA Expenditure History by Agency, Funds Subject to Outlook (NGF-O), operating and capital. Agency and program. The programs of an agency add up to outlook_agency_spending.",
+      "label": "Main account spending by program",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general"
+    },
+    "all_funds_programs": {
+      "basis": "filed_actual",
+      "definition": "Fiscal WA Expenditure History by Agency, Total Budgeted (TOT-B), operating and capital. Includes federal money.",
+      "label": "Children's department spending by program, all money",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general"
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers washington state jobs, contracts and programs by agency.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_agency_detail, extract.py."
+}

@@ -1,0 +1,54 @@
+{
+  "covers": "Students in each school district in 2025-26, counted by head: everyone, those from low-income families and those with disabilities. Also how many took the state tests in spring 2026 and met the standard.",
+  "data_through": "2025-26",
+  "leaves_out": "How much help each student needs, which varies a great deal. Districts whose count is not shown.",
+  "publisher": "Washington Office of Superintendent of Public Instruction (OSPI)",
+  "title": "Report Card student counts, 2025-26",
+  "url": "https://data.wa.gov/d/wvqy-yp3m",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly",
+  "publications": {
+    "enrollment": "https://data.wa.gov/resource/wvqy-yp3m.csv?%24where=gradelevel%3D%27All%20Grades%27%20AND%20organizationlevel%20in%28%27District%27%2C%27State%27%29&%24limit=2000",
+    "tests": "https://data.wa.gov/resource/9fjj-2374.csv?%24where=schoolyear%3D%272025-26%27%20AND%20organizationlevel%20in%28%27District%27%2C%27State%27%29%20AND%20studentgroup%3D%27All%20Students%27%20AND%20gradelevel%3D%27All%20Grades%27%20AND%20test_administration_group%3D%27SBAC%27&%24limit=3000"
+  },
+  "measures": {
+    "students_by_head": {
+      "basis": "count",
+      "definition": "Preschool through grade 12. A part-time student counts as one. Low-income means the student qualifies for free or reduced-price meals. The groups overlap, so do not add them.",
+      "label": "Students counted by head",
+      "unit": "students",
+      "record": "services",
+      "topic": "schools"
+    },
+    "students_met_standard": {
+      "basis": "count",
+      "definition": "State tests in grades 3 to 8 and 10, spring 2026. Divide by students_tested.",
+      "label": "Students who met the state standard for their grade",
+      "unit": "students",
+      "record": "results",
+      "topic": "schools"
+    },
+    "students_tested": {
+      "basis": "count",
+      "definition": "State tests in grades 3 to 8 and 10, spring 2026.",
+      "label": "Students who took the state test",
+      "unit": "students",
+      "record": "services",
+      "topic": "schools"
+    },
+    "students_with_disabilities_share": {
+      "basis": "count",
+      "definition": "Students with disabilities who qualify for special education, divided by all students, counted by head.",
+      "label": "Students with disabilities, share of all students",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools"
+    }
+  },
+  "records": [
+    "results",
+    "services"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers report Card student counts, 2025-26.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_disability, extract.py."
+}

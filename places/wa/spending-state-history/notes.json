@@ -1,0 +1,330 @@
+[
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Census removed social insurance trust spending from its total in 2022. This series stops before that change.",
+    "period": "FY2021",
+    "place": "wa",
+    "measure": "census_state_spending"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Later Census function tables show direct expenditure only. The difference matters especially for money sent to schools.",
+    "period": "FY2011",
+    "place": "wa",
+    "measure": "census_general_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Census reclassified environmental health and welfare spending. The new overall expenditure total also excludes insurance trusts.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "census_direct_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Several education, public safety, water quality, drug enforcement and health accounts moved into General Fund-State in 2007-09. Coverage differs by report. ERFC uses the current fund definition.",
+    "period": "FY2009",
+    "place": "wa",
+    "measure": "acfr_general_revenue"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Several education, public safety, water quality, drug enforcement and health accounts moved into General Fund-State in 2007-09. Coverage differs by report. ERFC uses the current fund definition.",
+    "period": "FY2009",
+    "place": "wa",
+    "measure": "acfr_general_taxes"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Several education, public safety, water quality, drug enforcement and health accounts moved into General Fund-State in 2007-09. Coverage differs by report. ERFC uses the current fund definition.",
+    "period": "FY2009",
+    "place": "wa",
+    "measure": "acfr_general_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Several education, public safety, water quality, drug enforcement and health accounts moved into General Fund-State in 2007-09. Coverage differs by report. ERFC uses the current fund definition.",
+    "period": "FY2009",
+    "place": "wa",
+    "measure": "gfs_cash_revenue"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Several education, public safety, water quality, drug enforcement and health accounts moved into General Fund-State in 2007-09. Coverage differs by report. ERFC uses the current fund definition.",
+    "period": "FY2009",
+    "place": "wa",
+    "measure": "outlook_cash_revenue"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Several education, public safety, water quality, drug enforcement and health accounts moved into General Fund-State in 2007-09. Coverage differs by report. ERFC uses the current fund definition.",
+    "period": "FY2009",
+    "place": "wa",
+    "measure": "gfs_fte"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Child welfare and early learning moved to Children, Youth, and Families. The Legislature recasts earlier data for that agency, Social and Health Services and the Health Care Authority.",
+    "period": "FY2019",
+    "place": "wa",
+    "measure": "budgeted_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "FY2024 and FY2025 are accounting actuals that Fiscal WA has not yet recast for recent changes. Later columns are budgets and are excluded.",
+    "period": "FY2024",
+    "place": "wa",
+    "measure": "budgeted_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Child welfare and early learning moved to Children, Youth, and Families. The Legislature recasts earlier data for that agency, Social and Health Services and the Health Care Authority.",
+    "period": "FY2019",
+    "place": "wa",
+    "measure": "outlook_actual_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "FY2024 and FY2025 are accounting actuals that Fiscal WA has not yet recast for recent changes. Later columns are budgets and are excluded.",
+    "period": "FY2024",
+    "place": "wa",
+    "measure": "outlook_actual_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Child welfare and early learning moved to Children, Youth, and Families. The Legislature recasts earlier data for that agency, Social and Health Services and the Health Care Authority.",
+    "period": "FY2019",
+    "place": "wa",
+    "measure": "gfs_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "FY2024 and FY2025 are accounting actuals that Fiscal WA has not yet recast for recent changes. Later columns are budgets and are excluded.",
+    "period": "FY2024",
+    "place": "wa",
+    "measure": "gfs_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "The Outlook group added the Workforce Education Investment Account for 2019-21.",
+    "period": "FY2020",
+    "place": "wa",
+    "measure": "outlook_actual_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "The Outlook group added Fair Start for Kids for 2021-23. Membership does not imply receipts in every year.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "outlook_actual_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "The Outlook group added the Workforce Education Investment Account for 2019-21.",
+    "period": "FY2020",
+    "place": "wa",
+    "measure": "outlook_cash_revenue"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "The Outlook group added Fair Start for Kids for 2021-23. Membership does not imply receipts in every year.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "outlook_cash_revenue"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Washington adopted GASB 87 for leases. Lease and debt accounting can shift spending between lines.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "governmental_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "GASB 96 changed accounting for subscriptions to information technology. Timing and classification can change.",
+    "period": "FY2023",
+    "place": "wa",
+    "measure": "governmental_spending"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Washington adopted GASB 103 and 104 and moved balances from repealed climate transportation accounts to the Wildlife and Natural Resources Fund.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "governmental_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Washington adopted GASB 87 for leases. Lease and debt accounting can shift spending between lines.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "acfr_general_spending"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "GASB 96 changed accounting for subscriptions to information technology. Timing and classification can change.",
+    "period": "FY2023",
+    "place": "wa",
+    "measure": "acfr_general_spending"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Washington adopted GASB 103 and 104 and moved balances from repealed climate transportation accounts to the Wildlife and Natural Resources Fund.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "acfr_general_spending"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The 2026 financial report revises this 2025 total from $77.591 billion to $77.551 billion. We use the newer schedule. Note 2 describes corrections including local tax receipts held by the state.",
+    "period": "FY2025",
+    "place": "wa",
+    "measure": "governmental_revenue"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The 2026 financial report revises this 2025 total from $36.202 billion to $36.191 billion. We use the newer schedule. Note 2 describes corrections including local tax receipts held by the state.",
+    "period": "FY2025",
+    "place": "wa",
+    "measure": "governmental_taxes"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The Legislature extended sales tax to more services and changed business and occupation rates and surcharges. Many changes took effect in October 2025.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "governmental_taxes"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The 2026 financial report revises this 2025 total from $55.776 billion to $55.766 billion. We use the newer schedule. Note 2 describes corrections including local tax receipts held by the state.",
+    "period": "FY2025",
+    "place": "wa",
+    "measure": "acfr_general_revenue"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The 2026 financial report revises this 2025 total from $31.175 billion to $31.165 billion. We use the newer schedule. Note 2 describes corrections including local tax receipts held by the state.",
+    "period": "FY2025",
+    "place": "wa",
+    "measure": "acfr_general_taxes"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The Legislature extended sales tax to more services and changed business and occupation rates and surcharges. Many changes took effect in October 2025.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "acfr_general_taxes"
+  },
+  {
+    "category": "Licenses, permits, and fees",
+    "kind": "other",
+    "note": "Auction proceeds under the Climate Commitment Act affect this line. The money is dedicated to specific uses.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "governmental_revenue"
+  },
+  {
+    "category": "Federal grants",
+    "kind": "other",
+    "note": "Federal grants include temporary pandemic aid. An increase in grants does not mean the state collected more taxes.",
+    "period": "FY2021",
+    "place": "wa",
+    "measure": "governmental_revenue"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The state transferred $1.82 billion from this account to the General Fund for pandemic costs. It also transferred $1 billion from the General Fund to the Washington Rescue Plan Transition Account.",
+    "period": "FY2021",
+    "place": "wa",
+    "measure": "budget_stabilization"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The fund balance note reports $970,615,000. Another table shows $970,616,000. We use the note throughout.",
+    "period": "FY2024",
+    "place": "wa",
+    "measure": "budget_stabilization"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "The series began including the state Apple Health Expansion program in July 2024.",
+    "period": "FY2025",
+    "place": "wa",
+    "measure": "medical_low_income_adults"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "The state moved services for children from birth to age two out of this program.",
+    "period": "2020-21",
+    "place": "wa",
+    "measure": "special_education_students"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "The state raised the share of enrollment used for special education funding from 13% to 15%, then to 16% in 2024-25.",
+    "period": "2023-24",
+    "place": "wa",
+    "measure": "special_education_students"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "The state ended the funding cap and expanded eligibility through the school year in which a student turns 22, or graduation if earlier.",
+    "period": "2025-26",
+    "place": "wa",
+    "measure": "special_education_students"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The Caseload Forecast Council attributes part of the enrollment drop to pandemic schooling changes.",
+    "period": "2020-21",
+    "place": "wa",
+    "measure": "common_school_fte"
+  },
+  {
+    "category": "Capital Gains",
+    "kind": "other",
+    "note": "First positive capital gains tax collections in this report. Collections follow the tax year.",
+    "period": "FY2023",
+    "place": "wa",
+    "measure": "dor_tax_collections"
+  }
+]

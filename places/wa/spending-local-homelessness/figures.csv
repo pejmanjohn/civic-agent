@@ -1,0 +1,11 @@
+place,measure,category,period_type,period,value,status,through,doc
+wa,local_homeless_costs,,calendar_year,2019,138621950.0000,final,,
+wa,local_homeless_costs,,calendar_year,2024,535549081.0100,final,,
+wa,local_homeless_costs,Benefits of their own staff,calendar_year,2019,3170138.0000,final,,
+wa,local_homeless_costs,Benefits of their own staff,calendar_year,2024,5366591.0400,final,,
+wa,local_homeless_costs,Pay of their own staff,calendar_year,2019,7868906.0000,final,,
+wa,local_homeless_costs,Pay of their own staff,calendar_year,2024,18133489.4300,final,,
+wa,local_homeless_costs,Services bought from others,calendar_year,2019,127220311.0000,final,,
+wa,local_homeless_costs,Services bought from others,calendar_year,2024,511443796.8900,final,,
+wa,local_homeless_costs,Supplies,calendar_year,2019,362595.0000,final,,
+wa,local_homeless_costs,Supplies,calendar_year,2024,605203.6500,final,,

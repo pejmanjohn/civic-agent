@@ -1,0 +1,287 @@
+"""What civic.sh knows about one place, what is missing, and what would help most."""
+from __future__ import annotations
+
+import csv
+import re
+from dataclasses import dataclass, field
+
+from engine import github, national, records, registry, source
+
+WIDTH = 118
+
+
+@dataclass
+class Square:
+    record: str
+    own: str = "none"                     # none, link or loaded
+    sources: list = field(default_factory=list)
+    years: tuple = ()
+    link: str = ""
+    elsewhere: str = ""
+    see: str = ""
+
+    def words(self, place) -> str:
+        if self.own == "loaded":
+            owners = {s.rpartition("/")[0] for s in self.sources}
+            whose = f"From {place.name}'s own records" if place.id in owners else f"From {registry.place(sorted(owners)[0]).name}'s records"
+            first, last = self.years or ("", "")
+            return whose + (f", {first} to {last}" if first != last else f", {first}" if first else "")
+        if self.elsewhere:
+            return self.elsewhere
+        if self.own == "link":
+            return "Here is the official page. Nobody has loaded it yet"
+        return "Not here yet"
+
+
+def squares(place) -> dict[str, Square]:
+    """The squares this place can have, from its own folders and its county's and state's."""
+    found = {r: Square(r) for r in records.applies(place)}
+    owners = [place.id] + [c for c in place.counties if c != place.id]
+    if place.state != place.id:
+        owners.append(place.state)
+    for owner in owners:
+        for folder in _direct(owner):
+            try:
+                s = source.read(folder, figures=False)
+            except source.SourceError:
+                continue
+            _fill(found, s, place, owner == place.id)
+    return found
+
+
+def _direct(owner):
+    here = source.PLACES / owner
+    if not here.is_dir():
+        return []
+    return sorted(p for p in here.iterdir() if p.is_dir() and source.SOURCE_NAME.fullmatch(p.name) and (p / "source.json").is_file())
+
+
+def _fill(found, s, place, own):
+    years = {}
+    for row in national.rows_for(s.folder, place.id, s.meta):
+        record = s.measures.get(row["measure"], {}).get("record") or s.record
+        year = records.period_year(row["period_type"], row["period"])
+        if year:
+            years.setdefault(record, []).append(year)
+    for row in s.entries:
+        if row["place"] == place.id:
+            years.setdefault(row["record"], []).append(int(row["date"][:4]) if row["date"][:4].isdigit() else 0)
+    for record, had in years.items():
+        if record in found:
+            square = found[record]
+            square.own = "loaded"
+            square.sources.append(s.id)
+            square.years = (min([*square.years[:1], *had]), max([*square.years[1:], *had]))
+    if own and not years:
+        for record in s.meta.get("records") or [s.record]:
+            square = found.get(record)
+            if square and square.own != "loaded":
+                square.own, square.link = "link", s.meta.get("url", "")
+                square.sources.append(s.id)
+                square.elsewhere, square.see = s.meta.get("none") or "", s.meta.get("see") or ""
+
+
+def big(value: float, unit: str = "") -> str:
+    """$612.3 million, 238,429, 41.2%"""
+    sign = "-" if value < 0 else ""
+    value = abs(value)
+    if unit == "percent":
+        return f"{sign}{value:.1f}%"
+    dollar = "$" if unit.startswith("usd") else ""
+    for size, name in ((1e12, "trillion"), (1e9, "billion"), (1e6, "million")):
+        if value >= size:
+            return f"{sign}{dollar}{value / size:.{0 if value / size >= 100 else 1}f} {name}"
+    return f"{sign}{dollar}{value:,.0f}" if value >= 100 or value == int(value) else f"{sign}{dollar}{value:,.2f}"
+
+
+FIRST = ("about/population", "spending/total", "results/crime", "services/students", "spending/per_student", "about/income",
+         "about/rent", "results/graduation", "taxes/debt")
+
+
+def national_words(place, most: int = 3) -> list[str]:
+    """Two or three true sentences from national records."""
+    facts = sorted(national.facts(place.id), key=lambda f: (FIRST.index(f.same_as) if f.same_as in FIRST else 99, f.source))
+    said, used = [], set()
+    for fact in facts:
+        if fact.source in used or len(said) == most:
+            continue
+        used.add(fact.source)
+        year = fact.period.replace("FY", "fiscal year ")
+        value = f"{fact.value:,.0f}" if fact.same_as == "about/population" else big(fact.value, fact.unit)
+        text = f"{fact.label}: {value}, {year} ({fact.publisher})."
+        if fact.same_as == "spending/total" and place.population:
+            text = f"{fact.label}: {value}, about {big(fact.value / place.population, 'usd')} for each person, {year} ({fact.publisher})."
+        said.append(text)
+    return said
+
+
+DOES = {
+    "highway": "Roads", "fire": "Fire", "librar": "Libraries", "transit": "Transit", "park": "Parks", "water supply": "Water",
+    "water/sewer": "Water", "sewer": "Sewers", "hospital": "Hospitals", "health": "Health", "housing": "Housing",
+    "port": "Ports", "air": "Airports", "electric": "Power", "correction": "Jails", "police": "Police", "law enforcement": "Police",
+    "elementary": "Schools", "school": "Schools", "secondary": "Schools", "post-secondary": "Colleges",
+}
+
+
+def does(place) -> str:
+    """What a special government does, in one word, from its Census function."""
+    said = place.function.lower()
+    if place.kind == "school":
+        return "Colleges" if "post-secondary" in said else "Schools"
+    return next((word for key, word in DOES.items() if key in said), "")
+
+
+ORDER = ("County", "Schools", "Roads", "Fire", "Police", "Jails", "Water", "Sewers", "Transit", "Libraries", "Parks", "Health",
+         "Hospitals", "Housing", "Ports", "Power")
+
+
+def nearby(place) -> list[str]:
+    """Other governments in this county that may hold the record instead, by what they do."""
+    groups = {}
+    for other in registry.inside(place.id):
+        what = "County" if other.kind == "county" else does(other)
+        if what and not (what == "Schools" and place.kind == "school"):
+            groups.setdefault(what, []).append(other)
+    core = place.name.lower().split()[0]
+    lines = []
+    for what in ORDER:
+        group = sorted(groups.get(what, ()), key=lambda p: (core not in p.name.lower(), -(p.population or 0), len(p.name)))
+        if group:
+            more = f" and {len(group) - 1} more" if len(group) > 1 else ""
+            lines.append(f"{what}: {group[0].name} ({group[0].id}){more}")
+    return lines
+
+
+def _fill_lines(parts, most):
+    """Whole items on each line, never cut in the middle."""
+    lines = []
+    for part in parts:
+        if lines and len(lines[-1]) + len(part) + 4 <= WIDTH:
+            lines[-1] += ". " + part
+        elif len(lines) < most:
+            lines.append("  " + part)
+    return [line + "." for line in lines]
+
+
+def leads(place, missing, most: int = 5) -> list[dict]:
+    """Official pages a machine found and nobody has checked. The state's own collections come first."""
+    path = registry.FOLDER / "leads" / f"{place.state}.csv"
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = [r for r in csv.DictReader(stream) if r["place"] in (place.id, place.state) and r["record"] in missing]
+    local = re.compile(r"\b(local|cit(?:y|ies)|count(?:y|ies)|municipal\w*|town\w*|district\w*|government)\b", re.I)
+    school = re.compile(r"\b(school|education|student)", re.I)
+    def rank(row):
+        fits = bool(school.search(row["title"])) == (place.kind == "school")
+        return (row["place"] != place.state, not fits, not local.search(row["title"]), missing.index(row["record"]), row["title"])
+    chosen, seen, per_record = [], set(), {}
+    for row in sorted(rows, key=rank):
+        if row["url"] in seen or per_record.get(row["record"], 0) >= 2:
+            continue
+        if place.id != place.state and row["place"] == place.state and not (school if place.kind == "school" else local).search(row["title"]):
+            continue
+        seen.add(row["url"])
+        per_record[row["record"]] = per_record.get(row["record"], 0) + 1
+        chosen.append(row)
+    return chosen[:most]
+
+
+STATEWIDE = {
+    "general": ("spending", "the yearly money report every city and county files with the state"),
+    "school": ("results", "the education department's file for every school district"),
+    "district": ("spending", "the yearly money report every district files with the state"),
+}
+
+
+def help_most(place, found, taken=()) -> list[dict]:
+    """The one or two sources to add first. A missing statewide file always comes before a local one."""
+    ideas = []
+    state = registry.place(place.state)
+    kind = place.kind if place.kind in ("school", "district") else "general"
+    if state and place.id != state.id and place.state not in ("tribes", "us"):
+        record, what = STATEWIDE[kind]
+        if found.get(record) is None or found[record].own != "loaded":
+            peers = sum(1 for p in registry.places(place.state).values() if p.active and
+                        (p.kind == place.kind if kind != "general" else p.kind in ("city", "town", "county")))
+            ideas.append({"source": f"{state.id}/{record}", "record": record,
+                          "why": f"{what[0].upper() + what[1:]}. One file may cover {place.name} and {peers - 1:,} other places in {state.name}."})
+    order = ("audits", "spending", "officials", "meetings") if place.kind == "district" else ("budget", "officials", "laws", "spending", "meetings", "audits", "elections")
+    for record in order:
+        if len(ideas) >= 2:
+            break
+        if record in found and found[record].own != "loaded" and not any(i["record"] == record for i in ideas) and f"{place.id}/{record}" not in taken:
+            opens = records.questions(record, place.name)
+            ideas.append({"source": f"{place.id}/{record}", "record": record, "why": (f'It would answer "{opens[0]}"' if opens else records.NAMES[record])})
+    return ideas
+
+
+def about(place) -> str:
+    kind = {"school": "School district", "district": "Special district", "town": "Town or township", "tribe": "Tribal nation"}.get(place.kind, place.kind.capitalize())
+    if place.function in ("Village", "Borough", "Township", "Town", "Charter Township", "Parish"):
+        kind = place.function
+    counties = [registry.place(c) for c in place.counties]
+    here = " and ".join(c.name for c in counties if c)
+    said = f"{kind}{f' in {here}' if here else ''}."
+    if place.population:
+        said += f" {place.population:,} people{f' in {place.population_year}' if place.population_year else ''}."
+    if place.website:
+        said += " " + re.sub(r"^https?://(www\.)?|/$", "", place.website.lower()) + "."
+    return said
+
+
+def data(place) -> dict:
+    found = squares(place)
+    pulls = github.pulls()
+    here = None if pulls is None else [p for p in pulls if p["source"].startswith(place.id + "/") or p["source"].startswith(place.state + "/") and p["source"].count("/") == 1]
+    taken = {p["source"] for p in here or () if not p["stale"]}
+    missing = [r for r in found if found[r].own != "loaded" and not found[r].elsewhere]
+    return {
+        "place": place.id, "name": place.name, "about": about(place),
+        "squares": [{"record": r, "name": records.NAMES[r], "own": s.own, "words": s.words(place), "link": s.link,
+                     "years": list(s.years), "sources": s.sources, "elsewhere": s.elsewhere, "see": s.see} for r, s in found.items()],
+        "national": national_words(place), "nearby": nearby(place), "working": here,
+        "help_most": help_most(place, found, taken), "leads": leads(place, missing),
+    }
+
+
+def text(place) -> str:
+    d = data(place)
+    state = registry.place(place.state)
+    title = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
+    lines = [f"{title}  ({place.id})", d["about"], ""]
+    if not place.active:
+        lines.insert(2, "The Census Bureau says this government has ended.")
+    by_record = {s["record"]: s for s in d["squares"]}
+    for question, group in records.QUESTIONS:
+        lines.append(question)
+        empty = [by_record[r]["name"] for r in group if r in by_record and by_record[r]["words"] == "Not here yet"]
+        for record in group:
+            square = by_record.get(record)
+            if square and square["words"] != "Not here yet":
+                link = f": {square['link']}" if square["own"] == "link" and square["link"] else ""
+                lines.append(f"  {square['name']}: {square['words']}{link}")
+        if empty:
+            lines.append("  Not here yet: " + ", ".join(empty))
+    if d["national"]:
+        lines += ["", "What national records say"] + ["  " + s for s in d["national"]]
+    if d["nearby"]:
+        lines += ["", "Other governments in this county, which may hold the record instead"] + _fill_lines(d["nearby"], 5)
+    lines.append("")
+    if d["working"] is None:
+        lines.append("Who is working on it: GitHub didn't answer, so this isn't known right now.")
+    elif not d["working"]:
+        lines.append(f"Nobody has open work on {place.name}.")
+    else:
+        for pull in d["working"][:3]:
+            lines.append(f"Being worked on: {pull['source']}, by {pull['by']}, {'draft, ' if pull['draft'] else ''}last touched {pull['days']} days ago"
+                         + (". It has been quiet for a week, so it no longer counts" if pull["stale"] else "") + f". {pull['url']}")
+    if d["help_most"]:
+        lines += ["", "What would help most"]
+        for n, idea in enumerate(d["help_most"], 1):
+            lines.append(f"  {n}. {idea['source']}  {idea['why']}")
+    if d["leads"]:
+        lines += ["", "Found by machine, not checked yet"]
+        for lead in d["leads"]:
+            lines.append(f"  {lead['place']} {lead['record']}: {lead['title'][:70]}  {lead['url']}")
+    return "\n".join(lines)

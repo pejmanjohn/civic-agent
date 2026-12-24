@@ -1,0 +1,43 @@
+{
+  "covers": "Children in the state's care for more than seven days whom the department counts as abused or neglected in that time, April 2024 to March 2025.",
+  "data_through": "2025-03",
+  "leaves_out": "Harm that nobody reported. Young people in the state's juvenile rehabilitation centers who are not foster children.",
+  "publisher": "Washington Department of Children, Youth, and Families",
+  "title": "Child and Family Services Review, Round 4, Statewide Assessment",
+  "url": "https://www.dcyf.wa.gov/sites/default/files/pdf/reports/washington-statewide-assessment-cfsr-round-4-pac-wcag-report.pdf",
+  "retrieved": "2026-12-24",
+  "updates": "Once for each federal review. The department also publishes a yearly progress report.",
+  "measures": {
+    "children_harmed_in_care": {
+      "basis": "count",
+      "definition": "By where the child spent at least three quarters of their time in care. April 2024 to March 2025, stored under fiscal year 2025.",
+      "label": "Children abused or neglected while in state care",
+      "unit": "people",
+      "record": "results",
+      "topic": "health",
+      "full_definition": "By where the child spent at least three quarters of their time in care. April 2024 to March 2025, stored under fiscal year 2025. Counts harm by anyone, including parents during visits, relatives, caregivers and other children. Some harm may have happened before the child came into care, because the date recorded can be the date it was reported."
+    },
+    "child_harm_rate_in_care": {
+      "basis": "context",
+      "definition": "Worked out from the state's table. April 2024 to March 2025, stored under fiscal year 2025. Counts harm by anyone, including parents during visits, relatives, caregivers and other children.",
+      "label": "Children abused or neglected for every 100,000 days in state care",
+      "unit": "index",
+      "record": "results",
+      "topic": "health",
+      "full_definition": "Worked out from the state's table. April 2024 to March 2025, stored under fiscal year 2025. Counts harm by anyone, including parents during visits, relatives, caregivers and other children. Some harm may have happened before the child came into care, because the date recorded can be the date it was reported."
+    },
+    "child_harm_rate_target": {
+      "basis": "context",
+      "definition": "For every 100,000 days in care, or less.",
+      "label": "Federal target for children abused or neglected in state care",
+      "unit": "index",
+      "record": "results",
+      "topic": "health"
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-college-enrollment, this source covers child and Family Services Review, Round 4, Statewide Assessment.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source child_safety_in_care, extract.py."
+}

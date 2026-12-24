@@ -1,0 +1,30 @@
+{
+  "covers": "How much the state adds to its share of school salaries in each district in 2025-26.",
+  "data_through": "2025-26",
+  "leaves_out": "What districts pay. Each one bargains with its own staff and can add local money. Entries with no match in school_finance: 0.",
+  "publisher": "Washington Legislature (LEAP)",
+  "title": "K-12 regionalization factors, LEAP Document 3",
+  "url": "https://fiscal.wa.gov/statebudgets/K12RegionalizationFactors",
+  "retrieved": "2026-12-24",
+  "updates": "With the state budget",
+  "publications": {
+    "budget": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5167-S.SL.htm",
+    "factors": "https://fiscal.wa.gov/leapdocs/2024C3.xlsx"
+  },
+  "measures": {
+    "school_state_pay_add_on": {
+      "basis": "enacted_budget",
+      "definition": "The regionalization factor, as a percent added to the statewide salary the state pays for. It depends mostly on home values in the district and within 15 miles.",
+      "label": "Extra the state adds to school salaries",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "The regionalization factor, as a percent added to the statewide salary the state pays for. It depends mostly on home values in the district and within 15 miles. For certificated staff it can include 4 points for a staff with above-average experience and degrees."
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers k-12 regionalization factors, LEAP Document 3.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_pay_factors, extract.py."
+}

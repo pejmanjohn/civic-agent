@@ -277,6 +277,6 @@ def build(cache):
 
 
 if __name__ == "__main__":
-    cache = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/civic-work/vision/work/national-cjw")
-    cache.mkdir(parents=True, exist_ok=True)
+    cache = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / ".cache" / "civic" / "downloads" / "results-crime"
+    cache.mkdir(mode=0o700, parents=True, exist_ok=True)
     build(cache)

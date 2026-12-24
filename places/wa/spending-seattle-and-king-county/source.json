@@ -1,0 +1,33 @@
+{
+  "covers": "Ten-year tables of spending from governmental funds by function, 2015 to 2024, in the 2024 annual reports: Table S-4 for Seattle and Changes in Fund Balances for King County.",
+  "data_through": "2024",
+  "leaves_out": "Businesses such as power, water, sewer, garbage, the airport and Metro buses, and debt payments. Some lines moved between functions around 2016.",
+  "publisher": "City of Seattle and King County",
+  "title": "Seattle and King County audited yearly reports",
+  "url": "https://seattle.gov/city-finance/financial-and-audit-reports/annual-financial-reports/annual-comprehensive-financial-report",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly",
+  "publications": {
+    "king": "https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/financial-management/financial-reports/acfr/2024-acfr-en.pdf?rev=2d1410c497ab417495239b50e0bd94f1&hash=EE9FA4868252CBB05DBEFCA7DFDFD87D",
+    "seattle": "https://seattle.gov/documents/departments/cityfinance/financialservices/cafr/2024%20annual%20rep%20-%20city%20of%20seattle.pdf",
+    "seattle_2016": "https://www.seattle.gov/documents/Departments/CityFinance/FinancialServices/CAFR/comprehensive-annual-financial-report-2016.pdf",
+    "seattle_2020": "https://www.seattle.gov/documents/Departments/CityFinance/FinancialServices/CAFR/comprehensive-annual-financial-report-2020.pdf"
+  },
+  "full_covers": "Ten-year tables of spending from governmental funds by function, 2015 to 2024, in the 2024 annual reports: Table S-4 for Seattle and Changes in Fund Balances for King County. Seattle's 2015 is from its 2016 report and 2016 to 2020 from its 2020 report, because the table in its 2024 report is a year off from 2021 back. Seattle has no 2021.",
+  "measures": {
+    "audited_spending_by_function": {
+      "basis": "filed_actual",
+      "definition": "Current spending from governmental funds by function, with construction and large purchases on a line of its own. Economic environment is mostly housing, jobs and community development.",
+      "label": "Audited spending by function",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "Current spending from governmental funds by function, with construction and large purchases on a line of its own. Economic environment is mostly housing, jobs and community development. Debt payments are left out."
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers seattle and King County audited yearly reports.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source seattle_king_reports, extract.py."
+}

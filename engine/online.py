@@ -1,0 +1,507 @@
+"""Open the official documents and look for each printed number where proof.json says it is."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
+from pathlib import Path
+
+from engine import documents, download, proof, records, registry, source
+from engine.check import Finding, Result, _hosts_of, _is_official, _number
+
+THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
+MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
+COULD_NOT = "GitHub couldn't open this" if os.environ.get("GITHUB_ACTIONS") else "The checker couldn't open this"
+BY_HAND = "GitHub can't check this file by itself"
+SECOND_LOOK = "Ask somebody for a second look. They open it and compare."
+KINDS = {
+    "proposed": re.compile(r"\b(propos\w*|recommend\w*|request\w*|preliminary)\b", re.I),
+    "approved": re.compile(r"\b(adopted|approved|enacted|authorized)\b", re.I),
+    "happened": re.compile(r"\b(actuals?|audited|unaudited)\b", re.I),
+}
+MEANS = {"enacted_budget": "approved", "proposed_budget": "proposed", "filed_actual": "happened"}
+
+
+def check(result: Result) -> dict:
+    """Add what the documents say to the result's findings. Returns the evidence for the report."""
+    s = result.source
+    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0}
+    if s is None:
+        return evidence
+    file = source.shown(s.folder / "proof.json")
+    say = _Sayer(result, file, s.folder / "proof.json")
+    docs = {str(d.get("id")): d for d in s.proof.get("documents") or [] if isinstance(d, dict) and not download.address_problem(d.get("url"))}
+    with tempfile.TemporaryDirectory() as folder:
+        with ThreadPoolExecutor(4) as pool:
+            opened = dict(zip(docs, pool.map(lambda d: _open(d, Path(folder)), docs.values())))
+        paths = {}
+        for name, (path, level, says, do) in opened.items():
+            evidence["documents"][name] = says or "Opened. The fingerprint matches."
+            evidence["opened"] += path is not None
+            if level:
+                say(level, "document", f'"{name}"', f"{name}: {says}", do)
+            if path:
+                paths[name] = path
+        if not docs:
+            _link(s.meta.get("url"), Path(folder), say, evidence)
+        for n, want in enumerate(result.wants):
+            if want.doc in paths:
+                evidence["lines"][n] = _look(want, paths[want.doc], Path(folder), s, say, evidence)
+        for spec in _replays(s.proof):
+            if spec.get("doc") in paths:
+                _replay(spec, paths[spec["doc"]], Path(folder), result, say, evidence)
+        _entries(s, paths, say)
+        _linked(s, docs, Path(folder), evidence)
+    result.findings.sort(key=lambda f: f.level != "fix")
+    _keep(result, evidence)
+    return evidence
+
+
+class _Sayer:
+    def __init__(self, result, file, path):
+        self.result, self.file, self.path, self.count = result, file, path, {}
+
+    def __call__(self, level, rule, line, says, do):
+        self.count[rule] = self.count.get(rule, 0) + 1
+        if self.count[rule] <= 8:
+            if isinstance(line, str):
+                line = source.line_of(self.path, line)
+            self.result.findings.append(Finding(level, "online-" + rule, self.file, line, says, do))
+
+
+def _open(doc, folder):
+    """The document's file, or None, with what to say about it."""
+    wanted = str(doc.get("sha256") or "").lower()
+    kept = source.CACHE / "documents" / wanted
+    if wanted and kept.is_file():
+        return kept, None, "", ""
+    try:
+        got = download.fetch(doc["url"], folder)
+    except download.CouldNotOpen as error:
+        return _archived(doc, folder, wanted) or (None, "look", f"{COULD_NOT}. {_sentence(error)}",
+                                                  "A person has to open it and look. Some city websites refuse computers.")
+    except download.TooLarge as error:
+        return None, "look", f"{BY_HAND}. {_sentence(error)}", SECOND_LOOK
+    except download.DownloadError as error:
+        return None, "fix", _sentence(error), "Use the official document's own https address."
+    if not wanted:
+        return got.path, "look", f"There is no fingerprint. The contributor says: \"{str(doc.get('changes'))[:200]}\"", "Its numbers were compared with what the address says today."
+    if got.sha256 == wanted:
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(got.path, kept)
+        return kept, None, "", ""
+    found = _archived(doc, folder, wanted)
+    if found:
+        return found
+    if documents.kind(got.path) == "html" and not re.search(r"\.html?$", str(doc["url"])):
+        return None, "look", f"{COULD_NOT}. The site sent a web page instead of the document.", "A person has to open it and look."
+    live = documents.kind(got.path) in ("json", "html")
+    if live and got.size < 20_000 and re.search(rb"X-Amz-|Signature=", got.path.read_bytes()):
+        return None, "look", f"{BY_HAND}. The address answers with another address that only works for a short time.", SECOND_LOOK
+    return got.path, "fix", "The document at this address isn't the one with this fingerprint.", (
+        "If the publisher replaced it, compare the numbers with the new one. Then put its fingerprint in sha256: " + got.sha256
+        + ('. If the address gives a new answer each time, leave sha256 out and say so in "changes"' if live else ""))
+
+
+def _archived(doc, folder, wanted):
+    if not doc.get("archived") or download.address_problem(doc["archived"]):
+        return None
+    url = re.sub(r"(web\.archive\.org/web/\d+)/", r"\1id_/", doc["archived"])
+    try:
+        got = download.fetch(url, folder)
+    except download.DownloadError:
+        return None
+    if wanted and got.sha256 != wanted:
+        return None
+    return got.path, "look", "The document at its official address has changed or didn't open. The archived copy was checked instead.", \
+        "See what the publisher changed."
+
+
+def _sentence(error):
+    text = str(error)
+    return text[:1].upper() + text[1:] + "."
+
+
+def _link(url, folder, say, evidence):
+    if url and not download.address_problem(url):
+        try:
+            download.fetch(url, folder, limit=50_000_000, seconds=30)
+            evidence["opened"] += 1
+        except download.CouldNotOpen as error:
+            say("look", "link", None, f"{COULD_NOT}: {url} {_sentence(error)}", "A person has to open the page and look.")
+        except download.DownloadError as error:
+            say("fix", "link", None, _sentence(error), "Use the official page's own https address.")
+
+
+# One printed number
+
+def _look(want, path, folder, s, say, evidence):
+    """The line of the document that holds this number, or '' with a finding that says what is there instead."""
+    unit = s.measures[want.measure].get("unit", "")
+    try:
+        path, spot = _inside(path, want.spot, folder)
+        if spot.get("cell"):
+            value, row, above = documents.cell(path, str(spot.get("sheet") or ""), str(spot["cell"]))
+            line = "  ".join(v for v in row if v)[:200]
+            header = above
+        elif spot.get("row") and spot.get("column"):
+            value, line = documents.row_value(path, spot)
+            header = []
+        else:
+            return _on_page(want, path, spot, s, say, evidence)
+    except documents.NotThere as error:
+        say("fix", "place", want.line, f"{error}. The proof says {want.printed} is there for \"{want.says}\".",
+            "Say exactly where the number is.")
+        return ""
+    except documents.CannotRead as error:
+        say("look", "unread", want.line, f"{BY_HAND}. {error}, so {want.printed} for \"{want.says}\" wasn't looked for.", SECOND_LOOK)
+        return ""
+    printed = _loose(value)
+    evidence["compared"] += 1
+    mine = proof.printed_number(want.printed)[0]
+    if printed is None or abs(printed - mine) > want.unit / Decimal(str(want.spot.get("times", 1))) / 2:
+        say("fix", "number", want.line, f"The document has {value[:40]!r} at {proof.spot(want.spot)}, and the proof says it prints {want.printed}.",
+            "Open it and copy the number again.")
+        return line
+    wrong = _wrong_year(want, _years_in(" ".join(header[-3:]))) if header else None
+    if wrong:
+        say("fix", "column", want.line, f"{want.printed} is in the column for {wrong}, and the figure says {want.period}.", "Read the next column.")
+    return line[:200]
+
+
+def _loose(value):
+    found = proof.printed_number(value)
+    if found:
+        return found[0]
+    try:
+        return Decimal(str(value).strip())
+    except ArithmeticError:
+        return None
+
+
+def _inside(path, spot, folder):
+    if documents.kind(path) == "zip":
+        name = str(spot.get("file") or "")
+        first = str(spot.get("row") or "").split(" ")[0]
+        if not name and re.search(r"\.\w{2,4}$", first):
+            name, spot = first, {**spot, "row": str(spot["row"])[len(first) + 1:]}
+        return documents.unpack(path, name, folder), spot
+    return path, spot
+
+
+def _spots(text, printed):
+    """Every place a printed number stands by itself in a text: (line number, start, end)."""
+    bare = re.escape(re.sub(r"^[\s$(+-]+|[)\s%-]+$", "", printed))
+    seen = []
+    for n, line in enumerate(text.split("\n")):
+        seen += [(n, m.start(), m.end()) for m in re.finditer(rf"(?<![\d.,]){bare}(?![\d]|[.,]\d)", line)]
+    return seen
+
+
+def _squeeze(text):
+    return re.sub(r"[\W_]+", " ", text).strip().lower()
+
+
+def _on_page(want, path, spot, s, say, evidence):
+    near = str(spot.get("near") or spot.get("says") or "")
+    number = int(spot["page"]) if str(spot.get("page") or "").isdigit() else 0
+    pdf = documents.kind(path) == "pdf"
+    if pdf and not number:
+        raise documents.NotThere("The proof doesn't say which page")
+    text = documents.page(path, number) if pdf else documents.text(path)
+    if len(_squeeze(text)) < 20:
+        raise documents.CannotRead(f"Page {number} is a picture")
+    lines = text.split("\n")
+    evidence["compared"] += 1
+    found = _spots(text, want.printed)
+    best = _nearest(found, lines, near)
+    if best is None:
+        if found:
+            say("fix", "words", want.line, f"{want.printed} is on page {number}, and not beside \"{near}\".",
+                'Put the words from the same row in "near", as the document prints them.')
+            return lines[found[0][0]].strip()[:200]
+        other = next((n for n in (number + 1, number - 1, number + 2, number - 2, number + 3, number - 3)
+                      if pdf and n > 0 and _nearest(_spots(_try_page(path, n), want.printed), _try_page(path, n).split("\n"), near)), None)
+        if other:
+            say("fix", "page", want.line, f"{want.printed} is on page {other}, not page {number}.",
+                f'Write page {other}. Pages count from the first page of the file, not the number printed on the paper.')
+            return ""
+        rows = [line for line in lines if near and _squeeze(near) in _squeeze(line)]
+        there = f" The row \"{near}\" says: {' '.join(rows[0].split())[:160]}" if rows else f" \"{near}\" isn't on that page either." if near else ""
+        say("fix", "number", want.line, f"{want.printed} isn't on page {number}.{there}" if pdf else f"{want.printed} isn't on that page.{there}",
+            "Open the document there and copy the number again.")
+        return " ".join(rows[0].split())[:200] if rows else ""
+    n, start, end = best
+    where = "The page" if not pdf else f"Page {number}"
+    times = Decimal(str(want.spot.get("times", 1)))
+    for words, size, said in ((THOUSANDS, 1000, "thousands"), (MILLIONS, 1_000_000, "millions")):
+        if words.search(text) and times == 1 and s.measures[want.measure].get("unit") == "usd":
+            level = "look" if "times" in want.spot else "fix"
+            say(level, "times", want.line, f"{where} says the numbers are in {said}, and the proof reads {want.printed} as whole dollars.",
+                f'Multiply by {size:,} and put {size} in "times". If this number really is in whole dollars, write "times": 1.')
+            break
+    if not spot.get("column"):
+        _column(want, lines, n, start, end, s, say)
+    elif _squeeze(str(spot["column"])) not in _squeeze(text):
+        say("fix", "column", want.line, f"The column \"{spot['column']}\" isn't on page {number}.", "Copy the heading as printed.")
+    return " ".join(lines[n].split())[:200]
+
+
+def _try_page(path, number):
+    try:
+        return documents.page(path, number)
+    except (documents.NotThere, documents.CannotRead):
+        return ""
+
+
+def _nearest(found, lines, near):
+    """The printed number that shares a line, or almost, with the words beside it."""
+    if not near:
+        return found[0] if found else None
+    want = _squeeze(near)
+    for reach in (0, 1, 2, 3):
+        for spot in found:
+            around = " ".join(lines[max(0, spot[0] - reach):spot[0] + reach + 1])
+            if want in _squeeze(around):
+                return spot
+    return None
+
+
+YEAR = re.compile(r"(?<![\d,.$])(?:FY\s?|')?((?:19|20)\d{2}|(?<=FY)\d{2}|(?<=FY )\d{2}|(?<=')\d{2})(?:\s?[-–/]\s?((?:19|20)?\d{2}))?(?![\d,.]\d|\d)", re.I)
+
+
+def _years_in(text):
+    """[(the years a heading names, where it starts, where it ends, the heading)]"""
+    found = []
+    for m in YEAR.finditer(text):
+        first = int(m[1]) if len(m[1]) == 4 else 2000 + int(m[1])
+        last = first if not m[2] else int(m[2]) if len(m[2]) == 4 else first // 100 * 100 + int(m[2])
+        if 1980 <= first <= 2060 and first <= last <= first + 3:
+            found.append(({first, last}, m.start(), m.end(), m[0]))
+    return found
+
+
+def _period_years(want):
+    parts = [int(p) for p in re.findall(r"\d+", want.period)]
+    first = parts[0]
+    if "-" in want.period and len(parts) == 2 and parts[1] < 100:
+        return {first, first // 100 * 100 + parts[1]}
+    return {first}
+
+
+def _wrong_year(want, headings):
+    """The heading of the column a number is in, when it names only other years."""
+    mine = _period_years(want)
+    if headings and not any(mine & years for years, *_ in headings):
+        return headings[-1][3]
+    return None
+
+
+def _column(want, lines, n, start, end, s, say):
+    """Is the number under a heading for another year, or for a proposal?"""
+    mine, middle = _period_years(want), (start + end) / 2
+    for up in range(n - 1, max(-1, n - 90), -1):
+        headings = _years_in(lines[up])
+        if len(headings) < 2:
+            continue
+        nearest = min(headings, key=lambda h: min(abs((h[1] + h[2]) / 2 - middle), abs(h[2] - end)))
+        gap = min(abs((nearest[1] + nearest[2]) / 2 - middle), abs(nearest[2] - end))
+        if gap > 14:
+            return
+        same = [h for h in headings if mine & h[0]]
+        if same and not mine & nearest[0]:
+            say("fix", "column", want.line, f"{want.printed} is under \"{nearest[3].strip()}\", and the figure says {want.period}.",
+                f"The number for {want.period} is in another column. If this is the right one, copy its heading into \"column\".")
+            return
+        meant = MEANS.get(s.measures[want.measure].get("basis"))
+        if meant and mine & nearest[0]:
+            left, right = nearest[1] - 8, nearest[2] + 8
+            said = " ".join(line[max(0, left):right] for line in lines[max(0, up - 2):up + 3])
+            kinds = {k for k, words in KINDS.items() if words.search(said)}
+            if len(kinds) == 1 and meant not in kinds:
+                words = {"proposed": "a proposal", "approved": "an approved budget", "happened": "what really happened"}
+                say("fix", "kind", want.line, f"{want.printed} is in a column for {words[kinds.pop()]}, and the figure is labeled as {words[meant]}.",
+                    'Read the right column, or change the measure\'s basis. If this is right, copy its heading into "column".')
+        return
+
+
+# A big table, read by us
+
+def _replays(given):
+    spec = given.get("replay")
+    return [r for r in (spec if isinstance(spec, list) else [spec]) if isinstance(r, dict)]
+
+
+def _ids(spec, s):
+    """The publisher's own id for each government, matched to our address."""
+    how = spec.get("matches", "id")
+    states = [s.place] if s.place != "us" else registry.states()
+    found = {}
+    for state in states:
+        for p in registry.places(state.split("/")[0]).values():
+            if spec.get("kind") and p.kind != spec["kind"]:
+                continue
+            if how == "name":
+                keys = [_plain(p.name)]
+            elif how == "aka":
+                keys = [a.split(":")[-1] for a in p.aka]
+            else:
+                keys = [getattr(p, how)] if how in ("id", "census_id", "geoid", "nces_id") else []
+            for key in filter(None, keys):
+                found[key] = None if key in found else p.id
+    return {**{k: v for k, v in found.items() if v}, **(spec.get("places") or {})}
+
+
+def _plain(name):
+    return re.sub(r"^(city|town|village|county) of ", "", " ".join(re.sub(r"[^\w ]", " ", str(name).lower()).split()))
+
+
+def _replay(spec, path, folder, result, say, evidence):
+    s = result.source
+    line = '"replay"'
+    columns = spec.get("columns")
+    if not isinstance(columns, dict) or not columns or not spec.get("id_column"):
+        say("fix", "replay", line, '"replay" needs "id_column" and "columns".', "docs/format.md has an example.")
+        return
+    try:
+        path, _ = _inside(path, spec, folder)
+        times = Decimal(str(spec.get("times", 1)))
+        ids = _ids(spec, s)
+        theirs, unknown, rows = {}, set(), 0
+        for row in documents.table(path, spec):
+            if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
+                continue
+            if not rows:
+                missing = [c for c in [spec["id_column"], *columns.values()] if c not in row]
+                if missing:
+                    raise documents.NotThere(f"The official file has no column called {', '.join(missing)}. It has: {', '.join(sorted(k for k in row if k)[:12])}")
+            rows += 1
+            said = str(row.get(spec["id_column"], "")).strip()
+            if not said:
+                continue
+            place = ids.get(_plain(said) if spec.get("matches") == "name" else said) or ids.get(said)
+            if not place:
+                unknown.add(said)
+                continue
+            period = spec.get("period") or str(spec.get("period_as", "{}")).replace("{}", str(row.get(spec.get("period_column", ""), "")).strip())
+            for target, column in columns.items():
+                value = _loose(row.get(column, ""))
+                if value is None:
+                    continue
+                measure, _, category = target.partition("/")
+                key = (place, measure, category, period)
+                if key in theirs and not spec.get("adds"):
+                    raise documents.NotThere(f"The official file has two rows for {place}, {period}. Say which with \"where\", or \"adds\": true to add them up")
+                theirs[key] = theirs.get(key, Decimal(0)) + value * times
+    except documents.NotThere as error:
+        say("fix", "replay", line, f"{error}.", 'Correct "replay" in proof.json.')
+        return
+    except (documents.CannotRead, ValueError, ArithmeticError) as error:
+        say("look", "replay", line, f"{BY_HAND}. {error}.", SECOND_LOOK)
+        return
+    covered = {(k[1], k[2], k[3]) for k in theirs}
+    ours = {(k[0], k[1], k[2], k[4]): v for k, v in result.values.items()}
+    if not ours:    # The check doesn't hold a national file's rows, so read the ones this table covers again.
+        ours = {(r["place"], r["measure"], r["category"], r["period"]): (r["value"], r.line, r["status"])
+                for r in source.rows(s.folder, s.meta) if (r["measure"], r["category"], r["period"]) in covered}
+    at = source.shown(s.folder / "figures.csv")
+    wrong = []
+    for key, (value, number, _) in ours.items():
+        if key[1:] not in covered:
+            continue
+        evidence["replayed"] += 1
+        if key not in theirs:
+            wrong.append((number, f"{key[0]}, {key[3]}: the official file has no number for this row.", "Take the row out, or correct the place."))
+        elif abs(_number(value) - theirs[key]) > max(Decimal("0.5") * times if times > 1 else Decimal("0.01"), abs(theirs[key]) / 10**9):
+            other = next((k[0] for k, v in theirs.items() if k[1:] == key[1:] and v == _number(value) and k[0] != key[0]), None)
+            hint = f" {value} belongs to {other}. The two may be swapped." if other else ""
+            wrong.append((number, f"{key[0]}, {key[2] or 'total'}, {key[3]}: the official file says {theirs[key].normalize():f}, and figures.csv says {value}.{hint}",
+                          "Copy it again from the official file."))
+    for number, says, do in wrong[:8]:
+        result.findings.append(Finding("fix", "online-replay", at, number, says, do))
+    if len(wrong) > 8:
+        result.findings.append(Finding("fix", "online-replay", at, None, f"{len(wrong) - 8:,} more rows don't match the official file.", "Fix how the file was read, then make figures.csv again."))
+    left = [k for k in theirs if k not in ours]
+    if left:
+        say("look", "replay-left", line, f"The official file has {len(left):,} numbers that aren't in figures.csv, such as {left[0][0]}, {left[0][3]}.", 'Add them, or say why in "leaves_out".')
+    if unknown:
+        say("look", "replay-unknown", line, f"{len(unknown):,} names in the official file match no government here, such as {sorted(unknown)[0][:60]!r}.",
+            'Match them in "places", or say in "leaves_out" that they are missing.')
+
+
+# Dated items
+
+def _entries(s, paths, say):
+    told = {}
+    for row in s.entries[:400]:
+        path = paths.get(row["doc"])
+        if not path:
+            continue
+        if path not in told:
+            try:
+                told[path] = _squeeze(documents.text(path))
+            except documents.CannotRead as error:
+                told[path] = None
+                say("look", "unread", f'"{row["doc"]}"', f"{BY_HAND}. {error}, so its entries weren't looked for.", SECOND_LOOK)
+        words = told[path]
+        if words is None:
+            continue
+        looked = [row["text"]] if row["record"] == "officials" else [row["id"], row["title"]]
+        if not any(w and _squeeze(w) in words for w in looked):
+            level = "fix" if row["record"] == "officials" else "look"
+            say(level, "entry", None, f"entries.csv, line {row.line}: the document {row['doc']} doesn't have these words in it.",
+                "Copy the name or title as the document prints it.")
+
+
+def _linked(s, docs, folder, evidence):
+    """Does the government's own website link to a host that isn't a government address?"""
+    place = registry.place(s.place) if s.place else None
+    hosts = _hosts_of(place)
+    if not place or not place.website:
+        return
+    for name, doc in docs.items():
+        host = re.sub(r"^https://(?:www\.)?|[/?#].*$", "", doc["url"].lower())
+        if _is_official(host, hosts):
+            continue
+        try:
+            home = download.fetch(re.sub(r"^http:", "https:", place.website.lower()), folder, limit=5_000_000, seconds=15)
+        except download.DownloadError:
+            return
+        if host in home.path.read_text(encoding="utf-8", errors="replace").lower():
+            evidence["documents"][name] += f" {place.website} links to {host}."
+
+
+# What the report shows later
+
+def _mark(folder):
+    digest = hashlib.sha256()
+    for name in ("proof.json", "figures.csv", "figures.csv.gz", "entries.csv"):
+        path = folder / name
+        digest.update(name.encode() + (path.read_bytes() if path.is_file() else b""))
+    return digest.hexdigest()
+
+
+def _keep(result, evidence):
+    path = source.CACHE / "evidence" / (_mark(result.source.folder) + ".json")
+    found = [f.__dict__ for f in result.findings if f.rule.startswith("online-")]
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({**evidence, "findings": found}), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def kept(result: Result) -> dict | None:
+    """What the last online check of exactly these files found, or None."""
+    path = source.CACHE / "evidence" / (_mark(result.source.folder) + ".json")
+    if not path.is_file():
+        return None
+    seen = json.loads(path.read_text(encoding="utf-8"))
+    seen["lines"] = {int(k): v for k, v in seen["lines"].items()}
+    result.findings += [Finding(**f) for f in seen.pop("findings")]
+    result.findings.sort(key=lambda f: f.level != "fix")
+    return seen

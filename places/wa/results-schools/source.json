@@ -1,0 +1,70 @@
+{
+  "covers": "All students statewide and in school finance districts. Four-year graduation, regular attendance and Smarter Balanced scores.",
+  "data_through": "2025-26",
+  "leaves_out": "No masked or bounded rates, alternate tests, separate colleges or educational service districts. No spring 2020 test. Fall 2021 appears as 2020-21.",
+  "notes_urls": [
+    "https://data.wa.gov/api/views/5pzm-ence/files/3bff989c-a29b-4bbc-975f-769bef6ae2e4?download=true&filename=ReportCardDataNotes.xlsx",
+    "https://data.wa.gov/api/views/9fjj-2374/files/a3fd4b45-9407-42f0-bfad-40f0f93d71d5?download=true&filename=2026-report-card-assessment-change-qa.pdf"
+  ],
+  "publisher": "Washington Office of Superintendent of Public Instruction",
+  "title": "Washington State Report Card",
+  "url": "https://data.wa.gov/d/9fjj-2374",
+  "urls": [
+    "https://data.wa.gov/resource/7a92-jdsy.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+gradelevel%3D%27All+Grades%27+AND+testadministration%3D%27SBAC%27+AND+testsubject+in%28%27ELA%27%2C%27Math%27%29&%24limit=50000",
+    "https://data.wa.gov/resource/6rue-47ak.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+gradelevel%3D%27All+Grades%27+AND+testadministration%3D%27SBAC%27+AND+testsubject+in%28%27ELA%27%2C%27Math%27%29&%24limit=50000",
+    "https://data.wa.gov/resource/5ch8-ymne.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+gradelevel%3D%27All+Grades%27+AND+testadministration%3D%27SBAC%27+AND+testsubject+in%28%27ELA%27%2C%27Math%27%29&%24limit=50000",
+    "https://data.wa.gov/resource/9fjj-2374.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+gradelevel%3D%27All+Grades%27+AND+testadministration%3D%27SBAC%27+AND+testsubject+in%28%27ELA%27%2C%27Math%27%29&%24limit=50000",
+    "https://data.wa.gov/resource/9dvy-pnhx.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+cohort%3D%27Four+Year%27&%24limit=50000",
+    "https://data.wa.gov/resource/i23g-ymbg.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+cohort%3D%27Four+Year%27&%24limit=50000",
+    "https://data.wa.gov/resource/kigx-4b2d.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+cohort%3D%27Four+Year%27&%24limit=50000",
+    "https://data.wa.gov/resource/76iv-8ed4.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+cohort%3D%27Four+Year%27&%24limit=50000",
+    "https://data.wa.gov/resource/isxb-523t.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+cohort%3D%27Four+Year%27&%24limit=50000",
+    "https://data.wa.gov/resource/j8mi-eris.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+cohort%3D%27Four+Year%27&%24limit=50000",
+    "https://data.wa.gov/resource/a8jp-e4w6.csv?%24where=organizationlevel+in%28%27State%27%2C%27District%27%29+AND+studentgroup%3D%27All+Students%27+AND+gradelevel%3D%27All+Grades%27+AND+measure%3D%27Regular+Attendance%27&%24limit=50000"
+  ],
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "measures": {
+    "student_ela": {
+      "basis": "context",
+      "definition": "English language arts Smarter Balanced, all grades, all students. Percent meeting standard among students tested. The tested-only field excludes prior passes through 2016-17.",
+      "label": "Meeting standard in English",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools",
+      "full_definition": "English language arts Smarter Balanced, all grades, all students. Percent meeting standard among students tested. The tested-only field excludes prior passes through 2016-17. OSPI then reports the consistent grade level or above rate including previous passes. Excludes alternate tests. Participation matters."
+    },
+    "student_math": {
+      "basis": "context",
+      "definition": "Math Smarter Balanced, all grades, all students. Percent meeting standard among students tested. The tested-only field excludes prior passes through 2016-17.",
+      "label": "Meeting standard in math",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools",
+      "full_definition": "Math Smarter Balanced, all grades, all students. Percent meeting standard among students tested. The tested-only field excludes prior passes through 2016-17. OSPI then reports the consistent grade level or above rate including previous passes. Excludes alternate tests. Participation matters."
+    },
+    "student_graduation": {
+      "basis": "context",
+      "definition": "Percent graduating within four years of starting grade nine. OSPI adjusts the cohort for transfers.",
+      "label": "Graduating in four years",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools",
+      "same_as": "results/graduation"
+    },
+    "student_attendance": {
+      "basis": "context",
+      "definition": "Percent averaging fewer than two full-day absences per month enrolled. OSPI includes excused and unexcused absences.",
+      "label": "Attending regularly",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools",
+      "full_definition": "Percent averaging fewer than two full-day absences per month enrolled. OSPI includes excused and unexcused absences. The usual window is September 1 to June 1 for students enrolled at least 90 calendar days."
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers washington State Report Card.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source student_results, extract.py."
+}

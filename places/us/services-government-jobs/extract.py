@@ -1,3 +1,4 @@
+import os
 import csv
 import gzip
 import hashlib
@@ -14,8 +15,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REGISTRY = HERE.parents[2] / "registry"
 BASE = "https://www2.census.gov/programs-surveys/"
-CACHE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/civic-work/vision/work/census/jobs")
-OUTPUT = Path("/tmp/civic-work/vision/cache") / HERE.name
+KEPT = Path(os.environ.get("CIVIC_CACHE") or Path.home() / ".cache" / "civic")
+CACHE = Path(sys.argv[1]) if len(sys.argv) > 1 else KEPT / "downloads" / HERE.name
+OUTPUT = KEPT / HERE.name
 HEADER = "place,measure,category,period_type,period,value,status,through,doc".split(",")
 PURPOSE = {
     "12": "Schools",
@@ -47,7 +49,7 @@ PURPOSE = {
 
 
 def fetch(proof, key, rel):
-    CACHE.mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = CACHE / rel.split("/")[-1]
     url = BASE + rel
     if not path.exists():

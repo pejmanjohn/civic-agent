@@ -56,7 +56,7 @@ git switch -c add/<place>/<record>        for example add/id/boise/budget
 
 Name the folder after the record: `budget`, not `adopted-budget-2027`. That way two people adding the same thing find each other. Next year's numbers go in the same folder.
 
-Fill in `source.json`, run `./civic check <place>/<record>`, then commit, push to their fork, and open a **draft** pull request. Check before you push, every time. Anything you push is public at once.
+`new` makes the folder with one file, `source.json`. Fill it in, run `./civic check <place>/<record>`, then commit, push to their fork, and open a **draft** pull request. Check before you push, every time. Anything you push is public at once.
 
 The map now shows that someone is on it. A draft that sits still for seven days stops counting, so nobody blocks anybody.
 
@@ -64,7 +64,14 @@ The map now shows that someone is on it. A draft that sits still for seven days 
 
 ## 5. Get the numbers
 
-Save the official file outside the repository. Then make `figures.csv` (numbers) or `entries.csv` (dated items such as votes and meetings). [docs/format.md](../../docs/format.md) has every column.
+Save the official file outside the repository. Then get the empty files to fill:
+
+```
+./civic new <place>/<record> --numbers      figures.csv and proof.json
+./civic new <place>/<record> --entries      entries.csv and proof.json, for votes, meetings and officials
+```
+
+[docs/format.md](../../docs/format.md) has every column.
 
 - Copy numbers as printed. Turn "in thousands" into whole dollars, and say so in `proof.json`.
 - Use the publisher's own categories, in plain words. Leave a blank as a blank. It is not a zero.
@@ -74,7 +81,7 @@ Save the official file outside the repository. Then make `figures.csv` (numbers)
 
 ## 6. Prove it
 
-Fill in `proof.json` with the document, its fingerprint, at least two totals the government printed, and five single figures from different parts of the document.
+Fill in `proof.json` with the document, its fingerprint (`./civic fingerprint <file>`), at least two totals the government printed, and five single figures from different parts of the document.
 
 ```
 ./civic check <place>/<record>
@@ -97,7 +104,7 @@ Then have them read three numbers from the document themselves:
 ./civic verify <place>/<record>
 ```
 
-It picks figures from different pages, gives you the link, the page and the name of the row, and keeps our number hidden. Ask what they see, then type in their answer. If it differs, find out why before going on. If they don't want to do this, that's fine. Say in the pull request that nobody read the numbers by hand.
+It picks figures from different pages, gives you the link, the page and the name of the row, and keeps our number hidden. Ask what they see. Then run it again with what they said: `--answers "105,117,980" "83,895,266" "20,164,159"`. If one differs, find out why before going on. If they don't want to do this, that's fine. Say in the pull request that nobody read the numbers by hand.
 
 Last, read them the title, what it covers and what it leaves out, and ask: would your neighbor understand this?
 
@@ -119,4 +126,4 @@ Tell the person what happens next: machines check it again, a person reads it, a
 | The site blocks you, or needs a login | Don't go around it. Add the link only, and say so in `leaves_out` |
 | The PDF is a scan | Say so. Read only the pages you can prove, and have the person read more of them |
 | The document changed since last time | Keep the old figures, add the new ones, and note it in `notes.json` |
-| This government doesn't do that job | Say who does: `./civic new` asks for it. "Boise does not run a jail. Ada County does." is a useful answer |
+| This government doesn't do that job | Say so: `"none"` and `"see"` in `source.json`. "Boise does not run a jail. Ada County does." is a useful answer |

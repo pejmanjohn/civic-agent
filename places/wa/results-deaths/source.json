@@ -1,0 +1,49 @@
+{
+  "covers": "Homicide and drug overdose deaths of Washington residents from 2019 to 2024, and in the latest 12 months.",
+  "data_through": "2026-07",
+  "leaves_out": "Overdoses that people survived, and visitors who died here. The calendar year 2025 is not in this file yet.",
+  "publisher": "US Centers for Disease Control and Prevention",
+  "title": "Mapping Injury, Overdose, and Violence, by state",
+  "url": "https://data.cdc.gov/d/fpsi-y8tj",
+  "retrieved": "2026-12-23",
+  "updates": "Monthly",
+  "measures": {
+    "deaths_homicide": {
+      "basis": "context",
+      "definition": "Washington residents, from death certificates. Calendar years.",
+      "label": "Deaths by homicide",
+      "unit": "people",
+      "record": "results",
+      "topic": "health"
+    },
+    "deaths_homicide_latest": {
+      "basis": "context",
+      "definition": "Washington residents, from death certificates. The 12 months ending with the month in data_through. Provisional, and usually revised upward. Never put it on a line with calendar years.",
+      "label": "Deaths by homicide in the latest 12 months",
+      "unit": "people",
+      "record": "results",
+      "topic": "health"
+    },
+    "deaths_overdose": {
+      "basis": "context",
+      "definition": "Washington residents, from death certificates. Calendar years.",
+      "label": "Drug overdose deaths",
+      "unit": "people",
+      "record": "results",
+      "topic": "health"
+    },
+    "deaths_overdose_latest": {
+      "basis": "context",
+      "definition": "Washington residents, from death certificates. The 12 months ending with the month in data_through. Provisional, and usually revised upward. Never put it on a line with calendar years.",
+      "label": "Drug overdose deaths in the latest 12 months",
+      "unit": "people",
+      "record": "results",
+      "topic": "health"
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers mapping Injury, Overdose, and Violence, by state.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source deaths_by_cause, extract.py."
+}

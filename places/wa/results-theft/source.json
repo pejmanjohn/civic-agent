@@ -1,0 +1,43 @@
+{
+  "covers": "Kinds of theft, and the share of reported crimes that police solved, for the whole state from 2019 to 2025.",
+  "data_through": "2025",
+  "leaves_out": "Single cities. Thefts nobody reported, including shoplifting that stores did not report.",
+  "publisher": "Washington Association of Sheriffs and Police Chiefs",
+  "reports": {
+    "2019": "https://www.waspc.org/assets/CJIS/Crime%20in%20Washington%202019-small_111620.pdf",
+    "2020": "https://www.waspc.org/assets/CJIS/Crime%20In%20Washington%202020-small.pdf",
+    "2021": "https://www.waspc.org/assets/CJIS/Crime%20in%20Washington%202021-%20small2.pdf",
+    "2022": "https://www.waspc.org/assets/Crime%20in%20Washington%202022-compressed.pdf%2007-2023.pdf",
+    "2023": "https://www.waspc.org/assets/Crime%20in%20Washington%202023-compressed.pdf",
+    "2024": "https://waspc.memberclicks.net/assets/CJIS/2024%20Crime%20in%20Washington-compressed%208-2025.pdf",
+    "2025": "https://www.waspc.org/assets/CJIS/2025%20Crime%20in%20Washington-compressed.pdf"
+  },
+  "title": "Crime in Washington, statewide pages",
+  "url": "https://www.waspc.org/crime-statistics-reports",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "measures": {
+    "crime_state_theft": {
+      "basis": "context",
+      "definition": "From the statewide pages of the yearly report. They cover the agencies that reported, and some sent less than a full year. Theft leaves out burglary and stolen cars.",
+      "label": "Thefts reported in Washington, by kind",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "crime_state_solved": {
+      "basis": "context",
+      "definition": "From the statewide pages of the yearly report. They cover the agencies that reported, and some sent less than a full year. The report says cleared.",
+      "label": "Share of reported crimes that police solved",
+      "unit": "percent",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "From the statewide pages of the yearly report. They cover the agencies that reported, and some sent less than a full year. The report says cleared. Police made an arrest, or knew who did it but could not arrest them for a reason outside their control. Crimes against property include vandalism and fraud. A case solved now can be from an earlier year."
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers crime in Washington, statewide pages.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source crime_state_table, extract.py."
+}

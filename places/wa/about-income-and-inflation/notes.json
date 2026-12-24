@@ -1,0 +1,1322 @@
+[
+  {
+    "category": "",
+    "kind": "other",
+    "note": "BLS did not publish October 2025 during the federal funding lapse. This is BLS's own annual average.",
+    "period": "2025",
+    "place": "wa",
+    "measure": "cpi_us"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "BLS did not publish October 2025 during the federal funding lapse. This is BLS's own annual average.",
+    "period": "2025",
+    "place": "wa",
+    "measure": "cpi_seattle"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1970",
+    "place": "wa/ocean-shores",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1969-70",
+    "place": "wa/ocean-shores",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1971",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1970-71",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1971",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1970-71",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1972",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1971-72",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1972",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1971-72",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1973",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1972-73",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1973",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1972-73",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1974",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1973-74",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1974",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1973-74",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1975",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1974-75",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1975",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1974-75",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1976",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1975-76",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1976",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1975-76",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1977",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1976-77",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1977",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1976-77",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1978",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1977-78",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1978",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1977-78",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1979",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1978-79",
+    "place": "wa/federal-way",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "FY1979",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "The OFM archive shows zero for this city. Leave this figure out of trends and per-person calculations.",
+    "period": "1978-79",
+    "place": "wa/mill-creek",
+    "measure": "population_april"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "BLS did not publish October 2025. For FY2026 and school year 2025-26, multiply the previous full year's index by the ratio of the two years' averages for the same 11 published months, excluding October in both. These provisional comparisons use no estimate for October.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "cpi_us"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "BLS did not publish October 2025. For FY2026 and school year 2025-26, multiply the previous full year's index by the ratio of the two years' averages for the same 11 published months, excluding October in both. These provisional comparisons use no estimate for October.",
+    "period": "2025-26",
+    "place": "wa",
+    "measure": "cpi_us"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "BLS did not publish October 2025. For FY2026 and school year 2025-26, multiply the previous full year's index by the ratio of the two years' averages for the same 5 published months, excluding October in both. These provisional comparisons use no estimate for October.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "cpi_seattle"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "BLS did not publish October 2025. For FY2026 and school year 2025-26, multiply the previous full year's index by the ratio of the two years' averages for the same 5 published months, excluding October in both. These provisional comparisons use no estimate for October.",
+    "period": "2025-26",
+    "place": "wa",
+    "measure": "cpi_seattle"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "BLS has no annual entries here from 1987 through 1996. Area definitions and collection intervals have changed.",
+    "period": "1997",
+    "place": "wa",
+    "measure": "cpi_seattle"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/adams-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/adams-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/adams-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/asotin-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/asotin-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/asotin-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/benton-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/benton-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/benton-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/chelan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/chelan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/chelan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/clallam-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/clallam-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/clallam-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/clark-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/clark-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/clark-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/columbia-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/columbia-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/columbia-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/cowlitz-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/cowlitz-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/cowlitz-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/douglas-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/douglas-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/douglas-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/ferry-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/ferry-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/ferry-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/franklin-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/franklin-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/franklin-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/garfield-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/garfield-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/garfield-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/grant-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/grant-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/grant-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/grays-harbor-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/grays-harbor-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/grays-harbor-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/island-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/island-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/island-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/jefferson-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/jefferson-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/jefferson-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/king-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/king-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/king-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/kitsap-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/kitsap-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/kitsap-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/kittitas-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/kittitas-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/kittitas-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/klickitat-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/klickitat-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/klickitat-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/lewis-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/lewis-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/lewis-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/lincoln-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/lincoln-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/lincoln-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/mason-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/mason-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/mason-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/okanogan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/okanogan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/okanogan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/pacific-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/pacific-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/pacific-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/pend-oreille-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/pend-oreille-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/pend-oreille-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/pierce-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/pierce-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/pierce-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/san-juan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/san-juan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/san-juan-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/skagit-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/skagit-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/skagit-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/skamania-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/skamania-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/skamania-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/snohomish-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/snohomish-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/snohomish-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/spokane-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/spokane-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/spokane-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/stevens-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/stevens-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/stevens-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/thurston-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/thurston-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/thurston-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/wahkiakum-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/wahkiakum-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/wahkiakum-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/walla-walla-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/walla-walla-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/walla-walla-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/whatcom-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/whatcom-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/whatcom-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/whitman-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/whitman-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/whitman-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa/yakima-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa/yakima-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa/yakima-county",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures.",
+    "period": "2024",
+    "place": "wa",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "This is Washington OFM's model estimate. The Census Bureau publishes separate one-year survey and small-area figures. OFM used a smoothed ridge model for 2025.",
+    "period": "2025",
+    "place": "wa",
+    "measure": "median_household_income"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "OFM changed from a decennial census reference series to ACS and SAIPE estimates. Do not interpret the change across 2010 as income growth.",
+    "period": "2011",
+    "place": "wa",
+    "measure": "median_household_income"
+  }
+]

@@ -20,6 +20,7 @@ You are probably here because a person asked you to add their town. Read this pa
 ./civic new id/boise/budget     start a folder
 ./civic check id/boise/budget   everything a machine can check, in about a second
 ./civic check --online …        also opens the official documents and finds each number
+./civic check --changed         checks what you changed, and that you changed nothing else
 ./civic preview id/boise        the page as it will look
 ./civic verify id/boise/budget  asks the person for numbers from the document, hiding ours
 ./civic report id/boise/budget  your figures beside the document, for the pull request

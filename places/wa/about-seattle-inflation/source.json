@@ -1,0 +1,26 @@
+{
+  "covers": "How fast ten kinds of everyday costs rose in the Seattle area, 2018 to 2025.",
+  "data_through": "2025",
+  "leaves_out": "The rest of Washington, which BLS does not survey by itself. BLS published no full-year 2025 figure for electricity and natural gas, and stopped publishing car insurance for the area.",
+  "publisher": "US Bureau of Labor Statistics",
+  "title": "Consumer prices in the Seattle area, by kind of cost",
+  "url": "https://downloadt.bls.gov/pub/time.series/cu/cu.data.10.OtherWest",
+  "retrieved": "2026-12-23",
+  "updates": "Every month or every second month, with yearly averages in January",
+  "measures": {
+    "seattle_costs": {
+      "basis": "context",
+      "definition": "BLS consumer price index, all urban consumers, Seattle-Tacoma-Bellevue, not seasonally adjusted, yearly averages. The empty category is all items.",
+      "label": "What everyday things cost in the Seattle area",
+      "unit": "index",
+      "record": "about",
+      "topic": "general",
+      "full_definition": "BLS consumer price index, all urban consumers, Seattle-Tacoma-Bellevue, not seasonally adjusted, yearly averages. The empty category is all items. Series CUURS49D followed by SA0 (all items), SEFV (Eating out), SETB01 (Gasoline), SAH1 (Housing), SAH3 (Furniture and household supplies), SAF11 (Groceries), SAR (Recreation), SAM (Medical care), SETA01 (New cars and trucks), SAE (School, phones and internet), SAA (Clothing). Housing is BLS shelter: rent, and what homeowners would pay to rent their own home. It leaves out energy and furniture. Compare a category with itself over time. Never compare the levels of two categories."
+    }
+  },
+  "records": [
+    "about"
+  ],
+  "beside": "Alongside wa/about-pay, this source covers consumer prices in the Seattle area, by kind of cost.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source seattle_costs, extract.py."
+}

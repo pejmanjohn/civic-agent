@@ -1,0 +1,119 @@
+{
+  "covers": "State project workbooks for the years ending June 2019 and June 2026. People homeless during the years ending June 2024 and June 2025. Needs of adults in January 2026 and of single adults from 2019 to 2023.",
+  "data_through": "2026-06-30",
+  "leaves_out": "People who never use a program or public aid. What each organization spent on its own offices is not reported.",
+  "publisher": "Washington State Departments of Commerce and Social and Health Services, and the State Auditor",
+  "title": "Homeless programs and people's needs in Washington",
+  "url": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_2669758429678",
+  "urls": {
+    "audit": "https://sao.wa.gov/wp-content/uploads/Tabs/PerformanceAudit/PA_Contracted_Homeless_Services_ar-1031310.pdf",
+    "january_2026": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661198671345",
+    "needs": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=ww7rgnbw493crqla1a679nvql3izi83w&file_id=f_1965365514043",
+    "projects_2019": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1700357639487",
+    "projects_2026": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_2669758429678",
+    "year_2024": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_1931356991833",
+    "year_2025": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2169480594415"
+  },
+  "retrieved": "2026-12-24",
+  "updates": "Annual",
+  "measures": {
+    "homeless_streams": {
+      "basis": "filed_actual",
+      "definition": "Operating and service dollars by funding column in the state's project workbook. Column names changed between 2019 and 2026, and counties choose the column.",
+      "label": "Homelessness money by program that paid",
+      "unit": "usd",
+      "record": "services",
+      "topic": "homelessness"
+    },
+    "homeless_streams_outside_king": {
+      "basis": "filed_actual",
+      "definition": "The same columns without projects in King County.",
+      "label": "Homelessness money by program that paid, outside King County",
+      "unit": "usd",
+      "record": "services",
+      "topic": "homelessness"
+    },
+    "homeless_beds": {
+      "basis": "count",
+      "definition": "Total Project Beds in the state's project workbook, by project type. Includes projects that reported no dollars. Rapid rehousing beds are rentals in use, not buildings.",
+      "label": "Beds in homeless programs by type",
+      "unit": "people",
+      "record": "services",
+      "topic": "homelessness"
+    },
+    "homeless_beds_outside_king": {
+      "basis": "count",
+      "definition": "The same without projects in King County.",
+      "label": "Beds in homeless programs outside King County by type",
+      "unit": "people",
+      "record": "services",
+      "topic": "homelessness"
+    },
+    "homeless_shelter_bed_cost": {
+      "basis": "filed_actual",
+      "definition": "Operating dollars divided by Total Project Beds, only for emergency shelter projects that reported both. Many projects report one without the other, so do not divide the two totals.",
+      "label": "Shelter spending for each bed, outside King County",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "homelessness"
+    },
+    "homeless_people_served": {
+      "basis": "count",
+      "definition": "People Served in the state's project workbook. One person can be counted in several projects.",
+      "label": "People served by type of program",
+      "unit": "people",
+      "record": "services",
+      "topic": "homelessness"
+    },
+    "homeless_agencies": {
+      "basis": "filed_actual",
+      "definition": "Operating dollars by agency as named in the state's workbook, for agencies with at least $30 million. Some appear under several names, so each amount is a minimum.",
+      "label": "Homelessness money by organization that ran the project",
+      "unit": "usd",
+      "record": "services",
+      "topic": "homelessness"
+    },
+    "homeless_over_year": {
+      "basis": "count",
+      "definition": "State yearly snapshot, Table 1, homeless only.",
+      "label": "People homeless at some point in the year",
+      "unit": "people",
+      "record": "services",
+      "topic": "homelessness",
+      "full_definition": "State yearly snapshot, Table 1, homeless only. People recorded outside or in emergency shelter in at least one month, from Medicaid, food and cash aid and homeless service records, with their household. New means not recorded as homeless at any time in the year before."
+    },
+    "homeless_audited_programs": {
+      "basis": "count",
+      "definition": "State Auditor, Contracted Homeless Services, Exhibit 11. Programs, not people.",
+      "label": "Homeless programs that kept missing their targets",
+      "unit": "people",
+      "record": "audits",
+      "topic": "homelessness",
+      "full_definition": "State Auditor, Contracted Homeless Services, Exhibit 11. Programs, not people. Programs in Seattle, Spokane, Snohomish County and Yakima County that consistently missed targets, and how many of them the government took corrective action on."
+    },
+    "homeless_adult_needs": {
+      "basis": "count",
+      "definition": "State snapshot for January 2026, Table 2. Adults 18 and older recorded as homeless or unstably housed. A condition comes from up to 36 months of diagnoses, prescriptions, treatment or arrests.",
+      "label": "Adults without stable housing, by health condition",
+      "unit": "people",
+      "record": "services",
+      "topic": "homelessness",
+      "full_definition": "State snapshot for January 2026, Table 2. Adults 18 and older recorded as homeless or unstably housed. A condition comes from up to 36 months of diagnoses, prescriptions, treatment or arrests. People can have both."
+    },
+    "homeless_single_adults": {
+      "basis": "count",
+      "definition": "State study of single adults on Medicaid, RDA Report 11.277. The model puts each person in one group from health and justice records. Few recorded needs can also mean needs nobody has recorded.",
+      "label": "Single adults homeless during the year, by kind of need",
+      "unit": "people",
+      "record": "services",
+      "topic": "homelessness"
+    }
+  },
+  "records": [
+    "services",
+    "spending",
+    "audits"
+  ],
+  "beside": "Alongside wa/services-city-cameras, this source covers homeless programs and people's needs in Washington.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source homeless_results, extract.py."
+}

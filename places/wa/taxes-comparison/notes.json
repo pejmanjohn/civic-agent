@@ -1,0 +1,26 @@
+[
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Table 6 gives the long series. Table 3 reports a different combined rank.",
+    "period": "FY2013",
+    "place": "wa",
+    "measure": "tax_rank_per_1000_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Table 6 gives the long series. Table 3 reports a different combined rank.",
+    "period": "FY2018",
+    "place": "wa",
+    "measure": "tax_rank_per_1000_income"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Table 6 gives the long series. Table 3 reports a different combined rank.",
+    "period": "FY2020",
+    "place": "wa",
+    "measure": "tax_rank_per_1000_income"
+  }
+]

@@ -1,0 +1,153 @@
+{
+  "calendar": "https://www.sos.wa.gov/elections/data-research/election-data-and-maps/election-results-and-voters-pamphlets",
+  "covers": "District requests in the OSPI history from February 2010 through April 2026, then August and November results. Each repeat attempt counts separately.",
+  "data_through": "2026-11-03",
+  "dates": {
+    "2011-08-17": "2011-08-16",
+    "2012-04-14": "2012-04-17",
+    "2012-08-01": "2012-08-07",
+    "2013-11-02": "2013-11-05",
+    "2014-02-12": "2014-02-11",
+    "2019-04-02": "2019-04-23"
+  },
+  "history": "https://ospi.k12.wa.us/safs-data-files",
+  "law": "Voters approved HJR 4204 on November 6, 2007. School levies changed from the 60% rule to a simple majority without a turnout minimum. Throughout this series, excess-tax bonds require at least 60% and turnout of at least 40% of the last general state election.",
+  "leaves_out": "Not a complete canvass. OSPI percentages are used when no vote match is available. Bond validation turnout was not independently verified statewide. Missing districts and ballots are not zeros. Requested amounts are neither collections nor spending.",
+  "publisher": "Washington OSPI and Secretary of State, county election returns",
+  "rules": [
+    "https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.056",
+    "https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.053",
+    "https://leg.wa.gov/state-laws-and-rules/washington-state-constitution/?section=dbfbe753-d62b-45a4-b6a5-92322f340d19"
+  ],
+  "title": "School levies and bonds on the ballot",
+  "turnout": [
+    "https://kingcounty.gov/en/dept/elections/results/2019/february-special",
+    "https://aqua.kingcounty.gov/elections/2019/feb-special/results.pdf"
+  ],
+  "types": {
+    "BO": "Bond",
+    "CP": "Capital levy",
+    "ENRICH": "Enrichment levy",
+    "M&O": "Maintenance and operations levy",
+    "TVF": "School vehicle levy"
+  },
+  "url": "https://ospi.k12.wa.us/policy-funding/school-apportionment/levy-data-tools-and-election-results-data",
+  "retrieved": "2026-12-23",
+  "updates": "After each election. Reconcile new district contests and the history overlap.",
+  "publications": {
+    "apr26": {
+      "rows": 28,
+      "sha256": "23a20848f34594efc449333eb61afe3f5f3a0512d714e700874ca37974292dec",
+      "sheets": [
+        "Elections",
+        "Comments",
+        "Summary"
+      ],
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-05/electiontotalsallapril2026.xlsx"
+    },
+    "august": {
+      "rows": 14,
+      "sha256": "2bc2a60343d8a54b44da12a160512e380ca5d0e7eea9a638f2e4cd9e1c8d94a4",
+      "sheets": [
+        "Elections",
+        "Comments",
+        "Summary"
+      ],
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-08/finalaugust2026electionresults.xlsx"
+    },
+    "feb18": {
+      "rows": 0,
+      "sha256": "7f4e95113a2a5b6353fa6328fd6322630d261e7002be6e011d5324a887df1930",
+      "sheets": [
+        "Summary",
+        "M&O",
+        "Bonds",
+        "Capital",
+        "Transp."
+      ],
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/februaryunofficial2018.xlsx"
+    },
+    "feb26": {
+      "rows": 617,
+      "sha256": "5fb08a820d0c03abf28347836eeb0e53c5b3a1f1f6121192eb9de6237c4c0302",
+      "sheets": [
+        "Elections",
+        "Comments",
+        "Summary"
+      ],
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-02/electiontotalsallfeb2026.xlsx"
+    },
+    "history": {
+      "rows": 8466,
+      "sha256": "552528454e0bdff7735f721fc3bdb440344e61b3b81fb672038b1876bcdfc224",
+      "sheets": [
+        "2010-2026 Election"
+      ],
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/2010to2022levyelectionforposting.xlsx"
+    },
+    "november": {
+      "rows": 79,
+      "sha256": "b22a1690d4015a281df04e7e5487329ba559de6ff70ec82bf47f7abe5e2a1ae4",
+      "sheets": [
+        "Elections",
+        "Comments",
+        "Summary"
+      ],
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-11/november2026finalelectionresults.xlsx"
+    }
+  },
+  "measures": {
+    "school_ballot_request": {
+      "basis": "proposed_budget",
+      "definition": "Bond principal once or the sum over all listed collection years of one levy. Repeat votes are separate. No interest or tax actually billed.",
+      "label": "Amount requested",
+      "unit": "usd",
+      "record": "elections",
+      "topic": "schools"
+    },
+    "school_ballot_yes": {
+      "basis": "context",
+      "definition": "Share of yes and no votes in matched returns. Otherwise the share reported by OSPI.",
+      "label": "Yes vote",
+      "unit": "percent",
+      "record": "elections",
+      "topic": "schools"
+    },
+    "school_ballot_threshold": {
+      "basis": "context",
+      "definition": "A levy needs more than 50%. Excess-tax bonds need at least 60% and must meet a turnout requirement.",
+      "label": "Yes vote needed",
+      "unit": "percent",
+      "record": "elections",
+      "topic": "schools"
+    },
+    "school_ballot_ospi_yes": {
+      "basis": "context",
+      "definition": "OSPI election history or results workbook, before any correction. See the ballot record for conflicting rows.",
+      "label": "Yes vote in OSPI file",
+      "unit": "percent",
+      "record": "elections",
+      "topic": "schools"
+    },
+    "school_ballot_passed": {
+      "basis": "context",
+      "definition": "100 means passed and 0 means failed. Bond passes are provisional where validation turnout is unknown. Missing outcomes are unresolved.",
+      "label": "Result under voting rules",
+      "unit": "percent",
+      "record": "elections",
+      "topic": "schools"
+    },
+    "school_ballot_ospi_passed": {
+      "basis": "context",
+      "definition": "Original OSPI flag, 100 for passed and 0 for failed, including known discrepancies.",
+      "label": "Passed in OSPI file",
+      "unit": "percent",
+      "record": "elections",
+      "topic": "schools"
+    }
+  },
+  "records": [
+    "elections"
+  ],
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_elections, extract.py."
+}

@@ -1,0 +1,337 @@
+{
+  "covers": "Counties and providers report project expenses from public and private sources, including prevention. County means project location, not county government. Calendar 2016 then July to June from FY2018. Includes hidden FY2021 projects. Exits can repeat. Breakdowns repeat the statewide totals.",
+  "data_through": "2026-06-30",
+  "funding_columns": {
+    "2016": [
+      [
+        "AK:AN AU",
+        "AO:AR AT",
+        "AI AJ AS",
+        "AV"
+      ],
+      [
+        "AZ BD",
+        "BA BC",
+        "AX AY BB",
+        "BE"
+      ]
+    ],
+    "2018": [
+      [
+        "N:U AD",
+        "V:AA AC AF",
+        "L M AB",
+        "AE"
+      ],
+      [
+        "AJ AN",
+        "AK AM",
+        "AH AI AL",
+        "AO"
+      ]
+    ],
+    "2019": [
+      [
+        "O:V AE",
+        "W:AB AD",
+        "M N AC",
+        "AF"
+      ],
+      [
+        "AJ AN",
+        "AK AM",
+        "AH AI AL",
+        "AO"
+      ]
+    ],
+    "2021": [
+      [
+        "L:Z AJ",
+        "AA:AG AI",
+        "J K AH",
+        "AK"
+      ],
+      [
+        "AP AT",
+        "AM AQ AS",
+        "AN AO AR",
+        "AU"
+      ]
+    ],
+    "2022": [
+      [
+        "L:X AI",
+        "Y:AF AH",
+        "J K AG",
+        "AJ"
+      ],
+      [
+        "AO AS",
+        "AL AP AR",
+        "AM AN AQ",
+        "AT"
+      ]
+    ],
+    "2023": [
+      [
+        "L:W AK",
+        "X:AH AJ",
+        "J K AI",
+        "AL"
+      ],
+      [
+        "AQ AV",
+        "AN AR AS AU",
+        "AO AP AT",
+        "AW"
+      ]
+    ],
+    "2024": [
+      [
+        "L:W AO",
+        "X:AK AN",
+        "J K AL AM",
+        "AP"
+      ],
+      [
+        "AT AZ",
+        "AU AV AY",
+        "AR AS AW AX",
+        "BA"
+      ]
+    ],
+    "2025": [
+      [
+        "L:W AN",
+        "X:AK AM",
+        "J K AL",
+        "AO"
+      ],
+      [
+        "AS AX",
+        "AT AU AW",
+        "AQ AR AV",
+        "AY"
+      ]
+    ],
+    "2026": [
+      [
+        "K:U AK",
+        "V:AH AJ",
+        "J AI",
+        "AL"
+      ],
+      [
+        "AO AT",
+        "AP AQ AS",
+        "AN AR",
+        "AU"
+      ]
+    ]
+  },
+  "funding_order": [
+    "Federal",
+    "State",
+    "Local",
+    "Private"
+  ],
+  "joint_rent_areas": {
+    "Benton-Franklin County": "11758887.68",
+    "Chelan-Douglas County": "12915975.58",
+    "Columbia-Garfield County": "913311.28",
+    "Grant-Adams County": "15068058.86",
+    "Klickitat-Skamania County": "2788605.97",
+    "Stevens-Lincoln-Ferry County": "4168640.79"
+  },
+  "leaves_out": "Missing reports and many capital costs. Commerce skipped FY2020 during COVID-19 (State Auditor, Contracted Homeless Services, page 9). FY2022 temporary rent aid is separate. Local Homeless services (BARS 56540) counts only city and county spending coded there in calendar years.",
+  "project_matching": "King County FY2023 and FY2024 rows grouped by project ID, falling back to project name if absent.",
+  "publisher": "Washington State Department of Commerce",
+  "rounding": "Sum unrounded workbook values before rounding to cents. Rounded parts can differ from the total by up to two cents.",
+  "sheets": {
+    "2016": [
+      "Sheet1"
+    ],
+    "2018": [
+      "2018 Golden",
+      "golden_pivot",
+      "2018 HIC",
+      "hic_pivot"
+    ],
+    "2019": [
+      "Golden SFY2019"
+    ],
+    "2021": [
+      "Golden",
+      "Crosswalk 2021"
+    ],
+    "2022": [
+      "Golden final",
+      "Temp Rent Assistance Golden",
+      "Crosswalk 2022"
+    ],
+    "2023": [
+      "Golden 2023",
+      "Crosswalk 2023",
+      "County Demographics"
+    ],
+    "2024": [
+      "Golden 2024",
+      "Crosswalk 2024",
+      "County Demographics"
+    ],
+    "2025": [
+      "Cover Sheet",
+      "Column Order",
+      "Annual Expenditure Report 2025",
+      "County Demographics",
+      "Crosswalk 2025"
+    ],
+    "2026": [
+      "Cover Sheet",
+      "Column Order",
+      "Annual Expenditure Report 2026",
+      "County Demographics",
+      "Crosswalk 2026"
+    ]
+  },
+  "title": "Annual County Expenditure Report (Golden)",
+  "url": "https://deptofcommerce.box.com/s/v9pliuty6kcb36uwjd9ihb2q2rmik0oz",
+  "urls": {
+    "2016": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1700359062654",
+    "2018": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1700359071913",
+    "2019": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1700357639487",
+    "2021": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1700357108868",
+    "2022": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1700349868049",
+    "2023": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1700356351013",
+    "2024": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1720796420868",
+    "2025": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_2090537128673",
+    "2026": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_2669758429678",
+    "fy2020": "https://sao.wa.gov/wp-content/uploads/Tabs/PerformanceAudit/PA_Contracted_Homeless_Services_ar-1031310.pdf#page=9",
+    "guide": "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=v9pliuty6kcb36uwjd9ihb2q2rmik0oz&file_id=f_1842129762567"
+  },
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "full_covers": "Counties and providers report project expenses from public and private sources, including prevention. County means project location, not county government. Calendar 2016 then July to June from FY2018. Includes hidden FY2021 projects. Exits can repeat. Breakdowns repeat the statewide totals. Outside King County figures are subsets of the statewide totals.",
+  "full_leaves_out": "Missing reports and many capital costs. Commerce skipped FY2020 during COVID-19 (State Auditor, Contracted Homeless Services, page 9). FY2022 temporary rent aid is separate. Local Homeless services (BARS 56540) counts only city and county spending coded there in calendar years. It can overlap project dollars. Never add the series or interpret their difference as unspent money.",
+  "measures": {
+    "homeless_operations": {
+      "basis": "filed_actual",
+      "definition": "Sum of reported operating and service totals. Includes prevention and housing. Excludes capital and the separate FY2022 temporary rent sheet.",
+      "label": "Homeless services and prevention by project type",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "homelessness"
+    },
+    "homeless_funding": {
+      "basis": "filed_actual",
+      "definition": "Same operations by named funding stream. Federal includes HUD through Commerce, VA, HHS and federal relief. State includes Commerce programs, HEN and Housing Trust Fund.",
+      "label": "Who paid for homeless services and prevention",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "homelessness",
+      "full_definition": "Same operations by named funding stream. Federal includes HUD through Commerce, VA, HHS and federal relief. State includes Commerce programs, HEN and Housing Trust Fund. Local includes document fees and King County Other. Private includes foundations. These labels do not trace every dollar back through grants."
+    },
+    "homeless_capital": {
+      "basis": "filed_actual",
+      "definition": "Voluntary capital entries only. Missing entries are common. This is not all housing construction.",
+      "label": "Reported homelessness capital spending by project type",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "homelessness"
+    },
+    "homeless_capital_funding": {
+      "basis": "filed_actual",
+      "definition": "Same reported capital by funding stream. Local includes King County Other. Private includes donations and investments.",
+      "label": "Who paid for reported homelessness capital spending",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "homelessness"
+    },
+    "homeless_operations_outside_king": {
+      "basis": "filed_actual",
+      "definition": "Reported operating and service totals outside King County, using the same exclusions. Douglas has no operating total in FY2026.",
+      "label": "Homeless services and prevention outside King County",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "homelessness"
+    },
+    "homeless_rent_relief": {
+      "basis": "filed_actual",
+      "definition": "FY2022 temporary federal rent assistance sheet only. County figures omit combined areas, which are included once statewide.",
+      "label": "Temporary rent assistance reported separately",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "homelessness"
+    },
+    "homeless_reporting": {
+      "basis": "context",
+      "definition": "Percent of listed project rows with a positive operating and service total. Blank and zero totals both fall outside the numerator. See coverage.csv for counts.",
+      "label": "Listed projects reporting operating dollars",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "homelessness"
+    },
+    "homeless_reporting_outside_king": {
+      "basis": "context",
+      "definition": "Percent of all listed project rows outside King County with positive operating and service dollars. Blank and zero amounts count only in the denominator. Each project row counts equally.",
+      "label": "Listed projects reporting dollars outside King County",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "homelessness"
+    },
+    "homeless_household_exits": {
+      "basis": "count",
+      "definition": "Reported exits by household since FY2018. Repeat exits can count again across projects. CY2016 successful exits use a different category.",
+      "label": "Household exits to permanent housing",
+      "unit": "households",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_person_exits": {
+      "basis": "count",
+      "definition": "Reported exits by person since FY2025. A person can appear more than once. Excludes the separate lookback field for two years earlier.",
+      "label": "People exiting to permanent housing",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_household_exits_by_project": {
+      "basis": "count",
+      "definition": "Reported exits by household since FY2018. Repeat exits can count again across projects. CY2016 successful exits use a different category. These are the same statewide exits split by project type.",
+      "label": "Household exits to permanent housing by project type",
+      "unit": "households",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_household_exits_outside_king": {
+      "basis": "count",
+      "definition": "Reported exits by household since FY2018. Repeat exits can count again across projects. CY2016 successful exits use a different category. Excludes projects in King County.",
+      "label": "Household exits to permanent housing outside King County by project type",
+      "unit": "households",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_person_exits_by_project": {
+      "basis": "count",
+      "definition": "Reported exits by person since FY2025. A person can appear more than once. Excludes the separate lookback field for two years earlier. These are the same statewide exits split by project type.",
+      "label": "People exiting to permanent housing by project type",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_person_exits_outside_king": {
+      "basis": "count",
+      "definition": "Reported exits by person since FY2025. A person can appear more than once. Excludes the separate lookback field for two years earlier. Excludes projects in King County.",
+      "label": "People exiting to permanent housing outside King County by project type",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    }
+  },
+  "records": [
+    "spending",
+    "results"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers annual County Expenditure Report (Golden).",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source homeless_spending, extract.py."
+}

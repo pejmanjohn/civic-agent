@@ -61,12 +61,15 @@ A folder writes about its own place and the places inside it. A state's folder c
 | `updates` `next` | When the publisher puts out a new one. `next` is a date |
 | `measures` | Needed with `figures.csv` |
 | `year_ends` | The last day of its fiscal year, as `06-30`, if every figure shares it |
-| `beside` | Why a second source for the same record is needed, and which one it stands beside |
+| `beside` | Why a second source for the same record is needed, and which one it stands beside. Also needed when two sources use the same document |
+| `not_private` | To clear a false alarm about a private name: `{"the exact words": "how you know it is an organization"}` |
 | `added_by` | Your GitHub name, only if you want it shown |
 | `none`, `see` | Instead of figures: "Boise does not run a jail. Ada County does." and `id/ada-county`. `url` must show it |
 | `files` | Only for very large national files: where to download them, with their fingerprint |
 
 `covers` and `leaves_out` have up to 300 characters. Other sentences have up to 200. Say what the record says. Don't say why something happened or who is to blame.
+
+A measure about payments also says what its categories are: `"lists": "payees"` or `"lists": "departments"`. Payees must be organizations.
 
 **unit**: `usd` `usd_per_1000_av` `people` `students` `fte` `households` `offenses` `claims` `percent` `index` `count` `minutes`
 
@@ -98,7 +101,7 @@ id/boise,approved,Police,fiscal_year,FY2027,98765000,final,2027-09-30,book-2027
 | `place` | The address, in full |
 | `measure` | A name from `source.json` |
 | `category` | Blank for the total. Otherwise the publisher's own words, made plain |
-| `period_type`, `period` | `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25, `biennium` 2025-27, `tax_year` 2025, `quarter` 2026-Q2, `month` 2026-11 |
+| `period_type`, `period` | `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25, `biennium` 2025-27 or 2025-26, as the publisher writes it, `tax_year` 2025, `quarter` 2026-Q2, `month` 2026-11 |
 | `value` | A plain number, in whole units. No commas, no "in thousands". Leave the row out if there is no value |
 | `status` | `final`, `partial`, `provisional`, `proposed`, or `estimated` if the publisher filled it in |
 | `through` | The last day the number covers. Needed when it is partial, or when places close their year on different days |
@@ -138,10 +141,17 @@ seat-3,id/boise,officials,2026-01-06,2030-01-08,"Council member, District 3",A. 
 ```
 
 - **At least two totals the government printed,** and five single figures, or all of them if there are fewer. Take them from different pages, years and categories.
-- `place` can be left out when it is the folder's own place.
+- `page` counts from the first page of the file, whatever is printed on it. Boise's page 56 has "54" at the bottom.
+- `./civic fingerprint <file>` gives the `sha256`.
+- `place` can be left out when it is the folder's own place. `"place": "*"` adds up every place, and `"kind": "city"` narrows it.
 - `"category": "*"` adds up every category. Leave `category` out to check the total row itself.
+- If the checker reads the wrong column of a PDF table, add `column`: the heading as printed.
+- A source with only rates or percents has no totals. Give ten single figures instead.
 - A spreadsheet uses `sheet` and `cell`. A CSV or an API answer uses `row` (text found in that row) and `column`.
 - `official` is needed when the address isn't on a `.gov` or a state's own domain: say how you know.
+- `approved_by` is needed when a document still looks like a proposal but was adopted: say when, and by whom.
+- `file` names one file inside a ZIP.
+- An address that gives a new answer each time, such as an API, uses `changes` instead of `sha256`: say how often.
 - Entries need `documents`, and `doc` and `where` on every row.
 
 **A big table** (over 200 figures) should say how to read the whole official file, so the checker can read it too, without your script:
@@ -150,6 +160,8 @@ seat-3,id/boise,officials,2026-01-06,2030-01-08,"Council member, District 3",A. 
 "replay": {"doc": "filings-2025", "id_column": "GovID", "matches": "census_id", "times": 1,
            "period": "FY2025", "columns": {"spending": "TOT_EXP"}}
 ```
+
+`matches` is a registry column: `census_id`, `geoid`, `nces_id`, `aka` or `name`. For less simple tables, `replay` also takes `sheet`, `header_row`, `where` (rows to keep), `period_column`, `adds` (columns to add up), `places` (your own list of ids, when the publisher's match nothing) and `fixed` (column positions).
 
 ## corrections.csv
 
@@ -160,7 +172,7 @@ place,measure,category,period_type,period,was,now,doc,where,reason,date
 id/boise,approved,Fire,fiscal_year,FY2026,7123000,71230000,book-2026,page 46,A zero was dropped,2026-12-24
 ```
 
-Fix the row in `figures.csv` too. The page shows the correction and its date. A number can't change without a line here.
+Fix the row in `figures.csv` too, so it equals `now`. The page shows the correction and its date. A number can't change without a line here.
 
 ## notes.json
 
@@ -175,4 +187,6 @@ Fix the row in `figures.csv` too. The page shows the correction and its date. A 
 
 An unknown place, record, measure, unit or period. A folder that writes about places outside its own. A value that isn't a finite number. The same row twice. The same record of the same place in two folders without `beside`. The same document in two folders. A link that isn't `https`. A name that may belong to a private person. Totals that don't add up. A published number that changed without a correction. More than one source folder in one pull request, from a newcomer.
 
-It warns, and shows the reviewer: a number four times the year before, blank values, spending per person far from similar places, and a website that isn't a government's.
+It also refuses a blank value. If there is no number, leave the row out.
+
+It warns, and shows the reviewer: a number four times the year before, spending per person far from similar places, and a website that isn't a government's.

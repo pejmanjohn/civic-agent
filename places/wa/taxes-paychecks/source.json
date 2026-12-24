@@ -1,0 +1,49 @@
+{
+  "covers": "Premium rates for Paid Family and Medical Leave since 2019 and for WA Cares, the state's long-term care insurance, since July 2023.",
+  "data_through": "2026",
+  "leaves_out": "Workers' compensation premiums, federal taxes, and what each employer really takes out. The worker's part for 2021 to 2024 is not included.",
+  "publisher": "Washington Employment Security Department and Washington Legislature",
+  "title": "Premiums taken out of pay in Washington",
+  "url": "https://esd.wa.gov/media/pdf/5340/paid-leave-program-solvency-and-integrity-4pdf/download?inline=",
+  "retrieved": "2026-12-23",
+  "updates": "Paid Leave rates change every January",
+  "publications": {
+    "2019 law": "https://lawfilesext.leg.wa.gov/biennium/2019-20/Htm/Bills/Session%20Laws/House/1399-S.SL.htm",
+    "2025 report": "https://esd.wa.gov/media/pdf/4283/2025-annual-paid-family-and-medical-leave-report-finalpdf/download?inline=",
+    "WA Cares law": "https://app.leg.wa.gov/RCW/default.aspx?cite=50B.04.080",
+    "WA Cares today": "https://wacaresfund.wa.gov/employers",
+    "rates": "https://esd.wa.gov/media/pdf/5340/paid-leave-program-solvency-and-integrity-4pdf/download?inline="
+  },
+  "measures": {
+    "paid_leave_rate": {
+      "basis": "context",
+      "definition": "Percent of pay, up to the Social Security wage limit. Employment Security Department, Paid Leave solvency report, Figure 1.",
+      "label": "Paid Family and Medical Leave premium, employer and worker together",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "jobs"
+    },
+    "paid_leave_worker_part": {
+      "basis": "context",
+      "definition": "Percent of the whole premium. For 2019 and 2020 it is worked out from chapter 13, Laws of 2019: all of the family third and 45 percent of the medical two-thirds.",
+      "label": "The part of the Paid Leave premium that can come out of pay",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "jobs",
+      "full_definition": "Percent of the whole premium. For 2019 and 2020 it is worked out from chapter 13, Laws of 2019: all of the family third and 45 percent of the medical two-thirds. For 2025 and 2026 it is printed in the 2025 annual report. Employers may choose to pay it."
+    },
+    "wa_cares_rate": {
+      "basis": "context",
+      "definition": "Percent of all pay, with no wage limit, all from the worker. RCW 50B.04.080. It began July 1, 2023, so 2023 has no full-year rate here.",
+      "label": "WA Cares premium",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "jobs"
+    }
+  },
+  "records": [
+    "taxes"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers premiums taken out of pay in Washington.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source paycheck_premiums, extract.py."
+}

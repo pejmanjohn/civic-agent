@@ -1,0 +1,7 @@
+place,measure,category,period_type,period,value,status,through,doc
+wa,child_harm_rate_in_care,,fiscal_year,FY2025,10.144015618843758,final,,
+wa,child_harm_rate_target,,fiscal_year,FY2025,6.0,final,,
+wa,children_harmed_in_care,Group care,fiscal_year,FY2025,3,final,,
+wa,children_harmed_in_care,Licensed foster homes,fiscal_year,FY2025,69,final,,
+wa,children_harmed_in_care,More than one kind of placement,fiscal_year,FY2025,47,final,,
+wa,children_harmed_in_care,With relatives or family friends,fiscal_year,FY2025,88,final,,

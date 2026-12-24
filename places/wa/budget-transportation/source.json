@@ -1,0 +1,34 @@
+{
+  "checks_url": "https://fiscal.wa.gov/lbns/2026LBN.pdf",
+  "covers": "2025-27 including the 2026 supplemental. Total budgeted funds, including nonappropriated funds.",
+  "data_through": "2026-04-01",
+  "leaves_out": "No actual spending or future years in long-term project plans. The supplemental change is already included.",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "title": "Washington transportation budget",
+  "url": "https://fiscal.wa.gov/statebudgets/Transportationsummarygraphicprior.aspx",
+  "retrieved": "2026-12-23",
+  "updates": "At enactment",
+  "measures": {
+    "transportation_budget": {
+      "basis": "enacted_budget",
+      "definition": "All budgeted funds. WSDOT is the Department of Transportation. Other entries show agencies, split by operations and capital where available. Includes debt service.",
+      "label": "Transportation budget by program",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "transportation_by_type": {
+      "basis": "enacted_budget",
+      "definition": "The same transportation budget divided between operations and capital projects. Includes budgeted funds outside legislative appropriations.",
+      "label": "Transportation operations and capital",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    }
+  },
+  "records": [
+    "budget"
+  ],
+  "beside": "Alongside wa/budget-health, this source covers washington transportation budget.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_transportation_budget, extract.py."
+}

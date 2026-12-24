@@ -1,0 +1,13 @@
+place,measure,category,period_type,period,value,status,through,doc
+wa,tax_law_estimate,Higher business taxes,fiscal_year,FY2026,486000000.0,provisional,,
+wa,tax_law_estimate,Higher business taxes,fiscal_year,FY2027,1545200000.0,provisional,,
+wa,tax_law_estimate,Higher business taxes,fiscal_year,FY2028,1716100000.0,provisional,,
+wa,tax_law_estimate,Higher business taxes,fiscal_year,FY2029,1793500000.0,provisional,,
+wa,tax_law_estimate,Higher taxes on large investment gains and estates,fiscal_year,FY2026,160900000.0,provisional,,
+wa,tax_law_estimate,Higher taxes on large investment gains and estates,fiscal_year,FY2027,160700000.0,provisional,,
+wa,tax_law_estimate,Higher taxes on large investment gains and estates,fiscal_year,FY2028,157800000.0,provisional,,
+wa,tax_law_estimate,Higher taxes on large investment gains and estates,fiscal_year,FY2029,156100000.0,provisional,,
+wa,tax_law_estimate,Sales tax on more services,fiscal_year,FY2026,428800000.0,provisional,,
+wa,tax_law_estimate,Sales tax on more services,fiscal_year,FY2027,718000000.0,provisional,,
+wa,tax_law_estimate,Sales tax on more services,fiscal_year,FY2028,750800000.0,provisional,,
+wa,tax_law_estimate,Sales tax on more services,fiscal_year,FY2029,782900000.0,provisional,,

@@ -1,0 +1,50 @@
+{
+  "covers": "Each police agency's yearly count of drug crimes, vandalism, fraud and simple assault, from 2016 to 2025. Most agencies had moved to this way of counting by 2019.",
+  "data_through": "2025",
+  "leaves_out": "Crimes nobody reported. Years before 2016. Agencies that still used the older way of counting in 2016, 2017 or 2018. Agencies that sent less than 12 months are marked partial. For 2025 that was about 40, including 5 sheriffs.",
+  "publisher": "Washington Association of Sheriffs and Police Chiefs and Washington Office of Financial Management",
+  "reports": {
+    "2016": "https://waspc.memberclicks.net/assets/CJIS/2016%20crime%20in%20washington.small.pdf",
+    "2017": "https://www.waspc.org/assets/CJIS/crime%20in%20washington%202017.small.pdf",
+    "2018": "https://waspc.memberclicks.net/assets/CJIS/2018%20CIW-2.pdf",
+    "2019": "https://www.waspc.org/assets/CJIS/Crime%20in%20Washington%202019-small_111620.pdf",
+    "2020": "https://www.waspc.org/assets/CJIS/Crime%20In%20Washington%202020-small.pdf",
+    "2021": "https://www.waspc.org/assets/CJIS/Crime%20in%20Washington%202021-%20small2.pdf",
+    "2022": "https://www.waspc.org/assets/Crime%20in%20Washington%202022-compressed.pdf%2007-2023.pdf",
+    "2023": "https://www.waspc.org/assets/Crime%20in%20Washington%202023-compressed.pdf",
+    "2024": "https://waspc.memberclicks.net/assets/CJIS/2024%20Crime%20in%20Washington-compressed%208-2025.pdf",
+    "2025": "https://www.waspc.org/assets/CJIS/2025%20Crime%20in%20Washington-compressed.pdf"
+  },
+  "title": "Drug crimes, vandalism, fraud and simple assault in Washington",
+  "url": "https://www.waspc.org/crime-statistics-reports",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "publications": {
+    "nibrs": "https://data.wa.gov/resource/vvfu-ry7f.csv?%24limit=500000"
+  },
+  "measures": {
+    "crime_other": {
+      "basis": "context",
+      "definition": "Offenses reported by police agencies under incident reporting, from 2016. Drug crimes are drug and drug equipment violations.",
+      "label": "Other reported offenses",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Offenses reported by police agencies under incident reporting, from 2016. Drug crimes are drug and drug equipment violations. Drug equipment is the second of those by itself, so never add it to drug crimes. Vandalism is destruction, damage or vandalism of property that the agency judged to be substantial. Fraud leaves out forgery and embezzlement. Simple assault is an attack in which the attacker shows no weapon and the victim has no obvious serious injury. Counts what police recorded, not what happened. Counts agencies as they reported. Compare only agencies with 12 months in every year. Cities represent police returns, sometimes under contract."
+    },
+    "crime_other_sheriff": {
+      "basis": "context",
+      "definition": "Offenses reported by police agencies under incident reporting, from 2016. Drug crimes are drug and drug equipment violations.",
+      "label": "Other reported offenses, by sheriff",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Offenses reported by police agencies under incident reporting, from 2016. Drug crimes are drug and drug equipment violations. Drug equipment is the second of those by itself, so never add it to drug crimes. Vandalism is destruction, damage or vandalism of property that the agency judged to be substantial. Fraud leaves out forgery and embezzlement. Simple assault is an attack in which the attacker shows no weapon and the victim has no obvious serious injury. Counts what police recorded, not what happened. Counts agencies as they reported. Compare only agencies with 12 months in every year. Sheriff's return only. Includes unincorporated areas and may include contract cities."
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers drug crimes, vandalism, fraud and simple assault in Washington.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source crime_other, extract.py."
+}

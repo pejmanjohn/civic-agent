@@ -1,5 +1,7 @@
-What page does this change, and what did you fix?
+Which place and record does this change? Link the official page.
 
-For a factual change, link the official record and explain how you checked it.
+What did you check yourself? Say which agent helped and what it could not verify.
 
-Leave out private names, screenshots of personal information and raw payment files. [Report a privacy concern privately](https://github.com/pejmanjohn/civic-agent/security/advisories/new).
+Do you work for this government, a campaign or a company that sells to it?
+
+Drafts are public. Leave out private names and raw payments. [Report privacy problems privately](https://github.com/pejmanjohn/civic-agent/security/advisories/new).

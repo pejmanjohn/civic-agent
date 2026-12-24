@@ -1,0 +1,278 @@
+{
+  "covers": "What Medicaid spends on drugs, Medicare bills and offices, how it compares with other states, what auditors found, waits for state hospital beds, and what is expected through 2031.",
+  "data_through": "2025-09",
+  "leaves_out": "What doctors, hospitals and insurers were paid for each kind of care, and how much of the change was prices and how much was more care.",
+  "publisher": "Federal and state agencies named in each measure",
+  "reports": {
+    "auditor, federal money in 2025": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1039325&isFinding=false&sp=false",
+    "auditor, people in two states": "https://sao.wa.gov/sites/default/files/audit_reports/PA_Medicaid_Concurrent_Enrollment_ar-1035630.pdf",
+    "budget law 2018": "https://lawfilesext.leg.wa.gov/biennium/2017-18/Htm/Bills/Session%20Laws/Senate/6032-S.SL.htm",
+    "budget notes 2021": "https://fiscal.wa.gov/lbns/2021LBN.pdf",
+    "budget notes 2023": "https://fiscal.wa.gov/lbns/2023LBN.pdf",
+    "budget notes 2024": "https://fiscal.wa.gov/lbns/2024LBN.pdf",
+    "budget notes 2025": "https://fiscal.wa.gov/lbns/2025LBN.pdf",
+    "caseload forecast": "https://cfc.wa.gov/sites/default/files/Documents/ForecastNarratives.pdf",
+    "drug bill, 2020": "https://www.cms.gov/files/document/covid-state-medicaid-director-letter-2020-phased-down-state-contributions.pdf",
+    "drug bill, 2025": "https://www.cms.gov/files/document/clawback-rates-memo-cy2025-q4-final.pdf",
+    "drug bill, late 2024": "https://www.cms.gov/files/document/phaseddownstatecontributionratesmemocy2024oct-dec.pdf",
+    "drug cost increase, 2019": "https://www.cms.gov/Medicare/Health-Plans/MedicareAdvtgSpecRateStats/Downloads/Announcement2019.pdf",
+    "drug cost increase, 2020": "https://www.cms.gov/Medicare/Health-Plans/MedicareAdvtgSpecRateStats/Downloads/Announcement2020.pdf",
+    "drug cost increase, 2025": "https://www.cms.gov/files/document/2025-announcement.pdf",
+    "federal data book, December 2020": "https://www.macpac.gov/wp-content/uploads/2020/12/MACStats-Medicaid-and-CHIP-Data-Book-December-2020.pdf",
+    "federal data book, December 2021": "https://www.macpac.gov/wp-content/uploads/2021/12/MACStats-Medicaid-and-CHIP-Data-Book-December-2021.pdf",
+    "federal data book, December 2026": "https://www.macpac.gov/wp-content/uploads/2026/12/MACSTATS_Dec2026_WEB-508.pdf",
+    "fraud recoveries": "https://oig.hhs.gov/documents/evaluation/11556/Statistical_Chart_-_2025.xlsx",
+    "governor's book": "https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf",
+    "people with Medicare and Medicaid": "https://www.cms.gov/files/zip/quarterly-release-06-2015-12-2025.zip",
+    "uninsured": "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/dataresearch/researchbriefs/brief118.pdf",
+    "waits, June 2019": "https://www.dshs.wa.gov/sites/default/files/BHSIA/FMHS/Trueblood/2019Trueblood/Trueblood-Report-2019-08.pdf",
+    "waits, June 2025": "https://www.dshs.wa.gov/sites/default/files/BHSIA/FMHS/Trueblood/2025Trueblood/Trueblood-Report-2025-08.pdf"
+  },
+  "title": "Medicaid in Washington: drugs, Medicare bills, audits and what comes next",
+  "url": "https://www.macpac.gov/wp-content/uploads/2026/12/MACSTATS_Dec2026_WEB-508.pdf",
+  "retrieved": "2026-12-24",
+  "updates": "Each year",
+  "measures": {
+    "medicaid_benefits": {
+      "basis": "filed_actual",
+      "definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibit 16. Federal budget years, October to September. All states leaves out the territories.",
+      "label": "Medicaid spending on care, all money",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicaid_office": {
+      "basis": "filed_actual",
+      "definition": "Same exhibit. State program administration. Leaves out what insurers spend on their own offices.",
+      "label": "Medicaid spending on running the program, all money",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicaid_total": {
+      "basis": "filed_actual",
+      "definition": "Same exhibit.",
+      "label": "Medicaid spending, care and administration, all money",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicaid_medicare_premiums": {
+      "basis": "filed_actual",
+      "definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibit 17. The federal government pays about half of this.",
+      "label": "What Medicaid pays for Medicare premiums and shares of bills, all money",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicaid_prescriptions": {
+      "basis": "count",
+      "definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibit 27. Some covered drugs given by doctors are included.",
+      "label": "Medicaid prescriptions",
+      "unit": "claims",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicaid_drugs": {
+      "basis": "filed_actual",
+      "definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibit 28. Rebates are money drug makers pay back.",
+      "label": "Medicaid spending on drugs, all money",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicaid_brand_price": {
+      "basis": "context",
+      "definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibits 26 and 27.",
+      "label": "Average cost of a brand-name prescription in Medicaid, before rebates",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibits 26 and 27. Our division of spending on brand-name drugs by the number of brand-name prescriptions. State and federal money, before drug makers pay rebates."
+    },
+    "medicaid_per_member": {
+      "basis": "filed_actual",
+      "definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibit 22. Federal budget years 2019, from the book of December 2021, and 2024.",
+      "label": "Medicaid spending on care for each full-year member, all money",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibit 22. Federal budget years 2019, from the book of December 2021, and 2024. The commission warns that Washington's reported spending moved by more than 20 percent in both years, up 26 percent in 2019 and down 27 percent in 2024."
+    },
+    "medicaid_older_disabled": {
+      "basis": "context",
+      "definition": "MACStats, December 2026, exhibits 14 and 21, federal budget year 2024.",
+      "label": "Older and disabled people in Washington Medicaid",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicare_drug_bill_rate": {
+      "basis": "context",
+      "definition": "Centers for Medicare and Medicaid Services, phased-down state contribution for Washington. Average of the two calendar years in each state year.",
+      "label": "Monthly bill from Medicare for one person's drugs",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Centers for Medicare and Medicaid Services, phased-down state contribution for Washington. Average of the two calendar years in each state year. 2018 and 2019 are worked back from the 2020 rate with the published national increases."
+    },
+    "medicare_and_medicaid": {
+      "basis": "count",
+      "definition": "Centers for Medicare and Medicaid Services, quarterly enrollment snapshots. Average of four quarters.",
+      "label": "People with Medicare and full Medicaid",
+      "unit": "people",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Centers for Medicare and Medicaid Services, quarterly enrollment snapshots. Average of four quarters. More people have Medicare and only some Medicaid help, and the state is not billed for their drugs."
+    },
+    "medicare_drug_bill": {
+      "basis": "context",
+      "definition": "Our estimate: the monthly bill for one person, times 12, times the people with Medicare and full Medicaid. The bills themselves were not checked.",
+      "label": "What Medicare bills the state for drugs",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicare_drug_bill_late": {
+      "basis": "enacted_budget",
+      "definition": "Legislative Budget Notes, 2025 supplemental, item 176. Bills for the year before, paid in the year ending June 2025.",
+      "label": "Late payment of the Medicare drug bill",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "state_worker_insurance": {
+      "basis": "enacted_budget",
+      "definition": "Chapter 299, Laws of 2018, for 2019, and Legislative Budget Notes, 2024 supplemental, for 2025. For public employees outside schools.",
+      "label": "What the state sets aside each month for one worker's health insurance",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "savings_put_back": {
+      "basis": "enacted_budget",
+      "definition": "Legislative Budget Notes 2021, 2023 and 2024, Health Care Authority, program integrity items. State money from the main accounts, two years. The 2023 item also pays for a study of drug costs.",
+      "label": "Money added because planned savings on waste and fraud fell short",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicaid_two_states": {
+      "basis": "context",
+      "definition": "State Auditor, October 2024. The auditor's estimate for an average year from 2019 to 2022, all money. It counts only people in insurers' plans who lived in one of seven other states for a long time.",
+      "label": "Premiums paid each year for people who had moved to another state",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "medicaid_overpaid_found": {
+      "basis": "context",
+      "definition": "State of Washington Single Audit 2025, finding 2025-041. The federal part of 5,592 ambulance payments worked out the wrong way from January 1 to April 24, 2025.",
+      "label": "Medicaid money the State Auditor found was wrongly charged",
+      "unit": "usd",
+      "record": "audits",
+      "topic": "health",
+      "full_definition": "State of Washington Single Audit 2025, finding 2025-041. The federal part of 5,592 ambulance payments worked out the wrong way from January 1 to April 24, 2025. The state found the error before the audit and was getting the money back."
+    },
+    "medicaid_fraud_recovered": {
+      "basis": "context",
+      "definition": "Office of Inspector General, US Department of Health and Human Services, statistical chart for federal budget year 2025.",
+      "label": "Money owed to Medicaid from the state fraud unit's cases",
+      "unit": "usd",
+      "record": "audits",
+      "topic": "health",
+      "full_definition": "Office of Inspector General, US Department of Health and Human Services, statistical chart for federal budget year 2025. What defendants have to pay under judgments and settlements, not what was collected. Most of it is from civil cases by a group of states."
+    },
+    "jail_wait_days": {
+      "basis": "context",
+      "definition": "Department of Social and Health Services, monthly reports of August 2019 and August 2025 for the court case over long waits in jail for treatment.",
+      "label": "Average wait in jail for court-ordered treatment, people too ill to stand trial",
+      "unit": "index",
+      "record": "results",
+      "topic": "health",
+      "full_definition": "Department of Social and Health Services, monthly reports of August 2019 and August 2025 for the court case over long waits in jail for treatment. Waits that ended in June of each year, all hospitals together. A wait can also end because the order was withdrawn or dismissed."
+    },
+    "jail_wait_on_time": {
+      "basis": "context",
+      "definition": "Same reports. Counted from the day the judge signed the order.",
+      "label": "Waits in jail for treatment that ended within seven days",
+      "unit": "percent",
+      "record": "results",
+      "topic": "health"
+    },
+    "uninsured_rate": {
+      "basis": "context",
+      "definition": "Office of Financial Management, research brief 118, January 2025. Calendar years 2019 and 2023.",
+      "label": "People without health insurance",
+      "unit": "percent",
+      "record": "results",
+      "topic": "health"
+    },
+    "state_paid_children": {
+      "basis": "count",
+      "definition": "Legislative Budget Notes 2025-27, Low-Income Medical Assistance workload history. 2025 is an estimate.",
+      "label": "Children with state-paid coverage because of their immigration status",
+      "unit": "people",
+      "record": "services",
+      "topic": "health"
+    },
+    "children_insurance_state": {
+      "basis": "filed_actual",
+      "definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibit 33.",
+      "label": "State share of the children's insurance program",
+      "unit": "usd",
+      "record": "services",
+      "topic": "health",
+      "full_definition": "Medicaid and CHIP Payment and Access Commission, MACStats data books of December 2020, 2021 and 2026, exhibit 33. Below zero because the state also gets a separate federal payment for children on Medicaid."
+    },
+    "nursing_home_people": {
+      "basis": "count",
+      "definition": "Legislative Budget Notes 2025-27, Long-Term Care workload history. Average each day. Later years are nursing_home_clients in state_history.",
+      "label": "People in nursing homes the state helps pay for",
+      "unit": "people",
+      "record": "services",
+      "topic": "health"
+    },
+    "long_term_care_forecast": {
+      "basis": "forecast",
+      "definition": "Caseload Forecast Council, November 2026, pages 57 and 59. Nursing homes, and care at home or in the community.",
+      "label": "People expected to get long-term care",
+      "unit": "people",
+      "record": "budget",
+      "topic": "health"
+    },
+    "governor_health_savings": {
+      "basis": "proposed_budget",
+      "definition": "Governor's Proposed 2027-29 Budget and Policy Highlights, pages 95 and 96. State general fund, two years.",
+      "label": "Savings in health care the governor proposes",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "health"
+    },
+    "work_rule_people": {
+      "basis": "forecast",
+      "definition": "Governor's Proposed 2027-29 Budget and Policy Highlights, page 82. The state is suing to stop the rules.",
+      "label": "People affected by federal work rules for Medicaid",
+      "unit": "people",
+      "record": "services",
+      "topic": "health"
+    },
+    "hospital_payment_cut": {
+      "basis": "forecast",
+      "definition": "Governor's Proposed 2027-29 Budget and Policy Highlights, page 80.",
+      "label": "Hospital payments Washington expects to lose through 2031",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    }
+  },
+  "records": [
+    "spending",
+    "audits",
+    "results",
+    "services",
+    "budget"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers medicaid in Washington: drugs, Medicare bills, audits and what comes next.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source medicaid_facts, extract.py."
+}

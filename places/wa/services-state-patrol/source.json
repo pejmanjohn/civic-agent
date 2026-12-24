@@ -1,0 +1,82 @@
+{
+  "covers": "Trooper jobs filled, 2017 to 2023 and 2026. Stops and other contacts, 2019 to 2022. Trooper tickets, 2022 to 2025, by race and ethnicity. Speeding tickets statewide, 2019 to 2024.",
+  "data_through": "2026-09-30",
+  "leaves_out": "City police and sheriffs, except in the statewide speeding count. Tickets for having no insurance or expired tabs are not published.",
+  "publisher": "Washington State Patrol and Washington Traffic Safety Commission",
+  "title": "State troopers, traffic stops and speeding tickets",
+  "url": "https://wsp.wa.gov/legislative-reports/",
+  "urls": {
+    "contacts": "https://www.wsp.wa.gov/wp-content/uploads/2023/04/2022_Annual-Report_WSP.pdf",
+    "drivers": "https://wsp.wa.gov/wp-content/uploads/2026/10/Traffic-Demographic-Report_2026.pdf",
+    "earlier": "https://wsp.wa.gov/wp-content/uploads/2025/12/WSP_Traffic-Stop-Demographic-Report_2025.pdf",
+    "filled": "https://wsp.wa.gov/wp-content/uploads/2026/10/Quarterly-Report-on-Field-Force-Attrition-Q1-FY27.pdf",
+    "speeding": "https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2026/09/20_Traffic-Safety-Case-Filings_Feb2025.pdf",
+    "vacant": "https://wsp.wa.gov/wp-content/uploads/2023/12/Transportation-recruitment_retention-report-2023-10.pdf"
+  },
+  "retrieved": "2026-12-24",
+  "updates": "Annual and quarterly reports",
+  "measures": {
+    "trooper_jobs_filled": {
+      "basis": "count",
+      "definition": "Field troopers, out of 683 the state has approved. October 1 of each year, worked out from the State Patrol's vacancy count. 2026 is the average for July to September.",
+      "label": "Trooper jobs filled",
+      "unit": "fte",
+      "record": "services",
+      "topic": "safety"
+    },
+    "trooper_contacts": {
+      "basis": "count",
+      "definition": "Officer-initiated contacts in the State Patrol's 2022 annual report. It counted differently in later reports, so they are not joined.",
+      "label": "Times troopers stopped or approached someone",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    },
+    "trooper_tickets": {
+      "basis": "count",
+      "definition": "Traffic infractions issued, 2022 to 2024, from the State Patrol's December 2025 report. Excludes warnings and arrests.",
+      "label": "Tickets troopers wrote",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    },
+    "trooper_tickets_by_group": {
+      "basis": "count",
+      "definition": "Citations, infractions and arrests, which the source cannot separate. Race and ethnicity are what the officer saw, not what the driver said.",
+      "label": "Tickets and arrests by troopers, by race and ethnicity",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    },
+    "residents_15_up": {
+      "basis": "count",
+      "definition": "The population the State Patrol sets its counts against.",
+      "label": "Residents age 15 and up, by race and ethnicity",
+      "unit": "people",
+      "record": "about",
+      "topic": "safety"
+    },
+    "speeding_tickets": {
+      "basis": "count",
+      "definition": "Case filings for speeding, counted by the Traffic Safety Commission from court records. The report does not say whether it has King County District Court.",
+      "label": "Speeding tickets filed in court",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    },
+    "safety_tickets": {
+      "basis": "count",
+      "definition": "Case filings for speeding, distracted driving, seat belts and driving under the influence, counted by the Traffic Safety Commission from court records.",
+      "label": "Tickets and charges for four risky habits",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    }
+  },
+  "records": [
+    "services",
+    "about"
+  ],
+  "beside": "Alongside wa/services-city-cameras, this source covers state troopers, traffic stops and speeding tickets.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_patrol_traffic, extract.py."
+}

@@ -1,0 +1,65 @@
+{
+  "covers": "State and local taxes in all 50 states for the year ending June 2023, per person and per $1,000 of income, and Washington's taxes by kind.",
+  "data_through": "FY2023",
+  "leaves_out": "Federal taxes. Who pays: the totals mix households, businesses and visitors. Tax changes after June 2023.",
+  "publisher": "Washington Office of Financial Management",
+  "title": "How Washington's taxes rank among the states, 2023",
+  "url": "https://ofm.wa.gov/washington-data-research/statewide-data/washington-trends/revenue-expenditures-trends/state-local-taxes-1000-personal-income",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly, about two years behind",
+  "publications": {
+    "income per person": "https://dor.wa.gov/sites/default/files/2025-06/Comparative_2022.xlsx",
+    "per $1,000 of income": "https://ofm.wa.gov/wp-content/uploads/2026/03/mapdata505.xlsx",
+    "per person": "https://ofm.wa.gov/wp-content/uploads/2026/03/mapdata504.xlsx"
+  },
+  "measures": {
+    "states_tax_per_1000_income": {
+      "basis": "context",
+      "definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. The category is the state.",
+      "label": "State and local taxes per $1,000 of personal income, every state",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. The category is the state. Income is the Bureau of Economic Analysis's personal income."
+    },
+    "states_tax_per_person": {
+      "basis": "context",
+      "definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. The category is the state.",
+      "label": "State and local taxes per person, every state",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "states_tax_rank": {
+      "basis": "context",
+      "definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. Number 1 is the highest.",
+      "label": "Washington's rank among the 50 states for taxes",
+      "unit": "index",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. Number 1 is the highest. The rank for sales taxes per person is the one the office prints. It covers general and selective sales taxes, such as those on gas and alcohol. The office does not say whether it counts the business and occupation tax."
+    },
+    "states_income_rank": {
+      "basis": "context",
+      "definition": "Washington Department of Revenue, Comparative State and Local Taxes 2022, Table 5. Number 1 is the highest.",
+      "label": "Washington's rank among the 50 states for income per person",
+      "unit": "index",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "state_local_taxes_by_kind": {
+      "basis": "context",
+      "definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay.",
+      "label": "State and local taxes in Washington, by kind",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Washington Office of Financial Management, from Census Bureau state and local government finances. All state and local taxes, including those businesses and visitors pay. Sales and gross receipts taxes include the business and occupation tax and taxes on single goods, such as gas and alcohol. The total is our sum."
+    }
+  },
+  "records": [
+    "taxes"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers how Washington's taxes rank among the states, 2023.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_tax_ranks, extract.py."
+}

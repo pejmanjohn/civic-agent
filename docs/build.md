@@ -1,6 +1,8 @@
 # Build data
 
-The build writes SQLite databases and static JSON under `build/`. IDs are addresses without the leading slash. A measure ID appends its local name to its source ID. For example, `wa/spending-cities-and-counties/sao_spending` comes from `wa/spending-cities-and-counties`.
+Run `./civic build wa` for the national and Washington databases and static JSON under `build/`. The build checks all sources. During development it lists and skips national sources that fail. Use `--release` to stop on any failure. Set `CIVIC_CACHE` to the folder holding downloaded national files.
+
+IDs are addresses without the leading slash. A measure ID appends its local name to its source ID. For example, `wa/spending-cities-and-counties/sao_spending` comes from `wa/spending-cities-and-counties`.
 
 ## us.db
 
@@ -16,17 +18,28 @@ Integer keys are local to a single build. JSON columns contain UTF-8 text. Searc
 | measures | pk INTEGER PRIMARY KEY, id UNIQUE, source INTEGER, record, label, unit, basis, definition, same_as, topic |
 | links | place INTEGER, record, source INTEGER, none, see |
 | coverage | place INTEGER, record, source INTEGER, own (loaded, link, none), first_period, last_period, national (0 or 1), elsewhere |
-| figures | place INTEGER, measure INTEGER, category, period_type, period, value, status, through, doc. National publications only. |
+| figures (view) | place INTEGER, measure INTEGER, category, period_type, period, value, status, through, doc. National publications only. |
+| observations | place INTEGER, measure INTEGER, category INTEGER, period INTEGER, value REAL, edition INTEGER |
+| categories | pk INTEGER PRIMARY KEY, category |
+| periods | pk INTEGER PRIMARY KEY, period_type, period |
+| editions | pk INTEGER PRIMARY KEY, status, through, doc |
+| notes | place INTEGER, measure INTEGER, category, period, kind, note |
+| leads | place INTEGER, record, topic, title, url, updated |
+| facts | place INTEGER PRIMARY KEY, json. Sentences from national records for places with facts to show. |
 | entries | source INTEGER, id, place INTEGER, record, date, until, title, text, status, url, doc, location |
 | cards | id TEXT PRIMARY KEY, json |
 
-Each card has `id, name, kind, state, county, population, website, squares, about, lit`. The keys of `squares` are applicable record names. An empty object for a record means no source has covered it. A filled object has `own, first_period, last_period, sources, national, elsewhere`. Source IDs in a card are strings. The about object follows the same format. Only loaded local and state records count toward lit. Coverage has one row per contributing source, including national sources. No row means no coverage. The national rows have own set to none.
+The figures view joins observations to categories, periods and editions by their integer keys. Copy the view when copying the database.
+
+Each card has `id, name, kind, state, county, population, website, squares, about, lit, leads, notes`. The keys of `squares` are applicable record names. An empty object for a record means no source has covered it. A filled object has `own, first_period, last_period, sources, national, elsewhere`. Source IDs in a card are strings. The about object follows the same format. Only loaded local and state records count toward lit. Coverage has one row per contributing source, including national sources. No row means no coverage. The national rows have own set to none.
+
+Card notes have `measure, category, period, kind, note` for matching national figures. The measure is its full ID. Each card includes up to five recent leads with all fields except place and a status of "found by machine, not checked". A lead never counts as a source or changes a square.
 
 ## State databases
 
 `wa.db` uses text IDs. The tables are `governments, sources, measures, figures, notes, agencies, vendors, payment_kinds, payment_rows`. The payments view joins the four payment tables. See [the schema](../engine/build.py) for columns. The figures key is `government_id, measure_id, category, period_type, period`. The last day covered is `data_through`. A source can cover many places. The identifiers for national measures start with `us/`.
 
-The separate `leads(place INTEGER, record, topic, title, url, updated)` table contains machine-found links. Each card includes up to five recent leads as `leads`, with those fields except place and a status of "found by machine, not checked". A lead never counts as a source or changes a square.
+The Washington crime series has 36,653 published notes, larger than the source reader allows in one JSON file. The build checks the archived file's fingerprint before reading it. New notes belong in `notes.json`.
 
 ## Static files
 

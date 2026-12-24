@@ -1,34 +1,32 @@
-name: Correct a page
-description: Tell us about a mistake in the words, numbers, chart or source.
+name: Something is wrong
+description: Point to a page that needs a second look.
+title: "[correction] "
+
 body:
   - type: markdown
     attributes:
       value: |
-        This form is public. If a page identifies a private person, stop here.
-        [Send a private report](https://github.com/pejmanjohn/civic-agent/security/advisories/new) with the page address and where to look.
+        This form is public. Don't post private information here.
+        [Report a privacy problem privately](https://github.com/pejmanjohn/civic-agent/security/advisories/new). Leave out names and screenshots.
   - type: input
-    id: page
+    id: place
     attributes:
-      label: Page address
-      description: Copy the address from your browser.
+      label: Place
+      placeholder: id/boise
     validations:
       required: true
-  - type: textarea
-    id: problem
+  - type: dropdown
+    id: record
     attributes:
-      label: What is wrong?
-      description: Point to the sentence, figure or chart.
-    validations:
-      required: true
-  - type: textarea
-    id: correction
-    attributes:
-      label: What should it say?
-      description: A suggested sentence or the figure you expected is helpful.
+      label: Record
+      options: [officials, meetings, laws, elections, budget, spending, taxes, payments, services, results, audits, lawsuits, about]
     validations:
       required: true
   - type: input
-    id: source
+    id: link
     attributes:
-      label: Source link
-      description: Link to the official record if you have it. Leave this blank for a typo.
+      label: Link
+      description: The page or figure that looks wrong.
+      placeholder: "https://"
+    validations:
+      required: true

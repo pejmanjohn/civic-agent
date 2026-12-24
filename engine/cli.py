@@ -1,0 +1,320 @@
+"""The commands behind ./civic."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    parser = argparse.ArgumentParser(prog="civic", description="Find, add and check official records for any government in the United States.")
+    sub = parser.add_subparsers(dest="command", metavar="command")
+
+    def add(name, run, help, *places, **more):
+        p = sub.add_parser(name, help=help, description=help)
+        for place in places:
+            p.add_argument(place[0], **place[1])
+        for flag, options in more.items():
+            p.add_argument("--" + flag.replace("_", "-"), **options)
+        p.set_defaults(run=run)
+
+    yes = {"action": "store_true"}
+    one = ("name", {"help": "such as id/boise/budget"})
+    add("ready", ready, "is this computer set up, and how to fix it if not")
+    add("find", find, "which place is meant", ("text", {"nargs": "+"}), json=yes)
+    add("show", show, "what a place has, what is missing, who is working on it, what would help most", ("text", {"nargs": "+"}), json=yes)
+    add("new", new, "start a folder with the questions to answer", one,
+        numbers={**yes, "help": "also figures.csv and proof.json"}, entries={**yes, "help": "also entries.csv and proof.json"})
+    add("check", check, "everything a machine can check. With no name, every source", ("names", {"nargs": "*", "help": "such as id/boise/budget"}),
+        online={**yes, "help": "also open the official documents and look for each number"},
+        changed={**yes, "help": "only what this branch changes, and nothing outside one folder"}, json=yes)
+    add("report", report, "your figures beside the document, for the pull request", one, json=yes, offline={**yes, "help": "don't open the documents"})
+    add("verify", verify, "ask a person for numbers from the document, hiding ours", ("name", {"help": "id/boise/budget, or a pull request number"}),
+        answers={"nargs": argparse.REMAINDER, "help": "what the person read, in order. This goes last"}, count={"type": int, "default": 3})
+    add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
+    add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
+    add("open", open_pulls, "pull requests waiting for a second look", json=yes)
+    add("links", links, "links people sent, checked and ready to add", write={**yes, "help": "make a folder for each good one"})
+    add("build", None, "assemble the databases and the site's data")
+
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["build"]:
+        return build(argv[1:])
+    args = parser.parse_args(argv)
+    if not args.command:
+        parser.print_help()
+        return 0
+    try:
+        return args.run(args) or 0
+    except KeyboardInterrupt:
+        return 130
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
+
+
+def _stop(says: str) -> int:
+    print(says, file=sys.stderr)
+    return 2
+
+
+def _place(words):
+    """The one place a person means, or None after saying what the choices are."""
+    from engine import registry
+    text = " ".join(words)
+    found = registry.find(text)
+    if not found:
+        _stop(f'No government here is called "{text}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
+        return None
+    typed = registry.slug(text)
+    exact = found[0].id == text.strip("/") or any(part in typed for part in (registry.slug(found[0].name), found[0].id.rsplit("/", 1)[-1]))
+    rivals = [p for p in found[1:] if p.name == found[0].name and p.state != found[0].state]
+    if rivals and found[0].id != text.strip("/"):
+        _list(found)
+        _stop("\nMore than one place has that name. Use the address on the left.")
+        return None
+    if len(found) > 1 and not exact:
+        print(f"Taking \"{text}\" to mean {found[0].id}. Others: {', '.join(p.id for p in found[1:4])}\n")
+    return found[0]
+
+
+def _list(found):
+    from engine import registry, show
+    width = max(len(p.id) for p in found)
+    for p in found:
+        state = registry.place(p.state)
+        print(f"{p.id:<{width}}  {p.name}{', ' + state.name if state and state.id != p.id else ''}. {show.about(p)}")
+
+
+def find(args):
+    from engine import registry
+    found = registry.find(" ".join(args.text))
+    if args.json:
+        print(json.dumps([{"id": p.id, "name": p.name, "kind": p.kind, "population": p.population, "website": p.website} for p in found], indent=2))
+        return 0 if found else 1
+    if not found:
+        return _stop(f'No government here is called "{" ".join(args.text)}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
+    _list(found)
+    print(f"\nNext: ./civic show {found[0].id}")
+    return 0
+
+
+def show(args):
+    from engine import show as page
+    place = _place(args.text)
+    if place is None:
+        return 2
+    print(json.dumps(page.data(place), indent=2, ensure_ascii=False) if args.json else page.text(place))
+    return 0
+
+
+def new(args):
+    from engine import new as start
+    try:
+        print("\n".join(start.make(args.name, args.numbers, args.entries)))
+        return 0
+    except start.Refused as error:
+        return _stop(str(error))
+
+
+def _folders(names):
+    """Source folders for what was typed: a source, a place with all its sources, or a folder path."""
+    from engine import source
+    found, missing = [], []
+    for name in names:
+        name = name.strip().replace("\\", "/").rstrip("/")
+        name = name.split("places/", 1)[1] if "places/" in name else name
+        folder = source.PLACES / name
+        inside = source.folders(name) if folder.is_dir() and folder.resolve().is_relative_to(source.PLACES) else []
+        found += inside
+        if not inside:
+            missing.append(name)
+    return found, missing
+
+
+def check(args):
+    from engine import check as rules, source
+    before = []
+    if args.changed:
+        names, before = rules.scope(rules.changed())
+        folders, missing = _folders(names) if names else ([], [])
+        if not names and not before:
+            print("This branch changes no source folder.")
+            return 0
+    elif args.names:
+        folders, missing = _folders(args.names)
+    else:
+        folders, missing = source.folders(), []
+    if missing:
+        return _stop("\n".join(f"There is no source at places/{name}/. Start one with: ./civic new {name}" for name in missing))
+    if len(folders) >= 4 and not args.online:
+        results = rules.many(folders)
+    else:
+        others = rules.survey()
+        results = [rules.check(f, others) for f in folders]
+    if args.online:
+        from engine import online
+        for result in results:
+            online.check(result)
+    if args.json:
+        print(json.dumps({"ok": not before and not any(r.fixes for r in results), "scope": [f.__dict__ for f in before],
+                          "sources": [rules.as_data(r) for r in results]}, indent=2, ensure_ascii=False))
+    else:
+        if before:
+            print("THIS BRANCH")
+            _findings(before)
+        _say(results, args.online, bool(args.names) and len(folders) < 4)
+    return 1 if before or any(r.fixes for r in results) else 0
+
+
+def _findings(findings):
+    for n, f in enumerate(findings, 1):
+        print(f"\n{n}. {f.where}\n   {f.says}" + (f"\n   {f.do}" if f.do else ""))
+    print()
+
+
+def _say(results, online, full):
+    for r in results:
+        if not (r.findings or full):
+            continue
+        amount = f"{r.figures:,} figures" if r.figures else f"{len(r.source.entries)} dated items" if r.source and r.source.entries else "a link, no numbers"
+        if not r.findings:
+            print(f"{r.id}: good. {amount}. Nothing to fix.")
+            continue
+        print(f"{r.id}: {len(r.fixes)} to fix, {len(r.looks)} worth a look. {amount}.")
+        if r.fixes:
+            print("\nTO FIX")
+            _findings(r.fixes)
+        if r.looks:
+            print("\nWORTH A LOOK. These don't stop you. A reviewer will see them.")
+            _findings(r.looks)
+    bad = sum(bool(r.fixes) for r in results)
+    if len(results) > 1:
+        print(f"{len(results)} sources, {sum(r.figures for r in results):,} figures. " + (f"{bad} have something to fix." if bad else "Nothing to fix."))
+    elif len(results) == 1 and full:
+        name = results[0].id
+        if bad:
+            print(f"Fix these, then run again: ./civic check{' --online' * online} {name}")
+        else:
+            print(f"Next: ./civic {'report' if online else 'check --online'} {name}")
+
+
+def report(args):
+    from engine import check as rules, online, report as page
+    folders, missing = _folders([args.name])
+    if missing or len(folders) != 1:
+        return _stop(f"Give one source, such as id/boise/budget. There is no source at places/{args.name}/." if missing else
+                     "Give one source: " + ", ".join(str(f.relative_to(rules.source.PLACES)) for f in folders[:6]))
+    result = rules.check(folders[0], rules.survey())
+    if result.source is None:
+        _findings(result.fixes)
+        return 1
+    seen = None
+    if not args.offline:
+        seen = online.kept(result) or online.check(result)
+    d = page.data(result, seen)
+    print(json.dumps(page.for_workflow(d), indent=2, ensure_ascii=False) if args.json else page.text(d))
+    return 0 if d["ok"] else 1
+
+
+def verify(args):
+    from engine import source, verify as blind
+    try:
+        return blind.run(args.name.replace("places/", "").strip("/"), args.answers, args.count)
+    except (blind.Refused, source.SourceError) as error:
+        return _stop(str(error))
+
+
+def fingerprint(args):
+    import hashlib
+    path = Path(args.file)
+    if not path.is_file():
+        return _stop(f"There is no file at {path}.")
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    print(digest.hexdigest())
+    return 0
+
+
+def preview(args):
+    from engine import preview as page
+    place = _place(args.text)
+    if place is None:
+        return 2
+    path = page.write(place)
+    print(f"Wrote {path}")
+    if not args.quiet:
+        import webbrowser
+        webbrowser.open(path.as_uri())
+    return 0
+
+
+def open_pulls(args):
+    from engine import github
+    found = github.pulls()
+    if found is None:
+        return _stop("GitHub didn't answer. Try again in a few minutes.")
+    looked = github.second_looks()
+    for pull in found:
+        pull["second_look"] = pull["number"] in looked
+    waiting = sorted((p for p in found if not p["draft"]), key=lambda p: (p["second_look"], -p["days"]))
+    if args.json:
+        print(json.dumps(waiting, indent=2))
+        return 0
+    if not waiting:
+        print("No pull request is waiting for a second look.")
+    for p in waiting:
+        print(f"{p['number']}  {p['source']}  by {p['by']}. {'Has had a second look.' if p['second_look'] else 'Nobody has checked it yet.'} {p['url']}")
+    drafts = [p for p in found if p["draft"] and not p["stale"]]
+    if drafts:
+        print(f"\n{len(drafts)} still being worked on: " + ", ".join(p["source"] for p in drafts[:8]))
+    if waiting:
+        print(f"\nTo check one, follow skills/check-a-source. To have a person read numbers from it: ./civic verify {waiting[0]['number']}")
+    return 0
+
+
+def links(args):
+    from engine import links as gather
+    return gather.run(args.write)
+
+
+def build(argv):
+    try:
+        from engine import build as assemble
+    except ImportError as error:
+        return _stop(f"The build isn't ready: {error}")
+    return assemble.main(argv) or 0
+
+
+def ready(args):
+    mac, windows = sys.platform == "darwin", os.name == "nt"
+    install = "brew install" if mac else "winget install" if windows else "sudo apt install"
+    good = True
+
+    def line(ok, what, fix="", needed=True):
+        nonlocal good
+        good = good and (ok or not needed)
+        print(f"{'ok     ' if ok else 'MISSING' if needed else 'no     '}  {what}" + (f"\n         {fix}" if not ok else ""))
+
+    version = ".".join(map(str, sys.version_info[:3]))
+    line(sys.version_info >= (3, 9), f"Python {version}", f"Python 3.9 or newer is needed. {install} python3")
+    git = shutil.which("git")
+    line(bool(git), "Git", "xcode-select --install" if mac else f"{install} git")
+    gh = shutil.which("gh")
+    line(bool(gh), "GitHub's command, gh, for sending your work", f"{install} gh, or see https://cli.github.com")
+    if gh:
+        signed = subprocess.run([gh, "auth", "status"], capture_output=True).returncode == 0
+        line(signed, "Signed in to GitHub", "gh auth login. A free account is enough: https://github.com/signup")
+    pdf = shutil.which("pdftotext")
+    line(bool(pdf), "pdftotext, for looking inside PDFs", f"{install} {'poppler' if mac else 'poppler-utils'}. You can carry on without it. GitHub will check these pages.", needed=False)
+    print("\nReady. Next: ./civic find \"your town\"" if good else "\nFix what is missing, then run ./civic ready again.")
+    return 0 if good else 1

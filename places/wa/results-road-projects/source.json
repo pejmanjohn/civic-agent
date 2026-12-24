@@ -1,0 +1,176 @@
+{
+  "covers": "A yearly index of what highway construction costs in the US since 2003, and selected official estimates, bids, funding and plans for Washington road, bridge, culvert and ferry work.",
+  "data_through": "2026",
+  "documents": {
+    "bids": "https://app.leg.wa.gov/ReportsToTheLegislature/Home/GetPDF?fileName=WSDOT-Construction-Program-Business-Plan-Update-2024_bd3866f0-7d97-4f4c-a8d4-8b4019e595ca.pdf",
+    "bridge_2023": "https://www.interstatebridge.org/media/j3pn0513/ibr-cost-estimate-fact-sheet_04-21-2023_remediated.pdf",
+    "bridge_2026": "https://www.interstatebridge.org/media/vtfdtrwx/20260317_esg_meeting_presentation_remediated.pdf",
+    "bridge_money": "https://www.interstatebridge.org/media/40pfokny/interstatebridgereplacementprogram_quarterly_report_oct_2026.pdf",
+    "culverts_2023": "https://app.leg.wa.gov/committeeschedules/Home/Document/263056",
+    "department_2026": "https://wsdot.wa.gov/sites/default/files/2026-03/2026-wa-state-of-transportation.pdf",
+    "enacted_list": "https://fiscal.wa.gov/statebudgets/2026proposals/Documents/ct/stLEAPTranspoDoc20262.pdf",
+    "ferries": "https://governor.wa.gov/news/2026/governor-ferguson-celebrates-start-construction-first-new-ferry-more-decade-exercises-option-build",
+    "finished": "https://wsdot.wa.gov/publications/fulltext/graynotebook/gray-notebook-Jun21.pdf",
+    "forecast": "https://ofm.wa.gov/news-publications/november-forecast-shows-little-change-in-state-revenue-projections/",
+    "governor": "https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf",
+    "governor_list": "https://ofm.wa.gov/wp-content/uploads/2026/12/OFM-Transportation-Document-2027-1.pdf",
+    "sr520": "https://app.leg.wa.gov/committeeschedules/Home/Document/263055",
+    "tax_2025": "https://fiscal.wa.gov/statebudgets/2025proposals/Documents/ct/ESSB5801RevenueSummary.pdf"
+  },
+  "leaves_out": "A construction cost index for Washington alone. The estimates are a hand-picked set, not every project. They do not split an increase into causes.",
+  "publisher": "Federal Highway Administration, Washington State Department of Transportation, Interstate Bridge Replacement Program, Office of Financial Management and Washington Legislature",
+  "title": "Highway construction costs and dated project estimates",
+  "url": "https://data.transportation.gov/Research-and-Statistics/NHCCI/r94d-n4f9",
+  "retrieved": "2026-12-24",
+  "updates": "The index comes out every three months. Review the other documents when a new estimate or budget is published",
+  "measures": {
+    "highway_cost_index": {
+      "basis": "context",
+      "definition": "Federal Highway Administration, National Highway Construction Cost Index. It follows what state transportation departments pay for the same kinds of road work, from winning bids.",
+      "label": "What highway construction costs in the US",
+      "unit": "index",
+      "record": "results",
+      "topic": "roads",
+      "full_definition": "Federal Highway Administration, National Highway Construction Cost Index. It follows what state transportation departments pay for the same kinds of road work, from winning bids. Average of four quarters. The first quarter of 2003 is 1. It covers the whole country, with no figure for Washington."
+    },
+    "project_estimate": {
+      "basis": "forecast",
+      "definition": "The likely cost the agency gave that year, with future inflation. The Interstate Bridge is for both states. Its 2022 figure had a 60% chance of being enough and the 2026 one a 70% chance.",
+      "label": "Estimated cost of a project or program",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads",
+      "full_definition": "The likely cost the agency gave that year, with future inflation. The Interstate Bridge is for both states. Its 2022 figure had a 60% chance of being enough and the 2026 one a 70% chance. The 2012 and 2018 culvert estimates are for the program as a whole and the 2023 one is the first built up site by site."
+    },
+    "project_estimate_low": {
+      "basis": "forecast",
+      "definition": "Low end of the range published with the estimate.",
+      "label": "Estimated cost, low end",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "project_estimate_high": {
+      "basis": "forecast",
+      "definition": "High end of the range published with the estimate.",
+      "label": "Estimated cost, high end",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "winning_bid": {
+      "basis": "forecast",
+      "definition": "Contract price only. Sales tax, supervision and money held for surprises come on top.",
+      "label": "Price from the best proposal",
+      "unit": "usd",
+      "record": "payments",
+      "topic": "roads",
+      "lists": "departments"
+    },
+    "bridge_money": {
+      "basis": "forecast",
+      "definition": "What the program calls committed funding in October 2026, including money already spent. Tolls are a projection.",
+      "label": "Money lined up for the Interstate Bridge",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "culverts_fixed": {
+      "basis": "count",
+      "definition": "State highway culverts corrected in the area the federal court order covers, as of June.",
+      "label": "Culverts fixed under the court order",
+      "unit": "people",
+      "record": "services",
+      "topic": "roads"
+    },
+    "habitat_open": {
+      "basis": "context",
+      "definition": "Share of the blocked salmon and steelhead habitat in the court order that fish can reach again, as of June. The order requires 90% by 2030.",
+      "label": "Blocked habitat reopened",
+      "unit": "percent",
+      "record": "results",
+      "topic": "roads"
+    },
+    "bids_over_estimate": {
+      "basis": "context",
+      "definition": "All bids of that kind added up, against all of the state's own estimates added up.",
+      "label": "How far winning bids came in over the state's estimates",
+      "unit": "percent",
+      "record": "results",
+      "topic": "roads"
+    },
+    "finished_projects": {
+      "basis": "count",
+      "definition": "Construction projects paid for by the 2003 and 2005 gas tax increases and finished by June 2021.",
+      "label": "Projects finished since 2003",
+      "unit": "people",
+      "record": "services",
+      "topic": "roads"
+    },
+    "finished_on_budget": {
+      "basis": "context",
+      "definition": "On budget means within 5% of the last budget lawmakers approved. It does not compare with the first budget.",
+      "label": "Finished projects the state counts as on budget",
+      "unit": "percent",
+      "record": "results",
+      "topic": "roads"
+    },
+    "new_ferries": {
+      "basis": "forecast",
+      "definition": "The total adds equipment the state buys itself, supervision, crew training and money held for surprises.",
+      "label": "Three new ferries",
+      "unit": "usd",
+      "record": "services",
+      "topic": "roads"
+    },
+    "transportation_tax_package": {
+      "basis": "forecast",
+      "definition": "Six-year estimate for the taxes and fees in ESSB 5801, passed in 2025.",
+      "label": "Taxes and fees raised for transportation",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "roads"
+    },
+    "gas_tax": {
+      "basis": "context",
+      "definition": "49.4 cents plus the 6 cents added on July 1, 2025. From July 2026 the rate rises 2% a year.",
+      "label": "State gas tax for each gallon",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "roads"
+    },
+    "transportation_revenue_drop": {
+      "basis": "forecast",
+      "definition": "November 2026 forecast through June 2029, against the February 2026 forecast behind the current budget.",
+      "label": "Drop in expected transportation revenue",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "governor_transportation": {
+      "basis": "proposed_budget",
+      "definition": "Governor's proposal of December 18, 2026. Lawmakers write the budget.",
+      "label": "Governor's transportation plan",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    },
+    "governor_no_date": {
+      "basis": "proposed_budget",
+      "definition": "The Future column of the governor's 16-year list, after the column for 2041-43.",
+      "label": "Project money the governor lists after June 2043",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "roads"
+    }
+  },
+  "records": [
+    "results",
+    "budget",
+    "payments",
+    "services",
+    "taxes"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers highway construction costs and dated project estimates.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source road_costs, extract.py."
+}

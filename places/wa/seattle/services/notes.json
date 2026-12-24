@@ -1,0 +1,58 @@
+[
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The report prints 56,630, which leaves out the first four cameras in its table. All of the rows add up to 60,484.",
+    "period": "2022",
+    "place": "wa/seattle",
+    "measure": "school_camera_tickets"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The rows add up to 46,146. The report prints 46,149.",
+    "period": "2024",
+    "place": "wa/seattle",
+    "measure": "school_camera_tickets"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The report prints 36,539, which leaves out eleven new cameras. With them it matches the 38,814 in the state report.",
+    "period": "2025",
+    "place": "wa/seattle",
+    "measure": "school_camera_tickets"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The cameras were off from mid-March, when schools closed.",
+    "period": "2020",
+    "place": "wa/seattle",
+    "measure": "first_school_camera_tickets"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The cameras came back on April 5.",
+    "period": "2021",
+    "place": "wa/seattle",
+    "measure": "first_school_camera_tickets"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The northbound camera at Olympic View sent no tickets.",
+    "period": "2023",
+    "place": "wa/seattle",
+    "measure": "first_school_camera_tickets"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "8% of what school zone cameras caught was not reviewed within the 14 days the law allows, up from 4% in 2024, so part of the fall may not be safer driving.",
+    "period": "2025",
+    "place": "wa/seattle",
+    "measure": "first_school_camera_tickets"
+  }
+]

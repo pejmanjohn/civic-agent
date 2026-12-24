@@ -1,0 +1,138 @@
+[
+  {
+    "category": "",
+    "kind": "other",
+    "note": "WTSC reports 737. The federal annual file has 730. WSDOT counts 734 under its own criteria. The seven-death federal difference is unresolved.",
+    "period": "2024",
+    "place": "wa",
+    "measure": "traffic_deaths"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "One death lacks a valid county code and appears only in the state total.",
+    "period": "1979",
+    "place": "wa",
+    "measure": "traffic_deaths_fars"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "One death lacks a valid county code and appears only in the state total.",
+    "period": "1984",
+    "place": "wa",
+    "measure": "traffic_deaths_fars"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "King County District Court moved systems November 2, 2020. The annual PDFs lose its filings.",
+    "period": "2020",
+    "place": "wa",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "King County District Court moved systems November 2, 2020. The annual PDFs lose its filings.",
+    "period": "2020",
+    "place": "wa/king-county",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "First full year without King County District Court in the annual PDF.",
+    "period": "2021",
+    "place": "wa",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "First full year without King County District Court in the annual PDF.",
+    "period": "2021",
+    "place": "wa/king-county",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Tacoma Municipal Court switched systems October 23, 2023. The PDF stops covering it.",
+    "period": "2023",
+    "place": "wa",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Tacoma Municipal Court switched systems October 23, 2023. The PDF stops covering it.",
+    "period": "2023",
+    "place": "wa",
+    "measure": "traffic_infractions_outside_king"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Tacoma Municipal Court switched systems October 23, 2023. The PDF stops covering it.",
+    "period": "2023",
+    "place": "wa/pierce-county",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Fircrest Ruston Municipal Court changed systems in March and nine courts in October. The PDF loses cases after conversion.",
+    "period": "2024",
+    "place": "wa",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Fircrest Ruston Municipal Court changed systems in March and nine courts in October. The PDF loses cases after conversion.",
+    "period": "2024",
+    "place": "wa",
+    "measure": "traffic_infractions_outside_king"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Fircrest Ruston Municipal Court changed systems in March and nine courts in October. The PDF loses cases after conversion.",
+    "period": "2024",
+    "place": "wa/pierce-county",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Enhanced Excel uses different codes and includes courts missing from the PDFs, which lost Seattle Municipal in July and Spokane Municipal in October. King District rows still show zero traffic filings. Coverage is incomplete.",
+    "period": "2025",
+    "place": "wa",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Enhanced Excel uses different codes and includes courts missing from the PDFs, which lost Seattle Municipal in July and Spokane Municipal in October. King District rows still show zero traffic filings. Coverage is incomplete.",
+    "period": "2025",
+    "place": "wa/king-county",
+    "measure": "traffic_infractions"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Enhanced Excel uses different codes and includes courts missing from the PDFs, which lost Seattle Municipal in July and Spokane Municipal in October. King District rows still show zero traffic filings. Coverage is incomplete.",
+    "period": "2025",
+    "place": "wa",
+    "measure": "traffic_infractions_outside_king"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Enhanced Excel uses different codes and includes courts missing from the PDFs, which lost Seattle Municipal in July and Spokane Municipal in October. King District rows still show zero traffic filings. Coverage is incomplete.",
+    "period": "2025",
+    "place": "wa/pierce-county",
+    "measure": "traffic_infractions"
+  }
+]

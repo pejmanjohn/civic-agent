@@ -1,0 +1,67 @@
+{
+  "covers": "City red-light, school zone, speed, bus lane and intersection cameras in 2025: how many, where, tickets issued, whether or not they were paid, and the average cost and income of a camera in 16 cities.",
+  "data_through": "2025-12-31",
+  "leaves_out": "Earlier years, school bus cameras, the state's work zone cameras, and city programs that ended.",
+  "publisher": "Washington Traffic Safety Commission",
+  "title": "Automated Safety Enforcement, 2025",
+  "url": "https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2026/06/2026-Automated-Safety-Enforcement-Report_WTSC.pdf",
+  "retrieved": "2026-12-24",
+  "updates": "Annual, since July 2026",
+  "measures": {
+    "camera_tickets": {
+      "basis": "count",
+      "definition": "Infractions issued from fixed city cameras in 2025. Excludes warnings, school bus cameras and the state's work zone cameras.",
+      "label": "Tickets from traffic cameras",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    },
+    "traffic_cameras": {
+      "basis": "context",
+      "definition": "Fixed city cameras operating on December 31, 2025. The category New in 2025 is part of the total.",
+      "label": "Traffic cameras in use",
+      "unit": "index",
+      "record": "services",
+      "topic": "safety"
+    },
+    "cameras_by_place": {
+      "basis": "context",
+      "definition": "Parts of the cameras operating on December 31, 2025. School zone cameras that also enforce the normal limit at other hours are counted apart.",
+      "label": "Traffic cameras by what they watch",
+      "unit": "index",
+      "record": "services",
+      "topic": "safety"
+    },
+    "camera_reviews": {
+      "basis": "count",
+      "definition": "Events that camera companies sent to 29 cities to check in 2025. The rest got neither a ticket nor a warning. The report's numbers do not fit together for every city.",
+      "label": "What cities did with what cameras flagged",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety",
+      "full_definition": "Events that camera companies sent to 29 cities to check in 2025. The rest got neither a ticket nor a warning. The report's numbers do not fit together for every city. Pasco has more tickets and warnings than events."
+    },
+    "camera_program_start": {
+      "basis": "context",
+      "definition": "Only programs still running at the end of 2025. Wrong for Issaquah and DuPont, which had cameras before 2025.",
+      "label": "Year a city's camera program began",
+      "unit": "index",
+      "record": "services",
+      "topic": "safety"
+    },
+    "camera_money": {
+      "basis": "context",
+      "definition": "Average for each of 228 cameras in 16 cities that ran them all year and reported all costs. The report calls it a rough estimate.",
+      "label": "Money for each traffic camera",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "safety"
+    }
+  },
+  "records": [
+    "services",
+    "taxes"
+  ],
+  "beside": "Alongside wa/services-city-cameras, this source covers automated Safety Enforcement, 2025.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source traffic_cameras, extract.py."
+}

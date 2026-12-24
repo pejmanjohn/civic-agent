@@ -1,0 +1,61 @@
+{
+  "covers": "The revised 2025-27 operating budget by the account that pays for it, federal money by agency, and the taxes forecast for the same two years.",
+  "data_through": "2026-12-18",
+  "federal_loss_url": "https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf#page=79",
+  "leaves_out": "Money already received or spent. The transportation and capital budgets. A budget names accounts, not taxes, so the tax amounts come from the forecast and do not add up to the main account's spending, which also uses money left from earlier years and money moved from other accounts.",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "tax_forecast_url": "https://erfc.wa.gov/sites/default/files/2026-12/nov26pub.pdf",
+  "title": "Where the state's operating budget gets its money",
+  "url": "https://fiscal.wa.gov/statebudgets/operatingsummarygraphicprior.aspx",
+  "retrieved": "2026-12-24",
+  "updates": "At budget enactment, and quarterly for the tax forecast",
+  "measures": {
+    "operating_by_source": {
+      "basis": "enacted_budget",
+      "definition": "Revised 2025-27 operating budget, enacted April 1, 2026. Excludes the separate transportation and capital budgets. Accounts grouped by us from Fiscal WA's account list.",
+      "label": "Operating budget by where the money comes from",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "general",
+      "full_definition": "Revised 2025-27 operating budget, enacted April 1, 2026. Excludes the separate transportation and capital budgets. Accounts grouped by us from Fiscal WA's account list. The main account is the four funds subject to the budget outlook (NGF-O). Federal money is the federal part of every account. It leaves out research grants that colleges receive directly, which are in the colleges' own money with tuition and hospital patients."
+    },
+    "operating_federal_by_agency": {
+      "basis": "enacted_budget",
+      "definition": "Revised 2025-27 operating budget, enacted April 1, 2026. Excludes the separate transportation and capital budgets. Part of operating_by_source.",
+      "label": "Federal money in the operating budget, by agency",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "general"
+    },
+    "operating_medicaid_by_agency": {
+      "basis": "enacted_budget",
+      "definition": "Revised 2025-27 operating budget, enacted April 1, 2026. Excludes the separate transportation and capital budgets. Part of operating_federal_by_agency.",
+      "label": "Federal money for Medicaid in the operating budget, by agency",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "general"
+    },
+    "main_account_tax_forecast": {
+      "basis": "forecast",
+      "definition": "Economic and Revenue Forecast Council, November 2026, Table 3.9, General Fund-State, cash, all of 2025-27. Leaves out taxes that go to the other three funds in the main account.",
+      "label": "Taxes expected in the General Fund",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "general"
+    },
+    "governor_federal_loss": {
+      "basis": "forecast",
+      "definition": "Governor's Proposed 2027-29 Budget and Policy Highlights, December 2026, page 79. An estimate by the governor's office, across health care, natural resources and housing.",
+      "label": "Federal money the governor's office expects the state to lose",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "general",
+      "full_definition": "Governor's Proposed 2027-29 Budget and Policy Highlights, December 2026, page 79. An estimate by the governor's office, across health care, natural resources and housing. Not limited to money in the state budget."
+    }
+  },
+  "records": [
+    "budget"
+  ],
+  "beside": "Alongside wa/budget-health, this source covers where the state's operating budget gets its money.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_budget_sources, extract.py."
+}

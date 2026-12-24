@@ -1,0 +1,112 @@
+{
+  "covers": "Claims filed against state agencies, incidents that cost more than $100,000, and when the harm happened in the largest payouts of fiscal year 2026 about the Department of Children, Youth, and Families.",
+  "data_through": "2026-06",
+  "index_url": "https://des.wa.gov/about/publications-reports",
+  "leaves_out": "The University of Washington, cities, counties and school districts. How many claims the state won or had dismissed. Names and descriptions of claims, which the reports print and we do not save.",
+  "publisher": "Washington Department of Enterprise Services, Office of Risk Management",
+  "title": "Tort Claim Indemnity Payout Analysis, fiscal years 2022 and 2026: claims filed and large payouts",
+  "url": "https://des.wa.gov/sites/default/files/2026-10/2026-indemnity-payout-analysis-report.pdf",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly, in October.",
+  "publications": [
+    "https://des.wa.gov/sites/default/files/2023-04/FY22TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2026-10/2026-indemnity-payout-analysis-report.pdf"
+  ],
+  "measures": {
+    "lawsuit_claims_filed": {
+      "basis": "count",
+      "definition": "Tort claims filed with the Office of Risk Management in the fiscal year. Counts claims or incidents, not lawsuits. Many claims are settled or denied before anyone sues.",
+      "label": "Claims filed against the state",
+      "unit": "claims",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_claims_children": {
+      "basis": "count",
+      "definition": "Claims about the Department of Children, Youth, and Families, and about the same programs before it was formed in July 2018. Child welfare includes foster care.",
+      "label": "Claims filed about the children's department",
+      "unit": "claims",
+      "record": "lawsuits",
+      "topic": "courts",
+      "full_definition": "Claims about the Department of Children, Youth, and Families, and about the same programs before it was formed in July 2018. Child welfare includes foster care. Other parts include juvenile rehabilitation. Counts claims or incidents, not lawsuits. Many claims are settled or denied before anyone sues."
+    },
+    "lawsuit_payouts_children": {
+      "basis": "payment",
+      "definition": "Already included in settlements and judgments paid. Juvenile rehabilitation is in the other parts.",
+      "label": "Settlements and judgments about each part of the children's department",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_large_incidents": {
+      "basis": "count",
+      "definition": "Incidents with settlements or judgments over $100,000 paid in the year. One incident can lead to several claims.",
+      "label": "Incidents that cost the state more than $100,000",
+      "unit": "claims",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_large_payouts": {
+      "basis": "payment",
+      "definition": "Already included in settlements and judgments paid.",
+      "label": "Paid on incidents that cost more than $100,000",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_outside_lawyers": {
+      "basis": "payment",
+      "definition": "Private lawyers appointed as special assistant attorneys general. Already included in the cost of defending the state.",
+      "label": "Outside lawyers defending the state",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_big_children_count": {
+      "basis": "count",
+      "definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. Sorted by the first date of harm the report gives.",
+      "label": "Large payouts about the children's department, by decade of the harm",
+      "unit": "claims",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_big_children_paid": {
+      "basis": "payment",
+      "definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. Sorted by the first date of harm the report gives.",
+      "label": "Dollars in large payouts about the children's department, by decade of the harm",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts",
+      "full_definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. Sorted by the first date of harm the report gives. Three largest is part of the 2010s and 2020s."
+    },
+    "lawsuit_largest_payout": {
+      "basis": "payment",
+      "definition": "The largest settlement or judgment the report describes, about any agency.",
+      "label": "Largest single payout of the year",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_big_children_kind": {
+      "basis": "count",
+      "definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. A payout counts as including sexual abuse when the report's description says so.",
+      "label": "Large payouts about the children's department, by kind of harm",
+      "unit": "claims",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_big_children_kind_paid": {
+      "basis": "payment",
+      "definition": "Payouts of $1 million or more about this department in fiscal year 2026, which the report describes one by one. A payout counts as including sexual abuse when the report's description says so.",
+      "label": "Dollars in large payouts about the children's department, by kind of harm",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    }
+  },
+  "records": [
+    "lawsuits"
+  ],
+  "beside": "Alongside wa/lawsuits-forecast, this source covers tort Claim Indemnity Payout Analysis, fiscal years 2022 and 2026: claims filed and large payouts.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_lawsuit_claims, extract.py."
+}

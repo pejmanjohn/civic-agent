@@ -1,0 +1,64 @@
+{
+  "covers": "Average pay, benefits and number of full-time classroom teaching jobs statewide since 2017-18.",
+  "data_through": "2025-26",
+  "leaves_out": "Pay by district, by years of experience or by degree. Averages change when the mix of teachers changes, even if no one gets a raise.",
+  "publisher": "Washington Office of Superintendent of Public Instruction (OSPI)",
+  "reports": {
+    "2017-18": "https://ospi.k12.wa.us/sites/default/files/2023-10/allpersonnelsummaryreport2017-18.pdf",
+    "2018-19": "https://ospi.k12.wa.us/sites/default/files/2023-10/allpersonnelsummaryreport2018-19.pdf",
+    "2019-20": "https://ospi.k12.wa.us/sites/default/files/2023-10/allpersonnelsummaryreport2019-20_0_0.pdf",
+    "2020-21": "https://ospi.k12.wa.us/sites/default/files/2023-10/allpersonnelsummaryreport2020-21.pdf",
+    "2021-22": "https://ospi.k12.wa.us/sites/default/files/2022-12/AllPersonnelSummaryReport2021-22.pdf",
+    "2022-23": "https://ospi.k12.wa.us/sites/default/files/2023-10/allpersonnelsummaryreport2022-23.pdf",
+    "2023-24": "https://ospi.k12.wa.us/sites/default/files/2024-02/allpersonnelsummaryreport2023-24.pdf",
+    "2024-25": "https://ospi.k12.wa.us/sites/default/files/2025-02/allpersonnelsummaryreport2024-25.pdf",
+    "2025-26": "https://ospi.k12.wa.us/sites/default/files/2026-02/allpersonnelsummaryreport2025-26.pdf"
+  },
+  "title": "Washington teacher pay",
+  "url": "https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/personnel-summary-reports",
+  "retrieved": "2026-12-23",
+  "updates": "Yearly. A preliminary edition comes out first and is replaced by the final one",
+  "measures": {
+    "teacher_pay": {
+      "basis": "filed_actual",
+      "definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars.",
+      "label": "Average teacher pay, including extra contracts",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars. Total final salary, which adds contracts for extra days and duties such as coaching. Leaves out benefits. OSPI says the average can be overstated for part-time teachers with extra contracts."
+    },
+    "teacher_base_pay": {
+      "basis": "filed_actual",
+      "definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars. Do not compare years before 2018-19 with later ones.",
+      "label": "Average teacher base pay",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars. Do not compare years before 2018-19 with later ones. Districts moved extra pay into base pay that year."
+    },
+    "teacher_benefits": {
+      "basis": "filed_actual",
+      "definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars.",
+      "label": "Average cost of a teacher's benefits",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "OSPI personnel summary, Table 19, State Summary. Classroom teachers, duty roots 31 to 34. Average for a full-time job. Current dollars. What the district pays for health insurance, pensions, Social Security and other required benefits."
+    },
+    "teacher_jobs": {
+      "basis": "count",
+      "definition": "Full-time equivalent classroom teachers in the same table. Matches the teachers in school_staff.",
+      "label": "Teaching jobs",
+      "unit": "fte",
+      "record": "services",
+      "topic": "schools"
+    }
+  },
+  "records": [
+    "spending",
+    "services"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers washington teacher pay.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source teacher_pay, extract.py."
+}

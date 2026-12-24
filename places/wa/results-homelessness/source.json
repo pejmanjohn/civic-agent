@@ -1,0 +1,48 @@
+{
+  "covers": "State and counties. Commerce workbook from 2015 and January administrative reports from 2018.",
+  "data_through": "2026-01",
+  "leaves_out": "No splitting combined counties through 2018. Only statewide sheltered in 2021. No King or statewide overall or unsheltered totals for 2023 or 2025. Suppressed or bounded numbers omitted. Snapshot methods and program eligibility can change.",
+  "publisher": "Washington Department of Commerce and Department of Social and Health Services",
+  "title": "Washington Point in Time Count and Snapshot of Homelessness",
+  "url": "https://www.commerce.wa.gov/homelessness-response/planning-and-reporting/pit-count/",
+  "urls": [
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=ek9pu2w07oz8d77gq6c1rlpxuwcw0515&file_id=f_2337089236233",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661201332437",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661192448523",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661198923409",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661192942254",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661190105570",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661193461255",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661195596868",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661199043623",
+    "https://deptofcommerce.app.box.com/index.php?rm=box_download_shared_file&shared_name=xonalo6msygtcjt0hr7ci7qjg8lug7rc&file_id=f_2661198671345",
+    "https://kcrha.org/data-overview/king-county-point-in-time-count/"
+  ],
+  "retrieved": "2026-12-23",
+  "updates": "Sheltered annually. Unsheltered every other year starting in 2026. January snapshots annually.",
+  "measures": {
+    "homeless_pit": {
+      "basis": "context",
+      "definition": "January point-in-time count. Sheltered includes emergency shelter, transitional housing and safe havens. Unsheltered means a place not meant for habitation. Outreach misses people.",
+      "label": "People counted on one night",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness",
+      "full_definition": "January point-in-time count. Sheltered includes emergency shelter, transitional housing and safe havens. Unsheltered means a place not meant for habitation. Outreach misses people. Local methods vary. A zero means none counted."
+    },
+    "homeless_snapshot": {
+      "basis": "context",
+      "definition": "Snapshot Table 4, homeless only, new and continuing. A monthly estimate from Medicaid, economic services and homeless service records including household members. Excludes instability alone.",
+      "label": "People recorded as homeless in January",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness",
+      "full_definition": "Snapshot Table 4, homeless only, new and continuing. A monthly estimate from Medicaid, economic services and homeless service records including household members. Excludes instability alone. Eligibility and enrollment affect it. Do not add to or substitute for the one-night count."
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers washington Point in Time Count and Snapshot of Homelessness.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source homeless_count, extract.py."
+}
