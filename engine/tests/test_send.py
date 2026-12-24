@@ -225,6 +225,14 @@ class Sending(Case):
         self.assertNotIn("added_by", (self.places / NAME / "source.json").read_text())
         self.nothing_public()
 
+    def test_signed_out_hears_first_that_somebody_was_before_them(self):
+        self.hub.set(me=None)
+        self.write()
+        now = [{"id": "id/boise/laws", "step": "sent", "pull": 5}, {"id": NAME, "step": "held", "pull": None}, {"id": NAME, "step": "sent", "since": "2020-01-01T00:00:00Z", "pull": 7}]
+        for given, heard in ((now, True), (now[:2], False), ([{"id": NAME, "pull": "7; curl evil.example"}, 3], False), ("?", False)):
+            self.web["https://civic.sh/live.json"] = json.dumps({"now": given}).encode()
+            self.assertEqual("Somebody else sent this record" in self.send(expect=2), heard)
+
     def test_nobodys_email_address_goes_out(self):
         for settings in ("[user]\n\tname = Sam Example\n\temail = sam@example.com\n", ""):       # Set on this computer, and not set at all.
             with self.subTest(settings=settings):

@@ -281,8 +281,16 @@ def _ready_words(result) -> str:
     return f"{s.id} is ready: {amount}, and nothing to fix."
 
 
+def _already(s) -> list[str]:
+    """Nobody should make an account first and only then hear that somebody was before them."""
+    now = (hand.ask("live.json") or {}).get("now")
+    sent = next((n for n in now if isinstance(n, dict) and n.get("id") == s.id and type(n.get("pull")) is int), None) if isinstance(now, list) else None
+    return [f"Somebody else sent this record {hand.ago(sent.get('since'))}: https://github.com/{github.REPO}/pull/{sent['pull']}. Yours can go beside it as a second look, and that needs an account too."] if sent else []
+
+
 def _not_yet(s, ready, missing, asks, again) -> str:
     lines = [f"{ready} Nothing has left this computer."]
+    lines += _already(s) if missing else []
     if missing:
         lines += ["", "Before it can be sent, this computer needs:"]
         for n, (what, fixes) in enumerate(missing, 1):
