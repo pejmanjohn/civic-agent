@@ -55,9 +55,9 @@ def build(db: Database) -> PageData:
         "jump_spent": change("school_spending", unit="usd", end=JUMP),
         "jump_state": change("school_revenue", "State", unit="usd", end=JUMP),
         "local_drop": change("school_revenue", LOCAL, unit="usd", sign=-1, end=JUMP),
-        "since_up": change("school_spending", start=PEAK),
-        "since_inflation": change("cpi_us", start=PEAK, **PRICES),
-        "inflation_seattle": change("cpi_seattle", start=PEAK, **PRICES),
+        "since_up": change("school_spending", start=JUMP),
+        "since_inflation": change("cpi_us", start=JUMP, **PRICES),
+        "inflation_seattle": change("cpi_seattle", start=JUMP, **PRICES),
         # Teacher pay.
         "pay_long": change("teacher_pay", **TEACHERS),
         "pay_jump": change("teacher_pay", end=JUMP, **TEACHERS),
@@ -90,8 +90,10 @@ def build(db: Database) -> PageData:
     peak = db.rows("SELECT period FROM figures WHERE government_id = 'wa' AND measure_id = 'school_enrollment_k12' AND category = '' ORDER BY value DESC LIMIT 1")
     if jumps[0]["period"] != JUMP or peak[0]["period"] != PEAK:
         raise AnswerError("the largest yearly jump or the enrollment peak moved; rewrite the story")
-    if not 0 < f["since_up"] - f["since_inflation"] < 6 or f["inflation_seattle"] < f["since_up"]:
-        raise AnswerError("spending since 2019-20 moved against inflation; rewrite that section")
+    if not 0 < f["since_up"] - f["since_inflation"] < 10:
+        raise AnswerError("spending since 2018-19 moved against inflation; rewrite that section")
+    if abs(f["since_up"] - f["inflation_seattle"]) > 2:
+        raise AnswerError("spending no longer kept up with Seattle inflation; rewrite the note")
     if f["students_since"] < f["teachers_lost_share"] + 1:
         raise AnswerError("students no longer fell by clearly more than teaching jobs")
     if not 0 < f["admin_before"] - f["admin_cents"] < 4 or f["teaching_cents"] < 51:

@@ -1,6 +1,6 @@
 # Schools have fewer students. Why are they spending more?
 
-Mostly pay, after a court ruling. From 2017-18 to 2025-26 school spending rose {spending_up}. Inflation was {inflation}, and the number of students fell {students_down}. The state Supreme Court had ruled that the state wasn't providing enough for schools.
+Mostly pay. From 2017-18 to 2025-26 school spending rose {spending_up}. Inflation was {inflation}, and the number of students fell {students_down}. The biggest jump came in 2018-19, after a court ruled that the state wasn't providing enough for schools.
 
 This is what it costs to run Washington's public schools from day to day, for one school year. It came to {spending_now} in 2025-26, up {spending_added} in eight years. The state pays about {state_share} of it. Local taxes and federal money pay for most of the rest. New buildings are separate.
 
@@ -17,7 +17,7 @@ Contents: The short version
 
 2. Most of the cost of schools is people, so most of the money went to pay. Average teacher pay is up {pay_long} since 2017-18.
 
-3. After that jump, spending kept growing, but only a little faster than inflation.
+3. After that jump, spending kept growing faster than inflation, but not by nearly as much.
 
 4. Costs didn't fall when students left. A class that loses two students still needs its teacher and its room.
 
@@ -37,12 +37,12 @@ Part of the state's new money replaced local taxes. In 2018-19 state money for s
 
 ## Has it kept growing since then?
 Contents: Since then
-> Yes, but only a little faster than inflation. After the jump, from 2019-20 to 2025-26, spending rose {since_up}. Inflation was {since_inflation}.
+> Yes, faster than inflation, but the gap is smaller. After the jump, from 2018-19 to 2025-26, spending rose {since_up}. Inflation was {since_inflation}.
 Key: since_up
 
 So inflation alone would explain most of the growth since then.^
 
-^ In the Seattle area inflation was higher, {inflation_seattle}. Measured that way, schools fell slightly behind. The 2025-26 inflation figures could still change a little, because prices for October 2025 were never published.
+^ In the Seattle area inflation was higher, {inflation_seattle}. Measured that way, spending since the jump has only kept up. The 2025-26 inflation figures could still change a little, because prices for October 2025 were never published.
 
 ## Why didn't costs fall when students left?
 Contents: Fewer students
@@ -71,7 +71,7 @@ For a full-time teacher, average pay went from {pay_then} in 2017-18 to {pay_lat
 
 ^ These are averages, so they also change when the mix of teachers changes. They can't show how much came from new contracts and how much from teachers having more experience. Benefits cost districts {benefits_up} more for each teacher over the same years.
 
-Why faster than inflation? The court ruling is one reason. Another is how pay gets set. The state pays for most of it, and raises its part each year with inflation. But each school board bargains with its teachers over the full amount, and can agree to more. More experience and more degrees raise pay too. Local property taxes that voters approve can pay for extra work, such as coaching.
+Why faster than inflation? The court ruling is one reason. Another is how pay gets set. The state pays for most of it, and raises its part each year with inflation. But each school board bargains with its teachers over the full amount. Within limits in state law, they can agree to bigger raises. More experience and more degrees raise pay too. Local property taxes that voters approve can pay for extra work, such as coaching.
 
 ## Did the money go to administrators?
 Contents: Administrators?
@@ -97,7 +97,7 @@ Why more counselors and nurses? Lawmakers said in 2022 that the pandemic had lef
 
 ^ The state pays districts for a set number of staff in a typical school. For most jobs, districts can spend that money another way. For nurses, social workers, psychologists and counselors, they get it only if they have the staff.
 
-Why fewer teachers? Teaching jobs kept growing until 2021-22, even though students had left, and have dropped every year since. Two things changed. The state pays for teachers by the number of students, and that number fell. And one-time federal pandemic money ran out. Federal money for schools went from {federal_high} in 2021-22 to {federal_now} in 2025-26.
+Why fewer teachers? Teaching jobs were highest in 2021-22 and have fallen every year since. Schools have fewer students than before the pandemic. They also lost one-time federal money that helped pay teachers. Federal money for schools went from {federal_high} in 2021-22 to {federal_now} in 2025-26. We can't tell how many jobs each change cost.
 
 ## Why does special education cost so much more?
 Contents: Special education
@@ -110,7 +110,7 @@ The state's payment for each student in special education goes up when staff pay
 
 ^ The state paid this for up to 13.5% of a district's students until 2023, and for up to 16% in 2024-25. The limit ended in September 2025. The number of students fell during the pandemic, then grew again, and the rules for who counted changed along the way.
 
-State and federal law say every child with a disability must be able to get an education that fits their needs. A state audit found that districts still spent at least 26% more on special education in 2022-23 than state and federal money covered. Local taxes make up the difference.
+State and federal law say every child with a disability must be able to get an education that fits their needs. A state audit found that districts still spent at least 26% more on special education in 2022-23 than state and federal money covered. Many districts use local taxes to help cover the gap.
 
 ## Could you explain it to a friend?
 Contents: Check yourself
@@ -146,7 +146,7 @@ Four quick questions. Every answer is on this page.
 ## How we know
 
 - Spending is each district's general fund, which pays for running schools with state, local and federal money. It comes from the reports that districts file with the state.
-- We start in 2017-18, the last school year before the money that followed the court ruling. The number of students peaked in 2019-20. That was not a normal year. School buildings closed in March 2020, and the state projected enrollment from April on.
+- We start in 2017-18, just before the big increase in state money for school pay. The state had already added other money because of the court ruling, such as for smaller classes in the first grades. The number of students peaked in 2019-20. That was not a normal year. School buildings closed in March 2020, and the state projected enrollment from April on.
 - Students are K-12 students, counted as full-time. Running Start and other programs are not in that count.
 - Staff are full-time jobs counted each October 1, including some contracted teachers and specialists. The total grew {staff_up} from 2019-20 to 2025-26. Administrators here are those whose jobs require a state certificate, such as principals. Some other managers are counted with office staff.
 - Special education spending is what the state's main account paid, by the year that ends in June.

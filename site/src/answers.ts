@@ -201,7 +201,7 @@ export const choices: Record<string, Choices> = {
     bar: (a) => fromChart(a, 'uses', 0, `The width of this page is **${f(a, 'statewide').display}**, the average cost of a year of school for one student. Teaching is blue.`),
   },
   'fewer-students-more-spending': {
-    quick: 'Mostly pay, after a court ruling. Spending rose {spending_up}, and inflation was {inflation}.',
+    quick: 'Mostly pay. Spending rose {spending_up}, and inflation was {inflation}.',
     charts: { change: line('Spending', { plus: true, noun: 'School year' }) },
     bar: (a) => part(f(a, 'spending_added').value, (f(a, 'spending_added').value * f(a, 'teaching_cents').value) / 100, 'usd', 'Teaching and school activities', 'Everything else', `The width of this page is **${f(a, 'spending_added').display}**, how much yearly school spending grew from ${f(a, 'spending_added').period}. Teaching is blue.`),
   },
