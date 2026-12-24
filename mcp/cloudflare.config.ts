@@ -1,10 +1,10 @@
 import { bindings, defineConfig } from "cf/config";
 import { localId, sqlId } from "./scripts/local.ts";
 
-// Two copies of the fifth 2026-12-23 snapshot. For new data, load two new databases and change both ids.
+// Two copies of the second 2026-12-24 snapshot. For new data, load two new databases and change both ids.
 const live = {
-  lookups: "2d1cd603-0605-4461-8e8c-dcd2d23a749f",
-  queries: "02f0adcf-e27e-4994-b26e-46daaef8f24d",
+  lookups: "08d6aada-bbf8-4c18-8404-905c78699fc0",
+  queries: "e08cc086-2f30-4f51-9d63-8270f4bfce75",
 };
 const data = process.env.PUBLIC_MONEY_LIVE === "1" ? live : { lookups: localId, queries: sqlId };
 
