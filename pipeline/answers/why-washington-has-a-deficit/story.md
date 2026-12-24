@@ -1,5 +1,5 @@
 Source: Washington State budget records, December 2026
-Teaser: In 2022 the state had enough left over for {days_peak} days of bills. By June 2027 it will have about {days_left}.
+Teaser: {days_peak} days of bills covered in 2022. About {days_left} left by June 2027.
 Picture: 4
 
 ## Why is Washington State in a budget deficit?
