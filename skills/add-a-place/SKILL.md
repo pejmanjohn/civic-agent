@@ -1,6 +1,6 @@
 ---
 name: add-a-place
-description: Add an official government record to civic.sh for a US city, county, state, school district or other government. Use when someone wants their place on the civic.sh map, wants to fill a square, or wants to update a record that has gone out of date.
+description: Add an official public record to civic.sh for a US city, county, state, school district or other local district. Use when someone wants their place on the civic.sh map, wants to fill a square, or wants to update a record that has gone out of date.
 ---
 
 # Add a record to civic.sh
@@ -17,13 +17,13 @@ Read `AGENTS.md` first if you haven't. Its list of things to stop for applies al
 
 `next` says something true about their town and hands you one record that nobody else is adding, held for 90 minutes. **Tell them the true thing first.** They can also say `anywhere`. If https://civic.sh/next already gave you a token, add `--token` and the token, and you keep what it held.
 
-`./civic show id/riverton` has the rest: what is here, what is missing, where to look, and the other governments nearby. A city's roads, water, schools or jail often belong to one of those. If the record is theirs, add it there.
+`./civic show id/riverton` has the rest: what is here, what is missing, where to look, and the county, schools and districts nearby. A city's roads, water, schools or jail often belong to one of those. If the record is theirs, add it there.
 
 ## 2. Find
 
 Open the official page of both offers. Note who publishes it, the years, whether it is a file, a table or a PDF, and one thing it leaves out. A state file that covers every city lights many places at once, and is still one source in one folder.
 
-A source is official when the government that made the record publishes it, or the body that collects it by law. The website `show` prints for the place is its own, even when it ends in `.org`. Open it first. For any other site that isn't on `.gov`, find the government's own page that links to it. If that page blocks you, say so in `official`, and a person will open it. If there is no such page, leave the source out.
+A source is official when the city, county, district or state that made the record publishes it, or the body that collects it by law. The website `show` prints for the place is its own, even when it ends in `.org`. Open it first. For any other site that isn't on `.gov`, find the place's own page that links to it. If that page blocks you, say so in `official`, and a person will open it. If there is no such page, leave the source out.
 
 ## 3. Ask, and wait
 
@@ -58,7 +58,7 @@ Answer the questions in `source.json`. [docs/format.md](../../docs/format.md) ha
 
 ## 5. Prove
 
-Fill in `proof.json`: the document, its fingerprint (`./civic fingerprint <file>`), at least two totals the government printed, and five single figures from different parts of it. Dated items need only the documents, and the page of each in `where`.
+Fill in `proof.json`: the document, its fingerprint (`./civic fingerprint <file>`), at least two totals the document prints, and five single figures from different parts of it. Dated items need only the documents, and the page of each in `where`.
 
 ```
 ./civic check --online <place>/<record>
@@ -89,13 +89,13 @@ Without their answers this sends nothing. It says what this computer still needs
 
 > Your record is ready, and every number checks out. To send it you need a free GitHub account. That is the website where this project keeps its work, and your name there goes on what you send. The first time takes about three minutes. Do it now? If not, it stays saved here, and one line sends it later.
 
-For the sign-in, run the command it prints in the background, and give the person the code. Never ask for their password. Ask its two questions in the same message: do they work for this government, a campaign or a company that sells to it, and do they want their GitHub name on the record. Then, with what they said:
+For the sign-in, run the command it prints in the background, and give the person the code. Never ask for their password. In the same message, ask its one question: do they work for the city, county or district, for a campaign, or for a company that sells to it? And tell them their GitHub name will show on what they add. Then, with what they said:
 
 ```
-./civic send <place>/<record> --job "no" --credit yes
+./civic send <place>/<record> --job "no"
 ```
 
-It checks everything again and opens one pull request with the report in it. Only that folder goes, under their GitHub name and never their email address. The same line can run again any day, and goes on from where it stopped.
+It checks everything again and opens one pull request with the report in it. Only that folder goes, and never their email address. If they'd rather not be named on civic.sh, add `--no-name`. The same line can run again any day, and goes on from where it stopped.
 
 If somebody sent the same record first, it compares the two and offers to post yours as a second look. Say yes to that. If the checks on GitHub find something, fix your folder and run the same line again.
 
@@ -111,4 +111,4 @@ Give them the address `send` prints and one question it can answer. Then offer: 
 | The site or its `robots.txt` turns you away, or it needs a login | Don't go around it. Add only the link, and say so in `leaves_out` |
 | The PDF is a scan | Say so. Read only the pages you can prove, and have the person read more of them |
 | The document changed since last time | Keep the old figures, add the new ones, and note it in `notes.json` |
-| This government doesn't do that job | Say so: `"none"` and `"see"` in `source.json`. "Riverton does not run a jail. River County does." is a useful answer |
+| This place doesn't do that job | Say so: `"none"` and `"see"` in `source.json`. "Riverton does not run a jail. River County does." is a useful answer |
