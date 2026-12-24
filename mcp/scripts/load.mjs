@@ -104,14 +104,26 @@ function literal(value) {
 const replyLimit = 19000;
 const replyBytes = (part) => Buffer.byteLength(JSON.stringify(JSON.stringify(part)));
 
+// A list too long for one reply is split into several, in order.
+function split(list) {
+  const pieces = [[]];
+  for (const item of list) {
+    if (pieces.at(-1).length && replyBytes([...pieces.at(-1), item]) > replyLimit) pieces.push([]);
+    pieces.at(-1).push(item);
+  }
+  return pieces;
+}
+
 function answerInsert(page) {
   const { slug, inputs } = page.summary;
-  let body = "NULL";
-  const parts = { page, body: page.body, outside: page.outside };
+  const parts = { body: null, outside: null };
+  const moveOut = (name) => {
+    parts[name] = split(page[name]);
+    delete page[name];
+    page[name + "_ids"] = parts[name].map((_, i) => `answer:${slug}:${name}:${i + 1}`);
+  };
   if (replyBytes(page) > replyLimit) {
-    body = literal(JSON.stringify(page.body));
-    delete page.body;
-    page.body_id = "answer:" + slug + ":body";
+    moveOut("body");
     page.input_key =
       "Expand each periods array in order. Figure inputs are zero-based positions in that expanded list.";
     const positions = new Map(inputs.map((key, i) => [JSON.stringify(key), i]));
@@ -135,15 +147,11 @@ function answerInsert(page) {
       };
     }
   }
-  let outside = "NULL";
-  if (replyBytes(page) > replyLimit) {
-    outside = literal(JSON.stringify(page.outside));
-    delete page.outside;
-    page.outside_id = "answer:" + slug + ":outside";
-  }
+  if (replyBytes(page) > replyLimit) moveOut("outside");
+  for (const reply of [page, ...(parts.body ?? []), ...(parts.outside ?? [])])
+    if (replyBytes(reply) > replyLimit) throw new Error(`A part of ${slug} is too long for one reply.`);
+  const [body, outside] = [parts.body, parts.outside].map((p) => (p ? literal(JSON.stringify(p)) : "NULL"));
   const sql = `INSERT INTO answers VALUES (${literal(slug)},${literal(JSON.stringify(page.summary))},${literal(JSON.stringify(page))},${body},${outside})`;
-  for (const [name, part] of Object.entries(parts))
-    if (replyBytes(part) > replyLimit) throw new Error(`The ${name} of ${slug} is too long for one reply.`);
   if (Buffer.byteLength(sql) > 80000) throw new Error("Answer exceeds the import limit: " + slug);
   return sql;
 }

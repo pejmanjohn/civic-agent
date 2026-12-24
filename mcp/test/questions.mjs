@@ -25,7 +25,7 @@ for (const [query, target] of questions) {
     if (result.answer) {
       const doc = JSON.parse((await ask("fetch", { id: result.answer.id })).text);
       assert.equal(doc.answer, result.answer.answer);
-      if (doc.body_id) assert.ok(JSON.parse((await ask("fetch", { id: doc.body_id })).text).length);
+      for (const id of doc.body_ids ?? []) assert.ok(JSON.parse((await ask("fetch", { id })).text).length);
     }
     const { name, arguments: args } = result.next;
     let outcome;

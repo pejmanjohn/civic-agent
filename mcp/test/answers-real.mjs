@@ -13,6 +13,12 @@ function inputs(doc, figure) {
   );
   return figure.inputs.map((index) => expanded[index]);
 }
+async function whole(doc, name) {
+  if (!doc[name + "_ids"]) return doc[name];
+  const pieces = [];
+  for (const id of doc[name + "_ids"]) pieces.push(...JSON.parse((await call("fetch", { id })).text));
+  return pieces;
+}
 for (const file of readdirSync("../build/answers").filter((name) => name.endsWith(".json"))) {
   const page = JSON.parse(readFileSync("../build/answers/" + file));
   test("checked answer " + page.slug, async () => {
@@ -26,7 +32,7 @@ for (const file of readdirSync("../build/answers").filter((name) => name.endsWit
     assert.equal(first.answer, text);
     assert.equal(answer.answer, text);
     const doc = JSON.parse((await call("fetch", { id: first.id })).text);
-    const body = doc.body_id ? JSON.parse((await call("fetch", { id: doc.body_id })).text) : doc.body;
+    const body = await whole(doc, "body");
     for (const block of page.body) {
       for (const k of ["heading", "answer", "text"])
         if (block[k])
@@ -34,7 +40,7 @@ for (const file of readdirSync("../build/answers").filter((name) => name.endsWit
     }
     assert.equal(doc.answer, text);
     assert.doesNotMatch(JSON.stringify(doc), /\{\w+\}/);
-    const outside = doc.outside_id ? JSON.parse((await call("fetch", { id: doc.outside_id })).text) : doc.outside;
+    const outside = await whole(doc, "outside");
     // Which section a source supports is for the website only.
     assert.deepEqual(outside, page.outside.map(({ section, ...source }) => source));
     assert.equal(doc.leaves_out.length, page.leaves_out.length);
@@ -60,5 +66,5 @@ test("the client's original shortfall query leads to both FY2028 estimates", asy
     ]);
   assert.equal(doc.figures.staff.value, 1527000000);
   assert.equal(doc.figures.ofm.value, 4000000000);
-  assert.ok((doc.outside_id || doc.outside.length) && doc.leaves_out.length);
+  assert.ok((doc.outside_ids?.length || doc.outside.length) && doc.leaves_out.length);
 });

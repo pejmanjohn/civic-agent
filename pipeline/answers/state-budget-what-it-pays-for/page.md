@@ -219,7 +219,7 @@ July 1, 2027: the new budget starts.
 - [Office of Financial Management, A Guide to the Washington State Budget Process, pages 8, 10 and 14](https://ofm.wa.gov/wp-content/uploads/2026/10/WA-State-Budget-Process-Guide-2026.pdf) Lawmakers and the governor have the most choice over the state's General Fund. Voters approved the rainy day fund in November 2007, and the state adds 1% of general state revenue to it each year.
 - [Citizen's Guide to Washington State K-12 Finance, 2026](https://fiscal.wa.gov/PublicationsAndReports/K12%20Booklet%202026.pdf) Legislative staff count 96.5% of state money for schools in the 2025-27 budget, as first passed, as basic education. It includes general school funding, special education and some pupil transportation.
 - [McCleary v. State, order of June 7, 2018](https://www.courts.wa.gov/content/publicUpload/McCleary/843627PublicOrderOther06072018.pdf) The state Supreme Court ruled in 2012 that the state had failed to provide enough for basic education. Providing for education is the state's paramount duty.
-- [Department of Social and Health Services, Trueblood v. Washington State DSHS](https://www.dshs.wa.gov/bha/trueblood-et-al-v-washington-state-dshs) The state is under court orders to treat people faster when they wait in jail because they are too ill to stand trial.
+- [Department of Social and Health Services, the court case over long waits in jail for treatment](https://www.dshs.wa.gov/bha/trueblood-et-al-v-washington-state-dshs) The state is under court orders to treat people faster when they wait in jail because they are too ill to stand trial.
 
 ### Is it on track?
 

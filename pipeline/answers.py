@@ -22,7 +22,10 @@ import sys
 from dataclasses import MISSING, asdict, dataclass, field
 from pathlib import Path
 
-from story import read_story
+if __package__:
+    from .story import read_story
+else:
+    from story import read_story
 
 ROOT = Path(__file__).resolve().parents[1]
 ANSWERS = ROOT / "pipeline" / "answers"
