@@ -22,7 +22,10 @@ COMPANY = "SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure
 BOTH = ("SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'tax_break_claimed' AND period = ? "
         "AND (category LIKE 'MICROSOFT CORPORATION |%' OR category LIKE 'THE BOEING COMPANY |%')")
 PROPERTY = "s.category LIKE '%(Property Tax, %'"
-LAW = "s.category LIKE 'Legal limits on taxation |%' AND s.category NOT LIKE '%(Property Tax, %'"
+# Three entries in the study's group on legal limits are smaller for other reasons: wages nobody would report, doubt about
+# a tax on rent, and road contracts that are already signed.
+LAW = ("s.category LIKE 'Legal limits on taxation |%' AND s.category NOT LIKE '%(Property Tax, %' "
+       "AND NOT (s.category LIKE '%, E1074-1)' OR s.category LIKE '%, E1033-1)' OR s.category LIKE '%, E1537-1)')")
 ESTATES, VISITORS = "s.category LIKE '%, E1237-1)'", "s.category LIKE '%, E1721-1)'"
 
 TOP = {  # The ten biggest, in order. Blue marks the ones that many households use.
@@ -43,6 +46,8 @@ DATA_CENTERS = ("E1694-1", "E1757-1")
 # data processing, insurance agents, gold and silver, and data centers.
 ENDED = ("E1561-1", "E1558-1", "E1563-1", "E1030-1", "E1003-1", "E1549-1", *DATA_CENTERS)
 SERVICES = "E1533-1"
+# In the study's business group but not a break for businesses today: student housing that schools own, and a credit that has expired.
+NOT_BUSINESS = ("E1305-1", "E1171-1")
 
 
 def codes(*which: str) -> str:
@@ -75,11 +80,13 @@ def build(db: Database) -> PageData:
             "(SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = 'population_april' AND category = '' AND period = 'FY2026')",
             SAVED, YEAR, "tax_break_local_savings", YEAR, **study),
         "gap_law": gap(LAW),
-        "business_repeal": db.figure(ITEMS.format(f"{business} AND NOT ({codes(*ENDED)})"), REPEAL, YEAR, **study),
+        "business_repeal": db.figure(ITEMS.format(f"{business} AND NOT ({codes(*ENDED, *NOT_BUSINESS)})"), REPEAL, YEAR, **study),
         "known": db.figure("SELECT COUNT(*) FROM figures WHERE government_id = 'wa' AND measure_id = ? AND category <> '' AND period = ?",
                            SAVED, YEAR, **{**study, "unit": "count"}),
         "microsoft": db.figure(COMPANY, REPORT, "MICROSOFT CORPORATION |%", **report),
         "microsoft_before": db.figure(COMPANY, "2024", "MICROSOFT CORPORATION |%", **{**report, "period": "2024"}),
+        "microsoft_deferral": db.figure("SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = 'tax_break_annual_deferral' AND period = ? "
+                                        "AND category LIKE 'MICROSOFT CORPORATION |%'", REPORT, **report),
         "boeing": db.figure(COMPANY, REPORT, "THE BOEING COMPANY |%", **report),
         "boeing_2018": db.figure(COMPANY, "2018", "THE BOEING COMPANY |%", **{**report, "period": "2018"}),
         "coreweave": db.figure(COMPANY, REPORT, "COREWEAVE, INC. |%", **report),

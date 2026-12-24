@@ -37,7 +37,7 @@ Contents: The short version
 
 2. Would the state have plenty of money if Microsoft and Boeing didn't get tax breaks? No. Together they reported saving {two} in 2025. The state's main account, which pays for schools and health care, is expected to be a total of {staff} short by June 2028.
 
-3. What about all businesses? Ending the breaks that are mainly for businesses would bring in about {business_repeal} a year, by the state's estimate. That is more than the shortfall, if companies carried on as before.
+3. What about all businesses? We added up the breaks that are mainly for them. Ending all of those would bring in about {business_repeal} a year, by the state's estimates. That is more than the shortfall, if companies carried on as before.
 
 4. Ending every tax break of any kind would bring in {repeal}, not {savings}. The state isn't allowed to tax some things, and some people wouldn't pay.
 
@@ -59,7 +59,7 @@ Key: repeal
 
 **People who wouldn't pay.** Only large estates owe estate tax. If every family had to pay when someone died, the state expects that most wouldn't. The same goes for many of the visitors and newcomers who bring in a car they bought in another state.
 
-So which total is fair to use? The second is closer to what the state gives up, but it is a rough guess.^ For example, {realestate} of the {repeal} would come from charging business tax on real estate sales. The state Supreme Court once ruled against that, and the state says it is just as likely to do so again as not.
+So which total is fair to use? The second is closer to what the state gives up, but it is a rough guess.^ For example, {realestate} of the {repeal} would come from charging business tax on real estate sales. The state Supreme Court once struck down a tax on rent, and the state says a tax on real estate sales could lose in court too.
 
 ^ You may also see $54.7 billion and $24.6 billion. They come from the same study, for the year ending June 2025. The $24.6 billion counts only part of a year, because the study pictured every break ending on July 1, 2024, and money takes time to come in.
 
@@ -74,12 +74,12 @@ Not taxing services saves even more, {services}. They were left out when the sal
 
 ^ In October 2025 the state began charging sales tax on some services, such as advertising, temporary workers and computer support. It expected that to bring in about $809 million from July 2026 to June 2027. The {services} was estimated before that.
 
-Some breaks help most those who have the most. The biggest one, {stocks}, is for people and companies that own things like stocks. The state also taxes large profits from selling investments, but it skips about the first $250,000 each year. That saves the people who make those profits {gains}.
+Some breaks help most those who have the most. The biggest one, {stocks}, is for people and companies that own things like stocks. The state also taxes large profits from selling investments, but it skips the first $290,000 or so each year. That amount goes up with inflation. That saves the people who make those profits {gains}.
 
 ## Which ones are for businesses?
 Part: Business tax breaks
 Contents: Ones for businesses
-> Many smaller ones. The state expects it could collect about {business_repeal} a year by ending the breaks that are mainly for businesses.
+> Many smaller ones. We added up the breaks that are mainly for businesses. By the state's estimates, ending all of them would bring in about {business_repeal} a year.
 Key: business_repeal
 
 [chart: industry]
@@ -96,13 +96,15 @@ Key: business_repeal
 
 @ Small businesses: They can subtract some of their business tax, or all of it.
 
-The chart shows six of them. The {business_repeal} leaves out the break on services, because households use it too. It also leaves out ones that lawmakers have since ended or mostly ended, including the one for data centers.
+The chart shows six of them. The {business_repeal} leaves out the break on services, because households use it too. It also leaves out ones that lawmakers have since ended or mostly ended, including the one for data centers.^
+
+^ These are the state's estimates from 2024. Lawmakers have since changed the break on investment income too, so that amount is less certain.
 
 Lawmakers often give these to bring in an industry, keep it here or add jobs. Most of the aerospace money goes to Boeing.
 
 ## Which companies get the most?
 Contents: Which companies
-> Microsoft, in the reports the public can see. It reported saving {microsoft} in 2025, all on data centers. Boeing reported {boeing}, for aerospace.
+> Microsoft, in the reports the public can see. It reported saving {microsoft} on data centers in 2025. Boeing reported {boeing}, for aerospace.
 Key: microsoft
 
 [chart: companies]
@@ -111,9 +113,11 @@ Key: microsoft
 
 **Microsoft.** A data center is a building full of computers that run websites and AI. At many of them, companies haven't had to pay sales tax on the computers, so the more they buy, the more they save. Microsoft saved {microsoft_before} in 2024 and {microsoft} in 2025. Its report doesn't say why it went up so much.^
 
-^ These are the amounts companies reported to the state. The data center amounts include local sales tax.
+^ These are the amounts companies reported to the state. The data center amounts include local sales tax. Microsoft also put off paying sales tax on research projects. That works out to {microsoft_deferral} in 2025, and it isn't in the chart.
 
-**Boeing.** Most of its savings are amounts it can subtract from its business tax, for the cost of designing planes and for property tax on its factories. In 2018 it saved {boeing_2018}.
+**Boeing.** Most of its savings are amounts it can subtract from its business tax, for the cost of designing planes and for property tax on its factories. In 2018 it reported saving {boeing_2018}.^
+
+^ The chart leaves out a break on building factories that very few companies used. It would add about $5 million to Boeing's 2018 amount and $2 million to 2019.
 
 **Others.** CoreWeave, another data center company, reported {coreweave}. Nobody else we can name came close. Amazon's biggest one works differently. It skipped sales tax on research buildings and equipment, and won't owe it if it does research there for eight years. That works out to {amazon} for each of those years.
 
@@ -144,16 +148,16 @@ What did the state ask for? In 2003 lawmakers offered tax breaks if Boeing built
 
 The 2013 law also said the breaks should keep and add aerospace jobs, but not how many. By 2022 Washington had 22% fewer than in 2013. That was still more than in 2003.
 
-The auditors said the breaks may have stopped a bigger loss, if they are why Boeing stayed. They couldn't tell. They did say the industry is still here and its jobs pay well.
+The auditors said the breaks may have stopped a bigger loss, if they are why Boeing stayed. If Boeing would have stayed anyway, the lost tax money may have cost jobs in public services. The auditors couldn't tell which. They did say the industry is still here and its jobs pay well.
 
 ## Did the data center break bring jobs?
 Contents: Data centers and jobs
-> Some. It saved companies at least {centers} in 2025, and most of that was Microsoft's. The public can't check whether each company added the jobs the law asks for.
+> Companies reported new jobs, but auditors couldn't tell how many came from the tax break. It saved companies at least {centers} in 2025, and most of that was Microsoft's.
 Key: centers
 
 **King, Pierce and Snohomish counties.** These have their own, smaller version. Companies saved about $42.4 million with it over the four years ending June 2026. They used it to update buildings they already had, not to build new ones. For 2023 and 2024 they reported 53 new permanent jobs and nearly 300 temporary construction jobs. A citizen commission that advises lawmakers said the savings were "out of proportion" to the jobs.
 
-**Rural counties.** Most of the savings are here. A company has six years to add 35 jobs with good pay, or fewer at a small data center. If it doesn't, it owes the tax it skipped. But auditors said in 2016 that the state treats the dates as private tax information, so the public can't tell when a company's time is up. The auditors' next check is due in 2034.
+**Rural counties.** Most of the savings are here. A company has six years to add 35 jobs with good pay, or fewer at a small data center. If it doesn't, it may have to pay back some or all of the tax. But auditors said in 2016 that the state treats the dates as private tax information, so the public can't tell when a company's time is up. The auditors' next check is due in 2034.
 
 Some towns have gained. A state work group counted about 900 data center jobs in Quincy, in Grant County. Data centers also pay property tax there, which helped cut the city's tax rate by about 70% since 2006.
 
@@ -304,6 +308,10 @@ Four quick questions. Every answer is on this page.
 
 ## Dates and other fixed labels
 
+- $2 million
+- $5 million
+- $290,000
+- 2019
 - 786
 - 787
 - 777X
