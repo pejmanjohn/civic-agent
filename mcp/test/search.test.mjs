@@ -65,6 +65,23 @@ for (const query of [
     assert.ok(!result.figures && result.coverage);
   });
 
+for (const [query, state] of [
+  ["Why does California have a budget shortfall?", "California"],
+  ["state budget shortfall in New York", "New York"],
+  ["Texas shortfall forecast", "Texas"],
+  ["Washington, DC budget shortfall", "Washington, DC"],
+])
+  test("never answers with Washington for " + query, async () => {
+    const result = await call("find_data", { query });
+    assert.ok(!result.answer && !result.figures);
+    assert.match(result.coverage, new RegExp(state + " is not in here yet"));
+    assert.deepEqual((await call("search", { query })).results, []);
+  });
+test("another state beside Washington still gets Washington's answer", async () => {
+  const { answer } = await call("find_data", { query: "Is our budget shortfall worse than Oregon?" });
+  assert.equal(answer.answer, "The gap is $2 billion.");
+});
+
 test("answers precede figures and carry the original periods, sources and caveats", async () => {
   const query = "state budget shortfall forecast";
   const r = await call("find_data", { query });

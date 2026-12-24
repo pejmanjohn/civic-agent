@@ -161,6 +161,17 @@ const service: Record<string, string> = {
   transport: "transportation",
   ferries: "ferry",
 };
+// Washington is left out: a question that names it is about this data. "Washington, DC" is not.
+const otherStates =
+  /\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|west virginia|wisconsin|wyoming|puerto rico|district of columbia|washington,? d\.?c\b)/i;
+/** The other state a question is about, unless it sets that state beside Washington. */
+function elsewhere(query: string) {
+  const found = query.match(otherStates)?.[0].toLowerCase();
+  if (!found || found.startsWith("washington")) return found && "Washington, DC";
+  if (/\b(washington|our|ours|us|we|here|my|than|versus|vs|compared?|comparison)\b/i.test(query)) return;
+  return found.replace(/\b(?!of\b)[a-z]/g, (c) => c.toUpperCase());
+}
+
 const quote = (s: string) => "'" + s.replaceAll("'", "''") + "'";
 
 function government(govs: Gov[], terms: string[], school: boolean) {
@@ -364,7 +375,8 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
   );
   const local = !!locations[0] && locations[0].item.kind !== "state";
   const subject = topic(query, local);
-  const answer = matchAnswer(query, answers.results as { summary: string }[], local);
+  const other = elsewhere(query);
+  const answer = other ? undefined : matchAnswer(query, answers.results as { summary: string }[], local);
   const result: Result = { answer, unmatched: [] };
   const state = places.find((g) => g.id === "wa")!;
   const code = terms.map((t) => (Object.hasOwn(codes, t) ? codes[t] : t)).find((t) => /^\d{3}$/.test(t));
@@ -383,8 +395,6 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
       "vendor",
     );
   const names = terms.filter((t) => !filler.has(t));
-  if (!page && has("oregon", "california", "idaho") && !pay && !has("health", "university", "univ", "inc", "llc"))
-    return { coverage: scope, vendor_privacy: privacy, unmatched: names };
   const agencyMatches = code
     ? (agency.results as Agency[]).filter((a) => a.code === code)
     : has("agency", "agencies")
@@ -482,6 +492,11 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
     }
     return result;
   }
+  const notHere: Result = {
+    coverage: `This covers Washington State. ${other} is not in here yet.`,
+    unmatched: names,
+  };
+  if (other && !broad) return notHere;
   const schools = places.filter((g) => g.kind === "school");
   const g =
     candidate ?? (school && schools.length === 1 && !subject ? schools[0] : wantsState ? state : undefined);
@@ -567,6 +582,7 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
     ].join(" ");
     return result;
   }
+  if (other && !best.item.category.includes(other)) return notHere;
   const hit = { ...best.item, government_id: g.id };
   const aliases = [
     "light",
