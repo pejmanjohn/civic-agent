@@ -12,7 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from engine import documents, download, entries, proof, records, registry, source
-from engine.check import Finding, Result, _hosts_of, _is_official, _number
+from engine.check import Finding, Result, _host, _hosts_of, _is_official, _number
 
 THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
 MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
@@ -41,7 +41,8 @@ def check(result: Result) -> dict:
     docs = {str(d.get("id")): d for d in s.proof.get("documents") or [] if isinstance(d, dict) and not download.address_problem(d.get("url"))}
     with tempfile.TemporaryDirectory() as folder:
         with ThreadPoolExecutor(4) as pool:
-            opened = dict(zip(docs, pool.map(lambda d: _open(d, Path(folder)), docs.values())))
+            hosts = _hosts_of(registry.place(s.place))
+            opened = dict(zip(docs, pool.map(lambda d: _open(d, Path(folder), hosts), docs.values())))
         paths = {}
         for name, (path, level, says, do) in opened.items():
             evidence["documents"][name] = says or "Opened. The fingerprint matches."
@@ -51,7 +52,7 @@ def check(result: Result) -> dict:
             if path:
                 paths[name] = path
         if not docs:
-            _link(s.meta.get("url"), Path(folder), say, evidence)
+            _link(s.meta.get("url"), Path(folder), say, evidence, hosts)
         for n, want in enumerate(result.wants):
             if want.doc in paths:
                 evidence["lines"][n] = _look(want, paths[want.doc], Path(folder), s, say, evidence)
@@ -95,31 +96,34 @@ class _Sayer:
                 said[0].says += f" ({len(said) - 8:,} more like this.)"
 
 
-def _open(doc, folder):
+def _open(doc, folder, hosts=()):
     """The document's file, or None, with what to say about it."""
     wanted = str(doc.get("sha256") or "").lower()
     kept = source.CACHE / "documents" / wanted
-    if wanted and kept.is_file():
-        return kept, None, "", ""
+    came = kept.with_suffix(".from")
+    if wanted and kept.is_file():      # GitHub starts with nothing kept. A file kept here before .from existed says nothing about its way here.
+        return kept, *_away(doc["url"], came.read_text() if came.is_file() else doc["url"], hosts)
     try:
         got = download.read(doc["url"], folder)
     except download.CouldNotOpen as error:
         if "error 405" in str(error):
-            return _archived(doc, folder, wanted) or (None, "look", f"{BY_HAND}. This address only answers a program that sends it a question.",
+            return _archived(doc, folder, wanted, hosts) or (None, "look", f"{BY_HAND}. This address only answers a program that sends it a question.",
                                                       "Ask somebody for a second look. They run extract.py, which holds the question, and compare.")
-        return _archived(doc, folder, wanted) or (None, "look", f"{COULD_NOT}. {_sentence(error)}",
+        return _archived(doc, folder, wanted, hosts) or (None, "look", f"{COULD_NOT}. {_sentence(error)}",
                                                   "A person has to open it and look. Some city websites refuse computers.")
     except download.TooLarge as error:
         return None, "look", f"{BY_HAND}. {_sentence(error)}", SECOND_LOOK
     except download.DownloadError as error:
         return None, "fix", _sentence(error), "Use the official document's own https address."
+    level, away, do = _away(doc["url"], got.url, hosts)
     if not wanted:
-        return got.path, "look", f"There is no fingerprint. The contributor says: \"{str(doc.get('changes'))[:200]}\"", "Its numbers were compared with what the address says today."
+        return got.path, "look", (away + " " if away else "") + f"There is no fingerprint. The contributor says: \"{str(doc.get('changes'))[:200]}\"", "Its numbers were compared with what the address says today."
     if got.sha256 == wanted:
         kept.parent.mkdir(parents=True, exist_ok=True)
+        came.write_text(got.url)
         os.replace(got.path, kept)
-        return kept, None, "", ""
-    found = _archived(doc, folder, wanted)
+        return kept, level, away, do
+    found = _archived(doc, folder, wanted, hosts)
     if found:
         return found
     if documents.kind(got.path) == "html" and not re.search(r"\.html?$", str(doc["url"])):
@@ -132,7 +136,15 @@ def _open(doc, folder):
         + ('. If the address gives a new answer each time, leave sha256 out and say so in "changes"' if live else ""))
 
 
-def _archived(doc, folder, wanted):
+def _away(asked, got, hosts):
+    """What to say when a government address sent us to one that isn't. Anybody can write a link that bounces off a government site."""
+    host = _host(got)
+    if host == _host(asked) or _is_official(host, hosts):
+        return None, "", ""
+    return "look", f"{_host(asked)} sent us on to {host}, which isn't a government address.", "Find where the government itself links to this file."
+
+
+def _archived(doc, folder, wanted, hosts):
     if not doc.get("archived") or download.address_problem(doc["archived"]):
         return None
     url = re.sub(r"(web\.archive\.org/web/\d+)/", r"\1id_/", doc["archived"])
@@ -142,7 +154,8 @@ def _archived(doc, folder, wanted):
         return None
     if wanted and got.sha256 != wanted:
         return None
-    return got.path, "look", "The document at its official address has changed or didn't open. The archived copy was checked instead.", \
+    _, away, _ = _away(doc["url"], re.sub(r"^https://web\.archive\.org/web/\w+/", "", got.url), hosts)
+    return got.path, "look", f"The document at its official address has changed or didn't open. The archived copy was checked instead. {away}".strip(), \
         "See what the publisher changed."
 
 
@@ -151,11 +164,13 @@ def _sentence(error):
     return (text if "." in text.split(" ")[0] else text[:1].upper() + text[1:]) + "."
 
 
-def _link(url, folder, say, evidence):
+def _link(url, folder, say, evidence, hosts):
     if url and not download.address_problem(url):
         try:
-            download.read(url, folder, limit=50_000_000, seconds=30)
+            level, away, do = _away(url, download.read(url, folder, limit=50_000_000, seconds=30).url, hosts)
             evidence["opened"] += 1
+            if level:
+                say(level, "link", None, away, do)
         except download.CouldNotOpen as error:
             say("look", "link", None, f"{COULD_NOT}: {url} {_sentence(error)}", "A person has to open the page and look.")
         except download.DownloadError as error:
@@ -655,8 +670,8 @@ def _linked(s, docs, folder, evidence):
 # What the report shows later
 
 def _mark(folder):
-    digest = hashlib.sha256(b"2")
-    for name in ("proof.json", "figures.csv", "figures.csv.gz", "entries.csv"):
+    digest = hashlib.sha256(b"3" + source.source_id(folder).encode())
+    for name in ("source.json", "proof.json", "figures.csv", "figures.csv.gz", "entries.csv"):
         path = folder / name
         digest.update(name.encode() + (path.read_bytes() if path.is_file() else b""))
     return digest.hexdigest()

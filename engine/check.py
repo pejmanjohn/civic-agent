@@ -330,10 +330,13 @@ class _Checker:
                          'leave sha256 out and say so in "changes".')
             if doc.get("archived"):
                 self._address_text("archived", doc["archived"], shown, line)
-            if doc.get("approved_url"):
-                self._address_text("approved_url", doc["approved_url"], shown, line)
-            if doc.get("official_url"):
-                self._address_text("official_url", doc["official_url"], shown, line)
+                copy = re.match(r"https://web\.archive\.org/web/\d+[a-z_]*/(.+)", doc["archived"])
+                if url and (not copy or _host(copy[1]) != _host(url)):
+                    self.fix("archive", shown, line, f"The archived copy of {name} isn't web.archive.org's copy of the same website.",
+                             "Use https://web.archive.org/web/<date>/ followed by the document's own address, or leave archived out.")
+            for part in ("approved_url", "official_url"):
+                if doc.get(part):
+                    self._address_text(part, doc[part], shown, line)
             for part in ("official", "approved_by", "changes"):
                 if doc.get(part):
                     self._words(shown, part, doc[part], 200)
