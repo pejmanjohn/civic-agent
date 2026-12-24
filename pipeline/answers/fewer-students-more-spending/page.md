@@ -2,7 +2,7 @@
 
 Mostly pay. From 2017-18 to 2025-26 school spending rose {spending_up}. Inflation was {inflation}, and the number of students fell {students_down}. The biggest jump came in 2018-19, after a court ruled that the state wasn't providing enough for schools.
 
-This is what it costs to run Washington's public schools from day to day, for one school year. It came to {spending_now} in 2025-26, up {spending_added} in eight years. The state pays about {state_share} of it. Local taxes and federal money pay for most of the rest. New buildings are separate.
+School spending here means what it costs to run Washington's public schools from day to day, for one school year. It came to {spending_now} in 2025-26, up {spending_added} in eight years. The state pays about {state_share} of it. Local taxes and federal money pay for most of the rest. New buildings are separate.
 
 [chart: change]
 
@@ -33,7 +33,15 @@ Key: jump
 
 The state constitution says paying for schools is the state's most important duty. In 2012 the state Supreme Court ruled that the state was failing at it. The case is called McCleary. When lawmakers moved too slowly, the court fined the state $100,000 a day.
 
-Part of the state's new money replaced local taxes. In 2018-19 state money for schools rose by {jump_state}, and local school taxes fell by {local_drop}. Schools ended up spending {jump_spent} more than the year before.
+**How much more did schools get?** In 2018-19 they got {jump_state} more from the state than the year before, but {local_drop} less from local taxes. So they had {jump_net} more to work with. They spent {jump_spent} of it and saved the rest. The records don't show why they saved it.^
+
+^ Federal money, fees and other income barely changed.
+
+**Why did local taxes for schools fall?** The state lowered the limit on them. The court had said schools were leaning on local taxes to pay for the basics, because the state paid too little. So a 2017 law had the state raise its own property tax for schools. The same law lowered how much school districts could collect from their own voters, starting in January 2019.^
+
+^ The new limit was $1.50 for each $1,000 of property value, or $2,500 for each student, whichever was less. It started halfway through the school year, so local taxes fell again in 2019-20. Lawmakers then raised the $1.50 to $2.50, starting with 2020 tax bills.
+
+**Did tax bills go down, then?** No. The state's school tax went up by more than local school taxes came down. Across the state, the two together were {school_tax_up} higher in 2019 than in 2017. [See what has raised property taxes since](/answers/who-raised-my-property-tax).
 
 ## Has it kept growing since then?
 Contents: Since then
@@ -53,7 +61,7 @@ The state also raises its part of school pay every year to keep up with inflatio
 
 ^ State law requires this. The law uses a different measure of inflation than this page does. We use US consumer prices.
 
-Schools have about {students_lost} fewer students than in 2017-18.^ In 2020-21, when schools taught from home, some families chose private school or homeschooling, waited a year to start kindergarten, or moved to another state. Now smaller groups of children are starting school because fewer babies are being born.
+Schools had {students_lost} fewer students in 2025-26 than in 2017-18.^ In 2020-21, when schools taught from home, some families chose private school or homeschooling, waited a year to start kindergarten, or moved to another state. Now smaller groups of children are starting school because fewer babies are being born.
 
 ^ Counted as full-time students. Two students who each go half the day count as one.
 
@@ -80,9 +88,9 @@ Key: admin_cents
 
 [chart: districts]
 
-Those cents are shares of the extra money, not the size of anyone's raise. Administration was {admin_before} of all school spending in 2017-18, so it got a little less of the new money than it had of the old.^
+Those cents are shares of the extra money, not the size of anyone's raise. In 2017-18 the same people and offices took {admin_before} cents of every dollar schools spent. So they got a smaller share of the new money than of the old.^
 
-^ Supervisors of meals, buses and building upkeep are counted with those services. Adding them would raise the share for administration a little.
+^ The chart rounds each part, so the two parts of administration look like a little more than their total. Supervisors of meals, buses and building upkeep are counted with those services. Adding them would raise the share for administration a little.
 
 ## Who works in schools now?
 Contents: Who works there
@@ -106,9 +114,9 @@ Key: sped_up
 
 [chart: special]
 
-The state's payment for each student in special education goes up when staff pay does. Lawmakers also raised it in 2019 and again in 2023. Districts had told them that the state's money didn't cover what these students need. The state also used to stop paying extra once a certain share of a district's students were in special education. Lawmakers raised that limit.^
+The state's payment for each student in special education goes up when staff pay does. Lawmakers also raised it in 2019 and again in 2023. Districts had told them that the state's money didn't cover what these students need. There was also a limit. If more than 13.5% of a district's students were in special education, the state's usual payment didn't cover the rest. Lawmakers raised the limit in 2023 and 2024, and ended it in 2025.^
 
-^ The state paid this for up to 13.5% of a district's students until 2023, and for up to 16% in 2024-25. The limit ended in September 2025. The number of students fell during the pandemic, then grew again, and the rules for who counted changed along the way.
+^ The limit was 15% in 2023-24 and 16% in 2024-25. The number of students fell during the pandemic, then grew again, and the rules for who counted changed along the way.
 
 State and federal law say every child with a disability must be able to get an education that fits their needs. A state audit found that districts still spent at least 26% more on special education in 2022-23 than state and federal money covered. Many districts use local taxes to help cover the gap.
 
@@ -200,6 +208,8 @@ Four quick questions. Every answer is on this page.
 ### The court ruling
 
 - [Washington Supreme Court, McCleary v. State, order of June 7, 2018](https://www.courts.wa.gov/content/publicUpload/McCleary/843627PublicOrderOther06072018.pdf) The court held in 2012 that the state was failing its constitutional duty to provide enough for schools. It set a deadline of September 1, 2018 to fix that.
+- [Final bill report, EHB 2242, 2017](https://lawfilesext.leg.wa.gov/biennium/2017-18/Pdf/Bill%20Reports/House/2242.E%20HBR%20FBR%2017%20E3.pdf) The court found that too little state money for basic education had caused districts to rely on local levies. The law added a new state property tax for schools. Starting in 2019 it limited a district's main local levy to $2,500 per student or $1.50 per $1,000 of assessed value, whichever is less.
+- [Final bill report, ESSB 5313, 2019](https://lawfilesext.leg.wa.gov/biennium/2019-20/Pdf/Bill%20Reports/Senate/5313-S.E%20SBR%20FBR%2019.pdf) The limit went up to $2.50 per $1,000 of assessed value for taxes collected in 2020. Districts with at least 40,000 students can collect up to $3,000 per student.
 - [Chapter 266, Laws of 2018](https://lawfilesext.leg.wa.gov/biennium/2017-18/Htm/Bills/Session%20Laws/Senate/6362-S2.SL.htm) Lawmakers moved up the increase in what the state pays toward school salaries to the 2018-19 school year.
 
 ## Ask next
@@ -242,3 +252,14 @@ Four quick questions. Every answer is on this page.
 - September 2025
 - October 1
 - K-12
+- 2017
+- January 2019
+- 2020
+- $1.50
+- $2.50
+- $1,000
+- $2,500
+- 2018
+- 2023-24
+- 2025
+- 15%

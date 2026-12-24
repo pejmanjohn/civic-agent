@@ -55,6 +55,11 @@ def build(db: Database) -> PageData:
         "jump_spent": change("school_spending", unit="usd", end=JUMP),
         "jump_state": change("school_revenue", "State", unit="usd", end=JUMP),
         "local_drop": change("school_revenue", LOCAL, unit="usd", sign=-1, end=JUMP),
+        "jump_net": db.figure(f"SELECT ({VALUE}) + ({VALUE}) - ({VALUE}) - ({VALUE})", "school_revenue", "State", JUMP, "school_revenue", LOCAL, JUMP,
+                              "school_revenue", "State", START, "school_revenue", LOCAL, START, unit="usd", period=f"{START} to {JUMP}", source_id="school_finance"),
+        "school_tax_up": db.figure("SELECT 100.0 * (SUM(CASE period WHEN '2019' THEN value END) / SUM(CASE period WHEN '2017' THEN value END) - 1) FROM figures "
+                                   "WHERE government_id = 'wa' AND measure_id = 'property_tax_billed' AND category IN ('State schools', 'Local school districts')",
+                                   unit="percent", period="2017 to 2019", source_id="property_tax"),
         "since_up": change("school_spending", start=JUMP),
         "since_inflation": change("cpi_us", start=JUMP, **PRICES),
         "inflation_seattle": change("cpi_seattle", start=JUMP, **PRICES),
@@ -69,7 +74,7 @@ def build(db: Database) -> PageData:
         "teaching_cents": cents("Teaching"),
         "admin_before": db.figure(f"SELECT 100.0 * (({VALUE}) + ({VALUE})) / ({VALUE})",
                                   *[p for c in ADMINISTRATION for p in ("school_spending", c, START)], "school_spending", "", START,
-                                  unit="percent", period=START, source_id="school_finance"),
+                                  unit="count", period=START, source_id="school_finance"),
         # Staff.
         "teachers_lost": change("school_staff", "Teachers", unit="count", sign=-1, start=PEAK),
         "teachers_lost_share": change("school_staff", "Teachers", sign=-1, start=PEAK),
@@ -90,6 +95,16 @@ def build(db: Database) -> PageData:
     peak = db.rows("SELECT period FROM figures WHERE government_id = 'wa' AND measure_id = 'school_enrollment_k12' AND category = '' ORDER BY value DESC LIMIT 1")
     if jumps[0]["period"] != JUMP or peak[0]["period"] != PEAK:
         raise AnswerError("the largest yearly jump or the enrollment peak moved; rewrite the story")
+    unspent = f["jump_net"] - f["jump_spent"]
+    saved = [db.value(VALUE, "school_fund_balance", "", y) for y in ("2016-17", START, JUMP)]
+    if unspent < 2e8 or abs((saved[2] - saved[1]) - (saved[1] - saved[0]) - unspent) > 0.2 * unspent:
+        raise AnswerError("the 2018-19 money no longer adds up to spending and savings; rewrite how that year added up")
+    others = db.value(VALUE, "school_revenue", "", JUMP) - db.value(VALUE, "school_revenue", "", START) - f["jump_net"]
+    if abs(others) > 5e7 or db.value(VALUE, "school_revenue", LOCAL, PEAK) >= db.value(VALUE, "school_revenue", LOCAL, JUMP):
+        raise AnswerError("other income moved in 2018-19, or local taxes no longer fell again in 2019-20; rewrite the note")
+    billed = {k: [db.value(VALUE, "property_tax_billed", k, y) for y in ("2017", "2018", "2019")] for k in ("", "State schools", "Local school districts")}
+    if billed["Local school districts"][2] >= billed["Local school districts"][0] or f["school_tax_up"] < 5 or billed[""][2] <= billed[""][0]:
+        raise AnswerError("the state's school tax no longer rose by more than local school taxes fell from 2017 to 2019")
     if not 0 < f["since_up"] - f["since_inflation"] < 10:
         raise AnswerError("spending since 2018-19 moved against inflation; rewrite that section")
     if abs(f["since_up"] - f["inflation_seattle"]) > 2:

@@ -92,7 +92,7 @@ Key: care_share
 
 [chart: grew]
 
-**Care.** The governor's office says more people need long-term care, and health coverage costs more for each person. Cuts in federal aid are pushing some costs onto the state. And the state used one-time pandemic money to start or expand some programs. That money is gone, but the programs still cost money.
+**Care.** The governor's office says more people need long-term care, and health coverage costs more for each person. The state also used one-time pandemic money to start or expand some programs. That money is gone, but the programs still cost money.
 
 **Public schools.** They are the state's biggest cost, so even a rise close to inflation is a lot of money. State spending on schools rose {schools_up}, and inflation was {prices_up}. The number of students fell, but most of the cost is pay, and pay goes up with inflation. Special education also costs more. [See why schools spend more with fewer students](/answers/fewer-students-more-spending).
 
