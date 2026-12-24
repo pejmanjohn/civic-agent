@@ -311,7 +311,8 @@ def cards(db, places):
         notes[pk].append(dict(measure=measure, category=category, period=period, kind=kind, note=note))
     leads = defaultdict(list)
     for pk, record, topic, title, url, updated in db.execute(
-            "SELECT * FROM leads ORDER BY place,updated DESC,title,url"):
+            """SELECT * FROM leads ORDER BY place,
+               instr('budget spending payments meetings laws officials audits taxes lawsuits elections services results about', record),updated DESC,title,url"""):
         if len(leads[pk]) < 5:
             leads[pk].append(dict(record=record, topic=topic, title=title, url=url, updated=updated,
                                   status="found by machine, not checked"))

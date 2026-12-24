@@ -25,6 +25,7 @@ KINDS = dict(federal="country", territory="state", district_of_columbia="state",
 CITIES = {"175728": "Nashville", "164911": "Kansas City", "165831": "Lexington",
           "165866": "Louisville", "166054": "Baton Rouge", "194679": "Augusta",
           "161834": "Athens", "175805": "Lynchburg", "175834": "Hartsville", "194805": "New York City"}
+SHORTER = {"Commonwealth of the Northern Mariana Islands": "Northern Mariana Islands", "United States Virgin Islands": "U.S. Virgin Islands"}
 
 
 def slug(name):
@@ -154,7 +155,7 @@ def display(x):
         if x["state"] == "TX":
             name = re.sub(r"\bMUD(?= \d)", "MUNICIPAL UTILITY DISTRICT", name)
         return readable(name)
-    return x["plain_name"]
+    return SHORTER.get(x["plain_name"], x["plain_name"])
 
 
 def places(rows):

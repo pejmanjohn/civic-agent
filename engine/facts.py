@@ -77,6 +77,10 @@ def count(v):
     return f"{v:,.0f}"
 
 
+def many(v, one, more):
+    return f"{'no' if not v else count(v)} {one if v == 1 else more}"
+
+
 def percent(v):
     return f"{v:.1f}%" if v < 10 and round(v, 1) % 1 else f"{v:.0f}%"
 
@@ -393,6 +397,9 @@ class Facts:
         if not found or found[0][2] < 1000:
             return None
         row, per = found
+        everything = self.at(p, MONEY + "revenue", "", row[1])
+        if everything and row[2] < 0.01 * everything[2]:
+            return None
         say = f"{when(row[0])}, {p['name']} collected {money(row[2])} in property tax" + (f", or {each(per)} for each resident." if per else ".")
         return self.fact("property-tax", "taxes", "How much property tax did it collect?", say, MONEY + "revenue", row[0], money(row[2]),
                          f"in property tax, {lower(when(row[0]))}")
@@ -434,14 +441,18 @@ class Facts:
         if not people or people < 1000:
             return None
         who = f"The FBI estimates that police in {p['name']} heard about" if kind == "estimated" else f"Police in {p['name']} reported"
-        say = (f"{who} {count(violent[2])} violent crimes and {count(theft[2])} property crimes in {year}. "
-               f"That is {violent[2] / people * 1000:.1f} violent crimes for every 1,000 residents.")
+        crimes = f"{many(violent[2], 'violent crime', 'violent crimes')} and {many(theft[2], 'property crime', 'property crimes')}"
+        rate = violent[2] / people * 1000 if violent[2] >= 20 else None
+        say = f"{who} {crimes} in {year}."
+        if rate:
+            say += f" That is {rate:.1f} violent crimes for every 1,000 residents."
         if before and before[2] >= 20:
             change = 100 * (violent[2] / before[2] - 1)
             if abs(change) >= 1:
                 say += f" The number of violent crimes went {'up' if change > 0 else 'down'} {percent(abs(change))} from {int(year) - 1}."
         return self.fact("crime", "results", "How much crime is reported?", say, CRIME + kind + "_violent", violent[0],
-                         f"{violent[2] / people * 1000:.1f}", f"violent crimes reported for every 1,000 residents, {year}", "safety")
+                         *((f"{rate:.1f}", f"violent crimes reported for every 1,000 residents, {year}") if rate else
+                           (count(violent[2] + theft[2]), f"crimes reported by police, {year}")), "safety")
 
     def voted(self, p):
         row = self.newest(p, VOTES + "voted")
