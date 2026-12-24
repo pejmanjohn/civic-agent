@@ -43,7 +43,10 @@ export interface HeadingBlock {
 }
 /** A multiple-choice question for the end of a long page. `right` counts from zero. */
 export interface QuizItem { question: string; choices: string[]; right: number; why: string }
-export type Block = { text: string } | HeadingBlock | { chart: string } | { place: string } | { steps: string[] } | { quiz: QuizItem[] };
+/** Something true that would interrupt the sentence. `at` counts characters into the text, before figures are filled in. */
+export interface NoteAt { at: number; text: string }
+export interface Outside { claim: string; title: string; url: string; /** The short name of the section it supports. */ section?: string }
+export type Block = { text: string; notes?: NoteAt[] } | HeadingBlock | { chart: string } | { place: string } | { steps: string[] } | { quiz: QuizItem[] };
 
 export interface Answer {
   slug: string;
@@ -54,7 +57,7 @@ export interface Answer {
   body: Block[];
   charts: Record<string, Chart>;
   leaves_out: string[];
-  outside: { claim: string; title: string; url: string }[];
+  outside: Outside[];
   ask_next: string[];
   related: string[];
   /* Optional, for longer pages. */

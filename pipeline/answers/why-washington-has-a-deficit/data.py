@@ -75,6 +75,13 @@ PIECES = [
     ("Tax agency, with tax credits", "agency", "Department of Revenue"),
 ]
 CARE = {"Health coverage", "Children and families", "Long-term care", "Food and cash help", "Developmental disabilities", "State mental hospitals"}
+# The four parts of the governor's number, in the words of his budget book made plain.
+GOVERNOR_COUNTS = {
+    "ofm_required": "Changes in how many people use state services, and costs the state has to pay",
+    "ofm_needed": "Other cost increases it calls necessary",
+    "ofm_agencies": "What agencies need to keep today's services going",
+    "ofm_start": "What it says was already missing before those costs",
+}
 # Shorter names for what districts spend on.
 ACTIVITY = {"Teaching": "Teaching and school activities", "Student and teacher support": "Counseling, health and teacher support", "Technology, printing, debt and other": "Technology and other"}
 ADMINISTRATION = ("Central administration", "Principals and program supervision")
@@ -281,8 +288,14 @@ def build(db: Database) -> PageData:
         measure = "outlook_actual_spending" if level == "area" else "outlook_agency_spending"
         return db.value(f"SELECT ({ONE}) - ({ONE})", measure, category, "FY2025", measure, category, "FY2019")
 
-    pieces = sorted((Point(label, 100 * piece(level, category) / increase, highlight=label in CARE) for label, level, category in PIECES),
-                    key=lambda p: -p.value)
+    def ranked(points):
+        """Largest first. The parts of a total stay together, where the total ranks."""
+        points = list(points)
+        rank = {p.label: sum(q.value for q in points if q.part_of == p.part_of) if p.part_of else p.value for p in points}
+        return sorted(points, key=lambda p: (-rank[p.label], p.part_of, -p.value))
+
+    pieces = ranked(Point(label, 100 * piece(level, category) / increase, highlight=label in CARE,
+                          part_of="Care and other help for people" if label in CARE else "") for label, level, category in PIECES)
     if abs(sum(p.value for p in pieces if p.highlight) - figures["care_share"].value) > 0.01:
         raise AnswerError("the blue bars do not add up to the share for care")
     if display(figures["admins"]) != display(staff_share("Principals and administrators", "2025-26")):
@@ -294,8 +307,8 @@ def build(db: Database) -> PageData:
     if figures["schools_up"].value - figures["prices_up"].value > 8:
         raise AnswerError("school spending rose much faster than prices; rewrite why")
     activities = [r["category"] for r in db.rows("SELECT DISTINCT category FROM figures WHERE measure_id = 'school_spending' AND category <> ''")]
-    districts = sorted((Point(ACTIVITY.get(c, c), 100 * db.value(SCHOOLS, c) / db.value(SCHOOLS, ""), highlight=c in ADMINISTRATION)
-                        for c in activities), key=lambda p: -p.value)
+    districts = ranked(Point(ACTIVITY.get(c, c), 100 * db.value(SCHOOLS, c) / db.value(SCHOOLS, ""), highlight=c in ADMINISTRATION,
+                             part_of="Administration" if c in ADMINISTRATION else "") for c in activities)
     if abs(sum(p.value for p in districts) - 100) > 0.1:
         raise AnswerError("the activities do not add up to the increase in school spending")
 
@@ -310,17 +323,27 @@ def build(db: Database) -> PageData:
             "columns", "Money left in the state's main account each June", "usd",
             [Series("Left in the main account", [Point(y, value, highlight=y == "2028") for y, value in left.items()])],
             ["state_outlook"], noun="June", forecast={"from": "2027"},
-            note="2027 and 2028 are projections by lawmakers' budget staff if nothing changes. The state's savings, in the rainy day fund, are separate and not counted."),
+            note="2027 and 2028 are projections by lawmakers' budget staff if nothing changes. The charts over time on this page show each year's dollars. They are not adjusted for rising prices."),
         "gap": Chart(
             "columns", "The surplus or deficit each year: what the state collected minus what it spent", "usd",
             [Series("Collected minus spent", [Point(name(y["period"]), y["revenue"] - y["spending"], highlight=y["period"] == "FY2025") for y in recent])],
             ["state_history", "state_outlook"], noun="Year ending in June",
-            note="Above zero, the state collected more than it spent, which is a surplus. Below zero is a deficit. Money that lawmakers moved between accounts is not shown. In 2023 they moved some out, so the main account fell that year even though the state collected more than it spent."),
+            note="Money that lawmakers moved between accounts is not shown. In 2023 they moved some out, so the main account fell that year even though the state collected more than it spent."),
         "grew": Chart(
             "bars", "Where the {increase} increase in yearly spending went, 2019 to 2025", "percent",
             [Series("Share of the increase", pieces)], ["state_history", "state_spending_detail"],
-            note="The blue bars are care and other help for people, and they add up to {care_share}. Children and families is mostly child care and foster care. Everything else includes public health, prisons, courts, elections and lawmakers' own offices. "
+            note="Children and families is mostly child care and foster care. Everything else includes public health, prisons, courts, elections and lawmakers' own offices. "
                  "Main account only, years ending in June."),
+        "counts": Chart(
+            "bars", "How far short the main account would be on June 30, 2028", "usd",
+            [Series("Shortfall", [Point("Lawmakers' budget staff", figures["staff"].value, highlight=True), *(
+                Point(label, figures[key].value, part_of="The governor's office") for key, label in GOVERNOR_COUNTS.items())])],
+            ["state_outlook"], note="We can't tell which of the governor's costs are already in the staff number."),
+        "plan": Chart(
+            "shares", "Where the money in the governor's plan would come from by June 2028", "usd",
+            [Series("Amount", [Point("Cutting programs and services", figures["cuts"].value), Point("Other savings and changes", figures["efficiencies"].value),
+                               Point("Other sources", figures["other_money"].value), Point("Temporary cuts, pauses and delays", figures["pauses"].value)])],
+            ["state_outlook"], marks=[{"value": figures["ofm"].value, "label": "the governor's number", "answer": True}]),
         "schools": Chart(
             "bars", "Change from 2019 to 2025", "percent",
             [Series("Change", [Point("State spending on schools", figures["schools_up"].value, highlight=True), Point("Prices", figures["prices_up"].value),
@@ -329,7 +352,7 @@ def build(db: Database) -> PageData:
         "districts": Chart(
             "bars", "Where school districts' extra spending went, 2018-19 to 2024-25", "percent",
             [Series("Share of the increase", districts)], ["school_finance"],
-            note="The blue bars are administration. School activities include sports. Payments to other districts are counted with teaching. Construction is not included."),
+            note="School activities include sports. Payments to other districts are counted with teaching. Construction is not included."),
         "growth": Chart(
             "bars", "Percent change from 2019 to 2025", "percent",
             [Series("Change", [
@@ -341,6 +364,7 @@ def build(db: Database) -> PageData:
             "columns", "What is in the rainy day fund each June", "usd",
             [Series("Rainy day fund", [Point(name(r["period"]), r["value"], highlight=r["period"] == "FY2026") for r in db.rows(SAVINGS)])],
             ["state_history", "state_outlook"], noun="June", forecast={"from": "2027"},
+            ref={"value": figures["staff"].value, "label": "the shortfall"},
             note="This is the savings account, not the main account. 2027 and 2028 are projections by lawmakers' budget staff."),
     }
 

@@ -256,7 +256,7 @@ export function drawn(a: Answer, id: string): Chart {
   /* Mark the bar the answer talks about when the file does not mark one. */
   const said = [...a.answer.matchAll(/\{([a-z0-9_]+)\}/g)].map((m) => a.figures[m[1]].value);
   const series = marked || chart.kind === 'lines' ? chart.series : chart.series.map((s) => ({ ...s, points: s.points.map((p, i, all) => ({ ...p, highlight: said.includes(p.value) && !(chart.kind === 'steps' && (!i || i === all.length - 1)) })) }));
-  return { ...chart, series, title: say(raw.title), note: say(raw.note) };
+  return { ...chart, series, title: say(raw.title), note: say(raw.note), ...(raw.callouts && { callouts: raw.callouts.map((c) => ({ ...c, text: say(c.text) })) }) };
 }
 
 /** Related answers first, then others on the same topic, then the rest, so there are always three. */

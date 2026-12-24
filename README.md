@@ -1,4 +1,4 @@
-# Public Money
+# civic.sh
 
 **[civic.sh](https://civic.sh)**
 
@@ -60,7 +60,7 @@ This repository began as Civic Agent, a set of skills that taught AI agents how 
 You may copy, change and share all of this.
 
 - **Code.** [MIT License](LICENSE).
-- **Writing and charts.** [CC BY 4.0](licenses/CC-BY-4.0.txt). Credit Public Money and link to the page.
+- **Writing and charts.** [CC BY 4.0](licenses/CC-BY-4.0.txt). Credit civic.sh and link to the page.
 - **Our copies of the data.** [CC0](licenses/CC0-1.0.txt). No conditions.
 
 The original government records are not ours to license. [licenses/README.md](licenses/README.md) says which part is which.

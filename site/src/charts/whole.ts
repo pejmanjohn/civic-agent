@@ -15,9 +15,12 @@ export function shares(chart: Chart): string {
     const share = chart.unit === 'percent' ? '' : `${label({ ...chart, unit: 'percent', suffix: '' }, width * 100, 0)} of the whole`;
     return `<i class="${cls(p.highlight && 'hi')}" data-m="${i}" style="left:${pct(start)};width:${pct(width)}"${tip(full(chart, p.value), p.label, share)}>${inside}</i>`;
   });
-  const names = points.map((p, i) => `<li class="${cls(p.highlight && 'hi')}" data-m="${i}"><b>${esc(label(chart, p.value, places))}</b><span>${p.link ? `<a href="${esc(p.link)}">${esc(p.label)}</a>` : esc(p.label)}</span></li>`);
+  const told = (p: (typeof points)[number]) => chart.callouts?.find((c) => c.from === p.label)?.text;
+  const names = points.map((p, i) => `<li class="${cls(p.highlight && 'hi')}" data-m="${i}"><b>${esc(label(chart, p.value, places))}</b><span>${p.link ? `<a href="${esc(p.link)}">${esc(p.label)}</a>` : esc(p.label)}${told(p) ? `<small>${esc(told(p))}</small>` : ''}</span></li>`);
+  /* Amounts to hold the whole against, drawn over it to the same scale. The longest is on top. */
+  const marks = [...(chart.marks ?? [])].sort((a, b) => b.value - a.value), mark = marks.map((m, i) => `<p class="${cls('needed', m.value < total / 2 && 'early', m.answer && 'answer')}" style="--at:${pct(m.value / total)};--under:${marks.length - 1 - i}"><b>${esc(label(chart, m.value, places))}</b> ${esc(m.label)}</p>`).join('');
   const pad = Math.max(...points.map((p) => measure(label(chart, p.value, places), 17))) + 14;
-  return `<div class="shares"><div class="whole">${parts.join('')}</div><ol class="parts" style="--num:${pad}px;--rows:${Math.ceil(points.length / 2)}">${names.join('')}</ol></div>`;
+  return `<div class="${cls('shares', chart.callouts?.length ? 'worded' : '')}">${mark}<div class="whole">${parts.join('')}</div><ol class="parts" style="--num:${pad}px;--rows:${Math.ceil(points.length / 2)}">${names.join('')}</ol></div>`;
 }
 
 export interface Slice {

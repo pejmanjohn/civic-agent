@@ -29,6 +29,9 @@ Most readers have never seen a budget. These rules came from testing one page on
 - **Tell it in order.** How we got here, where things stand, what can be done. Group the sections with `Part:`.
 - **Start a long page with a short version.** Five or six numbered steps, each with its reason.
 - **One or two numbers to a section.** Move the accounting to **How we know**.
+- **Put the reasons on the picture.** One chart with a few words at the years where things happened tells the story faster than paragraphs around it. Write them with `@`, headline first. In a test, nobody who saw only the plain chart could say why the bars rose or fell. Everybody who saw the one with words could.
+- **Never put a guess on a chart.** Words beside a jump read as its cause. If the page says the reason is not known, leave them off.
+- **Set a caveat beside its sentence.** A true exception stops readers when it is in the text and helps nobody at the end of the page. Write it with `^` right under the paragraph.
 - **Do not let two numbers clash.** People add up what they see. If a sum looks wrong because of rounding, or two amounts happen to match, say so right there or leave one out.
 - **Label the paragraphs of a long section.** Start each with a few words in bold, such as `**Colleges.**`, so people can find the part they came for.
 - **Shorten the bold answers.** They sit in a narrow column, and four lines is plenty.

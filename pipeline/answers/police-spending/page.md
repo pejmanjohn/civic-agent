@@ -4,7 +4,9 @@ Cities and counties reported spending {total} on police and sheriffs in 2024, ab
 
 This is local police: city departments and county sheriffs. It leaves out the State Patrol, jails, courts and separately reported dispatch centers. Police bills can still include payments for dispatch.
 
-The total is a sum of reports, so it isn't exact. When a city hires the sheriff, both report the cost, which pushes it up. Another {missing} cities and counties have no 2024 report, which pulls it down.
+The total is a sum of reports, so it isn't exact.^
+
+^ When a city hires the sheriff, both report the cost, which pushes it up. Another {missing} cities and counties have no 2024 report, which pulls it down.
 
 [chart: over_time]
 
@@ -17,9 +19,9 @@ Key: share
 
 So outside Seattle, police did not take a bigger slice of that money. The same is true if we count only the cities that reported in both years.
 
-Police spending ended up {over} above what prices and population explain. Seattle, with a tenth of the state's people, makes up {over_seattle} of that. It grew faster than the state, but allowing for that, its part is still {over_seattle_own}.
+Police spending ended up {over} above what prices and population explain. Seattle, with a tenth of the state's people, makes up {over_seattle} of that. It grew faster than the state, but allowing for that, its part is still {over_seattle_own}.^
 
-Seattle's figures are also hard to compare. In 2018 it reported {seattle_2018} more for police than the year before, and stopped reporting dispatch separately. We couldn't tell how much of the jump came from moving costs between accounts. In 2024 its police salaries rose by {seattle_pay}. The city had planned a one-time payment that year for raises officers were owed since 2021.
+^ Seattle's figures are also hard to compare. In 2018 it reported {seattle_2018} more for police than the year before, and stopped reporting dispatch separately. We couldn't tell how much of the jump came from moving costs between accounts. In 2024 its police salaries rose by {seattle_pay}. The city had planned a one-time payment that year for raises officers were owed since 2021.
 
 ## What did the extra money go to?
 Contents: What grew
@@ -37,11 +39,17 @@ Key: officers_rose
 
 [chart: officers]
 
-So there are fewer local officers for each resident. The last five years had the lowest rates since 1980.
+@ 2021 to 2025: The lowest rates since 1980.
 
-Did their pay outrun everyone else's? Not clearly. Spending on salaries rose {pay_officer} for each officer, or {pay_officer_rest} outside Seattle, in the places that reported both. Statewide the middle hourly wage rose {middle_wage}, counting jobs of at least 30 hours a week outside the federal government. Average pay per job rose {average_pay}. The police figure isn't an officer's raise, because it includes overtime and civilian staff.
+So there are fewer local officers for each resident.
 
-The police chiefs' association says Washington has had the fewest officers for its size of any state for more than a decade. That ranking also counts officers outside city and county departments.
+Did their pay outrun everyone else's? Not clearly. Spending on salaries rose {pay_officer} for each officer, or {pay_officer_rest} outside Seattle, in the places that reported both. Statewide the middle hourly wage rose {middle_wage}.^ Average pay per job rose {average_pay}. The police figure isn't an officer's raise, because it includes overtime and civilian staff.
+
+^ That counts jobs of at least 30 hours a week outside the federal government.
+
+The police chiefs' association says Washington has had the fewest officers for its size of any state for more than a decade.^
+
+^ That ranking also counts officers outside city and county departments.
 
 ## Did cities cut police after 2020?
 Contents: Cuts after 2020
@@ -142,14 +150,32 @@ Snoqualmie's figure is high for another reason. In 2024 its police also covered 
 
 ## Sources
 
-- [Seattle City Council central staff memo on the police contract](https://seattle.legistar.com/View.ashx?GUID=CC7EEE74-C350-477C-A095-D0B88E0CD6CC&ID=12905738&M=F) In 2024 Seattle planned a one-time payment for police raises covering 2021 to 2023.
-- [City of Seattle, 2022 adopted budget, Community Safety and Communications Center](https://www.seattle.gov/documents/departments/financedepartment/22adoptedbudget/cscc.pdf) Seattle's 911 center moved out of the police department on June 1, 2021.
-- [Washington Association of Sheriffs and Police Chiefs, February 2026](https://www.waspc.org/assets/WASPC%20Statement%20on%20LE%20staffing%202-19-26.docx) Washington has ranked last among the states and the District of Columbia for officers per resident for 15 years in a row.
-- [City of North Bend, Police Services](https://northbendwa.gov/428/2025-Police-Services) Snoqualmie's police served North Bend until April 2026.
-- [Puget Sound Regional Council, Tukwila Southcenter Subarea Plan certification](https://www.psrc.org/sites/default/files/2026-04/tukwila-certification-2025-centers.pdf) Southcenter is a regionally significant shopping center and employment hub.
-- [King County Sheriff's Office, Police Partnership Program](https://kingcounty.gov/en/dept/sheriff/courts-jails-legal-system/police-partnership-program) SeaTac contracts with the King County Sheriff. Jail and court services are not part of the contract.
 - [State Auditor, account descriptions 521.20 and 528.00](https://portal.sao.wa.gov/FIT/api/Snapshots(34)/detail) The police account includes payments to others for dispatch. Dispatch centers have their own account.
+
+### Is it a lot?
+
+- [Seattle City Council central staff memo on the police contract](https://seattle.legistar.com/View.ashx?GUID=CC7EEE74-C350-477C-A095-D0B88E0CD6CC&ID=12905738&M=F) In 2024 Seattle planned a one-time payment for police raises covering 2021 to 2023.
+
+### What grew
+
 - [State Auditor, object codes 10 and 40](https://sao.wa.gov/bars-annual-filing/bars-cash-manual/charts-accounts/object-codes) Salaries include overtime. Services include work bought from other governments, other city funds and private companies.
+
+### Officers
+
+- [Washington Association of Sheriffs and Police Chiefs, February 2026](https://www.waspc.org/assets/WASPC%20Statement%20on%20LE%20staffing%202-19-26.docx) Washington has ranked last among the states and the District of Columbia for officers per resident for 15 years in a row.
+
+### Cuts after 2020
+
+- [City of Seattle, 2022 adopted budget, Community Safety and Communications Center](https://www.seattle.gov/documents/departments/financedepartment/22adoptedbudget/cscc.pdf) Seattle's 911 center moved out of the police department on June 1, 2021.
+
+### Hiring the sheriff
+
+- [City of North Bend, Police Services](https://northbendwa.gov/428/2025-Police-Services) Snoqualmie's police served North Bend until April 2026.
+- [King County Sheriff's Office, Police Partnership Program](https://kingcounty.gov/en/dept/sheriff/courts-jails-legal-system/police-partnership-program) SeaTac contracts with the King County Sheriff. Jail and court services are not part of the contract.
+
+### The highest
+
+- [Puget Sound Regional Council, Tukwila Southcenter Subarea Plan certification](https://www.psrc.org/sites/default/files/2026-04/tukwila-certification-2025-centers.pdf) Southcenter is a regionally significant shopping center and employment hub.
 
 ## Ask next
 

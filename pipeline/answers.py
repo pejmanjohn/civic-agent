@@ -102,6 +102,7 @@ class Point:
     sub: str = ""                    # small words after the label
     more: list[str] = field(default_factory=list)  # extra tooltip lines
     unit: str = ""                   # versus: each row can have its own
+    part_of: str = ""                # bars: the total this is a part of. The site adds it up and draws it above its parts
 
 
 @dataclass
@@ -138,6 +139,10 @@ class Chart:
     result: dict | None = None        # {"title", "unit", "series", "source_ids"}: what the money bought
     verb: str = ""                   # pace: spent, billed, collected or paid
     forecast: dict | None = None     # columns, lines, pace: {"from": first projected label, "note": optional text}
+    # shares: {"value", "label", "answer" (optional, drawn in blue)}: amounts to hold the whole against
+    marks: list[dict] = field(default_factory=list)
+    # Words on the chart, from the @ lines under it in page.md: {"from", "to" (optional), "text"}.
+    callouts: list[dict] = field(default_factory=list)
 
 
 @dataclass
@@ -175,6 +180,7 @@ class Outside:
     claim: str
     title: str
     url: str
+    section: str = ""    # the short name of the section it supports, from a ### line in the list
 
 
 @dataclass
@@ -184,7 +190,8 @@ class Answer:
     question: str        # the words a resident would use
     answer: str          # one or two sentences with the number in them
     figures: dict[str, Figure]
-    # {"text"}, {"chart"}, {"place"} or {"heading"}. A heading with an "answer" is a small
+    # {"text"}, {"chart"}, {"place"} or {"heading"}. A text can have "notes": [{"at": how many characters
+    # into the text it belongs, "text"}], shown beside it. A heading with an "answer" is a small
     # question and answer of its own. Optional: "key" (the blue figure), "contents" (short name) and
     # "part" (names a group of sections, starting here). {"steps"} is a numbered list and {"quiz"} holds
     # multiple-choice questions.
@@ -240,6 +247,7 @@ def check(answer: Answer, source_ids: set[str]) -> None:
     prose += [text for b in answer.body for text in b.get("steps", ())]
     prose += [text for b in answer.body for q in b.get("quiz", ()) for text in (q["question"], *q["choices"], q["why"])]
     prose += [text for chart in answer.charts.values() for text in (chart.title, chart.note)]
+    prose += [p.part_of for chart in answer.charts.values() for s in chart.series for p in s.points if p.part_of]
     prose += [chart.ref["label"] for chart in answer.charts.values() if chart.ref]
     errors += [f"chart {key}: the site does not fill in {{figures}} in a ref label"
                for key, chart in answer.charts.items() if chart.ref and PLACEHOLDER.search(chart.ref["label"])]
@@ -247,6 +255,9 @@ def check(answer: Answer, source_ids: set[str]) -> None:
     prose += [c.forecast["note"] for c in answer.charts.values()
               if isinstance(c.forecast, dict) and isinstance(c.forecast.get("note"), str)]
     prose += [*answer.how_we_know, *answer.not_found]
+    prose += [note["text"] for b in answer.body for note in b.get("notes", ())]
+    prose += [words["text"] for chart in answer.charts.values() for words in chart.callouts]
+    prose += [mark["label"] for chart in answer.charts.values() for mark in chart.marks]
     used = {key for text in prose for key in PLACEHOLDER.findall(text)}
     errors += [f"no figure for {{{key}}}" for key in sorted(used - set(answer.figures))]
     errors += [f"figure {key} is never used" for key in sorted(set(answer.figures) - used)]
@@ -272,6 +283,12 @@ def check(answer: Answer, source_ids: set[str]) -> None:
             errors.append(f"chart {key}: no data")
         if chart.verb != "" and (chart.kind != "pace" or chart.verb not in ("spent", "billed", "collected", "paid")):
             errors.append(f"chart {key}: use spent, billed, collected or paid only on a pace chart")
+        if chart.callouts:
+            errors += [f"chart {key}: {problem}" for problem in callout_problems(chart)]
+        errors += [f"chart {key}: {problem}" for problem in part_problems(chart)]
+        if chart.marks and (chart.kind != "shares" or any(
+                not 0 < mark["value"] <= sum(p.value for p in chart.series[0].points) for mark in chart.marks)):
+            errors.append(f"chart {key}: marks need a shares chart and amounts inside the whole")
         if chart.forecast is not None:
             errors += [f"chart {key}: {problem}" for problem in forecast_problems(chart)]
         if chart.kind == "pace" and chart.series:
@@ -283,6 +300,9 @@ def check(answer: Answer, source_ids: set[str]) -> None:
     shown = {b["chart"] for b in answer.body if "chart" in b}
     if shown != set(answer.charts):
         errors.append(f"charts shown {sorted(shown)} differ from charts defined {sorted(answer.charts)}")
+    names = {b.get("contents", b["heading"]) for b in answer.body if "heading" in b}
+    errors += [f"source {o.title!r}: there is no section called {o.section!r}" for o in answer.outside
+               if o.section and o.section not in names]
     placed = {b["place"] for b in answer.body if "place" in b}
     if placed != set(answer.places):
         errors.append(f"place blocks shown {sorted(placed)} differ from those defined {sorted(answer.places)}")
@@ -306,6 +326,56 @@ def bare_digits(text: str, literals: list[str]) -> bool:
     return bool(re.search(r"\d", text))
 
 
+def chart_periods(chart: Chart) -> list[str]:
+    """Every label once, with years in order even when one line has gaps, as the site draws them."""
+    periods = list(dict.fromkeys(p.label for series in chart.series for p in series.points))
+    if all(re.fullmatch(r"(?:FY|[A-Z][a-z]+ )?\d{4}(?:-\d{2})?", label) for label in periods):
+        periods.sort(key=lambda label: int(re.search(r"\d{4}", label)[0]))
+    return periods
+
+
+def part_problems(chart: Chart) -> list[str]:
+    """A total is only right when all of its parts are there, side by side, and none is below zero."""
+    points = [p for series in chart.series for p in series.points]
+    names = [p.part_of for p in points]
+    if not any(names):
+        return []
+    if chart.kind != "bars":
+        return ["part_of needs bars"]
+    problems = []
+    for total in dict.fromkeys(filter(None, names)):
+        first, count = names.index(total), names.count(total)
+        if count < 2 or names[first:first + count] != [total] * count:
+            problems.append(f"the parts of {total!r} must follow each other, and there must be two or more")
+        if total in {p.label for p in points} or any(p.value < 0 for p in points if p.part_of == total):
+            problems.append(f"{total!r} needs a name of its own and parts above zero")
+    return problems
+
+
+CALLOUT_KINDS = {"columns", "lines", "bars", "shares"}
+
+
+def callout_problems(chart: Chart) -> list[str]:
+    if chart.kind not in CALLOUT_KINDS:
+        return ["words on a chart need " + ", ".join(sorted(CALLOUT_KINDS))]
+    problems, periods, last = [], chart_periods(chart), -1
+    for words in chart.callouts:
+        start, end = words.get("from"), words.get("to", words.get("from"))
+        if start not in periods or end not in periods or not words.get("text", "").strip():
+            problems.append(f"words at {start!r} need a label from the chart and some text")
+            continue
+        first, final = periods.index(start), periods.index(end)
+        if chart.kind in ("bars", "shares"):
+            if "to" in words:
+                problems.append(f"words at {start!r} can name only one bar")
+        elif final < first or first <= last:
+            problems.append(f"words at {start!r} overlap the ones before them or run backward")
+        last = final if chart.kind in ("columns", "lines") else last
+    if len({words.get("from") for words in chart.callouts}) != len(chart.callouts):
+        problems.append("use each label for words only once")
+    return problems
+
+
 def forecast_problems(chart: Chart) -> list[str]:
     mark = chart.forecast
     if chart.kind not in ("columns", "lines", "pace"):
@@ -316,12 +386,9 @@ def forecast_problems(chart: Chart) -> list[str]:
     if "{" in mark.get("note", "") or "}" in mark.get("note", ""):
         return ["the site does not fill in {figures} in a forecast note"]
     points = [p for series in chart.series for p in series.points]
-    periods = list(dict.fromkeys(p.label for p in points))
+    periods = chart_periods(chart)
     if mark["from"] not in periods:
         return [f'the forecast starts at {mark["from"]!r}, which is missing from the chart']
-    # The site sorts years across lines even when one line has gaps.
-    if all(re.fullmatch(r"(?:FY|[A-Z][a-z]+ )?\d{4}(?:-\d{2})?", label) for label in periods):
-        periods.sort(key=lambda label: int(re.search(r"\d{4}", label)[0]))
     projected = set(periods[periods.index(mark["from"]):])
     return [f"{p.label} cannot be both a forecast and partial" for p in points if p.partial and p.label in projected]
 
@@ -420,6 +487,26 @@ LISTS = {
 SECTION_FIELDS = {"Contents: ": "contents", "Part: ": "part", "Key: ": "key", "> ": "answer"}
 
 
+def read_callout(line: str, chart: Chart) -> dict | None:
+    """"2021 to 2022: Prices jumped." The label has to be one the chart has, so nobody can type a year it lacks."""
+    labels = sorted(chart_periods(chart), key=len, reverse=True)
+    start = next((label for label in labels if line.startswith((label + ": ", label + " to "))), None)
+    if start is None:
+        return None
+    rest = line[len(start):]
+    if rest.startswith(": "):
+        return {"from": start, "text": rest[2:].strip()}
+    end = next((label for label in labels if rest.startswith(f" to {label}: ")), None)
+    return {"from": start, "to": end, "text": rest[len(end) + 6:].strip()} if end else None
+
+
+def split_marks(line: str) -> tuple[str, list[int]]:
+    """Take the ^ marks out of a paragraph and say where they were."""
+    pieces = line.split("^")
+    spots = [len("".join(pieces[:i])) for i in range(1, len(pieces))]
+    return "".join(pieces), spots
+
+
 def read_page(path: Path, data: PageData) -> Answer:
     """Read a small Markdown vocabulary. Body and end lists are separated by a rule."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -438,8 +525,12 @@ def read_page(path: Path, data: PageData) -> Answer:
     lists = False
     current = None
     seen = set()
+    source_section = ""
+    source_sections = []
     positions = {"chart": data.charts, "place": data.places}
     shown = {kind: set() for kind in positions}
+    marks = {}   # where the notes of a paragraph go, until its notes are read
+    marked = []
     for number, raw in enumerate(lines[1:], 2):
         line = raw.strip()
         if not line:
@@ -457,6 +548,10 @@ def read_page(path: Path, data: PageData) -> Answer:
                 seen.add(title)
                 current = LISTS[title]
                 continue
+            if line.startswith("### ") and current == "outside":
+                source_section = line[4:].strip()
+                source_sections.append((number, source_section))
+                continue
             if not current or not line.startswith("- ") or not line[2:].strip():
                 fail(number, "Use a ## list heading and start each item with - followed by a space.")
             item = line[2:].strip()
@@ -465,7 +560,7 @@ def read_page(path: Path, data: PageData) -> Answer:
                 if not link:
                     fail(number, "Write a source as - [Title](https://example.org/report) What it shows.")
                 title, url, claim = link.groups()
-                item = Outside(claim, title, url)
+                item = Outside(claim, title, url, source_section)
             elif current in {"how_we_know", "not_found", "leaves_out"}:
                 prose.append((number, item))
             values[current].append(item)
@@ -500,6 +595,31 @@ def read_page(path: Path, data: PageData) -> Answer:
                 fail(number, "Use the Key figure in this section answer or change the key.")
             continue
         section = None
+        if line.startswith("@ "):
+            chart = data.charts.get(body[-1].get("chart")) if body else None
+            if not chart:
+                fail(number, "Put words for a chart, starting with @, right under its [chart: name] line.")
+            words = read_callout(line[2:], chart)
+            if not words:
+                fail(number, "Write @ followed by a label from the chart, a colon and the words, such as @ 2022: Prices jumped. "
+                     "For a run of years write @ 2021 to 2022: and the words.")
+            chart.callouts = [*chart.callouts, words]
+            problems = callout_problems(chart)
+            if problems:
+                fail(number, problems[0][0].upper() + problems[0][1:] + ".")
+            prose.append((number, words["text"]))
+            continue
+        if line.startswith("^ ") and line[2:].strip():
+            if not body or "text" not in body[-1]:
+                fail(number, "Put a note, starting with ^, right under the paragraph it explains.")
+            spots, notes = marks.get(id(body[-1]), []), body[-1].setdefault("notes", [])
+            if spots and len(notes) >= len(spots):
+                fail(number, "This paragraph has more notes than places marked with ^.")
+            if not spots and notes:
+                fail(number, "Mark the place of each note in the paragraph with ^ when it has more than one.")
+            notes.append({"at": spots[len(notes)] if spots else len(body[-1]["text"]), "text": line[2:].strip()})
+            prose.append((number, notes[-1]["text"]))
+            continue
         if line.startswith("? ") and line[2:].strip():
             quiz = {"question": line[2:].strip(), "choices": [], "right": None, "why": ""}
             if body and "quiz" in body[-1]:
@@ -542,15 +662,26 @@ def read_page(path: Path, data: PageData) -> Answer:
                 fail(number, f"Use each {kind} once. The names in data.py are {', '.join(positions[kind]) or 'none'}.")
             shown[kind].add(key)
             body.append({kind: key})
-        elif line.startswith(("#", ">", "- ", "Key:", "Contents:")):
+        elif line.startswith(("#", ">", "- ", "Key:", "Contents:", "@", "^")):
             fail(number, "Check the heading or section marker. Put --- before the end lists.")
         else:
-            prose.append((number, line))
-            body.append({"text": line})
+            text, spots = split_marks(line)
+            prose.append((number, text))
+            body.append({"text": text})
+            if spots:
+                marks[id(body[-1])] = spots
+                marked.append((number, body[-1], len(spots)))
     if not answer:
         fail(1, "Add a short answer with a {figure} after the question.")
     if not values["leaves_out"]:
         fail(len(lines), "Add --- and a ## What this leaves out list with at least one item.")
+    for number, block, places in marked:
+        if len(block.get("notes", ())) != places:
+            fail(number, "Each ^ in a paragraph needs its own note below it, on a line starting with ^.")
+    names = {b.get("contents", b["heading"]) for b in body if "heading" in b}
+    for number, name in source_sections:
+        if name not in names:
+            fail(number, "Use the short name of a section, from its Contents: line, or its whole heading.")
     for kind in positions:
         missing = positions[kind].keys() - shown[kind]
         if missing:
@@ -628,6 +759,9 @@ def page_json(answer: Answer) -> str:
     for name in ("places", "how_we_know", "not_found"):
         if not page[name]:
             del page[name]
+    for source in page["outside"]:
+        if not source["section"]:
+            del source["section"]
     for key, figure in answer.figures.items():
         page["figures"][key]["display"] = display(figure)
     return json.dumps(page, indent=1, ensure_ascii=False) + "\n"
@@ -674,6 +808,9 @@ def main() -> None:
             for block in answer.body:
                 words = " ".join(filter(None, (block.get("heading"), block.get("answer"), block.get("text"))))
                 print("     " + render(words or f"[{next(iter(block.items()))}]", answer))
+                beside = [*block.get("notes", ()), *(answer.charts[block["chart"]].callouts if "chart" in block else ())]
+                for note in beside:
+                    print("       * " + render(" ".join(filter(None, (note.get("from"), note["text"]))), answer))
             for name in ("how_we_know", "not_found"):
                 for text in getattr(answer, name):
                     print(f"     {name}: {render(text, answer)}")

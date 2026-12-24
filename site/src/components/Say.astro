@@ -1,0 +1,27 @@
+---
+/* A run of words in an answer: paragraphs, a numbered list or a list of dates. A paragraph can have notes.
+   On a wide screen a note sits beside its paragraph. On a narrow one a small mark opens it over the page.
+   The browser does that by itself, so it works without JavaScript. One too old to know how shows the note. */
+import { rich, richBold } from '../lib/text.ts';
+import type { Words } from '../lib/layout.ts';
+import Beside from './Beside.astro';
+import Steps from './Steps.astro';
+interface Props {
+  words: Words;
+  class?: string;
+  /** The row of the grid this paragraph is on, and the row where the next notes begin. */
+  row?: number;
+  until?: number;
+  /** Leave the notes out. The page puts them somewhere else with Beside. */
+  bare?: boolean;
+}
+const { words, class: name = 'say', row, until, bare = false } = Astro.props;
+/* The mark never starts a line by itself. */
+const hold = (html: string, mark: string) => html.replace(/(\S+)\s*$/, (_, last: string) => (last.includes('>') ? `${last}${mark}` : `<span class="nb">${last}${mark}</span>`));
+const mark = (id: string) => `<button type="button" class="mark" popovertarget="${id}" aria-label="Read a note about this"><i aria-hidden="true">i</i></button><i class="mark still" aria-hidden="true">i</i>`;
+const html = 'text' in words ? (words.pieces ? words.pieces.map((p, i) => (words.notes![i] ? hold(richBold(p), mark(words.notes![i].id)) : richBold(p))).join('') : richBold(words.text)) : '';
+---
+{'steps' in words ? <Steps items={words.steps} />
+  : 'dates' in words ? <dl class="dates">{words.dates.map((d) => <div><dt>{d.when}</dt><dd set:html={rich(d.what)} /></div>)}</dl>
+  : <p class={name} set:html={html} />}
+{!bare && 'text' in words && words.notes && <Beside words={[words]} style={row ? `grid-row:${row} / ${until}` : undefined} />}

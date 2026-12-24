@@ -18,7 +18,7 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail'] },
   { name: 'Schools', ids: ['school_finance', 'school_elections', 'student_results', 'national_test'] },
   { name: 'People, prices and pay', ids: ['ofm_population', 'prices_and_incomes', 'average_pay', 'census_places'] },
-  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'fbi_crime', 'crime_survey', 'traffic_safety'] },
+  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'crime_other', 'fbi_crime', 'crime_survey', 'traffic_safety'] },
 ];
 
 const ABOUT: Record<string, About> = {
@@ -49,6 +49,7 @@ const ABOUT: Record<string, About> = {
   homeless_spending: { what: 'What each county and its service providers say they spent on shelter, housing and prevention, and who paid for it.' },
   homeless_count: { what: 'Two counts of people without a home. One is made by volunteers on a single night. The other comes from state records of people who used services.' },
   crime: { what: 'Crimes reported to police in Washington, and how many officers each department has.' },
+  crime_other: { what: 'Drug crimes, vandalism, fraud and simple assaults that each police department recorded, from 2019 on.' },
   fbi_crime: { what: "The FBI's yearly estimate of crime in Washington and the whole country. It fills in for police departments that did not report." },
   crime_survey: { what: 'A yearly survey that asks households across the country whether they were victims of a crime. It counts crimes that nobody reported to the police.' },
   traffic_safety: { what: 'Deaths and serious injuries on the road, and the traffic tickets filed in court.' },

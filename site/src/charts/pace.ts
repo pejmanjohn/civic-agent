@@ -102,6 +102,9 @@ export function paceChart(chart: Chart, mode: Mode = 'spent'): string {
   const right = Math.max(measure(brief(p.to.actual!), 15), measure(brief(p.to.keep!), 15)) + 24;
   /* A partial year or a forecast runs on past the last full year, so the words start after it. */
   const edge = columns || tail !== p.to ? 1 : x(last);
+  /* What the green stands for is written on it, where the first part of it is tall and wide enough. */
+  const means = columns ? '' : more ? `What ${gap.rest.replace(/^.* than /, '')}` : `What was ${did}`, floor = Math.min(...shown.filter((y) => y.keep !== undefined).map((y) => Math.min(y.actual!, y.keep!)));
+  const onGreen = means && !gap.amount.startsWith('About') && at(floor) * tall > 62 ? `<p class="means">${esc(means)}</p>` : '';
   const words2 = `<div class="edge" style="left:${pct(edge)}"><s data-g="bracket" style="top:${pct(1 - Math.max(at(p.to.actual!), at(p.to.keep!)))};bottom:${pct(Math.min(at(p.to.actual!), at(p.to.keep!)))}"></s>` +
     wide.map((w, i) => `<p class="far ${w.id}" style="${spot(w, wideY[i])}">${w.html}</p>`).join('') +
     narrow.map((w, i) => `<p class="near ${w.id}" style="${spot(w, narrowY[i])}"><b>${esc(brief(w.id === 'own' ? p.to.actual! : p.to.keep!))}</b></p>`).join('') + `</div>`;
@@ -122,13 +125,17 @@ export function paceChart(chart: Chart, mode: Mode = 'spent'): string {
   const stack = (html: (q: Pace) => string) => `<div class="views">${modes(chart).map((m) => `<div${m.id === mode ? '' : ' class="spare" aria-hidden="true"'}>${html(pace(chart, m.id))}</div>`).join('')}</div>`;
   const above = (q: Pace) => {
     const { amount, rest } = gapWords(q, chart), keep = keepWords(q);
-    return `<p class="pace-gap"><b class="n">${esc(amount)}</b>${esc(rest)}</p>` +
-      `<p class="key pace-key"><span><i class="${columns ? 'sq-blue' : 'lead'}"></i>${esc(chart.series[0].name)}</span><span><i class="two"></i>${esc(keep[0].toUpperCase() + keep.slice(1))}</span>${aheadWords(chart) ? `<span><i class="guess"></i>${esc(aheadWords(chart))}</span>` : ''}</p>`;
+    /* A key only for what the words on the green do not already say. */
+    const keys = [
+      ...(onGreen ? [] : [`<span><i class="${columns ? 'sq-blue' : 'lead'}"></i>${esc(chart.series[0].name)}</span><span><i class="two"></i>${esc(keep[0].toUpperCase() + keep.slice(1))}</span>`]),
+      ...(aheadWords(chart) ? [`<span><i class="guess"></i>${esc(aheadWords(chart))}</span>`] : []),
+    ];
+    return `<p class="pace-gap"><b class="n">${esc(amount)}</b>${esc(rest)}</p>` + (keys.length ? `<p class="key pace-key">${keys.join('')}</p>` : '');
   };
 
   return stack(above) +
     `<div class="${cls('pace', labels.className, columns && 'as-columns', pair && 'paired', !more && 'behind', chart.compact && 'compact')}" aria-hidden="true" style="--gutter:${gutter}px;--right:${right}px;--words:${WORDS}px">` +
-    `<p class="basis">${esc(p.basis)}</p><div class="area">${first > 0 ? aheadBand(columns ? first / n : x(first - 1)) : ''}${grid}${body}${words2}</div>${pair ? pair.html(x) : ''}<div class="hits">${hits}</div></div>` +
+    `<p class="basis">${esc(p.basis)}</p><div class="area">${first > 0 ? aheadBand(columns ? first / n : x(first - 1)) : ''}${grid}${body}${onGreen}${words2}</div>${pair ? pair.html(x) : ''}<div class="hits">${hits}</div></div>` +
     stack((q) => `<p class="pace-say">${esc(paceWords(q, chart))}${pair ? ' One does not prove the other.' : ''}</p>`);
 }
 

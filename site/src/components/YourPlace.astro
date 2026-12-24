@@ -3,16 +3,17 @@
    chart rewrite themselves from /data/your-place/<id>.json. Any page can use it. */
 import { describe, chartHtml, chartTable, tableHtml, type Shapes } from '../charts/index.ts';
 import { load, source } from '../data.ts';
-import { dateWords } from '../lib/format.ts';
 import { fillPlace, placeChart, type PlaceBlock } from '../lib/place.ts';
 import { marked, rich } from '../lib/text.ts';
 import Blank from './Blank.astro';
+import From from './From.astro';
 interface Props { block: PlaceBlock; size?: 'l' | 'm'; as?: 'h2' | 'h3' }
 const { block, size = 'l', as: Tag = 'h2' } = Astro.props;
 const row = block.rows.find((r) => r.id === block.start);
 if (!row) throw new Error(`"${block.question}" starts at ${block.start}, which is not in its list`);
 const [before, after] = block.question.split('{place}'), chart = placeChart(block, row.id), kinds = new Set(block.rows.map((r) => r.kind));
 const what = [...kinds].map((k) => ({ city: 'city or town', county: 'county', school: 'school district' })[k]).join(' or ');
+const from = (chart.source_ids ?? []).map(source);
 ---
 <div class="your-place" data-your-place={block.id} data-id={row.id}>
   <Tag class="sr">{fillPlace(block.question, 'your place')}</Tag>
@@ -25,8 +26,8 @@ const what = [...kinds].map((k) => ({ city: 'city or town', county: 'county', sc
     <div class="plot" data-chart={chart.kind} role="group" aria-label={describe(chart)} set:html={chartHtml(chart, chart.kind === 'map' ? load<Shapes>('map.json') : undefined)} />
     <div class="src">
       {chart.note && <p set:html={rich(chart.note)} />}
-      <p>{(chart.source_ids ?? []).length > 1 ? 'Sources' : 'Source'}: {(chart.source_ids ?? []).map(source).map((s, i) => <>{i > 0 && ' '}<a href={`/sources/${s.id}`}>{s.title}</a>, data through {dateWords(s.data_through)}.</>)}</p>
-      <details><summary>See the numbers</summary><div class="tbl" data-table role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
+      <p class="from"><From sources={from} /></p>
+      <details><summary><span class="long">See the numbers</span><span class="brief">{from.length > 1 ? 'Sources and numbers' : 'Source and numbers'}</span></summary><p class="brief"><From sources={from} /></p><div class="tbl" data-table role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
     </div>
   </figure>
   <p class="links">{row.link && <a class="btn" data-go href={row.link}>See everything on {row.name}</a>}<span class="note" data-kept>Pick your own {what} above. We keep your choice in this browser only.</span><button class="plain" type="button" data-forget hidden>Forget my place</button></p>

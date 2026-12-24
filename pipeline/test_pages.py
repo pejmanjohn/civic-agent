@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from answers import AnswerError, Database, build_answer, check, page_json
+from answers import AnswerError, Database, Point, build_answer, check, page_json
 from convert_pages import convert
 
 OLD = '''from answers import Answer, Database, Figure, Outside
@@ -97,6 +97,109 @@ Contents: Check yourself
             with self.assertRaises(AnswerError) as caught:
                 build_answer(self.folder, self.db)
             self.assertIn(words, str(caught.exception))
+
+    def with_chart(self):
+        """A page with a chart of three years and one of two parts."""
+        self.old.write_text(OLD.replace("Figure, Outside", "Figure, Outside, Series, Chart, Point")
+                            .replace("body=[", 'body=[{"chart": "years"}, {"chart": "parts"}, ')
+                            .replace("charts={}", """charts={
+            "years": Chart("columns", "Cost", "usd", [Series("Cost", [Point("2021", 1), Point("2022", 3), Point("2023", 2)])], ["test"]),
+            "parts": Chart("shares", "Parts", "usd", [Series("Cost", [Point("Roads: new", 3), Point("Parks", 1)])], ["test"])}"""))
+        convert(self.root, self.db, write=True)
+        return self.page.read_text()
+
+    def test_words_on_a_chart(self):
+        page = self.with_chart().replace("[chart: years]", "[chart: years]\n\n@ 2021 to 2022: Prices jumped. It cost {cost}.\n\n@ 2023: It fell.")
+        page = page.replace("[chart: parts]", "[chart: parts]\n\n@ Roads: new: Mostly bridges.")
+        self.page.write_text(page)
+        answer = build_answer(self.folder, self.db)
+        check(answer, {"test"})
+        self.assertEqual(answer.charts["years"].callouts, [
+            {"from": "2021", "to": "2022", "text": "Prices jumped. It cost {cost}."}, {"from": "2023", "text": "It fell."}])
+        self.assertEqual(answer.charts["parts"].callouts, [{"from": "Roads: new", "text": "Mostly bridges."}])
+        self.assertIn("callouts", json.loads(page_json(answer))["charts"]["years"])
+        for good, bad, words in [
+            ("@ 2023: It fell.", "@ 2024: It fell.", "label from the chart"),
+            ("@ 2023: It fell.", "@ 2022: It fell.", "overlap"),
+            ("@ 2021 to 2022:", "@ 2022 to 2021:", "run backward"),
+            ("@ 2023: It fell.", "@ 2023: It fell by 5.", "typed number"),
+            ("@ 2023: It fell.", "@ 2023: It fell by {typo}.", "figure names"),
+            ("@ Roads: new: Mostly", "@ Roads: new to Parks: Mostly", "only one bar"),
+            ("Some text.", "Some text.\n\n@ 2023: Words with no chart.", "right under its"),
+        ]:
+            with self.subTest(change=bad):
+                self.page.write_text(page.replace(good, bad))
+                line = page.replace(good, bad)[:page.index(good) + (len(good) + 2 if words == "right under its" else 0)].count("\n") + 1
+                with self.assertRaisesRegex(AnswerError, rf"page\.md:{line}: .*{words}"):
+                    build_answer(self.folder, self.db)
+
+    def test_notes_belong_to_a_place_in_the_text(self):
+        convert(self.root, self.db, write=True)
+        original = self.page.read_text()
+        page = original.replace("Some text.", "It rose.^ Then it fell.^ {cost} is left.\n\n^ Only {cost}.\n\n^ A little.")
+        self.page.write_text(page)
+        answer = build_answer(self.folder, self.db)
+        check(answer, {"test"})
+        self.assertEqual(answer.body[-1], {"text": "It rose. Then it fell. {cost} is left.", "notes": [
+            {"at": len("It rose."), "text": "Only {cost}."}, {"at": len("It rose. Then it fell."), "text": "A little."}]})
+        self.page.write_text(original.replace("Some text.", "Some text.\n\n^ At the end."))
+        self.assertEqual(build_answer(self.folder, self.db).body[-1]["notes"], [{"at": len("Some text."), "text": "At the end."}])
+        for bad, words in [
+            ("It rose.^ Then it fell.^ Done.\n\n^ One note.", "its own note"), ("It rose.^\n\n^ One.\n\n^ Two.", "more notes than places"),
+            ("It rose.\n\n^ One.\n\n^ Two.", "Mark the place"), ("It rose.\n\n^ It cost 5.", "typed number"),
+            ("1. A step.\n\n^ A note.", "right under the paragraph"),
+        ]:
+            with self.subTest(change=bad):
+                self.page.write_text(original.replace("Some text.", bad))
+                with self.assertRaisesRegex(AnswerError, rf"page\.md:\d+: .*{words}"):
+                    build_answer(self.folder, self.db)
+
+    def test_a_source_names_the_section_it_supports(self):
+        convert(self.root, self.db, write=True)
+        page = self.page.read_text().replace("- [A report]", "- [For the page](https://example.org/b) All of it.\n\n### Why?\n\n- [A report]")
+        self.page.write_text(page)
+        answer = build_answer(self.folder, self.db)
+        check(answer, {"test"})
+        self.assertEqual([o.section for o in answer.outside], ["", "Why?"])
+        self.assertEqual(["section" in o for o in json.loads(page_json(answer))["outside"]], [False, True])
+        self.page.write_text(page.replace("### Why?", "### When?"))
+        with self.assertRaisesRegex(AnswerError, "short name of a section"):
+            build_answer(self.folder, self.db)
+
+    def test_marks_and_totals_need_the_right_chart(self):
+        self.with_chart()
+        answer = build_answer(self.folder, self.db)
+        answer.charts["parts"].marks = [{"value": 3.5, "label": "Needed"}]
+        check(answer, {"test"})
+        for change, words in [
+            (lambda a: setattr(a.charts["parts"], "marks", [{"value": 9, "label": "Needed"}]), "inside the whole"),
+            (lambda a: setattr(a.charts["parts"], "marks", [{"value": 3, "label": "Needed 5"}]), "typed by hand"),
+            (lambda a: setattr(a.charts["years"], "marks", [{"value": 1, "label": "Needed"}]), "shares chart"),
+            (lambda a: setattr(a.charts["years"].series[0].points[0], "part_of", "Both"), "needs bars"),
+        ]:
+            bad = build_answer(self.folder, self.db)
+            change(bad)
+            with self.assertRaisesRegex(AnswerError, words):
+                check(bad, {"test"})
+
+    def test_a_total_needs_all_its_parts_together(self):
+        self.with_chart()
+
+        def page(*parts):
+            answer = build_answer(self.folder, self.db)
+            answer.charts["parts"].kind = "bars"
+            answer.charts["parts"].series[0].points = [Point(name, value, part_of=total) for name, value, total in parts]
+            return answer
+
+        check(page(("a", 1, "Care"), ("b", 2, "Care"), ("c", 3, "")), {"test"})
+        for parts, words in [
+            ([("a", 1, "Care"), ("c", 3, ""), ("b", 2, "Care")], "follow each other"),
+            ([("a", 1, "Care"), ("c", 3, "")], "two or more"),
+            ([("a", 1, "Care"), ("b", -2, "Care")], "above zero"),
+            ([("Care", 1, "Care"), ("b", 2, "Care")], "name of its own"),
+        ]:
+            with self.assertRaisesRegex(AnswerError, words):
+                check(page(*parts), {"test"})
 
     def test_never_overwrite_an_edit(self):
         self.page.write_text("Keep this edit.")

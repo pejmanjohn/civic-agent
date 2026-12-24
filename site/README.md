@@ -1,4 +1,4 @@
-# Public Money: the website
+# civic.sh: the website
 
 Static Astro site. It reads `../build/site` and makes plain pages. Every page is complete without JavaScript. Small scripts add search, exact values on charts, and copy buttons.
 
@@ -8,7 +8,7 @@ npm run dev            # http://localhost:4321
 npm run build          # type check, then dist/
 npm run serve          # dist/ as Cloudflare will serve it, on 4321
 npm run check:data     # our number words match the pipeline's
-npm run check:pace     # the keep-up arithmetic, and the rules every chart shares
+npm run check:pace     # the keep-up arithmetic, the rules every chart shares, and that every mark is drawn to scale
 npm run check:text     # every built page: broken links, unfilled figures, long dashes, bad data, one h1, under 150 KB
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
 npm run check:pickers  # every blank in a question: opens, picks, types and leaves. Needs agent-browser and npm run serve.
@@ -62,6 +62,8 @@ Use one `h1`. Links have no `.html` and no slash at the end. Search and the site
 | `YourPlace` | A question about the reader's own place. The sentence and chart rewrite themselves | `block` `size` `as` |
 | `StandsOut` | "What stands out" at the top of a place page | `items` (`headline` with the number in `**bold**`, `text`, `chart`, `link`) `heading` |
 | `Contents` | Contents list for a long page. `AnswerPage` adds it | `sections` `where` |
+| `Say`, `Beside` | A paragraph, list or set of dates, and the notes that belong to it | `words` `class` `row` `until` `bare` |
+| `From` | "Source: ..." with links and dates | `sources` |
 | `Pace` | The money-over-time chart with its switch. `Chart` uses it for `kind: 'pace'` | `chart` |
 | `PlaceClose`, `PlaceNotes`, `PlaceTax` | The end, the cautions and the property tax of a place page | |
 | `PayeeYears` | What one recipient got each year | `p` |
@@ -80,18 +82,24 @@ Three things work the same on every chart over time:
 
 | `kind` | Use it for | Extra fields |
 |---|---|---|
-| `bars` | Ranked amounts. Handles amounts below zero | `ref` (dashed line), `second` on a point (drawn in ink) |
-| `columns` | One amount per period | `partial` on a point, `forecast` |
-| `lines` | Up to four series over time | `lead` (the blue one), `plus` (signs, for changes), `forecast`. `highlight` on a point adds a dot with its value and year |
+| `bars` | Ranked amounts. Handles amounts below zero | `ref` (dashed line), `second` on a point (drawn in ink), `part_of` on a point (the name of a total, which is added up and drawn above its parts), `callouts` |
+| `columns` | One amount per period. The scale goes away when every column has room for its own value | `partial` on a point, `forecast`, `callouts`, `ref` (a dashed line at an amount to hold the columns against) |
+| `lines` | Up to four series over time, named on the lines | `lead` (the blue one), `plus` (signs, for changes), `forecast`, `callouts`. `highlight` on a point adds a dot with its value and year |
 | `dots` | Every place on one scale | `size` (circle area), `named`, `second`, `ref`, `zero` |
 | `steps` | How one number becomes another | A total comes first and last. Any piece can be blue, totals and losses too |
-| `shares` | Parts of one whole | |
+| `shares` | Parts of one whole | `marks` (amounts to hold the whole against, drawn over it to the same scale), `callouts` |
 | `pace` | **The house chart.** Money over time against prices and population | See below |
 | `grew` | What grew, ranked, and whether each part beat prices | Two series, then and now. `ref` is price growth with its label |
-| `multiples` | Many places, one scale | `lead`, `compare` (one line in every panel) |
+| `multiples` | Many places, one scale | `lead`, `compare` (one line in every panel). `highlight` on a point adds its value and year |
 | `scatter` | Two measures for every place | `x` on each point, `x: { label, unit, log }` on the chart, `named` |
 | `map` | Counties shaded by value. Labels are county names | `breaks` (worked out if left out), `named`, `highlight` |
 | `versus` | Two places side by side | Two series with the same labels. `unit` on a point |
+
+### Words on a chart
+
+`callouts: [{ from, to, text }]` puts words over the years they are about. They come from the `@` lines in `page.md`. The first sentence is the headline. A wide chart shows all of the text. A phone shows the headline on the chart and the rest in a list right under it. `src/charts/callouts.ts` finds the room, and a headline that has none goes to the list, so words never cover a bar or make a chart tall. On `bars` and `shares` the words go under the name of the part.
+
+Use only what the page has already established. If the page says the reason is not known, leave the chart without one, because words beside a jump read as its cause.
 
 ### Money over time
 
@@ -127,6 +135,8 @@ The arithmetic is in `src/charts/pace-math.ts`. Made-up numbers for the gallery 
 "how_we_know": ["..."],
 "not_found": ["..."]
 ```
+
+A text can have `notes: [{ at, text }]`, from the `^` lines in `page.md`. On a wide screen a note sits beside its paragraph, or under the chart when the paragraph has one next to it. On a phone a small mark opens it at the foot of the screen. That is the browser's own popover, so it needs no script. An item in `outside` with a `section` is listed in that section, behind "Documents behind this part". Two or more paragraphs in a row that open with a date and a colon become a list of dates.
 
 Text can link to another page of the site with `[the words](/answers/slug)`. Only addresses on this site work. Pages elsewhere go in `outside`.
 
@@ -167,7 +177,9 @@ Every link to a source uses the address in `sources()` from `src/data.ts`. When 
 5. Bars, columns and lines include zero. Dots can start higher. Never two scales on one chart.
 6. Partial means striped or dashed. A forecast is pale or dotted on a lighter band. Missing means a gap that nothing crosses. The chart says so in words.
 7. Every chart has its source, its table, and what it leaves out, on the chart or on the page.
-8. Square corners, no shadows, no cards. Use a 5px rule on top of a story and a hairline between rows.
+8. Square corners, no shadows, no cards. Use a 5px rule on top of a story, a 1px ink rule between the questions of a long answer, and a hairline between rows. The heavy rule there means a new part starts.
 9. Nothing below 13px. Colors come from `tokens.css`, and both themes meet WCAG AA.
 10. Charts respond to the box they are in, not the screen, so test them in a narrow column.
-11. The front page leads with one question and its chart, and answers seven more in a line beside it. Below, no two rows in a line have the same shape.
+11. Say a thing once. No scale beside values that are written out, no key for lines that carry their names, no legend where a word fits on the color itself.
+12. On a phone, story text and a chart's small print must never look alike. Story text is 19px. Small print is 14px and gray, and says only the note and one line that opens the sources and the numbers.
+13. The front page leads with one question and its chart, and answers seven more in a line beside it. Below, no two rows in a line have the same shape.

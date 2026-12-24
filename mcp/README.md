@@ -1,4 +1,4 @@
-# Public Money MCP server
+# civic.sh MCP server
 
 The Worker serves the built website and a public, read-only MCP endpoint at `/mcp`. Both use the same Washington public finance snapshot. There is no API key. The public address is `https://civic.sh/mcp`. The display name and base URL live in [src/config.ts](src/config.ts). Links in results always point to civic.sh, including during local development.
 
@@ -38,7 +38,7 @@ The [Cloudflare stateless handler](https://developers.cloudflare.com/agents/mode
 
 Start with `find_data` and the input `{"query":"Spokane police 2024"}`. Check `coverage` and `unmatched` before using the suggested `next` tool name and arguments. The synthetic fixture uses different labels and IDs. Local governments report filed actual spending here. The snapshot has no local budgets.
 
-[OpenAI's retrieval interface](https://developers.openai.com/api/docs/mcp/) uses `search` and `fetch` for deep research and company knowledge. Both `find_data` and `search` put a matching checked answer first. Search for “state budget shortfall forecast” and pass the returned answer ID to `fetch`. Its `text` contains JSON with figures, sources, limitations and outside links. For a long answer, pass `body_id` to `fetch` for the full text, and `outside_id` for the outside links. The `input_key` field explains how to read the compact references to measures and periods. For checkbook calculations, use the payment column and integer fiscal year in `query`.
+[OpenAI's retrieval interface](https://developers.openai.com/api/docs/mcp/) uses `search` and `fetch` for deep research and company knowledge. Both `find_data` and `search` put a matching checked answer first. Search for “state budget shortfall forecast” and pass the returned answer ID to `fetch`. Its `text` contains JSON with figures, sources, limitations, notes that belong to one sentence of the page, and outside links. For a long answer, pass `body_id` to `fetch` for the full text, and `outside_id` for the outside links. The `input_key` field explains how to read the compact references to measures and periods. For checkbook calculations, use the payment column and integer fiscal year in `query`.
 
 The site and loader share [one vendor rule](../pipeline/privacy.py). Only identifiable organizations are searchable. All other recipients share the label `Name withheld (may be a person)` in both vendor fields. That row combines many recipients. Do not report it as one vendor. A missing name gives no information about whether someone was paid.
 

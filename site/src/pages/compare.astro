@@ -68,7 +68,7 @@ const used = ['sao_filings', 'ofm_population', 'school_finance'].map(source);
         <div class="plot" id="plot" data-chart="lines" role="group" aria-label={describe(first.chart!)} set:html={chartHtml(first.chart!)} />
         <div class="src">
           <p>Not adjusted for inflation. A break in a line is a year with no figure.</p>
-          <p>Sources: {used.map((s, i) => <>{i > 0 && ' '}<a href={`/sources/${s.id}`}>{s.title}</a>, data through {dateWords(s.data_through)}.</>)}</p>
+          <p>Sources: {used.map((s, i) => <>{i > 0 && ' '}<a href={`/sources/${s.id}`}>{s.title}</a>, through {dateWords(s.data_through)}.</>)}</p>
           <details><summary>What it leaves out</summary><ul><li>Construction, debt payments and money moved between a government's own funds.</li><li>What other governments spend in the same place. A city total does not include its schools, its county or a separate fire district.</li><li>Whether the service was any good. Spending more can mean more service, higher costs or both.</li></ul></details>
           <details><summary>See the numbers</summary><div class="tbl" id="chart-table" role="region" tabindex="0" aria-label="Table: spending each year" set:html={tableHtml(chartTable(first.chart!))} /></details>
         </div>

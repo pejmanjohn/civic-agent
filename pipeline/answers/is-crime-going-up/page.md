@@ -11,11 +11,15 @@ Contents: Violent crime
 Key: violent
 > It is about where it was ten years ago. {violent} violent crimes were reported for every 100,000 people in 2025.
 
-Violent crime means murder, rape, robbery and serious assault. The 2025 rate is a hair below every other year since 2013. We don't call that a record. Police add late reports, so recent counts can still change.
+Violent crime means murder, rape, robbery and serious assault. The 2025 rate is a hair below every other year since 2013.^
+
+^ We don't call that a record. Police add late reports, so recent counts can still change.
 
 The FBI has counted rape more broadly since 2013. Even with that wider count, the 2025 rate was {violent_from_peak} below the peak in 1992.
 
 [chart: violent]
+
+@ 2013: The FBI began to count rape more broadly. So the two lines do not join.
 
 ## Didn't it get worse a few years ago?
 Contents: The last few years
@@ -33,7 +37,9 @@ Contents: Car theft
 Key: stolen_2023
 > Police recorded {stolen_2023} motor vehicle thefts and attempted thefts in 2023, the most in any year since at least 1979. In 2025 they recorded {stolen_2025}.
 
-That is one report every {minutes_2023} minutes in 2023 and one every {minutes_2025} minutes in 2025. The count was almost as high in 2005, when the state had far fewer people. For each resident, police recorded more car thefts then.
+That is one report every {minutes_2023} minutes in 2023 and one every {minutes_2025} minutes in 2025. The count was almost as high in 2005.^
+
+^ In 2005 the state had far fewer people. For each resident, police recorded more car thefts then.
 
 [chart: stolen]
 
@@ -49,6 +55,25 @@ Key: murders_2025
 No year since 1979 had more murders than 2022. But Washington has about twice as many residents as it did in 1979. For each resident, several years in the 1980s and 1990s were worse, including 1988 and 1994. The 2025 rate was below every year from 2020 to 2024 and a little above 2019.
 
 [chart: murder]
+
+## What about drugs, vandalism and fraud?
+Contents: Drugs and vandalism
+Key: vandal_fall
+> Lower than in 2019 statewide, but not everywhere. Vandalism jumped {vandal_rise} by 2022, then fell. In 2025 it was {vandal_fall} below 2019 for each resident.
+
+Police also record drug crimes, vandalism, fraud, arson and simple assault. In a simple assault, the attacker shows no weapon and the victim has no clear sign of serious injury. More than half of them involved domestic violence in 2025. We can compare all five from 2019 on.^
+
+^ We add up the {steady} police agencies that reported every month from 2019 to 2025. They serve {steady_share} of residents. Starting earlier gives the same answer. For the {steady_2016} agencies that also reported every month since 2016, all five rates were lower in 2025 than in 2016.
+
+[chart: others]
+
+Some places went the other way. For each resident, Seattle police recorded {seattle_vandalism} more vandalism in 2025 than in 2019, {seattle_drugs} more drug crimes and {seattle_arson} more arson. They recorded less fraud and simple assault.
+
+And it did get worse first. Vandalism peaked in 2022. Fraud more than doubled in 2020, which the police chiefs say was false claims for unemployment benefits. Don't read much into the drop in arson. Nearly all of it comes from the King County Sheriff, and the report says that agency sent updates after the deadline.
+
+Drug crimes are hard to compare, because the law changed. In 2021 the state Supreme Court struck down the law against possessing drugs. Lawmakers made it a crime again that year, but a less serious one, and raised the penalty in 2023. Police recorded {drug_low} fewer drug crimes for each resident in 2022 than in 2019, and the count has more than doubled since. Most of the drop since 2019 is in cases about drug equipment. The 2021 law also stopped treating some uses of it as crimes. So this count can't tell us how many people use drugs.
+
+These counts miss a lot. In a national survey, about one in seven adults who lost money to fraud told police. In another, police heard about four in ten simple assaults. And police decide whether damage is serious enough to count as vandalism.
 
 ## Is it just Washington?
 Contents: Other states
@@ -74,7 +99,9 @@ Key: cities_down
 
 [place: crime-in-my-county]
 
-Each city has at least five full years of reports in a row, ending in 2025. Some start later than 2019, because a report was missing or the area their police serve changed sharply. We leave out places with fewer than {smallest} people, and cities whose police serve a noticeably larger or smaller population than the city itself.
+Each city has at least five full years of reports in a row, ending in 2025.^
+
+^ Some start later than 2019, because a report was missing or the area their police serve changed sharply. We leave out places with fewer than {smallest} people, and cities whose police serve a noticeably larger or smaller population than the city itself.
 
 ## How much crime never gets reported?
 Contents: Unreported crime
@@ -101,16 +128,19 @@ Key: violent_fbi
 
 Neither is wrong. If a burglar also attacks someone, the FBI's long-running count keeps only the more serious crime. The police chiefs count both, and include more kinds of sex crimes. Trouble starts when a chart switches from one count to the other partway.
 
-The biggest trap is in the state's own open data. Its older file shows property crime falling from {old_2011} in 2011 to {old_2018} in 2018. That did not happen. Police departments were moving to the new system, and their crimes left the old file.
+The biggest trap is in the state's own open data. Its older file shows property crime falling from {old_2011} in 2011 to {old_2018} in 2018. That did not happen.
 
 [chart: old_way]
+
+@ 2011 to 2018: This drop did not happen. Police departments were moving to the new system, and their crimes left the old file.
 
 ---
 
 ## How we know
 
 - The long lines use the FBI's yearly estimates for Washington and the country, published through 2025. The FBI turns all police reports into one older style of counting, so the years can be compared. It fills in for police agencies that did not send a full year.
-- Statewide and national rates use the FBI's population figures. City and county rates use the population each police agency reported serving.
+- Rates on those long lines use the FBI's population figures. Rates for drug crimes, vandalism, fraud, arson and simple assault, and for cities and counties, use the population each police agency reported serving.
+- Drug crimes, vandalism, fraud, arson and simple assaults come from the police chiefs' yearly reports and the state's own download of them. The two agree on nearly every count. We add up the same police agencies in every year. Drug crimes include sales and equipment as well as possession.
 - City and county figures come from the police chiefs' yearly reports. We start in 2019, when every department had moved to the new system, and use only full years with no gap. We never join them to the FBI's lines.
 - The survey of victims is the federal government's National Crime Victimization Survey. We use the original version for 1993 to 2024, and the redesigned one only to compare 2025 with 2024.
 
@@ -123,15 +153,37 @@ The biggest trap is in the state's own open data. Its older file shows property 
 ## What this leaves out
 
 - Crimes nobody reported to police.
-- Drug crimes, fraud, vandalism, arson and minor assaults. The FBI's long-running totals do not include them.
+- Drug crimes, fraud, vandalism, arson and simple assaults before 2019. The FBI's long-running totals do not include them, and many police departments were still moving to the system that counts them.
 - How many crimes were solved.
 
 ## Sources
 
-- [Bureau of Justice Statistics, The Nation's Two Crime Measures, 2011-2020](https://bjs.ojp.gov/content/pub/pdf/ntcm1120.pdf) The victim survey leaves out murder and crimes against businesses.
-- [Bureau of Justice Statistics, Preliminary Victimization Estimates, 2025](https://bjs.ojp.gov/document/pvencvs25.pdf) The survey's 2025 results are preliminary and cannot be compared with its original version.
+### Car theft
+
 - [Washington Attorney General, December 2025](https://www.atg.wa.gov/news/news-releases/states-settle-hyundai-kia-over-failure-equip-vehicles-anti-theft-technology) State attorneys general say missing anti-theft devices in Hyundais and Kias led to a wave of thefts, and that a software update came in 2023.
 - [Washington Legislature, final bill report on Initiative 2113](https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/House/I2113%20HIB%20FBR%2024.pdf) Washington restricted police chases in 2021 and eased the limits for certain crimes in 2023. Since June 6, 2024, police can chase someone suspected of any crime if the safety conditions are met.
+
+### Drugs and vandalism
+
+- [Washington Association of Sheriffs and Police Chiefs, Crime in Washington 2020](https://www.waspc.org/assets/CJIS/Crime%20In%20Washington%202020-small.pdf) The report says the rise in fraud in 2020 was due to fraudulent unemployment claims.
+- [Washington Association of Sheriffs and Police Chiefs, Crime in Washington 2025, PDF pages 56 and 223, and the page of each agency](https://www.waspc.org/assets/CJIS/2025%20Crime%20in%20Washington-compressed.pdf) Damage is reported as vandalism when the agency judges it to be substantial. The King County Sheriff sent updates after the deadline. On the agencies' own pages, 25,053 of 47,135 simple assaults involved domestic violence.
+- [Bureau of Justice Statistics, Financial Fraud in the United States, 2017, table 5](https://bjs.ojp.gov/content/pub/pdf/ffus17.pdf) Among adults who lost money to personal financial fraud, 14.0% reported it to police.
+- [Bureau of Justice Statistics, Criminal Victimization, 2024, table 4](https://bjs.ojp.gov/document/cv24.pdf) Police heard about 40.4% of simple assaults in 2024.
+- [State v. Blake, Washington Supreme Court, February 25, 2021](https://www.courts.wa.gov/opinions/pdf/968730.pdf) The court struck down the state's drug possession law, because it punished people who did not know they had drugs.
+- [Final bill report, ESB 5476, Washington State Legislature, 2021](https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bill%20Reports/Senate/5476.E%20SBR%20FBR%2021.pdf) After the ruling, lawmakers made knowing possession a misdemeanor. It had been a felony.
+- [Chapter 311, Laws of 2021, section 14](https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5476.SL.pdf) The law stopped treating some uses of drug equipment as crimes, such as testing, storing, injecting and inhaling drugs.
+- [Final bill report, 2E2SSB 5536, Washington State Legislature, 2023](https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/Senate/5536-S2.E2%20SBR%20FBR%2023%20E1.pdf) In 2023 lawmakers raised knowing possession to a gross misdemeanor.
+
+### Unreported crime
+
+- [Bureau of Justice Statistics, The Nation's Two Crime Measures, 2011-2020](https://bjs.ojp.gov/content/pub/pdf/ntcm1120.pdf) The victim survey leaves out murder and crimes against businesses.
+
+### Fewer calls?
+
+- [Bureau of Justice Statistics, Preliminary Victimization Estimates, 2025](https://bjs.ojp.gov/document/pvencvs25.pdf) The survey's 2025 results are preliminary and cannot be compared with its original version.
+
+### Why charts disagree
+
 - [State of Washington open data, Summary Reporting System](https://data.wa.gov/d/6njs-53y5) The state's older crime file and the newer one cannot be compared.
 
 ## Ask next

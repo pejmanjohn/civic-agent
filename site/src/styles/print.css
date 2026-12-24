@@ -18,6 +18,9 @@
   .story, .fig, .bars li, .rows > *, .cite { break-inside: avoid; }
   h2, h3, figcaption { break-after: avoid; }
   .print-in .scale { animation: none; }
+  /* Notes and the documents behind each part are printed where they belong. */
+  .aside { display: block; position: static; width: auto; margin: 4px 0 8px 16px; padding: 0; border: 0; background: none; } button.mark, .shut { display: none; } .mark.still { display: inline-block; }
+  .proof::details-content { content-visibility: visible; block-size: auto; }
   .tbl { max-height: none; overflow: visible; }
   /* A printed link is no use without its address. */
   .outside a::after { content: " " attr(href); font-size: 9pt; word-break: break-all; }

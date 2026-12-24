@@ -38,6 +38,35 @@ assert.ok(chartHtml(ahead).includes('billed in 2021') && chartHtml(ahead).includ
 assert.throws(() => chartHtml({ ...gap, forecast: { from: '2030' } }), /not on the chart/);
 assert.equal(pace({ ...money, prices: undefined, people: undefined, incomes: series('Incomes', { 2018: 1, 2019: 1, 2021: 1, 2022: 1 }), keep_up: ['incomes'] }).to.period, '2022');
 
+/* Words on a chart. The list always has all of them, for a phone and for anyone who listens to the page. */
+const left = { ...chart('columns', 'usd', series('Left', { 2019: 2e9, 2020: 1.4e9, 2021: 4.2e9, 2022: 6.3e9, 2023: 5.3e9, 2024: 4.9e9, 2025: 2.5e9, 2026: 1.8e9, 2027: 0.4e9, 2028: -1.5e9 })), forecast: { from: '2027' } };
+const told = chartHtml({ ...left, callouts: [{ from: '2021', to: '2022', text: 'Money poured in. People bought more things.' }, { from: '2028', text: 'The deficit in the news.' }] });
+assert.ok(told.includes('<b>2021 to 2022</b> <span class="head">Money poured in.</span> People bought more things.'));
+assert.ok(told.includes('class="told low right"'), 'words about an amount below zero sit under the line');
+assert.ok(/class="cols[^"]*s-brief/.test(told) && !/class="cols[^"]*w-brief/.test(told), 'a phone gets the headlines and a wide chart all of it');
+/* A headline with no room steps down to the list. It never makes the chart taller. */
+const tight = chartHtml({ ...left, callouts: [{ from: '2021', to: '2022', text: 'Money poured in.' }, { from: '2023', text: 'Lawmakers set some of the money aside for later years.' }, { from: '2024', to: '2026', text: 'Spent more than it collected.' }] });
+assert.ok(/<p class="told s-off[^>]*><b>Lawmakers/.test(tight) && !/<p class="told s-off[^>]*><b>Money/.test(tight));
+assert.ok([...tight.matchAll(/--s-up:(\d+)px/g)].every(([, v]) => Number(v) < 120));
+
+/* A column chart drops its scale only when every column says its own value. */
+assert.ok(/class="cols[^"]*s-clean/.test(told) && told.includes('Billions of dollars') && told.includes('<span class="unit-out">0.4</span>'));
+const crowd = chartHtml(chart('columns', 'usd', series('Spent', Object.fromEntries(Array.from({ length: 24 }, (_, i) => [2002 + i, 120 + i * 4])))));
+assert.ok(!crowd.includes('s-clean') && crowd.includes('$200'));
+
+/* Lines are named where they end, even on a phone. */
+const two = { ...chart('lines', 'usd', series('Spent', { 2022: 3e10, 2023: 3.3e10, 2024: 3.6e10 }), series('Collected', { 2022: 3.2e10, 2023: 3.3e10, 2024: 3.4e10 })), lead: 'Spent' };
+assert.ok(chartHtml(two).includes('ends-named'));
+
+/* A total is added up from its parts, stands above them and is in the table too. */
+const parts = chart('bars', 'percent', { name: 'Share', points: [{ label: 'Health', value: 13, part_of: 'Care', highlight: true }, { label: 'Child care', value: 9, part_of: 'Care', highlight: true }, { label: 'Schools', value: 27 }] });
+assert.deepEqual([...chartHtml(parts).matchAll(/<span class="nm">([^<]+)<\/span>/g)].map((m) => m[1]), ['Care', 'Health', 'Child care', 'Schools']);
+assert.deepEqual(chartTable(parts).rows[0], ['Care, all together', '22.0%']);
+
+/* An amount to hold the columns against is on the scale, and its words are on the plot or right under it. */
+const held = chartHtml({ ...chart('columns', 'usd', series('Savings', { 2019: 1.6e9, 2020: 1.7e9, 2021: 0.02e9, 2022: 0.3e9, 2023: 0.7e9, 2024: 1e9, 2025: 1.2e9, 2026: 1.4e9 })), ref: { value: 1.9e9, label: 'Needed' } });
+assert.ok(/class="level[^"]*"/.test(held) && held.includes('$1.9B') && held.includes('Needed'));
+
 /* Decimals are chosen once for a chart. */
 const income = { ...chart('columns', 'count', series('Share', { 2014: 11.6, 2015: 11.7, 2026: 11.9 })), suffix: '%' };
 assert.equal(digits(income), 1); assert.equal(label(income, 11.6), '11.6%');

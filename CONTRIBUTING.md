@@ -1,4 +1,4 @@
-# Help correct Public Money
+# Help correct civic.sh
 
 You can help even if you have never used GitHub. [Report a mistake](https://github.com/pejmanjohn/civic-agent/issues/new?template=correction.yml) or [suggest a question](https://github.com/pejmanjohn/civic-agent/issues/new?template=question.yml). GitHub asks you to sign in. Include the page address and tell us what you noticed.
 
@@ -59,6 +59,12 @@ The total includes park maintenance.
 ```
 
 Below a section heading, use `> ` for a short answer with a figure. Optional lines `Key: cost` and `Contents: Parks` select the figure to highlight and the short name for navigation. A place picker uses `[place: name]`. On a long page, `Part: How we got here` groups the sections from there on. Lines starting `1.` and `2.` make a numbered list. For a self-check question, write the question after `? `, each wrong choice after `- `, the right one after `* `, and the reason after `= `.
+
+Three marks attach words to the thing they are about:
+
+- `@ 2021 to 2022: Tax money poured in. People bought more things.` right under a `[chart: name]` line puts those words on the chart, over those years. Use labels the chart has. The first sentence is the headline. On a chart of bars or parts, use the name of the bar.
+- `^ Part of it goes to other accounts.` right under a paragraph is a note beside it. Put a `^` in the paragraph where the note belongs, or leave it out to hang the note on the end. A paragraph with two notes needs both marks.
+- `### Rainy day fund` inside **Sources** files the sources below it under the section with that `Contents:` name.
 
 After `---`, each list starts with a `##` heading. Under **Sources**, write `- [Report title](https://example.org/report) What the report establishes.` Other lists include **What we couldn't find**, **Ask next**, **Related pages** (folder names), and **Dates and other fixed labels**. Reserve the last list for fixed text such as a year or the name of a program. A measured amount always needs a query.
 

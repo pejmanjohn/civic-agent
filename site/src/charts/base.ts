@@ -37,7 +37,7 @@ export function ticks(min: number, max: number, count = 4): number[] {
 function printed(chart: Chart): number[] {
   const each = chart.series.map((s) => s.points);
   if (chart.kind === 'lines' || chart.kind === 'multiples') return each.flatMap((ps) => ps.filter((p, i) => i === 0 || i === ps.length - 1 || p.highlight).map((p) => p.value));
-  if (chart.kind === 'columns' && each[0].length > 8) {
+  if (chart.kind === 'columns' && each[0].length > 14) {
     const ps = each[0], all = ps.map((p) => p.value);
     return [...ps.filter((p, i) => i === 0 || i === ps.length - 1 || p.highlight || p.partial).map((p) => p.value), Math.max(...all), Math.min(...all)];
   }

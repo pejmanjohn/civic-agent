@@ -12,6 +12,8 @@ interface Row {
   length: number;
   text: string;
   sub?: string;
+  /** A sentence under the bar. Then the name goes above it, at every width. */
+  words?: string;
   tip: string[];
   className?: string;
 }
@@ -30,22 +32,37 @@ function rows(list: Row[], { zero, ref, className = '' }: { zero: number; ref?: 
     const classes = cls(p.highlight && 'hi', p.second && 'on2', p.partial && 'part', sub && 'two', negative && p.value < 0 && 'neg', r.className);
     return `<li${classes && ` class="${classes}"`}${tip(...r.tip)} style="--a:${r.start.toFixed(4)};--w:${r.length.toFixed(4)}">` +
       `<span class="nm">${name}${sub ? ` <small>${esc(sub)}</small>` : ''}</span>` +
-      `<span class="tr"><i></i><b>${esc(r.text)}</b></span></li>`;
+      `<span class="tr"><i></i><b>${esc(r.text)}</b></span>${r.words ? `<span class="words">${esc(r.words)}</span>` : ''}</li>`;
   });
-  return `<ol class="${cls('bars', className, negative && 'has-neg', ref !== undefined && 'has-ref')}" style="${style}">${items.join('')}</ol>`;
+  return `<ol class="${cls('bars', className, list.some((r) => r.words) && 'worded', negative && 'has-neg', ref !== undefined && 'has-ref')}" style="${style}">${items.join('')}</ol>`;
 }
 
+/** The bars with every total put above the parts it is made of. The total is added up here and nowhere typed.
+    A percent is drawn in whole numbers there, as the words on the page say it. */
+export function withTotals(points: Point[]): { point: Point; role?: 'sum' | 'in' }[] {
+  return points.flatMap((point, i) => {
+    const total = point.part_of;
+    if (!total) return [{ point }];
+    const part = { point, role: 'in' as const }, all = points.filter((p) => p.part_of === total);
+    return points[i - 1]?.part_of === total ? [part] : [{ point: { label: total, value: all.reduce((sum, p) => sum + p.value, 0), highlight: all.every((p) => p.highlight) }, role: 'sum' as const }, part];
+  });
+}
+
+/** From this many bars on, a phone gets the name and the value on one line over a thin bar. */
+const MANY = 8;
+
 export function bars(chart: Chart): string {
-  const points = chart.series[0].points, places = digits(chart);
+  const list = withTotals(chart.series[0].points), points = list.map((r) => r.point), places = digits(chart);
   const values = [...points.map((p) => p.value), chart.ref?.value ?? 0];
   const min = Math.min(0, ...values), max = Math.max(0, ...values), span = max - min || 1;
   const at = (v: number) => (v - min) / span;
   return rows(
-    points.map((p) => ({
-      point: p, start: at(Math.min(0, p.value)), length: Math.abs(p.value) / span, text: label(chart, p.value, places),
+    list.map(({ point: p, role }) => ({
+      point: p, className: role, start: at(Math.min(0, p.value)), length: Math.abs(p.value) / span, text: label(chart, p.value, role === 'sum' && chart.unit === 'percent' ? 0 : places),
       tip: [full(chart, p.value), p.label, partialWords(p), ...(p.more ?? [])],
+      words: chart.callouts?.find((c) => c.from === p.label)?.text,
     })),
-    { zero: at(0), ref: chart.ref && at(chart.ref.value) },
+    { zero: at(0), ref: chart.ref && at(chart.ref.value), className: points.length >= MANY && min === 0 ? 'many' : '' },
   ) + (chart.ref ? `<p class="ref-note"><i></i>${esc(chart.ref.label)}</p>` : '');
 }
 

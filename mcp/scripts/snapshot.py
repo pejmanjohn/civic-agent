@@ -95,13 +95,19 @@ def documents(db, folder):
             if "chart" in block:
                 chart = page["charts"][block["chart"]]
                 body.extend(render(s) for s in (chart["title"], chart["note"]) if s)
+                body.extend(" to ".join(filter(None, (w["from"], w.get("to")))) + ": " + render(w["text"])
+                            for w in chart.get("callouts", ()))
                 used.update(chart["source_ids"])
             elif "place" not in block:
                 body.extend(render(block[k]) for k in ("heading", "answer", "text") if block.get(k))
                 body.extend(render(step) for step in block.get("steps", ()))
-        pages.append(dict(summary=summary, body=body, figures=figures,
+        # Which section a source supports only matters to the website.
+        outside = [{k: v for k, v in source.items() if k != "section"} for source in page["outside"]]
+        # Kept apart from the text, which has a size limit of its own.
+        notes = [render(note["text"]) for block in page["body"] for note in block.get("notes", ())]
+        pages.append(dict(summary=summary, body=body, figures=figures, notes=notes,
                           sources={s: sources[s] for s in sorted(used)},
-                          leaves_out=list(map(render, page["leaves_out"])), outside=page["outside"]))
+                          leaves_out=list(map(render, page["leaves_out"])), outside=outside))
     if not pages:
         raise ValueError("Build the answers before loading D1")
     return pages

@@ -1,0 +1,15 @@
+---
+/* The notes of some paragraphs. Say.astro draws the marks that open them. */
+import { rich } from '../lib/text.ts';
+import type { Words } from '../lib/layout.ts';
+interface Props { words: Words[]; style?: string }
+const { words, style } = Astro.props, notes = words.flatMap((w) => ('text' in w ? w.notes ?? [] : []));
+---
+<div class="beside" style={style}>
+  {notes.map((n) => (
+    <aside id={n.id} class="aside" popover aria-label="Note">
+      <p><i class="mark still" aria-hidden="true">i</i> <Fragment set:html={rich(n.text)} /></p>
+      <button type="button" class="shut" popovertarget={n.id} popovertargetaction="hide">Close</button>
+    </aside>
+  ))}
+</div>
