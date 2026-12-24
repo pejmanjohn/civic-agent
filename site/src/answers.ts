@@ -139,7 +139,7 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'beyond').value, f(a, 'beyond_schools').value, 'usd', 'Schools', 'Everyone else', `The width of this page is **${f(a, 'beyond').display}**, how much more property tax was billed in ${f(a, 'beyond').period.slice(-4)} than inflation and population growth explain since ${f(a, 'beyond').period.slice(0, 4)}. The part for schools is blue.`),
   },
   'taxes-and-paychecks': {
-    quick: "Not overall. But inflation used up most of the typical household's raise since 2019.",
+    quick: 'In the past year, yes. Since 2019 they come out about even.',
     bar: (a) => part(f(a, 'income').value, f(a, 'taxes').value, 'usd', 'State taxes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, all the income of Washington residents from ${f(a, 'income').period}. State taxes are blue.`),
   },
 

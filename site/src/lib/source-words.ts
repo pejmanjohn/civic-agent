@@ -14,10 +14,10 @@ interface About {
 export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'The state budget and state spending', ids: ['state_history', 'state_spending_detail', 'state_agency_detail', 'state_operating_budget', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt'] },
   { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts'] },
-  { name: 'Taxes', ids: ['property_tax', 'tax_comparison', 'tax_breaks'] },
+  { name: 'Taxes', ids: ['property_tax', 'tax_comparison', 'household_taxes', 'paycheck_premiums', 'tax_law_estimates', 'tax_breaks'] },
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail'] },
   { name: 'Schools', ids: ['school_finance', 'teacher_pay', 'school_elections', 'student_results', 'national_test'] },
-  { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'average_pay', 'census_places'] },
+  { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'seattle_costs', 'average_pay', 'census_places'] },
   { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'crime_other', 'fbi_crime', 'crime_survey', 'traffic_safety'] },
 ];
 
@@ -35,6 +35,9 @@ const ABOUT: Record<string, About> = {
   state_lawsuit_payouts: { what: 'What the state paid to settle claims against it and to pay court judgments, and what it cost to defend itself.' },
   property_tax: { what: 'Every property tax that every local government and the state billed, district by district.', see: { href: '/places', label: 'Property tax where you live' } },
   tax_comparison: { what: "How Washington's state and local taxes compare with other states, from Census Bureau records that the state Department of Revenue puts together." },
+  household_taxes: { what: "Official estimates of what households with different incomes pay in taxes. Two come from the state's own models and one from the District of Columbia, which compares an example family in the largest city of each state." },
+  paycheck_premiums: { what: "What comes out of pay for two state insurance programs, Paid Family and Medical Leave and WA Cares. The state does not count these premiums as taxes." },
+  tax_law_estimates: { what: "What the state's forecasters expected the largest tax increases of 2025 to bring in, from when the laws passed." },
   tax_breaks: { what: "The state's study of what its tax exemptions are worth, and the reports that companies must file when they use certain tax breaks." },
   sao_filings: { what: 'The financial report that each city, county and special district files with the State Auditor every year.', see: { href: '/places', label: 'Look up a place' } },
   local_account_detail: { what: 'A closer look at a few kinds of income in those same reports, such as fines and money the state shares with cities and counties.', see: { href: '/places', label: 'Look up a place' } },
@@ -45,6 +48,7 @@ const ABOUT: Record<string, About> = {
   national_test: { what: 'A national test given to a sample of students in every state, sometimes called the Nation\'s Report Card. It lets you compare Washington with the country.' },
   ofm_population: { what: "The state's official count or estimate of how many people live in each city and county every April." },
   prices_and_incomes: { what: 'Inflation, which is how fast prices rise, and how much people here earn. We use it to tell whether a bigger number is really bigger.' },
+  seattle_costs: { what: 'How fast different everyday costs, such as groceries, housing and gasoline, rose in the Seattle area. It is the only part of Washington that the Bureau of Labor Statistics surveys by itself.' },
   average_pay: { what: 'What jobs in Washington pay, from the records employers file for unemployment insurance.' },
   census_places: { what: 'Where each city and town is, so we can put it on the map.' },
   road_projects: { what: 'The lists of highway and ferry projects that lawmakers attach to each transportation budget, with what each project was expected to cost.' },
