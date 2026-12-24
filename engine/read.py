@@ -228,7 +228,8 @@ def mark(folder: Path) -> str:
     digest = hashlib.sha256()
     for name in ("source.json", "notes.json", "proof.json", "figures.csv", "figures.csv.gz", "entries.csv"):
         path = folder / name
-        digest.update(name.encode() + (path.read_bytes() if path.is_file() else b""))
+        held = path.read_bytes() if path.is_file() else b""
+        digest.update(name.encode() + (held if name.endswith(".gz") else held.replace(b"\r\n", b"\n")))      # Git on Windows changes the line ends.
     return digest.hexdigest()[:16]
 
 
@@ -439,7 +440,13 @@ def _safe(text, most=160):
 # Reading an answer. Nothing in it is believed.
 
 def judge(answer: str, s: source.Source, draw: str = "") -> dict:
-    """What a machine finds of what a reader says they found. `s` is the record as it is now, `draw` the one the workflow gave."""
+    """What a machine finds of what a reader says they found. `s` is load(<source id>) as it is now, `draw` the one the workflow gave.
+
+    ok        it counts as a read. If not, `problems` says why, in words for the reader
+    verdict   agrees, words (a misleading word with its proof), disputed (their number is there and ours isn't) or two numbers (both are)
+    rows      found is None when the machine couldn't open or read the document. matches is None when there is no number to compare
+    says      the lines to answer with. They are ours, and every quote in them is safe to post
+    """
     said = _parse(answer)
     found = {"ok": False, "problems": [], "source": s.id, "draw": str(said.get("draw", ""))[:64], "mark": mark(s.folder), "practice": bool(said.get("practice")),
              "kind": "", "title_seen": "", "title_found": None, "rows": [], "words": [], "nearby": None, "expected": _clean(said.get("expected") or "", 400),
@@ -458,6 +465,9 @@ def judge(answer: str, s: source.Source, draw: str = "") -> dict:
     asked = questions(s, found["draw"])
     given = said.get("rows") if isinstance(said.get("rows"), list) else []
     given = {str(a.get("key")): a for a in given[:10] if isinstance(a, dict)}
+    if not {_clean(q.key, 200) for q in asked} & set(given):
+        wrong("These aren't the rows that were drawn. Get the newest project with git pull, then start again: ./civic read")
+        return {**found, "says": found["problems"][0]}
     with tempfile.TemporaryDirectory() as folder:
         papers = Papers(s, folder)
         papers.open([q.doc for q in asked] + list(papers.docs)[:4])
@@ -468,7 +478,7 @@ def judge(answer: str, s: source.Source, draw: str = "") -> dict:
         near = said.get("nearby")
         if isinstance(near, dict) and near.get("says"):
             found["nearby"] = {"says": _clean(near["says"], 400), "page": _page(near.get("page")), "near": _clean(near.get("near") or "", 200),
-                               "found": _quote_there(near.get("near"), near.get("page"), asked[0].doc, papers)}
+                               "found": any(_quote_there(near.get("near"), near.get("page"), doc, papers) for doc in papers.docs)}
         found["words"] = _judge_words(said.get("words"), s, papers)
     return _sum_up(found)
 
@@ -486,7 +496,7 @@ def _parse(answer) -> dict:
 
 
 def _page(value):
-    return int(value) if str(value or "").isdigit() and len(str(value)) < 6 else _clean(value or "", 80)
+    return int(value) if re.fullmatch(r"[0-9]{1,5}", str(value or "")) else _clean(value or "", 80)
 
 
 def _judge_row(q, a, s, papers) -> dict:
@@ -521,6 +531,8 @@ def _judge_row(q, a, s, papers) -> dict:
         return {**row, "found": None, "says": f"The machine can't read it. {error}."}
     except documents.NotThere as error:
         return {**row, "says": f"{error}."}
+    except (ValueError, KeyError, IndexError, ArithmeticError, OSError, subprocess.SubprocessError) as error:      # A damaged file from a page the reader named.
+        return {**row, "found": None, "says": f"The machine can't read it ({type(error).__name__})."}
 
 
 def _other(url, place, papers):

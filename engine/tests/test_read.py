@@ -157,6 +157,14 @@ class Judging(Reading):
         self.assertIn("the draw that was given", read.judge(self.said(), self.source, OTHER)["says"])
         self.assertFalse(read.judge(self.said(practice=True), self.source, DRAW)["ok"])
 
+    def test_line_ends_from_windows_do_not_change_the_record(self):
+        before, path = read.mark(self.source.folder), self.source.folder / "figures.csv"
+        path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+        self.assertEqual(read.mark(self.source.folder), before)
+
+    def test_rows_from_an_older_copy_of_the_project(self):
+        self.assertIn("aren't the rows that were drawn", read.judge(self.said(rows={n: {"key": f"x{n}"} for n in range(3)}), self.source, DRAW)["says"])
+
     def test_words_that_mislead_need_a_page_that_shows_it(self):
         words = [{"ours": i["ours"], "says": "fair"} for i in read.statements(self.source, DRAW)]
         label = next(w for w in words if w["ours"] == "City vehicle repair")
@@ -191,7 +199,7 @@ class Judging(Reading):
             for value in (None, 7, -1, "x", [], [None], {"a": 1}, [[1]], "9" * 5000, True):
                 broken.append(f"```json\n{json.dumps({**good, key: value})}\n```")
         for key in ("page", "near", "as_printed", "key"):
-            for value in (None, 10**30, [1], {"a": 1}, "\x00", "٣", "-5", "9" * 400, "(((", "1e999", "nan"):
+            for value in (None, 10**30, [1], {"a": 1}, "\x00", "٣", "²", "-5", "9" * 400, "(((", "1e999", "nan"):
                 broken.append(self.said(rows={0: {key: value}}))
         for text in broken:
             with self.subTest(text=str(text)[:80]):
