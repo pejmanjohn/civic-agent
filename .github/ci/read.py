@@ -35,7 +35,7 @@ def heard(event):
     """What a comment asks for: a draw, another one, an answer to judge, or nothing."""
     issue, said = event["issue"], event["comment"]["body"] or ""
     room = issue["user"]["login"] == "github-actions[bot]" and (issue["body"] or "").startswith(ROOM)
-    if issue["state"] != "open" or not (room or issue.get("pull_request")) or event["comment"]["user"]["type"] != "User":
+    if issue["state"] != "open" or not (room or "pull_request" in issue) or event["comment"]["user"]["type"] != "User":
         return "", {}
     command = re.fullmatch(r"\s*/read(\s+another)?\s*", said)
     if command:
@@ -84,27 +84,28 @@ def waiting(pulls, book, reader, known, no, at):
         if (pull.draft or not facts.get("reads") or not pull.labels & {"waiting for a reader", "disputed"} or "waiting on contributor" in pull.labels
                 or not pull.author_id or pull.author_id in no or pull.record == "payments" or pull.source.startswith("us/")):
             continue
-        reads = standing.of(book["reads"], pull.source, facts["mark"])
+        reads = standing.of(book["reads"], pull.source, facts["tree"])
         if any(r["reader_id"] == reader for r in reads):
             continue
         if not known and facts["reads"] > 1 and len(reads) >= facts["reads"] - 1 and not any(r["known"] for r in reads):
             continue
-        busy = sum(d["source"] == pull.source and d["mark"] == facts["mark"] for d in out)
-        yield 4 if busy < facts["reads"] - len(reads) or "disputed" in pull.labels else 1, pull.source, pull.number, pull.sha, facts["mark"], pull.author_id
+        busy = sum(d["source"] == pull.source and d["tree"] == facts["tree"] for d in out)
+        yield 4 if busy < facts["reads"] - len(reads) or "disputed" in pull.labels else 1, pull.source, pull.number, pull.sha, facts["mark"], facts["tree"], pull.author_id
 
 
 def published(book, reader):
     """Records that are in already. One that lights many places comes up four times as often, and one that nobody has read twice."""
+    down = ledger.held(book)
     for folder in source.folders():
         name = source.source_id(folder)
-        if name.startswith("us/") or not (folder / "proof.json").is_file() or folder.name.split("-")[0] == "payments":
+        if name in down or name.startswith("us/") or not (folder / "proof.json").is_file() or folder.name.split("-")[0] == "payments":
             continue
-        mark = reading.mark(folder)
-        reads = standing.of(book["reads"], name, mark)
+        tree = proposed.tree(".", name)
+        reads = standing.of(book["reads"], name, tree)
         if any(r["reader_id"] == reader for r in reads):
             continue
         many = len({p for places in show.reaches(folder, "").values() for p in places}) > 1
-        yield (1 if reads else 2) * (4 if many else 1), name, None, "", mark, 0
+        yield (1 if reads else 2) * (4 if many else 1), name, None, "", reading.mark(folder), tree, 0
 
 
 def lot(book, reader, login, another, at):
@@ -122,13 +123,13 @@ def lot(book, reader, login, another, at):
         weights = [c[0] * (2 if home and c[1].split("/")[0] not in home else 1) for c in found]
         choice = secrets.SystemRandom().choices(found, weights)[0]
         found.remove(choice)
-        _, name, pull, sha, mark, author = choice
+        _, name, pull, sha, mark, tree, author = choice
         if pull is None:
             wrote = graph.authors(name)
             if wrote & no:
                 continue
             author = min(wrote, default=0)
-        line = {"draw": secrets.token_hex(8), "reader": login, "reader_id": reader, "source": name, "pull": pull, "sha": sha, "mark": mark,
+        line = {"draw": secrets.token_hex(8), "reader": login, "reader_id": reader, "source": name, "pull": pull, "sha": sha, "mark": mark, "tree": tree,
                 "author_id": author, "known": known, "given": stamp(at), "until": stamp(at + timedelta(hours=HOURS))}
         return line | ({"instead": last[0][0]["draw"]} if another and last else {}), False
     raise No("There is nothing here for you to read right now. Look again tomorrow, or add a record of your own.")
@@ -169,14 +170,16 @@ def judge(event):
     from contribution import PROPOSED, stage
     answer = heard(event)[1]
     draw = meant(ledger.newest(), event["comment"]["user"]["id"], answer)
+    where = "."
     if draw["pull"]:
+        where = PROPOSED
         main_commit = branch.git(".", "rev-parse", "HEAD").stdout.decode().strip()
         try:
             proposed.fetch(draw["pull"], draw["sha"], main_commit, PROPOSED)
         except (proposed.Moved, proposed.Conflict):
             return VERDICT.write_text(json.dumps({"moved": True}))
         stage(proposed.names(PROPOSED), [Path("places") / draw["source"]])
-    if reading.mark(source.PLACES / draw["source"]) != draw["mark"]:
+    if (reading.mark(source.PLACES / draw["source"]), proposed.tree(where, draw["source"])) != (draw["mark"], draw["tree"]):
         return VERDICT.write_text(json.dumps({"moved": True}))
     return VERDICT.write_text(json.dumps(reading.judge(event["comment"]["body"], reading.load(draw["source"]), draw["draw"])))
 
@@ -201,7 +204,7 @@ def lines_for(verdict, draw, at):
     if verdict["verdict"] not in kinds or not rows or verdict["draw"] != draw["draw"] or verdict["mark"] != draw["mark"]:
         raise ValueError("This isn't a verdict on that draw.")
     return {"source": draw["source"], "pull": draw["pull"], "reader": draw["reader"], "reader_id": draw["reader_id"], "author_id": draw["author_id"], "known": draw["known"],
-            "kind": "lot", "draw": draw["draw"], "given": draw["given"], "read": stamp(at), "mark": draw["mark"], "verdict": verdict["verdict"],
+            "kind": "lot", "draw": draw["draw"], "given": draw["given"], "read": stamp(at), "mark": draw["mark"], "tree": draw["tree"], "verdict": verdict["verdict"],
             **{k: kept(verdict.get(k), draw) for k in TEXT}, "rows": rows, "words": words, "by_hand": min(3, max(0, int(verdict["by_hand"])))}
 
 
@@ -225,9 +228,9 @@ def label(draw, book):
     """Say on the pull request what its readers found, unless somebody has pushed since."""
     number = draw["pull"]
     pull = next((p for p in graph.opened() if p.number == number), None)
-    if not pull or pull.facts.get("mark") != draw["mark"]:
+    if not pull or pull.facts.get("tree") != draw["tree"]:
         return
-    want = standing.label(pull.facts, standing.of(book["reads"], draw["source"], draw["mark"]))
+    want = standing.label(pull.facts, standing.of(book["reads"], draw["source"], draw["tree"]))
     if want and want not in pull.labels:
         api(f"issues/{number}/labels", "POST", {"labels": [want]})
     if api(f"pulls/{number}")["head"]["sha"] != pull.sha:

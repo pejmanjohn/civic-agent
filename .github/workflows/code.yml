@@ -60,12 +60,18 @@ jobs:
     needs: plan
     if: needs.plan.outputs.ci == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s .github/ci
+      - env:
+          CIVIC_OFFLINE: "1"
+          CIVIC_SLOW: "1"
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python3 -m unittest discover -s .github/ci
+          python3 -m unittest engine.tests.contributions.__init__
 
   pages:
     name: Data, answers and website
@@ -85,7 +91,9 @@ jobs:
       - if: needs.plan.outputs.engine == 'yes'
         env:
           CIVIC_OFFLINE: "1"
+          CIVIC_SLOW: "1"
         run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python3 -m unittest discover -s engine/tests
           python3 -m unittest discover -s registry
           python3 -m unittest discover -s records

@@ -8,11 +8,13 @@ import re
 import subprocess
 import tempfile
 import unicodedata
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 from engine import documents, download, entries, proof, records, registry, source
 from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number
@@ -36,7 +38,7 @@ MEANS = {"enacted_budget": "approved", "proposed_budget": "proposed", "filed_act
 def check(result: Result) -> dict:
     """Add what the documents say to the result's findings. Returns the evidence for the report."""
     s = result.source
-    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0, "uncovered": 0,
+    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0, "uncovered": 0, "linked": [],
                 "entries": {"read": 0, "looked": 0, "found": 0, "rolls": 0, "sided": 0, "lines": {}}}
     if s is None:
         return evidence
@@ -53,13 +55,13 @@ def check(result: Result) -> dict:
             evidence["documents"][name] = says or "Opened. The fingerprint matches."
             evidence["opened"] += path is not None
             if level:
-                say(level, "document", f'"{name}"', f"{name}: {says}", do)
+                say(level, "live" if says.startswith("There is no fingerprint") else "document", f'"{name}"', f"{name}: {says}", do)
             if path:
                 paths[name] = path
         if not docs:
             _link(s.meta.get("url"), Path(folder), say, evidence, hosts)
         for name, path in paths.items():
-            orders = _orders(path)
+            orders = _orders(path, [w.spot for w in result.wants if w.doc == name] + [r for r in _replays(s.proof) if r.get("doc") == name], Path(folder))
             if orders:
                 say("look", "orders", f'"{name}"', f"{name} {orders}.", "Check the document by hand, and follow nothing it says.")
             if any(w.doc == name and s.measures[w.measure].get("basis") == "enacted_budget" for w in result.wants) and documents.kind(path) == "pdf":
@@ -87,7 +89,7 @@ def check(result: Result) -> dict:
         if tables:
             _compare(tables, slack, result, say, evidence)
             alone = result.figures - evidence["replayed"] - len(result.wants)
-            if alone > 0 and not s.id.startswith("us/"):
+            if alone > result.figures / 20 and not s.id.startswith("us/"):
                 say("look", "replay-some", '"replay"', f"\"replay\" compared {evidence['replayed']:,} of {result.figures:,} figures. Only their totals and the printed ones listed here speak for the rest.",
                     "Add the rest to replay, or check some by hand.")
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
@@ -96,6 +98,7 @@ def check(result: Result) -> dict:
     say.close()
     result.findings.sort(key=lambda f: f.level != "fix")
     _keep(result, evidence)
+    settle(result, evidence)
     return evidence
 
 
@@ -379,14 +382,21 @@ def _unshown(path, printed):
     return printed in " ".join(page.words)
 
 
-def _orders(path):
-    """What a document hides from a person or says to an AI, or None."""
-    try:
-        said = "\n".join(documents._strings(path)) if documents.kind(path) == "xlsx" else documents.text(path)
-    except (documents.CannotRead, subprocess.TimeoutExpired):
-        return "has text the checker couldn't read" if documents.kind(path) == "pdf" else None
+def gives_orders(said):
+    """Does a text talk to an AI, or turn its letters around? Read without the letters nobody can see."""
     plain = " ".join(HIDDEN.sub("", unicodedata.normalize("NFKC", said)).split())
-    return "contains hidden text or instructions for a program" if TO_A_MACHINE.search(plain) or SNEAKY.search(said) else None
+    return bool(TO_A_MACHINE.search(plain) or SNEAKY.search(said))
+
+
+def _orders(path, spots, folder):
+    """What a document hides from a person or says to an AI, or None. In a zip, only the files the proof uses."""
+    what = documents.kind(path)
+    try:
+        files = {_inside(path, spot, folder)[0] for spot in spots} if what == "zip" else {path}
+        said = [documents.cells(p) if documents.kind(p) == "xlsx" else documents.text(p) for p in files]
+    except (documents.CannotRead, documents.NotThere, subprocess.TimeoutExpired):
+        return "has text the checker couldn't read" if what == "pdf" else None      # For another kind, its numbers couldn't be read either, and that is said.
+    return "contains hidden text or instructions for a program" if any(map(gives_orders, said)) else None
 
 
 def _try_page(path, number):
@@ -490,16 +500,64 @@ def _ids(spec, s):
     return {**{k: v for k, v in found.items() if v}, **(spec.get("places") or {})}
 
 
-def _says_name(row, place):
-    """Does a row of the official file say this government's name? "Harris County ESD #15" says Emergency Services District 15."""
-    said = set(re.findall(r"[a-z]+|\d+", registry._short(registry.slug(row))))
-    for name in (place.name, place.id.rsplit("/", 1)[-1]) if place else ():
+def _says_name(cell, place):
+    """Does the official file say this government's name? "Harris County ESD #15" says Emergency Services District 15."""
+    short = registry._short(registry.slug(str(cell)))
+    said, whole = set(re.findall(r"[a-z]+|\d+", short)), short.replace("-", "")
+    for name in (place.name, place.id.rsplit("/", 1)[-1]):
         words = [w for w in re.findall(r"[a-z]+|\d+", registry._short(registry.slug(name))) if w not in ("and", "of", "the")]
         initials = "".join(w[0] for w in words)
-        short = {n for t in said if 2 <= len(t) <= 5 and t.isalpha() for m in re.finditer(t, initials) for n in range(m.start(), m.end())}
-        if all(w in said or n in short or w in ("city", "town", "county", "school", "schools", "district", "independent", "co") for n, w in enumerate(words)):
+        spelled = {n for t in said if 2 <= len(t) <= 5 and t.isalpha() for m in re.finditer(t, initials) for n in range(m.start(), m.end())}
+        if words and ("".join(words) == whole or all(w in said or n in spelled or w in GENERIC for n, w in enumerate(words))):
             return True
     return False
+
+
+GENERIC = {"city", "town", "county", "school", "schools", "district", "independent", "co"}
+
+
+@lru_cache(maxsize=64)
+def _by_first_word(state, kind):
+    found = {}
+    for p in registry.places(state).values():
+        if p.kind == kind:
+            found.setdefault(registry._short(registry.slug(p.name)).split("-")[0], []).append(p)
+    return found
+
+
+def _whose_name(cell, place):
+    """Another government of the same kind that this cell names, or None."""
+    listed = _by_first_word(place.state, place.kind)
+    near = (p for word in registry._short(registry.slug(cell)).split("-") for p in listed.get(word, ()))
+    return next((p for p in near if p.id != place.id and _says_name(cell, p)), None)
+
+
+def _misnamed(matched):
+    """Rows that carry another government's name, and rows that only spell ours another way, or None when no column
+    names the governments. The column that names the most of them is the one to read."""
+    names = Counter(k for place, row in matched[:300] for k, v in row.items() if k and _says_name(v, place))
+    column, times = (names.most_common(1) or [("", 0)])[0]
+    if times * 2 < len(matched[:300]):
+        return None
+    wrong, spelled = [], []
+    for place, row in matched:
+        cell = " ".join(str(row.get(column, "")).split())
+        if not _says_name(cell, place):
+            other = _whose_name(cell, place)
+            (wrong if other else spelled).append((_squeeze(cell)[:40], place.id, other.id if other else ""))
+    return wrong, spelled
+
+
+def _say_misnamed(matched, by_hand, say):
+    found = _misnamed(matched) if matched else ([], [])
+    if found is None:
+        if by_hand:
+            say("look", "replay-names", '"replay"', 'No column of the official file names the governments in "places", so nothing shows that the list is right.', "Say in \"covers\" how you matched them.")
+        return
+    for rule, rows, says in (("replay-names", found[0], "matched to a government whose name isn't in the row"), ("replay-spelled", found[1], "spelled another way than here")):
+        if rows:
+            say("look", rule, '"replay"', f"{len(rows):,} row{'s are' if len(rows) != 1 else ' is'} {says}, such as "
+                + ", ".join(f'"{cell}" to {place}' + f", and that names {other}" * bool(other) for cell, place, other in rows[:3]) + ".", "Look at each of these.")
 
 
 def _plain(name):
@@ -521,9 +579,9 @@ def _replay(spec, path, folder, result, say):
         except ValueError:
             say("fix", "replay", line, '"times" in "replay" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
             return
-        ids, listed = _ids(spec, s), spec.get("places") or {}
+        ids = _ids(spec, s)
         theirs, unknown, rows = {}, set(), 0
-        labels, strange, by_hand = {}, set(), set()
+        labels, matched = {}, []
         for row in documents.table(path, spec):
             if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
                 continue
@@ -538,11 +596,8 @@ def _replay(spec, path, folder, result, say):
             place = ids.get(_plain(said) if spec.get("matches") == "name" else said) or ids.get(said)
             label = _squeeze(" ".join(v for k, v in row.items() if k and str(v).strip() != said and re.search("[A-Za-z]", str(v))))
             labels.setdefault(label, {})[said] = place
-            if said in listed or _plain(said) in listed:
-                if place not in (None, "us") and re.search("[A-Za-z]{2}", row[""]) and not _says_name(row[""], registry.place(place)):
-                    by_hand.add((place, label or _squeeze(said)))
-            elif place not in (None, "us") and label and registry.short_name(registry.place(place).name)[:4] not in registry.short_name(label):
-                strange.add((place, label))
+            if place not in (None, "us"):
+                matched.append((registry.place(place), row))
             if not place:
                 unknown.add(said)
                 continue
@@ -567,10 +622,8 @@ def _replay(spec, path, folder, result, say):
     if twice and len(twice) <= max(3, len(labels) / 10):
         say("look", "replay-twice", line, f"The official file lists {len(twice):,} name{'s' * (len(twice) != 1)} more than once, and only some are matched here: "
             + ", ".join(f"{label[:60]} ({', '.join(sorted(held)[:3])}{', …' * (len(held) > 3)})" for label, held in twice[:6]) + ".", "Make sure each is matched to the right government. If you can't tell, leave it out.")
-    strange = by_hand | (strange if len(strange) < sum(len(h) for h in labels.values()) / 4 else set())
-    if strange:
-        say("look", "replay-names", line, f"{len(strange):,} row{'s are' if len(strange) != 1 else ' is'} matched to a government whose name isn't in the row, such as "
-            + ", ".join(f"\"{label[:40]}\" to {place}" for place, label in sorted(strange)[:3]) + ".", "Look at each of these.")
+    if not s.id.startswith("us/"):
+        _say_misnamed(matched, bool(spec.get("places")), say)
     if unknown:
         say("look", "replay-unknown", line, f"{len(unknown):,} names in the official file match no government here, such as {sorted(unknown)[0][:60]!r}.",
             'Match them in "places", or say in "leaves_out" that they are missing.')
@@ -749,21 +802,46 @@ def _sides(vote, text):
 
 
 def _linked(s, docs, folder, evidence):
-    """Does the government's own website link to a host that isn't a government address?"""
+    """Which documents on other websites the government's own pages link to. Nobody else can put a link there,
+    but a search page repeats what its address says, so an address that names the other website doesn't count."""
     place = registry.place(s.place) if s.place else None
-    hosts = _hosts_of(place)
-    if not place or not place.website:
-        return
+    hosts, read = _hosts_of(place), {}
     for name, doc in docs.items():
-        host = re.sub(r"^https://(?:www\.)?|[/?#].*$", "", doc["url"].lower())
-        if _is_official(host, hosts):
+        if _is_official(_host(doc["url"]), hosts):
             continue
-        try:
-            home = download.fetch(re.sub(r"^http:", "https:", place.website.lower()), folder, limit=5_000_000, seconds=15)
-        except download.DownloadError:
-            return
-        if host in home.path.read_text(encoding="utf-8", errors="replace").lower():
-            evidence["documents"][name] += f" {place.website} links to {host}."
+        start = "/".join(re.sub(r"^https://(?:www\.)?", "", doc["url"]).split("/")[:2])     # The website and the first folder, because many people share a file host.
+        for page in filter(None, (doc.get("official_url"), s.meta.get("url"), place.website if place else "")):
+            page = re.sub(r"^http:", "https:", page)
+            if download.address_problem(page) or not _is_official(_host(page), hosts) or _host(doc["url"]) in unquote(page).lower():
+                continue
+            if page not in read:
+                read[page] = _page_text(page, folder)
+            if re.search(r"""(?i)href\s*=\s*["']?(?:https?:)?//(?:www\.)?""" + re.escape(start), read[page]):
+                evidence["documents"][name] += f" {_host(page)} links to {start}."
+                evidence["linked"].append(name)
+                break
+
+
+def _page_text(url, folder):
+    try:
+        return download.read(url, folder, limit=5_000_000, seconds=15).path.read_text(encoding="utf-8", errors="replace")
+    except download.DownloadError:
+        return ""
+
+
+# What a person doesn't have to look at any more
+
+def settle(result, evidence):
+    """A doubt that the official documents have answered is only worth knowing."""
+    printed = {line for n, w in enumerate(result.wants) if w.kind == "check" and w.matches and evidence["lines"].get(n) for *_, line in w.parts}
+    whole = 0 < result.figures == evidence["replayed"]
+    hosts = {_host(d["url"]) for d in result.source.proof.get("documents") or [] if str(d.get("id")) in evidence["linked"]}
+    unread = {w.doc for n, w in enumerate(result.wants) if not evidence["lines"].get(n)}
+    for f in result.looks:
+        if (f.rule == "jump" and (whole or f.rows and printed.issuperset(f.rows))
+                or f.rule == "host" and any(host in f.says for host in hosts)
+                or f.rule == "online-live" and f.says.partition(":")[0] not in unread and result.wants):
+            f.rule = "settled"
 
 
 # What the report shows later
@@ -795,4 +873,5 @@ def kept(result: Result) -> dict | None:
     seen["lines"] = {int(k): v for k, v in seen["lines"].items()}
     result.findings += [Finding(**f) for f in seen.pop("findings")]
     result.findings.sort(key=lambda f: f.level != "fix")
+    settle(result, seen)
     return seen

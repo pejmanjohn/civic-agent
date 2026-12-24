@@ -25,6 +25,8 @@ from report import api, literal, pages, table
 
 MARK = "<!-- civic-today -->"
 LISTS = re.compile(r"<!-- civic-lists (\{[^<>]*\}) -->")
+WEEKLY = ".github/workflows/weekly.yml"
+CORRECTED = {"figures.csv", "figures.csv.gz", "proof.json", "corrections.csv"}
 MOST = 100                 # One batch takes a few minutes to merge.
 QUIET = timedelta(days=3)
 ROOM_SAYS = f"""{ROOM}
@@ -53,7 +55,7 @@ def sort(pulls, book, day):
             if not p.draft:
                 found["judge"].append((p, "It changes shared files." if not p.source else "A national file."))
             continue
-        reads = standing.of(book["reads"], p.source, facts.get("mark"))
+        reads = standing.of(book["reads"], p.source, facts.get("tree"))
         if p.draft or "waiting on contributor" in p.labels:
             found["wait"].append((p, "author"))
         elif not facts:
@@ -69,8 +71,9 @@ def sort(pulls, book, day):
 
 
 def batch(p, facts, open_now, doubles, states, day):
-    correction = "places/" + p.source + "/corrections.csv" in p.files and (source.PLACES / p.source / "source.json").is_file()
-    clean = "ready" in p.labels and not facts["warnings"] and not facts["script"]
+    touched = {f.rpartition("/")[2] for f in p.files}
+    correction = not p.new and "corrections.csv" in touched and touched <= CORRECTED and 0 < facts["changes"] <= 10
+    clean = "ready" in p.labels and not facts["warnings"]
     if facts["kind"] == "entries" or p.record in ("officials", "meetings"):
         return "judge", "It names people in office."
     if p.record == "payments":
@@ -83,16 +86,16 @@ def batch(p, facts, open_now, doubles, states, day):
         return "judge", f"The first record from {registry.place(p.place.state).name}."
     if facts["places"] >= 1000:
         return "judge", f"It covers {facts['places']:,} places."
-    if correction and not facts["warnings"] and not facts["script"] and facts["kind"] == "figures":
-        return "C", ""
+    if near_election(day) and facts["kind"] != "link":
+        return "judge", "An election is less than 60 days away."
+    if correction and not facts["warnings"] and facts["kind"] == "figures":
+        return "C", f"{facts['changes']} published number{'s' * (facts['changes'] != 1)} change{'s' * (facts['changes'] == 1)}."
     if not clean:
         return "judge", "The report has something to look at."
     if facts["kind"] == "link":
         return ("A", "") if p.files == (f"places/{p.source}/source.json",) and open_now == 1 else ("judge", "Its author has more than one open." if open_now > 1 else "It has more than a link.")
     if facts["kind"] == "none":
         return "judge", "It says who does this instead."
-    if near_election(day):
-        return "judge", "An election is less than 60 days away."
     return "B", ""
 
 
@@ -186,7 +189,7 @@ def write(found, book, live_file, history, weekly, before, at):
     """The whole issue. The lists carry the commit of each pull request, and the time it first stood there."""
     since = {str(n): held for letter in before.values() for n, held in letter.items()}
     lists, lines = {}, []
-    reads = lambda p: standing.of(book["reads"], p.source, p.facts.get("mark"))
+    reads = lambda p: standing.of(book["reads"], p.source, p.facts.get("tree"))
     titles = {"A": ("link", "Each opens, and each is on its government's own website. Nothing to judge."),
               "B": ("record", "A machine found the numbers, and somebody picked by lot read each one. Nothing was flagged."),
               "C": ("correction", "Each was shown in the document by its author and one reader.")}
@@ -234,14 +237,30 @@ def lists_in(body):
 
 
 def last_week():
-    """What the newest weekly run on main left behind, or None."""
-    for run in api("actions/workflows/weekly.yml/runs?branch=main&status=success&per_page=3")["workflow_runs"]:
-        for item in api(f"actions/runs/{run['id']}/artifacts?name=weekly")["artifacts"]:
-            if not item["expired"] and item["size_in_bytes"] < 5_000_000:
-                with zipfile.ZipFile(io.BytesIO(api(f"actions/artifacts/{item['id']}/zip", binary=True))) as archive:
-                    if archive.getinfo("weekly.json").file_size < 20_000_000:
-                        return json.loads(archive.read("weekly.json"))
+    """What the newest weekly run left behind, or None. Somebody's copy can have a branch called main and its own weekly.yml, so only a run that
+    this repository started by the clock or by hand counts. Neither can happen from a pull request."""
+    for event in ("schedule", "workflow_dispatch"):
+        for run in api(f"actions/workflows/weekly.yml/runs?event={event}&branch=main&status=success&per_page=2")["workflow_runs"]:
+            if (run["event"], str(run["head_repository"]["id"]), run["path"].partition("@")[0]) != (event, os.environ["GITHUB_REPOSITORY_ID"], WEEKLY):
+                continue
+            for item in api(f"actions/runs/{run['id']}/artifacts?name=weekly")["artifacts"]:
+                if not item["expired"] and item["size_in_bytes"] < 5_000_000:
+                    with zipfile.ZipFile(io.BytesIO(api(f"actions/artifacts/{item['id']}/zip", binary=True))) as archive:
+                        if archive.getinfo("weekly.json").file_size < 20_000_000:
+                            return shaped(json.loads(archive.read("weekly.json")))
     return None
+
+
+def shaped(found):
+    """The weekly file, or a ValueError. It was made from other people's websites."""
+    kinds = {"changed": bool, "shut": bool, "gone": int, "looked": int, "due": str, "at": str, "new": list, "links": (list, type(None))}
+    good = type(found) is dict and set(found) == {"at", "sources"} and type(found["at"]) is str and type(found["sources"]) is dict
+    for name, said in found["sources"].items() if good else ():
+        good = good and bool(re.fullmatch(r"[a-z0-9-]+(/[a-z0-9-]+){1,4}", name)) and type(said) is dict and all(k in kinds and isinstance(v, kinds[k]) for k, v in said.items())
+        good = good and all(type(text) is str and len(text) < 100 for key in ("new", "links") for text in said.get(key) or [])
+    if not good:
+        raise ValueError("The weekly file has another shape.")
+    return found
 
 
 def main(at=None):

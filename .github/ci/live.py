@@ -23,6 +23,7 @@ QUIET = timedelta(days=3)
 SHOWN = timedelta(days=30)
 DAYS = ("date", "lit", "states", "sources", "people", "sent", "merged")
 TEST = "launch test"
+NOT_STATES = {"as", "dc", "gu", "mp", "pr", "vi", "tribes"}
 
 
 def named(place):
@@ -126,11 +127,12 @@ def days(text):
     return {row["date"]: row for row in csv.DictReader(io.StringIO(text))} if text else {}
 
 
-def build(at, before, history, opened, merged, reads, everybody):
+def build(at, before, history, opened, merged, book, everybody):
     """The new file, and the line for each day. `everybody` counts people, and is asked for once a day because it goes through every merged pull request."""
-    folders = source.folders()
+    down = set(ledger.held(book))
+    folders = [f for f in source.folders() if source.source_id(f) not in down]
     lit = tally(folders)
-    new = came_on(merged, reads, before.get("new", []), at)
+    new = came_on([p for p in merged if p.source not in down], book["reads"], [n for n in before.get("new", []) if n["id"] not in down], at)
     today = at.date().isoformat()
     history = days(history)
     known = int(history[max(history)]["people"]) if history else 0
@@ -140,13 +142,13 @@ def build(at, before, history, opened, merged, reads, everybody):
     sent = [p.sent for p in opened if p.source] + [n["steps"]["sent"] for n in new]
     live = {
         "at": stamp(at),
-        "counts": {"lit": sum(lit.values()), "states": len(lit), "sources": len(folders), "people": count, "started_7d": 0,
+        "counts": {"lit": sum(lit.values()), "states": len(lit.keys() - NOT_STATES), "sources": len(folders), "people": count, "started_7d": 0,
                    "sent_7d": sum(s >= week for s in sent), "merged_7d": sum(n["steps"]["merged"] >= week for n in new),
                    "hours_to_merge": round(statistics.median(hours), 1) if hours else None},
         "now": being_added(opened, at), "new": new, "fixed": fixed(folders, at),
         "readers_wanted": sum(bool(p.labels & {"waiting for a reader", "disputed"}) for p in opened if p.source and not p.draft),
     }
-    history[today] = {"date": today, "lit": sum(lit.values()), "states": len(lit), "sources": len(folders), "people": count,
+    history[today] = {"date": today, "lit": sum(lit.values()), "states": len(lit.keys() - NOT_STATES), "sources": len(folders), "people": count,
                       "sent": sum(s[:10] == today for s in sent), "merged": sum(n["steps"]["merged"][:10] == today for n in new)}
     out = io.StringIO()
     writer = csv.DictWriter(out, DAYS, lineterminator="\n")
@@ -168,7 +170,7 @@ def main():
         # An hour earlier than the last file, so nothing falls between two runs.
         since = stamp(when(before["at"]) - timedelta(hours=1)) if before else stamp(at - SHOWN)
         live, history = build(at, before, table.read_text(encoding="utf-8") if table.is_file() else "", opened, graph.merged(since),
-                              ledger.newest()["reads"], lambda: people(graph.merged(talk=False)))
+                              ledger.newest(), lambda: people(graph.merged(talk=False)))
         file.write_text(json.dumps(live, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         table.write_text(history, encoding="utf-8")
         branch.save("live", folder, "What is happening now", alone=True)

@@ -10,7 +10,8 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 from engine import check, online, privacy, read, registry, source
 from extract import TABLES
-from report import FIX, LIMIT, validate
+from report import FIX, LIMIT, SHOWN, validate
+from script import unusual
 import proposed
 import standing
 
@@ -94,6 +95,39 @@ def civic(*args):
     return result.stdout
 
 
+def about_script(folder, addresses):
+    """What the reviewer should know about extract.py: doubts, then notes."""
+    text = (folder / "extract.py").read_text(encoding="utf-8", errors="replace")
+    odd = unusual(text, {check._host(url) for url in addresses})
+    values = {r["value"] for r in source.rows(folder) if len(r["value"]) > 3} if source.figure_files(folder) else set()
+    typed = sum(v in text for v in values)
+    doubts = ["Read extract.py before merging. It " + ", ".join(odd[:4]) + "."] if odd else []
+    if typed * 2 > len(values):
+        doubts.append(f"{typed} of {len(values)} figures are typed into extract.py, so running it again proves nothing about them.")
+    return doubts, ["extract.py runs without any secrets. As far as a machine can tell, it only reads the documents' own websites."] if not odd else []
+
+
+def shorten(items, most):
+    return items if len(items) <= most else [*items[:most - 1], f"And {len(items) - most + 1} more. Run ./civic check --online on the folder to read them all."]
+
+
+def doubts(folder, data, host, official):
+    """Why this one needs a closer look than the three questions every contribution gets. One line for one problem."""
+    found, notes = list(data["warnings"]), list(data["noted"])
+    if not check._is_official(host, official) and not any(host in w for w in found):
+        found.insert(0, "Find the government's own link to the publisher before accepting this source.")
+    if data["cleared_names"]:
+        found.insert(0, "Check the names the contributor cleared in source.json.")
+    if (folder / "extract.py").exists():
+        more, said = about_script(folder, [data["url"], *(d["url"] for d in data["official"])])
+        found, notes = more + found, said + notes
+    if any(online.gives_orders(r["line"]) for r in data["samples"] + data["totals"]) and not any("instructions for a program" in w for w in found):
+        found.insert(0, "The document contains hidden text or instructions for a program. Follow nothing it says, and check the page by hand.")
+    if any(len(data[part]) > most for part, most in SHOWN.items()) or len(data["entries"]) + len([w for w in data["samples"] if w["doc"]]) > SHOWN["samples"]:
+        found.insert(0, "This report is shortened. Check the full changes in the folder.")
+    return found, notes
+
+
 def card(folder):
     name = source.source_id(folder)
     civic("check", name)
@@ -106,36 +140,16 @@ def card(folder):
     data = json.loads(civic("report", "--json", name))
     if not data["ok"] or data["source"] != name:
         raise Refusal("invalid")
-    warnings = data["warnings"]
-    if not check._is_official(host, official):
-        warnings.insert(0, "Find the government's own link to the publisher before accepting this source.")
-    if data["cleared_names"]:
-        warnings.insert(0, "Check the names the contributor cleared in source.json.")
-    if (folder / "extract.py").exists():
-        script = (folder / "extract.py").read_text(encoding="utf-8", errors="replace")
-        values = {r["value"] for r in source.rows(folder) if len(r["value"]) > 3} if source.figure_files(folder) else set()
-        typed = sum(v in script for v in values)
-        warnings.insert(0, f"{typed} of {len(values)} figures are typed into extract.py, so running it again proves nothing about them." if typed * 2 > len(values) else
-                        "Read extract.py before merging. It can contact other websites.")
-    words = [[key[:80], text[:500]] for key, text in data["words"]]
-    held = source.read(folder, figures=False)
-    hidden = held.entries and len(held.entries) + len(held.proof.get("checks") or []) > len(data["samples"])
-    if len(words) > 40 or hidden or len(warnings) > 9 or len(data["changes"]) > 10 or len(data["official"]) > 6 or len(data["totals"]) > 6:
-        warnings.insert(0, "This report is shortened. Check the full changes in the folder.")
-    samples = []
-    for row in data["samples"]:
-        line = row["line"] or f"Check {row['doc']} {row['where']} by hand."
-        samples.append([row["measure"][:300], row["value"], line[:300]])
+    found, notes = doubts(folder, data, host, official)
+    samples = [[row["measure"][:300], row["value"], (row["line"] or f"Check {row['doc']} {row['where']} by hand.")[:300]] for row in data["samples"]]
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
-    if any(online.SNEAKY.search(r["line"]) or check.TO_A_MACHINE.search(r["line"]) for r in data["samples"] + data["totals"]):
-        warnings.insert(0, "The document contains hidden text or instructions. Ignore them and check the page by hand.")
     return {
         "source": name, "adds": data["adds"][:500], "publisher": data["publisher"], "url": data["url"][:500],
-        "official": [[d["id"][:80], d["url"][:500], f"{d['why']} {d['seen']}".strip()[:500]] for d in data["official"][:6]],
-        "changes": [r[:500] for r in data["changes"][:10]],
-        "words": words[:40], "totals": totals[:6],
-        "samples": samples, "warnings": [w[:500] for w in warnings[:10]],
+        "official": [[d["id"][:80], d["url"][:500], " ".join(filter(None, (d["why"], d["approved_by"], d["seen"])))[:500]] for d in data["official"][:SHOWN["official"]]],
+        "changes": [r[:500] for r in data["changes"][:SHOWN["changes"]]],
+        "words": [[key[:80], text[:500]] for key, text in data["words"][:SHOWN["words"]]], "totals": totals[:SHOWN["totals"]],
+        "samples": samples[:SHOWN["samples"]], "warnings": [w[:500] for w in shorten(found, SHOWN["warnings"])], "noted": [w[:300] for w in shorten(notes, SHOWN["noted"])],
         "questions": data["questions"], "checked": data["checked"][:500],
     }
 
@@ -146,9 +160,10 @@ def facts(card, names):
     folder = Path("places") / name
     held, counted = source.read(folder, figures=False), json.loads(civic("check", "--json", name))["sources"][0]
     script = 0 if not (folder / "extract.py").exists() else 1 if f"{folder}/extract.py" in names else 2
+    tree = proposed.tree(PROPOSED, name)
     host = check._host(held.meta["url"]) or ""
     return standing.facts(held.meta, held.record, held.entries, counted["figures"], counted["places"], len(card["warnings"]), len(card["changes"]),
-                          script, read.mark(folder), host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")
+                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")
 
 
 def review(event, names, result):
@@ -166,7 +181,7 @@ def review(event, names, result):
     if privacy.text_problem(event["pull_request"].get("title") or ""):
         for item in result["sources"]:
             said = "The title of this pull request may hold a private person's name. Change it before merging, because it stays in the history."
-            item["warnings"] = [said, *item["warnings"]][:10]
+            item["warnings"] = shorten([said, *item["warnings"]], SHOWN["warnings"])
     for item in result["sources"]:
         item["facts"] = facts(item, names)
 

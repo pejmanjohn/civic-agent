@@ -67,6 +67,11 @@ def names(into):
     return branch.git(into, "diff", "--name-only", "--no-renames", "-z", "HEAD^1", "HEAD").stdout.decode().split("\0")[:-1]
 
 
+def tree(repository, source):
+    """Git's fingerprint of a source folder and everything in it."""
+    return branch.git(repository, "rev-parse", f"HEAD:places/{source}").stdout.decode().strip()
+
+
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     number, sha = event["number"], event["pull_request"]["head"]["sha"]

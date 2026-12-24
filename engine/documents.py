@@ -106,27 +106,51 @@ def page(path: Path, number: int) -> str:
 
 def unseen(path: Path, number: int, printed: str) -> bool | None:
     """Is this number in the page's text and not on the page a person sees? It can be invisible, white, or under a picture. None when the page can't be drawn."""
-    on_page = ["-f", str(number), "-l", str(number)]
     try:
-        shown, words = (subprocess.run(command, capture_output=True, timeout=60) for command in (
-            ["pdftohtml", "-xml", "-i", "-stdout", *on_page, str(path)], ["pdftotext", "-bbox", *on_page, str(path), "-"]))
-        if shown.returncode or words.returncode:
-            return None
-        if printed not in html.unescape(re.sub(r"<[^>]+>", "", shown.stdout.decode("utf-8", "replace"))):
+        shown, words = _shown_words(path, number)
+        if printed not in shown:
             return True
-        for box in re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>', words.stdout.decode("utf-8", "replace")):
-            if printed in html.unescape(box[5]):
-                left, top, right, bottom = (int(float(n) * 100 / 72) for n in box.groups()[:4])
-                drawn = subprocess.run(["pdftoppm", "-gray", "-r", "100", *on_page, "-x", str(left), "-y", str(top), "-W", str(right - left + 1), "-H", str(bottom - top + 1),
-                                        str(path)], capture_output=True, timeout=60).stdout
-                head = re.match(rb"P5\s+\d+\s+\d+\s+\d+\s", drawn)
-                if not head or len(drawn) == head.end():
-                    return None
-                if max(drawn[head.end():]) - min(drawn[head.end():]) < 40:
-                    return True
-    except (OSError, subprocess.TimeoutExpired):
+        ink = [_ink(_drawn(path, number), box) for box in [box for box, word in words if printed in word][:5]]
+    except (OSError, ValueError, subprocess.TimeoutExpired):
         return None
-    return False
+    return min(ink) < 40 if ink else None
+
+
+def _poppler(*command) -> bytes:
+    done = subprocess.run(command, capture_output=True, timeout=60)
+    if done.returncode:
+        raise ValueError(command[0])
+    return done.stdout
+
+
+@lru_cache(maxsize=256)
+def _shown_words(path, number):
+    """The words of a page without the ones drawn invisibly, and where each word stands, as parts of the page's width and height."""
+    page = ["-f", str(number), "-l", str(number)]
+    shown = _poppler("pdftohtml", "-xml", "-i", "-stdout", *page, str(path)).decode("utf-8", "replace")
+    words = _poppler("pdftotext", "-bbox", *page, str(path), "-").decode("utf-8", "replace")
+    wide, high = (float(n) for n in re.search(r'<page width="([\d.]+)" height="([\d.]+)"', words).groups()) if "<page " in words else (1, 1)
+    boxes = re.finditer(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">([^<]*)</word>', words)
+    return html.unescape(re.sub(r"<[^>]+>", "", shown)), [((float(b[1]) / wide, float(b[2]) / high, float(b[3]) / wide, float(b[4]) / high), html.unescape(b[5])) for b in boxes]
+
+
+@lru_cache(maxsize=16)
+def _drawn(path, number):
+    """A page as a person sees it: its width, its height and how light each dot is."""
+    picture = _poppler("pdftoppm", "-gray", "-scale-to", "1400", "-f", str(number), "-l", str(number), str(path))
+    head = re.match(rb"P5\s+(\d+)\s+(\d+)\s+\d+\s", picture)
+    if not head:
+        raise ValueError("no picture")
+    return int(head[1]), int(head[2]), picture[head.end():]
+
+
+def _ink(drawn, box) -> int:
+    """How far the darkest and the lightest dot are apart where a word should be."""
+    wide, high, dots = drawn
+    left, right = (max(0, min(wide - 1, int(x * wide))) for x in (box[0], box[2]))
+    top, bottom = (max(0, min(high - 1, int(y * high))) for y in (box[1], box[3]))
+    spot = b"".join(dots[y * wide + left:y * wide + right + 1] for y in range(top, bottom + 1))
+    return max(spot, default=0) - min(spot, default=0)
 
 
 @lru_cache(maxsize=16)
@@ -314,6 +338,11 @@ def _largest_list(data, depth=0):
     if isinstance(data, dict) and depth < 6:
         return max((_largest_list(v, depth + 1) for v in data.values()), key=len, default=[]) or [data]
     return []
+
+
+def cells(path: Path) -> str:
+    """Every word in a workbook, on all its sheets."""
+    return "\n".join(v for name in sheets(path) for _, row in islice(_sheet(path, name), MOST_ROWS) for v in row.values() if not v[:1].isdigit())
 
 
 def row_value(path: Path, spec: dict) -> tuple[str, str]:

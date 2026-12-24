@@ -18,6 +18,7 @@ PUBLISHED = "<!-- civic-published -->"
 FACTS = re.compile(r"<!-- civic-facts (\{[^<>]*\}) -->")
 SCRIPT = re.compile(r"(?s)<!-- civic-script -->.*?<!-- /civic-script -->")
 CHECK, CODE = ".github/workflows/check.yml", ".github/workflows/code.yml"
+SHOWN = {"changes": 20, "warnings": 10, "noted": 10, "questions": 3, "words": 60, "official": 10, "totals": 10, "samples": 30}     # The most lines of each that fit.
 LABELS = ("ready", "waiting on contributor", "look closely")
 FIX = {
     "shared": "Keep one source folder under places/. Remove the changes to shared files, checks and answers.",
@@ -65,8 +66,8 @@ def validate(doc):
     require(isinstance(doc["problem"], str) and (not doc["problem"] or doc["problem"] in FIX))
     require(type(doc["sources"]) is list and len(doc["sources"]) <= 20)
     require(not doc["problem"] or not doc["sources"])
-    lists = {"changes": 10, "warnings": 10, "questions": 3}
-    grids = {"words": (40, 2), "official": (6, 3), "totals": (6, 5), "samples": (10, 3)}
+    lists = {k: SHOWN[k] for k in ("changes", "warnings", "noted", "questions")}
+    grids = {k: (SHOWN[k], width) for k, width in (("words", 2), ("official", 3), ("totals", 5), ("samples", 3))}
     for item in doc["sources"]:
         require(type(item) is dict and set(item) == {"source", "adds", "publisher", "url", "checked", "facts", *lists, *grids})
         strings = [item[k] for k in ("source", "adds", "publisher", "url", "checked")]
@@ -81,9 +82,9 @@ def validate(doc):
         require(all(type(s) is str and len(s) <= 500 for s in strings))
         require(re.fullmatch(r"(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", item["source"]))
         facts = item["facts"]
-        require(type(facts) is dict and set(facts) == {"kind", "mark", "host", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
+        require(type(facts) is dict and set(facts) == {"kind", "mark", "tree", "host", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
         require(all(type(facts[k]) is int and facts[k] >= 0 for k in standing.NUMBERS))
-        require(type(facts["mark"]) is str and re.fullmatch("[0-9a-f]{16}", facts["mark"]))
+        require(type(facts["mark"]) is str and re.fullmatch("[0-9a-f]{16}", facts["mark"]) and type(facts["tree"]) is str and re.fullmatch("[0-9a-f]{40}", facts["tree"]))
         require(type(facts["host"]) is str and re.fullmatch(r"[a-z0-9.-]{0,200}", facts["host"]))
     return doc
 
@@ -169,10 +170,13 @@ def render(doc, success, ran="none"):
         if card["questions"]:
             say("**What people can ask once this is in**\n")
             say(table((), [[literal(q)] for q in card["questions"]]))
+        if card["noted"]:
+            say("**Also noted**\n")
+            say(table((), [[literal(n, 300)] for n in card["noted"]]))
         say(table((), [["Published things changed", literal(str(len(card["changes"])) if card["changes"] else "None")], ["Machine checks", literal(card["checked"])]]))
         if card["facts"]["script"]:
             say(script(ran) if card["facts"]["script"] == 1 else "**extract.py** didn't change, so it hasn't run again. If the numbers are new, run it by hand.")
-        caution |= bool(card["changes"] or card["warnings"] or card["facts"]["script"])
+        caution |= bool(card["changes"] or card["warnings"]) or card["facts"]["script"] == 2 or card["facts"]["script"] == 1 and ran != "success"
         success = success and not (card["facts"]["script"] == 1 and ran == "failure")
     lines.append("Every machine check passed. What is left is yours to judge." if success else "Checks failed. Open the failed job before merging.")
     return "\n".join(lines), LABELS[1] if not success else LABELS[2] if caution else LABELS[0]
@@ -222,22 +226,25 @@ def post(run):
     success = run["conclusion"] == "success"
     scripts = [c for c in doc["sources"] if c["facts"]["script"] == 1]
     body, label = render(doc, success, ran(doc["sha"]) if scripts else "none")
+    if len(body) > LIMIT:
+        body, label = MARK + "\nThis report is too long for a comment. Read the folder itself.", LABELS[1] if label == LABELS[1] else LABELS[2]
     body += f"\n\nThis is about commit {doc['sha'][:7]}. If the pull request has a newer one, wait for the next report."
     if len(doc["sources"]) != 1 or label == LABELS[1]:
         return put(pr, body, label)
     facts = doc["sources"][0]["facts"]
-    return put(pr, body, label, standing.label(facts, standing.of(ledger.newest()["reads"], doc["sources"][0]["source"], facts["mark"])))
+    return put(pr, body, label, standing.label(facts, standing.of(ledger.newest()["reads"], doc["sources"][0]["source"], facts["tree"])))
 
 
 def again(run):
-    """extract.py has finished, after the report was written. Only its line changes, and a failure takes `ready` away."""
+    """extract.py has finished, after the report was written. Only its line and the label change."""
     pr = pull(run)
     said = pr and next((c for c in pages(f"issues/{pr['number']}/comments") if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARK)), None)
     if said and facts_in(said["body"]).get("sha") == run["head_sha"] and SCRIPT.search(said["body"]):
-        state = ran(run["head_sha"])
+        state, facts = ran(run["head_sha"]), facts_in(said["body"])
         api(f"issues/comments/{said['id']}", "PATCH", {"body": SCRIPT.sub(lambda _: script(state), said["body"])})
-        if state == "failure":
-            relabel(pr["number"], run["head_sha"], {LABELS[1]})
+        if state in ("success", "failure"):
+            label = LABELS[1] if state == "failure" else LABELS[2] if facts["warnings"] or facts["changes"] else LABELS[0]
+            relabel(pr["number"], run["head_sha"], {label, *({l["name"] for l in pr["labels"]} & set(standing.READER))})
 
 
 def put(pr, body, *labels):

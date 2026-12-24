@@ -16,7 +16,7 @@ env:
 
 jobs:
   # Building and publishing are one job, because the databases are over 1 GB and nothing that size may be stored between jobs.
-  # The token is given to the last step only. The website's packages run in a container that can write to site/ and nothing else.
+  # The token is given to the last step only. The website's packages run in a container that can write only what they make.
   release:
     name: Build and publish
     if: github.ref == 'refs/heads/main'

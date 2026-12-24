@@ -61,7 +61,8 @@ def message(pull, everybody):
 def announce(at=None):
     since = stamp((at or ledger.now()) - GOING_BACK)
     here = lambda commit: branch.git(".", "merge-base", "--is-ancestor", commit, "HEAD", ok=(0, 1, 128)).returncode == 0
-    new = [p for p in graph.merged(since) if p.source and TOLD not in p.labels and p.merged >= since
+    down = ledger.held(ledger.newest())
+    new = [p for p in graph.merged(since) if p.source and p.source not in down and TOLD not in p.labels and p.merged >= since
            and (source.PLACES / p.source / "source.json").is_file() and here(p.commit)]
     everybody = graph.merged(talk=False) if new else []
     failed = []

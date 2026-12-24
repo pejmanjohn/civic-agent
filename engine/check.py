@@ -48,6 +48,7 @@ class Finding:
     line: int | None
     says: str
     do: str
+    rows: tuple = ()               # Lines of figures.csv. When the official document prints them all, the doubt is settled.
 
     @property
     def where(self):
@@ -136,10 +137,10 @@ class _Checker:
         done.findings.sort(key=lambda f: f.level != "fix")
         return done
 
-    def _say(self, level, rule, file, line, says, do):
+    def _say(self, level, rule, file, line, says, do, rows=()):
         self.more[(level, rule)] += 1
         if self.more[(level, rule)] <= ALL.get(rule, SHOWN):
-            self.result.findings.append(Finding(level, rule, file, line, says, do))
+            self.result.findings.append(Finding(level, rule, file, line, says, do, rows))
 
     def fix(self, *args):
         self._say("fix", *args)
@@ -582,7 +583,7 @@ class _Checker:
             most = 1.7 if rate else 4      # A tax rate moves slowly. Money can move fourfold.
             floor = 0 if rate else floor
             points.sort()
-            for (y1, v1, p1, *_), (y2, v2, p2, line, file) in zip(points, points[1:]):
+            for (y1, v1, p1, before, _), (y2, v2, p2, line, file) in zip(points, points[1:]):
                 if y2 - y1 > 2 or v1 <= 0 or v2 <= 0 or max(v1, v2) < floor:
                     continue
                 times = max(v1, v2) / min(v1, v2)
@@ -590,7 +591,7 @@ class _Checker:
                     way = "times the year before" if v2 > v1 else "times smaller than the year before"
                     self.look("jump", file, line, f"{place_id}, {self._safe(category) or 'total'}: {proof.money(v2, unit)} in {p2} is "
                               f"{times:,.{1 if times < 4 else 0}f} {way} ({proof.money(v1, unit)} in {p1}).",
-                              "Look at the document again. If it is right, say why it moved in notes.json.")
+                              "Look at the document again. If it is right, say why it moved in notes.json.", (before, line))
 
     def _same_years(self, values):
         by_year = defaultdict(dict)
@@ -663,7 +664,7 @@ class _Checker:
 
     def _entries(self):
         seen = set()
-        hosts, known = _hosts_of(self.place), {_host(d["url"]) for d in self.documents.values() if not download.address_problem(d.get("url"))}
+        hosts = _hosts_of(self.place)
         for row in self.source.entries:
             at = (row.file, row.line)
             if not row["id"] or row["id"] in seen:
@@ -693,7 +694,7 @@ class _Checker:
             self._address_text("url", row["url"], *at)
             if not row["url"]:
                 self.fix("entry", *at, "This entry has no link.", "Add the official page or document.")
-            elif not self.trusted and not download.address_problem(row["url"]) and _host(row["url"]) not in known and not _is_official(_host(row["url"]), hosts):
+            elif not self.trusted and not self._same_site(row) and not _is_official(_host(row["url"]), hosts):
                 self.look("host", *at, f"This entry sends people to {_host(row['url'])}, which isn't a government address or the website of its document.",
                           "Link to the official page.")
             if row["doc"] not in self.documents and not self.older:
@@ -706,6 +707,13 @@ class _Checker:
                 self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
         self._council()
         self.result.figures or self.source.entries or self._link_only()
+
+    def _same_site(self, row):
+        """Does this item link to the website of its own document? On a website that many people share, that says nothing."""
+        doc = self.documents.get(row["doc"], {}).get("url")
+        if download.address_problem(row["url"]) or download.address_problem(doc):
+            return bool(download.address_problem(row["url"]))      # Already refused.
+        return _host(row["url"]) == _host(doc) and not _is_shared(_host(doc))
 
     def _council(self):
         """Every roll call of one council names the same number of people, counting who was absent."""
@@ -876,10 +884,12 @@ class _Checker:
         for doc_id, doc in self.documents.items():
             said = " ".join([str(doc.get("url", "")), doc_id] + [w.says for w in self.wants if w.doc == doc_id])
             approved = any(self.source.measures[w.measure].get("basis") == "enacted_budget" for w in self.wants if w.doc == doc_id)
-            if approved and doc.get("approved_by"):
+            if not (approved and proof.ONLY_PROPOSED.search(said) and not proof.DECIDED.search(said)):
+                continue
+            if doc.get("approved_by"):
                 self.look("proposal", shown, source.line_of(self.folder / "proof.json", f'"{doc_id}"'),
-                          f"The contributor says {doc_id} passed as: \"{doc['approved_by']}\"", "Find that vote before accepting these as approved numbers.")
-            elif approved and proof.ONLY_PROPOSED.search(said) and not proof.DECIDED.search(said):
+                          f"The document {doc_id} seems to be a proposal. The contributor says it passed as: \"{doc['approved_by']}\"", "Find that vote before accepting these as approved numbers.")
+            else:
                 self.fix("proposal", shown, source.line_of(self.folder / "proof.json", f'"{doc_id}"'),
                          f"The document {doc_id} seems to be a proposal, and its figures are labeled as approved.",
                          'Use the adopted budget. If this is the one that passed, add "approved_by" to the document, such as "Ordinance 45-26, September 16, 2026", and its address in "approved_url" if there is one.')
