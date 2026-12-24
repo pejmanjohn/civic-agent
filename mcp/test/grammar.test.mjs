@@ -25,8 +25,8 @@ test("empty equality and LIKE filters explain spelling and offer nearby names", 
   );
   assert.deepEqual(r.rows, []);
   assert.match(r.warnings.join(" "), /Microsoft Corporation/);
-  const m = await query("SELECT * FROM figures WHERE government_id='city:spokan' AND measure_id='spending'");
-  assert.match(m.warnings.join(" "), /city:spokane/);
+  const m = await query("SELECT * FROM figures WHERE government_id='wa/spokan' AND measure_id='spending'");
+  assert.match(m.warnings.join(" "), /wa\/spokane/);
   const y = await query("SELECT sum(amount) dollars FROM payments_by_year WHERE fiscal_year=2028");
   assert.match(y.warnings.join(" "), /2025/);
   const a = await query("SELECT name FROM governments WHERE county='Kng'");

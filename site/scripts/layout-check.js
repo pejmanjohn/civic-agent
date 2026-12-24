@@ -6,7 +6,7 @@
   const name = (el) => { const e = el.nodeType === 3 ? el.parentElement : el; return `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''}`; };
   if (document.documentElement.scrollWidth > width) problems.push(`page scrolls sideways: ${document.documentElement.scrollWidth} in ${width}`);
   /* A slide of a story measures its own words when it is drawn. */
-  const skip = '.sr, .ghost, .list, .tip, script, style, noscript, option, svg.sheet';
+  const skip = '.sr, .ghost, .list, .tip, .maptip, .hop-list, script, style, noscript, option, svg.sheet';
   /* The words of a chart are listed under it for screen readers alone when they are already on it. */
   const unseen = (el) => ['.told-list', '.told-list li'].some((q) => { const e = el.closest(q); return e && getComputedStyle(e).clipPath !== 'none'; });
   const boxes = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -14,7 +14,7 @@
     const el = node.parentElement;
     if (!node.textContent.trim() || el.closest(skip) || unseen(el) || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
     const range = document.createRange(); range.selectNodeContents(node);
-    const size = parseFloat(getComputedStyle(el).fontSize), scroller = el.closest('.tbl, .addr span');
+    const size = parseFloat(getComputedStyle(el).fontSize), scroller = el.closest('.tbl, .scroll, .inside, .tree, .addr span');
     for (const r of range.getClientRects()) {
       if (r.width < 2) continue;
       /* The letters, not the line box around them. */

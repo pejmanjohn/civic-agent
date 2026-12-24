@@ -60,7 +60,7 @@ export async function prices(db: D1Database, options: Options, f: Measure, perio
         (options.keep_up
           ? " For keep_up multiply the adjusted total by target population / original population."
           : ""),
-      source: pages.source("prices_and_incomes"),
+      source: pages.source("wa/about-income-and-inflation"),
     },
     adjust: (value: number, period: string) => value * (indexes.get(to)!.cpi / indexes.get(period)!.cpi),
   };

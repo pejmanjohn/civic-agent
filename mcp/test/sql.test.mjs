@@ -57,7 +57,7 @@ test("tables and columns have actionable errors", async () => {
 });
 test("aggregate returns input basis and status before grouping", async () => {
   const result = await query(
-    "SELECT sum(value) AS amount FROM figures WHERE government_id='city:spokane' AND measure_id='spending' AND category='' AND period_type='calendar_year'",
+    "SELECT sum(value) AS amount FROM figures WHERE government_id='wa/spokane' AND measure_id='spending' AND category='' AND period_type='calendar_year'",
   );
   assert.equal(result.rows[0].amount, 2500000);
   assert.deepEqual(result.input_basis_status.map((r) => r.status).sort(), ["final", "partial"]);
@@ -73,7 +73,7 @@ test("CTE and grouped payments", async () => {
 });
 test("dimension joins and quoted values", async () => {
   const result = await query(
-    "SELECT g.name, f.value, m.basis, s.url FROM figures f JOIN governments g ON f.government_id=g.id JOIN measures m ON m.id=f.measure_id JOIN sources s ON m.source_id=s.id WHERE g.id='city:spokane' AND f.measure_id='spending' AND f.period='2024' AND f.category='Police'",
+    "SELECT g.name, f.value, m.basis, s.url FROM figures f JOIN governments g ON f.government_id=g.id JOIN measures m ON m.id=f.measure_id JOIN sources s ON m.source_id=s.id WHERE g.id='wa/spokane' AND f.measure_id='spending' AND f.period='2024' AND f.category='Police'",
   );
   assert.deepEqual(result.rows, [
     { name: "Spokane", value: 200000, basis: "filed_actual", url: "https://example.org/fixture" },

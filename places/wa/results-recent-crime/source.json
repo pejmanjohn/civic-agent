@@ -1,0 +1,33 @@
+{
+  "covers": "January to August of 2025 and 2026 in the nine largest cities whose police reported every month: Seattle, Spokane, Tacoma, Vancouver, Bellevue, Everett, Spokane Valley, Federal Way, Yakima.",
+  "data_through": "2026-08",
+  "leaves_out": "The rest of the state, including Kent and Renton, where at least one month was missing or far too low. Not a full year.",
+  "publisher": "Federal Bureau of Investigation",
+  "title": "Crime so far this year in Washington's largest cities",
+  "url": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/explorer/crime/crime-trend",
+  "retrieved": "2026-12-24",
+  "updates": "Monthly",
+  "measures": {
+    "fbi_to_date_property_crime": {
+      "basis": "context",
+      "definition": "Offenses that city police reported to the FBI for January through August, before the FBI's yearly estimates. Counts can still change. Compare only the same cities in both years.",
+      "label": "Property crime from January to August",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_to_date_violent_crime": {
+      "basis": "context",
+      "definition": "Offenses that city police reported to the FBI for January through August, before the FBI's yearly estimates. Counts can still change. Compare only the same cities in both years.",
+      "label": "Violent crime from January to August",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers crime so far this year in Washington's largest cities.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source fbi_this_year, extract.py."
+}

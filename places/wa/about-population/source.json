@@ -1,0 +1,51 @@
+{
+  "archive_url": "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/dataresearch/pop/april1/hseries/ofm_april1_postcensal_estimates_pop_1960-present.xlsx",
+  "covers": "Washington, all 39 counties and 281 cities and towns, 2010 through 2026. OFM revised 2021 after the census. Annexations and revisions can affect annual changes.",
+  "data_through": "2026-04-01",
+  "leaves_out": "No service boundaries for special districts. County totals include cities. A city that crosses county lines appears once with its full population.",
+  "publisher": "Washington Office of Financial Management",
+  "title": "April 1 population",
+  "url": "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/dataresearch/pop/april1/ofm_april1_population_final.xlsx",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "measures": {
+    "population": {
+      "basis": "count",
+      "definition": "All residents on April 1, including city residents in each county total. OFM census counts in 2010 and 2020, including OFM adjustments. Other years use estimates.",
+      "label": "Population",
+      "unit": "people",
+      "record": "about",
+      "topic": "general"
+    },
+    "population_postcensal": {
+      "basis": "count",
+      "definition": "All residents on April 1, including city residents in each county total. Separate OFM estimates for 2010 and 2020 based on the preceding census.",
+      "label": "Population (prior census estimate)",
+      "unit": "people",
+      "record": "about",
+      "topic": "general",
+      "full_definition": "All residents on April 1, including city residents in each county total. Separate OFM estimates for 2010 and 2020 based on the preceding census. Use population measures without this suffix for the census counts."
+    },
+    "population_unincorporated": {
+      "basis": "count",
+      "definition": "County residents outside cities and towns on April 1. OFM census counts in 2010 and 2020, including OFM adjustments. Other years use estimates.",
+      "label": "Unincorporated population",
+      "unit": "people",
+      "record": "about",
+      "topic": "general"
+    },
+    "population_unincorporated_postcensal": {
+      "basis": "count",
+      "definition": "County residents outside cities and towns on April 1. Separate OFM estimates for 2010 and 2020 based on the preceding census. Use population measures without this suffix for the census counts.",
+      "label": "Unincorporated population (prior census estimate)",
+      "unit": "people",
+      "record": "about",
+      "topic": "general"
+    }
+  },
+  "records": [
+    "about"
+  ],
+  "beside": "Alongside wa/about-pay, this source covers april 1 population.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source ofm_population, extract.py."
+}

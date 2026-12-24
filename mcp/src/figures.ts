@@ -7,10 +7,12 @@ import { invalidPeriod, series, prohibitedBreak } from "./comparability";
 export { UserError };
 
 export const key = z.strictObject({
-  government_id: z.string().min(1).max(128),
-  measure_id: z.string().min(1).max(128),
+  government_id: z.string().min(1).max(240),
+  measure_id: z.string().min(1).max(240),
   category: z.string().max(300).default("").describe("Exact label. Empty means total."),
-  period_type: z.enum(["calendar_year", "fiscal_year", "school_year", "biennium", "tax_year"]).optional(),
+  period_type: z
+    .enum(["calendar_year", "fiscal_year", "school_year", "biennium", "tax_year", "month"])
+    .optional(),
   period: z.string().regex(/^(?:FY)?\d{4}(?:-\d\d)?$/),
 });
 const per = z.enum(["resident", "student"]).optional();
@@ -56,7 +58,7 @@ const notes = `(SELECT json_group_array(json_object('kind',n.kind,'note',n.note)
   AND n.category=f.category AND n.period=f.period) AS notes`;
 const selectFigure = `SELECT f.*, g.name,g.kind,g.detail,m.basis,m.unit,m.definition,m.source_id,s.title,s.url,s.leaves_out,${notes},
   (SELECT json_group_array(raw_vendor ORDER BY raw_vendor) FROM vendor_aliases
-     WHERE f.measure_id='state_payments_vendor' AND vendor=f.category) AS raw_names
+     WHERE f.measure_id='wa/payments/state_payments_vendor' AND vendor=f.category) AS raw_names
   FROM figures f JOIN governments g ON f.government_id=g.id JOIN measures m ON f.measure_id=m.id
   JOIN sources s ON m.source_id=s.id WHERE f.government_id=? AND f.measure_id=? AND f.category=?
   AND f.period=? AND (? IS NULL OR f.period_type=?) LIMIT 2`;
@@ -157,7 +159,7 @@ async function present(
     f.period,f.value,f.status,m.definition,s.title,s.url,s.leaves_out,${notes} FROM figures f
     JOIN measures m ON f.measure_id=m.id JOIN sources s ON s.id=m.source_id
     WHERE government_id=? AND m.unit=? AND period_type=? AND period=? AND category=''
-    AND f.likely_error=0 AND m.basis='count' AND m.id IN ('school_enrollment','students','population','population_april') LIMIT 2`,
+    AND f.likely_error=0 AND m.basis='count' AND m.id IN ('wa/spending-schools/school_enrollment','students','population','wa/about-population/population','wa/about-income-and-inflation/population_april') LIMIT 2`,
             )
             .bind(...denominator(f, unit)),
         ),
@@ -183,7 +185,7 @@ async function present(
     const result = {
       ...figure,
       page,
-      source_page: pages.source(figure.source_id),
+      source_page: figure.source_id.startsWith("us/") ? figure.url : pages.source(figure.source_id),
       ...(price && { inflation: price.method, adjusted_value: adjusted }),
       ...(before &&
         after && {
@@ -257,12 +259,14 @@ export async function compare(db: D1Database, input: z.infer<typeof comparison>)
     const problem = invalidPeriod(f, span[0], span.at(-1)!);
     if (problem) throw new UserError(problem);
     if (
-      f.source_id !== "sao_filings" &&
+      f.source_id !== "wa/spending-cities-and-counties" &&
       f.basis === "context" &&
       f.notes.some((n) => n.kind === "likely_error")
     )
       throw new UserError("A likely_error note excludes this figure from comparisons.");
   }
+  if (new Set(rows.map((f) => f.data_through?.slice(4)).filter(Boolean)).size > 1)
+    warnings.add("These reporting years end on different dates. Check data_through.");
   if (rows.some((f) => f.status !== "final"))
     warnings.add("Check status and data_through. These figures include unfinished or proposed data.");
   if (rows.some((f) => f.kind !== first.kind))
@@ -285,7 +289,7 @@ export async function compare(db: D1Database, input: z.infer<typeof comparison>)
     for (const f of rows.filter((f) => f.kind === "county")) {
       const count = await db
         .prepare(
-          `SELECT value FROM figures WHERE government_id=? AND measure_id='population_unincorporated'
+          `SELECT value FROM figures WHERE government_id=? AND measure_id='wa/about-population/population_unincorporated'
         AND category='' AND period_type='calendar_year' AND period=?`,
         )
         .bind(f.government_id, f.period)
@@ -327,7 +331,7 @@ export async function compare(db: D1Database, input: z.infer<typeof comparison>)
     for (const [i, f] of rows.entries()) {
       if (utilities[i].results.length)
         warnings.add(
-          `${f.name} reports ${first.measure_id === "sao_revenue" ? "utility charges" : "electric or gas utility spending"} in ${f.period}.`,
+          `${f.name} reports ${first.measure_id === "wa/spending-cities-and-counties/sao_revenue" ? "utility charges" : "electric or gas utility spending"} in ${f.period}.`,
         );
       if (f.detail) warnings.add(f.name + " " + f.detail);
     }

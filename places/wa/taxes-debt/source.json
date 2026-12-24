@@ -1,0 +1,102 @@
+{
+  "covers": "2017 and 2026 reports, schedules 4, 10 and 11. Newer figures take precedence. Seven retirement plans by measurement year through 2025.",
+  "data_through": "2026-06-30",
+  "leaves_out": "Excludes local governments and component units. Debt is a balance, separate from annual payments. Excludes pensions and other non-debt liabilities. The payment limit covers only some debt.",
+  "publisher": "Washington Office of Financial Management",
+  "title": "Washington annual financial reports, debt and pensions",
+  "url": "https://ofm.wa.gov/spending/financial-audit-reports/annual-comprehensive-financial-report/",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "publications": {
+    "2017": "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/accounting/report/CAFR/2017/CAFR17.pdf",
+    "2026": "https://ofm.wa.gov/wp-content/uploads/2026/12/2026_ACFR_State_of_Washington.pdf"
+  },
+  "measures": {
+    "debt_total": {
+      "basis": "filed_actual",
+      "definition": "Schedule 10. Primary government debt on June 30, including business activities. Includes bond premiums and discounts. Rounded to millions. Do not add years.",
+      "label": "State debt outstanding",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_per_person": {
+      "basis": "filed_actual",
+      "definition": "Schedule 10. OFM divides debt by population from Schedule 14. The result is not a bill.",
+      "label": "State debt per resident",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_income_share": {
+      "basis": "context",
+      "definition": "Schedule 10. OFM uses the previous year's income for the newest year in a report.",
+      "label": "State debt as a share of personal income",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_payments": {
+      "basis": "filed_actual",
+      "definition": "Schedule 4. Principal and interest expenditures of governmental funds. Excludes business activities. Includes bonds outside the legal limit.",
+      "label": "State debt payments",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_limit": {
+      "basis": "filed_actual",
+      "definition": "Schedule 11. Only debt subject to the limit. The revenue base changed in 2015.",
+      "label": "Annual limit on covered debt payments",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_rate": {
+      "basis": "context",
+      "definition": "Schedule 11. Applied to average general state revenue. A three-year average through 2014 and six years after that. The statutory limit was tighter before 2010.",
+      "label": "Legal limit as a share of average revenue",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_peak": {
+      "basis": "forecast",
+      "definition": "Schedule 11. Largest future annual payment on outstanding bonds subject to the limit, as of June 30.",
+      "label": "Highest projected annual payment on covered bonds",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_available": {
+      "basis": "filed_actual",
+      "definition": "Schedule 11. Limit less projected peak payments on covered bonds. OFM rounds each amount separately to millions.",
+      "label": "Unused annual payment capacity",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_used": {
+      "basis": "context",
+      "definition": "100 minus the unused percentage in Schedule 11. Excludes bonds outside the legal limit.",
+      "label": "Share of the payment limit used",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_pension": {
+      "basis": "context",
+      "definition": "Required supplementary information. Plan fiduciary net position divided by total pension liability at June 30 of the measurement year. Includes all employers in each plan.",
+      "label": "Pension assets as a share of promised benefits",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Required supplementary information. Plan fiduciary net position divided by total pension liability at June 30 of the measurement year. Includes all employers in each plan. Never add the percentages or include these obligations in bond debt."
+    }
+  },
+  "records": [
+    "taxes"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers washington annual financial reports, debt and pensions.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_debt, extract.py."
+}

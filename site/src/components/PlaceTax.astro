@@ -23,11 +23,11 @@ const HOME = 500_000;
 /* Years with a price index, and a population for places. Schools are held against prices alone. */
 const span = known.filter(([y]) => priceIndex()[y] && (!people || people[y]));
 const billed = span.map(([y]) => y), levy: Spec | undefined = span.length > 1 ? {
-  kind: 'pace', title: 'Property tax billed each year', unit: 'usd', noun: 'Tax year', verb: 'billed', source_ids: ['property_tax', ...(people ? ['ofm_population'] : []), 'prices_and_incomes'],
+  kind: 'pace', title: 'Property tax billed each year', unit: 'usd', noun: 'Tax year', verb: 'billed', source_ids: ['wa/taxes-property', ...(people ? ['wa/about-population'] : []), 'wa/about-income-and-inflation'],
   series: [{ name: 'Property tax', points: span.map(([label, y]) => ({ label, value: y.levy! })) }], prices: prices(billed),
   ...(people ? { people: { name: 'People', points: billed.map((label) => ({ label, value: people[label]! })) } } : {}),
 } : undefined;
-const rate: Spec | undefined = rates.length > 1 ? { kind: 'lines', title: 'Tax for every $1,000 of assessed value', unit: 'usd_per_1000_av', noun: 'Tax year', source_ids: ['property_tax'], series: [{ name: 'Rate', points: rates }] } : undefined;
+const rate: Spec | undefined = rates.length > 1 ? { kind: 'lines', title: 'Tax for every $1,000 of assessed value', unit: 'usd_per_1000_av', noun: 'Tax year', source_ids: ['wa/taxes-property'], series: [{ name: 'Rate', points: rates }] } : undefined;
 
 const missing = gaps(known.map(([y]) => y)), change = first && last ? last[1].rate! - first[1].rate! : 0, direction = Math.abs(change) < 0.02 ? 'about the same as' : change < 0 ? 'down from' : 'up from';
 const notes = [

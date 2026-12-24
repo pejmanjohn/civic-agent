@@ -1,0 +1,26 @@
+{
+  "covers": "A national yearly price index for new school buildings since 2010.",
+  "data_through": "2025",
+  "leaves_out": "Washington alone, land, design work, furniture, and changes in the size or quality of schools.",
+  "publisher": "US Bureau of Labor Statistics",
+  "title": "Price of building a new school",
+  "url": "https://www.bls.gov/ppi/",
+  "retrieved": "2026-12-24",
+  "updates": "Monthly. A year is final a few months after it ends",
+  "measures": {
+    "school_construction_price": {
+      "basis": "context",
+      "definition": "BLS PCU236222236222, producer price index for new school building construction, not seasonally adjusted, December 2005 = 100. Annual average.",
+      "label": "Price of building a new school, United States",
+      "unit": "index",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "BLS PCU236222236222, producer price index for new school building construction, not seasonally adjusted, December 2005 = 100. Annual average. What contractors charge to put up the same building, including their overhead and profit. National, not Washington. Leaves out land, design and furniture."
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers price of building a new school.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_building_costs, extract.py."
+}

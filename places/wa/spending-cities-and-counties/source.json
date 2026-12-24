@@ -1,0 +1,212 @@
+{
+  "covers": "Financial Intelligence Tool (FIT), snapshot 34, revised September 30, 2026. Years ending in 2015 through 2025. FIT lists 72 districts with non-December year ends. City and county totals include utilities. District counties identify the FIT home county, not the full service area.",
+  "data_through": "2025-12-31",
+  "filing_count_notes": "Submitted counts dated filings, including reports of no activity. Headline totals count non-null GovernmentMetrics pairs. Published counts exclude 52 districts with only zeros across the series. The city and county counts refer to published pairs.",
+  "filing_counts": {
+    "2015": {
+      "cities": 276,
+      "counties": 39,
+      "headline_totals": 1833,
+      "no_filing": 149,
+      "published": 1802,
+      "submitted": 1883
+    },
+    "2016": {
+      "cities": 278,
+      "counties": 39,
+      "headline_totals": 1874,
+      "no_filing": 102,
+      "published": 1844,
+      "submitted": 1877
+    },
+    "2017": {
+      "cities": 274,
+      "counties": 39,
+      "headline_totals": 1865,
+      "no_filing": 92,
+      "published": 1833,
+      "submitted": 1866
+    },
+    "2018": {
+      "cities": 277,
+      "counties": 39,
+      "headline_totals": 1877,
+      "no_filing": 58,
+      "published": 1846,
+      "submitted": 1879
+    },
+    "2019": {
+      "cities": 278,
+      "counties": 39,
+      "headline_totals": 1878,
+      "no_filing": 51,
+      "published": 1846,
+      "submitted": 1881
+    },
+    "2020": {
+      "cities": 277,
+      "counties": 39,
+      "headline_totals": 1866,
+      "no_filing": 52,
+      "published": 1835,
+      "submitted": 1868
+    },
+    "2021": {
+      "cities": 279,
+      "counties": 38,
+      "headline_totals": 1863,
+      "no_filing": 49,
+      "published": 1832,
+      "submitted": 1865
+    },
+    "2022": {
+      "cities": 278,
+      "counties": 39,
+      "headline_totals": 1860,
+      "no_filing": 33,
+      "published": 1829,
+      "submitted": 1863
+    },
+    "2023": {
+      "cities": 275,
+      "counties": 39,
+      "headline_totals": 1837,
+      "no_filing": 51,
+      "published": 1805,
+      "submitted": 1842
+    },
+    "2024": {
+      "cities": 269,
+      "counties": 38,
+      "headline_totals": 1795,
+      "no_filing": 84,
+      "published": 1762,
+      "submitted": 1803
+    },
+    "2025": {
+      "cities": 256,
+      "counties": 35,
+      "headline_totals": 1731,
+      "no_filing": 144,
+      "published": 1700,
+      "submitted": 1739
+    }
+  },
+  "leaves_out": "No schools, budgets, missing headline totals or districts with no revenue or spending in any year. No service breakdown for districts. Indicators depend on the fund and filing basis. 2025 is provisional. FIT lists 1,739 submissions, 144 missing filings and 1,731 pairs of headline totals.",
+  "mapping": "mapping.json lists BARS logical account prefixes. Use tax elements for 31 and subaccounts elsewhere. Only the named section 35 groups are published. The FIT difference row has no BARS code.",
+  "publisher": "Washington State Auditor's Office",
+  "snapshot_note": "FIT lists 1,732 filers with data in its 2025 banner. Of 1,739 submissions, seven await edits and one more has no headline totals. The banner shows $86,988,127,110.57 in revenue. GovernmentMetrics and section 20 excluding internal services both sum to $62,574,623,139.7665. The reason for the banner difference is unknown. Do not treat the sum as consolidated statewide revenue.",
+  "title": "Local government annual financial reports",
+  "url": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/GovernmentMetrics?$count=true",
+  "urls": {
+    "accounts": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20eq%20null%20and%20subElementId%20eq%20null%20and%20fsSectionId%20in%20(20,30,35)%20and%20elementId%20eq%20null%20and%20basicAccountId%20ne%20null%20and%20subAccountId%20ne%20null&$select=mcag,year,fsSectionId,subAccountId,totalAmountExclIntlSrvc&$count=true",
+    "annual_revenue": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=year%20eq%202025%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20eq%20null%20and%20subElementId%20eq%20null%20and%20elementId%20eq%20null%20and%20basicAccountId%20eq%20null%20and%20subAccountId%20eq%20null%20and%20fsSectionId%20eq%2020&$select=mcag,year,totalAmountExclIntlSrvc&$count=true",
+    "detail": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/detail",
+    "filings": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/FilingStatuses?$count=true",
+    "fund_types": "https://portal.sao.wa.gov/FIT/api/FundTypes",
+    "governments": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/LocalGovernments?$select=mcag,govTypeCode,commonName,countyCodes,fiscalYearEnd&$count=true",
+    "health": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/IndicatorReports?$filter=measure%20ne%20null%20and%20(contains(code,'DebtLoad')%20or%20contains(code,'Sufficiency')%20or%20contains(code,'Sustainability'))&$select=mcag,year,code,instanceCode,subTitle,measure,filingBasis&$count=true",
+    "metrics": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/GovernmentMetrics?$count=true",
+    "milestones": "https://portal.sao.wa.gov/FIT/api/Snapshots?$filter=id%20in%20(33,34)",
+    "seattle_police": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20eq%20null%20and%20subElementId%20eq%20null%20and%20mcag%20eq%20'0433'%20and%20fsSectionId%20eq%2030%20and%20subAccountId%20eq%202083%20and%20elementId%20ne%20null&$select=mcag,year,elementId,totalAmountExclIntlSrvc&$count=true",
+    "sections": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20eq%20null%20and%20subElementId%20eq%20null%20and%20fsSectionId%20in%20(20,30,35)%20and%20elementId%20eq%20null%20and%20basicAccountId%20eq%20null%20and%20subAccountId%20eq%20null&$select=mcag,year,fsSectionId,totalAmountExclIntlSrvc&$count=true",
+    "taxes": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20eq%20null%20and%20subElementId%20eq%20null%20and%20fsSectionId%20eq%2020%20and%20elementId%20ne%20null%20and%20basicAccountId%20eq%206%20and%20subAccountId%20ne%20null&$select=mcag,year,subAccountId,elementId,totalAmountExclIntlSrvc&$count=true"
+  },
+  "retrieved": "2026-12-23",
+  "updates": "Annual filings with periodic revisions",
+  "full_covers": "Financial Intelligence Tool (FIT), snapshot 34, revised September 30, 2026. Years ending in 2015 through 2025. FIT lists 72 districts with non-December year ends. City and county totals include utilities. District counties identify the FIT home county, not the full service area. Cash filers report receipts and payments. GAAP filers use modified accrual for governmental funds and accrual for business activities, which can include depreciation. The same transaction can appear in two governments' reports.",
+  "full_leaves_out": "No schools, budgets, missing headline totals or districts with no revenue or spending in any year. No service breakdown for districts. Indicators depend on the fund and filing basis. 2025 is provisional. FIT lists 1,739 submissions, 144 missing filings and 1,731 pairs of headline totals. Thirteen older district reports have totals but no matching status record. Years with reported zeros are retained for included governments.",
+  "measures": {
+    "sao_spending": {
+      "basis": "filed_actual",
+      "definition": "FIT GovernmentMetrics expenditures. Service rows use Schedule 1 section 30, excluding internal service and agency funds. Transfers, debt payments and capital outlays are separate from this total.",
+      "label": "Total spending",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "FIT GovernmentMetrics expenditures. Service rows use Schedule 1 section 30, excluding internal service and agency funds. Transfers, debt payments and capital outlays are separate from this total. Other charges between funds may still appear twice. In 39 filings the FIT headline exceeds section 30. A separate difference row shows the exact gap without assigning it to a service."
+    },
+    "sao_revenue": {
+      "basis": "filed_actual",
+      "definition": "FIT GovernmentMetrics revenues. City and county rows use Schedule 1 section 20 excluding internal service and agency funds. Excludes transfers in, borrowing and other financing sources.",
+      "label": "Total revenue",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "FIT GovernmentMetrics revenues. City and county rows use Schedule 1 section 20 excluding internal service and agency funds. Excludes transfers in, borrowing and other financing sources. Utility charges and utility taxes are separate."
+    },
+    "sao_capital": {
+      "basis": "filed_actual",
+      "definition": "BARS 594 and 595 in section 35, outside total spending. Includes purchases and construction reported there, excluding internal service funds.",
+      "label": "Capital spending",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general"
+    },
+    "sao_debt_payments": {
+      "basis": "filed_actual",
+      "definition": "BARS 591 and 592 in section 35, outside total spending. Principal, interest and other debt costs, excluding internal service funds and separate refunding accounts.",
+      "label": "Debt payments",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "sao_debt_load": {
+      "basis": "filed_actual",
+      "definition": "FIT CASH56 or GAAP67. Principal and interest divided by revenue for governmental funds. Excludes enterprise funds.",
+      "label": "Debt payments as a share of revenue",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "sao_margin": {
+      "basis": "filed_actual",
+      "definition": "FIT CASH54 or GAAP64. Revenue less spending and debt payments, as a percent of governmental fund revenue. Excludes enterprise funds and capital outlays.",
+      "label": "Revenue left after spending and debt payments",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "general"
+    },
+    "sao_enterprise_debt_load": {
+      "basis": "filed_actual",
+      "definition": "FIT CASH57 or GAAP68. Principal and interest as a percentage of each fund's revenue. Do not add percentages across funds.",
+      "label": "Debt payments by enterprise fund",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "sao_general_coverage": {
+      "basis": "filed_actual",
+      "definition": "FIT CASH47 or GAAP58. Ending cash and investments for cash filers or ending fund balance for GAAP filers. Costs include spending, debt service and transfers.",
+      "label": "General fund reserves as a share of annual costs",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "FIT CASH47 or GAAP58. Ending cash and investments for cash filers or ending fund balance for GAAP filers. Costs include spending, debt service and transfers. FIT days divided by 365 and multiplied by 100. Multiply this percentage by 3.65 and round to recover days."
+    },
+    "sao_governmental_coverage": {
+      "basis": "filed_actual",
+      "definition": "FIT CASH48 or GAAP59. Includes the general fund. Ending cash and investments for cash filers or ending fund balance for GAAP filers. Costs include spending, debt service and transfers.",
+      "label": "Governmental fund reserves as a share of annual costs",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "FIT CASH48 or GAAP59. Includes the general fund. Ending cash and investments for cash filers or ending fund balance for GAAP filers. Costs include spending, debt service and transfers. FIT days divided by 365 and multiplied by 100. Multiply this percentage by 3.65 and round to recover days."
+    },
+    "sao_enterprise_coverage": {
+      "basis": "filed_actual",
+      "definition": "FIT CASH49 or GAAP59A. Cash and investments compared with spending, debt service and transfers for cash filers or expenses less depreciation for GAAP filers. Do not add percentages across funds.",
+      "label": "Cash as a share of annual costs by enterprise fund",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "FIT CASH49 or GAAP59A. Cash and investments compared with spending, debt service and transfers for cash filers or expenses less depreciation for GAAP filers. Do not add percentages across funds. FIT days divided by 365 and multiplied by 100. Multiply this percentage by 3.65 and round to recover days."
+    }
+  },
+  "records": [
+    "spending",
+    "taxes"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers local government annual financial reports.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source sao_filings, extract.py."
+}

@@ -1,0 +1,56 @@
+{
+  "covers": "The 13 school districts that OSPI's page lists as under binding conditions, or released from them, since 2023, and the reasons in the first letter to each.",
+  "data_through": "2026-12",
+  "leaves_out": "Districts with low savings that never needed the state's permission, and how much each reason cost. Sorting the reasons is our reading of the letters.",
+  "letters": {
+    "Bellevue": "https://ospi.k12.wa.us/sites/default/files/2025-07/bellevueschooldistrictbindingconditionsnoticejuly102025signed.pdf",
+    "Burlington-Edison": "https://ospi.k12.wa.us/sites/default/files/2026-09/burlingtonedisonbindingconditionsnotice.pdf",
+    "Kiona-Benton City": "https://ospi.k12.wa.us/sites/default/files/2026-06/kionabentonschooldistrictbindingconditionsnoticejune302026.pdf",
+    "La Conner": "https://ospi.k12.wa.us/sites/default/files/2024-06/la-conner-binding-conditions-letter.pdf",
+    "Mabton": "https://ospi.k12.wa.us/sites/default/files/2025-06/mabtonapprovalofbindingconditionsletterjune42025signed.pdf",
+    "Marysville": "https://ospi.k12.wa.us/sites/default/files/2024-06/marysville-binding-conditions-letter_0.pdf",
+    "Mount Baker": "https://ospi.k12.wa.us/sites/default/files/2024-06/mount-baker-binding-conditions-letter.pdf",
+    "Prescott": "https://ospi.k12.wa.us/sites/default/files/2024-06/prescott-binding-conditions-letter_0.pdf",
+    "Prosser": "https://ospi.k12.wa.us/sites/default/files/2026-09/prosserschooldistrictbindingconditionsnoticeseptember22026.pdf",
+    "Shelton": "https://ospi.k12.wa.us/sites/default/files/2025-01/sheltonschooldistrictbindingconditionsnoticejanuary102025forposting.pdf",
+    "Tukwila": "https://ospi.k12.wa.us/sites/default/files/2024-06/tukwila-binding-conditions-letter.pdf",
+    "Vancouver": "https://ospi.k12.wa.us/sites/default/files/2026-09/vancouverpublicschoolsbindingconditionsnoticeaugust272026.pdf",
+    "Yelm": "https://ospi.k12.wa.us/sites/default/files/2024-09/yelmschooldistrictbindingconditionsnoticeseptember2024topost.pdf"
+  },
+  "publisher": "Washington Office of Superintendent of Public Instruction (OSPI)",
+  "title": "State letters to school districts that could not balance their budgets",
+  "url": "https://ospi.k12.wa.us/policy-funding/school-apportionment/guidance-and-tools/school-district-budget-challenges-and-financial-insolvency",
+  "retrieved": "2026-12-24",
+  "updates": "When OSPI adds a letter",
+  "measures": {
+    "school_under_state_rules": {
+      "basis": "context",
+      "definition": "1 when OSPI listed the district on binding conditions in December 2026, 0 when it had released it. Covers every district OSPI's page lists since 2023. A district without a figure was not listed.",
+      "label": "Under the state's financial rules in December 2026",
+      "unit": "index",
+      "record": "audits",
+      "topic": "schools"
+    },
+    "school_letter_reason": {
+      "basis": "context",
+      "definition": "1 when the letter that first put the district under the rules names this reason. A letter can name several. We sorted the reasons into groups. The words behind each one are in letters.json.",
+      "label": "Reasons given in the state's letter",
+      "unit": "index",
+      "record": "audits",
+      "topic": "schools",
+      "full_definition": "1 when the letter that first put the district under the rules names this reason. A letter can name several. We sorted the reasons into groups. The words behind each one are in letters.json. The letters do not say how much each reason cost."
+    },
+    "school_letter_by_district": {
+      "basis": "context",
+      "definition": "1 when the letter says the district identified or reported the reasons. 0 when the state and the regional office give them as their own.",
+      "label": "Whether the letter gives the reasons as the district's own account",
+      "unit": "index",
+      "record": "audits",
+      "topic": "schools"
+    }
+  },
+  "records": [
+    "audits"
+  ],
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_state_rules, extract.py."
+}

@@ -19,7 +19,7 @@ const stay = (words, moving) => Math.max(moving + 1.8, Math.min(10.5, 1.6 + word
 
 const stories = answers().filter((a) => a.story).map((a) => ({ slug: a.slug, slides: a.story.slides.length, ...videoOf(a, a.story) }));
 if (process.argv.includes('--check')) {
-  const missing = stories.filter((s) => { const page = `dist/stories/${s.slug}.html`; return !existsSync(`dist/video/${s.name}`) || !existsSync(page) || !readFileSync(page, 'utf8').includes(`/video/${s.name}`); });
+  const missing = stories.filter((s) => { const page = `dist/wa/stories/${s.slug}.html`; return !existsSync(`dist/video/${s.name}`) || !existsSync(page) || !readFileSync(page, 'utf8').includes(`/video/${s.name}`); });
   if (missing.length) { console.error(`No current video of ${missing.map((s) => s.slug).join(', ')}. In site/, run: npm run build:fast && npm run video`); process.exit(1); }
   console.log(`${stories.length} ${stories.length === 1 ? 'story has' : 'stories have'} a video of the slides as they are now.`);
   process.exit(0);
@@ -104,7 +104,7 @@ const server = spawn('node', ['scripts/serve.mjs', String(PORT)], { stdio: 'igno
 try {
   for (let n = 0; n < 50; n++) { try { await fetch(`http://127.0.0.1:${PORT}/`); break; } catch { await new Promise((f) => setTimeout(f, 100)); } }
   for (const story of todo) {
-    const page = `http://127.0.0.1:${PORT}/stories/${story.slug}`;
+    const page = `http://127.0.0.1:${PORT}/wa/stories/${story.slug}`;
     if (!(await (await fetch(page)).text()).includes(`data-video="${story.name}"`)) throw new Error(`The built page of ${story.slug} is not the story as it is now. Run npm run build:fast first.`);
     const folder = mkdtempSync(join(tmpdir(), 'story-video-')), shots = await film(story, page, folder), list = join(folder, 'list.txt'), made = join(folder, story.name);
     /* Each frame for its thirtieth of a second, and the last one of a slide until the slide has had its time. */

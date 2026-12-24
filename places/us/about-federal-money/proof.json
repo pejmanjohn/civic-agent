@@ -1,0 +1,604 @@
+{
+ "documents": [
+  {
+   "id": "wa-2025",
+   "url": "https://api.usaspending.gov/api/v2/recipient/state/awards/53/?year=2025",
+   "sha256": "66b0bfaffe6355d4e545e32659b5a6fceac3776e25084da245ffb79cea345b7f"
+  },
+  {
+   "id": "wa-2026",
+   "url": "https://api.usaspending.gov/api/v2/recipient/state/awards/53/?year=2026",
+   "sha256": "6c3c501e9685b455ef4d0161cbceb6a6baecd9fcccc04c64e9a3c169fd67a8c7"
+  },
+  {
+   "id": "ca-2025",
+   "url": "https://api.usaspending.gov/api/v2/recipient/state/awards/06/?year=2025",
+   "sha256": "2d370f27354b148a0e27f34d1476293e74122389ab92b5c2eb7c1f7e12b72761"
+  },
+  {
+   "id": "ca-2026",
+   "url": "https://api.usaspending.gov/api/v2/recipient/state/awards/06/?year=2026",
+   "sha256": "cec5f266efce5955c2f526e2090f6c1eab490b6fa87d37d3cef81bbd817db5a3"
+  },
+  {
+   "id": "ak-2025",
+   "url": "https://api.usaspending.gov/api/v2/recipient/state/awards/02/?year=2025",
+   "sha256": "2e97b0120eb9960aada7a4864b6c58f76d374a5eaadd08d0a5798d4afbbdb7c9"
+  },
+  {
+   "id": "ak-2026",
+   "url": "https://api.usaspending.gov/api/v2/recipient/state/awards/02/?year=2026",
+   "sha256": "88a689548c0f4c8379df43a4066e6c906342b8cf2a051c4b85663dc1dddf5b86"
+  },
+  {
+   "id": "vt-2025",
+   "url": "https://api.usaspending.gov/api/v2/recipient/state/awards/50/?year=2025",
+   "sha256": "de97debf2f115f6bbc1d41be5e100bc1aa93e4fed802b48d75806c2b89fd516f"
+  },
+  {
+   "id": "vt-2026",
+   "url": "https://api.usaspending.gov/api/v2/recipient/state/awards/50/?year=2026",
+   "sha256": "f8d5b7b835e6b25df62cb9d0ea310c13d068967c7dd7944ee5cc508dc7484f42"
+  },
+  {
+   "id": "county-contracts-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "0d7c25d7edee07e267ba71d49222c70e56e7186a3f18b512424b950d11e8ab8e",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "county-contracts-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "e89b17b97f5a3e5cd79738bb713a47643e5f01bf736a539c795e90da86ef3024",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "county-grants-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "0c3c76668210734b0172762c431d98aa85d0e470cef6e84aebb88fbe898c3439",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "county-grants-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "2d4b7fa85f3864303cd33918036ef082693fbe27c3cc40bdae478bb7500a760b",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "county-social-security-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "545d6228ff94264733fcb3b11cfbbd116b829e48bcd20166ff541f3b7951fb61",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "county-social-security-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "a28bfd8b413f74c766f97015a7f14e435b40db75c7db134b54fa44611fc8a829",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "county-veterans-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "af86afd1f497744c2c8ba60a3fdad67a768496cb0d8096b4c92eaad6c57b1b38",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "county-veterans-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "8d2d8bd988882c8638ef7978aebceb897b55e8e7b1c74e3036dea812b9ea04a3",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "loans-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/bulk_download/awards/",
+   "sha256": "0af9b4538c9123be58cf52e6eb96b1c4226d9a7a617309c4cc9bcd9d62aaa530",
+   "official": "USAspending answers this address only when sent a question; a loan file made to order. extract.py holds the question."
+  },
+  {
+   "id": "loans-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/bulk_download/awards/",
+   "sha256": "3323969c59e73c7020bea2f9be4622d7b53a26d529813156a51e9336c88e89ab",
+   "official": "USAspending answers this address only when sent a question; a loan file made to order. extract.py holds the question."
+  },
+  {
+   "id": "state-contracts-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "ff213a838493970a6e4d1b6d82211de003f2f29a16df8be37e6ab6cdfb6040f7",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "state-contracts-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "5ea14d2b82b2a758f6f281416e1a634ef89b3e65c9319ee7da76a5ca9eb3a6ba",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "state-grants-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "7cdbdd91c5f9131974cf5c1850cd30bacb5bc0ad474682f5a52b50d0ba0ed513",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "state-grants-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "c97a8d81a59d7eb5f41ec15629f4b62aa86ae2ad025c7fcacbd351dbf7bec6eb",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "state-social-security-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "bbe2d7ed860df10ae11675495d147bef950b6ae19263618bf50ccb5e9ec46cf3",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "state-social-security-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "bcf7f8bbd359ad4128e00d9701c364724783ad190558e96f458685aad7fd697a",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "state-veterans-FY2025",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "4901df48429f602340d773c625e1917a7c92ff64b689c57eea9fc9ad388a09df",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  },
+  {
+   "id": "state-veterans-FY2026",
+   "url": "https://api.usaspending.gov/api/v2/search/spending_by_geography/",
+   "sha256": "c8901c38f51edf8e7c717d4622f0a86a3fd11ce17d43f1f328c1d28fc0015950",
+   "official": "USAspending answers this address only when sent a question; totals by county or state. extract.py holds the question."
+  }
+ ],
+ "totals": [
+  {
+   "says": "Contracts, Washington, fiscal 2025",
+   "doc": "wa-2025",
+   "row": "contracts",
+   "column": "amount",
+   "as_printed": "15812704372.46",
+   "adds_up": {
+    "place": "wa",
+    "measure": "money",
+    "category": "Contracts",
+    "period": "FY2025"
+   }
+  },
+  {
+   "says": "Grants, Washington, fiscal 2025",
+   "doc": "wa-2025",
+   "row": "grants",
+   "column": "amount",
+   "as_printed": "24640419268.14",
+   "adds_up": {
+    "place": "wa",
+    "measure": "money",
+    "category": "Grants",
+    "period": "FY2025"
+   }
+  },
+  {
+   "says": "Contracts, Washington, fiscal 2026",
+   "doc": "wa-2026",
+   "row": "contracts",
+   "column": "amount",
+   "as_printed": "20456789374.49",
+   "adds_up": {
+    "place": "wa",
+    "measure": "money",
+    "category": "Contracts",
+    "period": "FY2026"
+   }
+  },
+  {
+   "says": "Grants, Washington, fiscal 2026",
+   "doc": "wa-2026",
+   "row": "grants",
+   "column": "amount",
+   "as_printed": "31340055018.31",
+   "adds_up": {
+    "place": "wa",
+    "measure": "money",
+    "category": "Grants",
+    "period": "FY2026"
+   }
+  },
+  {
+   "says": "Contracts, California, fiscal 2025",
+   "doc": "ca-2025",
+   "row": "contracts",
+   "column": "amount",
+   "as_printed": "62030269097.81",
+   "adds_up": {
+    "place": "ca",
+    "measure": "money",
+    "category": "Contracts",
+    "period": "FY2025"
+   }
+  },
+  {
+   "says": "Grants, California, fiscal 2025",
+   "doc": "ca-2025",
+   "row": "grants",
+   "column": "amount",
+   "as_printed": "171856162568.4",
+   "adds_up": {
+    "place": "ca",
+    "measure": "money",
+    "category": "Grants",
+    "period": "FY2025"
+   }
+  },
+  {
+   "says": "Contracts, California, fiscal 2026",
+   "doc": "ca-2026",
+   "row": "contracts",
+   "column": "amount",
+   "as_printed": "66390938508.44",
+   "adds_up": {
+    "place": "ca",
+    "measure": "money",
+    "category": "Contracts",
+    "period": "FY2026"
+   }
+  },
+  {
+   "says": "Grants, California, fiscal 2026",
+   "doc": "ca-2026",
+   "row": "grants",
+   "column": "amount",
+   "as_printed": "167232195412.0",
+   "adds_up": {
+    "place": "ca",
+    "measure": "money",
+    "category": "Grants",
+    "period": "FY2026"
+   }
+  },
+  {
+   "says": "Contracts, Alaska, fiscal 2025",
+   "doc": "ak-2025",
+   "row": "contracts",
+   "column": "amount",
+   "as_printed": "3853458304.01",
+   "adds_up": {
+    "place": "ak",
+    "measure": "money",
+    "category": "Contracts",
+    "period": "FY2025"
+   }
+  },
+  {
+   "says": "Grants, Alaska, fiscal 2025",
+   "doc": "ak-2025",
+   "row": "grants",
+   "column": "amount",
+   "as_printed": "8328144097.82",
+   "adds_up": {
+    "place": "ak",
+    "measure": "money",
+    "category": "Grants",
+    "period": "FY2025"
+   }
+  },
+  {
+   "says": "Contracts, Alaska, fiscal 2026",
+   "doc": "ak-2026",
+   "row": "contracts",
+   "column": "amount",
+   "as_printed": "5094328310.93",
+   "adds_up": {
+    "place": "ak",
+    "measure": "money",
+    "category": "Contracts",
+    "period": "FY2026"
+   }
+  },
+  {
+   "says": "Grants, Alaska, fiscal 2026",
+   "doc": "ak-2026",
+   "row": "grants",
+   "column": "amount",
+   "as_printed": "7458700071.73",
+   "adds_up": {
+    "place": "ak",
+    "measure": "money",
+    "category": "Grants",
+    "period": "FY2026"
+   }
+  },
+  {
+   "says": "Contracts, Vermont, fiscal 2025",
+   "doc": "vt-2025",
+   "row": "contracts",
+   "column": "amount",
+   "as_printed": "877181358.97",
+   "adds_up": {
+    "place": "vt",
+    "measure": "money",
+    "category": "Contracts",
+    "period": "FY2025"
+   }
+  },
+  {
+   "says": "Grants, Vermont, fiscal 2025",
+   "doc": "vt-2025",
+   "row": "grants",
+   "column": "amount",
+   "as_printed": "3315055201.31",
+   "adds_up": {
+    "place": "vt",
+    "measure": "money",
+    "category": "Grants",
+    "period": "FY2025"
+   }
+  },
+  {
+   "says": "Contracts, Vermont, fiscal 2026",
+   "doc": "vt-2026",
+   "row": "contracts",
+   "column": "amount",
+   "as_printed": "553216842.94",
+   "adds_up": {
+    "place": "vt",
+    "measure": "money",
+    "category": "Contracts",
+    "period": "FY2026"
+   }
+  },
+  {
+   "says": "Grants, Vermont, fiscal 2026",
+   "doc": "vt-2026",
+   "row": "grants",
+   "column": "amount",
+   "as_printed": "3607959551.84",
+   "adds_up": {
+    "place": "vt",
+    "measure": "money",
+    "category": "Grants",
+    "period": "FY2026"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "place": "wa/king-county",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2025",
+   "doc": "county-social-security-FY2025",
+   "row": "53033",
+   "column": "aggregated_amount",
+   "as_printed": "8752529521.0"
+  },
+  {
+   "place": "wa/king-county",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2026",
+   "doc": "county-social-security-FY2026",
+   "row": "53033",
+   "column": "aggregated_amount",
+   "as_printed": "9265351251.0"
+  },
+  {
+   "place": "ca/los-angeles-county",
+   "measure": "money",
+   "category": "Veterans' disability and pension payments",
+   "period": "FY2025",
+   "doc": "county-veterans-FY2025",
+   "row": "06037",
+   "column": "aggregated_amount",
+   "as_printed": "2132080010.0"
+  },
+  {
+   "place": "ca/los-angeles-county",
+   "measure": "money",
+   "category": "Veterans' disability and pension payments",
+   "period": "FY2026",
+   "doc": "county-veterans-FY2026",
+   "row": "06037",
+   "column": "aggregated_amount",
+   "as_printed": "2362461370.0"
+  },
+  {
+   "place": "tx/loving-county",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2025",
+   "doc": "county-social-security-FY2025",
+   "row": "48301",
+   "column": "aggregated_amount",
+   "as_printed": "359314.0"
+  },
+  {
+   "place": "tx/loving-county",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2026",
+   "doc": "county-social-security-FY2026",
+   "row": "48301",
+   "column": "aggregated_amount",
+   "as_printed": "446697.0"
+  },
+  {
+   "place": "ca/san-francisco",
+   "measure": "money",
+   "category": "Grants",
+   "period": "FY2025",
+   "doc": "county-grants-FY2025",
+   "row": "06075",
+   "column": "aggregated_amount",
+   "as_printed": "3404983908.76"
+  },
+  {
+   "place": "ca/san-francisco",
+   "measure": "money",
+   "category": "Grants",
+   "period": "FY2026",
+   "doc": "county-grants-FY2026",
+   "row": "06075",
+   "column": "aggregated_amount",
+   "as_printed": "1389874083.42"
+  },
+  {
+   "place": "va/alexandria",
+   "measure": "money",
+   "category": "Contracts",
+   "period": "FY2025",
+   "doc": "county-contracts-FY2025",
+   "row": "51510",
+   "column": "aggregated_amount",
+   "as_printed": "3271314596.76"
+  },
+  {
+   "place": "va/alexandria",
+   "measure": "money",
+   "category": "Contracts",
+   "period": "FY2026",
+   "doc": "county-contracts-FY2026",
+   "row": "51510",
+   "column": "aggregated_amount",
+   "as_printed": "3564415635.47"
+  },
+  {
+   "place": "ak/anchorage",
+   "measure": "money",
+   "category": "Veterans' disability and pension payments",
+   "period": "FY2025",
+   "doc": "county-veterans-FY2025",
+   "row": "02020",
+   "column": "aggregated_amount",
+   "as_printed": "282295357.0"
+  },
+  {
+   "place": "ak/anchorage",
+   "measure": "money",
+   "category": "Veterans' disability and pension payments",
+   "period": "FY2026",
+   "doc": "county-veterans-FY2026",
+   "row": "02020",
+   "column": "aggregated_amount",
+   "as_printed": "309206780.0"
+  },
+  {
+   "place": "tn/nashville",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2025",
+   "doc": "county-social-security-FY2025",
+   "row": "47037",
+   "column": "aggregated_amount",
+   "as_printed": "2544286999.0"
+  },
+  {
+   "place": "tn/nashville",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2026",
+   "doc": "county-social-security-FY2026",
+   "row": "47037",
+   "column": "aggregated_amount",
+   "as_printed": "2667790474.0"
+  },
+  {
+   "place": "me/washington-county",
+   "measure": "money",
+   "category": "Grants",
+   "period": "FY2025",
+   "doc": "county-grants-FY2025",
+   "row": "23029",
+   "column": "aggregated_amount",
+   "as_printed": "113929101.44"
+  },
+  {
+   "place": "me/washington-county",
+   "measure": "money",
+   "category": "Grants",
+   "period": "FY2026",
+   "doc": "county-grants-FY2026",
+   "row": "23029",
+   "column": "aggregated_amount",
+   "as_printed": "34164835.65"
+  },
+  {
+   "place": "la/new-orleans",
+   "measure": "money",
+   "category": "Contracts",
+   "period": "FY2025",
+   "doc": "county-contracts-FY2025",
+   "row": "22071",
+   "column": "aggregated_amount",
+   "as_printed": "1870007768.39"
+  },
+  {
+   "place": "la/new-orleans",
+   "measure": "money",
+   "category": "Contracts",
+   "period": "FY2026",
+   "doc": "county-contracts-FY2026",
+   "row": "22071",
+   "column": "aggregated_amount",
+   "as_printed": "773314360.23"
+  },
+  {
+   "place": "nd/mckenzie-county",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2025",
+   "doc": "county-social-security-FY2025",
+   "row": "38053",
+   "column": "aggregated_amount",
+   "as_printed": "30028402.0"
+  },
+  {
+   "place": "nd/mckenzie-county",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2026",
+   "doc": "county-social-security-FY2026",
+   "row": "38053",
+   "column": "aggregated_amount",
+   "as_printed": "32091006.0"
+  },
+  {
+   "place": "dc",
+   "measure": "money",
+   "category": "Contracts",
+   "period": "FY2025",
+   "doc": "state-contracts-FY2025",
+   "row": "DC",
+   "column": "aggregated_amount",
+   "as_printed": "31454039441.01"
+  },
+  {
+   "place": "dc",
+   "measure": "money",
+   "category": "Contracts",
+   "period": "FY2026",
+   "doc": "state-contracts-FY2026",
+   "row": "DC",
+   "column": "aggregated_amount",
+   "as_printed": "35097998474.95"
+  },
+  {
+   "place": "ct",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2025",
+   "doc": "state-social-security-FY2025",
+   "row": "CT",
+   "column": "aggregated_amount",
+   "as_printed": "19565529994.0"
+  },
+  {
+   "place": "ct",
+   "measure": "money",
+   "category": "Social Security and SSI",
+   "period": "FY2026",
+   "doc": "state-social-security-FY2026",
+   "row": "CT",
+   "column": "aggregated_amount",
+   "as_printed": "20716604379.0"
+  }
+ ]
+}

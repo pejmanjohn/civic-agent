@@ -137,7 +137,7 @@ export function others(name: TableName, year: string): { name: string; slug: str
 /* ---------- prices ---------- */
 
 interface Period { value: number; status: string }
-export const priceIndex = (): Record<string, Period> => load<{ prices_and_incomes: { cpi_us: { periods: Record<string, Period> } } }>('state.json').prices_and_incomes.cpi_us.periods;
+export const priceIndex = (): Record<string, Period> => load<{ 'wa/about-income-and-inflation': { 'wa/about-income-and-inflation/cpi_us': { periods: Record<string, Period> } } }>('state.json')['wa/about-income-and-inflation']['wa/about-income-and-inflation/cpi_us'].periods;
 export const prices = (periods: string[]): Series => ({ name: 'Prices', points: periods.flatMap((label) => (priceIndex()[label] ? [{ label, value: priceIndex()[label].value }] : [])) });
 /** Turns dollars of one period into dollars of another. */
 export const inDollarsOf = (to: string, from: string) => priceIndex()[to].value / priceIndex()[from].value;

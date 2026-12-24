@@ -1,0 +1,102 @@
+{
+  "id": "elections",
+  "tab": "decisions",
+  "order": 4,
+  "name": "Elections",
+  "question": "What did voters decide?",
+  "opens": [
+    "Which measures passed in {place}?",
+    "How many registered voters in {place} cast ballots?",
+    "Which committees paid for ads in {place}?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "tribe"
+  ],
+  "where_to_look": "Start with the election office. Match the election date, voting area and contest to the certified results.",
+  "usually": "Election offices publish final counts and guides. Disclosure offices post campaign reports.",
+  "misleads": "A measure can get more yes votes than no votes and still miss a turnout requirement.",
+  "needs_care": true,
+  "shape": "both",
+  "measures": {
+    "turnout": {
+      "id": "turnout",
+      "label": "Voter turnout",
+      "definition": "Ballots cast divided by registered voters in the same area for that election, times 100.",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "general",
+      "question": "What share of voters cast a ballot in {place}?"
+    }
+  },
+  "look_for": [
+    {
+      "id": "results-at-polls",
+      "name": "Certified results and turnout",
+      "question": "Who won after the final count?",
+      "where_to_look": "Look for the signed final tally and any later recount.",
+      "misleads": "Votes in one race may be fewer than ballots cast.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "ballot-measures",
+      "name": "Ballot measures",
+      "question": "Did the bond meet every requirement?",
+      "where_to_look": "Read the official ballot text, passage rules and certified vote.",
+      "misleads": "A bond lets a government borrow. A levy lets it collect a tax.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "campaigns",
+      "name": "Campaign money and lobbying",
+      "question": "Which committees paid for ads?",
+      "where_to_look": "Use amended committee reports, outside spending reports and lobbying totals.",
+      "misleads": "A transfer can appear in two reports. Leave out donor names.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "voting",
+      "name": "Voting and ballot handling",
+      "question": "How many mailed ballots did officials reject?",
+      "where_to_look": "Check the election office’s ballot reports and the Election Administration and Voting Survey.",
+      "misleads": "A voter may correct a rejected ballot before the deadline. Use final counts.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    }
+  ]
+}

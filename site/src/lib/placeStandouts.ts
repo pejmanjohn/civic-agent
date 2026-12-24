@@ -89,7 +89,7 @@ function write(f: Finding, who: string, kind: string): { headline: string; text:
 
   /* ---------- two places that are alike ---------- */
   if (f.type === 'twin') {
-    const twin = shortSchool(f.comparison.members[0].name), money = inputs[0].measure_id === 'sao_revenue';
+    const twin = shortSchool(f.comparison.members[0].name), money = inputs[0].measure_id === 'wa/spending-cities-and-counties/sao_revenue';
     return {
       headline: `${who} ${money ? 'took in' : 'spent'} **${gap} ${more ? 'more' : 'less'}** per ${person} ${money ? `from ${TOOK[category]}` : `on ${SPENT[category]}`} than ${twin}`,
       text: `${twin} is its closest match in ${person === 'student' ? 'enrollment' : 'population'} and taxable property. A typical year from ${recent} was ${own} here and ${other} there. ${caution}`,
@@ -97,7 +97,7 @@ function write(f: Finding, who: string, kind: string): { headline: string; text:
   }
 
   /* ---------- more or less than places its size ---------- */
-  const spent = inputs[0].measure_id !== 'sao_revenue';
+  const spent = inputs[0].measure_id !== 'wa/spending-cities-and-counties/sao_revenue';
   if (['service', 'activity', 'operations', 'receipts'].includes(f.type)) {
     const on = spent ? `on ${SPENT[category]}` : `from ${TOOK[category]}`, verb = spent ? 'spent' : 'took in';
     if (times) return { headline: `${who} ${verb} **${own}** per ${person} ${on}, ${times} ${g.similar}`, text: `${middle} over ${recent}. ${caution}` };
@@ -142,9 +142,8 @@ function redraw(f: Finding, kind: string): Chart | undefined {
   return { ...raw, noun: 'Place', series: [{ ...first, points: first.points.map((p) => ({ ...p, label: label(p) })) }], note: `Middle of three years, ${span(years.slice(-3))}.` };
 }
 
-const pageSlug = (id: string) => id.split(':')[1] + (id.startsWith('county:') ? '-county' : '');
-/** The page for a government id such as "county:king". */
-export const pageOf = (id: string) => `/${id.startsWith('school:') ? 'schools' : 'places'}/${pageSlug(id)}`;
+const pageSlug = (id: string) => id.split('/').at(-1)!;
+export const pageOf = (id: string) => `/${id}`;
 
 /** Findings for StandsOut, and the places they were compared with. */
 export function standouts(all: Finding[], who: string, kind: string, own: { compare: 'city' | 'county' | 'school'; slug: string }): { items: Item[]; similar: { id: string; name: string }[]; next: boolean } {
@@ -163,7 +162,7 @@ export function standouts(all: Finding[], who: string, kind: string, own: { comp
     items: ranked.map((f): Item => {
       const said = write(f, shortSchool(who), kind) ?? { headline: f.headline.replace(/(\$[\d.,]+(?: million| billion)?|\d[\d.,]*%)/, '**$1**'), text: f.context };
       const twin = f.type === 'twin' ? f.comparison.members[0] : undefined;
-      return { ...said, chart: redraw(f, kind), link: patrol(f) ? { href: '#police', label: 'More on police spending' } : twin && { href: `/compare?kind=${own.compare}&with=${own.slug},${pageSlug(twin.id)}`, label: 'Compare the two side by side' } };
+      return { ...said, chart: redraw(f, kind), link: patrol(f) ? { href: '#police', label: 'More on police spending' } : twin && { href: `/wa/compare?kind=${own.compare}&with=${own.slug},${pageSlug(twin.id)}`, label: 'Compare the two side by side' } };
     }),
   };
 }

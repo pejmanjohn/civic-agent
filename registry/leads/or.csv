@@ -1,0 +1,44 @@
+place,record,topic,title,url,updated
+or,audits,general,Municipal audit filings (Secretary of State Audits Division),https://secure.sos.state.or.us/muni/public.do,
+or,audits,general,Secretary of State Audits Division: Municipal audit filings,https://secure.sos.state.or.us/muni/public.do,
+or,budget,general,Budgeted Revenue,https://data.oregon.gov/d/mwsa-rpk9,2026-09-21
+or,budget,general,"Community Colleges - Budget, Revenue, Expenditure – Overview Data",https://data.oregon.gov/d/axas-qvix,2026-08-20
+or,budget,general,Oregon Department of Administrative Services: State budget office,https://www.oregon.gov/das/Pages/index.aspx,
+or,budget,general,"Oregon Universities - Budget, Revenue, Expenditure Data",https://data.oregon.gov/d/j22e-u549,2026-08-14
+or,elections,general,Ballot Count History,https://data.oregon.gov/d/rxzj-n3di,2025-05-29
+or,elections,general,Campaign Finance Penalty Notices,https://data.oregon.gov/d/fku5-vh2b,2026-12-16
+or,elections,general,Oregon Elections Calendar,https://data.oregon.gov/d/i8qc-cakg,2026-12-11
+or,laws,general,Workers' Compensation Indemnity Resolutions Data,https://data.oregon.gov/d/xivj-ez7w,2025-09-15
+or,meetings,general,ACLB BOARD MEETINGS 2027,https://data.oregon.gov/d/23gb-ez83,2026-10-22
+or,meetings,general,OEM Public Meetings - OSSPAC Members of the Commission,https://data.oregon.gov/d/3dka-pw9e,2026-09-08
+or,meetings,general,Oregon Public Meetings,https://data.oregon.gov/d/gs36-7t8m,2026-12-24
+or,payments,general,Judicial Dept. Contracts - Multi-Year Report,https://data.oregon.gov/d/3wxk-gaen,2026-12-18
+or,payments,general,Procurement Equity Outreach Calendar,https://data.oregon.gov/d/k2x8-227b,2026-12-09
+or,payments,general,Vendor-Reported Statewide Price Agreement Spend - Multi-Year Report,https://data.oregon.gov/d/gart-52me,2026-11-23
+or,results,health,ODA Animal Health Reportable Diseases,https://data.oregon.gov/d/reg6-7yra,2026-12-23
+or,results,health,Oregon Medical Board License Type and Status Counts,https://data.oregon.gov/d/ifun-evx5,2026-12-24
+or,results,health,Oregon's Weekly Reportable Disease Data,https://data.oregon.gov/d/2idf-8ewz,2026-12-23
+or,results,safety,OLCC Cannabis Theft,https://data.oregon.gov/d/wb3p-ppmk,2026-12-01
+or,results,safety,OLCC Liquor Store Thefts,https://data.oregon.gov/d/3srq-xyru,2026-12-01
+or,results,safety,"Oregon OSHA Consultations, Inspections, Citations, Violations, and Penalties",https://data.oregon.gov/d/xc4e-hg3n,2025-02-14
+or,results,water,Active Public Water Systems,https://www.arcgis.com/home/item.html?id=8c765480f2cf439b9319cbbf69798572,2026-12-03
+or,results,water,Aquifer Recharge Programs,https://data.oregon.gov/d/ibhm-ec8y,2026-09-09
+or,results,water,Safe Drinking Water Programs,https://data.oregon.gov/d/9eyw-knhn,2026-09-14
+or,services,parks,Oregon State Park Status,https://www.arcgis.com/home/item.html?id=209eff2031724cfeb8f20933dd1be841,2026-12-11
+or,services,parks,Oregon State Parks,https://www.arcgis.com/home/item.html?id=e61ec190c67f43df96c646a5b87c254d,2026-12-11
+or,services,parks,Recreational Boating Regulations,https://www.arcgis.com/home/item.html?id=c938bcba833f4f1f9da126ecc52d595c,2025-02-24
+or,services,roads,ODOT Traffic Construction,https://www.arcgis.com/home/item.html?id=3acbc4f948ea45258c93745b176f447c,2026-11-03
+or,services,roads,ODOT Traffic Incidents,https://www.arcgis.com/home/item.html?id=c1fa1a093d0a4bee9196cedd78e9e997,2026-11-03
+or,services,roads,Oregon Traffic Cameras,https://www.arcgis.com/home/item.html?id=1e3fb7169cd74127b9c1707258a6e6e9,2026-11-03
+or,services,safety,Oregon Civilian Fire Casualties,https://data.oregon.gov/d/4c43-rene,2026-08-03
+or,services,safety,Oregon Fire Agency Demographics,https://data.oregon.gov/d/airs-kr94,2026-10-06
+or,services,safety,Oregon Fire Incident Reporting,https://data.oregon.gov/d/bfdg-4ri9,2026-07-28
+or,services,schools,Community College Course Listing,https://data.oregon.gov/d/4yhv-tzjd,2026-11-18
+or,services,schools,Education Service District: Revenue by Fund & Source - Multi-Year Report,https://data.oregon.gov/d/acp7-jb3d,2026-07-01
+or,services,schools,OLCC K12 SCHOOL CAMPUSES,https://www.arcgis.com/home/item.html?id=b3ddbbb4ceee4282bb72c720c0a2ac2d,2026-04-20
+or,spending,general,Agency Expenditures – Multi-Year Report,https://data.oregon.gov/d/y9g9-xsxs,2026-11-21
+or,spending,general,County Expenditures of State Lottery Funds - Multi-Year Report,https://data.oregon.gov/d/2iti-9xgj,2026-12-24
+or,spending,general,"OPIF, L-OPIF, and R-OPIF Payments - Multi-Year Report",https://data.oregon.gov/d/28jj-xnhz,2026-09-15
+or,spending,jobs,7/1/2025 - 6/30/2027 Secretary of State Payroll (Preliminary),https://data.oregon.gov/d/fqkk-e5mr,2026-12-23
+or,spending,jobs,Salaries of Lottery Employees - Multi-Year Report,https://data.oregon.gov/d/a4i6-ntr6,2026-10-28
+or,spending,jobs,Salaries of State Agencies - Multi-Year Report,https://data.oregon.gov/d/4cmg-5yp4,2026-09-22

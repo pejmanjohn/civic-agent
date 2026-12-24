@@ -1,0 +1,37 @@
+{
+  "by_type_url": "https://fiscal.wa.gov/Spending/SpendHistSOFStatewide.aspx",
+  "covers": "Yearly spending from the main accounts by agency since 2014, and all operating spending by type for each two-year budget since 2013-15.",
+  "data_through": "2025-06",
+  "glossary": "https://fiscal.wa.gov/HelpAndSupport/Glossary.aspx",
+  "leaves_out": "Enacted budgets. The report by type cannot be limited to the main accounts. School districts' own staff are inside the grants line, because the state pays the districts and the districts pay the staff.",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "title": "Washington spending by agency and by type",
+  "url": "https://fiscal.wa.gov/Spending/SpendHistFundStatewide.aspx",
+  "retrieved": "2026-12-23",
+  "updates": "Yearly actuals, revised by reporting agencies",
+  "measures": {
+    "outlook_agency_spending": {
+      "basis": "filed_actual",
+      "definition": "Fiscal WA Funds Subject to Outlook (NGF-O). Operating and capital, including transportation. Some large agencies are split into programs. Names are the state's own short forms.",
+      "label": "Spending from the state's main accounts, by agency",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "Fiscal WA Funds Subject to Outlook (NGF-O). Operating and capital, including transportation. Some large agencies are split into programs. Names are the state's own short forms. Earlier years can be recast to today's agencies. The lines add up to outlook_actual_spending. Do not add the two."
+    },
+    "state_spending_by_type": {
+      "basis": "filed_actual",
+      "definition": "Fiscal WA Staff/Objects/Funds History. All operating money for two years, including federal money, tuition and the University of Washington's hospitals. Wider than the main accounts.",
+      "label": "State operating spending by type",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "general",
+      "full_definition": "Fiscal WA Staff/Objects/Funds History. All operating money for two years, including federal money, tuition and the University of Washington's hospitals. Wider than the main accounts. Grants, benefits and services for people includes payments to school districts, health plans, care providers, local governments and families."
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers washington spending by agency and by type.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_spending_detail, extract.py."
+}

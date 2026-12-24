@@ -1,0 +1,67 @@
+{
+  "covers": "What each district paid office staff in administration, spent on special education and spent on outside services for it and for student transportation, and got in state levy help and from technology levies, in 2025-26.",
+  "data_through": "2025-26",
+  "leaves_out": "Other programs and earlier years. Districts can differ in how they split a student's cost between regular and special education.",
+  "publisher": "Washington Office of Superintendent of Public Instruction (OSPI)",
+  "title": "School district year-end reports (F-196), detail",
+  "url": "https://ospi.k12.wa.us/safs-data-files",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly, in December",
+  "publications": {
+    "accounting_manual": "https://ospi.k12.wa.us/sites/default/files/2025-08/000_sd_accounting_manual_2025.pdf",
+    "code_9902": "https://ospi.k12.wa.us/sites/default/files/2026-04/2526_sdam_addendum3_260331_0.pdf",
+    "revenue": "https://ospi.k12.wa.us/sites/default/files/2026-12/actualsgeneralfundrevenues2526.csv",
+    "spending": "https://ospi.k12.wa.us/sites/default/files/2026-12/actualsgeneralfundexpenditures2526.csv"
+  },
+  "measures": {
+    "school_special_education": {
+      "basis": "filed_actual",
+      "definition": "General fund spending in programs 21 to 29 of OSPI's accounting manual, from state, federal and local money. It is on top of what a district spends on these students in regular classes.",
+      "label": "School spending on special education",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools"
+    },
+    "school_office_staff_pay": {
+      "basis": "filed_actual",
+      "definition": "Salaries of classified staff (object 3) in the district office, supervision and principals' offices (activities 11 to 15, 21 and 23).",
+      "label": "Pay of office staff in school administration",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "Salaries of classified staff (object 3) in the district office, supervision and principals' offices (activities 11 to 15, 21 and 23). These are jobs that do not require a state education certificate, such as office workers and business managers. Leaves out benefits."
+    },
+    "school_outside_services": {
+      "basis": "filed_actual",
+      "definition": "General fund purchased services (object 7), which are mostly work done by outside companies. Student transportation is program 99 and special education is programs 21 to 29.",
+      "label": "School spending on outside services, by what they were for",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "General fund purchased services (object 7), which are mostly work done by outside companies. Student transportation is program 99 and special education is programs 21 to 29. Other purchased services are in school_spending_by_type."
+    },
+    "school_levy_help": {
+      "basis": "filed_actual",
+      "definition": "Revenue code 3300, Local Effort Assistance. The state pays it to districts where property is worth less for each student. It is part of State in school_revenue.",
+      "label": "State levy help for school districts",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "schools"
+    },
+    "school_technology_levy_moved": {
+      "basis": "filed_actual",
+      "definition": "Revenue code 9902. Money moved into the general fund from a technology and maintenance levy that voters approved. It is part of Loans, asset sales and transfers in school_revenue.",
+      "label": "Technology and maintenance levy money used to run schools",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "Revenue code 9902. Money moved into the general fund from a technology and maintenance levy that voters approved. It is part of Loans, asset sales and transfers in school_revenue. The code was new in 2025-26."
+    }
+  },
+  "records": [
+    "spending",
+    "taxes"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers school district year-end reports (F-196), detail.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_money_detail, extract.py."
+}

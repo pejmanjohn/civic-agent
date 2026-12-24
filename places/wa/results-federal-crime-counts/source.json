@@ -1,0 +1,184 @@
+{
+  "covers": "Washington from 1979 to 2025 and US through 2005 use the state download. US from 2006 uses the 2025 Crime in the United States national trend table, including 2017 to 2020 which the download omits. Revisions can differ.",
+  "data_through": "2025",
+  "leaves_out": "Unreported crime and arson. Do not add these estimates to agency reports. US 2021 is not comparable. Rape and violent crime change definition in 2013.",
+  "publisher": "Federal Bureau of Investigation",
+  "title": "Estimated crime in Washington and the United States",
+  "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/srs/estimated_crimes_1979_2025.csv",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "publications": {
+    "method": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/methodology/cius/CIUS_Methodology.pdf",
+    "states": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/srs/estimated_crimes_1979_2025.csv",
+    "table1": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=rcn/CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
+  },
+  "full_covers": "Washington from 1979 to 2025 and US through 2005 use the state download. US from 2006 uses the 2025 Crime in the United States national trend table, including 2017 to 2020 which the download omits. Revisions can differ. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location.",
+  "measures": {
+    "fbi_wa_population": {
+      "basis": "context",
+      "definition": "Washington. Use this denominator for rates per 100,000 in this series.",
+      "label": "Washington population used by the FBI",
+      "unit": "people",
+      "record": "about",
+      "topic": "safety"
+    },
+    "fbi_wa_violent_crime": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules. Includes murder and nonnegligent manslaughter, rape, robbery and aggravated assault.",
+      "label": "Washington violent crime",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_wa_homicide": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules.",
+      "label": "Washington murder and nonnegligent manslaughter",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_wa_rape": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules. The FBI broadened the definition in 2013. See the series break.",
+      "label": "Washington rape",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_wa_robbery": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules.",
+      "label": "Washington robbery",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_wa_aggravated_assault": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules.",
+      "label": "Washington aggravated assault",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_wa_property_crime": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules. Includes burglary, larceny and motor vehicle theft. Excludes arson.",
+      "label": "Washington property crime",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_wa_burglary": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules.",
+      "label": "Washington burglary",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_wa_larceny": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules. Excludes motor vehicle theft.",
+      "label": "Washington larceny and theft",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_wa_motor_vehicle_theft": {
+      "basis": "context",
+      "definition": "Washington estimated offenses known to police under FBI summary rules.",
+      "label": "Washington motor vehicle theft",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_population": {
+      "basis": "context",
+      "definition": "United States. Use this denominator for rates per 100,000 in this series.",
+      "label": "United States population used by the FBI",
+      "unit": "people",
+      "record": "about",
+      "topic": "safety"
+    },
+    "fbi_us_violent_crime": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules. Includes murder and nonnegligent manslaughter, rape, robbery and aggravated assault.",
+      "label": "United States violent crime",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_homicide": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules.",
+      "label": "United States murder and nonnegligent manslaughter",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_rape": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules. The FBI broadened the definition in 2013. See the series break.",
+      "label": "United States rape",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_robbery": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules.",
+      "label": "United States robbery",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_aggravated_assault": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules.",
+      "label": "United States aggravated assault",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_property_crime": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules. Includes burglary, larceny and motor vehicle theft. Excludes arson.",
+      "label": "United States property crime",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_burglary": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules.",
+      "label": "United States burglary",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_larceny": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules. Excludes motor vehicle theft.",
+      "label": "United States larceny and theft",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    },
+    "fbi_us_motor_vehicle_theft": {
+      "basis": "context",
+      "definition": "United States estimated offenses known to police under FBI summary rules.",
+      "label": "United States motor vehicle theft",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety"
+    }
+  },
+  "records": [
+    "results",
+    "about"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers estimated crime in Washington and the United States.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source fbi_crime, extract.py."
+}

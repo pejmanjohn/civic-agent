@@ -1,0 +1,697 @@
+{
+  "documents": [
+    {
+      "id": "directory-ak",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/AK",
+      "sha256": "882168f6fe4c496dbfa4f309de35cd441126cda6f1b7a38784b705229a7ea7bf"
+    },
+    {
+      "id": "directory-al",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/AL",
+      "sha256": "0b15a28c3a598122d4b6e07d14ecae30ac63f150fd8677373e7ad0fd0b16a9f4"
+    },
+    {
+      "id": "directory-ar",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/AR",
+      "sha256": "f3bf0b4668e2548a6842fa07820fc230020d206931940d395bdf9901a8605cf3"
+    },
+    {
+      "id": "directory-az",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/AZ",
+      "sha256": "ae0f3c80fd4fb8b911149a6c6285c1905146dc5bb12d00d01135d0c9e9858ca4"
+    },
+    {
+      "id": "directory-ca",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/CA",
+      "sha256": "22f9e4ed934877faa5f8786f6088bcccde67c17ba355925e5ad5a766af1c8b08"
+    },
+    {
+      "id": "directory-co",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/CO",
+      "sha256": "056c4f2b53556923d98b245b0e624a535b0c3e3b8d4f12a2daf22f9043e82db3"
+    },
+    {
+      "id": "directory-ct",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/CT",
+      "sha256": "cf2df344bd76bbdb3ed2343b6d879a2bfe7ad90f48dee2c5ec9c59afae8d31ae"
+    },
+    {
+      "id": "directory-dc",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/DC",
+      "sha256": "967876950ffea8b9a9287697f446a1e7535e9b11f7b65aaeb2bb43b2c445a1b8"
+    },
+    {
+      "id": "directory-de",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/DE",
+      "sha256": "3539685f265d4def569a58f20a42682dc92e0895cae718f1f986d63263e52488"
+    },
+    {
+      "id": "directory-fl",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/FL",
+      "sha256": "600065c7dacbbe618c09859b890f3c1934d8ed6431f502a91574da3bab1d2823"
+    },
+    {
+      "id": "directory-ga",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/GA",
+      "sha256": "176206aede1ab7be6a1add14c9fa5f6caed4e36fc45fe61e40b6fffd3195aab6"
+    },
+    {
+      "id": "directory-hi",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/HI",
+      "sha256": "fef8f9e3a8795d491d918bfd6b057ff5557ee2b41d214869e0195b5381a4f17d"
+    },
+    {
+      "id": "directory-ia",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/IA",
+      "sha256": "c899f8f7e0502442320b53874094547ec5026fb52691ed2b787e14fe5588af4a"
+    },
+    {
+      "id": "directory-id",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/ID",
+      "sha256": "664623da794471f585c111cdc899a2fb33d975e35f3a673a9073bfc9a18d59db"
+    },
+    {
+      "id": "directory-il",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/IL",
+      "sha256": "cbb7f9395d78ffb408bf3fdfead59c242ee57e729136504eb25e0ff789c88beb"
+    },
+    {
+      "id": "directory-in",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/IN",
+      "sha256": "738359c6ee75b18e0e870c3305874dab62ef5969de0c8b2943d087bbfd376244"
+    },
+    {
+      "id": "directory-ks",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/KS",
+      "sha256": "a2384daafe1aa4a6ae987ea0977607634c39e493281b73e3deaccc181188a1e2"
+    },
+    {
+      "id": "directory-ky",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/KY",
+      "sha256": "a7b881d4a16bf85c70bd6e56d815dfbc4b46ca0427679c703b3cdff3b301fdc3"
+    },
+    {
+      "id": "directory-la",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/LA",
+      "sha256": "a673a399be18be94e284bb952d3908a3ffcec998f6fd043eaf31db1c1c712364"
+    },
+    {
+      "id": "directory-ma",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/MA",
+      "sha256": "6f275cbe6539b0576c177c788726ee1594bb43cff5313a894c665526e938e13c"
+    },
+    {
+      "id": "directory-md",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/MD",
+      "sha256": "8f0382d32770f9d1905d6d3f7bb1a87ce82342d0247a4f9d727e8077e00dd529"
+    },
+    {
+      "id": "directory-me",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/ME",
+      "sha256": "e14db0909251b8a7eeb157ab0454062b77375164e491feb9847a37d5ca15bea3"
+    },
+    {
+      "id": "directory-mi",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/MI",
+      "sha256": "1c9c87cea164650e4e04c849a8b4f2236bed3171c014868d7a78f44be34f9763"
+    },
+    {
+      "id": "directory-mn",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/MN",
+      "sha256": "15cb4ab3346a864f17c77d4a0b5ade0f776589f0965114815ecf5a591f004ac2"
+    },
+    {
+      "id": "directory-mo",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/MO",
+      "sha256": "592ecb6fc1228785b5af6b96c9630b6ef1920a05a35171ec2d36441dfc37acf2"
+    },
+    {
+      "id": "directory-ms",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/MS",
+      "sha256": "dc6e4f44eea2af83a5d4aa3d7f086b80f2e44c73f15aa30fb3dab4283f01e990"
+    },
+    {
+      "id": "directory-mt",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/MT",
+      "sha256": "51d55b741f4e64637dead245654a83774fb61b437636b18871c1cde731585a62"
+    },
+    {
+      "id": "directory-nc",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/NC",
+      "sha256": "0d3ab1121200907b7da4e4b19063a85153cb99ad3923a8f2d7fe5438f432b9db"
+    },
+    {
+      "id": "directory-nd",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/ND",
+      "sha256": "db4cc0baf8f5c6b9ccfd51cd43e0076791cf907193028016e4d07845827eb25d"
+    },
+    {
+      "id": "directory-ne",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/NE",
+      "sha256": "dbd2d6f371ed54c432b52c460a019363f239c5d9fa04090035ce1954af26864f"
+    },
+    {
+      "id": "directory-nh",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/NH",
+      "sha256": "052f50f74de8e8380820e3259342aeaddaa6bbe9e7260c4de9a7491f9797233b"
+    },
+    {
+      "id": "directory-nj",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/NJ",
+      "sha256": "10a4d5250edf4076f1c0ad769f0bb99c6a161f011e5c63b2eeabad6841ae897c"
+    },
+    {
+      "id": "directory-nm",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/NM",
+      "sha256": "c88b82aa9c4b6ffafe3a6e2185832be2495bdc9469b57ae0bd07c780da0d5474"
+    },
+    {
+      "id": "directory-nv",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/NV",
+      "sha256": "57a13ec01e3ddbaec875ca3358d967c78625c2fa4e921404920e009597e2c5fb"
+    },
+    {
+      "id": "directory-ny",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/NY",
+      "sha256": "0bc9f267e1b806dc6ea87174bc3a31f0f9c4098f5926dab92f98407b80b11054"
+    },
+    {
+      "id": "directory-oh",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/OH",
+      "sha256": "6f6276879b47cbb7dfb3788f159290560ea16167699cebee57c461fc0cb37af8"
+    },
+    {
+      "id": "directory-ok",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/OK",
+      "sha256": "e7ce9c53237717c7687e2e0d9fdc85891823703093a77e723d3ea3ff634e8cec"
+    },
+    {
+      "id": "directory-or",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/OR",
+      "sha256": "fce11e836924befec94215fe0343a92128ad352654f2556148c2b6d2ae1d9d67"
+    },
+    {
+      "id": "directory-pa",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/PA",
+      "sha256": "47688372338b0564b0dbcf13b9d83c765f531670cdca75bf3a5cd06af49db067"
+    },
+    {
+      "id": "directory-ri",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/RI",
+      "sha256": "37cfb76eacadf08fb3bb9453c9b69a76de367944d0dbde47d93c55208cff0552"
+    },
+    {
+      "id": "directory-sc",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/SC",
+      "sha256": "86f0e12ed8eff2900a450a569e82fba05cd01cb941af738b825033907633d370"
+    },
+    {
+      "id": "directory-sd",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/SD",
+      "sha256": "f0c3470b8dadcb42524f8a360e6c4dc066324a844b53c7636a771d0ce8ce5250"
+    },
+    {
+      "id": "directory-tn",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/TN",
+      "sha256": "1d4f1871538b7dbdb5c8205af1a948a003fd6c8dd935914b44b4d1b0ffe29ced"
+    },
+    {
+      "id": "directory-tx",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/TX",
+      "sha256": "b7ea58ab4ae8222e18436df63e5318aa1ec898e781a20e8346cc790117eab440"
+    },
+    {
+      "id": "directory-ut",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/UT",
+      "sha256": "ec2808fa75de82ddb5ed5345826b0b691a22760510bc9e064f94f976d6854f41"
+    },
+    {
+      "id": "directory-va",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/VA",
+      "sha256": "6b3d35ce9c0959e5c02514da156eaa8374866dd62940f79ed500817870a19c20"
+    },
+    {
+      "id": "directory-vt",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/VT",
+      "sha256": "789ff67d0b92eb4e46a47886854cee71da0151c6503ab4190a9f6d6bbd82e389"
+    },
+    {
+      "id": "directory-wa",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/WA",
+      "sha256": "e56bfdd182ce724aa3dc2315a1854204f764e25344bf5f9bc3eec8d2523d0bca"
+    },
+    {
+      "id": "directory-wi",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/WI",
+      "sha256": "1976bcc4301b05246baad3efef208159961a63d8edfad7cceff0f96e82cb97d0"
+    },
+    {
+      "id": "directory-wv",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/WV",
+      "sha256": "bbfc257f89764e0c702ae63c27529e1532573b4a11a79afeb6343472ba869fca"
+    },
+    {
+      "id": "directory-wy",
+      "url": "https://cde.ucr.cjis.gov/LATEST/agency/byStateAbbr/WY",
+      "sha256": "9b6e962cc0a54f12300bf460503dde0114d3bbe2c93e9ca199b97d6fba34ce5f"
+    },
+    {
+      "id": "estimates-2023",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/cius-estimations-2023.zip",
+      "sha256": "56acf7211aa60be6bf071654bb612a6b67c9cf636f2ea5ad2c3a35f6599a1328"
+    },
+    {
+      "id": "monthly-2022",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files/reta/reta-2022.zip",
+      "sha256": "57a2b2b8423f2672e23bdfc444f034bb8725ba1dbb93317420aef9aed904447b"
+    },
+    {
+      "id": "monthly-2023",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files/reta/reta-2023.zip",
+      "sha256": "6576e5cde9855356f82340d5bec91b32c288371f078c57cdd420ed8a657a1b7c"
+    },
+    {
+      "id": "monthly-2024",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files/reta/reta-2024.zip",
+      "sha256": "07cfa4bacf97f293e1f6b750ab66297a163985e0e859cfbd26af4e0fed6afd79"
+    },
+    {
+      "id": "monthly-2025",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=master_files/reta/reta-2025.zip",
+      "sha256": "526cbb9f58e7d7659d93f529809c3ac2b5e3c20a849bb3b2422375aa7963590a"
+    },
+    {
+      "id": "states",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/srs/estimated_crimes_1979_2025.csv",
+      "sha256": "e7bf3de96b21d00fc10e9d60fee4d8257cba0a095ce5c5fc992047d46fb76486"
+    },
+    {
+      "id": "tables-2022",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2022/offenses-known-to-le-2022.zip",
+      "sha256": "07a3db2f220c2b360f419a489ec7c46881dae1c3bbecc2cc92cb41f7a990e139"
+    },
+    {
+      "id": "tables-2023",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2023/offenses-known-to-le-2023.zip",
+      "sha256": "90f78b9da2ea01098fa82f87b4122adb5c0e51e6b3891aeb448f1aaa64de0b55"
+    },
+    {
+      "id": "tables-2024",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2024/offenses-known-to-le-2024.zip",
+      "sha256": "b4b313899455e9ae27737890f2d8178662f44e3068d63c990dcb316d0ceea7b3"
+    },
+    {
+      "id": "tables-2025",
+      "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/offenses-known-to-le-2025.zip",
+      "sha256": "f7d4539bd64e31140ac1395b34eef45714449b0efab197f4fd85fb92a61dbd4b"
+    }
+  ],
+  "totals": [
+    {
+      "says": "FBI state estimate of violent crime",
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "cell": "E2438",
+      "as_printed": "22715",
+      "adds_up": {
+        "place": "wa",
+        "period": "2025",
+        "measure": "estimated_violent"
+      }
+    },
+    {
+      "says": "FBI state estimate of property crime",
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "cell": "K2438",
+      "as_printed": "158005",
+      "adds_up": {
+        "place": "wa",
+        "period": "2025",
+        "measure": "estimated_property"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "place": "ak",
+      "period": "2022",
+      "measure": "estimated_violent",
+      "category": "",
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "cell": "E2236",
+      "as_printed": "5627"
+    },
+    {
+      "place": "ak",
+      "period": "2022",
+      "measure": "estimated_property",
+      "category": "",
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "cell": "K2236",
+      "as_printed": "13311"
+    },
+    {
+      "place": "nd",
+      "period": "2022",
+      "measure": "estimated_violent",
+      "category": "",
+      "doc": "estimates-2023",
+      "sheet": "23tbl04",
+      "cell": "D85",
+      "as_printed": "2226",
+      "file": "Table_4_Crime_in_the_United_States_by_Region_Geographic_Division_and_State_2022-2023.xlsx"
+    },
+    {
+      "place": "nd",
+      "period": "2022",
+      "measure": "estimated_property",
+      "category": "",
+      "doc": "estimates-2023",
+      "sheet": "23tbl04",
+      "cell": "N85",
+      "as_printed": "15646",
+      "file": "Table_4_Crime_in_the_United_States_by_Region_Geographic_Division_and_State_2022-2023.xlsx"
+    },
+    {
+      "place": "ca",
+      "period": "2023",
+      "measure": "estimated_violent",
+      "category": "",
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "cell": "E2291",
+      "as_printed": "198715"
+    },
+    {
+      "place": "ca",
+      "period": "2023",
+      "measure": "estimated_property",
+      "category": "",
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "cell": "K2291",
+      "as_printed": "911797"
+    },
+    {
+      "place": "wa/seattle",
+      "period": "2022",
+      "measure": "police_violent",
+      "category": "",
+      "doc": "tables-2022",
+      "sheet": "22tbl08",
+      "cell": "D7535",
+      "as_printed": "6115",
+      "file": "Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2022.xlsx",
+      "ori": "WASPD0000"
+    },
+    {
+      "place": "wa/seattle",
+      "period": "2022",
+      "measure": "police_property",
+      "category": "",
+      "doc": "tables-2022",
+      "sheet": "22tbl08",
+      "cell": "I7535",
+      "as_printed": "41745",
+      "file": "Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2022.xlsx",
+      "ori": "WASPD0000"
+    },
+    {
+      "place": "wa/ritzville",
+      "period": "2023",
+      "measure": "police_violent",
+      "category": "",
+      "doc": "tables-2023",
+      "sheet": "23tbl08",
+      "cell": "D8013",
+      "as_printed": "5",
+      "file": "Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2023.xlsx",
+      "ori": "WA0010200"
+    },
+    {
+      "place": "wa/ritzville",
+      "period": "2023",
+      "measure": "police_property",
+      "category": "",
+      "doc": "tables-2023",
+      "sheet": "23tbl08",
+      "cell": "I8013",
+      "as_printed": "82",
+      "file": "Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2023.xlsx",
+      "ori": "WA0010200"
+    },
+    {
+      "place": "ca/los-angeles",
+      "period": "2024",
+      "measure": "police_violent",
+      "category": "",
+      "doc": "tables-2024",
+      "sheet": "24tbl08",
+      "cell": "D792",
+      "as_printed": "27656",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2024.xlsx",
+      "ori": "CA0194200"
+    },
+    {
+      "place": "ca/los-angeles",
+      "period": "2024",
+      "measure": "police_property",
+      "category": "",
+      "doc": "tables-2024",
+      "sheet": "24tbl08",
+      "cell": "I792",
+      "as_printed": "56335",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2024.xlsx",
+      "ori": "CA0194200"
+    },
+    {
+      "place": "wa/king-county",
+      "period": "2024",
+      "measure": "sheriff_violent",
+      "category": "",
+      "doc": "tables-2024",
+      "sheet": "24tbl10",
+      "cell": "D2303",
+      "as_printed": "490",
+      "file": "CIUS_Table_10_Offenses_Known_to_Law_Enforcement_by_State_by_Metropolitan_and_Nonmetropolitan_Counties_2024.xlsx",
+      "ori": "WA0170000"
+    },
+    {
+      "place": "wa/king-county",
+      "period": "2024",
+      "measure": "sheriff_property",
+      "category": "",
+      "doc": "tables-2024",
+      "sheet": "24tbl10",
+      "cell": "I2303",
+      "as_printed": "3374",
+      "file": "CIUS_Table_10_Offenses_Known_to_Law_Enforcement_by_State_by_Metropolitan_and_Nonmetropolitan_Counties_2024.xlsx",
+      "ori": "WA0170000"
+    },
+    {
+      "place": "al/abbeville",
+      "period": "2025",
+      "measure": "police_violent",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "D5",
+      "as_printed": "4",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "AL0370100"
+    },
+    {
+      "place": "al/abbeville",
+      "period": "2025",
+      "measure": "police_property",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "I5",
+      "as_printed": "43",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "AL0370100"
+    },
+    {
+      "place": "ma/brookline-town",
+      "period": "2025",
+      "measure": "police_violent",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "D3036",
+      "as_printed": "79",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "MA0110400"
+    },
+    {
+      "place": "ma/brookline-town",
+      "period": "2025",
+      "measure": "police_property",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "I3036",
+      "as_printed": "463",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "MA0110400"
+    },
+    {
+      "place": "ny/buffalo",
+      "period": "2025",
+      "measure": "police_violent",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "D5160",
+      "as_printed": "2016",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "NY0140100"
+    },
+    {
+      "place": "ny/buffalo",
+      "period": "2025",
+      "measure": "police_property",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "I5160",
+      "as_printed": "9336",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "NY0140100"
+    },
+    {
+      "place": "wa/ritzville",
+      "period": "2025",
+      "measure": "police_violent",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "D8620",
+      "as_printed": "5",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "WA0010200"
+    },
+    {
+      "place": "wa/ritzville",
+      "period": "2025",
+      "measure": "police_property",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "I8620",
+      "as_printed": "30",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "WA0010200"
+    },
+    {
+      "place": "wa/seattle",
+      "period": "2025",
+      "measure": "police_violent",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "D8625",
+      "as_printed": "5530",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "WASPD0000"
+    },
+    {
+      "place": "wa/seattle",
+      "period": "2025",
+      "measure": "police_property",
+      "category": "",
+      "doc": "tables-2025",
+      "sheet": "25tbl08",
+      "cell": "I8625",
+      "as_printed": "34981",
+      "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "ori": "WASPD0000"
+    }
+  ],
+  "replay": [
+    {
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "id_column": "state_name",
+      "matches": "name",
+      "kind": "state",
+      "places": {
+        "District of Columbia4": "dc",
+        "Florida3": "fl",
+        "North Dakota3": "nd"
+      },
+      "where": {
+        "year": "2022"
+      },
+      "period": "2022",
+      "columns": {
+        "estimated_violent": "violent_crime",
+        "estimated_property": "property_crime"
+      }
+    },
+    {
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "id_column": "state_name",
+      "matches": "name",
+      "kind": "state",
+      "places": {
+        "District of Columbia4": "dc",
+        "Florida3": "fl",
+        "North Dakota3": "nd"
+      },
+      "where": {
+        "year": "2023"
+      },
+      "period": "2023",
+      "columns": {
+        "estimated_violent": "violent_crime",
+        "estimated_property": "property_crime"
+      }
+    },
+    {
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "id_column": "state_name",
+      "matches": "name",
+      "kind": "state",
+      "places": {
+        "District of Columbia4": "dc",
+        "Florida3": "fl",
+        "North Dakota3": "nd"
+      },
+      "where": {
+        "year": "2024"
+      },
+      "period": "2024",
+      "columns": {
+        "estimated_violent": "violent_crime",
+        "estimated_property": "property_crime"
+      }
+    },
+    {
+      "doc": "states",
+      "sheet": "estimated_crimes_1979_2025",
+      "id_column": "state_name",
+      "matches": "name",
+      "kind": "state",
+      "places": {
+        "District of Columbia4": "dc",
+        "Florida3": "fl",
+        "North Dakota3": "nd"
+      },
+      "where": {
+        "year": "2025"
+      },
+      "period": "2025",
+      "columns": {
+        "estimated_violent": "violent_crime",
+        "estimated_property": "property_crime"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+/* The pictures people see when an address is pasted into a message: the country at night, a state, or a place. */
+import sharp from 'sharp';
+import { dots, states } from '../country/db.ts';
+import { litHeadline } from '../country/lit.ts';
+import { FRAME, lights, nightFile, statePath } from '../country/map.ts';
+import { mapOf } from '../country/near.ts';
+import { num } from '../country/words.ts';
+import { balance, besley, franklin, shape } from './lettering.ts';
+
+const W = 1200, H = 630, EDGE = 56, NIGHT = '#10231a', INK = '#e4eedf', QUIET = '#aac0b0', LAMP = '#ffe29a';
+const png = (svg: string) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">${svg}</svg>`)).png({ palette: true, colours: 128, compressionLevel: 9 }).toBuffer();
+const name = shape('civic.sh', EDGE, 74, { font: besley[900], size: 36, color: INK, tracking: -0.035 });
+
+/** A light line and a heavy line, as large as fits, from `top` down. */
+function lines(question: string, answer: string, top: number, width: number, height: number, most = 78): string {
+  for (let size = most; ; size -= 2) {
+    const q = { font: besley[400], size, color: INK, tracking: -0.026 }, set = [[{ text: question, style: q }], [{ text: answer, style: { ...q, font: besley[800] } }]].flatMap((b) => balance(b, width));
+    if (set.length * size * 1.06 > height && size > 26) continue;
+    return set.map((line, i) => { let x = EDGE; return line.map((w) => { x += w.space; const out = shape(w.text, x, top + size * 0.92 + i * size * 1.06, w.style); x += w.width; return out; }).join(''); }).join('');
+  }
+}
+
+let map: Promise<string> | undefined;
+/** The map as pixels, once, because every state's picture and the home page's use it. */
+const country = () => (map ??= (async () => {
+  const wide = 900, high = Math.round((wide * FRAME[3]) / FRAME[2]), [off, on] = await Promise.all([lights(dots(), false), lights(dots(), true)]);
+  const shapes = states().map((s) => `<path d="${statePath(s.id)}" fill="${s.lit / s.all > 0.3 ? '#4d4c2b' : '#162d21'}" stroke="${s.lit ? LAMP : '#3d5a49'}" stroke-width="${s.lit ? 1.6 : 0.8}"/>`).join('');
+  const base = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FRAME.join(' ')}" width="${wide * 2}" height="${high * 2}">${shapes}</svg>`)).toBuffer();
+  const [a, b] = await Promise.all([off, on].map((p) => sharp(p).resize(wide * 2, high * 2).toBuffer()));
+  /* Two passes, because sharp makes a picture smaller before it lays anything on top. */
+  const whole = await sharp(await sharp(base).resize(wide * 2, high * 2).png().toBuffer()).composite([{ input: a }, { input: b }]).png().toBuffer();
+  return (await sharp(whole).resize(wide, high).png().toBuffer()).toString('base64');
+})());
+
+export async function countryPicture(question = 'Every light is a government.', answer = litHeadline(states())): Promise<Buffer> {
+  return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/><image x="450" y="104" width="746" height="440" href="data:image/png;base64,${await country()}"/>${name}${lines(question, answer, 158, 420, 400, 58)}`);
+}
+
+export async function statePicture(id: string): Promise<Buffer> {
+  const s = states().find((x) => x.id === id)!, m = mapOf(id), high = 560, wide = Math.min(640, (high * m.width) / m.height), tall = (wide * m.height) / m.width;
+  const inner = nightFile(m).replace(/^<svg [^>]*>/, `<svg x="${W - wide - 24}" y="${(H - tall) / 2}" width="${wide}" height="${tall}" viewBox="0 0 ${m.width} ${m.height}">`);
+  const count = shape(s.lit ? `${num(s.lit)} of ${num(s.all)} governments are on` : `${num(s.all)} ${s.all === 1 ? 'government' : 'governments'}, all waiting`, EDGE, H - 52, { font: franklin[500], size: 25, color: QUIET });
+  return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/>${inner}${name}${lines(s.name + '.', s.lit * 4 >= s.all * 3 ? 'The lights are on.' : s.lit ? 'Some lights are on.' : 'Turn on the lights.', 150, W - wide - EDGE - 60, 330, 84)}${count}`);
+}

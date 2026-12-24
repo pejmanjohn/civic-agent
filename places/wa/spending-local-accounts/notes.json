@@ -1,0 +1,26 @@
+[
+  {
+    "category": "Multimodal transportation for counties",
+    "kind": "moved",
+    "note": "Grant reported $6.54 million here and no county fuel tax line. In 2023 it reported $307,175 here and $6.38 million in fuel tax. A coding change is possible. The amounts remain as filed.",
+    "period": "2024",
+    "place": "wa/grant-county",
+    "measure": "local_shared_state"
+  },
+  {
+    "category": "Multimodal transportation for cities",
+    "kind": "other",
+    "note": "Olympia reported $3.32 million, between years with less than $74,000 each. The reason is unknown.",
+    "period": "2023",
+    "place": "wa/olympia",
+    "measure": "local_shared_state"
+  },
+  {
+    "category": "Multimodal transportation for cities",
+    "kind": "other",
+    "note": "Sumner reported $1.47 million, between years with less than $21,000 each. The reason is unknown.",
+    "period": "2021",
+    "place": "wa/sumner",
+    "measure": "local_shared_state"
+  }
+]

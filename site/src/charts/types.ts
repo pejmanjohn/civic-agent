@@ -1,4 +1,4 @@
-/* The shape every chart takes. It is the shape in pipeline/answers.py plus a few
+/* The shape every chart takes. It is the shape in engine/answers.py plus a few
    optional fields, so a chart from an answer file can be drawn as it is. */
 import type { Unit } from '../lib/format.ts';
 

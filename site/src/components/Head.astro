@@ -3,8 +3,8 @@
 import besley from '@fontsource-variable/besley/files/besley-latin-wght-normal.woff2?url';
 import franklin from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
 import { site } from '../../site.config.ts';
-interface Props { title?: string; description: string; path: string; image?: string; imageAlt?: string; listed?: boolean; /** Runs under the phone's own bars. */ full?: boolean }
-const { title, description, path, image = '/share/home.png', imageAlt = `${site.name}. ${site.tagline}`, listed = true, full = false } = Astro.props;
+interface Props { title?: string; description: string; path: string; image?: string; imageAlt?: string; listed?: boolean; /** Runs under the phone's own bars. */ full?: boolean; /** On the night ground in both themes. */ night?: boolean }
+const { title, description, path, image = '/share/home.png', imageAlt = `${site.name}. ${site.tagline}`, listed = true, full = false, night = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline.replace(/\.$/, '')}`;
 const address = site.address + (path === '/' ? '/' : path);
 ---
@@ -17,8 +17,8 @@ const address = site.address + (path === '/' ? '/' : path);
 <link rel="preload" href={franklin} as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/share/icon.png" />
-<meta name="theme-color" content="#dfe9da" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#153025" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content={night ? '#10231a' : '#dfe9da'} media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content={night ? '#0c1f17' : '#153025'} media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content={path === '/' ? 'website' : 'article'} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:title" content={title ?? site.name} />

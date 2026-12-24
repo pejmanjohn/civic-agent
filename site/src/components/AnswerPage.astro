@@ -24,7 +24,7 @@ import StoryCard from './StoryCard.astro';
 import StoryLink from './StoryLink.astro';
 import YourPlace from './YourPlace.astro';
 interface Props { a: Answer; path?: string; listed?: boolean }
-const { a, path = `/answers/${a.slug}`, listed = true } = Astro.props;
+const { a, path = `/wa/answers/${a.slug}`, listed = true } = Astro.props;
 
 const text = answerText(a), { lead, rows, deep } = arrange(a), intro = lead.section.items.some((i) => 'text' in i);
 const places = Object.values(a.places ?? {}).flatMap((p) => p.chart.source_ids ?? []);
@@ -123,7 +123,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
     <div class="split">
       <h3>The numbers</h3>
       <ul class="rows open outside">
-        {used.map((s) => <li><a href={s.url}>{s.title}</a><span class="note">{s.publisher}. Data through {dateWords(s.data_through)}. We copied it on {dateWords(s.retrieved_at)}. <a href={`/sources/${s.id}`}>What it covers</a></span></li>)}
+        {used.map((s) => <li><a href={s.url}>{s.title}</a><span class="note">{s.publisher}. Data through {dateWords(s.data_through)}. We copied it on {dateWords(s.retrieved_at)}. <a href={`/${s.id}`}>What it covers</a></span></li>)}
       </ul>
       {elsewhere.length > 0 && <><h3>What the numbers cannot show by themselves</h3>
       <ul class="rows open outside">

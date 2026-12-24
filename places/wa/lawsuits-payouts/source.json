@@ -1,0 +1,68 @@
+{
+  "covers": "Settlements and court judgments paid on tort claims against state agencies, July 2005 through June 2026, and the cost of defending the state. Fourteen yearly reports. Includes claims against the state ferries.",
+  "data_through": "2026-06",
+  "index_url": "https://des.wa.gov/about/publications-reports",
+  "leaves_out": "The University of Washington. Refunds from insurers, which are not subtracted. How many claims were paid, and separate amounts for settlements and for judgments. Each report names only the four or five agencies with the largest amounts.",
+  "publisher": "Washington Department of Enterprise Services, Office of Risk Management",
+  "title": "Tort Claim Indemnity Payout Analysis, fiscal years 2013 through 2026",
+  "url": "https://des.wa.gov/sites/default/files/2026-10/2026-indemnity-payout-analysis-report.pdf",
+  "retrieved": "2026-12-23",
+  "updates": "Yearly, between August and October. Each report restates the previous seven years.",
+  "publications": [
+    "https://des.wa.gov/sites/default/files/2022-06/FY2013TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2014TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2015TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2016TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2017TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2018TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2019TortClaimIndemnityPayoutAnalysisW-Graphs.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/Fiscal%2520Year%25202020.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY21TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2023-04/FY22TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2023-09/FY23TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2024-10/2024-tort-claim-indemnity-payout-analysis.pdf",
+    "https://des.wa.gov/sites/default/files/2025-10/2025-tort-claim-indemnity-payout-analysis.pdf",
+    "https://des.wa.gov/sites/default/files/2026-10/2026-indemnity-payout-analysis-report.pdf"
+  ],
+  "measures": {
+    "lawsuit_payouts": {
+      "basis": "payment",
+      "definition": "What the state paid to settle tort claims or satisfy court judgments, by the agency the claim was about. A tort claim says the state caused harm. The reports call these payments indemnity.",
+      "label": "Settlements and judgments paid",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts",
+      "full_definition": "What the state paid to settle tort claims or satisfy court judgments, by the agency the claim was about. A tort claim says the state caused harm. The reports call these payments indemnity. Includes claims settled without a lawsuit. Does not include the state's defense costs. Money that insurers later paid back is not subtracted. Do not add it to agency payments into the self-insurance account, which is the fund that pays these claims. All other agencies is the total less the agencies named that year, so its members change from year to year."
+    },
+    "lawsuit_payouts_by_size": {
+      "basis": "payment",
+      "definition": "The same payouts split by whether an incident cost more or less than $100,000. One incident can lead to several claims.",
+      "label": "Settlements and judgments paid, by size",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_payouts_employment": {
+      "basis": "payment",
+      "definition": "The part of the payouts that went to employment claims. Already included in settlements and judgments paid.",
+      "label": "Settlements and judgments paid on employment claims",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_defense_costs": {
+      "basis": "payment",
+      "definition": "Attorney General's Office costs plus outside lawyers hired as special assistant attorneys general. Separate from payouts.",
+      "label": "Cost of defending the state against tort claims",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts",
+      "full_definition": "Attorney General's Office costs plus outside lawyers hired as special assistant attorneys general. Separate from payouts. Do not add it to agency payments into the self-insurance account, which is the fund that pays these claims."
+    }
+  },
+  "records": [
+    "lawsuits"
+  ],
+  "beside": "Alongside wa/lawsuits-claims, this source covers tort Claim Indemnity Payout Analysis, fiscal years 2013 through 2026.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_lawsuit_payouts, extract.py."
+}

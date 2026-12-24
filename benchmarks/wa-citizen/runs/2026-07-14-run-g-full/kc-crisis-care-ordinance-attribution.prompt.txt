@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: The county council raised the sales tax for those crisis care centers - which ordinance was that, who voted for it, and what exactly does the money fund?

@@ -1,4 +1,4 @@
-/* A story: a page's answer told in slides. pipeline/story.py reads it from story.md and checks it. */
+/* A story: a page's answer told in slides. engine/story.py reads it from story.md and checks it. */
 
 import type { Chart } from '../charts/index.ts';
 

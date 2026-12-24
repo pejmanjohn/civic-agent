@@ -12,8 +12,8 @@ const shown = [...new Set([0, story.picture, last])];
 <div class="pass">
   <h2 class="qa m"><span class="a">See it as a story</span></h2>
   <p>The short version, in {story.slides.length} slides you can send to someone.</p>
-  <a class="three" href={`/stories/${a.slug}`} aria-label={`See this answer in ${story.slides.length} slides`}>{shown.map((i) => <span set:html={drawSlide(a, story, i, 'still')} />)}</a>
-  <a class="btn" href={`/stories/${a.slug}`}>Start</a>
+  <a class="three" href={`/wa/stories/${a.slug}`} aria-label={`See this answer in ${story.slides.length} slides`}>{shown.map((i) => <span set:html={drawSlide(a, story, i, 'still')} />)}</a>
+  <a class="btn" href={`/wa/stories/${a.slug}`}>Start</a>
   {video.filmed && <a class="keep" data-keep href={`/video/${video.name}`} download={`civic.sh ${a.slug}.mp4`}><span>Download the video</span></a>}
 </div>
 <script>

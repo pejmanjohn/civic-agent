@@ -1,0 +1,42 @@
+{
+  "covers": "Money coming into school building funds statewide each school year since 2011-12, by where it came from.",
+  "data_through": "2025-26",
+  "leaves_out": "Amounts by district, and what each project cost. Property taxes that repay bonds are in another fund. State money includes grants other than construction help.",
+  "publisher": "Washington Office of Superintendent of Public Instruction (OSPI)",
+  "reports": [
+    "https://ospi.k12.wa.us/sites/default/files/2023-08/1516section2full.pdf",
+    "https://ospi.k12.wa.us/sites/default/files/2023-08/financialreportingsummary21-22sectiontwo.pdf",
+    "https://ospi.k12.wa.us/sites/default/files/2025-12/24-25-f-196-section-2-posting.pdf",
+    "https://ospi.k12.wa.us/sites/default/files/2026-12/budgetary-comparisons-25-26.xlsx"
+  ],
+  "title": "Where money for school buildings comes from",
+  "url": "https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/financial-reporting-summary",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly, in December",
+  "measures": {
+    "school_building_money": {
+      "basis": "filed_actual",
+      "definition": "Money that came into the capital projects funds of all school districts, charter schools and tribal compact schools. The fund pays for land, new schools, major repairs and technology.",
+      "label": "Money for school buildings",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "schools",
+      "full_definition": "Money that came into the capital projects funds of all school districts, charter schools and tribal compact schools. The fund pays for land, new schools, major repairs and technology. Bond sales are what districts borrowed. Local covers property tax from building levies, interest, developer fees and gifts. State is mostly construction help and includes other state grants. Other includes transfers from a district's own funds. Leaves out the property taxes that pay bonds back, which go to a separate fund."
+    },
+    "school_building_taxes": {
+      "basis": "filed_actual",
+      "definition": "Line 1000 of the capital projects fund. Mostly property tax from voter-approved building and technology levies. Part of the local money in school_building_money, so never add the two.",
+      "label": "Local taxes paid straight into building funds",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "schools",
+      "full_definition": "Line 1000 of the capital projects fund. Mostly property tax from voter-approved building and technology levies. Part of the local money in school_building_money, so never add the two. The 2025-26 report does not show it separately."
+    }
+  },
+  "records": [
+    "budget",
+    "taxes"
+  ],
+  "beside": "Alongside wa/budget-health, this source covers where money for school buildings comes from.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_building_money, extract.py."
+}

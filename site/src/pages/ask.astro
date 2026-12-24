@@ -1,0 +1,179 @@
+---
+/* How to add this data to an AI agent you already use. The steps were read from each company's own help
+   page on the day in CHECKED. Read them again before changing a word, because the buttons move.
+   The questions were each run against the server's tools. */
+import { mcpUrl, site } from '../../site.config.ts';
+import QA from '../components/QA.astro';
+import { sources } from '../data.ts';
+import Page from '../layouts/Page.astro';
+import { dateWords, words } from '../lib/format.ts';
+
+const CHECKED = dateWords('2026-12-23'), count = words(sources().length, 'count'), copied = dateWords(sources().map((s) => s.retrieved_at).sort().at(-1)!);
+const apps: { id: string; name: string; where: string; steps: string[]; know: string[]; help: { href: string; label: string } }[] = [
+  {
+    id: 'claude', name: 'Claude', where: 'On the web or in the desktop app',
+    steps: [
+      'Open your connectors page, at <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>.',
+      'Click <b>+ Add</b>, then <b>Add custom connector</b>.',
+      'Paste the address and click <b>Continue</b>.',
+      'Under <b>Sign-in method</b>, choose <b>No sign-in</b>. Then click <b>Add</b>.',
+      'In a chat, click the <b>+</b> button, choose <b>Connectors</b> and turn it on.',
+    ],
+    know: ['The free plan allows one custom connector.', 'On a Team or Enterprise plan, an owner has to add it first.', 'Once you add it, it also shows up in the phone app.'],
+    help: { href: 'https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp', label: "Claude's help page" },
+  },
+  {
+    id: 'chatgpt', name: 'ChatGPT', where: 'On the web only',
+    steps: [
+      'Open <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>.',
+      'Click the plus button, then <b>Add custom MCP server</b>.',
+      'Type a name. Under <b>Connection</b>, paste the address as the server URL. For sign-in, choose <b>No authentication</b>.',
+      'Read the warning, tick <b>I understand and want to continue</b>, and click <b>Create as a plugin</b>.',
+      'Install it and start a new chat. Type <b>@</b> and pick it from the list.',
+    ],
+    know: ['OpenAI says this works on Business, Enterprise and Edu plans. Its help page does not say either way about personal plans.', 'If you do not see the button, your plan or your workspace may not allow it.'],
+    help: { href: 'https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt', label: "ChatGPT's help page" },
+  },
+];
+const others = [
+  { name: 'Gemini', says: 'On a computer, open Settings, then Connected Apps. Paste the address under “Custom apps” and click Next. Then type @ in a chat to pick it. Google limits this to adults in the United States who use English and a personal account.', href: 'https://support.google.com/gemini/answer/17209137?hl=en&co=GENIE.Platform%3DDesktop', label: "Google's help page" },
+  { name: 'Perplexity', says: 'Click Plugins, then “Add custom” and “Add MCP connector.” Choose Remote and paste the address. Under Advanced, set Authentication to None.', href: 'https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors', label: "Perplexity's help page" },
+  { name: 'Claude Code', says: 'Run the command below. Then type /mcp to check that it is connected.', code: `claude mcp add --transport http civic ${mcpUrl}`, href: 'https://code.claude.com/docs/en/mcp', label: "Claude Code's guide" },
+  { name: 'Anything else', says: 'It works with any agent that can connect to a remote MCP server over HTTP. There is no key and no sign-in. Eight tools should appear.' },
+];
+/* Each was run against the tools of the server before it was put here. */
+const ask = [
+  { about: 'Your town, wherever it is', list: [
+    'What is known about Boise, Idaho, and what is missing?',
+    'What did Portland, Oregon spend on police for each resident, next to Vancouver, Washington?',
+    'How many governments are there in my county, and which one runs the jail?',
+  ] },
+  { about: 'A city or county in Washington', list: [
+    'What did Yakima spend on police per resident in 2024, next to Kennewick, Everett and Renton?',
+    'Which counties’ police and sheriff spending per resident rose the most from 2019 to 2024? Tell me about any warnings.',
+    'How has the property tax that Spokane bills changed each year since 2002?',
+  ] },
+  { about: 'Schools', list: [
+    'Which school districts with at least 5,000 students spend the most per student?',
+    'How much did the Bellingham school district have in savings at the end of each year since 2013-14?',
+    'Which school districts with at least 1,000 students lost the largest share of them since 2019-20?',
+  ] },
+  { about: 'Who the state pays', list: [
+    'How much did Molina, Community Health Plan, UnitedHealthcare, Coordinated Care and Wellpoint each get from the state every year since FY2014?',
+    'Who got the most from the Department of Transportation for highway construction in FY2026?',
+    'Which agencies used the U.S. Bank purchasing card program the most?',
+  ] },
+  { about: 'The state budget', list: [
+    'Show the legislative staff’s projected balance and rainy day fund for each year through 2031.',
+    'How has the public schools share of the state operating budget changed since 2013-15?',
+    'How has state debt per resident changed since FY2008, and how much of the legal limit on debt payments is used?',
+  ] },
+];
+---
+<Page title="Ask your own AI" path="/ask" description={`Add ${site.name} to Claude, ChatGPT or another AI agent and ask your own questions about any government in the United States. Free, with no key and no sign-in.`}>
+  <section class="wrap top" aria-labelledby="use-h">
+    <QA as="h1" id="use-h" size="big" question="Want to ask your own question?" answer="Give these records to the AI you already use." />
+    <div class="split under">
+      <p class="dek">This site has no chat box and runs no AI. Every answer here was worked out ahead of time and checked. But you can connect the same records to your own AI agent. It can look things up, compare places and do the math for you. For a place nobody has added yet, it says what national records know, and what is missing. It is free. There is no key and no sign-in.</p>
+      <div>
+        <p class="label" id="addr-h">The address to add</p>
+        <div class="address"><span id="address" tabindex="0" role="region" aria-labelledby="addr-h">{mcpUrl}</span><button class="btn" type="button" data-copy="#address" aria-label="Copy the address"><span data-words>Copy</span></button></div>
+        <p class="note">It only works inside an AI agent. If you open it in a browser, you will see an error.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="add-h">
+    <h2 class="sr" id="add-h">How to add it</h2>
+    <div class="stories">
+      {apps.map((app) => (
+        <article class="story s6" id={app.id}>
+          <h3 class="qa m"><span class="q">In</span> <span class="a">{app.name}</span></h3>
+          <p class="note">{app.where}</p>
+          <ol class="steps">{app.steps.map((s) => <li><span set:html={s} /></li>)}</ol>
+          <ul class="know">{app.know.map((k) => <li>{k}</li>)}</ul>
+          <p class="note"><a href={app.help.href}>{app.help.label}</a>, read on {CHECKED}</p>
+        </article>
+      ))}
+      <article class="story s12 split">
+        <div>
+          <h3 class="qa m"><span class="q">In</span> <span class="a">something else</span></h3>
+          <p class="note gap">Buttons move and names change. If a step does not match what you see, open the help page. We have tried this data in Claude. We have read the steps for the others but have not tried them all.</p>
+        </div>
+        <dl class="rows facts">
+          {others.map((o) => <div><dt>{o.name}</dt><dd>{o.says}{o.code && <><code id="command" tabindex="0">{o.code}</code><button class="plain" type="button" data-copy="#command">Copy the command</button></>}{o.href && <span class="note"><a href={o.href}>{o.label}</a>, read on {CHECKED}</span>}</dd></div>)}
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="slab" aria-labelledby="ask-h">
+    <div class="wrap">
+      <QA id="ask-h" size="l" question="What should you ask?" answer="Try one of these. Then change the place or the year." />
+      <div class="groups">
+        {ask.map((g) => (
+          <div class="try">
+            <h3>{g.about}</h3>
+            <ul>{g.list.map((q) => <li><span>{q}</span><button type="button" data-copy={q} aria-label={`Copy the question: ${q}`}><span data-words>Copy</span></button></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stories">
+    <section class="story s6">
+      <h2 class="qa m"><span class="q">What is it good at?</span> <span class="a">Looking things up and adding them up.</span></h2>
+      <ul class="rows">
+        <li>Finding one figure for any city, county, school district or state, with its source and its warnings</li>
+        <li>Comparing a few places in the same year, per resident or per student</li>
+        <li>Ranking places by an amount or by how much it changed</li>
+        <li>Adding up state payments by recipient, agency, purpose and year</li>
+        <li>Telling you what is missing, and where the official record is when we know</li>
+      </ul>
+    </section>
+    <section class="story s6">
+      <h2 class="qa m"><span class="q">What can't it do?</span> <span class="a">Anything that is not in these records.</span></h2>
+      <ul class="rows">
+        <li>A town’s budget, votes or contracts, until somebody <a href="/build">adds them</a></li>
+        <li>One person's pay, or anything about a private person</li>
+        <li>Anything newer than {copied}, when we last copied Washington’s {count} sources</li>
+        <li>The reason something happened. The records show amounts, not reasons.</li>
+      </ul>
+    </section>
+    <section class="story s12 split">
+      <h2 class="qa m"><span class="q">Can you trust what it says?</span> <span class="a">Check it. Your AI can still make mistakes.</span></h2>
+      <div>
+        <p class="dek">The figures come from us, but your AI chooses which ones to look up and how to explain them. Ask it which source and year each number came from. It gets a link to the page on this site or to the official record, so you can look for yourself.</p>
+        <p class="dek">Be careful when it compares two years or two places. A city can move a cost from one line to another. We attach a warning when we know about it, so ask your AI whether there were any.</p>
+        <p class="dek">What you type goes to the company that runs your AI. Our server only sees the lookups your AI makes. If it says it has to slow down, wait a minute. We limit how many lookups one user can make, so the server works for everyone.</p>
+        <p class="links"><a class="more" href="/us">National records</a><a class="more" href="/wa/sources">Washington’s sources</a><a class="more" href="/about">How we check them</a></p>
+      </div>
+    </section>
+  </div>
+</Page>
+
+<style>
+  .top { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  .top :global(.qa) { max-width: 18em; }
+  .under { margin-top: clamp(20px, 2.4vw, 34px); align-items: end; }
+  .label { font-weight: 700; margin-bottom: 8px; }
+  .address { display: flex; border: 3px solid var(--ink); background: var(--lift); }
+  .address span[id] { flex: 1; min-width: 0; padding: 0 16px; line-height: 58px; font-size: clamp(16px, 1.7vw, 22px); font-weight: 600; white-space: nowrap; overflow-x: auto; }
+  .address .btn { padding-inline: 24px; }
+  .address + .note { margin-top: 8px; }
+  .steps { counter-reset: s; display: grid; gap: 14px; margin-top: 20px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); }
+  .steps li::before { content: counter(s); font: 800 24px/1.05 var(--head); }
+  .know { margin: 20px 0 12px; padding: 14px 0 0 34px; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 16px; }
+  .gap { margin-top: 12px; }
+  .facts { font-size: 16px; }
+  .facts .note { display: block; margin-top: 4px; }
+  code { display: block; margin-top: 10px; padding: 12px 14px; background: var(--lift); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--col); margin-top: 34px; }
+  .groups .try { margin-top: 0; }
+  .groups h3 { font-size: 17px; }
+  .stories .rows { margin-top: 18px; }
+  @media (max-width: 960px) { .groups { grid-template-columns: minmax(0, 1fr); } .address span[id] { line-height: 52px; padding-inline: 12px; } }
+  @media (max-width: 420px) { .address { flex-wrap: wrap; } .address span[id] { flex-basis: 100%; font-size: 15px; } .address .btn { width: 100%; } }
+</style>

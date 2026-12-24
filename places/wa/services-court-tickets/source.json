@@ -1,0 +1,59 @@
+{
+  "covers": "Traffic infractions filed in district and municipal courts, 2015 to 2025, from the state courts' yearly report and King County District Court's own reports.",
+  "data_through": "2025-12-31",
+  "leaves_out": "Warnings, parking, camera tickets, crimes such as drunk driving, tribal and federal courts, and what each ticket was for. King County District Court's count for 2023 and 2024 was not published.",
+  "publisher": "Washington Courts and King County District Court",
+  "title": "Traffic tickets filed in court",
+  "url": "https://www.courts.wa.gov/caseload/?fa=caseload.showIndex&level=d&freq=a",
+  "urls": {
+    "2015": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2015.pdf",
+    "2016": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2016.pdf",
+    "2017": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2017.pdf",
+    "2018": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2018.pdf",
+    "2019": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2019.pdf",
+    "2020": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2020.pdf",
+    "2021": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2021.pdf",
+    "2022": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2022.pdf",
+    "2023": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2023.pdf",
+    "2024": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2024.pdf",
+    "2025": "https://www.courts.wa.gov/caseload/content/archive/clj/Annual/2025.pdf",
+    "excel": "https://www.courts.wa.gov/caseload/content/edr/clj/annual/RPT01Annual.xlsx",
+    "king2021": "http://cosweb.ci.shoreline.wa.us/uploads/attachments/cmo/councilupdatesattachements/2022/20220311/kcdc.pdf",
+    "king2022": "http://cosweb.ci.shoreline.wa.us/uploads/attachments/cmo/councilupdatesattachements/2023/20230203/kcdcreport.pdf",
+    "king2025": "https://cdn.kingcounty.gov/-/media/king-county/courts/district-court/misc-documents/king-county-district-court-2025-annual-report.pdf"
+  },
+  "retrieved": "2026-12-24",
+  "updates": "Annual",
+  "measures": {
+    "tickets_filed": {
+      "basis": "count",
+      "definition": "Notices of traffic infraction filed in district and municipal courts. Written by officers. Excludes parking, camera tickets and crimes such as drunk driving.",
+      "label": "Traffic tickets filed in court",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "courts",
+      "full_definition": "Notices of traffic infraction filed in district and municipal courts. Written by officers. Excludes parking, camera tickets and crimes such as drunk driving. 2023 and 2024 leave out King County District Court. The two categories add up to the total."
+    },
+    "tickets_filed_by_officer": {
+      "basis": "count",
+      "definition": "City police cases are filed under a city's name. The rest are filed by the State Patrol, sheriffs and other state and county officers. King County is left out because its district court mixes the two.",
+      "label": "Traffic tickets filed outside King County, by who wrote them",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "courts"
+    },
+    "city_tickets_filed": {
+      "basis": "count",
+      "definition": "Traffic infractions a court filed for one city, 2015 and 2025. Leaves out tickets that troopers and deputies wrote there, and cities whose cases went to King County District Court in 2025.",
+      "label": "Traffic tickets filed under a city's name",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "courts"
+    }
+  },
+  "records": [
+    "services"
+  ],
+  "beside": "Alongside wa/services-city-cameras, this source covers traffic tickets filed in court.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source court_tickets, extract.py."
+}

@@ -1,0 +1,258 @@
+---
+/* A school district, charter school or tribal school. Spending per student first, then what stands
+   out, the state average, the money over time, staff, enrollment, savings, property tax and results.
+   A section with no figures is not shown. */
+import type { Chart as Spec } from '../../../charts/index.ts';
+import Chart from '../../../components/Chart.astro';
+import PlaceClose from '../../../components/PlaceClose.astro';
+import PlaceNotes from '../../../components/PlaceNotes.astro';
+import PlaceTax from '../../../components/PlaceTax.astro';
+import QA from '../../../components/QA.astro';
+import Squares from '../../../components/country/Squares.astro';
+import StandsOut from '../../../components/StandsOut.astro';
+import { load } from '../../../data.ts';
+import Page from '../../../layouts/Page.astro';
+import { exact, list, words } from '../../../lib/format.ts';
+import { SCHOOL, moreThanBefore, nextTo, paceChart, spendingBar, topParts, usable, whatChanged, yearNotes } from '../../../lib/placeCharts.ts';
+import { closest, countyWords, gaps, inDollarsOf, others, pageYear, priceIndex, priceNote, rows, shortSchool, table, type SchoolFile } from '../../../lib/placeData.ts';
+import { pageOf, standouts } from '../../../lib/placeStandouts.ts';
+import { results } from '../../../lib/results.ts';
+import type { Part } from '../../../lib/text.ts';
+
+export const getStaticPaths = () => table('schools').rows.map((r) => ({ params: { code: r.slug } }));
+const { code } = Astro.params, school = load<SchoolFile>(`schools/${code}.json`), { name } = school, short = shortSchool(name), last = school.latest_complete_year;
+const all = rows('schools', code!), row = pageYear(all, last), year = row?.year ?? last, now = school.years[year], state = school.statewide, path = `/wa/schools/${code}`;
+const money = (v: number) => words(v, 'usd_per_student'), count = (v: number) => words(v, 'count');
+const kind = { 'School district': { one: 'school district', many: 'school districts', it: 'the district' }, 'Charter school': { one: 'charter school', many: 'charter schools', it: 'the school' }, 'Tribal compact school': { one: 'tribal school', many: 'tribal schools', it: 'the school' } }[school.type]!;
+const types = Object.fromEntries(table('schools').rows.map((r) => [r.slug, load<SchoolFile>(`schools/${r.slug}.json`).type])), alike = row ? others('schools', year).filter((o) => types[o.slug] === school.type) : [];
+
+/* ---------- the answer ---------- */
+const average = state[year]?.spending_per_student, gap = row && average ? Math.round(row.all) - Math.round(average) : 0, closed = row && year !== last;
+const question = closed ? `What did ${name} spend per student?` : `What does ${name} spend per student?`;
+const answer: Part[] = row ? [{ text: money(row.all), n: true }, { text: ` in ${year}${closed ? ', the last year it reported' : ''}. That is ${Math.abs(gap) < 1 ? 'the same as' : `${exact(Math.abs(gap))} ${gap > 0 ? 'more' : 'less'} than`} the state average${closed ? ' that year' : ''}.` }] : [{ text: 'The state has no spending figures for it.' }];
+const plainAnswer = answer.map((p) => p.text).join(''), before = row && all.filter((r) => r.year < year).at(-1);
+const k12 = Object.entries(school.k12_enrollment), lastCount = k12.filter(([, v]) => v.status === 'final').at(-1);
+const cautions = row ? [
+  row.people < 150 ? `With ${count(row.people)} students, one teacher or one bus can move this figure a long way.${before ? ` In ${before.year} it was ${money(before.all)}.` : ''} Small schools cost more per student nearly everywhere.` : '',
+  all.length < 5 ? `The records have only ${all.length} ${all.length === 1 ? 'year' : 'years'} for this school${all.length > 1 ? `, ${all[0].year} to ${all.at(-1)!.year}` : ''}. That is too short to call anything a trend.` : '',
+  closed ? `It has not reported since ${year}, so everything here stops there.` : '',
+] : [];
+const notes = cautions.filter(Boolean);
+
+const found = standouts(school.standouts.filter((f) => f.type !== 'growth' || f.figures.periods.length >= 5), name, school.type, { compare: 'school', slug: code! });
+
+/* ---------- against the state ---------- */
+const drawable = usable(all), end = drawable.at(-1)?.year ?? year, real = (v: number, y: string) => v * inDollarsOf(end, y);
+const own = drawable.map((r) => ({ label: r.year, value: Math.round(real(r.all, r.year)) })), wide = Object.entries(state).filter(([y, s]) => s.spending_per_student && priceIndex()[y] && y >= (drawable[0]?.year ?? '') && y <= end).map(([y, s]) => ({ label: y, value: Math.round(real(s.spending_per_student!, y)) }));
+const gapThen = own.length > 1 ? own[0].value - wide[0].value : 0, gapNow = own.length > 1 ? own.at(-1)!.value - wide.at(-1)!.value : 0, even = (v: number) => Math.abs(v) < 50, wayOf = (v: number) => (v > 0 ? 'more' : 'less');
+const stateAnswer: Part[] = own.length < 2 ? [] : [{ text: 'It spends ' }, { text: even(gapNow) ? 'about the same' : `${exact(Math.abs(gapNow))} ${wayOf(gapNow)}`, n: true }, { text: ` per student. In ${own[0].label} ${even(gapThen) ? 'the two were about even' : even(gapNow) || Math.sign(gapNow) === Math.sign(gapThen) ? `the gap was ${exact(Math.abs(gapThen))}` : `it spent ${exact(Math.abs(gapThen))} ${wayOf(gapThen)}`}, after inflation.` }];
+const against: Spec | undefined = own.length > 1 ? {
+  kind: 'lines', title: `Spending per student in ${end} dollars`, unit: 'usd_per_student', noun: 'School year', lead: short, source_ids: ['wa/spending-schools', 'wa/about-income-and-inflation'],
+  series: [{ name: short, points: own }, { name: 'State average', points: wide }], note: `After inflation. ${priceNote(end)}`.trim(),
+} : undefined;
+
+/* ---------- over time ---------- */
+const pupils = Object.fromEntries(all.map((r) => [r.year, r.people])), totals = drawable.map((r) => ({ year: r.year, amount: school.years[r.year].spending!, provisional: false }));
+/* Three years is a start-up, not a trend. */
+const long = drawable.length >= 5, chart = !long ? undefined : paceChart(totals, pupils, `What ${name} spent each year`, 'Spending', SCHOOL, { note: `This is the general fund, which pays for running schools. It leaves out construction and bond payments. ${priceNote(end)}`.trim() });
+const changed = row && long && whatChanged(all, true, name, SCHOOL), swell = drawable.length > 1 ? drawable.at(-1)!.people / drawable[0].people : 1;
+const timeNotes = [...yearNotes(all, name, last, SCHOOL), swell > 2 || swell < 0.5 ? `Enrollment went from ${count(drawable[0].people)} to ${count(drawable.at(-1)!.people)} over these years, so the first and last years describe very different schools.` : ''].filter(Boolean);
+const near = row ? closest(alike, code!, row.people).map((o) => ({ ...o, name: shortSchool(o.name), href: `/wa/schools/${o.slug}` })) : [], beside = row && nextTo({ name: short, row }, near, true, kind.many.replace('school districts', 'districts'), SCHOOL);
+
+/* ---------- where it goes ---------- */
+const parts = row?.services.filter((s) => s.each > 0) ?? [], teaching = parts.find((s) => s.name === 'Teaching');
+const goes: Spec | undefined = parts.length ? { kind: 'bars', title: `Spending per student by activity, ${year}`, unit: 'usd_per_student', noun: 'Activity', source_ids: ['wa/spending-schools'], series: [{ name: 'Per student', points: topParts(parts.map((s) => ({ name: s.name, each: s.each, more: [`${exact(s.each * row!.people)} in all`] })), 10, (n) => n === 'Teaching') }] } : undefined;
+
+/* ---------- where it comes from ---------- */
+const money_in = (now?.revenue_by_source ?? []).filter((r) => r.amount > 0).sort((a, b) => b.amount - a.amount), topIn = money_in[0], fromAll = money_in.reduce((n, r) => n + r.amount, 0);
+const comes: Spec | undefined = topIn && { kind: 'shares', title: `Where each dollar came from, ${year}`, unit: 'usd', noun: 'Source', source_ids: ['wa/spending-schools'], series: [{ name: 'Money in', points: money_in.map((r) => ({ label: r.name, value: r.amount, highlight: r === topIn })) }] };
+
+/* ---------- staff ---------- */
+const staffed = Object.entries(school.years).filter(([, y]) => y.staff_by_role?.length && y.enrollment), [firstStaff, lastStaff] = [staffed[0], staffed.at(-1)];
+const teachers = lastStaff?.[1].staff_by_role!.find((r) => r.name === 'Teachers'), ratio = teachers && teachers.fte > 0 ? lastStaff![1].enrollment! / teachers.fte : undefined;
+const ROLE: Record<string, string> = { 'Support staff, including aides, drivers and cooks': 'Aides, drivers, cooks and other support', 'Other professional staff, including counselors and nurses': 'Counselors, nurses and other professionals' };
+/* A percent change says little about a handful of jobs, so a small school shows the jobs themselves. */
+const jobs: Spec | undefined = staffed.length > 2 && (firstStaff![1].staff ?? 0) >= 30 ? {
+  kind: 'bars', title: `Change in students and in full-time jobs, ${firstStaff![0]} to ${lastStaff![0]}`, unit: 'percent', plus: true, noun: 'Group', source_ids: ['wa/spending-schools'],
+  series: [{ name: 'Change', points: [
+    { label: 'Students', then: firstStaff![1].enrollment!, now: lastStaff![1].enrollment! },
+    ...lastStaff![1].staff_by_role!.map((r) => ({ label: ROLE[r.name] ?? r.name, then: firstStaff![1].staff_by_role!.find((x) => x.name === r.name)?.fte ?? 0, now: r.fte })),
+  ].filter((p) => p.then >= 1 && p.now > 0).map((p) => ({ label: p.label, value: (p.now / p.then - 1) * 100, sub: `${count(p.then)} to ${count(p.now)}`, highlight: p.label === 'Teachers' })).sort((a, b) => b.value - a.value) }],
+} : undefined;
+const roles: Spec | undefined = !jobs && lastStaff ? { kind: 'bars', title: `Full-time jobs, ${lastStaff[0]}`, unit: 'count', noun: 'Role', source_ids: ['wa/spending-schools'], series: [{ name: 'Jobs', points: lastStaff[1].staff_by_role!.filter((r) => r.fte >= 0.5).sort((a, b) => b.fte - a.fte).map((r) => ({ label: ROLE[r.name] ?? r.name, value: r.fte, highlight: r.name === 'Teachers' })) }] } : undefined;
+
+/* ---------- enrollment ---------- */
+const crowd = k12.filter(([, v]) => v.enrollment > 0), finals = crowd.filter(([, v]) => v.status === 'final'), peak = finals.reduce<(typeof finals)[number] | undefined>((a, b) => (!a || b[1].enrollment > a[1].enrollment ? b : a), undefined), latest = finals.at(-1);
+const enrollment: Spec | undefined = finals.length > 2 ? {
+  kind: 'lines', title: 'K-12 students each school year', unit: 'count', noun: 'School year', source_ids: ['wa/spending-schools'],
+  series: [{ name: 'Students', points: crowd.map(([label, v]) => ({ label, value: Math.round(v.enrollment), ...(v.status === 'final' ? {} : { partial: true, note: 'the year so far' }) })) }],
+  note: 'Full-time equivalent K-12 students. The count used for spending per student is a few percent higher, because it adds preschool special education, Running Start and others.',
+} : undefined;
+const old = latest && latest[0] < last, ago = finals.at(-6), five = latest && ago ? (latest[1].enrollment / ago[1].enrollment - 1) * 100 : 0, below = peak && latest ? (1 - latest[1].enrollment / peak[1].enrollment) * 100 : 0;
+const fromPeak = !peak || peak === latest ? ', to the most in these records.' : below < 1 ? `, and close to its peak in ${peak[0]}.` : `${five > 0 ? ', but still' : ', and'} ${words(below, 'percent')} below its peak of ${count(peak[1].enrollment)} students in ${peak[0]}.`;
+const enrolled: Part[] = !latest ? [] : old || !ago
+  ? [{ text: 'It had ' }, { text: count(latest[1].enrollment), n: true }, { text: ` in ${latest[0]}${old ? ', the last year on record' : ''}.` }]
+  : Math.abs(five) < 1 ? [{ text: 'Neither. It is ' }, { text: 'about the same', n: true }, { text: ` as five years ago${fromPeak}` }]
+  : [{ text: five > 0 ? 'Up ' : 'Down ' }, { text: words(Math.abs(five), 'percent'), n: true }, { text: ` in five years${fromPeak}` }];
+
+/* ---------- savings ---------- */
+const saved = Object.entries(school.years).filter(([, y]) => y.months_covered !== null), balance = saved.at(-1), stateMonths = balance && state[balance[0]]?.months_covered, months = (v: number) => (v < 0.95 ? `${count((v * 365) / 12)} ${Math.round((v * 365) / 12) === 1 ? 'day' : 'days'}` : `${v.toFixed(1).replace(/\.0$/, '')} ${v.toFixed(1) === '1.0' ? 'month' : 'months'}`);
+const savings: Spec | undefined = saved.length > 1 ? {
+  kind: 'columns', title: 'Months of spending its savings could cover at the end of each school year', unit: 'count', noun: 'School year', measure: 'Months', source_ids: ['wa/spending-schools'],
+  series: [{ name: 'Months', points: saved.map(([label, y]) => ({ label, value: y.months_covered!, highlight: label === balance![0], more: [`${y.display.fund_balance} in the general fund`] })) }],
+} : undefined;
+
+/* ---------- results ---------- */
+const doing = results(school, short);
+
+const homeSlug = school.county_slug, jump = [
+  found.items.length && { href: '#stands-out-h', label: 'What stands out' }, against && { href: '#state', label: 'Next to the state' }, chart && { href: '#over-time', label: 'Over time' }, goes && { href: '#where-it-goes', label: 'Where it goes' }, comes && { href: '#where-it-comes-from', label: 'Where it comes from' },
+  lastStaff && { href: '#staff', label: 'Teachers and staff' }, enrollment && { href: '#enrollment', label: 'Enrollment' }, balance && { href: '#savings', label: 'Savings' }, school.type === 'School district' && { href: '#property-tax', label: 'Property tax' }, doing && { href: '#results', label: 'How students are doing' },
+].filter((j) => Boolean(j)) as { href: string; label: string }[];
+const neighbors = table('schools').rows.filter((r) => r.slug !== code && r.county === school.county).flatMap((r) => { const y = rows('schools', r.slug).find((x) => x.year === last); return y ? [{ name: r.name, slug: r.slug, row: y }] : []; }).sort((a, b) => b.row.people - a.row.people);
+---
+<Page title={`${name}: spending, staff and enrollment`} description={`${name} spent ${plainAnswer} See what grew, teachers, enrollment, savings and the local levy.`} path={path} fix={false} bar={row && spendingBar(row, name, SCHOOL)}>
+  <div class="wrap ask">
+    <QA as="h1" size="big" question={question} answer={answer} />
+    <div class="under split">
+      <p class="dek">{kind.one.charAt(0).toUpperCase() + kind.one.slice(1)} in <a href={`/wa/${homeSlug}`}>{countyWords(school.county)}</a>. {row
+        ? <>{count(row.people)} students in {year}, by the count the state uses for these figures. It spent {now.display.spending} in all.</>
+        : <>{lastCount ? `The only figures we have are enrollment counts, the last of them ${count(lastCount[1].enrollment)} students in ${lastCount[0]}.` : 'It appears in the state records by name only.'} It filed no finance report from {Object.keys(school.years)[0]} on, which is as far back as these records go.</>}</p>
+      <PlaceNotes notes={notes} />
+    </div>
+    {jump.length > 2 && <nav class="jump" aria-label="On this page"><ul>{jump.map((j) => <li><a href={j.href}>{j.label}</a></li>)}</ul></nav>}
+  </div>
+
+  {found.items.length > 0 && (
+    <div class="wrap out">
+      <StandsOut items={found.items} heading={school.type !== 'School district' ? `What stands out at ${short}` : `What stands out in ${short}${/Schools$/.test(short) ? '' : ' schools'}`} />
+      {found.similar.length > 0 && <p class="note who">{kind.many === 'school districts' ? 'Districts' : kind.many.charAt(0).toUpperCase() + kind.many.slice(1)} “its size” are the closest in enrollment: {found.similar.map((s, i, a) => <>{i > 0 && (i === a.length - 1 ? ' and ' : ', ')}<a href={pageOf(s.id)}>{shortSchool(s.name)}</a></>)}. Each comparison uses the middle of three years, so one odd year does not decide it.</p>}
+    </div>
+  )}
+
+  <Squares id={`wa/schools/${code}`} />
+
+  <div class="wrap stories">
+    {against && (
+      <section class:list={['story', beside ? 's7' : 's12']} id="state">
+        <QA size="m" question="How does it compare with the state?" answer={stateAnswer} />
+        <Chart chart={against} />
+      </section>
+    )}
+    {beside && (
+      <section class:list={['story', against ? 's5' : 's12']}>
+        <QA size="m" question={beside.notes.length ? 'And with the ones that come nearest?' : `And with ${kind.many.replace('school districts', 'districts')} its size?`} answer={beside.answer} />
+        <Chart chart={beside.chart} /><PlaceNotes notes={beside.notes} />
+        <p class="links"><a class="btn" href={`/wa/compare?kind=school&with=${code},${near[0].slug}`}>Compare with {near[0].name}</a></p>
+      </section>
+    )}
+    {chart && (
+      <section class="story s12" id="over-time">
+        <QA size="m" question="Is it spending more than it used to?" answer={moreThanBefore(chart, SCHOOL)} />
+        <Chart chart={chart} /><PlaceNotes notes={timeNotes} />
+      </section>
+    )}
+    {goes && (
+      <section class:list={['story', changed ? 's5' : 's12']} id="where-it-goes">
+        <QA size="m" question="Where does the money go?" answer={teaching ? [{ text: `$${Math.round((teaching.each / row!.all) * 100)} of every $100`, n: true }, { text: ' goes to teaching.' }] : 'Here is each part.'} />
+        <Chart chart={goes} leavesOut={['Construction, bond payments and buying school buses. Those sit in other funds.', 'Teaching includes extracurricular activities and payments to other districts.']} />
+      </section>
+    )}
+    {changed && (
+      <section class="story s7">
+        <QA size="m" question="What grew the most?" answer={changed.answer} />
+        <Chart chart={changed.chart} /><PlaceNotes notes={changed.notes} />
+      </section>
+    )}
+    {comes && (
+      <section class="story s12" id="where-it-comes-from">
+        <QA size="m" question="Where does it come from?" answer={[{ text: `${topIn.name} money covers ` }, { text: `$${Math.round((topIn.amount / fromAll) * 100)} of every $100`, n: true }, { text: '.' }]} />
+        <Chart chart={comes} leavesOut={['Local property taxes here are mostly the enrichment levy that voters approve. Levies and bonds for buildings go to other funds.']} />
+      </section>
+    )}
+    {lastStaff && (jobs || roles) && (
+      <section class:list={['story', enrollment ? 's5' : 's12']} id="staff">
+        <QA size="m" question="How many teachers does it have?" answer={teachers ? [{ text: 'About ' }, { text: teachers.fte < 10 ? teachers.fte.toFixed(1).replace(/\.0$/, '') : count(teachers.fte), n: true }, { text: `${ratio ? `, or one for every ${ratio < 10 ? ratio.toFixed(1) : count(ratio)} students` : ''} in ${lastStaff[0]}.` }] : 'The records list no teachers.'} />
+        <Chart chart={(jobs ?? roles)!} />
+        <PlaceNotes notes={['Part-time jobs count as fractions. Students per teacher is not a class size, because some teachers do not have a full classroom all day.', lastStaff[0] !== last && !closed ? `The staff count for ${last} is missing.` : ''].filter(Boolean)} />
+      </section>
+    )}
+    {enrollment && (
+      <section class:list={['story', lastStaff ? 's7' : 's12']} id="enrollment">
+        <QA size="m" question={old ? 'How many students did it have?' : ago ? 'Is enrollment going up or down?' : 'How many students does it have?'} answer={enrolled} />
+        <Chart chart={enrollment} />
+        {gaps(crowd.map(([y]) => y)).length > 0 && <PlaceNotes notes={[`There is no count for ${list(gaps(crowd.map(([y]) => y)))}.`]} />}
+      </section>
+    )}
+    {balance && (
+      <section class="story s12 split" id="savings">
+        <div>
+          <QA size="m" question="How much does it have in savings?" answer={balance[1].months_covered! < 0 ? [{ text: 'None. Its general fund ended ' }, { text: balance[0] }, { text: ' ' }, { text: words(-balance[1].fund_balance!), n: true }, { text: ' below zero.' }] : [{ text: 'Enough for ' }, { text: months(balance[1].months_covered!), n: true }, { text: ` of spending at the end of ${balance[0]}.` }]} />
+          <p class="dek">{balance[1].months_covered! >= 0 && `That was ${balance[1].display.fund_balance}. `}{stateMonths != null && `Across the state, districts together held ${months(stateMonths)}. `}Some of a balance may already be promised to something.</p>
+          <p class="links"><a class="more" href="/wa/answers/school-reserves">Which districts are running low</a></p>
+        </div>
+        {savings && <Chart chart={savings} />}
+      </section>
+    )}
+    {school.type === 'School district' && row && <PlaceTax name={name} kind="school" years={school.property_tax} />}
+  </div>
+
+  {doing && (
+    <section class="field" id="results"><div class="wrap">
+      <QA size="l" question="How are students doing?" answer={doing.answer} />
+      <p class="dek">{doing.since} Look at the change more than the level. Schools serve very different students, so a lower share does not mean worse teaching.</p>
+      <div class="pair">{doing.charts.map(({ chart: c }) => <Chart chart={c} />)}</div>
+      <p class="note say">{doing.notes.join(' ')} {against && <>None of this shows what the money did. <a href="#state">See spending per student over the same years</a></>}</p>
+    </div></section>
+  )}
+
+  {neighbors.length > 0 && (
+    <section class="wrap near" id="who-else"><div class="story">
+      <h2 class="qa m"><span class="a">Other public schools in {countyWords(school.county)}</span></h2>
+      <ul>{neighbors.map((n) => <li><a href={`/wa/schools/${n.slug}`}>{n.name}</a><span>{money(n.row.all)}</span></li>)}</ul>
+      <p class="note">Spending per student in {last}. <a href={`/wa/${homeSlug}`}>See the county and its cities</a></p>
+    </div></section>
+  )}
+
+  <PlaceClose path={path} sources={['wa/spending-schools', ...(school.type === 'School district' && row ? ['wa/taxes-property'] : []), ...(against ? ['wa/about-income-and-inflation'] : []), ...(doing ? ['wa/results-schools'] : [])]} next={['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending']}
+    quote={`${question} ${plainAnswer}`}
+    leavesOut={[
+      'Construction, bond payments, buying school buses and student club accounts. These figures cover the general fund, which pays for running schools.',
+      school.type === 'School district' ? 'Single schools inside the district. The state publishes these figures for the whole district.' : 'What a parent group or a foundation spent for the school.',
+      'Private schools and homeschooling.',
+      'Students here are counted as full-time equivalents. A half-time student counts as half.',
+    ]}
+    questions={[
+      `How has spending per student in ${name} changed since ${all[0]?.year ?? Object.keys(state)[0]}, by activity?`,
+      near[0] ? `Compare ${name} with ${near[0].name} on teachers per student and savings.` : `How does ${name} compare with the state average?`,
+      `Which ${kind.many} near the size of ${name} spend the most on teaching?`,
+    ]} />
+</Page>
+
+<style>
+  .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  .ask :global(.qa) { max-width: 24em; }
+  .ask :global(.longer) { max-width: 27em; }
+  .under { margin-top: 20px; }
+  .under :global(.cautions) { margin-top: 4px; }
+  .jump { margin-top: 28px; border-block: 1px solid var(--line); }
+  .jump ul { display: flex; flex-wrap: wrap; gap: 0 24px; padding-block: 5px; }
+  .jump a { display: block; padding-block: 7px; font-size: 15px; font-weight: 600; }
+  .out { padding-top: var(--gap); }
+  .who { margin-top: 28px; text-wrap: pretty; }
+  .story { scroll-margin-top: 16px; }
+  .story > :global(.qa) { max-width: 26em; }
+  .split :global(.qa + .dek) { margin-top: 12px; }
+  #results .dek { margin-top: 14px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--col); margin-top: 14px; }
+  .pair > :only-child { max-width: 860px; grid-column: 1 / -1; }
+  .say { margin-top: 28px; }
+  .near { padding-bottom: var(--gap); }
+  #results + .near { padding-top: var(--gap); }
+  .near ul { columns: 2; column-gap: var(--col); margin-top: 14px; }
+  .near li { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-top: 1px solid var(--line); break-inside: avoid; }
+  .near li span { flex: none; font-variant-numeric: tabular-nums; }
+  .near .note { margin-top: 12px; }
+  @media (max-width: 960px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .near ul { columns: 1; } }
+</style>

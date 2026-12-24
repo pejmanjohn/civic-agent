@@ -1,0 +1,626 @@
+{
+  "documents": [
+    {
+      "id": "state24",
+      "url": "https://nces.ed.gov/ccd/xls/2026011_F33_FY24_Version1a_StateNotes.xlsx",
+      "sha256": "851ddf0acbdf895d77bf31f79a85900a85bede1b8167e7c5f301a85a4d93b045"
+    },
+    {
+      "id": "districts16.zip",
+      "url": "https://nces.ed.gov/ccd/data/zip/ccd_lea_029_1516_w_1a_011717_csv.zip",
+      "sha256": "123e19d793dc47d7e1d887af4b8dd4abea8fe1686d3ee234f680a5e828402615"
+    },
+    {
+      "id": "sea16",
+      "url": "https://nces.ed.gov/ccd/data/zip/ccd_sea_052_1516_w_1a_011717_csv.zip",
+      "sha256": "52917c733b1f77c8a1f62dc3aedaf3dfd70e4bb6169a1f2387d07c9a64d1493f"
+    },
+    {
+      "id": "seastaff16",
+      "url": "https://nces.ed.gov/ccd/data/zip/ccd_sea_059_1516_w_1a_011717_csv.zip",
+      "sha256": "afc4c4d98880410270cf8d7642e0460bce6866a163bdb963ec7b0efe8fd76a08"
+    },
+    {
+      "id": "lea16",
+      "url": "https://nces.ed.gov/ccd/data/zip/ccd_lea_052_1516_w_1a_011717_csv.zip",
+      "sha256": "391a907efeefe35f38a3c0702ebc7f9812d83fab56bc7b32132de0ed6ec00000"
+    },
+    {
+      "id": "staff16",
+      "url": "https://nces.ed.gov/ccd/data/zip/CCD_LEA_059_1516_W_1a_011717_csv.zip",
+      "sha256": "5b2a8d0923dc04dacff986844aeb57e296e4dcc36b8a6ca8c9d76bb3e11709a9"
+    },
+    {
+      "id": "districts21.zip",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2021_w_1a_080621.zip",
+      "sha256": "875e715a4bf842b0c325d8150cb8fe33cdb7a97e7036e515790b0c562a0afba6"
+    },
+    {
+      "id": "sea21",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sea_052_2021_l_1a_080621.zip",
+      "sha256": "48051169897a36c2db2da6bc09095cb3cf15bb35dd436af10ebc975f7b56264c"
+    },
+    {
+      "id": "seastaff21",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sea_059_2021_l_1a_080621.zip",
+      "sha256": "c6e238cb9c1a1fde6b6978faaa533f4f38c6b98499a1cc531df6b89afd25781a"
+    },
+    {
+      "id": "lea21",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_2021_l_1a_080621.zip",
+      "sha256": "cdd82ae183f691923345399bdea700194596b69c7c5b0dbfaab1e28d87c48a99"
+    },
+    {
+      "id": "staff21",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_059_2021_l_1a_080621.zip",
+      "sha256": "983e4564670fd7f82ac6322e0f5ec9cb24dc402e4286e1d71e53a5acc1907718"
+    },
+    {
+      "id": "districts26.zip",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2526_w_1a_072926.zip",
+      "sha256": "5afa6aa09d0dd6c2d5086e1913354fa7768af6a820ad56b2ac207dbc8a190383"
+    },
+    {
+      "id": "sea26",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sea_052_2526_l_1a_072926.zip",
+      "sha256": "07ea34d13f2364185718a0610da5ea8fe8474cff1946f6975228e102e56257c1"
+    },
+    {
+      "id": "seastaff26",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sea_059_2526_l_1a_072926.zip",
+      "sha256": "fe5708b96cdd463f1f73803075d9ee0c197ee7a47144ad17086ad2f498bdd0e7"
+    },
+    {
+      "id": "lea26",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_2526_l_1a_072926.zip",
+      "sha256": "8bbf72c26aa5c116edef22ef7e3e42ff3b38b190d12e17fab709474fea524f24"
+    },
+    {
+      "id": "staff26",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_059_2526_l_1a_072926.zip",
+      "sha256": "c061318665ed265a0fad61f073937ba377ec1292c29b83c2a16a8c21ef9edace"
+    },
+    {
+      "id": "notes26",
+      "url": "https://nces.ed.gov/ccd/xls/SY_2025-26_CCD_Final_1a_Data_Notes.xlsx",
+      "sha256": "0f86e0b6e425caba0830fb49fb30665db39febe8038abc1f2a7f2ed0057b732e"
+    },
+    {
+      "id": "sch26",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_129_2526_w_1a_072926.zip",
+      "sha256": "f2c9ec9877df99d5b7e16d4d3fe94ba976a9a153aa2ee5b597e909984aa8cec6"
+    },
+    {
+      "id": "lunch26",
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_033_2526_l_1a_072926.zip",
+      "sha256": "ee25fbdaf078d08c21466d58cc428b1ead543ed7a12928c0e0cd6ffd0fe2afbc"
+    }
+  ],
+  "totals": [
+    {
+      "says": "CA students excluding adult education",
+      "doc": "sea26",
+      "file": ".csv",
+      "row": "CA | California Department of Education | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "5731150",
+      "adds_up": {
+        "place": "ca",
+        "measure": "students",
+        "period": "2025-26"
+      }
+    },
+    {
+      "says": "WA students excluding adult education",
+      "doc": "sea26",
+      "file": ".csv",
+      "row": "WA | Office of Superintendent of Public Instruction | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "1088372",
+      "adds_up": {
+        "place": "wa",
+        "measure": "students",
+        "period": "2025-26"
+      }
+    },
+    {
+      "says": "PR students excluding adult education",
+      "doc": "sea26",
+      "file": ".csv",
+      "row": "PR | PUERTO RICO DEPARTMENT OF EDUCATION | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "231010",
+      "adds_up": {
+        "place": "pr",
+        "measure": "students",
+        "period": "2025-26"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "place": "dc",
+      "category": "",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "sea16",
+      "file": ".csv",
+      "row": "DC",
+      "column": "MEMBER",
+      "as_printed": "84024"
+    },
+    {
+      "place": "hi",
+      "category": "",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "sea16",
+      "file": ".csv",
+      "row": "HI",
+      "column": "MEMBER",
+      "as_printed": "181995"
+    },
+    {
+      "place": "tx",
+      "category": "",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "sea16",
+      "file": ".csv",
+      "row": "TX",
+      "column": "MEMBER",
+      "as_printed": "5301477"
+    },
+    {
+      "place": "dc",
+      "category": "",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "seastaff16",
+      "file": ".csv",
+      "row": "DC",
+      "column": "TOTTCH",
+      "as_printed": "6789.09"
+    },
+    {
+      "place": "hi",
+      "category": "",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "seastaff16",
+      "file": ".csv",
+      "row": "HI",
+      "column": "TOTTCH",
+      "as_printed": "11746.9"
+    },
+    {
+      "place": "tx",
+      "category": "",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "seastaff16",
+      "file": ".csv",
+      "row": "TX",
+      "column": "TOTTCH",
+      "as_printed": "347328.6"
+    },
+    {
+      "place": "ak/anchorage",
+      "category": "",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "0200180",
+      "column": "MEMBER",
+      "as_printed": "48324"
+    },
+    {
+      "place": "ct/andover-town",
+      "category": "",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "0900030",
+      "column": "MEMBER",
+      "as_printed": "250"
+    },
+    {
+      "place": "dc",
+      "category": "District of Columbia Public Schools",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "1100030",
+      "column": "MEMBER",
+      "as_printed": "48336"
+    },
+    {
+      "place": "hi",
+      "category": "Hawaii Public Schools",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "1500030",
+      "column": "MEMBER",
+      "as_printed": "181995"
+    },
+    {
+      "place": "ma/boston",
+      "category": "",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "2502790",
+      "column": "MEMBER",
+      "as_printed": "53885"
+    },
+    {
+      "place": "tx",
+      "category": "Univ. of Tx University Charter School",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "4800071",
+      "column": "MEMBER",
+      "as_printed": "567"
+    },
+    {
+      "place": "tx",
+      "category": "Univ. of Tx Elementary Charter School",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "4800251",
+      "column": "MEMBER",
+      "as_printed": "303"
+    },
+    {
+      "place": "tx",
+      "category": "Stephen F Austin State Univ. Charter School",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "4801395",
+      "column": "MEMBER",
+      "as_printed": "242"
+    },
+    {
+      "place": "tx",
+      "category": "Ut Tyler University Academy",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "4801427",
+      "column": "MEMBER",
+      "as_printed": "548"
+    },
+    {
+      "place": "tx",
+      "category": "Shepherd Ind School District 904",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "4840020",
+      "column": "MEMBER",
+      "as_printed": "1921"
+    },
+    {
+      "place": "wa/schools/seattle",
+      "category": "",
+      "measure": "students",
+      "period": "2015-16",
+      "doc": "lea16",
+      "file": ".csv",
+      "row": "5307710",
+      "column": "MEMBER",
+      "as_printed": "53317"
+    },
+    {
+      "place": "ak/anchorage",
+      "category": "",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "0200180",
+      "column": "TOTTCH",
+      "as_printed": "2815.51"
+    },
+    {
+      "place": "ct/andover-town",
+      "category": "",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "0900030",
+      "column": "TOTTCH",
+      "as_printed": "25.8"
+    },
+    {
+      "place": "dc",
+      "category": "District of Columbia Public Schools",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "1100030",
+      "column": "TOTTCH",
+      "as_printed": "3877.55"
+    },
+    {
+      "place": "hi",
+      "category": "Hawaii Public Schools",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "1500030",
+      "column": "TOTTCH",
+      "as_printed": "11746.9"
+    },
+    {
+      "place": "ma/boston",
+      "category": "",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "2502790",
+      "column": "TOTTCH",
+      "as_printed": "3896.87"
+    },
+    {
+      "place": "tx",
+      "category": "Univ. of Tx University Charter School",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "4800071",
+      "column": "TOTTCH",
+      "as_printed": "66.54"
+    },
+    {
+      "place": "tx",
+      "category": "Univ. of Tx Elementary Charter School",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "4800251",
+      "column": "TOTTCH",
+      "as_printed": "22"
+    },
+    {
+      "place": "tx",
+      "category": "Stephen F Austin State Univ. Charter School",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "4801395",
+      "column": "TOTTCH",
+      "as_printed": "17.62"
+    },
+    {
+      "place": "tx",
+      "category": "Ut Tyler University Academy",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "4801427",
+      "column": "TOTTCH",
+      "as_printed": "36.85"
+    },
+    {
+      "place": "tx",
+      "category": "Shepherd Ind School District 904",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "4840020",
+      "column": "TOTTCH",
+      "as_printed": "133.3"
+    },
+    {
+      "place": "wa/schools/seattle",
+      "category": "",
+      "measure": "teachers",
+      "period": "2015-16",
+      "doc": "staff16",
+      "file": ".csv",
+      "row": "5307710",
+      "column": "TOTTCH",
+      "as_printed": "3042.56"
+    },
+    {
+      "place": "hi",
+      "category": "",
+      "measure": "students",
+      "period": "2020-21",
+      "doc": "sea21",
+      "file": ".csv",
+      "row": "HI | Hawaii Department of Education | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "176441"
+    },
+    {
+      "place": "tx",
+      "category": "",
+      "measure": "students",
+      "period": "2020-21",
+      "doc": "sea21",
+      "file": ".csv",
+      "row": "TX | TEXAS EDUCATION AGENCY | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "5372806"
+    },
+    {
+      "place": "wa",
+      "category": "",
+      "measure": "students",
+      "period": "2020-21",
+      "doc": "sea21",
+      "file": ".csv",
+      "row": "WA | Office of Superintendent of Public Instruction | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "1087354"
+    },
+    {
+      "place": "hi",
+      "category": "",
+      "measure": "teachers",
+      "period": "2020-21",
+      "doc": "seastaff21",
+      "file": ".csv",
+      "row": "HI | Hawaii Department of Education | 01 | Teachers",
+      "column": "STAFF_COUNT",
+      "as_printed": "12145.40"
+    },
+    {
+      "place": "tx",
+      "category": "",
+      "measure": "teachers",
+      "period": "2020-21",
+      "doc": "seastaff21",
+      "file": ".csv",
+      "row": "TX | TEXAS EDUCATION AGENCY | 01 | Teachers",
+      "column": "STAFF_COUNT",
+      "as_printed": "370718.50"
+    },
+    {
+      "place": "wa",
+      "category": "",
+      "measure": "teachers",
+      "period": "2020-21",
+      "doc": "seastaff21",
+      "file": ".csv",
+      "row": "WA | Office of Superintendent of Public Instruction | 01 | Teachers",
+      "column": "STAFF_COUNT",
+      "as_printed": "61810.07"
+    },
+    {
+      "place": "ct/andover-town",
+      "category": "",
+      "measure": "students",
+      "period": "2020-21",
+      "doc": "lea21",
+      "file": ".csv",
+      "row": "0900030 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "173"
+    },
+    {
+      "place": "ct/andover-town",
+      "category": "",
+      "measure": "teachers",
+      "period": "2020-21",
+      "doc": "staff21",
+      "file": ".csv",
+      "row": "0900030 | Teachers",
+      "column": "STAFF_COUNT",
+      "as_printed": "18.10"
+    },
+    {
+      "place": "hi",
+      "category": "",
+      "measure": "students",
+      "period": "2025-26",
+      "doc": "sea26",
+      "file": ".csv",
+      "row": "HI | Hawaii Department of Education | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "165347"
+    },
+    {
+      "place": "tx",
+      "category": "",
+      "measure": "students",
+      "period": "2025-26",
+      "doc": "sea26",
+      "file": ".csv",
+      "row": "TX | TEXAS EDUCATION AGENCY | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "5468976"
+    },
+    {
+      "place": "wa",
+      "category": "",
+      "measure": "students",
+      "period": "2025-26",
+      "doc": "sea26",
+      "file": ".csv",
+      "row": "WA | Office of Superintendent of Public Instruction | 01 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "1088372"
+    },
+    {
+      "place": "hi",
+      "category": "",
+      "measure": "teachers",
+      "period": "2025-26",
+      "doc": "seastaff26",
+      "file": ".csv",
+      "row": "HI | Hawaii Department of Education | 01 | Teachers",
+      "column": "STAFF_COUNT",
+      "as_printed": "12411.01"
+    },
+    {
+      "place": "tx",
+      "category": "",
+      "measure": "teachers",
+      "period": "2025-26",
+      "doc": "seastaff26",
+      "file": ".csv",
+      "row": "TX | TEXAS EDUCATION AGENCY | 01 | Teachers",
+      "column": "STAFF_COUNT",
+      "as_printed": "370022.14"
+    },
+    {
+      "place": "wa",
+      "category": "",
+      "measure": "teachers",
+      "period": "2025-26",
+      "doc": "seastaff26",
+      "file": ".csv",
+      "row": "WA | Office of Superintendent of Public Instruction | 01 | Teachers",
+      "column": "STAFF_COUNT",
+      "as_printed": "60693.56"
+    },
+    {
+      "place": "ct/andover-town",
+      "category": "",
+      "measure": "students",
+      "period": "2025-26",
+      "doc": "lea26",
+      "file": ".csv",
+      "row": "0900030 | No Category Codes | No Category Codes | No Category Codes",
+      "column": "STUDENT_COUNT",
+      "as_printed": "245"
+    },
+    {
+      "place": "ct/andover-town",
+      "category": "",
+      "measure": "teachers",
+      "period": "2025-26",
+      "doc": "staff26",
+      "file": ".csv",
+      "row": "0900030 | Teachers",
+      "column": "STAFF_COUNT",
+      "as_printed": "25.80"
+    }
+  ]
+}

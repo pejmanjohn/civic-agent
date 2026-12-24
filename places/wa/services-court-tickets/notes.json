@@ -1,0 +1,34 @@
+[
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The state report has 44,067 tickets from King County District Court, through November 2. We use the court's own count for the whole year, 60,914.",
+    "period": "2020",
+    "place": "wa",
+    "measure": "tickets_filed"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Leaves out King County District Court, which published no traffic count for this year. It had 54,201 in 2022 and 94,194 in 2025. Tacoma Municipal Court left the state's old report in October.",
+    "period": "2023",
+    "place": "wa",
+    "measure": "tickets_filed"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Leaves out King County District Court, which published no traffic count for this year. It had 54,201 in 2022 and 94,194 in 2025. Tacoma is missing all year, and ten more courts left the old report during the year.",
+    "period": "2024",
+    "place": "wa",
+    "measure": "tickets_filed"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "From the state's new report, which has the courts that left the old one. For courts in both 2025 reports, the counts differ by less than 0.1%.",
+    "period": "2025",
+    "place": "wa",
+    "measure": "tickets_filed"
+  }
+]

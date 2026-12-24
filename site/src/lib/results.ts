@@ -21,7 +21,7 @@ export function results(school: SchoolFile, short: string): Results | undefined 
   const charts = found.map(({ id, years: list }): Results['charts'][number] => {
     const [first, end] = [list[0].year, list.at(-1)!.year], state = all.flatMap(([year]) => { const v = all.find(([y]) => y === year)![1][id]?.statewide; return v != null && list.some((l) => l.year === year) ? [{ label: year, value: v }] : []; });
     return { id, chart: {
-      kind: 'lines', title: TITLES[id], unit: 'percent', noun: 'School year', lead: short, source_ids: ['student_results'],
+      kind: 'lines', title: TITLES[id], unit: 'percent', noun: 'School year', lead: short, source_ids: ['wa/results-schools'],
       series: [{ name: short, points: list.map(({ year, r }): Point => ({ label: year, value: r.value })) }, { name: 'Washington', points: state.filter((p) => p.label >= first && p.label <= end) }],
     } };
   });

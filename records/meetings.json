@@ -1,0 +1,47 @@
+{
+  "id": "meetings",
+  "tab": "decisions",
+  "order": 2,
+  "name": "Meetings",
+  "question": "When can I speak before a decision?",
+  "opens": [
+    "What is on the next agenda in {place}?",
+    "When does {place} take public comments?",
+    "Where can I watch the last meeting in {place}?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "district",
+    "tribe"
+  ],
+  "where_to_look": "Open the clerk’s calendar, then the meeting page and each attached report.",
+  "usually": "The clerk posts agendas, supporting papers, minutes and recordings.",
+  "misleads": "A board can cancel a meeting or replace a report. Check the latest notice.",
+  "needs_care": true,
+  "shape": "entries",
+  "measures": {},
+  "look_for": [
+    {
+      "id": "agendas",
+      "name": "Agendas and meeting papers",
+      "question": "What proposal will the board discuss?",
+      "where_to_look": "Find the dated agenda and open the attachments for each item.",
+      "misleads": "Several items can pass together in one vote. A listing alone shows no decision.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    }
+  ]
+}

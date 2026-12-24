@@ -1,0 +1,38 @@
+{
+  "covers": "How much three city-run pension plans in Washington had set aside at the end of 2024, and the share of private and government workers with access to a pension.",
+  "data_through": "2026-03",
+  "leaves_out": "Other city plans, which are small and closed. Retirement savings accounts such as a 401(k), and Social Security.",
+  "publisher": "U.S. Census Bureau and Bureau of Labor Statistics",
+  "title": "City pension plans, and who is offered a pension",
+  "url": "https://www.census.gov/programs-surveys/aspp/data/tables.html",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly",
+  "publications": {
+    "pensions": "https://www2.census.gov/programs-surveys/aspp/datasets/2025/aspp-historical-datasets/ASPP_Unit_File_2025.csv",
+    "who is offered one": "https://downloadt.bls.gov/pub/time.series/nb/nb.data.1.AllData"
+  },
+  "measures": {
+    "pension_city_share": {
+      "basis": "context",
+      "definition": "Census Bureau, 2025 Annual Survey of Public Pensions, file of individual plans. Plans for city workers in Seattle, Tacoma and Spokane on December 31, 2024.",
+      "label": "Cents set aside for every dollar promised by city-run plans",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "jobs",
+      "full_definition": "Census Bureau, 2025 Annual Survey of Public Pensions, file of individual plans. Plans for city workers in Seattle, Tacoma and Spokane on December 31, 2024. They assume returns of 6.75%, 6.75% and 7.5% a year. Most of their police and firefighters are in the state's plan."
+    },
+    "pension_offered": {
+      "basis": "context",
+      "definition": "Bureau of Labor Statistics, National Compensation Survey, March of each year. Access to a defined benefit plan, which pays a set amount for life. A 401(k) is not one.",
+      "label": "Workers with access to a pension at work",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "jobs"
+    }
+  },
+  "records": [
+    "taxes"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers city pension plans, and who is offered a pension.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source public_pensions_compared, extract.py."
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Federal money recorded here",
+  "publisher": "U.S. Department of the Treasury, USAspending.gov",
+  "url": "https://www.usaspending.gov/state",
+  "records": [
+    "about"
+  ],
+  "covers": "Money the federal government promised in fiscal 2025 and 2026: Social Security, veterans' payments, grants and contracts, and some loans, by the place written on each record. For states and for counties that have their own government.",
+  "leaves_out": "Who gains from the money: a record names one place. Medicare and insured home loans, recorded at the companies that handle them. Food aid by county. Federal workers' pay. Defense contracts signed after September 24, 2026, not out yet.",
+  "updates": "every day, with a full year in by the next January",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "money": {
+      "record": "about",
+      "label": "Federal money recorded here",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "Promised in the year, less promises cancelled, so it can be below zero. Benefits count where the person lives, contracts where most work is done. Most grants, such as Medicaid, count only for states."
+    },
+    "loans": {
+      "record": "about",
+      "label": "Federal loans recorded here",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "The full amount of new loans the government made or backed, less loans cancelled. Borrowers have to pay them back, so this is not spending. Only loans recorded where the borrower is."
+    }
+  }
+}

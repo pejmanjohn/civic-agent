@@ -1,28 +1,11 @@
 #!/bin/bash
-# All local quality gates in one shot. Run before pushing (the pre-push hook
-# installed by scripts/install-hooks.sh does this automatically).
+# What has to pass before a push. A local pre-push hook can call this. GitHub runs the same and more.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
-echo "== tests =="
-python3 -m unittest discover -s tests
-
-echo "== plugin package =="
-python3 scripts/package_plugin.py --check
-
-echo "== coverage matrix =="
-python3 scripts/coverage.py --check
-
-echo "== WA-20 scoreboard =="
-python3 scripts/wa20.py --check
-
-echo "== WA-20 expectation ratchet =="
-if git rev-parse --verify -q origin/main >/dev/null; then
-  BASE="origin/main"
-else
-  BASE="main"
-fi
-python3 scripts/wa20.py --ratchet-check "$BASE"
-
-echo ""
-echo "All gates green."
+# A hook runs with Git pointed at this repository. The tests make their own.
+unset $(git rev-parse --local-env-vars)
+python3 -I registry/test_registry.py
+python3 -I records/test_records.py
+python3 -m unittest discover -s engine/tests
+python3 civic check
+echo "All gates pass."

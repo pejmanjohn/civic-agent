@@ -1,0 +1,34 @@
+{
+  "coverage": [
+    "https://cdn.kingcounty.gov/-/media/king-county/depts/assessor/buildings-property/reports/levy-rate-info/taxing-districts-codes-and-levies/ratebook24.pdf",
+    "https://spokanevalley.granicus.com/MetaViewer.php?view_id=3&event_id=1363&meta_id=102614"
+  ],
+  "covers": "What the city and the fire, library and pool districts charge in Spokane, Spokane Valley, Tukwila and Burien, tax years 2024 and 2025.",
+  "data_through": "2025",
+  "leaves_out": "Every other city. Charges that are not based on property value.",
+  "publisher": "Washington State Department of Revenue",
+  "title": "Property tax rates for city services",
+  "url": "https://dor.wa.gov/about/statistics-reports/data-statistics/local-taxing-district-levy-detail",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly",
+  "publications": {
+    "2024": "https://dor.wa.gov/sites/default/files/2025-02/All_County_Levy_Detail_2024.xlsx",
+    "2025": "https://dor.wa.gov/sites/default/files/2025-10/All_County_Levy_Detail_2025.xlsx"
+  },
+  "measures": {
+    "city_service_tax_rate": {
+      "basis": "levy",
+      "definition": "Dollars per $1,000 of assessed value, regular and voted levies together, in most of the city. A few areas have different districts.",
+      "label": "Property tax rate for city, fire, library and pool services",
+      "unit": "usd_per_1000_av",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Dollars per $1,000 of assessed value, regular and voted levies together, in most of the city. A few areas have different districts. Leaves out schools, the state, the county, hospitals, ports, transit, the King County ambulance levy and flat charges such as Puget Sound Fire's benefit charge. Voted levies apply to a slightly smaller tax base."
+    }
+  },
+  "records": [
+    "taxes"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers property tax rates for city services.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source city_service_tax_rates, extract.py."
+}

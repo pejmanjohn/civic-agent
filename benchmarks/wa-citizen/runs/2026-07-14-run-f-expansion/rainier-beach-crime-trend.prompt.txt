@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: The mayor keeps saying crime is down. Is that actually true around the Rainier Beach light rail station, or just downtown?

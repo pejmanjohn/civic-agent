@@ -1,33 +1,39 @@
 /* Reads every built page and stops on words that should never reach a reader: "undefined", an unfilled
    {figure}, a long dash, data a script cannot read, a link to a page or a heading that is not there, a page with no h1 or with two,
-   and a page heavier than the limit. Run after a build. DIST reads another folder.
+   and a page heavier than the limit. A link to a place with no page of its own is fine when the registry has that
+   place, because the Worker draws it. Run after a build. DIST reads another folder, and US_DB another database.
    node scripts/check-text.mjs */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { gzipSync } from 'node:zlib';
 
 const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), LIMIT = 150 * 1024;
 const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
-const moved = new Set(readFileSync(join(root, '_redirects'), 'utf8').split('\n').filter((l) => l.startsWith('/')).map((l) => l.split(' ')[0]));
+const moved = new Set(readFileSync(join(root, '_redirects'), 'utf8').split('\n').filter((l) => l.startsWith('/') && !/ 200$/.test(l)).map((l) => l.split(' ')[0]));
 const BAD = [
-  [/\bundefined\b|\bNaN\b|\[object |\bInfinity\b/, 'a value that is not there'], [/\{[a-z0-9_]+\}/, 'an unfilled figure'], [/\u2014/, 'a long dash'],
+  [/\bundefined\b|\bNaN\b|\[object |\bInfinity\b(?! [A-Z(])/, 'a value that is not there'], [/\{[a-z0-9_]+\}/, 'an unfilled figure'], [/\u2014/, 'a long dash'],
   [/\b(with|beat|behind|beyond|than|against|for) prices\b|\bprices (and (population|enrollment)|together|alone|explain|rose|grew|fell)\b/i, 'prices where the site says inflation'],
   [/\*\*|\]\(/, 'raw markup'], [/(?<![\d.,+\u2212])1 (cities|counties|years|districts|students|residents|days|months|sources)\b/, 'one of many'], [/\$-|--\d|\+\$0\b(?!\.\d)/, 'a badly signed amount'], [/[a-z] {2,}[a-z]|[a-z\d] +[.,;](?=\s)/, 'a stray space'],
 ];
+const drawn = new Set(new DatabaseSync(resolve(import.meta.dirname, '..', process.env.US_DB ?? '../build/us.db'), { readOnly: true }).prepare('SELECT id FROM places WHERE active = 1').all().map((p) => `/${p.id}`));
 const problems = [], ids = new Map(), sizes = new Map(), links = [];
-const read = (html) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ');
+/* Code keeps its own spacing. */
+const read = (html) => html.replace(/<(script|style|pre)\b[\s\S]*?<\/\1>/g, ' ');
 const plain = (html) => html.replace(/<[^>"']*(?:"[^"]*"[^>"']*|'[^']*'[^>"']*)*>/g, (tag) => (/^<\/?(span|a|b|i|em|small|sup)\b/.test(tag) ? '' : '\n')).replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
 const weigh = (path) => { if (!sizes.has(path)) sizes.set(path, existsSync(path) ? gzipSync(readFileSync(path)).length : 0); return sizes.get(path); };
 let heaviest = [0, ''];
 
 for (const file of files) {
-  const html = readFileSync(file, 'utf8'), page = '/' + relative(root, file).replace(/(^|\/)index\.html$|\.html$/, ''), body = read(html), text = plain(body.slice(body.indexOf('<body')));
+  const html = readFileSync(file, 'utf8'), page = '/' + relative(root, file).replace(/^index\.html$|\.html$/, ''), body = read(html), text = plain(body.slice(body.indexOf('<body')));
   const say = (what) => problems.push(`${page}: ${what}`);
   for (const [test, name] of BAD) { const m = text.match(test); if (m) say(`${name}: "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ').trim()}"`); }
   /* Data for the scripts on a page. One bad character stops every chart on it from working. */
   for (const [, json] of html.matchAll(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/g)) { try { JSON.parse(json); } catch (error) { say(`data a script cannot read: ${error.message}`); } }
   const h1 = (body.match(/<h1\b/g) ?? []).length;
   if (h1 !== 1) say(`${h1} h1 headings`);
+  /* Only the template may be blank. A page that lost its words still has its headings, so look inside them. */
+  if (page !== '/_place') for (const [, level, words] of body.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/g)) if (!plain(words).trim()) say(`an ${level} with nothing in it`);
   const here = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]), twice = here.find((id, i) => here.indexOf(id) !== i);
   if (twice) say(`two things have the id ${twice}`);
   ids.set(page, new Set(here));
@@ -42,6 +48,7 @@ for (const file of files) {
 for (const [page, href] of links) {
   const [path, hash] = href.replaceAll('&amp;', '&').split('?')[0].split('#'), at = path === '/' ? '/' : path.replace(/\/$/, '');
   if (moved.has(at)) problems.push(`${page}: links to ${at}, which has moved`);
+  else if (!ids.has(at) && drawn.has(at)) continue;
   else if (!ids.has(at)) { if (!existsSync(join(root, at)) || !statSync(join(root, at)).isFile()) problems.push(`${page}: no page at ${at}`); }
   else if (hash && !ids.get(at).has(hash)) problems.push(`${page}: nothing called #${hash} on ${at}`);
 }

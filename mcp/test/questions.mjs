@@ -2,16 +2,19 @@ import assert from "node:assert/strict";
 import { connect } from "./client.mjs";
 const { call } = await connect();
 const questions = [
-  ["Is crime going up in Tacoma?", "crime_nibrs"],
-  ["How much more does the state spend per person than in 2014, after inflation?", "governmental_spending"],
-  ["Which school districts lost a levy and what happened next?", "school_ballot_passed"],
-  ["What does the state owe?", "debt_total"],
-  ["What did Washington spend on lawsuits?", "lawsuit_payouts"],
-  ["What are average wages in Washington?", "average_annual_pay"],
-  ["What are the latest school test scores?", "student_math"],
-  ["How much would the Interstate Bridge cost?", "ibr_cost"],
-  ["How many people were counted as homeless in King County?", "homeless_pit"],
-  ["How many traffic deaths were there in Washington?", "traffic_deaths"],
+  ["Is crime going up in Tacoma?", "wa/results-crime/crime_nibrs"],
+  [
+    "How much more does the state spend per person than in 2014, after inflation?",
+    "wa/spending-state-history/governmental_spending",
+  ],
+  ["Which school districts lost a levy and what happened next?", "wa/elections-schools/school_ballot_passed"],
+  ["What does the state owe?", "wa/taxes-debt/debt_total"],
+  ["What did Washington spend on lawsuits?", "wa/lawsuits-payouts/lawsuit_payouts"],
+  ["What are average wages in Washington?", "wa/about-pay/average_annual_pay"],
+  ["What are the latest school test scores?", "wa/results-schools/student_math"],
+  ["How much would the Interstate Bridge cost?", "wa/budget-road-projects/ibr_cost"],
+  ["How many people were counted as homeless in King County?", "wa/results-homelessness/homeless_pit"],
+  ["How many traffic deaths were there in Washington?", "wa/results-traffic/traffic_deaths"],
 ];
 let errors = 0;
 for (const [query, target] of questions) {
@@ -36,7 +39,7 @@ for (const [query, target] of questions) {
       outcome = r.rows.length + " levy attempts";
     } else {
       assert.equal(args.measure_id, target);
-      if (target === "crime_nibrs") {
+      if (target === "wa/results-crime/crime_nibrs") {
         outcome = {};
         for (const category of ["Violent crime", "Property crime"]) {
           const r = await ask("compare", {
@@ -44,7 +47,7 @@ for (const [query, target] of questions) {
           });
           outcome[category] = r.figures.map((f) => f.value);
         }
-      } else if (target === "governmental_spending") {
+      } else if (target === "wa/spending-state-history/governmental_spending") {
         const { per, inflation, ...key } = args;
         assert.equal(per, "resident");
         assert.equal(inflation, true);
@@ -68,3 +71,63 @@ for (const [query, target] of questions) {
   }
 }
 assert.equal(errors, 0);
+
+const find = (query) => call("find_data", { query });
+for (const query of ["why", "how much does the city spend here", "Paradise Nevada mayor"]) {
+  const r = await find(query);
+  assert.ok(r.clarify && !r.place && !r.next && !r.vendors && !r.figures, query);
+}
+for (const [query, place] of [
+  ["the Bronx population", "ny/new-york"],
+  ["Prince George's County, Maryland", "md/prince-georges-county"],
+  ["Philadelphia PA police spending", "pa/philadelphia"],
+  ["Los Angeles Unified School District CA budget deficit", "ca/schools/los-angeles"],
+  ["Cincinatti Ohio police", "oh/cincinnati"],
+  ["the whole country", "us"],
+])
+  assert.equal((await find(query)).place.id, place, query);
+
+const la = await find("LA unemployment");
+assert.ok(la.clarify);
+assert.deepEqual(
+  new Set([la.place.id, ...la.alternatives.map((p) => p.id)]),
+  new Set(["la", "ca/los-angeles"]),
+);
+const crime = await find("Kansas City Missouri crime");
+assert.equal(crime.place.id, "mo/kansas-city");
+assert.equal(crime.broader_area.government_id, "mo");
+assert.equal((await find("cook county jail cost")).national[0].category, "Jails and courts");
+for (const [query, place, measure] of [
+  ["Lynwood WA red light camera tickets", "wa/lynnwood", "camera_tickets"],
+  ["why r yakima kids so bad at math", "wa/schools/yakima", "student_math"],
+  ["did the Vancouver school levy pass", "wa/schools/vancouver", "school_ballot_passed"],
+]) {
+  const r = await find(query);
+  assert.equal(r.place.id, place);
+  const first = r.reported[0];
+  assert.ok(first.measure_id.endsWith("/" + measure) && first.publisher && first.period && first.url);
+  assert.equal(first.value, (await call("get_figures", r.next.arguments)).value);
+  if (measure === "school_ballot_passed") {
+    assert.ok(r.reported.every((f) => f.category === first.category && f.period === first.period));
+    assert.deepEqual(r.reported.map((f) => f.measure_id.split("/").pop()).sort(), [
+      "school_ballot_passed",
+      "school_ballot_threshold",
+      "school_ballot_yes",
+    ]);
+  }
+}
+for (const [query, status, per] of [
+  ["what state has the worst unemployment", "provisional"],
+  ["violent crime by state", "estimated", "resident"],
+]) {
+  const { next } = await find(query);
+  assert.equal(next.name, "rank");
+  const rank = await call("rank", { ...next.arguments, ...(per && { per }) });
+  assert.ok(rank.eligible >= 50 && rank.rows.length);
+  assert.ok(rank.warnings.some((w) => w.includes("provisional")));
+  for (const row of rank.rows) {
+    assert.equal(row.status, status);
+    if (per) assert.equal(row.per_resident, row.value / row.count.value);
+  }
+}
+console.log("Place corrections, missing records, sources, local results and state rankings passed.");

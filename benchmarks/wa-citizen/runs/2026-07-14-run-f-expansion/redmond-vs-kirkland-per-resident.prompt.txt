@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: Redmond and Kirkland are basically neighbors - which city government spends more per resident, and what does each spend it on?

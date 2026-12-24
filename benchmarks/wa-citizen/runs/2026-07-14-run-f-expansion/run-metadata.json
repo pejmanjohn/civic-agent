@@ -1,9 +1,0 @@
-{
-  "branch": "feat/expansion-wave1",
-  "capture_protocol": "Run each .prompt.txt in a FRESH agent session with the dev plugin installed (python3 scripts/dev.py status first); paste the full answer into the matching .md below its front matter and set answer_mode to the mode the answer actually claims. Do not edit answers. Score with: python3 scripts/eval.py --score <run_dir>",
-  "cases": 40,
-  "commit": "e957ad545b963083990031a3a9c214d400543089",
-  "created": "2026-07-14",
-  "dirty": true,
-  "run": "2026-07-14-run-f-expansion"
-}

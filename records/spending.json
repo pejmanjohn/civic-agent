@@ -1,0 +1,156 @@
+{
+  "id": "spending",
+  "tab": "money",
+  "order": 6,
+  "name": "Spending",
+  "question": "What came in and what did it pay for?",
+  "opens": [
+    "What did {place} spend on police?",
+    "How much did {place} spend per student?",
+    "Did {place} spend what it approved?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "district",
+    "tribe"
+  ],
+  "where_to_look": "Find the annual financial filing. Check which accounts it includes and when the year ended.",
+  "usually": "The finance office files annual tables. Auditors check the accounts.",
+  "misleads": "A total for day-to-day costs can leave out buildings, equipment and interest.",
+  "needs_care": true,
+  "shape": "both",
+  "measures": {
+    "total": {
+      "id": "total",
+      "label": "Total spending",
+      "definition": "Annual Census spending across all funds, including construction, interest and aid to other governments. Leave out transfers between funds and repayment of borrowed money.",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "general",
+      "categories": [
+        "Schools",
+        "Colleges",
+        "Police",
+        "Fire",
+        "Jails and courts",
+        "Roads",
+        "Transit",
+        "Health and hospitals",
+        "Housing",
+        "Parks and libraries",
+        "Water and sewer",
+        "Electricity and gas",
+        "Running the government",
+        "Public assistance",
+        "Interest on debt",
+        "Payments to other governments",
+        "Other services"
+      ],
+      "category_topics": {
+        "Schools": "schools",
+        "Colleges": "schools",
+        "Police": "safety",
+        "Fire": "safety",
+        "Jails and courts": "courts",
+        "Roads": "roads",
+        "Transit": "transit",
+        "Health and hospitals": "health",
+        "Housing": "housing",
+        "Parks and libraries": "general",
+        "Water and sewer": "water",
+        "Electricity and gas": "power",
+        "Running the government": "general",
+        "Public assistance": "general",
+        "Interest on debt": "general",
+        "Payments to other governments": "general",
+        "Other services": "general"
+      },
+      "question": "How much did {place} spend?"
+    },
+    "revenue": {
+      "id": "revenue",
+      "label": "Total revenue",
+      "definition": "Annual Census revenue from taxes, charges, aid and other receipts. Exclude borrowed money and transfers between funds.",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "general",
+      "question": "How much money did {place} take in?"
+    },
+    "per_student": {
+      "id": "per_student",
+      "label": "Spending per student",
+      "definition": "Census current spending on elementary and secondary education divided by fall enrollment. Exclude construction, debt payments and other programs.",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "question": "How much did {place} spend per student?"
+    },
+    "payroll": {
+      "id": "payroll",
+      "label": "March payroll",
+      "definition": "Gross pay for all full-time and part-time employees for a 31-day March. Include overtime and exclude employer benefit costs.",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "jobs",
+      "question": "What did {place} pay its workers in March?"
+    }
+  },
+  "look_for": [
+    {
+      "id": "annual-filing",
+      "name": "Income and spending",
+      "question": "How much did each service cost?",
+      "where_to_look": "Open the annual return or Census finance table. Keep the service codes and marks for estimates.",
+      "misleads": "Two governments may both report the same grant. Check which one spent it.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "audited-accounts",
+      "name": "Audited accounts",
+      "question": "How did spending compare with the plan?",
+      "where_to_look": "Read the auditor’s opinion and notes. Find the table comparing actual spending with the budget.",
+      "misleads": "The comparison may cover only the main account or use the revised budget.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "pay",
+      "name": "Jobs and pay",
+      "question": "How many jobs did the government fill?",
+      "where_to_look": "Compare payroll totals by job with the staffing plan, pay scales and labor agreements.",
+      "misleads": "Two half-time workers fill one full-time job. Base pay leaves out overtime.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    }
+  ]
+}

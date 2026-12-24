@@ -1,0 +1,115 @@
+{
+  "covers": "Statewide state test results by grade, by group of students and by level, spring 2018 to spring 2026. Students who missed a lot of school. Each district's share of tested students from low-income families.",
+  "data_through": "2025-26",
+  "leaves_out": "Alternate tests, private schools and the shorter tests given in fall 2021. No tests were given in spring 2020. Groups that OSPI hides because they are small.",
+  "publisher": "Washington Office of Superintendent of Public Instruction",
+  "title": "Washington State Report Card, by grade, group and level",
+  "url": "https://data.wa.gov/d/9fjj-2374",
+  "urls": [
+    "https://data.wa.gov/resource/6rue-47ak.csv?%24where=organizationlevel%3D%27State%27+AND+testadministration%3D%27SBAC%27+AND+testsubject+in%28%27ELA%27%2C%27Math%27%29&%24limit=50000",
+    "https://data.wa.gov/resource/9fjj-2374.csv?%24where=organizationlevel%3D%27State%27+AND+testadministration%3D%27SBAC%27+AND+testsubject+in%28%27ELA%27%2C%27Math%27%29&%24limit=50000",
+    "https://data.wa.gov/resource/a8jp-e4w6.csv?%24where=organizationlevel%3D%27State%27+AND+measure%3D%27Regular+Attendance%27+AND+studentgroup%3D%27All+Students%27+AND+gradelevel%3D%27All+Grades%27&%24limit=50000",
+    "https://data.wa.gov/resource/6rue-47ak.csv?%24where=organizationlevel%3D%27District%27+AND+testadministration%3D%27SBAC%27+AND+testsubject%3D%27Math%27+AND+gradelevel%3D%27All+Grades%27+AND+studentgroup+in%28%27All+Students%27%2C%27Low-Income%27%29+AND+schoolyear%3D%272017-18%27&%24limit=50000",
+    "https://data.wa.gov/resource/9fjj-2374.csv?%24where=organizationlevel%3D%27District%27+AND+testadministration%3D%27SBAC%27+AND+testsubject%3D%27Math%27+AND+gradelevel%3D%27All+Grades%27+AND+studentgroup+in%28%27All+Students%27%2C%27Low-Income%27%29+AND+schoolyear%3D%272025-26%27&%24limit=50000"
+  ],
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "measures": {
+    "student_english_levels": {
+      "basis": "context",
+      "definition": "Smarter Balanced tests given in spring, share of students who took the test. OSPI calls Level 1 below grade-level knowledge, Level 2 foundational, Level 3 consistent and Level 4 advanced.",
+      "label": "State English test, share at each level",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools"
+    },
+    "student_english_tested": {
+      "basis": "context",
+      "definition": "Share of students expected to take the state test in spring who did.",
+      "label": "Took the state English test",
+      "unit": "percent",
+      "record": "services",
+      "topic": "schools"
+    },
+    "student_english_by_group": {
+      "basis": "context",
+      "definition": "Smarter Balanced tests given in spring, share of students who took the test. Level 3 and above. Groups overlap. Who counts in a group can change from year to year.",
+      "label": "Meeting standard in English, by group",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools"
+    },
+    "student_english_by_grade": {
+      "basis": "context",
+      "definition": "Smarter Balanced tests given in spring, share of students who took the test. Level 3 and above. Each year is a different group of children.",
+      "label": "Meeting standard in English, by grade",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools"
+    },
+    "student_math_levels": {
+      "basis": "context",
+      "definition": "Smarter Balanced tests given in spring, share of students who took the test. OSPI calls Level 1 below grade-level knowledge, Level 2 foundational, Level 3 consistent and Level 4 advanced.",
+      "label": "State math test, share at each level",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools"
+    },
+    "student_math_tested": {
+      "basis": "context",
+      "definition": "Share of students expected to take the state test in spring who did.",
+      "label": "Took the state math test",
+      "unit": "percent",
+      "record": "services",
+      "topic": "schools"
+    },
+    "student_math_by_group": {
+      "basis": "context",
+      "definition": "Smarter Balanced tests given in spring, share of students who took the test. Level 3 and above. Groups overlap. Who counts in a group can change from year to year.",
+      "label": "Meeting standard in math, by group",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools"
+    },
+    "student_math_by_grade": {
+      "basis": "context",
+      "definition": "Smarter Balanced tests given in spring, share of students who took the test. Level 3 and above. Each year is a different group of children.",
+      "label": "Meeting standard in math, by grade",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools"
+    },
+    "students_often_absent": {
+      "basis": "count",
+      "definition": "Students who averaged two or more full-day absences for each month enrolled. OSPI counts excused and unexcused absences of students enrolled at least 90 calendar days.",
+      "label": "Students who missed two or more days a month",
+      "unit": "students",
+      "record": "results",
+      "topic": "schools",
+      "full_definition": "Students who averaged two or more full-day absences for each month enrolled. OSPI counts excused and unexcused absences of students enrolled at least 90 calendar days. Rules differed while buildings were closed in 2019-20 and 2020-21."
+    },
+    "students_attendance_counted": {
+      "basis": "count",
+      "definition": "OSPI counts excused and unexcused absences of students enrolled at least 90 calendar days. Rules differed while buildings were closed in 2019-20 and 2020-21.",
+      "label": "Students whose attendance was counted",
+      "unit": "students",
+      "record": "services",
+      "topic": "schools"
+    },
+    "student_low_income_share": {
+      "basis": "context",
+      "definition": "Students from low-income families as a share of students who took the state math test. OSPI marks a student as low-income when they qualify for free or reduced-price meals.",
+      "label": "Share of tested students from low-income families",
+      "unit": "percent",
+      "record": "results",
+      "topic": "schools",
+      "full_definition": "Students from low-income families as a share of students who took the state math test. OSPI marks a student as low-income when they qualify for free or reduced-price meals. Districts with few students are hidden."
+    }
+  },
+  "records": [
+    "results",
+    "services"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers washington State Report Card, by grade, group and level.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source student_groups, extract.py."
+}

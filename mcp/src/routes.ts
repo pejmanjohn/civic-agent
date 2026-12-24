@@ -11,20 +11,14 @@ const slug = (name: string) =>
 
 export const pages = {
   government(id: string) {
-    const [kind, code] = id.split(":");
-    if (kind === "wa") return publicBase + "/state";
-    if (id === "city:index") return publicBase + "/places/town-of-index";
-    if (kind === "school") return publicBase + "/schools/" + code;
-    if (id.startsWith("special:police-")) return pages.source("crime");
-    if (kind === "special") return publicBase + "/districts/" + code;
-    return publicBase + "/places/" + code + (kind === "county" ? "-county" : "");
+    return publicBase + "/" + id.split("/").map(encodeURIComponent).join("/");
   },
   vendor: (name: string, path?: string) =>
     name === "Name withheld (may be a person)"
-      ? publicBase + "/sources/state_payments"
-      : publicBase + (path ? "/payments/" + path : "/payments?q=" + encodeURIComponent(name)),
-  source: (id: string) => publicBase + "/sources/" + encodeURIComponent(id),
-  answer: (name: string) => publicBase + "/answers/" + slug(name),
+      ? publicBase + "/wa/sources/payments"
+      : publicBase + (path ? "/wa/payments/" + path : "/wa/payments?q=" + encodeURIComponent(name)),
+  source: (id: string) => pages.government(id === "wa/payments" ? "wa/sources/payments" : id),
+  answer: (name: string, state = "wa") => publicBase + "/" + state + "/answers/" + slug(name),
 };
 
 export async function vendorPaths(db: D1Database, names: string[]) {
@@ -40,12 +34,12 @@ export async function vendorPaths(db: D1Database, names: string[]) {
 
 type LinkKey = { government_id: string; measure_id: string; category: string };
 export async function figurePages(db: D1Database, rows: LinkKey[]) {
-  const names = rows.filter((f) => f.measure_id === "state_payments_vendor").map((f) => f.category);
+  const names = rows.filter((f) => f.measure_id.endsWith("/state_payments_vendor")).map((f) => f.category);
   const { paths } = await vendorPaths(db, names);
   return rows.map((f) => figurePage(f, paths.get(f.category)));
 }
 function figurePage(f: LinkKey, path?: string) {
-  return f.measure_id === "state_payments_vendor"
+  return f.measure_id.endsWith("/state_payments_vendor")
     ? pages.vendor(f.category, path)
     : pages.government(f.government_id);
 }

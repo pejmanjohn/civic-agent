@@ -1,0 +1,321 @@
+{
+  "covers": "Every school district, charter school and tribal compact school that files with the state. Money and the enrollment behind per-student figures: 2013-14 to 2025-26, all final. K-12 enrollment: 2001-02 to 2025-26 final, and 2026-27 so far through December 2026. Staff: 2019-20 to 2025-26.",
+  "data_through": "2026-12",
+  "known_issues": [
+    "OSPI's 2023-24 files include a statewide row next to the districts. Adding every row doubles the total. That row is left out here and used as a check.",
+    "Section One of OSPI's 2025-26 summary divides some statewide amounts (tables 5 and 8) by the 2024-25 enrollment. Per-student figures here use 2025-26 enrollment, as OSPI's tables 2 and 4 do.",
+    "OSPI's 2024-25 data files round the largest amounts to the nearest ten cents, so a few districts differ from its workbook by less than a dime."
+  ],
+  "leaves_out": "Private schools, individual schools inside a district, and regional educational service districts. General fund figures leave out construction, bond payments, school bus purchases and student club accounts.",
+  "publisher": "Washington Office of Superintendent of Public Instruction",
+  "related_pages": [
+    "https://ospi.k12.wa.us/safs-data-files",
+    "https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/personnel-summary-reports"
+  ],
+  "title": "School district finance, enrollment and staffing (F-196, P-223 and S-275 reports)",
+  "url": "https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/financial-reporting-summary",
+  "retrieved": "2026-12-23",
+  "updates": "Finance and final enrollment each December. Current-year enrollment monthly.",
+  "publications": [
+    {
+      "sha256": "3372ad55b810785d5afd7eacf9b315024a87d4c1f9147ba1728a0a4056784b30",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-12/10-year-f-196-data-2025-26.xlsx"
+    },
+    {
+      "sha256": "f28d90625a1e20d7be9a80296f01cc2aed0c4251339ddf1c93bf4151804db695",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-12/section-one-25-26.xlsx"
+    },
+    {
+      "sha256": "4df1f22b9d49a3e8cae677e094028f60d0ce01bd5ffc9f20094e8c782787ac82",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-12/f196-table3districtcomparisontool25-26.xlsx"
+    },
+    {
+      "sha256": "503cf32d41dadfa72a4c68bacadf0b3f2583ab61ee6eada0376d3d498c47031f",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-11/historical-enrollment-summary-2001-02.xlsx"
+    },
+    {
+      "sha256": "2713bd9604345bdd0ca7a44c313a91c773718dd888e66b154f3c46cafef1329c",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-09/26-27-enrollment-summary.xlsx"
+    },
+    {
+      "sha256": "385df5cff6299fb5818147f2c8a94f23b28dd7b970fdb65e6abee987e3325e06",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-02/table_01-06_historical_comparison_of_statewide_school_district_personnel_2025-26.xlsx"
+    },
+    {
+      "sha256": "7e00a758bfb4f4439bf5043cc15c677dfebb9f9621d9cc4cd82e69de16fdf6d3",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/af1961314_web-corrected.zip"
+    },
+    {
+      "sha256": "9b47e7b3a2951ff8a6aa5e7b7b8f8babdc638182904b24ac42f8f61942865fec",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/2014-15finalf-196accessdatabase.zip"
+    },
+    {
+      "sha256": "69e93b5a60141caded95eb2e5345e74aae439efe3115072e5ac04e441e801bfd",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/2015-16f-196access.zip"
+    },
+    {
+      "sha256": "40cd4f3bcb393cf93ce221f21913a84d231cddf6660ad29f2c5a7c522f6dee3e",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/2016-17_f-196_access-original.zip"
+    },
+    {
+      "sha256": "086998fe96ad2438d899d65dbf912e3c6bc3150e9b348ccb9d73cdfa7aff8d37",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/2017-18_f-196_access-original.zip"
+    },
+    {
+      "sha256": "0edeb3c8648e85836366b21618a57d180bbc4b3c4024194f26aa275d1691447c",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/2018-19-f-196-access-original_0.accdb"
+    },
+    {
+      "sha256": "8145b5205166aed41dfcd2e4b975766b3c1f32cbd2cfa7df4b794b91cf8c5fd5",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/actualsitemnumbers.csv"
+    },
+    {
+      "sha256": "37b8cef528f96066565a3ce6cfed781907609cce5a473ca66015f0ecbc291a96",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-12/actualsitemnumbers-safs3dw_actualsitemnumbers.csv"
+    },
+    {
+      "sha256": "7d4b191595f3d5e853fb7e25faae998695991fd318777f3ce08530c885409022",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-12/actualsitemnumbers2023-24.csv"
+    },
+    {
+      "sha256": "819a96dacc9af13ea1c8d8b230eb5faf51f67ea1b394286764a327fa7888511f",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2025-12/24-25-actuals-item-numbers.csv"
+    },
+    {
+      "sha256": "86b97640be75ca9c5740ec70db645e0cb758a2d3785e8769d872d2576c5d75a1",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-12/actualsitemnumbers2526.csv"
+    },
+    {
+      "sha256": "fcf43da48f76c8c7c646b32280ba1ad082dd5a1e0e968ff0497ea2e6d25844a3",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/actualsgeneralfundexpenditures_1.csv"
+    },
+    {
+      "sha256": "62901d036fa71e1d4ee2984c17a7dca4362d50a698e2a6753935ac988f5a206d",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-12/actualsgeneralfundexpenditures-safs3dw_actualsgeneralfundexpenditures.csv"
+    },
+    {
+      "sha256": "884c8b80915d2e71dbf55accd641e0beba97928d1ef2550d62985417d110e3d1",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-12/actualsgeneralfundexpenditures2023-24.csv"
+    },
+    {
+      "sha256": "ca36e8eabe9c91a79f42498c76340420072ab5ccf80d89a3b9cf2e2d62927503",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2025-12/24-25-actuals-general-fund-expenditures.csv"
+    },
+    {
+      "sha256": "5d0c54baf0fc5edeb0170530ca373021044427db049d66dc75d1536f0f8eea72",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-12/actualsgeneralfundexpenditures2526.csv"
+    },
+    {
+      "sha256": "e3d4f3cde03efd97b96571d8062eb60396e0c1da311c5e835dfe1d29a556ad99",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/actualsgeneralfundrevenues.csv"
+    },
+    {
+      "sha256": "f55432beec7506ac68ac4cc7fae1a6876832123f2d16dd30663ab34aace14443",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-12/actualsgeneralfundrevenues-safs3dw_actualsgeneralfundrevenues.csv"
+    },
+    {
+      "sha256": "5f7dd8919591f2feaa5fb1e4eb09e7cef2d6c4223396ad33bc7a632b3871efd3",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-12/actualsgeneralfundrevenues2023-24.csv"
+    },
+    {
+      "sha256": "a99dc2a99bf18a87d06dcaf8b7dcaa9704044652ec20f94f094f4056570fa373",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2025-12/24-25-actuals-general-fund-revenues.csv"
+    },
+    {
+      "sha256": "a774b022a19c77b4ab800291876c4068b87e0116b6cb1b118366ff4cdce63a9e",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-12/actualsgeneralfundrevenues2526.csv"
+    },
+    {
+      "sha256": "716b9b6925c9bb9c5c6282389eaaebf711411dbb1a554b7fa39aaf97638330d1",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_19_certificated_teacher-duty_roots_31_32_33_34_2019-20.xlsx"
+    },
+    {
+      "sha256": "8ad441fac504bc1f1209556646fec3ccaf337d9637802ea4c0964787a2d818e5",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_34b_certificated_instructional_staff_in_all_programs_2019-20.xlsx"
+    },
+    {
+      "sha256": "48359b2fe53bfe8bd39bbf9b2a2e78d957ede16bffa960cf7d19e1b0848018d2",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_36b_certificated_administrative_staff_in_all_programs_2019-20.xlsx"
+    },
+    {
+      "sha256": "cf3c1f898f9dc06dec6b0fa634dc39a7d287d2a173d31a976d2a8318a1570bb0",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_38b_classified_staff_in_all_programs_2019-20.xlsx"
+    },
+    {
+      "sha256": "36ce7335cfe87546d8bf0790161467e3cd619e421c4bc6274d810e5d7fac0d63",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_19_certificated_teacher-duty_roots_31_32_33_34_2020-21.xlsx"
+    },
+    {
+      "sha256": "f377d07e30284ae293d4ce721999785a830e83cc3237df84d86a4949c27ce191",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_34b_certificated_instructional_staff_in_all_programs_2020-21.xlsx"
+    },
+    {
+      "sha256": "ad8839159502756402c762190d0f17cf7c548b14f4f3a9825fe4be7ea832c35d",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_36b_certificated_administrative_staff_in_all_programs_2020-21.xlsx"
+    },
+    {
+      "sha256": "2b32e6f72c2e0440ee60589456c96ce8acad2bb32c313290fac6f68a23f90897",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_38b_classified_staff_in_all_programs_2020-21.xlsx"
+    },
+    {
+      "sha256": "7aad6b33acf027f6533bcdb3b73cff6858330fa654807b461e3c5fcfd30bb6b2",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_19_certificated_teacher-duty_roots_31_32_33_34_2021-22.xlsx"
+    },
+    {
+      "sha256": "d36ccfa726f3dc24a7a1c98e629cc7ff922af75831a558e756f34e9f6982b777",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_34b_certificated_instructional_staff_in_all_programs_2021-22.xlsx"
+    },
+    {
+      "sha256": "657982739a0094af3428db7d46c97164e3d913056afe94f247d4541ba0554dd9",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_36b_certificated_administrative_staff_in_all_programs_2021-22.xlsx"
+    },
+    {
+      "sha256": "a28d7c57f5728ba7f07ec343af3ef5ddb1311c65e170e0f2304a42e3498cd766",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-02/table_38b_classified_staff_in_all_programs_2021-22.xlsx"
+    },
+    {
+      "sha256": "3b962bff2aff83914d34affb04e25f91fb18b1f01211894094ddecc9d9ed370a",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-10/table_19_certificated_teacher-duty_roots_31_32_33_34_2022-23.xlsx"
+    },
+    {
+      "sha256": "5d0cc29122e2aac65ed1f497d509e83ed8f1a358cd342ee5096fce48a9afb7ec",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-10/table_34b_certificated_instructional_staff_in_all_programs_2022-23.xlsx"
+    },
+    {
+      "sha256": "6f2e149300533bee63140547837fcb7257aec627714d936b4801571ec7b18382",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-10/table_36b_certificated_administrative_staff_in_all_programs_2022-23.xlsx"
+    },
+    {
+      "sha256": "61cb30ece5099a5983c98bbd609367120a8bf27fb23403fd8082057131a14a19",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-10/table_38b_classified_staff_in_all_programs_2022-23.xlsx"
+    },
+    {
+      "sha256": "acf22784a005305cb8158e05ed0c6e1dd4751e47de0483d1718960c88e16a131",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-12/table_15-40_school_district_personnel_summary_profiles_2023-24.xlsx"
+    },
+    {
+      "sha256": "5caf486f0b059dc396161b1115facf5e89f3a4e230bca13377d86c680ed40337",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2025-02/table_15-40_school_district_personnel_summary_profiles_2024-25.xlsx"
+    },
+    {
+      "sha256": "3fd21df7189605e4731f4335000c3ec9d6dc3a4fb2c984d64d9b69fe4854064c",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2026-02/table_15-40_school_district_personnel_summary_profiles_2025-26.xlsx"
+    },
+    {
+      "sha256": "62d30eeadcce24b4392557b808fd750176dba06cedb0c49946ce61f66b9ff874",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-08/1-1718gfexprevfbperpupilbyenroll.xlsx"
+    },
+    {
+      "sha256": "d02a0d09024daf568721f266f1f87cbc66ad8079b5432db37e0442d0890f2ca5",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-10/11920exprevfbperpupilbyenrollment-1.xlsx"
+    },
+    {
+      "sha256": "e84846f4ffaa5059a8ff0294e155029a9612ee1258f1d2fa88f01904b0b97080",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-10/1-exp-rev-fb-pp-enrollment.xlsx"
+    },
+    {
+      "sha256": "08ec350ffb2860d89fe77b47392754e367e36d5a846b722baf5e71e0f016d454",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2023-10/111920perpupilexpbyobjbyenrollment.xlsx"
+    }
+  ],
+  "full_covers": "Every school district, charter school and tribal compact school that files with the state. Money and the enrollment behind per-student figures: 2013-14 to 2025-26, all final. K-12 enrollment: 2001-02 to 2025-26 final, and 2026-27 so far through December 2026. Staff: 2019-20 to 2025-26. A school year's books run from September 1 to August 31.",
+  "full_leaves_out": "Private schools, individual schools inside a district, and regional educational service districts. General fund figures leave out construction, bond payments, school bus purchases and student club accounts. Technical colleges and service districts that enroll high school students are in the state enrollment total but are not listed one by one. Figures are not adjusted for inflation.",
+  "measures": {
+    "school_spending_per_student": {
+      "basis": "filed_actual",
+      "definition": "General fund spending divided by students. The general fund pays for running schools: staff, supplies, utilities, meals and bus service.",
+      "label": "Spending per student",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "General fund spending divided by students. The general fund pays for running schools: staff, supplies, utilities, meals and bus service. It leaves out construction, bond payments, buying school buses and student club accounts. Divided by OSPI's total enrollment for the same year: average full-time-equivalent K-12 students, plus transition to kindergarten, Running Start, dropout reengagement, skill centers, students in state institutions and special education children from birth to five. That count is a few percent higher than K-12 enrollment, so dividing by K-12 enrollment gives a larger number. It includes state and federal money. Very small districts show very large figures. Not adjusted for inflation."
+    },
+    "school_revenue_per_student": {
+      "basis": "filed_actual",
+      "definition": "General fund revenue divided by students, from all sources, including other financing sources such as loans and asset sales.",
+      "label": "Revenue per student",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "General fund revenue divided by students, from all sources, including other financing sources such as loans and asset sales. Divided by OSPI's total enrollment for the same year: average full-time-equivalent K-12 students, plus transition to kindergarten, Running Start, dropout reengagement, skill centers, students in state institutions and special education children from birth to five. That count is a few percent higher than K-12 enrollment, so dividing by K-12 enrollment gives a larger number. "
+    },
+    "school_spending": {
+      "basis": "filed_actual",
+      "definition": "What the district reported spending from its general fund in the school year. The general fund pays for running schools: staff, supplies, utilities, meals and bus service.",
+      "label": "Total spending, general fund",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "What the district reported spending from its general fund in the school year. The general fund pays for running schools: staff, supplies, utilities, meals and bus service. It leaves out construction, bond payments, buying school buses and student club accounts. Categories follow OSPI's activity groups. Teaching covers classroom teaching, extracurricular activities and payments to other districts. Student and teacher support covers counseling, health, libraries, safety, training and curriculum. Central administration covers the board, superintendent, business, personnel and public relations offices. A category can be negative when costs are charged to other programs."
+    },
+    "school_spending_by_type": {
+      "basis": "filed_actual",
+      "definition": "The same general fund spending as Total spending, split by what the money bought instead of by activity. Categories follow the objects of expenditure in OSPI's accounting manual.",
+      "label": "Spending by what it paid for, general fund",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "The same general fund spending as Total spending, split by what the money bought instead of by activity. Categories follow the objects of expenditure in OSPI's accounting manual. Certificated staff are in jobs that require a state education certificate, such as teachers, principals and counselors. Classified staff are in jobs that do not. Purchased services covers contractors, utilities, insurance, rentals and similar costs. Add both salary lines and employee benefits to get the cost of pay and benefits. Starts in 2019-20."
+    },
+    "school_revenue": {
+      "basis": "filed_actual",
+      "definition": "Money the general fund took in during the school year, by source. State combines general and special purpose funding. Local property taxes here come mainly from the voter-approved enrichment levy.",
+      "label": "Total revenue, general fund",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "Money the general fund took in during the school year, by source. State combines general and special purpose funding. Local property taxes here come mainly from the voter-approved enrichment levy. Levies for buildings and bonds go to other funds. The total includes loans, asset sales and transfers in, as OSPI's district totals do."
+    },
+    "school_spending_all_funds": {
+      "basis": "filed_actual",
+      "definition": "Spending from all five governmental funds: general, capital projects, debt service, transportation vehicle and permanent.",
+      "label": "Total spending, including construction and debt",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "Spending from all five governmental funds: general, capital projects, debt service, transportation vehicle and permanent. A building paid for with bonds counts once when it is built and again as the bonds are repaid, so do not read a multi-year sum as the cost of schooling. Student club accounts and trust funds are left out."
+    },
+    "school_fund_balance": {
+      "basis": "filed_actual",
+      "definition": "Ending total fund balance of the general fund on August 31. It includes money that is restricted or set aside, so not all of it is free to spend.",
+      "label": "Year-end savings, general fund",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "full_definition": "Ending total fund balance of the general fund on August 31. It includes money that is restricted or set aside, so not all of it is free to spend. A negative figure means the fund ended the year in deficit."
+    },
+    "school_enrollment": {
+      "basis": "count",
+      "definition": "OSPI's total enrollment used for per-student finance.",
+      "label": "Students, as counted for per-student figures",
+      "unit": "students",
+      "record": "services",
+      "topic": "schools",
+      "full_definition": "OSPI's total enrollment used for per-student finance. Average full-time-equivalent K-12 students plus transition to kindergarten, Running Start, dropout reengagement, skill centers, state institutions and special education children from birth to five. A half-time student counts as half, except that the youngest special education children are counted by head."
+    },
+    "school_enrollment_k12": {
+      "basis": "count",
+      "definition": "Average full-time-equivalent students in kindergarten through grade 12 for the year, from the P-223 report, including alternative learning programs.",
+      "label": "K-12 students",
+      "unit": "students",
+      "record": "services",
+      "topic": "schools",
+      "full_definition": "Average full-time-equivalent students in kindergarten through grade 12 for the year, from the P-223 report, including alternative learning programs. It leaves out Running Start and transition to kindergarten. A half-time student counts as half. Until about 2016-17 many kindergartners attended half days and counted as half, which makes earlier years look smaller. OSPI's final 2019-20 figures use actual counts through March and projections after schools closed. Use this for enrollment trends."
+    },
+    "school_staff": {
+      "basis": "count",
+      "definition": "Full-time-equivalent jobs held on October 1, from OSPI's final personnel summary reports (tables 19, 34B, 36B and 38B). A half-time job counts as half.",
+      "label": "Staff, full-time equivalent",
+      "unit": "fte",
+      "record": "services",
+      "topic": "schools",
+      "full_definition": "Full-time-equivalent jobs held on October 1, from OSPI's final personnel summary reports (tables 19, 34B, 36B and 38B). A half-time job counts as half. Contracted professional staff, such as some therapists, are counted. People hired after October 1 and certificated staff on paid leave are left out."
+    }
+  },
+  "records": [
+    "spending",
+    "services"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers school district finance, enrollment and staffing (F-196, P-223 and S-275 reports).",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_finance, extract.py."
+}

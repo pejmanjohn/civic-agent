@@ -1,0 +1,202 @@
+[
+  {
+    "category": "I-5/Tacoma HOV Improvements (Nickel/TPA) (300504A)",
+    "kind": "moved",
+    "note": "The Port of Tacoma to King County segment becomes Tacoma HOV. Several 2008 Tacoma interchange and HOV lines vanish as its listed amount jumps. Keep each number separate. No dollar crosswalk is published.",
+    "period": "2009",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "I-90/Snoqualmie Pass East - Hyak to Keechelus Dam - Corridor Improvement (509009B)",
+    "kind": "moved",
+    "note": "The Hyak segment and widening to Easton coexist. Completion of the first segment does not close the corridor.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "SR 99/Alaskan Way Viaduct - Replacement (809936Z)",
+    "kind": "moved",
+    "note": "The Alaskan Way Viaduct title drops the seawall. The 2005 list lacks a prior column. Keep the number but do not present growth as an overrun.",
+    "period": "2007",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "SR 4/Abernathy Creek Br - Replace Bridge (400411A)",
+    "kind": "moved",
+    "note": "This number appears in both the May list and the June package. Keep the two amounts separate.",
+    "period": "2015",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "SR 4/Abernathy Creek Br - Replace Bridge (400411A)",
+    "kind": "moved",
+    "note": "This number appears in both the May list and the June package. Keep the two amounts separate.",
+    "period": "2015",
+    "place": "wa",
+    "measure": "road_2015_package"
+  },
+  {
+    "category": "144 Auto Vessel (L1000030)",
+    "kind": "moved",
+    "note": "Four-ferry plans, replacement placeholders and individually numbered 144-car vessels are not interchangeable. Do not distribute a package cost to vessels or infer a split ratio.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "Mukilteo Tml Improvement (952515P)",
+    "kind": "moved",
+    "note": "This number appears in both the May list and the June package. Keep the two amounts separate.",
+    "period": "2015",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "Mukilteo Tml Improvement (952515P)",
+    "kind": "moved",
+    "note": "This number appears in both the May list and the June package. Keep the two amounts separate.",
+    "period": "2015",
+    "place": "wa",
+    "measure": "road_2015_package"
+  },
+  {
+    "category": "Seattle Tml Preservation (900010L)",
+    "kind": "moved",
+    "note": "This number appears in both the May list and the June package. Keep the two amounts separate.",
+    "period": "2015",
+    "place": "wa",
+    "measure": "road_program_list"
+  },
+  {
+    "category": "Seattle Tml Preservation (900010L)",
+    "kind": "moved",
+    "note": "This number appears in both the May list and the June package. Keep the two amounts separate.",
+    "period": "2015",
+    "place": "wa",
+    "measure": "road_2015_package"
+  },
+  {
+    "category": "SR 520/ Bridge Replacement and HOV (Nickel/TPA) (8BI1003)",
+    "kind": "moved",
+    "note": "SR 520 design and replacement have separate numbers in 2008. The 2009 Nickel and Partnership line has a new number. The west end line overlaps it from 2015. Do not chain or add these.",
+    "period": "2009",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "#1 - 144-Capacity Vessel (MV Tokitae) (L2200038)",
+    "kind": "moved",
+    "note": "Four-ferry plans, replacement placeholders and individually numbered 144-car vessels are not interchangeable. Do not distribute a package cost to vessels or infer a split ratio.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "#2 - 144-Capacity Vessel (MV Samish) (L2200039)",
+    "kind": "moved",
+    "note": "Four-ferry plans, replacement placeholders and individually numbered 144-car vessels are not interchangeable. Do not distribute a package cost to vessels or infer a split ratio.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "New Replacement Vessel (990051X)",
+    "kind": "moved",
+    "note": "Four-ferry plans, replacement placeholders and individually numbered 144-car vessels are not interchangeable. Do not distribute a package cost to vessels or infer a split ratio.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_program_list"
+  },
+  {
+    "category": "SR 150/No-See- Um Road Intersection - Realignment (L2200092)",
+    "kind": "moved",
+    "note": "This number appears in both the May list and the June package. Keep the two amounts separate.",
+    "period": "2015",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "SR 150/No-See- Um Road Intersection - Realignment (L2200092)",
+    "kind": "moved",
+    "note": "This number appears in both the May list and the June package. Keep the two amounts separate.",
+    "period": "2015",
+    "place": "wa",
+    "measure": "road_2015_package"
+  },
+  {
+    "category": "#3 - 144-Capacity Vessel (MV Chimacum) (L1000063)",
+    "kind": "moved",
+    "note": "Four-ferry plans, replacement placeholders and individually numbered 144-car vessels are not interchangeable. Do not distribute a package cost to vessels or infer a split ratio.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "I-90 Snoqualmie Pass - Widen to Easton (M00500R)",
+    "kind": "moved",
+    "note": "The Hyak segment and widening to Easton coexist. Completion of the first segment does not close the corridor.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "I-90/Eastgate to SR 900 - Corridor Improvements (L2000201)",
+    "kind": "moved",
+    "note": "The 2015 title says Eastside shoulder restriping. In 2017 it names Eastgate to SR 900 and peak-use lanes. Later titles say corridor improvements. Compare with caution.",
+    "period": "2017",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "I-405/NE 132nd Interchange - Totem Lake (L1000110)",
+    "kind": "moved",
+    "note": "NE 132nd appears with multiple numbers and changes in planned work. Use only L1000110 for the Connecting Washington comparison.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "I-405/Renton to Bellevue - Corridor Widening (M00900R)",
+    "kind": "moved",
+    "note": "The 2015 title runs from Renton to Lynnwood. From 2017 it ends in Bellevue. A lower inflation-adjusted total cannot establish savings.",
+    "period": "2017",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "#4 - 144 Capacity Vessel (L2000109)",
+    "kind": "moved",
+    "note": "Four-ferry plans, replacement placeholders and individually numbered 144-car vessels are not interchangeable. Do not distribute a package cost to vessels or infer a split ratio.",
+    "period": "2016",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "I-405/SR 522 to I-5 Capacity Improvements (L2000234)",
+    "kind": "moved",
+    "note": "Keep I-405 capacity and SR 18 widening separate. The first $5 million and $1 million allocations do not establish full construction baselines.",
+    "period": "2018",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "SR 18 Widening - Issaquah/Hobart Rd to Raging River - Phase I (L1000199)",
+    "kind": "moved",
+    "note": "Keep I-405 capacity and SR 18 widening separate. The first $5 million and $1 million allocations do not establish full construction baselines.",
+    "period": "2018",
+    "place": "wa",
+    "measure": "road_project_list"
+  },
+  {
+    "category": "I-5 Columbia River Bridge (L4000054)",
+    "kind": "moved",
+    "note": "Columbia River Crossing environmental work and the later Interstate Bridge Replacement funding line are separate. Neither measures the full two-state cost.",
+    "period": "2023",
+    "place": "wa",
+    "measure": "road_project_list"
+  }
+]

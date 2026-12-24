@@ -1,0 +1,98 @@
+[
+  {
+    "category": "Difference from project totals",
+    "kind": "other",
+    "note": "Funding columns differ from project totals. Some totals are blank or zero despite reported funding.",
+    "period": "FY2019",
+    "place": "wa",
+    "measure": "homeless_funding"
+  },
+  {
+    "category": "Difference from project totals",
+    "kind": "other",
+    "note": "Funding columns differ from project totals. Some totals are blank or zero despite reported funding.",
+    "period": "FY2019",
+    "place": "wa/clark-county",
+    "measure": "homeless_funding"
+  },
+  {
+    "category": "Difference from project totals",
+    "kind": "other",
+    "note": "Funding columns differ from project totals. Some totals are blank or zero despite reported funding.",
+    "period": "FY2019",
+    "place": "wa/island-county",
+    "measure": "homeless_funding"
+  },
+  {
+    "category": "Difference from project totals",
+    "kind": "other",
+    "note": "Funding columns differ from project totals. Some totals are blank or zero despite reported funding.",
+    "period": "FY2019",
+    "place": "wa/lewis-county",
+    "measure": "homeless_funding"
+  },
+  {
+    "category": "Difference from project totals",
+    "kind": "other",
+    "note": "Funding columns differ from project totals. Some totals are blank or zero despite reported funding.",
+    "period": "FY2019",
+    "place": "wa/snohomish-county",
+    "measure": "homeless_funding"
+  },
+  {
+    "category": "Difference from project totals",
+    "kind": "other",
+    "note": "Funding columns differ from project totals. Some totals are blank or zero despite reported funding.",
+    "period": "FY2019",
+    "place": "wa/yakima-county",
+    "measure": "homeless_funding"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "King County reporting changed. About $154 million came from projects listed without positive spending a year earlier. A larger total can reflect better coverage.",
+    "period": "FY2024",
+    "place": "wa",
+    "measure": "homeless_operations"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "King County reporting changed. About $154 million came from projects listed without positive spending a year earlier. A larger total can reflect better coverage.",
+    "period": "FY2024",
+    "place": "wa/king-county",
+    "measure": "homeless_operations"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Includes filtered rows and rent relief in the main sheet. Commerce suspended FY2020 collection during COVID-19.",
+    "period": "FY2021",
+    "place": "wa",
+    "measure": "homeless_operations"
+  },
+  {
+    "category": "",
+    "kind": "moved",
+    "note": "Temporary rent assistance appears on a separate sheet and is excluded here.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "homeless_operations"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Douglas County has listed projects but no operating total. The sum includes 38 counties.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "homeless_operations"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "Only 22 counties have a capital total. Capital reporting is voluntary.",
+    "period": "FY2026",
+    "place": "wa",
+    "measure": "homeless_capital"
+  }
+]

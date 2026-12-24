@@ -1,0 +1,74 @@
+{
+  "covers": "Table 6 from 1960. Washington state and local splits from 2013. All states from 2018 for income, 2019 for per person and property, 2022 for sales. See comparison.json.",
+  "data_through": "FY2022",
+  "household_model": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupTechnicalNotes2020.pdf",
+  "household_report": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupPrelimReport2020.pdf",
+  "leaves_out": "No Census local data in 2001 or 2003. Chart 3 disagrees with Table 7 and marks values in missing years. We use the tables. Tables 3 and 9 can differ from the main series. Collections include businesses and visitors. These are not household bills.",
+  "publisher": "Washington Department of Revenue",
+  "report": "https://dor.wa.gov/sites/default/files/2025-06/Comparative_2022_1.pdf",
+  "title": "Comparative State and Local Taxes",
+  "url": "https://dor.wa.gov/sites/default/files/2025-06/Comparative_2022.xlsx",
+  "retrieved": "2026-12-23",
+  "updates": "Annual, with a lag",
+  "measures": {
+    "tax_wa_per_1000_income": {
+      "basis": "context",
+      "definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both.",
+      "label": "Washington taxes per $1,000 of personal income",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both. State and local splits overlap the tax types. Sales per $1,000 uses each state's sales share times total taxes per $1,000. We rank those results. US sales use Table 12 shares times US totals."
+    },
+    "tax_us_per_1000_income": {
+      "basis": "context",
+      "definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both.",
+      "label": "US taxes per $1,000 of personal income",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both. State and local splits overlap the tax types. Sales per $1,000 uses each state's sales share times total taxes per $1,000. We rank those results. US sales use Table 12 shares times US totals."
+    },
+    "tax_rank_per_1000_income": {
+      "basis": "context",
+      "definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both.",
+      "label": "Washington rank for taxes per $1,000 of personal income",
+      "unit": "index",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both. State and local splits overlap the tax types. Sales per $1,000 uses each state's sales share times total taxes per $1,000. We rank those results. US sales use Table 12 shares times US totals."
+    },
+    "tax_wa_per_person": {
+      "basis": "context",
+      "definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both.",
+      "label": "Washington taxes per resident",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both. State and local splits overlap the tax types. Sales per $1,000 uses each state's sales share times total taxes per $1,000. We rank those results. US sales use Table 12 shares times US totals."
+    },
+    "tax_us_per_person": {
+      "basis": "context",
+      "definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both.",
+      "label": "US taxes per resident",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both. State and local splits overlap the tax types. Sales per $1,000 uses each state's sales share times total taxes per $1,000. We rank those results. US sales use Table 12 shares times US totals."
+    },
+    "tax_rank_per_person": {
+      "basis": "context",
+      "definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both.",
+      "label": "Washington rank for taxes per resident",
+      "unit": "index",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "State and local collections including business taxes. Rank 1 is highest. General sales includes business and occupation tax. Specific taxes include fuel and utilities. All sales combines both. State and local splits overlap the tax types. Sales per $1,000 uses each state's sales share times total taxes per $1,000. We rank those results. US sales use Table 12 shares times US totals."
+    }
+  },
+  "records": [
+    "taxes"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers comparative State and Local Taxes.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source tax_comparison, extract.py."
+}

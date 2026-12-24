@@ -1,0 +1,26 @@
+place,record,topic,title,url,updated
+nj,budget,general,Department of Community Affairs: Local budgets,https://www.nj.gov/dca/dlgs/programs/mc_budgets.shtml,
+nj,budget,general,Local budgets (Department of Community Affairs),https://www.nj.gov/dca/dlgs/programs/mc_budgets.shtml,
+nj,budget,general,New Jersey Office of Management and Budget: State budget office,https://www.nj.gov/treasury/omb/,
+nj,budget,general,State budget office (New Jersey Office of Management and Budget),https://www.nj.gov/treasury/omb/,
+nj,laws,general,Highlands Local Law Enforcement,https://www.arcgis.com/home/item.html?id=edefc319fbe24b999670411e6800ace1,2026-09-04
+nj,payments,general,Executive Order 166 COVID-19 Contracts,https://data.nj.gov/d/wcg4-8jtz,2026-10-26
+nj,payments,general,Executive Order 166 COVID-19 Master Contracts with Engagements,https://data.nj.gov/d/ts75-sevp,2026-09-03
+nj,results,health,"Medicaid Fraud Settlements, Notices, and Other Actions",https://data.nj.gov/d/3rh3-3u9n,2026-12-22
+nj,results,health,Naloxone365: NJ Free Naloxone at Pharmacies Program,https://data.nj.gov/d/nfsa-3664,2025-09-15
+nj,results,health,New Jersey Cannabis Dispensary List,https://data.nj.gov/d/p3ry-ipie,2026-12-08
+nj,results,water,Prime Groundwater Recharge,https://www.arcgis.com/home/item.html?id=ff0322f9dd504c39a09343e6741bb422,2025-09-30
+nj,results,water,WHPAs Community MIN TIER,https://www.arcgis.com/home/item.html?id=ed9f420bbba04576956932131becc157,2025-08-26
+nj,results,water,WHPAs Non Community MIN TIER,https://www.arcgis.com/home/item.html?id=854a024e316a4e859b88deba108c5ff2,2025-08-26
+nj,services,housing,NJ Construction Permit Data,https://data.nj.gov/d/w9se-dmra,2026-12-16
+nj,services,parks,Highlands Open Space,https://www.arcgis.com/home/item.html?id=b69fb0a8c1ea40e0bb3cc0706f17e021,2026-12-16
+nj,services,parks,NJHC Unpreserved Farmland,https://www.arcgis.com/home/item.html?id=f5ee2c9f917b4a578d7a4abeb235e70b,2025-09-05
+nj,services,parks,Park and Rides,https://www.arcgis.com/home/item.html?id=83a51855fd9143818bdede1cc7a7cf02,2024-10-03
+nj,services,roads,Total NJ Injury Crashes By County - No Private Properties,https://data.nj.gov/d/78sz-fmpq,2022-07-20
+nj,services,roads,Traffic Counts Data,https://data.nj.gov/d/c74r-6c8d,2024-03-20
+nj,services,roads,Transportation Score Greater than or Equal to 3,https://www.arcgis.com/home/item.html?id=96851a65ea024b7298fa4bc477fcd86b,2024-10-03
+nj,services,safety,NJHC Wildfire Fuel Hazard By County,https://www.arcgis.com/home/item.html?id=593dab0dd1e44be998eafa7b53194f01,2023-09-27
+nj,services,schools,NJDOE STAFFDATA SchoolYear 1920,https://data.nj.gov/d/wwfs-ndp7,2025-09-09
+nj,services,schools,No Idling Pledge,https://data.nj.gov/d/gbrz-b7qh,2022-04-22
+nj,services,schools,Office of the State Comptroller Reports,https://data.nj.gov/d/yb3i-t7ee,2026-08-26
+nj,services,transit,Sandy NJ Transit Master Data,https://data.nj.gov/d/ekki-ncy9,2026-10-14

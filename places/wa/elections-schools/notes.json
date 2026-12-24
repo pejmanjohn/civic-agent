@@ -1,0 +1,402 @@
+[
+  {
+    "category": "2019-04-23 Capital levy",
+    "kind": "as_filed",
+    "note": "Apparent duplicate of district 24122. Only that district has matching returns. Exclude this row.",
+    "period": "2019",
+    "place": "wa/schools/paterson",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2019-04-23 Capital levy",
+    "kind": "as_filed",
+    "note": "Apparent duplicate of district 24122. Only that district has matching returns. Exclude this row.",
+    "period": "2019",
+    "place": "wa/schools/paterson",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2020-04-28 Enrichment levy",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2020",
+    "place": "wa/schools/woodland",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2020-04-28 Enrichment levy",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2020",
+    "place": "wa/schools/woodland",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2016-11-08 Bond (20 yrs) $157,000,000",
+    "kind": "other",
+    "note": "Reviewed attribution from OSPI 11051 on 2016-11-08. Pierce lists Franklin Pierce, same amount and date.",
+    "period": "2016",
+    "place": "wa/schools/franklin-pierce",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2016-11-08 Bond (20 yrs) $157,000,000",
+    "kind": "other",
+    "note": "Reviewed attribution from OSPI 11051 on 2016-11-08. Pierce lists Franklin Pierce, same amount and date.",
+    "period": "2016",
+    "place": "wa/schools/franklin-pierce",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2024-02-13 Capital levy",
+    "kind": "other",
+    "note": "OSPI repeats a collection year with different amounts. Both are in the request.",
+    "period": "2024",
+    "place": "wa/schools/wahluke",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2024-02-13 Capital levy",
+    "kind": "other",
+    "note": "OSPI repeats a collection year with different amounts. Both are in the request.",
+    "period": "2024",
+    "place": "wa/schools/wahluke",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2016-02-09 Maintenance and operations levy",
+    "kind": "other",
+    "note": "Returns show 205 yes and 205 no. A levy requires more yes votes than no votes.",
+    "period": "2016",
+    "place": "wa/schools/oakville",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2016-02-09 Maintenance and operations levy",
+    "kind": "as_filed",
+    "note": "Returns show 205 yes and 205 no. A levy requires more yes votes than no votes.",
+    "period": "2016",
+    "place": "wa/schools/oakville",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2012-04-17 Bond $97,000,000",
+    "kind": "other",
+    "note": "Returns show 10,395 yes and 6,767 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2012",
+    "place": "wa/schools/renton",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2012-04-17 Bond $97,000,000",
+    "kind": "other",
+    "note": "Returns show 10,395 yes and 6,767 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2012",
+    "place": "wa/schools/renton",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2019-02-12 Bond (21 yrs) $249,600,000",
+    "kind": "other",
+    "note": "King County counted 17,190 ballots. The minimum was 18,578.",
+    "period": "2019",
+    "place": "wa/schools/renton",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2019-02-12 Bond (21 yrs) $249,600,000",
+    "kind": "as_filed",
+    "note": "King County counted 17,190 ballots. The minimum was 18,578.",
+    "period": "2019",
+    "place": "wa/schools/renton",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2022-04-26 Capital levy (Tech)",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2022",
+    "place": "wa/schools/issaquah",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2022-04-26 Capital levy (Tech)",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2022",
+    "place": "wa/schools/issaquah",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2014-02-11 Capital levy (Tech)",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2014",
+    "place": "wa/schools/northshore",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2014-02-11 Capital levy (Tech)",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2014",
+    "place": "wa/schools/northshore",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2022-02-08 Bond (21 yrs) $425,000,000",
+    "kind": "other",
+    "note": "Returns show 18,935 yes and 12,006 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2022",
+    "place": "wa/schools/northshore",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2022-02-08 Bond (21 yrs) $425,000,000",
+    "kind": "other",
+    "note": "Returns show 18,935 yes and 12,006 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2022",
+    "place": "wa/schools/northshore",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2024-02-13 Bond (20 yrs) $242,138,000",
+    "kind": "other",
+    "note": "Returns show 6,044 yes and 10,542 no. Bonds need at least 60%.",
+    "period": "2024",
+    "place": "wa/schools/north-kitsap",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2024-02-13 Bond (20 yrs) $242,138,000",
+    "kind": "as_filed",
+    "note": "Returns show 6,044 yes and 10,542 no. Bonds need at least 60%.",
+    "period": "2024",
+    "place": "wa/schools/north-kitsap",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2026-02-10 Capital levy",
+    "kind": "other",
+    "note": "Returns show 455 yes and 454 no. A levy requires more yes votes than no votes.",
+    "period": "2026",
+    "place": "wa/schools/kittitas",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2026-02-10 Capital levy",
+    "kind": "as_filed",
+    "note": "Returns show 455 yes and 454 no. A levy requires more yes votes than no votes.",
+    "period": "2026",
+    "place": "wa/schools/kittitas",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2025-02-11 Bond (21 yrs) $800,000,000",
+    "kind": "other",
+    "note": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "period": "2025",
+    "place": "wa/schools/puyallup",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2025-02-11 Bond (21 yrs) $800,000,000",
+    "kind": "other",
+    "note": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "period": "2025",
+    "place": "wa/schools/puyallup",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2025-04-22 Bond (21 years) $800,000,000",
+    "kind": "other",
+    "note": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "period": "2025",
+    "place": "wa/schools/puyallup",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2025-04-22 Bond (21 years) $800,000,000",
+    "kind": "other",
+    "note": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "period": "2025",
+    "place": "wa/schools/puyallup",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2021-08-03 Capital levy",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2021",
+    "place": "wa/schools/lopez",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2021-08-03 Capital levy",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2021",
+    "place": "wa/schools/lopez",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2011-11-08 Maintenance and operations levy",
+    "kind": "other",
+    "note": "Returns show 148 yes and 164 no. A levy requires more yes votes than no votes.",
+    "period": "2011",
+    "place": "wa/schools/skamania",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2011-11-08 Maintenance and operations levy",
+    "kind": "as_filed",
+    "note": "Returns show 148 yes and 164 no. A levy requires more yes votes than no votes.",
+    "period": "2011",
+    "place": "wa/schools/skamania",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2015-04-28 Bond (20 yrs) $56,500,000",
+    "kind": "other",
+    "note": "Reviewed attribution from OSPI 32363 on 2015-02-10. Yakima lists West Valley No. 208 in April, same amount and share.",
+    "period": "2015",
+    "place": "wa/schools/west-valley-school-district-yakima",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2015-04-28 Bond (20 yrs) $56,500,000",
+    "kind": "other",
+    "note": "Reviewed attribution from OSPI 32363 on 2015-02-10. Yakima lists West Valley No. 208 in April, same amount and share.",
+    "period": "2015",
+    "place": "wa/schools/west-valley-school-district-yakima",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2024-02-13 Bond (21 yrs) $62,000,000",
+    "kind": "other",
+    "note": "Returns show 1,976 yes and 2,020 no. Bonds need at least 60%.",
+    "period": "2024",
+    "place": "wa/schools/deer-park",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2024-02-13 Bond (21 yrs) $62,000,000",
+    "kind": "as_filed",
+    "note": "Returns show 1,976 yes and 2,020 no. Bonds need at least 60%.",
+    "period": "2024",
+    "place": "wa/schools/deer-park",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2024-11-05 Bond (27 yrs) $55,100,000",
+    "kind": "other",
+    "note": "Returns show 4,012 yes and 3,727 no. Bonds need at least 60%.",
+    "period": "2024",
+    "place": "wa/schools/deer-park",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2024-11-05 Bond (27 yrs) $55,100,000",
+    "kind": "as_filed",
+    "note": "Returns show 4,012 yes and 3,727 no. Bonds need at least 60%.",
+    "period": "2024",
+    "place": "wa/schools/deer-park",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2026-02-10 Capital levy (Tech)",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2026",
+    "place": "wa/schools/tumwater",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2026-02-10 Capital levy (Tech)",
+    "kind": "other",
+    "note": "OSPI lists different shares across collection years.",
+    "period": "2026",
+    "place": "wa/schools/tumwater",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2017-02-14 Bond (6 yrs) $4,500,000",
+    "kind": "other",
+    "note": "Reviewed attribution from OSPI 36140 on 2017-02-14. Walla Walla County lists Columbia No. 400, same date and share.",
+    "period": "2017",
+    "place": "wa/schools/columbia-walla-walla",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2017-02-14 Bond (6 yrs) $4,500,000",
+    "kind": "other",
+    "note": "Reviewed attribution from OSPI 36140 on 2017-02-14. Walla Walla County lists Columbia No. 400, same date and share.",
+    "period": "2017",
+    "place": "wa/schools/columbia-walla-walla",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2022-02-08 Bond (20 yrs) $122,000,000",
+    "kind": "other",
+    "note": "Returns show 16,625 yes and 10,808 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2022",
+    "place": "wa/schools/bellingham",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2022-02-08 Bond (20 yrs) $122,000,000",
+    "kind": "other",
+    "note": "Returns show 16,625 yes and 10,808 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "period": "2022",
+    "place": "wa/schools/bellingham",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2011-11-08 Capital levy",
+    "kind": "other",
+    "note": "Identical collection year and amount repeated. Counted once.",
+    "period": "2011",
+    "place": "wa/schools/lacrosse",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2011-11-08 Capital levy",
+    "kind": "other",
+    "note": "Identical collection year and amount repeated. Counted once.",
+    "period": "2011",
+    "place": "wa/schools/lacrosse",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2013-02-12 Maintenance and operations levy",
+    "kind": "as_filed",
+    "note": "Apparent duplicate of district 38264. Only that district has matching returns. Exclude this row.",
+    "period": "2013",
+    "place": "wa/schools/tekoa",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2013-02-12 Maintenance and operations levy",
+    "kind": "as_filed",
+    "note": "Apparent duplicate of district 38264. Only that district has matching returns. Exclude this row.",
+    "period": "2013",
+    "place": "wa/schools/tekoa",
+    "measure": "school_ballot_ospi_passed"
+  },
+  {
+    "category": "2014-02-11 Bond (20 yrs) $8,500,000",
+    "kind": "as_filed",
+    "note": "Apparent duplicate of district 39203. Only that district has matching returns. Exclude this row.",
+    "period": "2014",
+    "place": "wa/schools/sunnyside",
+    "measure": "school_ballot_request"
+  },
+  {
+    "category": "2014-02-11 Bond (20 yrs) $8,500,000",
+    "kind": "as_filed",
+    "note": "Apparent duplicate of district 39203. Only that district has matching returns. Exclude this row.",
+    "period": "2014",
+    "place": "wa/schools/sunnyside",
+    "measure": "school_ballot_ospi_passed"
+  }
+]

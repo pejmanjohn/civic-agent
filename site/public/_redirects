@@ -1,12 +1,2 @@
-# Pages that a newer one replaced.
-/answers/state-shortfall /answers/why-washington-has-a-deficit 301
-/answers/police-spending-per-resident /answers/police-spending 301
-/answers/homeless-services-spending /answers/homelessness-spending 301
-/answers/why-property-tax-went-up /answers/who-raised-my-property-tax 301
-/answers/why-state-payments-grew /answers/who-the-state-pays-most#why-did-all-payments-grow-so-much 301
-/answers/home-care-payments /answers/who-the-state-pays-most#what-is-consumer-direct-care-network 301
-/answers/where-state-money-comes-from /answers/state-budget-what-it-pays-for 301
-/answers/state-taxes-on-target /answers/state-budget-what-it-pays-for#is-the-tax-money-coming-in-as-expected 301
-/answers/cities-with-thin-reserves /answers/city-spending-per-resident#is-my-city-short-of-savings 301
-# The town of Index. A file named index.html would answer for the whole folder.
-/places/index /places/town-of-index 301
+# The page for agents. A person sees plain text.
+/start /start.md 200

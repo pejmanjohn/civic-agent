@@ -11,7 +11,7 @@ const { a, story } = Astro.props;
 /* Only the chart of the first slide. Its shape can be read this small, and its words can't. */
 const chart = drawSlide(a, story, 0, 'still').replace('viewBox="0 0 1080 1920"', 'viewBox="0 980 1080 760"').replace(/<text[\s\S]*?<\/text>/g, '');
 ---
-<a class="watch" href={`/stories/${a.slug}`}>
+<a class="watch" href={`/wa/stories/${a.slug}`}>
   <span class="cover" set:html={chart} />
   <span class="words"><span>{fill(story.teaser, a.figures)}</span> <b>See it in {story.slides.length} slides</b></span>
 </a>

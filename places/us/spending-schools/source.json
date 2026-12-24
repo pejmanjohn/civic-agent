@@ -1,0 +1,99 @@
+{
+  "title": "Public school revenue, spending and debt",
+  "publisher": "U.S. Census Bureau and National Center for Education Statistics",
+  "url": "https://www.census.gov/data/tables/2024/econ/school-finances/secondary-education-finance.html",
+  "records": [
+    "spending",
+    "taxes"
+  ],
+  "updates": "Yearly in spring",
+  "next": "2027-05-31",
+  "beside": "School accounts only. See us/spending-governments for all government services.",
+  "covers": "School finances in 2013-14, 2018-19 and 2023-24. Census state tables and the federal district survey cover the states and DC. Puerto Rico comes from the National Public Education Financial Survey. Dollars do not account for inflation.",
+  "leaves_out": "No Puerto Rico debt balance or systems without matching IDs. Estimated means the publisher filled in at least one part. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high.",
+  "measures": {
+    "federal": {
+      "record": "spending",
+      "label": "Federal school revenue",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Money from federal sources, including money passed through the state.",
+      "topic": "schools"
+    },
+    "state": {
+      "record": "spending",
+      "label": "State school revenue",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Money from the state, including payments it makes for schools. Census counts some shared taxes here that federal education tables count as local.",
+      "topic": "schools"
+    },
+    "local": {
+      "record": "spending",
+      "label": "Local school revenue",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Taxes, fees and other local money. District figures can include payments from other districts. Do not add districts together.",
+      "topic": "schools"
+    },
+    "current": {
+      "record": "spending",
+      "label": "Day-to-day spending per student",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Operating costs divided by fall enrollment. Leaves out construction, equipment and debt payments. A few students can make this amount unusually high.",
+      "same_as": "spending/per_student",
+      "topic": "schools"
+    },
+    "instruction": {
+      "record": "spending",
+      "label": "Teaching costs per student",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Classroom instruction divided by fall enrollment. Includes pay, benefits and supplies. Part of day-to-day spending.",
+      "topic": "schools"
+    },
+    "construction": {
+      "record": "spending",
+      "label": "School construction spending",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Construction and major improvements during the year. This can change sharply when a project starts or ends.",
+      "topic": "schools"
+    },
+    "debt": {
+      "record": "taxes",
+      "label": "School debt at year end",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Long-term and short-term debt still owed at the end of the school system's financial year.",
+      "topic": "schools"
+    },
+    "pr_current": {
+      "record": "spending",
+      "label": "Day-to-day spending per student",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Puerto Rico's current spending from the national state survey divided by fall enrollment. Its accounting differs from the Census state tables.",
+      "topic": "schools"
+    },
+    "pr_instruction": {
+      "record": "spending",
+      "label": "Teaching costs per student",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Puerto Rico's instructional expenses from the national state survey divided by fall enrollment.",
+      "topic": "schools"
+    },
+    "pr_facilities": {
+      "record": "spending",
+      "label": "School buildings and land",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Puerto Rico's spending on facilities and land, excluding equipment. This includes more than construction.",
+      "topic": "schools"
+    }
+  },
+  "license": "public record",
+  "retrieved": "2026-12-24"
+}

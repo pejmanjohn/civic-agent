@@ -1,0 +1,34 @@
+[
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The text of the report says 63,354 red-light tickets. Both of its tables say 62,354, and only that adds up to the printed total.",
+    "period": "2025",
+    "place": "wa/kent",
+    "measure": "camera_tickets"
+  },
+  {
+    "category": "",
+    "kind": "other",
+    "note": "The text says 38,041 speed tickets. Both tables say 30,841, and only that adds up to the printed total.",
+    "period": "2025",
+    "place": "wa/lake-forest-park",
+    "measure": "camera_tickets"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "A 2020 state report lists Issaquah among the cities using speed cameras, and the city reported camera or parking fines of about $1 million a year before 2025.",
+    "period": "2025",
+    "place": "wa/issaquah",
+    "measure": "camera_program_start"
+  },
+  {
+    "category": "",
+    "kind": "as_filed",
+    "note": "DuPont reported about $2 million in camera or parking fines for 2024, before the start year in this report.",
+    "period": "2025",
+    "place": "wa/dupont",
+    "measure": "camera_program_start"
+  }
+]

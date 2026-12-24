@@ -8,15 +8,18 @@ const picks = ['why-washington-has-a-deficit', 'is-crime-going-up', 'who-raised-
 <Page title="Page not found" path="/404" description="There is no page at this address." listed={false}>
   <div class="wrap lost">
     <QA as="h1" size="big" question="Is there a page here?" answer="No. The address may be mistyped, or the page may have moved." />
-    <p class="dek">Search for a city, county, school district or payee in the box at the top. Or start with one of these.</p>
-    <p class="links"><a class="btn" href="/answers">See every answer</a><a class="more" href="/">Go to the front page</a></p>
+    <p class="dek">Every government in the United States has a page. Look for yours by name.</p>
+    <div class="combo find big"><label class="sr" for="your-place">Your city, town, county or school district</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Your city, town or county</span></div>
+    <p class="links"><a class="btn" href="/">See the map</a><a class="more" href="/wa/answers">Read an answer</a></p>
   </div>
   <nav class="wrap next" aria-label="Answers to start with">
-    {picks.map((a) => <QA as="h2" size="s" question={a.question} answer={answerParts(a, true)} href={`/answers/${a.slug}`} />)}
+    {picks.map((a) => <QA as="h2" size="s" question={a.question} answer={answerParts(a, true)} href={`/wa/answers/${a.slug}`} />)}
   </nav>
 </Page>
+<script>import '../scripts/find-place.ts';</script>
 <style>
   .lost { padding-top: clamp(40px, 6vw, 96px); }
   .lost :global(.qa) { max-width: 18em; }
   .dek { margin-top: 24px; }
+  .big { max-width: 560px; margin-top: 20px; } .big input { height: 54px; font-size: 18px; } .big .hint { font-size: 17px; }
 </style>

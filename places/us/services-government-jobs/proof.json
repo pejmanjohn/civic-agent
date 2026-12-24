@@ -1,0 +1,277 @@
+{
+  "documents": [
+    {
+      "id": "crosswalk",
+      "url": "https://www2.census.gov/programs-surveys/gov-finances/data/PID_GID_Crosswalk.txt",
+      "sha256": "9b86fa6cdb4748c9c976b6c7e438c32a2a53bc3fec63d7462597e2a89c40f993"
+    },
+    {
+      "id": "summary",
+      "url": "https://www2.census.gov/programs-surveys/apes/data/api_dataset/GOVSEMPTIMESERIES.zip",
+      "sha256": "670b4761bd16025295f13bb6aa0a3939287f8f91bf11b9cc7318546d6a6029bb"
+    },
+    {
+      "id": "units2015",
+      "url": "https://www2.census.gov/programs-surveys/apes/datasets/2015/annual-apes/2015_downloadable_data.zip",
+      "sha256": "758bfb50898b0bf0b122e48bad3c4cb8ea7efb4cd1a80dd4fb5d04111b060ad0"
+    },
+    {
+      "id": "units2017",
+      "url": "https://www2.census.gov/programs-surveys/apes/datasets/2017/2017_individual_unit_files.zip",
+      "sha256": "5fa561eeeb3f112e69ae1e3d3d02cb109509082344b9816a52b15981602c1cc9"
+    },
+    {
+      "id": "units2022",
+      "url": "https://www2.census.gov/programs-surveys/apes/datasets/2022/2022%20COG-E%20Individual%20Unit%20Files.zip",
+      "sha256": "62e45fd10ff24392d0fd15cd33f27576962091840afbb9e114b2e3bc9afc362a"
+    },
+    {
+      "id": "units2025",
+      "url": "https://www2.census.gov/programs-surveys/apes/datasets/2025/2025_individual_unit_files.zip",
+      "sha256": "4cc9e6ee37293f5154e63bd82c657b0901f0d9beaf3efeb6cdfbd150a76b03ff"
+    }
+  ],
+  "totals": [
+    {
+      "says": "Washington state government employees",
+      "doc": "summary",
+      "file": "GOVSEMPTIMESERIES.dat",
+      "row": "02|53|0400000US53|Washington||EP0005|Total - All Government Employment Functions|002|State|2017|",
+      "column": "TOT_EMP",
+      "as_printed": "155755",
+      "adds_up": {
+        "place": "wa",
+        "measure": "employees",
+        "period": "2017-03",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Washington state government employees",
+      "doc": "summary",
+      "file": "GOVSEMPTIMESERIES.dat",
+      "row": "02|53|0400000US53|Washington||EP0005|Total - All Government Employment Functions|002|State|2022|",
+      "column": "TOT_EMP",
+      "as_printed": "161386",
+      "adds_up": {
+        "place": "wa",
+        "measure": "employees",
+        "period": "2022-03",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Washington state government employees",
+      "doc": "summary",
+      "file": "GOVSEMPTIMESERIES.dat",
+      "row": "02|53|0400000US53|Washington||EP0005|Total - All Government Employment Functions|002|State|2025|",
+      "column": "TOT_EMP",
+      "as_printed": "181400",
+      "adds_up": {
+        "place": "wa",
+        "measure": "employees",
+        "period": "2025-03",
+        "category": "*"
+      }
+    },
+    {
+      "says": "California state government employees",
+      "doc": "summary",
+      "file": "GOVSEMPTIMESERIES.dat",
+      "row": "02|06|0400000US06|California||EP0005|Total - All Government Employment Functions|002|State|2017|",
+      "column": "TOT_EMP",
+      "as_printed": "532804",
+      "adds_up": {
+        "place": "ca",
+        "measure": "employees",
+        "period": "2017-03",
+        "category": "*"
+      }
+    },
+    {
+      "says": "California state government employees",
+      "doc": "summary",
+      "file": "GOVSEMPTIMESERIES.dat",
+      "row": "02|06|0400000US06|California||EP0005|Total - All Government Employment Functions|002|State|2022|",
+      "column": "TOT_EMP",
+      "as_printed": "560569",
+      "adds_up": {
+        "place": "ca",
+        "measure": "employees",
+        "period": "2022-03",
+        "category": "*"
+      }
+    },
+    {
+      "says": "California state government employees",
+      "doc": "summary",
+      "file": "GOVSEMPTIMESERIES.dat",
+      "row": "02|06|0400000US06|California||EP0005|Total - All Government Employment Functions|002|State|2025|",
+      "column": "TOT_EMP",
+      "as_printed": "614172",
+      "adds_up": {
+        "place": "ca",
+        "measure": "employees",
+        "period": "2025-03",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Alaska state government employees",
+      "doc": "summary",
+      "file": "GOVSEMPTIMESERIES.dat",
+      "row": "02|02|0400000US02|Alaska||EP0005|Total - All Government Employment Functions|002|State|2022|",
+      "column": "TOT_EMP",
+      "as_printed": "26405",
+      "adds_up": {
+        "place": "ak",
+        "measure": "employees",
+        "period": "2022-03",
+        "category": "*"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "place": "wa/seattle",
+      "measure": "full_time",
+      "period": "2015-03",
+      "doc": "units2015",
+      "file": "15empst.txt",
+      "row": "48201702100000   000",
+      "column": "21-30",
+      "as_printed": "10039"
+    },
+    {
+      "place": "wa/seattle",
+      "measure": "fte",
+      "period": "2015-03",
+      "doc": "units2015",
+      "file": "15empst.txt",
+      "row": "48201702100000   000",
+      "column": "85-94",
+      "as_printed": "11495"
+    },
+    {
+      "place": "wa/seattle",
+      "measure": "fte",
+      "period": "2017-03",
+      "doc": "units2017",
+      "file": "17empst.txt",
+      "row": "48201702100000   000",
+      "column": "85-94",
+      "as_printed": "11889"
+    },
+    {
+      "place": "me/carmel-town",
+      "measure": "fte",
+      "period": "2017-03",
+      "doc": "units2017",
+      "file": "17empst.txt",
+      "row": "20301000700000   000",
+      "column": "85-94",
+      "as_printed": "5"
+    },
+    {
+      "place": "mi/soo-township",
+      "measure": "part_time",
+      "period": "2022-03",
+      "doc": "units2022",
+      "file": "22empst.txt",
+      "row": "23301701200000   000",
+      "column": "47-56",
+      "as_printed": "24"
+    },
+    {
+      "place": "wa/districts/bainbridge-island-fire-department",
+      "measure": "full_time",
+      "period": "2022-03",
+      "doc": "units2022",
+      "file": "22empst.txt",
+      "row": "48401801100000   000",
+      "column": "21-30",
+      "as_printed": "46"
+    },
+    {
+      "place": "ak/anchorage",
+      "measure": "full_time",
+      "period": "2022-03",
+      "doc": "units2022",
+      "file": "22empst.txt",
+      "row": "02200200100000   000",
+      "column": "21-30",
+      "as_printed": "8662"
+    },
+    {
+      "place": "co/denver",
+      "measure": "full_time",
+      "period": "2022-03",
+      "doc": "units2022",
+      "file": "22empst.txt",
+      "row": "06201600100000   000",
+      "column": "21-30",
+      "as_printed": "13229"
+    },
+    {
+      "place": "wa/king-county",
+      "measure": "full_time",
+      "period": "2022-03",
+      "doc": "units2022",
+      "file": "22empst.txt",
+      "row": "48101701700000   000",
+      "column": "21-30",
+      "as_printed": "14392"
+    },
+    {
+      "place": "ma/brookline-town",
+      "measure": "full_time",
+      "period": "2022-03",
+      "doc": "units2022",
+      "file": "22empst.txt",
+      "row": "22301100400000   000",
+      "column": "21-30",
+      "as_printed": "1733"
+    },
+    {
+      "place": "ny/new-york",
+      "measure": "full_time",
+      "period": "2022-03",
+      "doc": "units2022",
+      "file": "22empst.txt",
+      "row": "33203100100000   000",
+      "column": "21-30",
+      "as_printed": "419310"
+    },
+    {
+      "place": "wa/schools/seattle",
+      "measure": "full_time",
+      "period": "2022-03",
+      "doc": "units2022",
+      "file": "22empst.txt",
+      "row": "48501701700000   000",
+      "column": "21-30",
+      "as_printed": "5437"
+    },
+    {
+      "place": "ca",
+      "measure": "full_time",
+      "period": "2025-03",
+      "doc": "units2025",
+      "file": "25empst.txt",
+      "row": "05000000000000   000",
+      "column": "21-30",
+      "as_printed": "464815"
+    },
+    {
+      "place": "wa",
+      "measure": "full_time",
+      "period": "2025-03",
+      "doc": "units2025",
+      "file": "25empst.txt",
+      "row": "48000000000000   000",
+      "column": "21-30",
+      "as_printed": "129992"
+    }
+  ],
+  "read_by_a_person": 0
+}

@@ -3,14 +3,11 @@
 tmp/
 dist/
 .generated/
-.civic-agent-data/
 node_modules/
 .env
 .env.*
-jurisdictions/king_county/data/open-budget-dashboard/local_raw/
 __pycache__/
 *.pyc
-.gstack/
 build/
 .astro/
 .cf/

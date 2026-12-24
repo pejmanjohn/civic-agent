@@ -1,0 +1,59 @@
+{
+  "covers": "The recorded cost of claims against state agencies each June 30 from 2020 to 2026, the money the 2026 budget added to pay claims, and the savings the governor's office expects from its proposals.",
+  "data_through": "2026-12",
+  "leaves_out": "The University of Washington. A year-by-year forecast of payouts, which these reports do not give.",
+  "publisher": "Washington Office of Financial Management and the Legislature's budget staff",
+  "title": "Annual Comprehensive Financial Reports 2021 to 2026, 2026 Legislative Budget Notes, and the governor's proposed 2027-29 budget: claims against the state",
+  "url": "https://ofm.wa.gov/wp-content/uploads/2026/12/2026_ACFR_State_of_Washington.pdf",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly. The financial report comes out in the fall and the governor's budget in December.",
+  "publications": [
+    "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/accounting/report/CAFR/2021/ACFR21.pdf",
+    "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/accounting/report/CAFR/2022/ACFR22.pdf",
+    "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/accounting/report/CAFR/2024/ACFR24.pdf",
+    "https://ofm.wa.gov/wp-content/uploads/2026/12/2026_ACFR_State_of_Washington.pdf",
+    "https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf",
+    "https://fiscal.wa.gov/statebudgets/2026proposals/Documents/co/2026LBNo.pdf"
+  ],
+  "measures": {
+    "lawsuit_expected_costs": {
+      "basis": "forecast",
+      "definition": "What the state had recorded on June 30 as owed on tort claims: claims waiting to be settled, an estimate for harm that has happened but has not been reported, and the cost of defending them.",
+      "label": "Expected cost of claims for harm that already happened",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts",
+      "full_definition": "What the state had recorded on June 30 as owed on tort claims: claims waiting to be settled, an estimate for harm that has happened but has not been reported, and the cost of defending them. An actuary's estimate, which the report says could be well off. Do not add years. Leaves out the University of Washington."
+    },
+    "lawsuit_money_added": {
+      "basis": "enacted_budget",
+      "definition": "Self-insurance liability premium that the 2026 supplemental budget added to the Department of Children, Youth, and Families for July 2025 to June 2027.",
+      "label": "Money added for lawsuit costs in 2026",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts",
+      "full_definition": "Self-insurance liability premium that the 2026 supplemental budget added to the Department of Children, Youth, and Families for July 2025 to June 2027. The main account is what the budget notes call NGF-O. This is money going into the account that pays claims. Do not add it to payouts."
+    },
+    "lawsuit_plan_savings": {
+      "basis": "proposed_budget",
+      "definition": "Estimates in the governor's proposed 2027-29 budget. Paying part of a judgment later moves the cost and does not end it.",
+      "label": "What the governor's 2026 proposals on claims would save",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    },
+    "lawsuit_program_spending": {
+      "basis": "filed_actual",
+      "definition": "As the governor's budget office rounds it. Includes payouts and legal defense.",
+      "label": "Spending of the state's self-insurance liability program",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "courts"
+    }
+  },
+  "records": [
+    "lawsuits"
+  ],
+  "beside": "Alongside wa/lawsuits-claims, this source covers annual Comprehensive Financial Reports 2021 to 2026, 2026 Legislative Budget Notes, and the governor's proposed 2027-29 budget: claims against the state.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_lawsuit_costs_ahead, extract.py."
+}

@@ -1,0 +1,14 @@
+place,record,topic,title,url,updated
+ne,audits,general,Auditor of Public Accounts: Political subdivision budgets and audits,https://auditors.nebraska.gov/,
+ne,audits,general,Political subdivision budgets and audits (Auditor of Public Accounts),https://auditors.nebraska.gov/,
+ne,budget,general,Nebraska Department of Administrative Services - Budget Division: State budget office,https://das.nebraska.gov/budget/,
+ne,budget,general,State budget office (Nebraska Department of Administrative Services - Budget Division),https://das.nebraska.gov/budget/,
+ne/cass-county,elections,general,"Voting Precincts (Cass County, NE)",https://www.arcgis.com/home/item.html?id=52220d5793a0483598afca8a940f6a2b,2025-04-07
+ne/cass-county,results,safety,"Address Points (Cass County, NE)",https://www.arcgis.com/home/item.html?id=64bdba577b6445b7878de481acfb8224,2026-05-15
+ne/cass-county,results,safety,"Law Districts (Cass County, NE)",https://www.arcgis.com/home/item.html?id=c22dc95574164722b9d239d41fd42fb5,2023-05-05
+ne/cass-county,services,parks,"Parks and Recreation (Cass County, NE)",https://www.arcgis.com/home/item.html?id=220264e075564044bbfd3414d3c25605,2023-05-05
+ne/cass-county,services,roads,MSAG Extents,https://www.arcgis.com/home/item.html?id=ec3718df5e5345a3aeb77668e6f91727,2026-07-27
+ne/cass-county,services,safety,"Fire Districts (Cass County, NE)",https://www.arcgis.com/home/item.html?id=8868af1335454c83a2a5bc4c6a396c1b,2023-05-05
+ne/cass-county,services,safety,"Rescue Districts (Cass County, NE)",https://www.arcgis.com/home/item.html?id=0af8f49c78ee4f46bd7ad4ba126429c5,2023-05-05
+ne/cass-county,services,schools,"School Districts (Cass County, NE)",https://www.arcgis.com/home/item.html?id=38dc2302cca5492c99db95353605bfe9,2023-05-05
+ne/cass-county,services,transit,"Railroads (Cass County, NE)",https://www.arcgis.com/home/item.html?id=977b31c8098e470f88b89354e517c007,2022-10-31

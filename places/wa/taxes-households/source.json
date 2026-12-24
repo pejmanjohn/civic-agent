@@ -1,0 +1,114 @@
+{
+  "covers": "Estimated state and local taxes at different household incomes: the state's models for 2014 and 2017-19, and a 2023 example family in Seattle, Portland and Boise.",
+  "data_through": "2023",
+  "leaves_out": "Federal taxes, taxes that businesses pass on in what they charge, the tax on capital gains, and the yearly credit for working families.",
+  "publisher": "Washington Department of Revenue and District of Columbia Office of Revenue Analysis",
+  "title": "What households pay in taxes, by income",
+  "url": "https://dor.wa.gov/about/tax-structure-work-group-archives",
+  "retrieved": "2026-12-24",
+  "updates": "Not regular. The state has published no newer table with its method",
+  "publications": {
+    "cities": "https://ora-cfo.dc.gov/sites/default/files/dc/sites/ora-cfo/documents/2023%2051City%20Study_FINAL.pdf",
+    "model": "https://dor.wa.gov/sites/default/files/2022-02/HouseholdTaxBurdenModelReview_20200220.pdf",
+    "notes": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupTechnicalNotes2020.pdf",
+    "report": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupPrelimReport2020.pdf"
+  },
+  "measures": {
+    "household_state_taxes": {
+      "basis": "context",
+      "definition": "Washington Department of Revenue model for the Tax Structure Work Group. Technical notes, Exhibit 26, current law. State taxes only.",
+      "label": "State taxes the average household pays in two years, by income",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Washington Department of Revenue model for the Tax Structure Work Group. Technical notes, Exhibit 26, current law. State taxes only. It counts sales, property, gas, alcohol, tobacco, insurance and utility taxes. It leaves out taxes that businesses pay and pass on, and property tax that landlords pass on in rent. By 2017 income. These are totals for the two years of the 2017-19 budget. Halve them for one year. The report does not say this in so many words, but only two-year totals fit the shares it prints beside them, in all nine groups."
+    },
+    "household_state_tax_share": {
+      "basis": "context",
+      "definition": "Washington Department of Revenue model for the Tax Structure Work Group. Technical notes, Exhibit 26, current law. State taxes only.",
+      "label": "State taxes as a share of household income, by income",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Washington Department of Revenue model for the Tax Structure Work Group. Technical notes, Exhibit 26, current law. State taxes only. It counts sales, property, gas, alcohol, tobacco, insurance and utility taxes. It leaves out taxes that businesses pay and pass on, and property tax that landlords pass on in rent. Yearly average for the 2017-19 budget, by 2017 income. There is no share for the lowest group, whose incomes the model cannot measure well."
+    },
+    "household_all_taxes": {
+      "basis": "context",
+      "definition": "Washington Department of Revenue model for the Tax Structure Work Group. Model review, February 2020, Table A2. State and local taxes together.",
+      "label": "State and local taxes the average household pays, by income",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Washington Department of Revenue model for the Tax Structure Work Group. Model review, February 2020, Table A2. State and local taxes together. It counts sales, property, gas, alcohol, tobacco, insurance and utility taxes. It leaves out taxes that businesses pay and pass on, and property tax that landlords pass on in rent. For 2014, by 2014 income."
+    },
+    "household_all_tax_share": {
+      "basis": "context",
+      "definition": "Washington Department of Revenue model for the Tax Structure Work Group. Model review, February 2020, Table A2. State and local taxes together.",
+      "label": "State and local taxes as a share of household income, by income",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Washington Department of Revenue model for the Tax Structure Work Group. Model review, February 2020, Table A2. State and local taxes together. It counts sales, property, gas, alcohol, tobacco, insurance and utility taxes. It leaves out taxes that businesses pay and pass on, and property tax that landlords pass on in rent. For 2014, by 2014 income."
+    },
+    "seattle_family_tax_share": {
+      "basis": "context",
+      "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three. Counts property, sales and car taxes.",
+      "label": "State and local taxes for an example family in Seattle, by income",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three. Counts property, sales and car taxes. The study treats part of rent as property tax and assumes the families with $25,000 and $50,000 rent. It is not an average of real households."
+    },
+    "city_family_tax": {
+      "basis": "context",
+      "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live.",
+      "label": "State and local taxes for an example family in Seattle, Portland and Boise",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. The category is the city and the family's yearly income."
+    },
+    "city_family_tax_income": {
+      "basis": "context",
+      "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live.",
+      "label": "Example family in Seattle, Portland and Boise: income tax",
+      "unit": "usd",
+      "record": "about",
+      "topic": "general",
+      "full_definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. This is the income tax. Below zero is a refund."
+    },
+    "city_family_tax_property": {
+      "basis": "context",
+      "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live.",
+      "label": "Example family in Seattle, Portland and Boise: property tax, or part of rent",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. This is the property tax, or part of rent. Below zero is a refund."
+    },
+    "city_family_tax_sales": {
+      "basis": "context",
+      "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live.",
+      "label": "Example family in Seattle, Portland and Boise: sales tax",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. This is the sales tax. Below zero is a refund."
+    },
+    "city_family_tax_car": {
+      "basis": "context",
+      "definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live.",
+      "label": "Example family in Seattle, Portland and Boise: gas and car taxes",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "District of Columbia, Office of Revenue Analysis, 2023 Tax Rates and Tax Burdens, Tables 1a to 1f. A made-up family of three, two of them earning wages in the city where they live. State and local income, property, sales, gas and car taxes. Families with $25,000 and $50,000 are assumed to rent, and 20 percent of the median rent is counted as property tax. Families with more are assumed to own a home worth more as their income rises. The study does not count alcohol, tobacco, utility or business taxes, or Washington's yearly refund for working families. The study says not to compare its years. This is the gas and car taxes. Below zero is a refund."
+    }
+  },
+  "records": [
+    "taxes",
+    "about"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers what households pay in taxes, by income.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source household_taxes, extract.py."
+}

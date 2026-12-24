@@ -1,0 +1,29 @@
+{
+  "covers": "Day-to-day public school spending per student in every state, the District of Columbia and the country in 2023-24.",
+  "data_through": "2023-24",
+  "leaves_out": "Construction, debt and payments to other school systems. Charter schools run by groups outside government. Costs differ between states, and these figures do not adjust for that.",
+  "publisher": "U.S. Census Bureau",
+  "title": "Annual Survey of School System Finances, every state",
+  "url": "https://www.census.gov/programs-surveys/school-finances.html",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly",
+  "publications": {
+    "tables": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/elsec24_sumtables.xlsx"
+  },
+  "measures": {
+    "school_spending_by_state": {
+      "basis": "filed_actual",
+      "definition": "Current spending on elementary and secondary schools divided by fall enrollment. Students are counted by head, so Washington's figure does not match OSPI's, which counts full-time students.",
+      "label": "School spending per student in every state",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "same_as": "spending/per_student"
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-school-comparisons, this includes the national comparison by state.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_spending_all_states, extract.py."
+}

@@ -1,44 +1,44 @@
-How much does Tacoma spend on cops?	city:tacoma	sao_spending	Police and sheriff
-Spokane police spending 2024	city:spokane	sao_spending	Police and sheriff	2024
-Yakima county jail cost	county:yakima	sao_spending	Courts and jail
-Seattle homeless spending	city:seattle	sao_spending	Homeless services
-King County budget	county:king	sao_spending
-Seattle fire department budget	city:seattle	sao_spending	Fire and emergency medical services
-How much did Vancouver WA spend on police per resident?	city:vancouver	sao_spending	Police and sheriff
-Bellevue budget	city:bellevue	sao_spending
-Pierce County sheriff 2023	county:pierce	sao_spending	Police and sheriff	2023
-Seattle police overtime	city:seattle	sao_spending	Police and sheriff
-Seattle City Light	city:seattle	sao_spending	Electric or gas utility
-Snohomish county roads	county:snohomish	sao_spending	Streets and roads
-Tacoma 2015 water	city:tacoma	sao_spending	Water	2015
-Port of Seattle revenue	special:1728	sao_revenue
-Sound Transit budget	special:0987	sao_spending
-Washington state spending	wa	operating_total_revised
-state budget 2025	wa	operating_total_revised		2025-27
-education budget 2025-27	wa	operating_total_revised	Public Schools	2025-27
-University of Washington budget	wa	operating_total_revised_agency	University of Washington
-sales tax revenue Washington	wa	general_fund_tax_actual	Retail Sales Tax
-ferry spending	wa	transportation_budget	WSDOT ferry operations
-Washington capital budget	wa	capital_new
-WA revenue forecast	wa	erfc_revenue
-State checkbook payments FY2025	wa	state_payments_total		FY2025
+How much does Tacoma spend on cops?	wa/tacoma	wa/spending-cities-and-counties/sao_spending	Police and sheriff
+Spokane police spending 2024	wa/spokane	wa/spending-cities-and-counties/sao_spending	Police and sheriff	2024
+Yakima county jail cost	wa/yakima-county	wa/spending-cities-and-counties/sao_spending	Courts and jail
+Seattle homeless spending	wa/seattle	wa/spending-cities-and-counties/sao_spending	Homeless services
+King County budget	wa/king-county	wa/spending-cities-and-counties/sao_spending
+Seattle fire department budget	wa/seattle	wa/spending-cities-and-counties/sao_spending	Fire and emergency medical services
+How much did Vancouver WA spend on police per resident?	wa/vancouver	wa/spending-cities-and-counties/sao_spending	Police and sheriff
+Bellevue budget	wa/bellevue	wa/spending-cities-and-counties/sao_spending
+Pierce County sheriff 2023	wa/pierce-county	wa/spending-cities-and-counties/sao_spending	Police and sheriff	2023
+Seattle police overtime	wa/seattle	wa/spending-cities-and-counties/sao_spending	Police and sheriff
+Seattle City Light	wa/seattle	wa/spending-cities-and-counties/sao_spending	Electric or gas utility
+Snohomish county roads	wa/snohomish-county	wa/spending-cities-and-counties/sao_spending	Streets and roads
+Tacoma 2015 water	wa/tacoma	wa/spending-cities-and-counties/sao_spending	Water	2015
+Port of Seattle revenue	wa/districts/port-of-seattle	wa/spending-cities-and-counties/sao_revenue
+Sound Transit budget	wa/districts/sound-transit	wa/spending-cities-and-counties/sao_spending
+Washington state spending	wa	wa/budget-operating/operating_total_revised
+state budget 2025	wa	wa/budget-operating/operating_total_revised		2025-27
+education budget 2025-27	wa	wa/budget-operating/operating_total_revised	Public Schools	2025-27
+University of Washington budget	wa	wa/budget-operating/operating_total_revised_agency	University of Washington
+sales tax revenue Washington	wa	wa/budget-revenue/general_fund_tax_actual	Retail Sales Tax
+ferry spending	wa	wa/budget-transportation/transportation_budget	WSDOT ferry operations
+Washington capital budget	wa	wa/budget-capital/capital_new
+WA revenue forecast	wa	wa/budget-outlook/erfc_revenue
+State checkbook payments FY2025	wa	wa/payments/state_payments_total		FY2025
 WSDOT spending	agency	405
 DSHS payments 2025	agency	300		2025
 who does the state pay the most	query	vendor_totals
 biggest state contractors 2025	query	payments_by_vendor		2025
 Microsoft contracts with the state	vendor	MICROSOFT CORPORATION
 Molina	vendor	Molina Healthcare of Washington
-school spending per student Seattle	school:17001	school_spending_per_student
-how many teachers work in Tacoma schools	school:27010	school_staff	Teachers
-Spokane school enrollment	school:32081	school_enrollment
-Seattle schools revenue in 2023-24	school:17001	school_revenue		2023-24
-Kent school spending on teaching	school:17415	school_spending	Teaching
-property tax in Everett	city:everett	property_tax_own_levy
-Bellevue property tax rate	city:bellevue	property_tax_own_rate
-King County property taxes billed	county:king	property_tax_billed
-Seattle school levy	school:17001	property_tax_own_levy
-assessed value in Seattle	city:seattle	assessed_value
-population of Spokane County in 2024	county:spokane	population		2024
-Tacoma utility revenue	city:tacoma	sao_revenue	Utility charges
-Walla Walla total spending	city:walla-walla	sao_spending
-How much did Seattle spend on libraries	city:seattle	sao_spending	Libraries
+school spending per student Seattle	wa/schools/seattle	wa/spending-schools/school_spending_per_student
+how many teachers work in Tacoma schools	wa/schools/tacoma	wa/spending-schools/school_staff	Teachers
+Spokane school enrollment	wa/schools/spokane	wa/spending-schools/school_enrollment
+Seattle schools revenue in 2023-24	wa/schools/seattle	wa/spending-schools/school_revenue		2023-24
+Kent school spending on teaching	wa/schools/kent	wa/spending-schools/school_spending	Teaching
+property tax in Everett	wa/everett	wa/taxes-property/property_tax_own_levy
+Bellevue property tax rate	wa/bellevue	wa/taxes-property/property_tax_own_rate
+King County property taxes billed	wa/king-county	wa/taxes-property/property_tax_billed
+Seattle school levy	wa/schools/seattle	wa/taxes-property/property_tax_own_levy
+assessed value in Seattle	wa/seattle	wa/taxes-property/assessed_value
+population of Spokane County in 2024	wa/spokane-county	wa/about-population/population		2024
+Tacoma utility revenue	wa/tacoma	wa/spending-cities-and-counties/sao_revenue	Utility charges
+Walla Walla total spending	wa/walla-walla	wa/spending-cities-and-counties/sao_spending
+How much did Seattle spend on libraries	wa/seattle	wa/spending-cities-and-counties/sao_spending	Libraries

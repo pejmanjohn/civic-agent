@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: The Ballard Bridge feels like it's held together with duct tape. How much money is actually in Seattle's budget to fix or replace its bridges?

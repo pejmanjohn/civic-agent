@@ -10,7 +10,7 @@ const cases = readFileSync("test/analysis.tsv", "utf8")
   .split("\n")
   .map((row) => row.split("\t"));
 assert.equal(cases.length, 40);
-const db = new DatabaseSync("../build/public-money.db", { readOnly: true });
+const db = new DatabaseSync("../build/wa.db", { readOnly: true });
 reviewed(db);
 db.exec(`CREATE TEMP VIEW payments AS SELECT fiscal_year,agency_code,agency,category,subcategory,vendor raw_vendor,reviewed(vendor) vendor,amount,payments FROM main.payments;
 CREATE TEMP VIEW payments_by_agency AS SELECT fiscal_year,agency_code,agency,sum(amount) amount FROM main.payments GROUP BY 1,2,3;

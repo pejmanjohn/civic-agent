@@ -1,0 +1,292 @@
+{
+  "documents": [
+    {
+      "id": "B01002",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01002.dat",
+      "sha256": "04784637609550868d9da7321e7a947b34e0a10b654dbf6d344599f97f8de7f8"
+    },
+    {
+      "id": "B01003",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+      "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+    },
+    {
+      "id": "B05012",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b05012.dat",
+      "sha256": "da37fc7df8bf26ac4f2f6e30ee87f3ca64936e337657aa6b5ff7c2b93fb776b4"
+    },
+    {
+      "id": "B05012PR",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b05012pr.dat",
+      "sha256": "4d83cd2d202b765b1596f88a9d41df8919a013dc2c603436208b0bf3e0964ac7"
+    },
+    {
+      "id": "B08013",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08013.dat",
+      "sha256": "6939fdfa046fd5bb829ec8da9549e66298cc740f6a3f5dd60e1920a08e3083fb"
+    },
+    {
+      "id": "B08303",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08303.dat",
+      "sha256": "1b9b9243afe6656fa8d760830b0b760e7de759752b49510175fd1853e1c016de"
+    },
+    {
+      "id": "B09001",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09001.dat",
+      "sha256": "99bb4e04c9ae0c33935c34599a10ed0eac5b290cf2b9d219560ef98076656c80"
+    },
+    {
+      "id": "B09020",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b09020.dat",
+      "sha256": "d46e9ff0d3609e800f6c2faec369527d549d2aa4d34f31ac2665df0cca908a50"
+    },
+    {
+      "id": "B15003",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat",
+      "sha256": "d0c8609e958022459215c8a31d7452ef7528ee8dd70fbb6f9a99de0f491f42d7"
+    },
+    {
+      "id": "B17020",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17020.dat",
+      "sha256": "e79a292f34605560506b7f4b5c8ea242c9d6e203c8e95ba675565ddb7758571e"
+    },
+    {
+      "id": "B19013",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+      "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229"
+    },
+    {
+      "id": "B25003",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
+      "sha256": "68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c"
+    },
+    {
+      "id": "B25064",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+      "sha256": "b36e6dc1fcef36b8b307d31b37517b64c80d8b9c70d48c9b1894242860f42eb0"
+    },
+    {
+      "id": "B25070",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25070.dat",
+      "sha256": "862ccc17d913305d11e6f802ce4518d76b30585ea0b05b251cd8cf21f8661386"
+    },
+    {
+      "id": "B25077",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+      "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816"
+    },
+    {
+      "id": "B27020",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b27020.dat",
+      "sha256": "212509d501f1e44a2540822a0dcaf845d6824199ded9fed2cd47f8d1c99fb125"
+    },
+    {
+      "id": "B28002",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b28002.dat",
+      "sha256": "12446ff0691b8818f5908cdc398817361772c5b3078c506d0409adc9c841840b"
+    }
+  ],
+  "totals": [
+    {
+      "doc": "B01003",
+      "row": "0100000US",
+      "column": "B01003_E001",
+      "as_printed": "334922499",
+      "times": 1,
+      "says": "United States total population, 2020 to 2024",
+      "adds_up": {
+        "place": "us",
+        "measure": "population",
+        "period": "2024"
+      }
+    },
+    {
+      "doc": "B01003",
+      "row": "0400000US72",
+      "column": "B01003_E001",
+      "as_printed": "3234309",
+      "times": 1,
+      "says": "Puerto Rico total population, 2020 to 2024",
+      "adds_up": {
+        "place": "pr",
+        "measure": "population",
+        "period": "2024"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "doc": "B19013",
+      "row": "0400000US53",
+      "column": "B19013_E001",
+      "as_printed": "98141",
+      "times": 1,
+      "place": "wa",
+      "measure": "median_income",
+      "period": "2024"
+    },
+    {
+      "doc": "B01002",
+      "row": "0400000US72",
+      "column": "B01002_E001",
+      "as_printed": "44.8",
+      "times": 1,
+      "place": "pr",
+      "measure": "median_age",
+      "period": "2024"
+    },
+    {
+      "doc": "B25064",
+      "row": "0400000US06",
+      "column": "B25064_E001",
+      "as_printed": "2036",
+      "times": 1,
+      "place": "ca",
+      "measure": "median_rent",
+      "period": "2024"
+    },
+    {
+      "doc": "B25077",
+      "row": "0400000US11",
+      "column": "B25077_E001",
+      "as_printed": "737100",
+      "times": 1,
+      "place": "dc",
+      "measure": "home_value",
+      "period": "2024"
+    },
+    {
+      "doc": "B25077",
+      "row": "0500000US53033",
+      "column": "B25077_E001",
+      "as_printed": "859900",
+      "times": 1,
+      "place": "wa/king-county",
+      "measure": "home_value",
+      "period": "2024"
+    },
+    {
+      "doc": "B25064",
+      "row": "1600000US5363000",
+      "column": "B25064_E001",
+      "as_printed": "2030",
+      "times": 1,
+      "place": "wa/seattle",
+      "measure": "median_rent",
+      "period": "2024"
+    },
+    {
+      "doc": "B25077",
+      "row": "1600000US5333175",
+      "column": "B25077_E001",
+      "as_printed": "580400",
+      "times": 1,
+      "place": "wa/index",
+      "measure": "home_value",
+      "period": "2024"
+    },
+    {
+      "doc": "B01003",
+      "row": "9700000US5307710",
+      "column": "B01003_E001",
+      "as_printed": "754696",
+      "times": 1,
+      "place": "wa/schools/seattle",
+      "measure": "population",
+      "period": "2024"
+    },
+    {
+      "doc": "B25077",
+      "row": "1600000US0200065",
+      "column": "B25077_E001",
+      "as_printed": "139100",
+      "times": 1,
+      "place": "ak/adak",
+      "measure": "home_value",
+      "period": "2024"
+    },
+    {
+      "doc": "B01003",
+      "row": "0600000US0911001080",
+      "column": "B01003_E001",
+      "as_printed": "3152",
+      "times": 1,
+      "place": "ct/andover-town",
+      "measure": "population",
+      "period": "2024"
+    },
+    {
+      "doc": "B19013",
+      "row": "0600000US2501715060",
+      "column": "B19013_E001",
+      "as_printed": "195350",
+      "times": 1,
+      "place": "ma/concord-town",
+      "measure": "median_income",
+      "period": "2024"
+    },
+    {
+      "doc": "B01003",
+      "row": "1700000US1836000",
+      "column": "B01003_E001",
+      "as_printed": "895436",
+      "times": 1,
+      "place": "in/indianapolis",
+      "measure": "population",
+      "period": "2024"
+    },
+    {
+      "doc": "B25064",
+      "row": "1700000US4752004",
+      "column": "B25064_E001",
+      "as_printed": "1582",
+      "times": 1,
+      "place": "tn/nashville",
+      "measure": "median_rent",
+      "period": "2024"
+    },
+    {
+      "doc": "B19013",
+      "row": "0500000US72127",
+      "column": "B19013_E001",
+      "as_printed": "27992",
+      "times": 1,
+      "place": "pr/san-juan",
+      "measure": "median_income",
+      "period": "2024"
+    },
+    {
+      "doc": "B25064",
+      "row": "0500000US53033",
+      "column": "B25064_M001",
+      "as_printed": "13",
+      "times": 1,
+      "place": "wa/king-county",
+      "measure": "margin_usd",
+      "period": "2024",
+      "category": "Median monthly rent with utilities"
+    },
+    {
+      "doc": "B19013",
+      "row": "1700000US1836000",
+      "column": "B19013_M001",
+      "as_printed": "967",
+      "times": 1,
+      "place": "in/indianapolis",
+      "measure": "margin_usd",
+      "period": "2024",
+      "category": "Median household income"
+    },
+    {
+      "doc": "B01003",
+      "row": "0600000US2501715060",
+      "column": "B01003_M001",
+      "as_printed": "21",
+      "times": 1,
+      "place": "ma/concord-town",
+      "measure": "margin_people",
+      "period": "2024",
+      "category": "Residents in the five-year survey"
+    }
+  ]
+}

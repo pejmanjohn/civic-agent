@@ -15,7 +15,7 @@ test("rank matches compare, with one set of citations, missing counts and county
   assert.equal(r.rows.length, 2);
   assert.equal(r.rows[0].value, 100);
   assert.equal(r.basis, "filed_actual");
-  assert.ok(r.pages.every((p) => p.includes("/places/")));
+  assert.ok(r.pages.every((p) => p.includes("/wa/")));
   assert.ok(!("basis" in r.rows[0]) && !("page" in r.rows[0]));
   assert.match(r.warnings.join(" "), /utilities/);
   assert.equal(r.source.url, "https://example.org/fixture");
@@ -28,7 +28,7 @@ test("ranking counts missing reports and removes suspect filings before sorting"
   const r = await call("rank", { ...base, period: "2023" });
   assert.equal(r.excluded.likely_error, 1);
   assert.match(r.warnings.join(" "), /likely_error/);
-  assert.ok(!r.rows.some((f) => f.government_id === "city:tacoma"));
+  assert.ok(!r.rows.some((f) => f.government_id === "wa/tacoma"));
   await call("rank", { ...base, period: "2025" }, /partial/);
   const m = await call("rank", { ...base, period: "2025", county: "King" });
   assert.ok(m.excluded.no_figure > 0);

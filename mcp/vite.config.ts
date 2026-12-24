@@ -1,15 +1,38 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { gzipSync } from "node:zlib";
+import { bucket } from "./src/buckets.ts";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { defineConfig } from "vite";
 import { state } from "./scripts/local.ts";
 
+const names: Record<string, string>[] = Array.from({ length: 512 }, () => ({}));
+const registry = execFileSync("python3", ["-I", "scripts/registry.py"], {
+  encoding: "utf8",
+  maxBuffer: 32 * 1024 * 1024,
+});
+const publicDir =
+  process.env.SITE_DIR ?? (existsSync("../site/dist/index.html") ? "../site/dist" : "placeholder");
+// Static assets redirect /index to its parent. Index is also a town and a school district.
+const indexes: Record<string, string> = {};
+for (const [id, name] of JSON.parse(registry)) {
+  names[bucket(id)][id] = name;
+  const path = publicDir + "/" + id + ".html";
+  if (id.endsWith("/index") && existsSync(path))
+    indexes["/" + id] = gzipSync(readFileSync(path)).toString("base64");
+}
+
 export default defineConfig({
+  define: {
+    __INDEX_PAGES__: JSON.stringify(indexes),
+    __PLACE_NAMES__: JSON.stringify(names.map((group) => gzipSync(JSON.stringify(group)).toString("base64"))),
+  },
   cacheDir: process.env.FIXTURE_TEST
     ? ".local/test-cache"
     : process.env.MCP_LOCAL_STATE
       ? state + "/cache"
       : "node_modules/.vite",
-  publicDir: process.env.SITE_DIR ?? (existsSync("../site/dist/index.html") ? "../site/dist" : "placeholder"),
+  publicDir,
   plugins: [
     cloudflare({
       persistState: { path: state },

@@ -82,7 +82,7 @@ assert.equal(label(town, 957_396), '$957K'); assert.equal(label(household, 101_8
 
 /* Dates, and links in the text of an answer. */
 assert.equal(dateWords('2025-26'), '2025-26'); assert.equal(dateWords('FY2027'), 'FY2027'); assert.equal(dateWords('2026-11'), 'November 2026'); assert.equal(dateWords('2026-12-23'), 'December 23, 2026');
-assert.equal(rich('See [police](/answers/police-spending#officers).'), 'See <a href="/answers/police-spending#officers">police</a>.');
+assert.equal(rich('See [police](/wa/answers/police-spending#officers).'), 'See <a href="/wa/answers/police-spending#officers">police</a>.');
 for (const bad of ['[x](https://example.org)', '[x](javascript:alert(1))', '[x](//example.org)', '[x](/a" onclick="b)', '<a href="/x">x</a>']) assert.ok(!rich(bad).includes('<a'), bad);
-assert.equal(unlinked('See [police](/answers/police-spending).'), 'See police.');
+assert.equal(unlinked('See [police](/wa/answers/police-spending).'), 'See police.');
 console.log('Gaps, forecasts, decimals, dates and links follow the rules.');

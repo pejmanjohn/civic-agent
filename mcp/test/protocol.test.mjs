@@ -14,6 +14,7 @@ test("2026 discovery, no handshake or session, titled read-only tools", async ()
     "fetch",
     "find_data",
     "get_figures",
+    "place",
     "query",
     "rank",
     "search",
@@ -34,7 +35,7 @@ test("2025 SDK initializes, lists and calls every tool without a session", async
   try {
     await legacy.connect(transport);
     assert.equal(transport.sessionId, undefined);
-    assert.equal((await legacy.listTools()).tools.length, 7);
+    assert.equal((await legacy.listTools()).tools.length, 8);
     assert.match(legacy.getInstructions(), /find_data/);
     for (const [name, args] of [
       ["find_data", { query: "Spokane police" }],
@@ -79,7 +80,7 @@ test("citation tools round trip an exact reported figure", async () => {
   const { results } = await invoke("search", { query: "Spokane police 2024" });
   const doc = await invoke("fetch", { id: results[0].id });
   assert.equal(doc.url, results[0].url);
-  assert.match(doc.url, /places\/spokane$/);
+  assert.match(doc.url, /wa\/spokane$/);
   assert.equal(JSON.parse(doc.text).value, 200000);
   await call("fetch", { id: "unrecognized" }, /search/);
 });

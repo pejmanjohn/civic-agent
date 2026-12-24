@@ -1,0 +1,58 @@
+{
+  "covers": "Calls that fire departments reported to the State Fire Marshal, 2015 to 2019 and 2024. Active members of the pension plan for police officers, sheriff's deputies and firefighters by job on June 30 of 2015 and 2023, the newest split, and their average pay in 2015 and 2024.",
+  "data_through": "2024",
+  "leaves_out": "About a third of fire departments report no calls, and some report only fires. Volunteers and part-time firefighters are not in the pension plan. The plan's police count includes a few hundred state, university and port officers.",
+  "publisher": "Washington State Patrol and LEOFF Plan 2 Retirement Board",
+  "title": "Fire department calls and firefighters",
+  "url": "https://wsp.wa.gov/prevention-data-collection/",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly",
+  "publications": {
+    "calls_2019": "https://wsp.wa.gov/wp-content/uploads/2020/04/2019-Fire-in-Washington.pdf",
+    "calls_2024": "https://wsp.wa.gov/wp-content/uploads/2025/07/2024-Fire-in-Washington-Report.pdf",
+    "pension_2015": "https://leoff.wa.gov/sites/default/files/2020-02/2015.LAVR_.pdf",
+    "pension_2024": "https://leoff.wa.gov/sites/default/files/2025-12/2024.LAVR_.pdf",
+    "pension_members": "https://leoff.wa.gov/member-resources/demographics-faqs"
+  },
+  "measures": {
+    "fire_calls": {
+      "basis": "count",
+      "definition": "A count of calls in the National Fire Incident Reporting System. 2015 to 2019 are the nine regions added together. Rescue and medical is its own incident type.",
+      "label": "Calls reported by fire departments",
+      "unit": "index",
+      "record": "services",
+      "topic": "safety",
+      "full_definition": "A count of calls in the National Fire Incident Reporting System. 2015 to 2019 are the nine regions added together. Rescue and medical is its own incident type. Not every department reports, so these are not all calls."
+    },
+    "fire_agencies": {
+      "basis": "count",
+      "definition": "A count of active fire departments and districts, and of those that sent the state any calls that year.",
+      "label": "Fire departments and how many reported their calls",
+      "unit": "index",
+      "record": "services",
+      "topic": "safety"
+    },
+    "police_fire_pension_members": {
+      "basis": "count",
+      "definition": "Active members of the Law Enforcement Officers' and Fire Fighters' Retirement System Plan 2 on June 30. Firefighters include emergency medical technicians.",
+      "label": "Police officers and firefighters in the state pension plan",
+      "unit": "people",
+      "record": "taxes",
+      "topic": "safety"
+    },
+    "police_fire_pension_pay": {
+      "basis": "filed_actual",
+      "definition": "Average yearly pay of all active members on June 30, police and fire together. The reports do not split it by job for 2024.",
+      "label": "Average pay of police officers and firefighters in the state pension plan",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "safety"
+    }
+  },
+  "records": [
+    "services",
+    "taxes"
+  ],
+  "beside": "Alongside wa/services-city-cameras, this source covers fire department calls and firefighters.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source fire_service, extract.py."
+}

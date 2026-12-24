@@ -1,0 +1,195 @@
+place,record,topic,title,url,updated
+wa,audits,general,Department of Licensing Data Sharing Contract Audits History,https://data.wa.gov/d/ncqf-syud,2026-02-23
+wa,audits,general,Local government audits (State Auditor),https://sao.wa.gov/reports-data/audit-reports,
+wa,audits,general,State Auditor: Local government audits,https://sao.wa.gov/reports-data/audit-reports,
+wa,budget,general,State budget office (Washington Office of Financial Management),https://ofm.wa.gov/,
+wa,budget,general,Washington Office of Financial Management: State budget office,https://ofm.wa.gov/,
+wa,elections,general,Campaign Finance Summary,https://data.wa.gov/d/3h9x-7bvm,2026-12-24
+wa,elections,general,Contributions to Candidates and Political Committees,https://data.wa.gov/d/kv7h-kjye,2026-12-24
+wa,elections,general,Expenditures by Candidates and Political Committees,https://data.wa.gov/d/tijg-9zyp,2026-12-24
+wa,payments,general,IT Contracts Report 2026,https://data.wa.gov/d/gevi-4irq,2026-11-18
+wa,payments,general,"Statewide Contract (Master Contract) Sales Data by Customer, Contract, Vendor",https://data.wa.gov/d/n8q6-4twj,2026-12-01
+wa,payments,general,WSDOT - Fish Passage Delivery Plan Sites - Under Construction Contract,https://www.arcgis.com/home/item.html?id=c8da468d93544cfc97e4868b926f6180,2026-12-22
+wa,results,health,Health Care Provider Credential Data,https://data.wa.gov/d/qxh8-f4bd,2026-12-24
+wa,results,health,Hospital Financial Quarterly Aggregate Report,https://data.wa.gov/d/ivej-p22w,2026-12-10
+wa,results,health,WA Ground Ambulance Locally Set Rates,https://data.wa.gov/d/r9b2-b8ff,2026-12-02
+wa,results,safety,PDC Enforcement Case Attachments,https://data.wa.gov/d/ub89-7wbv,2026-12-24
+wa,results,safety,PDC Enforcement Cases,https://data.wa.gov/d/a4ma-dq6s,2026-12-24
+wa,results,safety,Washington State Criminal Justice Training Commission Officer Certification Cases,https://data.wa.gov/d/r5ki-dmfz,2026-12-03
+wa,results,water,WDFW-Bonneville Dam observations,https://data.wa.gov/d/w52y-hhyj,2026-12-24
+wa,results,water,WDFW-Creel Water Bodies,https://data.wa.gov/d/nbd2-vdmz,2026-12-24
+wa,results,water,Western Washington Hydrology Model (WWHM),https://data.wa.gov/d/5sqj-8rp7,2026-08-17
+wa,services,housing,Washington State Liquor and Cannabis Board (LCB) Cannabis Renewal,https://data.wa.gov/d/brpd-b6zd,2026-12-08
+wa,services,housing,Washington State Liquor and Cannabis Board (LCB) Liquor Renewal,https://data.wa.gov/d/9dee-kzm5,2026-12-04
+wa,services,housing,Washington State Liquor and Cannabis Board (LCB) Local Authority Letters,https://data.wa.gov/d/vgcw-qfjm,2026-12-24
+wa,services,parks,Statewide Coho and Chinook Commercial and Recreational Harvest 1-09-2023,https://data.wa.gov/d/ap5x-26cj,2023-01-09
+wa,services,parks,WSDOT - Park and Ride,https://www.arcgis.com/home/item.html?id=455b3fdd0ebf4de597eb7115b81ef605,2026-10-21
+wa,services,roads,WSDOT - State Bridge Structures (On),https://www.arcgis.com/home/item.html?id=d060e9a4142d42158efa59891d463911,2026-12-23
+wa,services,roads,WSDOT - State Bridge Structures (Under),https://www.arcgis.com/home/item.html?id=f7643bc8fac54796b2aa11817c86c0b6,2026-12-23
+wa,services,roads,WSDOT – Travel Information Cameras,https://www.arcgis.com/home/item.html?id=6692b4f163bd4ec99b5a897b2d207aa6,2025-10-24
+wa,services,safety,Blue Mountain Fire District 1 Incidents Report,https://data.wa.gov/d/rfvs-wz5x,2022-03-31
+wa,services,safety,City of Asotin Fire Department Incidents,https://data.wa.gov/d/h8cm-thw9,2022-04-04
+wa,services,safety,Washington State Wildfire Insurance Claims,https://data.wa.gov/d/4iha-unm9,2026-11-19
+wa,services,schools,"Languages Spoken by Students and Families, 2025-26 School Year",https://data.wa.gov/d/qwmj-gnst,2026-12-23
+wa,services,schools,Report Card Graduation 2014-15 Through Present,https://data.wa.gov/d/6mem-98mt,2026-12-15
+wa,services,schools,Report Card Graduation 2025-26,https://data.wa.gov/d/j8mi-eris,2026-12-15
+wa,services,transit,"WSDOT - Ferry Terminals, Public and Private",https://www.arcgis.com/home/item.html?id=094582d874004735a2732d967b24d5aa,2025-10-07
+wa,services,transit,WSDOT - Roadway Data at Grade Railroad Crossings,https://www.arcgis.com/home/item.html?id=5eb7ce10266f44d1947fd3061f20a978,2026-11-03
+wa,spending,general,Asotin County Library District Expenditures,https://data.wa.gov/d/nm4j-29kd,2026-11-23
+wa,spending,general,Lobbyist Compensation and Expenses by Source,https://data.wa.gov/d/9nnw-c693,2026-12-23
+wa,spending,general,Surplus Funds Expenditures,https://data.wa.gov/d/ti55-mvy5,2026-12-11
+wa,taxes,general,Debt Reported by Candidates and Political Committees,https://data.wa.gov/d/3r6b-hsaa,2026-12-17
+wa/arlington,results,water,Stormwater Outfalls,https://www.arcgis.com/home/item.html?id=e1ecc15e34e64c9e99e0730097b85f51,2026-12-17
+wa/arlington,results,water,Stormwater Pipes,https://www.arcgis.com/home/item.html?id=f3280764317c49c3b6e3c6bbca4b38cf,2026-12-17
+wa/arlington,results,water,Stormwater Structures,https://www.arcgis.com/home/item.html?id=20a533ec153e495dbbdb12dfad0bb207,2026-12-17
+wa/arlington,services,parks,Parks Projects,https://www.arcgis.com/home/item.html?id=5f6de451a97b42e3b3e2d90603b9f6fd,2026-01-16
+wa/arlington,services,roads,Bike Lanes,https://www.arcgis.com/home/item.html?id=3625462138a3440f8cab4d0381102b8a,2026-12-02
+wa/arlington,services,roads,Current Collisions Data,https://www.arcgis.com/home/item.html?id=e8722ec3b45a4dc9ba9c53a40815817c,2026-12-16
+wa/arlington,services,roads,Sidewalks,https://www.arcgis.com/home/item.html?id=20a2250581d246799843558647ffc266,2026-12-02
+wa/arlington,services,transit,Railroad,https://www.arcgis.com/home/item.html?id=766e781371bf4c709629ef6a457975d8,2023-08-16
+wa/auburn,budget,general,Auburn Capital Budget,https://data.auburnwa.gov/d/ewet-8wja,2025-02-26
+wa/auburn,budget,general,Auburn Operating Budget,https://data.auburnwa.gov/d/224q-xbg8,2025-02-25
+wa/auburn,results,homelessness,Auburn Resources,https://data.auburnwa.gov/d/bbcv-rw4b,2022-08-26
+wa/auburn,results,homelessness,Homeless Children and Youth,https://data.auburnwa.gov/d/f2di-f2ny,2022-10-03
+wa/auburn,results,homelessness,Homeless Intakes,https://data.auburnwa.gov/d/3qaf-crnk,2022-02-23
+wa/auburn,services,general,"See, Click, Fix requests",https://data.auburnwa.gov/d/bduj-5afh,2025-03-25
+wa/auburn,services,roads,US Census Riding Public Transportation Dataset,https://data.auburnwa.gov/d/edw8-mi8p,2025-06-01
+wa/auburn,spending,general,Auburn Spending,https://data.auburnwa.gov/d/5d6n-nfb7,2025-02-26
+wa/bellevue,budget,general,City of Bellevue Budget Expenses,https://www.arcgis.com/home/item.html?id=fbaa91e91e8945d285b0282f1d43b0db,2023-05-31
+wa/bellevue,payments,general,Annual Awarded Contracts,https://www.arcgis.com/home/item.html?id=741c2337369147cdba396439bcfecc93,2023-05-31
+wa/bellevue,results,safety,Incidents,https://www.arcgis.com/home/item.html?id=5f93d37c436f443b92ae58f948acae8a,2023-08-08
+wa/bellevue,results,safety,Use of Force,https://www.arcgis.com/home/item.html?id=33202b7e25bc4c7fbbd3447003543560,2025-10-30
+wa/bellevue,results,safety,Workforce Diversity,https://www.arcgis.com/home/item.html?id=55794e2835ec435b88483b9584767696,2024-11-21
+wa/bellevue,results,water,Private Sewer System,https://www.arcgis.com/home/item.html?id=cc5fac8be3be45beb5d6351d83f01a70,2026-11-14
+wa/bellevue,results,water,Utilities Sewer System,https://www.arcgis.com/home/item.html?id=14a49702f5b1406d9814242e4da4559e,2026-11-14
+wa/bellevue,results,water,Utilities Water System,https://www.arcgis.com/home/item.html?id=bf1da4109dd44e6b90f32af9299c00cc,2023-10-20
+wa/bellevue,services,housing,Bellevue Accessory Dwelling Unit (ADU) Permits Data,https://www.arcgis.com/home/item.html?id=befaac91b58e4bca8f9cca811d4200a6,2026-12-18
+wa/bellevue,services,housing,Bellevue Permits,https://www.arcgis.com/home/item.html?id=7d938bb5f7a34458baec15fe395e46ce,2026-12-18
+wa/bellevue,services,parks,Park Sites,https://www.arcgis.com/home/item.html?id=3a72572aded94ed892f5c4594db6858b,2026-11-14
+wa/bellevue,services,roads,Local Public Streets,https://www.arcgis.com/home/item.html?id=3ac88a5ddba846f69bd597e3900632db,2024-04-26
+wa/bellevue,services,roads,Speed Safety Cameras,https://www.arcgis.com/home/item.html?id=1bd1907efbe6410ab308c99bdb607f82,2026-08-26
+wa/bellevue,services,roads,Vision Zero Collisions: Serious Injury or Fatality KSI,https://www.arcgis.com/home/item.html?id=0f698aad51da4ff6b7cc9910dec0a9e7,2026-09-18
+wa/bellevue,services,transit,MIP Transit Network Gaps,https://www.arcgis.com/home/item.html?id=206505b60d7a4b58860b9a2978b17abf,2022-12-30
+wa/bellevue,services,transit,Major Transit Stop Buffers,https://www.arcgis.com/home/item.html?id=e1c8cc7ff90e442380f79428967e76de,2024-12-13
+wa/burien,results,water,Conveyance,https://www.arcgis.com/home/item.html?id=86fa0d9b68f94617afaae67a7b1e5262,2026-10-07
+wa/burien,services,general,Initiated Parks Service requests Public Lookup App,https://www.arcgis.com/home/item.html?id=29dc9241a765432680d4c397ac9e4f82,2023-03-27
+wa/burien,services,general,Initiated Public Works Service requests Public Lookup App,https://www.arcgis.com/home/item.html?id=4df80592dcca451380ed3703329173a8,2023-03-27
+wa/burien,services,parks,Burien Parks,https://www.arcgis.com/home/item.html?id=b4c8d32030fc415bb4269225a78e3026,2026-10-26
+wa/burien,services,parks,Parks Work Orders Public Lookup App,https://www.arcgis.com/home/item.html?id=ed5164bb8df14063bc834e7f82ff8e67,2023-03-27
+wa/burien,services,roads,Street Functional Classes,https://www.arcgis.com/home/item.html?id=2154c7b586ae4d64a86b89e5dc2d15b6,2026-11-02
+wa/everett,budget,general,Budget Expenses,https://data.everettwa.gov/d/q7xn-6rvd,2025-07-16
+wa/everett,budget,general,Budget Revenues,https://data.everettwa.gov/d/3dxs-95ui,2025-07-16
+wa/everett,elections,general,Voter Turnout,https://data.everettwa.gov/d/wdxj-kec4,2023-03-11
+wa/everett,results,health,Access to Healthy Food,https://data.everettwa.gov/d/8hdt-sy6u,2023-02-15
+wa/everett,results,health,County Health Rankings,https://data.everettwa.gov/d/ticz-v6ug,2026-12-04
+wa/everett,results,safety,Fire 911 Unit Dispatches,https://data.everettwa.gov/d/w35j-83t3,2026-12-24
+wa/everett,results,safety,Police Cases,https://data.everettwa.gov/d/szww-y224,2026-12-24
+wa/everett,results,safety,Police Incidents,https://data.everettwa.gov/d/f6vp-3svh,2026-12-24
+wa/everett,results,water,Sewer Mains,https://data.everettwa.gov/d/m728-k5n8,2026-12-16
+wa/everett,results,water,Sewer Service,https://data.everettwa.gov/d/qwbi-rtnp,2026-03-30
+wa/everett,results,water,Spada Reservoir Elevation CY,https://data.everettwa.gov/d/e35u-2h3b,2026-12-24
+wa/everett,services,housing,Permit First Review By Tier,https://data.everettwa.gov/d/c6k3-mamn,2026-12-24
+wa/everett,services,housing,Trakit Permits,https://data.everettwa.gov/d/3w3u-656c,2026-12-24
+wa/everett,services,housing,Trakit Permits ADU,https://data.everettwa.gov/d/367s-q74n,2026-12-24
+wa/everett,services,roads,Mean Travel Time to Work,https://data.everettwa.gov/d/ncrk-vbdu,2023-02-01
+wa/everett,services,roads,Parking Infractions,https://data.everettwa.gov/d/j78y-rzpy,2026-12-22
+wa/everett,services,roads,Traffic Safety,https://data.everettwa.gov/d/vbkm-9kxc,2026-12-03
+wa/everett,services,schools,Educational Attainment,https://data.everettwa.gov/d/twc9-h7et,2026-12-21
+wa/everett,services,schools,Internet Access,https://data.everettwa.gov/d/s9x4-kfcj,2023-03-28
+wa/everett,services,schools,Library Circulation Per Capita,https://data.everettwa.gov/d/9k7k-dtbs,2023-03-08
+wa/everett,services,transit,ET Bus Monthly Ridership,https://data.everettwa.gov/d/3xkd-4dbn,2026-12-24
+wa/everett,services,transit,ET Paratransit Monthly Ridership,https://data.everettwa.gov/d/mnw9-hyuh,2026-12-24
+wa/everett,services,transit,Everett Transit - Bus Stop Utilization,https://data.everettwa.gov/d/mivy-kmbm,2025-03-10
+wa/everett,spending,general,Community Development Award Expenditure,https://data.everettwa.gov/d/j8xy-cms8,2026-12-19
+wa/king-county,elections,general,November 2026 General Election - Election Night Precinct Results,https://data.kingcounty.gov/d/y7rj-zqkh,2026-11-05
+wa/king-county,elections,general,November 2026 General Election - Final Precinct Results,https://data.kingcounty.gov/d/nzkt-d9cv,2026-11-25
+wa/king-county,elections,general,November 2026 General Election - Mid-Election Precinct Results,https://data.kingcounty.gov/d/3tyd-qs9u,2026-11-10
+wa/king-county,results,health,Food Establishment Inspection Data,https://data.kingcounty.gov/d/r878-4sxa,2026-12-24
+wa/king-county,results,health,King County Mental Health and Substance Use-Disorder Providers,https://data.kingcounty.gov/d/sep3-3pj3,2026-06-16
+wa/king-county,results,health,Washington Health Workforce Survey,https://data.kingcounty.gov/d/pdjq-eqk2,2024-09-02
+wa/king-county,results,safety,Addresses in King County,https://www.arcgis.com/home/item.html?id=5aa0a3c77428491da8d73e9d069c10f6,2026-12-21
+wa/king-county,results,safety,"Adult Jail Booking Dec 1, 2025 to Nov 30, 2026 as of Dec 2, 2026",https://data.kingcounty.gov/d/j56h-zgnm,2026-12-02
+wa/king-county,results,safety,KCSO Offense Reports: 2020 to Present,https://data.kingcounty.gov/d/4kmt-kfqf,2026-12-24
+wa/king-county,results,water,Water Districts of King County,https://www.arcgis.com/home/item.html?id=f18f2ddb49be482bb9c76f451adf3e21,2026-12-24
+wa/king-county,results,water,Water Quality,https://data.kingcounty.gov/d/vwmt-pvjw,2026-12-24
+wa/king-county,results,water,Water and Sewer Districts of King County,https://www.arcgis.com/home/item.html?id=16953462dca248a0877a4d96555bdad5,2026-12-24
+wa/king-county,services,parks,Parks in King County,https://www.arcgis.com/home/item.html?id=cde46d58c5f1458bab4ac0c984540a19,2026-09-24
+wa/king-county,services,roads,Bridges Maintained by King County,https://www.arcgis.com/home/item.html?id=1e8e93353d494096ae3e1a1c7e131ad5,2026-08-18
+wa/king-county,services,roads,King County and WSDOT Traffic Cameras,https://www.arcgis.com/home/item.html?id=488167659ce544f3a525d0eb0bb9301c,2026-12-22
+wa/king-county,services,roads,Signs maintained by King County Road Services,https://www.arcgis.com/home/item.html?id=421ce9f0c49b4b6c846607ff6fbc44a7,2026-12-22
+wa/king-county,services,schools,Report Card Graduation 2012-13 to Most Recent Year,https://data.kingcounty.gov/d/ckaz-asrd,2024-09-01
+wa/king-county,services,transit,King County Metro - Hyde Shuttle,https://data.kingcounty.gov/d/j7f3-qjgy,2025-03-10
+wa/king-county,services,transit,King County Metro Flex,https://data.kingcounty.gov/d/3jjm-4frb,2026-10-20
+wa/king-county,services,transit,Metro Transportation Network (TNET) in King County for Car Mode,https://www.arcgis.com/home/item.html?id=7ba684b9a011473593e44899fb4912af,2026-12-20
+wa/king-county,taxes,general,Real Property Tax Receivables,https://data.kingcounty.gov/d/dkna-i698,2026-12-21
+wa/kitsap-county,results,safety,Law Jurisdictions,https://www.arcgis.com/home/item.html?id=d9c7eac1f3ee4bb4b5915bcb7b2e835d,2025-08-21
+wa/kitsap-county,results,water,Sewer Force Mains,https://www.arcgis.com/home/item.html?id=c4a5640b186d455a886085b0e2e0bee8,2025-10-09
+wa/kitsap-county,results,water,Sewer Gravity Mains,https://www.arcgis.com/home/item.html?id=b5b345e00e8341ed8bada71e5393b17c,2025-10-09
+wa/kitsap-county,results,water,Surface Stormwater - Conveyance,https://www.arcgis.com/home/item.html?id=95ee48693a724309887954c12deb0a73,2025-10-09
+wa/kitsap-county,services,housing,Permit Review Efficiency Plan,https://www.arcgis.com/home/item.html?id=35500cef8d084ae09d100ab6ad1e3d5e,2025-06-30
+wa/kitsap-county,services,parks,County Parks,https://www.arcgis.com/home/item.html?id=d1dca1ac859d46bcaebc51f7ed4979fc,2025-07-02
+wa/kitsap-county,services,parks,PW Parks,https://www.arcgis.com/home/item.html?id=a59b71e0457c4700bd918f9dffa21516,2024-08-20
+wa/kitsap-county,services,roads,KC Road Paving Plan,https://www.arcgis.com/home/item.html?id=f6674345060e4c5f92bdd26ddf692b9e,2025-07-08
+wa/kitsap-county,services,roads,Roads feature,https://www.arcgis.com/home/item.html?id=648b18ab20c24a09a64af4d0c086cd81,2024-11-08
+wa/mukilteo,results,water,Stormwater Survey - Chinese fieldworker,https://www.arcgis.com/home/item.html?id=96ccd88ccd7b48229fe0af324e454504,2024-09-03
+wa/mukilteo,results,water,Stormwater Survey - Korean fieldworker,https://www.arcgis.com/home/item.html?id=e55f2bcdea7d419080174c5045e008d0,2024-09-03
+wa/mukilteo,results,water,Stormwater Survey - Spanish fieldworker,https://www.arcgis.com/home/item.html?id=cfe57cdbcbcc493eba105abae5458287,2024-09-03
+wa/mukilteo,services,general,Requests survey,https://www.arcgis.com/home/item.html?id=5f4fc71c6d654093b1b2cb3758cf1cdf,2023-10-26
+wa/mukilteo,services,parks,Park Benches and Tables,https://www.arcgis.com/home/item.html?id=273873e49c364efd84d31bc1d1605206,2026-05-11
+wa/mukilteo,services,roads,Detention Under Roadways WFL1,https://www.arcgis.com/home/item.html?id=576c01d0b76c46d68e8f3315161c47d7,2026-03-20
+wa/mukilteo,services,roads,Mukilteo Street Labels,https://www.arcgis.com/home/item.html?id=16ca177f7a3f4442bac54421722cc1dc,2026-04-09
+wa/mukilteo,services,roads,Mukilteo Streets Official Use,https://www.arcgis.com/home/item.html?id=45093ed358a34a02bb7616d74ddb7e3d,2023-05-24
+wa/mukilteo,services,transit,Bus Route Stops WFL1,https://www.arcgis.com/home/item.html?id=66bc0dad1cdc4467aeff0b8b1b4c82e1,2025-02-21
+wa/seattle,budget,general,Capital Projects: Capital Projects On-budget All Dataset,https://performance.seattle.gov/d/r74k-p3sc,2025-06-17
+wa/seattle,budget,general,City of Seattle Capital Budget,https://cos-data.seattle.gov/d/m6va-m4qe,2026-09-22
+wa/seattle,budget,general,City of Seattle Operating Budget,https://cos-data.seattle.gov/d/8u2j-imqx,2026-09-22
+wa/seattle,laws,general,72hr Parking Ordinance Violations,https://cos-data.seattle.gov/d/74ix-6xdj,2026-12-24
+wa/seattle,payments,general,WMBE Citywide Purchasing Spending Data,https://performance.seattle.gov/d/3g7b-y38c,2026-04-08
+wa/seattle,payments,general,WMBE Department Purchasing Spend Data,https://performance.seattle.gov/d/a7fg-kw2j,2026-04-08
+wa/seattle,results,homelessness,Homelessness Response - Obj 2 - Referral to a Shelter and-or Housing Data,https://performance.seattle.gov/d/u9st-snwb,2025-06-17
+wa/seattle,results,homelessness,Homelessness Response - Obj 3 - Providing Healthcare to the Homeless Data,https://performance.seattle.gov/d/4f9s-7zfh,2025-06-17
+wa/seattle,results,homelessness,Unauthorized Encampment Reports,https://cos-data.seattle.gov/d/k7ra-jqqe,2026-12-24
+wa/seattle,results,safety,SPD Crime Data: 2008-Present,https://cos-data.seattle.gov/d/tazs-3rd5,2026-12-24
+wa/seattle,results,safety,Seattle Real Time Fire 911 Calls,https://cos-data.seattle.gov/d/kzjm-xkqj,2026-12-24
+wa/seattle,results,safety,Use Of Force,https://cos-data.seattle.gov/d/ppi5-g2bj,2026-12-24
+wa/seattle,results,water,Sockeye Broodstock Weir Operations - Cedar River,https://cos-data.seattle.gov/d/rsq4-c9zm,2024-12-18
+wa/seattle,results,water,Taps Tracker -- Water Service Application Status,https://cos-data.seattle.gov/d/35qv-xtws,2026-12-24
+wa/seattle,services,general,Customer Service Request Tracking Data,https://cos-data.seattle.gov/d/43nw-pkdq,2026-12-24
+wa/seattle,services,general,Customer Service Requests,https://cos-data.seattle.gov/d/5ngg-rpne,2026-12-24
+wa/seattle,services,general,Illegal Dumping Reports,https://cos-data.seattle.gov/d/bpvk-ju3y,2026-12-23
+wa/seattle,services,housing,Street Use Permit Applications Public Notices,https://cos-data.seattle.gov/d/eyde-ia6x,2026-12-24
+wa/seattle,services,housing,Street Use Permits Status and Milestones,https://cos-data.seattle.gov/d/yjcj-6wcs,2026-12-24
+wa/seattle,services,housing,Trade Permits,https://cos-data.seattle.gov/d/c87v-5hwh,2026-12-24
+wa/seattle,services,parks,Park Features By PMAID,https://cos-data.seattle.gov/d/xrnu-8eiq,2026-12-01
+wa/seattle,services,parks,Seattle Parks And Recreation Park Addresses,https://cos-data.seattle.gov/d/v5tj-kqhc,2024-05-29
+wa/seattle,services,roads,Paid Parking Transaction Data,https://cos-data.seattle.gov/d/gg89-k5p6,2026-12-24
+wa/seattle,services,roads,Traffic Count Studies by Hour Bins,https://cos-data.seattle.gov/d/g32r-fjzp,2026-12-24
+wa/seattle,services,roads,Traffic Counts by Study,https://cos-data.seattle.gov/d/xucb-vzhc,2026-12-24
+wa/seattle,spending,general,WMBE Citywide Consultant Spending Data,https://performance.seattle.gov/d/7ggs-pqsz,2026-04-08
+wa/tacoma,officials,general,City Council Districts (Tacoma),https://www.arcgis.com/home/item.html?id=d9d5866a046c4e31be5f003c25ce3988,2026-12-10
+wa/tacoma,results,homelessness,ES Encampment Cleaning Tracking (Tacoma),https://www.arcgis.com/home/item.html?id=b9e836fe916f4b16baaff37fa415f60b,2025-02-06
+wa/tacoma,results,safety,City of Tacoma Reported Crime (Tacoma),https://www.arcgis.com/home/item.html?id=a27ad2206f16467793c17d33422c3e91,2025-04-23
+wa/tacoma,results,safety,Complaint Allegations with Findings (Tacoma),https://www.arcgis.com/home/item.html?id=108d13ef86184922a2190bf09d966387,2026-09-02
+wa/tacoma,results,safety,Tacoma Computer Aided Dispatch Data,https://www.arcgis.com/home/item.html?id=f376e2e05a64471dafa41e73a1b8280b,2025-03-31
+wa/tacoma,results,water,South Tacoma Groundwater Protection District (Tacoma),https://www.arcgis.com/home/item.html?id=65c2a6c570f04df3a5297fdfe69908d8,2025-05-02
+wa/tacoma,results,water,Wastewater Main Determination,https://www.arcgis.com/home/item.html?id=01684a3a5da44bcfb12e71be1e192176,2025-10-14
+wa/tacoma,results,water,Wastewater Spot Determination,https://www.arcgis.com/home/item.html?id=091a850c0e6d44a29e352483f0733a0b,2025-10-14
+wa/tacoma,services,housing,Accela Permit Data (Tacoma),https://www.arcgis.com/home/item.html?id=b2ce2f149c1447bdafc2b5f750cba1a7,2026-12-23
+wa/tacoma,services,parks,Parks (Pierce County),https://www.arcgis.com/home/item.html?id=7453e4edef3544b8b9c1d0ed3fe423b4,2026-12-16
+wa/tacoma,services,parks,Parks TMPUpdate,https://www.arcgis.com/home/item.html?id=8b622a3785bd4675b7509c4246cb601e,2026-06-11
+wa/tacoma,services,roads,Bikeways (Tacoma),https://www.arcgis.com/home/item.html?id=2d1b98dea03245e298ea93f3e120990d,2026-12-02
+wa/tacoma,services,roads,City of Tacoma Streets (Legacy),https://www.arcgis.com/home/item.html?id=0c18107f9a774ab8a8e83b719a384e61,2026-10-20
+wa/tacoma,services,roads,Vision Zero Crashes (Tacoma),https://www.arcgis.com/home/item.html?id=469193fc282c4ad099d7df6be602c509,2026-07-10
+wa/tacoma,services,schools,Equity Index 2025 (Tacoma) - Data,https://www.arcgis.com/home/item.html?id=a03acd8f75a14ee087d4f7a10858c82d,2026-09-14
+wa/tacoma,services,schools,Safe Routes to School Crosswalks (Tacoma),https://www.arcgis.com/home/item.html?id=7359879619094fb2a1a3c62a5eeb6c5c,2026-09-26
+wa/tacoma,services,schools,Safe Routes to School Walking Routes (Tacoma),https://www.arcgis.com/home/item.html?id=b234d7774c81450eac80541974a42b00,2026-09-17
+wa/tacoma,services,transit,Bus Routes (Pierce Transit),https://www.arcgis.com/home/item.html?id=f722d2f6090d4a6d90d48c5d647ed82b,2025-12-04
+wa/tacoma,services,transit,Bus Stops (Pierce Transit),https://www.arcgis.com/home/item.html?id=83113f8d81024764b987723109b807d7,2025-10-10
+wa/wahkiakum-county,services,roads,Mileposts,https://www.arcgis.com/home/item.html?id=e69b9d86ec704721b84f454faef86417,2024-06-18
+wa/wahkiakum-county,services,roads,Roads SVGVL All Roads Dataset Dissolved,https://www.arcgis.com/home/item.html?id=592d796545154b67944a47b820e7bb9c,2024-09-12
+wa/wahkiakum-county,services,roads,Roads Wahkiakum,https://www.arcgis.com/home/item.html?id=bd79d279b8794f2e873a3ef481e653c4,2026-08-07
+wa/wahkiakum-county,services,safety,Fire Districts 2023 07 27,https://www.arcgis.com/home/item.html?id=78c25296e72b455a88ba44ba49a5755e,2023-10-24
+wa/wahkiakum-county,services,safety,Fire HARN Fall 2023 GWQLE,https://www.arcgis.com/home/item.html?id=a06d170b0a004d359a05496fd1bd1107,2024-11-06
+wa/wahkiakum-county,services,safety,LCFFSA 2025,https://www.arcgis.com/home/item.html?id=1d63781fcc4341fd9fdd97919bb14de9,2024-12-17
+wa/wahkiakum-county,services,schools,District: School District Census 2020,https://www.arcgis.com/home/item.html?id=36536049c33e4b55b2384f90d891ac7d,2023-05-23
+wa/wahkiakum-county,services,transit,Historical Railroad Elochoman,https://www.arcgis.com/home/item.html?id=b16e61526daf46d68d36df0aa473de3a,2026-02-02

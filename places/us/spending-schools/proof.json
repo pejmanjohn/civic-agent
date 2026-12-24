@@ -1,0 +1,556 @@
+{
+  "documents": [
+    {
+      "id": "units26.zip",
+      "url": "https://www2.census.gov/programs-surveys/gus/datasets/2026/gov_units_2026.zip",
+      "sha256": "175d1346edcf374a9cf28b7d5d61b5b65395732bdaa6488e0bad0f106e368b1d"
+    },
+    {
+      "id": "tab24",
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/elsec24t.xlsx",
+      "sha256": "af178bc61c85b579ed54745e9a039ccb563e60a02f763d6d884bf14935b9d4cf"
+    },
+    {
+      "id": "sum14",
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2014/secondary-education-finance/elsec14_sttables.xls",
+      "sha256": "33a766ce94e0d0fcf6e5aa9557dfa572ccf062a3b8fbff225f4e946f4e70a2d3"
+    },
+    {
+      "id": "pr14",
+      "url": "https://nces.ed.gov/ccd/data/zip/stfis14_1a.zip",
+      "sha256": "6a888175674818c2124b0a825cf32526f781473ae60934a450b4e17c547529ad"
+    },
+    {
+      "id": "sdf14",
+      "url": "https://nces.ed.gov/ccd/data/zip/sdf14_1a_flat.zip",
+      "sha256": "06a562eed8a3b37d0873ff5fca48e512c8ce60a1000bf3de0f1eab779413fdf5"
+    },
+    {
+      "id": "tab14",
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2014/secondary-education-finance/elsec14t.xls",
+      "sha256": "1c3f29fd6afa8e53ae1ab21e5d26d88e1d3b200b7c5e485d2a6a0e72dc7c75e1"
+    },
+    {
+      "id": "sum19",
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2019/secondary-education-finance/elsec19_sumtables.xls",
+      "sha256": "96807e7c1cb6b6390439f92310fc82d04df8be7e1a55d1b4c6a135ed431e76fc"
+    },
+    {
+      "id": "pr19",
+      "url": "https://nces.ed.gov/ccd/Data/zip/Stfis19_2a.zip",
+      "sha256": "3f47b0863d0f92c45384aca3164b1fcb33d7cc797880d94800e163483af78567"
+    },
+    {
+      "id": "sdf19",
+      "url": "https://nces.ed.gov/ccd/Data/zip/sdf19_2a.zip",
+      "sha256": "f421cc1a0df658bbbef21ff45f9b75f01d153579f326c1251389c47b738e1ccc"
+    },
+    {
+      "id": "tab19",
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2019/secondary-education-finance/elsec19t.xls",
+      "sha256": "4fff5b9f605486b13dff2be861366bbb01832d85a4fdf2338f6fbe7164bb9b17"
+    },
+    {
+      "id": "sum24",
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/elsec24_sumtables.xlsx",
+      "sha256": "848133174f299957653bbc7070633cf3ff23e4242695ccb628893fb8f6571154"
+    },
+    {
+      "id": "pr24",
+      "url": "https://nces.ed.gov/ccd/Data/txt/stfis24_1a.txt",
+      "sha256": "a436a5212a162b350ce44859cfa0b803551776c92279b7488d60ed5964bb9904"
+    },
+    {
+      "id": "flags24",
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/elsec24f.xlsx",
+      "sha256": "2e3345be13c1acec2595082fbdc0fe9c4a02236b6c7bddaa5bdddb0ac10c39e9"
+    },
+    {
+      "id": "schools24.xlsx",
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/elsec24.xlsx",
+      "sha256": "7e69f35a44c1d03c9b5a9127a074bd4feed705e7a950bf028305135241cfd758"
+    },
+    {
+      "id": "sdf24",
+      "url": "https://nces.ed.gov/ccd/Data/txt/sdf24_1a.txt",
+      "sha256": "54546684eb18e9c8066b11a2d67265ce17091cb2cf553488849135cdeb2099d6"
+    }
+  ],
+  "totals": [
+    {
+      "says": "United States, Federal school revenue",
+      "adds_up": {
+        "place": "us",
+        "measure": "federal",
+        "period": "2013-14"
+      },
+      "doc": "sum14",
+      "sheet": "1",
+      "cell": "D10",
+      "as_printed": "52901812.0",
+      "times": 1000
+    },
+    {
+      "says": "United States, Local school revenue",
+      "adds_up": {
+        "place": "us",
+        "measure": "local",
+        "period": "2013-14"
+      },
+      "doc": "sum14",
+      "sheet": "1",
+      "cell": "F10",
+      "as_printed": "276317519.0",
+      "times": 1000
+    },
+    {
+      "says": "United States, Federal school revenue",
+      "adds_up": {
+        "place": "us",
+        "measure": "federal",
+        "period": "2018-19"
+      },
+      "doc": "sum19",
+      "sheet": "1",
+      "cell": "D10",
+      "as_printed": "57878962.0",
+      "times": 1000
+    },
+    {
+      "says": "United States, Local school revenue",
+      "adds_up": {
+        "place": "us",
+        "measure": "local",
+        "period": "2018-19"
+      },
+      "doc": "sum19",
+      "sheet": "1",
+      "cell": "F10",
+      "as_printed": "342403879.0",
+      "times": 1000
+    },
+    {
+      "says": "United States, Federal school revenue",
+      "adds_up": {
+        "place": "us",
+        "measure": "federal",
+        "period": "2023-24"
+      },
+      "doc": "sum24",
+      "sheet": "1",
+      "cell": "D10",
+      "as_printed": "115084579.0",
+      "times": 1000
+    },
+    {
+      "says": "United States, Local school revenue",
+      "adds_up": {
+        "place": "us",
+        "measure": "local",
+        "period": "2023-24"
+      },
+      "doc": "sum24",
+      "sheet": "1",
+      "cell": "F10",
+      "as_printed": "429793145.0",
+      "times": 1000
+    }
+  ],
+  "checks": [
+    {
+      "place": "ak",
+      "measure": "debt",
+      "period": "2013-14",
+      "category": "",
+      "doc": "sum14",
+      "sheet": "1",
+      "cell": "K13",
+      "as_printed": "1272709.0",
+      "times": 1000
+    },
+    {
+      "place": "hi",
+      "measure": "state",
+      "period": "2013-14",
+      "category": "",
+      "doc": "sum14",
+      "sheet": "1",
+      "cell": "E25",
+      "as_printed": "2354601.0",
+      "times": 1000
+    },
+    {
+      "place": "wa",
+      "measure": "current",
+      "period": "2013-14",
+      "category": "",
+      "doc": "sum14",
+      "sheet": "8",
+      "cell": "C69",
+      "as_printed": "10201.89",
+      "times": 1
+    },
+    {
+      "place": "ca",
+      "measure": "construction",
+      "period": "2013-14",
+      "category": "",
+      "doc": "sum14",
+      "sheet": "9",
+      "cell": "D17",
+      "as_printed": "5599204.0",
+      "times": 1000
+    },
+    {
+      "place": "pr",
+      "measure": "federal",
+      "category": "",
+      "period": "2013-14",
+      "doc": "pr14",
+      "row": "Puerto Rico",
+      "column": "STR4",
+      "as_printed": "1229439350"
+    },
+    {
+      "place": "pr",
+      "measure": "state",
+      "category": "",
+      "period": "2013-14",
+      "doc": "pr14",
+      "row": "Puerto Rico",
+      "column": "R3",
+      "as_printed": "2292335944"
+    },
+    {
+      "place": "pr",
+      "measure": "local",
+      "category": "",
+      "period": "2013-14",
+      "doc": "pr14",
+      "row": "Puerto Rico",
+      "column": "STR1",
+      "as_printed": "75309"
+    },
+    {
+      "place": "ct/andover-town",
+      "measure": "federal",
+      "category": "",
+      "period": "2013-14",
+      "doc": "tab14",
+      "sheet": "elsec14t",
+      "cell": "I2050",
+      "as_printed": "108.0",
+      "times": 1000
+    },
+    {
+      "place": "md/baltimore-county",
+      "measure": "federal",
+      "category": "Baltimore County Schools",
+      "period": "2013-14",
+      "doc": "tab14",
+      "sheet": "elsec14t",
+      "cell": "I4933",
+      "as_printed": "93314.0",
+      "times": 1000
+    },
+    {
+      "place": "ma/boston",
+      "measure": "federal",
+      "category": "",
+      "period": "2013-14",
+      "doc": "tab14",
+      "sheet": "elsec14t",
+      "cell": "I5001",
+      "as_printed": "115340.0",
+      "times": 1000
+    },
+    {
+      "place": "wa/schools/seattle",
+      "measure": "construction",
+      "category": "",
+      "period": "2013-14",
+      "doc": "sdf14",
+      "row": "5307710",
+      "column": "F12",
+      "as_printed": "68039000"
+    },
+    {
+      "place": "wa/schools/seattle",
+      "measure": "federal",
+      "category": "",
+      "period": "2013-14",
+      "doc": "tab14",
+      "sheet": "elsec14t",
+      "cell": "I13664",
+      "as_printed": "49290.0",
+      "times": 1000
+    },
+    {
+      "place": "ak",
+      "measure": "debt",
+      "period": "2018-19",
+      "category": "",
+      "doc": "sum19",
+      "sheet": "1",
+      "cell": "K13",
+      "as_printed": "1125194.0",
+      "times": 1000
+    },
+    {
+      "place": "hi",
+      "measure": "state",
+      "period": "2018-19",
+      "category": "",
+      "doc": "sum19",
+      "sheet": "1",
+      "cell": "E25",
+      "as_printed": "2760298.0",
+      "times": 1000
+    },
+    {
+      "place": "wa",
+      "measure": "current",
+      "period": "2018-19",
+      "category": "",
+      "doc": "sum19",
+      "sheet": "8",
+      "cell": "C69",
+      "as_printed": "14223.19",
+      "times": 1
+    },
+    {
+      "place": "ca",
+      "measure": "construction",
+      "period": "2018-19",
+      "category": "",
+      "doc": "sum19",
+      "sheet": "9",
+      "cell": "D17",
+      "as_printed": "9490701.0",
+      "times": 1000
+    },
+    {
+      "place": "pr",
+      "measure": "federal",
+      "category": "",
+      "period": "2018-19",
+      "doc": "pr19",
+      "row": "Puerto Rico",
+      "column": "STR4",
+      "as_printed": "959127123"
+    },
+    {
+      "place": "pr",
+      "measure": "state",
+      "category": "",
+      "period": "2018-19",
+      "doc": "pr19",
+      "row": "Puerto Rico",
+      "column": "R3",
+      "as_printed": "1621264282"
+    },
+    {
+      "place": "pr",
+      "measure": "local",
+      "category": "",
+      "period": "2018-19",
+      "doc": "pr19",
+      "row": "Puerto Rico",
+      "column": "STR1",
+      "as_printed": "80134"
+    },
+    {
+      "place": "ct/andover-town",
+      "measure": "federal",
+      "category": "",
+      "period": "2018-19",
+      "doc": "tab19",
+      "sheet": "elsec19t",
+      "cell": "I2044",
+      "as_printed": "122.0",
+      "times": 1000
+    },
+    {
+      "place": "md/baltimore-county",
+      "measure": "federal",
+      "category": "Baltimore County Schools",
+      "period": "2018-19",
+      "doc": "tab19",
+      "sheet": "elsec19t",
+      "cell": "I4948",
+      "as_printed": "113397.0",
+      "times": 1000
+    },
+    {
+      "place": "ma/boston",
+      "measure": "federal",
+      "category": "",
+      "period": "2018-19",
+      "doc": "tab19",
+      "sheet": "elsec19t",
+      "cell": "I5016",
+      "as_printed": "82318.0",
+      "times": 1000
+    },
+    {
+      "place": "wa/schools/seattle",
+      "measure": "construction",
+      "category": "",
+      "period": "2018-19",
+      "doc": "sdf19",
+      "row": "5307710",
+      "column": "F12",
+      "as_printed": "196154000"
+    },
+    {
+      "place": "wa/schools/seattle",
+      "measure": "federal",
+      "category": "",
+      "period": "2018-19",
+      "doc": "tab19",
+      "sheet": "elsec19t",
+      "cell": "I13471",
+      "as_printed": "44612.0",
+      "times": 1000
+    },
+    {
+      "place": "ak",
+      "measure": "debt",
+      "period": "2023-24",
+      "category": "",
+      "doc": "sum24",
+      "sheet": "1",
+      "cell": "K13",
+      "as_printed": "539109.0",
+      "times": 1000
+    },
+    {
+      "place": "hi",
+      "measure": "state",
+      "period": "2023-24",
+      "category": "",
+      "doc": "sum24",
+      "sheet": "1",
+      "cell": "E25",
+      "as_printed": "3515152.0",
+      "times": 1000
+    },
+    {
+      "place": "wa",
+      "measure": "current",
+      "period": "2023-24",
+      "category": "",
+      "doc": "sum24",
+      "sheet": "8",
+      "cell": "C69",
+      "as_printed": "18564.37",
+      "times": 1
+    },
+    {
+      "place": "ca",
+      "measure": "construction",
+      "period": "2023-24",
+      "category": "",
+      "doc": "sum24",
+      "sheet": "9",
+      "cell": "D17",
+      "as_printed": "13139053.0",
+      "times": 1000
+    },
+    {
+      "place": "pr",
+      "measure": "federal",
+      "category": "",
+      "period": "2023-24",
+      "doc": "pr24",
+      "row": "Puerto Rico",
+      "column": "STR4",
+      "as_printed": "2758438835"
+    },
+    {
+      "place": "pr",
+      "measure": "state",
+      "category": "",
+      "period": "2023-24",
+      "doc": "pr24",
+      "row": "Puerto Rico",
+      "column": "R3",
+      "as_printed": "1675212822"
+    },
+    {
+      "place": "pr",
+      "measure": "local",
+      "category": "",
+      "period": "2023-24",
+      "doc": "pr24",
+      "row": "Puerto Rico",
+      "column": "STR1",
+      "as_printed": "10987"
+    },
+    {
+      "place": "ct/andover-town",
+      "measure": "federal",
+      "category": "",
+      "period": "2023-24",
+      "doc": "tab24",
+      "sheet": "elsec24t",
+      "cell": "N1964",
+      "as_printed": "480",
+      "times": 1000
+    },
+    {
+      "place": "md/baltimore-county",
+      "measure": "federal",
+      "category": "Baltimore County Schools",
+      "period": "2023-24",
+      "doc": "tab24",
+      "sheet": "elsec24t",
+      "cell": "N4941",
+      "as_printed": "268556",
+      "times": 1000
+    },
+    {
+      "place": "ma/boston",
+      "measure": "federal",
+      "category": "",
+      "period": "2023-24",
+      "doc": "tab24",
+      "sheet": "elsec24t",
+      "cell": "N5080",
+      "as_printed": "271209",
+      "times": 1000
+    },
+    {
+      "place": "wa/schools/seattle",
+      "measure": "construction",
+      "category": "",
+      "period": "2023-24",
+      "doc": "schools24.xlsx",
+      "sheet": "elsec24",
+      "cell": "DC13378",
+      "as_printed": "421459",
+      "times": 1000
+    },
+    {
+      "place": "wa/schools/seattle",
+      "measure": "federal",
+      "category": "",
+      "period": "2023-24",
+      "doc": "tab24",
+      "sheet": "elsec24t",
+      "cell": "N13378",
+      "as_printed": "75126",
+      "times": 1000
+    },
+    {
+      "place": "wa/schools/summit-public-school-olympus",
+      "measure": "federal",
+      "category": "",
+      "period": "2023-24",
+      "doc": "sdf24",
+      "row": "5300333",
+      "column": "TFEDREV",
+      "as_printed": "183000"
+    }
+  ]
+}

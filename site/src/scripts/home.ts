@@ -14,7 +14,7 @@ combo($('payee'), {
     plot.innerHTML = chartHtml(story.chart);
     plot.setAttribute('aria-label', describe(story.chart));
     $('payee-title').textContent = story.chart.title;
-    go.href = slug[label] ? `/payments/${slug[label]}` : '/payments';
+    go.href = slug[label] ? `/wa/payments/${slug[label]}` : '/wa/payments';
     go.textContent = `See every year for ${label}`;
   },
 });

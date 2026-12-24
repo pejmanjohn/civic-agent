@@ -1,0 +1,30 @@
+{
+  "title": "Drinking water systems serving cities and towns",
+  "publisher": "U.S. Environmental Protection Agency",
+  "url": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
+  "records": ["results"],
+  "covers": "EPA's September 2026 records for active community water systems owned by a local government. EPA lists one city served and one county. The system name must also match the city. Each number covers the whole system, which may serve people outside town.",
+  "leaves_out": "EPA does not name the legal owner. A city served may not own the system. We omit uncertain matches, wholesalers and private wells. Reports can arrive late. Zero means EPA lists no such violation. These records cannot tell you whether your tap water is safe today.",
+  "updates": "quarterly",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-24",
+  "data_through": "2026-09-30",
+  "license": "public record",
+  "measures": {
+    "people_served": {
+      "record": "results", "topic": "water", "basis": "context", "unit": "people",
+      "label": "People served by the water system",
+      "definition": "EPA's estimate of the average number of people the system serves each day. A person may use more than one system."
+    },
+    "health_violations": {
+      "record": "results", "topic": "water", "basis": "count", "unit": "count",
+      "label": "Health violations in five years",
+      "definition": "Violations of water treatment rules or limits on contaminants or disinfectants that began from October 2021 through September 2026. Each violation counts once."
+    },
+    "still_open": {
+      "record": "results", "topic": "water", "basis": "count", "unit": "count",
+      "label": "Five-year health violations still open",
+      "definition": "Of those violations, how many EPA still listed as unresolved in September 2026. This includes cases where officials took action but EPA had not recorded a resolution."
+    }
+  }
+}

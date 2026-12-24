@@ -1,0 +1,32 @@
+name: Point to a record
+description: Share the official page for a public record.
+title: "[link] "
+labels: [link]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Don't post private information here.
+        [Report a privacy problem privately](https://github.com/pejmanjohn/civic-agent/security/advisories/new). Leave out names and screenshots.
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      placeholder: id/boise
+    validations:
+      required: true
+  - type: dropdown
+    id: record
+    attributes:
+      label: Record
+      options: [officials, meetings, laws, elections, budget, spending, taxes, payments, services, results, audits, lawsuits, about]
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The official page where the government publishes the record.
+      placeholder: "https://"
+    validations:
+      required: true

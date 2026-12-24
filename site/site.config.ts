@@ -8,21 +8,25 @@ const repo = 'https://github.com/pejmanjohn/civic-agent';
 export const site = {
   name: 'civic.sh',
   address: (env.SITE_ADDRESS ?? 'https://civic.sh').replace(/\/$/, ''),
-  tagline: "Plain questions about Washington's public money, answered from official records.",
-  description: 'Is crime going up? Are taxes? What did the money buy? Plain questions about public money in Washington State, answered over many years and after inflation.',
+  tagline: 'What your government decides, spends and gets done, from its own records.',
+  description: 'Every government in the United States is a light on this map. Washington’s are on. See what a city, county, school district or state decided, what it cost and what came of it, from the official record.',
   repo,
   mcpPath: '/mcp',
   /* `brief` is for a phone, where the links have to fit on one line. */
   nav: [
-    { label: 'Answers', href: '/answers' },
-    { label: 'Places', href: '/places' },
-    { label: 'Compare', href: '/compare' },
-    { label: 'Who got paid', href: '/payments' },
-    { label: 'Use your AI', brief: 'Your AI', href: '/use-your-ai' },
+    { label: 'The twelve records', brief: 'Records', href: '/records' },
+    { label: 'Light up a place', brief: 'Light it up', href: '/build' },
+    { label: 'Ask your AI', brief: 'Ask', href: '/ask' },
+    { label: 'About', href: '/about' },
   ] as { label: string; brief?: string; href: string }[],
+  /** States with pages of their own beside their places. */
+  inside: {
+    wa: { name: 'Washington', links: [
+      { label: 'Overview', href: '/wa' }, { label: 'Answers', href: '/wa/answers' }, { label: 'Places', href: '/wa/places' }, { label: 'Compare', href: '/wa/compare' }, { label: 'Who got paid', href: '/wa/payments' }, { label: 'Sources', href: '/wa/sources' },
+    ] },
+  } as Record<string, { name: string; links: { label: string; href: string }[] } | undefined>,
   more: [
-    { label: 'The state', href: '/state' },
-    { label: 'Where the numbers come from', href: '/sources' },
+    { label: 'National records', href: '/us' },
     { label: 'About', href: '/about' },
     { label: 'The code', href: repo },
   ],
@@ -30,11 +34,18 @@ export const site = {
 
 export const mcpUrl = site.address + site.mcpPath;
 
-/* Ways to take part. Each opens a form or a file on GitHub. */
-const form = (template: string, more = '') => `${site.repo}/issues/new?template=${template}.yml${more}`;
-export const correctionUrl = (path: string) => form('correction', `&page=${encodeURIComponent(site.address + path)}`);
+/* Ways to take part. Each opens a form on GitHub, or a file there. What people send is public. */
+const form = (template: string, more: Record<string, string> = {}) => `${site.repo}/issues/new?${new URLSearchParams({ template: `${template}.yml`, ...more })}`;
+const RECORD = /\/(officials|meetings|laws|elections|budget|spending|taxes|payments|services|results|audits|lawsuits|about)(?:-[a-z0-9-]+)?$/;
+/** Fills in what the address of the page already says. */
+export function correctionUrl(path: string) {
+  const record = RECORD.exec(path)?.[1], place = path.replace(RECORD, '').replace(/\/(answers|stories|compare|payments|sources|places|spending)(\/.*)?$/, '').slice(1);
+  return form('correction', { place: /^([a-z]{2}|tribes\/)/.test(place) && !/^(ask|build|records)/.test(place) ? place : 'us', ...(record && path.includes('/', 1) ? { record } : {}), link: site.address + path });
+}
 export const questionUrl = form('question');
+/** Point to an official record. The form asks for the place, the kind of record and the link. */
+export const linkUrl = (place = '') => form('link', place ? { place } : {});
 /** Only the people who run the project can read what is sent here. */
 export const privateUrl = `${site.repo}/security/advisories/new`;
-export const editUrl = (slug: string) => `${site.repo}/edit/main/pipeline/answers/${slug}/page.md`;
+export const editUrl = (slug: string) => `${site.repo}/edit/main/places/wa/answers/${slug}/page.md`;
 export const licenseUrl = (file: string) => `${site.repo}/blob/main/licenses/${file}`;

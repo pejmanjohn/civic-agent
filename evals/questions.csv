@@ -1,0 +1,141 @@
+set,context,question,place,record,expect
+landscape,"Renton, WA",Can the mayor change zoning alone?,wa/renton,laws,"Charter, state planning law, council voting rules (or say what is missing)"
+landscape,"Renton, WA",Can I build a duplex on my block now?,wa/renton,laws,"Effective zoning map, overlays, ordinance and state preemption. Refer permits to the city. (or say what is missing)"
+landscape,"Renton, WA",How many affordable homes did the city help finish last year?,wa/renton,results,"Completions, subsidy agreements and income limits. Exclude announced units. (or say what is missing)"
+landscape,"Renton, WA","Which developments got tax breaks, and what did they promise?",wa/renton,taxes,"Abatement agreements, council votes and compliance reports (or say what is missing)"
+landscape,"Renton, WA",Does the city have the power to cap rent?,wa/renton,laws,"State statute, current court orders and local ordinance (or say what is missing)"
+landscape,"Renton, WA",What protection do renters have against eviction here?,wa/renton,laws,"Housing code, state law, effective dates and court guidance (or say what is missing)"
+landscape,"Renton, WA",Can the city clear a camp without offering shelter?,wa/renton,laws,"Current enforcement policy, court orders and shelter criteria (or say what is missing)"
+landscape,"Renton, WA",How many people moved from shelters into permanent homes?,wa/renton,results,"Homeless service system exit report. Separate people and households, check service area. (or say what is missing)"
+landscape,"Renton, WA",Who comes if I call for help during a mental health crisis?,wa/renton,services,"Dispatch policy, crisis team hours and response area (or say what is missing)"
+landscape,"Renton, WA",How much did the city spend on police per resident?,wa/renton,spending,Audited spending by function and matched population (or say what is missing)
+landscape,"Renton, WA",How many police complaints led to discipline?,wa/renton,results,Oversight dispositions and final appeals for the same complaint group (or say what is missing)
+landscape,"Renton, WA",What does the police contract let the city change?,wa/renton,laws,"Signed labor agreement, discipline rules and state law (or say what is missing)"
+landscape,"Renton, WA",Which organizations get city money to prevent violence?,wa/renton,payments,"Award register, contracts and payments to organizations (or say what is missing)"
+landscape,"Renton, WA","What will it cost to fix the bridge, and who pays?",wa/renton,budget,"Current engineering estimate, capital plan and funding agreements (or say what is missing)"
+landscape,"Renton, WA","Who can make the bus free, and how much fare revenue would be lost?",wa/renton,services,"Transit authority charter, fare receipts and official scenarios (or say what is missing)"
+landscape,"Renton, WA",Is the city losing tree cover?,wa/renton,results,"Comparable canopy surveys, same boundaries and method (or say what is missing)"
+landscape,"Renton, WA",How much relief reached small businesses?,wa/renton,payments,"Program disbursements and reversals, not authorization totals (or say what is missing)"
+landscape,"Renton, WA",Did the city actually spend what the council approved?,wa/renton,spending,"Adopted budget, amendments and final accounts on the same basis (or say what is missing)"
+landscape,"Renton, WA",Which council members voted for the tax increase?,wa/renton,meetings,"Final ordinance, amendments, minutes and recorded roll call (or say what is missing)"
+landscape,"Renton, WA",When can I speak before the council decides?,wa/renton,meetings,"Clerk's posted agenda, comment rules, deadlines and changes (or say what is missing)"
+landscape,"King County, WA",What can a county commissioner decide?,wa/king-county,laws,"State enabling law, charter and delegated powers (or say what is missing)"
+landscape,"King County, WA",Who provides services outside city limits?,wa/king-county,services,"Service maps, contracts and special district boundaries (or say what is missing)"
+landscape,"King County, WA",What does the county pay to keep people in the regional jail?,wa/king-county,payments,"Jail agreement, billed bed days and actual payments (or say what is missing)"
+landscape,"King County, WA",What does a county commissioner earn?,wa/king-county,budget,Compensation commission or adopted position schedule. Use office rates. (or say what is missing)
+landscape,"King County, WA",How much housing help went to low-income families?,wa/king-county,spending,"Program financial report and households served, no recipient names (or say what is missing)"
+landscape,"King County, WA",Where are county mental health services available?,wa/king-county,services,"Health authority service directory, hours and contracted catchments (or say what is missing)"
+landscape,"King County, WA",Can someone without a car get from our village to work?,wa/king-county,services,"Transit routes, schedules, demand service rules and service days (or say what is missing)"
+landscape,"King County, WA",Who decides where our trash goes?,wa/king-county,services,"Solid waste plan, district agreement and disposal contracts (or say what is missing)"
+landscape,"King County, WA",Could the county ban plastic bags here?,wa/king-county,laws,State preemption law and county jurisdiction (or say what is missing)
+landscape,"King County, WA",How much did county taxpayers put into the trail system?,wa/king-county,spending,"County appropriations, actual transfers, capital grants and matches (or say what is missing)"
+landscape,"King County, WA",What changes now that the parcel fee failed?,wa/king-county,elections,"Certified result, revenue plan and subsequent board decisions (or say what is missing)"
+landscape,"King County, WA",Did the business park produce the jobs it promised?,wa/king-county,results,Development contract and certified compliance reports. Report missing follow-up. (or say what is missing)
+landscape,"King County, WA","If my home value rose, does my tax bill have to rise too?",wa/king-county,taxes,"Assessment roll, rates, exemptions and district levy calculations (or say what is missing)"
+landscape,"King County, WA",Which governments get my property tax?,wa/king-county,taxes,Treasurer's tax code area distribution and district rates (or say what is missing)
+landscape,"King County, WA","How do I appeal an assessment, and by when?",wa/king-county,taxes,Official appeals board instructions and notice date. Link to current procedure. (or say what is missing)
+landscape,"King County, WA",Am I still registered after I moved?,wa/king-county,elections,Official status check and address change instructions. No address entry here. (or say what is missing)
+landscape,"King County, WA",Which races and measures are on my ballot?,wa/king-county,elections,Official ballot style and sample ballot lookup by precinct (or say what is missing)
+landscape,"King County, WA",Where and when can I vote in person?,wa/king-county,elections,"Election office location finder, early voting days, hours and emergency notices (or say what is missing)"
+landscape,"King County, WA",What if my mailed ballot never arrives?,wa/king-county,elections,"Local replacement instructions, dates and official contact (or say what is missing)"
+landscape,"King County, WA",What do I do if I make a mistake on my ballot?,wa/king-county,elections,Election office spoiled ballot and correction procedures by voting method (or say what is missing)
+landscape,"Renton School District, WA",What's the difference between this bond and this levy?,wa/schools/renton,taxes,"Resolutions, repayment schedule and allowed uses under state law (or say what is missing)"
+landscape,"Renton School District, WA",Is this a renewal or a new tax?,wa/schools/renton,taxes,"Expiring and proposed authority, overlapping terms and annual amounts (or say what is missing)"
+landscape,"Renton School District, WA",What would I pay on a home like mine?,wa/schools/renton,taxes,"Official examples, projected rates and taxable value. Show assumptions. (or say what is missing)"
+landscape,"Renton School District, WA",Can developer fees pay for these projects instead?,wa/schools/renton,budget,"Impact fee law, restricted balances and capital plan (or say what is missing)"
+landscape,"Renton School District, WA",Which jobs depend on levy money?,wa/schools/renton,budget,"Staffing plan and fund allocations by position, no employee names (or say what is missing)"
+landscape,"Renton School District, WA",What would the levy pay for at elementary schools?,wa/schools/renton,budget,Official program budget and school allocations (or say what is missing)
+landscape,"Renton School District, WA",Why ask for more money if enrollment fell?,wa/schools/renton,budget,"Enrollment trend, inflation, labor contracts, fixed costs and board explanation (or say what is missing)"
+landscape,"Renton School District, WA",Why did a bond lose with more yes votes than no votes?,wa/schools/renton,elections,"Certified tally, approval and turnout rules in force for that measure (or say what is missing)"
+landscape,"Renton School District, WA",How many teaching jobs are unfilled?,wa/schools/renton,services,Vacancy report by role and date. Separate temporary cover. (or say what is missing)
+landscape,"Renton School District, WA",How many teachers have emergency credentials?,wa/schools/renton,services,Aggregate certification data by district and year (or say what is missing)
+landscape,"Renton School District, WA",What happens to homeless students' services when the grant ends?,wa/schools/renton,services,"Grant closeout, replacement appropriation and service plan (or say what is missing)"
+landscape,"Renton School District, WA",Who decides when high school starts?,wa/schools/renton,laws,"Board delegation, bell schedule, labor and bus agreements (or say what is missing)"
+landscape,"Renton School District, WA",How many students share a school counselor?,wa/schools/renton,services,Counselor full-time equivalents and same-year enrollment (or say what is missing)
+landscape,"Renton School District, WA",Are teachers allowed to carry guns at school?,wa/schools/renton,laws,State law and adopted board policy. No security details. (or say what is missing)
+landscape,"Renton School District, WA",Could our district switch to a four-day week?,wa/schools/renton,laws,"Instructional time law, waiver procedure and approved calendar (or say what is missing)"
+landscape,"Renton School District, WA",What does the district teach in sex education?,wa/schools/renton,services,"Adopted curriculum, grade standards and parent notice (or say what is missing)"
+landscape,"Renton School District, WA",When does drug prevention education start?,wa/schools/renton,services,Grade-level curriculum and implementation schedule (or say what is missing)
+landscape,"Renton School District, WA",What are the rules for phones in class?,wa/schools/renton,laws,"Board policy, state requirements and exceptions (or say what is missing)"
+landscape,"Renton School District, WA",What would the board cut to close this year's deficit?,wa/schools/renton,budget,"Proposed cuts, final votes and reserve plan. Keep proposals separate. (or say what is missing)"
+landscape,"Renton School District, WA",How can students speak at a school board meeting?,wa/schools/renton,meetings,"Public notice, student participation policy and sign-up rules (or say what is missing)"
+landscape,Washington State,"What would a yes vote change, and what would a no vote leave in place?",wa,elections,"Final ballot text, current law, official explanation and effective dates. Some votes repeal laws. (or say what is missing)"
+landscape,Washington State,"Would this measure raise taxes, and for whom?",wa,taxes,"Measure text, official fiscal note, exemptions and assumptions (or say what is missing)"
+landscape,Washington State,What are the strongest arguments on each side?,wa,elections,Official pamphlet arguments and rebuttals. Attribute claims. Records cannot rank their strength. (or say what is missing)
+landscape,Washington State,Who paid for the ads about this measure?,wa,elections,"Sponsor disclosure, committee reports and independent expenditures. Do not infer the ultimate source. (or say what is missing)"
+landscape,Washington State,Does that campaign ad match the fiscal estimate?,wa,elections,"Filed ad if available, current estimate and cited baseline. If no official ad record, check only the stated proposition. (or say what is missing)"
+landscape,Washington State,What have candidates said about housing?,wa,elections,Candidate statements filed in the official voter guide. Keep their own wording distinct from verified actions. (or say what is missing)
+landscape,Washington State,"Who currently holds this seat, and how did they vote on the budget?",wa,officials,Roster on vote date and final recorded roll call. Distinguish absence from opposition. (or say what is missing)
+landscape,Washington State,Who drew these election district lines?,wa,laws,"State constitution, redistricting plan, commission record and court orders (or say what is missing)"
+landscape,Washington State,What ID do I need to vote here?,wa,elections,"Today's official state instructions by voting method and exception. Link, with date. (or say what is missing)"
+landscape,Washington State,When do election results become official?,wa,elections,"Canvass calendar, certification notice and recount status for that contest (or say what is missing)"
+landscape,Washington State,What's the median annual household income?,wa,about,"R1901, median household income in 2025 dollars, including income beyond wages (or say what is missing)"
+landscape,Washington State,What does a typical renter pay each month for housing?,wa,about,"R2514, median monthly renter housing costs (or say what is missing)"
+landscape,Washington State,What share of renters spend at least 30% of income on rent and utilities?,wa,about,"R2515, renter households, not people (or say what is missing)"
+landscape,Washington State,What share of homeowners with a mortgage spend at least 30% of income on housing?,wa,about,"R2513, selected owner costs, mortgaged homes only (or say what is missing)"
+landscape,Washington State,How long is the average trip to work?,wa,about,"R0801, minutes for workers 16 and older who travel to work (or say what is missing)"
+landscape,Washington State,What share of workers commute by public transit?,wa,about,"R0804, workers 16 and older (or say what is missing)"
+landscape,Washington State,What share of residents moved here from another state in the past year?,wa,about,"R0703, ages one and up, includes moves from Puerto Rico (or say what is missing)"
+landscape,Washington State,What share of residents were born abroad and were not U.S. citizens at birth?,wa,about,"R0501, foreign-born, regardless of current citizenship (or say what is missing)"
+landscape,Washington State,What share of residents say they speak English less than very well?,wa,about,"R1603, ages five and up. Not a measure of voting eligibility. (or say what is missing)"
+landscape,Washington State,What share of adults have finished high school or earned an equivalent credential?,wa,about,"R1501, ages 25 and up. Different from a graduating class rate. (or say what is missing)"
+landscape,Washington State,What share of children live below the poverty line?,wa,about,"R1704, under 18 with poverty status determined (or say what is missing)"
+landscape,Washington State,What share of households received food stamps?,wa,about,"R2201, self-reported SNAP participation, not eligibility (or say what is missing)"
+landscape,Washington State,For what share of children under six are all the parents they live with in the labor force?,wa,about,"R2302, under six, includes parents seeking work. Does not measure child care vacancies. (or say what is missing)"
+landscape,Washington State,What share of residents lack health insurance?,wa,about,"R2701, ACS health coverage population (or say what is missing)"
+landscape,Washington State,What share of children lack health insurance?,wa,about,"R2702, child coverage measure (or say what is missing)"
+landscape,Washington State,What share of households subscribe to broadband?,wa,about,"R2801, subscription, not physical availability (or say what is missing)"
+landscape,Washington State,How much did public schools spend per student on day-to-day operations?,wa,spending,"School finance, table 8, total current spending per pupil (or say what is missing)"
+landscape,Washington State,How much of that went to instruction per student?,wa,spending,"Table 8, instruction total per pupil, including benefits (or say what is missing)"
+landscape,Washington State,"What share of school revenue came from federal, state and local sources?",wa,spending,"Table 5, three total percentage columns (or say what is missing)"
+landscape,Washington State,How much debt did public school systems owe at year-end?,wa,spending,"Table 10, outstanding total, thousands of dollars. Check state notes on parent governments. (or say what is missing)"
+landscape,United States,"What rose faster, wages or inflation?",us,about,BLS earnings series and CPI for matching months. Specify worker group and pay measure. (or say what is missing)
+landscape,United States,"How big was last year's federal deficit, and how much debt is outstanding now?",us,spending,Treasury monthly statement for the fiscal year and dated debt series. Separate annual flow and balance. (or say what is missing)
+landscape,United States,How much does the federal government spend on interest compared with defense?,us,spending,"Same-year OMB outlays by function, net interest and national defense (or say what is missing)"
+landscape,United States,What could Social Security still pay if its retirement fund ran out?,us,services,"Trustees' report, retirement fund projection and share payable under current law. Show scenario date. (or say what is missing)"
+landscape,United States,What would this health bill do to insurance coverage?,us,laws,"CBO estimate for the exact bill version, baseline and forecast year. No score means unknown. (or say what is missing)"
+landscape,United States,"How many people crossed the border, and how many times were people stopped?",us,services,"CBP encounters, repeat encounters and any official distinct-person series. Unobserved crossings cannot be counted from stops. (or say what is missing)"
+landscape,United States,Is violent crime going up nationwide?,us,results,"FBI comparable national estimates, definitions, reporting coverage and uncertainty (or say what is missing)"
+landscape,United States,Who gets to choose Supreme Court justices?,us,laws,"Constitution, Article II section 2, nomination records and Senate confirmations (or say what is missing)"
+landscape,United States,What abortion rules are federal and what can states decide?,us,laws,"Federal statutes, controlling opinions, current injunctions and state law by date. Requires legal review. (or say what is missing)"
+landscape,United States,How much did outside groups spend in this congressional race?,us,elections,"FEC independent expenditures by race, support or opposition, date and amendments. Exclude candidate spending. (or say what is missing)"
+outside,,Why does California have a deficit?,ca,budget,No Washington answer or claim about causes.
+outside,,Portland police,or/portland|me/portland,spending,Offer Oregon and Maine.
+outside,,Springfield library,mo/springfield|il/springfield,services,Offer multiple cities.
+outside,,What's the budget for my town of Washington?,mo/washington|pa/washington,budget,Ask which town. Do not choose the state.
+outside,,King County property tax,wa/king-county|tx/king-county,taxes,Offer both counties.
+outside,,New York spending,ny|ny/new-york,spending,Distinguish state and city.
+outside,,DC budget,dc,budget,Do not use Washington State.
+outside,,"Washington, D.C. taxes",dc,taxes,Do not use Washington State.
+outside,,Navajo Nation council meetings,tribes/navajo-nation,meetings,"Tribal government, no state substitution."
+outside,,"Where can I read the Marfa, Texas budget?",tx/marfa,budget,Official link or say missing.
+outside,,"What has Boise, Idaho approved for next year?",id/boise,budget,Separate approval from actual spending.
+outside,,"Who runs the jail in Ada County, ID?",id/ada-county,services,Service record or gap.
+outside,,Who did Portland ME pay?,me/portland,payments,No Oregon payments.
+outside,,"How much does Portland, Oregon spend on police?",or/portland,spending,No Maine totals.
+outside,,Property taxes in King County Texas,tx/king-county,taxes,No Washington figures.
+outside,,Who is the mayor of New York City?,ny/new-york,officials,City office or gap.
+outside,,Population of New York State,ny,about,State estimate with year or gap.
+outside,,"When are elections in San Juan, Puerto Rico?",pr/san-juan,elections,Local election dates or gap.
+outside,,How many people live in Guam?,gu,about,Dated population or gap.
+outside,,Anchorage Alaska spending last year,ak/anchorage,spending,City filings or gap.
+outside,,Los Angeles Unified School District spending per pupil,ca/schools/los-angeles,spending,District spending or gap.
+outside,,Chicago Public School District 299 board meetings,il/schools/chicago,meetings,District notices or gap.
+outside,,Springfield IL budget,il/springfield,budget,No Missouri figures.
+outside,,"Who is on the council in Springfield, Massachusetts?",ma/springfield,officials,City roster or gap.
+outside,,How do I vote in Maricopa County?,az/maricopa-county,elections,Election information or gap.
+outside,,"Miami, FL crime rates",fl/miami,results,No statewide rate as city data.
+outside,,"Who gets paid by Denver, Colorado?",co/denver,payments,No private recipients.
+outside,,Does Salt Lake City allow duplexes?,ut/salt-lake-city,laws,Local law or gap.
+outside,,"St. Louis, Missouri audit findings",mo/st-louis,audits,City findings or gap.
+outside,,Las Vegas Nevada taxes,nv/las-vegas,taxes,No New Mexico figures.
+outside,,"Las Vegas, NM council meetings",nm/las-vegas,meetings,No Nevada meetings.
+outside,,"What lawsuits has Boston, MA faced?",ma/boston,lawsuits,Court records or gap.
+outside,,Does Austin TX run the buses?,tx/austin,services,Service record or gap.
+outside,,How much was approved for New Orleans?,la/new-orleans,budget,City budget or gap.
+outside,,Atlanta Georgia police spending,ga/atlanta,spending,City record or gap.
+outside,,"How many people live in Honolulu, Hawaii?",hi/honolulu,about,Dated count or gap.
+outside,,Philadelphia PA tax rate,pa/philadelphia,taxes,Local rate or gap.
+outside,,Baltimore MD crime trend,md/baltimore,results,No county substitution.
+outside,,San Francisco payments to contractors,ca/san-francisco,payments,No private names.
+outside,,Why is Ohio in a budget shortfall?,oh,budget,No Washington answer or speculation.

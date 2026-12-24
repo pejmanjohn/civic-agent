@@ -1,0 +1,70 @@
+---
+/* One source, at the address of its folder: civic.sh/id/boise/budget. What it is, its numbers, its proof, and how to say it is wrong. */
+import { elsewhere, exact, reach, said, source, yearly } from '../country/sources.ts';
+import { rows } from '../country/db.ts';
+import Proof from '../components/country/Proof.astro';
+import { record } from '../country/records.ts';
+import type { RecordId } from '../country/types.ts';
+import { day, num } from '../country/words.ts';
+import Page from '../layouts/Page.astro';
+
+export const getStaticPaths = () => elsewhere().map((id) => ({ params: { source: id } }));
+const s = source(Astro.params.source!), { meta } = s, [home] = rows<{ name: string; kind: string }>('SELECT name, kind FROM places WHERE id = ?', s.place), covers = reach(s.id);
+const kinds = meta.records.map((r) => (r === 'about' ? 'About the place' : record(r as RecordId).name)), measures = Object.entries(meta.measures ?? {});
+
+/* One place: every category by year. Many places: the newest number of the largest ones. */
+const ids = [...new Set(s.figures.map((f) => f.place))], alone = ids.length <= 1, SHOWN = 40;
+const people = alone ? new Map<string, { name: string; population: number }>() : new Map(rows<{ id: string; name: string; population: number }>('SELECT id, name, coalesce(population, 0) AS population FROM places WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(ids)).map((p) => [p.id, p]));
+const tables = measures.map(([key, m]) => {
+  const mine = s.figures.filter((f) => f.measure === key), periods = [...new Set(mine.map((f) => f.period))].sort().slice(-5), last = periods.at(-1)!;
+  const by = Map.groupBy(mine, (f) => (alone ? f.category : f.place)), at = (name: string, p: string) => by.get(name)?.find((f) => f.period === p && (alone || !f.category));
+  const names = [...by.keys()].toSorted((a, b) => (alone ? Number(b === '') - Number(a === '') || Number(at(b, last)?.value ?? 0) - Number(at(a, last)?.value ?? 0) : (people.get(b)?.population ?? 0) - (people.get(a)?.population ?? 0)));
+  return { m, periods: alone ? periods : [last], names, at };
+}).filter((t) => t.names.length);
+const notes = s.notes.filter((n) => n.note).slice(0, 12);
+---
+<Page title={`${meta.title} | ${home.name}`} path={`/${s.id}`} description={`${meta.covers} From ${meta.publisher}.`} fix={false} image={`/share/places/${s.place.split('/')[0]}.png`}>
+  <div class="wrap top">
+    <p class="note kinds">{kinds.join(', ')}</p>
+    <h1 class="qa big">{meta.title}</h1>
+    <div class="split under">
+      <div>
+        <p class="dek">{meta.none ?? meta.covers}</p>
+        <p class="links"><a class="btn" href={meta.url}>Open the original</a>{meta.see && <a class="more" href={`/${meta.see}`}>See who does this</a>}</p>
+      </div>
+      <dl class="rows facts">
+        <div><dt>Published by</dt><dd>{meta.publisher}</dd></div>
+        <div><dt>It leaves out</dt><dd>{meta.leaves_out}</dd></div>
+        {covers > 1 && <div><dt>It covers</dt><dd>{num(covers)} places</dd></div>}
+        {meta.updates && <div><dt>New data comes</dt><dd>{meta.updates.replace(/\.$/, '').replace(/^./, (c) => c.toLowerCase())}</dd></div>}
+        <div><dt>We copied it on</dt><dd>{day(meta.retrieved)}</dd></div>
+        {meta.added_by && <div><dt>Added by</dt><dd><a href={`https://github.com/${meta.added_by}`}>{meta.added_by}</a></dd></div>}
+      </dl>
+    </div>
+  </div>
+
+  {tables.map(({ m, periods, names, at }) => <section class="wrap cut">
+    <h2 class="qa l"><span class="q">{m.label}</span> {alone && at('', periods.at(-1)!) && <span class="a"><span class="n">{said(Number(at('', periods.at(-1)!)!.value), m.unit)}</span> in {yearly(periods.at(-1)!)}.</span>}</h2>
+    <p class="dek">{m.definition}</p>
+    <div class="scroll" tabindex="0" role="region" aria-label={`Table: ${m.label}`}><table class="numbers">
+      <thead><tr><th scope="col">{alone ? 'What for' : 'Place'}</th>{periods.map((p) => <th scope="col">{p}</th>)}</tr></thead>
+      <tbody>{names.slice(0, SHOWN).map((n) => <tr class={alone && n === '' ? 'all' : undefined}><th scope="row">{alone ? n || 'Total' : <a href={`/${n}`}>{people.get(n)?.name}</a>}</th>{periods.map((p) => { const f = at(n, p); return <td>{f ? exact(Number(f.value), m.unit) : <span class="sr">No figure</span>}{f && f.status !== 'final' && <span class="note"> {f.status}</span>}</td>; })}</tr>)}</tbody>
+    </table></div>
+    {names.length > SHOWN && <p class="note">The {SHOWN} largest of {num(names.length)}. Search for any place to see its own, or open the files behind this page.</p>}
+  </section>)}
+
+  {s.big && measures.length > 0 && <section class="wrap cut"><h2 class="qa l"><span class="q">What is in it?</span> <span class="a">Numbers for <span class="n">{num(covers)}</span> places.</span></h2>
+    <dl class="rows facts means">{measures.filter(([, m]) => !/margin/i.test(m.label)).map(([, m]) => <div><dt>{m.label}</dt><dd>{m.definition}</dd></div>)}</dl></section>}
+
+  {notes.length > 0 && <section class="wrap cut"><h2 class="qa m"><span class="q">Anything to watch for?</span> <span class="a">Yes.</span></h2><ul class="rows notes">{notes.map((n) => <li><b>{[n.category, n.period && yearly(n.period)].filter(Boolean).join(', ')}.</b> {n.note}</li>)}</ul></section>}
+  <Proof s={s} />
+</Page>
+<style>
+  .top { padding-block: clamp(22px, 2.6vw, 36px) 0; } .kinds { font-weight: 700; margin-bottom: 12px; }
+  .big { max-width: 20em; font-weight: 800; text-wrap: balance; font-size: clamp(30px, 3.8vw, 62px); }
+  .under { margin-top: 24px; } .cut { padding-block: clamp(36px, 4vw, 60px); }
+  .scroll { position: relative; overflow-x: auto; margin-top: 22px; } .numbers { border-collapse: collapse; min-width: min(100%, 520px); width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .numbers th, .numbers td { padding: 10px 18px 10px 0; border-top: 1px solid var(--line); text-align: right; vertical-align: top; white-space: nowrap; } .numbers th:first-child { text-align: left; font-weight: 500; white-space: normal; min-width: 9em; } .numbers thead th { font-weight: 700; border-top: 5px solid var(--ink); } .numbers .all th, .numbers .all td { font-weight: 800; }
+  .means { margin-top: 20px; } .means > div { grid-template-columns: minmax(0, 15em) minmax(0, 1fr); } .notes { margin-top: 16px; } .note { margin-top: 10px; }
+  @media (max-width: 760px) { .means > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

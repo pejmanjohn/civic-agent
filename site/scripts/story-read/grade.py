@@ -1,4 +1,4 @@
-"""Does a story carry a reader from slide to slide? docs/public-money/stories.md says how to read the result.
+"""Does a story carry a reader from slide to slide? docs/stories.md says how to read the result.
 
     python3 site/scripts/story-read/grade.py <folder of slides> <beats.txt> [run name]
 

@@ -1,0 +1,51 @@
+{
+  "covers": "Statewide. Median gross rent from the American Community Survey, table B25064, one-year estimates. Rental vacancy from the Housing Vacancy Survey, table 1.",
+  "data_through": "2025-12-31",
+  "leaves_out": "No standard one-year rent estimate for 2020, because the pandemic disrupted the survey. No counties.",
+  "publisher": "U.S. Census Bureau",
+  "title": "Median rent and rental vacancy in Washington",
+  "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat",
+  "urls": {
+    "rent_2018": "https://www2.census.gov/programs-surveys/acs/summary_file/2018/prototype/1YRData/acsdt1y2018-b25064.dat",
+    "rent_2019": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/1YRData/acsdt1y2019-b25064.dat",
+    "rent_2021": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/1YRData/acsdt1y2021-b25064.dat",
+    "rent_2022": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/1YRData/acsdt1y2022-b25064.dat",
+    "rent_2023": "https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/1YRData/acsdt1y2023-b25064.dat",
+    "rent_2024": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b25064.dat",
+    "rent_2025": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat",
+    "vacancy": "https://www.census.gov/housing/hvs/data/rates/tab1_state05_2026_rvr.xlsx"
+  },
+  "retrieved": "2026-12-23",
+  "updates": "Rent every September. Vacancy every quarter.",
+  "measures": {
+    "median_rent": {
+      "basis": "context",
+      "definition": "Median gross rent, ACS table B25064. Half of renters pay more and half pay less. Includes utilities. What tenants pay now, not what a new tenant would be asked to pay. Dollars of each year.",
+      "label": "Typical monthly rent with utilities",
+      "unit": "usd",
+      "record": "about",
+      "topic": "housing"
+    },
+    "median_rent_moe": {
+      "basis": "context",
+      "definition": "90 percent margin of error printed for median gross rent.",
+      "label": "Margin of error for typical monthly rent",
+      "unit": "usd",
+      "record": "about",
+      "topic": "housing"
+    },
+    "rental_vacancy": {
+      "basis": "context",
+      "definition": "Rental vacancy rate. We average the four quarterly rates the Census Bureau prints for the state.",
+      "label": "Share of rentals standing empty",
+      "unit": "percent",
+      "record": "about",
+      "topic": "housing"
+    }
+  },
+  "records": [
+    "about"
+  ],
+  "beside": "Alongside wa/about-pay, this source covers median rent and rental vacancy in Washington.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source housing_costs, extract.py."
+}

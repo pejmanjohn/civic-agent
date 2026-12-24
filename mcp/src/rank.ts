@@ -1,4 +1,6 @@
+import { populationSQL, checkResident } from "./national";
 import { z } from "zod";
+import { changeWarning } from "./place";
 import { cityWarning, denominator, lookup, UserError } from "./figures";
 import { pages } from "./routes";
 import { nearest } from "./suggestions";
@@ -6,7 +8,7 @@ import { prices } from "./prices";
 import { invalidPeriod, prohibitedBreak } from "./comparability";
 
 export const ranking = lookup.omit({ government_id: true }).extend({
-  kind: z.enum(["city", "county", "school", "special"]),
+  kind: z.enum(["city", "county", "school", "special", "district", "state", "town", "tribe"]),
   district_type: z
     .string()
     .trim()
@@ -83,10 +85,17 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
   if (!since && change === "percent") throw new UserError("Set since to rank by percent change.");
   if ((per === "student" || input.min_enrollment !== undefined) && kind !== "school")
     throw new UserError("Student counts require a school district.");
-  if ((per === "resident" || input.min_population !== undefined) && kind !== "city" && kind !== "county")
+  if (
+    (per === "resident" || input.min_population !== undefined) &&
+    kind !== "city" &&
+    kind !== "county" &&
+    kind !== "state" &&
+    kind !== "town"
+  )
     throw new UserError("Population counts are available for cities and counties.");
   if (!(await limit.limit({ key: client })).success)
     throw new UserError("Analysis rate limit reached. Retry in one minute.");
+  if (measure_id.startsWith("us/")) return nationalRank(db, input);
   const periods = since ? [period, since] : [period];
   const batch = await db.batch([
     db.prepare(source).bind(measure_id),
@@ -96,7 +105,7 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
   let rows_read = batch.reduce((n, r) => n + r.meta.rows_read, 0);
   const info = batch[0].results[0] as Source | undefined;
   if (!info) {
-    const available = await db.prepare("SELECT id FROM measures").all<{ id: string }>();
+    const available = await db.prepare("SELECT id FROM measures ORDER BY id LIMIT 100").all<{ id: string }>();
     throw new UserError(
       "Unknown measure. Try " +
         nearest(
@@ -152,11 +161,15 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
   let countSource: Source | undefined;
   let breaks: Break[] = [];
   if (needsCount && period_type) {
-    let countId = ["fiscal_year", "school_year"].includes(period_type) ? "population_april" : "population";
+    let countId = measure_id.includes("/")
+      ? ["fiscal_year", "school_year"].includes(period_type)
+        ? "wa/about-income-and-inflation/population_april"
+        : "wa/about-population/population"
+      : "population";
     if (needsCount === "student") {
       const options = await db
         .prepare(
-          "SELECT id FROM measures WHERE id IN ('school_enrollment','students') AND basis='count' AND unit='students'",
+          "SELECT id FROM measures WHERE id IN ('wa/spending-schools/school_enrollment','students') AND basis='count' AND unit='students'",
         )
         .all<{ id: string }>();
       rows_read += options.meta.rows_read;
@@ -199,11 +212,13 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
     below_minimum: 0,
     nonpositive_baseline: 0,
     incomparable: 0,
+    estimated: 0,
   };
   const coverage = new Set<string>(),
     statuses = new Set<string>(),
     warnings: string[] = [];
   const ranked: Ranked[] = [];
+  const ends = new Set<string>();
   const reasons = new Set<string>();
   for (const { id, name } of selected) {
     const cells = amounts.map((a) => a.get(id));
@@ -212,6 +227,10 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
       continue;
     }
     const denominators = counts.map((c) => c.get(id));
+    if ([...cells, ...denominators].some((c) => c?.status === "estimated")) {
+      excluded.estimated++;
+      continue;
+    }
     const changes = breaks.filter((b) => b.government_id === id);
     const reason =
       cells
@@ -250,6 +269,7 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
       : undefined;
     for (const c of cells) {
       coverage.add(c.status === "partial" ? "partial " + c.data_through.slice(4) : "full");
+      if (c.data_through) ends.add(c.data_through.slice(4));
       statuses.add(c.status);
     }
     ranked.push({
@@ -268,6 +288,8 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
       ...(changes.length ? { series_break: changes.map((b) => b.period) } : {}),
     });
   }
+  if (ends.size > 1) warnings.push("Reporting years end on different dates.");
+  if (excluded.estimated) warnings.push("The ranking leaves out estimated figures.");
   if (coverage.size > 1)
     throw new UserError(
       "Cannot rank partial and full periods or partial periods ending at different points.",
@@ -353,5 +375,105 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
     rows,
     pages: rows.map((r) => pages.government(r.government_id)),
     rows_read,
+  };
+}
+
+async function nationalRank(db: D1Database, input: Input) {
+  const { measure_id, period, period_type, category, kind, order, limit, per } = input;
+  if (
+    per === "student" ||
+    input.since ||
+    input.inflation ||
+    input.keep_up ||
+    input.county ||
+    input.district_type ||
+    input.min_enrollment !== undefined ||
+    input.min_population !== undefined
+  )
+    throw new UserError(
+      "Choose one period and government type. National rankings allow per: resident, without local filters.",
+    );
+  const source = await db
+    .prepare(
+      `SELECT m.pk,m.label,m.unit,m.basis,m.definition,s.id source_id,s.url,s.title,s.leaves_out
+    FROM measures m JOIN sources s ON s.pk=m.source WHERE m.id=?`,
+    )
+    .bind(measure_id)
+    .first<{ pk: number; unit: string; basis: string }>();
+  if (!source) throw new UserError("Unknown national measure. Use find_data to check the measure_id.");
+  if (per) checkResident(source.unit, measure_id);
+  const population = per
+    ? populationSQL("coalesce(nullif(e.through,''),replace(d.period,'FY','')||'-12-31')")
+    : "NULL";
+  const select = `WITH points AS MATERIALIZED (
+    SELECT p.id government_id,p.name,o.value,e.status,e.through,d.period_type,p.pk,o.measure,
+      ${population} population
+    FROM observations o INDEXED BY ranking JOIN places p ON p.pk=o.place
+    JOIN periods d ON d.pk=o.period JOIN editions e ON e.pk=o.edition
+    WHERE o.measure=? AND o.period IN (SELECT pk FROM periods WHERE period=?) AND o.category=(SELECT pk FROM categories WHERE category=?) AND p.kind=? AND (? IS NULL OR d.period_type=?)
+  ), scored AS (SELECT *, ${per ? "value/json_extract(population,'$.value')" : "value"} score FROM points)`;
+  const args = [source.pk, period, category, kind, period_type ?? null, period_type ?? null];
+  const keep = kind === "state" ? ["final", "estimated", "provisional"] : ["final"];
+  const direction = order === "top" ? "DESC" : "ASC";
+  const [summary, rows] = await db.batch<Record<string, unknown>>([
+    db
+      .prepare(
+        select +
+          ` SELECT status,period_type,count(*) n,count(score) counted,min(substr(through,5)) first,max(substr(through,5)) last FROM scored GROUP BY status,period_type`,
+      )
+      .bind(...args),
+    db
+      .prepare(
+        select +
+          `, top AS MATERIALIZED (SELECT * FROM scored WHERE status IN (SELECT value FROM json_each(?)) AND score IS NOT NULL
+      ORDER BY score ${direction},government_id LIMIT ?)
+      SELECT government_id,name,value,status,through,period_type,population,score,
+        (SELECT x.value FROM figures x WHERE x.place=top.pk AND x.measure=top.measure AND x.category=?
+          AND x.period_type=top.period_type AND x.period<? ORDER BY x.period DESC LIMIT 1) previous
+        FROM top ORDER BY score ${direction},government_id`,
+      )
+      .bind(...args, JSON.stringify(keep), limit, category, period),
+  ]);
+  const counts = summary.results as {
+    status: string;
+    period_type: string;
+    n: number;
+    counted: number;
+    first: string;
+    last: string;
+  }[];
+  if (new Set(counts.map((r) => r.period_type)).size > 1)
+    throw new UserError("Specify period_type to separate year types.");
+  const included = counts.filter((c) => keep.includes(c.status));
+  const warnings: string[] = [];
+  const excluded = Object.fromEntries(
+    counts.filter((c) => !keep.includes(c.status)).map((c) => [c.status, c.n]),
+  );
+  const missing = included.reduce((n, r) => n + r.n - r.counted, 0);
+  if (missing) excluded.no_population = missing;
+  if (included.some((r) => r.status !== "final"))
+    warnings.push("State results include estimates or provisional figures. Check each row's status.");
+  if (excluded.estimated) warnings.push("The ranking leaves out estimated figures.");
+  if (new Set(included.flatMap((r) => [r.first, r.last])).size > 1)
+    warnings.push("Reporting years end on different dates.");
+  if (!included.length) warnings.push("No eligible figures for this period, category and government type.");
+  const { pk, ...details } = source;
+  return {
+    measure_id,
+    period,
+    kind,
+    category,
+    order,
+    per,
+    source: details,
+    eligible: included.reduce((n, r) => n + r.counted, 0),
+    excluded,
+    warnings,
+    rows: rows.results.map(({ population, score, ...r }) => ({
+      ...r,
+      ...(per && { per_resident: score, count: JSON.parse(String(population)) }),
+      warning: changeWarning(Number(r.value), r.previous as number | null),
+    })),
+    pages: rows.results.map((r) => pages.government(String(r.government_id))),
   };
 }

@@ -1,4 +1,4 @@
-/* The big search box on /places. Uses the site's search file and shows places only. */
+/* The big search box on /wa/places. Uses the site's search file and shows places only. */
 import { combo } from './combo.ts';
 
 const KINDS: Record<number, string> = { 0: 'City or town', 1: 'County', 2: 'School district', 6: 'Special district' };

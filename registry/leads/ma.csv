@@ -1,0 +1,104 @@
+place,record,topic,title,url,updated
+ma,budget,general,Chapter 70 Foundation Budget and Net School Spending (NSS),https://educationtocareer.data.mass.gov/d/5izv-jyrd,2026-07-30
+ma,results,health,Awards Conferred Meta-Major to Classification of Instructional Programs (CIP) Codes,https://educationtocareer.data.mass.gov/d/6c8i-436p,2025-04-01
+ma,services,schools,Licensed Early Education and Care Program Tuition,https://educationtocareer.data.mass.gov/d/u9sw-3ren,2026-12-18
+ma,services,schools,Licensed and Funded Early Education and Care Program Openings and Closings,https://educationtocareer.data.mass.gov/d/dz9s-eep7,2026-12-18
+ma,services,schools,Licensed and Funded Early Education and Care Programs,https://educationtocareer.data.mass.gov/d/dn4d-tjbb,2026-12-18
+ma,spending,general,Comptroller: Statewide spending,https://cthruspending.mass.gov/,
+ma,spending,general,District Expenditures by Spending Category,https://educationtocareer.data.mass.gov/d/er3w-dyti,2026-08-07
+ma,spending,general,Elementary and Secondary District Expenditures Per Pupil,https://educationtocareer.data.mass.gov/d/8szy-v4ed,2026-09-30
+ma,spending,general,School Expenditures by Spending Category,https://educationtocareer.data.mass.gov/d/i5up-aez6,2026-08-07
+ma/boston,audits,general,City Land Audit (Public),https://data.boston.gov/dataset/3191edf4-eafb-420a-bf6c-0957d82cd942,2024-12-05
+ma/boston,budget,general,FY23 Budget Survey Data,https://data.boston.gov/dataset/03a7ce41-aeaa-4827-ba94-368012b8d104,2026-02-04
+ma/boston,budget,general,Operating Budget,https://data.boston.gov/dataset/c21c1fb9-392b-49d7-b418-f53cea9b76ed,2026-08-03
+ma/boston,budget,general,Revenue Budget,https://data.boston.gov/dataset/ff9eeb02-9842-4aff-a725-4fc591fdc6cd,2026-08-03
+ma/boston,elections,general,Precincts (2017),https://data.boston.gov/dataset/a681224c-38c7-4093-a2fe-f965fe882a9c,2024-12-06
+ma/boston,laws,general,Building Emissions Reduction and Disclosure Ordinance (BERDO),https://data.boston.gov/dataset/b09a8b71-274b-4365-9ce6-49b8b44602ef,2026-10-01
+ma/boston,meetings,general,Boston Opportunity Agenda - State of Early Education and Care,https://data.boston.gov/dataset/add6e914-673a-46a2-902c-962ee199cfae,2026-12-14
+ma/boston,meetings,general,City Council Roll Call Votes,https://data.boston.gov/dataset/85da310a-83b5-4588-a378-95dd4169892c,2024-07-20
+ma/boston,officials,general,City Council Districts - 2013-2022,https://data.boston.gov/dataset/9ca95621-a7e7-4f4f-a550-a6538fadd195,2024-12-05
+ma/boston,officials,general,City Council Districts - 2023-2032,https://data.boston.gov/dataset/3e632d04-d7fe-4acd-bab7-75be4bdcfa96,2025-08-21
+ma/boston,officials,general,City Council Districts - November 2022 Approved Plan,https://data.boston.gov/dataset/a8f2a646-59c6-4794-9f2b-a05c37375de1,2024-12-05
+ma/boston,payments,general,City of Boston Contract Award,https://data.boston.gov/dataset/fbf8bda3-ccb1-4af4-84c8-6540f17edac3,2026-11-13
+ma/boston,results,health,Food Establishment Inspections,https://data.boston.gov/dataset/03693648-2c62-4a2c-a4ec-48de2ee14e18,2026-12-24
+ma/boston,results,health,Hospitals,https://data.boston.gov/dataset/64e59a5c-9abd-4477-9f5c-5949d6dd9131,2026-12-20
+ma/boston,results,safety,Public Works Violations,https://data.boston.gov/dataset/5e634724-fe64-4762-9648-b4ceb3da5510,2026-12-24
+ma/boston,results,safety,Shootings,https://data.boston.gov/dataset/e63a37e1-be79-4722-89e6-9e7e2a3da6d1,2026-12-24
+ma/boston,results,safety,Shots Fired,https://data.boston.gov/dataset/85bb7a19-be41-4c1a-a555-3c68405ffbb9,2026-12-24
+ma/boston,results,water,City of Boston Utility Data,https://data.boston.gov/dataset/e8c755cb-8ba5-4146-8e40-82fd35a8ef9d,2026-12-03
+ma/boston,results,water,Hydrography (Line),https://data.boston.gov/dataset/018d98e8-b98d-4247-88a3-c79191af439a,2026-12-20
+ma/boston,results,water,Rainfall Data,https://data.boston.gov/dataset/76904cf7-2f18-4f0d-88fd-8555c73dd6d8,2025-04-01
+ma/boston,services,general,311 Service Requests,https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323,2026-12-24
+ma/boston,services,general,Research Statistics,https://data.boston.gov/dataset/e607e3f3-bb34-462c-9e26-633a70f9697f,2026-12-24
+ma/boston,services,housing,Building and Property Violations,https://data.boston.gov/dataset/705244a6-70a6-4ff8-ab8e-56441aff18e7,2026-12-24
+ma/boston,services,housing,Moving Truck Permits,https://data.boston.gov/dataset/5b83680a-0df4-45b0-94e0-9ab1c420d0d2,2026-12-24
+ma/boston,services,housing,One Time Entertainment Licenses,https://data.boston.gov/dataset/9076010d-663a-40da-b683-a46ec4d09555,2026-12-24
+ma/boston,services,parks,BPRD Accessible Park Details Augmented,https://data.boston.gov/dataset/a2094f7e-3330-4c9e-9f32-2d8e20c1af21,2026-12-24
+ma/boston,services,parks,BPRD Stair Free Park Entrances,https://data.boston.gov/dataset/f1f987bc-5df6-4a86-adfc-1f84e56da13c,2026-12-24
+ma/boston,services,parks,My Neighborhood Dataset,https://data.boston.gov/dataset/0857a8ab-ea6d-4bbd-b0b8-8ea80ce0bd9d,2026-12-21
+ma/boston,services,roads,Boston Street Segments (SAM System),https://data.boston.gov/dataset/b9b8b634-f28a-410f-9727-b53d0d006308,2026-12-24
+ma/boston,services,roads,Live Street Address Management (SAM) Addresses,https://data.boston.gov/dataset/fc9562ca-02df-40bf-b4db-a36effb52ccc,2026-12-24
+ma/boston,services,roads,Street Sweeping Schedules,https://data.boston.gov/dataset/00c015a1-2b62-4072-a71e-79b292ce9670,2026-12-24
+ma/boston,services,safety,Fire Departments,https://data.boston.gov/dataset/5c6a038e-5519-40a3-8579-a9da7c516a5d,2026-12-20
+ma/boston,services,safety,Fire Incident Reporting,https://data.boston.gov/dataset/ac9e373a-1303-4563-b28e-29070229fdfe,2026-12-21
+ma/boston,services,schools,Colleges and Universities,https://data.boston.gov/dataset/7624a2d6-ca74-4fc1-9bba-d6e89d4ca9c7,2026-12-20
+ma/boston,services,schools,Non Public Schools,https://data.boston.gov/dataset/a8944f1a-aa6b-4d0c-8d68-e3b2338a9c34,2026-12-20
+ma/boston,services,schools,Public Schools,https://data.boston.gov/dataset/4df4b9c7-239d-4643-ac21-a22b42c832df,2026-12-20
+ma/boston,spending,general,Checkbook Explorer,https://data.boston.gov/dataset/eed1e776-e26e-4123-a3a4-648f286bfa1e,2026-12-02
+ma/boston,spending,general,City of Boston Discretionary Spending,https://data.boston.gov/dataset/31b4e75e-9097-43dd-8ffe-1c5faa8109bd,2026-11-13
+ma/boston,taxes,general,Property Assessment,https://data.boston.gov/dataset/e02c44d2-3c64-459c-8fe2-e1ce5f38a035,2026-05-22
+ma/brookline-town,results,safety,Police Sectors,https://www.arcgis.com/home/item.html?id=1fbbe70b11b14e97baa2117ce66db0bc,2026-03-02
+ma/brookline-town,results,water,Brookline Water Service Line Material Survey form,https://www.arcgis.com/home/item.html?id=08b0b58431b54734b320d0f9c437d5db,2024-11-19
+ma/brookline-town,services,parks,Brookline Tree Inventory,https://www.arcgis.com/home/item.html?id=4500c14f85d846d6924c7f8cb532763f,2026-03-16
+ma/brookline-town,services,parks,Riverway and Olmsted Park,https://www.arcgis.com/home/item.html?id=82314537b78f4604a557f7ff0725bd30,2025-02-04
+ma/brookline-town,services,roads,ADA Parking Feedback,https://www.arcgis.com/home/item.html?id=522e8bd15fc7429b9bf9b437c27bd7b3,2026-01-16
+ma/brookline-town,services,roads,Brookline Street Trees and Sidewalk Accessibility Challenges Survey form,https://www.arcgis.com/home/item.html?id=34d06e9e33b14c1bba6be7088735517c,2026-09-03
+ma/brookline-town,services,roads,Parking Feedback,https://www.arcgis.com/home/item.html?id=7ea340caa7a1421582eefb1452a00709,2025-05-27
+ma/brookline-town,services,schools,Schools 025mi buffer,https://www.arcgis.com/home/item.html?id=d3bb99fe8bf64c90a618f022aab99185,2026-09-02
+ma/cambridge,budget,general,Budget - Operating Expenditures,https://data.cambridgema.gov/d/5bn4-5wey,2026-09-08
+ma/cambridge,budget,general,Budget - Operating Revenues,https://data.cambridgema.gov/d/ixyv-mje6,2026-09-08
+ma/cambridge,budget,general,Participatory Budgeting Ideas Submitted by Community Members,https://data.cambridgema.gov/d/54vd-wdqj,2026-10-14
+ma/cambridge,elections,general,Participatory Budgeting Final Ballot Projects,https://data.cambridgema.gov/d/uhwd-9y6q,2026-09-14
+ma/cambridge,laws,general,Cambridge Building Energy Use Disclosure Ordinance (BEUDO) Data 2015-2025,https://data.cambridgema.gov/d/72g6-j7aq,2026-12-17
+ma/cambridge,payments,general,Bid List (Historical),https://data.cambridgema.gov/d/iud6-avxc,2026-12-17
+ma/cambridge,payments,general,Bid List: Construction (Historical),https://data.cambridgema.gov/d/pmii-ykdf,2026-12-17
+ma/cambridge,payments,general,Contracts bid list,https://data.cambridgema.gov/d/gp98-ja4f,2026-12-21
+ma/cambridge,results,health,Cambridge-Somerville Maternal and Child Health,https://data.cambridgema.gov/d/3zhn-v3zv,2026-08-05
+ma/cambridge,results,health,Communicable Disease Cases: Annual Summary,https://data.cambridgema.gov/d/df8c-ms9f,2026-01-30
+ma/cambridge,results,health,Medical Events,https://data.cambridgema.gov/d/4hgq-4f2b,2026-12-15
+ma/cambridge,results,homelessness,Cambridge Homeless Point-in-Time Count data: 2012-present,https://data.cambridgema.gov/d/ify2-i22z,2026-06-29
+ma/cambridge,results,safety,Daily Police Log,https://data.cambridgema.gov/d/3gki-wyrb,2026-12-18
+ma/cambridge,results,safety,Police Citations,https://data.cambridgema.gov/d/gmq6-8ver,2026-12-15
+ma/cambridge,results,safety,Police Department Crash Data - Updated,https://data.cambridgema.gov/d/gb5w-yva3,2026-12-16
+ma/cambridge,results,water,Municipal Wastewater COVID19 Sampling Data 10/1/2020-6/30/2022,https://data.cambridgema.gov/d/ayt4-g2ye,2022-07-07
+ma/cambridge,services,general,Commonwealth Connect Service Requests,https://data.cambridgema.gov/d/2z9k-mv9g,2026-12-24
+ma/cambridge,services,general,Smart Rat Boxes,https://data.cambridgema.gov/d/78bs-b5ig,2026-12-21
+ma/cambridge,services,housing,Tobacco Licenses without Food Service,https://data.cambridgema.gov/d/ryaf-48sr,2026-12-24
+ma/cambridge,services,housing,Tool Truck Parking Permits,https://data.cambridgema.gov/d/a5s6-4529,2026-12-24
+ma/cambridge,services,housing,Traffic Clearance Permits,https://data.cambridgema.gov/d/d89e-7wmt,2026-12-24
+ma/cambridge,services,parks,Open Space,https://data.cambridgema.gov/d/88i7-ga9f,2024-11-27
+ma/cambridge,services,parks,Playgrounds,https://data.cambridgema.gov/d/ejhd-uvcf,2026-12-23
+ma/cambridge,services,roads,Funeral and Wake Parking,https://data.cambridgema.gov/d/3tvu-vurw,2026-12-24
+ma/cambridge,services,roads,Public Handicap Parking Spaces,https://data.cambridgema.gov/d/q5yt-bvvn,2026-12-24
+ma/cambridge,services,roads,Sidewalks,https://data.cambridgema.gov/d/f245-t77a,2026-12-24
+ma/cambridge,services,safety,Opioid Overdose Incidents (EMS): Annual Citywide Summary by Category,https://data.cambridgema.gov/d/6jp5-n8h2,2026-11-06
+ma/cambridge,services,safety,Opioid Overdose Incidents (EMS): Annual Summary by Neighborhood,https://data.cambridgema.gov/d/32dg-u9f8,2026-11-06
+ma/cambridge,services,safety,Opioid Overdose Incidents (EMS): Monthly Citywide Summary,https://data.cambridgema.gov/d/rdsg-px3t,2026-11-06
+ma/cambridge,services,schools,American Community Survey 5-Year Estimates by Neighborhood: Socio-Economic Characteristics,https://data.cambridgema.gov/d/m9gy-vc6p,2026-02-06
+ma/cambridge,services,schools,Cambridge Public Schools Low-Income and Economically Disadvantaged Students,https://data.cambridgema.gov/d/8h83-7a8h,2026-01-23
+ma/cambridge,services,schools,Public Schools Language Spoken at Home,https://data.cambridgema.gov/d/vkjy-igvt,2026-05-11
+ma/cambridge,spending,jobs,Budget - Salaries,https://data.cambridgema.gov/d/ixg8-tyau,2026-05-05
+ma/cambridge,spending,jobs,Cambridge Public School Department Salaries - FY23,https://data.cambridgema.gov/d/7rc3-kgve,2022-12-21
+ma/somerville,elections,general,Participatory Budgeting Voter Demographics,https://data.somervillema.gov/d/pdjd-r9yq,2023-12-06
+ma/somerville,results,health,Somerville-Cambridge Maternal and Child Health,https://data.somervillema.gov/d/ia6g-k5z4,2026-10-27
+ma/somerville,results,safety,Police Data: Crashes,https://data.somervillema.gov/d/mtik-28va,2026-12-24
+ma/somerville,results,safety,Police Data: Crime Reports,https://data.somervillema.gov/d/aghs-hqvg,2026-12-24
+ma/somerville,results,safety,Police Data: Traffic Citations,https://data.somervillema.gov/d/3mqx-eye9,2026-12-24
+ma/somerville,services,general,"311 Service, Information, and Feedback Requests",https://data.somervillema.gov/d/4pyi-uqq6,2026-12-24
+ma/somerville,services,housing,Applications for Permits and Licenses,https://data.somervillema.gov/d/nneb-s3f7,2026-12-24
+ma/somerville,services,parks,Open Space and Recreation Plan Survey,https://data.somervillema.gov/d/vamq-kd64,2025-03-12
+ma/somerville,services,parks,Parks and Recreation Program Feedback Survey Results,https://data.somervillema.gov/d/brzm-dycd,2026-12-14
+ma/somerville,services,parks,Recreation Programs of Interest Survey,https://data.somervillema.gov/d/xu94-7szx,2026-09-01
+ma/somerville,services,roads,Bicycle & Pedestrian Counts,https://data.somervillema.gov/d/qu9x-4xq5,2025-12-23
+ma/somerville,services,schools,Somerville Public School Staff MBTA Pass Pilot - Travel & Survey Data,https://data.somervillema.gov/d/qsv6-v7hu,2023-10-31
+ma/somerville,services,schools,Somerville School Building Project Community Survey Responses,https://data.somervillema.gov/d/qc8i-5r57,2025-10-28

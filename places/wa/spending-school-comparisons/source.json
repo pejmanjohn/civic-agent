@@ -1,0 +1,30 @@
+{
+  "covers": "Day-to-day public school spending per student in Washington, Mississippi and Louisiana in 2012-13 and 2023-24, and the national figure for 2023-24.",
+  "data_through": "2023-24",
+  "leaves_out": "Construction, debt and payments to other school systems. Charter schools run by groups outside government. Costs differ between states, and these figures do not adjust for that.",
+  "publisher": "U.S. Census Bureau",
+  "title": "Annual Survey of School System Finances",
+  "url": "https://www.census.gov/programs-surveys/school-finances.html",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "publications": {
+    "spending_2013": "https://www2.census.gov/programs-surveys/school-finances/tables/2013/secondary-education-finance/elsec13.txt",
+    "tables_2024": "https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/elsec24_sumtables.xlsx"
+  },
+  "measures": {
+    "states_school_spending": {
+      "basis": "filed_actual",
+      "definition": "Current spending on elementary and secondary schools divided by fall enrollment. Students are counted by head, so this does not match OSPI's figure, which counts full-time students.",
+      "label": "School spending per student, by state",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "schools",
+      "same_as": "spending/per_student"
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers annual Survey of School System Finances.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source school_spending_states, extract.py."
+}

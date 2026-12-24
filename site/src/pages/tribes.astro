@@ -1,0 +1,18 @@
+---
+/* The federally recognized tribes. They are governments of their own, and not part of any state's list. */
+import QA from '../components/QA.astro';
+import { rows } from '../country/db.ts';
+import { num, plainName } from '../country/words.ts';
+import Page from '../layouts/Page.astro';
+const all = rows<{ id: string; name: string; lit: number }>(`SELECT p.id, p.name, json_extract(c.json, '$.lit') AS lit FROM places p JOIN cards c ON c.id = p.id WHERE p.kind = 'tribe' AND p.active = 1 ORDER BY p.name`), letters = [...Map.groupBy(all, (t) => t.name[0].toUpperCase())], on = all.filter((t) => t.lit).length;
+---
+<Page title="Tribal governments" path="/tribes" description={`${num(all.length)} federally recognized tribes, each a government of its own, with a page here.`} fix={false}>
+  <div class="wrap top"><QA as="h1" size="big" question="Which tribal governments are there?" answer={[{ text: num(all.length), n: true }, { text: ' are recognized by the United States.' }]} />
+    <p class="dek">A tribe is a government of its own. It is not part of a state, a county or a city. The Census Bureau’s list of governments leaves tribes out, so this one comes from the Bureau of Indian Affairs. {on ? `${num(on)} have records here so far.` : 'None have records here yet.'}</p></div>
+  <div class="wrap cut letters">{letters.map(([l, list]) => <section><h2>{l}</h2><ul>{list.map((t) => <li><a href={`/${t.id}`}>{plainName(t.name)}</a></li>)}</ul></section>)}</div>
+</Page>
+<style>
+  .top { padding-top: clamp(26px, 3.2vw, 46px); } .top .dek { margin-top: 18px; } .cut { padding-block: 40px var(--gap); }
+  .letters { columns: 3; column-gap: var(--col); } .letters h2 { font: 800 24px/1 var(--head); border-top: 1px solid var(--ink); padding-top: 12px; break-after: avoid; } .letters ul { padding: 6px 0 24px; } .letters li { break-inside: avoid; } .letters a { display: block; padding: 5px 0; font-size: 16px; line-height: 1.35; text-decoration: none; } .letters a:hover { text-decoration: underline; }
+  @media (max-width: 960px) { .letters { columns: 2; } } @media (max-width: 620px) { .letters { columns: 1; } .letters a { padding: 9px 0; } }
+</style>

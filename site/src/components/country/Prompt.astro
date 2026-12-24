@@ -1,0 +1,7 @@
+---
+/* The words to give an agent, with a copy button. The place can be changed by a script on the page. */
+import { promptFor } from '../../country/words.ts';
+interface Props { place?: string; id?: string; /** The Worker fills it with the name of the place. */ slot2?: boolean; /** The place has records already. */ on?: boolean }
+const { place = '______', id = 'prompt', slot2 = false, on = false } = Astro.props;
+---
+<div class="handoff"><pre id={id} tabindex="0" data-place={slot2 ? 'prompt' : undefined}>{promptFor(place, on)}</pre><button type="button" data-copy={`#${id}`}><span data-words>Copy</span></button></div>

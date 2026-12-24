@@ -1,0 +1,150 @@
+{
+  "covers": "What ten cities say their cameras cost and bring in, what they pay the camera companies, who gets the tickets and how often, plus the state's limit on fines and its work zone cameras.",
+  "data_through": "2026-10-31",
+  "leaves_out": "Cities whose reports we could not open or that do not say. Cities count these things in their own ways, so they are not a statewide total.",
+  "publisher": "Washington cities and state agencies",
+  "title": "City camera reports, contracts and budgets",
+  "url": "https://wtsc.wa.gov/safe-driving/patient-driving/ase/",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly for most city reports",
+  "measures": {
+    "camera_fine_cap": {
+      "basis": "context",
+      "definition": "The highest fine state law allows. It can double in a school zone or a crash prevention zone. Late fees are extra. The limit rises with inflation starting in 2029.",
+      "label": "The most a camera ticket can cost",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "safety"
+    },
+    "camera_sign_days": {
+      "basis": "context",
+      "definition": "The fewest days state law allows.",
+      "label": "Days a warning sign must be up before a camera starts",
+      "unit": "index",
+      "record": "services",
+      "topic": "safety"
+    },
+    "camera_fee_month": {
+      "basis": "context",
+      "definition": "List prices for a fixed speed camera in three cities' contracts or council papers. In Mukilteo and Bellevue the price goes up with the number of tickets.",
+      "label": "What a city pays its camera company each month for one camera",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "safety",
+      "full_definition": "List prices for a fixed speed camera in three cities' contracts or council papers. In Mukilteo and Bellevue the price goes up with the number of tickets. Mukilteo pays 25% less for school zone cameras."
+    },
+    "camera_fee_ticket": {
+      "basis": "context",
+      "definition": "Paid only for tickets above a number that starts over each month for each camera.",
+      "label": "What a city pays its camera company for each extra ticket",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "safety"
+    },
+    "camera_fee_year": {
+      "basis": "context",
+      "definition": "A flat price for every camera site together, as the city states it.",
+      "label": "What a city pays its camera company in a year",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "safety"
+    },
+    "camera_cost_share": {
+      "basis": "context",
+      "definition": "As each city reports it. Cities do not all count the same costs.",
+      "label": "Share of camera money used to run the cameras",
+      "unit": "percent",
+      "record": "services",
+      "topic": "safety"
+    },
+    "camera_tickets_local_share": {
+      "basis": "context",
+      "definition": "Mukilteo counts cars registered in the city. Bothell counts mailing addresses, which take in some homes outside the city.",
+      "label": "Share of camera tickets that went to local cars",
+      "unit": "percent",
+      "record": "services",
+      "topic": "safety"
+    },
+    "camera_one_ticket_share": {
+      "basis": "context",
+      "definition": "Seattle: no later ticket at any other camera in its system, or at the same location, as of its 2023 review. Edgewood: one ticket from 2022 to 2025.",
+      "label": "Share of ticketed drivers who got only one",
+      "unit": "percent",
+      "record": "services",
+      "topic": "safety"
+    },
+    "camera_budget": {
+      "basis": "enacted_budget",
+      "definition": "From an adopted two-year budget. The new cameras' money can only be used for safer streets.",
+      "label": "Camera fines a city plans to collect in two years",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "safety"
+    },
+    "camera_budget_later": {
+      "basis": "forecast",
+      "definition": "From the six-year forecast in the same budget.",
+      "label": "Camera fines a city expects in later budgets",
+      "unit": "usd",
+      "record": "budget",
+      "topic": "safety"
+    },
+    "camera_zone_tickets": {
+      "basis": "count",
+      "definition": "Lynnwood's cameras on 44th Avenue West, from a table by the City of Shoreline.",
+      "label": "Tickets at one city's school zone cameras",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    },
+    "camera_speeding_drop": {
+      "basis": "context",
+      "definition": "Near Kenmore Elementary School, where the limit is 30 mph outside school hours. From phone data, compared with similar roads.",
+      "label": "Fall in driving over 30 mph after cameras began to run day and night",
+      "unit": "percent",
+      "record": "results",
+      "topic": "safety"
+    },
+    "red_light_test": {
+      "basis": "count",
+      "definition": "Four intersections that got cameras in 2006, and four similar ones that did not. Before is the yearly average for the four years before. After is the 12 months to July 2007.",
+      "label": "Seattle's first year of red-light cameras, compared with the four years before",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Four intersections that got cameras in 2006, and four similar ones that did not. Before is the yearly average for the four years before. After is the 12 months to July 2007. The city said the match was not close enough for a true scientific test."
+    },
+    "camera_city_tickets": {
+      "basis": "count",
+      "definition": "Edgewood's first year. A state survey for 2019 leaves the city out.",
+      "label": "Tickets from one city's cameras, by its own count",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    },
+    "cities_using_cameras": {
+      "basis": "context",
+      "definition": "Cities that told the state they were using cameras in 2019.",
+      "label": "Cities using traffic cameras",
+      "unit": "index",
+      "record": "services",
+      "topic": "safety"
+    },
+    "work_zone_tickets": {
+      "basis": "count",
+      "definition": "Mailed from January through October 2026, by the size of the fine.",
+      "label": "Tickets from the state's highway work zone cameras",
+      "unit": "offenses",
+      "record": "services",
+      "topic": "safety"
+    }
+  },
+  "records": [
+    "services",
+    "taxes",
+    "budget",
+    "results"
+  ],
+  "beside": "Alongside wa/services-court-tickets, this source covers city camera reports, contracts and budgets.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source camera_city_reports, extract.py."
+}

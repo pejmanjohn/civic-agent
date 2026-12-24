@@ -1,0 +1,44 @@
+{
+  "covers": "What households in the 22 largest states told a federal survey about crimes against them, and whether police heard about them. Three-year averages for 2017 to 2019 and 2020 to 2022.",
+  "data_through": "2022",
+  "leaves_out": "Single years, smaller states, murder, and crimes against businesses.",
+  "publisher": "US Bureau of Justice Statistics",
+  "title": "Criminal Victimization in the 22 Largest U.S. States, 2020 to 2022",
+  "url": "https://bjs.ojp.gov/document/cv22luss2022.pdf",
+  "retrieved": "2026-12-23",
+  "updates": "Every three years",
+  "measures": {
+    "ncvs_state_property_rate": {
+      "basis": "context",
+      "definition": "Burglary or trespassing, car theft and other household theft. Includes crimes nobody reported. The category is the state.",
+      "label": "Property crimes for every 1,000 households, reported or not",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Burglary or trespassing, car theft and other household theft. Includes crimes nobody reported. The category is the state. Each figure is an average of three years: 2019 is 2017 to 2019, and 2022 is 2020 to 2022."
+    },
+    "ncvs_state_violent_reported": {
+      "basis": "context",
+      "definition": "Rape or sexual assault, robbery, aggravated assault and simple assault, so it is mostly simple assault. Leaves out murder. The category is the state.",
+      "label": "Share of violent crimes that police heard about",
+      "unit": "percent",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Rape or sexual assault, robbery, aggravated assault and simple assault, so it is mostly simple assault. Leaves out murder. The category is the state. Each figure is an average of three years: 2019 is 2017 to 2019, and 2022 is 2020 to 2022."
+    },
+    "ncvs_state_property_reported": {
+      "basis": "context",
+      "definition": "Burglary or trespassing, car theft and other household theft, according to the people surveyed. The category is the state.",
+      "label": "Share of property crimes that police heard about",
+      "unit": "percent",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Burglary or trespassing, car theft and other household theft, according to the people surveyed. The category is the state. Each figure is an average of three years: 2019 is 2017 to 2019, and 2022 is 2020 to 2022."
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers criminal Victimization in the 22 Largest U.S. States, 2020 to 2022.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source crime_survey_states, extract.py."
+}

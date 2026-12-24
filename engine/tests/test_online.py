@@ -1,0 +1,450 @@
+import hashlib
+import io
+import json
+import shutil
+import socket
+import unittest
+import zipfile
+from pathlib import Path
+from unittest import mock
+
+from engine import documents, download, online
+from engine.tests.sample import HAS_PDF, KIND, PAGE, PDF, TABLE, Case, pdf, single, total, without_pdftotext, xlsx
+
+BOOK = ["FY 2027 Adopted Budget\nCity of Boise, Idaho\nCover", PAGE]
+
+
+@unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+class Pages(Case):
+    def test_every_printed_number_is_found_with_its_line(self):
+        self.publish(pdf(BOOK))
+        self.passes(self.online())
+        self.assertEqual(self.evidence["compared"], 7)
+        self.assertIn("Police", self.evidence["lines"][2])
+        self.assertIn("105,117,980", self.evidence["lines"][2])
+
+    def test_a_number_the_document_does_not_have(self):
+        self.publish(pdf([BOOK[0], PAGE.replace("105,117,980", "105,117,890")]))
+        self.refused(self.online(), "105,117,980 isn't on page 2", "The row \"Police\" says", "105,117,890")
+
+    def test_part_of_a_longer_number_is_not_a_match(self):
+        self.publish(pdf([BOOK[0], PAGE.replace("105,117,980", "1,105,117,980")]))
+        self.refused(self.online(), "105,117,980 isn't on page 2")
+
+    def test_the_page_printed_on_the_paper(self):
+        self.proof["checks"][0]["page"] = 1
+        self.publish(pdf(BOOK))
+        self.refused(self.online(), "105,117,980 is on page 2, not page 1", "not the number printed on the paper")
+
+    def test_a_number_beside_other_words(self):
+        self.proof["checks"][0]["near"] = "Fire Department"
+        self.publish(pdf(BOOK))
+        self.refused(self.online(), "not beside \"Fire Department\"")
+
+    def test_last_years_column(self):
+        self.row("Police")[5], self.row("")[5] = "101433245", "94520236"
+        self.proof["checks"][0]["as_printed"], self.proof["totals"][1]["as_printed"] = "101,433,245", "94,520,236"
+        self.publish(pdf(BOOK))
+        self.refused(self.online(), "101,433,245 is under \"FY 2026\", and the figure says FY2027")
+
+    def test_a_proposal_labeled_as_approved(self):
+        self.publish(pdf([BOOK[0], PAGE.replace(KIND, KIND[:-7] + "Proposed")]))
+        self.refused(self.online(), "is in a column for a proposal, and the figure is labeled as an approved budget")
+
+    def test_a_table_in_thousands(self):
+        self.publish(pdf([BOOK[0], PAGE.replace("GENERAL FUND BUDGET SUMMARY", "GENERAL FUND BUDGET SUMMARY (in thousands)")]))
+        self.refused(self.online(), "says the numbers are in thousands", 'put 1000 in "times"')
+
+    def test_a_number_in_a_sentence_is_in_no_column(self):
+        said = "GENERAL FUND\n        FY 2025          FY 2026\nThe council gave the police 105,117,980 for the year that starts in October 2026."
+        self.publish(pdf([BOOK[0], PAGE, said]))
+        self.proof["checks"][0].update(page=3, near="police")
+        self.assertEqual(self.online().findings, [])
+
+    def test_whole_dollars_said_on_purpose(self):
+        self.publish(pdf([BOOK[0], PAGE.replace("GENERAL FUND BUDGET SUMMARY", "GENERAL FUND BUDGET SUMMARY (in thousands)")]))
+        for item in self.proof["totals"] + self.proof["checks"]:
+            item["times"] = 1
+        self.assertEqual(self.online().findings, [])
+
+    def test_a_document_that_was_replaced(self):
+        self.publish(pdf(BOOK))
+        self.web[PDF] = pdf([*BOOK, "A new page with other numbers on it"])
+        self.refused(self.online(), "isn't the one with this fingerprint")
+
+    def test_the_archived_copy_answers_for_a_changed_document(self):
+        self.publish(pdf(BOOK))
+        self.web["https://web.archive.org/web/20261224id_/" + PDF] = self.web[PDF]
+        self.web[PDF] = pdf(["Something else entirely, on one page"])
+        self.proof["documents"][0]["archived"] = "https://web.archive.org/web/20261224/" + PDF
+        result = self.online()
+        self.passes(result)
+        self.assertIn("The archived copy was checked instead", self.says(result, "look"))
+
+    def test_a_scanned_page_needs_a_person(self):
+        self.publish(pdf([BOOK[0], ""]))
+        result = self.online()
+        self.passes(result)
+        self.assertIn("Page 2 is a picture", self.says(result, "look"))
+
+
+class Trouble(Case):
+    def test_files_only_a_person_can_check(self):
+        self.publish(b"\xd0\xcf\x11\xe0" + b"old workbook" * 99)
+        signed = b'{"url": "https://files.example.com/x.zip?X-Amz-Signature=abc"}'
+        for change in (lambda: None, lambda: self.web.update({PDF: signed}),
+                       lambda: mock.patch.object(download, "fetch", mock.Mock(side_effect=download.TooLarge("the document is over 300 MB"))).start()):
+            change()
+            shutil.rmtree(self.home / "cache", ignore_errors=True)
+            result = self.online()
+            self.passes(result)
+            self.assertIn("GitHub can't check this file by itself", self.says(result, "look"))
+            self.assertIn("second look", self.says(result, "look"))
+
+    def test_an_address_with_a_new_answer_each_time(self):
+        rows = [{"dept": a, "FY2026": c, "FY2027": d, "asked_at": 1} for a, _, _, c, d in TABLE]
+        self.publish(json.dumps(rows).encode(), "https://www.cityofboise.org/api/budget.json")
+        for item in self.proof["totals"] + self.proof["checks"]:
+            item.update(row=item.pop("near", "total expenditures"), column=(item.get("period") or item["adds_up"]["period"]))
+        self.passes(self.online())
+        self.web["https://www.cityofboise.org/api/budget.json"] = json.dumps([{**r, "asked_at": 2} for r in rows]).encode()
+        shutil.rmtree(self.home / "cache")
+        self.refused(self.online(), "isn't the one with this fingerprint", 'say so in "changes"')
+        del self.proof["documents"][0]["sha256"]
+        self.refused(self.check(), "has no fingerprint")
+        self.proof["documents"][0]["changes"] = "The answer holds the time it was asked."
+        result = self.online()
+        self.passes(result)
+        self.assertEqual(self.evidence["compared"], 7)
+
+    def test_a_site_that_asks_programs_to_stay_away(self):
+        self.publish(pdf(BOOK))
+        self.web["https://www.cityofboise.org/robots.txt"] = b"User-agent: *\nDisallow: /media/"
+        result = self.online()
+        self.passes(result)
+        self.assertIn("This site asks programs not to read it. A person has to open it and look.", self.says(result, "look"))
+        self.assertEqual(self.evidence["opened"], 0)
+
+    def test_a_site_that_refuses_computers_is_not_an_error(self):
+        result = self.online()
+        self.passes(result)
+        self.assertIn("couldn't open this", self.says(result, "look"))
+        self.assertIn("A person has to open it", self.says(result, "look"))
+
+    def test_without_the_pdf_tool_a_person_looks(self):
+        self.publish(pdf(BOOK))
+        with without_pdftotext():
+            result = self.online()
+        self.passes(result)
+        self.assertIn("pdftotext isn't installed", self.says(result, "look"))
+
+    def test_an_official_seat_nobody_on_the_list_holds(self):
+        self.meta["records"] = ["budget", "officials"]
+        self.meta.pop("measures")
+        self.publish(b"<html><body><table><tr><td>Mayor</td><td>Lauren McLean</td></tr></table></body></html>", "https://www.cityofboise.org/council/")
+        self.proof = {"documents": self.proof["documents"]}
+        row = ["mayor", "id/boise", "officials", "2024-01-09", "2028-01-04", "Mayor", "Lauren McLean", "done", "https://www.cityofboise.org/council/", "book", "row 1"]
+        from engine import source
+        self.passes(self.online(**{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]}))
+        row[6] = "Mary Sample"
+        self.refused(self.online(**{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]}), 'book doesn\'t have "Mary Sample" in it')
+
+
+class Votes(Case):
+    """Minutes the way Amherst prints them, and one item that points to them."""
+    MINUTES = ("8c. Refer the historic district to committee\n  ROLL CALL VOTE: 4-2, with 1 absent\n  Aye: Lee, Cano-Martin, Devlin\n  Gauthier, Moss\n"
+               "  Nay: Hart, Ryan\n  Present (abstain): None\n  Absent: Walker\n\nd. Set the budget\n  VOTED unanimously 7-0")
+    TEXT = "Motion passed 4 to 2. Yes: Lee, Cano-Martin, Devlin Gauthier, Moss. No: Hart, Ryan. Absent: Walker."
+    URL = "https://www.cityofboise.org/minutes-130"
+
+    def item(self, text=TEXT, title="Send the historic district to a committee", where="page 2, item 8c", record="laws", id="130-8c"):
+        from engine import source
+        self.meta["records"], self.meta["measures"] = [record], None
+        self.proof = {"documents": self.proof["documents"]}
+        row = [id, "id/boise", record, "2026-09-28", "", title, text, "done", self.URL, "book", where]
+        return self.online(name=f"id/boise/{record}", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]})
+
+    def online(self, name="id/boise/budget", **files):
+        result = self.check(name, **files)
+        self.evidence = online.check(result)
+        return result
+
+    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+    def test_a_roll_call_is_compared_name_by_name_and_side_by_side(self):
+        self.publish(pdf(["Agenda of the town council, September 28", self.MINUTES, "Item 9 of the agenda, a public hearing"]), self.URL)
+        result = self.item()
+        self.assertEqual(result.findings, [])
+        seen = self.evidence["entries"]
+        self.assertEqual((seen["looked"], seen["found"], seen["rolls"], seen["sided"]), (8, 8, 1, 1))
+        self.assertIn("4-2, with 1 absent", seen["lines"]["130-8c"])
+        for old, new, says in (("Yes: Lee, ", "Yes: Hart, ", 'puts Hart under "yes", and page 2 of book has them under "no"'),
+                               ("Moss", "Mos", "Not beside this vote on page 2 of book: Mos."), ("4 to 2", "5 to 2", "The text says 5 voted yes, and it names 4"),
+                               (", Ryan", "", "The text says 2 voted no, and it names 1")):
+            with self.subTest(new=new):
+                self.refused(self.item(self.TEXT.replace(old, new)), says)
+        self.assertIn("It is on page 2", self.says(self.item(where="page 3"), "look"))
+
+    def test_a_council_that_loses_a_member(self):
+        from engine import source
+        self.item()
+        row = lambda n, text: [f"1-{n}", "id/boise", "laws", "2026-09-28", "", "A motion", text, "done", self.URL, "book", "page 2"]
+        full, short = self.TEXT, self.TEXT.replace(" Absent: Walker.", "")
+        result = self.check("id/boise/laws", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row(1, full), row(2, full), row(3, short)]})
+        self.assertIn("entries.csv, line 4: This vote names 6 people, and most of the others name 7.", self.says(result, "look"))
+
+    def test_a_bill_is_found_by_its_number_and_count(self):
+        self.publish(b"<?xml version='1.0'?><vote><legis-num>H R 6504</legis-num><totals><yea-total>182</yea-total>\n<nay-total>150</nay-total></totals></vote>", self.URL)
+        self.assertEqual(self.item("Failed, 182 yes to 150 no.", "House: Pass H.R. 6504, in our own plain words", "totals").findings, [])
+        said = self.says(self.item("Failed, 182 yes to 151 no.", "House: Pass H.R. 6505", "totals"), "look")
+        self.assertIn("Looked on book for 182 to 151, H.R. 6505, and didn't find them", said)
+
+    def test_names_split_by_tags_and_an_empty_seat(self):
+        self.publish(b"<?xml version='1.0'?><list><m><last>Sullivan</last><first>Dan</first><state>AK</state></m><seat>34th District</seat><note>Vacancy</note></list>", self.URL)
+        self.passes(self.item("Dan Sullivan", "Senator", "AK", "officials", "a"))
+        self.passes(self.item("Vacant", "Representative, 34th District", "34th District", "officials", "b"))
+        self.refused(self.item("Don Sullivan", "Senator", "AK", "officials", "a"), 'book doesn\'t have "Don Sullivan" in it')
+        self.refused(self.item("Vacant", "Representative, 35th District", "35th District", "officials", "b"), 'doesn\'t have "Vacant"')
+
+    def test_an_address_that_only_answers_a_program(self):
+        with mock.patch.object(download, "fetch", mock.Mock(side_effect=download.CouldNotOpen("api.usaspending.gov answered with error 405"))):
+            result = self.online()
+        self.passes(result)
+        self.assertIn("only answers a program that sends it a question. Ask somebody for a second look", self.says(result, "look"))
+
+
+class Tables(Case):
+    """A state's file about many cities, read again by the checker."""
+    CITIES = (("id/boise", "162035", "Boise", 347821431), ("id/meridian", "162036", "Meridian", 181500000), ("id/nampa", "162037", "Nampa", 242000000))
+
+    def setUp(self):
+        super().setUp()
+        from engine import registry
+        self.ids = {p: registry.place(p).census_id for p, *_ in self.CITIES}
+        self.rows = [[p, "approved", "", "fiscal_year", "FY2027", str(v), "final", "", "book"] for p, _, _, v in self.CITIES]
+        self.meta["title"] = "What Idaho cities approved"
+        self.proof["totals"] = [total("FY2027", "771,321,431", adds_up={"measure": "approved", "period": "FY2027", "place": "*"}, row="All cities", column="BUDGET"),
+                                total("FY2027", "347,821,431", adds_up={"measure": "approved", "period": "FY2027", "place": "id/boise"}, row="Boise", column="BUDGET")]
+        self.proof["checks"] = [single("", n, "FY2027", f"{v:,}", place=p, row=n, column="BUDGET") for p, _, n, v in self.CITIES]
+        for item in self.proof["totals"] + self.proof["checks"]:
+            item.pop("page")
+        self.proof["replay"] = {"doc": "book", "id_column": "GovID", "matches": "census_id", "times": 1, "period": "FY2027", "columns": {"approved": "BUDGET"}}
+
+    def write(self, name="id/budget", **files):
+        return super().write("id/budget", **files)
+
+    def table(self, mark=",", **values):
+        lines = [["GovID", "CITY", "BUDGET"]] + [[self.ids[p], n, str(values.get(n, v))] for p, _, n, v in self.CITIES] + [["", "All cities", "771321431"]]
+        return "\n".join(mark.join(line) for line in lines).encode()
+
+    def test_a_csv_is_compared_row_by_row(self):
+        for data in (self.table(), self.table("\t")):
+            self.publish(data, "https://www.idaho.gov/cities.csv")
+            self.passes(self.online())
+            self.assertEqual(self.evidence["replayed"], 3)
+
+    def test_a_national_source_is_replayed_too(self):
+        from engine import check, source
+        self.publish(self.table(), "https://www.census.gov/cities.csv")
+        result = check.check(Case.write(self, "us/budget-cities"))
+        self.assertEqual(result.values, {})
+        self.assertEqual((online.check(result)["replayed"], self.says(result), self.says(result, "look")), (3, "", ""))
+        self.rows[0][5] = "3478214310"
+        result = check.check(Case.write(self, "us/budget-cities", **{"proof.json": {**self.proof, "totals": [], "checks": []}}))
+        online.check(result)
+        self.refused(result, "id/boise, total, FY2027: the official file says 347821431, and figures.csv says 3478214310")
+
+    def rates(self, printed, ours, times=1):
+        self.meta["records"], self.meta["measures"]["approved"] = ["budget", "taxes"], {"record": "taxes", "label": "Rate", "unit": "percent", "basis": "levy", "definition": "x"}
+        self.publish("\n".join(["GovID,CITY,BUDGET"] + [f"{self.ids[p]},{n},{v}" for (p, _, n, _), v in zip(self.CITIES, printed)]).encode(), "https://www.idaho.gov/cities.csv")
+        self.proof["totals"], self.proof["checks"], self.proof["replay"]["times"] = [], [], times
+        for row, value in zip(self.rows, ours):
+            row[5] = value
+        return [f.says for f in self.online().findings if f.rule == "online-replay"]
+
+    def test_a_rate_is_compared_to_the_last_digit(self):
+        self.assertEqual(self.rates(["0.0665", "0.55644000000000005", "0.371255"], ["0.0665", "0.55644", "0.371255"]), [])
+        self.assertIn("the official file says 0.0665, and figures.csv says 0.0600", self.rates(["0.0665", "0.5", "0.6"], ["0.0600", "0.5", "0.6"])[0])
+        self.assertIn("the official file says 0.55644, and figures.csv says 1", self.rates(["0.55644", "0.5", "0.6"], ["1", "0.5", "0.6"])[0])
+        self.assertIn("the official file says 83, and figures.csv says 40", self.rates(["0.83", "0.5", "0.6"], ["40", "50", "60"], 100)[0])
+
+    def test_naming_another_document_does_not_dodge_the_official_table(self):
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.proof["documents"].append({"id": "other", "url": "https://www.idaho.gov/more.csv", "sha256": "1" * 64})
+        self.rows[0][5], self.rows[0][-1] = "999", "other"
+        self.refused(self.online(), "id/boise, total, FY2027: the official file says 347821431, and figures.csv says 999")
+        self.assertEqual((self.evidence["replayed"], self.evidence["uncovered"]), (3, 0))
+
+    def test_a_row_copied_with_its_commas(self):
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.proof["checks"][0]["row"] = f"{self.ids['id/boise']},Boise"
+        self.passes(self.online())
+
+    def test_names_that_are_not_in_the_row_or_are_there_twice(self):
+        swapped = self.table().decode().replace(",Boise,", ",Nampa Heights,").encode()
+        self.proof["totals"], self.proof["checks"] = [], []
+        for extra in ("Caldwell", "Star", "Melba", "Parma"):
+            swapped += f"\n9{len(extra)}999{extra[0]},{extra},5".encode()
+        self.publish(swapped + b"\n888888,Meridian,5\n", "https://www.idaho.gov/cities.csv")
+        said = self.says(self.online(), "look")
+        self.assertIn("1 row is matched to a government whose name isn't in the row, such as \"nampa heights\" to id/boise", said)
+        self.assertIn("lists 1 name more than once, and only some are matched here: meridian (", said)
+
+    def test_a_working_figure_is_not_final(self):
+        self.publish(self.table().decode().replace(",Boise,", ",Boise (Working),").encode(), "https://www.idaho.gov/cities.csv")
+        self.assertIn("The document calls this row \"Working\", and the figure says final", self.says(self.online(), "look"))
+        self.rows[0][6] = "provisional"
+        self.assertNotIn("Working", self.says(self.online(), "look"))
+
+    def test_a_row_the_table_does_not_have_is_counted(self):
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.proof["documents"].append({"id": "other", "url": "https://www.idaho.gov/more.csv", "sha256": "1" * 64})
+        self.rows.append(["id/kuna", "approved", "", "fiscal_year", "FY2027", "300", "final", "", "other"])
+        self.proof["totals"][0]["adds_up"] = {"measure": "approved", "period": "FY2027", "place": "id/nampa"}
+        self.proof["totals"][0].update(as_printed="242,000,000", row="Nampa")
+        self.proof["checks"].append(single("", "All cities", "FY2027", "300", place="id/kuna", row="Kuna", column="BUDGET", doc="other", page=None))
+        self.web["https://www.idaho.gov/more.csv"] = b"CITY,BUDGET\nKuna,300\n"
+        self.proof["documents"][1]["sha256"] = hashlib.sha256(self.web["https://www.idaho.gov/more.csv"]).hexdigest()
+        self.passes(self.online())
+        self.assertEqual((self.evidence["replayed"], self.evidence["uncovered"]), (3, 1))
+        from engine import report
+        self.assertIn("3 figures compared with the official file, 1 it doesn't hold", report.data(self.check(), self.evidence)["checked"])
+        self.rows[-1][-1] = "book"
+        self.refused(self.online(), "id/kuna, FY2027: the official file has no number for this row")
+
+    def test_a_swapped_pair_of_cities(self):
+        self.rows[1][5], self.rows[2][5] = self.rows[2][5], self.rows[1][5]
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.refused(self.online(), "belongs to id/nampa. The two may be swapped", "belongs to id/meridian")
+
+    def test_a_value_ten_times_too_big_that_no_sample_shows(self):
+        self.rows.append(["id/kuna", "approved", "", "fiscal_year", "FY2027", "300", "final", "", "book"])
+        self.publish(self.table() + b"\n162099,Kuna,30\n", "https://www.idaho.gov/cities.csv")
+        self.proof["replay"]["places"] = {"162099": "id/kuna"}
+        self.refused(self.online(), "id/kuna, total, FY2027: the official file says 30, and figures.csv says 300")
+
+    def test_cities_that_were_left_out(self):
+        self.publish(self.table() + b"\n999999,Atlantis,5\n", "https://www.idaho.gov/cities.csv")
+        self.assertIn("'999999'", self.says(self.online(), "look"))
+
+    def test_a_spreadsheet(self):
+        rows = [["Idaho cities, 2027"], ["GovID", "CITY", "BUDGET"]] + [[self.ids[p], n, v] for p, _, n, v in self.CITIES] + [["", "All cities", 771321431]]
+        self.publish(xlsx({"Notes": [["Read me"]], "Cities": rows}), "https://www.idaho.gov/cities.xlsx")
+        self.proof["replay"].update(sheet="Cities", header_row=2)
+        for n, item in enumerate(self.proof["checks"]):
+            item.pop("row"), item.pop("column"), item.update(sheet="Cities", cell=f"C{n + 3}")
+        for item, cell in zip(self.proof["totals"], ("C6", "C3")):
+            item.pop("row"), item.pop("column"), item.update(sheet="Cities", cell=cell)
+        self.passes(self.online())
+        self.proof["checks"][0]["cell"] = "C4"
+        self.refused(self.online(), "The document has '181500000' at sheet Cities, cell C4", "the proof says it prints 347,821,431")
+        self.proof["checks"][0].update(cell="C3", sheet="Towns")
+        self.refused(self.online(), 'There is no sheet called "Towns". It has: Notes, Cities')
+
+    def test_an_api_answer_and_a_file_in_a_zip(self):
+        rows = [{"GovID": self.ids[p], "CITY": n, "BUDGET": v} for p, _, n, v in self.CITIES] + [{"CITY": "All cities", "BUDGET": 771321431}]
+        packed = io.BytesIO()
+        with zipfile.ZipFile(packed, "w") as z:
+            z.writestr("readme.txt", "x")
+            z.writestr("out/cities.csv", self.table())
+        self.publish(json.dumps({"data": rows}).encode(), "https://www.idaho.gov/cities.json")
+        self.passes(self.online())
+        self.publish(packed.getvalue(), "https://www.idaho.gov/cities.zip")
+        for item in [*self.proof["totals"], *self.proof["checks"], self.proof["replay"]]:
+            item["file"] = "cities.csv"
+        self.passes(self.online())
+        self.assertEqual(self.evidence["replayed"], 3)
+
+    def test_a_fixed_width_file(self):
+        lines = [f"{self.ids[p]:<8}{n:<12}{v:>12}" for p, _, n, v in self.CITIES] + [f"{'':<8}{'All cities':<12}{771321431:>12}"]
+        self.publish("\n".join(lines).encode(), "https://www.idaho.gov/cities.txt")
+        for item in self.proof["totals"] + self.proof["checks"]:
+            item["column"] = "21-32"
+        self.proof["replay"].update(fixed={"GovID": [1, 8], "BUDGET": [21, 32]})
+        self.passes(self.online())
+        self.assertEqual(self.evidence["replayed"], 3)
+
+
+class Hostile(unittest.TestCase):
+    def test_a_persons_browser_is_never_sent_inside(self):
+        for url, address, says in (("https://records.example.gov/x", "10.0.0.5", "private network"), ("https://records.example.gov/x", "93.184.216.34", None),
+                                   ("http://records.example.gov/x", "93.184.216.34", "https://"), ("file:///etc/passwd", "93.184.216.34", "https://")):
+            with mock.patch.object(socket, "getaddrinfo", lambda *a, **k: [(0, 0, 0, "", (address, 443))]):
+                problem = download.private_problem(url)
+            self.assertTrue(problem is None if says is None else says in problem, (url, address, problem))
+
+    def test_addresses_that_are_never_opened(self):
+        for url in ("http://a.gov/x", "file:///etc/passwd", "https://10.0.0.1/", "https://[::1]/", "https://localhost/", "https://a.gov:8443/", "https://u:p@a.gov/", "https://a.gov/a b"):
+            self.assertIsNotNone(download.address_problem(url), url)
+        self.assertIsNone(download.address_problem("https://www.cityofboise.org/media/1/a.pdf?x=1"))
+
+    def test_a_name_that_points_inside_a_private_network(self):
+        for address in ("127.0.0.1", "10.1.2.3", "169.254.169.254", "192.168.0.1", "::1", "fd00::1", "::ffff:127.0.0.1", "100.64.0.1", "0.0.0.0"):
+            with mock.patch.object(socket, "getaddrinfo", lambda *a, **k: [(0, 0, 0, "", (address, 443))]):
+                with self.assertRaisesRegex(download.DownloadError, "private network", msg=address):
+                    download.fetch("https://records.example.gov/x", Path("."))
+
+    def test_a_redirect_is_checked_like_the_first_address(self):
+        class Answer:
+            status = 302
+            def __init__(self, to): self.to = to
+            def getheader(self, name, default=None): return self.to if name == "Location" else default
+        for to, says in (("https://169.254.169.254/latest", "bare number"), ("http://www.cityofboise.org/x", "https://"), ("file:///etc/passwd", "https://")):
+            with mock.patch.object(download, "_connect", lambda host, ends: mock.Mock()), mock.patch.object(download, "_ask", lambda c, u: Answer(to)):
+                with self.assertRaisesRegex(download.DownloadError, says):
+                    download.fetch("https://www.cityofboise.org/x", Path("."))
+
+    def test_a_file_that_never_ends(self):
+        import tempfile
+        class Answer:
+            def getheader(self, name, default=""): return default
+            def read(self, n): return b"0" * n
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(download.DownloadError, "is over 5 MB"):
+                download._save(Answer(), "https://a.gov/x", Path(folder), 5_000_000, download.time.monotonic() + 30)
+
+    def test_a_large_document_may_take_its_time_and_a_trickle_may_not(self):
+        import tempfile
+        clock = [1000.0]
+        class Answer:
+            def __init__(self, size, seconds): self.left, self.size, self.seconds = size, size, seconds
+            def getheader(self, name, default=""): return str(self.size) if name == "Content-Length" else default
+            def read(self, n):
+                clock[0] += self.seconds
+                block, self.left = b"0" * min(n, self.left), max(0, self.left - n)
+                return block
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(download.time, "monotonic", lambda: clock[0]):
+            size = 40_000_000
+            save = lambda seconds, patient: download._save(Answer(size, seconds), "https://a.gov/x", Path(folder), 300_000_000, clock[0] + 90, patient)
+            self.assertEqual(save(0.3, True).size, size)                 # Three minutes, and always arriving.
+            for seconds, patient in ((0.3, False), (19, True)):
+                with self.assertRaisesRegex(download.CouldNotOpen, "took too long"):
+                    save(seconds, patient)
+            with self.assertRaisesRegex(download.TooLarge, "400 MB, over 300 MB"):
+                download._save(Answer(400_000_000, 0), "https://a.gov/x", Path(folder), 300_000_000, clock[0] + 90, True)
+
+    def test_a_zip_that_unpacks_into_something_huge(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "bomb.zip"
+            with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr("a.csv", b"0" * 5_000_000)
+            with mock.patch.object(documents, "BIGGEST_INSIDE", 1_000_000), self.assertRaisesRegex(documents.CannotRead, "far too large"):
+                documents.unpack(path, "a.csv", Path(folder))
+
+    def test_a_name_in_a_zip_cannot_leave_the_folder(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "x.zip"
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("../../escape.csv", "a,b")
+            self.assertEqual(documents.unpack(path, "escape.csv", Path(folder)).parent, Path(folder))
+
+
+class Headings(unittest.TestCase):
+    def test_years_the_way_tables_write_them(self):
+        said = [sorted(y) for y, *_ in online._years_in("FY 2025   FY27   2026-27   '24   2,027   $2025  12026")]
+        self.assertEqual(said, [[2025], [2027], [2026, 2027], [2024]])
+
+
+if __name__ == "__main__":
+    unittest.main()

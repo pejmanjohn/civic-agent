@@ -7,8 +7,8 @@ import type { Part } from './text.ts';
 
 export interface Told { answer: Part[]; chart: Chart; notes: string[] }
 interface Kind { school: boolean; unit: Unit; one: string; sources: string[] }
-export const LOCAL: Kind = { school: false, unit: 'usd_per_person', one: 'resident', sources: ['sao_filings', 'ofm_population'] };
-export const SCHOOL: Kind = { school: true, unit: 'usd_per_student', one: 'student', sources: ['school_finance'] };
+export const LOCAL: Kind = { school: false, unit: 'usd_per_person', one: 'resident', sources: ['wa/spending-cities-and-counties', 'wa/about-population'] };
+export const SCHOOL: Kind = { school: true, unit: 'usd_per_student', one: 'student', sources: ['wa/spending-schools'] };
 
 const each = (r: Row, utilities: boolean) => (utilities ? r.all : r.core);
 const EARLY = 'an early report that may change';
@@ -36,7 +36,7 @@ export function paceChart(amounts: { year: string; amount: number; provisional: 
     series: [{ name, points: drawn.map((a): Point => ({ label: a.year, value: Math.round(a.amount), ...(a.provisional ? { partial: true, note: EARLY } : {}) })) }],
     prices: prices(years), people: { name: 'People', points: years.map((label) => ({ label, value: people[label] })) },
     ...(kind.school ? { people_words: { one: 'student', many: 'enrollment' } } : {}),
-    source_ids: extra.sources ?? [...kind.sources, 'prices_and_incomes'], note: extra.note,
+    source_ids: extra.sources ?? [...kind.sources, 'wa/about-income-and-inflation'], note: extra.note,
   };
 }
 
@@ -72,7 +72,7 @@ export function whatChanged(all: Row[], utilities: boolean, name: string, kind: 
       ? [{ text: `${top.service}, up ` }, { text: money, n: true }, { text: ` per ${kind.one} from ${from.year} to ${to.year} after inflation.` }]
       : [{ text: `No single service did. ${top.service} fell the most, by ` }, { text: money, n: true }, { text: ` per ${kind.one} from ${from.year} to ${to.year} after inflation.` }],
     chart: {
-      kind: 'steps', title: `Change in spending per ${kind.one}, ${from.year} to ${to.year}, in ${to.year} dollars${kind.school || !all.some((r) => r.services.some((s) => s.utility)) ? '' : utilities ? ', with utilities' : ', without utilities'}`, unit: kind.unit, noun: 'Service', source_ids: [...kind.sources, 'prices_and_incomes'],
+      kind: 'steps', title: `Change in spending per ${kind.one}, ${from.year} to ${to.year}, in ${to.year} dollars${kind.school || !all.some((r) => r.services.some((s) => s.utility)) ? '' : utilities ? ', with utilities' : ', without utilities'}`, unit: kind.unit, noun: 'Service', source_ids: [...kind.sources, 'wa/about-income-and-inflation'],
       series: [{ name: `Per ${kind.one}`, points: [
         { label: from.year, value: start }, ...ordered.map((p) => ({ label: p.service, value: p.change, sub: p.sub, highlight: p === top })),
         ...(Math.abs(rest) >= 0.5 ? [{ label: 'Everything else', value: rest }] : []), { label: to.year, value: end },

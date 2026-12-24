@@ -1,0 +1,42 @@
+---
+/* The page of a place. With `parts` it is a finished page. Without them it is the template at /_place: when
+   somebody opens /tx/marfa, the Worker puts Marfa in. Every element marked data-place gets the part with that
+   name from slots.ts, and an element whose part is empty goes away. `ground` is the class of the body: night,
+   or nothing once the place has records. */
+import type { Slots } from '../../country/slots.ts';
+import { AGENT } from '../../country/words.ts';
+import Page from '../../layouts/Page.astro';
+import Prompt from './Prompt.astro';
+interface Props { parts?: Slots; id?: string; where?: string }
+const { parts: p, id = '_place', where = '______' } = Astro.props, has = (k: keyof Slots) => !p || p[k] !== '', mark = (k: keyof Slots) => (p ? undefined : k);
+---
+<Page night={!p || p.ground === 'night'} title={p?.title ?? 'A place'} description={p?.description ?? 'What is known about this place and what is missing.'} path={`/${id}`} listed={!!p} fix={false} trail={p?.trail ?? '<ol></ol>'} image={p ? `/share/places/${id.split('/')[0]}.png` : '/share/place.png'} imageAlt="civic.sh. Every government is a light.">
+  <div class="dark-top"><div class="wrap dark-in">
+    <div>
+      <h1 class="qa" data-place={mark('headline')} set:html={p?.headline ?? ''} />
+      {has('notice') && <p class="notice" data-place={mark('notice')} set:html={p?.notice ?? ''} />}
+      {has('lede') && <p class="dek" data-place={mark('lede')} set:html={p?.lede ?? ''} />}
+      <p class="send" data-place={mark('send')} set:html={p?.send ?? ''} />
+      <p class="give">Give this to your AI agent.</p>
+      <Prompt slot2={!p} place={where} on={p?.ground === ''} />
+      <p class="note">{AGENT} <a href="/build">What happens next?</a></p>
+      <p class="point" data-place={mark('point')} set:html={p?.point ?? ''} />
+      <p class="busy" id="busy" hidden></p>
+    </div>
+    <div class="around">{has('map') && <div data-place={mark('map')} set:html={p?.map ?? ''} />}</div>
+  </div></div>
+
+  {has('compare') && <section class="wrap cut barsec" data-place={mark('compare')} set:html={p?.compare ?? ''} />}
+
+  {has('squares') && <section class="field" data-place={p ? undefined : 'squares-section'}><div class="wrap">
+    <div class="asking" data-place={mark('asking')} set:html={p?.asking ?? ''} />
+    <div class="wall" data-place={mark('squares')} set:html={p?.squares ?? ''} />
+    <div class="pick-line"><div class="pick-in"><p class="qa s"><span class="q">Now give this</span> <span class="a">to your AI agent.</span></p><Prompt slot2={!p} place={where} on={p?.ground === ''} id="picked" /></div></div>
+  </div></section>}
+
+  {has('neighbor') && <section class="wrap cut" data-place={mark('neighbor')} set:html={p?.neighbor ?? ''} />}
+  {has('national') && <section class="field"><div class="wrap" data-place={mark('national')} set:html={p?.national ?? ''} /></section>}
+  {has('leads') && <section class="wrap cut seek" data-place={mark('leads')} set:html={p?.leads ?? ''} />}
+  {has('other') && <section class="wrap cut" data-place={mark('other')} set:html={p?.other ?? ''} />}
+</Page>
+<script>import '../../scripts/pick.ts';</script>

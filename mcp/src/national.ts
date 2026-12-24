@@ -1,0 +1,149 @@
+import { z } from "zod";
+import type { Databases } from "./data";
+import { database } from "./data";
+import { comparison, lookup, compare, getFigures, UserError } from "./figures";
+import { pages } from "./routes";
+import { invalidPeriod, prohibitedBreak } from "./comparability";
+import { nationalSQL, changeWarning } from "./place";
+
+// Use the July 1 count nearest the middle of the reporting year, as in engine/facts.py.
+export function populationSQL(through: string) {
+  const year = "(CAST(substr(" + through + ",1,4) AS INTEGER)-(substr(" + through + ",6,2)<'06'))";
+  return `(SELECT json_object('value',n.value,'period',n.period,'status',n.status,'distance',min(abs(cast(n.period as integer)-${year})))
+    FROM figures n WHERE n.place=p.pk AND n.measure=(SELECT pk FROM measures WHERE id='us/about-population/population')
+    AND n.category='' AND n.period BETWEEN CAST(${year}-2 AS TEXT) AND CAST(${year}+2 AS TEXT)
+    HAVING count(*)>0)`;
+}
+
+export function checkResident(unit: string, id: string) {
+  if (
+    ["percent", "rate", "ratio", "index", "minutes"].includes(unit) ||
+    /_rate$|_per_|about-people|spending-schools|about-jobs/.test(id)
+  )
+    throw new UserError("This is not a total. Omit per to read the published unit.");
+}
+
+type Lookup = z.infer<typeof lookup>;
+export async function figure(env: Databases, k: Lookup) {
+  if (!k.measure_id.startsWith("us/")) return getFigures(database(env, k.government_id), k);
+  if (k.per === "student" || k.inflation || k.keep_up)
+    throw new UserError("National figures use the published unit. Omit per, inflation and keep_up.");
+  const rows = await env.DB_us.prepare(
+    nationalSQL +
+      ` WHERE f.place=(SELECT pk FROM places WHERE id=?) AND m.id=? AND f.category=? AND f.period=? AND (? IS NULL OR f.period_type=?) LIMIT 2`,
+  )
+    .bind(k.government_id, k.measure_id, k.category, k.period, k.period_type ?? null, k.period_type ?? null)
+    .all();
+  if (rows.results.length !== 1) {
+    const options = await env.DB_us.prepare(
+      `SELECT m.id,f.category,f.period_type,min(f.period) first,max(f.period) latest
+      FROM figures f JOIN measures m ON m.pk=f.measure WHERE f.place=(SELECT pk FROM places WHERE id=?)
+      GROUP BY f.measure,f.category,f.period_type ORDER BY (m.id=?) DESC,(f.category=?) DESC,m.id,f.category LIMIT 28`,
+    )
+      .bind(k.government_id, k.measure_id, k.category)
+      .all();
+    throw new UserError(
+      "No unique national figure. Available measures, categories and periods: " +
+        JSON.stringify(options.results),
+    );
+  }
+  let perResident;
+  if (k.per) {
+    const point = rows.results[0];
+    checkResident(String(point.unit), k.measure_id);
+    const row = await env.DB_us.prepare(`SELECT ${populationSQL("?1")} AS count FROM places p WHERE id=?2`)
+      .bind(point.through || k.period.replace("FY", "") + "-12-31", k.government_id)
+      .first<{ count: string }>();
+    const count = JSON.parse(row?.count ?? "null");
+    if (!count?.value) throw new UserError("No matching population within two years. Omit per.");
+    const per_resident = Number(point.value) / count.value;
+    perResident = {
+      per: "resident",
+      per_resident,
+      count,
+      ...(point.unit === "usd" && { usd_per: per_resident }),
+    };
+  }
+  const meta = await env.DB_us.prepare(
+    `SELECT p.name,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
+    (SELECT x.value FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<? ORDER BY x.period DESC LIMIT 1) previous,
+    (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes WHERE place=p.pk AND measure=m.pk AND category=? AND period=?) source_notes
+    FROM measures m JOIN sources s ON s.pk=m.source JOIN places p ON p.id=? WHERE m.id=?`,
+  )
+    .bind(
+      k.category,
+      rows.results[0].period_type,
+      k.period,
+      k.category,
+      k.period,
+      k.government_id,
+      k.measure_id,
+    )
+    .first<{ previous: number | null; source_notes: string }>();
+  const warning = changeWarning(Number(rows.results[0].value), meta?.previous ?? null);
+  return {
+    ...rows.results[0],
+    ...meta,
+    ...perResident,
+    warning,
+    source_notes: JSON.parse(meta?.source_notes ?? "[]"),
+    government_id: k.government_id,
+    measure_id: k.measure_id,
+    period: k.period,
+    category: k.category,
+    page: pages.government(k.government_id),
+    source_page: rows.results[0].url,
+  };
+}
+
+export async function comparePlaces(env: Databases, input: z.infer<typeof comparison>) {
+  const { items } = input;
+  const codes = new Set(items.map((k) => k.government_id.split("/")[0]));
+  if (codes.size === 1 && !items.some((k) => k.measure_id.startsWith("us/")))
+    return compare(database(env, items[0].government_id), input);
+  if (input.per === "student" || input.inflation || input.keep_up)
+    throw new UserError("Compare the published units across states. Omit per, inflation and keep_up.");
+  const ids = [...new Set(items.map((k) => k.measure_id))];
+  if (!(ids.length === 1 && ids[0].startsWith("us/"))) {
+    const links = await Promise.all(
+      ids.map((id) => {
+        const code = id.split("/")[0];
+        const table = code === "us" ? "measures" : "measure_links";
+        return env[`DB_${code}`]
+          ?.prepare("SELECT same_as FROM " + table + " WHERE id=?")
+          .bind(id)
+          .first<string>("same_as");
+      }),
+    );
+    if (!links[0] || links.some((link) => link !== links[0]))
+      throw new UserError(
+        "These records have no shared measure. Choose the same national measure or measures with the same same_as.",
+      );
+  }
+  const figures = await Promise.all(items.map((k) => figure(env, { ...k, per: input.per })));
+  const rows: Record<string, unknown>[] = figures;
+  for (const field of ["unit", "basis", "period_type", "category"])
+    if (rows.some((f) => f[field] !== rows[0][field]))
+      throw new UserError(field + " differs. Choose matching figures.");
+  const ends = new Set(rows.map((f) => String(f.through || f.data_through || "").slice(4)).filter(Boolean));
+  if (
+    rows.some((f) => f.status === "partial") &&
+    (ends.size !== 1 || rows.some((f) => f.status !== "partial"))
+  )
+    throw new UserError("Partial periods must cover the same dates.");
+  const warnings = rows.flatMap((r) => (r.warning ? [String(r.warning)] : []));
+  const span = items.map((k) => k.period).sort();
+  for (const [i, f] of rows.entries()) {
+    const problem = invalidPeriod({ ...items[i], status: String(f.status) }, span[0], span.at(-1)!);
+    if (problem) throw new UserError(problem);
+    for (const { kind, note } of (f.source_notes ?? f.notes ?? []) as { kind: string; note: string }[]) {
+      if (kind === "likely_error" || (kind === "series_break" && prohibitedBreak(note)))
+        throw new UserError("This filing cannot be compared. " + note);
+      if (kind === "series_break") warnings.push(note);
+    }
+  }
+  if (ends.size > 1) warnings.push("Reporting years end on different dates.");
+  if (rows.some((f) => f.status !== "final"))
+    warnings.push("Check status. Some figures are estimates or unfinished.");
+  return { figures, warnings };
+}

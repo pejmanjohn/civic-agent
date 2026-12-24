@@ -1,0 +1,26 @@
+{
+  "covers": "The June 2025 forecast of new money from the three largest tax laws of 2025, for the years ending June 2026 to June 2029.",
+  "data_through": "FY2029",
+  "leaves_out": "What the laws really brought in, smaller tax laws, and the gas tax increase, which goes to transportation.",
+  "publisher": "Washington Economic and Revenue Forecast Council",
+  "title": "What the 2025 tax increases were expected to bring in",
+  "url": "https://erfc.wa.gov/sites/default/files/2025-07/jun25pub.pdf",
+  "retrieved": "2026-12-23",
+  "updates": "Once, when the laws passed",
+  "measures": {
+    "tax_law_estimate": {
+      "basis": "forecast",
+      "definition": "Economic and Revenue Forecast Council, June 2025 forecast, Table 3.20.",
+      "label": "What the 2025 tax increases were expected to bring in",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Economic and Revenue Forecast Council, June 2025 forecast, Table 3.20. The three largest tax laws of 2025, ESSB 5814, ESHB 2081 and ESSB 5813, added across the General Fund, Education Legacy Trust Account and Workforce Education Investment Account. Changes to other taxes, the gas tax and money moved between accounts are left out. A forecast, not what came in."
+    }
+  },
+  "records": [
+    "taxes"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers what the 2025 tax increases were expected to bring in.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source tax_law_estimates, extract.py."
+}

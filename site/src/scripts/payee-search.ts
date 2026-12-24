@@ -1,4 +1,4 @@
-/* The search on /payments. It fetches one small file for the first two letters of a word and does the
+/* The search on /wa/payments. It fetches one small file for the first two letters of a word and does the
    rest here. The best match is answered in a sentence. Every match is an ordinary link. */
 import { words } from '../lib/format.ts';
 import { payeeWords, SKIP, withThe } from '../lib/payee-find.ts';
@@ -14,7 +14,7 @@ const SHOWN = 12, files = new Map<string, Promise<Hit[]>>(), title = document.ti
 
 function load(part: string): Promise<Hit[]> {
   if (!files.has(part)) {
-    files.set(part, fetch(`/payments/find/${part}.json`).then(async (r) => {
+    files.set(part, fetch(`/wa/payments/find/${part}.json`).then(async (r) => {
       if (r.status === 404) return [];
       if (!r.ok) throw new Error(String(r.status));
       const rows = (await r.json()) as Row[];
@@ -39,7 +39,7 @@ function answer(row: Row) {
   const q = el('span', `How much ${latest === null ? 'did' : 'does'} the state pay ${withThe(name)}?`, 'q'), a = el('span', '', 'a');
   if (latest === null) a.append('Nothing under this name in ', year, '.'); else a.append(el('span', words(latest), 'n'), ` in ${year}.`);
   const note = el('p', latest !== null && total - latest < 1 ? `That is everything it got from ${start} through ${end}.` : `From ${start} through ${end} it got ${words(total)} in all.`), next = el('p');
-  if (slug) next.append(Object.assign(el('a', `See every year`, 'btn'), { href: `/payments/${slug}` }));
+  if (slug) next.append(Object.assign(el('a', `See every year`, 'btn'), { href: `/wa/payments/${slug}` }));
   else next.textContent = `It is not one of the ${pages} largest, so it has no page of its own.`;
   box.replaceChildren(q, ' ', a, note, next);
 }
@@ -88,7 +88,7 @@ async function search(query: string, push = true) {
   }
   list.replaceChildren(...hits.slice(0, SHOWN).map((h, i) => {
     const [name, latest, total, slug] = h.row, li = el('li', '', i ? '' : 'on');
-    li.append(slug ? Object.assign(el('a', name), { href: `/payments/${slug}` }) : el('span', name), el('b', money(latest)), el('i', words(total)));
+    li.append(slug ? Object.assign(el('a', name), { href: `/wa/payments/${slug}` }) : el('span', name), el('b', money(latest)), el('i', words(total)));
     const pick = () => { list.querySelector('.on')?.classList.remove('on'); li.classList.add('on'); answer(h.row); };
     li.addEventListener('focusin', pick);
     li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(); });

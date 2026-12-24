@@ -1,30 +1,30 @@
-Is crime going up in Tacoma?	city:tacoma	crime_nibrs	Violent crime
+Is crime going up in Tacoma?	wa/tacoma	wa/results-crime/crime_nibrs	Violent crime
 crime	answer	is-crime-going-up
-car theft in Spokane	city:spokane	crime_nibrs	Motor vehicle theft
+car theft in Spokane	wa/spokane	wa/results-crime/crime_nibrs	Motor vehicle theft
 Are test scores getting better?	answer	are-students-doing-better
-How many people are homeless in King County?	county:king	homeless_pit
+How many people are homeless in King County?	wa/king-county	wa/results-homelessness/homeless_pit
 homeless	answer	homelessness-spending
-rent relief	wa	homeless_rent_relief
-what are average wages in Washington?	wa	average_annual_pay
-What does the state owe?	wa	debt_total
-how much debt per person?	wa	debt_per_person
-tax breaks	wa	tax_break_state_savings
+rent relief	wa	wa/spending-homelessness/homeless_rent_relief
+what are average wages in Washington?	wa	wa/about-pay/average_annual_pay
+What does the state owe?	wa	wa/taxes-debt/debt_total
+how much debt per person?	wa	wa/taxes-debt/debt_per_person
+tax breaks	wa	wa/taxes-exemptions/tax_break_state_savings
 Microsoft	vendor	MICROSOFT CORPORATION
-Microsoft tax breaks in 2025	wa	tax_break_claimed	MICROSOFT CORPORATION | Data Center Sales & Use Tax Exemption	2025
-I-5 bridge replacement	wa	ibr_cost	I-5 Interstate Bridge, full five miles
-which school districts lost a levy and what happened next?	query	school_ballot_passed
-levy failed	query	school_ballot_passed
-traffic deaths	wa	traffic_deaths
+Microsoft tax breaks in 2025	wa	wa/taxes-exemptions/tax_break_claimed	MICROSOFT CORPORATION | Data Center Sales & Use Tax Exemption	2025
+I-5 bridge replacement	wa	wa/budget-road-projects/ibr_cost	I-5 Interstate Bridge, full five miles
+which school districts lost a levy and what happened next?	query	wa/elections-schools/school_ballot_passed
+levy failed	query	wa/elections-schools/school_ballot_passed
+traffic deaths	wa	wa/results-traffic/traffic_deaths
 How much do lawsuits cost Washington?	answer	what-lawsuits-cost-the-state
 Are taxes rising faster than wages?	answer	taxes-and-paychecks
 Why is Washington running a deficit?	answer	why-washington-has-a-deficit
 How much more does the state spend per person than in 2014, after inflation?	answer	what-the-state-spends-more-on
-How have prices changed?	wa	cpi_us
-Seattle school math scores	school:17001	student_math
-National reading test scores in fourth grade	wa	naep_score	Grade 4 reading
-median household income in King County	county:king	median_household_income
+How have prices changed?	wa	wa/about-income-and-inflation/cpi_us
+Seattle school math scores	wa/schools/seattle	wa/results-schools/student_math
+National reading test scores in fourth grade	wa	wa/results-national-tests/naep_score	Grade 4 reading
+median household income in King County	wa/king-county	wa/about-income-and-inflation/median_household_income
 How much do we spend on police?	answer	police-spending
-How many police officers does Tacoma have?	city:tacoma	police_officers
-What are Washington's rainy day savings?	wa	budget_stabilization
+How many police officers does Tacoma have?	wa/tacoma	wa/results-crime/police_officers
+What are Washington's rainy day savings?	wa	wa/spending-state-history/budget_stabilization
 Why is my property tax bill going up?	answer	who-raised-my-property-tax
-How many students graduate in Seattle schools?	school:17001	student_graduation
+How many students graduate in Seattle schools?	wa/schools/seattle	wa/results-schools/student_graduation

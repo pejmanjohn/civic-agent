@@ -1,0 +1,62 @@
+{
+  "covers": "Property crime, violent crime, murder and car theft in the 50 states from 2019 to 2025.",
+  "data_through": "2025",
+  "leaves_out": "The District of Columbia, and crime that nobody reported.",
+  "publisher": "Federal Bureau of Investigation",
+  "title": "Estimated crime in every state",
+  "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/srs/estimated_crimes_1979_2025.csv",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "measures": {
+    "fbi_state_population": {
+      "basis": "context",
+      "definition": "FBI estimate for each state. The category is the state. Use this to work out rates.",
+      "label": "Population used by the FBI, by state",
+      "unit": "people",
+      "record": "about",
+      "topic": "safety"
+    },
+    "fbi_state_property_crime": {
+      "basis": "context",
+      "definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident.",
+      "label": "Property crime, by state",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location."
+    },
+    "fbi_state_violent_crime": {
+      "basis": "context",
+      "definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident.",
+      "label": "Violent crime, by state",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location."
+    },
+    "fbi_state_homicide": {
+      "basis": "context",
+      "definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident.",
+      "label": "Murder and nonnegligent manslaughter, by state",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location."
+    },
+    "fbi_state_motor_vehicle_theft": {
+      "basis": "context",
+      "definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident.",
+      "label": "Motor vehicle theft, by state",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "FBI estimate for each state. The category is the state. The FBI converts incident reports to summary rules, generally counting the most serious offense in each incident. With 3 to 11 months of reports it estimates missing months from the agency's data. With fewer than 3 it uses similar areas in the state, considering size, agency type and location."
+    }
+  },
+  "records": [
+    "results",
+    "about"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers estimated crime in every state.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source fbi_states, extract.py."
+}

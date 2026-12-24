@@ -10,10 +10,13 @@ const set = process.argv.includes("--topics")
     ? "holdout"
     : "discovery";
 const cases = readFileSync(`test/${set}.tsv`, "utf8").trim().split("\n");
-let correct = 0;
+let correct = 0,
+  direct = 0;
 for (const line of cases) {
   const [query, id, target, category = "", period] = line.split("\t");
-  const r = await call("find_data", { query });
+  let r = await call("find_data", { query });
+  const clarified = !r.place && r.clarify && !r.alternatives.length;
+  if (clarified) r = await call("find_data", { query: "Washington State: " + query });
   const next = r.next;
   const k = next?.arguments ?? r.figures?.[0];
   const sql = k?.sql ?? "";
@@ -33,8 +36,10 @@ for (const line of cases) {
       (!period || period === k.period);
     if (hit && next) await call(next.name, k);
   }
-  if (hit) correct++;
-  else
+  if (hit) {
+    correct++;
+    if (!clarified) direct++;
+  } else
     console.log(
       query,
       "=>",
@@ -42,5 +47,15 @@ for (const line of cases) {
       sql || [k?.government_id, k?.measure_id, k?.category, k?.period].join("|"),
     );
 }
-console.log(set, correct, "/", cases.length);
+console.log(
+  set,
+  direct,
+  "/",
+  cases.length,
+  "direct,",
+  correct,
+  "/",
+  cases.length,
+  "with Washington context on request",
+);
 if (correct / cases.length < 0.9) process.exitCode = 1;

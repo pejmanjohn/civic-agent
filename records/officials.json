@@ -1,0 +1,64 @@
+{
+  "id": "officials",
+  "tab": "decisions",
+  "order": 1,
+  "name": "People in office",
+  "question": "Who represents me?",
+  "opens": [
+    "Who holds office in {place}?",
+    "Who fills an empty seat in {place}?",
+    "When do the current terms in {place} end?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "district",
+    "tribe"
+  ],
+  "where_to_look": "Check the current roster against the last election and later appointments.",
+  "usually": "The clerk posts a directory and appointment notices.",
+  "misleads": "An election winner may have left office. Check who took the oath and when.",
+  "needs_care": true,
+  "shape": "entries",
+  "measures": {},
+  "look_for": [
+    {
+      "id": "officeholders",
+      "name": "Offices and appointments",
+      "question": "Who can appoint a board member?",
+      "where_to_look": "Find the charter, current directory and minutes for the appointment.",
+      "misleads": "An acting official may serve only until the next election.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "ethics",
+      "name": "Ethics decisions",
+      "question": "Who stepped aside from a vote?",
+      "where_to_look": "Read the ethics board’s final order and the meeting minutes.",
+      "misleads": "A complaint alone establishes no finding. Leave personal details out.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    }
+  ]
+}

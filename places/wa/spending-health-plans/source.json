@@ -1,0 +1,117 @@
+{
+  "covers": "Profit or loss, premiums and claims of the five insurers from 2021 to 2025, how many people were in their Apple Health plans in January 2014 and January 2026, the share of Apple Health money each spent on care in 2024, and what members said in 2025.",
+  "data_through": "2026-01",
+  "leaves_out": "What each insurer spent to run its business or paid its parent company, and profit from Apple Health alone.",
+  "publisher": "Washington Office of the Insurance Commissioner and Health Care Authority",
+  "reports": {
+    "2021": "https://www.insurance.wa.gov/sites/default/files/2024-10/2021-market-information-report.pdf",
+    "2022": "https://www.insurance.wa.gov/sites/default/files/2024-10/2022-market-information-report.pdf",
+    "2023": "https://www.insurance.wa.gov/sites/default/files/2024-10/full-2023-annual-market-report.pdf",
+    "2024": "https://www.insurance.wa.gov/sites/default/files/2024-09/full-market-report.pdf",
+    "2025": "https://www.insurance.wa.gov/sites/default/files/2026-07/2025-market-information-report.pdf",
+    "hospital money": "https://app.leg.wa.gov/rcw/default.aspx?cite=74.60.130",
+    "least spent on care": "https://www.cms.gov/files/document/washington-medicaid-managed-care-medical-loss-ratio-audit-report.pdf",
+    "member survey": "https://www.hca.wa.gov/assets/billers-and-providers/eqr-technical-report-2026.pdf",
+    "members, 2014": "https://www.hca.wa.gov/assets/free-or-low-cost/RegionalAnalysis_20151215.pdf",
+    "members, 2026": "https://www.hca.wa.gov/assets/program/12monthsummary.xlsx",
+    "share spent on care": "https://www.hca.wa.gov/assets/program/mcpar-imc-2024-revised.pdf"
+  },
+  "title": "Insurers that run Apple Health plans",
+  "url": "https://www.insurance.wa.gov/about-us/reports/market-information-reports",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly. The member count is monthly",
+  "measures": {
+    "plan_profit": {
+      "basis": "filed_actual",
+      "definition": "Insurance Commissioner, yearly Market Information Report, from the insurers' own financial statements. Calendar year.",
+      "label": "Profit or loss of the insurers that run Apple Health plans",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Insurance Commissioner, yearly Market Information Report, from the insurers' own financial statements. Calendar year. Whole company, so it includes other insurance the company sells, such as plans on the state's insurance exchange. Net income after all costs and taxes. Below zero is a loss."
+    },
+    "plan_premiums": {
+      "basis": "filed_actual",
+      "definition": "Insurance Commissioner, yearly Market Information Report, from the insurers' own financial statements. Calendar year.",
+      "label": "Premiums of the insurers that run Apple Health plans",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Insurance Commissioner, yearly Market Information Report, from the insurers' own financial statements. Calendar year. Whole company, so it includes other insurance the company sells, such as plans on the state's insurance exchange. Premiums earned."
+    },
+    "plan_wa_premiums": {
+      "basis": "filed_actual",
+      "definition": "Insurance Commissioner, yearly Market Information Report, from the insurers' own financial statements. Calendar year.",
+      "label": "Premiums earned in Washington by the same insurers",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Insurance Commissioner, yearly Market Information Report, from the insurers' own financial statements. Calendar year. Whole company, so it includes other insurance the company sells, such as plans on the state's insurance exchange. Washington business only, all lines. Use with plan_claims."
+    },
+    "plan_claims": {
+      "basis": "filed_actual",
+      "definition": "Insurance Commissioner, yearly Market Information Report, from the insurers' own financial statements. Calendar year.",
+      "label": "Medical claims of the same insurers",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Insurance Commissioner, yearly Market Information Report, from the insurers' own financial statements. Calendar year. Whole company, so it includes other insurance the company sells, such as plans on the state's insurance exchange. Washington business only, all lines. Losses incurred, which is the cost of members' care."
+    },
+    "plan_care_share": {
+      "basis": "filed_actual",
+      "definition": "Health Care Authority, Managed Care Program Annual Report 2024, revised, item D1II.1a. Federal medical loss ratio, as the insurers reported it.",
+      "label": "Share of Apple Health money spent on care",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Health Care Authority, Managed Care Program Annual Report 2024, revised, item D1II.1a. Federal medical loss ratio, as the insurers reported it. Spending on care and on improving care, divided by premiums after taxes and fees. Coordinated Care's figure is for one program only."
+    },
+    "plan_minimum": {
+      "basis": "context",
+      "definition": "Centers for Medicare and Medicaid Services, Washington Medicaid Managed Care Medical Loss Ratio Audit, August 2025, page 10. An insurer below this share pays the difference back to the state.",
+      "label": "Least an insurer must spend on Apple Health care",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Centers for Medicare and Medicaid Services, Washington Medicaid Managed Care Medical Loss Ratio Audit, August 2025, page 10. An insurer below this share pays the difference back to the state. Measured the same way as plan_care_share."
+    },
+    "plan_members": {
+      "basis": "count",
+      "definition": "Health Care Authority enrollment. January of each year. 2014 is from the 2015 Regional Analysis Report, Table 3. 2026 adds every program and county in the 12-month summary.",
+      "label": "People in the five insurers' Apple Health plans",
+      "unit": "people",
+      "record": "services",
+      "topic": "health"
+    },
+    "plan_survey": {
+      "basis": "context",
+      "definition": "Health Care Authority, 2025 External Quality Review technical report, page 124. CAHPS survey of adults in the five plans in 2025.",
+      "label": "What adults in Apple Health plans said about them",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "health"
+    },
+    "plan_survey_us": {
+      "basis": "context",
+      "definition": "Same report. National average for Medicaid plans in 2024, which the report compares with Washington in 2025.",
+      "label": "What adults in Medicaid plans nationwide said about them",
+      "unit": "percent",
+      "record": "spending",
+      "topic": "health"
+    },
+    "plan_hospital_money": {
+      "basis": "enacted_budget",
+      "definition": "RCW 74.60.130(1), amounts for calendar year 2025 from the hospital safety net fund. Leaves out the federal money added to it and the separate program for public hospitals.",
+      "label": "Hospital money the law sends through the insurers",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    }
+  },
+  "records": [
+    "spending",
+    "services"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers insurers that run Apple Health plans.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source health_plans, extract.py."
+}

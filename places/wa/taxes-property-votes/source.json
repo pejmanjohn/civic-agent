@@ -1,0 +1,89 @@
+{
+  "codes": "https://dor.wa.gov/sites/default/files/2022-02/LevyDetailExplan.pdf",
+  "covers": "Every property tax levy in all 39 counties for taxes due in 2015 to 2025, sorted by whether voters had to approve it. Also what the 1% limit and new construction let other levies add, the value of houses and other property, and relief for seniors and people with disabilities.",
+  "data_through": "2025",
+  "leaves_out": "How much voters approved inside a regular levy. Most counties enter such an increase as part of the levy it raised.",
+  "publisher": "Washington State Department of Revenue",
+  "tables": [
+    "https://dor.wa.gov/sites/default/files/2022-03/Table_22_5.xlsx",
+    "https://dor.wa.gov/sites/default/files/2025-10/Table_22_2025.xlsx",
+    "https://dor.wa.gov/sites/default/files/2022-03/Table_18_5.xlsx",
+    "https://dor.wa.gov/sites/default/files/2025-10/Table_18_2025.xlsx"
+  ],
+  "title": "Levy detail: votes, limits and new construction",
+  "url": "https://dor.wa.gov/about/statistics-reports/data-statistics/local-taxing-district-levy-detail",
+  "retrieved": "2026-12-23",
+  "updates": "Once a year, usually in October, for bills due that year",
+  "publications": {
+    "2015": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2015.xlsx",
+    "2016": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2016.xlsx",
+    "2017": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2017.xlsx",
+    "2018": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2018.xlsx",
+    "2019": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2019.xlsx",
+    "2020": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2020.xlsx",
+    "2021": "https://dor.wa.gov/sites/default/files/2022-04/All_County_Levy_Detail_2021.xlsx",
+    "2022": "https://dor.wa.gov/sites/default/files/2022-10/All_County_Levy_Detail_2022.xlsx",
+    "2023": "https://dor.wa.gov/sites/default/files/2023-10/All_County_Levy_Detail_2023.xlsx",
+    "2024": "https://dor.wa.gov/sites/default/files/2025-02/All_County_Levy_Detail_2024.xlsx",
+    "2025": "https://dor.wa.gov/sites/default/files/2025-10/All_County_Levy_Detail_2025.xlsx"
+  },
+  "measures": {
+    "property_tax_by_approval": {
+      "basis": "levy",
+      "definition": "All property tax billed for the year, split by who had to approve it. School levies and bonds, bonds of other local governments, ambulance levies and Sound Transit's tax need a public vote by law.",
+      "label": "Property tax billed, by who approved it",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "All property tax billed for the year, split by who had to approve it. School levies and bonds, bonds of other local governments, ambulance levies and Sound Transit's tax need a public vote by law. Increases voters approved are counted only when the county bills them on their own line, so the amount voters approved is a minimum. In 2024 about $100 million of Seattle's voter-approved increases was entered in its regular levy, so that year is low. The state school tax is set by the Legislature. Other local levies mix amounts set by councils and boards with increases voters approved that the files do not separate."
+    },
+    "property_tax_growth_room": {
+      "basis": "levy",
+      "definition": "For the other local levies in property_tax_by_approval, the amount the yearly 1% allowed for that year and the tax on new construction, as counties reported them to the Department of Revenue.",
+      "label": "What the growth limit let other local levies add",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "For the other local levies in property_tax_by_approval, the amount the yearly 1% allowed for that year and the tax on new construction, as counties reported them to the Department of Revenue. Leaves out levies with no earlier amount on file. Districts may take less than the limit allows."
+    },
+    "fire_tax_above_limit": {
+      "basis": "levy",
+      "definition": "Regular fire and ambulance levies whose limit for that year was above 1%. The Department says the limit is 1% or inflation, whichever is less, unless voters approved an increase.",
+      "label": "Fire and ambulance taxes that voters let grow faster than 1%",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "real_property_value": {
+      "basis": "context",
+      "definition": "Locally assessed real property by use, for taxes due in the year. Values were set the year before. Houses are what the Department calls single family residences.",
+      "label": "Taxable value of land and buildings",
+      "unit": "usd",
+      "record": "about",
+      "topic": "general",
+      "full_definition": "Locally assessed real property by use, for taxes due in the year. Values were set the year before. Houses are what the Department calls single family residences. Leaves out business equipment and property the state assesses."
+    },
+    "senior_relief_households": {
+      "basis": "count",
+      "definition": "Homeowners in the property tax exemption program for seniors and people with disabilities, for taxes due in the year.",
+      "label": "Households with senior or disability property tax relief",
+      "unit": "households",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "senior_relief_saved": {
+      "basis": "levy",
+      "definition": "Total property tax the exemption program saved those homeowners, for taxes due in the year.",
+      "label": "What senior and disability relief saved homeowners",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    }
+  },
+  "records": [
+    "taxes",
+    "about"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers levy detail: votes, limits and new construction.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source property_tax_votes, extract.py."
+}

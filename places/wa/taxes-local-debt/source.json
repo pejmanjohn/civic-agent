@@ -1,0 +1,74 @@
+{
+  "covers": "Long-term debt of state and local governments in all 50 states and the District of Columbia in 2024, and the largest local borrowers in Washington.",
+  "data_through": "2024",
+  "leaves_out": "Pensions and retiree health care. The bureau counts debt in its own way, so its total for the state differs from the one in the state's annual report.",
+  "publisher": "U.S. Census Bureau",
+  "title": "State and local government debt in every state",
+  "url": "https://www.census.gov/data/datasets/2024/econ/local/public-use-datasets.html",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly, about two years later",
+  "publications": {
+    "2024": "https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip"
+  },
+  "measures": {
+    "census_state_debt": {
+      "basis": "filed_actual",
+      "definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year.",
+      "label": "What each state government owes",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year. Counts bonds that are repaid from tolls, tuition and utility bills as well as from taxes. Category is the state."
+    },
+    "census_state_debt_per_person": {
+      "basis": "filed_actual",
+      "definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year.",
+      "label": "What each state government owes per resident",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year. Divided by the Census Bureau's July 2024 population. Counts bonds that are repaid from tolls, tuition and utility bills as well as from taxes. The District of Columbia has no state government."
+    },
+    "census_local_debt": {
+      "basis": "filed_actual",
+      "definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year.",
+      "label": "What local governments owe in each state",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year. Counts bonds that are repaid from tolls, tuition and utility bills as well as from taxes. An estimate from a survey. Category is the state."
+    },
+    "census_local_debt_per_person": {
+      "basis": "filed_actual",
+      "definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year.",
+      "label": "What local governments owe per resident in each state",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year. Divided by the Census Bureau's July 2024 population. Counts bonds that are repaid from tolls, tuition and utility bills as well as from taxes. An estimate from a survey."
+    },
+    "census_local_debt_by_kind": {
+      "basis": "filed_actual",
+      "definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year.",
+      "label": "What Washington's local governments owe, by kind",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year. The sum of what the governments in the survey reported. The survey takes in every large government and a sample of small ones. The rest is the bureau's estimate for those it did not ask."
+    },
+    "census_largest_borrowers": {
+      "basis": "filed_actual",
+      "definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year. As each one reported it.",
+      "label": "The local governments in Washington that owe the most",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Census Bureau, 2024 Annual Survey of State and Local Government Finances, item 49U. Long-term debt at the end of the government's 2024 budget year. As each one reported it. City totals include city-owned power, water and sewer utilities. Part of the local total."
+    }
+  },
+  "records": [
+    "taxes"
+  ],
+  "beside": "Alongside wa/taxes-city-services, this source covers state and local government debt in every state.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source census_debt, extract.py."
+}

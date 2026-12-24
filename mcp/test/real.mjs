@@ -3,28 +3,47 @@ import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { connect } from "./client.mjs";
 
-const source = new DatabaseSync("../build/public-money.db", { readOnly: true });
+const source = new DatabaseSync("../build/wa.db", { readOnly: true });
 const { call, requests } = await connect();
-const spending = { government_id: "city:spokane", measure_id: "sao_spending", period: "2024" };
+const spending = {
+  government_id: "wa/spokane",
+  measure_id: "wa/spending-cities-and-counties/sao_spending",
+  period: "2024",
+};
 const police = { ...spending, category: "Police and sheriff" };
-const tacoma = { ...spending, government_id: "city:tacoma" };
-const seattle = { ...spending, government_id: "city:seattle" };
+const tacoma = { ...spending, government_id: "wa/tacoma" };
+const seattle = { ...spending, government_id: "wa/seattle" };
 const filed = source.prepare(
   "SELECT value FROM figures WHERE government_id=? AND measure_id=? AND category=? AND period=?",
 );
 const value = (k) => filed.get(k.government_id, k.measure_id, k.category ?? "", k.period).value;
 
 for (const [query, gov, measure, category] of [
-  ["Spokane police", "city:spokane", "sao_spending", "Police and sheriff"],
-  ["Spokan polcie", "city:spokane", "sao_spending", "Police and sheriff"],
-  ["Spokane County police", "county:spokane", "sao_spending", "Police and sheriff"],
-  ["Spokane police spending per resident", "city:spokane", "sao_spending", "Police and sheriff"],
-  ["Tacoma spending", "city:tacoma", "sao_spending", ""],
-  ["Seattle population", "city:seattle", "population", ""],
-  ["King County revenue", "county:king", "sao_revenue", ""],
-  ["Sound Transit spending", "special:0987", "sao_spending", ""],
-  ["Washington state operating budget 2025-27", "wa", "operating_total_revised", ""],
-  ["Bellevue property tax", "city:bellevue", "property_tax_own_levy", ""],
+  ["Spokane police", "wa/spokane", "wa/spending-cities-and-counties/sao_spending", "Police and sheriff"],
+  ["Spokan polcie", "wa/spokane", "wa/spending-cities-and-counties/sao_spending", "Police and sheriff"],
+  [
+    "Spokane County police",
+    "wa/spokane-county",
+    "wa/spending-cities-and-counties/sao_spending",
+    "Police and sheriff",
+  ],
+  [
+    "Spokane police spending per resident",
+    "wa/spokane",
+    "wa/spending-cities-and-counties/sao_spending",
+    "Police and sheriff",
+  ],
+  ["Tacoma spending", "wa/tacoma", "wa/spending-cities-and-counties/sao_spending", ""],
+  ["Seattle population", "wa/seattle", "wa/about-population/population", ""],
+  ["King County revenue", "wa/king-county", "wa/spending-cities-and-counties/sao_revenue", ""],
+  [
+    "Sound Transit spending",
+    "wa/districts/sound-transit",
+    "wa/spending-cities-and-counties/sao_spending",
+    "",
+  ],
+  ["Washington state operating budget 2025-27", "wa", "wa/budget-operating/operating_total_revised", ""],
+  ["Bellevue property tax", "wa/bellevue", "wa/taxes-property/property_tax_own_levy", ""],
 ])
   test(query, async () => {
     const r = await call("find_data", { query });
@@ -50,8 +69,8 @@ test("Tacoma's 2015 filing and a reporting break match source notes", async () =
     [{ ...tacoma, period: "2015", category: "Water" }, "likely_error", /rankings and trends/],
     [
       {
-        government_id: "city:aberdeen",
-        measure_id: "sao_revenue",
+        government_id: "wa/aberdeen",
+        measure_id: "wa/spending-cities-and-counties/sao_revenue",
         period: "2019",
         category: "Federal grants and awards",
       },
@@ -68,13 +87,13 @@ test("Tacoma's 2015 filing and a reporting break match source notes", async () =
     assert.match(result.warnings.join(" "), warning);
   }
   const notes = await call("query", {
-    sql: "SELECT * FROM notes WHERE kind='likely_error' AND government_id='city:tacoma' AND period='2015'",
+    sql: "SELECT * FROM notes WHERE kind='likely_error' AND government_id='wa/tacoma' AND period='2015'",
   });
   assert.ok(notes.rows.some((r) => r.category === "Water" && r.note.includes("3.3 billion")));
 });
 test("real data sizes and loopback latency, 5 verified calls each", async () => {
   const amount = value(police);
-  const denominator = value({ ...spending, measure_id: "population" });
+  const denominator = value({ ...spending, measure_id: "wa/about-population/population" });
   const runs = [
     ["find_data", { query: "Spokane police" }, (r) => r.figures[0].category === police.category],
     [
@@ -90,7 +109,7 @@ test("real data sizes and loopback latency, 5 verified calls each", async () => 
     [
       "query",
       {
-        sql: "SELECT sum(value) AS usd FROM figures WHERE measure_id='sao_spending' AND government_id='city:spokane' AND period='2024' AND category='Police and sheriff'",
+        sql: "SELECT sum(value) AS usd FROM figures WHERE measure_id='wa/spending-cities-and-counties/sao_spending' AND government_id='wa/spokane' AND period='2024' AND category='Police and sheriff'",
       },
       (r) => r.rows[0].usd === amount && r.input_basis_status[0].basis === "filed_actual",
     ],

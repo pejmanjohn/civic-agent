@@ -1,0 +1,54 @@
+{
+  "covers": "The median yearly property tax on homes that their owners live in, for Washington and the country, 2015 to 2025.",
+  "data_through": "2025",
+  "leaves_out": "Rented homes, second homes, and 2020, when the Census Bureau did not publish its standard one-year estimates.",
+  "publisher": "U.S. Census Bureau",
+  "title": "American Community Survey, property tax paid by homeowners",
+  "url": "https://data.census.gov/table/ACSDT1Y2025.B25103?g=040XX00US53",
+  "retrieved": "2026-12-23",
+  "updates": "Yearly, in September for the year before",
+  "publications": "https://www2.census.gov/programs-surveys/acs/summary_file/",
+  "measures": {
+    "homeowner_tax": {
+      "basis": "context",
+      "definition": "American Community Survey, one-year estimates. Homes that their owners live in. Half are higher and half are lower. People report the amount themselves. Not adjusted for inflation. Table B25103.",
+      "label": "Property tax the typical Washington homeowner pays",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "housing",
+      "full_definition": "American Community Survey, one-year estimates. Homes that their owners live in. Half are higher and half are lower. People report the amount themselves. Not adjusted for inflation. Table B25103. The margin of error is about 1% either way."
+    },
+    "homeowner_tax_us": {
+      "basis": "context",
+      "definition": "American Community Survey, one-year estimates. Homes that their owners live in. Half are higher and half are lower. People report the amount themselves. Not adjusted for inflation. Table B25103.",
+      "label": "Property tax the typical US homeowner pays",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "housing"
+    },
+    "home_value": {
+      "basis": "context",
+      "definition": "American Community Survey, one-year estimates. Homes that their owners live in. Half are higher and half are lower. People report the amount themselves. Not adjusted for inflation. Table B25077.",
+      "label": "What the typical Washington home is worth",
+      "unit": "usd",
+      "record": "about",
+      "topic": "housing",
+      "full_definition": "American Community Survey, one-year estimates. Homes that their owners live in. Half are higher and half are lower. People report the amount themselves. Not adjusted for inflation. Table B25077. The owner's own estimate."
+    },
+    "home_value_us": {
+      "basis": "context",
+      "definition": "American Community Survey, one-year estimates. Homes that their owners live in. Half are higher and half are lower. People report the amount themselves. Not adjusted for inflation. Table B25077.",
+      "label": "What the typical US home is worth",
+      "unit": "usd",
+      "record": "about",
+      "topic": "housing",
+      "full_definition": "American Community Survey, one-year estimates. Homes that their owners live in. Half are higher and half are lower. People report the amount themselves. Not adjusted for inflation. Table B25077. The owner's own estimate."
+    }
+  },
+  "records": [
+    "taxes",
+    "about"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers american Community Survey, property tax paid by homeowners.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source homeowner_tax, extract.py."
+}

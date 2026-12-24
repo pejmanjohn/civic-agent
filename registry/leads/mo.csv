@@ -1,0 +1,50 @@
+place,record,topic,title,url,updated
+mo,budget,general,Missouri Division of Budget & Planning: State budget office,https://budplan.oa.mo.gov/,
+mo,budget,general,State budget office (Missouri Division of Budget & Planning),https://budplan.oa.mo.gov/,
+mo,meetings,general,Open Meetings,https://data.mo.gov/d/au6r-w9n3,2026-12-24
+mo,results,health,Medicare Supplement Data 2,https://data.mo.gov/d/cncn-9ryw,2026-11-04
+mo,results,health,Missouri Communicable Disease Report (2026),https://data.mo.gov/d/fk75-fa28,2026-12-20
+mo,results,health,Profile of Hospitals,https://data.mo.gov/d/q8me-hzr8,2026-12-03
+mo,results,safety,Missouri Law Enforcement Agencies,https://data.mo.gov/d/cgbu-k38b,2026-12-19
+mo,services,safety,Missouri Fire Departments,https://data.mo.gov/d/gbr4-c765,2026-12-19
+mo,services,schools,CNA Approved School Training Agencies,https://data.mo.gov/d/gpu9-fbb2,2026-10-22
+mo,services,schools,DMH Veterans Provider Enrollment,https://data.mo.gov/d/8zvy-7azn,2026-09-15
+mo,services,schools,Total Number of High School Seniors in Missouri,https://data.mo.gov/d/8yaf-xv66,2026-12-24
+mo,spending,general,2024 State Expenditures,https://data.mo.gov/d/5inf-tn5a,2024-09-26
+mo,spending,general,2025 State Expenditures,https://data.mo.gov/d/fzgp-ixr3,2025-07-01
+mo,spending,general,2026 State Expenditures,https://data.mo.gov/d/gndj-tfr3,2026-07-14
+mo,spending,general,State Auditor: Municipal and special district financial reports,https://auditor.mo.gov/local-government-forms-and-reports,
+mo/columbia,results,safety,Crimes public,https://www.arcgis.com/home/item.html?id=1ecc7a409f0149ababd9d94b77b9f0b3,2026-11-19
+mo/columbia,results,water,Stormwater BMP Owner Inspection Survey,https://www.arcgis.com/home/item.html?id=b77050b9018340a192973991005329fc,2026-10-19
+mo/columbia,results,water,Water Bodies,https://www.arcgis.com/home/item.html?id=a467081f7c5c42508dd3e1577e5d3629,2025-06-12
+mo/columbia,results,water,Water Meter Change Progress,https://www.arcgis.com/home/item.html?id=79f8ef00a4a14a9b9577100a23e88f01,2024-07-30
+mo/columbia,services,roads,"CATSO for Columbia, MO",https://www.arcgis.com/home/item.html?id=cb1cf7d25ab64e61bdcd5b6a836ba17e,2025-11-24
+mo/columbia,services,roads,Parking meter public,https://www.arcgis.com/home/item.html?id=6a1aefaaf99f4da9acc6343af5ecd4a9,2026-11-10
+mo/columbia,services,roads,Parking public,https://www.arcgis.com/home/item.html?id=487e921b21da45eaa76cf91e5f8e3f5c,2026-11-10
+mo/kansas-city,budget,general,FY 2023-2024 Line Item Budget,https://data.kcmo.org/d/rgpj-fr97,2023-02-13
+mo/kansas-city,budget,general,FY 2023-2024 Line Item Budget - Expenditures,https://data.kcmo.org/d/ygzn-3xmu,2023-04-12
+mo/kansas-city,budget,general,FY 2023-2024 Line Item Budget - Revenue,https://data.kcmo.org/d/rv2u-bdnp,2023-04-12
+mo/kansas-city,officials,general,City Council Districts Shapefile - Effective 2023,https://data.kcmo.org/d/5qar-bf4m,2025-04-03
+mo/kansas-city,payments,general,List of KCMO City Contracts,https://data.kcmo.org/d/c46m-hv6s,2023-11-10
+mo/kansas-city,results,health,COVID-19 Case & Death Trends by Date,https://data.kcmo.org/d/nfta-sjx6,2022-12-08
+mo/kansas-city,results,health,COVID-19 Data by ZIP Code,https://data.kcmo.org/d/374j-h7xt,2022-12-08
+mo/kansas-city,results,safety,911 Calls For Service,https://data.kcmo.org/d/4cef-rqti,2026-12-07
+mo/kansas-city,results,safety,City Crime Monthly,https://data.kcmo.org/d/wvm2-yavt,2026-12-07
+mo/kansas-city,results,safety,KCPD Crime Data 2026,https://data.kcmo.org/d/f7wj-ckmw,2026-12-21
+mo/kansas-city,results,water,2022 Kansas City Energy and Water Consumption Benchmarking for Community-Wide Buildings,https://data.kcmo.org/d/eys4-sd8d,2024-07-31
+mo/kansas-city,results,water,2023 Kansas City Energy and Water Consumption Benchmarking for City Buildings,https://data.kcmo.org/d/8ygr-6znk,2025-04-01
+mo/kansas-city,results,water,2023 Kansas City Energy and Water Consumption Benchmarking for Community Buildings,https://data.kcmo.org/d/p92b-cm6v,2025-04-01
+mo/kansas-city,services,general,311 Call Center Reported Issues,https://data.kcmo.org/d/d4px-6rwg,2026-12-21
+mo/kansas-city,services,general,311 Call Center Service Requests: 2007 - March 2021,https://data.kcmo.org/d/7at3-sxhp,2022-03-12
+mo/kansas-city,services,general,311 Monthly Call Volume,https://data.kcmo.org/d/wipe-x8yq,2026-05-04
+mo/kansas-city,services,housing,Business License Holders,https://data.kcmo.org/d/pnm4-68wg,2026-01-15
+mo/kansas-city,services,housing,CPD Permits - Status Change Dataset,https://data.kcmo.org/d/6h9j-mu65,2024-10-11
+mo/kansas-city,services,housing,Permits - CPD Dataset,https://data.kcmo.org/d/ntw8-aacc,2025-05-09
+mo/kansas-city,services,roads,Citizen Satisfaction with On-Street Bicycle Infrastructure,https://data.kcmo.org/d/8vxb-7f2r,2023-11-14
+mo/kansas-city,services,roads,Kansas City Road Casualties,https://data.kcmo.org/d/62pj-bjfw,2025-12-09
+mo/kansas-city,services,roads,Off Street Parking,https://data.kcmo.org/d/h52f-6dpi,2023-08-18
+mo/kansas-city,services,schools,Land Bank and Homesteading Authority Data,https://data.kcmo.org/d/4257-6mtc,2026-09-21
+mo/kansas-city,services,schools,Land Bank and Kansas City Missouri Homesteading Authority Data,https://data.kcmo.org/d/2ebw-sp7f,2025-07-29
+mo/kansas-city,spending,general,Vendor Payments Calendar Year 2023,https://data.kcmo.org/d/4fvj-uyvc,2025-10-08
+mo/kansas-city,spending,general,Vendor Payments Calendar Year 2025,https://data.kcmo.org/d/u8bc-eqh2,2026-03-19
+mo/kansas-city,spending,general,Vendor Payments Calendar Year 2026,https://data.kcmo.org/d/w3zd-mhbv,2026-12-24

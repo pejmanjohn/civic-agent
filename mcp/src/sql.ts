@@ -6,7 +6,14 @@ import { Budget, exact, unquote } from "./slices";
 import { suggestions } from "./suggestions";
 import { invalidPeriod, sqlConflict } from "./comparability";
 export { dictionary } from "./plan";
-export const queryInput = z.strictObject({ sql: z.string().trim().min(1).max(2400) });
+export const queryInput = z.strictObject({
+  state: z
+    .string()
+    .regex(/^[a-z]{2}$/)
+    .optional()
+    .describe("State database, such as wa. Defaults to wa."),
+  sql: z.string().trim().min(1).max(2400),
+});
 const rules =
   "Match measure, basis, category and period type. Separate partial periods. Empty category is the total. Check notes by government_id, measure_id, category and period. Exclude likely_error from rankings and trends. Check series_break before inferring change. Use compare for checks and matching counts.";
 // Replace only whole, equivalent query shapes. Summing a stored row count works for
@@ -69,7 +76,15 @@ function summary(tokens: string[]) {
   return tokens;
 }
 
-export async function query(db: D1Database, sql: string, limit: RateLimit, large: RateLimit, key: string) {
+export async function query(
+  db: D1Database,
+  sql: string,
+  limit: RateLimit,
+  large: RateLimit,
+  key: string,
+  state = "wa",
+) {
+  if (state === "us") throw new UserError("Use get_figures or rank for national measures.");
   const tokens = tokenize(sql);
   // Only flatten the exact vendor ranking form. An arbitrary outer filter could
   // force a scan of every annual vendor, even with an indexed inner ORDER BY.
@@ -137,7 +152,7 @@ export async function query(db: D1Database, sql: string, limit: RateLimit, large
     if (meta.some((m) => m.invalid || (m.fall_test && start !== end)))
       throw new UserError("These input years cannot be compared. Use get_figures to read the notes.");
     for (const measure_id of ids) {
-      if (!/^(fbi_|(city_)?median_household_income)/.test(measure_id)) continue;
+      if (!/^(fbi_|(city_)?median_household_income)/.test(measure_id.split("/").at(-1)!)) continue;
       const reason = invalidPeriod(
         { measure_id, period: start, government_id: "wa", category: "", status: "final" },
         start,
@@ -180,7 +195,7 @@ export async function query(db: D1Database, sql: string, limit: RateLimit, large
   const fixedVendor = filter ? unquote(filter) : undefined;
   const names = new Set<string>();
   const recipient = (row: Record<string, unknown>) =>
-    (row.measure_id ?? measure) === "state_payments_vendor"
+    (row.measure_id ?? measure) === "wa/payments/state_payments_vendor"
       ? row.category
       : (row.vendor ?? fixedVendor ?? row.raw_vendor);
   const recipients = result[0].results
@@ -192,7 +207,7 @@ export async function query(db: D1Database, sql: string, limit: RateLimit, large
     const id = row.government_id ?? gov;
     const vendor = recipient(row);
     const source = row.source_id ?? sourceId;
-    let page = payments ? pages.source("state_payments") : pages.government("wa");
+    let page = payments ? pages.source(state + "/payments") : pages.government(state);
     if (typeof source === "string") page = pages.source(source);
     if (typeof id === "string") page = pages.government(id);
     if (typeof vendor === "string") page = pages.vendor(vendor, paths.get(vendor));

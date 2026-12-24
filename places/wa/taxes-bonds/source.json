@@ -1,0 +1,131 @@
+{
+  "covers": "What state bonds paid for, bonds approved and sold, and what the state owes for retiree health care, legal claims and injured workers.",
+  "data_through": "2026-06-30",
+  "leaves_out": "Debt of cities, counties, school districts and other local governments. The Treasurer's totals leave out college bonds, bond premiums and most leases, so they are smaller than the debt in the annual report.",
+  "publisher": "Washington State Treasurer and Office of Financial Management",
+  "title": "State Treasurer's debt analysis and the state's annual report",
+  "url": "https://tre.wa.gov/financing-and-debt/state-debt-information/state-financial-statements-forecasts-and-reports",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly",
+  "publications": {
+    "2026a": "https://tre.wa.gov/sites/default/files/2025-08/2026a_-_bond_sale_summary_-_final.pdf",
+    "2026b": "https://tre.wa.gov/sites/default/files/2025-08/2026b_-_bond_sale_summary_-_final.pdf",
+    "2026c": "https://tre.wa.gov/sites/default/files/2026-02/2026c_-_bond_sale_summary_-_final.pdf",
+    "2026d": "https://tre.wa.gov/sites/default/files/2026-02/2026d_-_bond_sale_summary_-_final.pdf",
+    "2026e": "https://tre.wa.gov/sites/default/files/2026-06/2026e_-_bond_sale_summary_-_final.pdf",
+    "2026f": "https://tre.wa.gov/sites/default/files/2026-06/2026f_-_bond_sale_summary_-_final.pdf",
+    "2026t": "https://tre.wa.gov/sites/default/files/2025-08/2026t_-_bond_sale_summary_-_final.pdf",
+    "2026t-2": "https://tre.wa.gov/sites/default/files/2026-02/2026t-2_-_bond_sale_summary_-_final.pdf",
+    "2026t-3": "https://tre.wa.gov/sites/default/files/2026-06/2026t-3_-_bond_sale_summary_-_final.pdf",
+    "analysis": "https://tre.wa.gov/sites/default/files/2026-01/Debt%20and%20Credit%20Analysis%20-%20FY%202026%20-%20Web%20-%20vFinal_0.pdf",
+    "annual report": "https://ofm.wa.gov/wp-content/uploads/2026/12/2026_ACFR_State_of_Washington.pdf"
+  },
+  "measures": {
+    "debt_principal_by_use": {
+      "basis": "filed_actual",
+      "definition": "State Treasurer, 2026 Debt and Credit Analysis, Figure 2.2. Principal on June 30. Leaves out bonds that colleges repay from their own income, bond premiums, office leases and software.",
+      "label": "What the state borrowed for, still to be repaid",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "State Treasurer, 2026 Debt and Credit Analysis, Figure 2.2. Principal on June 30. Leaves out bonds that colleges repay from their own income, bond premiums, office leases and software. Do not add years, and do not compare with debt_total."
+    },
+    "debt_bonds_approved": {
+      "basis": "enacted_budget",
+      "definition": "State Treasurer, 2026 Debt and Credit Analysis, Figure 5.1. New appropriations paid with bonds, by two-year budget. Approved, not yet spent or borrowed. Roads are not included.",
+      "label": "Bonds approved for the capital budget, by what they pay for",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "State Treasurer, 2026 Debt and Credit Analysis, Figure 5.1. New appropriations paid with bonds, by two-year budget. Approved, not yet spent or borrowed. Roads are not included. Local projects such as housing, clinics and water systems are in the first group."
+    },
+    "debt_share_of_revenue": {
+      "basis": "context",
+      "definition": "State Treasurer, 2026 Debt and Credit Analysis, pages 5 and 20. Bonds repaid from the main account only. 2002 was the highest year.",
+      "label": "Payments on capital budget bonds as a share of general state revenue",
+      "unit": "percent",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "school_bonds_guaranteed": {
+      "basis": "context",
+      "definition": "State Treasurer, 2026 Debt and Credit Analysis, Figure 10.2. Principal on June 30. The districts owe this. It is not state debt.",
+      "label": "School district bonds the state guarantees",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_new_bonds": {
+      "basis": "filed_actual",
+      "definition": "State Treasurer's bond sale summaries, final amounts by delivery date. Leaves out refinancing. New bonds plus refinancing match the general obligation bonds issued in Note 7.G of the annual report.",
+      "label": "New state bonds by the month the money arrived",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_premiums": {
+      "basis": "filed_actual",
+      "definition": "Annual financial report for the year ended June 30, 2026, Note 7.G. What lenders paid above the face value of bonds and certificates in return for higher interest. Part of debt_total.",
+      "label": "Bond premiums counted in state debt",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_approved_not_borrowed": {
+      "basis": "filed_actual",
+      "definition": "Annual financial report for the year ended June 30, 2026, Note 7.A. General obligation bonds authorized but unissued on June 30.",
+      "label": "Bonds lawmakers approved that the state has not sold",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "debt_room": {
+      "basis": "forecast",
+      "definition": "Annual financial report for the year ended June 30, 2026, Schedule 11, from the Treasurer's December 12, 2025 certification.",
+      "label": "Room left under the debt limit, as new bonds",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Annual financial report for the year ended June 30, 2026, Schedule 11, from the Treasurer's December 12, 2025 certification. The most the state could have borrowed under the limit on June 30, 2025, if it borrowed all at once. Later borrowing is not counted."
+    },
+    "retiree_health_owed": {
+      "basis": "filed_actual",
+      "definition": "Annual financial report for the year ended June 30, 2026, schedule of changes in total OPEB liability, by measurement date. An estimate in today's dollars.",
+      "label": "Cost of future help with retirees' health insurance",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general",
+      "full_definition": "Annual financial report for the year ended June 30, 2026, schedule of changes in total OPEB liability, by measurement date. An estimate in today's dollars. Nothing is set aside, and the Legislature can change the benefit."
+    },
+    "retiree_health_paid": {
+      "basis": "filed_actual",
+      "definition": "Annual financial report for the year ended June 30, 2026, same schedule, benefit payments in the year before the measurement date.",
+      "label": "Paid toward retirees' health insurance",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    },
+    "legal_claims_owed": {
+      "basis": "filed_actual",
+      "definition": "Annual financial report for the year ended June 30, 2026, Note 7.G, claims and judgments payable, governmental activities. An estimate that includes claims not yet filed.",
+      "label": "Estimated cost of claims against the state",
+      "unit": "usd",
+      "record": "lawsuits",
+      "topic": "general"
+    },
+    "injured_worker_raises_owed": {
+      "basis": "filed_actual",
+      "definition": "Annual financial report for the year ended June 30, 2026, Note 7.E. By law these are paid from premiums as they come due. The rest of what injured workers are owed is covered by investments.",
+      "label": "Future cost of living raises for injured workers, not set aside",
+      "unit": "usd",
+      "record": "taxes",
+      "topic": "general"
+    }
+  },
+  "records": [
+    "taxes",
+    "lawsuits"
+  ],
+  "beside": "Alongside wa/taxes-local-debt, this source covers state Treasurer's debt analysis and the state's annual report.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source state_debt_detail, extract.py."
+}

@@ -1,0 +1,64 @@
+---
+/* Every source behind the site. */
+import AskAI from '../../../components/AskAI.astro';
+import QA from '../../../components/QA.astro';
+import { source, sources } from '../../../data.ts';
+import Page from '../../../layouts/Page.astro';
+import { dateWords, words } from '../../../lib/format.ts';
+import { GROUPS, about, reach, spanWords } from '../../../lib/source-words.ts';
+const all = sources(), count = words(all.length, 'count'), copied = dateWords(all.map((s) => s.retrieved_at).sort().at(-1)!);
+const id = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<Page title="Where the numbers come from" path="/wa/sources" description={`Every number on this site comes from one of ${count} official sources. See what each one covers, how far back it goes, what it leaves out and where to check it yourself.`}>
+  <div class="wrap top">
+    <QA as="h1" size="big" question="Where do these numbers come from?" answer={[{ text: count, n: true }, { text: ' official sources. You can open every one and check us.' }]} />
+    <div class="split under">
+      <p class="dek">We copy the records that governments publish about themselves. Then we add them up again and compare our totals with the ones they print. When a figure is missing, we leave it out. We do not estimate it.</p>
+      <nav aria-label="On this page"><ul>{GROUPS.map((g) => <li><a href={`#${id(g.name)}`}>{g.name}</a></li>)}</ul></nav>
+    </div>
+  </div>
+  {GROUPS.map((g) => (
+    <section class="wrap group" id={id(g.name)} aria-labelledby={`${id(g.name)}-h`}>
+      <h2 class="qa m" id={`${id(g.name)}-h`}><span class="a">{g.name}</span></h2>
+      <ul class="rows">
+        {g.ids.map(source).map((s) => (
+          <li>
+            <div><h3><a href={`/${s.id}`}>{s.title}</a></h3><p class="note">{s.publisher}</p></div>
+            <p>{about(s.id).what}</p>
+            <p class="when">{spanWords(reach(s)) ?? `Through ${dateWords(s.data_through)}`}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <section class="field" aria-labelledby="rules-h">
+    <div class="wrap split">
+      <h2 class="qa l" id="rules-h"><span class="q">How do we keep them straight?</span> <span class="a">We never mix one kind of number with another.</span></h2>
+      <dl class="rows facts">
+        <div><dt>A budget</dt><dd>What lawmakers allow an agency to spend. It is a plan.</dd></div>
+        <div><dt>Actual spending</dt><dd>What was spent, reported after the year ended.</dd></div>
+        <div><dt>A payment</dt><dd>One check or transfer to someone. Most state spending is not in the state's checkbook.</dd></div>
+        <div><dt>A forecast</dt><dd>What someone expects. It changes a few times a year.</dd></div>
+        <div><dt>Years</dt><dd>The state's year runs from July through June and is named for the year it ends, so FY2026 ended in June 2026. Schools run from September through August. Most cities and counties use the calendar year.</dd></div>
+        <div><dt>Copied</dt><dd>We last copied these sources on {copied}. Newer figures may be out.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <AskAI questions={['What sources do you have for police spending, and what does each one leave out?', 'Which figures about Spokane have a warning attached, and why?', 'What is the difference between the state budget, state spending and the state checkbook?']} />
+</Page>
+<style>
+  .top { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  .top :global(.qa) { max-width: 20em; }
+  .under { margin-top: 24px; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  nav a { display: inline-block; padding-block: 4px; font-weight: 700; font-size: 16px; }
+  .group { padding-top: var(--gap); scroll-margin-top: 0; }
+  .group .rows { margin-top: 16px; border-top: 5px solid var(--ink); }
+  .group li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 2fr); gap: 6px 32px; padding-block: 16px; }
+  .group li:first-child { border-top: 0; }
+  h3 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+  .when { font-size: 15px; text-align: right; }
+  .field { margin-top: var(--gap); }
+  .field .facts { font-size: 16px; }
+  @media (max-width: 960px) { .group li { grid-template-columns: minmax(0, 1fr); } .when { text-align: left; color: var(--ink-2); } }
+</style>

@@ -1,0 +1,66 @@
+{
+  "title": "What the government collected, spent and owed",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/data/datasets/2024/econ/local/public-use-datasets.html",
+  "records": [
+    "spending",
+    "taxes"
+  ],
+  "covers": "Finances for 2017, 2022 and the 2024 survey, before adjusting for inflation. FY2022 covers Seattle through December 2021 and its schools through August 2022. Census checks statewide figures. It has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
+  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. Missing figures or closing dates stay out. Estimates include amounts Census filled in. No local error range. In 2022 Census removed insurance funds from income and spending and excluded some debt issued for others.",
+  "beside": "This covers the whole government. See spending-schools for school accounts and services-government-jobs for March payroll.",
+  "retrieved": "2026-12-24",
+  "updates": "Yearly, about two years after the year shown.",
+  "next": "2027-07-31",
+  "license": "public record",
+  "measures": {
+    "spending": {
+      "record": "spending",
+      "label": "Spending",
+      "definition": "Includes buildings and interest. Count aid to other governments once. A separate district may run schools, fire or water. Local figures for 2017 omit pension funds.",
+      "unit": "usd",
+      "basis": "filed_actual"
+    },
+    "revenue": {
+      "record": "taxes",
+      "label": "Money in",
+      "definition": "Excludes borrowing. Sales tax covers specific goods and gross receipts too. Fees include utility bills. Everything else includes other taxes, investments and money from local governments.",
+      "unit": "usd",
+      "basis": "filed_actual"
+    },
+    "debt": {
+      "record": "taxes",
+      "label": "Debt at year end",
+      "definition": "Long-term and short-term borrowing still owed. Includes utility debt. Excludes future pension payments. A drop in 2022 can reflect a change in which debts Census counts.",
+      "unit": "usd",
+      "basis": "filed_actual"
+    },
+    "capital": {
+      "record": "spending",
+      "label": "Buildings, equipment and land",
+      "definition": "Part of spending. Buying one fire engine or replacing a school can make one year look unusually high. Do not add this to the total again.",
+      "unit": "usd",
+      "basis": "filed_actual"
+    },
+    "borrowed": {
+      "record": "taxes",
+      "label": "Long-term debt issued",
+      "definition": "New long-term borrowing during the year. It can replace older debt. It does not count as income.",
+      "unit": "usd",
+      "basis": "filed_actual"
+    },
+    "estimated_share": {
+      "record": "spending",
+      "label": "Share Census estimated",
+      "definition": "Percent of the named total that Census filled in. Above 50% means most was estimated. Count negative items at their size before subtracting. Shown for totals with flagged items and a measurable base.",
+      "unit": "percent",
+      "basis": "context"
+    }
+  },
+  "files": {
+    "name": "figures.zip",
+    "size": 16001246,
+    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/spending-governments.zip",
+    "sha256": "1af3fb62f300c12caf8de3ab273f00977f913412ad6b628fcdd7b18e88b12459"
+  }
+}

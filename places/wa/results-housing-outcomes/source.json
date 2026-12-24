@@ -1,0 +1,74 @@
+{
+  "covers": "System Performance Measures for the six areas that report for Washington, in federal years that run from October to September. FY2018 to FY2024.",
+  "data_through": "2024-09-30",
+  "leaves_out": "People who never come to a program. Each area counts a person once, so someone served in two areas counts twice. Prevention and intake programs are not in the exits.",
+  "publisher": "U.S. Department of Housing and Urban Development",
+  "title": "People entering and leaving homeless programs",
+  "url": "https://files.hudexchange.info/resources/documents/System-Performance-Measures-Data-Since-FY-2015.xlsx",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "measures": {
+    "homeless_first_time": {
+      "basis": "count",
+      "definition": "HUD System Performance Measure 5.2. People who entered emergency shelter, safe haven, transitional or permanent housing with no record in those programs in the 24 months before.",
+      "label": "People who came into homeless programs for the first time",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness",
+      "full_definition": "HUD System Performance Measure 5.2. People who entered emergency shelter, safe haven, transitional or permanent housing with no record in those programs in the 24 months before. Federal years run October to September. Counted once in each of six areas, then added. Not everyone who becomes homeless enters a program."
+    },
+    "homeless_left_programs": {
+      "basis": "count",
+      "definition": "HUD measure 7b.1. People who left emergency shelter, safe haven, transitional housing or rapid rehousing, or other permanent housing before moving in. Federal years.",
+      "label": "People who left shelters and short-term housing programs",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_left_for_housing": {
+      "basis": "count",
+      "definition": "HUD measure 7b.1, exits to a permanent destination, such as a rental, a subsidized home or living with family for good. Leaves out prevention, intake and street outreach. Federal years.",
+      "label": "People who left those programs for permanent housing",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_housed_earlier": {
+      "basis": "count",
+      "definition": "HUD measure 2, all project types with street outreach. The group followed to see who came back.",
+      "label": "People who had left for permanent housing two years before",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_returned": {
+      "basis": "count",
+      "definition": "HUD measure 2. Of the group above, those with a new record in a homeless program within 24 months. Someone who becomes homeless again but uses no program, or moves to another area, is missed.",
+      "label": "People back in a homeless program within two years",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_lasting_homes": {
+      "basis": "count",
+      "definition": "HUD measure 7b.2. People in permanent housing programs other than rapid rehousing, mostly permanent supportive housing, who stayed or left during the year.",
+      "label": "People in long-term housing programs",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    },
+    "homeless_lasting_homes_kept": {
+      "basis": "count",
+      "definition": "HUD measure 7b.2. Of the group above, those who stayed or left for another permanent home.",
+      "label": "People who kept a home through those programs",
+      "unit": "people",
+      "record": "results",
+      "topic": "homelessness"
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers people entering and leaving homeless programs.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source homeless_flow, extract.py."
+}

@@ -1,0 +1,3 @@
+id,name,kind,county,population,population_year,lat,lon,website,census_id,geoid,nces_id,function,active,aka
+dc,District of Columbia,state,,702250,2024,+38.9042429,-077.0165243,https://dc.gov/,124214,11,,City,Y,
+dc/districts/washington-metropolitan-area-transit-authority,Washington Metropolitan Area Transit Authority,district,,,,,,http://www.wmata.com/,144431,,,Public Mass Transit Utility,Y,

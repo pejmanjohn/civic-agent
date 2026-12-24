@@ -22,7 +22,7 @@ test("school year enrollment", async () => {
   assert.equal((await call("get_figures", { ...school, per: "student" })).usd_per, 12000);
 });
 test("notes stay attached and comparisons warn about breaks and likely errors", async () => {
-  const a = { ...spokane, government_id: "city:tacoma", period: "2023" };
+  const a = { ...spokane, government_id: "wa/tacoma", period: "2023" };
   const figure = await call("get_figures", a);
   assert.equal(figure.value, 5000000);
   assert.deepEqual(figure.notes.map((n) => n.kind).sort(), ["context", "likely_error"]);
@@ -54,7 +54,7 @@ for (const [name, second, error, per, first = spokane] of [
   ["partial versus full", { period: "2025" }, /partial and full.*Try/],
   [
     "different partial cutoffs",
-    { government_id: "city:tacoma" },
+    { government_id: "wa/tacoma" },
     /different points.*Choose/,
     undefined,
     { ...spokane, period: "2025" },
@@ -62,7 +62,7 @@ for (const [name, second, error, per, first = spokane] of [
   ["category", { category: "Police" }, /category differs.*Try/],
   [
     "missing population with earlier year present",
-    { government_id: "city:walla-walla" },
+    { government_id: "wa/walla-walla" },
     /resident count.*Omit/,
     "resident",
   ],

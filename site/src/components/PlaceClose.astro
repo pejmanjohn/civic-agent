@@ -18,7 +18,7 @@ const used = sources.map(source), from = used.map((s) => `${s.title}, data throu
     <div>
       <h2 class="qa m"><span class="a">What it leaves out</span></h2>
       <ul class="rows">{leavesOut.map((t) => <li set:html={rich(t)} />)}</ul>
-      <p class="from">{used.length > 1 ? 'Sources' : 'Source'}: {used.map((s, i) => <>{i > 0 && ', '}<a href={`/sources/${s.id}`}>{s.title}</a></>)}.</p>
+      <p class="from">{used.length > 1 ? 'Sources' : 'Source'}: {used.map((s, i) => <>{i > 0 && ', '}<a href={`/${s.id}`}>{s.title}</a></>)}.</p>
       <Correct path={path} />
     </div>
     <Quote text={`${quote} ${used.length > 1 ? 'Sources' : 'Source'}: ${from}. Worked out by ${site.name}: ${site.address}${path}`} />

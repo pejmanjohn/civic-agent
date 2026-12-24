@@ -1,0 +1,80 @@
+{
+  "covers": "US household survey. Includes crimes unknown to police, attempts and threats. Both survey versions ran in 2024. Their estimates are not comparable. Rates count incidents per 1,000.",
+  "data_through": "2025",
+  "leaves_out": "No Washington estimates, homicide or victims under 12. The preliminary 2025 release omits reporting shares and personal theft. The original survey dashboard and annual report use all victimizations in the reporting denominator.",
+  "publisher": "US Bureau of Justice Statistics",
+  "title": "National Crime Victimization Survey",
+  "url": "https://ncvs.bjs.ojp.gov/",
+  "retrieved": "2026-12-23",
+  "updates": "Annual",
+  "publications": {
+    "legacy_tables": "https://bjs.ojp.gov/document/cv24.zip",
+    "person_percent": "https://ncvs.bjs.ojp.gov/data/custom-graphics/person/reportingtothepolice_all.csv",
+    "person_rate": "https://ncvs.bjs.ojp.gov/data/custom-graphics/person/all_all.csv",
+    "preliminary": "https://bjs.ojp.gov/document/pvencvs25.zip",
+    "property_percent": "https://ncvs.bjs.ojp.gov/data/custom-graphics/property/reportingtothepolice_all.csv",
+    "property_rate": "https://ncvs.bjs.ojp.gov/data/custom-graphics/property/all_all.csv",
+    "redesign": "https://bjs.ojp.gov/document/verncvsi24.zip"
+  },
+  "measures": {
+    "ncvs_us_reported": {
+      "basis": "context",
+      "definition": "Percent of victimizations of each type that police learned about, according to respondents. Includes reports made by other people. Includes cases with unknown reporting status in the denominator.",
+      "label": "US victimizations reported to police, original survey",
+      "unit": "percent",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Percent of victimizations of each type that police learned about, according to respondents. Includes reports made by other people. Includes cases with unknown reporting status in the denominator. 1993 to 2024. Property crime excludes vandalism. Do not combine survey versions or add overlapping categories."
+    },
+    "ncvs_us_person_rate": {
+      "basis": "context",
+      "definition": "Victimizations per 1,000 US residents age 12 or older, including unreported incidents. Violent crime excludes homicide and personal theft. A person can experience more than one crime. 1993 to 2024.",
+      "label": "US personal victimizations per 1,000 people age 12 and older, original survey",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Victimizations per 1,000 US residents age 12 or older, including unreported incidents. Violent crime excludes homicide and personal theft. A person can experience more than one crime. 1993 to 2024. Property crime excludes vandalism. Do not combine survey versions or add overlapping categories."
+    },
+    "ncvs_us_property_rate": {
+      "basis": "context",
+      "definition": "Victimizations per 1,000 US households, including unreported incidents. A household can experience more than one crime. 1993 to 2024. Property crime excludes vandalism.",
+      "label": "US property victimizations per 1,000 households, original survey",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Victimizations per 1,000 US households, including unreported incidents. A household can experience more than one crime. 1993 to 2024. Property crime excludes vandalism. Do not combine survey versions or add overlapping categories."
+    },
+    "ncvs_us_reported_redesign": {
+      "basis": "context",
+      "definition": "Percent of victimizations of each type that police learned about, according to respondents. Includes reports made by other people. Excludes cases where reporting status was missing or unknown.",
+      "label": "US victimizations reported to police, redesigned survey",
+      "unit": "percent",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Percent of victimizations of each type that police learned about, according to respondents. Includes reports made by other people. Excludes cases where reporting status was missing or unknown. From 2024. Property crime includes vandalism. Rates for 2025 are preliminary. Do not combine survey versions or add overlapping categories."
+    },
+    "ncvs_us_person_rate_redesign": {
+      "basis": "context",
+      "definition": "Victimizations per 1,000 US residents age 12 or older, including unreported incidents. Violent crime excludes homicide and personal theft. A person can experience more than one crime. From 2024.",
+      "label": "US personal victimizations per 1,000 people age 12 and older, redesigned survey",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Victimizations per 1,000 US residents age 12 or older, including unreported incidents. Violent crime excludes homicide and personal theft. A person can experience more than one crime. From 2024. Property crime includes vandalism. Rates for 2025 are preliminary. Do not combine survey versions or add overlapping categories."
+    },
+    "ncvs_us_property_rate_redesign": {
+      "basis": "context",
+      "definition": "Victimizations per 1,000 US households, including unreported incidents. A household can experience more than one crime. From 2024. Property crime includes vandalism. Rates for 2025 are preliminary.",
+      "label": "US property victimizations per 1,000 households, redesigned survey",
+      "unit": "offenses",
+      "record": "results",
+      "topic": "safety",
+      "full_definition": "Victimizations per 1,000 US households, including unreported incidents. A household can experience more than one crime. From 2024. Property crime includes vandalism. Rates for 2025 are preliminary. Do not combine survey versions or add overlapping categories."
+    }
+  },
+  "records": [
+    "results"
+  ],
+  "beside": "Alongside wa/results-children-in-care, this source covers national Crime Victimization Survey.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source crime_survey, extract.py."
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "category": "Violent crime",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Rape or sexual assault",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Robbery",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Aggravated assault",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Simple assault",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Violent crime excluding simple assault",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Personal theft",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Personal theft",
+    "kind": "other",
+    "note": "BJS flags this estimate for caution because of limited precision.",
+    "period": "2020",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Personal theft",
+    "kind": "other",
+    "note": "BJS flags this estimate for caution because of limited precision.",
+    "period": "2021",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Violent crime",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_person_rate"
+  },
+  {
+    "category": "Rape or sexual assault",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_person_rate"
+  },
+  {
+    "category": "Robbery",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_person_rate"
+  },
+  {
+    "category": "Aggravated assault",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_person_rate"
+  },
+  {
+    "category": "Simple assault",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_person_rate"
+  },
+  {
+    "category": "Violent crime excluding simple assault",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_person_rate"
+  },
+  {
+    "category": "Personal theft",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_person_rate"
+  },
+  {
+    "category": "Property crime",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Burglary or trespassing",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Motor vehicle theft",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Other theft",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Burglary",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Trespassing",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_reported"
+  },
+  {
+    "category": "Property crime",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_property_rate"
+  },
+  {
+    "category": "Burglary or trespassing",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_property_rate"
+  },
+  {
+    "category": "Motor vehicle theft",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_property_rate"
+  },
+  {
+    "category": "Other theft",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_property_rate"
+  },
+  {
+    "category": "Burglary",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_property_rate"
+  },
+  {
+    "category": "Trespassing",
+    "kind": "moved",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006",
+    "place": "wa",
+    "measure": "ncvs_us_property_rate"
+  }
+]

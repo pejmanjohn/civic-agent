@@ -1,0 +1,56 @@
+{
+  "covers": "The hourly rate the state pays the employer of home caregivers, caregivers' base pay in January 2026, and the monthly cost of six kinds of long-term care.",
+  "data_through": "FY2027",
+  "leaves_out": "What the employer really spent, and the care needs of people in each setting. People in nursing homes usually need more care.",
+  "publisher": "Washington Department of Social and Health Services",
+  "reports": {
+    "monthly costs": "https://www.dshs.wa.gov/sites/default/files/2026-09/Briefing%20Book%207-15-26.pdf",
+    "rates": "https://www.dshs.wa.gov/sites/default/files/ALTSA/stakeholders/documents/CDE/Briefing%20Book%208-30-2024.pdf",
+    "wages": "https://www.dshs.wa.gov/sites/default/files/2026-08/Briefing%20Book%2006-10-26.pdf"
+  },
+  "title": "Home care rates and costs",
+  "url": "https://www.dshs.wa.gov/altsa/stakeholders/consumer-directed-employer-rate-setting-board",
+  "retrieved": "2026-12-24",
+  "updates": "Every two years, when the board meets",
+  "measures": {
+    "home_care_labor_rate": {
+      "basis": "enacted_budget",
+      "definition": "Rate Setting Board briefing book, August 30, 2024. Paid to the consumer directed employer for each hour of care. By law it can go only to caregivers' pay, payroll taxes and benefits.",
+      "label": "Labor part of the hourly home care rate",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Rate Setting Board briefing book, August 30, 2024. Paid to the consumer directed employer for each hour of care. By law it can go only to caregivers' pay, payroll taxes and benefits. The 2025-27 state budget pays for the board's rates."
+    },
+    "home_care_admin_rate": {
+      "basis": "enacted_budget",
+      "definition": "Same table. Pays the employer to run the program, and its business tax. The state later added money for a business tax increase, which is not in this figure.",
+      "label": "Administrative part of the hourly home care rate",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "home_care_wage": {
+      "basis": "context",
+      "definition": "Rate Setting Board briefing book, June 10, 2026, wage comparison shown by the caregivers' union. Lowest and highest steps of the contract scale for an hour. Leaves out extra pay for certificates.",
+      "label": "Base pay of home caregivers in January 2026",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health"
+    },
+    "long_term_care_month": {
+      "basis": "forecast",
+      "definition": "Rate Setting Board briefing book, July 15, 2026, Home and Community Living Administration, Summer 2026 forecast of monthly per capita cost.",
+      "label": "Monthly cost of long-term care for each person",
+      "unit": "usd",
+      "record": "spending",
+      "topic": "health",
+      "full_definition": "Rate Setting Board briefing book, July 15, 2026, Home and Community Living Administration, Summer 2026 forecast of monthly per capita cost. Leaves out clients of the Developmental Disabilities Administration."
+    }
+  },
+  "records": [
+    "spending"
+  ],
+  "beside": "Alongside wa/spending-care, this source covers home care rates and costs.",
+  "how": "Extracted from the publisher’s records. See commit 91f6214, source home_care_rates, extract.py."
+}

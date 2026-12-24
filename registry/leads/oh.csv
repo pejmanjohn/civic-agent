@@ -1,0 +1,50 @@
+place,record,topic,title,url,updated
+oh,budget,general,Legislative Service Commission: Catalog of budget line items and operating and transportation budget,https://www.lsc.ohio.gov/,
+oh,results,water,County Extended,https://www.arcgis.com/home/item.html?id=667fc9e08de94541a813928bd498120d,2025-03-07
+oh,results,water,Water Rec Access Joined Scheduled Tournaments,https://www.arcgis.com/home/item.html?id=396e1cfcbeb74de6ac0032ca0326b235,2023-03-23
+oh,results,water,usgs 3dhp all,https://www.arcgis.com/home/item.html?id=7ca0c4478e644ec58c8a9308424bc4a0,2026-11-20
+oh,services,housing,Fish Access Permits,https://www.arcgis.com/home/item.html?id=60b99fd1a1944508a92ece7cb9ac1854,2026-08-20
+oh,services,housing,OLHAP 2 Hunter Permit,https://www.arcgis.com/home/item.html?id=e23978e1300c482ea6a4982e151732a8,2026-11-13
+oh,services,parks,POI Verify,https://www.arcgis.com/home/item.html?id=c3fad151041a466682fc0b6c3584e617,2026-01-07
+oh,services,roads,DNR Roads static,https://www.arcgis.com/home/item.html?id=07ec2d538c6844ccbfedd1e8d6cd7055,2023-03-23
+oh,services,roads,Well Pads,https://www.arcgis.com/home/item.html?id=4d80a28b571340b9934d73bb8328e568,2026-12-24
+oh/cincinnati,budget,general,City of Cincinnati Budget,https://data.cincinnati-oh.gov/d/hv35-hdk2,2026-12-24
+oh/cincinnati,meetings,general,Community Council Information,https://data.cincinnati-oh.gov/d/h68y-9f7w,2026-12-24
+oh/cincinnati,results,health,Cincinnati Food Safety Program,https://data.cincinnati-oh.gov/d/rg6p-b3h3,2026-12-24
+oh/cincinnati,results,health,Cincinnati Health Department Health Care Centers,https://data.cincinnati-oh.gov/d/v8yh-wpss,2026-12-24
+oh/cincinnati,results,health,Premature Death Disparities by Neighborhood,https://data.cincinnati-oh.gov/d/is66-d39q,2024-05-01
+oh/cincinnati,results,safety,Cincinnati Police Department Assaults or Threats on Police Officers,https://data.cincinnati-oh.gov/d/564b-6sf8,2026-12-24
+oh/cincinnati,results,safety,Cincinnati Police Department Reported Shootings Dataset,https://data.cincinnati-oh.gov/d/dazd-t2f3,2026-12-24
+oh/cincinnati,results,safety,Citizen Complaint Authority (CCA) Closed Complaints,https://data.cincinnati-oh.gov/d/ii65-eyg6,2026-12-24
+oh/cincinnati,services,general,Cincinnati 311 (Non-Emergency) Service Requests,https://data.cincinnati-oh.gov/d/gcej-gmiw,2026-12-24
+oh/cincinnati,services,general,Customer Service Requests (CSR) Survey Feedback Responses,https://data.cincinnati-oh.gov/d/umfh-cri7,2026-12-24
+oh/cincinnati,services,general,Private Lot Abatement Program,https://data.cincinnati-oh.gov/d/pk9w-99n6,2026-12-24
+oh/cincinnati,services,housing,Cincinnati Building Permits Contacts,https://data.cincinnati-oh.gov/d/vmk6-gy84,2026-12-24
+oh/cincinnati,services,housing,Licenses (and Use Permits),https://data.cincinnati-oh.gov/d/ehdi-ajku,2026-12-24
+oh/cincinnati,services,housing,Permitted Industrial Users,https://data.cincinnati-oh.gov/d/vk4w-fyeh,2026-12-24
+oh/cincinnati,services,roads,Vision Zero Projects,https://data.cincinnati-oh.gov/d/qwp2-sism,2026-12-24
+oh/cincinnati,services,safety,2021 NFIRS Cincinnati Fire Department Incident Data,https://data.cincinnati-oh.gov/d/8qc8-gfum,2022-01-18
+oh/cincinnati,services,safety,Cincinnati Fire Incidents (CAD) (including EMS: ALS/BLS),https://data.cincinnati-oh.gov/d/vnsz-a3wp,2026-12-14
+oh/cincinnati,services,transit,Streetcar Ridership,https://data.cincinnati-oh.gov/d/wkbu-npen,2026-12-24
+oh/cincinnati,spending,general,City of Cincinnati Expenses by Object Code,https://data.cincinnati-oh.gov/d/55e3-bbia,2026-12-24
+oh/cincinnati,spending,general,City of Cincinnati Vendor Payments,https://data.cincinnati-oh.gov/d/qrj9-83t8,2026-12-24
+oh/cincinnati,spending,jobs,City of Cincinnati Employees w/ Salaries,https://data.cincinnati-oh.gov/d/wmj4-ygbf,2026-12-24
+oh/cincinnati,spending,jobs,City of Cincinnati Salary Schedule,https://data.cincinnati-oh.gov/d/yaws-h72m,2026-12-24
+oh/clermont-county,services,schools,Union TWP Commercial Data Set 08.12.2024,https://opendata.clermontauditor.org/d/sigi-4s3m,2024-08-12
+oh/greene-county,results,water,Hydrology,https://www.arcgis.com/home/item.html?id=fa93e8cd8a234596818f995e30e7a8b2,2026-12-24
+oh/greene-county,services,parks,GCP&T Public Parks,https://www.arcgis.com/home/item.html?id=1cf6542260634a1191416665d2346083,2026-12-24
+oh/greene-county,services,parks,Park Entrances,https://www.arcgis.com/home/item.html?id=d71573d637f743ddb8db4ad094297393,2026-12-24
+oh/greene-county,services,roads,Edge Of Pavement,https://www.arcgis.com/home/item.html?id=4c30c4c410c74bd58ed9628db5eabcc8,2026-12-24
+oh/greene-county,services,roads,Greene CATS Time Points (Red Line),https://www.arcgis.com/home/item.html?id=c321bc880c8c44539e9a6caf71c0832a,2024-08-20
+oh/greene-county,services,roads,Greene CATS Time Points (Yellow Line),https://www.arcgis.com/home/item.html?id=81be303cf24a4fa58fc61da74b343946,2024-08-20
+oh/marysville,results,safety,"Community Event Assets (Public) - Marysville, Ohio",https://www.arcgis.com/home/item.html?id=2116522bbe1a455693117d1e3614fb88,2023-06-19
+oh/marysville,results,safety,Drug and Sex Investigations WFL1,https://www.arcgis.com/home/item.html?id=2593f88c27504e5ebbbd0f90445b5701,2023-06-19
+oh/marysville,results,safety,Police Beats,https://www.arcgis.com/home/item.html?id=01960b93d55441d698376d989b934c27,2024-02-29
+oh/marysville,results,water,Sanitary Sewer System Public,https://www.arcgis.com/home/item.html?id=b68a3845db124d8c9e6d41be9f1aa736,2025-10-29
+oh/marysville,results,water,Water System Public,https://www.arcgis.com/home/item.html?id=58332344c31e49b483bf24e31bfbf8a5,2025-10-29
+oh/marysville,results,water,Waterline Extension Public,https://www.arcgis.com/home/item.html?id=0630d5b5c80b4a0c87d34202fdce7116,2026-08-05
+oh/marysville,services,parks,Park Mowing Public,https://www.arcgis.com/home/item.html?id=01ae3f9e91ba4050abd3f735d7c53893,2024-01-12
+oh/marysville,services,roads,Colemans Crossing Walmart Traffic Light,https://www.arcgis.com/home/item.html?id=58f690c05e1a4fa9a255c5ced97041b7,2026-03-10
+oh/marysville,services,roads,Pedestrian Paths Public,https://www.arcgis.com/home/item.html?id=531e19c6787845b38c5df7e20d469900,2025-05-01
+oh/marysville,services,roads,Traffic System Public,https://www.arcgis.com/home/item.html?id=e66f15fbfb3d4e16ac6446c499fac6ea,2025-10-03
+oh/marysville,services,schools,Marysville Schools,https://www.arcgis.com/home/item.html?id=3b286aba0d7640859294da56bf4f6258,2024-02-29

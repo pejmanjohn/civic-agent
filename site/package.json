@@ -16,8 +16,10 @@
     "check:stories": "node scripts/check-stories.mjs",
     "video": "node scripts/story-video.mjs && astro build",
     "check:text": "node scripts/check-text.mjs",
+    "check:places": "node scripts/check-places.mjs",
     "check:layout": "scripts/check-layout.sh",
-    "check:pickers": "scripts/check-pickers.sh"
+    "check:pickers": "scripts/check-pickers.sh",
+    "check:paths": "scripts/check-paths.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
@@ -27,7 +29,8 @@
     "@fontsource/libre-franklin": "5.3.1",
     "astro": "7.4.14",
     "fontkit": "2.0.4",
-    "sharp": "0.35.4"
+    "sharp": "0.35.4",
+    "us-atlas": "3.0.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

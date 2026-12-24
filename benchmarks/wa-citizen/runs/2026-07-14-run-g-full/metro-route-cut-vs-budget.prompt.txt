@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: Metro cut my bus route, but I keep reading that the county's transit budget went up. If there's more money, why did my route get cut?

@@ -1,0 +1,29 @@
+place,record,topic,title,url,updated
+ky,audits,general,Auditor of Public Accounts: County audit reports,https://www.auditor.ky.gov/Auditreports/Pages/default.aspx,
+ky,audits,general,County audit reports (Auditor of Public Accounts),https://www.auditor.ky.gov/Auditreports/Pages/default.aspx,
+ky,budget,general,Kentucky Office of State Budget Director: State budget office,https://osbd.ky.gov/Pages/default.aspx,
+ky,budget,general,State budget office (Kentucky Office of State Budget Director),https://osbd.ky.gov/Pages/default.aspx,
+ky,results,health,Kentucky Hospitals,https://www.arcgis.com/home/item.html?id=e0dbd902715b4be7a95ad7a0e28475ad,2026-11-03
+ky,results,water,NHD Flowline Features - No Waterbodies (Legacy),https://www.arcgis.com/home/item.html?id=4af1b7837c4c43a288656bb91488fc15,2026-09-17
+ky,results,water,NHD Waterbody Features in Kentucky (Legacy),https://www.arcgis.com/home/item.html?id=89ae0ff3a7914905b17c3fe9f228a53c,2026-09-17
+ky,results,water,Regulated Dams in Kentucky,https://www.arcgis.com/home/item.html?id=73ff355bf98442da9368afe961083838,2026-09-17
+ky,services,parks,Horse Trailheads in Kentucky,https://www.arcgis.com/home/item.html?id=3137d5c2c8b7444e8fc7e9712f095099,2026-09-17
+ky,services,parks,Recreational Trailheads in Kentucky,https://www.arcgis.com/home/item.html?id=39457382f5c44d04897d9b18765b212f,2026-09-17
+ky,services,parks,Wildlife Viewing Sites in Kentucky,https://www.arcgis.com/home/item.html?id=35b8f76f24634d8bb9823267107772fd,2026-09-17
+ky,services,roads,KYTC Multi-Use Paths,https://www.arcgis.com/home/item.html?id=3d27e10fddeb446585b76e3de95655da,2026-08-08
+ky,services,roads,Kentucky State Roads (US Roads Only),https://www.arcgis.com/home/item.html?id=8103bf29cfd84091af7bb5467758849b,2023-09-11
+ky,services,roads,Ky State Roads,https://www.arcgis.com/home/item.html?id=2013b692999549fcbd0a13ada18d62f7,2024-03-07
+ky,services,schools,Kentucky Public Schools,https://www.arcgis.com/home/item.html?id=d1c8d1da34af465c8165e8d4cc661f0d,2026-11-03
+ky/lexington,elections,general,Race by Voting Precinct - 2020 Census,https://data.lexingtonky.gov/apps/8cc8de87074d4e759c291cf2b9c625c0,2024-09-13
+ky/lexington,elections,general,Race for the Population 18 and Over by Voting Precinct - 2020 Census,https://data.lexingtonky.gov/apps/9a65f005bda64e1080da738cce9d493b,2024-09-13
+ky/lexington,elections,general,Voter Precinct Lookup,https://data.lexingtonky.gov/apps/6e85780882404272863f3ec6a869a5d9,2026-11-03
+ky/lexington,results,health,Hospital,https://data.lexingtonky.gov/datasets/64ba465a977c421abd8568d76c468fb3_0,2025-06-09
+ky/lexington,results,water,Stormwater Incentive Grants,https://data.lexingtonky.gov/apps/1e70428d40b742a7a227020160a1aa3b,2024-10-24
+ky/lexington,results,water,Waterbody,https://data.lexingtonky.gov/datasets/ca6d54356467434a94b9ebe79b47945c_0,2024-09-13
+ky/lexington,results,water,Waterways,https://data.lexingtonky.gov/datasets/5730052c64fb4d99a2440736666da7a7_0,2024-09-13
+ky/lexington,services,general,Code Enforcement Service Requests,https://data.lexingtonky.gov/apps/ceddcffd3d9a4c16bfcedfd01d1bbd88,2026-04-13
+ky/lexington,services,roads,LFUCG Greenspace Finder,https://data.lexingtonky.gov/apps/af3f921a1f7e4cccb50eed0463d37e42,2024-09-13
+ky/lexington,services,roads,Scenic Road,https://data.lexingtonky.gov/datasets/cf94a7f104124d289328d19b59eb956a_0,2024-09-13
+ky/lexington,services,roads,Street Information,https://data.lexingtonky.gov/apps/0a8e528d721140549a9893a3634c02d3,2025-10-31
+ky/lexington,services,schools,Public School,https://data.lexingtonky.gov/datasets/67c201f27cd24921a21c69a420f6cae1_0,2026-09-14
+ky/lexington,services,transit,Railroad,https://data.lexingtonky.gov/datasets/7671e2d17391430ebca3e88e547a0cb0_0,2025-12-15
