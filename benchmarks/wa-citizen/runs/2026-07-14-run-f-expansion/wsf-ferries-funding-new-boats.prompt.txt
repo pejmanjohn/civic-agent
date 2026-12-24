@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: Ferries keep getting cancelled on the triangle route. How much is the state actually spending on Washington State Ferries this budget, and are the new hybrid-electric boats really funded?

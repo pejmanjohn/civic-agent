@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: How much do Washington state employees make? Can I look up what a State Patrol trooper or a UW coach gets paid?

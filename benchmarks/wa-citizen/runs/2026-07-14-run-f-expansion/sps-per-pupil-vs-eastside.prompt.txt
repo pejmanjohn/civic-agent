@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: Does Seattle Public Schools spend more per student than Bellevue or Lake Washington? Everyone in our staff room argues about this and nobody has the actual number.

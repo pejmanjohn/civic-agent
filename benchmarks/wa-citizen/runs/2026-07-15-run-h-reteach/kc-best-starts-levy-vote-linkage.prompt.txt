@@ -1,1 +1,0 @@
-Using @civic-agent-dev, answer this as Civic Agent with source trace: When did King County voters approve the Best Starts for Kids levy, by how much did it pass, and how much does it collect from my property taxes now?
