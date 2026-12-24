@@ -1,0 +1,21 @@
+{
+  "covers": "All-money spending on six health and long-term care programs since 2014, and what the bigger raises and services added since 2019 were budgeted for a year.",
+  "data_through": "2025-06",
+  "id": "health_raises",
+  "leaves_out": "Items under $4 million, lines that mix raises with other things, the cost of running the programs, and how much of the money set aside was spent.",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "reports": {
+    "budget notes 2019": "https://fiscal.wa.gov/lbns/2019LBN.pdf",
+    "budget notes 2020": "https://fiscal.wa.gov/lbns/2020LBN.pdf",
+    "budget notes 2021": "https://fiscal.wa.gov/lbns/2021LBN.pdf",
+    "budget notes 2022": "https://fiscal.wa.gov/lbns/2022LBN.pdf",
+    "budget notes 2023": "https://fiscal.wa.gov/lbns/2023LBN.pdf",
+    "budget notes 2024": "https://fiscal.wa.gov/lbns/2024LBN.pdf",
+    "budget notes 2025": "https://fiscal.wa.gov/lbns/2025LBN.pdf",
+    "final 2023-25 budget law": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5167-S.SL.htm"
+  },
+  "retrieved_at": "2026-12-24",
+  "title": "Health and long-term care: spending, raises and new services",
+  "update_cadence": "Each year for spending, each spring for the budget notes",
+  "url": "https://fiscal.wa.gov/Spending/SpendHistFundAgency.aspx"
+}

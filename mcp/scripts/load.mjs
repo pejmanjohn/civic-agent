@@ -116,7 +116,7 @@ function split(list) {
 
 function answerInsert(page) {
   const { slug, inputs } = page.summary;
-  const parts = { body: null, outside: null };
+  const parts = { body: null, outside: null, notes: null };
   const moveOut = (name) => {
     parts[name] = split(page[name]);
     delete page[name];
@@ -147,16 +147,16 @@ function answerInsert(page) {
       };
     }
   }
-  if (replyBytes(page) > replyLimit) moveOut("outside");
-  for (const reply of [page, ...(parts.body ?? []), ...(parts.outside ?? [])])
+  for (const name of ["outside", "notes"]) if (replyBytes(page) > replyLimit) moveOut(name);
+  for (const reply of [page, ...Object.values(parts).flatMap((pieces) => pieces ?? [])])
     if (replyBytes(reply) > replyLimit) throw new Error(`A part of ${slug} is too long for one reply.`);
-  const [body, outside] = [parts.body, parts.outside].map((p) => (p ? literal(JSON.stringify(p)) : "NULL"));
-  const sql = `INSERT INTO answers VALUES (${literal(slug)},${literal(JSON.stringify(page.summary))},${literal(JSON.stringify(page))},${body},${outside})`;
+  const columns = Object.values(parts).map((p) => (p ? literal(JSON.stringify(p)) : "NULL"));
+  const sql = `INSERT INTO answers VALUES (${literal(slug)},${literal(JSON.stringify(page.summary))},${literal(JSON.stringify(page))},${columns.join(",")})`;
   if (Buffer.byteLength(sql) > 80000) throw new Error("Answer exceeds the import limit: " + slug);
   return sql;
 }
 const createAnswers =
-  "CREATE TABLE answers(slug TEXT PRIMARY KEY,summary TEXT NOT NULL,document TEXT NOT NULL,body TEXT,outside TEXT)";
+  "CREATE TABLE answers(slug TEXT PRIMARY KEY,summary TEXT NOT NULL,document TEXT NOT NULL,body TEXT,outside TEXT,notes TEXT)";
 const answerStatements = snapshot.pages.map(answerInsert);
 
 function* statements(local) {

@@ -53,7 +53,7 @@ for (const file of readdirSync("../build/answers").filter((name) => name.endsWit
     // Which section a source supports is for the website only.
     assert.deepEqual(outside, page.outside.map(({ section, ...source }) => source));
     assert.equal(doc.leaves_out.length, page.leaves_out.length);
-    assert.equal(doc.notes.length, page.body.flatMap((block) => block.notes ?? []).length);
+    assert.equal((await whole(doc, "notes")).length, page.body.flatMap((block) => block.notes ?? []).length);
     assert.deepEqual(first.inputs, doc.inputs);
     for (const [key, figure] of Object.entries(page.figures)) {
       assert.equal(doc.figures[key].value, figure.value);

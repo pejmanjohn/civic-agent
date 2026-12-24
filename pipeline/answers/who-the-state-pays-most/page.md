@@ -294,6 +294,7 @@ Four quick questions. Every answer is on this page.
 
 - what-lawsuits-cost-the-state
 - what-the-state-spends-more-on
+- why-state-health-costs-are-rising
 - state-budget-what-it-pays-for
 
 ## Dates and other fixed labels

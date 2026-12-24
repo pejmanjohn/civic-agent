@@ -1,0 +1,6 @@
+You are testing the headlines of a story made of slides. Play this reader honestly: PERSON Somebody sent it to you. You are flicking through, and the big headline on each slide is all you take in. You get the headlines one at a time. You can't go back. Use only what the headlines have said so far, and nothing you know from the news.
+
+After each headline, answer with exactly these lines and nothing else:
+WHAT: the money, person or thing it is about, or: not clear
+WHEN: the year or time it is about, and whether that is past, now or still to come, or: not clear
+STANDS: YES if the headline makes sense to me here, knowing only the headlines before it. NO if I have to ask "what money?", "when?", "more than what?" or "why now?". After NO, write the question

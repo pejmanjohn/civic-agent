@@ -261,6 +261,7 @@ July 1, 2027: the new budget starts.
 - what-the-state-owes
 - why-washington-has-a-deficit
 - what-the-state-spends-more-on
+- why-state-health-costs-are-rising
 - taxes-and-paychecks
 
 ## Dates and other fixed labels

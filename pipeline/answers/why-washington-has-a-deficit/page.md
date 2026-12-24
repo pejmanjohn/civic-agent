@@ -72,6 +72,23 @@ To cover the deficits, the state has used up most of the leftover money. Lawmake
 
 Picture a household that has two unusually good years. Its monthly bills go up, some because of inflation and some because it signed up for more. Then the good years end, and the bills don't.
 
+## Did lawmakers see this coming?
+Contents: Did they see it coming?
+> Partly. Their 2023 budget relied on money left over from earlier years. The state's outlook for it showed just {plan_left} left in the main account by June 2027.
+Key: plan_left
+
+Lawmakers pass a budget for two years. They usually also have to show there is enough money to keep the same programs going for two more. The 2023 budget passed that test, but barely.^ And the test assumed that the money coming in would grow 4.5% a year in the last two years. The state's own forecast was lower. With that forecast, the account would have come up {plan_without} short.^
+
+^ That doesn't count two separate reserves, the rainy day fund and the pandemic reserve. The outlook expected them to hold {plan_reserves} together by then.
+
+^ This is our own math, with nothing else changed. State law asked for the 4.5%. An outlook also leaves out most raises that lawmakers haven't approved yet.
+
+What went differently? The state took in more than expected, but it spent even more. In the year ending June 2025 it collected {over_taxes} more than that outlook expected, and spent {over_plan} more. By then budget writers had added {over_same} to keep existing programs going, mostly for health care, long-term care and other help for people. New decisions added {over_new}.^
+
+^ They also expected agencies to leave {over_unspent} more unspent. That is why the two add up to a little more than {over_plan}.
+
+The state still went into this budget with more left over than the outlook expected. Lawmakers also raised several taxes in 2025. They put sales tax on more services, and raised taxes on businesses, large investment profits and large estates. And they are moving {moved_now} into the main account from the rainy day fund and other state accounts. With all that, legislative staff expect {cushion_left} to be left in June 2027. A year later it would be gone.
+
 ## Wasn't that just inflation?
 Contents: Was it just inflation?
 > Only partly. Inflation and population growth would have raised spending {keep_up} from 2019 to 2025. It rose {spending_up}.
@@ -338,7 +355,10 @@ Six quick questions. Every answer is on this page.
 - [Governor's Proposed 2027-29 Budget and Policy Highlights, pages 3 to 14, 20, 46 and 47](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) The governor's office says spending has outpaced revenue since 2023, and lists inflation, demand for services, court cases, federal cuts and programs started or expanded with pandemic-era funds. Its $4 billion counts current services and costs it calls critically necessary. It says its plan does not raise taxes and ends a tax break for building data centers. Savings include less office space and cheaper contracts. Page 20 says a classroom with fewer students may still need the same teacher and facilities.
 - [Economic and Revenue Forecast Council, draft outlook for the governor's proposal, January 2021](https://erfc.wa.gov/sites/default/files/2026-09/20210128_Outlook_Final.pdf) The main accounts held $1,981 million in June 2019 and $1,378 million in June 2020.
 - [Economic and Revenue Forecast Council, budget outlook, June 2023](https://erfc.wa.gov/sites/default/files/2025-03/20230613%20FY2023-25EnactedOutlook.pdf) The main accounts held $4,161 million in June 2021 and $6,310 million in June 2022. A separate pandemic reserve held $2,100 million in June 2023.
-- [Economic and Revenue Forecast Council, budget outlook, June 2025](https://erfc.wa.gov/sites/default/files/2025-06/2025%20Enacted%20Outlook%20Final.pdf) The main accounts held $5,287 million in June 2023 and $4,884 million in June 2024.
+- [Economic and Revenue Forecast Council, how the June 2023 outlook was made](https://erfc.wa.gov/sites/default/files/2025-03/20230612%20EnactedBudgetOutlookMethodology.pdf) State law called for at least 4.5% growth a year in the last two years. That added $1,145 million to the March 2023 forecast.
+- [Economic and Revenue Forecast Council, budget outlook, 2024](https://erfc.wa.gov/sites/default/files/2025-03/FY%202024%20Enacted%20Outlook_Final.pdf) For the year ending June 2025 it added $538 million for existing programs and $1,105 million for policy changes.
+- [State Budget Outlook Work Group, accuracy report, September 2024](https://erfc.wa.gov/sites/default/files/2025-06/20240913_BO_Accuracy_Report.pdf) A budget normally has to leave money at the end of two years, and the cost of existing programs has to fit the money expected for two more. Raises that lawmakers have not approved are left out of the last two years, unless a law requires them.
+- [Economic and Revenue Forecast Council, budget outlook, June 2025](https://erfc.wa.gov/sites/default/files/2025-06/2025%20Enacted%20Outlook%20Final.pdf) The main accounts held $5,287 million in June 2023 and $4,884 million in June 2024. For the year ending June 2025 it added $855 million more for existing programs and took $57 million off policy changes.
 - [Economic and Revenue Forecast Council, budget outlook, April 2026](https://erfc.wa.gov/sites/default/files/2026-04/20260422_Enacted_Sup_BO_Adopted.pdf) The main accounts held $2,536 million in June 2025. It also has the last official outlook for June 2028.
 - [University of Washington 2023 financial report](https://finance.uw.edu/uco/files/uwar/annualreport2023.pdf) Northwest Hospital became part of UW Medical Center on January 1, 2020, and the university was moving to the Workday accounting system.
 
@@ -444,6 +464,7 @@ Six quick questions. Every answer is on this page.
 - why-road-projects-cost-more
 - what-tax-breaks-cost
 - what-the-state-spends-more-on
+- why-state-health-costs-are-rising
 - state-budget-what-it-pays-for
 
 ## Dates and other fixed labels
@@ -457,6 +478,8 @@ Six quick questions. Every answer is on this page.
 - July 2025
 - $4 billion
 - $1 million
+- $1.8 billion
+- $100 million
 - 1%
 - 2017-19
 - 2019-20
@@ -472,6 +495,7 @@ Six quick questions. Every answer is on this page.
 - 2025-26
 - 2018-19 to 2024-25
 - 9.9%
+- 4.5%
 - 5%
 - 2024 and 2025
 - June 30, 2028

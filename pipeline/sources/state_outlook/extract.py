@@ -27,6 +27,7 @@ DOCUMENTS = {
     "november": (ERFC + "2026-11/rev20261116.pdf", 57, "3a58643d401b568b70a033dcaa629dae30112c7e62148324d36416a3a20234ee"),
     "closed_2020": (ERFC + "2026-09/20210128_Outlook_Final.pdf", 1, "e51f513637a23d2361e64b3f516c421a6f4e3bd827c578e176f0b210518fe3e2"),
     "closed_2022": (ERFC + "2025-03/20230613%20FY2023-25EnactedOutlook.pdf", 1, "8ac64b2e703eca7fdacba77a5578cf730d5e2eaa30a2749fda1b944c59ecd862"),
+    "outlook_2024": (ERFC + "2025-03/FY%202024%20Enacted%20Outlook_Final.pdf", 1, "eb03b9de0aeee2a9c21c8d84bde3c390367f765d5aa2b69a5b1faa9b315b79b2"),
     "closed_2024": (ERFC + "2025-06/2025%20Enacted%20Outlook%20Final.pdf", 1, "3f9d51f948c6cfecb8ad4e9f70c533cdd36b7f42f44ff8051490a3f3c4d71f97"),
     "april": (ERFC + "2026-04/20260422_Enacted_Sup_BO_Adopted.pdf", 1, "e08cbd6a3da18bf615b295f78ad07d174ba602684ff12c79d573134af1031fe2"),
     "house": (COMMITTEE + "301004", 29, "eb34a4e0edd1d8f7b0eb607706ca35f8133c988072b4df191f77528962762296"),
@@ -216,6 +217,53 @@ def closed_years(pdf, april, staff, measures, rows):
         rows.append(figure(name, f"FY{year}", amount * 1000000, status="provisional" if year == 2026 else "final"))
 
 
+def plan_of_2023(measures, rows):
+    """What the outlook for the 2023-25 budget, June 13, 2023, expected for the next four years. The file uses embedded
+    font codes, so this is transcribed. Each year has to follow from the one before it: money at the start, plus what
+    comes in, less what goes out. The outlook rounds each line, so a step may miss by 1 million."""
+    years = {  # start, revenue, other changes, spending, left, rainy day fund, pandemic reserve
+        2024: (4168, 32250, 1032, 33877, 3573, 984, 798), 2025: (3573, 33452, -229, 35434, 1362, 1345, 798),
+        2026: (1362, 34957, -255, 35807, 256, 1727, 798), 2027: (256, 36530, -266, 36498, 23, 2131, 798),
+    }
+    detail = " Economic and Revenue Forecast Council, June 13, 2023, outlook for the budget lawmakers passed that spring (Chapter 475, Laws of 2023). Near General Fund, the same accounts as the June balance. An outlook covers what had been approved by then."
+    for name, label, words in [("plan_2023_ending", "Money the 2023 outlook expected to be left each June", "Projected ending balance."),
+                               ("plan_2023_spending", "Spending the 2023 outlook expected", "Revised appropriations, after money agencies were expected not to spend."),
+                               ("plan_2023_revenue", "Money coming in that the 2023 outlook expected", "Forecast revenue before separate budget adjustments, mostly taxes, with the 4.5% yearly growth that state law assumed after 2025."),
+                               ("plan_2023_reserves", "Separate reserves the 2023 outlook expected each June", "The rainy day fund and the pandemic reserve together. Not part of the ending balance.")]:
+        measures.append(measure(ID, name, label, words + detail, "forecast"))
+    for year, (start, revenue, changes, spending, left, rainy, pandemic) in years.items():
+        check(f"the 2023 outlook adds up in {year}", abs(start + revenue + changes - spending - left) <= 1, True)
+        check(f"the 2023 outlook carries over into {year}", start, years[year - 1][4] if year > 2024 else 4168)
+        for name, value in [("plan_2023_ending", left), ("plan_2023_spending", spending), ("plan_2023_revenue", revenue), ("plan_2023_reserves", rainy + pandemic)]:
+            rows.append(figure(name, f"FY{year}", value * 1000000, status="provisional"))
+    measures.append(measure(ID, "plan_2023_growth_rule", "Money the 2023 outlook added by assuming 4.5% growth",
+        "State law then assumed that revenue would grow 4.5% a year in the last two years when the forecast was lower. The row Additional Revenue Based on 4.5% Growth Rate Assumption." + detail, "forecast"))
+    for year, value in {2026: 393, 2027: 752}.items():
+        rows.append(figure("plan_2023_growth_rule", f"FY{year}", value * 1000000, status="provisional"))
+    # Why the year ending June 2025 went past that plan. Each later outlook starts from the one before it and lists what it
+    # added for FY 2025: the 2024 outlook, then the June 2025 one, in the maintenance, policy and reversion rows.
+    planned, spent = years[2025][3], 37731
+    more = {"The same services cost more than expected": 538 + 855, "New decisions by lawmakers": 1105 - 57, "More money left unspent": 198 - 342}
+    check("why FY 2025 went past the plan", planned + sum(more.values()), spent)
+    name = "over_plan_2025"
+    measures.append(measure(ID, name, "Why spending in the year ending June 2025 was above the 2023 plan",
+        "Changes to FY 2025 in the outlooks for the 2024 and 2025 budgets, which start from the June 2023 outlook. Maintenance level is the cost of continuing "
+        "current services under current law. Policy level is new decisions. Money left unspent is the change in expected reversions. The parts add up to the spending "
+        "expected in June 2025, $37,731 million. The final figure was $37,728 million.", "forecast"))
+    for category, value in more.items():
+        rows.append(figure(name, "FY2025", value * 1000000, category, status="provisional"))
+    # The same two outlooks say which services cost more. Corrections fell by $273 million and is in the last line.
+    services = {"Health care": 193 + 301, "Social and health services": 180 + 530, "Public schools": 104 + 145, "Children, Youth, and Families (2025 update only)": 131}
+    services["Other changes, net"] = more["The same services cost more than expected"] - sum(services.values())
+    name = "over_plan_2025_services"
+    measures.append(measure(ID, name, "Which services cost more than the 2023 plan expected in the year ending June 2025",
+        "Maintenance level changes to FY 2025 in the outlooks for the 2024 and 2025 budgets. Health care is low income health care and community behavioral health. "
+        "Social and health services is the Department of Social and Health Services: long-term care, developmental disabilities, cash aid and state hospitals. "
+        "The 2024 outlook has no separate line for the Department of Children, Youth, and Families.", "forecast"))
+    for category, value in services.items():
+        rows.append(figure(name, "FY2025", value * 1000000, category, status="provisional"))
+
+
 def sheet(cells, times, offsets):
     return {key: [dollars(x) for x in cells[i:i + len(times)]] for key, i in offsets.items()}
 
@@ -265,6 +313,7 @@ def main():
               [f"FY{y}" for y in range(2026, 2032)], staff, measures, rows)
 
     closed_years(pdf, april, staff, measures, rows)
+    plan_of_2023(measures, rows)
 
     cells, _ = table(pdf["proposal"], "November 2026 Revenue Forecast", 376)
     periods = PERIODS + ["FY2030", "FY2031", "2029-31"]
@@ -295,7 +344,7 @@ def main():
               url=FORECAST, outlook_url=OUTLOOK, documents={k: v[0] for k, v in DOCUMENTS.items()},
               memo_url="https://ofm.wa.gov/wp-content/uploads/2026/11/Budget-Reductions-Instructions-for-FY27-and-27-29.pdf",
               data_through="2026-12-18", update_cadence="Quarterly forecasts, adopted outlooks after enactment and dated budget proposals",
-              covers="Outlook funds. Money left each June from 2019 to 2026, from earlier outlooks. April 22 adopted outlook, November 16 cash forecast, December 7 and 10 staff previews, and December 18 proposal. Separate March fiscal note for ESSB 6346. Fiscal years overlap biennia.",
+              covers="Outlook funds. Money left each June from 2019 to 2026, from earlier outlooks. What the June 2023 outlook expected for 2024 to 2027. April 22 adopted outlook, November 16 cash forecast, December 7 and 10 staff previews, and December 18 proposal. Separate March fiscal note for ESSB 6346. Fiscal years overlap biennia.",
               leaves_out="These scenarios use different assumptions. Only the April table is the adopted outlook. No final spending. Tables in millions may differ by rounding."),
          measures, rows)
 

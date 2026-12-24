@@ -23,9 +23,8 @@ export const loud = (size: number, color: string): Style => ({ font: besley[800]
 export const text = (size: number, color: string): Style => ({ font: franklin[500], size, color });
 export const bold = (size: number, color: string): Style => ({ font: franklin[700], size, color });
 
-/** What a slide is drawn for. `play` moves. `still` and `question` are for the small copies on a page. A question is a
-    slide before its answer shows. */
-export type Use = 'play' | 'still' | 'question';
+/** What a slide is drawn for. `play` moves. `still` is for the small copies on a page. */
+export type Use = 'play' | 'still';
 interface Box { left: number; right: number; top: number; bottom: number; words: string }
 
 /** How a block arrives. `at` is when, in seconds. `key` names it, so the next slide can carry it on. `lands` marks the
@@ -87,13 +86,6 @@ export class Board {
 
   words(value: string, style: Style, width = ROOM): Word[][] { return wrap([[{ text: value, style }]], width); }
   wide = wide;
-
-  /** A state of the slide, or a choice of words. What is in one may stand where another does. */
-  layer(name: string, draw: () => void) {
-    const kept = this.boxes; this.boxes = [...kept];
-    this.add(`<g class="${name}">`); draw(); this.add('</g>');
-    this.boxes = kept;
-  }
 
   /** Takes the room a line needs, from the height of its capitals to the line it stands on. */
   private claim(box: Box) {

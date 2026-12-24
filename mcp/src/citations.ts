@@ -58,14 +58,18 @@ export async function searchFigures(db: D1Database, query: string) {
   };
 }
 
+/** The lists that a long answer hands out in pieces. */
+const parts = ["body", "outside", "notes"] as const;
+type Part = (typeof parts)[number];
+
 export async function fetchFigure(db: D1Database, id: string) {
   if (id.startsWith("answer:")) {
     const [, slug = "", part, number] = id.split(":");
     const row = await db
-      .prepare("SELECT document,body,outside FROM answers WHERE slug=?")
+      .prepare("SELECT document,body,outside,notes FROM answers WHERE slug=?")
       .bind(slug)
-      .first<{ document: string; body: string | null; outside: string | null }>();
-    const pieces = part === "body" ? row?.body : part === "outside" ? row?.outside : null;
+      .first<{ document: string } & Record<Part, string | null>>();
+    const pieces = parts.includes(part as Part) ? row?.[part as Part] : null;
     const piece = pieces ? (JSON.parse(pieces) as unknown[][])[Number(number) - 1] : undefined;
     if (!row || (part !== undefined && !piece)) throw new UserError("Unknown answer. Use the exact id from search.");
     const { summary, ...detail } = JSON.parse(row.document);

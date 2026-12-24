@@ -1,6 +1,6 @@
 /* Plays a story at the reader's own pace. Tap the right side for the next slide and the left for the one before,
    or swipe, or use the arrows. Until this runs, the page is a column of slides to scroll. */
-import { askOn, carry, place, type Asking, type Place } from './guess.ts';
+import { keepVideo } from './keep.ts';
 
 const root = document.documentElement, body = document.body, $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const stage = $('stage'), slides = [...stage.querySelectorAll<HTMLElement>('.slide')], ticks = [...document.querySelectorAll<HTMLElement>('.ticks i')];
@@ -10,21 +10,24 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)'), { title = '', addre
 let at = -1;
 
 /* ---------- the slide ---------- */
-/** The guess on this slide, until it is made. */
-let guess: Asking | null = null;
-const answered = new Set<HTMLElement>();
-/** Until then, taps are the tail of the one that made a guess. */
-let settled = 0;
+const EASE = 'cubic-bezier(.6, 0, .1, 1)';
+interface Place { x: number; y: number; w: number; h: number; fill: string }
+const place = (r: Element): Place => { const n = (k: string) => Number(r.getAttribute(k)); return { x: n('x'), y: n('y'), w: n('width'), h: n('height'), fill: r.getAttribute('fill')! }; };
+/** Starts a block where another one is and lets it go to its own place. */
+function carry(block: SVGRectElement, from: Place, duration = 750, delay = 0) {
+  const to = place(block), sx = from.w / to.w, sy = from.h / to.h;
+  block.style.animation = 'none'; block.style.transformOrigin = '0 0';
+  block.animate([{ transform: `translate(${from.x - sx * to.x}px, ${from.y - sy * to.y}px) scale(${sx}, ${sy})`, fill: from.fill }, { transform: 'none', fill: to.fill }], { duration, delay, easing: EASE, fill: 'backwards' });
+}
+
 const seen = (el?: HTMLElement | null) => !!el && !(el as HTMLButtonElement).disabled && el.getClientRects().length > 0;
-const headline = (slide: HTMLElement) => (guess ? slide.dataset.question! : slide.dataset.head!);
 
 /* Two movements, and only two. A block that moves is the same money. A new color that rises over the old one means the
    story has turned. The slide that is leaving stays underneath until it is covered. */
 const WIPE = 380;
 const union = (all: Place[]): Place => { const x = Math.min(...all.map((p) => p.x)), y = Math.min(...all.map((p) => p.y)); return { x, y, w: Math.max(...all.map((p) => p.x + p.w)) - x, h: Math.max(...all.map((p) => p.y + p.h)) - y, fill: all[0].fill }; };
 function follow(before: HTMLElement, slide: HTMLElement) {
-  const ground = slide.querySelector('.ground')!, state = guess ? '.ask ' : slide.querySelector('.shown') ? '.shown ' : '', find = (what: string) => [...slide.querySelectorAll<SVGRectElement>(`${state}${what}`)];
-  const turns = place(ground).fill !== place(before.querySelector('.ground')!).fill;
+  const ground = slide.querySelector('.ground')!, turns = place(ground).fill !== place(before.querySelector('.ground')!).fill;
   before.classList.add('leaving'); setTimeout(() => before.classList.remove('leaving'), WIPE + 40);
   slide.style.setProperty('--wait', turns ? '.2s' : '.12s');
   slide.classList.add('arriving'); setTimeout(() => slide.classList.remove('arriving'), 700);
@@ -33,13 +36,8 @@ function follow(before: HTMLElement, slide: HTMLElement) {
   /* The line at zero is on both slides, so it travels, and what stands on it goes with it. */
   const zero = slide.querySelector<SVGRectElement>('.zero'), was = before.querySelector('.zero');
   if (zero && was) carry(zero, { ...place(was), fill: place(zero).fill }, 560);
-  /* Squares arrive as one block and come apart. */
-  const squares = guess && slide.querySelector<SVGGElement>('.ask .squares');
-  if (squares) {
-    squares.animate([{ transform: 'translateY(1400px)' }, { transform: 'none' }], { duration: WIPE + 60, easing: 'cubic-bezier(.3, 0, .15, 1)' });
-    squares.querySelectorAll('rect').forEach((r) => { const p = place(r); carry(r, { ...p, x: p.x - 4, y: p.y - 4, w: p.w + 8, h: p.h + 8 }, 260, WIPE + 60); });
-  }
-  const from = [...before.querySelectorAll(`[data-key="${CSS.escape(slide.dataset.from ?? '')}"]`)].map(place), lands = find('.lands');
+  slide.querySelector('.squares')?.animate([{ transform: 'translateY(1400px)' }, { transform: 'none' }], { duration: WIPE + 60, easing: 'cubic-bezier(.3, 0, .15, 1)' });
+  const from = [...before.querySelectorAll(`[data-key="${CSS.escape(slide.dataset.from ?? '')}"]`)].map(place), lands = [...slide.querySelectorAll<SVGRectElement>('.lands')];
   if (!from.length || !lands.length) return turns;
   const start = union(from), last = lands.find((r) => r.classList.contains('last'));
   if (last) runOut(last, start);
@@ -87,10 +85,6 @@ function show(i: number) {
   backs.forEach((b) => { b.disabled = i === 0; }); nexts.forEach((b) => { b.disabled = i === slides.length - 1; });
   end.hidden = i !== slides.length - 1;
   history.replaceState(null, '', i ? `#${i + 1}` : location.pathname);
-  guess?.leave(); guess = null;
-  if (slide.dataset.ask && !answered.has(slide)) guess = askOn(slide, calm.matches, (words) => { answered.add(slide); guess = null; settled = performance.now() + 450; said.textContent = words; });
-  /* A tap meant for the slide before must not make a guess on this one. */
-  if (guess) settled = performance.now() + 700;
   slides.forEach((s) => { s.style.removeProperty('--wait'); s.classList.remove('leaving', 'arriving'); });
   const turns = before && !calm.matches && follow(before, slide), paint = () => { root.dataset.ground = slides[at].dataset.ground; };
   if (turns) setTimeout(paint, WIPE - 80); else paint();
@@ -101,9 +95,7 @@ function show(i: number) {
   return true;
 }
 const go = (by: number) => {
-  /* Moving on from a guess shows its answer first. */
-  if (by > 0 && guess) return guess.reveal();
-  if (show(at + by)) said.textContent = `Slide ${at + 1} of ${slides.length}. ${headline(slides[at])}`;
+  if (show(at + by)) said.textContent = `Slide ${at + 1} of ${slides.length}. ${slides[at].dataset.head}`;
 };
 const leave = () => { if (document.referrer.split('#')[0] === location.origin + home && history.length > 1) history.back(); else location.href = home; };
 
@@ -112,7 +104,7 @@ let down: { x: number; y: number; when: number } | null = null;
 const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.05, control = (e: Event) => (e.target as Element).closest('a, button, input');
 const playing = () => root.classList.contains('playing');
 addEventListener('pointerdown', (e) => {
-  if (!playing() || zoomed() || control(e) || !e.isPrimary || e.button || performance.now() < settled) return;
+  if (!playing() || zoomed() || control(e) || !e.isPrimary || e.button) return;
   down = { x: e.clientX, y: e.clientY, when: e.timeStamp };
 });
 const lift = (e: PointerEvent, cancelled: boolean) => {
@@ -120,7 +112,7 @@ const lift = (e: PointerEvent, cancelled: boolean) => {
   const { x, y, when } = down, dx = e.clientX - x, dy = e.clientY - y;
   down = null;
   if (cancelled || zoomed()) return;
-  if (dy > 90 && dy > Math.abs(dx)) return guess ? undefined : leave();
+  if (dy > 90 && dy > Math.abs(dx)) return leave();
   if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) return go(dx < 0 ? 1 : -1);
   /* Someone holding a finger down is reading, not moving on. */
   if (Math.abs(dx) > 12 || Math.abs(dy) > 12 || e.timeStamp - when > 500) return;
@@ -152,6 +144,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) =>
   });
 });
 
+const video = document.querySelector<HTMLAnchorElement>('#video');
+if (video) keepVideo(video, (words) => { said.textContent = words; });
+
 /* ---------- start ---------- */
 const asked = () => { const n = Number(location.hash.slice(1)); return Number.isInteger(n) && n >= 1 && n <= slides.length ? n - 1 : 0; };
 /** A phone on its side has no room for a tall slide, so there it is a column to scroll. */
@@ -164,27 +159,21 @@ addEventListener('scroll', () => {
   const mid = innerHeight / 2, far = slides.map((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid)); });
   reading = far.indexOf(Math.min(...far));
 }, { passive: true });
-/** In a column, the questions nobody has answered yet keep their answers until they are asked for. */
-let open: Asking[] = [], mode: 'play' | 'column' | null = null;
+let mode: 'play' | 'column' | null = null;
 function start() {
   const next = roomy() ? 'play' : 'column', first = mode === null;
   if (next === mode) return;
   mode = next; wide = innerWidth;
-  open.forEach((a) => a.leave()); open = [];
   if (next === 'play') {
     const i = first ? asked() : reading;
     root.classList.add('playing'); at = -1; show(i);
     return;
   }
-  guess?.leave(); guess = null; root.classList.remove('playing'); end.hidden = false; said.textContent = '';
+  root.classList.remove('playing'); end.hidden = false; said.textContent = '';
   reading = first ? asked() : at;
   slides.forEach((s) => { s.inert = false; s.classList.remove('on', 'leaving', 'arriving'); });
-  open = slides.filter((s) => s.dataset.ask && !answered.has(s)).map((s) => askOn(s, true, (words) => { answered.add(s); said.textContent = words; }));
   slides[reading].scrollIntoView();
 }
-/* On a slow connection the column has been on the screen for a while. Don't ask what it has already told. */
-const painted = performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? Infinity;
-if (performance.now() - painted > 600) answered.add(slides[asked()]);
 start();
 addEventListener('resize', start);
 addEventListener('hashchange', () => { if (playing()) show(asked()); });

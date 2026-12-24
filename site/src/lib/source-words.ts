@@ -13,7 +13,7 @@ interface About {
 
 export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'The state budget and state spending', ids: ['state_history', 'state_spending_detail', 'state_agency_detail', 'state_operating_budget', 'state_budget_sources', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt', 'state_debt_detail', 'census_debt', 'public_pensions', 'public_pensions_compared'] },
-  { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts', 'health_plans', 'home_care_rates', 'care_costs', 'state_contracts', 'state_lawsuit_claims', 'state_lawsuit_costs_ahead'] },
+  { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts', 'health_plans', 'home_care_rates', 'care_costs', 'health_raises', 'medicaid_facts', 'state_contracts', 'state_lawsuit_claims', 'state_lawsuit_costs_ahead'] },
   { name: 'Taxes', ids: ['property_tax', 'state_tax_ranks', 'property_tax_votes', 'homeowner_tax', 'tax_comparison', 'household_taxes', 'paycheck_premiums', 'tax_law_estimates', 'tax_breaks'] },
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_purpose_detail', 'local_account_detail', 'homeless_local_detail', 'police_detail', 'seattle_king_reports', 'fire_service', 'city_workers', 'city_service_tax_rates'] },
   { name: 'Schools', ids: ['school_finance', 'school_state_rules', 'teacher_pay', 'school_elections', 'school_building_money', 'school_building_costs', 'student_results', 'student_groups', 'college_enrollment', 'national_test', 'national_test_states', 'school_spending_states', 'school_spending_all_states', 'school_money_detail', 'school_pay_factors', 'school_disability'] },
@@ -44,6 +44,8 @@ const ABOUT: Record<string, About> = {
   health_plans: { what: 'What the five insurers that run most Apple Health plans took in, spent on care, and made or lost. It also counts the people in their plans.' },
   home_care_rates: { what: 'What the state pays for an hour of home care, what caregivers earn, and what different kinds of long-term care cost for a month.' },
   care_costs: { what: "How many people get care the state helps pay for, what lawmakers set aside to expand it, and how much of Medicaid the federal government pays. It comes from the Legislature's budget notes, the federal Medicaid agency and the governor's budget book." },
+  health_raises: { what: "What health and long-term care cost in all money each year, and what the bigger raises and new programs since 2019 were budgeted for a year. It comes from the Legislature's spending records, its budget notes and the budget law." },
+  medicaid_facts: { what: 'What Medicaid spends on drugs, Medicare bills and offices in Washington and in other states, what auditors found, how long people wait in jail for a hospital bed, and what is expected next. It comes from federal and state agencies.' },
   state_contracts: { what: "The contract the state uses to have a company hand out money from its Medicaid projects. It comes from the state's yearly list of agency contracts." },
   property_tax: { what: 'Every property tax that every local government and the state billed, district by district.', see: { href: '/places', label: 'Property tax where you live' } },
   property_tax_votes: { what: 'Which property taxes voters had to approve, how fast the rest were allowed to grow, what houses and other property are worth, and what relief for seniors and people with disabilities saved them.' },

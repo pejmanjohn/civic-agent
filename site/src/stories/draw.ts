@@ -33,11 +33,9 @@ const tenths = (v: number) => Math.round(v / 1e8);
 /** The bars a slide compares, from the shortest. */
 export const compared = (s: SlideOf<'bars'>, points: Point[]) => points.filter((p) => p.label === s.against || s.mark.includes(p.label)).sort((p, q) => p.value - q.value);
 
-/** The order guesses are offered in. It turns on the question's own words, so the answer isn't always first. */
-export const mixed = <T>(items: T[], seed: string, right: number): T[] => {
-  const turn = [...seed].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % items.length, all = [...items.slice(turn), ...items.slice(0, turn)];
-  return all[0] === items[right] ? [...all.slice(1), all[0]] : all;
-};
+/** How many whole squares an amount is. Money can leave part of one more. */
+export const counted = (a: Answer, s: SlideOf<'count' | 'grow'>, key: string) => (s.each && s.show === 'count' && key === s.figure ? Math.floor : Math.round)(a.figures[key].value / (s.each ?? 1));
+export const partOf = (a: Answer, s: SlideOf<'count'>) => (s.each ? (a.figures[s.figure].value / s.each) % 1 : 0);
 
 class Drawing {
   a: Answer; story: Story; i: number; b: Board;
@@ -61,6 +59,9 @@ class Drawing {
     if (end > bottom + size * 0.35) this.b.fail(`"${this.say(t)}" is too long for its place. Use fewer words.`);
     return this.b.block(lines, EDGE, top, 1.34, { at, step: 0.05 });
   }
+  /** The room that words under a picture take, and the words, which end where the slide does. */
+  under(t: string | undefined, size = 45) { return t ? this.b.words(this.say(t), text(size, this.ink.text)).length * size * 1.34 + 34 : 0; }
+  after(t: string | undefined, { size = 45, at = 0.9 } = {}) { this.para(t, FLOOR + 6 - this.under(t, size) + 34, { size, at, bottom: FLOOR + 6 }); }
   small(t: string, top: number, { at = 0.4, color = this.ink.soft, width = ROOM, x = EDGE, size = 42 } = {}) { return this.b.block(this.b.words(this.say(t), bold(size, color), width), x, top, 1.22, { at }); }
   /** A number as tall as the space allows, and the words that finish it. */
   giant(display: string, label: string, top: number, { size = 400, color = this.ink.text, soft = color, at = 0.35 }: { size?: number; color?: string; soft?: string; at?: number } = {}) {
@@ -79,13 +80,10 @@ class Drawing {
     b.add('<g class="source">'); b.block(lines, W - EDGE, y + (lines.length > 1 ? -16 : 12), 1.2, { end: true }); b.add('</g>');
   }
 
-  draw(use: Use): string {
-    const { b } = this, slide = this.story.slides[this.i], asks = use !== 'still' && !!slide.ask;
+  draw(): string {
+    const { b } = this, slide = this.story.slides[this.i];
     if (slide.show === 'answer') return this.answer(slide);
     this.foot();
-    if (asks) b.layer('ask', () => this.ask(slide));
-    if (use === 'question') return b.svg();
-    if (asks) b.add('<g class="shown">');
     switch (slide.show) {
       case 'cover': this.cover(slide); break;
       case 'level': this.level(slide); break;
@@ -95,9 +93,9 @@ class Drawing {
       case 'bars': this.bars(slide); break;
       case 'dollar': this.dollar(slide); break;
       case 'count': this.count(slide); break;
+      case 'grow': this.grow(slide); break;
       case 'short': this.short(slide); break;
     }
-    if (asks) b.add('</g>');
     return b.svg();
   }
 
@@ -136,65 +134,68 @@ class Drawing {
   }
 
   columns(slide: SlideOf<'columns'>) {
-    const { b, ink } = this, chart = chartOf(this.a, slide.chart), points = chart.series[0].points, all = points.map((p) => p.value), high = Math.max(0, ...all), low = Math.min(0, ...all), wide = W / points.length;
-    const from = this.small(slide.label, this.para(slide.text, this.head(slide.head, 400), { at: 0.4 }) + 6) + 130, to = FLOOR - 84 - (low < 0 ? 92 : 0), unit = (to - from) / (high - low), zero = from + high * unit;
+    const { b, ink } = this, points = chartOf(this.a, slide.chart).series[0].points, unitOf = chartOf(this.a, slide.chart).unit, all = points.map((p) => p.value), high = Math.max(0, ...all), low = Math.min(0, ...all), wide = W / points.length, marked = slide.mark ?? [];
+    const base = FLOOR - 84 - this.under(slide.text), from = this.small(slide.label, this.head(slide.head, 400) + 4) + 120, to = base - (low < 0 ? 92 : 0), unit = (to - from) / (high - low), zero = from + high * unit;
     if (to - from < 420) b.fail('the words leave no room for the chart. Use fewer.');
+    /* With room beside each other, every column has its amount. Otherwise only the ends of the scale do. */
+    const every = points.length <= 6, size = Math.min(62, 66 * ((wide - 44) / Math.max(...points.map((p) => b.wide(short(p.value, unitOf), loud(66, ink.text))))));
     points.forEach((p, k) => {
-      const h = Math.abs(p.value) * unit, hot = slide.mark.includes(p.label), at = 0.6 + k * 0.13, x = k * wide, value = short(p.value, chart.unit);
-      b.rect(x + (k ? 4 : 0), p.value < 0 ? zero : zero - h, wide - (k ? 4 : 0) - (k < points.length - 1 ? 4 : 0), h, hot ? ink.blue : ink.mid, { at, from: p.value < 0 ? 'top' : 'bottom', key: p.label });
-      const year = bold(Math.min(40, wide * 0.36), hot ? ink.text : ink.soft);
-      b.line(b.one(p.label, year), x + wide / 2 - b.wide(p.label, year) / 2, FLOOR - 26);
-      if (p.value === Math.max(...all) || p.value === Math.min(...all)) {
-        const look = loud(70, hot ? ink.blue : ink.text), w = b.wide(value, look);
-        b.line(b.one(value, look), Math.min(W - 30 - w, Math.max(30, x + wide / 2 - w / 2)), p.value < 0 ? zero + h + 70 : zero - h - 22, { at: at + 0.35 });
+      const h = Math.abs(p.value) * unit, hot = marked.includes(p.label), at = 0.6 + k * 0.13, x = k * wide, value = short(p.value, unitOf);
+      /* Blue is for money that is missing. Any other marked column is only brighter. */
+      const paint = !hot ? ink.mid : p.value < 0 ? ink.blue : ink.text;
+      b.rect(x + (k ? 4 : 0), p.value < 0 ? zero : zero - h, wide - (k ? 4 : 0) - (k < points.length - 1 ? 4 : 0), h, paint, { at, from: p.value < 0 ? 'top' : 'bottom', key: p.label, lands: slide.from?.endsWith(p.label) });
+      const year = bold(Math.min(40, wide * 0.36), hot || every ? ink.text : ink.soft);
+      b.line(b.one(p.label, year), x + wide / 2 - b.wide(p.label, year) / 2, base + 58);
+      if (every || p.value === Math.max(...all) || p.value === Math.min(...all)) {
+        const look = loud(every ? size : 70, hot && p.value < 0 ? ink.blue : ink.text), w = b.wide(value, look);
+        b.line(b.one(value, look), Math.min(W - 12 - w, Math.max(12, x + wide / 2 - w / 2)), p.value < 0 ? zero + h + 70 : zero - h - 22, { at: at + 0.35 });
       }
     });
     b.band(zero - 3, 6, ink.text);
     if (slide.note) {
       /* Beside the last run of marked columns, on the empty side of zero. */
-      let start = points.length; while (start && slide.mark.includes(points[start - 1].label)) start--;
+      let start = points.length; while (start && marked.includes(points[start - 1].label)) start--;
       const below = points[Math.min(start, points.length - 1)].value < 0, x = start * wide + 12, room = W - x - 30, lines = b.words(this.say(slide.note), bold(44, ink.blue), room), tall = lines.length * 44 * 1.18;
       if (start === points.length || tall > (below ? zero - from : to - zero) - 40) b.fail('there is no room for the Note beside the marked columns.');
       b.block(lines, x, below ? zero - tall - 22 : zero + 26, 1.18, { at: 0.6 + points.length * 0.13 + 0.2 });
     }
+    this.after(slide.text, { at: 0.8 + points.length * 0.13 });
   }
 
-  /** What came in beside what went out, in two years. What went out beyond that is blue. */
+  /** What each color is, on one line. */
+  key(items: [string, string][], top: number) {
+    const { b, ink } = this;
+    items.reduce((x, [color, words]) => { b.add(`<g class="up" style="--at:.4s"><rect x="${x}" y="${(top + 6).toFixed(1)}" width="38" height="38" fill="${color}" class="swatch"/></g>`); return x + 54 + b.line(b.one(words, bold(42, ink.soft)), x + 54, top + 40, { at: 0.4 }) + 44; }, EDGE);
+    return top + 52;
+  }
+
+  /** What came in beside what went out, in two to four years. What went out beyond that is blue. Two years have room for
+      the names of the columns. With more, the line under the headline says which is which. */
   gap(slide: SlideOf<'gap'>) {
-    const { b, ink } = this, chart = chartOf(this.a, slide.chart), [took, spent] = chart.series, wide = 236, space = 12, pair = wide * 2 + space, side = (W - pair * 2) / 4;
-    const zero = FLOOR - 92, at = (name: string, points: Point[]) => points.find((p) => p.label === name)!.value, most = Math.max(...slide.mark.flatMap((m) => [at(m, took.points), at(m, spent.points)]));
-    const top = this.small(slide.label, this.head(slide.head, 400) + 4) + 120, unit = (zero - top) / most;
-    if (zero - top < 700) b.fail('the words leave no room for the columns. Use fewer.');
+    const { b, ink } = this, chart = chartOf(this.a, slide.chart), [took, spent] = chart.series, years = slide.mark.length, named = years === 2, space = named ? 12 : 6, wide = named ? 236 : (W - 24) / years / 2 - 18, pair = wide * 2 + space, side = (W - pair * years) / (years * 2);
+    const zero = FLOOR - 92 - this.under(slide.text), at = (name: string, points: Point[]) => points.find((p) => p.label === name)!.value, most = Math.max(...slide.mark.flatMap((m) => [at(m, took.points), at(m, spent.points)]));
+    const under = this.head(slide.head, 400) + 4, top = (named ? this.small(slide.label, under) : this.key([[ink.mid, took.name], [ink.text, spent.name], [ink.blue, slide.label]], under)) + 120, unit = (zero - top) / most;
+    if (zero - top < 600) b.fail('the words leave no room for the columns. Use fewer.');
     slide.mark.forEach((year, k) => {
       const x = side + k * (pair + side * 2), into = at(year, took.points), out = at(year, spent.points), when = 0.1 + k * 0.5, y = (v: number) => zero - v * unit;
       ([[took.name, into, x, ink.mid, ink.onMid, when], [spent.name, out, x + wide + space, ink.text, ink.ground, when + 0.15]] as const).forEach(([name, value, left, paint, on, start]) => {
-        const over = out > into && value === out, number = short(value, chart.unit), look = loud(62, ink.text), called = loud(Math.min(52, 51 * ((wide - 24) / b.wide(name, loud(51, on)))), on);
-        b.rect(left, y(over ? into : value), wide, (over ? into : value) * unit, paint, { at: start, from: 'bottom', long: 0.5, name: 'column' });
+        const over = out > into && value === out, number = short(value, chart.unit), look = loud(named ? 62 : Math.min(62, 40 * ((wide - 2) / b.wide(number, loud(40, ink.text)))), ink.text), called = loud(Math.min(52, 51 * ((wide - 24) / b.wide(name, loud(51, on)))), on);
+        b.rect(left, y(over ? into : value), wide, (over ? into : value) * unit, paint, { at: start, from: 'bottom', long: 0.5, name: 'column', key: `${name} ${year}` });
         if (over) b.rect(left, y(out), wide, (out - into) * unit, ink.blue, { at: start + 0.5, from: 'bottom', long: 0.35, key: year, name: 'over' });
         b.line(b.one(number, look), left + (wide - b.wide(number, look)) / 2, y(value) - 22, { at: start + 0.4 });
-        b.line(b.one(name, called), left + (wide - b.wide(name, called)) / 2, y(Math.min(into, value)) + 74, { at: start + 0.3 });
+        if (named) b.line(b.one(name, called), left + (wide - b.wide(name, called)) / 2, y(Math.min(into, value)) + 74, { at: start + 0.3 });
       });
-      if (out > into) { const more = short(out - into, chart.unit), look = loud(Math.min(56, (out - into) * unit * 0.8), ink.onBlue); b.line(b.one(more, look), x + wide + space + (wide - b.wide(more, look)) / 2, y((into + out) / 2) + look.size * 0.36, { at: when + 1 }); }
-      const under = `${chart.noun ?? ''} ${year}`.trim(), look = bold(40, ink.text);
-      b.line(b.one(under, look), x + (pair - b.wide(under, look)) / 2, FLOOR - 34, { at: when });
+      if (named && out > into) { const more = short(out - into, chart.unit), look = loud(Math.min(56, (out - into) * unit * 0.8), ink.onBlue); b.line(b.one(more, look), x + wide + space + (wide - b.wide(more, look)) / 2, y((into + out) / 2) + look.size * 0.36, { at: when + 1 }); }
+      const dated = named ? `${chart.noun ?? ''} ${year}`.trim() : year, look = bold(40, ink.text);
+      b.line(b.one(dated, look), x + (pair - b.wide(dated, look)) / 2, zero + 58, { at: when });
     });
     b.band(zero - 3, 6, ink.text, { name: 'zero' });
+    this.after(slide.text, { at: 1.5 });
   }
 
-  /** What the reader needs to know, in a line or two, and the question. */
-  asked(slide: Slide, color = this.ink.text) {
-    const height = 330;
-    const runs = headRuns(slide.ask!), given = runs.slice(0, -1).map((t) => t.text).join(' '), { b, ink } = this;
-    if (given) b.block(b.words(this.say(given), bold(47, color)), EDGE, TOP + 6, 1.26);
-    const start = TOP + (given ? b.words(this.say(given), bold(47, color)).length * 47 * 1.26 + 44 : 0), { lines, size } = b.fit([{ text: this.say(runs.at(-1)!.text), style: (n) => quiet(n, ink.text) }], { from: 116, to: 62, height, leading: 1.04 });
-    return b.block(lines, EDGE, start, 1.04) + size * 0.06;
-  }
   steps(slide: SlideOf<'steps'>) {
-    const { b, ink } = this, rows = slide.rows.map((r) => ({ ...r, value: this.f(r.figure!).value })), under = this.head(slide.head, 330) + 4, say = (t: string, name: string) => b.layer(name, () => { this.para(t, under, { at: 0.25 }); });
-    const lines = Math.max(...[slide.text ?? '', ...(slide.guesses ?? []).map((g) => g.reply)].map((t) => b.words(this.say(t), text(49, ink.text)).length));
-    say(slide.text ?? '', 'said');
-    if (b.use === 'play') slide.guesses?.forEach((g, k) => say(g.reply, `reply reply-${k}`));
-    const from = under + lines * 66 + 110, to = FLOOR - 170, high = Math.max(...rows.map((r) => r.value)), unit = (to - from) / high, wide = W / rows.length;
+    const { b, ink } = this, rows = slide.rows.map((r) => ({ ...r, value: this.f(r.figure!).value }));
+    const from = this.para(slide.text, this.head(slide.head, 330) + 4, { at: 0.25 }) + 110, to = FLOOR - 170, high = Math.max(...rows.map((r) => r.value)), unit = (to - from) / high, wide = W / rows.length;
     if (to - from < 420) b.fail('the words leave no room for the steps. Use fewer.');
     const large = high >= 1e9, told = (v: number) => (large ? `$${(tenths(v) / 10).toFixed(1)}B` : short(v, this.f(rows[0].figure!).unit));
     /* Rounded steps don't always add up. Then what was added is drawn to scale but not printed, so nobody is left with a
@@ -203,7 +204,7 @@ class Drawing {
     let level = 0;
     rows.forEach((r, k) => {
       const last = k === rows.length - 1, whole = !r.sign, at = 0.3 + k * 0.28, x = k * wide, down = r.sign === 'less', top = whole ? r.value : down ? level : level + r.value, h = r.value * unit, y = to - top * unit;
-      b.rect(x + (k ? 5 : 0), y, wide - (k ? 5 : 0) - (last ? 0 : 5), h, last ? ink.mid : down ? ink.blue : whole ? ink.mid : ink.low, { at, from: down ? 'top' : 'bottom', long: 0.45, lands: down && !slide.ask, key: r.words, name: down ? 'drop' : undefined });
+      b.rect(x + (k ? 5 : 0), y, wide - (k ? 5 : 0) - (last ? 0 : 5), h, last ? ink.mid : down ? ink.blue : whole ? ink.mid : ink.low, { at, from: down ? 'top' : 'bottom', long: 0.45, lands: down, key: r.words, name: down ? 'drop' : undefined });
       level = whole ? r.value : level + (down ? -r.value : r.value);
       const value = (down ? '\u2212' : r.sign === 'plus' ? '+' : '') + told(r.value), look = loud(Math.min(last ? 78 : 66, (wide - 34) / (b.wide(value, loud(100, ink.text)) / 100)), down ? ink.blue : ink.text), w = b.wide(value, look);
       if (adds || r.sign !== 'plus') b.line(b.one(value, look), x + wide / 2 - w / 2, down ? y + h + 62 : y - 20, { at: at + 0.3 });
@@ -233,7 +234,7 @@ class Drawing {
   }
 
   dollar(slide: SlideOf<'dollar'>) {
-    const { b, ink } = this, from = this.small(slide.text ?? '', this.head(slide.head, 420) + 4) + 40, tall = FLOOR - from;
+    const { b, ink } = this, from = this.small(slide.label, this.head(slide.head, slide.text ? 300 : 420) + 4) + 40, tall = FLOOR - from - this.under(slide.text);
     const cents = slide.rows.map((r) => (r.figure ? this.f(r.figure).value : 0)), left = 100 - cents.reduce((n, c) => n + c, 0);
     const paints = [[ink.text, ink.ground], [ink.mid, ink.onMid], [ink.low, ink.onLow], [ink.low, ink.onLow]], last = [ink.rest, ink.text];
     let y = from;
@@ -242,7 +243,7 @@ class Drawing {
       b.add(`<g class="part" data-row="${k}">`); b.band(y, h - 6, paint, { at, from: 'top', lands: true }); b.add('</g>');
       if (roomy) {
         b.line(b.one(number, look), EDGE, y + 34 + big * 0.76, { at: at + 0.3 });
-        b.block(b.words(this.say(r.words), bold(50, on), ROOM), EDGE, y + 34 + big * 0.76 + 34, 1.2, { at: at + 0.4 });
+        if (b.block(b.words(this.say(r.words), bold(50, on), ROOM), EDGE, y + 34 + big * 0.76 + 34, 1.2, { at: at + 0.4 }) > y + h - 14) b.fail(`"${r.words}" does not fit in its part of the dollar. Use fewer words.`);
       } else {
         const lines = b.words(this.say(r.words), bold(Math.min(50, h * 0.44), on), ROOM - 330), size = lines[0][0].style.size;
         if (lines.length * size * 1.2 > h) b.fail(`"${r.words}" does not fit in its part of the dollar. Use fewer words.`);
@@ -251,22 +252,50 @@ class Drawing {
       }
       y += h;
     });
+    this.after(slide.text, { at: 1.2 });
   }
 
-  /** Where each square of a count goes: ten to a row, the short row on top, the last ones at the bottom left. */
+  /** Where each square of a pile goes: ten to a row, the short row on top, the last ones at the bottom left. */
   squares(total: number) {
-    const rows = Math.ceil(total / 10), pitch = 100, left = (W - pitch * 10) / 2, top = 540;
+    const rows = Math.ceil(total / 10), pitch = 100, left = (W - pitch * 10) / 2, top = 540 + Math.max(0, 8 - rows) * pitch;
     return Array.from({ length: total }, (_, n) => ({ x: left + (n % 10) * pitch + 4, y: top + (rows - 1 - Math.floor(n / 10)) * pitch, size: pitch - 8, bottom: top + rows * pitch }));
   }
-  count(slide: SlideOf<'count'>) {
-    const { b, ink } = this, left = Math.round(this.f(slide.figure).value), all = this.squares(Math.round(this.f(slide.of).value)), [lit, gone] = slide.key.split(' / ');
-    if (this.head(slide.head, 360, { from: 150 }) > all.at(-1)!.y + 20) b.fail('the headline reaches the squares. Use fewer words.');
+  /** A pile of squares under the headline and its line. `change` is how many squares change color, one after another, and
+      `step` says which one it is for a square that does. The words under the pile wait until they are done. */
+  pile(slide: SlideOf<'count' | 'grow'>, total: number, change: number, look: (n: number) => { color: string; was?: string; step?: number; key?: string }, key: [string, string]) {
+    const { b } = this, all = this.squares(total), long = 1.3, first = 0.7, done = first + long;
+    if (this.small(slide.label, this.head(slide.head, 300) + 4) > all.at(-1)!.y - 10) b.fail('the headline and its line reach the squares. Use fewer words.');
     b.add('<g class="squares">');
-    all.forEach((s, n) => b.add(`<rect x="${s.x}" y="${s.y}" width="${s.size}" height="${s.size}" fill="${n < left ? ink.blue : ink.rest}"${n < left ? ' data-key="left"' : ''}/>`));
+    all.forEach((s, n) => {
+      const { color, was, step = 0, key } = look(n), turns = was && b.use === 'play' ? ` class="turn" style="--was:${was};--at:${(first + (step / change) * long).toFixed(3)}s"` : '';
+      b.add(`<rect x="${s.x}" y="${s.y}" width="${s.size}" height="${s.size}" fill="${color}"${turns}${key ? ` data-key="${key}"` : ''}/>`);
+    });
     b.add('</g>');
-    const y = all[0].bottom + 22, item = (color: string, words: string, x: number, at: number) => { b.add(`<g class="up" style="--at:${at}s"><rect x="${x}" y="${y}" width="40" height="40" fill="${color}"/></g>`); const lines = b.words(this.say(words), bold(38, ink.text), 460); if (lines.length > 1) b.fail(`"${words}" is too long for the key. Use fewer words.`); return b.line(lines[0], x + 56, y + 34, { at }); };
-    item(ink.rest, gone, EDGE + 56 + item(ink.blue, lit, EDGE, 0.2) + 40, 0.2);
-    this.para(slide.text, y + 68, { at: 0.4, size: 45 });
+    const [one, two] = slide.key.split(' / ');
+    this.para(slide.text, this.swatches([[key[0], one], [key[1], two]], all[0].bottom + 22, done - 0.3) + 26, { at: done, size: 45 });
+    return { all, done };
+  }
+  /** What two kinds of square are, on one line under them. Returns its bottom. */
+  swatches(items: [string, string][], y: number, at: number) {
+    const { b, ink } = this;
+    items.reduce((x, [color, words]) => {
+      b.add(`<g class="up" style="--at:${at.toFixed(2)}s"><rect class="swatch" x="${x}" y="${y}" width="40" height="40" fill="${color}"/></g>`);
+      const lines = b.words(this.say(words), bold(38, ink.text), W - x - 90);
+      if (lines.length > 1) b.fail(`"${words}" is too long for the key. Use fewer words.`);
+      return x + 96 + b.line(lines[0], x + 56, y + 34, { at });
+    }, EDGE);
+    return y + 42;
+  }
+  /** A pile that starts full and drains from the top. */
+  count(slide: SlideOf<'count'>) {
+    const { b, ink } = this, left = counted(this.a, slide, slide.figure), many = counted(this.a, slide, slide.of), part = partOf(this.a, slide);
+    const { all, done } = this.pile(slide, many, many - left, (n) => (n < left ? { color: ink.mid, key: 'left' } : { color: ink.rest, was: ink.mid, step: many - 1 - n }), [ink.mid, ink.rest]), next = all[left];
+    if (part) b.add(`<g class="up" style="--at:${done}s"><rect class="part-square" x="${next.x}" y="${next.y}" width="${(next.size * part).toFixed(1)}" height="${next.size}" fill="${ink.mid}" data-key="left"/></g>`);
+  }
+  /** A pile that fills up. The squares that were there before are the darkest. */
+  grow(slide: SlideOf<'grow'>) {
+    const { ink } = this, now = counted(this.a, slide, slide.figure), before = counted(this.a, slide, slide.of);
+    this.pile(slide, now, now - before, (n) => (n < before ? { color: ink.text, key: 'pile' } : { color: ink.mid, was: ink.ground, step: n - before, key: 'pile' }), [ink.text, ink.mid]);
   }
 
   short(slide: SlideOf<'short'>) {
@@ -275,7 +304,7 @@ class Drawing {
     if (slide.line) {
       b.add(`<path class="up" style="--at:.8s" d="M-2600 ${(zero - over).toFixed(1)}H3700" stroke="${ink.soft}" stroke-width="4" stroke-dasharray="4 14" fill="none"/>`);
       /* The last of the money. It is there only while the slide arrives, and runs out before the block below zero grows. */
-      if (b.use === 'play') b.rect(-2600, zero - over, 6280, over, ink.blue, { name: 'last', lands: true });
+      if (b.use === 'play') b.rect(-2600, zero - over, 6280, over, ink.mid, { name: 'last', lands: true });
       this.small(slide.line, zero - over / 2 - 26, { at: 0.95 });
     }
     b.line(b.one('Zero', bold(42, ink.text)), W - EDGE, zero - 22, { end: true });
@@ -300,62 +329,23 @@ class Drawing {
     this.foot();
     return b.svg(gap ? INKS.ink.ground : ink.ground);
   }
-
-  /* ---------- before the answer shows ---------- */
-  ask(slide: Slide) {
-    const { b, ink } = this;
-    if (slide.show === 'count') {
-      const all = this.squares(Math.round(this.f(slide.of).value)), top = all.at(-1)!.y - 4;
-      if (this.asked(slide) > top - 20) b.fail('the question reaches the squares. Use fewer words.');
-      b.add('<g class="squares">'); all.forEach((s) => b.add(`<rect x="${s.x}" y="${s.y}" width="${s.size}" height="${s.size}" fill="${ink.mid}"/>`)); b.add('</g>');
-      b.add(`<g class="grip" transform="translate(0 ${top})"><rect x="-2600" y="-4" width="6280" height="8" fill="${ink.text}"/><rect x="${W - 132}" y="-66" width="132" height="132" fill="${ink.text}"/><path d="M${W - 92} -12l26 -28 26 28zM${W - 92} 12l26 28 26 -28z" fill="${ink.ground}"/></g>`);
-      b.block(b.words(this.say(slide.label), bold(42, ink.soft)), EDGE, all[0].bottom + 26, 1.2);
-      b.line(b.one('Drag down to your guess', loud(70, ink.text)), EDGE, all[0].bottom + 168, { name: 'number' });
-      return;
-    }
-    /* A block carried over from the slide before stands behind the words that name it. */
-    if (slide.from) { const given = b.words(this.say(headRuns(slide.ask!).slice(0, -1).map((t) => t.text).join(' ')), bold(47, ink.onBlue)).length; b.band(TOP - 16, given * 47 * 1.26 + 32, ink.blue, { name: 'known', lands: true }); }
-    const rows = slide.show === 'steps' ? slide.guesses!.map((g) => g.words) : (slide as SlideOf<'dollar'>).rows.filter((r) => r.figure).map((r) => r.words);
-    const order = this.order(slide), top = this.asked(slide, slide.from ? ink.onBlue : ink.text) + 70, each = (FLOOR - top) / rows.length;
-    order.forEach((row, k) => {
-      const y = top + k * each, { lines, size } = b.fit([{ text: rows[row], style: (n) => loud(n, ink.text) }], { from: 96, to: 50, height: each - 60, leading: 1.08 });
-      b.add(`<g class="pick" data-row="${row}">`);
-      b.band(y, each - 8, ink.rest);
-      /* The words are there from the start, so nobody taps a band they can't read yet. */
-      b.block(lines, EDGE, y + (each - 8 - lines.length * size * 1.08) / 2, 1.08);
-      b.add('</g>');
-    });
-  }
-  order(slide: Slide): number[] {
-    const n = slide.show === 'steps' ? slide.guesses!.length : (slide as SlideOf<'dollar'>).rows.filter((r) => r.figure).length, right = slide.show === 'steps' ? slide.guesses!.findIndex((g) => g.right) : 0;
-    return mixed([...Array(n).keys()], slide.ask!, right);
-  }
 }
 
-export const drawSlide = (a: Answer, story: Story, i: number, use: Use): string => new Drawing(a, story, i, use).draw(use);
-
-/** What the page's script needs to know to play a guess. */
-export function askData(a: Answer, story: Story, i: number): string | undefined {
-  const s = story.slides[i], order = () => new Drawing(a, story, i, 'still').order(s), say = (t: string) => fill(t, a.figures);
-  if (s.show === 'count') return JSON.stringify({ kind: 'count', all: Math.round(a.figures[s.of].value), now: Math.round(a.figures[s.figure].value), unit: s.unit });
-  if (s.show === 'steps' && s.guesses) return JSON.stringify({ kind: 'pick', order: order(), words: s.guesses.map((g) => say(g.words)), right: s.guesses.findIndex((g) => g.right), replies: s.guesses.map((g) => say(g.reply)), answer: `${say(s.rows.at(-1)!.words)}: ${a.figures[s.rows.at(-1)!.figure!].display}` });
-  if (s.show === 'dollar' && s.ask) return JSON.stringify({ kind: 'pick', order: order(), words: s.rows.filter((r) => r.figure).map((r) => say(r.words)), right: 0 });
-  return undefined;
-}
+export const drawSlide = (a: Answer, story: Story, i: number, use: Use): string => new Drawing(a, story, i, use).draw();
 
 /** Everything a slide says, in order, for people who listen to it. */
 export function slideWords(a: Answer, story: Story, i: number): string {
-  const s = story.slides[i], f = a.figures, say = (t: string) => fill(t, f), out = s.ask ? [say(s.ask), say(s.head)] : [say(s.head)], row = (r: Row, words: string) => `${words}: ${say(r.words)}`;
+  const s = story.slides[i], f = a.figures, say = (t: string) => fill(t, f), out = [say(s.head)], row = (r: Row, words: string) => `${words}: ${say(r.words)}`;
   if (s.show === 'answer') out.unshift(a.question);
   if (s.show === 'level' || s.show === 'short') out.push(`${f[s.figure].display} ${say(s.label)}.`, ...(s.line ? [`It was ${say(s.line)}.`] : []));
   /* The first slide names only the amounts it prints. The rest would give an answer away. */
   if (s.show === 'cover') { const c = chartOf(a, s.chart), all = values(a, s.chart), top = all.reduce((x, p) => (p.value > x.value ? p : x)); out.push(say(s.label), `${top.label}: ${short(top.value, c.unit)}. ${all.at(-1)!.label}: ${short(all.at(-1)!.value, c.unit)}.`); }
   if (s.show === 'columns' || s.show === 'bars') { const c = chartOf(a, s.chart); out.push(`${say(s.label)}${/[.:]$/.test(s.label) ? '' : ':'} ${(s.show === 'bars' ? compared(s, values(a, s.chart)) : values(a, s.chart)).map((p) => `${p.label}, ${short(p.value, c.unit)}`).join('; ')}.`); }
   if (s.show === 'gap') { const c = chartOf(a, s.chart); out.push(say(s.label), ...s.mark.map((year) => `${c.noun} ${year}: ${c.series.map((x) => `${x.name.toLowerCase()} ${short(x.points.find((p) => p.label === year)!.value, c.unit)}`).join(', ')}.`)); }
-  if (s.show === 'columns' && s.note) out.push(`${say(s.note)}: ${s.mark.join(', ')}.`);
+  if (s.show === 'columns' && s.note) out.push(`${say(s.note)}: ${(s.mark ?? []).join(', ')}.`);
   if (s.show === 'steps') out.push(s.rows.map((r) => row(r, `${r.sign === 'less' ? 'minus ' : r.sign === 'plus' ? 'plus ' : ''}${f[r.figure!].display}`)).join('. ') + '.');
-  if (s.show === 'dollar') { const rest = 100 - s.rows.reduce((n, r) => n + (r.figure ? f[r.figure].value : 0), 0); out.push(s.rows.map((r) => row(r, `${Math.round(r.figure ? f[r.figure].value : rest)} cents`)).join('. ') + '.'); }
-  if (s.show === 'count') { const [lit, gone] = s.key.split(' / '); out.push(`${say(s.label)}. ${Math.round(f[s.figure].value)} ${say(lit)}, and ${Math.round(f[s.of].value) - Math.round(f[s.figure].value)} ${say(gone)}.`); }
+  if (s.show === 'dollar') { out.push(`${say(s.label)}.`); const rest = 100 - s.rows.reduce((n, r) => n + (r.figure ? f[r.figure].value : 0), 0); out.push(s.rows.map((r) => row(r, `${Math.round(r.figure ? f[r.figure].value : rest)} cents`)).join('. ') + '.'); }
+  if (s.show === 'count' || s.show === 'grow') out.push(say(s.label), `${say(s.key).replace(' / ', ', ')}.`);
   if (s.text) out.push(say(s.text));
   return [...out, `Source: ${story.source}.`].join(' ');
 }

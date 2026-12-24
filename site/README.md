@@ -157,10 +157,11 @@ Text can link to another page of the site with `[the words](/answers/slug)`. Onl
 
 - `src/stories/draw.ts` draws each kind of slide at rest, on a sheet 1080 by 1920. `board.ts` sets the type and stops the build when words don't fit.
 - `src/scripts/story.ts` plays them. A block marked `lands` starts where the block named in `From:` was on the slide before.
-- `src/scripts/guess.ts` runs the slides that ask first. Each is drawn twice, before and after the answer.
+- `scripts/story-video.mjs` films each story from its own page, one frame at a time, with agent-browser and ffmpeg. `src/stories/video.ts` names the video after what shapes it, so an old one is never offered. Run `npm run video` after a build.
+- `src/scripts/keep.ts` is the button that downloads it. On an iPhone it opens the share sheet, because a plain download ends up in Files.
 - `src/styles/player.css` sizes the slide to the screen. Bands of color run past the slide to the edges of any screen.
 
-Without scripts, and on a phone held sideways, a story is a column of slides to scroll, with every answer showing.
+Without scripts, and on a phone held sideways, a story is a column of slides to scroll, with the video to download.
 
 ## Your place
 

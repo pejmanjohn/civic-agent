@@ -14,6 +14,7 @@
     "check:data": "node scripts/check-data.mjs",
     "check:pace": "node scripts/check-pace.mjs && node scripts/check-charts.mjs && node scripts/check-scale.mjs",
     "check:stories": "node scripts/check-stories.mjs",
+    "video": "node scripts/story-video.mjs && astro build",
     "check:text": "node scripts/check-text.mjs",
     "check:layout": "scripts/check-layout.sh",
     "check:pickers": "scripts/check-pickers.sh"
