@@ -266,7 +266,10 @@ def catalog(db, item, ids):
             value = float(r["value"])
             if not math.isfinite(value):
                 raise ValueError(f"{r.file}, line {r.line}: check the value and period")
-            cover(pk, item.measures[measure]["record"], r["period"])
+            # A state's spending in a county is the state's record, not the county's.
+            whose = item.measures[measure].get("whose")
+            if not whose or whose == r["place"]:
+                cover(pk, item.measures[measure]["record"], r["period"])
             if national:
                 category = categories.setdefault(r["category"], len(categories) + 1)
                 period = periods.setdefault((r["period_type"], r["period"]), len(periods) + 1)

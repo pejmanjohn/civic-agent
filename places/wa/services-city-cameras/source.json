@@ -21,7 +21,7 @@
       "definition": "The fewest days state law allows.",
       "label": "Days a warning sign must be up before a camera starts",
       "unit": "index",
-      "record": "laws",
+      "record": "services",
       "topic": "safety"
     },
     "camera_fee_month": {
@@ -142,7 +142,6 @@
   "records": [
     "services",
     "taxes",
-    "laws",
     "budget",
     "results"
   ],

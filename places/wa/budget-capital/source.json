@@ -32,7 +32,8 @@
       "label": "State capital projects shown in this county",
       "unit": "usd",
       "record": "budget",
-      "topic": "general"
+      "topic": "general",
+      "whose": "wa"
     }
   },
   "records": [
