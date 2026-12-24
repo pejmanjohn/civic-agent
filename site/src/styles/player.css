@@ -26,6 +26,8 @@ body { background: #10231a; }
 /* Bands of color run past the slide to the edges of the screen. */
 .playing .slide svg { overflow: visible; }
 .playing .tools { position: absolute; z-index: 3; inset: 0 0 auto; width: var(--w); height: var(--bar); align-items: flex-end; padding: 0 6px 2px; --on: inherit; }
+/* The buttons keep a ground of their own, so they can be read while the color behind them changes. */
+.playing .tools::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vw; background: var(--around); }
 .playing .ticks { position: absolute; display: flex; gap: 4px; inset: calc(8px + env(safe-area-inset-top)) 14px auto; }
 .ticks i { flex: 1; height: 3px; background: currentColor; opacity: .3; transition: opacity .3s; }
 .ticks .past { opacity: 1; }
@@ -63,13 +65,15 @@ body { background: #10231a; }
 .asker > *, .asker-bar button { pointer-events: auto; }
 .asker-area { position: absolute; inset-inline: 0; touch-action: pinch-zoom; cursor: pointer; }
 .zoomed .asker-area { touch-action: auto; }
+/* In a column the finger scrolls. The slider and the buttons still take a guess. */
+html:not(.playing) .asker-area { display: none; }
 .asker-range { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .asker-range:focus-visible ~ .asker-area { outline: 3px solid var(--on); }
 /* A band is the whole width of the window, and so is its button. */
 .asker-pick { position: absolute; inset-inline: -100vw; border: 0; background: none; cursor: pointer; }
 @media (hover: hover) { .asker-pick:hover { box-shadow: inset 0 0 0 4px var(--on); } }
 .asker-pick:focus-visible { outline: 4px solid var(--on); outline-offset: -4px; }
-.asker-bar { position: absolute; z-index: 1; right: 7.8%; bottom: 2%; display: flex; }
+.asker-bar { position: absolute; z-index: 1; right: 7.8%; bottom: .8%; display: flex; }
 .touched .ask .hint { display: none; }
 .asker-bar button { min-height: 44px; padding: 0 16px; border: 2px solid var(--on); background: transparent; color: var(--on); font: 700 15px/1 var(--text); }
 .asker-bar .main { background: var(--on); color: var(--around); }

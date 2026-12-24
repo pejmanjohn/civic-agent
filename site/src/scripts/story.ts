@@ -43,7 +43,7 @@ function follow(before: HTMLElement, slide: HTMLElement) {
   if (!from.length || !lands.length) return turns;
   const start = union(from), last = lands.find((r) => r.classList.contains('last'));
   if (last) runOut(last, start);
-  else if (lands.length > 1) open(lands, start);
+  else if (lands.length > 1) comeApart(lands, start);
   else carry(lands[0], start, 620);
   return turns;
 }
@@ -60,7 +60,7 @@ function runOut(block: SVGRectElement, from: Place) {
 }
 
 /** One block that comes apart into the parts it is made of. */
-function open(parts: SVGRectElement[], from: Place) {
+function comeApart(parts: SVGRectElement[], from: Place) {
   const whole = parts.reduce((n, p) => n + place(p).h, 0);
   let done = 0;
   parts.forEach((part, k) => {
@@ -91,7 +91,7 @@ function show(i: number) {
   if (slide.dataset.ask && !answered.has(slide)) guess = askOn(slide, calm.matches, (words) => { answered.add(slide); guess = null; settled = performance.now() + 450; said.textContent = words; });
   /* A tap meant for the slide before must not make a guess on this one. */
   if (guess) settled = performance.now() + 700;
-  slides.forEach((s) => s.style.removeProperty('--wait'));
+  slides.forEach((s) => { s.style.removeProperty('--wait'); s.classList.remove('leaving', 'arriving'); });
   const turns = before && !calm.matches && follow(before, slide), paint = () => { root.dataset.ground = slides[at].dataset.ground; };
   if (turns) setTimeout(paint, WIPE - 80); else paint();
   /* Going back is for another look, so the slide is simply there. */
@@ -156,18 +156,31 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) =>
 const asked = () => { const n = Number(location.hash.slice(1)); return Number.isInteger(n) && n >= 1 && n <= slides.length ? n - 1 : 0; };
 /** A phone on its side has no room for a tall slide, so there it is a column to scroll. */
 const roomy = () => Math.min(innerWidth, ((innerHeight - 32) * 9) / 16) >= 270;
-/** The slide in the middle of the screen, when they are a column. */
-const reading = () => { const mid = innerHeight / 2, all = slides.map((s) => { const r = s.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - mid); }); return all.indexOf(Math.min(...all)); };
+/** The slide in the middle of the screen, when they are a column. It is noted while someone scrolls, because by the time
+    the screen says it has turned, everything has already moved. */
+let reading = 0, wide = innerWidth;
+addEventListener('scroll', () => {
+  if (playing() || innerWidth !== wide) return;
+  const mid = innerHeight / 2, far = slides.map((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid)); });
+  reading = far.indexOf(Math.min(...far));
+}, { passive: true });
+/** In a column, the questions nobody has answered yet keep their answers until they are asked for. */
+let open: Asking[] = [], mode: 'play' | 'column' | null = null;
 function start() {
-  const fits = roomy();
-  if (fits === playing()) return;
-  if (fits) {
-    const i = at < 0 ? asked() : reading();
+  const next = roomy() ? 'play' : 'column', first = mode === null;
+  if (next === mode) return;
+  mode = next; wide = innerWidth;
+  open.forEach((a) => a.leave()); open = [];
+  if (next === 'play') {
+    const i = first ? asked() : reading;
     root.classList.add('playing'); at = -1; show(i);
-  } else {
-    guess?.leave(); guess = null; root.classList.remove('playing'); end.hidden = false; said.textContent = '';
-    slides.forEach((s) => { s.inert = false; s.classList.remove('on'); }); slides[at].scrollIntoView();
+    return;
   }
+  guess?.leave(); guess = null; root.classList.remove('playing'); end.hidden = false; said.textContent = '';
+  reading = first ? asked() : at;
+  slides.forEach((s) => { s.inert = false; s.classList.remove('on', 'leaving', 'arriving'); });
+  open = slides.filter((s) => s.dataset.ask && !answered.has(s)).map((s) => askOn(s, true, (words) => { answered.add(s); said.textContent = words; }));
+  slides[reading].scrollIntoView();
 }
 /* On a slow connection the column has been on the screen for a while. Don't ask what it has already told. */
 const painted = performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? Infinity;

@@ -348,7 +348,9 @@ export function slideWords(a: Answer, story: Story, i: number): string {
   const s = story.slides[i], f = a.figures, say = (t: string) => fill(t, f), out = s.ask ? [say(s.ask), say(s.head)] : [say(s.head)], row = (r: Row, words: string) => `${words}: ${say(r.words)}`;
   if (s.show === 'answer') out.unshift(a.question);
   if (s.show === 'level' || s.show === 'short') out.push(`${f[s.figure].display} ${say(s.label)}.`, ...(s.line ? [`It was ${say(s.line)}.`] : []));
-  if (s.show === 'cover' || s.show === 'columns' || s.show === 'bars') { const c = chartOf(a, s.chart); out.push(`${say(s.label)}${/[.:]$/.test(s.label) ? '' : ':'} ${(s.show === 'bars' ? compared(s, values(a, s.chart)) : values(a, s.chart)).map((p) => `${p.label}, ${short(p.value, c.unit)}`).join('; ')}.`); }
+  /* The first slide names only the amounts it prints. The rest would give an answer away. */
+  if (s.show === 'cover') { const c = chartOf(a, s.chart), all = values(a, s.chart), top = all.reduce((x, p) => (p.value > x.value ? p : x)); out.push(say(s.label), `${top.label}: ${short(top.value, c.unit)}. ${all.at(-1)!.label}: ${short(all.at(-1)!.value, c.unit)}.`); }
+  if (s.show === 'columns' || s.show === 'bars') { const c = chartOf(a, s.chart); out.push(`${say(s.label)}${/[.:]$/.test(s.label) ? '' : ':'} ${(s.show === 'bars' ? compared(s, values(a, s.chart)) : values(a, s.chart)).map((p) => `${p.label}, ${short(p.value, c.unit)}`).join('; ')}.`); }
   if (s.show === 'gap') { const c = chartOf(a, s.chart); out.push(say(s.label), ...s.mark.map((year) => `${c.noun} ${year}: ${c.series.map((x) => `${x.name.toLowerCase()} ${short(x.points.find((p) => p.label === year)!.value, c.unit)}`).join(', ')}.`)); }
   if (s.show === 'columns' && s.note) out.push(`${say(s.note)}: ${s.mark.join(', ')}.`);
   if (s.show === 'steps') out.push(s.rows.map((r) => row(r, `${r.sign === 'less' ? 'minus ' : r.sign === 'plus' ? 'plus ' : ''}${f[r.figure!].display}`)).join('. ') + '.');
