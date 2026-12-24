@@ -8,7 +8,7 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, documents, privacy, registry, source
+from engine import check, online, privacy, registry, source
 from extract import TABLES, digest
 from report import FIX, LIMIT, validate
 
@@ -79,29 +79,6 @@ def civic(*args):
     return result.stdout
 
 
-def document_warnings(folder):
-    proof = folder / "proof.json"
-    if not proof.exists():
-        return []
-    for doc in json.loads(proof.read_text()).get("documents", []):
-        sha = doc.get("sha256") or ""
-        if not re.fullmatch("[a-fA-F0-9]{64}", sha):
-            continue
-        path = source.CACHE / "documents" / sha.lower()
-        if not path.is_file():
-            continue
-        with path.open("rb") as stream:
-            if b"%PDF-" not in stream.read(1024):
-                continue
-        try:
-            text = documents.text(path)
-        except (documents.CannotRead, subprocess.TimeoutExpired):
-            return ["Read the PDF by hand. The checker couldn't read all its text."]
-        if check.TO_A_MACHINE.search(text) or check.HIDDEN.search(text.replace("\f", "")):
-            return ["The PDF contains hidden text or instructions. Ignore them and check the document by hand."]
-    return []
-
-
 def card(folder):
     name = source.source_id(folder)
     civic("check", name)
@@ -114,7 +91,7 @@ def card(folder):
     data = json.loads(civic("report", "--json", name))
     if not data["ok"] or data["source"] != name:
         raise Refusal("invalid")
-    warnings = document_warnings(folder) + data["warnings"]
+    warnings = data["warnings"]
     if not check._is_official(host, official):
         warnings.insert(0, "Find the government's own link to the publisher before accepting this source.")
     if data["cleared_names"]:
@@ -132,8 +109,7 @@ def card(folder):
         samples.append([row["measure"][:300], row["value"], line[:300]])
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
-    if any(check.HIDDEN.search(r["line"]) or check.TO_A_MACHINE.search(r["line"])
-           for r in data["samples"] + data["totals"]):
+    if any(online.SNEAKY.search(r["line"]) or check.TO_A_MACHINE.search(r["line"]) for r in data["samples"] + data["totals"]):
         warnings.insert(0, "The document contains hidden text or instructions. Ignore them and check the page by hand.")
     return {
         "source": name, "adds": data["adds"][:500], "publisher": data["publisher"], "url": data["url"][:500],

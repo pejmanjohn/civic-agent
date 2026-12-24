@@ -99,6 +99,31 @@ def page(path: Path, number: int) -> str:
     return done.stdout[:2_000_000].decode("utf-8", "replace").replace("\f", "\n")
 
 
+def unseen(path: Path, number: int, printed: str) -> bool | None:
+    """Is this number in the page's text and not on the page a person sees? It can be invisible, white, or under a picture. None when the page can't be drawn."""
+    on_page = ["-f", str(number), "-l", str(number)]
+    try:
+        shown, words = (subprocess.run(command, capture_output=True, timeout=60) for command in (
+            ["pdftohtml", "-xml", "-i", "-stdout", *on_page, str(path)], ["pdftotext", "-bbox", *on_page, str(path), "-"]))
+        if shown.returncode or words.returncode:
+            return None
+        if printed not in html.unescape(re.sub(r"<[^>]+>", "", shown.stdout.decode("utf-8", "replace"))):
+            return True
+        for box in re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>', words.stdout.decode("utf-8", "replace")):
+            if printed in html.unescape(box[5]):
+                left, top, right, bottom = (int(float(n) * 100 / 72) for n in box.groups()[:4])
+                drawn = subprocess.run(["pdftoppm", "-gray", "-r", "100", *on_page, "-x", str(left), "-y", str(top), "-W", str(right - left + 1), "-H", str(bottom - top + 1),
+                                        str(path)], capture_output=True, timeout=60).stdout
+                head = re.match(rb"P5\s+\d+\s+\d+\s+\d+\s", drawn)
+                if not head or len(drawn) == head.end():
+                    return None
+                if max(drawn[head.end():]) - min(drawn[head.end():]) < 40:
+                    return True
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return False
+
+
 @lru_cache(maxsize=16)
 def text(path: Path) -> str:
     """All the words of a page, document or text file."""

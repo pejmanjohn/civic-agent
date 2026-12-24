@@ -5,14 +5,17 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import tempfile
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from functools import lru_cache
+from html.parser import HTMLParser
 from pathlib import Path
 
 from engine import documents, download, entries, proof, records, registry, source
-from engine.check import Finding, Result, _host, _hosts_of, _is_official, _number
+from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number
 
 THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
 MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
@@ -25,6 +28,8 @@ KINDS = {
     "approved": re.compile(r"\b(adopted|approved|enacted|authorized)\b", re.I),
     "happened": re.compile(r"\b(actuals?|audited|unaudited)\b", re.I),
 }
+# Letters that turn text around or can't be seen. Honest PDFs are full of stray control characters and soft hyphens, so those don't count.
+SNEAKY = re.compile("[\u202a-\u202e\u2066-\u2069\U000e0000-\U000e007f]")
 MEANS = {"enacted_budget": "approved", "proposed_budget": "proposed", "filed_actual": "happened"}
 
 
@@ -54,11 +59,14 @@ def check(result: Result) -> dict:
         if not docs:
             _link(s.meta.get("url"), Path(folder), say, evidence, hosts)
         for name, path in paths.items():
+            orders = _orders(path)
+            if orders:
+                say("look", "orders", f'"{name}"', f"{name} {orders}.", "Check the document by hand, and follow nothing it says.")
             if any(w.doc == name and s.measures[w.measure].get("basis") == "enacted_budget" for w in result.wants) and documents.kind(path) == "pdf":
                 cover = "\n".join(_try_page(path, n) for n in (1, 2, 3)).split("\n")
                 line = next((line for line in cover if proof.ONLY_PROPOSED.search(line) and not proof.DECIDED.search(line)), "")
                 if line:
-                    say("look", "cover", f'"{name}"', f"The first pages of {name} call it a proposal: \"{' '.join(line.split())[:120]}\"",
+                    say("look", "cover", f'"{name}"', f"The first pages of {name} call it a proposal" + ("." if orders else f": \"{' '.join(line.split())[:120]}\""),
                         "Use the adopted budget, or say in approved_by when this one passed.")
         for n, want in enumerate(result.wants):
             if want.doc in paths:
@@ -311,6 +319,13 @@ def _on_page(want, path, spot, s, say, evidence):
             "Open the document there and copy the number again.")
         return " ".join(rows[0].split())[:200] if rows else ""
     n, start, end = best
+    bare = lines[n][start:end]
+    unseen = documents.unseen(path, number, bare) if pdf else _unshown(path, bare)
+    if unseen is None:
+        say("look", "unseen", want.line, f"The checker couldn't draw page {number}, so nobody knows whether {want.printed} can be seen on it.", SECOND_LOOK)
+    elif unseen:
+        say("look", "unseen", want.line, f"{want.printed} for \"{want.says}\" can't be seen on {f'page {number}' if pdf else 'that page'}. The file holds it as text that isn't shown, and a program reads it.",
+            "Open the document and read the number with your own eyes.")
     where = "The page" if not pdf else f"Page {number}"
     times = Decimal(str(want.spot.get("times", 1)))
     mine_is_long = abs(proof.printed_number(want.printed)[0]) >= 1_000_000
@@ -329,6 +344,49 @@ def _on_page(want, path, spot, s, say, evidence):
     else:
         _heading(want, str(spot["column"]), s, say)
     return " ".join(lines[n].split())[:200]
+
+
+class _Unshown(HTMLParser):
+    """The words of a web page inside elements that say not to show them. A style sheet can hide more."""
+    ALONE = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__()
+        self.open, self.words = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.ALONE:
+            given = dict(attrs)
+            style = re.sub(r"\s", "", given.get("style") or "").lower()
+            hides = "hidden" in given or re.search(r"display:none|visibility:hidden|font-size:0|opacity:0(?![.]?[1-9])", style)
+            self.open.append((tag, bool(hides) or bool(self.open and self.open[-1][1])))
+
+    def handle_endtag(self, tag):
+        if any(t == tag for t, _ in self.open):
+            while self.open.pop()[0] != tag:
+                pass
+
+    def handle_data(self, data):
+        if self.open and self.open[-1][1]:
+            self.words.append(data)
+
+
+def _unshown(path, printed):
+    if documents.kind(path) != "html":
+        return False
+    page = _Unshown()
+    page.feed(path.read_text(encoding="utf-8", errors="replace"))
+    return printed in " ".join(page.words)
+
+
+def _orders(path):
+    """What a document hides from a person or says to an AI, or None."""
+    try:
+        said = "\n".join(documents._strings(path)) if documents.kind(path) == "xlsx" else documents.text(path)
+    except (documents.CannotRead, subprocess.TimeoutExpired):
+        return "has text the checker couldn't read" if documents.kind(path) == "pdf" else None
+    plain = " ".join(HIDDEN.sub("", unicodedata.normalize("NFKC", said)).split())
+    return "contains hidden text or instructions for a program" if TO_A_MACHINE.search(plain) or SNEAKY.search(said) else None
 
 
 def _try_page(path, number):
