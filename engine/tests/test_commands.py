@@ -3,6 +3,7 @@ import json
 import os
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 from unittest import mock
 
 from engine import check, cli, github, links, preview, registry, show, site, source, verify, wanted
@@ -91,6 +92,23 @@ class Commands(Case):
                 site.card.cache_clear()
                 self.web["https://civic.sh/id/boise.json"] = broken
                 self.assertIn("None of its 12 squares is filled yet", self.run_civic("show", "id/boise"))
+
+    def test_show_opens_with_the_one_sentence_and_what_it_leaves_open(self):
+        first = {"id": "opening", "record": "spending", "say": "Eugene runs its own power company.", "beside": "", "by": "Census Bureau",
+                 "through": "2022-06-30", "unknown": "What the power company took in.", "add": "budget"}
+        self.web["https://civic.sh/or/eugene.json"] = json.dumps({"facts": [first, {"id": "people", "record": "about", "say": "178,618 people."}]}).encode()
+        with mock.patch.object(github, "_get", lambda path: []), mock.patch.dict(os.environ):
+            del os.environ["CIVIC_OFFLINE"]
+            for cached in (site.card, github.pulls):
+                cached.cache_clear()
+                self.addCleanup(cached.cache_clear)
+            self.assertEqual(self.run_civic("show", "or/eugene").splitlines()[3:7], [
+                first["say"], "(Census Bureau, year ending June 2022)", "What we can't tell you: what the power company took in.", ""])
+
+    def test_show_opens_without_the_site_or_a_build(self):
+        with mock.patch.object(show, "BUILT", Path("/nowhere")):
+            self.assertIn("136,688 people lived in Dayton in 2025, 719 fewer than in 2020.\n(Census Bureau, July 2025)", self.run_civic("show", "oh/dayton"))
+            self.assertIn("Adams Township is one of 36 townships in Walsh County.", self.run_civic("show", "nd/adams-township"))
 
     def test_offline_asks_nobody(self):
         site.card.cache_clear()

@@ -1,7 +1,7 @@
 """What national records say about a place, as sentences a resident would read.
 
 Each fact is worked out once, when the national database is built. The site, the MCP and
-`./civic show` all print the same words. A number the publisher mostly filled in is left out,
+`./civic show` all print the same words. The first is the one the page opens with, from opening.py. A number the publisher mostly filled in is left out,
 because it describes places like this one, not this one.
 
     python3 -m engine.facts or/portland     print one place's facts from build/us.db
@@ -231,6 +231,15 @@ class Facts:
 
     # sentences
 
+    @staticmethod
+    def beside(mine, typical):
+        """The middle of the places like this one. Says so when this one is so far off that something else is going on:
+        another government may do the work, or the number may count something else."""
+        if not typical:
+            return ""
+        far = typical[0] > 0 and not typical[0] / 4 <= mine <= typical[0] * 4
+        return f" The middle among {typical[1]} was {each(typical[0])}." + (" This is far from places like it. We don't know why yet." if far else "")
+
     def fact(self, key, record, question, say, measure, through, short="", label="", topic="", bars=None):
         source = self.sources[measure.rsplit("/", 1)[0]]
         say = say[0].upper() + say[1:]
@@ -253,11 +262,11 @@ class Facts:
         elif kind == "country":
             order = (self.residents, self.governments, self.income, self.crime, self.unemployment, self.scores)
         elif kind == "state":
-            order = (self.residents, self.governments, self.income, self.spent, self.biggest, self.per_student, self.scores, self.graduated,
-                     self.voted, self.crime, self.unemployment, self.taxed, self.debt)
+            order = (self.governments, self.residents, self.spent, self.biggest, self.per_student, self.scores, self.graduated,
+                     self.voted, self.crime, self.income, self.unemployment, self.taxed, self.debt)
         else:
-            order = (self.residents, self.income, self.policed, self.spent, self.biggest, self.taxed, self.debt, self.staffed,
-                     self.voted, self.crime, self.rent, self.unemployment, self.water)
+            order = (self.policed, self.spent, self.biggest, self.residents, self.taxed, self.debt, self.staffed,
+                     self.voted, self.crime, self.income, self.rent, self.unemployment, self.water)
         return [f for f in (make(place) for make in order) if f]
 
     def residents(self, p):
@@ -278,15 +287,15 @@ class Facts:
         return self.fact("people", "about", "How many people live here?", say, PEOPLE, now[0], count(now[2]), f"people, July {year}")
 
     def governments(self, p):
-        """How many local governments there are, from the registry."""
+        """How many counties, cities, towns and districts there are, from the registry."""
         # The Census Bureau's own list, so the count is the one it prints. Units only a state knows are left out.
         mine = ["city" if q["id"] == "dc" else q["kind"] for q in self.places.values()
                 if q["census_id"] and (p["kind"] == "country" or q["state"] == p["id"]) and (q["kind"] in LOCAL or q["id"] == "dc")]
         if len(mine) < 2 or p["id"] == "dc":
             return None
         parts = [f"{count(n)} {many if n != 1 else one}" for kind, one, many in KINDS for n in [mine.count(kind)] if n]
-        say = f"{p['name']} has {count(len(mine))} local government{'s' * (len(mine) != 1)}: {', '.join(parts[:-1]) + ' and ' if parts[1:] else ''}{parts[-1]}."
-        made = self.fact("governments", "about", "How many governments are there?", say, PEOPLE, "2026-06-30", count(len(mine)), "local governments")
+        say = f"{p['name']} has {', '.join(parts[:-1]) + ' and ' if parts[1:] else ''}{parts[-1]}. That is {count(len(mine))} in all."
+        made = self.fact("governments", "about", "How many counties, cities and districts are there?", say, PEOPLE, "2026-06-30", count(len(mine)), "counties, cities, towns and districts")
         return dict(made, source="registry", by="Census Bureau", url="https://www.census.gov/data/tables/2026/econ/gus/2026-governments.html")
 
     def income(self, p):
@@ -353,9 +362,7 @@ class Facts:
         if extras:
             say += f" That includes {' and '.join([', '.join(extras[:-1]), extras[-1]] if extras[1:] else extras)}, which many {PLURAL[p['kind']]} don't run."
         elif per and p["kind"] != "state":
-            typical = self.similar(p, self._per_resident(MONEY + "spending", "", row[1]))
-            if typical:
-                say += f" The middle among {typical[1]} was {each(typical[0])}."
+            say += self.beside(per, self.similar(p, self._per_resident(MONEY + "spending", "", row[1])))
         return self.fact("spending", "spending", f"What did {NOUN[p['kind']]} spend?", say, MONEY + "spending", row[0],
                          each(per) if per else money(row[2]), f"for each resident, {lower(when(row[0]))}" if per else f"spent {lower(when(row[0]))}")
 
@@ -383,9 +390,7 @@ class Facts:
         value = self._per_resident(MONEY + "spending", category, row[1])
         what = "its sheriff and police" if p["kind"] == "county" else "police"
         say = f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}, or {each(per)} for each resident."
-        typical = self.similar(p, value)
-        if typical:
-            say += f" The middle among {typical[1]} was {each(typical[0])}."
+        say += self.beside(per, self.similar(p, value))
         near = self.near(p, value)
         bars = [dict(id=q["id"], name=f"{q['name']}, {self.by_id[q['state']]['name']}", value=round(v), through=self.at(q, MONEY + "spending", category, row[1])[0])
                 for q, v in [(p, per), *near]] if near else None
@@ -520,9 +525,7 @@ class Facts:
             def value(q):
                 r = self.at(q, SCHOOL + "current", "", row[1])
                 return r[2] if r and r[2] > 0 else None
-            typical = self.similar(p, value)
-            if typical:
-                say += f" The middle among {typical[1]} was {each(typical[0])}."
+            say += self.beside(row[2], self.similar(p, value))
             near = self.near(p, value)
             bars = [dict(id=q["id"], name=q["name"], value=round(v), through=row[0]) for q, v in [(p, row[2]), *near]] if near else None
         return self.fact("per-student", "spending", "What is spent on each student?", say, SCHOOL + "current", row[0], each(row[2]),
@@ -556,12 +559,27 @@ class Facts:
                          f"graduated in four years, class of {int(row[1][:4]) + 1}", "schools")
 
 
+SAYS_THE_SAME = {"people": "people", "count": "people", "students": "students", "enrolled": "students", "police": "police", "debt": "debt",
+                 "per_student": "per-student", "water": "water"}
+
+
 def write(db: sqlite3.Connection) -> int:
-    """Fill the facts table. One row per place that has any."""
-    made = Facts(db)
+    """Fill the facts table. One row per place that has any: the opening first, and the fact it was made from last."""
+    from engine.opening import Openings  # it takes its words from this module
+
+    made, openings = Facts(db), Openings(db)
+
+    def told(p):
+        facts = made.of(p)
+        first = openings.fact(openings.places[p["pk"]]) if p["active"] else None
+        if not first:
+            return facts
+        same = SAYS_THE_SAME.get(first["rule"])
+        return [first] + sorted(facts, key=lambda f: f["id"] == same)
+
     db.execute("DROP TABLE IF EXISTS facts")
     db.execute("CREATE TABLE facts (place INTEGER PRIMARY KEY, json TEXT NOT NULL)")
-    rows = ((p["pk"], json.dumps(f, ensure_ascii=False, separators=(",", ":"))) for p in made.places.values() for f in [made.of(p)] if f)
+    rows = ((p["pk"], json.dumps(f, ensure_ascii=False, separators=(",", ":"))) for p in made.places.values() for f in [told(p)] if f)
     db.executemany("INSERT INTO facts VALUES (?,?)", rows)
     return db.execute("SELECT COUNT(*) FROM facts").fetchone()[0]
 
