@@ -450,7 +450,7 @@ def build(db: Database) -> PageData:
         "why": Chart(
             "shares", "The added {health_added} a year for health and long-term care, in three parts", "usd",
             [Series("Added", [Point("More people, by our low estimate", more_people, highlight=True), Point("Keeping up with inflation", more_inflation),
-                              Point("The rest, which no record splits up", figures["health_added"].value - more_people - more_inflation)])],
+                              Point("What is left after those estimates", figures["health_added"].value - more_people - more_inflation)])],
             ["care_costs", "state_history", "state_spending_detail", "state_agency_detail", "prices_and_incomes"],
             note="Our own math, main account only. The low estimate is what the extra people would cost at 2019 costs. Then we added {prices_up} for inflation. "
                  "The next paragraph gives some of the reasons."),
