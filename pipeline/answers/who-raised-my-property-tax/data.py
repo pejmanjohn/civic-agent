@@ -278,7 +278,7 @@ def counties(db: Database, cents, voted) -> Places:
             by_vote = voted(place=place)
             if by_vote.value >= 1:
                 figures["by_vote"] = by_vote
-                say += " Taxes that voters approved took at least {by_vote} cents."
+                say += " Taxes that voters approved took about {by_vote} cents."
         rows.append(PlaceRow(id=name, kind="county", name=county["name"], county=name, link="/places/" + name, figures=figures, say=say,
                              bars=[Point("Sound Transit and everything else" if part == "other" and place in transit else PARTS[part], gaps[part], highlight=part == top and up >= 0) for part in order]))
     if (led.get("local"), led.get("county"), sum(map(len, led.values()))) != (["Benton", "Franklin", "Thurston"], ["Columbia"], 38):

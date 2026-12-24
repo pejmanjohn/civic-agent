@@ -17,13 +17,13 @@ Contents: The short version
 
 1. Your bill is many taxes added together. The state, your county, your city, your school district and others each set their own.
 
-2. The biggest change came in 2018. The state Supreme Court had ruled that the state wasn't paying enough for schools, so a 2017 law raised the state's school tax.
+2. The state's school tax had its biggest jump in 2018. The state Supreme Court had ruled that the state wasn't paying enough for schools, so a 2017 law raised that tax.
 
-3. The same law cut local school taxes, the ones school districts ask their own voters for. They have grown back, and since 2022 most of the increase has been local.
+3. The same law lowered how much school districts could collect from their own voters for extra programs in 2019. Those local school taxes have grown back, and since 2022 most of the increase has been local.
 
-4. Voters approved at least {voters} cents of every extra dollar, including all local school taxes.
+4. About {voters} cents of every extra dollar came from taxes that voters approved, including all local school taxes.
 
-5. There is a 1% limit, but it's on how much each government can raise its tax in a year, not on your bill. It doesn't cover what voters approve, and it didn't cover the state's school tax from 2018 to 2021.
+5. There is a 1% limit, but it's on how much each government can raise its tax in a year, not on your bill. It doesn't cover local school taxes, voters can let other governments go past it, and it didn't cover the state's school tax from 2018 to 2021.
 
 6. When home values rise, most governments don't get more money. But if your home gains value faster than other property nearby, your part of the bill grows.
 
@@ -35,7 +35,7 @@ Key: end
 
 The state, your county, your city, your school district and smaller districts, such as fire and library districts, each set an amount for the year. That amount is called a levy, the word you'll see on your tax statement.
 
-Say your home is worth one thousandth of all the property in your city. Then you pay one thousandth of your city's levy. Every other line on your bill works the same way. [See where all of it goes](/answers/where-property-tax-goes).
+Say your home is worth one thousandth of all the property in your city. Then you pay one thousandth of your city's levy. Most other lines on your bill work the same way, each with the property in its own area. [See where all of it goes](/answers/where-property-tax-goes).
 
 ## How do I find out which tax raised my bill?
 Contents: Your own statement
@@ -121,24 +121,24 @@ Where did the money go? Mostly to pay for teachers and other staff. [See more ab
 
 ## Did voters approve any of this?
 Contents: Did voters approve it?
-> At least {voters} cents of every extra dollar. Lawmakers set the state's school tax, which is {state} cents. For the other {unknown} cents, the tax records don't say.
+> Yes. About {voters} cents of every extra dollar came from taxes voters approved. Lawmakers set the state's school tax, which added {state} cents. We couldn't sort out who approved the other {unknown}.
 Key: voters
 
 [chart: approved]
 
 Local school taxes, ambulance taxes and Sound Transit's tax all need a public vote, and so do taxes that repay loans for things like fire stations. We also count other increases that the state's tax records label as approved by voters.
 
-The other {unknown} cents went to cities, counties, and fire, library and other districts.^ Voters approved some of that too, but many counties don't label it. So the real number is higher than {voters}.
+The other {unknown} cents went to cities, counties, and fire, library and other districts.^ Voters approved some of that too, but many counties don't label it. Some of what is labeled may not have needed a vote. So {voters} is our best estimate, not an exact count.
 
 ^ About {one} of those cents are the 1% a year that councils and boards can add on their own. About {building} are tax on new homes and buildings. We couldn't divide the rest.
 
 **Did anyone ask voters about the state's tax?** Yes, but the vote was only advice.^ In November 2017 the ballot asked whether to keep the new state school tax, and 59% said to repeal it. Lawmakers had passed it to meet the court's ruling, and they kept it.
 
-^ The state held advisory votes on tax increases until lawmakers ended them in 2023.
+^ The law set the wording. The ballot had to say the tax was imposed "without a vote of the people" and give its cost over ten years. It didn't mention that local school taxes would go down. Lawmakers ended advisory votes in 2023.
 
 ## Why did fire taxes grow so fast?
 Contents: Fire and ambulance
-> One reason is that voters let them. Of all the fire and ambulance tax billed in 2025, {lift_now} was in places where voters had let it grow faster than 1% a year. In 2015 almost none was.
+> Partly because voters let some of them. In 2025, {lift_now} of fire and ambulance taxes came from levies that voters had allowed to grow faster than 1% a year. In 2015 almost none did.
 Key: lift_now
 
 Another is that some cities handed fire service to a regional fire agency. People there now pay the agency's tax, and the city can charge less. But city and fire taxes added together also outgrew inflation and population growth. The tax records don't say what the money was needed for.
@@ -146,7 +146,7 @@ Another is that some cities handed fire service to a regional fire agency. Peopl
 ## Can I get help with the bill?
 Contents: Help with the bill
 Part: Paying it
-> Maybe, if you own your home, your income is limited, and you are 61 or older or have a disability. In 2025 a state program saved {relief_households} households about {relief_each} each.
+> Maybe, if you own and live in your home, your income is limited, and you are 61 or older or can't work because of a disability. In 2025 a state program saved {relief_households} households about {relief_each} each.
 Key: relief_each
 
 It's called the property tax exemption for seniors and people with disabilities. For 2027 bills the income limit is between $49,000 and $101,000 a year, depending on your county. Your county assessor can tell you yours, and that is where you apply.
