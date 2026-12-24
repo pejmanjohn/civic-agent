@@ -1,0 +1,61 @@
+{
+  "id": "payments",
+  "tab": "money",
+  "order": 8,
+  "name": "Who gets paid",
+  "question": "Which organizations received public money?",
+  "opens": [
+    "Which companies did {place} pay most?",
+    "How did {place} pick a contractor?",
+    "How much did {place} add to the original contract?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "tribe"
+  ],
+  "where_to_look": "Match the signed contract number and changes to invoices and cleared payments.",
+  "usually": "Purchasing offices post awards. Treasurers publish payment lists.",
+  "misleads": "A contract sets the terms. Actual payments can be smaller or arrive in later years.",
+  "needs_care": true,
+  "shape": "both",
+  "measures": {},
+  "look_for": [
+    {
+      "id": "checkbook",
+      "name": "Payments and invoices",
+      "question": "How much did the supplier receive?",
+      "where_to_look": "Check paid invoices and the payment register for refunds and cancellations.",
+      "misleads": "A card company can appear in place of a supplier. Leave out private names.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "contracts",
+      "name": "Bids and contracts",
+      "question": "How did the final contract differ from the bid?",
+      "where_to_look": "Find the bid notice, scoring sheet, signed award and changes.",
+      "misleads": "An award may set a maximum. An invoice can still be unpaid.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    }
+  ]
+}

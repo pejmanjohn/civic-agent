@@ -1,0 +1,64 @@
+{
+  "id": "audits",
+  "tab": "services",
+  "order": 11,
+  "name": "Audits",
+  "question": "What did an independent review find?",
+  "opens": [
+    "What did auditors ask {place} to fix?",
+    "Did {place} fix the problems it promised to address?",
+    "Which accounts did auditors examine in {place}?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "district",
+    "tribe"
+  ],
+  "where_to_look": "Find the final report, the government’s reply and the next review of each finding.",
+  "usually": "The auditor or inspector publishes a report and follow-up letters.",
+  "misleads": "Auditors can accept a set of accounts and still find problems with how staff handled money.",
+  "needs_care": true,
+  "shape": "entries",
+  "measures": {},
+  "look_for": [
+    {
+      "id": "findings",
+      "name": "Findings and fixes",
+      "question": "Which problems remain open?",
+      "where_to_look": "Look up each finding number in the auditor’s report and follow-up table.",
+      "misleads": "A plan to fix a problem does not show the work is complete.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "investigations",
+      "name": "Inspector reports",
+      "question": "Which complaints did investigators confirm?",
+      "where_to_look": "Find the inspector’s public conclusions and the agency’s response.",
+      "misleads": "Investigators can review a complaint without confirming it. Omit private names.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    }
+  ]
+}

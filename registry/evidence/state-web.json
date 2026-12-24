@@ -1,0 +1,226 @@
+{
+  "AK": [
+    "https://www.usa.gov/states/alaska",
+    "https://alaska.gov/"
+  ],
+  "AL": [
+    "https://www.usa.gov/states/alabama",
+    "https://www.alabama.gov/"
+  ],
+  "AR": [
+    "https://www.usa.gov/states/arkansas",
+    "https://portal.arkansas.gov/"
+  ],
+  "AS": [
+    "https://www.usa.gov/states/american-samoa",
+    "https://www.americansamoa.gov/"
+  ],
+  "AZ": [
+    "https://www.usa.gov/states/arizona",
+    "https://az.gov/"
+  ],
+  "CA": [
+    "https://www.usa.gov/states/california",
+    "https://www.ca.gov/"
+  ],
+  "CO": [
+    "https://www.usa.gov/states/colorado",
+    "https://www.colorado.gov/"
+  ],
+  "CT": [
+    "https://www.usa.gov/states/connecticut",
+    "https://portal.ct.gov/"
+  ],
+  "DC": [
+    "https://www.usa.gov/states/district-of-columbia",
+    "https://dc.gov/"
+  ],
+  "DE": [
+    "https://www.usa.gov/states/delaware",
+    "https://delaware.gov/"
+  ],
+  "FL": [
+    "https://www.usa.gov/states/florida",
+    "https://www.myflorida.com/"
+  ],
+  "GA": [
+    "https://www.usa.gov/states/georgia",
+    "https://georgia.gov/"
+  ],
+  "GU": [
+    "https://www.usa.gov/states/guam",
+    "https://www.guam.gov/"
+  ],
+  "HI": [
+    "https://www.usa.gov/states/hawaii",
+    "https://portal.ehawaii.gov/"
+  ],
+  "IA": [
+    "https://www.usa.gov/states/iowa",
+    "https://www.iowa.gov/"
+  ],
+  "ID": [
+    "https://www.usa.gov/states/idaho",
+    "https://www.idaho.gov/"
+  ],
+  "IL": [
+    "https://www.usa.gov/states/illinois",
+    "https://www.illinois.gov/"
+  ],
+  "IN": [
+    "https://www.usa.gov/states/indiana",
+    "https://www.in.gov/core/index.html"
+  ],
+  "KS": [
+    "https://www.usa.gov/states/kansas",
+    "https://portal.kansas.gov/"
+  ],
+  "KY": [
+    "https://www.usa.gov/states/kentucky",
+    "https://www.kentucky.gov/Pages/home.aspx"
+  ],
+  "LA": [
+    "https://www.usa.gov/states/louisiana",
+    "https://www.louisiana.gov/"
+  ],
+  "MA": [
+    "https://www.usa.gov/states/massachusetts",
+    "https://www.mass.gov/"
+  ],
+  "MD": [
+    "https://www.usa.gov/states/maryland",
+    "https://www.maryland.gov/Pages/default.aspx"
+  ],
+  "ME": [
+    "https://www.usa.gov/states/maine",
+    "https://www.maine.gov/portal/index.html"
+  ],
+  "MI": [
+    "https://www.usa.gov/states/michigan",
+    "https://www.michigan.gov/som"
+  ],
+  "MN": [
+    "https://www.usa.gov/states/minnesota",
+    "https://mn.gov/portal/"
+  ],
+  "MO": [
+    "https://www.usa.gov/states/missouri",
+    "https://www.mo.gov/"
+  ],
+  "MP": [
+    "https://www.usa.gov/states/northern-mariana-islands",
+    "https://www.doi.gov/oia/islands/cnmi"
+  ],
+  "MS": [
+    "https://www.usa.gov/states/mississippi",
+    "https://www.ms.gov/"
+  ],
+  "MT": [
+    "https://www.usa.gov/states/montana",
+    "https://mt.gov/"
+  ],
+  "NC": [
+    "https://www.usa.gov/states/north-carolina",
+    "https://www.nc.gov/"
+  ],
+  "ND": [
+    "https://www.usa.gov/states/north-dakota",
+    "https://www.nd.gov/"
+  ],
+  "NE": [
+    "https://www.usa.gov/states/nebraska",
+    "https://www.nebraska.gov/"
+  ],
+  "NH": [
+    "https://www.usa.gov/states/new-hampshire",
+    "https://www.nh.gov/index.htm"
+  ],
+  "NJ": [
+    "https://www.usa.gov/states/new-jersey",
+    "https://www.nj.gov/"
+  ],
+  "NM": [
+    "https://www.usa.gov/states/new-mexico",
+    "https://www.nm.gov/"
+  ],
+  "NV": [
+    "https://www.usa.gov/states/nevada",
+    "https://nv.gov/"
+  ],
+  "NY": [
+    "https://www.usa.gov/states/new-york",
+    "https://www.ny.gov/"
+  ],
+  "OH": [
+    "https://www.usa.gov/states/ohio",
+    "https://ohio.gov/home"
+  ],
+  "OK": [
+    "https://www.usa.gov/states/oklahoma",
+    "https://oklahoma.gov/"
+  ],
+  "OR": [
+    "https://www.usa.gov/states/oregon",
+    "https://www.oregon.gov/pages/index.aspx"
+  ],
+  "PA": [
+    "https://www.usa.gov/states/pennsylvania",
+    "https://www.pa.gov/"
+  ],
+  "PR": [
+    "https://www.usa.gov/states/puerto-rico",
+    "https://www.pr.gov/"
+  ],
+  "RI": [
+    "https://www.usa.gov/states/rhode-island",
+    "https://www.ri.gov/"
+  ],
+  "SC": [
+    "https://www.usa.gov/states/south-carolina",
+    "https://sc.gov/"
+  ],
+  "SD": [
+    "https://www.usa.gov/states/south-dakota",
+    "https://www.sd.gov"
+  ],
+  "TN": [
+    "https://www.usa.gov/states/tennessee",
+    "https://www.tn.gov/"
+  ],
+  "TX": [
+    "https://www.usa.gov/states/texas",
+    "https://www.texas.gov/"
+  ],
+  "UT": [
+    "https://www.usa.gov/states/utah",
+    "https://www.utah.gov/index.html"
+  ],
+  "VA": [
+    "https://www.usa.gov/states/virginia",
+    "https://www.virginia.gov/"
+  ],
+  "VI": [
+    "https://www.usa.gov/states/u-s-virgin-islands",
+    "https://www.vi.gov/"
+  ],
+  "VT": [
+    "https://www.usa.gov/states/vermont",
+    "https://www.vermont.gov/"
+  ],
+  "WA": [
+    "https://www.usa.gov/states/washington",
+    "https://wa.gov/"
+  ],
+  "WI": [
+    "https://www.usa.gov/states/wisconsin",
+    "https://www.wisconsin.gov/Pages/Home.aspx"
+  ],
+  "WV": [
+    "https://www.usa.gov/states/west-virginia",
+    "https://www.wv.gov/Pages/default.aspx"
+  ],
+  "WY": [
+    "https://www.usa.gov/states/wyoming",
+    "https://www.wyo.gov/"
+  ]
+}

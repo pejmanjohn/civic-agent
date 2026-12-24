@@ -1,0 +1,120 @@
+place,record,topic,title,url,updated
+va,budget,general,State budget office (Virginia Department of Planning & Budget),https://dpb.virginia.gov/,
+va,budget,general,Virginia Department of Planning & Budget: State budget office,https://dpb.virginia.gov/,
+va,officials,general,City Council District Look Up,https://data.virginia.gov/dataset/b8b4669a-e053-4fdf-b7e1-3dc4a271c864,2026-11-02
+va,payments,general,eVA Procurement Data 2023,https://data.virginia.gov/dataset/31a27bb8-5074-4cda-aeee-1db301194891,2026-10-28
+va,payments,general,eVA Procurement Data 2026 - Virginia,https://data.virginia.gov/dataset/e6f7f6ba-23a1-4423-93cd-31697b89a26f,2026-12-24
+va,payments,general,eVA Procurement Data 2027,https://data.virginia.gov/dataset/16198483-6116-4ba7-b96b-4c30f277cfdb,2026-11-17
+va,results,health,VDH Public Use Dataset Respiratory Death Data,https://data.virginia.gov/dataset/e602390a-f4f8-46bd-a4aa-14157b7f4fde,2026-12-22
+va,results,health,VDH Public Use Dataset Respiratory Illness Activity,https://data.virginia.gov/dataset/31f16f23-122a-40fe-b5a3-96325c7eb6e9,2026-12-22
+va,results,health,VDH Public Use Dataset Respiratory Outbreaks,https://data.virginia.gov/dataset/cf92b99f-0dc6-496d-99a7-3be164ff78fc,2026-12-22
+va,results,safety,Community Policing Data - 2022,https://data.virginia.gov/dataset/56678797-73c2-40b1-b807-4bf10ca51943,2026-08-07
+va,results,safety,"Community Policing Data July 1, 2020 to Present",https://data.virginia.gov/dataset/de833a43-7019-444c-8384-9e0cf5255140,2026-10-29
+va,results,water,Rivers (2022 Final WQA IR Assessment),https://data.virginia.gov/dataset/51358aa1-01ec-44fa-8461-ebe49fea5446,2026-07-02
+va,results,water,Rivers (2024 Final WQA IR Assessment),https://data.virginia.gov/dataset/8eab810a-05f6-47e2-ae35-e09cf924fc63,2026-07-02
+va,results,water,Water Quality Monitoring Plan Stations (Current),https://data.virginia.gov/dataset/653a293e-0b7f-4f08-9509-eda8be23584b,2026-07-02
+va,services,housing,Virginia Water Protection (VWP) General Permits,https://data.virginia.gov/dataset/eb88e5e3-c724-459e-870d-47aa5d07f3ff,2026-07-02
+va,services,housing,Virginia Water Protection (VWP) Individual Permits (IP),https://data.virginia.gov/dataset/ac1141bf-4ceb-40f6-afd0-4e6b3bebc447,2026-07-02
+va,services,housing,Virginia Water Protection (VWP) Non-Permit (NP),https://data.virginia.gov/dataset/d2572b43-a480-4d4b-b676-850dbd0ad194,2026-07-02
+va,services,roads,Service: Tonnage by Commodity: Hampton Roads,https://www.arcgis.com/home/item.html?id=868f3a9d491f411b8f230674f2630b9e,2022-09-27
+va,services,roads,Service: Virginia Public Transportation,https://www.arcgis.com/home/item.html?id=52a9af0ebd794ca5abc382aaa2743205,2026-11-16
+va,services,roads,VA Interstate and Highways,https://www.arcgis.com/home/item.html?id=13bf25cf31bc4d83a40267fcd99c035d,2022-07-20
+va,services,safety,EMS Heat-related Illness Incidents by Locality and Month/Year,https://data.virginia.gov/dataset/e038fff2-beb1-42b2-a168-791670ac3dd3,2026-11-16
+va,services,safety,EMS Heat-related Illness Incidents by Race and Year,https://data.virginia.gov/dataset/0b03193a-e39b-4bfc-9a46-d4a43b097e5c,2026-11-16
+va,services,safety,Points Of Interest,https://data.virginia.gov/dataset/b7a7673a-bf68-4340-8d77-3c6867d1446d,2026-12-16
+va,services,schools,Local and Regional Schools and Centers 2021 - 2022,https://data.virginia.gov/dataset/89a641ec-9df2-4e40-bf49-160a9b7d3cee,2026-06-12
+va,services,schools,Local and Regional Schools and Centers 2022 - 2023,https://data.virginia.gov/dataset/852fc612-5dbc-4754-b89c-ee06c8c31d69,2026-06-12
+va,services,schools,Local and Regional Schools and Centers 2023 - 2024,https://data.virginia.gov/dataset/137bf667-69eb-40e6-afc7-c3885d24dd7b,2026-06-12
+va,services,transit,Virginia Paratransit 2026,https://data.virginia.gov/dataset/752a674f-a24e-45ff-aba6-6bce7a81d6a3,2026-11-16
+va,services,transit,Virginia Transit Routes 2026,https://data.virginia.gov/dataset/900db170-e225-4118-a4cc-80990a022e6b,2026-11-16
+va,services,transit,Virginia Transit Stops 2026,https://data.virginia.gov/dataset/e9716907-04e2-4617-97ac-e9f1e98e850b,2026-11-16
+va,spending,general,2023 Comparative Report of Local Government Revenues and Expenditures,https://data.virginia.gov/dataset/f3e4e41d-8f88-40ab-86a2-b677f99f7e28,2026-06-12
+va,spending,general,2024 Notes to the Comparative Report of Local Government Revenues and Expenditures,https://data.virginia.gov/dataset/fabc5f0b-864c-4bbd-8b9e-441c6b9b9b16,2026-06-12
+va,spending,general,Auditor of Public Accounts: Comparative local government finances,https://www.apa.virginia.gov/,
+va,spending,jobs,Employee Salaries,https://data.virginia.gov/dataset/370aa308-5e5a-4aaf-90d2-e69bce097672,2026-08-17
+va,spending,jobs,Total Instructional Positions and Average Annual Salaries - 2022,https://data.virginia.gov/dataset/eb607c72-3a05-410e-8e6b-814dc708cd55,2026-06-12
+va,spending,jobs,Total Instructional Positions and Average Annual Salaries - 2023,https://data.virginia.gov/dataset/b0c9a049-58f1-4d24-bd9f-c5cd1d9f1437,2026-06-12
+va/dumfries,budget,general,Budget vs Actual,https://data.dumfriesva.gov/d/x4av-ttes,2023-10-16
+va/dumfries,results,health,Covid-19 | Vaccine Doses Administered by Age Group,https://data.dumfriesva.gov/d/m5wn-fjf2,2023-09-13
+va/dumfries,results,health,Covid-19 | Vaccine Doses Administered by Race and Ethnicity,https://data.dumfriesva.gov/d/4v9y-ejqp,2023-09-13
+va/dumfries,results,health,Covid-19 | Vaccine Doses Administered by Sex,https://data.dumfriesva.gov/d/6t8j-6mva,2023-09-13
+va/dumfries,results,safety,Dumfries Community Policing Data Report,https://data.dumfriesva.gov/d/usdq-at3n,2023-09-06
+va/dumfries,services,housing,Permit Application Review Time,https://data.dumfriesva.gov/d/yjau-7yr7,2023-10-12
+va/dumfries,services,housing,Town Permit Processing Time,https://data.dumfriesva.gov/d/76tz-5d55,2023-11-01
+va/dumfries,services,schools,Education Levels in the Town of Dumfries,https://data.dumfriesva.gov/d/8hrk-buys,2022-01-11
+va/dumfries,taxes,general,Real Estate Assessments,https://data.dumfriesva.gov/d/rdxq-jfzf,2023-06-08
+va/fairfax,elections,general,Election Geography,https://www.arcgis.com/home/item.html?id=d19f3fbaa07c413c8ab5b222b7929f3c,2026-06-25
+va/fairfax,results,water,Deleted Stormwater,https://www.arcgis.com/home/item.html?id=e8b8ddab59e44eb0920cb79dd9d84727,2023-02-23
+va/fairfax,results,water,Fairfax Water Data March 2022,https://www.arcgis.com/home/item.html?id=0f09037bbf7b419a952aee48d7082fa7,2022-09-28
+va/fairfax,services,general,Requests reporter,https://www.arcgis.com/home/item.html?id=c5c28f838352485ea29d09cac72e5756,2025-09-22
+va/fairfax,services,roads,Collisions,https://www.arcgis.com/home/item.html?id=04c093b0873c479d919890eb3210c01e,2026-09-01
+va/fairfax,services,roads,Crash Profiles,https://www.arcgis.com/home/item.html?id=7a7ac2f3f6f64a6d8fe2fa5f83550ce9,2025-09-24
+va/fairfax,services,roads,Traffic Enforcement,https://www.arcgis.com/home/item.html?id=128d8953369246258b7540ba04fa5168,2026-08-25
+va/fairfax,services,transit,Bus stops more than 100 feet from a crosswalk,https://www.arcgis.com/home/item.html?id=e3e70b876b1e4d8ebcb261c0fe348da9,2025-06-16
+va/fairfax,services,transit,Current Bus Networkv2,https://www.arcgis.com/home/item.html?id=870015e9d3db46e9aa9458b7f171a643,2025-09-11
+va/falls-church,results,health,Hospitals,https://www.arcgis.com/home/item.html?id=137f7262292347ad85422b9446baca05,2026-11-05
+va/falls-church,results,water,Impervious Surface Summer 2016,https://www.arcgis.com/home/item.html?id=6cf010d9f1fb453490e79db176e57a25,2026-06-05
+va/falls-church,results,water,SWUF FY26,https://www.arcgis.com/home/item.html?id=181910bf59b041c39dbbee06957af9ab,2026-11-03
+va/falls-church,results,water,SWUF FY27,https://www.arcgis.com/home/item.html?id=bd014c0be3d04d6c9112ebb69f43b85b,2026-11-03
+va/falls-church,services,parks,City Parks,https://www.arcgis.com/home/item.html?id=dc656abcab344f1292dc19e0d747a726,2026-06-05
+va/falls-church,services,roads,Bike Routes (off-road),https://www.arcgis.com/home/item.html?id=4b1b45d6b97f4e50916fe4cb4b50f341,2026-09-22
+va/falls-church,services,roads,Bike Routes (on-road),https://www.arcgis.com/home/item.html?id=539b8d57fa3640caac2a21935fe6c3ef,2026-09-22
+va/falls-church,services,roads,Road Segments,https://www.arcgis.com/home/item.html?id=c93d195018af4a12bafe0f639188aefd,2026-09-18
+va/falls-church,services,schools,Special Revitalization District for Education and Economic Development,https://www.arcgis.com/home/item.html?id=fda18c5ad99146f2807928deaac7c80d,2026-09-29
+va/front-royal,services,parks,TOFR Greenways,https://www.arcgis.com/home/item.html?id=1b07a050bfb94576aaeea5ae71c37903,2026-02-11
+va/front-royal,services,roads,TOFR Roads,https://www.arcgis.com/home/item.html?id=aa0ba44d5f50492c9cee01f0d1acbfe3,2025-11-17
+va/front-royal,services,roads,WCVA Roads,https://www.arcgis.com/home/item.html?id=329ecbed4dac4b519267df1d23401510,2026-09-29
+va/front-royal,services,transit,BASE Railroad,https://www.arcgis.com/home/item.html?id=f33bebb85c41431b8d558ec001814357,2026-09-29
+va/loudoun-county,elections,general,ELECTION NEXT,https://www.arcgis.com/home/item.html?id=272553ab5fd949f289f1118d7a169e68,2024-04-04
+va/loudoun-county,elections,general,Election Data 2024 11,https://www.arcgis.com/home/item.html?id=33b638d76f104e319b55d5c45d2f7633,2025-05-01
+va/loudoun-county,elections,general,Election Data 2025 11,https://www.arcgis.com/home/item.html?id=93be0c1ae9d94a05a5d57b86bd76a4e3,2025-11-05
+va/loudoun-county,results,health,Loudoun Drainfields,https://www.arcgis.com/home/item.html?id=a43f89a69d694e019eea07be2567e1cf,2023-09-12
+va/loudoun-county,results,health,Loudoun Wells,https://www.arcgis.com/home/item.html?id=b51f54cee7f2442296af18d78b35d1ea,2023-09-12
+va/loudoun-county,results,water,Loudoun Stormwater Pipes,https://www.arcgis.com/home/item.html?id=3a7ca3a886ae447faa9acb0b2f95ad19,2023-09-12
+va/loudoun-county,results,water,Loudoun Stormwater Structures,https://www.arcgis.com/home/item.html?id=97da0c52972a4ae39d588c2e0156153e,2023-09-12
+va/loudoun-county,results,water,Loudoun Water Bodies,https://www.arcgis.com/home/item.html?id=66e151f866454403954b9da5babaea32,2023-09-12
+va/loudoun-county,services,housing,LM Permit Processing Updates,https://www.arcgis.com/home/item.html?id=6a154466fcab4c379d7f06ad09fb3747,2024-06-18
+va/loudoun-county,services,parks,Loudoun County Owned and Leased,https://www.arcgis.com/home/item.html?id=548bf740956e4fec9626f48d9f189ef7,2025-04-23
+va/loudoun-county,services,parks,Loudoun Park and Ride Lots,https://www.arcgis.com/home/item.html?id=46d13b8154c64cfd992b087263a6f157,2026-07-20
+va/loudoun-county,services,roads,Loudoun Road Casings,https://www.arcgis.com/home/item.html?id=1d690a5b61a84fa48d4d282f1efd30a1,2023-09-12
+va/loudoun-county,services,transit,Loudoun Metrorail Track,https://www.arcgis.com/home/item.html?id=dacff9adc6ac4742bebc7eb29873b5bd,2023-09-12
+va/manassas,services,parks,Parks Manassas,https://www.arcgis.com/home/item.html?id=1700728339c242ca9ccd6961cc23b260,2025-01-16
+va/manassas,services,roads,Transportation Projects,https://www.arcgis.com/home/item.html?id=d8e1d5656fa84ea38ccad208725503db,2023-12-11
+va/manassas,services,schools,Adopt A School vw,https://www.arcgis.com/home/item.html?id=a2ffb62bc29742078c27b856df4e1a44,2023-03-31
+va/manassas,services,schools,Manassas Schools,https://www.arcgis.com/home/item.html?id=6efb9910af1a41ab9fb110b3d6b76717,2023-12-15
+va/norfolk,laws,general,Neighborhood Quality Code Enforcement Cases,https://data.norfolk.gov/d/mxtv-99gh,2026-12-24
+va/norfolk,meetings,general,Public Meeting Notices,https://data.norfolk.gov/d/dszu-h9cf,2026-12-24
+va/norfolk,results,health,"Mental Health, Intellectual/Developmental Disabilities, and Substance Use Disorder Services",https://data.norfolk.gov/d/wnhu-yxy9,2025-12-18
+va/norfolk,results,homelessness,Homeless Public School Students,https://data.norfolk.gov/d/ivw7-r79u,2025-11-06
+va/norfolk,results,homelessness,Homelessness Point in Time Count,https://data.norfolk.gov/d/4crf-zrb8,2025-07-28
+va/norfolk,results,safety,Police Active Warrants,https://data.norfolk.gov/d/cab7-wvn5,2026-12-24
+va/norfolk,results,safety,Police Arrest Reports,https://data.norfolk.gov/d/uxgi-fkzu,2026-12-24
+va/norfolk,results,safety,Police Incident Reports,https://data.norfolk.gov/d/r7bn-2egr,2026-12-24
+va/norfolk,results,water,LCRI Water Service Line Inventory,https://data.norfolk.gov/d/62wx-9fci,2026-12-23
+va/norfolk,results,water,Plan Reviews,https://data.norfolk.gov/d/dhk3-hr4y,2026-12-24
+va/norfolk,results,water,Tide Sensors,https://data.norfolk.gov/d/mgyn-4sni,2026-12-24
+va/norfolk,services,housing,Inspections,https://data.norfolk.gov/d/ihzr-5x5n,2026-12-24
+va/norfolk,services,housing,Permits - Right of Way,https://data.norfolk.gov/d/mi4h-8pn3,2026-12-24
+va/norfolk,services,housing,Permits and Inspections,https://data.norfolk.gov/d/bnrb-u445,2026-12-24
+va/norfolk,services,parks,Lifelong Learning,https://data.norfolk.gov/d/c7gp-ugij,2022-07-19
+va/norfolk,services,parks,Parks and Recreation Amenities,https://data.norfolk.gov/d/46ui-daq6,2026-01-13
+va/norfolk,services,roads,Norfolk Master Street List,https://data.norfolk.gov/d/yfza-ryvv,2026-12-24
+va/norfolk,services,roads,Traffic Crashes,https://data.norfolk.gov/d/w6gf-9gws,2026-12-24
+va/norfolk,services,roads,Work Orders,https://data.norfolk.gov/d/qzfe-wj25,2026-12-24
+va/norfolk,services,safety,Fire-Rescue Inspections,https://data.norfolk.gov/d/jf3j-u4s7,2022-12-06
+va/norfolk,services,schools,Address Information,https://data.norfolk.gov/d/ere7-kake,2026-12-24
+va/norfolk,services,schools,Employee Demographics,https://data.norfolk.gov/d/vv96-9m5c,2026-12-24
+va/norfolk,services,schools,Norfolk 2020 American Community Survey Five-Year Estimates,https://data.norfolk.gov/d/q552-bpmw,2022-05-25
+va/norfolk,services,transit,Blocked Railroad Crossing Incident Reports,https://data.norfolk.gov/d/bguc-8iwd,2026-12-24
+va/norfolk,spending,general,Annual Expenditures,https://data.norfolk.gov/d/mdwe-dquf,2026-12-24
+va/norfolk,spending,jobs,Employee Salaries,https://data.norfolk.gov/d/4fsk-z8s8,2026-12-24
+va/norfolk,taxes,general,Delinquent Property Taxes,https://data.norfolk.gov/d/7qie-z5gv,2026-12-24
+va/norfolk,taxes,general,Property Assessment and Sales - FY23,https://data.norfolk.gov/d/yvpm-8aid,2026-03-17
+va/norfolk,taxes,general,Property Assessment and Sales - FY27,https://data.norfolk.gov/d/qva7-tzrf,2026-12-24
+va/purcellville,services,parks,Recreational Parks,https://www.arcgis.com/home/item.html?id=29675d50ecde4335b45df12b5cd52398,2026-07-02
+va/purcellville,services,roads,Non Town Plowed Roads,https://www.arcgis.com/home/item.html?id=478d7dd405264b0181d24c65a55769bc,2026-09-28
+va/purcellville,services,roads,Purcellville Parking Lots,https://www.arcgis.com/home/item.html?id=a80d207feec44b36a85a056305e028f1,2026-09-28
+va/purcellville,services,roads,Town Plowed Roads,https://www.arcgis.com/home/item.html?id=e0201375964848c58aed8e06ef441644,2026-09-28
+va/purcellville,services,schools,School Site Locator WFL1,https://www.arcgis.com/home/item.html?id=b2d2d86ee2054c0b8b76ac5bd79d80d6,2025-09-09
+va/richmond,payments,general,City Contracts,https://data.rva.gov/d/xqn7-jvv2,2026-12-21
+va/richmond,results,safety,Inbound 911 Calls (2021 and forward),https://data.rva.gov/d/8pbz-78id,2026-12-04

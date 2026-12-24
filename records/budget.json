@@ -1,0 +1,86 @@
+{
+  "id": "budget",
+  "tab": "money",
+  "order": 5,
+  "name": "Budget",
+  "question": "What spending did officials approve?",
+  "opens": [
+    "How much did {place} approve for next year?",
+    "What income does {place} expect?",
+    "Which building projects did {place} fund this year?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "tribe"
+  ],
+  "where_to_look": "Find the signed budget and the vote adopting it. Check for later changes.",
+  "usually": "The budget office posts a book and tables for each year.",
+  "misleads": "A proposal can change before the vote. A project plan can cover several years.",
+  "needs_care": false,
+  "shape": "figures",
+  "measures": {
+    "total": {
+      "id": "total",
+      "label": "Approved spending",
+      "definition": "Spending first approved for the full budget period across all funds. Leave out transfers between funds and later changes.",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "topic": "general"
+    }
+  },
+  "look_for": [
+    {
+      "id": "adopted-budget",
+      "name": "Adopted budget",
+      "question": "What could each department spend?",
+      "where_to_look": "Find the signed spending law, the original department totals and later amendments.",
+      "misleads": "Money moved between accounts can appear twice in the grand total.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "forecast",
+      "name": "Revenue forecast",
+      "question": "How much money does the government expect?",
+      "where_to_look": "Read the latest finance office forecast and its assumptions.",
+      "misleads": "Money left from last year can help pay bills without counting as new income.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "building-plan",
+      "name": "Building plan",
+      "question": "How much of the project is funded this year?",
+      "where_to_look": "Check the project list for this year’s funding and the full cost estimate.",
+      "misleads": "A project on a wish list may have no money set aside.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    }
+  ]
+}

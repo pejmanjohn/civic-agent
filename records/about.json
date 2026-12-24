@@ -1,0 +1,95 @@
+{
+  "id": "about",
+  "tab": "about",
+  "order": 13,
+  "name": "About the place",
+  "question": "Who lives here and what does it cost to live here?",
+  "opens": [
+    "How many people live in {place}?",
+    "What is the median household income in {place}?",
+    "What do renters in {place} pay each month?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "district",
+    "tribe"
+  ],
+  "where_to_look": "Match the Census area to the place. Check survey years and margins of error alongside labor statistics.",
+  "usually": "The Census Bureau and labor statistics offices publish estimates by area.",
+  "misleads": "Areas can overlap. A small survey difference may fall within the margin of error.",
+  "needs_care": false,
+  "shape": "figures",
+  "measures": {
+    "population": {
+      "id": "population",
+      "label": "July population",
+      "definition": "Estimated residents whose usual home was here on July 1, including people in group housing.",
+      "unit": "people",
+      "basis": "count",
+      "topic": "general"
+    },
+    "income": {
+      "id": "income",
+      "label": "Median household income",
+      "definition": "Median annual household income before taxes in the five-year American Community Survey, in dollars of the last survey year.",
+      "unit": "usd",
+      "basis": "context",
+      "topic": "jobs"
+    },
+    "rent": {
+      "id": "rent",
+      "label": "Median monthly rent",
+      "definition": "Median monthly rent with utilities for occupied homes rented for cash in the five-year American Community Survey, in dollars of the last survey year.",
+      "unit": "usd",
+      "basis": "context",
+      "topic": "housing"
+    },
+    "unemployment": {
+      "id": "unemployment",
+      "label": "Unemployment rate",
+      "definition": "Annual average unemployed residents divided by the civilian labor force, times 100, from the Bureau of Labor Statistics. Use figures without seasonal adjustment.",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "jobs"
+    }
+  },
+  "look_for": [
+    {
+      "id": "housing",
+      "name": "Homes and land use",
+      "question": "How much income goes to housing?",
+      "where_to_look": "Use Census housing tables for costs and local zoning maps for what can be built.",
+      "misleads": "Rent paid by current tenants can differ from rent advertised for new leases.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    },
+    {
+      "id": "population",
+      "name": "People and jobs",
+      "question": "How many residents are looking for work?",
+      "where_to_look": "Find Census population and income tables and the Bureau of Labor Statistics report on local unemployment.",
+      "misleads": "Jobs located here can belong to people who live elsewhere.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    }
+  ]
+}

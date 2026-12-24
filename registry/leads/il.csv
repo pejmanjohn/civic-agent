@@ -1,0 +1,98 @@
+place,record,topic,title,url,updated
+il,spending,general,Comptroller: Local government financial reports,https://illinoiscomptroller.gov/constituent-services/local-government/local-government-division,
+il/chicago,budget,general,Budget - 2027 Budget Recommendations - Appropriations,https://data.cityofchicago.org/d/pptx-hhw3,2026-10-20
+il/chicago,budget,general,Budget - 2027 Budget Recommendations - Revenue,https://data.cityofchicago.org/d/p4pq-bxn9,2026-10-20
+il/chicago,budget,general,Budget Transfer Report Source Data,https://data.cityofchicago.org/d/7x7d-3zgj,2026-10-15
+il/chicago,elections,general,12th Ward Aldermanic Selection Survey - 2022,https://data.cityofchicago.org/d/5n77-2d6a,2022-11-21
+il/chicago,laws,general,Budget - 2026 Budget Ordinance - Appropriations,https://data.cityofchicago.org/d/6694-f78c,2026-01-07
+il/chicago,laws,general,Budget - 2026 Budget Ordinance - Revenue,https://data.cityofchicago.org/d/nydj-5nax,2026-01-07
+il/chicago,laws,general,Ordinance Violations,https://data.cityofchicago.org/d/6br9-quuz,2026-12-24
+il/chicago,payments,general,Contractor Business Diversity Program Submissions,https://data.cityofchicago.org/d/a5x7-5y4m,2026-12-01
+il/chicago,payments,general,Contracts,https://data.cityofchicago.org/d/rsxa-ify5,2026-12-24
+il/chicago,payments,general,Performance Metrics - Procurement Services - Task Order Request (TOR),https://data.cityofchicago.org/d/nfhf-cbk5,2026-11-25
+il/chicago,results,health,Open Air Chicago Hour Aggregations,https://data.cityofchicago.org/d/di9s-96ws,2026-12-24
+il/chicago,results,health,Open Air Chicago Individual Measurements,https://data.cityofchicago.org/d/xfya-dxtq,2026-12-24
+il/chicago,results,health,Public Health Department Events,https://data.cityofchicago.org/d/38sz-xyf4,2026-12-24
+il/chicago,results,safety,Red Light Camera Violations,https://data.cityofchicago.org/d/spqx-js37,2026-12-24
+il/chicago,results,safety,Violence Reduction - Victim Demographics - Aggregated,https://data.cityofchicago.org/d/gj7a-742p,2026-12-24
+il/chicago,results,safety,Violence Reduction - Victims of Homicides and Non-Fatal Shootings,https://data.cityofchicago.org/d/gumc-mgzr,2026-12-24
+il/chicago,results,water,Beach Lab Data,https://data.cityofchicago.org/d/2ivx-z93u,2026-10-08
+il/chicago,results,water,Beach Water Quality - Automated Sensors,https://data.cityofchicago.org/d/qmqz-2xku,2026-12-24
+il/chicago,results,water,Respiratory Virus Wastewater Surveillance,https://data.cityofchicago.org/d/4tzt-ir6h,2026-12-18
+il/chicago,services,general,311 Service Requests,https://data.cityofchicago.org/d/v6vf-nfxy,2026-12-24
+il/chicago,services,general,Relocated Vehicles,https://data.cityofchicago.org/d/5k2z-suxx,2026-12-24
+il/chicago,services,housing,DOE Environmental Permits,https://data.cityofchicago.org/d/ir7v-8mc8,2026-12-24
+il/chicago,services,housing,Micro-Market Recovery Program - Permits,https://data.cityofchicago.org/d/4dpw-9rts,2026-12-24
+il/chicago,services,housing,Transportation Department Permits,https://data.cityofchicago.org/d/pubx-yq2d,2026-12-24
+il/chicago,services,parks,Beach Swim Advisories,https://data.cityofchicago.org/d/t62e-8nvc,2026-12-24
+il/chicago,services,parks,Beach Weather Stations - Automated Sensors,https://data.cityofchicago.org/d/k7hf-8y75,2026-12-24
+il/chicago,services,parks,Chicago Park District Activities,https://data.cityofchicago.org/d/tn7v-6rnw,2026-12-24
+il/chicago,services,roads,Traffic Crashes - Crashes,https://data.cityofchicago.org/d/85ca-t3if,2026-12-24
+il/chicago,services,roads,Traffic Crashes - People,https://data.cityofchicago.org/d/u6pd-qa9d,2026-12-24
+il/chicago,services,roads,Traffic Crashes - Vehicles,https://data.cityofchicago.org/d/68nd-jvt3,2026-12-24
+il/chicago,services,schools,Chicago Public Schools - Elementary Geographic Networks,https://data.cityofchicago.org/d/pnta-kuqa,2022-12-08
+il/chicago,services,schools,Chicago Public Schools - High School Geographic Networks,https://data.cityofchicago.org/d/aupu-jt2g,2022-12-08
+il/chicago,services,schools,Chicago Public Schools – Elementary School Progress Report Card (2012-2013),https://data.cityofchicago.org/d/b5gj-d4r4,2026-10-13
+il/chicago,services,transit,CTA - Ridership - 'L' Station Entries - Monthly Day-Type Averages & Totals,https://data.cityofchicago.org/d/t2rn-p8d7,2026-12-23
+il/chicago,services,transit,CTA - Ridership - Bus Routes - Monthly Day-Type Averages & Totals,https://data.cityofchicago.org/d/bynn-gwxy,2026-12-23
+il/chicago,services,transit,CTA - Ridership - Daily Boarding Totals,https://data.cityofchicago.org/d/6iiy-9s97,2026-12-23
+il/chicago,spending,general,Lobbyist Data - Expenditures - Large,https://data.cityofchicago.org/d/xika-473c,2026-12-22
+il/chicago,spending,general,Lobbyist Data - Expenditures - Small,https://data.cityofchicago.org/d/eqdx-4qxd,2026-12-19
+il/chicago,spending,general,Payments,https://data.cityofchicago.org/d/s4vu-giwb,2026-12-24
+il/chicago,spending,jobs,"Current Employee Names, Salaries, and Position Titles",https://data.cityofchicago.org/d/xzkq-xp2w,2026-12-24
+il/chicago,spending,jobs,Employee Payroll Data (FMPS Payroll Costing),https://data.cityofchicago.org/d/dawh-m56b,2026-10-23
+il/chicago,spending,jobs,Employee Reimbursements Through Payroll System,https://data.cityofchicago.org/d/tnbd-5zz7,2026-12-05
+il/chicago,taxes,general,Employee Indebtedness to the City of Chicago,https://data.cityofchicago.org/d/pasx-mnuv,2026-12-19
+il/chicago,taxes,general,Financial Incentive Projects - Property Tax Abatement - 2011-2022,https://data.cityofchicago.org/d/syk7-tkvr,2023-06-08
+il/chicago,taxes,general,Financial Incentive Projects - Property Tax Abatement - 2021-Current,https://data.cityofchicago.org/d/wy5s-xrw5,2026-12-12
+il/cook-county,audits,general,Auditor - Open Findings Recommendations Status Reports,https://datacatalog.cookcountyil.gov/d/9yjy-tqfj,2026-12-18
+il/cook-county,elections,general,Campaign Contributions - Restricted Contractors,https://datacatalog.cookcountyil.gov/d/reqf-x8fs,2026-11-04
+il/cook-county,elections,general,Suburban Cook Election Precincts - Current,https://datacatalog.cookcountyil.gov/d/k7sw-w3b8,2024-04-10
+il/cook-county,payments,general,Procurement - Awarded Contracts & Amendments,https://datacatalog.cookcountyil.gov/d/qh8j-6k63,2026-12-24
+il/cook-county,payments,general,Procurement - Bid Tabulations,https://datacatalog.cookcountyil.gov/d/32au-zaqn,2026-12-23
+il/cook-county,payments,general,Procurement - Intent to Execute,https://datacatalog.cookcountyil.gov/d/ag43-fvd7,2026-12-23
+il/cook-county,results,health,Medical Examiner - Unclaimed Persons,https://datacatalog.cookcountyil.gov/d/jmub-3h99,2026-12-23
+il/cook-county,results,health,Medical Examiner - Unidentified Persons,https://datacatalog.cookcountyil.gov/d/y8dh-5w5c,2026-12-23
+il/cook-county,results,health,Medical Examiner Indigent Cremations,https://datacatalog.cookcountyil.gov/d/f9wk-2wb9,2026-11-30
+il/cook-county,results,safety,Dispositions,https://datacatalog.cookcountyil.gov/d/apwk-dzx8,2026-04-02
+il/cook-county,results,safety,Initiation,https://datacatalog.cookcountyil.gov/d/7mck-ehwz,2026-04-02
+il/cook-county,results,water,Metropolitan Water Reclamation District Inspector General Quarterly Reports,https://datacatalog.cookcountyil.gov/d/eunc-w9us,2025-04-16
+il/cook-county,services,housing,Asbestos & Demolition Permits,https://datacatalog.cookcountyil.gov/d/gpmj-6p9q,2026-11-16
+il/cook-county,services,housing,Solid Waste Permits,https://datacatalog.cookcountyil.gov/d/9ui4-wwkp,2026-11-16
+il/cook-county,services,housing,Temporary Rock Crusher Permits,https://datacatalog.cookcountyil.gov/d/2nu5-mzu4,2026-11-16
+il/cook-county,services,roads,Transportation & Highways - Professional Services Rankings,https://datacatalog.cookcountyil.gov/d/crvq-n29n,2026-09-29
+il/cook-county,taxes,general,Assessor - Permits,https://datacatalog.cookcountyil.gov/d/6yjf-dfxs,2026-12-17
+il/cook-county,taxes,general,Assessor - Residential Condominium Unit Characteristics,https://datacatalog.cookcountyil.gov/d/3r7i-mrz4,2026-12-17
+il/cook-county,taxes,general,Assessor - Residential Single and Multi-Family Improvement Characteristics,https://datacatalog.cookcountyil.gov/d/x54s-btds,2026-12-17
+il/danville,results,safety,Private Camera Input,https://www.arcgis.com/home/item.html?id=a92e64c6a379472f887299ceb8d50173,2025-07-16
+il/danville,services,roads,Bridge Clearances,https://www.arcgis.com/home/item.html?id=28807dcd83c34c838225cd53d711647a,2026-12-09
+il/danville,services,roads,City Owned Lights,https://www.arcgis.com/home/item.html?id=8f6ba9353cb0452dba56cfd3c8cf4950,2026-11-02
+il/danville,services,roads,Electrical (Traffic Control and Lighting),https://www.arcgis.com/home/item.html?id=dabe3f439fa64ed7ab7e71917fd4e521,2026-01-07
+il/hoffman-estates,results,safety,Events Polylines (View),https://www.arcgis.com/home/item.html?id=0e91774a1747415dad74eac45bff7ff8,2026-06-05
+il/hoffman-estates,results,safety,Police Beats,https://www.arcgis.com/home/item.html?id=2474179c75184ad5a330b086ff6ebb38,2026-02-04
+il/hoffman-estates,results,water,Sanitary Sewer Replacement and Rehabilitation (VIEW),https://www.arcgis.com/home/item.html?id=2f8c171dc6424775af602f283422f5c2,2025-03-07
+il/hoffman-estates,results,water,Stormwater System Rehab and Replacement (VIEW),https://www.arcgis.com/home/item.html?id=75a6d757449a466aafbf8f0de3891597,2026-09-25
+il/hoffman-estates,results,water,Water Main Replacement Program (VIEW),https://www.arcgis.com/home/item.html?id=122b4cae1c434c968c35ba45029b5c87,2025-03-07
+il/hoffman-estates,services,housing,Special Use Permits (VIEW),https://www.arcgis.com/home/item.html?id=299e21ee54eb46a8b7e68a6aa26c3477,2026-06-16
+il/hoffman-estates,services,roads,Sidewalk Improvements (VIEW),https://www.arcgis.com/home/item.html?id=d93ee42acd20413594084751d87d0cea,2026-12-23
+il/hoffman-estates,services,roads,Sidewalk Spot Replacements (VIEW),https://www.arcgis.com/home/item.html?id=17eec04695564505980ed51d23769458,2026-12-23
+il/hoffman-estates,services,roads,Street Light Replacement (VIEW),https://www.arcgis.com/home/item.html?id=09cf125141fe4e41a64d8e12733a6b84,2026-08-14
+il/hoffman-estates,services,schools,Thomas Jefferson Middle School Career Fair Survey results,https://www.arcgis.com/home/item.html?id=0b9b0555dfdd4a78be82495fa94d8d76,2026-06-23
+il/macoupin-county,elections,general,Early Voting by Day in General Elections 2008-2026,https://data.macoupincountyil.gov/d/mx9j-xyh3,2026-10-01
+il/macoupin-county,elections,general,Early Voting by Day in Primary Elections 2008-2026,https://data.macoupincountyil.gov/d/xqdw-us6u,2026-03-08
+il/macoupin-county,elections,general,Midterm Election Turnout and Governor Results 1978-2018,https://data.macoupincountyil.gov/d/guzn-c8xj,2026-03-09
+il/macoupin-county,laws,general,Adopted Ordinances,https://data.macoupincountyil.gov/d/224n-rp2d,2026-09-11
+il/macoupin-county,laws,general,Resolutions,https://data.macoupincountyil.gov/d/9vyd-trsc,2026-11-18
+il/macoupin-county,payments,general,County Contracts,https://data.macoupincountyil.gov/d/h3gr-gny3,2026-09-11
+il/macoupin-county,spending,general,American Rescue Plan Funding Expenses,https://data.macoupincountyil.gov/d/n9j5-zhzt,2025-12-16
+il/macoupin-county,spending,general,Macoupin County: Open Expenditures Ledger,https://data.macoupincountyil.gov/d/wysn-7qcg,2022-07-19
+il/macoupin-county,spending,general,Monthly Board Checkbook Summaries,https://data.macoupincountyil.gov/d/4b78-sjxk,2026-11-18
+il/macoupin-county,spending,jobs,Macoupin County - Payroll,https://data.macoupincountyil.gov/d/mvgg-3mfu,2026-08-28
+il/macoupin-county,taxes,general,Property Tax Reports,https://data.macoupincountyil.gov/d/hryx-7hsx,2026-04-29
+il/urbana,budget,general,City Budget and Spending (last 3 years),https://data.urbanaillinois.us/d/mxvg-i4jj,2024-11-19
+il/urbana,results,safety,Urbana Police Arrests from 1988 - Feb 2023,https://data.urbanaillinois.us/d/afbd-8beq,2023-07-22
+il/urbana,results,safety,Urbana Police Traffic Stops (without Offenses) from 2012 - Feb 2023,https://data.urbanaillinois.us/d/ivbm-urzu,2023-07-22
+il/urbana,results,safety,Urbana Police Traffic Stops - Offense Level (2012 - Feb 2023),https://data.urbanaillinois.us/d/r5ht-r5ja,2023-07-22
+il/urbana,services,housing,Community Development Permits Issued,https://data.urbanaillinois.us/d/9rzq-mqbh,2025-01-29
+il/urbana,services,roads,IDOT Pedestrian Stop - Person level (2016 - Feb 2023),https://data.urbanaillinois.us/d/7sb6-4m5x,2023-07-22
+il/urbana,spending,general,Urbana: Open Expenditures - Payment Details,https://data.urbanaillinois.us/d/uxyi-367i,2024-11-19

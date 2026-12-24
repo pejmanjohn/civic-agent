@@ -1,0 +1,931 @@
+reason	aka	name	county	census_or_nces	other_label
+Census marked inactive	special:0187	Waitsburg Park and Recreation District	wa/walla-walla-county	159310	WAITSBURG PARK AND RECREATION DISTRICT
+Conflicting county	special:0817	North Sound Behavioral Health Administrative Services Organization	wa/skagit-county	217539	North Sound Behavioral Health Administrative Services Organization (Snohomish County)
+Conflicting county	special:1023	Southwest Clean Air Agency	wa/clark-county	158848	Southwest Clean Air Agency (Cowlitz County)
+Conflicting county	special:1025	Northwest Clean Air Agency	wa/skagit-county	114831	Northwest Clean Air Agency (Whatcom County)
+Conflicting county	special:1143	Darrington Rural Partial County Library District	wa/snohomish-county	114787	Darrington Rural Partial County Library District (Skagit County)
+Conflicting county	special:2837	Lower Columbia Fish Recovery Board	wa/clark-county	237559	Lower Columbia Fish Recovery Board (Cowlitz County)
+Conflicting county	special:2880	Coulee Area Parks and Recreation District	wa/grant-county	217262	Coulee Area Parks and Recreation District (Lincoln County)
+Conflicting county	special:2907	Valley Regional Fire Authority	wa/king-county	223930	Valley Regional Fire Authority (Pierce County)
+Conflicting county	special:3221	Great Rivers Behavioral Health Organization	wa/lewis-county	217538	Great Rivers Behavioral Health Organization (Wahkiakum County)
+Conflicting county	special:3252	Chelan Douglas Regional Port Authority	wa/douglas-county	158806	Chelan Douglas Regional Port Authority (Chelan County)
+No state code in CCD	school:05903	Quileute Tribal School	wa/clallam-county		
+No state code in CCD	school:17901	First Place Charter School	wa/king-county		
+No state code in CCD	school:17903	Muckleshoot Tribal School	wa/king-county		
+No state code in CCD	school:17906	Green Dot Excel Charter School	wa/king-county		
+No state code in CCD	school:17915	Ashe Prep Charter School	wa/king-county		
+No state code in CCD	school:21018	Vader School District	wa/lewis-county		
+No state code in CCD	school:24915	Paschal Sherman Tribal School	wa/okanogan-county		
+No state code in CCD	school:27901	Chief Leschi Schools	wa/pierce-county		
+No state code in CCD	school:27904	Green Dot Destiny Charter School	wa/pierce-county		
+No state code in CCD	school:27909	SOAR Academy Charter School	wa/pierce-county		
+No state code in CCD	school:34901	Wa He Lut Indian School	wa/thurston-county		
+No state code in CCD	school:36901	Willow Charter School	wa/walla-walla-county		
+No state code in CCD	school:37903	Lummi Nation School	wa/whatcom-county		
+No state code in CCD	school:38901	Pullman Community Montessori	wa/whitman-county		
+No state code in CCD	school:39901	Yakama Nation School	wa/yakima-county		
+Partial name only	special:0030	Grant County Cemetery District No. 5	wa/grant-county	158896	Grant County (Royal City) Cemetery District 5 (Grant County)
+Partial name only	special:0058	San Juan County Cemetery District No. 1	wa/san-juan-county	114777	San Juan County (San Juan) Cemetery District 1 (San Juan County)
+Partial name only	special:0305	Pacific County Fire Protection District No. 8	wa/pacific-county	159111	Pacific County (South Bend) Fire Protection District 8 (Pacific County)
+Partial name only	special:0395	Adams County Parks and Recreation District No. 3	wa/adams-county	158767	Adams County (Lind) Park and Recreation District 3 (Adams County)
+Partial name only	special:0396	Adams County Parks and Recreation District No. 1	wa/adams-county	136138	Adams County (Othello) Park and Recreation District 1 (Adams County)
+Partial name only	special:0398	Adams County Parks and Recreation District No. 2	wa/adams-county	158766	Adams County (Washtucna) Park and Recreation District 2 (Adams County)
+Partial name only	special:0513	Whitman County Fire Protection District No. 14	wa/whitman-county	159363	Whitman County (Colton-Uniontown) Fire Protection District 14 (Whitman County)
+Partial name only	special:0542	San Juan County Cemetery District No. 3	wa/san-juan-county	159162	San Juan County (Orcas) Cemetery District 3 (San Juan County)
+Partial name only	special:1244	Pacific County Fire Protection District No. 1	wa/pacific-county	159106	Pacific County (Peninsula) Fire Protection District 1 (Pacific County)
+Partial name only	special:1245	Pacific County Fire Protection District No. 2	wa/pacific-county	159103	Pacific County (Chinook) Fire Protection District 2 (Pacific County)
+Partial name only	special:1246	Pacific County Fire Protection District No. 3	wa/pacific-county	136263	Pacific County (Willapa Valley) Fire Protection District 3 (Pacific County)
+Partial name only	special:1247	Pacific County Fire Protection District No. 4	wa/pacific-county	159105	Pacific County (Naselle) Fire Protection District 4 (Pacific County)
+Partial name only	special:1248	Pacific County Fire Protection District No. 5	wa/pacific-county	136267	Pacific County (North Cove) Fire Protection District 5 (Pacific County)
+Partial name only	special:1249	Pacific County Fire Protection District No. 6	wa/pacific-county	159112	Pacific County (Bay Center) Fire Protection District 6 (Pacific County)
+Partial name only	special:1278	San Juan County Fire Protection District No. 3	wa/san-juan-county	159165	San Juan County (San Juan) Fire Protection District 3 (San Juan County)
+Partial name only	special:1279	San Juan County Fire Protection District No. 4	wa/san-juan-county	159166	San Juan County (Lopez) Fire Protection District 4 (San Juan County)
+Partial name only	special:1280	San Juan County Fire Protection District No. 5	wa/san-juan-county	136285	San Juan County (Shaw) Fire Protection District 5 (San Juan County)
+Partial name only	special:1311	Adams County Parks and Recreation District No. 4	wa/adams-county	192306	Adams County (Ritzville) Park and Recreation District 4 (Adams County)
+Partial name only	special:1361	Wahkiakum County Fire Protection District No. 1	wa/wahkiakum-county	187923	Wahkiakum County (Puget Island) Fire Protection District 1 (Wahkiakum County)
+Partial name only	special:1362	Wahkiakum County Fire Protection District No. 2	wa/wahkiakum-county	159292	Wahkiakum County (Skamokawa) Fire Protection District 2 (Wahkiakum County)
+Partial name only	special:1363	Wahkiakum County Fire Protection District No. 3	wa/wahkiakum-county	159296	Wahkiakum County (Grays River) Fire Protection District 3 (Wahkiakum County)
+Partial name only	special:1364	Wahkiakum County Fire Protection District No. 4	wa/wahkiakum-county	114819	Wahkiakum County (Cathlamet) Fire Protection District 4 (Wahkiakum County)
+Partial name only	special:1367	Walla Walla County Fire Protection District No. 3	wa/walla-walla-county	136328	Walla Walla County (Eureka) Fire Protection District 3 (Walla Walla County)
+Partial name only	special:1391	Whitman County Fire Protection District No. 1	wa/whitman-county	159350	Whitman County (Tekoa) Fire Protection District 1 (Whitman County)
+Partial name only	special:1392	Whitman County Fire Protection District No. 2	wa/whitman-county	159351	Whitman County (Saint John) Fire Protection District 2 (Whitman County)
+Partial name only	special:1393	Whitman County Fire Protection District No. 3	wa/whitman-county	159360	Whitman County (Garfield) Fire Protection District 3 (Whitman County)
+Partial name only	special:1394	Whitman County Fire Protection District No. 4	wa/whitman-county	136351	Whitman County (Palouse) Fire Protection District 4 (Whitman County)
+Partial name only	special:1395	Whitman County Fire Protection District No. 5	wa/whitman-county	136348	Whitman County (Lamont) Fire Protection District 5 (Whitman County)
+Partial name only	special:1396	Whitman County Fire Protection District No. 6	wa/whitman-county	114832	Whitman County (Endicott) Fire Protection District 6 (Whitman County)
+Partial name only	special:1397	Whitman County Fire Protection District No. 7	wa/whitman-county	159352	Whitman County (Rosalia) Fire Protection District 7 (Whitman County)
+Partial name only	special:1398	Whitman County Fire Protection District No. 8	wa/whitman-county	159353	Whitman County (Lacrosse) Fire Protection District 8 (Whitman County)
+Partial name only	special:1590	Wolf Creek Reclamation District	wa/okanogan-county	159095	Wolf Creek Reclamation (Irrigation) District (Okanogan County)
+Partial name only	special:1666	Columbia Mosquito Control District	wa/walla-walla-county	159311	Columbia Mosquito Control District (Walla Walla County) (Walla Walla County)
+Partial name only	special:1713	Port of Quincy	wa/grant-county	211961	Port of Quincy (Grant County Port District 1) (Grant County)
+Partial name only	special:1714	Port of Royal Slope	wa/grant-county	158889	Port of Royal Slope (Grant County Port District 2) (Grant County)
+Partial name only	special:1715	Port of Mattawa	wa/grant-county	114703	Port of Mattawa (Grant County Port District 3) (Grant County)
+Partial name only	special:1721	Port of Ephrata	wa/grant-county	158895	Port of Ephrata (Grant County) (Grant County)
+Partial name only	special:1722	Port of Moses Lake	wa/grant-county	207335	Port of Moses Lake (Grant County Port District 10) (Grant County)
+Partial name only	special:1741	Klickitat County Port District No. 1	wa/klickitat-county	159035	Port of Klickitat (Klickitat County Port District 1) (Klickitat County)
+Partial name only	special:2163	Lewis County Water Sewer District No. 4	wa/lewis-county	159060	Lewis County (Chehalis) Water-Sewer District 4 (Lewis County)
+Partial name only	special:2567	East Pierce Fire & Rescue	wa/pierce-county	114775	Pierce County Fire Protection District 22 (East Pierce Fire & Rescue) (Pierce County)
+Partial name only	special:2585	Snohomish County Fire Protection District No. 15	wa/snohomish-county	159216	Snohomish County (Tulalip Bay) Fire Protection District 15 (Snohomish County)
+Partial name only	special:2599	Spokane County Fire Protection District No. 11	wa/spokane-county	136316	Spokane County (Rockford) Fire Protection District 11 (Spokane County)
+Partial name only	special:2621	Whitman County Fire Protection District No. 10	wa/whitman-county	159349	Whitman County (Oakesdale Farmington) Fire Protection District 10 (Whitman County)
+Partial name only	special:2623	Whitman County Fire Protection District No. 12	wa/whitman-county	159361	Whitman County (Pullman) Fire Protection District 12 (Whitman County)
+Partial name only	special:2624	Whitman County Fire Protection District No. 13	wa/whitman-county	159362	Whitman County (Wilcox Onecho Dusty) Fire Protection District 13 (Whitman County)
+Partial name only	special:2959	Clark-Cowlitz Fire Rescue	wa/clark-county	158830	Clark-Cowlitz Fire Rescue (Ccfr) (Clark County)
+Partial name only	special:2972	TCOMM911	wa/thurston-county	240203	Thurston 911 Communications (Tcomm911) (Thurston County)
+Partial name only	special:2976	Lewis County Water Sewer District No. 5	wa/lewis-county	196002	Lewis County (Onalaska) Water-Sewer District 5 (Lewis County)
+Partial name only	special:3050	Greater Clark Parks District	wa/clark-county	217269	Greater Clark (Metropolitan) Parks District (Clark County)
+Partial name only	special:3215	SNO 911	wa/snohomish-county	217529	Snohomish County 911 (Sno911) (Snohomish County)
+Partial name only	special:3251	Snoqualmie Valley Watershed Improvement District	wa/king-county	253069	Snoqualmie Valley Watershed Improvement District (Svwid) (King County)
+Partial name only	special:3279	Wenatchee Valley Fire Department	wa/chelan-county	212340	Wenatchee Valley Fire Department (Wvfd) (Chelan County)
+State code only, no Census PID	school:04901	Pinnacles Prep Charter School	wa/chelan-county	5300352	Pinnacles Prep Charter School
+State code only, no Census PID	school:06901	Rooted School Washington	wa/clark-county	5310171	Rooted School Washington
+State code only, no Census PID	school:17902	Summit Public School: Sierra	wa/king-county	5300334	Summit Public School: Sierra
+State code only, no Census PID	school:17905	Summit Public School: Atlas	wa/king-county	5300343	Summit Public School: Atlas
+State code only, no Census PID	school:17910	Rainier Valley Leadership Academy	wa/king-county	5300342	Rainier Valley Leadership Academy
+State code only, no Census PID	school:17911	Impact Puget Sound Elementary	wa/king-county	5300345	Impact | Puget Sound Elementary
+State code only, no Census PID	school:17916	Impact Salish Sea Elementary	wa/king-county	5300348	Impact | Salish Sea Elementary
+State code only, no Census PID	school:17917	Why Not You Academy	wa/king-county	5300349	Why Not You Academy
+State code only, no Census PID	school:17919	Impact Black River Elementary	wa/king-county	5310172	Impact | Black River Elementary
+State code only, no Census PID	school:18901	Catalyst Public Schools	wa/kitsap-county	5300347	Catalyst Public Schools
+State code only, no Census PID	school:27902	Impact Commencement Bay Elementary	wa/pierce-county	5300354	Impact | Commencement Bay Elementary
+State code only, no Census PID	school:27905	Summit Public School: Olympus	wa/pierce-county	5300333	Summit Public School: Olympus
+State code only, no Census PID	school:32901	Spokane International Academy	wa/spokane-county	5300337	Spokane International Academy
+State code only, no Census PID (name differs)	school:17908	Rainier Prep Charter School	wa/king-county	5300335	Rainier Prep Charter School District
+State code only, no Census PID (name differs)	school:18902	Chief Kitsap Academy (Suquamish)	wa/kitsap-county	5300328	Suquamish Tribal Education Department
+State code only, no Census PID (name differs)	school:32903	Lumen High School	wa/spokane-county	5300350	Lumen Public School
+State code only, no Census PID (name differs)	school:32907	PRIDE Prep School	wa/spokane-county	5300339	Innovation Spokane Schools
+State code only, no Census PID (name differs)	school:37902	Whatcom Intergenerational High School	wa/whatcom-county	5300351	Intergenerational High School
+Two auditor IDs	special:1258	Central Pierce Fire & Rescue	wa/pierce-county	140727	Central Pierce Fire and Rescue (Pierce County)
+Two auditor IDs	special:1291	Eastside Fire & Rescue	wa/king-county	158953	Eastside Fire and Rescue (King County)
+Two auditor IDs	special:2508	Eastside Fire and Rescue	wa/king-county	158953	Eastside Fire and Rescue (King County)
+Two auditor IDs	special:2564	Central Pierce Fire & Rescue	wa/pierce-county	140727	Central Pierce Fire and Rescue (Pierce County)
+Two auditor IDs, no exact Census match	special:1126	Shoreline Fire Department	wa/king-county		
+Two auditor IDs, no exact Census match	special:3303	Shoreline Fire Department	wa/king-county		
+Unmatched	special:0011	Fern Prairie Cemetery	wa/clark-county		
+Unmatched	special:0017	Silver Lake Cemetery	wa/cowlitz-county		
+Unmatched	special:0026	Quincy Cemetery District No. 1	wa/grant-county		
+Unmatched	special:0027	Grant County Cemetery District No. 2	wa/grant-county		
+Unmatched	special:0032	Maple Leaf Cemetery	wa/island-county		
+Unmatched	special:0053	Sullivan Cemetery Association	wa/okanogan-county		
+Unmatched	special:0054	Beaver Creek Cemetery	wa/okanogan-county		
+Unmatched	special:0057	Pend Oreille County Cemetery District No. 2	wa/pend-oreille-county		
+Unmatched	special:0060	Fern Hill Cemetery	wa/skagit-county		
+Unmatched	special:0061	Edens Cemetery	wa/skagit-county		
+Unmatched	special:0064	West Greenwood Cemetery District No 2	wa/spokane-county		
+Unmatched	special:0065	Moran Cemetery	wa/spokane-county		
+Unmatched	special:0066	Elk Cemetery District 4	wa/spokane-county		
+Unmatched	special:0068	Grand Mound Cemetery	wa/thurston-county		
+Unmatched	special:0071	Wallula Cemetery District	wa/walla-walla-county		
+Unmatched	special:0077	Woodlawn Cemetery	wa/whatcom-county		
+Unmatched	special:0078	Enterprise Cemetery	wa/whatcom-county		
+Unmatched	special:0080	Nooksack Cemetery	wa/whatcom-county		
+Unmatched	special:0083	Oakesdale Cemetery District #1	wa/whitman-county		
+Unmatched	special:0101	Benton County Drainage District No. 10	wa/benton-county		
+Unmatched	special:0108	Pend Oreille Valley Railroad	wa/pend-oreille-county		
+Unmatched	special:0109	Lewis Mason Thurston Area Agency on Aging	wa/thurston-county		
+Unmatched	special:0110	North Whidbey Pool, Park and Recreation District	wa/island-county		
+Unmatched	special:0118	Clallam Transit System	wa/clallam-county		
+Unmatched	special:0120	WorkForce Central	wa/pierce-county		
+Unmatched	special:0134	Aging and Long Term Care of Eastern Washington	wa/spokane-county		
+Unmatched	special:0141	Harborview Medical Center	wa/king-county		
+Unmatched	special:0153	Tacoma Community Redevelopment Authority	wa/pierce-county		
+Unmatched	special:0154	Pierce Transit	wa/pierce-county		
+Unmatched	special:0157	Anderson Island Fire & Rescue	wa/pierce-county		
+Unmatched	special:0165	Northwest Washington Area Agency on Aging	wa/whatcom-county		
+Unmatched	special:0171	Vashon Maury Park and Recreation District	wa/king-county		
+Unmatched	special:0182	Snohomish County Fire Protection District No. 12	wa/snohomish-county		
+Unmatched	special:0185	Ledgewood Beach Water District	wa/island-county		
+Unmatched	special:0190	Clark Regional Emergency Services Agency	wa/clark-county		
+Unmatched	special:0203	Asotin County Health District	wa/asotin-county		
+Unmatched	special:0208	Whatcom County Consolidated Drainage District No. 31	wa/whatcom-county		
+Unmatched	special:0210	Yakima County Drain District No. 4	wa/yakima-county		
+Unmatched	special:0216	Yakima County Drain District No. 11	wa/yakima-county		
+Unmatched	special:0219	Yakima County Drain District No. 13	wa/yakima-county		
+Unmatched	special:0232	Yakima County Drain District No. 24	wa/yakima-county		
+Unmatched	special:0239	Yakima County Drain District No. 29	wa/yakima-county		
+Unmatched	special:0244	Yakima County Drain District No. 33	wa/yakima-county		
+Unmatched	special:0246	Yakima County Drain District No. 34	wa/yakima-county		
+Unmatched	special:0249	Yakima County Drain District No. 38	wa/yakima-county		
+Unmatched	special:0250	Yakima County Drain District No. 39	wa/yakima-county		
+Unmatched	special:0252	Yakima County Drain District No. 40	wa/yakima-county		
+Unmatched	special:0253	Yakima County Drain District No. 41	wa/yakima-county		
+Unmatched	special:0257	Yakima County Drain District No. 43	wa/yakima-county		
+Unmatched	special:0259	Yakima County Drain District No. 44	wa/yakima-county		
+Unmatched	special:0261	Yakima County Drain District No. 46	wa/yakima-county		
+Unmatched	special:0263	Yakima County Drain District No. 48	wa/yakima-county		
+Unmatched	special:0269	Intercity Transit	wa/thurston-county		
+Unmatched	special:0270	Chelan County Fire Protection District No. 4	wa/chelan-county		
+Unmatched	special:0275	Olympic Area Agency on Aging	wa/jefferson-county		
+Unmatched	special:0279	Walla Walla County Noxious Weed Board	wa/walla-walla-county		
+Unmatched	special:0285	Riverside Cemetery	wa/pend-oreille-county		
+Unmatched	special:0287	Forest Park Cemetery	wa/skagit-county		
+Unmatched	special:0301	Trails End Water District	wa/mason-county		
+Unmatched	special:0324	Pend Oreille County Fire Protection District No. 6	wa/pend-oreille-county		
+Unmatched	special:0328	Jefferson Transit Authority	wa/jefferson-county		
+Unmatched	special:0335	Snohomish County Fire Protection District No. 28	wa/snohomish-county		
+Unmatched	special:0341	Agency on Aging and Disabilities of SW Washington	wa/clark-county		
+Unmatched	special:0342	C-TRAN	wa/clark-county		
+Unmatched	special:0346	Housing Kitsap	wa/kitsap-county		
+Unmatched	special:0349	Kitsap Transit	wa/kitsap-county		
+Unmatched	special:0356	Public Utility Risk Management Services Joint Self-Insurance Fund	wa/king-county		
+Unmatched	special:0365	South Banks Lake Mosquito District	wa/grant-county		
+Unmatched	special:0366	Lake Cavanaugh Fire District No 7	wa/skagit-county		
+Unmatched	special:0368	Skagit County Consolidated Diking Improvement District No 22	wa/skagit-county		
+Unmatched	special:0403	Prescott Joint Park District	wa/walla-walla-county		
+Unmatched	special:0410	Yelm Cemetery	wa/thurston-county		
+Unmatched	special:0412	Pacific Hospital Preservation and Development Authority	wa/king-county		
+Unmatched	special:0415	Home Valley Water District	wa/skamania-county		
+Unmatched	special:0422	Tonasket Parks and Recreation District	wa/okanogan-county		
+Unmatched	special:0434	Pacific Transit System	wa/pacific-county		
+Unmatched	special:0448	Lewis County Water District No. 3	wa/lewis-county		
+Unmatched	special:0454	La Conner Swinomish Library	wa/skagit-county		
+Unmatched	special:0462	Tacoma-Pierce County Health Department	wa/pierce-county		
+Unmatched	special:0474	Quillayute Park and Recreation District	wa/clallam-county		
+Unmatched	special:0478	Island County Drainage District No. 7	wa/island-county		
+Unmatched	special:0480	Old Clinton Drainage District	wa/island-county		
+Unmatched	special:0493	Sunland Water District	wa/clallam-county		
+Unmatched	special:0499	Island Transit	wa/island-county		
+Unmatched	special:0501	Summit Pacific Medical Center	wa/grays-harbor-county		
+Unmatched	special:0517	LaCrosse Park and Recreation District No. 1	wa/whitman-county		
+Unmatched	special:0519	Garfield Park and Recreation  District No. 2	wa/whitman-county		
+Unmatched	special:0521	St. John Park and Recreation District No. 3	wa/whitman-county		
+Unmatched	special:0522	Oakesdale Park District No. 4	wa/whitman-county		
+Unmatched	special:0536	Port of Everett Industrial Development Corporation	wa/snohomish-county		
+Unmatched	special:0546	Port of Seattle Industrial Development Corporation	wa/king-county		
+Unmatched	special:0551	Industrial Development Corporation of the Port of Port Townsend	wa/jefferson-county		
+Unmatched	special:0553	Douglas County Development Corporation	wa/douglas-county		
+Unmatched	special:0559	Port of Moses Lake Public Corporation	wa/grant-county		
+Unmatched	special:0566	Skagit County Dike District No. 25	wa/skagit-county		
+Unmatched	special:0569	Economic Development Corporation of Pierce County	wa/pierce-county		
+Unmatched	special:0575	Port of Longview Industrial Development Corporation	wa/cowlitz-county		
+Unmatched	special:0591	Port of Olympia Economic Development Corporation	wa/thurston-county		
+Unmatched	special:0593	East Adams Rural Healthcare	wa/adams-county		
+Unmatched	special:0595	Othello Community Hospital	wa/adams-county		
+Unmatched	special:0598	Lake Chelan Airport	wa/chelan-county		
+Unmatched	special:0599	Okanogan County Public Health	wa/okanogan-county		
+Unmatched	special:0601	Rosalia Park District No. 5	wa/whitman-county		
+Unmatched	special:0603	Tekoa Park District No. 6	wa/whitman-county		
+Unmatched	special:0607	Soos Creek Water and Sewer District	wa/king-county		
+Unmatched	special:0614	Burke-Gilman Place Public Development Authority	wa/king-county		
+Unmatched	special:0615	Grays Harbor Historical Seaport Authority	wa/grays-harbor-county		
+Unmatched	special:0625	Port of Bellingham Industrial Development Corporation	wa/whatcom-county		
+Unmatched	special:0632	Central Washington Public Utilities Unified Insurance Program Trust	wa/grant-county		
+Unmatched	special:0634	Maggie Lake Water District	wa/mason-county		
+Unmatched	special:0653	Port of Woodland Industrial Development Corporation	wa/cowlitz-county		
+Unmatched	special:0668	Industrial Development Corporation of the Port of Port Angeles	wa/clallam-county		
+Unmatched	special:0669	Spokane Conservation District	wa/spokane-county		
+Unmatched	special:0670	North Yakima Conservation District	wa/yakima-county		
+Unmatched	special:0674	Mason Transit Authority	wa/mason-county		
+Unmatched	special:0688	Mattawa Community Medical Clinic	wa/grant-county		
+Unmatched	special:0689	Garfield County Health District	wa/garfield-county		
+Unmatched	special:0697	Pullman-Moscow Regional Airport	wa/whitman-county		
+Unmatched	special:0715	South Kitsap Water Reclamation Facility	wa/kitsap-county		
+Unmatched	special:0723	San Juan County Public Hospital District No. 1 and San Juan Emergency Medical Service	wa/san-juan-county		
+Unmatched	special:0728	The Coalition for Clean Water	wa/thurston-county		
+Unmatched	special:0734	Ferry County Memorial Hospital	wa/ferry-county		
+Unmatched	special:0736	Water and Sewer Risk Management Pool	wa/king-county		
+Unmatched	special:0747	Whitman Hospital and Medical Clinics	wa/whitman-county		
+Unmatched	special:0750	South Beach Ambulance Services	wa/grays-harbor-county		
+Unmatched	special:0756	Aging and Adult Care of Central Washington	wa/douglas-county		
+Unmatched	special:0760	Meydenbauer Center	wa/king-county		
+Unmatched	special:0761	Port of Skagit County Industrial Development Corporation	wa/skagit-county		
+Unmatched	special:0763	Yakima Valley Office of Emergency Management	wa/yakima-county		
+Unmatched	special:0767	Pierce County Community Development Corporation	wa/pierce-county		
+Unmatched	special:0768	Benton County Emergency Services	wa/benton-county		
+Unmatched	special:0770	Link Transit	wa/chelan-county		
+Unmatched	special:0777	Columbia Basin Hydropower	wa/grant-county		
+Unmatched	special:0778	North Country Emergency Medical Services District	wa/clark-county		
+Unmatched	special:0785	Museum Development Authority of Seattle	wa/king-county		
+Unmatched	special:0794	Conservation and Renewable Energy System	wa/franklin-county		
+Unmatched	special:0805	Northshore Park and Recreation Service Area	wa/king-county		
+Unmatched	special:0811	Coulee Medical Center	wa/grant-county		
+Unmatched	special:0815	Joint City of Republic-Ferry County Housing Authority	wa/ferry-county		
+Unmatched	special:0824	Joint Fire Protection District-Ferry County 3/Stevens County 8	wa/ferry-county		
+Unmatched	special:0826	Greater Columbia Behavioral Health, LLC	wa/benton-county		
+Unmatched	special:0828	Tri-City Metro Task Force	wa/franklin-county		
+Unmatched	special:0835	Trust Board of Ebey's Landing National Historical Reserve	wa/island-county		
+Unmatched	special:0854	Benton County Noxious Weed Control Board	wa/benton-county		
+Unmatched	special:0862	Franklin County Emergency Management	wa/franklin-county		
+Unmatched	special:0863	Benton-Franklin Council of Governments	wa/benton-county		
+Unmatched	special:0867	Cowlitz-Wahkiakum Council of Governments	wa/cowlitz-county		
+Unmatched	special:0870	Grays Harbor Council of Governments	wa/grays-harbor-county		
+Unmatched	special:0874	Puget Sound Regional Council	wa/king-county		
+Unmatched	special:0875	Southwest Washington Regional Transportation Council	wa/clark-county		
+Unmatched	special:0882	Thurston Regional Planning Council	wa/thurston-county		
+Unmatched	special:0883	Whatcom Council of Governments	wa/whatcom-county		
+Unmatched	special:0884	Benton County Dike District No. 1	wa/benton-county		
+Unmatched	special:0895	Clark County Diking Improvement District No. 14	wa/clark-county		
+Unmatched	special:0897	Consolidated Diking Improvement District No. 2 of Cowlitz County	wa/cowlitz-county		
+Unmatched	special:0898	Consolidated Diking Improvement District No. 3 of Cowlitz County	wa/cowlitz-county		
+Unmatched	special:0899	Drainage Improvement District No. 1 of Cowlitz County	wa/cowlitz-county		
+Unmatched	special:0903	North Pacific County Emergency Medical Services District No. 1	wa/pacific-county		
+Unmatched	special:0908	Island County Diking District No. 4	wa/island-county		
+Unmatched	special:0933	Pacific County Dike District No. 3	wa/pacific-county		
+Unmatched	special:0939	Pend Oreille County Dike District No. 2	wa/pend-oreille-county		
+Unmatched	special:0942	Pierce County Drainage District No. 13	wa/pierce-county		
+Unmatched	special:0945	Pierce County Drainage District No. 21	wa/pierce-county		
+Unmatched	special:0950	Skagit County Dike District No. 1	wa/skagit-county		
+Unmatched	special:0951	ICOM 911	wa/island-county		
+Unmatched	special:0952	Skagit County Dike District No. 3	wa/skagit-county		
+Unmatched	special:0953	Skagit County Dike District No. 4	wa/skagit-county		
+Unmatched	special:0956	Skagit County Dike District No. 9	wa/skagit-county		
+Unmatched	special:0957	Skagit County Dike District No. 12	wa/skagit-county		
+Unmatched	special:0964	Skagit County Dike District No. 20	wa/skagit-county		
+Unmatched	special:0967	Skagit County Drainage District No. 15	wa/skagit-county		
+Unmatched	special:0968	Skagit County Drainage District No. 16	wa/skagit-county		
+Unmatched	special:0975	Snohomish County Dike Improvement District No. 1	wa/snohomish-county		
+Unmatched	special:0979	Diking Improvement District No. 5 of Snohomish County	wa/snohomish-county		
+Unmatched	special:0987	Sound Transit	wa/king-county		
+Unmatched	special:0988	Snohomish County Drainage Improvement District No. 13	wa/snohomish-county		
+Unmatched	special:0989	Snohomish County Dike and Drainage Improvement District No. 7	wa/snohomish-county		
+Unmatched	special:0993	Chambers Drainage District	wa/thurston-county		
+Unmatched	special:0999	Consolidated Diking District No. 1 of Wahkiakum County	wa/wahkiakum-county		
+Unmatched	special:1000	Wahkiakum County Dike Improvement District No. 4	wa/wahkiakum-county		
+Unmatched	special:1001	Wahkiakum County Dike District No. 5	wa/wahkiakum-county		
+Unmatched	special:1005	Whatcom County Drainage Improvement District No. 1	wa/whatcom-county		
+Unmatched	special:1006	Whatcom County Drainage Improvement District No. 5	wa/whatcom-county		
+Unmatched	special:1007	Whatcom County Drainage Improvement District No. 6	wa/whatcom-county		
+Unmatched	special:1008	Whatcom County Drainage Improvement District No. 7	wa/whatcom-county		
+Unmatched	special:1013	Whatcom County Consolidated Drainage District No. 20	wa/whatcom-county		
+Unmatched	special:1014	Whatcom County Consolidated Drainage District No. 21	wa/whatcom-county		
+Unmatched	special:1016	Methow Valley Rural Emergency Medical Services	wa/okanogan-county		
+Unmatched	special:1017	Yakima County Diking District No. 1	wa/yakima-county		
+Unmatched	special:1018	Yakima County Dike District No. 3	wa/yakima-county		
+Unmatched	special:1019	Yakima County Dike District No. 4	wa/yakima-county		
+Unmatched	special:1020	Yakima County Dike District No. 5	wa/yakima-county		
+Unmatched	special:1022	Benton Clean Air Agency	wa/benton-county		
+Unmatched	special:1042	Chelan County Fire Protection District No. 1	wa/chelan-county		
+Unmatched	special:1047	Chelan Fire and Rescue	wa/chelan-county		
+Unmatched	special:1055	Clark County Fire Protection District No. 2	wa/clark-county		
+Unmatched	special:1075	Douglas County Fire Protection District No. 2	wa/douglas-county		
+Unmatched	special:1082	Ferry County / Okanogan Fire Protection District No. 14	wa/ferry-county		
+Unmatched	special:1096	Grant County Fire Protection District No. 11	wa/grant-county		
+Unmatched	special:1113	Camano Island Fire and Rescue	wa/island-county		
+Unmatched	special:1115	South Whidbey Fire/EMS	wa/island-county		
+Unmatched	special:1117	Central Whidbey Island Fire and Rescue	wa/island-county		
+Unmatched	special:1119	East Jefferson Fire Rescue	wa/jefferson-county		
+Unmatched	special:1120	Quilcene Fire Rescue	wa/jefferson-county		
+Unmatched	special:1121	Port Ludlow Fire & Rescue	wa/jefferson-county		
+Unmatched	special:1132	Oroville Rural Emergency Medical Services District	wa/okanogan-county		
+Unmatched	special:1134	Island Rec	wa/san-juan-county		
+Unmatched	special:1136	Schools Insurance Association of Washington	wa/grant-county		
+Unmatched	special:1144	Willapa Harbor Hospital	wa/pacific-county		
+Unmatched	special:1145	Ocean Beach Health	wa/pacific-county		
+Unmatched	special:1149	Ellensburg Business Development Authority	wa/kittitas-county		
+Unmatched	special:1156	Washington State Major League Baseball Stadium Public Facilities District	wa/king-county		
+Unmatched	special:1162	Central Kitsap Fire and Rescue	wa/kitsap-county		
+Unmatched	special:1166	Mansfield Hospital	wa/douglas-county		
+Unmatched	special:1168	South Kitsap Fire and Rescue	wa/kitsap-county		
+Unmatched	special:1173	Newman Lake Flood Control Zone District No 1	wa/spokane-county		
+Unmatched	special:1184	Snoqualmie Pass Fire & Rescue	wa/kittitas-county		
+Unmatched	special:1195	Timberlands Regional Support Network	wa/wahkiakum-county		
+Unmatched	special:1196	Washington State Public Stadium Authority	wa/king-county		
+Unmatched	special:1203	Lewis County Fire Protection District No. 7	wa/lewis-county		
+Unmatched	special:1211	Winlock Fire Department	wa/lewis-county		
+Unmatched	special:1216	Adams/Lincoln County Fire Protection District No. 3	wa/lincoln-county		
+Unmatched	special:1227	Central Mason Fire and EMS	wa/mason-county		
+Unmatched	special:1230	Mason County Fire Protection District No. 9	wa/mason-county		
+Unmatched	special:1231	Mason County Fire Protection District No. 11	wa/mason-county		
+Unmatched	special:1234	Okanogan County Fire Protection District No. 1	wa/okanogan-county		
+Unmatched	special:1235	Okanogan County Fire Protection District No. 2	wa/okanogan-county		
+Unmatched	special:1237	Okanogan County Fire Protection District No. 4	wa/okanogan-county		
+Unmatched	special:1238	Douglas/Okanogan County Fire District No. 15	wa/okanogan-county		
+Unmatched	special:1240	Okanogan County Fire Protection District No. 7	wa/okanogan-county		
+Unmatched	special:1255	West Pierce Fire and Rescue	wa/pierce-county		
+Unmatched	special:1257	Gig Harbor Fire & Medic One	wa/pierce-county		
+Unmatched	special:1265	Foss Waterway Development Authority	wa/pierce-county		
+Unmatched	special:1269	Sunnyside Division Board of Control	wa/yakima-county		
+Unmatched	special:1271	Downtown Redevelopment Authority	wa/clark-county		
+Unmatched	special:1273	Issaquah Library Capital Facility Area	wa/king-county		
+Unmatched	special:1274	Redmond Library Capital Facility Area	wa/king-county		
+Unmatched	special:1275	Washington Counties Risk Group	wa/grant-county		
+Unmatched	special:1277	Orcas Island Fire & Rescue	wa/san-juan-county		
+Unmatched	special:1288	Big Lake Fire Department	wa/skagit-county		
+Unmatched	special:1292	Royal City Hospital District	wa/grant-county		
+Unmatched	special:1294	Lynden Regional Park and Recreation District	wa/whatcom-county		
+Unmatched	special:1295	Skagit 911	wa/skagit-county		
+Unmatched	special:1296	Granite Falls Library Capital Facility Area	wa/snohomish-county		
+Unmatched	special:1297	Snohomish County Fire One	wa/snohomish-county		
+Unmatched	special:1299	Skamania County Fire One	wa/skamania-county		
+Unmatched	special:1304	Monroe Fire District	wa/snohomish-county		
+Unmatched	special:1308	Lake Stevens Fire District	wa/snohomish-county		
+Unmatched	special:1310	Snohomish County Emergency Radio System	wa/snohomish-county		
+Unmatched	special:1312	Housing Authority of Brewster	wa/okanogan-county		
+Unmatched	special:1326	Spokane Valley Fire Department	wa/spokane-county		
+Unmatched	special:1327	Spokane County Fire Protection District No. 2	wa/spokane-county		
+Unmatched	special:1344	Thurston County Fire Protection District No. 1	wa/thurston-county		
+Unmatched	special:1346	Lacey Fire District 3	wa/thurston-county		
+Unmatched	special:1348	Black Lake Fire Department	wa/thurston-county		
+Unmatched	special:1349	East Olympia Fire Department	wa/thurston-county		
+Unmatched	special:1351	South Bay Fire Department	wa/thurston-county		
+Unmatched	special:1352	McLane Fire Department	wa/thurston-county		
+Unmatched	special:1366	Joint Fire Protection District No 2	wa/walla-walla-county		
+Unmatched	special:1431	Grays River Flood Control District	wa/wahkiakum-county		
+Unmatched	special:1432	Waitsburg Coppei Flood Control District	wa/walla-walla-county		
+Unmatched	special:1437	Benton-Franklin Health District	wa/benton-county		
+Unmatched	special:1438	Chelan-Douglas Health District	wa/douglas-county		
+Unmatched	special:1442	Grant County Health District	wa/grant-county		
+Unmatched	special:1444	Kitsap Public Health District	wa/kitsap-county		
+Unmatched	special:1446	Snohomish Health District	wa/snohomish-county		
+Unmatched	special:1450	Yakima Health District	wa/yakima-county		
+Unmatched	special:1453	Prosser Memorial Health	wa/benton-county		
+Unmatched	special:1454	Cascade Medical Center	wa/chelan-county		
+Unmatched	special:1455	Lake Chelan Health	wa/chelan-county		
+Unmatched	special:1456	Forks Community Hospital	wa/clallam-county		
+Unmatched	special:1457	Olympic Medical Center	wa/clallam-county		
+Unmatched	special:1458	Dayton General Hospital and Columbia County Health System	wa/columbia-county		
+Unmatched	special:1459	Ferry County Emergency Medical Services District No. 1	wa/ferry-county		
+Unmatched	special:1461	Garfield County Memorial Hospital	wa/garfield-county		
+Unmatched	special:1462	Samaritan Healthcare	wa/grant-county		
+Unmatched	special:1463	Quincy Valley Medical Center	wa/grant-county		
+Unmatched	special:1464	Columbia Basin Hospital	wa/grant-county		
+Unmatched	special:1465	McKay Healthcare and Rehabilitation Center	wa/grant-county		
+Unmatched	special:1466	WhidbeyHealth	wa/island-county		
+Unmatched	special:1468	Jefferson Healthcare	wa/jefferson-county		
+Unmatched	special:1469	Valley Medical Center	wa/king-county		
+Unmatched	special:1470	EvergreenHealth	wa/king-county		
+Unmatched	special:1472	Snoqualmie Valley Hospital	wa/king-county		
+Unmatched	special:1474	Kittitas Valley Healthcare	wa/kittitas-county		
+Unmatched	special:1476	Klickitat Valley Health	wa/klickitat-county		
+Unmatched	special:1477	Skyline Hospital	wa/klickitat-county		
+Unmatched	special:1478	Odessa Memorial Healthcare Center	wa/lincoln-county		
+Unmatched	special:1479	Lincoln Hospital	wa/lincoln-county		
+Unmatched	special:1480	Mason Health	wa/mason-county		
+Unmatched	special:1481	Three Rivers Hospital	wa/okanogan-county		
+Unmatched	special:1482	Mid-Valley Hospital	wa/okanogan-county		
+Unmatched	special:1483	North Valley Hospital	wa/okanogan-county		
+Unmatched	special:1485	Newport Hospital and Health Services	wa/pend-oreille-county		
+Unmatched	special:1487	Skagit Regional Health	wa/skagit-county		
+Unmatched	special:1488	Island Health	wa/skagit-county		
+Unmatched	special:1489	United General District 304	wa/skagit-county		
+Unmatched	special:1491	EvergreenHealth Monroe	wa/snohomish-county		
+Unmatched	special:1493	Stilly Valley Health Connections	wa/snohomish-county		
+Unmatched	special:1503	Housing Authority of the City of Pasco and Franklin County	wa/franklin-county		
+Unmatched	special:1537	Benton Irrigation District	wa/benton-county		
+Unmatched	special:1554	Wenatchee Chiwawa Irrigation District	wa/chelan-county		
+Unmatched	special:1566	Columbia County Hearn Irrigation District No. 2	wa/columbia-county		
+Unmatched	special:1568	Bridgeport Irrigation District	wa/douglas-county		
+Unmatched	special:1570	Upper Columbia Irrigation District	wa/douglas-county		
+Unmatched	special:1574	Moses Lake Irrigation and Rehabilitation District	wa/grant-county		
+Unmatched	special:1576	Kittitas Reclamation District	wa/kittitas-county		
+Unmatched	special:1583	Helensdale Irrigation District	wa/okanogan-county		
+Unmatched	special:1596	Vera Water and Power	wa/spokane-county		
+Unmatched	special:1598	Pasadena Park Irrigation District No. 17	wa/spokane-county		
+Unmatched	special:1604	Burbank Irrigation District	wa/walla-walla-county		
+Unmatched	special:1605	Westside Irrigation District	wa/walla-walla-county		
+Unmatched	special:1610	Blalock Orchard Irrigation District No. 10	wa/walla-walla-county		
+Unmatched	special:1612	Blalock Orchard Irrigation District No. 12	wa/walla-walla-county		
+Unmatched	special:1613	Gardena Irrigation District	wa/walla-walla-county		
+Unmatched	special:1614	Consolidated Irrigation District	wa/walla-walla-county		
+Unmatched	special:1630	Yakama Reservation Irrigation District	wa/yakima-county		
+Unmatched	special:1633	Asotin County Library District	wa/asotin-county		
+Unmatched	special:1634	NCW Libraries	wa/chelan-county		
+Unmatched	special:1638	Mid-Columbia Library	wa/benton-county		
+Unmatched	special:1640	Kitsap Regional Library	wa/kitsap-county		
+Unmatched	special:1641	Pierce County Library System	wa/pierce-county		
+Unmatched	special:1644	Timberland Regional Library	wa/thurston-county		
+Unmatched	special:1646	Whatcom County Library System	wa/whatcom-county		
+Unmatched	special:1648	Yakima Valley Libraries	wa/yakima-county		
+Unmatched	special:1660	Parks Tacoma	wa/pierce-county		
+Unmatched	special:1661	Adams County Mosquito Control District	wa/adams-county		
+Unmatched	special:1674	Pangborn Memorial Airport	wa/douglas-county		
+Unmatched	special:1678	SNOCOM	wa/snohomish-county		
+Unmatched	special:1679	SNOPAC	wa/snohomish-county		
+Unmatched	special:1684	Sequim Aquatic Recreation Center	wa/clallam-county		
+Unmatched	special:1690	Key Pen Parks	wa/pierce-county		
+Unmatched	special:1691	Fidalgo Pool and Fitness Center District	wa/skagit-county		
+Unmatched	special:1700	Port of Chelan County	wa/chelan-county		
+Unmatched	special:1705	Port of Columbia County	wa/columbia-county		
+Unmatched	special:1709	Port of Douglas County	wa/douglas-county		
+Unmatched	special:1712	Port of Garfield County	wa/garfield-county		
+Unmatched	special:1716	Port of Coulee City	wa/grant-county		
+Unmatched	special:1717	Port of Hartline	wa/grant-county		
+Unmatched	special:1718	Port of Wilson Creek	wa/grant-county		
+Unmatched	special:1719	Port of Grand Coulee	wa/grant-county		
+Unmatched	special:1720	Port of Warden	wa/grant-county		
+Unmatched	special:1730	Port of Brownsville	wa/kitsap-county		
+Unmatched	special:1769	Public Utility District No. 1 of Chelan County	wa/chelan-county		
+Unmatched	special:1770	Public Utility District No. 1 of Clallam County	wa/clallam-county		
+Unmatched	special:1803	Thurston PUD	wa/thurston-county		
+Unmatched	special:2136	Highlands Utility District	wa/king-county		
+Unmatched	special:2142	Ronald Wastewater District	wa/king-county		
+Unmatched	special:2143	Northeast Sammamish Sewer and Water District	wa/king-county		
+Unmatched	special:2156	Stevens Pass Sewer District	wa/king-county		
+Unmatched	special:2188	Steptoe Sewer and Water District	wa/whitman-county		
+Unmatched	special:2193	Tri-Cities Estates Water District	wa/benton-county		
+Unmatched	special:2200	Curlew Water-Sewer District No. 1	wa/ferry-county		
+Unmatched	special:2211	Freeland Water and Sewer District	wa/island-county		
+Unmatched	special:2218	King County Water District No. 1	wa/king-county		
+Unmatched	special:2284	Old Bangor Water District	wa/kitsap-county		
+Unmatched	special:2290	Lewis County Water District No. 1	wa/lewis-county		
+Unmatched	special:2291	Lewis County Water District No. 2	wa/lewis-county		
+Unmatched	special:2308	Silver Lake Water and Sewer District	wa/snohomish-county		
+Unmatched	special:2309	Snohomish County Startup Water District	wa/snohomish-county		
+Unmatched	special:2314	Olympic View Water and Sewer District	wa/snohomish-county		
+Unmatched	special:2334	Whatcom County Water District No. 13	wa/whatcom-county		
+Unmatched	special:2336	Adams County Weed Control District No. 1	wa/adams-county		
+Unmatched	special:2337	Benton County Weed District	wa/benton-county		
+Unmatched	special:2339	Franklin County Noxious Weed Control Board	wa/franklin-county		
+Unmatched	special:2340	Grant County Weed District No. 1	wa/grant-county		
+Unmatched	special:2342	Grant County Weed District No. 3	wa/grant-county		
+Unmatched	special:2343	Grant County Weed District No. 51A	wa/grant-county		
+Unmatched	special:2344	Grant County Weed District No. 52A	wa/grant-county		
+Unmatched	special:2348	Kittitas County Weed District No. 1	wa/kittitas-county		
+Unmatched	special:2349	Kittitas County Weed District No. 2	wa/kittitas-county		
+Unmatched	special:2350	Kittitas County Weed District No. 3	wa/kittitas-county		
+Unmatched	special:2351	Kittitas County Weed District No. 4	wa/kittitas-county		
+Unmatched	special:2352	Kittitas County Weed District No. 5	wa/kittitas-county		
+Unmatched	special:2369	Kittitas TV Reception Improvement District	wa/kittitas-county		
+Unmatched	special:2371	Okanogan Television Reception District No. 1	wa/okanogan-county		
+Unmatched	special:2372	Methow Valley Communications District	wa/okanogan-county		
+Unmatched	special:2374	Grays Harbor Transit	wa/grays-harbor-county		
+Unmatched	special:2375	Community Transit	wa/snohomish-county		
+Unmatched	special:2378	Lake Steilacoom Weed Removal District	wa/pierce-county		
+Unmatched	special:2380	Lake Louise Weed Removal District	wa/pierce-county		
+Unmatched	special:2381	Lake Ohop Weed Removal District	wa/pierce-county		
+Unmatched	special:2382	Adams Conservation District	wa/adams-county		
+Unmatched	special:2384	Asotin County Conservation District	wa/asotin-county		
+Unmatched	special:2385	Benton Conservation District	wa/benton-county		
+Unmatched	special:2386	Cascadia Conservation District	wa/chelan-county		
+Unmatched	special:2387	Clallam Conservation District	wa/clallam-county		
+Unmatched	special:2388	Clark Conservation District	wa/clark-county		
+Unmatched	special:2389	Columbia Conservation District	wa/columbia-county		
+Unmatched	special:2390	Cowlitz Conservation District	wa/cowlitz-county		
+Unmatched	special:2391	Foster Creek Conservation District	wa/douglas-county		
+Unmatched	special:2392	South Douglas Conservation District	wa/douglas-county		
+Unmatched	special:2393	Ferry Conservation District	wa/ferry-county		
+Unmatched	special:2394	Franklin Conservation District	wa/franklin-county		
+Unmatched	special:2395	Pomeroy Conservation District	wa/garfield-county		
+Unmatched	special:2401	Grays Harbor Conservation District	wa/grays-harbor-county		
+Unmatched	special:2402	Whidbey Island Conservation District	wa/island-county		
+Unmatched	special:2403	Jefferson County Conservation District	wa/jefferson-county		
+Unmatched	special:2404	King Conservation District	wa/king-county		
+Unmatched	special:2405	Kitsap Conservation District	wa/kitsap-county		
+Unmatched	special:2406	Kittitas County Conservation District	wa/kittitas-county		
+Unmatched	special:2407	Underwood Conservation District	wa/klickitat-county		
+Unmatched	special:2408	Central Klickitat Conservation District	wa/klickitat-county		
+Unmatched	special:2409	Eastern Klickitat Conservation District	wa/klickitat-county		
+Unmatched	special:2410	Lewis Conservation District	wa/lewis-county		
+Unmatched	special:2411	Lincoln County Conservation District	wa/lincoln-county		
+Unmatched	special:2412	Mason Conservation District	wa/mason-county		
+Unmatched	special:2416	Pacific Conservation District	wa/pacific-county		
+Unmatched	special:2417	Pend Oreille Conservation District	wa/pend-oreille-county		
+Unmatched	special:2418	Pierce Conservation District	wa/pierce-county		
+Unmatched	special:2419	San Juan Islands Conservation District	wa/san-juan-county		
+Unmatched	special:2420	Skagit Conservation District	wa/skagit-county		
+Unmatched	special:2421	Snohomish Conservation District	wa/snohomish-county		
+Unmatched	special:2423	Stevens County Conservation District	wa/stevens-county		
+Unmatched	special:2424	Thurston Conservation District	wa/thurston-county		
+Unmatched	special:2425	Wahkiakum Conservation District	wa/wahkiakum-county		
+Unmatched	special:2426	Walla Walla County Conservation District	wa/walla-walla-county		
+Unmatched	special:2427	Whatcom Conservation District	wa/whatcom-county		
+Unmatched	special:2428	Rock Lake Conservation District	wa/whitman-county		
+Unmatched	special:2429	Pine Creek Conservation District	wa/whitman-county		
+Unmatched	special:2430	Palouse Conservation District	wa/whitman-county		
+Unmatched	special:2431	Whitman Conservation District	wa/whitman-county		
+Unmatched	special:2471	Waverly Cemetery District 6	wa/spokane-county		
+Unmatched	special:2472	Thorp Cemetery District	wa/kittitas-county		
+Unmatched	special:2481	Skagit Council of Governments	wa/skagit-county		
+Unmatched	special:2482	Spokane Regional Transportation Council	wa/spokane-county		
+Unmatched	special:2485	Yakima Valley Conference of Governments	wa/yakima-county		
+Unmatched	special:2493	Whatcom County Drainage Improvement District No. 15	wa/whatcom-county		
+Unmatched	special:2494	Whatcom County Drainage Improvement District No. 17	wa/whatcom-county		
+Unmatched	special:2496	Whatcom County Drainage Improvement District No. 30	wa/whatcom-county		
+Unmatched	special:2497	Cowlitz-Skamania Fire District No 7	wa/cowlitz-county		
+Unmatched	special:2504	Grays Harbor County Fire Protection District No. 14	wa/grays-harbor-county		
+Unmatched	special:2510	Vashon Island Fire and Rescue	wa/king-county		
+Unmatched	special:2512	Northshore Fire Department	wa/king-county		
+Unmatched	special:2518	King County Fire Protection District No. 25	wa/king-county		
+Unmatched	special:2521	Enumclaw Fire Department	wa/king-county		
+Unmatched	special:2526	Woodinville Fire & Rescue	wa/king-county		
+Unmatched	special:2528	Fire District 38	wa/king-county		
+Unmatched	special:2529	South King Fire	wa/king-county		
+Unmatched	special:2533	Maple Valley Fire and Life Safety	wa/king-county		
+Unmatched	special:2534	Mountain View Fire & Rescue	wa/king-county		
+Unmatched	special:2540	North Kitsap Fire and Rescue	wa/kitsap-county		
+Unmatched	special:2546	Poulsbo Fire Department	wa/kitsap-county		
+Unmatched	special:2554	Mason County Fire Protection District No. 16	wa/mason-county		
+Unmatched	special:2559	Brown's Point/Dash Point Fire Department	wa/pierce-county		
+Unmatched	special:2560	Riverside Fire & Rescue	wa/pierce-county		
+Unmatched	special:2562	Key Peninsula Fire	wa/pierce-county		
+Unmatched	special:2563	South Pierce Fire and Rescue	wa/pierce-county		
+Unmatched	special:2566	Graham Fire & Rescue	wa/pierce-county		
+Unmatched	special:2572	Mt. Erie Fire Department	wa/skagit-county		
+Unmatched	special:2576	Lake McMurray Fire District No 15	wa/skagit-county		
+Unmatched	special:2601	Newman Lake Fire and Rescue	wa/spokane-county		
+Unmatched	special:2605	Thurston County Fire Protection District No. 11	wa/thurston-county		
+Unmatched	special:2607	Griffin Fire Department	wa/thurston-county		
+Unmatched	special:2609	Tumwater Fire Department	wa/thurston-county		
+Unmatched	special:2610	Gibson Valley Fire Department	wa/thurston-county		
+Unmatched	special:2611	Bald Hills Fire Department	wa/thurston-county		
+Unmatched	special:2613	Lummi Island Fire Department	wa/whatcom-county		
+Unmatched	special:2620	Glacier Fire and Rescue	wa/whatcom-county		
+Unmatched	special:2631	Lexington Flood Control Zone District	wa/cowlitz-county		
+Unmatched	special:2633	Arbor Health	wa/lewis-county		
+Unmatched	special:2634	Pullman Regional Hospital	wa/whitman-county		
+Unmatched	special:2683	Woodinville Water District	wa/king-county		
+Unmatched	special:2685	Coal Creek Utility District	wa/king-county		
+Unmatched	special:2687	Lake Meridian Water District	wa/king-county		
+Unmatched	special:2698	Water District No. 19	wa/king-county		
+Unmatched	special:2704	King County Water District No. 45	wa/king-county		
+Unmatched	special:2714	Loon Lake Sewer District No.1	wa/stevens-county		
+Unmatched	special:2721	Glacier Water District	wa/whatcom-county		
+Unmatched	special:2730	Lewis County Transit	wa/lewis-county		
+Unmatched	special:2733	Historic Seattle Preservation and Development Authority	wa/king-county		
+Unmatched	special:2734	Seattle Chinatown International District Preservation and Development Authority	wa/king-county		
+Unmatched	special:2737	Pike Place Market Preservation and Development Authority	wa/king-county		
+Unmatched	special:2738	Seattle Indian Services Commission	wa/king-county		
+Unmatched	special:2739	Community Roots Housing	wa/king-county		
+Unmatched	special:2741	Okanogan Conservation District	wa/okanogan-county		
+Unmatched	special:2742	South Yakima Conservation District	wa/yakima-county		
+Unmatched	special:2744	Skagit Transit	wa/skagit-county		
+Unmatched	special:2745	Eastside Public Safety Communications Agency	wa/king-county		
+Unmatched	special:2747	Cowlitz County Rural Partial Library District	wa/cowlitz-county		
+Unmatched	special:2752	Martin Hall Juvenile Detention Facility	wa/lincoln-county		
+Unmatched	special:2753	Three Creeks Library Capital Facility Area	wa/clark-county		
+Unmatched	special:2755	Pend Oreille County Fire Protection District No. 8	wa/pend-oreille-county		
+Unmatched	special:2765	The District	wa/snohomish-county		
+Unmatched	special:2769	Odessa Public Development Authority	wa/lincoln-county		
+Unmatched	special:2770	Kitsap Public Facilities District	wa/kitsap-county		
+Unmatched	special:2771	LOTT Clean Water Alliance	wa/thurston-county		
+Unmatched	special:2773	East Adams Library District	wa/adams-county		
+Unmatched	special:2776	Lewis County Water District No. 6	wa/lewis-county		
+Unmatched	special:2778	Watershed Management Project Joint Board	wa/whatcom-county		
+Unmatched	special:2779	Endicott Park & Recreation District No. 7	wa/whitman-county		
+Unmatched	special:2782	NoaNet	wa/pierce-county		
+Unmatched	special:2783	Three Rivers Convention Center	wa/benton-county		
+Unmatched	special:2785	Othello Library District No 1	wa/adams-county		
+Unmatched	special:2788	Skagit Regional Public Facilities District	wa/skagit-county		
+Unmatched	special:2789	Metropolitan Park District	wa/whitman-county		
+Unmatched	special:2792	Vancouver Public Facility District	wa/clark-county		
+Unmatched	special:2794	Adams County Water Conservancy Board	wa/adams-county		
+Unmatched	special:2795	Benton County Water Conservancy Board	wa/benton-county		
+Unmatched	special:2796	Chelan County Water Conservancy Board	wa/chelan-county		
+Unmatched	special:2797	Douglas County Water Conservancy Board	wa/douglas-county		
+Unmatched	special:2799	Franklin County Water Conservancy Board	wa/franklin-county		
+Unmatched	special:2800	Clark County Public Facility District	wa/clark-county		
+Unmatched	special:2801	Scott Lake Drainage District No. 11	wa/thurston-county		
+Unmatched	special:2802	Camano Island Mosquito Control District	wa/island-county		
+Unmatched	special:2803	Upper Valley Parks and Recreation Service Area	wa/chelan-county		
+Unmatched	special:2806	Kittitas County Water Conservancy Board	wa/kittitas-county		
+Unmatched	special:2807	Klickitat County Water Conservancy Board	wa/klickitat-county		
+Unmatched	special:2808	Lewis County Water Conservancy Board	wa/lewis-county		
+Unmatched	special:2809	Lincoln County Water Conservancy Board	wa/lincoln-county		
+Unmatched	special:2811	Okanogan County Water Conservancy Board	wa/okanogan-county		
+Unmatched	special:2812	Spokane County Water Conservancy Board	wa/spokane-county		
+Unmatched	special:2813	Stevens County Water Conservancy Board	wa/stevens-county		
+Unmatched	special:2814	Thurston County Water Conservancy Board	wa/thurston-county		
+Unmatched	special:2815	Walla Walla County Water Conservancy Board	wa/walla-walla-county		
+Unmatched	special:2818	Yakima County Water Conservancy Board	wa/yakima-county		
+Unmatched	special:2821	Grant County Water Conservancy Board	wa/grant-county		
+Unmatched	special:2823	Uniontown Community Development Association	wa/whitman-county		
+Unmatched	special:2824	4Culture	wa/king-county		
+Unmatched	special:2827	Ritzville Public Development Authority	wa/adams-county		
+Unmatched	special:2828	Washtucna Public Development Authority	wa/adams-county		
+Unmatched	special:2831	Ferry/Okanogan Fire Protection District No. 13	wa/ferry-county		
+Unmatched	special:2832	Caribou Trail Professional Medical Services Group	wa/okanogan-county		
+Unmatched	special:2835	RiverCom 911	wa/chelan-county		
+Unmatched	special:2838	Three Rivers Regional Wastewater Authority	wa/cowlitz-county		
+Unmatched	special:2839	Central Puget Sound Economic Development District	wa/king-county		
+Unmatched	special:2843	Cowlitz County Community Network	wa/cowlitz-county		
+Unmatched	special:2845	Columbia Gorge Housing Authority	wa/skamania-county		
+Unmatched	special:2846	Columbia Basin Conservation District	wa/grant-county		
+Unmatched	special:2848	Joint Animal Services	wa/thurston-county		
+Unmatched	special:2849	Chelan-Douglas Transportation Council	wa/chelan-county		
+Unmatched	special:2850	Columbia County Public Transportation	wa/columbia-county		
+Unmatched	special:2852	Harrington Public Development Authority	wa/lincoln-county		
+Unmatched	special:2858	Stillaguamish Flood Control District	wa/snohomish-county		
+Unmatched	special:2860	WHITCOM	wa/whitman-county		
+Unmatched	special:2863	Cowlitz Public Facilities District	wa/cowlitz-county		
+Unmatched	special:2865	PenMet Parks	wa/pierce-county		
+Unmatched	special:2868	Whatcom County Flood Control Zone District	wa/whatcom-county		
+Unmatched	special:2871	Moran Prairie Library Capital Facility Area	wa/spokane-county		
+Unmatched	special:2873	Brae Burn Mosquito Control District	wa/chelan-county		
+Unmatched	special:2874	Leavenworth Mosquito Control District	wa/chelan-county		
+Unmatched	special:2875	Eastmont Metropolitan Parks District	wa/douglas-county		
+Unmatched	special:2876	Spokane County Noxious Weed Control Board	wa/spokane-county		
+Unmatched	special:2886	Lind Cemetery	wa/adams-county		
+Unmatched	special:2887	Asotin County Public Transportation Benefit Area	wa/asotin-county		
+Unmatched	special:2888	Point Roberts Public Hospital District	wa/whatcom-county		
+Unmatched	special:2889	Bertrand Watershed Improvement District	wa/whatcom-county		
+Unmatched	special:2893	Franklin County Horticultural Pest and Disease Board	wa/franklin-county		
+Unmatched	special:2895	Macaulay Creek Flood Control	wa/whatcom-county		
+Unmatched	special:2896	Whatcom County Drainage Improvement District No. 30A	wa/whatcom-county		
+Unmatched	special:2898	Gardiner Community Cemetery	wa/jefferson-county		
+Unmatched	special:2899	Touchet-Lowden Mosquito District	wa/walla-walla-county		
+Unmatched	special:2900	WALNET	wa/walla-walla-county		
+Unmatched	special:2902	North Whatcom Fire & Rescue	wa/whatcom-county		
+Unmatched	special:2919	Southwest Washington Behavioral Health Regional Support Network	wa/clark-county		
+Unmatched	special:2922	Upper Rural Skagit Library District	wa/skagit-county		
+Unmatched	special:2923	East Lewis County Public Development Authority	wa/lewis-county		
+Unmatched	special:2925	North Lynden Watershed District	wa/whatcom-county		
+Unmatched	special:2929	King County Flood Control Zone District	wa/king-county		
+Unmatched	special:2930	Town Toyota Center	wa/chelan-county		
+Unmatched	special:2932	Lewis-Clark Metropolitan Planning Organization	wa/asotin-county		
+Unmatched	special:2933	Palouse Regional Transportation Planning Organization	wa/whitman-county		
+Unmatched	special:2935	Twisp Public Development Authority	wa/okanogan-county		
+Unmatched	special:2936	Vancouver Library Capital Facility Area	wa/clark-county		
+Unmatched	special:2937	Early Learning Public Libraries Partnership	wa/clark-county		
+Unmatched	special:2939	Mukilteo Water and Wastewater District	wa/snohomish-county		
+Unmatched	special:2943	NORCOM	wa/king-county		
+Unmatched	special:2944	Central Skagit Medic One	wa/skagit-county		
+Unmatched	special:2945	North County Fire & EMS	wa/snohomish-county		
+Unmatched	special:2946	West Sound Utility District No. 1	wa/kitsap-county		
+Unmatched	special:2947	Monroe Library Capital Facility Area	wa/snohomish-county		
+Unmatched	special:2948	Snohomish Library Capital Facility Area	wa/snohomish-county		
+Unmatched	special:2950	Coupeville Library Capital Facility Area	wa/island-county		
+Unmatched	special:2951	MACECOM	wa/mason-county		
+Unmatched	special:2953	Republic Public Development Authority	wa/ferry-county		
+Unmatched	special:2955	Shore Metro Park District	wa/clallam-county		
+Unmatched	special:2957	HARRP	wa/clark-county		
+Unmatched	special:2958	Health Science and Services Authority	wa/spokane-county		
+Unmatched	special:2960	Prosser Transportation Benefit District	wa/benton-county		
+Unmatched	special:2964	West Thurston Fire Authority	wa/thurston-county		
+Unmatched	special:2966	SCORE Facility PDA	wa/king-county		
+Unmatched	special:2967	Sequim Transportation Benefit District	wa/clallam-county		
+Unmatched	special:2968	SCORE	wa/king-county		
+Unmatched	special:2970	Lewis County Medic One	wa/lewis-county		
+Unmatched	special:2977	Seattle Transportation Benefit District	wa/king-county		
+Unmatched	special:2978	Leavenworth Transportation Benefit District	wa/chelan-county		
+Unmatched	special:2979	Seattle Convention Center	wa/king-county		
+Unmatched	special:2981	Northwest Region Emergency Medical Services	wa/kitsap-county		
+Unmatched	special:2982	Puget Sound Regional Fire Authority	wa/king-county		
+Unmatched	special:2983	Vineland Cemetery	wa/asotin-county		
+Unmatched	special:2987	North Region Emergency Medical Services and Trauma Care Council	wa/skagit-county		
+Unmatched	special:2989	Verdant Health Commission	wa/snohomish-county		
+Unmatched	special:2990	City of Lake Forest Park Transportation Benefit District	wa/king-county		
+Unmatched	special:2991	Lynnwood Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:2995	Edmonds Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:2996	Grandview Transportation Benefit District	wa/yakima-county		
+Unmatched	special:3000	Downtown Pasco Development Authority	wa/franklin-county		
+Unmatched	special:3003	City of Kent Special Events Center Public Facilities District	wa/king-county		
+Unmatched	special:3004	Burien Transportation Benefit District No 1	wa/king-county		
+Unmatched	special:3005	Des Moines Transportation Benefit District	wa/king-county		
+Unmatched	special:3007	North Bend Transportation Benefit District No 1	wa/king-county		
+Unmatched	special:3008	Basin City Water-Sewer District	wa/franklin-county		
+Unmatched	special:3010	SE Thurston Fire Authority	wa/thurston-county		
+Unmatched	special:3011	JeffCom	wa/jefferson-county		
+Unmatched	special:3012	Zillah Transportation Benefit District	wa/yakima-county		
+Unmatched	special:3013	Clark County Fire Rescue Management Group	wa/clark-county		
+Unmatched	special:3014	Wenatchee Transportation Benefit District	wa/chelan-county		
+Unmatched	special:3015	Tonasket Emergency Medical Service District	wa/okanogan-county		
+Unmatched	special:3020	Royal City Transportation Benefit District	wa/grant-county		
+Unmatched	special:3023	Shelton Metropolitan Park District	wa/mason-county		
+Unmatched	special:3027	City of Kittitas Transportation Benefit District	wa/kittitas-county		
+Unmatched	special:3030	North Central Emergency Care Council	wa/chelan-county		
+Unmatched	special:3031	West Region EMS and Trauma Care Council	wa/thurston-county		
+Unmatched	special:3032	South Central Region EMS and Trauma Care Council	wa/clark-county		
+Unmatched	special:3033	Southwest Region EMS and Trauma Care Council	wa/clark-county		
+Unmatched	special:3034	Central Region EMS and Trauma Care Council	wa/king-county		
+Unmatched	special:3036	SERP	wa/whatcom-county		
+Unmatched	special:3037	Cowlitz County-Lewis County Fire Protection District No. 20	wa/lewis-county		
+Unmatched	special:3038	Mountlake Terrace Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:3039	Wapato Transportation Benefit District	wa/yakima-county		
+Unmatched	special:3040	East Region Emergency Medical Service and Trauma Care Council	wa/spokane-county		
+Unmatched	special:3041	Ferndale Transportation Benefit District	wa/whatcom-county		
+Unmatched	special:3042	Electric City Transportation Benefit District	wa/grant-county		
+Unmatched	special:3043	Lynden Transportation Benefit District	wa/whatcom-county		
+Unmatched	special:3044	Toppenish Transportation Benefit District	wa/yakima-county		
+Unmatched	special:3046	South Sound 911	wa/pierce-county		
+Unmatched	special:3049	Clark County EMS District No 2	wa/clark-county		
+Unmatched	special:3051	Olympia Transportation Benefit District	wa/thurston-county		
+Unmatched	special:3052	City of Snohomish Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:3053	Stanwood Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:3060	DuPont Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3061	Bainbridge Island Transportation Benefit District	wa/kitsap-county		
+Unmatched	special:3062	City of Spokane Transportation Benefit District	wa/spokane-county		
+Unmatched	special:3063	Walla Walla Transportation Benefit District	wa/walla-walla-county		
+Unmatched	special:3065	Maple Valley Transportation Benefit District	wa/king-county		
+Unmatched	special:3066	Waitsburg Transportation Benefit District	wa/walla-walla-county		
+Unmatched	special:3067	Castle Rock Transportation Benefit District	wa/cowlitz-county		
+Unmatched	special:3068	Liberty Lake Transportation Benefit District	wa/spokane-county		
+Unmatched	special:3069	Tacoma Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3070	Kenmore Transportation Benefit District	wa/king-county		
+Unmatched	special:3071	Northeast Public Development Authority	wa/spokane-county		
+Unmatched	special:3072	University District Public Development Authority	wa/spokane-county		
+Unmatched	special:3073	Hood Canal Coordinating Council	wa/kitsap-county		
+Unmatched	special:3074	Fort Worden Public Development Authority	wa/jefferson-county		
+Unmatched	special:3075	Orting Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3076	Eatonville Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3077	Bellingham Transportation Benefit District No 1	wa/whatcom-county		
+Unmatched	special:3078	Brinnon Parks and Recreation	wa/jefferson-county		
+Unmatched	special:3080	Benton City Library Capital Facility Area	wa/benton-county		
+Unmatched	special:3082	Arlington Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:3083	Kalama Transportation Benefit District	wa/cowlitz-county		
+Unmatched	special:3086	Camano Island Library Capital Facility Area	wa/island-county		
+Unmatched	special:3087	Carbonado Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3088	Bremerton Transportation Benefit District	wa/kitsap-county		
+Unmatched	special:3089	Southwest Washington Regional Airport	wa/cowlitz-county		
+Unmatched	special:3090	Kelso Transportation Benefit District	wa/cowlitz-county		
+Unmatched	special:3092	Othello Transportation Benefit District	wa/adams-county		
+Unmatched	special:3093	Enumclaw Transportation Benefit District	wa/king-county		
+Unmatched	special:3094	Cannabis Corner	wa/skamania-county		
+Unmatched	special:3095	Soap Lake Transportation Benefit District	wa/grant-county		
+Unmatched	special:3096	East Wenatchee Transportation Benefit District	wa/douglas-county		
+Unmatched	special:3097	Neilton/Meadowland Water District	wa/grays-harbor-county		
+Unmatched	special:3098	Mount Adams Park & Recreation District No 2	wa/klickitat-county		
+Unmatched	special:3099	Edgewood Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3100	Walla Walla Valley Metropolitan Planning Organization	wa/walla-walla-county		
+Unmatched	special:3101	Central Skagit Library	wa/skagit-county		
+Unmatched	special:3105	Aging and Long Term Care	wa/yakima-county		
+Unmatched	special:3107	Alliance for Housing Affordability	wa/snohomish-county		
+Unmatched	special:3108	Marysville Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:3110	Roy Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3111	University Place Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3112	TranGO	wa/okanogan-county		
+Unmatched	special:3113	Point Roberts Transportation Benefit District	wa/whatcom-county		
+Unmatched	special:3116	Port of Pasco Economic Development Corporation	wa/franklin-county		
+Unmatched	special:3118	Klickitat County Emergency Medical Services District No 1	wa/klickitat-county		
+Unmatched	special:3119	Skamania County Mosquito Control District	wa/skamania-county		
+Unmatched	special:3121	Lakewood Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3122	Aberdeen Transportation Benefit District	wa/grays-harbor-county		
+Unmatched	special:3125	Wilkeson Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3126	Bridgeview Housing	wa/clark-county		
+Unmatched	special:3127	Vancouver Affordable Housing	wa/clark-county		
+Unmatched	special:3128	Anacortes Transportation Benefit District No 1	wa/skagit-county		
+Unmatched	special:3130	Western Crossing Development Corporation	wa/whatcom-county		
+Unmatched	special:3132	Redmond Community Facilities District No. 2014-1	wa/king-county		
+Unmatched	special:3133	Port of Benton Economic Development	wa/benton-county		
+Unmatched	special:3134	Clarkston Transportation Benefit District	wa/clark-county		
+Unmatched	special:3135	Monroe Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:3136	Transportation Benefit District of the City of Airway Heights Washington	wa/spokane-county		
+Unmatched	special:3137	Association of Washington Cities Employee Benefit Trust Health Care Program	wa/thurston-county		
+Unmatched	special:3142	Battle Ground Transportation Benefit  District	wa/clark-county		
+Unmatched	special:3143	Town of Friday Harbor Transportation Benefit District	wa/san-juan-county		
+Unmatched	special:3145	Longview PDA	wa/cowlitz-county		
+Unmatched	special:3146	FileLocal	wa/king-county		
+Unmatched	special:3147	Harbor Regional Health	wa/grays-harbor-county		
+Unmatched	special:3148	STBD	wa/king-county		
+Unmatched	special:3149	Moving King County Residents Forward	wa/king-county		
+Unmatched	special:3150	Black Lake Special District	wa/thurston-county		
+Unmatched	special:3152	Hospice of the Northwest	wa/skagit-county		
+Unmatched	special:3158	Seattle Southside Regional Tourism Authority	wa/king-county		
+Unmatched	special:3160	Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3168	Seattle Park District	wa/king-county		
+Unmatched	special:3169	West Benton Fire Rescue	wa/benton-county		
+Unmatched	special:3171	Tumwater Transportation Benefit District	wa/thurston-county		
+Unmatched	special:3172	Drayton Watershed Improvement District	wa/whatcom-county		
+Unmatched	special:3173	Laurel Watershed Improvement District	wa/whatcom-county		
+Unmatched	special:3174	South Lynden Watershed Improvement District	wa/whatcom-county		
+Unmatched	special:3175	Sumas Watershed Improvement District 686	wa/whatcom-county		
+Unmatched	special:3176	Medical Information Network - North Sound	wa/skagit-county		
+Unmatched	special:3177	Smokey Point Medical Center, LLC	wa/skagit-county		
+Unmatched	special:3181	Granite Falls Transportation Benefit District	wa/snohomish-county		
+Unmatched	special:3182	Pierce County Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3183	Selah Park and Recreation Service Area	wa/yakima-county		
+Unmatched	special:3186	Vancouver Transportation Benefit District	wa/clark-county		
+Unmatched	special:3187	Redmond Community Facilities District No. 2016-1	wa/king-county		
+Unmatched	special:3189	Skagit County Dike, Drainage, and Irrigation Improvement District No. 25	wa/skagit-county		
+Unmatched	special:3191	Olympia Metropolitan Park District	wa/thurston-county		
+Unmatched	special:3192	Bridgeport Transportation Benefit District	wa/douglas-county		
+Unmatched	special:3195	Elmer City Transportation Benefit District	wa/okanogan-county		
+Unmatched	special:3197	Fife Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3200	Lopez Island Healthcare District	wa/san-juan-county		
+Unmatched	special:3201	City of Richland TBD	wa/benton-county		
+Unmatched	special:3203	Garfield County Transportation Authority	wa/garfield-county		
+Unmatched	special:3204	Underwood Park and Recreation District No. 1	wa/skamania-county		
+Unmatched	special:3205	South Snohomish County Fire & Rescue Regional Fire Authority	wa/snohomish-county		
+Unmatched	special:3207	Pierce County Noxious Weed Control Board	wa/pierce-county		
+Unmatched	special:3209	S3R3 Solutions	wa/spokane-county		
+Unmatched	special:3211	Chehalis River Basin Flood Control Zone District	wa/lewis-county		
+Unmatched	special:3212	Cowlitz 911 Public Authority	wa/cowlitz-county		
+Unmatched	special:3213	SREC	wa/spokane-county		
+Unmatched	special:3214	Industrial Development Corporation of Kitsap County	wa/kitsap-county		
+Unmatched	special:3216	Camas Washougal Economic Development Association	wa/clark-county		
+Unmatched	special:3217	Cowlitz County Emergency Medical Service District No. 1	wa/cowlitz-county		
+Unmatched	special:3218	Kitsap Regional Coordinating Council	wa/kitsap-county		
+Unmatched	special:3219	Orcas Island Health Care District	wa/san-juan-county		
+Unmatched	special:3220	Sno-King Water District Coalition	wa/snohomish-county		
+Unmatched	special:3222	Ocean Shores Transportation Benefit District No. 1	wa/grays-harbor-county		
+Unmatched	special:3227	Colfax Metropolitan Park District	wa/whitman-county		
+Unmatched	special:3229	QUADCO	wa/kittitas-county		
+Unmatched	special:3230	Okanogan Council of Governments	wa/okanogan-county		
+Unmatched	special:3231	Tumwater Metropolitan Park District	wa/thurston-county		
+Unmatched	special:3232	Peninsula Regional Transportation Planning Organization	wa/kitsap-county		
+Unmatched	special:3239	Skagit County Drainage and Irrigation District Consortium LLC	wa/skagit-county		
+Unmatched	special:3240	SkagitNet LLC	wa/skagit-county		
+Unmatched	special:3241	Upper Columbia Salmon Recovery Board	wa/chelan-county		
+Unmatched	special:3243	Petrichor Broadband LLC	wa/whitman-county		
+Unmatched	special:3244	Gig Harbor Transportation Benefit District	wa/pierce-county		
+Unmatched	special:3245	University Place Town Center Project Authority	wa/pierce-county		
+Unmatched	special:3246	Vashon Health Care District	wa/king-county		
+Unmatched	special:3247	Island Regional Transportation Planning Organization	wa/island-county		
+Unmatched	special:3248	Great Rivers Behavioral Health Administrative Services Organization, LLC	wa/lewis-county		
+Unmatched	special:3250	Clark County Emergency Medical Service District No 1	wa/clark-county		
+Unmatched	special:3253	Double D Water District	wa/douglas-county		
+Unmatched	special:3255	Industrial Development Corporation of the Port of Chehalis	wa/lewis-county		
+Unmatched	special:3257	Lake Spokane Parks and Recreation District	wa/stevens-county		
+Unmatched	special:3258	Lewis County Flood Control District No. 1	wa/lewis-county		
+Unmatched	special:3259	Columbia County Flood Control Zone District	wa/columbia-county		
+Unmatched	special:3263	Twin W Irrigation District	wa/douglas-county		
+Unmatched	special:3265	Kittitas County Joint Board of Control No. 1	wa/kittitas-county		
+Unmatched	special:3266	Stevenson Community Pool	wa/skamania-county		
+Unmatched	special:3273	Coast Salmon Partnership	wa/grays-harbor-county		
+Unmatched	special:3274	Upper Columbia Pool District	wa/stevens-county		
+Unmatched	special:3275	Chiwawa Mosquito District	wa/chelan-county		
+Unmatched	special:3277	Whidbey & Camano Island Tourism	wa/island-county		
+Unmatched	special:3278	Broadlinc	wa/spokane-county		
+Unmatched	special:3280	Port of Walla Walla Public Corporation	wa/walla-walla-county		
+Unmatched	special:3282	Ag Water Board of Whatcom County	wa/whatcom-county		
+Unmatched	special:3286	Klickitat County Public Corporation	wa/klickitat-county		
+Unmatched	special:3287	Pullman Transportation Benefit District	wa/whitman-county		
+Unmatched	special:3291	Southwest Fire & Rescue	wa/klickitat-county		
+Unmatched	special:3293	Skagit County Regional Fire Authority	wa/skagit-county		
+Unmatched	special:3294	Seattle Social Housing Developer	wa/king-county		
+Unmatched	special:3295	Sumner Library Capital Facility Area	wa/pierce-county		
+Unmatched	special:3298	Energy Northwest New Nuclear LLC	wa/benton-county		
+Unmatched	special:3306	Puyallup Transportation Benefit District	wa/pierce-county		
+Unmatched	special:police-centralwashingtonuniversitypd	Central Washington University Police Department	wa/kittitas-county		
+Unmatched	special:police-chehalistribalpd	Chehalis Tribal Police Department	wa/grays-harbor-county		
+Unmatched	special:police-colvilletribalpd	Colville Tribal Police Department	wa/okanogan-county		
+Unmatched	special:police-cowlitztribalpd	Cowlitz Tribal Police Department	wa/clark-county		
+Unmatched	special:police-easternwashingtonuniversitypd	Eastern Washington University Police Department	wa/spokane-county		
+Unmatched	special:police-evergreenstatecollegepd	Evergreen State College Police Department	wa/thurston-county		
+Unmatched	special:police-hohtribalpd	Hoh Tribal Police Department	wa/clallam-county		
+Unmatched	special:police-kalispeltribalpd	Kalispel Tribal Police Department	wa/pend-oreille-county		
+Unmatched	special:police-lapushtribalpd	La Push Tribal Police Department	wa/clallam-county		
+Unmatched	special:police-lowerelwhatribalpd	Lower Elwha Tribal Police Department	wa/clallam-county		
+Unmatched	special:police-lummitribalpd	Lummi Tribal Police Department	wa/whatcom-county		
+Unmatched	special:police-makahtribalpd	Makah Tribal Police Department	wa/clallam-county		
+Unmatched	special:police-muckleshoottribalpd	Muckleshoot Tribal Police Department	wa/king-county		
+Unmatched	special:police-nisquallytribalpd	Nisqually Tribal Police Department	wa/thurston-county		
+Unmatched	special:police-nooksacktribalpd	Nooksack Tribal Police Department	wa/whatcom-county		
+Unmatched	special:police-officeofinsurancecommissioner	WA State Office of Insurance Commissioner			
+Unmatched	special:police-piercetransitpd	Pierce Transit Police Department	wa/pierce-county		
+Unmatched	special:police-pointnopointtribalpd	Point No Point Tribal Police Department	wa/kitsap-county		
+Unmatched	special:police-portgamblesklallamtribalpd	Port Gamble S'Klallam Tribal Police Department	wa/kitsap-county		
+Unmatched	special:police-portofpascopd	Port of Pasco Police Department	wa/franklin-county		
+Unmatched	special:police-portofseattlepd	Port of Seattle Police Department	wa/king-county		
+Unmatched	special:police-puyalluptribalpd	Puyallup Tribal Police Department	wa/pierce-county		
+Unmatched	special:police-quileutetribalpd	Quileute Tribal Police Department	wa/clallam-county		
+Unmatched	special:police-quinaulttribalpd	Quinault Tribal Police Department	wa/grays-harbor-county		
+Unmatched	special:police-sauksuiattletribalpd	Sauk-Suiattle Tribal Police Department	wa/snohomish-county		
+Unmatched	special:police-shoalwaterbaytribalpd	Shoalwater Bay Tribal Police Department	wa/pacific-county		
+Unmatched	special:police-skagitdrugtaskforce	Skagit County Interlocal Drug Task Force			
+Unmatched	special:police-skagittribalpd	Skagit Tribal Police Department	wa/skagit-county		
+Unmatched	special:police-skokomishtribalpd	Skokomish Tribal Police Department	wa/mason-county		
+Unmatched	special:police-snohomishcountyautotheft	Snohomish Auto Theft Task			
+Unmatched	special:police-snoqualmietribalpd	Snoqualmie Tribal Police Department	wa/king-county		
+Unmatched	special:police-spokaneinternationalairportspd	Spokane International Airports Police Department	wa/spokane-county		
+Unmatched	special:police-spokanetribalpd	Spokane Tribal Police Department	wa/stevens-county		
+Unmatched	special:police-squaxinislandtribalpd	Squaxin Island Tribal Police Department	wa/mason-county		
+Unmatched	special:police-stillaguamishtribalpd	Stillaguamish Tribal Police Department	wa/snohomish-county		
+Unmatched	special:police-suquamishtribalpd	Suquamish Tribal Police Department	wa/kitsap-county		
+Unmatched	special:police-swinomishtribalpd	Swinomish Tribal Police Department	wa/skagit-county		
+Unmatched	special:police-tulaliptribalpd	Tulalip Tribal Police Department	wa/snohomish-county		
+Unmatched	special:police-universityofwashingtonpd	University of Washington Police Department	wa/king-county		
+Unmatched	special:police-upperskagittribalpd	Upper Skagit Tribal Police Department	wa/skagit-county		
+Unmatched	special:police-washingtonstateuniversitypd	WA State University Police Department - Pullman	wa/whitman-county		
+Unmatched	special:police-wastatedepartmentoffishandwildlife	WA State Department of Fish and Wildlife			
+Unmatched	special:police-wastatedepartmentofnaturalresources	WA State Department of Natural Resources			
+Unmatched	special:police-wastategamblingcommission	WA State Gambling Commission			
+Unmatched	special:police-wastateliquorandcannabisboard	WA State Liquor and Cannabis Board			
+Unmatched	special:police-wastateliquorcontrolboard	WA State Liquor Control Board			
+Unmatched	special:police-wastatelotterycommission	WA State Lottery Commission			
+Unmatched	special:police-wastateparksandrecreationcommission	WA State Parks and Recreation Commission			
+Unmatched	special:police-wastatepatrol	WA State Patrol			
+Unmatched	special:police-westernwashingtonuniversitypd	Western WA University Police Department	wa/whatcom-county		
+Unmatched	special:police-winslowpd	Winslow Police Department	wa/kitsap-county		
+Unmatched	special:police-wsupdvancouver	WA State University Police Department - Vancouver	wa/clark-county		
+Unmatched	special:police-yakamanationtribalpd	Yakama Nation Tribal Police Department	wa/yakima-county		
+Unmatched	special:police-yakimaleadtaskforce	Yakima Lead Task Force			

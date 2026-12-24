@@ -1,0 +1,80 @@
+function	topic
+Air Pollution District	environment
+Air Transportation	general
+Area Agency on Aging	health
+Behavioral Health Organization	health
+Cemeteries	general
+Cemetery District	general
+Charter school	schools
+Conservation District	environment
+Correctional Institutions	courts
+Diking/Drainage District	water
+Drainage	water
+Education	schools
+Electric Power Utility	power
+Elementary Only	schools
+Elementary and Secondary	schools
+Emergency Management Service	safety
+Fire Protection District	safety
+Fire Protection and Water Supply	safety
+Flood Control	water
+Flood Control District	water
+Gas Supply Utility	power
+Health	health
+Health District	health
+Highways	roads
+Hospital District	health
+Hospitals	health
+Housing Authority	housing
+Housing and Community Development	housing
+Industrial Development	jobs
+Industrial Development Corporation	jobs
+Irrigation	water
+Irrigation and Reclamation District	water
+Law enforcement agency	safety
+Libraries	libraries
+Library District	libraries
+Local Fire Protection	safety
+Local/Regional Trauma Care Council	health
+Miscellaneous	general
+Miscellaneous Commercial Activities	general
+Mortgage Credit	housing
+Mosquito/Pest/Weed District	environment
+Natural Resources and Water Supply	water
+Non-Operating	schools
+Other Corrections	courts
+Other Multi-Function Districts	general
+Other Natural Resources	environment
+Other Public Welfare	general
+Other Single Function Districts	general
+Park and Recreation District	parks
+Parking Facilities	roads
+Parks and Recreation	parks
+Police Protection	safety
+Port/Airport District	general
+Post-Secondary	schools
+Public Development Authority	general
+Public Facilities District	general
+Public Mass Transit Utility	transit
+Public Utility District	general
+Public Welfare Institutions	general
+Reclamation	water
+Regional Planning Council	general
+Risk Pool	general
+School district	schools
+Sea and Inland Port Facilities	general
+Secondary Only	schools
+Sewerage	water
+Sewerage and Water Supply	water
+Soil and Water Conservation	environment
+Solid Waste Management	environment
+Special Or Vocational Education	schools
+Stadium Authority	general
+TV Reception District	general
+Toll Highways	roads
+Transportation Authority	transit
+Transportation Benefit District	roads
+Tribal compact school	schools
+Water Conservancy Board	water
+Water Supply Utility	water
+Water/Sewer District	water

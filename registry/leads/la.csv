@@ -1,0 +1,59 @@
+place,record,topic,title,url,updated
+la,audits,general,Legislative Auditor: State and local audits,https://www.lla.la.gov/reports/audit-reports,
+la,budget,general,Louisiana Division of Administration: State budget office,https://www.doa.la.gov/doa/opb/,
+la,budget,general,State budget office (Louisiana Division of Administration),https://www.doa.la.gov/doa/opb/,
+la/baton-rouge,budget,general,City-Parish Expense Budget,https://data.brla.gov/d/5emz-4788,2026-12-24
+la/baton-rouge,budget,general,City-Parish Revenue Budget,https://data.brla.gov/d/4kxx-65v6,2026-12-24
+la/baton-rouge,lawsuits,courts,19th Judicial District Court Sections,https://data.brla.gov/d/3id2-kbnu,2025-07-10
+la/baton-rouge,lawsuits,courts,Baton Rouge City Court,https://data.brla.gov/d/shsq-4qar,2026-06-08
+la/baton-rouge,lawsuits,courts,Judicial Juvenile Court Section,https://data.brla.gov/d/qebx-d8aw,2022-09-22
+la/baton-rouge,payments,general,Bid Openings and Results,https://data.brla.gov/d/u9zk-8nix,2026-12-24
+la/baton-rouge,payments,general,City-Parish Vendors,https://data.brla.gov/d/6w2f-pxr9,2026-12-24
+la/baton-rouge,payments,general,Purchase Orders and Contracts,https://data.brla.gov/d/2ung-w7t4,2026-12-24
+la/baton-rouge,results,health,Group and Nursing Homes,https://data.brla.gov/d/q5s6-jbef,2026-12-08
+la/baton-rouge,results,health,Medical Clinic,https://data.brla.gov/d/8gcn-upcq,2026-12-08
+la/baton-rouge,results,health,Retail Food Inspections,https://data.brla.gov/d/ux2t-b9wr,2026-12-24
+la/baton-rouge,results,safety,Baton Rouge Police Crime Incidents,https://data.brla.gov/d/pbin-pcm7,2026-12-24
+la/baton-rouge,results,safety,EBR Sheriff's Office Crime Incidents,https://data.brla.gov/d/7y8j-nrht,2026-12-11
+la/baton-rouge,results,safety,East Baton Rouge Parish Combined Crime Incidents,https://data.brla.gov/d/6zc2-imdr,2026-12-24
+la/baton-rouge,results,water,Drainage Maintenance Lot,https://data.brla.gov/d/ydck-acih,2026-06-07
+la/baton-rouge,results,water,Grease Trap,https://data.brla.gov/d/9ait-3ztk,2026-12-08
+la/baton-rouge,results,water,Hydrography,https://data.brla.gov/d/qx6h-w758,2026-03-08
+la/baton-rouge,services,general,311 Citizen Requests for Service,https://data.brla.gov/d/7ixm-mnvx,2026-12-24
+la/baton-rouge,services,general,Mosquito and Rodent Service Requests,https://data.brla.gov/d/bktv-u9ua,2026-12-24
+la/baton-rouge,services,housing,Conditional Use Permit,https://data.brla.gov/d/jhjh-h9dd,2026-06-07
+la/baton-rouge,services,housing,EBR Building Permits,https://data.brla.gov/d/7fq7-8j7r,2026-12-24
+la/baton-rouge,services,parks,BREC Park,https://data.brla.gov/d/7j6g-4hxu,2026-12-08
+la/baton-rouge,services,parks,Fitness Center,https://data.brla.gov/d/sgsp-r6v2,2026-12-07
+la/baton-rouge,services,parks,Sports Venue,https://data.brla.gov/d/mtzf-7pes,2026-12-06
+la/baton-rouge,services,roads,Baton Rouge Traffic Crash Incidents,https://data.brla.gov/d/7wah-qncc,2026-12-24
+la/baton-rouge,services,roads,Street Address Listing,https://data.brla.gov/d/6fyg-p3r9,2026-12-21
+la/baton-rouge,services,roads,Street Names,https://data.brla.gov/d/whw6-pbh2,2026-12-21
+la/baton-rouge,services,safety,Baton Rouge Fire Department Occupancy Inspections,https://data.brla.gov/d/h453-hp7u,2025-05-28
+la/baton-rouge,services,safety,Baton Rouge Fire Incidents,https://data.brla.gov/d/dakq-4sda,2026-12-24
+la/baton-rouge,services,schools,EBRP Library Computer Usage Stats,https://data.brla.gov/d/3u4i-fz9z,2026-12-09
+la/baton-rouge,services,schools,Lot Profile,https://data.brla.gov/d/9gt6-rmn8,2026-12-07
+la/baton-rouge,services,schools,Property Information,https://data.brla.gov/d/re5c-hrw9,2026-12-21
+la/baton-rouge,services,transit,Railroad,https://data.brla.gov/d/rcsv-bmif,2025-02-08
+la/baton-rouge,services,transit,Railroad Crossing,https://data.brla.gov/d/7jir-8rxf,2023-04-11
+la/baton-rouge,spending,general,City-Parish Expenditures,https://data.brla.gov/d/vwa8-ps2a,2026-12-24
+la/baton-rouge,spending,general,Open Checkbook BR,https://data.brla.gov/d/7qhq-wwsg,2026-12-24
+la/baton-rouge,spending,jobs,City-Parish Employee Annual Salaries,https://data.brla.gov/d/g9vh-zeiw,2026-01-13
+la/baton-rouge,taxes,general,EBRP Tax Roll,https://data.brla.gov/d/myfc-nh6n,2026-01-20
+la/baton-rouge,taxes,general,Tax Ward and Section,https://data.brla.gov/d/aji2-pqm5,2026-06-08
+la/new-orleans,officials,general,City Council Districts Demographics 2020,https://data.nola.gov/d/ti3t-pm8k,2023-06-13
+la/new-orleans,results,safety,NOPD Misconduct Complaints,https://data.nola.gov/d/gz2m-ef5u,2026-12-24
+la/new-orleans,results,safety,NOPD Use of Force Incidents,https://data.nola.gov/d/9mnw-mbde,2026-12-24
+la/new-orleans,results,safety,Stop and Search (Field Interviews),https://data.nola.gov/d/kitu-f4uy,2026-12-24
+la/new-orleans,results,water,Open Water & Beach Access,https://data.nola.gov/d/fynd-gnga,2026-07-09
+la/new-orleans,services,general,311 OPCD Calls (2012-Present),https://data.nola.gov/d/2jgv-pqrq,2026-12-24
+la/new-orleans,services,housing,Occupational Business License Data for the Office of Business and External Services,https://data.nola.gov/d/abc4-h3u3,2026-12-24
+la/new-orleans,services,housing,Permits - BLDS,https://data.nola.gov/d/72f9-bi28,2026-12-24
+la/new-orleans,services,housing,Short-Term Rental Permit Applications,https://data.nola.gov/d/en36-xvxg,2026-12-24
+la/new-orleans,services,parks,Open Greenspace,https://data.nola.gov/d/n4z3-4iyi,2026-04-28
+la/new-orleans,services,roads,Street Name,https://data.nola.gov/d/fdkj-rjrv,2026-11-17
+la/new-orleans,services,roads,Streetlights,https://data.nola.gov/d/symk-y92t,2026-12-24
+la/new-orleans,services,roads,Streetlights Other,https://data.nola.gov/d/i3e4-42kc,2026-07-06
+la/new-orleans,services,schools,Post Secondary Schools,https://data.nola.gov/d/jqq3-ib4e,2026-08-25
+la/new-orleans,services,schools,Schools (pre K-12),https://data.nola.gov/d/2ikm-ik65,2026-08-08
+la/new-orleans,services,transit,Metro E Sites,https://data.nola.gov/d/njp4-h4zp,2023-06-13

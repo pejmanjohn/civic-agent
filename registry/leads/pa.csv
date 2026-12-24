@@ -1,0 +1,46 @@
+place,record,topic,title,url,updated
+pa,budget,general,COVID-19 Total Expenditures Current Statewide Governor's Budget Office,https://data.pa.gov/d/89u9-g8cy,2023-06-07
+pa,budget,general,Pennsylvania Office of Budget: State budget office,https://www.pa.gov/agencies/budget,
+pa,budget,general,State budget office (Pennsylvania Office of Budget),https://www.pa.gov/agencies/budget,
+pa,elections,general,2026 General Election Mail Ballot Requests Department of State,https://data.pa.gov/d/nbwd-pfn4,2026-11-24
+pa,elections,general,2026 Primary Election Mail Ballot Requests Department of State NO FURTHER UPDATES,https://data.pa.gov/d/e7p9-nfhn,2026-09-08
+pa,elections,general,Voter Hall of Fame Statewide Current Quarterly State,https://data.pa.gov/d/qkcn-9k2t,2026-11-03
+pa,results,health,Medical Marijuana Dispensaries Current State Health Monthly,https://data.pa.gov/d/4uxb-pw5i,2026-12-22
+pa,results,health,Nursing Homes Current Statewide Health,https://data.pa.gov/d/xgn8-z9eg,2026-12-22
+pa,results,health,State Health Centers Current Statewide Health,https://data.pa.gov/d/f2sm-2bn6,2026-12-22
+pa,results,safety,Inmate Admissions with Substance Use Year 2016 - Current Quarterly County Corrections,https://data.pa.gov/d/bvin-4fk2,2024-12-02
+pa,results,safety,Inmate Vocational Training Status CY 2018 - Current Monthly County Corrections,https://data.pa.gov/d/xpkf-94wz,2022-10-27
+pa,results,safety,Opioid Seizures and Arrests CY 2013 - Current Quarterly County State Police,https://data.pa.gov/d/wmgc-6qvd,2026-10-08
+pa,results,water,Federated Water Quality Monitoring Station Data January 1998 - Current Annual County Environmental P,https://data.pa.gov/d/vna2-gb3x,2026-03-19
+pa,results,water,Wastewater State Variant Abundance Current Statewide Weekly Health,https://data.pa.gov/d/45zd-8jdc,2026-12-21
+pa,results,water,Wastewater Viral Activity Levels (WVALs) Current Statewide Weekly Health,https://data.pa.gov/d/3c5w-gmss,2026-12-21
+pa,services,parks,State Parks,https://data.pa.gov/d/7wkw-sb9y,2026-12-13
+pa,services,roads,Find My Ride & PwD Program Employment First CY 2021 - Current Statewide Transportation,https://data.pa.gov/d/fz7t-gcn8,2026-06-10
+pa,services,roads,OVR Cases Receiving Transportation Services FY 2021 - Current Statewide Labor & Industry,https://data.pa.gov/d/gtcx-wyqi,2026-09-01
+pa,services,roads,parkandride,https://data.pa.gov/d/nbhc-g96z,2025-11-06
+pa,services,schools,Census ACS Educational Attainment Working Age,https://data.pa.gov/d/32q3-hhqg,2026-12-22
+pa,services,schools,Students with a Medical Diagnosis of Food Related Life-Threatening Allergy SY 2016 - Current Annual ,https://data.pa.gov/d/6885-vwf6,2026-12-16
+pa,services,schools,Students with a Medical Diagnosis of Life-Threatening Non-Food Allergy SY 2016 - Current Annual Coun,https://data.pa.gov/d/npyu-edsd,2026-12-16
+pa,services,transit,Public Transit Services and Reduced-fare Programs by County Current Transportation,https://data.pa.gov/d/wgkx-3uws,2026-12-24
+pa,spending,general,Department of Community and Economic Development: Municipal tax database and government directory,https://dced.pa.gov/local-government/municipal-statistics/,
+pa,taxes,general,Municipal tax database and government directory (Department of Community and Economic Development),https://dced.pa.gov/local-government/municipal-statistics/,
+pa/crawford-county,results,health,BLS Department Service Coverage,https://www.arcgis.com/home/item.html?id=c9ee9244ed684c928d3a11cba136bafb,2022-02-18
+pa/crawford-county,results,health,COVID -19 Funding Assistance Summary (table only),https://www.arcgis.com/home/item.html?id=429c2ea2059f47438efeae6e3fa7207c,2022-02-18
+pa/crawford-county,results,health,Coronavirus (COVID-19) Crawford County and surrounding counties,https://www.arcgis.com/home/item.html?id=449a3bc875b24fc79f0bdfa634ad42dd,2022-06-23
+pa/crawford-county,results,safety,New 911 Address Requests,https://www.arcgis.com/home/item.html?id=8a6b9751fdf04c94aa43ab541e64f972,2024-04-03
+pa/crawford-county,results,safety,Police Department Coverage,https://www.arcgis.com/home/item.html?id=9896bfadac9c4349ba45dc23b0d63d40,2022-02-18
+pa/crawford-county,results,safety,Public Safety Departments,https://www.arcgis.com/home/item.html?id=04ecb0392d384c5c9ecbbccd906e32ce,2022-02-18
+pa/crawford-county,results,water,Bathymetric Captures,https://www.arcgis.com/home/item.html?id=729a0b99cea845cbabea5de6cb12b039,2022-03-11
+pa/crawford-county,results,water,Stormwater 167,https://www.arcgis.com/home/item.html?id=eebe5646a42e407795efad998afb55e0,2022-02-18
+pa/crawford-county,services,parks,Campgrounds,https://www.arcgis.com/home/item.html?id=3800447adca74e51bc7575fe739d51a8,2022-02-18
+pa/crawford-county,services,roads,At-Risk Bridges Survey,https://www.arcgis.com/home/item.html?id=bc0325f1f5a04c25afe4987075774aa2,2024-04-03
+pa/crawford-county,services,roads,Highway Mile Markers,https://www.arcgis.com/home/item.html?id=18c57ccdea2b4c91921a333bc555aedc,2022-02-18
+pa/crawford-county,services,safety,Fire Department Coverage,https://www.arcgis.com/home/item.html?id=94bda0dfcf3f4310a1ce71e58f51968b,2022-02-18
+pa/crawford-county,services,transit,Railroad Crossings,https://www.arcgis.com/home/item.html?id=8978810e814f4ae8a62cb8a14c29e8d4,2022-02-18
+pa/crawford-county,services,transit,Railroads,https://www.arcgis.com/home/item.html?id=7e554722bdca449481182e391b2691af,2022-02-18
+pa/pittsburgh,budget,general,Capital Budget Details 2017-2021,https://fiscalfocus.pittsburghpa.gov/d/srfw-jmi8,2026-03-03
+pa/pittsburgh,budget,general,Capital Budget PRIME 2017-2021,https://fiscalfocus.pittsburghpa.gov/d/e9pg-64vn,2026-03-02
+pa/pittsburgh,budget,general,New Revenue Budget,https://fiscalfocus.pittsburghpa.gov/d/mk7i-weg4,2026-12-23
+pa/pittsburgh,spending,general,Checkbook Data,https://fiscalfocus.pittsburghpa.gov/d/t8t2-4b5n,2026-12-23
+pa/pittsburgh,spending,general,Expenses,https://fiscalfocus.pittsburghpa.gov/d/f3ui-3zxw,2026-12-23
+pa/pittsburgh,spending,jobs,FFP Payroll 2019,https://fiscalfocus.pittsburghpa.gov/d/tjuk-45tm,2022-08-19

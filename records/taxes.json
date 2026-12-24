@@ -1,0 +1,140 @@
+{
+  "id": "taxes",
+  "tab": "money",
+  "order": 7,
+  "name": "Taxes and debt",
+  "question": "How much did the government collect and what does it owe?",
+  "opens": [
+    "How much property tax did {place} collect?",
+    "What did {place} owe at year end?",
+    "How much grant money did {place} receive?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "district",
+    "tribe"
+  ],
+  "where_to_look": "Read the tax tables, fee schedules and debt notes alongside the annual revenue report.",
+  "usually": "The treasurer publishes collections and debt. Boards set rates and fees.",
+  "misleads": "A tax bill can include several governments. Borrowed money must be repaid.",
+  "needs_care": true,
+  "shape": "both",
+  "measures": {
+    "property": {
+      "id": "property",
+      "label": "Property tax collected",
+      "definition": "Property tax the government collected during the year under Census code T01. Leave out money collected for others.",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "general"
+    },
+    "sales": {
+      "id": "sales",
+      "label": "General sales tax",
+      "definition": "General sales and gross receipts taxes collected during the year under Census code T09. Leave out taxes on specific products.",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "general"
+    },
+    "debt": {
+      "id": "debt",
+      "label": "Debt at year end",
+      "definition": "Short-term and long-term borrowing still owed at year end, including utility debt. Leave out pensions and future interest.",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "general"
+    }
+  },
+  "look_for": [
+    {
+      "id": "debt",
+      "name": "Debt and repayment",
+      "question": "How much borrowing is still unpaid?",
+      "where_to_look": "Check the year-end debt table, bond notices and repayment schedule.",
+      "misleads": "New bonds may replace earlier borrowing. Interest adds to the cost.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "pensions",
+      "name": "Pensions and retiree benefits",
+      "question": "How much has the plan set aside?",
+      "where_to_look": "Find the retirement board’s latest estimate of promised benefits and plan assets.",
+      "misleads": "A plan can cover many employers. Check the date and assumptions about future earnings.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "tax-rates",
+      "name": "Taxes and levies",
+      "question": "Which governments receive part of the tax?",
+      "where_to_look": "Compare the revenue office’s tax rates and assessed values with totals billed and collected.",
+      "misleads": "A higher assessment alone cannot tell you how a bill changed.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "fees",
+      "name": "Rates and fees",
+      "question": "What does the service cost a household?",
+      "where_to_look": "Find the adopted rate sheet and effective date.",
+      "misleads": "A minimum charge or higher rate for heavy use can change the bill.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "grants",
+      "name": "Grants and aid",
+      "question": "How much aid actually arrived?",
+      "where_to_look": "Match the grant award number to payments and the recipient’s annual report.",
+      "misleads": "A promise to pay can span years. A second agency may pass on the same money.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    }
+  ]
+}

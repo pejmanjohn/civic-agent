@@ -1,0 +1,76 @@
+{
+  "id": "lawsuits",
+  "tab": "services",
+  "order": 12,
+  "name": "Claims and lawsuits",
+  "question": "What claims did the government face?",
+  "opens": [
+    "How much did {place} pay to settle claims?",
+    "How many cases are still open in {place}?",
+    "How long does {place} take to release records?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "tribe"
+  ],
+  "where_to_look": "Read the legal office’s annual totals, court reports and public records request log.",
+  "usually": "Court administrators, claims offices and records officers publish summaries.",
+  "misleads": "A claim can close without a payment. A settlement alone does not establish fault.",
+  "needs_care": true,
+  "shape": "both",
+  "measures": {},
+  "look_for": [
+    {
+      "id": "settlements",
+      "name": "Claims and settlements",
+      "question": "How much of the settlement did insurance cover?",
+      "where_to_look": "Compare the legal office’s settlement totals with insurance payments and the audited accounts.",
+      "misleads": "Money set aside for possible losses may never be paid. Use totals without names.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "courts",
+      "name": "Courts and detention",
+      "question": "How many people were in jail on an average day?",
+      "where_to_look": "Read the court administrator’s case totals and the jail’s daily counts.",
+      "misleads": "Admissions count arrivals. A daily count includes people admitted earlier.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    },
+    {
+      "id": "public-records",
+      "name": "Public records requests",
+      "question": "How can I ask for a public document?",
+      "where_to_look": "Find the records officer’s instructions, fee schedule and response times.",
+      "misleads": "A first reply may only confirm receipt. Keep requesters and their attachments private.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    }
+  ]
+}

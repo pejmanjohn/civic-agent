@@ -1,0 +1,32 @@
+[
+  {
+    "id": "decisions",
+    "question": "Who decided?",
+    "records": [
+      "officials",
+      "meetings",
+      "laws",
+      "elections"
+    ]
+  },
+  {
+    "id": "money",
+    "question": "What did it cost?",
+    "records": [
+      "budget",
+      "spending",
+      "taxes",
+      "payments"
+    ]
+  },
+  {
+    "id": "services",
+    "question": "What came of it?",
+    "records": [
+      "services",
+      "results",
+      "audits",
+      "lawsuits"
+    ]
+  }
+]

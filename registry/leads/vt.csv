@@ -1,0 +1,28 @@
+place,record,topic,title,url,updated
+vt,budget,general,State budget office (Vermont Department of Finance & Management),https://finance.vermont.gov/,
+vt,budget,general,Vermont Department of Finance & Management: State budget office,https://finance.vermont.gov/,
+vt,payments,general,Executed Contracts for Service,https://data.vermont.gov/d/dz5q-8uqb,2024-01-09
+vt,payments,general,Purchase Orders with Vendor Information,https://data.vermont.gov/d/8ewu-igdm,2026-12-01
+vt,results,homelessness,Unhoused Vermonters,https://data.vermont.gov/d/jnpk-hdn7,2022-09-01
+vt,results,safety,2021 St Albans Traffic Stop Data,https://data.vermont.gov/d/qdts-zasz,2022-11-18
+vt,results,safety,Violent Crime Rate - Statewide,https://data.vermont.gov/d/kg77-7rux,2022-09-09
+vt,services,schools,Master Continuing Ed List,https://data.vermont.gov/d/espz-8k4k,2026-12-24
+vt,services,schools,Vermont Education Dashboard: Student Characteristics,https://data.vermont.gov/d/wkm6-8qad,2026-12-15
+vt,services,schools,Vermont Education Dashboard: Student Information,https://data.vermont.gov/d/fjrz-5mmw,2026-11-23
+vt,spending,general,ARPA - State Fiscal Recovery Quarterly Aggregate Obligations and Expenditures,https://data.vermont.gov/d/pfmd-fhmm,2026-12-01
+vt,spending,general,ARPA - State Fiscal Recovery Quarterly Subaward Expenditures,https://data.vermont.gov/d/v4au-zxb7,2026-12-01
+vt,spending,general,Department of Taxes: Municipal education tax rates,https://tax.vermont.gov/property/education-property-tax-rates,
+vt,spending,general,Vermont Vendor Payments,https://data.vermont.gov/d/786x-sbp3,2026-10-29
+vt,spending,jobs,State of Vermont Employee Salaries,https://data.vermont.gov/d/jgqy-2smf,2026-12-24
+vt,taxes,general,Municipal education tax rates (Department of Taxes),https://tax.vermont.gov/property/education-property-tax-rates,
+vt/burlington,budget,general,General Fund Budget by Fiscal Year,https://www.arcgis.com/home/item.html?id=b6b19291b8f8474a9418bca1ab4e8d18,2023-10-30
+vt/burlington,results,safety,Burlington Police Department Arrests,https://www.arcgis.com/home/item.html?id=2b23d15d25d141178cdcd6ea92cfda19,2026-11-05
+vt/burlington,results,safety,Burlington Police Department Incidents,https://www.arcgis.com/home/item.html?id=1f168e3fd4c9478e8c50cb1ec0b1ea61,2026-11-05
+vt/burlington,results,safety,Burlington Police Department Offenses,https://www.arcgis.com/home/item.html?id=16677e1fe7d54bf78d52ea7fdb368c66,2026-11-05
+vt/burlington,services,parks,Outdoor Recreation Sites Citywide,https://www.arcgis.com/home/item.html?id=264d520d17d54955abf12e4dcef5fabd,2023-01-23
+vt/burlington,services,parks,Parks Citywide,https://www.arcgis.com/home/item.html?id=33ea1c3e0984479caf68da1daa9e5186,2023-01-23
+vt/burlington,services,roads,ADA Designated Parking,https://www.arcgis.com/home/item.html?id=676053c232cf48f6b7685964eb899367,2024-10-22
+vt/burlington,services,roads,BTV Streets,https://www.arcgis.com/home/item.html?id=1b23b87d737545abbe77c6e1b412d451,2026-07-16
+vt/burlington,services,roads,Streets PCI,https://www.arcgis.com/home/item.html?id=de828a361a554ad799abe30213c08cec,2024-12-11
+vt/burlington,services,safety,Fire Department Incidents,https://www.arcgis.com/home/item.html?id=0939a0e488b04acda66f246c09fa34d6,2026-11-05
+vt/burlington,services,schools,"2021 ACS 5 Year Estimates, Table S1501: Educational Attainment",https://www.arcgis.com/home/item.html?id=1b6645a6d7974da6b1a2f5455814db1b,2024-06-03

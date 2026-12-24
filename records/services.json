@@ -1,0 +1,160 @@
+{
+  "id": "services",
+  "tab": "services",
+  "order": 9,
+  "name": "Services",
+  "question": "What does this government provide?",
+  "opens": [
+    "How many students attend public schools in {place}?",
+    "Which roads did {place} repair?",
+    "How often do buses run in {place}?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "district",
+    "tribe"
+  ],
+  "where_to_look": "Check the department’s annual report against the service area map and work records.",
+  "usually": "Schools, transit agencies and public works offices publish counts and schedules.",
+  "misleads": "A service may cover several towns. Check which agency runs it and who it serves.",
+  "needs_care": true,
+  "shape": "both",
+  "measures": {
+    "students": {
+      "id": "students",
+      "label": "Students enrolled",
+      "definition": "Fall enrollment in the federal public school directory. Count preschool and part-time students once each and leave out adult education.",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools"
+    },
+    "teachers": {
+      "id": "teachers",
+      "label": "Teaching jobs",
+      "definition": "Public school teachers in the federal school directory, counting part-time work as shares of a full-time job.",
+      "unit": "fte",
+      "basis": "count",
+      "topic": "schools"
+    },
+    "boardings": {
+      "id": "boardings",
+      "label": "Transit boardings",
+      "definition": "Passenger boardings on the operator’s vehicles during the period. Count each transfer as another boarding.",
+      "unit": "count",
+      "basis": "count",
+      "topic": "transit"
+    },
+    "staff": {
+      "id": "staff",
+      "label": "Full-time equivalent jobs",
+      "definition": "Paid March jobs in full-time equivalents under the Census method used since 2019. Include part-time hours and exclude contractors.",
+      "unit": "fte",
+      "basis": "count",
+      "topic": "jobs"
+    }
+  },
+  "look_for": [
+    {
+      "id": "enrollment",
+      "name": "Students and staff",
+      "question": "How many students share a counselor?",
+      "where_to_look": "Check fall enrollment and staffing by job in the federal Common Core of Data school directory.",
+      "misleads": "A student who attends part time can count as one person or a fraction of a full schedule.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "roads",
+      "name": "Roads and projects",
+      "question": "Which repairs are complete?",
+      "where_to_look": "Match the public works project list to inspection dates and the road owner’s map.",
+      "misleads": "One mile of a four-lane road is four lane miles.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe",
+        "district"
+      ]
+    },
+    {
+      "id": "transit",
+      "name": "Transit service",
+      "question": "How many bus trips actually ran?",
+      "where_to_look": "Compare the transit operator’s schedules with completed trips and boarding counts.",
+      "misleads": "A passenger who changes buses boards twice.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe",
+        "district"
+      ]
+    },
+    {
+      "id": "permits",
+      "name": "Permits and inspections",
+      "question": "How many new homes got permits?",
+      "where_to_look": "Check the building office’s issued permits and final inspections.",
+      "misleads": "One permit can cover many homes. Construction may never start.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    },
+    {
+      "id": "parks",
+      "name": "Parks and recreation",
+      "question": "Which facilities are open?",
+      "where_to_look": "Use the parks map, maintenance reports and seasonal closures.",
+      "misleads": "A single park may have several entrances or parcels.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "requests",
+      "name": "Service requests",
+      "question": "How long did reported problems stay open?",
+      "where_to_look": "Find request dates and closure totals by service in the public help desk report.",
+      "misleads": "Several reports can describe one problem. A closed request may still need work.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "district",
+        "tribe"
+      ]
+    }
+  ]
+}

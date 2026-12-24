@@ -1,0 +1,93 @@
+{
+  "id": "laws",
+  "tab": "decisions",
+  "order": 3,
+  "name": "Votes and laws",
+  "question": "What passed and how did each member vote?",
+  "opens": [
+    "Who voted for the budget in {place}?",
+    "When does the new rule take effect in {place}?",
+    "What did {place} expect the proposal to cost?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "tribe"
+  ],
+  "where_to_look": "Follow the proposal number from the minutes to the signed text and effective date.",
+  "usually": "The clerk or legislature posts votes, laws and cost estimates.",
+  "misleads": "An amendment can change the text. Match the vote to the version on the floor.",
+  "needs_care": true,
+  "shape": "both",
+  "measures": {},
+  "look_for": [
+    {
+      "id": "council-minutes",
+      "name": "Minutes and votes",
+      "question": "How did each member vote?",
+      "where_to_look": "Check approved minutes and the list of votes by name. Use the recording to identify the motion.",
+      "misleads": "A vote to end debate can differ from the final vote. Count absences separately.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "legislation",
+      "name": "Bills and local laws",
+      "question": "What did the final law change?",
+      "where_to_look": "Compare the signed ordinance or resolution with the prior law and check for a veto.",
+      "misleads": "A law can take effect months after passage.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "fiscal-notes",
+      "name": "Cost estimates",
+      "question": "How much would the proposal cost next year?",
+      "where_to_look": "Find the budget office estimate for the final bill number and version.",
+      "misleads": "Estimates may assume different start dates or count the same work twice.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "rules",
+      "name": "Rules and notices",
+      "question": "When can I comment on a proposed rule?",
+      "where_to_look": "Look in the official register for the notice, deadline and final order.",
+      "misleads": "A court may have paused the rule. Leave out names of people who commented.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    }
+  ]
+}

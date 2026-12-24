@@ -1,0 +1,2387 @@
+id	name	kind	county	detail
+city:aberdeen	Aberdeen	city	Grays Harbor	
+city:airway-heights	Airway Heights	city	Spokane	
+city:albion	Albion	city	Whitman	
+city:algona	Algona	city	King	
+city:almira	Almira	city	Lincoln	
+city:anacortes	Anacortes	city	Skagit	
+city:arlington	Arlington	city	Snohomish	
+city:asotin	Asotin	city	Asotin	
+city:auburn	Auburn	city	King, Pierce	
+city:bainbridge-island	Bainbridge Island	city	Kitsap	
+city:battle-ground	Battle Ground	city	Clark	
+city:beaux-arts-village	Beaux Arts Village	city	King	
+city:bellevue	Bellevue	city	King	
+city:bellingham	Bellingham	city	Whatcom	
+city:benton-city	Benton City	city	Benton	
+city:bingen	Bingen	city	Klickitat	
+city:black-diamond	Black Diamond	city	King	
+city:blaine	Blaine	city	Whatcom	
+city:bonney-lake	Bonney Lake	city	Pierce	
+city:bothell	Bothell	city	King, Snohomish	
+city:bremerton	Bremerton	city	Kitsap	
+city:brewster	Brewster	city	Okanogan	
+city:bridgeport	Bridgeport	city	Douglas	
+city:brier	Brier	city	Snohomish	
+city:buckley	Buckley	city	Pierce	
+city:bucoda	Bucoda	city	Thurston	
+city:burien	Burien	city	King	
+city:burlington	Burlington	city	Skagit	
+city:camas	Camas	city	Clark	
+city:carbonado	Carbonado	city	Pierce	
+city:carnation	Carnation	city	King	
+city:cashmere	Cashmere	city	Chelan	
+city:castle-rock	Castle Rock	city	Cowlitz	
+city:cathlamet	Cathlamet	city	Wahkiakum	
+city:centralia	Centralia	city	Lewis	
+city:chehalis	Chehalis	city	Lewis	
+city:chelan	Chelan	city	Chelan	
+city:cheney	Cheney	city	Spokane	
+city:chewelah	Chewelah	city	Stevens	
+city:clarkston	Clarkston	city	Asotin	
+city:cle-elum	Cle Elum	city	Kittitas	
+city:clyde-hill	Clyde Hill	city	King	
+city:colfax	Colfax	city	Whitman	
+city:college-place	College Place	city	Walla Walla	
+city:colton	Colton	city	Whitman	
+city:colville	Colville	city	Stevens	
+city:conconully	Conconully	city	Okanogan	
+city:concrete	Concrete	city	Skagit	
+city:connell	Connell	city	Franklin	
+city:cosmopolis	Cosmopolis	city	Grays Harbor	
+city:coulee-city	Coulee City	city	Grant	
+city:coulee-dam	Coulee Dam	city	Douglas, Grant, Okanogan	
+city:coupeville	Coupeville	city	Island	
+city:covington	Covington	city	King	
+city:creston	Creston	city	Lincoln	
+city:cusick	Cusick	city	Pend Oreille	
+city:darrington	Darrington	city	Snohomish	
+city:davenport	Davenport	city	Lincoln	
+city:dayton	Dayton	city	Columbia	
+city:deer-park	Deer Park	city	Spokane	
+city:des-moines	Des Moines	city	King	
+city:dupont	DuPont	city	Pierce	
+city:duvall	Duvall	city	King	
+city:east-wenatchee	East Wenatchee	city	Douglas	
+city:eatonville	Eatonville	city	Pierce	
+city:edgewood	Edgewood	city	Pierce	
+city:edmonds	Edmonds	city	Snohomish	
+city:electric-city	Electric City	city	Grant	
+city:ellensburg	Ellensburg	city	Kittitas	
+city:elma	Elma	city	Grays Harbor	
+city:elmer-city	Elmer City	city	Okanogan	
+city:endicott	Endicott	city	Whitman	
+city:entiat	Entiat	city	Chelan	
+city:enumclaw	Enumclaw	city	King, Pierce	
+city:ephrata	Ephrata	city	Grant	
+city:everett	Everett	city	Snohomish	
+city:everson	Everson	city	Whatcom	
+city:fairfield	Fairfield	city	Spokane	
+city:farmington	Farmington	city	Whitman	
+city:federal-way	Federal Way	city	King	
+city:ferndale	Ferndale	city	Whatcom	
+city:fife	Fife	city	Pierce	
+city:fircrest	Fircrest	city	Pierce	
+city:forks	Forks	city	Clallam	
+city:friday-harbor	Friday Harbor	city	San Juan	
+city:garfield	Garfield	city	Whitman	
+city:george	George	city	Grant	
+city:gig-harbor	Gig Harbor	city	Pierce	
+city:gold-bar	Gold Bar	city	Snohomish	
+city:goldendale	Goldendale	city	Klickitat	
+city:grand-coulee	Grand Coulee	city	Grant	
+city:grandview	Grandview	city	Yakima	
+city:granger	Granger	city	Yakima	
+city:granite-falls	Granite Falls	city	Snohomish	
+city:hamilton	Hamilton	city	Skagit	
+city:harrah	Harrah	city	Yakima	
+city:harrington	Harrington	city	Lincoln	
+city:hartline	Hartline	city	Grant	
+city:hatton	Hatton	city	Adams	
+city:hoquiam	Hoquiam	city	Grays Harbor	
+city:hunts-point	Hunts Point	city	King	
+city:ilwaco	Ilwaco	city	Pacific	
+city:index	Index	city	Snohomish	
+city:ione	Ione	city	Pend Oreille	
+city:issaquah	Issaquah	city	King	
+city:kahlotus	Kahlotus	city	Franklin	
+city:kalama	Kalama	city	Cowlitz	
+city:kelso	Kelso	city	Cowlitz	
+city:kenmore	Kenmore	city	King	
+city:kennewick	Kennewick	city	Benton	
+city:kent	Kent	city	King	
+city:kettle-falls	Kettle Falls	city	Stevens	
+city:kirkland	Kirkland	city	King	
+city:kittitas	Kittitas	city	Kittitas	
+city:krupp	Krupp	city	Grant	
+city:la-center	La Center	city	Clark	
+city:la-conner	La Conner	city	Skagit	
+city:lacey	Lacey	city	Thurston	
+city:lacrosse	LaCrosse	city	Whitman	
+city:lake-forest-park	Lake Forest Park	city	King	
+city:lake-stevens	Lake Stevens	city	Snohomish	
+city:lakewood	Lakewood	city	Pierce	
+city:lamont	Lamont	city	Whitman	
+city:langley	Langley	city	Island	
+city:latah	Latah	city	Spokane	
+city:leavenworth	Leavenworth	city	Chelan	
+city:liberty-lake	Liberty Lake	city	Spokane	
+city:lind	Lind	city	Adams	
+city:long-beach	Long Beach	city	Pacific	
+city:longview	Longview	city	Cowlitz	
+city:lyman	Lyman	city	Skagit	
+city:lynden	Lynden	city	Whatcom	
+city:lynnwood	Lynnwood	city	Snohomish	
+city:mabton	Mabton	city	Yakima	
+city:malden	Malden	city	Whitman	
+city:mansfield	Mansfield	city	Douglas	
+city:maple-valley	Maple Valley	city	King	
+city:marcus	Marcus	city	Stevens	
+city:marysville	Marysville	city	Snohomish	
+city:mattawa	Mattawa	city	Grant	
+city:mccleary	McCleary	city	Grays Harbor	
+city:medical-lake	Medical Lake	city	Spokane	
+city:medina	Medina	city	King	
+city:mercer-island	Mercer Island	city	King	
+city:mesa	Mesa	city	Franklin	
+city:metaline	Metaline	city	Pend Oreille	
+city:metaline-falls	Metaline Falls	city	Pend Oreille	
+city:mill-creek	Mill Creek	city	Snohomish	
+city:millwood	Millwood	city	Spokane	
+city:milton	Milton	city	King, Pierce	
+city:monroe	Monroe	city	Snohomish	
+city:montesano	Montesano	city	Grays Harbor	
+city:morton	Morton	city	Lewis	
+city:moses-lake	Moses Lake	city	Grant	
+city:mossyrock	Mossyrock	city	Lewis	
+city:mount-vernon	Mount Vernon	city	Skagit	
+city:mountlake-terrace	Mountlake Terrace	city	Snohomish	
+city:moxee	Moxee	city	Yakima	
+city:mukilteo	Mukilteo	city	Snohomish	
+city:naches	Naches	city	Yakima	
+city:napavine	Napavine	city	Lewis	
+city:nespelem	Nespelem	city	Okanogan	
+city:newcastle	Newcastle	city	King	
+city:newport	Newport	city	Pend Oreille	
+city:nooksack	Nooksack	city	Whatcom	
+city:normandy-park	Normandy Park	city	King	
+city:north-bend	North Bend	city	King	
+city:north-bonneville	North Bonneville	city	Skamania	
+city:northport	Northport	city	Stevens	
+city:oak-harbor	Oak Harbor	city	Island	
+city:oakesdale	Oakesdale	city	Whitman	
+city:oakville	Oakville	city	Grays Harbor	
+city:ocean-shores	Ocean Shores	city	Grays Harbor	
+city:odessa	Odessa	city	Lincoln	
+city:okanogan	Okanogan	city	Okanogan	
+city:olympia	Olympia	city	Thurston	
+city:omak	Omak	city	Okanogan	
+city:oroville	Oroville	city	Okanogan	
+city:orting	Orting	city	Pierce	
+city:othello	Othello	city	Adams	
+city:pacific	Pacific	city	King, Pierce	
+city:palouse	Palouse	city	Whitman	
+city:pasco	Pasco	city	Franklin	
+city:pateros	Pateros	city	Okanogan	
+city:pe-ell	Pe Ell	city	Lewis	
+city:pomeroy	Pomeroy	city	Garfield	
+city:port-angeles	Port Angeles	city	Clallam	
+city:port-orchard	Port Orchard	city	Kitsap	
+city:port-townsend	Port Townsend	city	Jefferson	
+city:poulsbo	Poulsbo	city	Kitsap	
+city:prescott	Prescott	city	Walla Walla	
+city:prosser	Prosser	city	Benton	
+city:pullman	Pullman	city	Whitman	
+city:puyallup	Puyallup	city	Pierce	
+city:quincy	Quincy	city	Grant	
+city:rainier	Rainier	city	Thurston	
+city:raymond	Raymond	city	Pacific	
+city:reardan	Reardan	city	Lincoln	
+city:redmond	Redmond	city	King	
+city:renton	Renton	city	King	
+city:republic	Republic	city	Ferry	
+city:richland	Richland	city	Benton	
+city:ridgefield	Ridgefield	city	Clark	
+city:ritzville	Ritzville	city	Adams	
+city:riverside	Riverside	city	Okanogan	
+city:rock-island	Rock Island	city	Douglas	
+city:rockford	Rockford	city	Spokane	
+city:rosalia	Rosalia	city	Whitman	
+city:roslyn	Roslyn	city	Kittitas	
+city:roy	Roy	city	Pierce	
+city:royal-city	Royal City	city	Grant	
+city:ruston	Ruston	city	Pierce	
+city:sammamish	Sammamish	city	King	
+city:seatac	SeaTac	city	King	
+city:seattle	Seattle	city	King	
+city:sedro-woolley	Sedro-Woolley	city	Skagit	
+city:selah	Selah	city	Yakima	
+city:sequim	Sequim	city	Clallam	
+city:shelton	Shelton	city	Mason	
+city:shoreline	Shoreline	city	King	
+city:skykomish	Skykomish	city	King	
+city:snohomish	Snohomish	city	Snohomish	
+city:snoqualmie	Snoqualmie	city	King	
+city:soap-lake	Soap Lake	city	Grant	
+city:south-bend	South Bend	city	Pacific	
+city:south-cle-elum	South Cle Elum	city	Kittitas	
+city:south-prairie	South Prairie	city	Pierce	
+city:spangle	Spangle	city	Spokane	
+city:spokane	Spokane	city	Spokane	
+city:spokane-valley	Spokane Valley	city	Spokane	
+city:sprague	Sprague	city	Lincoln	
+city:springdale	Springdale	city	Stevens	
+city:st-john	St. John	city	Whitman	
+city:stanwood	Stanwood	city	Snohomish	
+city:starbuck	Starbuck	city	Columbia	
+city:steilacoom	Steilacoom	city	Pierce	
+city:stevenson	Stevenson	city	Skamania	
+city:sultan	Sultan	city	Snohomish	
+city:sumas	Sumas	city	Whatcom	
+city:sumner	Sumner	city	Pierce	
+city:sunnyside	Sunnyside	city	Yakima	
+city:tacoma	Tacoma	city	Pierce	
+city:tekoa	Tekoa	city	Whitman	
+city:tenino	Tenino	city	Thurston	
+city:tieton	Tieton	city	Yakima	
+city:toledo	Toledo	city	Lewis	
+city:tonasket	Tonasket	city	Okanogan	
+city:toppenish	Toppenish	city	Yakima	
+city:tukwila	Tukwila	city	King	
+city:tumwater	Tumwater	city	Thurston	
+city:twisp	Twisp	city	Okanogan	
+city:union-gap	Union Gap	city	Yakima	
+city:uniontown	Uniontown	city	Whitman	
+city:university-place	University Place	city	Pierce	
+city:vader	Vader	city	Lewis	
+city:vancouver	Vancouver	city	Clark	
+city:waitsburg	Waitsburg	city	Walla Walla	
+city:walla-walla	Walla Walla	city	Walla Walla	
+city:wapato	Wapato	city	Yakima	
+city:warden	Warden	city	Grant	
+city:washougal	Washougal	city	Clark	
+city:washtucna	Washtucna	city	Adams	
+city:waterville	Waterville	city	Douglas	
+city:waverly	Waverly	city	Spokane	
+city:wenatchee	Wenatchee	city	Chelan	
+city:west-richland	West Richland	city	Benton	
+city:westport	Westport	city	Grays Harbor	
+city:white-salmon	White Salmon	city	Klickitat	
+city:wilbur	Wilbur	city	Lincoln	
+city:wilkeson	Wilkeson	city	Pierce	
+city:wilson-creek	Wilson Creek	city	Grant	
+city:winlock	Winlock	city	Lewis	
+city:winthrop	Winthrop	city	Okanogan	
+city:woodinville	Woodinville	city	King	
+city:woodland	Woodland	city	Clark, Cowlitz	
+city:woodway	Woodway	city	Snohomish	
+city:yacolt	Yacolt	city	Clark	
+city:yakima	Yakima	city	Yakima	
+city:yarrow-point	Yarrow Point	city	King	
+city:yelm	Yelm	city	Thurston	
+city:zillah	Zillah	city	Yakima	
+county:adams	Adams County	county	Adams	
+county:asotin	Asotin County	county	Asotin	
+county:benton	Benton County	county	Benton	
+county:chelan	Chelan County	county	Chelan	
+county:clallam	Clallam County	county	Clallam	
+county:clark	Clark County	county	Clark	
+county:columbia	Columbia County	county	Columbia	
+county:cowlitz	Cowlitz County	county	Cowlitz	
+county:douglas	Douglas County	county	Douglas	
+county:ferry	Ferry County	county	Ferry	
+county:franklin	Franklin County	county	Franklin	
+county:garfield	Garfield County	county	Garfield	
+county:grant	Grant County	county	Grant	
+county:grays-harbor	Grays Harbor County	county	Grays Harbor	
+county:island	Island County	county	Island	
+county:jefferson	Jefferson County	county	Jefferson	
+county:king	King County	county	King	
+county:kitsap	Kitsap County	county	Kitsap	
+county:kittitas	Kittitas County	county	Kittitas	
+county:klickitat	Klickitat County	county	Klickitat	
+county:lewis	Lewis County	county	Lewis	
+county:lincoln	Lincoln County	county	Lincoln	
+county:mason	Mason County	county	Mason	
+county:okanogan	Okanogan County	county	Okanogan	
+county:pacific	Pacific County	county	Pacific	
+county:pend-oreille	Pend Oreille County	county	Pend Oreille	
+county:pierce	Pierce County	county	Pierce	
+county:san-juan	San Juan County	county	San Juan	
+county:skagit	Skagit County	county	Skagit	
+county:skamania	Skamania County	county	Skamania	
+county:snohomish	Snohomish County	county	Snohomish	
+county:spokane	Spokane County	county	Spokane	
+county:stevens	Stevens County	county	Stevens	
+county:thurston	Thurston County	county	Thurston	
+county:wahkiakum	Wahkiakum County	county	Wahkiakum	
+county:walla-walla	Walla Walla County	county	Walla Walla	
+county:whatcom	Whatcom County	county	Whatcom	
+county:whitman	Whitman County	county	Whitman	
+county:yakima	Yakima County	county	Yakima	
+school:01109	Washtucna School District	school	Adams	School district
+school:01122	Benge School District	school	Adams	School district
+school:01147	Othello School District	school	Adams	School district
+school:01158	Lind School District	school	Adams	School district
+school:01160	Ritzville School District	school	Adams	School district
+school:02250	Clarkston School District	school	Asotin	School district
+school:02420	Asotin-Anatone School District	school	Asotin	School district
+school:03017	Kennewick School District	school	Benton	School district
+school:03050	Paterson School District	school	Benton	School district
+school:03052	Kiona-Benton City School District	school	Benton	School district
+school:03053	Finley School District	school	Benton	School district
+school:03116	Prosser School District	school	Benton	School district
+school:03400	Richland School District	school	Benton	School district
+school:04019	Manson School District	school	Chelan	School district
+school:04069	Stehekin School District	school	Chelan	School district
+school:04127	Entiat School District	school	Chelan	School district
+school:04129	Lake Chelan School District	school	Chelan	School district
+school:04222	Cashmere School District	school	Chelan	School district
+school:04228	Cascade School District	school	Chelan	School district
+school:04246	Wenatchee School District	school	Chelan	School district
+school:04901	Pinnacles Prep Charter School	school	Chelan	Charter school
+school:05121	Port Angeles School District	school	Clallam	School district
+school:05313	Crescent School District	school	Clallam	School district
+school:05323	Sequim School District	school	Clallam	School district
+school:05401	Cape Flattery School District	school	Clallam	School district
+school:05402	Quillayute Valley School District	school	Clallam	School district
+school:05903	Quileute Tribal School	school	Clallam	Tribal compact school
+school:06037	Vancouver School District	school	Clark	School district
+school:06098	Hockinson School District	school	Clark	School district
+school:06101	La Center School District	school	Clark	School district
+school:06103	Green Mountain School District	school	Clark	School district
+school:06112	Washougal School District	school	Clark	School district
+school:06114	Evergreen School District (Clark County)	school	Clark	School district
+school:06117	Camas School District	school	Clark	School district
+school:06119	Battle Ground School District	school	Clark	School district
+school:06122	Ridgefield School District	school	Clark	School district
+school:06901	Rooted School Washington	school	Clark	Charter school
+school:07002	Dayton School District	school	Columbia	School district
+school:07035	Starbuck School District	school	Columbia	School district
+school:08122	Longview School District	school	Cowlitz	School district
+school:08130	Toutle Lake School District	school	Cowlitz	School district
+school:08401	Castle Rock School District	school	Cowlitz	School district
+school:08402	Kalama School District	school	Cowlitz	School district
+school:08404	Woodland School District	school	Cowlitz	School district
+school:08458	Kelso School District	school	Cowlitz	School district
+school:09013	Orondo School District	school	Douglas	School district
+school:09075	Bridgeport School District	school	Douglas	School district
+school:09102	Palisades School District	school	Douglas	School district
+school:09206	Eastmont School District	school	Douglas	School district
+school:09207	Mansfield School District	school	Douglas	School district
+school:09209	Waterville School District	school	Douglas	School district
+school:10003	Keller School District	school	Ferry	School district
+school:10050	Curlew School District	school	Ferry	School district
+school:10065	Orient School District	school	Ferry	School district
+school:10070	Inchelium School District	school	Ferry	School district
+school:10309	Republic School District	school	Ferry	School district
+school:11001	Pasco School District	school	Franklin	School district
+school:11051	North Franklin School District	school	Franklin	School district
+school:11054	Star School District	school	Franklin	School district
+school:11056	Kahlotus School District	school	Franklin	School district
+school:12110	Pomeroy School District	school	Garfield	School district
+school:13073	Wahluke School District	school	Grant	School district
+school:13144	Quincy School District	school	Grant	School district
+school:13146	Warden School District	school	Grant	School district
+school:13151	Coulee-Hartline School District	school	Grant	School district
+school:13156	Soap Lake School District	school	Grant	School district
+school:13160	Royal School District	school	Grant	School district
+school:13161	Moses Lake School District	school	Grant	School district
+school:13165	Ephrata School District	school	Grant	School district
+school:13167	Wilson Creek School District	school	Grant	School district
+school:13301	Grand Coulee Dam School District	school	Grant	School district
+school:14005	Aberdeen School District	school	Grays Harbor	School district
+school:14028	Hoquiam School District	school	Grays Harbor	School district
+school:14064	North Beach School District	school	Grays Harbor	School district
+school:14065	McCleary School District	school	Grays Harbor	School district
+school:14066	Montesano School District	school	Grays Harbor	School district
+school:14068	Elma School District	school	Grays Harbor	School district
+school:14077	Taholah School District	school	Grays Harbor	School district
+school:14097	Lake Quinault School District	school	Grays Harbor	School district
+school:14099	Cosmopolis School District	school	Grays Harbor	School district
+school:14104	Satsop School District	school	Grays Harbor	School district
+school:14117	Wishkah Valley School District	school	Grays Harbor	School district
+school:14172	Ocosta School District	school	Grays Harbor	School district
+school:14400	Oakville School District	school	Grays Harbor	School district
+school:15201	Oak Harbor School District	school	Island	School district
+school:15204	Coupeville School District	school	Island	School district
+school:15206	South Whidbey School District	school	Island	School district
+school:16020	Queets-Clearwater School District	school	Jefferson	School district
+school:16046	Brinnon School District	school	Jefferson	School district
+school:16048	Quilcene School District	school	Jefferson	School district
+school:16049	Chimacum School District	school	Jefferson	School district
+school:16050	Port Townsend School District	school	Jefferson	School district
+school:17001	Seattle School District	school	King	School district
+school:17210	Federal Way School District	school	King	School district
+school:17216	Enumclaw School District	school	King	School district
+school:17400	Mercer Island School District	school	King	School district
+school:17401	Highline School District	school	King	School district
+school:17402	Vashon Island School District	school	King	School district
+school:17403	Renton School District	school	King	School district
+school:17404	Skykomish School District	school	King	School district
+school:17405	Bellevue School District	school	King	School district
+school:17406	Tukwila School District	school	King	School district
+school:17407	Riverview School District	school	King	School district
+school:17408	Auburn School District	school	King	School district
+school:17409	Tahoma School District	school	King	School district
+school:17410	Snoqualmie Valley School District	school	King	School district
+school:17411	Issaquah School District	school	King	School district
+school:17412	Shoreline School District	school	King	School district
+school:17414	Lake Washington School District	school	King	School district
+school:17415	Kent School District	school	King	School district
+school:17417	Northshore School District	school	King	School district
+school:17901	First Place Charter School	school	King	Charter school
+school:17902	Summit Public School: Sierra	school	King	Charter school
+school:17903	Muckleshoot Tribal School	school	King	Tribal compact school
+school:17905	Summit Public School: Atlas	school	King	Charter school
+school:17906	Green Dot Excel Charter School	school	King	Charter school
+school:17908	Rainier Prep Charter School	school	King	Charter school
+school:17910	Rainier Valley Leadership Academy	school	King	Charter school
+school:17911	Impact Puget Sound Elementary	school	King	Charter school
+school:17915	Ashe Prep Charter School	school	King	Charter school
+school:17916	Impact Salish Sea Elementary	school	King	Charter school
+school:17917	Why Not You Academy	school	King	Charter school
+school:17919	Impact Black River Elementary	school	King	Charter school
+school:18100	Bremerton School District	school	Kitsap	School district
+school:18303	Bainbridge Island School District	school	Kitsap	School district
+school:18400	North Kitsap School District	school	Kitsap	School district
+school:18401	Central Kitsap School District	school	Kitsap	School district
+school:18402	South Kitsap School District	school	Kitsap	School district
+school:18901	Catalyst Public Schools	school	Kitsap	Charter school
+school:18902	Chief Kitsap Academy (Suquamish)	school	Kitsap	Tribal compact school
+school:19007	Damman School District	school	Kittitas	School district
+school:19028	Easton School District	school	Kittitas	School district
+school:19400	Thorp School District	school	Kittitas	School district
+school:19401	Ellensburg School District	school	Kittitas	School district
+school:19403	Kittitas School District	school	Kittitas	School district
+school:19404	Cle Elum-Roslyn School District	school	Kittitas	School district
+school:20094	Wishram School District	school	Klickitat	School district
+school:20203	Bickleton School District	school	Klickitat	School district
+school:20215	Centerville School District	school	Klickitat	School district
+school:20400	Trout Lake School District	school	Klickitat	School district
+school:20401	Glenwood School District	school	Klickitat	School district
+school:20402	Klickitat School District	school	Klickitat	School district
+school:20403	Roosevelt School District	school	Klickitat	School district
+school:20404	Goldendale School District	school	Klickitat	School district
+school:20405	White Salmon School District	school	Klickitat	School district
+school:20406	Lyle School District	school	Klickitat	School district
+school:21014	Napavine School District	school	Lewis	School district
+school:21018	Vader School District	school	Lewis	School district
+school:21036	Evaline School District	school	Lewis	School district
+school:21206	Mossyrock School District	school	Lewis	School district
+school:21214	Morton School District	school	Lewis	School district
+school:21226	Adna School District	school	Lewis	School district
+school:21232	Winlock School District	school	Lewis	School district
+school:21234	Boistfort School District	school	Lewis	School district
+school:21237	Toledo School District	school	Lewis	School district
+school:21300	Onalaska School District	school	Lewis	School district
+school:21301	Pe Ell School District	school	Lewis	School district
+school:21302	Chehalis School District	school	Lewis	School district
+school:21303	White Pass School District	school	Lewis	School district
+school:21401	Centralia School District	school	Lewis	School district
+school:22008	Sprague School District	school	Lincoln	School district
+school:22009	Reardan-Edwall School District	school	Lincoln	School district
+school:22017	Almira School District	school	Lincoln	School district
+school:22073	Creston School District	school	Lincoln	School district
+school:22105	Odessa School District	school	Lincoln	School district
+school:22200	Wilbur School District	school	Lincoln	School district
+school:22204	Harrington School District	school	Lincoln	School district
+school:22207	Davenport School District	school	Lincoln	School district
+school:23042	Southside School District	school	Mason	School district
+school:23054	Grapeview School District	school	Mason	School district
+school:23309	Shelton School District	school	Mason	School district
+school:23311	Mary M. Knight School District	school	Mason	School district
+school:23402	Pioneer School District	school	Mason	School district
+school:23403	North Mason School District	school	Mason	School district
+school:23404	Hood Canal School District	school	Mason	School district
+school:24014	Nespelem School District	school	Okanogan	School district
+school:24019	Omak School District	school	Okanogan	School district
+school:24105	Okanogan School District	school	Okanogan	School district
+school:24111	Brewster School District	school	Okanogan	School district
+school:24122	Pateros School District	school	Okanogan	School district
+school:24350	Methow Valley School District	school	Okanogan	School district
+school:24404	Tonasket School District	school	Okanogan	School district
+school:24410	Oroville School District	school	Okanogan	School district
+school:24915	Paschal Sherman Tribal School	school	Okanogan	Tribal compact school
+school:25101	Ocean Beach School District	school	Pacific	School district
+school:25116	Raymond School District	school	Pacific	School district
+school:25118	South Bend School District	school	Pacific	School district
+school:25155	Naselle-Grays River Valley School District	school	Pacific	School district
+school:25160	Willapa Valley School District	school	Pacific	School district
+school:25200	North River School District	school	Pacific	School district
+school:26056	Newport School District	school	Pend Oreille	School district
+school:26059	Cusick School District	school	Pend Oreille	School district
+school:26070	Selkirk School District	school	Pend Oreille	School district
+school:27001	Steilacoom Historical School District	school	Pierce	School district
+school:27003	Puyallup School District	school	Pierce	School district
+school:27010	Tacoma School District	school	Pierce	School district
+school:27019	Carbonado School District	school	Pierce	School district
+school:27083	University Place School District	school	Pierce	School district
+school:27320	Sumner-Bonney Lake School District	school	Pierce	School district
+school:27343	Dieringer School District	school	Pierce	School district
+school:27344	Orting School District	school	Pierce	School district
+school:27400	Clover Park School District	school	Pierce	School district
+school:27401	Peninsula School District	school	Pierce	School district
+school:27402	Franklin Pierce School District	school	Pierce	School district
+school:27403	Bethel School District	school	Pierce	School district
+school:27404	Eatonville School District	school	Pierce	School district
+school:27416	White River School District	school	Pierce	School district
+school:27417	Fife School District	school	Pierce	School district
+school:27901	Chief Leschi Schools	school	Pierce	Tribal compact school
+school:27902	Impact Commencement Bay Elementary	school	Pierce	Charter school
+school:27904	Green Dot Destiny Charter School	school	Pierce	Charter school
+school:27905	Summit Public School: Olympus	school	Pierce	Charter school
+school:27909	SOAR Academy Charter School	school	Pierce	Charter school
+school:28010	Shaw Island School District	school	San Juan	School district
+school:28137	Orcas Island School District	school	San Juan	School district
+school:28144	Lopez Island School District	school	San Juan	School district
+school:28149	San Juan Island School District	school	San Juan	School district
+school:29011	Concrete School District	school	Skagit	School district
+school:29100	Burlington-Edison School District	school	Skagit	School district
+school:29101	Sedro-Woolley School District	school	Skagit	School district
+school:29103	Anacortes School District	school	Skagit	School district
+school:29311	La Conner School District	school	Skagit	School district
+school:29317	Conway School District	school	Skagit	School district
+school:29320	Mount Vernon School District	school	Skagit	School district
+school:30002	Skamania School District	school	Skamania	School district
+school:30029	Mount Pleasant School District	school	Skamania	School district
+school:30031	Mill A School District	school	Skamania	School district
+school:30303	Stevenson-Carson School District	school	Skamania	School district
+school:31002	Everett School District	school	Snohomish	School district
+school:31004	Lake Stevens School District	school	Snohomish	School district
+school:31006	Mukilteo School District	school	Snohomish	School district
+school:31015	Edmonds School District	school	Snohomish	School district
+school:31016	Arlington School District	school	Snohomish	School district
+school:31025	Marysville School District	school	Snohomish	School district
+school:31063	Index School District	school	Snohomish	School district
+school:31103	Monroe School District	school	Snohomish	School district
+school:31201	Snohomish School District	school	Snohomish	School district
+school:31306	Lakewood School District	school	Snohomish	School district
+school:31311	Sultan School District	school	Snohomish	School district
+school:31330	Darrington School District	school	Snohomish	School district
+school:31332	Granite Falls School District	school	Snohomish	School district
+school:31401	Stanwood-Camano School District	school	Snohomish	School district
+school:32081	Spokane Public Schools	school	Spokane	School district
+school:32123	Orchard Prairie School District	school	Spokane	School district
+school:32312	Great Northern School District	school	Spokane	School district
+school:32325	Nine Mile Falls School District	school	Spokane	School district
+school:32326	Medical Lake School District	school	Spokane	School district
+school:32354	Mead School District	school	Spokane	School district
+school:32356	Central Valley School District	school	Spokane	School district
+school:32358	Freeman School District	school	Spokane	School district
+school:32360	Cheney School District	school	Spokane	School district
+school:32361	East Valley School District (Spokane County)	school	Spokane	School district
+school:32362	Liberty School District	school	Spokane	School district
+school:32363	West Valley School District (Spokane County)	school	Spokane	School district
+school:32414	Deer Park School District	school	Spokane	School district
+school:32416	Riverside School District	school	Spokane	School district
+school:32901	Spokane International Academy	school	Spokane	Charter school
+school:32903	Lumen High School	school	Spokane	Charter school
+school:32907	PRIDE Prep School	school	Spokane	Charter school
+school:33030	Onion Creek School District	school	Stevens	School district
+school:33036	Chewelah School District	school	Stevens	School district
+school:33049	Wellpinit School District	school	Stevens	School district
+school:33070	Valley School District	school	Stevens	School district
+school:33115	Colville School District	school	Stevens	School district
+school:33183	Loon Lake School District	school	Stevens	School district
+school:33202	Summit Valley School District	school	Stevens	School district
+school:33205	Evergreen School District (Stevens County)	school	Stevens	School district
+school:33206	Columbia School District (Stevens County)	school	Stevens	School district
+school:33207	Mary Walker School District	school	Stevens	School district
+school:33211	Northport School District	school	Stevens	School district
+school:33212	Kettle Falls School District	school	Stevens	School district
+school:34002	Yelm School District	school	Thurston	School district
+school:34003	North Thurston Public Schools	school	Thurston	School district
+school:34033	Tumwater School District	school	Thurston	School district
+school:34111	Olympia School District	school	Thurston	School district
+school:34307	Rainier School District	school	Thurston	School district
+school:34324	Griffin School District	school	Thurston	School district
+school:34401	Rochester School District	school	Thurston	School district
+school:34402	Tenino School District	school	Thurston	School district
+school:34901	Wa He Lut Indian School	school	Thurston	Tribal compact school
+school:35200	Wahkiakum School District	school	Wahkiakum	School district
+school:36101	Dixie School District	school	Walla Walla	School district
+school:36140	Walla Walla School District	school	Walla Walla	School district
+school:36250	College Place School District	school	Walla Walla	School district
+school:36300	Touchet School District	school	Walla Walla	School district
+school:36400	Columbia School District (Walla Walla County)	school	Walla Walla	School district
+school:36401	Waitsburg School District	school	Walla Walla	School district
+school:36402	Prescott School District	school	Walla Walla	School district
+school:36901	Willow Charter School	school	Walla Walla	Charter school
+school:37501	Bellingham School District	school	Whatcom	School district
+school:37502	Ferndale School District	school	Whatcom	School district
+school:37503	Blaine School District	school	Whatcom	School district
+school:37504	Lynden School District	school	Whatcom	School district
+school:37505	Meridian School District	school	Whatcom	School district
+school:37506	Nooksack Valley School District	school	Whatcom	School district
+school:37507	Mount Baker School District	school	Whatcom	School district
+school:37902	Whatcom Intergenerational High School	school	Whatcom	Charter school
+school:37903	Lummi Nation School	school	Whatcom	Tribal compact school
+school:38126	LaCrosse School District	school	Whitman	School district
+school:38264	Lamont School District	school	Whitman	School district
+school:38265	Tekoa School District	school	Whitman	School district
+school:38267	Pullman School District	school	Whitman	School district
+school:38300	Colfax School District	school	Whitman	School district
+school:38301	Palouse School District	school	Whitman	School district
+school:38302	Garfield School District	school	Whitman	School district
+school:38304	Steptoe School District	school	Whitman	School district
+school:38306	Colton School District	school	Whitman	School district
+school:38308	Endicott School District	school	Whitman	School district
+school:38320	Rosalia School District	school	Whitman	School district
+school:38322	St. John School District	school	Whitman	School district
+school:38324	Oakesdale School District	school	Whitman	School district
+school:38901	Pullman Community Montessori	school	Whitman	Charter school
+school:39002	Union Gap School District	school	Yakima	School district
+school:39003	Naches Valley School District	school	Yakima	School district
+school:39007	Yakima School District	school	Yakima	School district
+school:39090	East Valley School District (Yakima County)	school	Yakima	School district
+school:39119	Selah School District	school	Yakima	School district
+school:39120	Mabton School District	school	Yakima	School district
+school:39200	Grandview School District	school	Yakima	School district
+school:39201	Sunnyside School District	school	Yakima	School district
+school:39202	Toppenish School District	school	Yakima	School district
+school:39203	Highland School District	school	Yakima	School district
+school:39204	Granger School District	school	Yakima	School district
+school:39205	Zillah School District	school	Yakima	School district
+school:39207	Wapato School District	school	Yakima	School district
+school:39208	West Valley School District (Yakima County)	school	Yakima	School district
+school:39209	Mount Adams School District	school	Yakima	School district
+school:39901	Yakama Nation School	school	Yakima	Tribal compact school
+special:0003	King County Airport District No. 1	special	King	Port/Airport District
+special:0005	Adams County Cemetery District No. 1	special	Adams	Cemetery District
+special:0006	Chelan County Cemetery District No. 1	special	Chelan	Cemetery District
+special:0007	Chelan County Cemetery District No. 2	special	Chelan	Cemetery District
+special:0008	Chelan County Cemetery District No. 3	special	Chelan	Cemetery District
+special:0009	Chelan County Cemetery District No. 4	special	Chelan	Cemetery District
+special:0010	Chelan County Cemetery District No. 5	special	Chelan	Cemetery District
+special:0011	Fern Prairie Cemetery	special	Clark	Cemetery District
+special:0012	Clark County Cemetery District No. 4	special	Clark	Cemetery District
+special:0013	Clark County Cemetery District No. 5	special	Clark	Cemetery District
+special:0014	Clark County Cemetery District No. 6	special	Clark	Cemetery District
+special:0015	Cowlitz County Cemetery District No. 1	special	Cowlitz	Cemetery District
+special:0016	Cowlitz County Cemetery District No. 2	special	Cowlitz	Cemetery District
+special:0017	Silver Lake Cemetery	special	Cowlitz	Cemetery District
+special:0018	Cowlitz County Cemetery District No. 4	special	Cowlitz	Cemetery District
+special:0019	Cowlitz County Cemetery District No. 5	special	Cowlitz	Cemetery District
+special:0020	Cowlitz County Cemetery District No. 6	special	Cowlitz	Cemetery District
+special:0021	Cowlitz County Cemetery District No. 7	special	Cowlitz	Cemetery District
+special:0022	Douglas County Cemetery District No. 1	special	Douglas	Cemetery District
+special:0023	Douglas County Cemetery District No. 2	special	Douglas	Cemetery District
+special:0024	Franklin County Cemetery District No. 1	special	Franklin	Cemetery District
+special:0025	Franklin County Cemetery District No. 2	special	Franklin	Cemetery District
+special:0026	Quincy Cemetery District No. 1	special	Grant	Cemetery District
+special:0027	Grant County Cemetery District No. 2	special	Grant	Cemetery District
+special:0028	Grant County Cemetery District No. 3	special	Grant	Cemetery District
+special:0029	Grant County Cemetery District No. 4	special	Grant	Cemetery District
+special:0030	Grant County Cemetery District No. 5	special	Grant	Cemetery District
+special:0031	Grays Harbor County Cemetery District No. 1	special	Grays Harbor	Cemetery District
+special:0032	Maple Leaf Cemetery	special	Island	Cemetery District
+special:0033	Island County Cemetery District No. 2	special	Island	Cemetery District
+special:0034	King County Cemetery District No. 1	special	King	Cemetery District
+special:0036	Klickitat County Cemetery District No. 1	special	Klickitat	Cemetery District
+special:0037	Klickitat County Cemetery District No. 2	special	Klickitat	Cemetery District
+special:0038	Lewis County Cemetery District No. 1	special	Lewis	Cemetery District
+special:0039	Lewis County Cemetery District No. 2	special	Lewis	Cemetery District
+special:0040	Lewis County Cemetery District No. 3	special	Lewis	Cemetery District
+special:0041	Lewis County Cemetery District No. 4	special	Lewis	Cemetery District
+special:0042	Lewis County Cemetery District No. 5	special	Lewis	Cemetery District
+special:0043	Lewis County Cemetery District No. 6	special	Lewis	Cemetery District
+special:0044	Lewis County Cemetery District No. 7	special	Lewis	Cemetery District
+special:0045	Lewis County Cemetery District No. 8	special	Lewis	Cemetery District
+special:0046	Lewis County Cemetery District No. 9	special	Lewis	Cemetery District
+special:0047	Lincoln County Cemetery District No. 1	special	Lincoln	Cemetery District
+special:0048	Lincoln County Cemetery District No. 2	special	Lincoln	Cemetery District
+special:0049	Lincoln County Cemetery District No. 3	special	Lincoln	Cemetery District
+special:0050	Lincoln County Cemetery District No. 6	special	Lincoln	Cemetery District
+special:0051	Lincoln County Cemetery District No. 7	special	Lincoln	Cemetery District
+special:0052	Mason County Cemetery District No. 1	special	Mason	Cemetery District
+special:0053	Sullivan Cemetery Association	special	Okanogan	Cemetery District
+special:0054	Beaver Creek Cemetery	special	Okanogan	Cemetery District
+special:0055	Okanogan County Cemetery District No. 3	special	Okanogan	Cemetery District
+special:0056	Pend Oreille County Cemetery District No. 1	special	Pend Oreille	Cemetery District
+special:0057	Pend Oreille County Cemetery District No. 2	special	Pend Oreille	Cemetery District
+special:0058	San Juan County Cemetery District No. 1	special	San Juan	Cemetery District
+special:0059	Skagit County Cemetery District No. 1	special	Skagit	Cemetery District
+special:0060	Fern Hill Cemetery	special	Skagit	Cemetery District
+special:0061	Edens Cemetery	special	Skagit	Cemetery District
+special:0062	Skamania County Cemetery District No. 1	special	Skamania	Cemetery District
+special:0063	Spokane County Cemetery District No. 1	special	Spokane	Cemetery District
+special:0064	West Greenwood Cemetery District No 2	special	Spokane	Cemetery District
+special:0065	Moran Cemetery	special	Spokane	Cemetery District
+special:0066	Elk Cemetery District 4	special	Spokane	Cemetery District
+special:0067	Spokane County Cemetery District No. 5	special	Spokane	Cemetery District
+special:0068	Grand Mound Cemetery	special	Thurston	Cemetery District
+special:0069	Wahkiakum County Cemetery District No. 1	special	Wahkiakum	Cemetery District
+special:0070	Wahkiakum County Cemetery District No. 2	special	Wahkiakum	Cemetery District
+special:0071	Wallula Cemetery District	special	Walla Walla	Cemetery District
+special:0072	Whatcom County Cemetery District No. 1	special	Whatcom	Cemetery District
+special:0073	Whatcom County Cemetery District No. 2	special	Whatcom	Cemetery District
+special:0074	Whatcom County Cemetery District No. 3	special	Whatcom	Cemetery District
+special:0075	Whatcom County Cemetery District No. 4	special	Whatcom	Cemetery District
+special:0076	Whatcom County Cemetery District No. 5	special	Whatcom	Cemetery District
+special:0077	Woodlawn Cemetery	special	Whatcom	Cemetery District
+special:0078	Enterprise Cemetery	special	Whatcom	Cemetery District
+special:0079	Whatcom County Cemetery District No. 8	special	Whatcom	Cemetery District
+special:0080	Nooksack Cemetery	special	Whatcom	Cemetery District
+special:0081	Whatcom County Cemetery District No. 10	special	Whatcom	Cemetery District
+special:0082	Whatcom County Cemetery District No. 11	special	Whatcom	Cemetery District
+special:0083	Oakesdale Cemetery District #1	special	Whitman	Cemetery District
+special:0084	Whitman County Cemetery District No. 2	special	Whitman	Cemetery District
+special:0085	Whitman County Cemetery District No. 3	special	Whitman	Cemetery District
+special:0086	Whitman County Cemetery District No. 4	special	Whitman	Cemetery District
+special:0087	Whitman County Cemetery District No. 5	special	Whitman	Cemetery District
+special:0088	Whitman County Cemetery District No. 6	special	Whitman	Cemetery District
+special:0089	Whitman County Cemetery District No. 7	special	Whitman	Cemetery District
+special:0090	Whitman County Cemetery District No. 8	special	Whitman	Cemetery District
+special:0098	Benton County Drainage District No. 9	special	Benton	Diking/Drainage District
+special:0101	Benton County Drainage District No. 10	special	Benton	Diking/Drainage District
+special:0106	Pend Oreille County Fire Protection District No. 4	special	Pend Oreille	Fire Protection District
+special:0108	Pend Oreille Valley Railroad	special	Pend Oreille	Port/Airport District
+special:0109	Lewis Mason Thurston Area Agency on Aging	special	Thurston	Area Agency on Aging
+special:0110	North Whidbey Pool, Park and Recreation District	special	Island	Park and Recreation District
+special:0116	Clallam County Fire Protection District No. 6	special	Clallam	Fire Protection District
+special:0118	Clallam Transit System	special	Clallam	Transportation Authority
+special:0120	WorkForce Central	special	Pierce	Miscellaneous
+special:0131	Grays Harbor Communications Center	special	Grays Harbor	Emergency Management Service
+special:0134	Aging and Long Term Care of Eastern Washington	special	Spokane	Area Agency on Aging
+special:0135	Valley Communications Center	special	King	Emergency Management Service
+special:0141	Harborview Medical Center	special	King	Hospital District
+special:0145	Clark County Mosquito Control District	special	Clark	Mosquito/Pest/Weed District
+special:0151	Pierce County Housing Authority	special	Pierce	Housing Authority
+special:0153	Tacoma Community Redevelopment Authority	special	Pierce	Public Development Authority
+special:0154	Pierce Transit	special	Pierce	Transportation Authority
+special:0155	Pierce County Fire Protection District No. 26	special	Pierce	Fire Protection District
+special:0157	Anderson Island Fire & Rescue	special	Pierce	Fire Protection District
+special:0159	Whatcom County Housing Authority	special	Whatcom	Housing Authority
+special:0164	Blaine-Birch Bay Park and Recreation District 2	special	Whatcom	Park and Recreation District
+special:0165	Northwest Washington Area Agency on Aging	special	Whatcom	Area Agency on Aging
+special:0171	Vashon Maury Park and Recreation District	special	King	Park and Recreation District
+special:0182	Snohomish County Fire Protection District No. 12	special	Snohomish	Fire Protection District
+special:0185	Ledgewood Beach Water District	special	Island	Water/Sewer District
+special:0187	Waitsburg Park and Recreation District	special	Walla Walla	Park and Recreation District
+special:0190	Clark Regional Emergency Services Agency	special	Clark	Emergency Management Service
+special:0203	Asotin County Health District	special	Asotin	Health District
+special:0208	Whatcom County Consolidated Drainage District No. 31	special	Whatcom	Diking/Drainage District
+special:0210	Yakima County Drain District No. 4	special	Yakima	Diking/Drainage District
+special:0213	Yakima County Drain District No. 7	special	Yakima	Diking/Drainage District
+special:0216	Yakima County Drain District No. 11	special	Yakima	Diking/Drainage District
+special:0217	Yakima County Drain District No. 12	special	Yakima	Diking/Drainage District
+special:0219	Yakima County Drain District No. 13	special	Yakima	Diking/Drainage District
+special:0223	Yakima County Drain District No. 16	special	Yakima	Diking/Drainage District
+special:0232	Yakima County Drain District No. 24	special	Yakima	Diking/Drainage District
+special:0237	Yakima County Drain District No. 28	special	Yakima	Diking/Drainage District
+special:0239	Yakima County Drain District No. 29	special	Yakima	Diking/Drainage District
+special:0244	Yakima County Drain District No. 33	special	Yakima	Diking/Drainage District
+special:0246	Yakima County Drain District No. 34	special	Yakima	Diking/Drainage District
+special:0249	Yakima County Drain District No. 38	special	Yakima	Diking/Drainage District
+special:0250	Yakima County Drain District No. 39	special	Yakima	Diking/Drainage District
+special:0252	Yakima County Drain District No. 40	special	Yakima	Diking/Drainage District
+special:0253	Yakima County Drain District No. 41	special	Yakima	Diking/Drainage District
+special:0257	Yakima County Drain District No. 43	special	Yakima	Diking/Drainage District
+special:0259	Yakima County Drain District No. 44	special	Yakima	Diking/Drainage District
+special:0261	Yakima County Drain District No. 46	special	Yakima	Diking/Drainage District
+special:0263	Yakima County Drain District No. 48	special	Yakima	Diking/Drainage District
+special:0269	Intercity Transit	special	Thurston	Transportation Authority
+special:0270	Chelan County Fire Protection District No. 4	special	Chelan	Fire Protection District
+special:0273	Clark Regional Wastewater District	special	Clark	Water/Sewer District
+special:0275	Olympic Area Agency on Aging	special	Jefferson	Area Agency on Aging
+special:0279	Walla Walla County Noxious Weed Board	special	Walla Walla	Mosquito/Pest/Weed District
+special:0285	Riverside Cemetery	special	Pend Oreille	Cemetery District
+special:0287	Forest Park Cemetery	special	Skagit	Cemetery District
+special:0293	Pend Oreille County Fire Protection District No. 5	special	Pend Oreille	Fire Protection District
+special:0296	Mineral Cemetery District No. 10	special	Lewis	Cemetery District
+special:0298	Mason County Fire Protection District No. 17	special	Mason	Fire Protection District
+special:0300	Mason County Fire Protection District No. 18	special	Mason	Fire Protection District
+special:0301	Trails End Water District	special	Mason	Water/Sewer District
+special:0303	Pacific County Fire Protection District No. 7	special	Pacific	Fire Protection District
+special:0305	Pacific County Fire Protection District No. 8	special	Pacific	Fire Protection District
+special:0309	Jefferson County Rural Library District	special	Jefferson	Library District
+special:0313	East County Park and Recreation District	special	Snohomish	Park and Recreation District
+special:0317	Washington Cities Insurance Authority	special	King	Risk Pool
+special:0324	Pend Oreille County Fire Protection District No. 6	special	Pend Oreille	Fire Protection District
+special:0328	Jefferson Transit Authority	special	Jefferson	Transportation Authority
+special:0330	Pend Oreille County Library District	special	Pend Oreille	Library District
+special:0332	Lincoln County Park and Recreation District No. 1	special	Lincoln	Park and Recreation District
+special:0335	Snohomish County Fire Protection District No. 28	special	Snohomish	Fire Protection District
+special:0341	Agency on Aging and Disabilities of SW Washington	special	Clark	Area Agency on Aging
+special:0342	C-TRAN	special	Clark	Transportation Authority
+special:0345	Spokane Transit Authority	special	Spokane	Transportation Authority
+special:0346	Housing Kitsap	special	Kitsap	Housing Authority
+special:0348	Mason County Housing Authority	special	Mason	Housing Authority
+special:0349	Kitsap Transit	special	Kitsap	Transportation Authority
+special:0353	Swan Town Water District	special	Island	Water/Sewer District
+special:0354	Housing Authority of the City of Longview	special	Cowlitz	Housing Authority
+special:0356	Public Utility Risk Management Services Joint Self-Insurance Fund	special	King	Risk Pool
+special:0362	Royal Water District	special	Grant	Water/Sewer District
+special:0365	South Banks Lake Mosquito District	special	Grant	Mosquito/Pest/Weed District
+special:0366	Lake Cavanaugh Fire District No 7	special	Skagit	Fire Protection District
+special:0368	Skagit County Consolidated Diking Improvement District No 22	special	Skagit	Diking/Drainage District
+special:0371	Sun Harbor Water District No. 3	special	Walla Walla	Water/Sewer District
+special:0375	Valley Transit	special	Walla Walla	Transportation Authority
+special:0376	Ben Franklin Transit	special	Benton	Transportation Authority
+special:0380	Jefferson County Cemetery District No. 1	special	Jefferson	Cemetery District
+special:0382	Jefferson County Cemetery District No. 2	special	Jefferson	Cemetery District
+special:0385	Fall City Water District	special	King	Water/Sewer District
+special:0392	Adams County Cemetery District No. 2	special	Adams	Cemetery District
+special:0394	Adams County Water District No. 1	special	Adams	Water/Sewer District
+special:0395	Adams County Parks and Recreation District No. 3	special	Adams	Park and Recreation District
+special:0396	Adams County Parks and Recreation District No. 1	special	Adams	Park and Recreation District
+special:0398	Adams County Parks and Recreation District No. 2	special	Adams	Park and Recreation District
+special:0402	Okanogan County Fire Protection District No. 11	special	Okanogan	Fire Protection District
+special:0403	Prescott Joint Park District	special	Walla Walla	Park and Recreation District
+special:0410	Yelm Cemetery	special	Thurston	Cemetery District
+special:0412	Pacific Hospital Preservation and Development Authority	special	King	Public Development Authority
+special:0415	Home Valley Water District	special	Skamania	Water/Sewer District
+special:0422	Tonasket Parks and Recreation District	special	Okanogan	Park and Recreation District
+special:0424	Okanogan County Cemetery District No. 4	special	Okanogan	Cemetery District
+special:0427	Kittitas County Fire Protection District No. 7	special	Kittitas	Fire Protection District
+special:0429	Kittitas County Fire Protection District No. 8	special	Kittitas	Fire Protection District
+special:0434	Pacific Transit System	special	Pacific	Transportation Authority
+special:0435	Skamania County Fire Protection District No. 5	special	Skamania	Fire Protection District
+special:0437	Port of Clarkston	special	Asotin	Port/Airport District
+special:0439	Housing Authority of Chelan County and the City of Wenatchee	special	Chelan	Housing Authority
+special:0448	Lewis County Water District No. 3	special	Lewis	Water/Sewer District
+special:0454	La Conner Swinomish Library	special	Skagit	Library District
+special:0462	Tacoma-Pierce County Health Department	special	Pierce	Health District
+special:0467	Cape San Juan Water District	special	San Juan	Water/Sewer District
+special:0472	Ferry County Park and Recreation District No. 2	special	Ferry	Park and Recreation District
+special:0474	Quillayute Park and Recreation District	special	Clallam	Park and Recreation District
+special:0476	Loon Lake Sewer District No. 4	special	Stevens	Water/Sewer District
+special:0478	Island County Drainage District No. 7	special	Island	Diking/Drainage District
+special:0480	Old Clinton Drainage District	special	Island	Diking/Drainage District
+special:0484	Lopez Library District	special	San Juan	Library District
+special:0485	San Juan Island Library District	special	San Juan	Library District
+special:0491	Housing Authority of Skagit County	special	Skagit	Housing Authority
+special:0493	Sunland Water District	special	Clallam	Water/Sewer District
+special:0499	Island Transit	special	Island	Transportation Authority
+special:0501	Summit Pacific Medical Center	special	Grays Harbor	Hospital District
+special:0509	Jefferson County Fire Protection District No. 7	special	Jefferson	Fire Protection District
+special:0511	Benton County Fire Protection District No. 6	special	Benton	Fire Protection District
+special:0513	Whitman County Fire Protection District No. 14	special	Whitman	Fire Protection District
+special:0515	Whitman County Public Hospital District No. 2	special	Whitman	Hospital District
+special:0517	LaCrosse Park and Recreation District No. 1	special	Whitman	Park and Recreation District
+special:0519	Garfield Park and Recreation  District No. 2	special	Whitman	Park and Recreation District
+special:0521	St. John Park and Recreation District No. 3	special	Whitman	Park and Recreation District
+special:0522	Oakesdale Park District No. 4	special	Whitman	Park and Recreation District
+special:0536	Port of Everett Industrial Development Corporation	special	Snohomish	Industrial Development Corporation
+special:0538	Whatcom Transportation Authority	special	Whatcom	Transportation Authority
+special:0542	San Juan County Cemetery District No. 3	special	San Juan	Cemetery District
+special:0546	Port of Seattle Industrial Development Corporation	special	King	Industrial Development Corporation
+special:0550	Skagit County Water District No. 1	special	Skagit	Water/Sewer District
+special:0551	Industrial Development Corporation of the Port of Port Townsend	special	Jefferson	Industrial Development Corporation
+special:0553	Douglas County Development Corporation	special	Douglas	Industrial Development Corporation
+special:0559	Port of Moses Lake Public Corporation	special	Grant	Industrial Development Corporation
+special:0565	Velview Water District No. 13	special	Spokane	Water/Sewer District
+special:0566	Skagit County Dike District No. 25	special	Skagit	Diking/Drainage District
+special:0569	Economic Development Corporation of Pierce County	special	Pierce	Industrial Development Corporation
+special:0575	Port of Longview Industrial Development Corporation	special	Cowlitz	Industrial Development Corporation
+special:0584	Skagit County Drainage District No. 20	special	Skagit	Diking/Drainage District
+special:0586	Skagit County Drainage District No. 25	special	Skagit	Diking/Drainage District
+special:0588	Port of Centralia	special	Lewis	Port/Airport District
+special:0589	Port of Chehalis	special	Lewis	Port/Airport District
+special:0591	Port of Olympia Economic Development Corporation	special	Thurston	Industrial Development Corporation
+special:0593	East Adams Rural Healthcare	special	Adams	Hospital District
+special:0595	Othello Community Hospital	special	Adams	Hospital District
+special:0596	Washington Schools Risk Management Pool	special	King	Risk Pool
+special:0598	Lake Chelan Airport	special	Chelan	Port/Airport District
+special:0599	Okanogan County Public Health	special	Okanogan	Health District
+special:0601	Rosalia Park District No. 5	special	Whitman	Park and Recreation District
+special:0603	Tekoa Park District No. 6	special	Whitman	Park and Recreation District
+special:0607	Soos Creek Water and Sewer District	special	King	Water/Sewer District
+special:0611	Orcas Island Library District	special	San Juan	Library District
+special:0612	Public Utility District No. 1 of Asotin County	special	Asotin	Public Utility District
+special:0614	Burke-Gilman Place Public Development Authority	special	King	Public Development Authority
+special:0615	Grays Harbor Historical Seaport Authority	special	Grays Harbor	Public Development Authority
+special:0616	Klickitat County Cemetery District No. 3	special	Klickitat	Cemetery District
+special:0617	Klickitat County Fire Protection District No. 13	special	Klickitat	Fire Protection District
+special:0618	Klickitat County Fire Protection District No. 14	special	Klickitat	Fire Protection District
+special:0619	South Whidbey Parks and Recreation District	special	Island	Park and Recreation District
+special:0620	Crockett Lake Water District	special	Island	Water/Sewer District
+special:0623	Camano Vista Water District	special	Island	Water/Sewer District
+special:0625	Port of Bellingham Industrial Development Corporation	special	Whatcom	Industrial Development Corporation
+special:0631	United Schools Insurance Program	special	Grant	Risk Pool
+special:0632	Central Washington Public Utilities Unified Insurance Program Trust	special	Grant	Risk Pool
+special:0634	Maggie Lake Water District	special	Mason	Water/Sewer District
+special:0649	East King County Regional Water Association	special	King	Water/Sewer District
+special:0653	Port of Woodland Industrial Development Corporation	special	Cowlitz	Industrial Development Corporation
+special:0666	Spokane County Water District No. 3	special	Spokane	Water/Sewer District
+special:0668	Industrial Development Corporation of the Port of Port Angeles	special	Clallam	Industrial Development Corporation
+special:0669	Spokane Conservation District	special	Spokane	Conservation District
+special:0670	North Yakima Conservation District	special	Yakima	Conservation District
+special:0674	Mason Transit Authority	special	Mason	Transportation Authority
+special:0680	Washington State Transit Insurance Pool	special	Thurston	Risk Pool
+special:0681	Whatcom County Water District No. 18	special	Whatcom	Water/Sewer District
+special:0683	Lake Wenatchee Fire and Rescue	special	Chelan	Fire Protection District
+special:0688	Mattawa Community Medical Clinic	special	Grant	Hospital District
+special:0689	Garfield County Health District	special	Garfield	Health District
+special:0691	Okanogan County Fire Protection District No. 12	special	Okanogan	Fire Protection District
+special:0694	Multi Agency Communications Center	special	Grant	Emergency Management Service
+special:0697	Pullman-Moscow Regional Airport	special	Whitman	Port/Airport District
+special:0703	Enduris Washington	special	Spokane	Risk Pool
+special:0715	South Kitsap Water Reclamation Facility	special	Kitsap	Water/Sewer District
+special:0721	Cities Insurance Association of Washington	special	Grant	Risk Pool
+special:0723	San Juan County Public Hospital District No. 1 and San Juan Emergency Medical Service	special	San Juan	Hospital District
+special:0727	Cross Valley Water District	special	Snohomish	Water/Sewer District
+special:0728	The Coalition for Clean Water	special	Thurston	Miscellaneous
+special:0734	Ferry County Memorial Hospital	special	Ferry	Hospital District
+special:0736	Water and Sewer Risk Management Pool	special	King	Risk Pool
+special:0737	Hangman Hills Water District No. 15	special	Spokane	Water/Sewer District
+special:0745	Lincoln County Park and Recreation District No. 2	special	Lincoln	Park and Recreation District
+special:0747	Whitman Hospital and Medical Clinics	special	Whitman	Hospital District
+special:0750	South Beach Ambulance Services	special	Grays Harbor	Emergency Management Service
+special:0756	Aging and Adult Care of Central Washington	special	Douglas	Area Agency on Aging
+special:0760	Meydenbauer Center	special	King	Public Development Authority
+special:0761	Port of Skagit County Industrial Development Corporation	special	Skagit	Industrial Development Corporation
+special:0763	Yakima Valley Office of Emergency Management	special	Yakima	Emergency Management Service
+special:0767	Pierce County Community Development Corporation	special	Pierce	Public Development Authority
+special:0768	Benton County Emergency Services	special	Benton	Emergency Management Service
+special:0770	Link Transit	special	Chelan	Transportation Authority
+special:0774	Washington Counties Risk Pool	special	Thurston	Risk Pool
+special:0775	Washington Counties Insurance Fund	special	Thurston	Miscellaneous
+special:0777	Columbia Basin Hydropower	special	Grant	Irrigation and Reclamation District
+special:0778	North Country Emergency Medical Services District	special	Clark	Emergency Management Service
+special:0779	Spokane Public Facilities District	special	Spokane	Public Facilities District
+special:0781	Smith Canyon Irrigation District	special	Franklin	Irrigation and Reclamation District
+special:0782	Association of Washington Cities Risk Management Service Agency	special	Thurston	Risk Pool
+special:0783	Cowlitz Transit Authority	special	Cowlitz	Transportation Authority
+special:0785	Museum Development Authority of Seattle	special	King	Public Development Authority
+special:0788	Tanglewilde Park and Recreation District No. 1	special	Thurston	Park and Recreation District
+special:0794	Conservation and Renewable Energy System	special	Franklin	Public Utility District
+special:0805	Northshore Park and Recreation Service Area	special	King	Park and Recreation District
+special:0811	Coulee Medical Center	special	Grant	Hospital District
+special:0815	Joint City of Republic-Ferry County Housing Authority	special	Ferry	Housing Authority
+special:0817	North Sound Behavioral Health Administrative Services Organization	special	Skagit	Behavioral Health Organization
+special:0824	Joint Fire Protection District-Ferry County 3/Stevens County 8	special	Ferry	Fire Protection District
+special:0826	Greater Columbia Behavioral Health, LLC	special	Benton	Behavioral Health Organization
+special:0828	Tri-City Metro Task Force	special	Franklin	Miscellaneous
+special:0832	Sacheen Lake Water and Sewer District	special	Pend Oreille	Water/Sewer District
+special:0833	Juniper Beach Water District	special	Island	Water/Sewer District
+special:0835	Trust Board of Ebey's Landing National Historical Reserve	special	Island	Miscellaneous
+special:0837	Port of Grandview	special	Yakima	Port/Airport District
+special:0841	Lincoln County Park and Recreation District No. 3	special	Lincoln	Park and Recreation District
+special:0854	Benton County Noxious Weed Control Board	special	Benton	Mosquito/Pest/Weed District
+special:0856	Grant County Fire Protection District No. 15	special	Grant	Fire Protection District
+special:0859	Skamania County Fire Protection District No. 6	special	Skamania	Fire Protection District
+special:0860	Saratoga Water District	special	Island	Water/Sewer District
+special:0862	Franklin County Emergency Management	special	Franklin	Emergency Management Service
+special:0863	Benton-Franklin Council of Governments	special	Benton	Regional Planning Council
+special:0867	Cowlitz-Wahkiakum Council of Governments	special	Cowlitz	Regional Planning Council
+special:0870	Grays Harbor Council of Governments	special	Grays Harbor	Regional Planning Council
+special:0874	Puget Sound Regional Council	special	King	Regional Planning Council
+special:0875	Southwest Washington Regional Transportation Council	special	Clark	Regional Planning Council
+special:0881	Tri-County Economic Development District	special	Stevens	Industrial Development Corporation
+special:0882	Thurston Regional Planning Council	special	Thurston	Regional Planning Council
+special:0883	Whatcom Council of Governments	special	Whatcom	Regional Planning Council
+special:0884	Benton County Dike District No. 1	special	Benton	Diking/Drainage District
+special:0887	Clark County Drainage District No. 2	special	Clark	Diking/Drainage District
+special:0895	Clark County Diking Improvement District No. 14	special	Clark	Diking/Drainage District
+special:0896	Cowlitz County Consolidated Diking Improvement District No. 1	special	Cowlitz	Diking/Drainage District
+special:0897	Consolidated Diking Improvement District No. 2 of Cowlitz County	special	Cowlitz	Diking/Drainage District
+special:0898	Consolidated Diking Improvement District No. 3 of Cowlitz County	special	Cowlitz	Diking/Drainage District
+special:0899	Drainage Improvement District No. 1 of Cowlitz County	special	Cowlitz	Diking/Drainage District
+special:0900	Cowlitz County Diking Improvement  District No. 15	special	Cowlitz	Diking/Drainage District
+special:0901	Jefferson County Park and Recreation District No. 1	special	Jefferson	Park and Recreation District
+special:0902	Grays Harbor County Drainage District No. 2	special	Grays Harbor	Diking/Drainage District
+special:0903	North Pacific County Emergency Medical Services District No. 1	special	Pacific	Emergency Management Service
+special:0905	Island County Diking District No. 1	special	Island	Diking/Drainage District
+special:0906	Island County Diking District No. 2	special	Island	Diking/Drainage District
+special:0907	Island County Diking District No. 3	special	Island	Diking/Drainage District
+special:0908	Island County Diking District No. 4	special	Island	Diking/Drainage District
+special:0913	Island County Drainage District No. 5	special	Island	Diking/Drainage District
+special:0914	Island County Drainage District No. 6	special	Island	Diking/Drainage District
+special:0916	King County Drainage District No. 1	special	King	Diking/Drainage District
+special:0917	King County Drainage District No. 2	special	King	Diking/Drainage District
+special:0919	King County Drainage District No. 5	special	King	Diking/Drainage District
+special:0920	King County Drainage District No. 6	special	King	Diking/Drainage District
+special:0921	King County Drainage District No. 7	special	King	Diking/Drainage District
+special:0924	Naches Union Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:0926	Cowlitz County Mosquito Control District	special	Cowlitz	Mosquito/Pest/Weed District
+special:0927	Klickitat County Drainage District No. 1	special	Klickitat	Diking/Drainage District
+special:0933	Pacific County Dike District No. 3	special	Pacific	Diking/Drainage District
+special:0936	Pacific County Drainage District No. 1	special	Pacific	Diking/Drainage District
+special:0939	Pend Oreille County Dike District No. 2	special	Pend Oreille	Diking/Drainage District
+special:0940	Pierce County Drainage District No. 10	special	Pierce	Diking/Drainage District
+special:0942	Pierce County Drainage District No. 13	special	Pierce	Diking/Drainage District
+special:0943	Pierce County Drainage District No. 14	special	Pierce	Diking/Drainage District
+special:0944	Pierce County Drainage District No. 19	special	Pierce	Diking/Drainage District
+special:0945	Pierce County Drainage District No. 21	special	Pierce	Diking/Drainage District
+special:0946	Pierce County Drainage District No. 23	special	Pierce	Diking/Drainage District
+special:0948	Pierce County Drainage District No. 25	special	Pierce	Diking/Drainage District
+special:0949	Pierce County Drainage District No. 26	special	Pierce	Diking/Drainage District
+special:0950	Skagit County Dike District No. 1	special	Skagit	Diking/Drainage District
+special:0951	ICOM 911	special	Island	Emergency Management Service
+special:0952	Skagit County Dike District No. 3	special	Skagit	Diking/Drainage District
+special:0953	Skagit County Dike District No. 4	special	Skagit	Diking/Drainage District
+special:0954	Skagit County Dike District No. 5	special	Skagit	Diking/Drainage District
+special:0956	Skagit County Dike District No. 9	special	Skagit	Diking/Drainage District
+special:0957	Skagit County Dike District No. 12	special	Skagit	Diking/Drainage District
+special:0958	Admirals Cove Water District	special	Island	Water/Sewer District
+special:0961	Skagit County Dike District No. 17	special	Skagit	Diking/Drainage District
+special:0963	Skagit County Dike District No. 19	special	Skagit	Diking/Drainage District
+special:0964	Skagit County Dike District No. 20	special	Skagit	Diking/Drainage District
+special:0966	Skagit County Drainage District No. 14	special	Skagit	Diking/Drainage District
+special:0967	Skagit County Drainage District No. 15	special	Skagit	Diking/Drainage District
+special:0968	Skagit County Drainage District No. 16	special	Skagit	Diking/Drainage District
+special:0969	Skagit County Drainage District No. 17	special	Skagit	Diking/Drainage District
+special:0970	Skagit County Drainage District No. 18	special	Skagit	Diking/Drainage District
+special:0971	Skagit County Drainage District No. 19	special	Skagit	Diking/Drainage District
+special:0972	Skagit County Drainage District No. 21	special	Skagit	Diking/Drainage District
+special:0973	Skagit County Drainage District No. 22	special	Skagit	Diking/Drainage District
+special:0975	Snohomish County Dike Improvement District No. 1	special	Snohomish	Diking/Drainage District
+special:0976	Snohomish County Diking District No. 2	special	Snohomish	Diking/Drainage District
+special:0977	Snohomish County Diking District No. 3	special	Snohomish	Diking/Drainage District
+special:0978	Snohomish County Diking District No. 4	special	Snohomish	Diking/Drainage District
+special:0979	Diking Improvement District No. 5 of Snohomish County	special	Snohomish	Diking/Drainage District
+special:0987	Sound Transit	special	King	Transportation Authority
+special:0988	Snohomish County Drainage Improvement District No. 13	special	Snohomish	Diking/Drainage District
+special:0989	Snohomish County Dike and Drainage Improvement District No. 7	special	Snohomish	Diking/Drainage District
+special:0993	Chambers Drainage District	special	Thurston	Diking/Drainage District
+special:0994	Hopkins Drainage District No. 2	special	Thurston	Diking/Drainage District
+special:0999	Consolidated Diking District No. 1 of Wahkiakum County	special	Wahkiakum	Diking/Drainage District
+special:1000	Wahkiakum County Dike Improvement District No. 4	special	Wahkiakum	Diking/Drainage District
+special:1001	Wahkiakum County Dike District No. 5	special	Wahkiakum	Diking/Drainage District
+special:1002	Whatcom County Diking District No. 1	special	Whatcom	Diking/Drainage District
+special:1003	Whatcom County Drainage District No. 2	special	Whatcom	Diking/Drainage District
+special:1004	Whatcom County Drainage District No. 3	special	Whatcom	Diking/Drainage District
+special:1005	Whatcom County Drainage Improvement District No. 1	special	Whatcom	Diking/Drainage District
+special:1006	Whatcom County Drainage Improvement District No. 5	special	Whatcom	Diking/Drainage District
+special:1007	Whatcom County Drainage Improvement District No. 6	special	Whatcom	Diking/Drainage District
+special:1008	Whatcom County Drainage Improvement District No. 7	special	Whatcom	Diking/Drainage District
+special:1009	Butler Drainage District	special	Whatcom	Diking/Drainage District
+special:1011	South Naches Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1013	Whatcom County Consolidated Drainage District No. 20	special	Whatcom	Diking/Drainage District
+special:1014	Whatcom County Consolidated Drainage District No. 21	special	Whatcom	Diking/Drainage District
+special:1016	Methow Valley Rural Emergency Medical Services	special	Okanogan	Emergency Management Service
+special:1017	Yakima County Diking District No. 1	special	Yakima	Diking/Drainage District
+special:1018	Yakima County Dike District No. 3	special	Yakima	Diking/Drainage District
+special:1019	Yakima County Dike District No. 4	special	Yakima	Diking/Drainage District
+special:1020	Yakima County Dike District No. 5	special	Yakima	Diking/Drainage District
+special:1022	Benton Clean Air Agency	special	Benton	Air Pollution District
+special:1023	Southwest Clean Air Agency	special	Clark	Air Pollution District
+special:1024	Puget Sound Clean Air Agency	special	King	Air Pollution District
+special:1025	Northwest Clean Air Agency	special	Skagit	Air Pollution District
+special:1026	Spokane Regional Clean Air Agency	special	Spokane	Air Pollution District
+special:1027	Olympic Region Clean Air Agency	special	Thurston	Air Pollution District
+special:1028	Yakima Regional Clean Air Agency	special	Yakima	Air Pollution District
+special:1029	Adams County Fire Protection District No. 1	special	Adams	Fire Protection District
+special:1030	Adams County Fire Protection District No. 2	special	Adams	Fire Protection District
+special:1032	Adams County Fire Protection District No. 4	special	Adams	Fire Protection District
+special:1033	Adams County Fire Protection District No. 5	special	Adams	Fire Protection District
+special:1034	Adams County Fire Protection District No. 6	special	Adams	Fire Protection District
+special:1035	Adams County Fire Protection District No. 7	special	Adams	Fire Protection District
+special:1036	Asotin County Fire Protection District No. 1	special	Asotin	Fire Protection District
+special:1037	Benton County Fire Protection District No. 1	special	Benton	Fire Protection District
+special:1038	Benton County Fire Protection District No. 2	special	Benton	Fire Protection District
+special:1040	Benton County Fire Protection District No. 4	special	Benton	Fire Protection District
+special:1041	Benton County Fire Protection District No. 5	special	Benton	Fire Protection District
+special:1042	Chelan County Fire Protection District No. 1	special	Chelan	Fire Protection District
+special:1044	Chelan County Fire Protection District No. 3	special	Chelan	Fire Protection District
+special:1045	Chelan County Fire Protection District No. 5	special	Chelan	Fire Protection District
+special:1046	Chelan County Fire Protection District No. 6	special	Chelan	Fire Protection District
+special:1047	Chelan Fire and Rescue	special	Chelan	Fire Protection District
+special:1048	Chelan County Fire Protection District No. 8	special	Chelan	Fire Protection District
+special:1049	Clallam County Fire Protection District No. 1	special	Clallam	Fire Protection District
+special:1050	Clallam County Fire Protection District No. 2	special	Clallam	Fire Protection District
+special:1051	Clallam County Fire Protection District No. 3	special	Clallam	Fire Protection District
+special:1052	Clallam County Fire Protection District No. 4	special	Clallam	Fire Protection District
+special:1053	Clallam County Fire Protection District No. 5	special	Clallam	Fire Protection District
+special:1055	Clark County Fire Protection District No. 2	special	Clark	Fire Protection District
+special:1056	Clark County Fire Protection District No. 3	special	Clark	Fire Protection District
+special:1058	Clark County Fire Protection District No. 5	special	Clark	Fire Protection District
+special:1059	Clark County Fire Protection District No. 6	special	Clark	Fire Protection District
+special:1060	East County Fire and Rescue	special	Clark	Fire Protection District
+special:1061	Clark County Fire Protection District No. 10	special	Clark	Fire Protection District
+special:1064	Clark County Fire Protection District No. 13	special	Clark	Fire Protection District
+special:1065	Columbia County Fire Protection District No. 1	special	Columbia	Fire Protection District
+special:1066	Columbia County Fire Protection District No. 2	special	Columbia	Fire Protection District
+special:1067	Columbia County Fire Protection District No. 3	special	Columbia	Fire Protection District
+special:1068	Cowlitz County Fire Protection District No. 1	special	Cowlitz	Fire Protection District
+special:1069	Cowlitz 2 Fire and Rescue	special	Cowlitz	Fire Protection District
+special:1070	Cowlitz County Fire Protection District No. 3	special	Cowlitz	Fire Protection District
+special:1072	Cowlitz County Fire Protection District No. 5	special	Cowlitz	Fire Protection District
+special:1073	Cowlitz County Fire Protection District No. 6	special	Cowlitz	Fire Protection District
+special:1074	Douglas County Fire Protection District No. 1	special	Douglas	Fire Protection District
+special:1075	Douglas County Fire Protection District No. 2	special	Douglas	Fire Protection District
+special:1076	Douglas County Fire Protection District No. 3	special	Douglas	Fire Protection District
+special:1077	Douglas County Fire Protection District No. 4	special	Douglas	Fire Protection District
+special:1078	Douglas County Fire Protection District No. 5	special	Douglas	Fire Protection District
+special:1082	Ferry County / Okanogan Fire Protection District No. 14	special	Ferry	Fire Protection District
+special:1083	Franklin County Fire Protection District No. 1	special	Franklin	Fire Protection District
+special:1084	Franklin County Fire Protection District No. 2	special	Franklin	Fire Protection District
+special:1085	Franklin County Fire Protection District No. 3	special	Franklin	Fire Protection District
+special:1086	Franklin County Fire Protection District No. 4	special	Franklin	Fire Protection District
+special:1087	Franklin County Fire Protection District No. 5	special	Franklin	Fire Protection District
+special:1088	Garfield County Fire Protection District No. 1	special	Garfield	Fire Protection District
+special:1089	Grant County Fire Protection District No. 3	special	Grant	Fire Protection District
+special:1090	Grant County Fire Protection District No. 4	special	Grant	Fire Protection District
+special:1091	Grant County Fire Protection District No. 5	special	Grant	Fire Protection District
+special:1092	Grant County Fire Protection District No. 6	special	Grant	Fire Protection District
+special:1093	Grant County Fire Protection District No. 7	special	Grant	Fire Protection District
+special:1094	Grant County Fire Protection District No. 8	special	Grant	Fire Protection District
+special:1095	Grant County Fire Protection District No. 10	special	Grant	Fire Protection District
+special:1096	Grant County Fire Protection District No. 11	special	Grant	Fire Protection District
+special:1097	Grant County Fire Protection District No. 12	special	Grant	Fire Protection District
+special:1098	Grant County Fire Protection District No. 13	special	Grant	Fire Protection District
+special:1099	Grant County Fire Protection District No. 14	special	Grant	Fire Protection District
+special:1100	Grays Harbor County Fire Protection District No. 1	special	Grays Harbor	Fire Protection District
+special:1101	Grays Harbor County Fire Protection District No. 2	special	Grays Harbor	Fire Protection District
+special:1102	Grays Harbor County Fire Protection District No. 3	special	Grays Harbor	Fire Protection District
+special:1103	Grays Harbor County Fire Protection District No. 4	special	Grays Harbor	Fire Protection District
+special:1104	Grays Harbor County Fire Protection District No. 5	special	Grays Harbor	Fire Protection District
+special:1105	Grays Harbor County Fire Protection District No. 6	special	Grays Harbor	Fire Protection District
+special:1106	Grays Harbor County Fire Protection District No. 7	special	Grays Harbor	Fire Protection District
+special:1107	Grays Harbor County Fire Protection District No. 8	special	Grays Harbor	Fire Protection District
+special:1109	Grant County Airport District No. 1	special	Grant	Port/Airport District
+special:1113	Camano Island Fire and Rescue	special	Island	Fire Protection District
+special:1114	North Whidbey Fire and Rescue	special	Island	Fire Protection District
+special:1115	South Whidbey Fire/EMS	special	Island	Fire Protection District
+special:1117	Central Whidbey Island Fire and Rescue	special	Island	Fire Protection District
+special:1119	East Jefferson Fire Rescue	special	Jefferson	Fire Protection District
+special:1120	Quilcene Fire Rescue	special	Jefferson	Fire Protection District
+special:1121	Port Ludlow Fire & Rescue	special	Jefferson	Fire Protection District
+special:1122	Jefferson County Fire Protection District No. 4	special	Jefferson	Fire Protection District
+special:1123	Jefferson County Fire Protection District No. 5	special	Jefferson	Fire Protection District
+special:1125	King County Fire Protection District No. 2	special	King	Fire Protection District
+special:1126	Shoreline Fire Department	special	King	Fire Protection District
+special:1132	Oroville Rural Emergency Medical Services District	special	Okanogan	Emergency Management Service
+special:1133	Whatcom County Diking District No. 2	special	Whatcom	Diking/Drainage District
+special:1134	Island Rec	special	San Juan	Park and Recreation District
+special:1136	Schools Insurance Association of Washington	special	Grant	Risk Pool
+special:1137	Grant Transit Authority	special	Grant	Transportation Authority
+special:1138	Stevens County Fire Protection District No. 9	special	Stevens	Fire Protection District
+special:1139	Stevens County Fire Protection District No. 10	special	Stevens	Fire Protection District
+special:1140	Lenora Sewer District	special	Pend Oreille	Water/Sewer District
+special:1141	Valley Water District	special	Pierce	Water/Sewer District
+special:1143	Darrington Rural Partial County Library District	special	Snohomish	Library District
+special:1144	Willapa Harbor Hospital	special	Pacific	Hospital District
+special:1145	Ocean Beach Health	special	Pacific	Hospital District
+special:1146	Housing Authority of Okanogan County	special	Okanogan	Housing Authority
+special:1148	KITTCOM	special	Kittitas	Emergency Management Service
+special:1149	Ellensburg Business Development Authority	special	Kittitas	Public Development Authority
+special:1150	Clear Lake Water District	special	Pierce	Water/Sewer District
+special:1151	Elkhorn Water District	special	Pierce	Water/Sewer District
+special:1152	Kopachuck Ridge Estates Water District	special	Pierce	Water/Sewer District
+special:1154	Wollochet Harbor Sewer District	special	Pierce	Water/Sewer District
+special:1156	Washington State Major League Baseball Stadium Public Facilities District	special	King	Public Facilities District
+special:1157	Malaga Water District	special	Chelan	Water/Sewer District
+special:1158	Douglas County Cemetery District No. 3	special	Douglas	Cemetery District
+special:1159	Douglas County Fire Protection District No. 8	special	Douglas	Fire Protection District
+special:1161	Douglas County Public Hospital District No. 2	special	Douglas	Hospital District
+special:1162	Central Kitsap Fire and Rescue	special	Kitsap	Fire Protection District
+special:1163	Bainbridge Island Fire Department	special	Kitsap	Fire Protection District
+special:1166	Mansfield Hospital	special	Douglas	Hospital District
+special:1168	South Kitsap Fire and Rescue	special	Kitsap	Fire Protection District
+special:1173	Newman Lake Flood Control Zone District No 1	special	Spokane	Flood Control District
+special:1176	Strathview Water District No. 16	special	Spokane	Water/Sewer District
+special:1179	Stevens County Rural Library District	special	Stevens	Library District
+special:1180	Kittitas County Fire Protection District No. 1	special	Kittitas	Fire Protection District
+special:1181	Kittitas County Fire Protection District No. 2	special	Kittitas	Fire Protection District
+special:1182	Kittitas County Fire Protection District No. 3	special	Kittitas	Fire Protection District
+special:1183	Kittitas County Fire Protection District No. 4	special	Kittitas	Fire Protection District
+special:1184	Snoqualmie Pass Fire & Rescue	special	Kittitas	Fire Protection District
+special:1185	Klickitat County Fire Protection District No. 1	special	Klickitat	Fire Protection District
+special:1186	Klickitat County Fire Protection District No. 2	special	Klickitat	Fire Protection District
+special:1187	Klickitat County Fire Protection District 3	special	Klickitat	Fire Protection District
+special:1188	Klickitat County Fire Protection District No. 4	special	Klickitat	Fire Protection District
+special:1189	Klickitat County Fire Protection District No. 5	special	Klickitat	Fire Protection District
+special:1190	Klickitat County Fire Protection District No. 6	special	Klickitat	Fire Protection District
+special:1191	Klickitat County Fire Protection District No. 7	special	Klickitat	Fire Protection District
+special:1192	Klickitat County Fire Protection District No. 8	special	Klickitat	Fire Protection District
+special:1193	Klickitat County Fire Protection District No. 9	special	Klickitat	Fire Protection District
+special:1195	Timberlands Regional Support Network	special	Wahkiakum	Behavioral Health Organization
+special:1196	Washington State Public Stadium Authority	special	King	Stadium Authority
+special:1197	Lewis County Fire Protection District No. 1	special	Lewis	Fire Protection District
+special:1198	Lewis County Fire Protection District No. 2	special	Lewis	Fire Protection District
+special:1199	Lewis County Fire Protection District No. 3	special	Lewis	Fire Protection District
+special:1200	Lewis County Fire Protection District No. 4	special	Lewis	Fire Protection District
+special:1201	Lewis County Fire Protection District No. 5	special	Lewis	Fire Protection District
+special:1202	Lewis County Fire Protection District No. 6	special	Lewis	Fire Protection District
+special:1203	Lewis County Fire Protection District No. 7	special	Lewis	Fire Protection District
+special:1204	Lewis County Fire Protection District No. 8	special	Lewis	Fire Protection District
+special:1205	Lewis County Fire Protection District No. 9	special	Lewis	Fire Protection District
+special:1206	Lewis County Fire Protection District No. 10	special	Lewis	Fire Protection District
+special:1207	Lewis County Fire Protection District No. 11	special	Lewis	Fire Protection District
+special:1209	Lewis County Fire Protection District No. 13	special	Lewis	Fire Protection District
+special:1210	Lewis County Fire Protection District No. 14	special	Lewis	Fire Protection District
+special:1211	Winlock Fire Department	special	Lewis	Fire Protection District
+special:1212	Lewis County Fire Protection District No. 16	special	Lewis	Fire Protection District
+special:1213	Lewis County Fire Protection District No. 17	special	Lewis	Fire Protection District
+special:1214	Lewis County Fire Protection District No. 18	special	Lewis	Fire Protection District
+special:1215	Lincoln County Fire Protection District No. 1	special	Lincoln	Fire Protection District
+special:1216	Adams/Lincoln County Fire Protection District No. 3	special	Lincoln	Fire Protection District
+special:1217	Lincoln County Fire Protection District No. 4	special	Lincoln	Fire Protection District
+special:1218	Lincoln County Fire Protection District No. 5	special	Lincoln	Fire Protection District
+special:1219	Lincoln County Fire Protection District No. 6	special	Lincoln	Fire Protection District
+special:1220	Lincoln County Fire Protection District No. 7	special	Lincoln	Fire Protection District
+special:1221	Lincoln County Fire Protection District No. 8	special	Lincoln	Fire Protection District
+special:1222	Lincoln County Fire Protection District No. 9	special	Lincoln	Fire Protection District
+special:1223	Mason County Fire Protection District No. 1	special	Mason	Fire Protection District
+special:1225	Mason County Fire Protection District No. 3	special	Mason	Fire Protection District
+special:1226	Mason County Fire Protection District No. 4	special	Mason	Fire Protection District
+special:1227	Central Mason Fire and EMS	special	Mason	Fire Protection District
+special:1228	Mason County Fire Protection District No. 6	special	Mason	Fire Protection District
+special:1230	Mason County Fire Protection District No. 9	special	Mason	Fire Protection District
+special:1231	Mason County Fire Protection District No. 11	special	Mason	Fire Protection District
+special:1232	Mason County Fire Protection District No. 12	special	Mason	Fire Protection District
+special:1233	Mason County Fire Protection District No. 13	special	Mason	Fire Protection District
+special:1234	Okanogan County Fire Protection District No. 1	special	Okanogan	Fire Protection District
+special:1235	Okanogan County Fire Protection District No. 2	special	Okanogan	Fire Protection District
+special:1236	Okanogan County Fire Protection District No. 3	special	Okanogan	Fire Protection District
+special:1237	Okanogan County Fire Protection District No. 4	special	Okanogan	Fire Protection District
+special:1238	Douglas/Okanogan County Fire District No. 15	special	Okanogan	Fire Protection District
+special:1239	Okanogan County Fire Protection District No. 6	special	Okanogan	Fire Protection District
+special:1240	Okanogan County Fire Protection District No. 7	special	Okanogan	Fire Protection District
+special:1241	Okanogan County Fire Protection District No. 8	special	Okanogan	Fire Protection District
+special:1242	Okanogan County Fire Protection District No. 9	special	Okanogan	Fire Protection District
+special:1243	Highland Water District	special	Snohomish	Water/Sewer District
+special:1244	Pacific County Fire Protection District No. 1	special	Pacific	Fire Protection District
+special:1245	Pacific County Fire Protection District No. 2	special	Pacific	Fire Protection District
+special:1246	Pacific County Fire Protection District No. 3	special	Pacific	Fire Protection District
+special:1247	Pacific County Fire Protection District No. 4	special	Pacific	Fire Protection District
+special:1248	Pacific County Fire Protection District No. 5	special	Pacific	Fire Protection District
+special:1249	Pacific County Fire Protection District No. 6	special	Pacific	Fire Protection District
+special:1251	Pend Oreille County Fire Protection District No. 2	special	Pend Oreille	Fire Protection District
+special:1252	South Pend Oreille Fire and Rescue	special	Pend Oreille	Fire Protection District
+special:1255	West Pierce Fire and Rescue	special	Pierce	Fire Protection District
+special:1257	Gig Harbor Fire & Medic One	special	Pierce	Fire Protection District
+special:1258	Central Pierce Fire & Rescue	special	Pierce	Fire Protection District
+special:1263	Spokane Aquifer Joint Board	special	Spokane	Irrigation and Reclamation District
+special:1265	Foss Waterway Development Authority	special	Pierce	Public Development Authority
+special:1267	Roza-Sunnyside Board of Joint Control	special	Yakima	Irrigation and Reclamation District
+special:1269	Sunnyside Division Board of Control	special	Yakima	Irrigation and Reclamation District
+special:1271	Downtown Redevelopment Authority	special	Clark	Public Development Authority
+special:1273	Issaquah Library Capital Facility Area	special	King	Library District
+special:1274	Redmond Library Capital Facility Area	special	King	Library District
+special:1275	Washington Counties Risk Group	special	Grant	Risk Pool
+special:1277	Orcas Island Fire & Rescue	special	San Juan	Fire Protection District
+special:1278	San Juan County Fire Protection District No. 3	special	San Juan	Fire Protection District
+special:1279	San Juan County Fire Protection District No. 4	special	San Juan	Fire Protection District
+special:1280	San Juan County Fire Protection District No. 5	special	San Juan	Fire Protection District
+special:1281	Skagit County Fire Protection District No. 1	special	Skagit	Fire Protection District
+special:1282	Skagit County Fire Protection District No. 2	special	Skagit	Fire Protection District
+special:1283	Skagit County Fire Protection District No. 3	special	Skagit	Fire Protection District
+special:1284	Skagit County Fire Protection District No. 4	special	Skagit	Fire Protection District
+special:1285	Skagit County Fire Protection District No. 5	special	Skagit	Fire Protection District
+special:1286	Skagit County Fire Protection District No. 6	special	Skagit	Fire Protection District
+special:1287	Skagit County Fire Protection District No. 8	special	Skagit	Fire Protection District
+special:1288	Big Lake Fire Department	special	Skagit	Fire Protection District
+special:1289	Chippewa Water and Sewer District	special	Pend Oreille	Water/Sewer District
+special:1291	Eastside Fire & Rescue	special	King	Fire Protection District
+special:1292	Royal City Hospital District	special	Grant	Hospital District
+special:1294	Lynden Regional Park and Recreation District	special	Whatcom	Park and Recreation District
+special:1295	Skagit 911	special	Skagit	Emergency Management Service
+special:1296	Granite Falls Library Capital Facility Area	special	Snohomish	Library District
+special:1297	Snohomish County Fire One	special	Snohomish	Fire Protection District
+special:1299	Skamania County Fire One	special	Skamania	Fire Protection District
+special:1300	Skamania County Fire Protection District No. 2	special	Skamania	Fire Protection District
+special:1301	Skamania County Fire Protection District No. 3	special	Skamania	Fire Protection District
+special:1304	Monroe Fire District	special	Snohomish	Fire Protection District
+special:1305	Snohomish County Fire Protection District No. 4	special	Snohomish	Fire Protection District
+special:1306	Snohomish County Fire Protection District No. 5	special	Snohomish	Fire Protection District
+special:1307	Snohomish Regional Fire and Rescue	special	Snohomish	Fire Protection District
+special:1308	Lake Stevens Fire District	special	Snohomish	Fire Protection District
+special:1310	Snohomish County Emergency Radio System	special	Snohomish	Emergency Management Service
+special:1311	Adams County Parks and Recreation District No. 4	special	Adams	Park and Recreation District
+special:1312	Housing Authority of Brewster	special	Okanogan	Housing Authority
+special:1313	Oroville Housing Authority	special	Okanogan	Housing Authority
+special:1315	Greater Bar Water District	special	Douglas	Water/Sewer District
+special:1326	Spokane Valley Fire Department	special	Spokane	Fire Protection District
+special:1327	Spokane County Fire Protection District No. 2	special	Spokane	Fire Protection District
+special:1328	Spokane County Fire Protection District No. 3	special	Spokane	Fire Protection District
+special:1329	Spokane County Fire Protection District No. 4	special	Spokane	Fire Protection District
+special:1330	Spokane County Fire Protection District No. 5	special	Spokane	Fire Protection District
+special:1332	Spokane County Fire Protection District No. 8	special	Spokane	Fire Protection District
+special:1333	Spokane County Fire Protection District No. 9	special	Spokane	Fire Protection District
+special:1338	Stevens County Fire Protection District No. 1	special	Stevens	Fire Protection District
+special:1339	Stevens County Fire Protection District No. 2	special	Stevens	Fire Protection District
+special:1340	Stevens County Fire Protection District No. 3	special	Stevens	Fire Protection District
+special:1341	Stevens County Fire Protection District No. 4	special	Stevens	Fire Protection District
+special:1342	Stevens County Fire Protection District No. 5	special	Stevens	Fire Protection District
+special:1343	Stevens County Fire Protection District No. 6	special	Stevens	Fire Protection District
+special:1344	Thurston County Fire Protection District No. 1	special	Thurston	Fire Protection District
+special:1346	Lacey Fire District 3	special	Thurston	Fire Protection District
+special:1348	Black Lake Fire Department	special	Thurston	Fire Protection District
+special:1349	East Olympia Fire Department	special	Thurston	Fire Protection District
+special:1351	South Bay Fire Department	special	Thurston	Fire Protection District
+special:1352	McLane Fire Department	special	Thurston	Fire Protection District
+special:1361	Wahkiakum County Fire Protection District No. 1	special	Wahkiakum	Fire Protection District
+special:1362	Wahkiakum County Fire Protection District No. 2	special	Wahkiakum	Fire Protection District
+special:1363	Wahkiakum County Fire Protection District No. 3	special	Wahkiakum	Fire Protection District
+special:1364	Wahkiakum County Fire Protection District No. 4	special	Wahkiakum	Fire Protection District
+special:1365	Walla Walla County Fire Protection District No. 1	special	Walla Walla	Fire Protection District
+special:1366	Joint Fire Protection District No 2	special	Walla Walla	Fire Protection District
+special:1367	Walla Walla County Fire Protection District No. 3	special	Walla Walla	Fire Protection District
+special:1368	Walla Walla County Fire Protection District No. 4	special	Walla Walla	Fire Protection District
+special:1369	Walla Walla County Fire Protection District No. 5	special	Walla Walla	Fire Protection District
+special:1370	Walla Walla County Fire Protection District No. 6	special	Walla Walla	Fire Protection District
+special:1371	Walla Walla County Fire Protection District No. 7	special	Walla Walla	Fire Protection District
+special:1372	Walla Walla County Fire Protection District No. 8	special	Walla Walla	Fire Protection District
+special:1373	Whatcom County Fire Protection District No. 1	special	Whatcom	Fire Protection District
+special:1376	Whatcom County Fire Protection District No. 4	special	Whatcom	Fire Protection District
+special:1377	Whatcom County Fire Protection District No. 5	special	Whatcom	Fire Protection District
+special:1379	Whatcom County Fire Protection District No. 7	special	Whatcom	Fire Protection District
+special:1380	Whatcom County Fire Protection District No. 8	special	Whatcom	Fire Protection District
+special:1391	Whitman County Fire Protection District No. 1	special	Whitman	Fire Protection District
+special:1392	Whitman County Fire Protection District No. 2	special	Whitman	Fire Protection District
+special:1393	Whitman County Fire Protection District No. 3	special	Whitman	Fire Protection District
+special:1394	Whitman County Fire Protection District No. 4	special	Whitman	Fire Protection District
+special:1395	Whitman County Fire Protection District No. 5	special	Whitman	Fire Protection District
+special:1396	Whitman County Fire Protection District No. 6	special	Whitman	Fire Protection District
+special:1397	Whitman County Fire Protection District No. 7	special	Whitman	Fire Protection District
+special:1398	Whitman County Fire Protection District No. 8	special	Whitman	Fire Protection District
+special:1404	Yakima County Fire Protection District No. 1	special	Yakima	Fire Protection District
+special:1405	Yakima County Fire Protection District No. 2	special	Yakima	Fire Protection District
+special:1406	Yakima County Fire Protection District No. 3	special	Yakima	Fire Protection District
+special:1407	Yakima County Fire Protection District No. 4	special	Yakima	Fire Protection District
+special:1408	Yakima County Fire Protection District No. 5	special	Yakima	Fire Protection District
+special:1409	Yakima County Fire Protection District No. 6	special	Yakima	Fire Protection District
+special:1410	Yakima County Fire Protection District No. 7	special	Yakima	Fire Protection District
+special:1411	Yakima County Fire Protection District No. 9	special	Yakima	Fire Protection District
+special:1423	Riverside Flood Control District	special	Okanogan	Flood Control District
+special:1429	French Slough Flood Control District	special	Snohomish	Flood Control District
+special:1430	Marshland Flood Control District	special	Snohomish	Flood Control District
+special:1431	Grays River Flood Control District	special	Wahkiakum	Flood Control District
+special:1432	Waitsburg Coppei Flood Control District	special	Walla Walla	Flood Control District
+special:1437	Benton-Franklin Health District	special	Benton	Health District
+special:1438	Chelan-Douglas Health District	special	Douglas	Health District
+special:1442	Grant County Health District	special	Grant	Health District
+special:1444	Kitsap Public Health District	special	Kitsap	Health District
+special:1446	Snohomish Health District	special	Snohomish	Health District
+special:1447	Spokane Regional Health District	special	Spokane	Health District
+special:1450	Yakima Health District	special	Yakima	Health District
+special:1452	Kennewick Public Hospital District No 1	special	Benton	Hospital District
+special:1453	Prosser Memorial Health	special	Benton	Hospital District
+special:1454	Cascade Medical Center	special	Chelan	Hospital District
+special:1455	Lake Chelan Health	special	Chelan	Hospital District
+special:1456	Forks Community Hospital	special	Clallam	Hospital District
+special:1457	Olympic Medical Center	special	Clallam	Hospital District
+special:1458	Dayton General Hospital and Columbia County Health System	special	Columbia	Hospital District
+special:1459	Ferry County Emergency Medical Services District No. 1	special	Ferry	Emergency Management Service
+special:1460	Franklin County Public Hospital District No. 1	special	Franklin	Hospital District
+special:1461	Garfield County Memorial Hospital	special	Garfield	Hospital District
+special:1462	Samaritan Healthcare	special	Grant	Hospital District
+special:1463	Quincy Valley Medical Center	special	Grant	Hospital District
+special:1464	Columbia Basin Hospital	special	Grant	Hospital District
+special:1465	McKay Healthcare and Rehabilitation Center	special	Grant	Hospital District
+special:1466	WhidbeyHealth	special	Island	Hospital District
+special:1467	Jefferson County Public Hospital District No. 1	special	Jefferson	Hospital District
+special:1468	Jefferson Healthcare	special	Jefferson	Hospital District
+special:1469	Valley Medical Center	special	King	Hospital District
+special:1470	EvergreenHealth	special	King	Hospital District
+special:1472	Snoqualmie Valley Hospital	special	King	Hospital District
+special:1474	Kittitas Valley Healthcare	special	Kittitas	Hospital District
+special:1475	Kittitas County Public Hospital District No. 2	special	Kittitas	Hospital District
+special:1476	Klickitat Valley Health	special	Klickitat	Hospital District
+special:1477	Skyline Hospital	special	Klickitat	Hospital District
+special:1478	Odessa Memorial Healthcare Center	special	Lincoln	Hospital District
+special:1479	Lincoln Hospital	special	Lincoln	Hospital District
+special:1480	Mason Health	special	Mason	Hospital District
+special:1481	Three Rivers Hospital	special	Okanogan	Hospital District
+special:1482	Mid-Valley Hospital	special	Okanogan	Hospital District
+special:1483	North Valley Hospital	special	Okanogan	Hospital District
+special:1485	Newport Hospital and Health Services	special	Pend Oreille	Hospital District
+special:1486	Pend Oreille County Public Hospital District No. 2	special	Pend Oreille	Hospital District
+special:1487	Skagit Regional Health	special	Skagit	Hospital District
+special:1488	Island Health	special	Skagit	Hospital District
+special:1489	United General District 304	special	Skagit	Hospital District
+special:1490	Skamania County Public Hospital District No 1	special	Skamania	Hospital District
+special:1491	EvergreenHealth Monroe	special	Snohomish	Hospital District
+special:1493	Stilly Valley Health Connections	special	Snohomish	Hospital District
+special:1495	Housing Authority of the City of Othello	special	Adams	Housing Authority
+special:1496	Housing Authority of Asotin County	special	Asotin	Housing Authority
+special:1497	Housing Authority City of Kennewick	special	Benton	Housing Authority
+special:1499	Vancouver Housing Authority	special	Clark	Housing Authority
+special:1502	Housing Authority of the City of Kelso	special	Cowlitz	Housing Authority
+special:1503	Housing Authority of the City of Pasco and Franklin County	special	Franklin	Housing Authority
+special:1505	Housing Authority of Grant County	special	Grant	Housing Authority
+special:1506	Housing Authority of Grays Harbor County	special	Grays Harbor	Housing Authority
+special:1507	Housing Authority of Island County	special	Island	Housing Authority
+special:1508	Housing Authority of the City of Renton	special	King	Housing Authority
+special:1511	Housing Authority of the City of Seattle	special	King	Housing Authority
+special:1512	Housing Authority of the City of Bremerton	special	Kitsap	Housing Authority
+special:1513	Housing Authority of Kittitas County	special	Kittitas	Housing Authority
+special:1514	Housing Authority of the City of Tacoma	special	Pierce	Housing Authority
+special:1515	Anacortes Housing Authority	special	Skagit	Housing Authority
+special:1516	Sedro-Woolley Housing Authority	special	Skagit	Housing Authority
+special:1517	Housing Authority of the City of Everett	special	Snohomish	Housing Authority
+special:1518	Housing Authority of Snohomish County	special	Snohomish	Housing Authority
+special:1519	Spokane Housing Authority	special	Spokane	Housing Authority
+special:1520	Housing Authority of Thurston County	special	Thurston	Housing Authority
+special:1521	City of Walla Walla Housing Authority	special	Walla Walla	Housing Authority
+special:1522	Bellingham Housing Authority	special	Whatcom	Housing Authority
+special:1523	Sunnyside Housing Authority	special	Yakima	Housing Authority
+special:1536	East Columbia Basin Irrigation District	special	Adams	Irrigation and Reclamation District
+special:1537	Benton Irrigation District	special	Benton	Irrigation and Reclamation District
+special:1538	Columbia Irrigation District	special	Benton	Irrigation and Reclamation District
+special:1539	Columbia Water and Power Irrigation District	special	Benton	Irrigation and Reclamation District
+special:1541	Kennewick Irrigation District	special	Benton	Irrigation and Reclamation District
+special:1542	Kiona Irrigation District	special	Benton	Irrigation and Reclamation District
+special:1544	Badger Mountain Irrigation District	special	Benton	Irrigation and Reclamation District
+special:1545	Beehive Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1546	Chelan Falls Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1547	Chelan River Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1548	Entiat Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1549	Icicle Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1550	Isenhart Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1551	Millerdale Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1552	Peshastin Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1553	Stemilt Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1554	Wenatchee Chiwawa Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1555	Lake Chelan Reclamation District	special	Chelan	Irrigation and Reclamation District
+special:1557	Wenatchee Reclamation District	special	Chelan	Irrigation and Reclamation District
+special:1558	Wenatchee Heights Reclamation District	special	Chelan	Irrigation and Reclamation District
+special:1560	Lower Stemilt Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1561	Lower Squilchuck Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:1562	Agnew Irrigation District	special	Clallam	Irrigation and Reclamation District
+special:1563	Cline Irrigation District	special	Clallam	Irrigation and Reclamation District
+special:1564	Dungeness Irrigation District	special	Clallam	Irrigation and Reclamation District
+special:1565	Highland Irrigation District	special	Clallam	Irrigation and Reclamation District
+special:1566	Columbia County Hearn Irrigation District No. 2	special	Columbia	Irrigation and Reclamation District
+special:1567	West End Irrigation District	special	Columbia	Irrigation and Reclamation District
+special:1568	Bridgeport Irrigation District	special	Douglas	Irrigation and Reclamation District
+special:1569	Bridgeport Bar Irrigation District	special	Douglas	Irrigation and Reclamation District
+special:1570	Upper Columbia Irrigation District	special	Douglas	Irrigation and Reclamation District
+special:1571	Palisades Irrigation District	special	Douglas	Irrigation and Reclamation District
+special:1572	Franklin County Irrigation District No. 1	special	Franklin	Irrigation and Reclamation District
+special:1573	South Columbia Basin Irrigation District	special	Franklin	Irrigation and Reclamation District
+special:1574	Moses Lake Irrigation and Rehabilitation District	special	Grant	Irrigation and Reclamation District
+special:1575	Quincy-Columbia Basin Irrigation District	special	Grant	Irrigation and Reclamation District
+special:1576	Kittitas Reclamation District	special	Kittitas	Irrigation and Reclamation District
+special:1577	Cascade Irrigation District	special	Kittitas	Irrigation and Reclamation District
+special:1578	North Dalles Irrigation District	special	Klickitat	Irrigation and Reclamation District
+special:1579	White Salmon Irrigation District	special	Klickitat	Irrigation and Reclamation District
+special:1580	Aeneas Lake Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:1581	Alta Vista Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:1582	Brewster Flat Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:1583	Helensdale Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:1584	Methow Okanogan Reclamation District	special	Okanogan	Irrigation and Reclamation District
+special:1585	Methow Valley Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:1586	Okanogan Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:1587	Oroville-Tonasket Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:1588	Pateros Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:1589	Whitestone Reclamation District	special	Okanogan	Irrigation and Reclamation District
+special:1590	Wolf Creek Reclamation District	special	Okanogan	Irrigation and Reclamation District
+special:1592	Trentwood Irrigation District No. 3	special	Spokane	Irrigation and Reclamation District
+special:1593	Orchard Avenue Irrigation District No. 6	special	Spokane	Irrigation and Reclamation District
+special:1594	Carnhope Irrigation District No. 7	special	Spokane	Irrigation and Reclamation District
+special:1595	North Spokane Irrigation District No. 8	special	Spokane	Irrigation and Reclamation District
+special:1596	Vera Water and Power	special	Spokane	Irrigation and Reclamation District
+special:1597	Hutchinson Irrigation District No. 16	special	Spokane	Irrigation and Reclamation District
+special:1598	Pasadena Park Irrigation District No. 17	special	Spokane	Irrigation and Reclamation District
+special:1599	Model Irrigation District No. 18	special	Spokane	Irrigation and Reclamation District
+special:1600	Consolidated Irrigation District No. 19	special	Spokane	Irrigation and Reclamation District
+special:1601	Moab Irrigation District No. 20	special	Spokane	Irrigation and Reclamation District
+special:1602	Lowden Irrigation District No. 2	special	Walla Walla	Irrigation and Reclamation District
+special:1603	Blalock Irrigation District No. 3	special	Walla Walla	Irrigation and Reclamation District
+special:1604	Burbank Irrigation District	special	Walla Walla	Irrigation and Reclamation District
+special:1605	Westside Irrigation District	special	Walla Walla	Irrigation and Reclamation District
+special:1606	Eastside Irrigation District No. 6	special	Walla Walla	Irrigation and Reclamation District
+special:1607	Mud Creek Irrigation District No. 7	special	Walla Walla	Irrigation and Reclamation District
+special:1608	Artesia Irrigation District No. 8	special	Walla Walla	Irrigation and Reclamation District
+special:1609	Hydro Irrigation District No. 9	special	Walla Walla	Irrigation and Reclamation District
+special:1610	Blalock Orchard Irrigation District No. 10	special	Walla Walla	Irrigation and Reclamation District
+special:1611	Green Tank Irrigation District No. 11	special	Walla Walla	Irrigation and Reclamation District
+special:1612	Blalock Orchard Irrigation District No. 12	special	Walla Walla	Irrigation and Reclamation District
+special:1613	Gardena Irrigation District	special	Walla Walla	Irrigation and Reclamation District
+special:1614	Consolidated Irrigation District	special	Walla Walla	Irrigation and Reclamation District
+special:1615	Touchet Valley Irrigation District No. 16	special	Walla Walla	Irrigation and Reclamation District
+special:1617	Ahtanum Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1618	Buena Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1621	Naches-Selah Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1623	Roza Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1624	Selah-Moxee Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1626	Sunnyside Valley Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1627	Terrace Heights Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1628	Union Gap Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1629	Wenas Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1630	Yakama Reservation Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1631	Yakima-Tieton Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1632	Zillah Irrigation District	special	Yakima	Irrigation and Reclamation District
+special:1633	Asotin County Library District	special	Asotin	Library District
+special:1634	NCW Libraries	special	Chelan	Library District
+special:1636	North Olympic Library System	special	Clallam	Library District
+special:1637	Fort Vancouver Regional Library District	special	Clark	Library District
+special:1638	Mid-Columbia Library	special	Benton	Library District
+special:1639	King County Rural Library District	special	King	Library District
+special:1640	Kitsap Regional Library	special	Kitsap	Library District
+special:1641	Pierce County Library System	special	Pierce	Library District
+special:1642	Sno-Isle Regional Library	special	Snohomish	Library District
+special:1643	Spokane County Library District	special	Spokane	Library District
+special:1644	Timberland Regional Library	special	Thurston	Library District
+special:1645	Walla Walla County Rural Library District	special	Walla Walla	Library District
+special:1646	Whatcom County Library System	special	Whatcom	Library District
+special:1647	Whitman County Rural Library District	special	Whitman	Library District
+special:1648	Yakima Valley Libraries	special	Yakima	Library District
+special:1660	Parks Tacoma	special	Pierce	Park and Recreation District
+special:1661	Adams County Mosquito Control District	special	Adams	Mosquito/Pest/Weed District
+special:1662	Benton County Mosquito Control District	special	Benton	Mosquito/Pest/Weed District
+special:1663	Ferry County Curlew Mosquito Control District	special	Ferry	Mosquito/Pest/Weed District
+special:1664	Grant County Mosquito Control District No. 1	special	Grant	Mosquito/Pest/Weed District
+special:1665	Grant County Mosquito Control District No. 2	special	Grant	Mosquito/Pest/Weed District
+special:1666	Columbia Mosquito Control District	special	Walla Walla	Mosquito/Pest/Weed District
+special:1674	Pangborn Memorial Airport	special	Douglas	Port/Airport District
+special:1678	SNOCOM	special	Snohomish	Emergency Management Service
+special:1679	SNOPAC	special	Snohomish	Emergency Management Service
+special:1680	Spokane Airport Board	special	Spokane	Port/Airport District
+special:1683	Manson Park and Recreation District	special	Chelan	Park and Recreation District
+special:1684	Sequim Aquatic Recreation Center	special	Clallam	Park and Recreation District
+special:1685	Bainbridge Island Metropolitan Park and Recreation District	special	Kitsap	Park and Recreation District
+special:1689	Anderson Island Park and Recreation District	special	Pierce	Park and Recreation District
+special:1690	Key Pen Parks	special	Pierce	Park and Recreation District
+special:1691	Fidalgo Pool and Fitness Center District	special	Skagit	Park and Recreation District
+special:1693	Point Roberts Park and Recreation District	special	Whatcom	Park and Recreation District
+special:1695	Naches Park and Recreation District	special	Yakima	Park and Recreation District
+special:1696	Port of Othello	special	Adams	Port/Airport District
+special:1698	Port of Benton	special	Benton	Port/Airport District
+special:1699	Port of Kennewick	special	Benton	Port/Airport District
+special:1700	Port of Chelan County	special	Chelan	Port/Airport District
+special:1701	Port of Port Angeles	special	Clallam	Port/Airport District
+special:1702	Port of Camas-Washougal	special	Clark	Port/Airport District
+special:1703	Port of Vancouver	special	Clark	Port/Airport District
+special:1704	Port of Ridgefield	special	Clark	Port/Airport District
+special:1705	Port of Columbia County	special	Columbia	Port/Airport District
+special:1706	Port of Kalama	special	Cowlitz	Port/Airport District
+special:1707	Port of Longview	special	Cowlitz	Port/Airport District
+special:1708	Port of Woodland	special	Cowlitz	Port/Airport District
+special:1709	Port of Douglas County	special	Douglas	Port/Airport District
+special:1710	Port of Pasco	special	Franklin	Port/Airport District
+special:1711	Port of Kahlotus	special	Franklin	Port/Airport District
+special:1712	Port of Garfield County	special	Garfield	Port/Airport District
+special:1713	Port of Quincy	special	Grant	Port/Airport District
+special:1714	Port of Royal Slope	special	Grant	Port/Airport District
+special:1715	Port of Mattawa	special	Grant	Port/Airport District
+special:1716	Port of Coulee City	special	Grant	Port/Airport District
+special:1717	Port of Hartline	special	Grant	Port/Airport District
+special:1718	Port of Wilson Creek	special	Grant	Port/Airport District
+special:1719	Port of Grand Coulee	special	Grant	Port/Airport District
+special:1720	Port of Warden	special	Grant	Port/Airport District
+special:1721	Port of Ephrata	special	Grant	Port/Airport District
+special:1722	Port of Moses Lake	special	Grant	Port/Airport District
+special:1723	Port of Grays Harbor	special	Grays Harbor	Port/Airport District
+special:1724	Port of Coupeville	special	Island	Port/Airport District
+special:1725	Port of South Whidbey Island	special	Island	Port/Airport District
+special:1726	Port of Mabana	special	Island	Port/Airport District
+special:1727	Port of Port Townsend	special	Jefferson	Port/Airport District
+special:1728	Port of Seattle	special	King	Port/Airport District
+special:1729	Port of Bremerton	special	Kitsap	Port/Airport District
+special:1730	Port of Brownsville	special	Kitsap	Port/Airport District
+special:1731	Port of Kingston	special	Kitsap	Port/Airport District
+special:1732	Port of Poulsbo	special	Kitsap	Port/Airport District
+special:1733	Port of Silverdale	special	Kitsap	Port/Airport District
+special:1734	Port of Illahee	special	Kitsap	Port/Airport District
+special:1735	Port of Indianola	special	Kitsap	Port/Airport District
+special:1736	Port of Keyport	special	Kitsap	Port/Airport District
+special:1737	Port of Manchester	special	Kitsap	Port/Airport District
+special:1738	Port of Waterman	special	Kitsap	Port/Airport District
+special:1739	Port of Eglon	special	Kitsap	Port/Airport District
+special:1740	Port of Tracyton	special	Kitsap	Port/Airport District
+special:1741	Klickitat County Port District No. 1	special	Klickitat	Port/Airport District
+special:1742	Port of Allyn	special	Mason	Port/Airport District
+special:1743	Port of Dewatto	special	Mason	Port/Airport District
+special:1744	Port of Grapeview	special	Mason	Port/Airport District
+special:1745	Port of Hoodsport	special	Mason	Port/Airport District
+special:1746	Port of Shelton	special	Mason	Port/Airport District
+special:1748	Port of Ilwaco	special	Pacific	Port/Airport District
+special:1749	Port of Willapa Harbor	special	Pacific	Port/Airport District
+special:1750	Port of Chinook	special	Pacific	Port/Airport District
+special:1751	Port of Peninsula	special	Pacific	Port/Airport District
+special:1752	Port of Tacoma	special	Pierce	Port/Airport District
+special:1753	Port of Friday Harbor	special	San Juan	Port/Airport District
+special:1754	Port of Lopez	special	San Juan	Port/Airport District
+special:1755	Port of Orcas	special	San Juan	Port/Airport District
+special:1756	Port of Anacortes	special	Skagit	Port/Airport District
+special:1757	Port of Skagit County	special	Skagit	Port/Airport District
+special:1758	Port of Skamania County	special	Skamania	Port/Airport District
+special:1759	Port of Edmonds	special	Snohomish	Port/Airport District
+special:1760	Port of Everett	special	Snohomish	Port/Airport District
+special:1761	Port of Olympia	special	Thurston	Port/Airport District
+special:1762	Wahkiakum County Port District No. 1	special	Wahkiakum	Port/Airport District
+special:1763	Wahkiakum County Port District No. 2	special	Wahkiakum	Port/Airport District
+special:1764	Port of Walla Walla	special	Walla Walla	Port/Airport District
+special:1765	Port of Bellingham	special	Whatcom	Port/Airport District
+special:1766	Port of Whitman County	special	Whitman	Port/Airport District
+special:1767	Port of Sunnyside	special	Yakima	Port/Airport District
+special:1768	Public Utility District No. 1 of Benton County	special	Benton	Public Utility District
+special:1769	Public Utility District No. 1 of Chelan County	special	Chelan	Public Utility District
+special:1770	Public Utility District No. 1 of Clallam County	special	Clallam	Public Utility District
+special:1772	Public Utility District No. 1 of Clark County	special	Clark	Public Utility District
+special:1774	Public Utility District No. 1 of Cowlitz County	special	Cowlitz	Public Utility District
+special:1777	Public Utility District No. 1 of Douglas County	special	Douglas	Public Utility District
+special:1778	Public Utility District No. 1 of Ferry County	special	Ferry	Public Utility District
+special:1779	Public Utility District No. 1 of Franklin County	special	Franklin	Public Utility District
+special:1780	Public Utility District No. 2 of Grant County	special	Grant	Public Utility District
+special:1781	Public Utility District No. 1 of Grays Harbor County	special	Grays Harbor	Public Utility District
+special:1782	Public Utility District No. 1 of Jefferson County	special	Jefferson	Public Utility District
+special:1783	Public Utility District No. 1 of Kitsap County	special	Kitsap	Public Utility District
+special:1784	Public Utility District No. 1 of Kittitas County	special	Kittitas	Public Utility District
+special:1785	Public Utility District No. 1 of Klickitat County	special	Klickitat	Public Utility District
+special:1787	Public Utility District No. 1 of Lewis County	special	Lewis	Public Utility District
+special:1789	Public Utility District No. 1 of Mason County	special	Mason	Public Utility District
+special:1791	Public Utility District No. 3 of Mason County	special	Mason	Public Utility District
+special:1792	Public Utility District No. 1 of Okanogan County	special	Okanogan	Public Utility District
+special:1793	Public Utility District No. 2 of Pacific County	special	Pacific	Public Utility District
+special:1795	Public Utility District No. 1 of Pend Oreille County	special	Pend Oreille	Public Utility District
+special:1797	Public Utility District No. 1 of Skagit County	special	Skagit	Public Utility District
+special:1798	Public Utility District No. 1 of Skamania County	special	Skamania	Public Utility District
+special:1800	Public Utility District No. 1 of Snohomish County	special	Snohomish	Public Utility District
+special:1802	Stevens County Public Utility District No. 1	special	Stevens	Public Utility District
+special:1803	Thurston PUD	special	Thurston	Public Utility District
+special:1804	Public Utility District No. 1 of Wahkiakum County	special	Wahkiakum	Public Utility District
+special:1806	Public Utility District No. 1 of Whatcom County	special	Whatcom	Public Utility District
+special:2119	Lake Chelan Sewer District	special	Chelan	Water/Sewer District
+special:2122	Beacon Hill Water and Sewer District	special	Cowlitz	Water/Sewer District
+special:2123	Douglas County Sewer District No. 1	special	Douglas	Water/Sewer District
+special:2129	Penn Cove Water and Sewer District	special	Island	Water/Sewer District
+special:2130	Skyway Water and Sewer District	special	King	Water/Sewer District
+special:2133	Midway Sewer District	special	King	Water/Sewer District
+special:2136	Highlands Utility District	special	King	Water/Sewer District
+special:2139	Lakehaven Water & Sewer District	special	King	Water/Sewer District
+special:2140	Northshore Utility District	special	King	Water/Sewer District
+special:2142	Ronald Wastewater District	special	King	Water/Sewer District
+special:2143	Northeast Sammamish Sewer and Water District	special	King	Water/Sewer District
+special:2144	Southwest Suburban Sewer District	special	King	Water/Sewer District
+special:2147	Valley View Sewer District	special	King	Water/Sewer District
+special:2148	Vashon Sewer District	special	King	Water/Sewer District
+special:2156	Stevens Pass Sewer District	special	King	Water/Sewer District
+special:2161	Kitsap County Sewer District No. 7	special	Kitsap	Water/Sewer District
+special:2162	Snoqualmie Pass Utility District	special	Kittitas	Water/Sewer District
+special:2163	Lewis County Water Sewer District No. 4	special	Lewis	Water/Sewer District
+special:2164	Seaview Sewer District	special	Pacific	Water/Sewer District
+special:2165	Diamond Lake Water and Sewer District	special	Pend Oreille	Water/Sewer District
+special:2167	Crystal Mountain Sewer District	special	Pierce	Water/Sewer District
+special:2172	Fisherman Bay Sewer District	special	San Juan	Water/Sewer District
+special:2173	Skagit County Sewer District No. 1	special	Skagit	Water/Sewer District
+special:2176	Lake Stevens Sewer District	special	Snohomish	Water/Sewer District
+special:2181	Liberty Lake Sewer and Water District No 1	special	Spokane	Water/Sewer District
+special:2188	Steptoe Sewer and Water District	special	Whitman	Water/Sewer District
+special:2189	Terrace Heights Sewer District	special	Yakima	Water/Sewer District
+special:2193	Tri-Cities Estates Water District	special	Benton	Water/Sewer District
+special:2194	Benton County Well Water District	special	Benton	Water/Sewer District
+special:2195	Chelan Falls Water District	special	Chelan	Water/Sewer District
+special:2196	Three Lakes Water District	special	Chelan	Water/Sewer District
+special:2197	Black Diamond Water District	special	Clallam	Water/Sewer District
+special:2199	East Wenatchee Water District	special	Douglas	Water/Sewer District
+special:2200	Curlew Water-Sewer District No. 1	special	Ferry	Water/Sewer District
+special:2201	Inchelium Water District	special	Ferry	Water/Sewer District
+special:2202	Beverly Water District	special	Grant	Water/Sewer District
+special:2203	Cascade Valley Water District	special	Grant	Water/Sewer District
+special:2206	Grays Harbor County Water District No. 1	special	Grays Harbor	Water/Sewer District
+special:2207	Grays Harbor County Water District No. 2	special	Grays Harbor	Water/Sewer District
+special:2209	Bayview Beach Water District	special	Island	Water/Sewer District
+special:2210	Clinton Water District	special	Island	Water/Sewer District
+special:2211	Freeland Water and Sewer District	special	Island	Water/Sewer District
+special:2212	Long Beach Water District	special	Island	Water/Sewer District
+special:2214	Rhodena Beach Water District	special	Island	Water/Sewer District
+special:2215	Lagoon Point Water District	special	Island	Water/Sewer District
+special:2216	Scatchet Head Water District	special	Island	Water/Sewer District
+special:2217	Jefferson County Water District No. 1	special	Jefferson	Water/Sewer District
+special:2218	King County Water District No. 1	special	King	Water/Sewer District
+special:2240	Highline Water District	special	King	Water/Sewer District
+special:2246	Sammamish Plateau Water and Sewer District	special	King	Water/Sewer District
+special:2247	Lake Forest Park Water District	special	King	Water/Sewer District
+special:2252	King County Water District No. 90	special	King	Water/Sewer District
+special:2267	North Perry Avenue Water District	special	Kitsap	Water/Sewer District
+special:2277	Manchester Water District	special	Kitsap	Water/Sewer District
+special:2280	Silverdale Water District No. 16	special	Kitsap	Water/Sewer District
+special:2282	Sunnyslope Water District	special	Kitsap	Water/Sewer District
+special:2284	Old Bangor Water District	special	Kitsap	Water/Sewer District
+special:2285	Kittitas County Water District No. 2	special	Kittitas	Water/Sewer District
+special:2286	Easton Water District	special	Kittitas	Water/Sewer District
+special:2287	Kittitas County Water District No. 4	special	Kittitas	Water/Sewer District
+special:2288	Kittitas County Water District No. 5	special	Kittitas	Water/Sewer District
+special:2289	Kittitas County Water District No. 6	special	Kittitas	Water/Sewer District
+special:2290	Lewis County Water District No. 1	special	Lewis	Water/Sewer District
+special:2291	Lewis County Water District No. 2	special	Lewis	Water/Sewer District
+special:2292	Belfair Water District	special	Mason	Water/Sewer District
+special:2293	Chinook Water District	special	Pacific	Water/Sewer District
+special:2294	Willapa Valley Water District	special	Pacific	Water/Sewer District
+special:2296	Lakewood Water District	special	Pierce	Water/Sewer District
+special:2298	Burnett Water District	special	Pierce	Water/Sewer District
+special:2299	McKenna Water District	special	Pierce	Water/Sewer District
+special:2301	Elbe Water and Sewer District	special	Pierce	Water/Sewer District
+special:2302	Eastsound Sewer and Water District	special	San Juan	Water/Sewer District
+special:2303	Alderwood Water and Wastewater District	special	Snohomish	Water/Sewer District
+special:2308	Silver Lake Water and Sewer District	special	Snohomish	Water/Sewer District
+special:2309	Snohomish County Startup Water District	special	Snohomish	Water/Sewer District
+special:2314	Olympic View Water and Sewer District	special	Snohomish	Water/Sewer District
+special:2315	East Spokane Water District No. 1	special	Spokane	Water/Sewer District
+special:2316	Whitworth Water District No. 2	special	Spokane	Water/Sewer District
+special:2318	Irvin Water District No. 6	special	Spokane	Water/Sewer District
+special:2320	Four Lakes Water District No. 10	special	Spokane	Water/Sewer District
+special:2322	Wallula Water District No. 1	special	Walla Walla	Water/Sewer District
+special:2323	Touchet Water District No. 2	special	Walla Walla	Water/Sewer District
+special:2324	Whatcom County Water District No. 2	special	Whatcom	Water/Sewer District
+special:2325	Point Roberts Water District No. 4	special	Whatcom	Water/Sewer District
+special:2327	Whatcom County Water District No. 7	special	Whatcom	Water/Sewer District
+special:2328	Birch Bay Water and Sewer District	special	Whatcom	Water/Sewer District
+special:2330	Lake Whatcom Water and Sewer District	special	Whatcom	Water/Sewer District
+special:2333	Samish Water District	special	Whatcom	Water/Sewer District
+special:2334	Whatcom County Water District No. 13	special	Whatcom	Water/Sewer District
+special:2335	Cowiche Sewer District	special	Yakima	Water/Sewer District
+special:2336	Adams County Weed Control District No. 1	special	Adams	Mosquito/Pest/Weed District
+special:2337	Benton County Weed District	special	Benton	Mosquito/Pest/Weed District
+special:2339	Franklin County Noxious Weed Control Board	special	Franklin	Mosquito/Pest/Weed District
+special:2340	Grant County Weed District No. 1	special	Grant	Mosquito/Pest/Weed District
+special:2342	Grant County Weed District No. 3	special	Grant	Mosquito/Pest/Weed District
+special:2343	Grant County Weed District No. 51A	special	Grant	Mosquito/Pest/Weed District
+special:2344	Grant County Weed District No. 52A	special	Grant	Mosquito/Pest/Weed District
+special:2348	Kittitas County Weed District No. 1	special	Kittitas	Mosquito/Pest/Weed District
+special:2349	Kittitas County Weed District No. 2	special	Kittitas	Mosquito/Pest/Weed District
+special:2350	Kittitas County Weed District No. 3	special	Kittitas	Mosquito/Pest/Weed District
+special:2351	Kittitas County Weed District No. 4	special	Kittitas	Mosquito/Pest/Weed District
+special:2352	Kittitas County Weed District No. 5	special	Kittitas	Mosquito/Pest/Weed District
+special:2369	Kittitas TV Reception Improvement District	special	Kittitas	TV Reception District
+special:2371	Okanogan Television Reception District No. 1	special	Okanogan	TV Reception District
+special:2372	Methow Valley Communications District	special	Okanogan	TV Reception District
+special:2374	Grays Harbor Transit	special	Grays Harbor	Transportation Authority
+special:2375	Community Transit	special	Snohomish	Transportation Authority
+special:2378	Lake Steilacoom Weed Removal District	special	Pierce	Mosquito/Pest/Weed District
+special:2380	Lake Louise Weed Removal District	special	Pierce	Mosquito/Pest/Weed District
+special:2381	Lake Ohop Weed Removal District	special	Pierce	Mosquito/Pest/Weed District
+special:2382	Adams Conservation District	special	Adams	Conservation District
+special:2384	Asotin County Conservation District	special	Asotin	Conservation District
+special:2385	Benton Conservation District	special	Benton	Conservation District
+special:2386	Cascadia Conservation District	special	Chelan	Conservation District
+special:2387	Clallam Conservation District	special	Clallam	Conservation District
+special:2388	Clark Conservation District	special	Clark	Conservation District
+special:2389	Columbia Conservation District	special	Columbia	Conservation District
+special:2390	Cowlitz Conservation District	special	Cowlitz	Conservation District
+special:2391	Foster Creek Conservation District	special	Douglas	Conservation District
+special:2392	South Douglas Conservation District	special	Douglas	Conservation District
+special:2393	Ferry Conservation District	special	Ferry	Conservation District
+special:2394	Franklin Conservation District	special	Franklin	Conservation District
+special:2395	Pomeroy Conservation District	special	Garfield	Conservation District
+special:2401	Grays Harbor Conservation District	special	Grays Harbor	Conservation District
+special:2402	Whidbey Island Conservation District	special	Island	Conservation District
+special:2403	Jefferson County Conservation District	special	Jefferson	Conservation District
+special:2404	King Conservation District	special	King	Conservation District
+special:2405	Kitsap Conservation District	special	Kitsap	Conservation District
+special:2406	Kittitas County Conservation District	special	Kittitas	Conservation District
+special:2407	Underwood Conservation District	special	Klickitat	Conservation District
+special:2408	Central Klickitat Conservation District	special	Klickitat	Conservation District
+special:2409	Eastern Klickitat Conservation District	special	Klickitat	Conservation District
+special:2410	Lewis Conservation District	special	Lewis	Conservation District
+special:2411	Lincoln County Conservation District	special	Lincoln	Conservation District
+special:2412	Mason Conservation District	special	Mason	Conservation District
+special:2416	Pacific Conservation District	special	Pacific	Conservation District
+special:2417	Pend Oreille Conservation District	special	Pend Oreille	Conservation District
+special:2418	Pierce Conservation District	special	Pierce	Conservation District
+special:2419	San Juan Islands Conservation District	special	San Juan	Conservation District
+special:2420	Skagit Conservation District	special	Skagit	Conservation District
+special:2421	Snohomish Conservation District	special	Snohomish	Conservation District
+special:2423	Stevens County Conservation District	special	Stevens	Conservation District
+special:2424	Thurston Conservation District	special	Thurston	Conservation District
+special:2425	Wahkiakum Conservation District	special	Wahkiakum	Conservation District
+special:2426	Walla Walla County Conservation District	special	Walla Walla	Conservation District
+special:2427	Whatcom Conservation District	special	Whatcom	Conservation District
+special:2428	Rock Lake Conservation District	special	Whitman	Conservation District
+special:2429	Pine Creek Conservation District	special	Whitman	Conservation District
+special:2430	Palouse Conservation District	special	Whitman	Conservation District
+special:2431	Whitman Conservation District	special	Whitman	Conservation District
+special:2447	Skamania County Fire Protection District No. 4	special	Skamania	Fire Protection District
+special:2470	Skagit County Cemetery District No. 4	special	Skagit	Cemetery District
+special:2471	Waverly Cemetery District 6	special	Spokane	Cemetery District
+special:2472	Thorp Cemetery District	special	Kittitas	Cemetery District
+special:2481	Skagit Council of Governments	special	Skagit	Regional Planning Council
+special:2482	Spokane Regional Transportation Council	special	Spokane	Regional Planning Council
+special:2485	Yakima Valley Conference of Governments	special	Yakima	Regional Planning Council
+special:2487	Grays Harbor County Drainage District No. 1	special	Grays Harbor	Diking/Drainage District
+special:2488	King County Drainage District No. 13	special	King	Diking/Drainage District
+special:2492	Snohomish County Drainage District No. 12	special	Snohomish	Diking/Drainage District
+special:2493	Whatcom County Drainage Improvement District No. 15	special	Whatcom	Diking/Drainage District
+special:2494	Whatcom County Drainage Improvement District No. 17	special	Whatcom	Diking/Drainage District
+special:2496	Whatcom County Drainage Improvement District No. 30	special	Whatcom	Diking/Drainage District
+special:2497	Cowlitz-Skamania Fire District No 7	special	Cowlitz	Fire Protection District
+special:2498	Grays Harbor County Fire Protection District No. 16	special	Grays Harbor	Fire Protection District
+special:2499	Grays Harbor County Fire Protection District No. 17	special	Grays Harbor	Fire Protection District
+special:2501	Grays Harbor County Fire Protection District No. 10	special	Grays Harbor	Fire Protection District
+special:2502	Grays Harbor County Fire Protection District No. 11	special	Grays Harbor	Fire Protection District
+special:2503	Grays Harbor County Fire Protection District No. 12	special	Grays Harbor	Fire Protection District
+special:2504	Grays Harbor County Fire Protection District No. 14	special	Grays Harbor	Fire Protection District
+special:2505	Grays Harbor County Fire Protection District No. 15	special	Grays Harbor	Fire Protection District
+special:2508	Eastside Fire and Rescue	special	King	Fire Protection District
+special:2509	North Highline Fire District	special	King	Fire Protection District
+special:2510	Vashon Island Fire and Rescue	special	King	Fire Protection District
+special:2512	Northshore Fire Department	special	King	Fire Protection District
+special:2515	King County Fire Protection District No. 20	special	King	Fire Protection District
+special:2518	King County Fire Protection District No. 25	special	King	Fire Protection District
+special:2520	King County Fire Protection District No. 27	special	King	Fire Protection District
+special:2521	Enumclaw Fire Department	special	King	Fire Protection District
+special:2523	King County Fire Protection District No. 31	special	King	Fire Protection District
+special:2524	King County Fire Protection District No. 34	special	King	Fire Protection District
+special:2526	Woodinville Fire & Rescue	special	King	Fire Protection District
+special:2527	King County Fire Protection District No. 37	special	King	Fire Protection District
+special:2528	Fire District 38	special	King	Fire Protection District
+special:2529	South King Fire	special	King	Fire Protection District
+special:2530	King County Fire Protection District No. 40	special	King	Fire Protection District
+special:2533	Maple Valley Fire and Life Safety	special	King	Fire Protection District
+special:2534	Mountain View Fire & Rescue	special	King	Fire Protection District
+special:2535	King County Fire Protection District No. 45	special	King	Fire Protection District
+special:2537	King County Fire Protection District No. 47	special	King	Fire Protection District
+special:2539	King County Fire Protection District No. 50	special	King	Fire Protection District
+special:2540	North Kitsap Fire and Rescue	special	Kitsap	Fire Protection District
+special:2546	Poulsbo Fire Department	special	Kitsap	Fire Protection District
+special:2548	Kittitas County Fire Protection District No. 6	special	Kittitas	Fire Protection District
+special:2550	Klickitat County Fire Protection District No. 10	special	Klickitat	Fire Protection District
+special:2551	Klickitat County Fire Protection District No. 11	special	Klickitat	Fire Protection District
+special:2552	Klickitat County Fire Protection District No. 12	special	Klickitat	Fire Protection District
+special:2554	Mason County Fire Protection District No. 16	special	Mason	Fire Protection District
+special:2555	Okanogan County Fire Protection District No. 10	special	Okanogan	Fire Protection District
+special:2556	Pierce County Fire Protection District No. 10	special	Pierce	Fire Protection District
+special:2559	Brown's Point/Dash Point Fire Department	special	Pierce	Fire Protection District
+special:2560	Riverside Fire & Rescue	special	Pierce	Fire Protection District
+special:2562	Key Peninsula Fire	special	Pierce	Fire Protection District
+special:2563	South Pierce Fire and Rescue	special	Pierce	Fire Protection District
+special:2564	Central Pierce Fire & Rescue	special	Pierce	Fire Protection District
+special:2566	Graham Fire & Rescue	special	Pierce	Fire Protection District
+special:2567	East Pierce Fire & Rescue	special	Pierce	Fire Protection District
+special:2568	Pierce County Fire Protection District No. 23	special	Pierce	Fire Protection District
+special:2570	Pierce County Fire Protection District No. 25	special	Pierce	Fire Protection District
+special:2571	Skagit County Fire Protection District No. 10	special	Skagit	Fire Protection District
+special:2572	Mt. Erie Fire Department	special	Skagit	Fire Protection District
+special:2573	Skagit County Fire Protection District No. 12	special	Skagit	Fire Protection District
+special:2574	Skagit County Fire District No. 13	special	Skagit	Fire Protection District
+special:2575	Skagit County Fire Protection District No. 14	special	Skagit	Fire Protection District
+special:2576	Lake McMurray Fire District No 15	special	Skagit	Fire Protection District
+special:2577	Skagit County Fire Protection District No. 16	special	Skagit	Fire Protection District
+special:2578	Skagit County Fire Protection District No. 17	special	Skagit	Fire Protection District
+special:2580	Skagit County Fire Protection District No. 19	special	Skagit	Fire Protection District
+special:2581	Snohomish County Fire Protection District No. 10	special	Snohomish	Fire Protection District
+special:2583	Marysville Fire District	special	Snohomish	Fire Protection District
+special:2585	Snohomish County Fire Protection District No. 15	special	Snohomish	Fire Protection District
+special:2586	Snohomish County Fire Protection District No. 16	special	Snohomish	Fire Protection District
+special:2587	Snohomish County Fire Protection District No. 17	special	Snohomish	Fire Protection District
+special:2589	Snohomish County Fire Protection District No. 19	special	Snohomish	Fire Protection District
+special:2591	Snohomish County Fire Protection District No. 21	special	Snohomish	Fire Protection District
+special:2592	Snohomish County Fire Protection District No. 22	special	Snohomish	Fire Protection District
+special:2593	Snohomish County Fire Protection District No. 23	special	Snohomish	Fire Protection District
+special:2594	Snohomish County Fire Protection District No. 24	special	Snohomish	Fire Protection District
+special:2595	Snohomish County Fire Protection District No. 25	special	Snohomish	Fire Protection District
+special:2596	Snohomish County Fire Protection District No. 26	special	Snohomish	Fire Protection District
+special:2597	Snohomish County Fire Protection District No. 27	special	Snohomish	Fire Protection District
+special:2598	Spokane County Fire Protection District No. 10	special	Spokane	Fire Protection District
+special:2599	Spokane County Fire Protection District No. 11	special	Spokane	Fire Protection District
+special:2600	Spokane County Fire Protection District No. 12	special	Spokane	Fire Protection District
+special:2601	Newman Lake Fire and Rescue	special	Spokane	Fire Protection District
+special:2602	Stevens County Fire Protection District No. 7	special	Stevens	Fire Protection District
+special:2603	Stevens County Fire Protection District No. 8	special	Stevens	Fire Protection District
+special:2605	Thurston County Fire Protection District No. 11	special	Thurston	Fire Protection District
+special:2606	South Thurston Fire and EMS	special	Thurston	Fire Protection District
+special:2607	Griffin Fire Department	special	Thurston	Fire Protection District
+special:2609	Tumwater Fire Department	special	Thurston	Fire Protection District
+special:2610	Gibson Valley Fire Department	special	Thurston	Fire Protection District
+special:2611	Bald Hills Fire Department	special	Thurston	Fire Protection District
+special:2613	Lummi Island Fire Department	special	Whatcom	Fire Protection District
+special:2615	Whatcom County Fire Protection District No. 14	special	Whatcom	Fire Protection District
+special:2617	Whatcom County Fire Protection District No. 16	special	Whatcom	Fire Protection District
+special:2618	Whatcom County Fire Protection District No. 17	special	Whatcom	Fire Protection District
+special:2619	Whatcom County Fire Protection District No. 18	special	Whatcom	Fire Protection District
+special:2620	Glacier Fire and Rescue	special	Whatcom	Fire Protection District
+special:2621	Whitman County Fire Protection District No. 10	special	Whitman	Fire Protection District
+special:2622	Whitman County Fire Protection District No. 11	special	Whitman	Fire Protection District
+special:2623	Whitman County Fire Protection District No. 12	special	Whitman	Fire Protection District
+special:2624	Whitman County Fire Protection District No. 13	special	Whitman	Fire Protection District
+special:2625	Yakima County Fire Protection District No. 10	special	Yakima	Fire Protection District
+special:2626	Yakima County Fire Protection District No. 11	special	Yakima	Fire Protection District
+special:2627	Yakima County Fire Protection District No. 12	special	Yakima	Fire Protection District
+special:2629	Yakima County Fire Protection District No. 14	special	Yakima	Fire Protection District
+special:2631	Lexington Flood Control Zone District	special	Cowlitz	Flood Control District
+special:2632	Northeast Tri County Health District	special	Stevens	Health District
+special:2633	Arbor Health	special	Lewis	Hospital District
+special:2634	Pullman Regional Hospital	special	Whitman	Hospital District
+special:2635	King County Housing Authority	special	King	Housing Authority
+special:2639	Yakima Housing Authority	special	Yakima	Housing Authority
+special:2650	Black Sands Irrigation District	special	Grant	Irrigation and Reclamation District
+special:2660	Yakima County Mosquito Control District No. 1	special	Yakima	Mosquito/Pest/Weed District
+special:2661	Energy Northwest	special	Benton	Public Utility District
+special:2670	Skagit County Sewer District No. 2	special	Skagit	Water/Sewer District
+special:2671	Williams Lake Sewer District No. 2	special	Spokane	Water/Sewer District
+special:2672	Ashford Water District	special	Pierce	Water/Sewer District
+special:2678	Holmes Harbor Sewer District	special	Island	Water/Sewer District
+special:2679	Hunters Water District	special	Stevens	Water/Sewer District
+special:2680	Jefferson County Water District No. 2	special	Jefferson	Water/Sewer District
+special:2682	King County Water District No. 125	special	King	Water/Sewer District
+special:2683	Woodinville Water District	special	King	Water/Sewer District
+special:2684	Covington Water District	special	King	Water/Sewer District
+special:2685	Coal Creek Utility District	special	King	Water/Sewer District
+special:2686	Cedar River Water and Sewer District	special	King	Water/Sewer District
+special:2687	Lake Meridian Water District	special	King	Water/Sewer District
+special:2690	King County Water District No. 117	special	King	Water/Sewer District
+special:2691	King County Water District No. 119	special	King	Water/Sewer District
+special:2694	King County Water District No. 123	special	King	Water/Sewer District
+special:2698	Water District No. 19	special	King	Water/Sewer District
+special:2699	King County Water District No. 20	special	King	Water/Sewer District
+special:2702	North City Water District	special	King	Water/Sewer District
+special:2704	King County Water District No. 45	special	King	Water/Sewer District
+special:2705	King County Water District No. 49	special	King	Water/Sewer District
+special:2706	King County Water District No. 54	special	King	Water/Sewer District
+special:2714	Loon Lake Sewer District No.1	special	Stevens	Water/Sewer District
+special:2715	North Whidbey Water District	special	Island	Water/Sewer District
+special:2716	Plymouth Water District	special	Benton	Water/Sewer District
+special:2719	Valley of the Horses Water District 12	special	Spokane	Water/Sewer District
+special:2721	Glacier Water District	special	Whatcom	Water/Sewer District
+special:2730	Lewis County Transit	special	Lewis	Transportation Authority
+special:2733	Historic Seattle Preservation and Development Authority	special	King	Public Development Authority
+special:2734	Seattle Chinatown International District Preservation and Development Authority	special	King	Public Development Authority
+special:2737	Pike Place Market Preservation and Development Authority	special	King	Public Development Authority
+special:2738	Seattle Indian Services Commission	special	King	Public Development Authority
+special:2739	Community Roots Housing	special	King	Public Development Authority
+special:2741	Okanogan Conservation District	special	Okanogan	Conservation District
+special:2742	South Yakima Conservation District	special	Yakima	Conservation District
+special:2744	Skagit Transit	special	Skagit	Transportation Authority
+special:2745	Eastside Public Safety Communications Agency	special	King	Emergency Management Service
+special:2747	Cowlitz County Rural Partial Library District	special	Cowlitz	Library District
+special:2749	Clearview Water Supply Agency	special	Snohomish	Water/Sewer District
+special:2750	Snohomish River Regional Water Authority	special	Snohomish	Water/Sewer District
+special:2752	Martin Hall Juvenile Detention Facility	special	Lincoln	Miscellaneous
+special:2753	Three Creeks Library Capital Facility Area	special	Clark	Library District
+special:2755	Pend Oreille County Fire Protection District No. 8	special	Pend Oreille	Fire Protection District
+special:2758	Thurston County Narcotics Task Force	special	Thurston	Miscellaneous
+special:2761	Peshastin Water District	special	Chelan	Water/Sewer District
+special:2763	Everett Public Facilities District	special	Snohomish	Public Facilities District
+special:2764	Edmonds Public Facilities District	special	Snohomish	Public Facilities District
+special:2765	The District	special	Snohomish	Public Facilities District
+special:2769	Odessa Public Development Authority	special	Lincoln	Public Development Authority
+special:2770	Kitsap Public Facilities District	special	Kitsap	Public Facilities District
+special:2771	LOTT Clean Water Alliance	special	Thurston	Water/Sewer District
+special:2773	East Adams Library District	special	Adams	Library District
+special:2776	Lewis County Water District No. 6	special	Lewis	Water/Sewer District
+special:2777	Alpine Water District	special	Chelan	Water/Sewer District
+special:2778	Watershed Management Project Joint Board	special	Whatcom	Miscellaneous
+special:2779	Endicott Park & Recreation District No. 7	special	Whitman	Park and Recreation District
+special:2782	NoaNet	special	Pierce	Public Utility District
+special:2783	Three Rivers Convention Center	special	Benton	Public Facilities District
+special:2785	Othello Library District No 1	special	Adams	Library District
+special:2786	Si View Metropolitan Park District	special	King	Park and Recreation District
+special:2787	Greater Tacoma Regional Convention Center Public Facilities District	special	Pierce	Public Facilities District
+special:2788	Skagit Regional Public Facilities District	special	Skagit	Public Facilities District
+special:2789	Metropolitan Park District	special	Whitman	Park and Recreation District
+special:2790	Central Klickitat County Parks and Recreation District	special	Klickitat	Park and Recreation District
+special:2792	Vancouver Public Facility District	special	Clark	Public Facilities District
+special:2793	Kittitas County Water District No. 7	special	Kittitas	Water/Sewer District
+special:2794	Adams County Water Conservancy Board	special	Adams	Water Conservancy Board
+special:2795	Benton County Water Conservancy Board	special	Benton	Water Conservancy Board
+special:2796	Chelan County Water Conservancy Board	special	Chelan	Water Conservancy Board
+special:2797	Douglas County Water Conservancy Board	special	Douglas	Water Conservancy Board
+special:2799	Franklin County Water Conservancy Board	special	Franklin	Water Conservancy Board
+special:2800	Clark County Public Facility District	special	Clark	Public Facilities District
+special:2801	Scott Lake Drainage District No. 11	special	Thurston	Diking/Drainage District
+special:2802	Camano Island Mosquito Control District	special	Island	Mosquito/Pest/Weed District
+special:2803	Upper Valley Parks and Recreation Service Area	special	Chelan	Park and Recreation District
+special:2806	Kittitas County Water Conservancy Board	special	Kittitas	Water Conservancy Board
+special:2807	Klickitat County Water Conservancy Board	special	Klickitat	Water Conservancy Board
+special:2808	Lewis County Water Conservancy Board	special	Lewis	Water Conservancy Board
+special:2809	Lincoln County Water Conservancy Board	special	Lincoln	Water Conservancy Board
+special:2811	Okanogan County Water Conservancy Board	special	Okanogan	Water Conservancy Board
+special:2812	Spokane County Water Conservancy Board	special	Spokane	Water Conservancy Board
+special:2813	Stevens County Water Conservancy Board	special	Stevens	Water Conservancy Board
+special:2814	Thurston County Water Conservancy Board	special	Thurston	Water Conservancy Board
+special:2815	Walla Walla County Water Conservancy Board	special	Walla Walla	Water Conservancy Board
+special:2818	Yakima County Water Conservancy Board	special	Yakima	Water Conservancy Board
+special:2819	Stevens County Fire Protection District No. 12	special	Stevens	Fire Protection District
+special:2820	Port Ludlow Drainage District	special	Jefferson	Diking/Drainage District
+special:2821	Grant County Water Conservancy Board	special	Grant	Water Conservancy Board
+special:2823	Uniontown Community Development Association	special	Whitman	Public Development Authority
+special:2824	4Culture	special	King	Public Development Authority
+special:2825	Grays Harbor Public Facilities District	special	Grays Harbor	Public Facilities District
+special:2826	Snohomish County Public Facilities District	special	Snohomish	Public Facilities District
+special:2827	Ritzville Public Development Authority	special	Adams	Public Development Authority
+special:2828	Washtucna Public Development Authority	special	Adams	Public Development Authority
+special:2829	Bellingham-Whatcom Public Facilities District	special	Whatcom	Public Facilities District
+special:2830	Capital Area Regional Public Facilities District	special	Thurston	Public Facilities District
+special:2831	Ferry/Okanogan Fire Protection District No. 13	special	Ferry	Fire Protection District
+special:2832	Caribou Trail Professional Medical Services Group	special	Okanogan	Hospital District
+special:2833	Richland Public Facilities District	special	Benton	Public Facilities District
+special:2835	RiverCom 911	special	Chelan	Emergency Management Service
+special:2836	Columbia Valley Water District	special	Whatcom	Water/Sewer District
+special:2837	Lower Columbia Fish Recovery Board	special	Clark	Miscellaneous
+special:2838	Three Rivers Regional Wastewater Authority	special	Cowlitz	Water/Sewer District
+special:2839	Central Puget Sound Economic Development District	special	King	Miscellaneous
+special:2840	North Beach Water District	special	Pacific	Water/Sewer District
+special:2841	Silver Lake Flood Control District	special	Cowlitz	Flood Control District
+special:2843	Cowlitz County Community Network	special	Cowlitz	Miscellaneous
+special:2844	South Beach Parks and Recreation District	special	Grays Harbor	Park and Recreation District
+special:2845	Columbia Gorge Housing Authority	special	Skamania	Housing Authority
+special:2846	Columbia Basin Conservation District	special	Grant	Conservation District
+special:2847	Skamokawa Water and Sewer District	special	Wahkiakum	Water/Sewer District
+special:2848	Joint Animal Services	special	Thurston	Miscellaneous
+special:2849	Chelan-Douglas Transportation Council	special	Chelan	Regional Planning Council
+special:2850	Columbia County Public Transportation	special	Columbia	Transportation Authority
+special:2852	Harrington Public Development Authority	special	Lincoln	Public Development Authority
+special:2854	Main Street Sewer District	special	Island	Water/Sewer District
+special:2858	Stillaguamish Flood Control District	special	Snohomish	Flood Control District
+special:2860	WHITCOM	special	Whitman	Emergency Management Service
+special:2861	Robe Valley Flood Control District	special	Snohomish	Flood Control District
+special:2863	Cowlitz Public Facilities District	special	Cowlitz	Public Facilities District
+special:2865	PenMet Parks	special	Pierce	Park and Recreation District
+special:2866	Whatcom County Diking District No. 4	special	Whatcom	Diking/Drainage District
+special:2867	Whatcom County Diking District No. 3	special	Whatcom	Diking/Drainage District
+special:2868	Whatcom County Flood Control Zone District	special	Whatcom	Flood Control District
+special:2869	Pondoray Shores Water and Sewer District	special	Pend Oreille	Water/Sewer District
+special:2870	Stevens County Fire Protection District No. 11	special	Stevens	Fire Protection District
+special:2871	Moran Prairie Library Capital Facility Area	special	Spokane	Library District
+special:2873	Brae Burn Mosquito Control District	special	Chelan	Mosquito/Pest/Weed District
+special:2874	Leavenworth Mosquito Control District	special	Chelan	Mosquito/Pest/Weed District
+special:2875	Eastmont Metropolitan Parks District	special	Douglas	Park and Recreation District
+special:2876	Spokane County Noxious Weed Control Board	special	Spokane	Mosquito/Pest/Weed District
+special:2878	Columbia County Rural Library District	special	Columbia	Library District
+special:2880	Coulee Area Parks and Recreation District	special	Grant	Park and Recreation District
+special:2881	Franklin County Mosquito Control District	special	Franklin	Mosquito/Pest/Weed District
+special:2883	Lake Wenatchee Water District	special	Chelan	Water/Sewer District
+special:2886	Lind Cemetery	special	Adams	Cemetery District
+special:2887	Asotin County Public Transportation Benefit Area	special	Asotin	Transportation Authority
+special:2888	Point Roberts Public Hospital District	special	Whatcom	Hospital District
+special:2889	Bertrand Watershed Improvement District	special	Whatcom	Irrigation and Reclamation District
+special:2891	Cascade Water Alliance	special	King	Miscellaneous
+special:2893	Franklin County Horticultural Pest and Disease Board	special	Franklin	Mosquito/Pest/Weed District
+special:2894	Skagit County Cemetery District No. 6	special	Skagit	Cemetery District
+special:2895	Macaulay Creek Flood Control	special	Whatcom	Flood Control District
+special:2896	Whatcom County Drainage Improvement District No. 30A	special	Whatcom	Diking/Drainage District
+special:2898	Gardiner Community Cemetery	special	Jefferson	Cemetery District
+special:2899	Touchet-Lowden Mosquito District	special	Walla Walla	Mosquito/Pest/Weed District
+special:2900	WALNET	special	Walla Walla	Library District
+special:2901	Corral Springs Water District	special	Douglas	Water/Sewer District
+special:2902	North Whatcom Fire & Rescue	special	Whatcom	Fire Protection District
+special:2904	Benton County Public Facilities District	special	Benton	Public Facilities District
+special:2907	Valley Regional Fire Authority	special	King	Fire Protection District
+special:2908	Chelan County Fire Protection District No. 10	special	Chelan	Fire Protection District
+special:2910	Pasco Public Facilities District	special	Franklin	Public Facilities District
+special:2919	Southwest Washington Behavioral Health Regional Support Network	special	Clark	Behavioral Health Organization
+special:2922	Upper Rural Skagit Library District	special	Skagit	Library District
+special:2923	East Lewis County Public Development Authority	special	Lewis	Public Development Authority
+special:2924	Mason County Public Hospital District No. 2	special	Mason	Hospital District
+special:2925	North Lynden Watershed District	special	Whatcom	Irrigation and Reclamation District
+special:2929	King County Flood Control Zone District	special	King	Flood Control District
+special:2930	Town Toyota Center	special	Chelan	Public Facilities District
+special:2932	Lewis-Clark Metropolitan Planning Organization	special	Asotin	Regional Planning Council
+special:2933	Palouse Regional Transportation Planning Organization	special	Whitman	Regional Planning Council
+special:2934	Okanogan County Fire District No 16	special	Okanogan	Fire Protection District
+special:2935	Twisp Public Development Authority	special	Okanogan	Public Development Authority
+special:2936	Vancouver Library Capital Facility Area	special	Clark	Library District
+special:2937	Early Learning Public Libraries Partnership	special	Clark	Library District
+special:2938	Yale Valley Library District	special	Cowlitz	Library District
+special:2939	Mukilteo Water and Wastewater District	special	Snohomish	Water/Sewer District
+special:2940	Bear Mountain Water District	special	Chelan	Water/Sewer District
+special:2941	South Whatcom Fire Authority	special	Whatcom	Fire Protection District
+special:2942	South Central Workforce Development Council	special	Yakima	Miscellaneous
+special:2943	NORCOM	special	King	Emergency Management Service
+special:2944	Central Skagit Medic One	special	Skagit	Miscellaneous
+special:2945	North County Fire & EMS	special	Snohomish	Fire Protection District
+special:2946	West Sound Utility District No. 1	special	Kitsap	Water/Sewer District
+special:2947	Monroe Library Capital Facility Area	special	Snohomish	Library District
+special:2948	Snohomish Library Capital Facility Area	special	Snohomish	Library District
+special:2949	Cattle Point Water District	special	San Juan	Water/Sewer District
+special:2950	Coupeville Library Capital Facility Area	special	Island	Library District
+special:2951	MACECOM	special	Mason	Emergency Management Service
+special:2952	Walla Walla Watershed Management Partnership	special	Walla Walla	Miscellaneous
+special:2953	Republic Public Development Authority	special	Ferry	Public Development Authority
+special:2955	Shore Metro Park District	special	Clallam	Park and Recreation District
+special:2957	HARRP	special	Clark	Risk Pool
+special:2958	Health Science and Services Authority	special	Spokane	Public Development Authority
+special:2959	Clark-Cowlitz Fire Rescue	special	Clark	Fire Protection District
+special:2960	Prosser Transportation Benefit District	special	Benton	Transportation Benefit District
+special:2961	Southeast Washington Special Operations Group	special	Benton	Miscellaneous
+special:2962	Fall City Metropolitan Park District	special	King	Park and Recreation District
+special:2963	Joint Pacific County Housing Authority	special	Pacific	Housing Authority
+special:2964	West Thurston Fire Authority	special	Thurston	Fire Protection District
+special:2965	Hartstene Pointe Water-Sewer District	special	Mason	Water/Sewer District
+special:2966	SCORE Facility PDA	special	King	Public Development Authority
+special:2967	Sequim Transportation Benefit District	special	Clallam	Transportation Benefit District
+special:2968	SCORE	special	King	Miscellaneous
+special:2969	Des Moines Pool Metropolitan Park District	special	King	Park and Recreation District
+special:2970	Lewis County Medic One	special	Lewis	Fire Protection District
+special:2971	Dallesport Water District	special	Klickitat	Water/Sewer District
+special:2972	TCOMM911	special	Thurston	Emergency Management Service
+special:2973	Tahuya River Valley Water District	special	Mason	Water/Sewer District
+special:2974	Wells Ranch Irrigation District	special	Okanogan	Irrigation and Reclamation District
+special:2976	Lewis County Water Sewer District No. 5	special	Lewis	Water/Sewer District
+special:2977	Seattle Transportation Benefit District	special	King	Transportation Benefit District
+special:2978	Leavenworth Transportation Benefit District	special	Chelan	Transportation Benefit District
+special:2979	Seattle Convention Center	special	King	Public Facilities District
+special:2981	Northwest Region Emergency Medical Services	special	Kitsap	Local/Regional Trauma Care Council
+special:2982	Puget Sound Regional Fire Authority	special	King	Fire Protection District
+special:2983	Vineland Cemetery	special	Asotin	Cemetery District
+special:2984	Klickitat County Fire Protection District No 15	special	Klickitat	Fire Protection District
+special:2985	Chelan County Mosquito Control District No 3 Idlewild	special	Chelan	Mosquito/Pest/Weed District
+special:2986	Orcas Island Park and Recreation District	special	San Juan	Park and Recreation District
+special:2987	North Region Emergency Medical Services and Trauma Care Council	special	Skagit	Local/Regional Trauma Care Council
+special:2988	Blue Mountain Fire District No 1	special	Asotin	Fire Protection District
+special:2989	Verdant Health Commission	special	Snohomish	Hospital District
+special:2990	City of Lake Forest Park Transportation Benefit District	special	King	Transportation Benefit District
+special:2991	Lynnwood Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:2993	Pacific Mountain Workforce Development Council	special	Thurston	Miscellaneous
+special:2994	Lewis County Public Facilities District	special	Lewis	Public Facilities District
+special:2995	Edmonds Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:2996	Grandview Transportation Benefit District	special	Yakima	Transportation Benefit District
+special:2997	Tri-Cities Regional Public Facilities District	special	Benton	Public Facilities District
+special:3000	Downtown Pasco Development Authority	special	Franklin	Public Development Authority
+special:3002	Riverside Fire Authority	special	Lewis	Fire Protection District
+special:3003	City of Kent Special Events Center Public Facilities District	special	King	Public Facilities District
+special:3004	Burien Transportation Benefit District No 1	special	King	Transportation Benefit District
+special:3005	Des Moines Transportation Benefit District	special	King	Transportation Benefit District
+special:3007	North Bend Transportation Benefit District No 1	special	King	Transportation Benefit District
+special:3008	Basin City Water-Sewer District	special	Franklin	Water/Sewer District
+special:3009	Yakima Regional Public Facilities District	special	Yakima	Public Facilities District
+special:3010	SE Thurston Fire Authority	special	Thurston	Fire Protection District
+special:3011	JeffCom	special	Jefferson	Emergency Management Service
+special:3012	Zillah Transportation Benefit District	special	Yakima	Transportation Benefit District
+special:3013	Clark County Fire Rescue Management Group	special	Clark	Miscellaneous
+special:3014	Wenatchee Transportation Benefit District	special	Chelan	Transportation Benefit District
+special:3015	Tonasket Emergency Medical Service District	special	Okanogan	Emergency Management Service
+special:3018	Normandy Park Metropolitan Park District	special	King	Park and Recreation District
+special:3020	Royal City Transportation Benefit District	special	Grant	Transportation Benefit District
+special:3021	Peninsula Housing Authority	special	Clallam	Housing Authority
+special:3023	Shelton Metropolitan Park District	special	Mason	Park and Recreation District
+special:3024	Law Enforcement Record Management System	special	Thurston	Miscellaneous
+special:3027	City of Kittitas Transportation Benefit District	special	Kittitas	Transportation Benefit District
+special:3030	North Central Emergency Care Council	special	Chelan	Local/Regional Trauma Care Council
+special:3031	West Region EMS and Trauma Care Council	special	Thurston	Local/Regional Trauma Care Council
+special:3032	South Central Region EMS and Trauma Care Council	special	Clark	Local/Regional Trauma Care Council
+special:3033	Southwest Region EMS and Trauma Care Council	special	Clark	Local/Regional Trauma Care Council
+special:3034	Central Region EMS and Trauma Care Council	special	King	Local/Regional Trauma Care Council
+special:3035	Lopez Solid Waste Disposal District	special	San Juan	Miscellaneous
+special:3036	SERP	special	Whatcom	Miscellaneous
+special:3037	Cowlitz County-Lewis County Fire Protection District No. 20	special	Lewis	Fire Protection District
+special:3038	Mountlake Terrace Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:3039	Wapato Transportation Benefit District	special	Yakima	Transportation Benefit District
+special:3040	East Region Emergency Medical Service and Trauma Care Council	special	Spokane	Local/Regional Trauma Care Council
+special:3041	Ferndale Transportation Benefit District	special	Whatcom	Transportation Benefit District
+special:3042	Electric City Transportation Benefit District	special	Grant	Transportation Benefit District
+special:3043	Lynden Transportation Benefit District	special	Whatcom	Transportation Benefit District
+special:3044	Toppenish Transportation Benefit District	special	Yakima	Transportation Benefit District
+special:3046	South Sound 911	special	Pierce	Public Development Authority
+special:3047	Waterville Mosquito Control District	special	Douglas	Mosquito/Pest/Weed District
+special:3049	Clark County EMS District No 2	special	Clark	Emergency Management Service
+special:3050	Greater Clark Parks District	special	Clark	Park and Recreation District
+special:3051	Olympia Transportation Benefit District	special	Thurston	Transportation Benefit District
+special:3052	City of Snohomish Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:3053	Stanwood Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:3060	DuPont Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3061	Bainbridge Island Transportation Benefit District	special	Kitsap	Transportation Benefit District
+special:3062	City of Spokane Transportation Benefit District	special	Spokane	Transportation Benefit District
+special:3063	Walla Walla Transportation Benefit District	special	Walla Walla	Transportation Benefit District
+special:3065	Maple Valley Transportation Benefit District	special	King	Transportation Benefit District
+special:3066	Waitsburg Transportation Benefit District	special	Walla Walla	Transportation Benefit District
+special:3067	Castle Rock Transportation Benefit District	special	Cowlitz	Transportation Benefit District
+special:3068	Liberty Lake Transportation Benefit District	special	Spokane	Transportation Benefit District
+special:3069	Tacoma Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3070	Kenmore Transportation Benefit District	special	King	Transportation Benefit District
+special:3071	Northeast Public Development Authority	special	Spokane	Public Development Authority
+special:3072	University District Public Development Authority	special	Spokane	Public Development Authority
+special:3073	Hood Canal Coordinating Council	special	Kitsap	Miscellaneous
+special:3074	Fort Worden Public Development Authority	special	Jefferson	Public Development Authority
+special:3075	Orting Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3076	Eatonville Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3077	Bellingham Transportation Benefit District No 1	special	Whatcom	Transportation Benefit District
+special:3078	Brinnon Parks and Recreation	special	Jefferson	Park and Recreation District
+special:3079	Braden Road Irrigation District No 20	special	Walla Walla	Irrigation and Reclamation District
+special:3080	Benton City Library Capital Facility Area	special	Benton	Library District
+special:3081	Chuckanut Community Forest Park District	special	Whatcom	Park and Recreation District
+special:3082	Arlington Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:3083	Kalama Transportation Benefit District	special	Cowlitz	Transportation Benefit District
+special:3084	Tukwila Metropolitan Park District	special	King	Park and Recreation District
+special:3085	Village Green Metropolitan Park District	special	Kitsap	Park and Recreation District
+special:3086	Camano Island Library Capital Facility Area	special	Island	Library District
+special:3087	Carbonado Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3088	Bremerton Transportation Benefit District	special	Kitsap	Transportation Benefit District
+special:3089	Southwest Washington Regional Airport	special	Cowlitz	Port/Airport District
+special:3090	Kelso Transportation Benefit District	special	Cowlitz	Transportation Benefit District
+special:3091	Discovery Clean Water Alliance	special	Clark	Water/Sewer District
+special:3092	Othello Transportation Benefit District	special	Adams	Transportation Benefit District
+special:3093	Enumclaw Transportation Benefit District	special	King	Transportation Benefit District
+special:3094	Cannabis Corner	special	Skamania	Public Development Authority
+special:3095	Soap Lake Transportation Benefit District	special	Grant	Transportation Benefit District
+special:3096	East Wenatchee Transportation Benefit District	special	Douglas	Transportation Benefit District
+special:3097	Neilton/Meadowland Water District	special	Grays Harbor	Water/Sewer District
+special:3098	Mount Adams Park & Recreation District No 2	special	Klickitat	Park and Recreation District
+special:3099	Edgewood Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3100	Walla Walla Valley Metropolitan Planning Organization	special	Walla Walla	Regional Planning Council
+special:3101	Central Skagit Library	special	Skagit	Library District
+special:3102	Asotin County Public Facilities District	special	Asotin	Public Facilities District
+special:3103	Gaines School Irrigation District	special	Chelan	Irrigation and Reclamation District
+special:3105	Aging and Long Term Care	special	Yakima	Area Agency on Aging
+special:3106	North Mason Regional Fire Authority	special	Mason	Fire Protection District
+special:3107	Alliance for Housing Affordability	special	Snohomish	Miscellaneous
+special:3108	Marysville Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:3110	Roy Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3111	University Place Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3112	TranGO	special	Okanogan	Transportation Authority
+special:3113	Point Roberts Transportation Benefit District	special	Whatcom	Transportation Benefit District
+special:3114	Pierce County Flood Control Zone District	special	Pierce	Flood Control District
+special:3116	Port of Pasco Economic Development Corporation	special	Franklin	Industrial Development Corporation
+special:3117	Spokane Area Workforce Development Council	special	Spokane	Miscellaneous
+special:3118	Klickitat County Emergency Medical Services District No 1	special	Klickitat	Emergency Management Service
+special:3119	Skamania County Mosquito Control District	special	Skamania	Mosquito/Pest/Weed District
+special:3121	Lakewood Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3122	Aberdeen Transportation Benefit District	special	Grays Harbor	Transportation Benefit District
+special:3123	eCityGov Alliance	special	King	Miscellaneous
+special:3125	Wilkeson Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3126	Bridgeview Housing	special	Clark	Miscellaneous
+special:3127	Vancouver Affordable Housing	special	Clark	Miscellaneous
+special:3128	Anacortes Transportation Benefit District No 1	special	Skagit	Transportation Benefit District
+special:3130	Western Crossing Development Corporation	special	Whatcom	Miscellaneous
+special:3131	Whitman County Public Hospital District No 4	special	Whitman	Hospital District
+special:3132	Redmond Community Facilities District No. 2014-1	special	King	Miscellaneous
+special:3133	Port of Benton Economic Development	special	Benton	Industrial Development Corporation
+special:3134	Clarkston Transportation Benefit District	special	Clark	Transportation Benefit District
+special:3135	Monroe Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:3136	Transportation Benefit District of the City of Airway Heights Washington	special	Spokane	Transportation Benefit District
+special:3137	Association of Washington Cities Employee Benefit Trust Health Care Program	special	Thurston	Risk Pool
+special:3139	Stevens County Fire Protection District No. 13	special	Stevens	Fire Protection District
+special:3142	Battle Ground Transportation Benefit  District	special	Clark	Transportation Benefit District
+special:3143	Town of Friday Harbor Transportation Benefit District	special	San Juan	Transportation Benefit District
+special:3145	Longview PDA	special	Cowlitz	Public Development Authority
+special:3146	FileLocal	special	King	Miscellaneous
+special:3147	Harbor Regional Health	special	Grays Harbor	Hospital District
+special:3148	STBD	special	King	Transportation Benefit District
+special:3149	Moving King County Residents Forward	special	King	Miscellaneous
+special:3150	Black Lake Special District	special	Thurston	Diking/Drainage District
+special:3152	Hospice of the Northwest	special	Skagit	Miscellaneous
+special:3157	The Northwest Seaport Alliance	special	Pierce	Port/Airport District
+special:3158	Seattle Southside Regional Tourism Authority	special	King	Public Development Authority
+special:3160	Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3168	Seattle Park District	special	King	Park and Recreation District
+special:3169	West Benton Fire Rescue	special	Benton	Fire Protection District
+special:3171	Tumwater Transportation Benefit District	special	Thurston	Transportation Benefit District
+special:3172	Drayton Watershed Improvement District	special	Whatcom	Irrigation and Reclamation District
+special:3173	Laurel Watershed Improvement District	special	Whatcom	Irrigation and Reclamation District
+special:3174	South Lynden Watershed Improvement District	special	Whatcom	Irrigation and Reclamation District
+special:3175	Sumas Watershed Improvement District 686	special	Whatcom	Irrigation and Reclamation District
+special:3176	Medical Information Network - North Sound	special	Skagit	Miscellaneous
+special:3177	Smokey Point Medical Center, LLC	special	Skagit	Miscellaneous
+special:3179	Kitsap 911 Public Authority	special	Kitsap	Public Development Authority
+special:3181	Granite Falls Transportation Benefit District	special	Snohomish	Transportation Benefit District
+special:3182	Pierce County Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3183	Selah Park and Recreation Service Area	special	Yakima	Park and Recreation District
+special:3186	Vancouver Transportation Benefit District	special	Clark	Transportation Benefit District
+special:3187	Redmond Community Facilities District No. 2016-1	special	King	Miscellaneous
+special:3189	Skagit County Dike, Drainage, and Irrigation Improvement District No. 25	special	Skagit	Diking/Drainage District
+special:3190	Renton Regional Fire Authority	special	King	Fire Protection District
+special:3191	Olympia Metropolitan Park District	special	Thurston	Park and Recreation District
+special:3192	Bridgeport Transportation Benefit District	special	Douglas	Transportation Benefit District
+special:3195	Elmer City Transportation Benefit District	special	Okanogan	Transportation Benefit District
+special:3196	Columbia Valley Parks and Recreation District	special	Whatcom	Park and Recreation District
+special:3197	Fife Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3198	MacKaye Harbor Water District	special	San Juan	Water/Sewer District
+special:3200	Lopez Island Healthcare District	special	San Juan	Hospital District
+special:3201	City of Richland TBD	special	Benton	Transportation Benefit District
+special:3203	Garfield County Transportation Authority	special	Garfield	Transportation Authority
+special:3204	Underwood Park and Recreation District No. 1	special	Skamania	Park and Recreation District
+special:3205	South Snohomish County Fire & Rescue Regional Fire Authority	special	Snohomish	Fire Protection District
+special:3207	Pierce County Noxious Weed Control Board	special	Pierce	Mosquito/Pest/Weed District
+special:3209	S3R3 Solutions	special	Spokane	Public Development Authority
+special:3210	Thurston Mason Behavioral Health Organization	special	Thurston	Behavioral Health Organization
+special:3211	Chehalis River Basin Flood Control Zone District	special	Lewis	Flood Control District
+special:3212	Cowlitz 911 Public Authority	special	Cowlitz	Public Development Authority
+special:3213	SREC	special	Spokane	Public Development Authority
+special:3214	Industrial Development Corporation of Kitsap County	special	Kitsap	Industrial Development Corporation
+special:3215	SNO 911	special	Snohomish	Emergency Management Service
+special:3216	Camas Washougal Economic Development Association	special	Clark	Miscellaneous
+special:3217	Cowlitz County Emergency Medical Service District No. 1	special	Cowlitz	Emergency Management Service
+special:3218	Kitsap Regional Coordinating Council	special	Kitsap	Miscellaneous
+special:3219	Orcas Island Health Care District	special	San Juan	Hospital District
+special:3220	Sno-King Water District Coalition	special	Snohomish	Water/Sewer District
+special:3221	Great Rivers Behavioral Health Organization	special	Lewis	Behavioral Health Organization
+special:3222	Ocean Shores Transportation Benefit District No. 1	special	Grays Harbor	Transportation Benefit District
+special:3224	East Gig Harbor Water District	special	Pierce	Water/Sewer District
+special:3227	Colfax Metropolitan Park District	special	Whitman	Park and Recreation District
+special:3228	White Salmon Valley Pool Metropolitan Park District	special	Klickitat	Park and Recreation District
+special:3229	QUADCO	special	Kittitas	Regional Planning Council
+special:3230	Okanogan Council of Governments	special	Okanogan	Regional Planning Council
+special:3231	Tumwater Metropolitan Park District	special	Thurston	Park and Recreation District
+special:3232	Peninsula Regional Transportation Planning Organization	special	Kitsap	Regional Planning Council
+special:3237	South Beach Regional Fire Authority	special	Grays Harbor	Fire Protection District
+special:3239	Skagit County Drainage and Irrigation District Consortium LLC	special	Skagit	Miscellaneous
+special:3240	SkagitNet LLC	special	Skagit	Miscellaneous
+special:3241	Upper Columbia Salmon Recovery Board	special	Chelan	Miscellaneous
+special:3243	Petrichor Broadband LLC	special	Whitman	Public Utility District
+special:3244	Gig Harbor Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:3245	University Place Town Center Project Authority	special	Pierce	Miscellaneous
+special:3246	Vashon Health Care District	special	King	Hospital District
+special:3247	Island Regional Transportation Planning Organization	special	Island	Regional Planning Council
+special:3248	Great Rivers Behavioral Health Administrative Services Organization, LLC	special	Lewis	Behavioral Health Organization
+special:3250	Clark County Emergency Medical Service District No 1	special	Clark	Emergency Management Service
+special:3251	Snoqualmie Valley Watershed Improvement District	special	King	Irrigation and Reclamation District
+special:3252	Chelan Douglas Regional Port Authority	special	Douglas	Port/Airport District
+special:3253	Double D Water District	special	Douglas	Water/Sewer District
+special:3255	Industrial Development Corporation of the Port of Chehalis	special	Lewis	Industrial Development Corporation
+special:3257	Lake Spokane Parks and Recreation District	special	Stevens	Park and Recreation District
+special:3258	Lewis County Flood Control District No. 1	special	Lewis	Flood Control District
+special:3259	Columbia County Flood Control Zone District	special	Columbia	Flood Control District
+special:3263	Twin W Irrigation District	special	Douglas	Irrigation and Reclamation District
+special:3265	Kittitas County Joint Board of Control No. 1	special	Kittitas	Irrigation and Reclamation District
+special:3266	Stevenson Community Pool	special	Skamania	Park and Recreation District
+special:3267	Puget Sound Emergency Radio Network Operator	special	King	Emergency Management Service
+special:3268	King County Regional Homelessness Authority	special	King	Miscellaneous
+special:3273	Coast Salmon Partnership	special	Grays Harbor	Miscellaneous
+special:3274	Upper Columbia Pool District	special	Stevens	Park and Recreation District
+special:3275	Chiwawa Mosquito District	special	Chelan	Mosquito/Pest/Weed District
+special:3277	Whidbey & Camano Island Tourism	special	Island	Miscellaneous
+special:3278	Broadlinc	special	Spokane	Public Development Authority
+special:3279	Wenatchee Valley Fire Department	special	Chelan	Fire Protection District
+special:3280	Port of Walla Walla Public Corporation	special	Walla Walla	Industrial Development Corporation
+special:3282	Ag Water Board of Whatcom County	special	Whatcom	Miscellaneous
+special:3286	Klickitat County Public Corporation	special	Klickitat	Miscellaneous
+special:3287	Pullman Transportation Benefit District	special	Whitman	Transportation Benefit District
+special:3291	Southwest Fire & Rescue	special	Klickitat	Fire Protection District
+special:3293	Skagit County Regional Fire Authority	special	Skagit	Fire Protection District
+special:3294	Seattle Social Housing Developer	special	King	Public Development Authority
+special:3295	Sumner Library Capital Facility Area	special	Pierce	Library District
+special:3298	Energy Northwest New Nuclear LLC	special	Benton	Public Utility District
+special:3303	Shoreline Fire Department	special	King	Fire Protection District
+special:3306	Puyallup Transportation Benefit District	special	Pierce	Transportation Benefit District
+special:police-centralwashingtonuniversitypd	Central Washington University Police Department	special	Kittitas	Law enforcement agency
+special:police-chehalistribalpd	Chehalis Tribal Police Department	special	Grays Harbor	Law enforcement agency
+special:police-colvilletribalpd	Colville Tribal Police Department	special	Okanogan	Law enforcement agency
+special:police-cowlitztribalpd	Cowlitz Tribal Police Department	special	Clark	Law enforcement agency
+special:police-easternwashingtonuniversitypd	Eastern Washington University Police Department	special	Spokane	Law enforcement agency
+special:police-evergreenstatecollegepd	Evergreen State College Police Department	special	Thurston	Law enforcement agency
+special:police-hohtribalpd	Hoh Tribal Police Department	special	Clallam	Law enforcement agency
+special:police-kalispeltribalpd	Kalispel Tribal Police Department	special	Pend Oreille	Law enforcement agency
+special:police-lapushtribalpd	La Push Tribal Police Department	special	Clallam	Law enforcement agency
+special:police-lowerelwhatribalpd	Lower Elwha Tribal Police Department	special	Clallam	Law enforcement agency
+special:police-lummitribalpd	Lummi Tribal Police Department	special	Whatcom	Law enforcement agency
+special:police-makahtribalpd	Makah Tribal Police Department	special	Clallam	Law enforcement agency
+special:police-muckleshoottribalpd	Muckleshoot Tribal Police Department	special	King	Law enforcement agency
+special:police-nisquallytribalpd	Nisqually Tribal Police Department	special	Thurston	Law enforcement agency
+special:police-nooksacktribalpd	Nooksack Tribal Police Department	special	Whatcom	Law enforcement agency
+special:police-officeofinsurancecommissioner	WA State Office of Insurance Commissioner	special		Law enforcement agency
+special:police-piercetransitpd	Pierce Transit Police Department	special	Pierce	Law enforcement agency
+special:police-pointnopointtribalpd	Point No Point Tribal Police Department	special	Kitsap	Law enforcement agency
+special:police-portgamblesklallamtribalpd	Port Gamble S'Klallam Tribal Police Department	special	Kitsap	Law enforcement agency
+special:police-portofpascopd	Port of Pasco Police Department	special	Franklin	Law enforcement agency
+special:police-portofseattlepd	Port of Seattle Police Department	special	King	Law enforcement agency
+special:police-puyalluptribalpd	Puyallup Tribal Police Department	special	Pierce	Law enforcement agency
+special:police-quileutetribalpd	Quileute Tribal Police Department	special	Clallam	Law enforcement agency
+special:police-quinaulttribalpd	Quinault Tribal Police Department	special	Grays Harbor	Law enforcement agency
+special:police-sauksuiattletribalpd	Sauk-Suiattle Tribal Police Department	special	Snohomish	Law enforcement agency
+special:police-shoalwaterbaytribalpd	Shoalwater Bay Tribal Police Department	special	Pacific	Law enforcement agency
+special:police-skagitdrugtaskforce	Skagit County Interlocal Drug Task Force	special		Law enforcement agency
+special:police-skagittribalpd	Skagit Tribal Police Department	special	Skagit	Law enforcement agency
+special:police-skokomishtribalpd	Skokomish Tribal Police Department	special	Mason	Law enforcement agency
+special:police-snohomishcountyautotheft	Snohomish Auto Theft Task	special		Law enforcement agency
+special:police-snoqualmietribalpd	Snoqualmie Tribal Police Department	special	King	Law enforcement agency
+special:police-spokaneinternationalairportspd	Spokane International Airports Police Department	special	Spokane	Law enforcement agency
+special:police-spokanetribalpd	Spokane Tribal Police Department	special	Stevens	Law enforcement agency
+special:police-squaxinislandtribalpd	Squaxin Island Tribal Police Department	special	Mason	Law enforcement agency
+special:police-stillaguamishtribalpd	Stillaguamish Tribal Police Department	special	Snohomish	Law enforcement agency
+special:police-suquamishtribalpd	Suquamish Tribal Police Department	special	Kitsap	Law enforcement agency
+special:police-swinomishtribalpd	Swinomish Tribal Police Department	special	Skagit	Law enforcement agency
+special:police-tulaliptribalpd	Tulalip Tribal Police Department	special	Snohomish	Law enforcement agency
+special:police-universityofwashingtonpd	University of Washington Police Department	special	King	Law enforcement agency
+special:police-upperskagittribalpd	Upper Skagit Tribal Police Department	special	Skagit	Law enforcement agency
+special:police-washingtonstateuniversitypd	WA State University Police Department - Pullman	special	Whitman	Law enforcement agency
+special:police-wastatedepartmentoffishandwildlife	WA State Department of Fish and Wildlife	special		Law enforcement agency
+special:police-wastatedepartmentofnaturalresources	WA State Department of Natural Resources	special		Law enforcement agency
+special:police-wastategamblingcommission	WA State Gambling Commission	special		Law enforcement agency
+special:police-wastateliquorandcannabisboard	WA State Liquor and Cannabis Board	special		Law enforcement agency
+special:police-wastateliquorcontrolboard	WA State Liquor Control Board	special		Law enforcement agency
+special:police-wastatelotterycommission	WA State Lottery Commission	special		Law enforcement agency
+special:police-wastateparksandrecreationcommission	WA State Parks and Recreation Commission	special		Law enforcement agency
+special:police-wastatepatrol	WA State Patrol	special		Law enforcement agency
+special:police-westernwashingtonuniversitypd	Western WA University Police Department	special	Whatcom	Law enforcement agency
+special:police-winslowpd	Winslow Police Department	special	Kitsap	Law enforcement agency
+special:police-wsupdvancouver	WA State University Police Department - Vancouver	special	Clark	Law enforcement agency
+special:police-yakamanationtribalpd	Yakama Nation Tribal Police Department	special	Yakima	Law enforcement agency
+special:police-yakimaleadtaskforce	YAKIMA LEAD TASK FORCE	special		Law enforcement agency
+wa	Washington	state		

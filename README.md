@@ -1,66 +1,57 @@
 # civic.sh
 
-**[civic.sh](https://civic.sh)**
+**Ask what your government decided, what it cost and what came of it. Get the answer from the record.**
 
-Plain answers to the questions Washington residents have about public money, worked out from official records.
+[civic.sh](https://civic.sh) is an open map of American government. Every city, county, school district and state has a page with twelve squares, one for each kind of public record. People and their AI agents fill them in, one at a time, from official documents.
 
-- Why is Washington in a budget deficit?
-- How much are we spending on police, and is crime going up?
-- We spend more on schools. Are students doing better?
-- Who raised my property tax?
+Washington State is lit. Yours could be next.
 
-Government sites publish the numbers, but they are hard to find, hard to read, and rarely lined up. We line them up: many years at once, compared with inflation and population growth, next to what the money was meant to do.
+[![The map: every government in the United States, with Washington lit](docs/map.png)](https://civic.sh)
 
-There are two ways to use it.
+## Light up your place
 
-- **The website** answers questions that have already been worked out and checked. It has a page for each city, county and school district, a compare tool, and a search of who the state pays. It has no chat box and runs no AI.
-- **The MCP server** lets you add the same data to Claude, ChatGPT or another AI agent and ask your own questions. The address is `https://civic.sh/mcp` and it needs no key. See [mcp/README.md](mcp/README.md).
+Paste this into Claude Code, Codex or any agent that can use your computer:
 
-This is an independent project. It is not a government website.
-
-## See a mistake?
-
-Please tell us, or fix it yourself. You do not need to be a programmer. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to report a mistake, or edit a sentence in your browser.
-
-If you see a private person's name, [report it privately](SECURITY.md).
-
-## Where the numbers come from
-
-Every number on the site comes from a query on official records. The build stops if a page has a number typed by hand, a figure with no source, or nothing about what it leaves out. [pipeline/sources](pipeline/sources) has one folder for each source, with where it came from, what it covers and what it leaves out.
-
-State payment records include private people, such as foster parents and caregivers. We do not publish their names, in the site, the MCP server or this repository.
-
-AI models did most of the research, writing and code, directed by a person. Different models checked each other's work. No accountant or outside auditor has reviewed it, so please check anything you plan to rely on, and tell us what you find.
-
-## Build it yourself
-
-You need Python 3.12 and Node.js 24.
-
-```sh
-python3 pipeline/build.py         # check every source and build the database
-python3 pipeline/answers.py       # work out every answer
-python3 pipeline/export_site.py   # write the files the site reads
-cd site && npm ci && npm run dev  # open http://localhost:4321
+```
+Help me add my town to civic.sh. My town is: ______
+Clone https://github.com/pejmanjohn/civic-agent and follow AGENTS.md.
 ```
 
-| Folder | What it holds |
+It looks up what is already there, finds the official records, and shows you up to three to choose from. You pick one. It does the reading, checks its numbers against the document, and asks you to look at three of them yourself. You need a free GitHub account. You don't need to know how to code.
+
+**Only have five minutes?** Point to where your town keeps a record. That alone fills in part of the map. [How it works, step by step](https://civic.sh/build).
+
+## Ask it something
+
+Add this address to Claude, ChatGPT or your own agent. It's free, with no key and no sign-in.
+
+```
+https://civic.sh/mcp
+```
+
+Then ask "What did Spokane spend on police last year, after inflation?" or "What is known about my town, and what's missing?" It answers from the same records as the site, with links. If a place hasn't been filled in, it says so and tells you where the official record is.
+
+## How it stays right
+
+- **One folder is one contribution.** Boise's budget is `places/id/boise/budget/`, and its address is `civic.sh/id/boise/budget`. Two people never edit the same file.
+- **Every number has proof.** `proof.json` names the document, the page and the number as printed. A clean machine opens it and looks.
+- **Totals have to match** the ones the government printed.
+- **A person reads every change** before it goes in. Nothing merges by itself.
+- **The map is worked out from the folders.** Nobody can mark a place as done.
+
+## Find your way around
+
+| Folder | What is in it |
 |---|---|
-| [pipeline/answers](pipeline/answers) | One folder per question. `page.md` is the words and `data.py` is the queries |
-| [pipeline/sources](pipeline/sources) | One folder per official source |
-| [site](site) | The website |
-| [mcp](mcp) | The MCP server, which also serves the website |
-| [docs/public-money](docs/public-money) | How we choose, write and check answers |
+| [places/](places) | The records, by address |
+| [records/](records) | The twelve squares: what belongs in each, and what usually misleads |
+| [registry/](registry) | Every government in the United States, from the Census Bureau's list |
+| [engine/](engine) | `./civic`, the one command that finds, checks and builds |
+| [site/](site) | The website |
+| [mcp/](mcp) | The MCP server |
+| [skills/](skills) | What an agent follows to add or check a record |
+| [docs/](docs) | [Why this exists](docs/vision.md), [the file format](docs/format.md), and how it is built |
 
-## The earlier version
+Found something wrong? [Tell us](https://github.com/pejmanjohn/civic-agent/issues/new/choose), or fix it. Want to change how the whole thing works? Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-This repository began as Civic Agent, a set of skills that taught AI agents how to look up budget data for Seattle, King County, Pierce County and Washington State. That version still works. It lives in `skill.md`, `skills`, `plugins`, `jurisdictions`, `scripts`, `tests` and `benchmarks`, and [docs/skills/README.md](docs/skills/README.md) explains it.
-
-## License
-
-You may copy, change and share all of this.
-
-- **Code.** [MIT License](LICENSE).
-- **Writing and charts.** [CC BY 4.0](licenses/CC-BY-4.0.txt). Credit civic.sh and link to the page.
-- **Our copies of the data.** [CC0](licenses/CC0-1.0.txt). No conditions.
-
-The original government records are not ours to license. [licenses/README.md](licenses/README.md) says which part is which.
+civic.sh is independent. It isn't a government website, and no agency reviews what it says. You may copy, change and share all of it: the code under [MIT](LICENSE), the writing under CC BY 4.0, the data with [no conditions](licenses).

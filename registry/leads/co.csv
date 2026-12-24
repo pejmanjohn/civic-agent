@@ -1,0 +1,62 @@
+place,record,topic,title,url,updated
+co,audits,general,Local audit filings (Office of the State Auditor),https://content.leg.colorado.gov/agencies/office-state-auditor/local-government,
+co,audits,general,Office of the State Auditor: Local audit filings,https://content.leg.colorado.gov/agencies/office-state-auditor/local-government,
+co,laws,general,Professional Lobbyist Bills in Colorado,https://data.colorado.gov/d/sche-yqzf,2026-12-24
+co,lawsuits,courts,Colorado Tennis Courts,https://www.arcgis.com/home/item.html?id=1c54bb99e1714d3ab1c98e60580d660c,2026-11-03
+co,lawsuits,courts,Counties with courthouses,https://www.arcgis.com/home/item.html?id=54f5a83e007649ee87de8b25442c8962,2026-11-03
+co,payments,general,City of Denver Procurement Transactions,https://data.colorado.gov/d/66zf-qjdd,2026-12-01
+co,results,health,Business Entities in Colorado,https://data.colorado.gov/d/4ykn-tg5h,2026-12-24
+co,results,health,Durable Medical Equipment Suppliers in Colorado,https://data.colorado.gov/d/s7ct-nf65,2026-12-22
+co,results,health,Professional and Occupational Licenses in Colorado,https://data.colorado.gov/d/7s5z-vewr,2026-12-24
+co,results,safety,Annual Arrests in Colorado by Offense (2008-Present),https://data.colorado.gov/d/24px-ypnu,2026-12-13
+co,results,safety,Annual Arrests in Colorado by Offense 1970-2022,https://data.colorado.gov/d/xi5f-mkzt,2024-03-19
+co,results,safety,Crimes in Colorado,https://data.colorado.gov/d/j6g4-gayk,2026-06-03
+co,results,water,DWR Surface Water Supply Index by HUC,https://data.colorado.gov/d/m9cg-gqek,2026-12-24
+co,results,water,DWR Water Right - Net Amounts,https://data.colorado.gov/d/acsg-f33s,2026-12-24
+co,results,water,DWR Water Right - Transactions,https://data.colorado.gov/d/i55n-9sba,2026-12-24
+co,services,housing,DWR Final Permit,https://data.colorado.gov/d/4rcf-bncv,2026-12-24
+co,services,housing,DWR Well Application Permit,https://data.colorado.gov/d/wumm-7awb,2026-12-24
+co,services,housing,Manufacturer Temporary Sales Room Permits in Colorado,https://data.colorado.gov/d/d4s4-xqg6,2026-12-10
+co,services,parks,City of Denver Playgrounds,https://data.colorado.gov/d/hzps-q7a4,2026-12-16
+co,services,parks,City of Denver Skate Parks,https://data.colorado.gov/d/sys8-yyuf,2026-12-16
+co,services,parks,City of Denver Swimming Pools,https://data.colorado.gov/d/9ytw-fxk5,2026-12-16
+co,services,roads,CDOT Revenues,https://data.colorado.gov/d/2kvt-7ybu,2026-12-22
+co,services,roads,City of Denver Traffic Accidents,https://data.colorado.gov/d/cpwf-cznk,2026-12-24
+co,services,roads,Gasoline Prices in Colorado,https://data.colorado.gov/d/8pk9-mh2i,2026-12-24
+co,services,safety,Fire Districts in Colorado,https://data.colorado.gov/d/9s32-6t85,2026-12-04
+co,services,schools,Denver Public Schools,https://data.colorado.gov/d/e4mf-ggwf,2026-12-16
+co,services,schools,Higher Education Programs in Colorado,https://data.colorado.gov/d/jnj7-fw37,2026-08-19
+co,services,schools,School Districts in Colorado,https://data.colorado.gov/d/mm2p-ag5w,2026-12-04
+co,services,transit,Metro Districts in Colorado,https://data.colorado.gov/d/szft-nc4z,2026-12-04
+co,services,transit,Railroads in Colorado,https://data.colorado.gov/d/2tib-gtif,2025-07-04
+co,spending,general,CDOT Expenses,https://data.colorado.gov/d/n5ku-eixc,2026-12-22
+co,spending,general,City of Denver Checkbook,https://data.colorado.gov/d/wnau-xrqi,2026-12-01
+co,spending,general,Professional Lobbyist Expenditures in Colorado,https://data.colorado.gov/d/synw-se9p,2026-12-24
+co,spending,jobs,CDOT Payroll Expenditures,https://data.colorado.gov/d/rkmy-yymq,2026-12-22
+co/arapahoe-county,results,health,Animal Control Jurisdictions,https://www.arcgis.com/home/item.html?id=60850e462592452bb0ca28c6a3841758,2022-11-09
+co/arapahoe-county,results,health,COVID19 Popup Vaccination Clinics,https://www.arcgis.com/home/item.html?id=3af9313e33c14fd09a3221154d75e860,2023-02-16
+co/arapahoe-county,results,water,AC WSS Colorado Major Rivers,https://www.arcgis.com/home/item.html?id=e2546fb0ce8a47edb2612618a1f4cfdc,2025-10-23
+co/arapahoe-county,results,water,AC WSS Denver Water Wells,https://www.arcgis.com/home/item.html?id=1318c51569a74a8eb092602d66df6de3,2025-10-23
+co/arapahoe-county,results,water,AC WSS Petra by Aquifer,https://www.arcgis.com/home/item.html?id=b3e09127a4fd4586b35d9bc001ef3704,2025-10-23
+co/arapahoe-county,services,parks,AC WSS Arapahoe County Parks and Public Space,https://www.arcgis.com/home/item.html?id=da10292200b24d939de4dc9a1a9738b8,2025-10-23
+co/arapahoe-county,services,roads,Electrical,https://www.arcgis.com/home/item.html?id=188c84a3d1d54c85b86aebdd127b7c76,2024-08-13
+co/arapahoe-county,services,roads,Future Fiber,https://www.arcgis.com/home/item.html?id=30520c7ccc0540cfa11a5a8767715cd5,2024-10-02
+co/arapahoe-county,services,roads,Traffic Counts Cannot Edit,https://www.arcgis.com/home/item.html?id=45ad11d8aa8f4e91a00963b4d59dc648,2025-05-22
+co/arapahoe-county,services,transit,AC WSS Arapahoe County Railroads,https://www.arcgis.com/home/item.html?id=61d92cfa6dcf4e82ad38bade41fca693,2025-10-23
+co/arapahoe-county,taxes,general,Assessor Sales 2025,https://www.arcgis.com/home/item.html?id=a4d8e974b3c540b1889fb0da2cd8fdc3,2025-04-29
+co/colorado-springs,budget,general,Open Budget Expense,https://data.coloradosprings.gov/d/utpe-gz6w,2026-12-10
+co/colorado-springs,budget,general,Open Budget Revenue,https://data.coloradosprings.gov/d/3mjf-cycw,2026-12-10
+co/colorado-springs,results,safety,Arrest Data Subject Level,https://policedata.coloradosprings.gov/d/34jw-x9zp,2026-02-26
+co/colorado-springs,results,safety,Crime Level Data,https://policedata.coloradosprings.gov/d/bc88-hemr,2026-12-24
+co/colorado-springs,results,safety,Ticket and Citation Data with Charges,https://policedata.coloradosprings.gov/d/a4wa-a9rs,2026-12-24
+co/colorado-springs,services,roads,Airport Monthly Traffic Reports,https://data.coloradosprings.gov/d/6qk9-zt28,2022-11-04
+co/colorado-springs,services,roads,Crash Data,https://policedata.coloradosprings.gov/d/bjpt-tkzq,2026-12-24
+co/colorado-springs,spending,general,Capital Projects Spending,https://data.coloradosprings.gov/d/9x87-g8nk,2026-12-10
+co/fort-collins,results,health,Support Fort Collins Business during COVID-19,https://opendata.fcgov.com/d/my5h-qknb,2024-01-31
+co/fort-collins,results,health,Support Fort Collins Business during COVID-19 Availability search data,https://opendata.fcgov.com/d/s7qn-e795,2024-01-31
+co/fort-collins,results,health,Support Fort Collins Business during COVID-19 Product Options search data,https://opendata.fcgov.com/d/b6e9-22f8,2024-01-31
+co/fort-collins,results,water,City of Fort Collins Wastewater,https://opendata.fcgov.com/d/dn37-qz6d,2026-06-29
+co/fort-collins,results,water,City of Fort Collins Water Demand,https://opendata.fcgov.com/d/ia5t-gxxe,2026-06-29
+co/fort-collins,results,water,City of Fort Collins Water Quality,https://opendata.fcgov.com/d/8n27-taq6,2026-06-29
+co/fort-collins,services,housing,Current Building Permits,https://opendata.fcgov.com/d/fvgz-viez,2026-12-21
+co/fort-collins,spending,general,Fort Collins Council Expenses,https://opendata.fcgov.com/d/x5rb-imrq,2026-06-15

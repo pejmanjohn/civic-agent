@@ -1,0 +1,119 @@
+place,record,topic,title,url,updated
+md,budget,general,Maryland Department of Budget & Management: State budget office,https://dbm.maryland.gov/pages/default.aspx,
+md,budget,general,Maryland Operating Budget (current),https://opendata.maryland.gov/d/yu65-jmmv,2026-08-10
+md,budget,general,Maryland Operating Budget - Funding Source,https://opendata.maryland.gov/d/gy87-e27x,2026-08-10
+md,budget,general,Maryland Operating Budget: CUR and CR,https://opendata.maryland.gov/d/4mca-332u,2026-08-10
+md,elections,general,Maryland Precincts 2026,https://opendata.maryland.gov/d/aq34-zz88,2026-03-30
+md,lawsuits,courts,District Court of Maryland Eviction Case Data,https://opendata.maryland.gov/d/mvqb-b4hf,2026-11-30
+md,meetings,general,Council on Open Data: Meeting Content December 2025,https://opendata.maryland.gov/d/5kqx-97fc,2025-12-31
+md,meetings,general,Council on Open Data: Meeting Content June 2025,https://opendata.maryland.gov/d/bb5i-5dra,2025-06-26
+md,meetings,general,Council on Open Data: Meeting Content May 2026,https://opendata.maryland.gov/d/jpge-4ij5,2026-04-30
+md,results,health,Maryland and Jurisdictions Total Deaths: 2020-2025,https://opendata.maryland.gov/d/jadi-9c9a,2026-08-20
+md,results,health,Pesticides Allowed in the Cultivation of Medical Cannabis,https://opendata.maryland.gov/d/46z7-meud,2026-09-24
+md,results,health,State Health Improvement Plan Metrics,https://opendata.maryland.gov/d/59sg-2ni4,2026-12-21
+md,results,safety,Maryland State Police Performance Dashboard - Quarterly Data,https://opendata.maryland.gov/d/tx73-47dk,2026-10-08
+md,results,safety,Sport Venues - Shooting,https://opendata.maryland.gov/d/3yba-qvjt,2025-07-21
+md,results,safety,State Police Barracks,https://opendata.maryland.gov/d/bd2w-h9vs,2025-07-22
+md,results,water,Maryland Department of the Environment - Water and Science Administration (WSA) Enforcement Actions,https://opendata.maryland.gov/d/qbwh-5vec,2026-12-24
+md,results,water,Maryland Department of the Environment - Water and Science Administration Violation(s),https://opendata.maryland.gov/d/jwx7-mgcz,2026-12-24
+md,results,water,Reported Sewer Overflows (New for 2023),https://opendata.maryland.gov/d/stgj-u72u,2026-12-24
+md,services,housing,Maryland Department of the Environment - Air and Radiation Administration (ARA) Permits,https://opendata.maryland.gov/d/r8cv-wcdu,2026-12-24
+md,services,housing,"Maryland Department of the Environment - LMA Resource Management Program, Animal Feeding Operations ",https://opendata.maryland.gov/d/s4e3-7tuu,2026-12-24
+md,services,housing,Maryland Department of the Environment - Land Management Administration (LMA) - Solid Waste Program ,https://opendata.maryland.gov/d/tguj-2rn7,2026-12-24
+md,services,parks,Recreational Waterfowl Hunting,https://opendata.maryland.gov/d/drjz-6b76,2025-07-21
+md,services,parks,Recreational Wildlife Viewing,https://opendata.maryland.gov/d/3574-8uvv,2025-07-21
+md,services,parks,Total Acres Preserved in Maryland Counties by Program,https://opendata.maryland.gov/d/tf6f-d4ak,2026-10-06
+md,services,roads,Maryland Road Closures,https://opendata.maryland.gov/d/nigh-m2sg,2026-12-24
+md,services,roads,Roadway Access Control,https://opendata.maryland.gov/d/s9r4-qmjg,2025-08-21
+md,services,roads,Roadway Maintenance Responsibility,https://opendata.maryland.gov/d/5dkb-uymf,2025-08-21
+md,services,safety,Regional Offices,https://opendata.maryland.gov/d/hs82-x74g,2025-07-22
+md,services,schools,K thru 12 Education - Charter Schools,https://opendata.maryland.gov/d/pv8h-m75h,2025-07-21
+md,services,schools,Libraries,https://opendata.maryland.gov/d/gf92-mnx2,2025-07-21
+md,services,schools,Maryland Public School Enrollment Trends: Kindergarten to Grade 12: 2015-2025,https://opendata.maryland.gov/d/9ju3-j8k6,2026-09-17
+md,services,transit,Light Rail Parking,https://opendata.maryland.gov/d/4gp5-meur,2025-07-22
+md,services,transit,MTA Bus Parking,https://opendata.maryland.gov/d/btbw-22jq,2025-07-22
+md,services,transit,WMATA Metro Station Entrances,https://opendata.maryland.gov/d/dkxb-uhvs,2025-07-22
+md,spending,general,County Board of Education - Spending Disclosures,https://opendata.maryland.gov/d/t6vk-rvwe,2026-04-22
+md,spending,general,Department of Legislative Services: State aid to local governments,https://dls.maryland.gov/budget/state-aid-to-local-governments/,
+md/howard-county,budget,general,Operating Budget Expenditures: FY 2018 - Present,https://opendata.howardcountymd.gov/d/7atf-6qzx,2023-09-28
+md/howard-county,budget,general,Operating Budget Revenues: FY 2018 - Present,https://opendata.howardcountymd.gov/d/29ac-s3uf,2023-09-28
+md/howard-county,results,health,Age-Adjusted Death Rates for Selected Leading Causes: 2005 - 2023,https://opendata.howardcountymd.gov/d/j7s2-ynf8,2025-07-11
+md/howard-county,results,safety,Howard County Police Department Call For Service - 2014-2023,https://opendata.howardcountymd.gov/d/qccx-65fg,2024-03-15
+md/howard-county,results,safety,Howard County Police Department Use Of Force Statistics: 2008 - 2021,https://opendata.howardcountymd.gov/d/aas5-u28t,2022-11-28
+md/howard-county,results,water,Stormwater Management Inspections: January 2015 - Present,https://opendata.howardcountymd.gov/d/b794-huf2,2026-12-03
+md/howard-county,services,housing,"Building, Electrical, Fire, Grading, Mechanical, Plumbing & Sign Permits",https://opendata.howardcountymd.gov/d/kvz2-j5cj,2026-12-03
+md/howard-county,services,housing,Office of Consumer Protection Permits And Licenses,https://opendata.howardcountymd.gov/d/9rfk-bak7,2024-12-03
+md/howard-county,services,parks,Park and Ride Counts,https://opendata.howardcountymd.gov/d/kkwn-mj6i,2026-11-16
+md/howard-county,services,parks,Recreation and Parks Program Totals: Spring 2026,https://opendata.howardcountymd.gov/d/hpig-mtdj,2026-08-27
+md/howard-county,services,parks,Recreation and Parks Program Totals: Summer Camps and Summer Programs 26,https://opendata.howardcountymd.gov/d/8cve-88mw,2026-10-19
+md/howard-county,services,roads,"Capital Infrastructure Assets Thru December 31, 2025",https://opendata.howardcountymd.gov/d/xgq6-p8wr,2025-12-18
+md/howard-county,services,schools,Recreation and Parks Combined Recreational Licensed Childcare Totals for 25-26 School Year,https://opendata.howardcountymd.gov/d/3hsm-bjgq,2026-08-27
+md/howard-county,services,schools,Recreation and Parks Final Recreational Licensed Childcare Totals: 2024-2025 School Year,https://opendata.howardcountymd.gov/d/xe9d-vcmj,2025-07-25
+md/howard-county,services,transit,RTA Public Transit Service Ridership,https://opendata.howardcountymd.gov/d/6gdh-uwum,2026-11-16
+md/howard-county,spending,general,"Vendors Receiving Payments of $30,000 or More: FY 2010 - FY 2024",https://opendata.howardcountymd.gov/d/mesh-jggc,2024-10-16
+md/montgomery-county,budget,general,FY26 OMB - Approved Capital Budget Projects,https://data.montgomerycountymd.gov/d/pvd3-847m,2026-04-09
+md/montgomery-county,budget,general,FY27 OMB Recommended Revenue,https://data.montgomerycountymd.gov/d/m3bp-ea93,2026-04-09
+md/montgomery-county,budget,general,Racial Equity Impact Assessments Supplemental Appropriation,https://data.montgomerycountymd.gov/d/2mb8-uqrc,2026-12-10
+md/montgomery-county,elections,general,2024 Presidential General Election Results,https://data.montgomerycountymd.gov/d/u3w9-593f,2025-07-10
+md/montgomery-county,elections,general,BOE - Precinct Voter Counts (1/2024 and on),https://data.montgomerycountymd.gov/d/9a9d-ciyw,2025-07-16
+md/montgomery-county,elections,general,Election Event Calendar,https://data.montgomerycountymd.gov/d/63cm-3xge,2026-07-15
+md/montgomery-county,laws,general,State Bills Tracked Final,https://data.montgomerycountymd.gov/d/j7ya-xg9t,2022-07-05
+md/montgomery-county,meetings,general,Commission for Women - calendar of events,https://data.montgomerycountymd.gov/d/cdby-dx9b,2026-12-21
+md/montgomery-county,payments,general,Contracts,https://data.montgomerycountymd.gov/d/vmu2-pnrc,2026-12-24
+md/montgomery-county,results,health,HHS - Bodyworks Licenses From July 2024 and Onward,https://data.montgomerycountymd.gov/d/hvxt-ztkq,2026-12-19
+md/montgomery-county,results,health,HHS - Food Inspection Data from July 2024 and onward,https://data.montgomerycountymd.gov/d/dkrp-gr48,2026-12-24
+md/montgomery-county,results,health,HHS – Pool Inspection from July 2024 and onward,https://data.montgomerycountymd.gov/d/5zm9-xdka,2026-12-17
+md/montgomery-county,results,homelessness,Police Service Calls for the Homeless,https://data.montgomerycountymd.gov/d/8vrz-nrur,2026-12-24
+md/montgomery-county,results,safety,Police Service Calls Deemed Unfounded,https://data.montgomerycountymd.gov/d/5d73-8hsh,2026-12-24
+md/montgomery-county,results,safety,Police Service Calls for Mental Health,https://data.montgomerycountymd.gov/d/r7cy-t8ms,2026-12-24
+md/montgomery-county,results,safety,Police Service Calls for Substance Abuse,https://data.montgomerycountymd.gov/d/vh39-6s5t,2026-12-24
+md/montgomery-county,results,water,DEP Reported Sanitary Sewer Overflows,https://data.montgomerycountymd.gov/d/pah9-6f8f,2026-12-24
+md/montgomery-county,results,water,Sewage Sludge Utilization Licenses,https://data.montgomerycountymd.gov/d/ig7v-fsqh,2026-12-18
+md/montgomery-county,results,water,Stormwater Management Concept Information,https://data.montgomerycountymd.gov/d/c8y6-egwk,2026-12-24
+md/montgomery-county,services,general,Agency Service Requests,https://data.montgomerycountymd.gov/d/5diu-yj9e,2026-12-02
+md/montgomery-county,services,general,Noise Complaints,https://data.montgomerycountymd.gov/d/pv7j-pdxw,2026-12-24
+md/montgomery-county,services,housing,Sediment Control Permits,https://data.montgomerycountymd.gov/d/bdky-n9r2,2026-12-24
+md/montgomery-county,services,housing,Sewage Disposal Permits,https://data.montgomerycountymd.gov/d/jf73-mva3,2026-12-24
+md/montgomery-county,services,housing,Sign Permits,https://data.montgomerycountymd.gov/d/piic-h4rw,2026-12-24
+md/montgomery-county,services,parks,2026 Recreation Fall Programs,https://data.montgomerycountymd.gov/d/q3jz-uk6h,2026-07-24
+md/montgomery-county,services,parks,2026 Recreation Spring Programs,https://data.montgomerycountymd.gov/d/bdup-6frc,2026-06-12
+md/montgomery-county,services,parks,2026 Recreation Summer Programs,https://data.montgomerycountymd.gov/d/t8q6-tgju,2026-06-08
+md/montgomery-county,services,roads,CIP Road Construction Projects,https://data.montgomerycountymd.gov/d/acim-edz5,2026-12-24
+md/montgomery-county,services,roads,Parking Garage Space Availability,https://data.montgomerycountymd.gov/d/qahs-fevu,2026-12-24
+md/montgomery-county,services,roads,Traffic Violations,https://data.montgomerycountymd.gov/d/4mse-ku6q,2026-12-24
+md/montgomery-county,services,safety,DPS - Fire System License,https://data.montgomerycountymd.gov/d/yjd7-guhd,2026-12-16
+md/montgomery-county,services,safety,FRS Incidents By Station Daily,https://data.montgomerycountymd.gov/d/v68m-9rt9,2026-12-24
+md/montgomery-county,services,safety,MCFRS Incidents by Station (Monthly Summary),https://data.montgomerycountymd.gov/d/mf5d-mtzf,2026-12-15
+md/montgomery-county,services,schools,Automated School Bus Camera Violations,https://data.montgomerycountymd.gov/d/fp9s-vfdj,2026-10-06
+md/montgomery-county,services,schools,College or University,https://data.montgomerycountymd.gov/d/k27c-7d99,2024-12-20
+md/montgomery-county,services,schools,Tuition Assistance,https://data.montgomerycountymd.gov/d/p7z5-tjrz,2026-08-15
+md/montgomery-county,spending,general,County Spending,https://data.montgomerycountymd.gov/d/vpf9-6irq,2026-10-25
+md/montgomery-county,spending,general,FY26 OMB Approved Expenditure,https://data.montgomerycountymd.gov/d/c3pj-sd8h,2026-04-09
+md/montgomery-county,spending,general,FY26 OMB Recommended Expenditure,https://data.montgomerycountymd.gov/d/t7ax-7w5m,2025-03-24
+md/montgomery-county,spending,jobs,Employee Salaries - 2023,https://data.montgomerycountymd.gov/d/iv8c-428b,2024-02-09
+md/montgomery-county,spending,jobs,Employee Salaries - 2024,https://data.montgomerycountymd.gov/d/2nq6-auk8,2025-02-28
+md/montgomery-county,spending,jobs,Employee Salaries - 2025,https://data.montgomerycountymd.gov/d/4rpu-n3ya,2026-02-26
+md/montgomery-county,taxes,general,Business Personal Property Tax - 2024,https://data.montgomerycountymd.gov/d/emfw-zgur,2025-03-04
+md/montgomery-county,taxes,general,Real Property Taxes - 2025,https://data.montgomerycountymd.gov/d/g836-v4eb,2025-07-07
+md/montgomery-county,taxes,general,Real Property Taxes - 2026,https://data.montgomerycountymd.gov/d/ejqm-j7xm,2026-07-08
+md/prince-georges-county,elections,general,County Elected Representatives,https://data.princegeorgescountymd.gov/d/v66c-r5hx,2026-02-23
+md/prince-georges-county,results,health,Food Inspection,https://data.princegeorgescountymd.gov/d/umjn-t2iz,2026-12-21
+md/prince-georges-county,results,health,HOSPITALS,https://data.princegeorgescountymd.gov/d/7wk3-6ccc,2026-03-25
+md/prince-georges-county,results,health,Poverty By Health Insurance Coverage,https://data.princegeorgescountymd.gov/d/ntbu-x8ar,2026-10-06
+md/prince-georges-county,results,safety,2-Year IBR Crime Offenses,https://data.princegeorgescountymd.gov/d/a5ij-jex7,2026-12-24
+md/prince-georges-county,results,safety,Beat Crime Data,https://data.princegeorgescountymd.gov/d/f8uz-diqw,2026-08-07
+md/prince-georges-county,results,safety,Crime Incidents July 2023 to Present,https://data.princegeorgescountymd.gov/d/xjru-idbe,2026-12-22
+md/prince-georges-county,results,water,SEWER CATEGORIES,https://data.princegeorgescountymd.gov/d/kxbv-gky6,2026-02-23
+md/prince-georges-county,results,water,WSSC WATER PIPE,https://data.princegeorgescountymd.gov/d/a2sr-p67w,2026-02-23
+md/prince-georges-county,services,general,County Click 311 - Motorola,https://data.princegeorgescountymd.gov/d/8nyi-qgn7,2026-12-21
+md/prince-georges-county,services,general,Prince George's County 311,https://data.princegeorgescountymd.gov/d/2ywx-ipcd,2026-12-11
+md/prince-georges-county,services,housing,Residential and Commercial Permits (Jan 2012 through June 2013),https://data.princegeorgescountymd.gov/d/dqvr-xqvv,2025-01-21
+md/prince-georges-county,services,housing,Residential and Commercial Permits (July 2013 to Present),https://data.princegeorgescountymd.gov/d/weik-ttee,2026-12-21
+md/prince-georges-county,services,housing,"Residential, Commercial and Site Road Permits (May 2023 to Present)",https://data.princegeorgescountymd.gov/d/245r-4wz8,2025-07-29
+md/prince-georges-county,services,roads,STREET SWEEPER SEG CNTYWD,https://data.princegeorgescountymd.gov/d/cnkw-afey,2026-02-23
+md/prince-georges-county,services,roads,Street Lights,https://data.princegeorgescountymd.gov/d/apx8-w4rx,2026-02-23
+md/prince-georges-county,services,schools,DAY CARES,https://data.princegeorgescountymd.gov/d/mdi6-3a9g,2026-02-23
+md/prince-georges-county,services,transit,BUS SHELTERS,https://data.princegeorgescountymd.gov/d/78pi-93ct,2026-02-23
+md/prince-georges-county,spending,general,Spending Information for FY 2024,https://data.princegeorgescountymd.gov/d/f7ji-kggf,2026-02-02
+md/prince-georges-county,spending,general,Spending Information for FY 2025,https://data.princegeorgescountymd.gov/d/5aqg-y7tm,2026-02-02
+md/prince-georges-county,spending,general,Spending Information for FY 2026,https://data.princegeorgescountymd.gov/d/axtq-y5nt,2026-08-06

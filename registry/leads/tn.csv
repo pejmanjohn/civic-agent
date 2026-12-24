@@ -1,0 +1,16 @@
+place,record,topic,title,url,updated
+tn,audits,general,Comptroller of the Treasury: Local government audits,https://comptroller.tn.gov/office-functions/la.html,
+tn,audits,general,Local government audits (Comptroller of the Treasury),https://comptroller.tn.gov/office-functions/la.html,
+tn,results,health,"Asthma Annual Number of Emergency Department Visits, 2023",https://healthdata.tn.gov/d/ngkq-n2fa,2026-11-12
+tn,results,health,"Asthma Emergency Department Visits Crude Rates, 2022",https://healthdata.tn.gov/d/pw3i-zabx,2026-11-12
+tn,results,health,"Asthma Emergency Department Visits Crude Rates, 2023",https://healthdata.tn.gov/d/t595-ctdw,2026-11-12
+tn,results,water,"Haloacetic Acids (HAA5) - Annual Mean Concentration in Drinking Water, 2020-2022",https://healthdata.tn.gov/d/jwxu-keuc,2026-06-08
+tn,results,water,"PCE - Annual Mean Concentration in Drinking Water, 2020-2022",https://healthdata.tn.gov/d/3gb3-kqgs,2026-06-04
+tn,results,water,"TCE - Annual Mean Concentration in Drinking Water, 2020-2022",https://healthdata.tn.gov/d/dzad-jemt,2026-06-04
+tn,services,parks,"Access to Greenways and Parks, 2024 - 2025",https://healthdata.tn.gov/d/63tt-ffyu,2026-06-08
+tn,services,schools,"Tennessee Students Reading at or Above 3rd Grade Level, 2023-2024",https://healthdata.tn.gov/d/r8kw-afzx,2025-11-19
+tn/franklin,results,safety,Police Stats,https://performance.franklintn.gov/d/svmj-n3dg,2023-08-23
+tn/franklin,results,water,Water & Sewer Stats,https://performance.franklintn.gov/d/mh75-eusq,2023-08-23
+tn/franklin,services,parks,Parks Stats,https://performance.franklintn.gov/d/ykxt-ut46,2023-08-23
+tn/franklin,services,roads,Transportation Stats,https://performance.franklintn.gov/d/u5ad-k4nm,2023-08-23
+tn/franklin,services,safety,Fire Stats,https://performance.franklintn.gov/d/e2td-kr8c,2023-08-23

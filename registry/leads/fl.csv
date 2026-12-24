@@ -1,0 +1,57 @@
+place,record,topic,title,url,updated
+fl,audits,general,Auditor General: Reports submitted to the Auditor General,https://flauditor.gov/pages/efile_reports.html,
+fl,audits,general,Reports submitted to the Auditor General (Auditor General),https://flauditor.gov/pages/efile_reports.html,
+fl,budget,general,Office of Policy and Budget: State budget office,https://www.flgov.com/eog/leadership/policy-budget,
+fl,budget,general,State budget office (Office of Policy and Budget),https://www.flgov.com/eog/leadership/policy-budget,
+fl,results,safety,Florida 911 Regions,https://www.arcgis.com/home/item.html?id=d57c8a24215b4a83afc0bd00c995ab3c,2026-10-27
+fl,results,water,HUC10 Florida,https://www.arcgis.com/home/item.html?id=2c39396ed9cf409bb25efbb4553c4512,2024-04-04
+fl,results,water,HUC8 Florida,https://www.arcgis.com/home/item.html?id=bd6dd70e5f9e427ebe1bb2528a98c707,2024-04-04
+fl,results,water,Major Rivers (lines),https://www.arcgis.com/home/item.html?id=3abc7cec317a49e7abcab1752ac3a58c,2026-07-08
+fl,services,roads,FL511 Message Boards,https://www.arcgis.com/home/item.html?id=5cc9fa35b6e4480d9e5e4dc0cf4b13ed,2022-03-08
+fl,services,roads,FL511 Traffic Cameras,https://www.arcgis.com/home/item.html?id=8c0046dd833347bea1c39decec1d3abb,2022-03-08
+fl,services,roads,Road Closures,https://www.arcgis.com/home/item.html?id=116bbabd40684b3382cf6927d6fc3717,2022-08-12
+fl,services,safety,Active Wildfires (FFS) - Size by Acres,https://www.arcgis.com/home/item.html?id=aff982acc0304194adf60864f7bb4a27,2022-05-23
+fl,services,safety,Active Wildfires (FFS) - Status,https://www.arcgis.com/home/item.html?id=8b34f1dfd6b64a7d8e495109f7e88872,2022-05-23
+fl,services,safety,Wildfire Perimeters,https://www.arcgis.com/home/item.html?id=8102c52bdd064a678863c48e5f47e9f8,2026-04-25
+fl/brevard-county,results,health,Hospitals,https://www.arcgis.com/home/item.html?id=7586024a62344c20b44ddd8fe25a7491,2022-09-09
+fl/brevard-county,results,water,SOIRL Stormwater gdb,https://www.arcgis.com/home/item.html?id=57e08c2361a048b498b41aad41c79aab,2025-02-18
+fl/brevard-county,services,roads,Traffic Operations Assets Inspection Status (Read Only View),https://www.arcgis.com/home/item.html?id=149ea24e3fae48ad9c20a8c4a709bc11,2026-07-14
+fl/brevard-county,services,roads,Traffic Operations Assets Status (Read Only VIEW),https://www.arcgis.com/home/item.html?id=9e37164e772043e288bbba18ca5af5ae,2026-07-14
+fl/brevard-county,services,roads,Traffic Operations Assets and Inspections (Read Only VIEW),https://www.arcgis.com/home/item.html?id=25b7def10047409d9a0480641f80ab97,2026-07-14
+fl/brevard-county,services,safety,Brevard County Fire Stations (Public View),https://www.arcgis.com/home/item.html?id=f3fa9d94f6954263bd9cc3eea847bbb1,2025-10-29
+fl/brevard-county,services,safety,Fire Department Districts (Public View),https://www.arcgis.com/home/item.html?id=3d734c256c60410db59852c5f7b4e5f1,2025-10-29
+fl/brevard-county,services,safety,Fire Department ID (Public View),https://www.arcgis.com/home/item.html?id=a0946b8cc29b4838995afd68552c2761,2025-10-29
+fl/gainesville,results,safety,Crime Responses,https://data.cityofgainesville.org/d/gvua-xt9q,2026-12-22
+fl/gainesville,results,water,GRU Customer Reclaimed Water Consumption,https://data.cityofgainesville.org/d/khkv-62wd,2022-09-27
+fl/gainesville,services,housing,Building Permits,https://data.cityofgainesville.org/d/p798-x3nx,2023-03-01
+fl/gainesville,services,housing,"Code Complaints, Violations & Permits",https://data.cityofgainesville.org/d/vu9p-a5f7,2023-07-18
+fl/gainesville,services,roads,Traffic Crashes,https://data.cityofgainesville.org/d/iecn-3sxx,2026-12-22
+fl/gainesville,services,safety,Fire/Rescue Responses,https://data.cityofgainesville.org/d/s7de-wj39,2023-09-28
+fl/gainesville,services,transit,"RTS Ridership - by route, by month",https://data.cityofgainesville.org/d/rkug-zh32,2022-11-30
+fl/miami,services,housing,Building Permits Issued By City Of Miami From 2014 To Present,https://data.miamigov.com/d/7ey5-m434,2022-06-01
+fl/miami,services,housing,Building Tree Permits from 2014 to Present,https://data.miamigov.com/d/kyut-b7du,2022-06-01
+fl/miami-dade-county,results,health,Hospital,https://www.arcgis.com/home/item.html?id=0067a0e8b40644f980afa23ad34c32c4,2026-12-21
+fl/miami-dade-county,results,safety,"Jail Bookings - May 29, 2015 to current",https://www.arcgis.com/home/item.html?id=c2275711ced240c6bc4e998ee1910e85,2026-12-24
+fl/miami-dade-county,services,housing,Building Violation,https://www.arcgis.com/home/item.html?id=7c21821b3c5c4fc8a606b763c2aae8fe,2026-12-23
+fl/miami-dade-county,services,housing,Open Building Violations,https://www.arcgis.com/home/item.html?id=e0e1ce0823cc4b0597a5371289dd40ba,2026-09-10
+fl/miami-dade-county,services,housing,miamidade permit data,https://www.arcgis.com/home/item.html?id=6db5f56e886446df88313ca279e59120,2026-12-24
+fl/miami-dade-county,services,parks,Municipal Park,https://www.arcgis.com/home/item.html?id=a585b193a4764760802f510f8c5b1452,2026-12-21
+fl/miami-dade-county,services,roads,State Roads,https://www.arcgis.com/home/item.html?id=fb5f0415d907482fa08a6dfe84b88f23,2026-09-10
+fl/miami-dade-county,services,roads,Street Maintenance,https://www.arcgis.com/home/item.html?id=b0107c2e893a4ff78367837cf80bdfaa,2026-12-22
+fl/miami-dade-county,services,roads,US Roads,https://www.arcgis.com/home/item.html?id=1ff18ebcb6ec4b8a8a696306d1c5051b,2026-09-10
+fl/miami-dade-county,services,transit,Emergency Evacuation Bus Pick-Up,https://www.arcgis.com/home/item.html?id=6b691c00324a46bf8f2a16fb6d00524d,2026-05-04
+fl/orlando,results,safety,OPD Officer-Involved Shootings,https://data.cityoforlando.net/d/6kz6-6c7n,2025-07-14
+fl/orlando,services,housing,Permit Applications,https://data.cityoforlando.net/d/ryhf-m453,2026-12-24
+fl/orlando,services,housing,Planning Applications,https://data.cityoforlando.net/d/bhxy-4rji,2026-12-24
+fl/orlando,services,housing,"Use Permit Applications: Right of Way, Sidewalk Café",https://data.cityoforlando.net/d/6sbc-v4b9,2026-12-24
+fl/palm-beach-county,results,homelessness,PIT 2019,https://www.arcgis.com/home/item.html?id=541df085e5514aeba20e4177f3d58951,2022-01-05
+fl/palm-beach-county,results,safety,CJC Inmates PTS WFL1,https://www.arcgis.com/home/item.html?id=64291ba8116f4591a597350e38ee0d4b,2023-03-14
+fl/palm-beach-county,results,water,LWL Water Quality SFWMD Data,https://www.arcgis.com/home/item.html?id=fb6bd129a70f4c7d93f7bd9dde939ad5,2026-12-07
+fl/palm-beach-county,results,water,Water Bodies,https://www.arcgis.com/home/item.html?id=1e11f78c1042431ab0b132001cc22d0e,2022-09-06
+fl/palm-beach-county,services,parks,Municipal Parks,https://www.arcgis.com/home/item.html?id=d82f6c3a2f0e4d94b90b6d4652726f27,2024-08-30
+fl/palm-beach-county,services,parks,Palm Beach County Parks,https://www.arcgis.com/home/item.html?id=ddb2793e0b254bccb8a9041712c68b83,2026-10-07
+fl/palm-beach-county,services,parks,State Parks,https://www.arcgis.com/home/item.html?id=d37958a8557d4ffa94b50f02ae353bcc,2024-08-30
+fl/palm-beach-county,services,roads,PBC CP Crash,https://www.arcgis.com/home/item.html?id=ba9bc3b0c3234a1890936c9c269a47d5,2022-09-15
+fl/volusia-county,results,water,Elevation Certificates,https://www.arcgis.com/home/item.html?id=ca7ce9c7ef024224ad4ab9b4e36aa408,2024-04-17
+fl/volusia-county,results,water,Mean High Water Lines - Historical,https://www.arcgis.com/home/item.html?id=00212faa0f0b408f85d24dcf622fcc1f,2026-12-02
+fl/volusia-county,services,housing,GRM's AMANDA OPEN Permits,https://www.arcgis.com/home/item.html?id=8583f0d1399a443aba7a7f15b3ec28e5,2024-04-17

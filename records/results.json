@@ -1,0 +1,145 @@
+{
+  "id": "results",
+  "tab": "services",
+  "order": 10,
+  "name": "Results",
+  "question": "What changed for residents?",
+  "opens": [
+    "How long did it take emergency crews to arrive in {place}?",
+    "How many students graduated on time in {place}?",
+    "Did drinking water in {place} meet health standards?"
+  ],
+  "who_has_it": [
+    "country",
+    "state",
+    "county",
+    "city",
+    "town",
+    "school",
+    "tribe"
+  ],
+  "where_to_look": "Find the published results and the notes on who was counted. Compare the same area and period.",
+  "usually": "Schools, health departments and public safety agencies publish report cards and annual tables.",
+  "misleads": "Results can change when reporting changes. The numbers alone cannot tell us what caused a change.",
+  "needs_care": true,
+  "shape": "both",
+  "measures": {
+    "graduation": {
+      "id": "graduation",
+      "label": "Four-year graduation rate",
+      "definition": "Percent of first-time ninth graders earning a regular diploma within four years, with transfers and other allowed changes to the class counted.",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "schools"
+    },
+    "police_violent": {
+      "id": "police_violent",
+      "label": "Violent crimes reported",
+      "definition": "Murder, nonnegligent manslaughter, rape, robbery and aggravated assault reported by one local police department for twelve months under FBI summary rules. Exclude sheriff and state totals.",
+      "unit": "offenses",
+      "basis": "context",
+      "topic": "safety"
+    },
+    "police_property": {
+      "id": "police_property",
+      "label": "Property crimes reported",
+      "definition": "Burglary, theft and motor vehicle theft, excluding arson reported by one local police department for twelve months under FBI summary rules. Exclude sheriff and state totals.",
+      "unit": "offenses",
+      "basis": "context",
+      "topic": "safety"
+    }
+  },
+  "look_for": [
+    {
+      "id": "graduation",
+      "name": "Test scores and graduation",
+      "question": "What share of students graduated on time?",
+      "where_to_look": "Read the state report card for one class, graduation year and diploma type.",
+      "misleads": "Students can change schools. Keep small groups hidden when the publisher does.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
+        "tribe"
+      ]
+    },
+    {
+      "id": "crime",
+      "name": "Crime reports",
+      "question": "How many offenses did police record?",
+      "where_to_look": "Check the police agency’s annual totals, reporting rules and months covered.",
+      "misleads": "One incident can include several offenses. A missing month can look like a drop.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    },
+    {
+      "id": "response",
+      "name": "Emergency response",
+      "question": "How long did it take for help to arrive?",
+      "where_to_look": "Read the dispatch report by call type, priority and time of arrival.",
+      "misleads": "Some clocks start when a dispatcher answers. Others start when a crew leaves.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Drinking water",
+      "question": "Did tests find unsafe levels?",
+      "where_to_look": "Match the water system number to its annual test report and state violation notices.",
+      "misleads": "A missed test and an unsafe test result are different findings.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    },
+    {
+      "id": "homelessness",
+      "name": "Shelter and housing",
+      "question": "How many people moved into permanent homes?",
+      "where_to_look": "Use regional shelter reports for moves and the annual one-night count for people without housing.",
+      "misleads": "One night misses people who needed shelter at other times.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health and benefits",
+      "question": "How many residents have health insurance?",
+      "where_to_look": "Find the health department survey or benefits report and its age limits.",
+      "misleads": "People who use a program may differ from everyone who qualifies.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "tribe"
+      ]
+    }
+  ]
+}
