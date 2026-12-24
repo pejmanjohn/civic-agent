@@ -9,7 +9,7 @@ import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 /* What people wonder about, and the answers to it in the order to read them. Long answers come first in each.
    An answer that is not listed here goes under the group that takes its topic. */
 export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
-  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for'] },
+  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'is-there-enough-for-public-pensions', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for'] },
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'are-taxes-high-in-washington', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
   { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending', 'are-police-writing-fewer-tickets', 'are-traffic-cameras-about-safety-or-money'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
@@ -97,6 +97,11 @@ export const choices: Record<string, Choices> = {
   'what-the-state-owes': {
     quick: '{total}, or {person} for each resident. Most of it went into things that last, such as roads, bridges and buildings.',
     bar: (a) => part(f(a, 'income').value, f(a, 'total').value, 'usd', 'What the state owes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, everything Washington residents earned in ${f(a, 'income').period}. What the state owed on ${f(a, 'total').period} is blue.`),
+  },
+  'is-there-enough-for-public-pensions': {
+    key: ['pers1', 'trs1'], take: 'cents',
+    quick: 'Two old plans are a little short, with {pers1} and {trs1} cents for each dollar of pensions earned so far. The rest have at least a dollar, if investments earn what the plans count on.',
+    bar: (a) => part(100, f(a, 'pers1').value, 'count', 'Set aside', 'Still short', `The width of this page is **every dollar** of pensions earned so far in the old plan for public employees. The blue part is what it had set aside on ${f(a, 'pers1').period}.`),
   },
   'what-the-state-spends-more-on': {
     quick: 'Mostly care and other help for people, such as child care, health coverage and long-term care.',

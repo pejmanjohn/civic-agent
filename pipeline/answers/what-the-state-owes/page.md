@@ -154,15 +154,7 @@ None of these are in the {total}. The amounts are the state's own estimates.
 
 **Injured workers.** People badly hurt on the job can get monthly payments for years, and the payments go up over time. In June 2026 the state put the cost of those future increases at {workers}. A state law says to collect only enough for each year's payments, so nothing is saved up for the increases. Workers and employers each pay half, through insurance premiums. The state has saved enough for the other claims of injured workers, about $19.7 billion.
 
-**Pensions.** A pension plan is fully funded when it has put away a dollar for every dollar promised for work already done. Most of the state's plans have that or more, and S&P found them the best funded of any state in 2024. But two old plans fall short, with {pers1} and {trs1} cents for every dollar in June 2025.
-
-[chart: pensions]
-
-@ Police and firefighters, old plan: Far more than it needs. In 2026 lawmakers voted to replace the plan in 2029. The new one would keep $1.10 for each dollar it expects to pay, and the rest would move to another state account. Members are suing.
-
-The two plans that fall short closed to new workers in 1977. They fell behind because governments paid in too little and lawmakers raised benefits for past work. Employers were paying extra to catch up, but in 2025 lawmakers paused that until July 2029, which eases the budget now.^
-
-^ These numbers assume that the plans' investments will earn 7% a year. If they earn less, the gaps are bigger.
+**Pensions.** If investments earn the 7.25% a year they count on, seven of the state's nine main pension plans have at least a dollar for every dollar of pensions earned so far. Two old plans fall a little short, with {pers1} and {trs1} cents in June 2026, because governments paid in too little for years and lawmakers raised pensions for work already done. A year earlier they had {pers1_last} and {trs1_last}. But more than a third of that gain isn't money. It came from changed assumptions, such as what the plans' investments will earn. [See how safe public pensions are](/answers/is-there-enough-for-public-pensions).
 
 **Health insurance for retired state workers.** The state helps pay for it. In June 2025 it put the future cost at {retiree}, with nothing set aside. Lawmakers can change this help or end it.
 
@@ -182,7 +174,7 @@ This is on top of what the state owes. Only four states have more local debt for
 ## Could you explain it to a friend?
 Contents: Check yourself
 
-Five quick questions. Every answer is on this page.
+Four quick questions. Every answer is on this page.
 
 ? The state owes {total}. What is that?
 - What it overspent last year.
@@ -208,12 +200,6 @@ Five quick questions. Every answer is on this page.
 - The chance of bankruptcy.
 = The state has been using savings and one-time money. A state can't go bankrupt.
 
-? What does it mean that a pension plan has {pers1} cents for every dollar?
-* It has put away less than it has promised.
-- It pays retired workers less than they were promised.
-- It is part of the {total}.
-= Pensions are promises, not borrowed money, so they are not in the debt.
-
 ---
 
 ## How we know
@@ -221,7 +207,7 @@ Five quick questions. Every answer is on this page.
 - The {total} is all debt of the state itself in its annual financial report for the year ending June 2026. It counts bonds, leases, equipment bought over time and software contracts. The Treasurer's total for June 2025, {treasurer}, is smaller than the report's. It leaves out most leases, the bonds that colleges repay themselves, and the money that lenders paid up front.
 - Inflation is the change in US consumer prices. The 2026 figure is provisional, because prices for October 2025 were never published. Debt grew more slowly than inflation and population growth together from every starting year from 2012 to 2021, up to 2025.
 - The state checks the limit every December, using the debt from the June before. The annual report for 2026 prints the December 2025 check and describes it as June 2026. We use the date on the Treasurer's signed certificate.
-- Pension numbers are for each whole plan in June 2025, from the state's annual report. The state actuary uses a slightly different method, and by that count the two old plans look a little better. Each plan covers more than state workers, so the gaps are not all the state's to close.
+- Pension numbers are for each whole plan in June 2026, from the state retirement department's annual report. Each plan covers more than state workers, so the gaps are not all the state's to close.
 - The number for local governments is a survey estimate. The bureau asks every large government and a sample of small ones.
 
 ## What we couldn't find
@@ -237,7 +223,7 @@ Five quick questions. Every answer is on this page.
 
 ## Sources
 
-- [State of Washington Annual Comprehensive Financial Report, fiscal year 2026](https://ofm.wa.gov/wp-content/uploads/2026/12/2026_ACFR_State_of_Washington.pdf) Schedule 10 has the state's total debt for each year. Notes 7, 13 and 14 cover bonds, claims, injured workers, pensions and retiree health care. A new accounting rule put leases in the total in fiscal year 2022.
+- [State of Washington Annual Comprehensive Financial Report, fiscal year 2026](https://ofm.wa.gov/wp-content/uploads/2026/12/2026_ACFR_State_of_Washington.pdf) Schedule 10 has the state's total debt for each year. Notes 7, 13 and 14 cover bonds, claims, injured workers and retiree health care. A new accounting rule put leases in the total in fiscal year 2022.
 - [State Treasurer, 2026 Debt and Credit Analysis](https://tre.wa.gov/sites/default/files/2026-01/Debt%20and%20Credit%20Analysis%20-%20FY%202026%20-%20Web%20-%20vFinal_0.pdf) What the state borrowed for, what it pays, how it compares with other states and what the rating agencies say. Page 22 says borrowing for roads rose after gas tax increases in 2003 and 2005.
 
 ### What it built
@@ -267,16 +253,15 @@ Five quick questions. Every answer is on this page.
 
 ### Other promises
 
-- [Office of the State Actuary, 2025 Actuarial Valuation Report](https://leg.wa.gov/media/hfnjazfd/2025avr.pdf) A 2025 law pauses employers' extra payments for the two old plans until fiscal year 2030.
-- [Office of the State Actuary, 2010 Risk Assessment](https://leg.wa.gov/media/yveha231/2010ra.pdf) The costs left over from the old plans are the result of underfunding and of benefit increases for past work.
+- [Department of Retirement Systems, annual report for the year ending June 30, 2026](https://www.drs.wa.gov/wp-content/uploads/2026/10/2026-ACFR-Document-102226.pdf) What each pension plan holds, what the pensions earned so far will cost at an assumed return of 7.25%, and what changed the two old plans' gap.
+- [Office of the State Actuary, 2010 Risk Assessment, pages 28 to 31](https://leg.wa.gov/media/yveha231/2010ra.pdf) The gaps in the two old plans come from underfunding and from raising benefits for past work.
 - [Revised Code of Washington 51.32.073](https://app.leg.wa.gov/RCW/default.aspx?cite=51.32.073) Employers and workers each pay half of the cost of increases in payments to injured workers. The state can collect no more than it needs to make the payments on a current basis.
-- [Senate Bill Report, SB 5085, 2025](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/Senate/5085%20SBR%20WM%20OC%2025.pdf) The old plans for public employees and teachers closed to new members in 1977.
 
 ### Credit ratings
 
 - [Moody's Ratings, December 3, 2026](https://tre.wa.gov/sites/default/files/2026-12/r-2027c_-_2026.12.3_-_moodys_press_release.pdf) Aaa, with a negative outlook, because the state is likely to rely on one-time measures to balance its budget.
 - [S&P Global Ratings, December 3, 2026](https://tre.wa.gov/sites/default/files/2026-12/r-2027c_-_2026.12.3_-_sp_report.pdf) AA+, with a stable outlook. It calls recent pension changes, including delayed contributions, aggressive ways to ease the budget.
-- [Fitch Ratings, December 7, 2026](https://tre.wa.gov/sites/default/files/2026-12/r-2027c_-_2026.12.07_-_fitch_long_report.pdf) AA+, with a negative outlook, because the state is drawing down its rainy day fund. It also describes the 2026 law that takes about $2.5 billion from the old police and firefighter plan, and the lawsuits over it.
+- [Fitch Ratings, December 7, 2026](https://tre.wa.gov/sites/default/files/2026-12/r-2027c_-_2026.12.07_-_fitch_long_report.pdf) AA+, with a negative outlook, because the state is drawing down its rainy day fund.
 
 ### Bankruptcy
 
@@ -291,33 +276,30 @@ Five quick questions. Every answer is on this page.
 ## Related pages
 
 - why-washington-has-a-deficit
+- is-there-enough-for-public-pensions
 - what-lawsuits-cost-the-state
 - state-budget-what-it-pays-for
 
 ## Dates and other fixed labels
 
 - $19.7 billion
-- $1.10
-- 2029
 - $450 million
 - June 25
 - June 30
 - June 2025
 - June 2026
-- July 2029
 - October 2025
 - December 2025
 - December 2026
 - 8.25%
+- 7.25%
 - 3.2%
 - 4.2%
 - 25 years
-- 7%
 - 8%
 - SR 520
 - SR 99
 - 50 states
-- 1977
 - 2002
 - 2003
 - 2005

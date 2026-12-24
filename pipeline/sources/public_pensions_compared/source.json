@@ -1,0 +1,15 @@
+{
+  "covers": "How much three city-run pension plans in Washington had set aside at the end of 2024, and the share of private and government workers with access to a pension.",
+  "data_through": "2026-03",
+  "files": {
+    "pensions": "https://www2.census.gov/programs-surveys/aspp/datasets/2025/aspp-historical-datasets/ASPP_Unit_File_2025.csv",
+    "who is offered one": "https://downloadt.bls.gov/pub/time.series/nb/nb.data.1.AllData"
+  },
+  "id": "public_pensions_compared",
+  "leaves_out": "Other city plans, which are small and closed. Retirement savings accounts such as a 401(k), and Social Security.",
+  "publisher": "U.S. Census Bureau and Bureau of Labor Statistics",
+  "retrieved_at": "2026-12-24",
+  "title": "City pension plans, and who is offered a pension",
+  "update_cadence": "Yearly",
+  "url": "https://www.census.gov/programs-surveys/aspp/data/tables.html"
+}

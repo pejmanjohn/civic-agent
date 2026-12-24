@@ -31,15 +31,6 @@ AREAS = """
 """
 CAPITAL, ROADS = "Buildings, land and other projects", "Roads, bridges and ferries"
 PERS1, TRS1 = "Public employees (PERS) Plan 1", "Teachers (TRS) Plan 1"
-PLANS = {
-    "Law enforcement officers and firefighters (LEOFF) Plan 1": "Police and firefighters, old plan",
-    "Law enforcement officers and firefighters (LEOFF) Plan 2": "Police and firefighters",
-    "Public employees (PERS) Plan 2/3": "Public employees",
-    "Public safety employees (PSERS) Plan 2": "Prison and other public safety officers",
-    "Teachers (TRS) Plan 2/3": "Teachers",
-    PERS1: "Public employees, old plan",
-    TRS1: "Teachers, old plan",
-}
 SMALL = "Small governments the survey estimated"
 
 
@@ -55,6 +46,10 @@ def build(db: Database) -> PageData:
 
     def one(measure, category, period, when, **kind):
         return db.figure(ONE, measure, category, period, **{"period": when, **kind})
+
+    def set_aside(plan, period="FY2026", when=june):
+        return db.figure(f"SELECT 100.0 * ({ONE}) / ({ONE})", "pension_held", plan, period, "pension_promised", plan, period,
+                         unit="count", period=when, source_id="public_pensions")
 
     figures = {
         "total": one("debt_total", "", "FY2026", june, **report),
@@ -99,8 +94,10 @@ def build(db: Database) -> PageData:
         "used_peak": one("debt_used", "", "FY2012", "2012", **{**report, "unit": "percent"}),
         # Other promises.
         "workers": one("injured_worker_raises_owed", "", "FY2026", june, **detail),
-        "pers1": one("debt_pension", PERS1, "FY2025", "June 30, 2025", **{**report, "unit": "count"}),
-        "trs1": one("debt_pension", TRS1, "FY2025", "June 30, 2025", **{**report, "unit": "count"}),
+        "pers1": set_aside(PERS1),
+        "trs1": set_aside(TRS1),
+        "pers1_last": set_aside(PERS1, "FY2025", "June 30, 2025"),
+        "trs1_last": set_aside(TRS1, "FY2025", "June 30, 2025"),
         "retiree": one("retiree_health_owed", "", "FY2025", "June 30, 2025", **detail),
         "claims": one("legal_claims_owed", "", "FY2026", june, **detail),
         "deficit": db.figure(f"SELECT ({ONE}) - ({ONE})", "outlook_actual_spending", "", "FY2025", "outlook_cash_revenue", "", "FY2025",
@@ -153,10 +150,16 @@ def build(db: Database) -> PageData:
         raise AnswerError("local debt per resident is no longer the fifth highest")
     if not 1.9 < figures["local"].value / figures["state_census"].value < 2.2:
         raise AnswerError("local governments no longer owe about twice as much as the state")
-    pensions = {r["category"]: r["value"] for r in db.rows(
-        "SELECT category, value FROM figures WHERE measure_id = 'debt_pension' AND period = 'FY2025' ORDER BY value DESC")}
-    if set(pensions) != set(PLANS) or {plan for plan, value in pensions.items() if value < 100} != {PERS1, TRS1}:
-        raise AnswerError("the plans with less than they promised are no longer the two old ones")
+    short = db.rows("""
+        SELECT h.category FROM figures h JOIN figures p ON p.measure_id = 'pension_promised' AND p.category = h.category AND p.period = h.period
+        WHERE h.measure_id = 'pension_held' AND h.period = 'FY2026' AND h.value < p.value ORDER BY h.category
+    """)
+    if [r["category"] for r in short] != [PERS1, TRS1]:
+        raise AnswerError("the pension plans that are short are no longer the two old ones")
+    gap = {year: sum(db.value(ONE, "pension_promised", plan, year) - db.value(ONE, "pension_held", plan, year) for plan in (PERS1, TRS1)) for year in ("FY2025", "FY2026")}
+    paper = db.value(ONE, "pension_old_plans_changed", "Less, because assumptions changed", "FY2026") / (gap["FY2025"] - gap["FY2026"])
+    if not 1 / 3 < paper < 0.42:
+        raise AnswerError("changed assumptions no longer explain a little more than a third of the last year's gain")
     if max(figures[k].value for k in ("workers", "retiree", "claims")) != figures["workers"].value:
         raise AnswerError("the raises for injured workers are no longer the largest promise")
 
@@ -185,11 +188,6 @@ def build(db: Database) -> PageData:
             "lines", "State debt as a share of everything Washington residents earn in a year", "percent",
             [Series("State debt", [Point(y, v, highlight=y in ("2008", "2013", "2026")) for y, v in share.items()])], ["state_debt"], noun="June", lead="State debt",
             note="For 2026 the state used residents' income from 2025, the newest it had."),
-        "pensions": Chart(
-            "bars", "Cents already set aside for every dollar promised, June 2025", "count",
-            [Series("Set aside", [Point(PLANS[plan], value, highlight=value < 100) for plan, value in pensions.items()])], ["state_debt"],
-            ref={"value": 100, "label": "a full dollar"},
-            note="Each plan also covers workers of school districts, cities or counties."),
         "local": Chart(
             "bars", "What local governments in Washington owed in 2024", "usd",
             [Series("Owed", [*(Point(k["name"], k["value"], highlight=i == 0) for i, k in enumerate(kinds)), Point("Smaller governments, a Census Bureau estimate", small)])],
