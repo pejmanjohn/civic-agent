@@ -6,6 +6,7 @@ import hashlib
 import html
 import io
 import json
+import os
 import re
 import subprocess
 import unicodedata
@@ -296,7 +297,9 @@ def washington(data, ccd):
 def inputs(cache):
     if cache.resolve().is_relative_to(ROOT.parent):
         raise ValueError("Keep downloaded files outside the repository.")
-    cache.mkdir(parents=True, exist_ok=True)
+    cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if hasattr(os, "getuid") and cache.stat().st_uid != os.getuid():
+        raise ValueError("The download folder belongs to somebody else.")
     evidence = ROOT / "evidence"
     for line in (evidence / "sources.tsv").read_text().splitlines():
         name, digest, url = line.split("\t")
@@ -359,9 +362,19 @@ def states(raw):
         yield {name: dbf.read(size).decode().strip() for name, size in fields}
 
 
+# Anyone can make a page on these, so an address there says nothing about who runs it.
+PLATFORMS = set("""sites.google.com facebook.com instagram.com twitter.com x.com linkedin.com youtube.com geocities.com angelfire.com
+tripod.com wordpress.com blogspot.com weebly.com wix.com wixsite.com squarespace.com godaddysites.com yolasite.com webs.com homestead.com
+freeservers.com wikipedia.org manta.com answers.com familyeducation.com myschoolonline.com edline.net eboard.com youseemore.com""".split())
+
+
+def bare(host):
+    return re.sub(r"^www\d?\.", "", host.lower())
+
+
 def site(v):
     url = (v or "").strip()
-    if not url or re.search(r"[\s@<>]", url):
+    if not url or re.search(r"[\s@<>\\\\]", url):
         return ""
     if "://" not in url:
         url = "https://" + url
@@ -370,9 +383,19 @@ def site(v):
         _ = parts.port
     except ValueError:
         return ""
-    if parts.scheme in ("http", "https") and re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", parts.hostname or ""):
+    host = parts.hostname or ""
+    if parts.scheme in ("http", "https") and re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", host) and bare(host) not in PLATFORMS:
         return parts.geturl()
     return ""
+
+
+def shared_hosts(data):
+    """Platforms, and hosts that several governments list. None of them proves whose page it is."""
+    users = defaultdict(set)
+    for x in data:
+        if x.get("website"):
+            users[bare(urlsplit(x["website"]).hostname)].add(x["id"])
+    return sorted(PLATFORMS | {host for host, ids in users.items() if len(ids) > 3})
 
 
 def text_rows(file, encoding="utf8", delimiter=","):
@@ -632,8 +655,8 @@ def build(raw):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    snapshot = Path("/tmp/civic-work/vision/ground/registry/raw")
-    cli.add_argument("--cache", type=Path, default=snapshot if snapshot.exists() else Path.home() / ".cache/government-roster")
+    cli.add_argument("--cache", type=Path, default=Path.home() / ".cache/civic/registry")
     result = build(cli.parse_args().cache)
     write(result)
+    (ROOT / "shared-hosts.txt").write_text("\n".join(shared_hosts(result)) + "\n")
     print(f"Wrote {len(result):,} places.")

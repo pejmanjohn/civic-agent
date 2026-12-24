@@ -4,6 +4,7 @@ import runpy
 import unittest
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 build = runpy.run_path(str(ROOT / "build.py"))
@@ -20,6 +21,16 @@ class Registry(unittest.TestCase):
         cls.files = {p.stem: read(p) for p in ROOT.glob("*.csv") if p.name != "changes.csv"}
         cls.rows = [r for rows in cls.files.values() for r in rows]
         cls.ids = {r["id"]: r for r in cls.rows}
+
+    def test_websites_name_one_government(self):
+        shared = set((ROOT / "shared-hosts.txt").read_text().split())
+        self.assertTrue(build["PLATFORMS"] <= shared)
+        listed = Counter(build["bare"](urlsplit(r["website"]).hostname) for r in self.rows if r["website"])
+        self.assertFalse(build["PLATFORMS"] & set(listed))
+        self.assertFalse([host for host, n in listed.items() if n > 3 and host not in shared])
+        for bad in ("https://sites.google.com/view/marfa", "https://city.gov@evil.com", "https://evil.com\\.city.gov", "javascript:alert(1)"):
+            self.assertEqual(build["site"](bad), "")
+        self.assertEqual(build["site"]("www.cityofboise.org"), "https://www.cityofboise.org")
 
     def test_routes(self):
         self.assertEqual(len(self.files), 58)
