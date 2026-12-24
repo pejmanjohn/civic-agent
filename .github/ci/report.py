@@ -122,7 +122,7 @@ def render(doc, success):
             say("**Look closely**\n")
             say(table((), [[literal(w)] for w in card["warnings"]]))
         if card["changes"]:
-            say("**It changes numbers that are already published**\n")
+            say("**It changes what is already published**\n")
             say(table((), [[literal(c)] for c in card["changes"]]))
         say("**1. Is this the official publisher?**\n")
         say(table((), [["Publisher", literal(card["publisher"])], ["Page", link(card["url"])],
@@ -138,7 +138,7 @@ def render(doc, success):
         if card["questions"]:
             say("**What people can ask once this is in**\n")
             say(table((), [[literal(q)] for q in card["questions"]]))
-        say(table((), [["Published numbers changed", literal(str(len(card["changes"])) if card["changes"] else "None")], ["Machine checks", literal(card["checked"])]]))
+        say(table((), [["Published things changed", literal(str(len(card["changes"])) if card["changes"] else "None")], ["Machine checks", literal(card["checked"])]]))
         caution |= bool(card["changes"] or card["warnings"])
     lines.append("Every machine check passed. What is left is yours to judge." if success else "Checks failed. Open the failed job before merging.")
     return "\n".join(lines), LABELS[1] if not success else LABELS[2] if caution else LABELS[0]

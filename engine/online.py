@@ -470,9 +470,9 @@ def _compare(tables, slack, result, say, evidence):
     covered = {k[1:] for held in tables.values() for k in held}
     rows = (((k[0], k[1], k[2], k[4]), v) for k, v in result.values.items())
     if not result.values:    # The check doesn't hold a national file's rows, so read them again.
-        rows = (((r["place"], r["measure"], r["category"], r["period"]), (r["value"], r.line, r["status"], r["doc"])) for r in source.rows(s.folder, s.meta))
+        rows = (((r["place"], r["measure"], r["category"], r["period"]), (r["value"], r.line, r["status"], r["through"], r["doc"])) for r in source.rows(s.folder, s.meta))
     at, wrong, ours = source.shown(s.folder / "figures.csv"), [], set()
-    for key, (value, number, _, doc) in rows:
+    for key, (value, number, _, _, doc) in rows:
         ours.add(key)
         said = {name: held[key] for name, held in tables.items() if key in held}
         if not said:

@@ -420,7 +420,7 @@ class _Checker:
                     elif not national:
                         parts[total] += value
                 if not national:
-                    keep[tuple(row[k] for k in source.KEY)] = (row["value"], row.line, row["status"], row["doc"])
+                    keep[tuple(row[k] for k in source.KEY)] = (row["value"], row.line, row["status"], row["through"], row["doc"])
             self._jumps(place_id, series, measures)
         self.result.places = len(places)
         self.result.periods = [p for p, _ in sorted(periods, key=lambda p: (_year(*p), p[1]))]
@@ -837,7 +837,7 @@ class _Checker:
             if _number(ours) != _number(row["now"]):
                 self.fix("correction", row.file, row.line, f"This correction says the number is now {row['now'] or 'gone'}, and figures.csv says {ours or 'nothing'}.",
                          "Make the two the same.")
-        for key, (was, _, _) in before.items():
+        for key, (was, *_) in before.items():
             ours, line, *_ = now.get(key, ("", None))
             if _number(was) == _number(ours) and ours:
                 continue
@@ -858,6 +858,9 @@ class _Checker:
                 self.result.changes.append({"entry": key, "says": f"{row['title']} ({row['date']})", "what": what})
                 self.look("changed", source.shown(self.folder / "entries.csv"), ours[key].line if key in ours else None,
                           f"This {what} an item that is already published: {row['title']} ({row['date']}).", "Say why in the pull request.")
+        for says in rewritten(self.folder, self.source, before, now):
+            self.result.changes.append({"says": says})
+            self.look("changed", source.shown(self.folder), None, f"In a folder that is already published, this {says}", "Say why in the pull request.")
 
     def _beside(self):
         meta, me = self.meta, self.result.id
@@ -1126,7 +1129,7 @@ def published(folder: Path) -> dict[tuple, tuple]:
         raw = _git("show", f"{base()}:{name}/{file}", text=False)
         if raw is not None:
             rows = source.parse(raw, f"{file} on main")
-            return {tuple(r[k] for k in source.KEY): (r["value"], r.line, r["status"]) for r in rows}
+            return {tuple(r[k] for k in source.KEY): (r["value"], r.line, r["status"], r["through"], r["doc"]) for r in rows}
     return {}
 
 
@@ -1134,6 +1137,49 @@ def published_entries(folder: Path) -> dict[str, dict]:
     """The dated items of this folder on main, by id."""
     raw = _git("show", f"{base()}:places/{source.source_id(folder)}/entries.csv", text=False) if is_published(folder) else None
     return {row["id"]: row for row in source.parse_entries(raw, "entries.csv on main")} if raw else {}
+
+
+def _pieces(name: str, data) -> dict[str, str]:
+    """Every statement in one of the small files, under a name a reviewer can find it by."""
+    if name == "notes.json":
+        return {f"the note on {', '.join(str(n.get(k) or 'total') for k in ('place', 'measure', 'category', 'period'))}": f"{n.get('note')} ({n.get('kind')})"
+                for n in data or [] if isinstance(n, dict)}
+    found, stack = {}, [((), data or {})]
+    while stack:
+        path, value = stack.pop()
+        if isinstance(value, dict):
+            stack += [((*path, str(k)), v) for k, v in value.items()]
+        elif isinstance(value, list) and name == "proof.json":
+            ids = [str(v.get("id") or n) if isinstance(v, dict) else str(n) for n, v in enumerate(value)] if path == ("documents",) else None
+            if ids:
+                stack += [((*path, i), v) for i, v in zip(ids, value)]
+            else:
+                found.update({f"{path[0]}: {json.dumps(v, sort_keys=True, ensure_ascii=False)}": "" for v in value})
+        else:
+            found[", ".join(path)] = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    return found
+
+
+def rewritten(folder: Path, ours: source.Source, before: dict, now: dict) -> list[str]:
+    """What else changes in a published folder: its words, its links, its proof, and how each figure is marked."""
+    if not is_published(folder) or ours.id.startswith("us/"):
+        return []
+    said = []
+    for spot, name in ((2, "status"), (3, "last day covered"), (4, "document")):
+        moved = [(k, row[spot], now[k][spot]) for k, row in before.items() if k in now and row[spot] != now[k][spot]]
+        if moved:
+            key, was, is_now = moved[0]
+            said.append(f"changes the {name} of {len(moved):,} figure{'s' * (len(moved) != 1)}, such as {', '.join(p or 'total' for p in key)}: "
+                        f"\"{was or 'none'}\" is now \"{is_now or 'none'}\".")
+    for name, data in (("source.json", ours.meta), ("notes.json", ours.notes), ("proof.json", ours.proof)):
+        raw = _git("show", f"{base()}:places/{ours.id}/{name}")
+        old, new = _pieces(name, json.loads(raw) if raw else None), _pieces(name, data)
+        for what, was in old.items():
+            if what in ("retrieved", "next") or new.get(what) == was:
+                continue
+            said.append(f"changes {what} in {name}: \"{was}\" is now \"{new[what]}\"." if what in new
+                        else f"takes this out of {name}: {what}{': ' * bool(was)}{was}.")
+    return said
 
 
 def changed() -> list[str]:

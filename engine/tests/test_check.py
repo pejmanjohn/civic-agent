@@ -485,7 +485,7 @@ class Published(Case):
                  for c, was, now in (("Library", "20164159", "20164150"), ("", "98204971", "98204962"))]
         result = self.change(**{"corrections.csv": [source.CORRECTION_FIELDS, *lines]})
         self.passes(result)
-        self.assertEqual([c["reason"] for c in result.changes], ["A digit was wrong."] * 2)
+        self.assertEqual([c["reason"] for c in result.changes if "key" in c], ["A digit was wrong."] * 2)
         lines[0][5] = "7"
         self.refused(self.change(**{"corrections.csv": [source.CORRECTION_FIELDS, *lines]}), "The published one is 20164159")
 
@@ -506,6 +506,20 @@ class Published(Case):
         self.assertIn("This changes the title of an item that is already published", said)
         self.assertIn("This takes out an item that is already published", said)
         self.assertEqual([c["entry"] for c in result.changes], ["vote-1", "vote-2"])
+
+    def test_words_links_and_proof_that_change(self):
+        self.assertEqual(self.check().changes, [])
+        self.meta["measures"]["approved"]["label"] = "What it spent"
+        self.meta["covers"] = "Everything the city does."
+        self.meta["retrieved"] = "2026-12-24"
+        self.row("Police")[6] = "estimate"
+        self.proof["checks"].pop()
+        self.publish(b"another document", "https://www.cityofboise.org/other.pdf")
+        said = "\n".join(c["says"] for c in self.check().changes)
+        for words in ("changes the status of 1 figure, such as id/boise, approved, Police", '"final" is now "estimate"', "changes measures, approved, label in source.json",
+                      'is now "What it spent"', "changes covers in source.json", "takes this out of proof.json: checks", "changes documents, book, url in proof.json"):
+            self.assertIn(words, said)
+        self.assertNotIn("retrieved", said)
 
     def test_new_years_are_free(self):
         for c in ("", "Library"):

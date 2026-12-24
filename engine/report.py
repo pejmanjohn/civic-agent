@@ -86,7 +86,9 @@ def _adds(result, place):
 
 def _change(change, unit):
     if "entry" in change:
-        return f"This {change['what']} a published item: {change['says']}"
+        return f"{change['what'][0].upper()}{change['what'][1:]} a published item: {change['says']}"
+    if "says" in change:
+        return change["says"][0].upper() + change["says"][1:]
     place, measure, category, _, period = change["key"]
     unit = unit(measure)
     now = proof.money(change["now"], unit) if change["now"] else "gone"
