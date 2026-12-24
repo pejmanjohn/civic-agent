@@ -179,27 +179,27 @@ def main() -> None:
     def measure(name: str, label: str, definition: str, unit: str = "usd") -> dict:
         return dict(id=name, label=label, basis="payment" if unit == "usd" else "count", unit=unit, definition=definition, source_id=ID)
 
-    # The contract has no unit for claims. "offenses" is the plain count that court filings already use.
+    # The contract has no unit for claims. "claims" is the plain count that court filings already use.
     measures = [
         measure("lawsuit_claims_filed", "Claims filed against the state",
-                f"Tort claims filed with the Office of Risk Management in the fiscal year. {apart}", "offenses"),
+                f"Tort claims filed with the Office of Risk Management in the fiscal year. {apart}", "claims"),
         measure("lawsuit_claims_children", "Claims filed about the children's department",
                 "Claims about the Department of Children, Youth, and Families, and about the same programs before it was formed in July 2018. "
-                f"Child welfare includes foster care. Other parts include juvenile rehabilitation. {apart}", "offenses"),
+                f"Child welfare includes foster care. Other parts include juvenile rehabilitation. {apart}", "claims"),
         measure("lawsuit_payouts_children", "Settlements and judgments about each part of the children's department",
                 "Already included in settlements and judgments paid. Juvenile rehabilitation is in the other parts."),
         measure("lawsuit_large_incidents", "Incidents that cost the state more than $100,000",
-                "Incidents with settlements or judgments over $100,000 paid in the year. One incident can lead to several claims.", "offenses"),
+                "Incidents with settlements or judgments over $100,000 paid in the year. One incident can lead to several claims.", "claims"),
         measure("lawsuit_large_payouts", "Paid on incidents that cost more than $100,000", "Already included in settlements and judgments paid."),
         measure("lawsuit_outside_lawyers", "Outside lawyers defending the state",
                 "Private lawyers appointed as special assistant attorneys general. Already included in the cost of defending the state."),
         measure("lawsuit_big_children_count", "Large payouts about the children's department, by decade of the harm",
-                f"{big} Sorted by the first date of harm the report gives.", "offenses"),
+                f"{big} Sorted by the first date of harm the report gives.", "claims"),
         measure("lawsuit_big_children_paid", "Dollars in large payouts about the children's department, by decade of the harm",
                 f"{big} Sorted by the first date of harm the report gives. Three largest is part of the 2010s and 2020s."),
         measure("lawsuit_largest_payout", "Largest single payout of the year", "The largest settlement or judgment the report describes, about any agency."),
         measure("lawsuit_big_children_kind", "Large payouts about the children's department, by kind of harm",
-                f"{big} A payout counts as including sexual abuse when the report's description says so.", "offenses"),
+                f"{big} A payout counts as including sexual abuse when the report's description says so.", "claims"),
         measure("lawsuit_big_children_kind_paid", "Dollars in large payouts about the children's department, by kind of harm",
                 f"{big} A payout counts as including sexual abuse when the report's description says so."),
     ]

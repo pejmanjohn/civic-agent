@@ -5,7 +5,7 @@
     "id": "lawsuit_claims_filed",
     "label": "Claims filed against the state",
     "source_id": "state_lawsuit_claims",
-    "unit": "offenses"
+    "unit": "claims"
   },
   {
     "basis": "count",
@@ -13,7 +13,7 @@
     "id": "lawsuit_claims_children",
     "label": "Claims filed about the children's department",
     "source_id": "state_lawsuit_claims",
-    "unit": "offenses"
+    "unit": "claims"
   },
   {
     "basis": "payment",
@@ -29,7 +29,7 @@
     "id": "lawsuit_large_incidents",
     "label": "Incidents that cost the state more than $100,000",
     "source_id": "state_lawsuit_claims",
-    "unit": "offenses"
+    "unit": "claims"
   },
   {
     "basis": "payment",
@@ -53,7 +53,7 @@
     "id": "lawsuit_big_children_count",
     "label": "Large payouts about the children's department, by decade of the harm",
     "source_id": "state_lawsuit_claims",
-    "unit": "offenses"
+    "unit": "claims"
   },
   {
     "basis": "payment",
@@ -77,7 +77,7 @@
     "id": "lawsuit_big_children_kind",
     "label": "Large payouts about the children's department, by kind of harm",
     "source_id": "state_lawsuit_claims",
-    "unit": "offenses"
+    "unit": "claims"
   },
   {
     "basis": "payment",

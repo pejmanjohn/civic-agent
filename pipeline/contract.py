@@ -42,7 +42,7 @@ BASES = {
 }
 UNITS = {
     "usd", "usd_per_1000_av", "people", "students", "fte", "percent",
-    "index", "offenses", "households",
+    "index", "offenses", "claims", "households",
 }
 PERIOD_TYPES = {
     "calendar_year": r"\d{4}",
