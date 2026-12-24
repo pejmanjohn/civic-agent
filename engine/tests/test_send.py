@@ -80,7 +80,6 @@ class Sending(Case):
         self.assertIn(f"Sent. https://github.com/{hub.REPO}/pull/1", said)
         self.assertIn("Boise shows on the map as being added: https://civic.sh/id/boise", said)
         self.assertIn("./civic next --check", said)
-        self.assertIn("signed Sam Example <sam@example.com>", said)
         self.assertEqual(json.loads(self.hub.show(f"add/{NAME}:places/{NAME}/source.json"))["added_by"], "sam")
         self.assertEqual((self.local("status", "--porcelain"), self.local("rev-parse", "HEAD"), self.local("branch", "--show-current")), before)
 
@@ -131,8 +130,23 @@ class Sending(Case):
         self.write()
         self.web["https://civic.sh/live.json"] = json.dumps({"counts": {"hours_to_merge": 19.6}, "readers_wanted": 14}).encode()
         said = self.send()
-        self.assertIn("Right now that takes about 20 hours. GitHub will email you when it is in.", said)
+        self.assertIn("What they clear goes in once a day.\nLately that has taken about 20 hours. GitHub will email you when it is in.", said)
         self.assertIn("14 records need a second look", said)
+
+    def test_only_the_files_a_source_is_made_of_go_out(self):
+        self.write()
+        folder = self.places / NAME
+        self.settings.with_name("secret.txt").write_text("a key")
+        for name, make in (("notes.txt", lambda p: p.write_text("scratch")), (".env", lambda p: p.write_text("KEY=1")), ("extract.py", lambda p: p.symlink_to(self.settings.with_name("secret.txt")))):
+            with self.subTest(name=name), mock.patch.object(check.Result, "fixes", []):       # As for the older sources, which check lets through.
+                make(folder / name)
+                self.assertIn(f"nothing has been sent: {name}.", self.send(expect=2))
+                (folder / name).unlink()
+        self.assertEqual(self.pulls(), [])
+        (folder / "__pycache__").mkdir()
+        (folder / "__pycache__/extract.pyc").write_text("x")
+        self.send()
+        self.assertEqual(len(self.hub.files_in(1)), 3)
 
     # What the person said and read
 
@@ -211,20 +225,17 @@ class Sending(Case):
         self.assertNotIn("added_by", (self.places / NAME / "source.json").read_text())
         self.nothing_public()
 
-    def test_no_name_in_git_uses_the_private_address_for_this_folder_only(self):
-        self.settings.write_text("")
-        self.write()
-        said = self.send()
-        self.assertIn("signed sam, with the private address GitHub gives you", said)
-        self.assertEqual(self.hub.show(f"add/{NAME}").splitlines()[1], "Author: sam <4321+sam@users.noreply.github.com>")
-        self.assertEqual(self.settings.read_text(), "")
-        self.assertIn("noreply", self.local("config", "--local", "user.email"))
-
-    def test_an_address_github_keeps_private_never_goes_out(self):
-        self.hub.set(refuse={"private email": True})
-        self.write()
-        self.assertIn("GitHub keeps your email address private", self.send())
-        self.assertIn("4321+sam@users.noreply.github.com", self.hub.show(f"add/{NAME}"))
+    def test_nobodys_email_address_goes_out(self):
+        for settings in ("[user]\n\tname = Sam Example\n\temail = sam@example.com\n", ""):       # Set on this computer, and not set at all.
+            with self.subTest(settings=settings):
+                self.settings.write_text(settings)
+                self.meta["covers"] += " All of it."
+                self.write()
+                self.assertIn("Your own email address isn't in it.", self.send())
+                whole = hub.run("-C", str(self.hub.bare("sam/civic-agent")), "log", "-1", "--format=%an %ae %cn %ce", f"add/{NAME}").strip()
+                self.assertEqual(whole, "sam 4321+sam@users.noreply.github.com sam 4321+sam@users.noreply.github.com")
+                self.assertEqual(self.settings.read_text(), settings)
+                self.assertNotIn("user", self.local("config", "--local", "--list"))
 
     def test_a_folder_that_is_not_a_clone(self):
         self.write()
@@ -242,12 +253,23 @@ class Sending(Case):
         self.assertIn("There is no source at places/id/boise/laws/", self.send(name="id/boise/laws", expect=2))
         self.nothing_public()
 
-    def test_payments_are_for_maintainers(self):
+    def test_payments_are_for_maintainers_under_any_name(self):
+        whole = json.loads(json.dumps(self.meta))
+        link = {k: v for k, v in whole.items() if k != "measures"}
+        named = {**whole, "measures": {"approved": {**whole["measures"]["approved"], "lists": "payees"}}}
+        for name, meta, files in (("id/boise/payments", {**link, "records": ["payments"]}, {"figures.csv": None, "proof.json": None}),
+                                  ("id/boise/spending", {**link, "records": ["spending", "payments"]}, {"figures.csv": None, "proof.json": None}), (NAME, named, {})):
+            with self.subTest(name=name):
+                self.meta = meta
+                self.write(name, **files)
+                with mock.patch.object(cli, "_say"), mock.patch.object(check.Result, "fixes", []):
+                    self.assertIn("so maintainers add them", self.send(name=name, expect=2))
+                self.nothing_public()
+
+    def test_a_maintainer_can_send_payments(self):
         self.meta.pop("measures")
         self.meta.update(records=["payments"])
         self.write("id/boise/payments", **{"figures.csv": None, "proof.json": None})
-        self.assertIn("so maintainers add them", self.send(name="id/boise/payments", expect=2))
-        self.nothing_public()
         self.hub.set(maintainer=True)
         self.send(name="id/boise/payments")
 
@@ -433,8 +455,7 @@ class Sending(Case):
         with redirect_stdout(out):
             self.assertEqual(cli.main(["ready", "--send"]), 0)
         self.assertIn("Signed in to GitHub as sam", out.getvalue())
-        self.assertIn("sam@example.com", out.getvalue())
-        self.assertIn("git config user.email 4321+sam@users.noreply.github.com", out.getvalue())
+        self.assertIn("Your own email address isn't in it.", out.getvalue())
 
     def test_a_sent_record_is_no_longer_held(self):
         hand._keep(**{"for": "id/boise", "id": NAME, "token": "t"})

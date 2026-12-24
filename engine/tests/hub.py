@@ -179,9 +179,6 @@ def git(home, args):
         if state["refuse"].get("git " + what):
             print(state["refuse"]["git " + what], file=sys.stderr)
             return 1
-        if what == "push" and state["refuse"].get("private email") and "noreply" not in run("-C", args[args.index("-C") + 1], "log", "-1", "--format=%ae", args[-1].split(":")[0]):
-            print("remote: error: GH007: Your push would publish a private email address.", file=sys.stderr)
-            return 1
     return subprocess.run([REAL_GIT, *(a.replace("https://github.com/", f"file://{home}/github.com/") for a in args)]).returncode
 
 

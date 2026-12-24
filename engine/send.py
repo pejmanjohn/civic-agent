@@ -175,25 +175,13 @@ def _install(name: str, windows: str) -> str:
     return "See https://github.com/cli/cli#installation" if name == "gh" else "See https://git-scm.com/downloads"
 
 
-def signature(me: dict) -> str:
-    """What Git on this computer will write on the commit, for everyone to see."""
-    name, email = _holds("config", "--get", "user.name"), _holds("config", "--get", "user.email")
-    if not name or not email:
-        return f"Git has no {'name' if not name else 'email'} here, so the commit is signed {me['login']}, with the private address GitHub gives you. That is set for this folder only."
-    if email.endswith("@users.noreply.github.com"):
-        return ""
-    return f"The commit is signed {name} <{email}>, from this computer's Git settings, and everyone can see that. To hide the address first: git config user.email {_private(me)}"
+SIGNED = "The commit carries your GitHub name and the private address GitHub gives you. Your own email address isn't in it."
 
 
-def _private(me) -> str:
-    return f"{me['id']}+{me['login']}@users.noreply.github.com"
-
-
-def _sign(me, hide=False):
-    if not _holds("config", "--get", "user.name"):
-        _git("config", "--local", "user.name", me["login"])
-    if hide or not _holds("config", "--get", "user.email"):
-        _git("config", "--local", "user.email", _private(me))
+def _signed_by(me) -> dict:
+    """A commit is public for good, so it never carries the address in this computer's Git settings."""
+    address = f"{me['id']}+{me['login']}@users.noreply.github.com"
+    return {f"GIT_{who}_{what}": value for who in ("AUTHOR", "COMMITTER") for what, value in (("NAME", me["login"]), ("EMAIL", address))}
 
 
 # What the person read
@@ -222,6 +210,7 @@ def _read_by(s) -> str:
 def send(result, seen, job: str = "", credit: str = "", agent: str = "", second: bool = False, also: bool = False, replace: bool = False) -> str:
     """Do whatever is left to do, and return the last words. Raises Stop when a person is needed."""
     s = result.source
+    job = re.sub(r'["`$\\\\]', "'", job)         # It goes back into the line to run again.
     again = f"./civic send {s.id}" + f' --job "{job or "no"}" --credit {credit or "yes"}' * (not second) + " --also" * also + " --replace" * replace + " --second-look" * second
     asks = [] if second else [JOB] * (not job) + [CREDIT] * (not credit)
     if os.environ.get("CIVIC_OFFLINE"):
@@ -273,26 +262,17 @@ def _deliver(result, seen, me, mine, job, credit, agent, replace, so_far) -> str
     tip = _git("ls-remote", url, f"refs/heads/{branch}", reach=url).split("\t")[0]
     if tip:
         _git("fetch", "--quiet", "--no-tags", url, f"+refs/heads/{branch}:refs/civic/there/{s.id}", reach=url)
-    signed = signature(me)
     if not tip or _folder(tip, s.id) != ours:
         if mine and not replace and tip != _holds("rev-parse", "--verify", "--quiet", f"refs/civic/sent/{s.id}"):
             raise Stop(f"Your pull request holds a different version of this folder, changed by a reviewer or sent from another computer: {mine.url}\n"
                        f"To see what differs: git diff refs/civic/there/{s.id} -- places/{s.id}\nTo send yours over it: ./civic send {s.id} --job \"{job}\" --credit {credit} --replace")
-        _sign(me)
         words = f"{_title(s, now)}\n\n{report._adds(result, registry.place(s.place))}"
-        try:
-            tip = _push(url, branch, tree, base, tip, words)
-        except _PrivateEmail:
-            _sign(me, hide=True)
-            signed = "GitHub keeps your email address private, so the commit carries the address GitHub gives you instead. That is set for this folder only."
-            tip = _push(url, branch, tree, base, tip, words)
+        tip = _push(url, branch, tree, base, tip, words, me)
         so_far.append("Your folder is on GitHub, and the pull request isn't open yet.")
-    else:
-        signed = ""
     _git("update-ref", f"refs/civic/sent/{s.id}", tip)
     page = _open(s, _title(s, now), _text(result, seen, job, agent), f"{me['login']}:{branch}", mine)
     hand.done_with(s.id)
-    return _ending(result, page, bool(mine), bool(now), signed)
+    return _ending(result, page, bool(mine), bool(now))
 
 
 def _ready_words(result) -> str:
@@ -315,10 +295,12 @@ def _not_yet(s, ready, missing, asks, again) -> str:
 
 def _allowed(s):
     """Two kinds of record can name private people or cover the country, so only somebody who can merge adds them."""
-    if not (s.record == "payments" or s.id.startswith("us/")):
+    payees = "payments" in {s.record, *(s.meta.get("records") or []), *(m.get("record") for m in s.measures.values()), *(e["record"] for e in s.entries)} \
+        or any(m.get("lists") == "payees" for m in s.measures.values())
+    if not payees and not s.id.startswith("us/"):
         return
     if not (_gh(f"repos/{github.REPO}").get("permissions") or {}).get("push"):
-        what = "Lists of payments can name private people" if s.record == "payments" else "National files change every place at once"
+        what = "Lists of payments can name private people" if payees else "National files change every place at once"
         raise Stop(f"{what}, so maintainers add them. Nothing has been sent. The link alone helps: {LINK_FORM}")
 
 
@@ -354,9 +336,18 @@ def _credit(s, me, credit):
         path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def _files(s) -> list[str]:
+    """Only the kinds of file a source is made of. Anything else in the folder stops it, whoever put it there."""
+    found = {p.relative_to(s.folder).as_posix(): p for p in sorted(s.folder.rglob("*")) if (p.is_symlink() or p.is_file()) and p.name != ".DS_Store" and "__pycache__" not in p.parts}
+    odd = [name for name, p in found.items() if p.is_symlink() or not (name in check.FILES or re.fullmatch(r"figures/[a-z]+\.csv(\.gz)?", name))]
+    if odd:
+        raise Stop(f"These files don't belong in places/{s.id}/, so nothing has been sent: {', '.join(odd[:5])}. Move them out of the project, then run the same line again.")
+    return [f"places/{s.id}/{name}" for name in found]
+
+
 def _tree(s, base) -> str:
     """What is on main, with this one folder in it."""
-    files = [str(p.relative_to(source.PLACES.parent)) for p in sorted(s.folder.rglob("*")) if p.is_file() and p.name != ".DS_Store" and "__pycache__" not in p.parts]
+    files = _files(s)
     with tempfile.TemporaryDirectory() as spare:
         index = {"GIT_INDEX_FILE": str(Path(spare) / "index")}
         _git("read-tree", base, env=index)
@@ -386,23 +377,17 @@ def _fork(me) -> str:
     raise Stop("GitHub is still making your copy of the project. Nothing has been sent yet. Run the same line again in a minute.")
 
 
-class _PrivateEmail(Exception):
-    pass
-
-
-def _push(url, branch, tree, base, tip, words) -> str:
+def _push(url, branch, tree, base, tip, words, me) -> str:
     """Add one commit to the branch on GitHub. Nothing there is ever replaced: an older version stays in the branch's history."""
     inside = lambda a, b: subprocess.run(["git", "-C", str(source.PLACES.parent), "merge-base", "--is-ancestor", a, b], capture_output=True).returncode == 0
     parents = [base] if not tip or inside(tip, base) else [tip] if inside(base, tip) else [tip, base]
-    commit = _git("commit-tree", tree, *(x for p in parents for x in ("-p", p)), "-m", words)
+    commit = _git("commit-tree", tree, *(x for p in parents for x in ("-p", p)), "-m", words, env=_signed_by(me))
     for last in (False, True):
         try:
             _git("push", "--quiet", url, f"{commit}:refs/heads/{branch}", reach=url)
             return commit
         except Refused as error:
             said = str(error)
-            if "GH007" in said:
-                raise _PrivateEmail from None
             if "workflow" in said and "scope" in said:
                 raise Stop("Your copy of the project on GitHub is an old one, and bringing it up to date needs one more permission. Nothing has been sent yet.\n"
                            "Next: gh auth refresh --hostname github.com --scopes workflow\nThen run the same line again.") from None
@@ -557,20 +542,21 @@ def _page(s) -> str:
     return f"{site.HOME}/{s.place}"
 
 
-def _ending(result, page, updated, published, signed) -> str:
+def _ending(result, page, updated, published) -> str:
     s, live = result.source, hand.ask("live.json") or {}
     counts = live.get("counts") if isinstance(live.get("counts"), dict) else {}
     place = registry.place(s.place)
     lines = [f"{'Sent again' if updated else 'Sent'}. {page}"]
     if result.figures or s.entries:
         lines += [f"The page changes when it goes in: {_page(s)}" if published else f"In a few minutes {place.name} shows on the map as being added: {_page(s)}",
-                  "Next a machine opens the document and looks for each number. Then somebody else reads it."]
+                  "Next a machine opens the document and looks for each number. Then somebody else reads it. "
+                  + ("Votes and people in office go in one by one, so they can take longer." if s.entries else "What they clear goes in once a day.")]
     else:
-        lines.append("Next a machine opens the link. A link doesn't light the map, and it gives the next person a head start.")
+        lines.append("Next a machine opens the link, and good links go in once a day. A link doesn't light the map. It gives the next person a head start.")
     hours = counts.get("hours_to_merge")
-    wait = f"Right now that takes about {_long(hours)}. " if isinstance(hours, (int, float)) and hours > 0 else ""
+    wait = f"Lately that has taken about {_long(hours)}. " if isinstance(hours, (int, float)) and hours > 0 else ""
     lines.append(f"{wait}GitHub will email you when it is in.")
-    lines += [signed] * bool(signed)
+    lines.append(SIGNED)
     waiting = live.get("readers_wanted")
     waiting = f"{waiting} record{'s' * (waiting != 1)} need{'s' * (waiting == 1)} a second look" if isinstance(waiting, int) and waiting > 0 else "somebody else's record may need a second look"
     return "\n".join([*lines, "", f"While you wait, {waiting}. It takes about five minutes, and it is what gets records in: ./civic next --check"])

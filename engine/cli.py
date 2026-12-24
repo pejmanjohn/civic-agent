@@ -9,10 +9,7 @@ import sys
 from pathlib import Path
 
 
-def main(argv: list[str] | None = None) -> int:
-    for stream in (sys.stdout, sys.stderr):
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8", errors="replace")
+def parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="civic", formatter_class=argparse.RawDescriptionHelpFormatter,
         description="Find, add and check official records for any government in the United States.",
@@ -56,13 +53,19 @@ def main(argv: list[str] | None = None) -> int:
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
     add("links", links, "links people sent, checked and ready to add", write={**yes, "help": "make a folder for each good one"})
     add("build", None, "assemble the databases and the site's data")
+    return parser
 
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["build"]:
         return build(argv[1:])
-    args = parser.parse_args(argv)
+    args = parser().parse_args(argv)
     if not args.command:
-        parser.print_help()
+        parser().print_help()
         return 0
     try:
         return args.run(args) or 0
@@ -418,7 +421,7 @@ def ready(args):
                 line(False, what.rstrip("."), "\n         ".join(fixes))
         if me:
             line(True, f"Signed in to GitHub as {me['login']}")
-            print("\n" + (out.signature(me) or "The commit carries GitHub's private address, not your own."))
+            print("\n" + out.SIGNED)
         after = "Next: ./civic send, with the name of your folder"
     else:
         print("\nNeeded later, only to send your work: a free GitHub account. When you get there: ./civic ready --send")

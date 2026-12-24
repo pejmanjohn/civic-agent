@@ -15,6 +15,7 @@ from engine import download, records, registry, show, site, source, wanted
 EASE = {"csv": 1, "xlsx": 1, "xls": 1, "api": 1, "pdf": .5, "html": .5}      # Anything else has to be clicked through.
 BEST = 5
 ENOUGH_ASKED = 5
+ADDRESS = re.compile(r"[a-z0-9-]+(?:/[a-z0-9-]+)*")
 
 
 def notebook() -> Path:
@@ -38,6 +39,16 @@ def ask(path: str, **query) -> dict | None:
     except (download.DownloadError, ValueError, OSError):
         return None
     return _plain(found) if isinstance(found, dict) else None
+
+
+def _named(given) -> bool:
+    """Does it have an address and nothing else for an id? The id goes into a line somebody will run."""
+    return isinstance(given, dict) and isinstance(given.get("id"), str) and bool(ADDRESS.fullmatch(given["id"])) and type(given.get("pull") or 0) is int
+
+
+def _item(given) -> dict | None:
+    """Something to take: a record in a place. None when it isn't one."""
+    return given if _named(given) and "/" in given["id"] else None
 
 
 def _plain(data):
@@ -116,9 +127,9 @@ def hand_out(place: str | None = None, kind: str = "", token: str = "") -> tuple
     given = ask("next", **{"for": place, "kind": kind, "token": token or (before.get("token") if same else "")})
     if given and given.get("which"):
         return "\n".join(["More than one place has that name. Ask which one, then run the line beside it.", ""]
-                         + [f"  ./civic next {p.get('id')}    {p.get('name')}" for p in given["which"][:8]]), False
-    if given and isinstance(given.get("take"), dict) and given["take"].get("id"):
-        take = given["take"]
+                         + [f"  ./civic next {p.get('id')}    {p.get('name')}" for p in given["which"][:8] if _named(p)]), False
+    take = _item((given or {}).get("take"))
+    if take:
         _keep(**{"for": place, "kind": kind, "id": take["id"], "token": take.get("token"), "until": take.get("held_until")})
         return "\n".join(_lines(given)), True
     if kind == "check":
@@ -137,7 +148,7 @@ def _silent():
 
 
 def _lines(given) -> list[str]:
-    take, other = given["take"], given.get("or") if isinstance(given.get("or"), dict) else None
+    take, other = given["take"], _item(given.get("or"))
     lines = [given["say"], ""] if given.get("say") else []
     if take.get("kind") == "check":
         pull = f", pull request {take['pull']}" if take.get("pull") else ""
@@ -148,7 +159,7 @@ def _lines(given) -> list[str]:
     if other:
         bigger = _count(other.get("lights")) > max(1, _count(take.get("lights")))
         lines += [f"Or{', bigger' * bigger}: {other['id']}", *_about(other)]
-    busy = [f"{b.get('id')}, {'sent' if b.get('state') == 'sent' else 'picked up'} {ago(b.get('since'))}" for b in (given.get("busy") or [])[:3] if isinstance(b, dict)]
+    busy = [f"{b.get('id')}, {'sent' if b.get('state') == 'sent' else 'picked up'} {ago(b.get('since'))}" for b in (given.get("busy") or [])[:3] if _item(b)]
     if busy:
         lines.append("Taken by others near here: " + ". ".join(busy) + ".")
     lines += ["", f"Next: open the official page, then ./civic new {take['id']}"]
