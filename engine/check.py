@@ -864,7 +864,10 @@ class _Checker:
         for doc_id, doc in self.documents.items():
             said = " ".join([str(doc.get("url", "")), doc_id] + [w.says for w in self.wants if w.doc == doc_id])
             approved = any(self.source.measures[w.measure].get("basis") == "enacted_budget" for w in self.wants if w.doc == doc_id)
-            if approved and proof.ONLY_PROPOSED.search(said) and not proof.DECIDED.search(said) and not doc.get("approved_by"):
+            if approved and doc.get("approved_by"):
+                self.look("proposal", shown, source.line_of(self.folder / "proof.json", f'"{doc_id}"'),
+                          f"The contributor says {doc_id} passed as: \"{doc['approved_by']}\"", "Find that vote before accepting these as approved numbers.")
+            elif approved and proof.ONLY_PROPOSED.search(said) and not proof.DECIDED.search(said):
                 self.fix("proposal", shown, source.line_of(self.folder / "proof.json", f'"{doc_id}"'),
                          f"The document {doc_id} seems to be a proposal, and its figures are labeled as approved.",
                          'Use the adopted budget. If this is the one that passed, add "approved_by" to the document, such as "Ordinance 45-26, September 16, 2026", and its address in "approved_url" if there is one.')

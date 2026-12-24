@@ -53,6 +53,13 @@ def check(result: Result) -> dict:
                 paths[name] = path
         if not docs:
             _link(s.meta.get("url"), Path(folder), say, evidence, hosts)
+        for name, path in paths.items():
+            if any(w.doc == name and s.measures[w.measure].get("basis") == "enacted_budget" for w in result.wants) and documents.kind(path) == "pdf":
+                cover = "\n".join(_try_page(path, n) for n in (1, 2, 3)).split("\n")
+                line = next((line for line in cover if proof.ONLY_PROPOSED.search(line) and not proof.DECIDED.search(line)), "")
+                if line:
+                    say("look", "cover", f'"{name}"', f"The first pages of {name} call it a proposal: \"{' '.join(line.split())[:120]}\"",
+                        "Use the adopted budget, or say in approved_by when this one passed.")
         for n, want in enumerate(result.wants):
             if want.doc in paths:
                 evidence["lines"][n] = _look(want, paths[want.doc], Path(folder), s, say, evidence)
