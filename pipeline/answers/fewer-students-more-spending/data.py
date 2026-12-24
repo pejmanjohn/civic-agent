@@ -1,13 +1,11 @@
-"""Enrollment, staff and spending since enrollment peaked in 2019-20."""
+"""What schools have spent since the last year before the court-ordered money, and why it kept growing with fewer students."""
 
 from answers import PageData, AnswerError, Chart, Database, Point, Series
 
 
-START, END = "2019-20", "2025-26"
-VALUE = """
-    SELECT value FROM figures
-    WHERE government_id = 'wa' AND measure_id = ? AND category = ? AND period = ?
-"""
+# The money that followed the McCleary ruling arrived in 2018-19. Staff and spending by type are on file from 2019-20.
+START, JUMP, PEAK, END = "2017-18", "2018-19", "2019-20", "2025-26"
+VALUE = "SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = ? AND category = ? AND period = ?"
 CHANGE = """
     SELECT {sign} * (b.value - a.value){scale} FROM figures a
     JOIN figures b ON b.government_id = a.government_id AND b.measure_id = a.measure_id AND b.category = a.category
@@ -15,102 +13,146 @@ CHANGE = """
 """
 SUPPORT = "Other professional staff, including counselors and nurses"
 AIDES = "Support staff, including aides, drivers and cooks"
-# What the money bought, with a shorter label for the chart.
-TYPES = {
-    "Salaries of teachers, principals and other certificated staff": "Salaries: teachers, principals and others in certificated jobs",
-    "Salaries of aides, drivers, office and other classified staff": "Salaries: aides, drivers, office and other staff",
-    "Employee benefits": "Employee benefits",
-    "Purchased services": "Purchased services",
-    "Supplies and materials": "Supplies and materials",
-    "Travel": "Travel",
-    "Equipment and other capital outlay": "Equipment",
-}
-PAY = "SUM(CASE WHEN category LIKE 'Salaries of %' OR category = 'Employee benefits' THEN {} END)"
+LOCAL = "Local property taxes and other local taxes"
+ADMINISTRATION = ("Central administration", "Principals and program supervision")
+ACTIVITY = {"Teaching": "Teaching and school activities", "Student and teacher support": "Counseling, health and teacher support",
+            "Technology, printing, debt and other": "Technology and other", "Principals and program supervision": "Principals and supervisors",
+            "Central administration": "District offices"}
+PAY = "SUM(CASE WHEN category LIKE 'Salaries of %' OR category = 'Employee benefits' THEN value END)"
+PRICES = {"source_id": "prices_and_incomes", "status": "provisional"}
+TEACHERS = {"source_id": "teacher_pay"}
 
 
 def build(db: Database) -> PageData:
-    common = {"source_id": "school_finance"}
-    span = f"{START} to {END}"
-
-    def change(measure, category="", *, unit, sign=1, start=START, end=END):
+    def change(measure, category="", *, unit="percent", sign=1, start=START, end=END, period="", source_id="school_finance", status="final"):
         sql = CHANGE.format(sign=sign, scale=" * 100.0 / a.value" if unit == "percent" else "")
-        return db.figure(sql, measure, category, start, end, unit=unit, period=f"{start} to {end}", **common)
+        return db.figure(sql, measure, category, start, end, unit=unit, period=period or f"{start} to {end}", source_id=source_id, status=status)
 
-    peak = db.rows("SELECT period FROM figures WHERE government_id = 'wa' AND measure_id = 'school_enrollment_k12' "
-                   "AND category = '' ORDER BY value DESC LIMIT 1")[0]["period"]
-    jumps = db.rows(
-        "SELECT b.period FROM figures a JOIN figures b ON b.government_id = a.government_id AND b.measure_id = a.measure_id "
-        "AND b.category = a.category AND CAST(SUBSTR(b.period, 1, 4) AS INTEGER) = CAST(SUBSTR(a.period, 1, 4) AS INTEGER) + 1 "
-        "WHERE a.government_id = 'wa' AND a.measure_id = 'school_spending' AND a.category = '' ORDER BY b.value / a.value DESC LIMIT 1")
-    if peak != START or jumps[0]["period"] != "2018-19":
-        raise AnswerError("the enrollment peak or the largest yearly jump moved; rewrite the answer")
+    def amount(measure, category="", period=END, unit="usd", source_id="school_finance"):
+        return db.figure(VALUE, measure, category, period, unit=unit, period=period, source_id=source_id)
 
-    if db.value(VALUE, "school_enrollment", "", END) >= db.value(VALUE, "school_enrollment", "", START):
-        raise AnswerError("the wider student count no longer fell; rewrite the per-student text")
+    def cents(*categories):
+        plain = CHANGE.format(sign=1, scale="")
+        added = " + ".join(f"({plain})" for _ in categories)
+        params = [p for c in categories for p in ("school_spending", c, START, END)]
+        return db.figure(f"SELECT 100.0 * ({added}) / ({plain})", *params, "school_spending", "", START, END,
+                         unit="count", period=f"{START} to {END}", source_id="school_finance")
 
     figures = {
-        "pay_share": db.figure(
-            f"SELECT 100.0 * {PAY.format('added')} / SUM(CASE WHEN category = '' THEN added END) FROM ("
-            "SELECT a.category, b.value - a.value AS added FROM figures a JOIN figures b ON b.government_id = a.government_id "
-            "AND b.measure_id = a.measure_id AND b.category = a.category WHERE a.government_id = 'wa' "
-            "AND a.measure_id = 'school_spending_by_type' AND a.period = ? AND b.period = ?)", START, END, unit="percent", period=span, **common),
-        "pay_now": db.figure(
-            f"SELECT 100.0 * {PAY.format('value')} / SUM(CASE WHEN category = '' THEN value END) FROM figures "
-            "WHERE government_id = 'wa' AND measure_id = 'school_spending_by_type' AND period = ?", END, unit="percent", period=END, **common),
-        "services_added": change("school_spending_by_type", "Purchased services", unit="usd"),
-        "spending_up": change("school_spending", unit="percent"),
+        "spending_up": change("school_spending"),
         "spending_added": change("school_spending", unit="usd"),
-        "spending_now": db.figure(VALUE, "school_spending", "", END, unit="usd", period=END, **common),
-        "staff_up": change("school_staff", unit="percent"),
-        "students_down": change("school_enrollment_k12", unit="percent", sign=-1),
+        "spending_now": amount("school_spending"),
+        "inflation": change("cpi_us", **PRICES),
+        "students_down": change("school_enrollment_k12", sign=-1),
         "students_lost": change("school_enrollment_k12", unit="count", sign=-1),
-        "teachers_lost": change("school_staff", "Teachers", unit="count", sign=-1),
-        "aides_added": change("school_staff", AIDES, unit="count"),
-        "support_added": change("school_staff", SUPPORT, unit="count"),
-        "per_student_up": change("school_spending_per_student", unit="percent"),
-        "state_before": db.figure(VALUE, "school_revenue_per_student", "State", START, unit="usd_per_student", period=START, **common),
-        "state_now": db.figure(VALUE, "school_revenue_per_student", "State", END, unit="usd_per_student", period=END, **common),
-        "jump": change("school_spending", unit="percent", start="2017-18", end="2018-19"),
-        "jump_state": change("school_revenue", "State", unit="percent", start="2017-18", end="2018-19"),
+        "state_share": db.figure(f"SELECT 100.0 * ({VALUE}) / ({VALUE})", "school_revenue", "State", END, "school_revenue", "", END,
+                                 unit="percent", period=END, source_id="school_finance"),
+        "pay_now": db.figure(f"SELECT 100.0 * {PAY} / SUM(CASE WHEN category = '' THEN value END) FROM figures "
+                             "WHERE government_id = 'wa' AND measure_id = 'school_spending_by_type' AND period = ?", END,
+                             unit="percent", period=END, source_id="school_finance"),
+        # The court ruling, and after it.
+        "jump": change("school_spending", end=JUMP),
+        "jump_spent": change("school_spending", unit="usd", end=JUMP),
+        "jump_state": change("school_revenue", "State", unit="usd", end=JUMP),
+        "local_drop": change("school_revenue", LOCAL, unit="usd", sign=-1, end=JUMP),
+        "since_up": change("school_spending", start=PEAK),
+        "since_inflation": change("cpi_us", start=PEAK, **PRICES),
+        "inflation_seattle": change("cpi_seattle", start=PEAK, **PRICES),
+        # Teacher pay.
+        "pay_long": change("teacher_pay", **TEACHERS),
+        "pay_jump": change("teacher_pay", end=JUMP, **TEACHERS),
+        "pay_then": amount("teacher_pay", period=START, **TEACHERS),
+        "pay_latest": amount("teacher_pay", **TEACHERS),
+        "benefits_up": change("teacher_benefits", **TEACHERS),
+        # Cents of every extra dollar. A percent here read like the size of a raise.
+        "admin_cents": cents(*ADMINISTRATION),
+        "teaching_cents": cents("Teaching"),
+        "admin_before": db.figure(f"SELECT 100.0 * (({VALUE}) + ({VALUE})) / ({VALUE})",
+                                  *[p for c in ADMINISTRATION for p in ("school_spending", c, START)], "school_spending", "", START,
+                                  unit="percent", period=START, source_id="school_finance"),
+        # Staff.
+        "teachers_lost": change("school_staff", "Teachers", unit="count", sign=-1, start=PEAK),
+        "teachers_lost_share": change("school_staff", "Teachers", sign=-1, start=PEAK),
+        "students_since": change("school_enrollment_k12", sign=-1, start=PEAK),
+        "federal_high": amount("school_revenue", "Federal", period="2021-22"),
+        "federal_now": amount("school_revenue", "Federal"),
+        "staff_up": change("school_staff", start=PEAK),
+        # Special education. The state's spending is by the year that ends in June.
+        "sped_up": change("outlook_agency_spending", "Special Education", start="FY2020", end="FY2025", period="2019-20 to 2024-25", source_id="state_spending_detail"),
+        "sped_students": change("special_education_students", start=PEAK, end="2024-25", source_id="state_history"),
     }
 
-    lines = []
-    for name, measure in [("Spending", "school_spending"), ("Staff", "school_staff"), ("Students", "school_enrollment_k12")]:
-        rows = db.rows(
-            "SELECT b.period, 100.0 * (b.value - a.value) / a.value AS change FROM figures a "
-            "JOIN figures b ON b.government_id = a.government_id AND b.measure_id = a.measure_id AND b.category = a.category "
-            "WHERE a.government_id = 'wa' AND a.measure_id = ? AND a.category = '' AND a.period = ? "
-            "AND b.period BETWEEN a.period AND ? AND b.status = 'final' ORDER BY b.period", measure, START, END)
-        lines.append(Series(name, [Point(row["period"], row["change"]) for row in rows]))
+    f = {name: figure.value for name, figure in figures.items()}
+    jumps = db.rows(
+        "SELECT b.period, b.value / a.value AS grew FROM figures a JOIN figures b ON b.government_id = a.government_id AND b.measure_id = a.measure_id "
+        "AND b.category = a.category AND CAST(SUBSTR(b.period, 1, 4) AS INTEGER) = CAST(SUBSTR(a.period, 1, 4) AS INTEGER) + 1 "
+        "WHERE a.government_id = 'wa' AND a.measure_id = 'school_spending' AND a.category = '' ORDER BY grew DESC LIMIT 1")
+    peak = db.rows("SELECT period FROM figures WHERE government_id = 'wa' AND measure_id = 'school_enrollment_k12' AND category = '' ORDER BY value DESC LIMIT 1")
+    if jumps[0]["period"] != JUMP or peak[0]["period"] != PEAK:
+        raise AnswerError("the largest yearly jump or the enrollment peak moved; rewrite the story")
+    if not 0 < f["since_up"] - f["since_inflation"] < 6 or f["inflation_seattle"] < f["since_up"]:
+        raise AnswerError("spending since 2019-20 moved against inflation; rewrite that section")
+    if f["students_since"] < f["teachers_lost_share"] + 1:
+        raise AnswerError("students no longer fell by clearly more than teaching jobs")
+    if not 0 < f["admin_before"] - f["admin_cents"] < 4 or f["teaching_cents"] < 51:
+        raise AnswerError("the shares of the extra money changed; rewrite the section on administrators")
+    if f["sped_students"] > 6 or f["sped_up"] < 30:
+        raise AnswerError("special education changed; rewrite why it costs more")
+    if f["pay_now"] < 75 or f["pay_long"] < f["inflation"] + 10:
+        raise AnswerError("pay no longer explains most of the increase")
+    if f["federal_high"] != db.value("SELECT MAX(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'school_revenue' AND category = 'Federal'"):
+        raise AnswerError("federal money for schools no longer peaked in 2021-22")
+    teachers = db.rows("SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'school_staff' AND category = 'Teachers' ORDER BY period")
+    top = max(teachers, key=lambda r: r["value"])["period"]
+    after = [r["value"] for r in teachers if r["period"] >= top]
+    if top != "2021-22" or after != sorted(after, reverse=True):
+        raise AnswerError("teaching jobs no longer peaked in 2021-22 and fell every year since")
 
-    totals = {period: db.value(VALUE, "school_spending", "", period) for period in (START, END)}
-    pieces = db.rows(
-        "SELECT a.category, b.value - a.value AS added FROM figures a "
-        "JOIN figures b ON b.government_id = a.government_id AND b.measure_id = a.measure_id AND b.category = a.category "
-        "WHERE a.government_id = 'wa' AND a.measure_id = 'school_spending_by_type' AND a.category <> '' "
-        "AND a.period = ? AND b.period = ? ORDER BY added DESC", START, END)
-    if abs(totals[START] + sum(row["added"] for row in pieces) - totals[END]) > 10:
-        raise AnswerError("types of spending do not add up to the change in total spending")
-    if [row["category"] for row in pieces if row["category"] not in TYPES] or pieces[3]["category"] != "Employee benefits":
-        raise AnswerError("the types of spending or their order changed; rewrite the section on where the money went")
+    def moved(name, measure, period_type="school_year"):
+        return db.series(name, "SELECT b.period, 100.0 * (b.value - a.value) / a.value FROM figures a JOIN figures b ON b.government_id = a.government_id "
+                         "AND b.measure_id = a.measure_id AND b.category = a.category AND b.period_type = a.period_type "
+                         "WHERE a.government_id = 'wa' AND a.measure_id = ? AND a.category = '' AND a.period_type = ? AND a.period = ? "
+                         "AND b.period BETWEEN a.period AND ? ORDER BY b.period", measure, period_type, START, END)
+
+    def added(measure, category, start):
+        return db.value(VALUE, measure, category, END) - db.value(VALUE, measure, category, start)
+
+    kinds = [r["category"] for r in db.rows("SELECT DISTINCT category FROM figures WHERE government_id = 'wa' AND measure_id = 'school_spending' AND category <> ''")]
+    shares = [Point(ACTIVITY.get(c, c), 100 * added("school_spending", c, START) / f["spending_added"], highlight=c in ADMINISTRATION,
+                    part_of="Administration" if c in ADMINISTRATION else "") for c in kinds]
+    if abs(sum(p.value for p in shares) - 100) > 0.1:
+        raise AnswerError("the activities do not add up to the increase in school spending")
+    rank = {p.label: f["admin_cents"] if p.part_of else p.value for p in shares}
+    shares.sort(key=lambda p: (-rank[p.label], p.part_of, -p.value))
+    jobs = sorted((Point(label, round(added("school_staff", c, PEAK)), highlight=c == "Teachers") for label, c in (
+        ("Aides, drivers, cooks and office staff", AIDES), ("Counselors, nurses and other specialists", SUPPORT),
+        ("Principals and administrators", "Principals and administrators"), ("Teachers", "Teachers"))), key=lambda p: -p.value)
 
     charts = {
-        "change": Chart("lines", "Percent change since 2019-20 in school spending, staff and K-12 students", "percent",
-                        lines, ["school_finance"],
-                        note="The starting year was not a normal one. School buildings closed in March 2020, and the state projected "
-                             "enrollment from April on."),
-        "types": Chart(
-            "steps", "How yearly spending grew from 2019-20 to 2025-26, by what it paid for", "usd",
-            [Series("General fund spending", [
-                Point(START, totals[START], note="Total", highlight=True),
-                *(Point(TYPES[row["category"]], row["added"]) for row in pieces),
-                Point(END, totals[END], note="Total", highlight=True),
-            ])],
-            ["school_finance"]),
+        "change": Chart("lines", "Percent change since 2017-18", "percent",
+                        [moved("Spending", "school_spending"), moved("Inflation", "cpi_us"), moved("Students", "school_enrollment_k12")],
+                        ["school_finance", "prices_and_incomes"],
+                        note="Spending on running schools, US inflation, and K-12 students. The 2025-26 inflation figure could still change a little."),
+        "districts": Chart("bars", "Where each extra dollar of school spending went, 2017-18 to 2025-26, in cents", "count",
+                           [Series("Cents of each extra dollar", shares)], ["school_finance"],
+                           note="School activities include sports. "),
+        "staff": Chart("bars", "Change in the number of full-time jobs in schools, 2019-20 to 2025-26", "count",
+                       [Series("Jobs", jobs)], ["school_finance"], plus=True,
+                       note="Teachers and specialists include some who work under contract."),
+        "teachers": Chart(
+            "lines", "Average pay for a full-time teacher", "usd",
+            [db.series("Average pay", "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'teacher_pay' ORDER BY period"),
+             db.series("If it had kept up with inflation", f"SELECT c.period, c.value / ({VALUE}) * ({VALUE}) FROM figures c WHERE c.government_id = 'wa' "
+                       "AND c.measure_id = 'cpi_us' AND c.period_type = 'school_year' AND c.period BETWEEN ? AND ? ORDER BY c.period",
+                       "cpi_us", "", START, "teacher_pay", "", START, START, END)],
+            ["teacher_pay", "prices_and_incomes"], noun="School year",
+            note="Classroom teachers in public schools, with extra contracts and without benefits. The second line is 2017-18 pay raised by US inflation."),
+        "special": Chart("bars", "Change from 2019-20 to 2024-25", "percent",
+                         [Series("Change", [Point("State spending on special education", f["sped_up"], highlight=True),
+                                            Point("Inflation", change("cpi_us", start=PEAK, end="2024-25", source_id="prices_and_incomes").value),
+                                            Point("Students the state paid for", f["sped_students"])])],
+                         ["state_spending_detail", "state_history", "prices_and_incomes"], plus=True,
+                         note="State money only, not local or federal money. These records run from 2019-20 to 2024-25."),
     }
 
-    return PageData(
-        topic="schools",
-        figures=figures,
-        charts=charts,
-    )
+    return PageData(topic="schools", figures=figures, charts=charts)

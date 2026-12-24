@@ -201,14 +201,9 @@ export const choices: Record<string, Choices> = {
     bar: (a) => fromChart(a, 'uses', 0, `The width of this page is **${f(a, 'statewide').display}**, the average cost of a year of school for one student. Teaching is blue.`),
   },
   'fewer-students-more-spending': {
-    charts: {
-      change: line('Spending', { plus: true, noun: 'School year' }),
-      types: blue('Salaries: teachers, principals and others in certificated jobs', 'Salaries: aides, drivers, office and other staff', 'Employee benefits'),
-    },
-    bar: (a) => {
-      const chart = drawn(a, 'types'), pieces = chart.series[0].points.slice(1, -1).filter((p) => p.value > 0);
-      return { total: pieces.reduce((n, p) => n + p.value, 0), caption: `The width of this page is **${f(a, 'spending_added').display}**, how much yearly school spending grew from ${f(a, 'spending_added').period}. Salaries and benefits are blue.`, slices: pieces.map((p) => ({ value: p.value, label: p.label, answer: p.highlight, tip: [exact(p.value), p.label] })) };
-    },
+    quick: 'Mostly pay, after a court ruling. Spending rose {spending_up}, and inflation was {inflation}.',
+    charts: { change: line('Spending', { plus: true, noun: 'School year' }) },
+    bar: (a) => part(f(a, 'spending_added').value, (f(a, 'spending_added').value * f(a, 'teaching_cents').value) / 100, 'usd', 'Teaching and school activities', 'Everything else', `The width of this page is **${f(a, 'spending_added').display}**, how much yearly school spending grew from ${f(a, 'spending_added').period}. Teaching is blue.`),
   },
 };
 

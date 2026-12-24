@@ -94,67 +94,22 @@ Key: care_share
 
 **Care.** The governor's office says more people need long-term care, and health coverage costs more for each person. Cuts in federal aid are pushing some costs onto the state. And the state used one-time pandemic money to start or expand some programs. That money is gone, but the programs still cost money.
 
+**Public schools.** They are the state's biggest cost, so even a rise close to inflation is a lot of money. State spending on schools rose {schools_up}, and inflation was {prices_up}. The number of students fell, but most of the cost is pay, and pay goes up with inflation. Special education also costs more. [See why schools spend more with fewer students](/answers/fewer-students-more-spending).
+
 **Colleges.** They got {colleges_share}. A 2019 law put a new tax on some large businesses to pay for student aid, college staff pay and job training.
 
 **The smaller pieces.** The Commerce Department passes most of its money on as grants, such as for housing and homelessness. Spending at the Department of Revenue, the tax agency, rose mostly because it now sends tax credits to working families with low incomes. Debt payments cover money the state borrowed for construction.
 
-The next three questions look closer at schools and state jobs. You can also [skip to how big the shortfall is](/answers/why-washington-has-a-deficit#so-how-big-is-the-shortfall).
+## Did the extra money go to administrators, or to waste?
+Contents: Administrators? Waste?
+> Some went to administration. Of every extra dollar school districts spent, {admin_cents} cents went to principals, supervisors and district offices. State government also added jobs, {jobs_up} more from 2019 to 2025, while the population rose {people_up}.
+Key: admin_cents
 
-## Why do schools cost more when there are fewer students?
-Contents: Why schools cost more
-> Mostly pay. State spending on schools rose {schools_up} from 2019 to 2025. Inflation was {prices_up}, and the number of students fell {students_down}.
-Key: schools_up
+The school number covers 2017-18 to 2025-26. Most of the added state jobs were in education, which includes state colleges and universities, or in human services, such as state hospitals, prisons and child welfare.
 
-[chart: schools]
+Was any of it wasted? These records can't tell you. They show what the money paid for, not whether it was spent well. The State Auditor checks some programs each year and publishes what it finds.
 
-In 2024-25, pay and benefits were {pay_level} of what districts spent on running schools. State law also raises the pay that the state covers every year, to keep up with inflation. So costs go up with inflation even when enrollment goes down. The governor's office adds that a class with fewer students may still need the same teacher and the same room.
-
-Schools took a big part of the increase because they are the state's biggest cost. They were already {schools_2019} of the main account's spending in 2019. Their costs grew more slowly than the rest of the budget.
-
-**Special education.** It made up {sped_share} of the rise in state spending on schools. More students is only a small part of the reason. The number the state paid for rose {sped_students} from 2019-20 to 2024-25. Mostly, the state now pays more for each one. That amount goes up when staff pay does, and lawmakers also raised it in 2019 and again in 2023. They agreed to pay for a larger share of each district's students too.^
-
-^ The law requires schools to serve every child with a disability who needs special education. The number of students fell during the pandemic, then grew again, and the rules for who counted changed along the way. The state's payment is a multiple of the basic amount it pays for every student. The state paid this for up to 13.5% of a district's students until 2023, and for up to 16% in 2024-25. The limit ended in September 2025. A state audit found that in 2022-23 districts still spent at least 26% more on special education than state and federal money covered.
-
-There was also a big jump just before this. In the year ending June 2019, state spending on schools went up {jump_2019}, after the state Supreme Court ruled that the state wasn't providing enough for schools. The {schools_up} came on top of that.
-
-## Did the money go to school administrators?
-Contents: School administrators?
-> Some of it. Of every extra dollar districts spent, {admin_share} cents went to principals, supervisors and district offices. Teaching and school activities got {teaching_share} cents.
-Key: admin_share
-
-[chart: districts]
-
-Those cents are shares of the extra money, not the size of anyone's raise. Teaching was already {teaching_before} of what districts spent in 2018-19, so it takes a big part of any increase.
-
-What about the number of administrators? Those whose jobs require a state certificate, such as principals, were {admins} of school staff in both 2019-20 and 2025-26. Some other managers are counted with office staff.^
-
-^ The school district chart covers the daily costs of running schools, paid with state, local and federal money. It leaves out construction. Supervisors of meals, buses and building upkeep are counted with those services, and adding them would raise the share for administration a little. Staff counts are full-time jobs, counted each fall.
-
-Other jobs changed more. Over those years schools lost {teachers_lost} teaching jobs. That is {teachers_lost_share} of them. The number of students fell by even more. Schools added {specialists_added} counselors, nurses and other specialists, and {support_added} aides, drivers, cooks and office staff. [See more about school spending](/answers/fewer-students-more-spending).
-
-## Did teachers get big raises?
-Contents: Teacher pay
-> Yes. Average teacher pay is up {pay_long} since 2017-18, and inflation is {inflation_long}. The biggest raise, {pay_jump}, came in one year, after the court ruling.
-Key: pay_long
-
-[chart: teachers]
-
-For a full-time teacher, average pay went from {pay_then} in 2017-18 to {pay_now} in 2024-25. That counts extra contracts, such as coaching, but not health insurance and other benefits.^
-
-^ These are averages, so they also change when the mix of teachers changes. They can't show how much came from new contracts and how much from teachers having more experience. Benefits cost districts {benefits_up} more for each teacher over the same years. From 2018-19 on, when the other school numbers here start, pay rose {pay_up} and inflation was {pay_inflation}.
-
-Why faster than inflation? The state raises its part of school pay each year to keep up with inflation, though it uses a different measure than we do. Each school board then bargains with its teachers over what they are really paid. More experience and more degrees can raise pay too. Local property taxes that voters approve can pay for extra work, such as coaching.
-
-## Did state government itself get bigger?
-Contents: State jobs
-> Yes. The number of state jobs rose {jobs_up} from 2019 to 2025, while the population rose {people_up}.
-Key: jobs_up
-
-About {jobs_where} of the added jobs were in education or human services.^ Education here means state colleges, universities and education offices, not local schools. Human services includes state hospitals, prisons and child welfare. Money from outside the main account helps pay for these jobs, so not all of this growth adds to the deficit. Jobs then fell {jobs_down} in 2026, which undid only part of the growth.
-
-^ State jobs are full-time jobs worked over the year, whatever money pays for them. They include state universities and leave out school district staff.
-
-So was any of it wasted? These records can't tell you. They show what the money paid for, not whether it was spent well. The State Auditor checks some programs each year and publishes what it finds.
+Two other pages go deeper: [where the school money went](/answers/fewer-students-more-spending), and [what the state is spending more on](/answers/what-the-state-spends-more-on).
 
 ## So how big is the shortfall?
 Part: Where things stand
@@ -168,11 +123,11 @@ This is not the deficit for one year. It is what would still be missing on June 
 
 Staff asked how much money would be missing if the state just continued today's programs under today's laws. They left out raises for state workers and other increases that are up to lawmakers.
 
-The governor's office counts more. Its budget book splits the {ofm} into four parts.
+The governor's office counts more. Its budget book starts with {ofm_start} that it says was already missing. Then it adds three kinds of costs.
 
 [chart: counts]
 
-The parts add up to {ofm_parts}. The governor's office calls that about {ofm}. The book doesn't say what is inside each part, so we can't tell which of these costs are already in the staff number.^ Lawmakers will decide how much of it to pay for.
+That comes to {ofm_parts}, which his office rounds to about {ofm}. The two counts start from different places, and the book doesn't say what is inside each part. So they can't be matched piece by piece.^ Lawmakers will decide how much of it to pay for.
 
 ^ We couldn't find a public document that matches the {staff} estimate to the {ofm} one, line by line. We can't tell which costs the two have in common, or how the rainy day fund figured into the governor's estimate.
 
@@ -359,25 +314,7 @@ Six quick questions. Every answer is on this page.
 - [Revised Code of Washington 82.08.0206, Working families' tax credit](https://app.leg.wa.gov/RCW/default.aspx?cite=82.08.0206) The state pays a refundable credit to eligible people with low incomes, starting with calendar year 2022.
 - [Fiscal WA, spending by object](https://fiscal.wa.gov/Spending/SpendHistObjectStatewide.aspx) Grants and benefits paid by the Department of Revenue went from $2 million in the 2017-19 budget to $375 million in 2023-25. Commerce's grants grew from $259 million in 2019 to $1.3 billion in 2023. The University of Washington's professional contracts went from $300 million to $1.6 billion between the same budgets, out of a state total that went from $1.2 billion to $3.7 billion.
 
-### Why schools cost more
-
-- [Final bill report, E2SSB 5091, 2019](https://lawfilesext.leg.wa.gov/biennium/2019-20/Pdf/Bill%20Reports/Senate/5091-S2.E%20SBR%20FBR%2019.pdf) The state multiplies its basic amount for each student by a set rate to pay for special education, for up to 13.5% of a district's students. The law raised the rate from 0.9609 to 0.995 or 1.0075.
-- [Final bill report, ESHB 1436, 2023](https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/House/1436-S.E%20HBR%20FBR%2023.pdf) The law raised the rates to 1.06 and 1.12 and the limit to 15% of a district's students.
-- [Final bill report, SHB 2180, 2024](https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/House/2180-S%20HBR%20FBR%2024.pdf) The law raised the limit from 15% to 16%.
-- [Final bill report, E2SSB 5263, 2025](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/5263-S2.E%20SBR%20FBR%2025.htm) The law removed the limit and raised the rate to 1.16, starting with the 2025-26 school year.
-- [Revised Code of Washington 28A.155.010](https://app.leg.wa.gov/RCW/default.aspx?cite=28A.155.010) All children with disabilities must have the opportunity for an appropriate education at public expense, under the state constitution and federal law.
-- [Joint Legislative Audit and Review Committee, special education audit, part 2, January 2025](https://leg.wa.gov/jlarc/reports/2024/SPED/f_01/PrintVersionpart2.pdf) School districts spend at least 26% more per student in special education than they receive from state and federal sources, based on 2022-23 data.
-- [Revised Code of Washington 28A.400.205](https://app.leg.wa.gov/RCW/default.aspx?cite=28A.400.205) School district employees get a yearly salary increase tied to an inflation index, applied to the pay the state funds.
-- [Washington Supreme Court, McCleary v. State, order of June 7, 2018](https://www.courts.wa.gov/content/publicUpload/McCleary/843627PublicOrderOther06072018.pdf) The court held in 2012 that the state was failing its constitutional duty to provide enough for schools. It set a deadline of September 1, 2018 to fix that.
-- [Chapter 266, Laws of 2018](https://lawfilesext.leg.wa.gov/biennium/2017-18/Htm/Bills/Session%20Laws/Senate/6362-S2.SL.htm) Lawmakers moved up the increase in what the state pays toward school salaries to the 2018-19 school year.
-
-### Teacher pay
-
-- [OSPI, Personnel Summary Reports, Table 19](https://ospi.k12.wa.us/policy-funding/school-apportionment/school-publications/personnel-summary-reports) The statewide line gives average base pay, total pay and benefits for a full-time classroom teacher in each year. Total pay adds extra contracts.
-- [Revised Code of Washington 28A.400.200](https://app.leg.wa.gov/RCW/default.aspx?cite=28A.400.200) Each school board sets the pay of its employees, within limits, and can sign extra contracts for added time, responsibility and enrichment.
-- [Revised Code of Washington 41.59, Educational Employment Relations Act](https://app.leg.wa.gov/RCW/default.aspx?cite=41.59) School districts bargain with the organizations that represent their teachers.
-
-### State jobs
+### Administrators? Waste?
 
 - [Revised Code of Washington 43.09.470](https://app.leg.wa.gov/RCW/default.aspx?cite=43.09.470) The State Auditor does independent performance audits of state agencies and programs.
 
