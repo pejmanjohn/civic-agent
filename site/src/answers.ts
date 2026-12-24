@@ -128,14 +128,14 @@ export const choices: Record<string, Choices> = {
     }),
   },
   'homelessness-spending': {
-    key: ['count_up'], quick: (a) => `No. Outside King County the count rose {count_up} from ${f(a, 'count_up').period}.`,
+    key: ['count_up'], quick: (a) => `Outside King County the count rose {count_up} from ${f(a, 'count_up').period}.`,
     bar: (a) => {
       const now = f(a, 'outside_now'), then = f(a, 'outside_then'), since = then.period.slice(-4);
       return part(now.value, now.value - then.value, 'count', `More people than in ${since}`, `As many people as in ${since}`, `The width of this page is **${now.display} people**, everyone counted as homeless outside King County on one night in ${now.period}. The blue part is how many more that is than in ${since}.`);
     },
   },
   'who-raised-my-property-tax': {
-    quick: "Mostly schools, and most of all the state. Its own school tax took {state} cents of every extra dollar.",
+    quick: "The state's own school tax took {state} cents of every extra dollar.",
     bar: (a) => {
       const all = drawn(a, 'added').series[0].points;
       return { total: 100, caption: `The width of this page is **every extra dollar** of property tax billed in ${f(a, 'schools').period.slice(-4)} compared with ${f(a, 'schools').period.slice(0, 4)}. The part for schools is blue.`, slices: all.map((p) => ({ value: p.value, label: p.label, answer: p.highlight, tip: [`${words(p.value, 'count')} cents`, p.label] })) };
@@ -146,11 +146,11 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'now').value, f(a, 'added').value, 'usd', 'More than first planned', 'First planned', `The width of this page is **${f(a, 'now').display}**, what lawmakers expected four big highway projects to cost in ${f(a, 'now').period}. The blue part is how much more that is than in ${f(a, 'then').period}.`),
   },
   'why-school-bonds-fail': {
-    key: ['lost_majority'], quick: 'A bond needs {bond_rule} yes votes, not half. Since 2010, {lost_majority} of {votes} won a majority and still failed.',
+    key: ['lost_majority'], quick: 'A bond needs {bond_rule} yes votes. Since 2010, {lost_majority} of {votes} won a majority and still failed.',
     bar: (a) => part(f(a, 'votes').value, f(a, 'lost_majority').value, 'count', 'Won a majority and failed', 'Every other bond vote', `The width of this page is **${f(a, 'votes').display} school bond votes**, every one on file from ${f(a, 'votes').period}. The ${f(a, 'lost_majority').display} that won a majority and still failed are blue.`),
   },
   'taxes-and-paychecks': {
-    quick: 'Last year, yes. Since 2019 they come out about even.',
+    quick: 'Since 2019 they come out about even.',
     bar: (a) => part(f(a, 'income').value, f(a, 'taxes').value, 'usd', 'State taxes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, all the income of Washington residents from ${f(a, 'income').period}. State taxes are blue.`),
   },
   'what-tax-breaks-cost': {
@@ -218,7 +218,7 @@ export const choices: Record<string, Choices> = {
     bar: (a) => fromChart(a, 'uses', 0, `The width of this page is **${f(a, 'statewide').display}**, the average cost of a year of school for one student. Teaching is blue.`),
   },
   'fewer-students-more-spending': {
-    quick: 'Mostly pay. Spending rose {spending_up}, and inflation was {inflation}.',
+    quick: 'Spending rose {spending_up}, and inflation was {inflation}.',
     charts: { change: line('Spending', { plus: true, noun: 'School year' }) },
     bar: (a) => part(f(a, 'spending_added').value, (f(a, 'spending_added').value * f(a, 'teaching_cents').value) / 100, 'usd', 'Teaching and school activities', 'Everything else', `The width of this page is **${f(a, 'spending_added').display}**, how much yearly school spending grew from ${f(a, 'spending_added').period}. Teaching is blue.`),
   },
@@ -226,6 +226,8 @@ export const choices: Record<string, Choices> = {
 
 /* An answer the site has not been told about still works: its first figure is blue and it has no bar. */
 const chosen = (slug: string): Partial<Choices> => choices[slug] ?? {};
+/** The word or two an answer opens with, such as "No. ". It goes in front of `quick`. */
+const opening = (a: Answer) => { const [first] = sentences(a.answer); return first.length < 40 && !first.includes('{') ? `${first} ` : ''; };
 
 /* A choice names figures and charts in an answer file. Those files change, so check every name before
    anything is drawn. A name that is gone would leave a hole in a page without a word. */
@@ -236,7 +238,9 @@ const chosen = (slug: string): Partial<Choices> => choices[slug] ?? {};
     if (!a) { wrong.push(`There is no answer called ${slug}. Take its entry out of choices.`); continue; }
     const open = names(a.answer);
     for (const k of c.key ?? []) if (!open.includes(k)) wrong.push(`${slug}: the blue figure "${k}" is not in the opening of the page, so the short answer would be empty. The opening has ${say(open)}. Name one of those in \`key\`, or leave \`key\` out to use the first.`);
-    for (const k of names(typeof c.quick === 'function' ? c.quick(a) : c.quick ?? '')) if (!a.figures[k]) wrong.push(`${slug}: \`quick\` uses {${k}}, and the page has no figure by that name.`);
+    const quick = typeof c.quick === 'function' ? c.quick(a) : c.quick ?? '', opens = opening(a).replace(/[.!?] $/, '');
+    if (opens && quick.startsWith(opens)) wrong.push(`${slug}: \`quick\` begins with "${opens}", which the site already puts in front of it. Take it out.`);
+    for (const k of names(quick)) if (!a.figures[k]) wrong.push(`${slug}: \`quick\` uses {${k}}, and the page has no figure by that name.`);
     for (const id of Object.keys(c.charts ?? {})) if (!a.charts[id]) wrong.push(`${slug}: there is no chart called "${id}". It has ${Object.keys(a.charts).join(', ')}.`);
   }
   for (const slug of GROUPS.flatMap((g) => g.slugs)) if (!answers().some((a) => a.slug === slug)) wrong.push(`There is no answer called ${slug}. Take it out of GROUPS.`);
@@ -251,7 +255,7 @@ export const answerParts = (a: Answer, brief = false): Part[] =>
 
 /** The answer in a few words, or in its first sentences when nobody has written a shorter one. */
 export const quickParts = (a: Answer): Part[] => {
-  const [first] = sentences(a.answer), opens = first.length < 40 && !first.includes('{') ? `${first} ` : '', own = chosen(a.slug).quick, text = own && opens + (typeof own === 'string' ? own : own(a)), named = text?.match(/\{([a-z0-9_]+)\}/g)?.map((k) => k.slice(1, -1)) ?? [];
+  const opens = opening(a), own = chosen(a.slug).quick, text = own && opens + (typeof own === 'string' ? own : own(a)), named = text?.match(/\{([a-z0-9_]+)\}/g)?.map((k) => k.slice(1, -1)) ?? [];
   if (!text) return answerParts(a, true);
   return parts(text, a.figures, named.some((k) => keys(a).includes(k)) ? keys(a) : named.slice(0, 1), chosen(a.slug).take);
 };
