@@ -268,7 +268,7 @@ def help_most(place, found, taken=()) -> list[dict]:
     ideas = []
     state = registry.place(place.state)
     missing = [r for r in found if found[r].own != "loaded" and not found[r].inside and not found[r].elsewhere]
-    checked = [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
+    checked = [] if college(place) else [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
     for row in checked[:4 if place.id == place.state else 1]:
         ideas.append({"source": row["source"], "record": row["record"], "url": row["url"], "why": wanted.says(row, place), "file": row["file"], "notes": row["notes"]})
     if state and not checked and place.state not in ("tribes", "us"):

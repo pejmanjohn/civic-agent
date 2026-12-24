@@ -41,9 +41,10 @@ def rows(state: str) -> tuple[dict, ...]:
 
 def left(state: str) -> list[dict]:
     """The files of one state that nobody has added, the ones that light the most places first."""
-    there = [f for f in source.folders(state) if f.parent == source.PLACES / state]
-    used = {source.read(f, figures=False).meta.get("url") for f in there} if there else set()
-    found = [r for r in rows(state) if not (source.PLACES / r["source"] / "source.json").is_file() and r["url"] not in used and r["record"] != "payments"]
+    there = [source.read(f, figures=False) for f in source.folders(state) if f.parent == source.PLACES / state]
+    # Several files can share one page, so an added record only hides the file it was made from.
+    used = {str(d.get("url")) for s in there for d in (s.proof or {}).get("documents") or []} | {s.meta.get("url") for s in there if not s.proof}
+    found = [r for r in rows(state) if not (source.PLACES / r["source"] / "source.json").is_file() and (r["file"] or r["url"]) not in used and r["record"] != "payments"]
     return sorted(found, key=lambda r: (r["access"] != "open", EASY.get(r["format"], 3) > 1, -int(r["places"] or 0), r["source"]))
 
 

@@ -11,7 +11,8 @@ from engine import cli
 ROOT = Path(__file__).resolve().parents[2]
 START, ADD = "site/public/start.md", "skills/add-a-place/SKILL.md"
 GUIDES = (START, ADD, "AGENTS.md", "README.md", "CONTRIBUTING.md", "skills/check-a-source/SKILL.md")
-STANDS_FOR = {"<place>/<record>": "id/boise/budget", "<place>": "id/boise", "<file>": "book.pdf", "<the token in take>": "k3v", "<pull request number>": "7", "…": ""}
+STANDS_FOR = {
+    "<source or pull request>": "id/boise/budget", "<the letters you were given>": "a1b2c3","<place>/<record>": "id/boise/budget", "<place>": "id/boise", "<file>": "book.pdf", "<the token in take>": "k3v", "<pull request number>": "7", "…": ""}
 
 
 def commands(text):
