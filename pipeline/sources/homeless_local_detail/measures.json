@@ -1,0 +1,10 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "BARS 565.40 in calendar years, cities and counties added together. Object 10 is salaries, 20 is benefits, 30 is supplies and 40/50 is services, which includes contracts and payments to other governments. Not adjusted for payments between governments.",
+    "id": "local_homeless_costs",
+    "label": "City and county homeless services by kind of cost",
+    "source_id": "homeless_local_detail",
+    "unit": "usd"
+  }
+]

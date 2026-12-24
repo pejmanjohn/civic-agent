@@ -1,4 +1,4 @@
-"""Reported spending on homelessness beside the January count, the estimate from service records and recorded exits to housing."""
+"""What Washington spends on homelessness, where the money goes, and why the January count has not fallen."""
 
 from answers import PageData, AnswerError, Chart, Database, Figure, PlaceRow, Places, Point, Series
 
@@ -19,6 +19,11 @@ PARTS = f"""
     LEFT JOIN figures kb ON kb.government_id = 'county:king' AND kb.measure_id = a.measure_id AND kb.category = a.category AND kb.period = b.period
     WHERE a.government_id = 'wa' AND a.measure_id = ? AND a.period = ? AND b.period = ?
 """
+# The state's main homelessness grant. Its column was renamed between the two workbooks.
+GRANT_THEN = "Consolidated Homeless Grant (including assistance for TANF households) (non-HEN)"
+GRANT_NOW = "Consolidated Homeless Grant (non-HEN)"
+LARGEST = "Downtown Emergency Service Center"
+FEW = "Few recorded health needs"
 REAL = f"SELECT 100.0 * (after / before - 1) FROM ({PARTS}) WHERE category = ''"
 # The state less King County, by year, for counts of people. Parameters: measure, category.
 OUTSIDE = """
@@ -31,27 +36,20 @@ COUNTIES = """
     SELECT period, SUM(value) AS value FROM figures WHERE measure_id = 'homeless_pit' AND category = '' AND government_id LIKE 'county:%'
     AND government_id <> 'county:king' GROUP BY period HAVING COUNT(*) = 38
 """
-# The Auditor's homeless services account, for cities and counties. Parameter: year.
-FILED = """
-    WITH filed AS (
-        SELECT g.id, g.name, g.kind, f.value FROM figures f JOIN governments g ON g.id = f.government_id
-        WHERE f.measure_id = 'sao_spending' AND f.category = 'Homeless services' AND f.period = ? AND g.kind IN ('city', 'county')
-          AND NOT EXISTS (SELECT 1 FROM notes n WHERE n.government_id = f.government_id AND n.period = f.period
-                          AND n.measure_id = f.measure_id AND n.category = f.category AND n.kind = 'likely_error')
-    )
-"""
-# Household exits outside King County by type of program: the two with the most growth, and the two people think of first.
-EXITS = {"Coordinated entry": "Intake", "Homelessness prevention": "Prevention", "Emergency shelter": "Shelter", "Rapid rehousing": "Rapid rehousing"}
+# Plain name first, then the name the programs use.
 TYPES = {
-    "Emergency shelter": "a bed for now",
-    "Permanent supportive housing": "a lasting home, with services",
-    "Rapid rehousing": "short-term rent help to get housed",
-    "Homelessness prevention": "help to avoid losing a home",
-    "Other permanent housing": "",
-    "Services only": "help without a bed",
-    "Transitional housing": "housing for a limited time",
-    "Street outreach": "",
+    "Emergency shelter": ("Shelter", "a bed for now"),
+    "Permanent supportive housing": ("Lasting homes with support", "permanent supportive housing"),
+    "Rapid rehousing": ("Rent help to get out of homelessness", "rapid rehousing"),
+    "Homelessness prevention": ("Help to avoid losing a home", "prevention"),
+    "Other permanent housing": ("Other lasting homes", "with less support or none"),
+    "Services only": ("Help without a bed", "such as job help or counseling"),
+    "Transitional housing": ("Short-term housing", "up to two years"),
+    "Street outreach": ("Going out to people who live outside", "street outreach"),
 }
+# The people who arrive, and the people who leave for a home. Federal years end in September.
+FEDERAL = "FY2024"
+FLOW = {"homeless_first_time", "homeless_left_for_housing", "homeless_returned", "homeless_lasting_homes_kept"}
 
 
 def county_block(db: Database, state_rate: Figure) -> Places:
@@ -79,10 +77,10 @@ def county_block(db: Database, state_rate: Figure) -> Places:
                                      "SELECT 10000.0 * c.value / p.value FROM figures c JOIN figures p ON p.government_id = c.government_id AND p.measure_id = 'population' "
                                      "AND p.period = c.period WHERE c.government_id = ? AND c.measure_id = 'homeless_pit' AND c.category = '' AND c.period = '2026'", (gid,))
             figures["state_rate"] = state_rate
-            words += " That is {rate} for every 10,000 residents. The state figure is {state_rate}."
+            words += " That is {rate} for every 10,000 residents. Across the whole state it is {state_rate}."
         if r["spent"]:
             figures["spent"] = Figure(r["spent"], "usd", YEARS, "homeless_spending", WA.replace("'wa'", "?"), (gid, "homeless_operations", "", END))
-            words += " Projects there reported spending {spent} in the year ending June 2026."
+            words += " Programs there reported spending {spent} in the year ending June 2026."
         if king:
             words += " We start in 2022 because the method changed that year."
         elif now < 100:
@@ -99,116 +97,180 @@ def county_block(db: Database, state_rate: Figure) -> Places:
 
 
 def build(db: Database) -> PageData:
-    money, people = {"source_id": "homeless_spending"}, {"source_id": "homeless_count"}
-    span = "2019 to 2026"
+    money, people, results = {"source_id": "homeless_spending"}, {"source_id": "homeless_count"}, {"source_id": "homeless_results"}
+    span, federal = "2019 to 2026", "year ending September 2024"
 
     def spent(measure, category="", period=END, sql=WA, **extra):
         return db.figure(sql, measure, category, period, unit="usd", period=YEARS if period == END else f"year ending June {period[2:]}", **money, **extra)
 
-    def share(measure, category):
-        return db.figure(f"SELECT 100.0 * ({WA}) / ({WA})", measure, category, END, measure, "", END, unit="percent", period=YEARS, **money)
+    def share(measure, *categories):
+        return db.figure(f"SELECT 100.0 * ({' + '.join(f'({WA})' for _ in categories)}) / ({WA})", *(x for c in categories for x in (measure, c, END)), measure, "", END,
+                         unit="percent", period=YEARS, **money)
 
-    def real(start):
-        return db.figure(REAL, "homeless_operations", start, END, unit="percent", period=f"{start[2:]} to 2026", status="provisional", **money)
+    def grew(measure, category="", start="2019"):
+        return db.figure(f"WITH o AS ({OUTSIDE}) SELECT 100.0 * (b.value / a.value - 1) FROM o a JOIN o b ON b.period = '2026' WHERE a.period = ?",
+                         measure, category, start, unit="percent", period=f"{start} to 2026", **people)
 
-    def grew(measure, category="", start="2019", source="homeless_count", sign=1):
-        return db.figure(f"WITH o AS ({OUTSIDE}) SELECT {sign} * 100.0 * (b.value / a.value - 1) FROM o a JOIN o b ON b.period = '2026' WHERE a.period = ?",
-                         measure, category, start, unit="percent", period=f"{start} to 2026", source_id=source)
+    def outside(period):
+        return db.figure(f"WITH o AS ({OUTSIDE}) SELECT value FROM o WHERE period = ?", "homeless_pit", "", period, unit="count", period=f"January {period}", **people)
 
-    def night(category="", period="2026", sql=WA):
-        return db.figure(sql, "homeless_pit", category, period, unit="count", period=f"January {period}", **people)
+    def night(period="2026", sql=WA):
+        return db.figure(sql, "homeless_pit", "", period, unit="count", period=f"January {period}", **people)
 
-    def reported(period):
-        return db.figure(WA, "homeless_reporting_outside_king", "", period, unit="percent", period=f"year ending June {period[2:]}", **money)
+    def reported(measure, period, sql=WA):
+        return db.figure(sql, measure, "", period, unit="percent", period=f"year ending June {period[2:]}", **money)
 
-    def households(category, period):
-        return db.figure(WA, "homeless_household_exits_outside_king", category, period, unit="count", period=f"year ending June {period[2:]}", **money)
+    def result(measure, category="", period=FEDERAL, unit="count", words=federal):
+        return db.figure(WA, measure, category, period, unit=unit, period=words, source_id="homeless_flow" if measure in FLOW else "homeless_results")
 
-    def king_intake(period):
-        return db.figure(f"SELECT ({WA}) - ({WA})", "homeless_household_exits_by_project", "Coordinated entry", period, "homeless_household_exits_outside_king",
-                         "Coordinated entry", period, unit="count", period=f"year ending June {period[2:]}", **money)
+    def part(top, bottom, period=FEDERAL, words=federal, top_category="", bottom_category=""):
+        return db.figure(f"SELECT 100.0 * ({WA}) / ({WA})", top, top_category, period, bottom, bottom_category, period, unit="percent", period=words,
+                         source_id="homeless_flow" if top in FLOW else "homeless_results")
 
-    def filed(expression, *params, year="2024"):
-        return db.figure(FILED + f"SELECT {expression} FROM filed", year, *params, unit="usd", period=year, source_id="sao_filings")
+    def beds_up(category):
+        return db.figure(f"SELECT 100.0 * (({WA}) / ({WA}) - 1)", "homeless_beds_outside_king", category, END, "homeless_beds_outside_king", category, START,
+                         unit="percent", period=span, **results)
 
-    def added(measure, category):
-        return db.figure(f"SELECT after - before FROM ({PARTS}) WHERE category = ?", measure, START, END, category, unit="usd", period=span, **money)
+    def bed_cost(column, period):
+        return db.figure(f"SELECT ({column}) / ({WA}) FROM ({PARTS}) WHERE category = 'Emergency shelter'", "homeless_beds_outside_king", "Emergency shelter", period,
+                         "homeless_operations", START, END, unit="usd", period=f"year ending June {period[2:]}, in 2026 dollars", **money)
+
+    def fell(category):
+        """The drop outside King County from 2025 to 2026, in 2026 dollars."""
+        return db.figure(f"SELECT before - after FROM ({PARTS}) WHERE category = ?", "homeless_funding", "FY2025", END, category, unit="usd",
+                         period="2025 to 2026, in 2026 dollars", status="provisional", **money)
+
+    def local(*categories):
+        return db.figure(f"SELECT 100.0 * SUM(value) / ({WA}) FROM figures WHERE government_id = 'wa' AND measure_id = 'local_homeless_costs' AND period = '2024' "
+                         f"AND category IN ({', '.join('?' for _ in categories)})", "local_homeless_costs", "", "2024", *categories,
+                         unit="percent", period="2024", source_id="homeless_local_detail")
+
+    def per_person(measure, category, period, people_measure, people_period, words):
+        return db.figure(f"SELECT ({WA}) / ({WA})", measure, category, period, people_measure, "", people_period, unit="usd", period=words, **money)
+
+    def housing(measure, period, unit):
+        return db.figure(WA, measure, "", period, unit=unit, period=period, source_id="housing_costs")
+
+    def adults(expression, *categories):
+        rows = "(SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'homeless_single_adults' AND category = ? AND period = '{}')"
+        return db.figure(f"SELECT {expression.format(now=rows.format(2023), then=rows.format(2019))}", *categories, unit="count", period="2019 to 2023", **results)
 
     figures = {
-        "spending_up": real(START), "from_2018": real("FY2018"), "from_2024": real("FY2024"),
-        "count_up": grew("homeless_pit"), "count_from_2018": grew("homeless_pit", start="2018"),
-        "count_from_2024": grew("homeless_pit", start="2024", sign=-1),
+        # The answer.
+        "spending_up": db.figure(REAL, "homeless_operations", START, END, unit="percent", period=span, status="provisional", **money),
+        "real_then": db.figure(f"SELECT before FROM ({PARTS}) WHERE category = ''", "homeless_operations", START, END, unit="usd",
+                               period="year ending June 2019, in 2026 dollars", status="provisional", **money),
+        "real_now": db.figure(f"SELECT after FROM ({PARTS}) WHERE category = ''", "homeless_operations", START, END, unit="usd", period=YEARS, **money),
+        "count_up": grew("homeless_pit"), "outside_then": outside("2019"), "outside_now": outside("2026"),
+        "reported_then": reported("homeless_reporting_outside_king", START), "reported_now": reported("homeless_reporting_outside_king", END),
+        "king_reported_then": reported("homeless_reporting", START, KING), "king_reported_now": reported("homeless_reporting", END, KING),
+        # Who is homeless.
+        "night": night(), "records": db.figure(WA, "homeless_snapshot", "", "2026", unit="count", period="January 2026", **people),
+        "year_any": result("homeless_over_year", period="FY2025", words="year ending June 2025"),
+        "year_new": result("homeless_over_year", "New", "FY2025", words="year ending June 2025"),
         "records_up": grew("homeless_snapshot"),
         "residents_up": db.figure(
             "WITH o AS (SELECT w.period, w.value - k.value AS value FROM figures w JOIN figures k ON k.government_id = 'county:king' AND k.measure_id = w.measure_id "
             "AND k.period = w.period WHERE w.government_id = 'wa' AND w.measure_id = 'population') "
             "SELECT 100.0 * (b.value / a.value - 1) FROM o a JOIN o b ON b.period = '2026' WHERE a.period = '2019'",
             unit="percent", period=span, source_id="ofm_population"),
-        "total": spent("homeless_operations"),
-        "each": db.figure(
-            "SELECT s.value / p.value FROM figures s JOIN figures p ON p.government_id = 'wa' AND p.measure_id = 'population_april' AND p.period = s.period "
-            "AND p.period_type = 'fiscal_year' WHERE s.government_id = 'wa' AND s.measure_id = 'homeless_operations' AND s.category = '' AND s.period = ?",
-            END, unit="usd_per_person", period=YEARS, **money),
-        "state_share": share("homeless_funding", "State"), "local_share": share("homeless_funding", "Local"),
-        "federal_share": share("homeless_funding", "Federal"),
-        "state_part": db.figure(
-            f"SELECT 100.0 * SUM(CASE WHEN category = 'State' THEN after - before END) / SUM(CASE WHEN category = '' THEN after - before END) FROM ({PARTS})",
-            "homeless_funding", START, END, unit="percent", period=span, status="provisional", **money),
-        "shelter_share": share("homeless_operations", "Emergency shelter"), "supportive_share": share("homeless_operations", "Permanent supportive housing"),
-        "shelter_added": added("homeless_operations", "Emergency shelter"), "prevention_added": added("homeless_operations", "Homelessness prevention"),
-        "untyped_then": db.figure(f"SELECT ({WA}) - ({KING})", "homeless_operations", "Type not reported", START, "homeless_operations", "Type not reported", START,
-                                  unit="usd", period="year ending June 2019", **money),
-        "reported_then": reported(START), "reported_low": reported("FY2021"), "reported_now": reported(END),
-        "exits": db.figure(WA, "homeless_person_exits", "", END, unit="count", period=YEARS, **money),
-        "intake_exits": db.figure(WA, "homeless_person_exits_by_project", "Coordinated entry", END, unit="count", period=YEARS, **money),
-        "prevention_exits": db.figure(WA, "homeless_person_exits_by_project", "Homelessness prevention", END, unit="count", period=YEARS, **money),
-        "households_then": households("", START), "households_now": households("", END),
-        "intake_part": db.figure(
-            f"SELECT 100.0 * (({WA}) - ({WA})) / (({WA}) - ({WA}))", *(x for category in ("Coordinated entry", "") for period in (END, START)
-                                                                   for x in ("homeless_household_exits_outside_king", category, period)),
-            unit="percent", period=span, **money),
-        "king_intake_then": king_intake(START), "king_intake_now": king_intake(END),
-        "night": night(), "records": db.figure(WA, "homeless_snapshot", "", "2026", unit="count", period="January 2026", **people),
         "outside_up": grew("homeless_pit", "Unsheltered"), "sheltered_up": grew("homeless_pit", "Sheltered"),
         "king_now": night(sql=KING),
         "king_up": db.figure(f"SELECT 100.0 * (({KING}) / ({KING}) - 1)", "homeless_pit", "", "2026", "homeless_pit", "", "2022",
                              unit="percent", period="2022 to 2026", **people),
-        "king_spent_then": spent("homeless_operations", period=START, sql=KING), "king_spent_now": spent("homeless_operations", sql=KING),
-        "king_blank_then": db.figure(KING, "homeless_reporting", "", START, unit="percent", period="year ending June 2019", **money),
-        "king_blank_now": db.figure(KING, "homeless_reporting", "", END, unit="percent", period=YEARS, **money),
+        "king_spent_then": db.figure(f"SELECT ({KING}) * {CPI.format('?')} / {CPI.format('?')}", "homeless_operations", "", START, END, START, unit="usd",
+                                     period="year ending June 2019, in 2026 dollars", status="provisional", **money),
+        "king_spent_now": spent("homeless_operations", sql=KING),
+        # Where the money went.
+        "state_cents": db.figure(
+            f"SELECT 100.0 * SUM(CASE WHEN category = 'State' THEN after - before END) / SUM(CASE WHEN category = '' THEN after - before END) FROM ({PARTS})",
+            "homeless_funding", START, END, unit="count", period=span, status="provisional", **money),
+        "grant_then": db.figure(f"SELECT ({WA}) * {CPI.format('?')} / {CPI.format('?')}", "homeless_streams_outside_king", GRANT_THEN, START, END, START, unit="usd",
+                                period="year ending June 2019, in 2026 dollars", status="provisional", **results),
+        "grant_now": db.figure(WA, "homeless_streams_outside_king", GRANT_NOW, END, unit="usd", period=YEARS, **results),
+        "rent_relief": db.figure(WA, "homeless_rent_relief", "", "FY2022", unit="usd", period="year ending June 2022", **money),
+        "fell": fell(""), "fell_state": fell("State"),
+        "total": spent("homeless_operations"),
+        "state_share": share("homeless_funding", "State"), "local_share": share("homeless_funding", "Local"), "federal_share": share("homeless_funding", "Federal"),
+        "shelter_share": share("homeless_operations", "Emergency shelter"), "supportive_share": share("homeless_operations", "Permanent supportive housing"),
+        "shelter_beds_up": beds_up("Emergency shelter"), "supportive_beds_up": beds_up("Permanent supportive housing"),
+        "bed_then": bed_cost("before", START), "bed_now": bed_cost("after", END),
+        "untyped_then": db.figure(f"SELECT ({WA}) - ({KING})", "homeless_operations", "Type not reported", START, "homeless_operations", "Type not reported", START,
+                                  unit="usd", period="year ending June 2019", **money),
+        "own_staff": local("Pay of their own staff", "Benefits of their own staff"),
+        "largest": db.figure(WA, "homeless_agencies", LARGEST, END, unit="usd", period=YEARS, **results),
+        "per_night": per_person("homeless_operations", "", END, "homeless_pit", "2026", YEARS),
+        "per_year": per_person("homeless_operations", "", "FY2025", "homeless_over_year", "FY2025", "year ending June 2025"),
+        "housed_share": share("homeless_operations", "Permanent supportive housing", "Homelessness prevention"),
+        "housed_people": db.figure(f"SELECT ({WA}) + ({WA})", "homeless_people_served", "Permanent supportive housing", END,
+                                   "homeless_people_served", "Homelessness prevention", END, unit="count", period=YEARS, **results),
+        "lasting_each": db.figure(f"SELECT ({WA}) / ({WA})", "homeless_operations", "Permanent supportive housing", END,
+                                  "homeless_people_served", "Permanent supportive housing", END, unit="usd", period=YEARS, **money),
+        "missed": result("homeless_audited_programs", period="2022", words="2022"),
+        "acted": result("homeless_audited_programs", "Action taken", "2022", words="2022"),
+        # Why the count has not fallen.
+        "arrived": result("homeless_first_time"), "arrived_2018": result("homeless_first_time", period="FY2018", words="year ending September 2018"),
+        "left": result("homeless_left_for_housing"), "left_2019": result("homeless_left_for_housing", period="FY2019", words="year ending September 2019"), "left_share": part("homeless_left_for_housing", "homeless_left_programs"),
+        "returned": part("homeless_returned", "homeless_housed_earlier"), "kept": part("homeless_lasting_homes_kept", "homeless_lasting_homes"),
+        "rent_then": housing("median_rent", "2019", "usd"), "rent_now": housing("median_rent", "2025", "usd"),
+        "rent_up": db.figure(f"SELECT 100.0 * (({WA}) / ({WA}) - 1)", "median_rent", "", "2025", "median_rent", "", "2019",
+                             unit="percent", period="2019 to 2025", source_id="housing_costs"),
+        "rent_inflation": db.figure(f"SELECT 100.0 * (({WA}) / ({WA}) - 1)", "cpi_us", "", "2025", "cpi_us", "", "2019",
+                                    unit="percent", period="2019 to 2025", source_id="prices_and_incomes"),
+        "empty_then": housing("rental_vacancy", "2019", "percent"), "empty_now": housing("rental_vacancy", "2025", "percent"),
+        "addiction": part("homeless_adult_needs", "homeless_adult_needs", "2026", "January 2026", "Addiction"),
+        "mental": part("homeless_adult_needs", "homeless_adult_needs", "2026", "January 2026", "Mental health disorder"),
+        "few_added": adults("{now} - {then}", FEW, FEW),
+        "serious_down": adults("({then} - {then}) - ({now} - {now})", "", FEW, "", FEW),
+        # Counties.
         "counties_up": db.figure(
             "SELECT SUM(b.value > a.value) FROM figures a JOIN figures b ON b.government_id = a.government_id AND b.measure_id = a.measure_id AND b.category = '' "
             "AND b.period = '2026' WHERE a.measure_id = 'homeless_pit' AND a.category = '' AND a.period = '2019' AND a.government_id LIKE 'county:%' "
             "AND a.government_id <> 'county:king'", unit="count", period=span, **people),
         "counties": db.figure("SELECT COUNT(*) FROM governments WHERE kind = 'county' AND id <> 'county:king'", unit="count", period="2026", **people),
-        "pierce_part": db.figure(
-            f"WITH o AS ({OUTSIDE}) SELECT 100.0 * ((SELECT value FROM figures WHERE government_id = 'county:pierce' AND measure_id = 'homeless_pit' AND category = '' AND period = '2026') "
-            "- (SELECT value FROM figures WHERE government_id = 'county:pierce' AND measure_id = 'homeless_pit' AND category = '' AND period = '2019')) "
-            "/ (b.value - a.value) FROM o a JOIN o b ON b.period = '2026' WHERE a.period = '2019'", "homeless_pit", "",
-            unit="percent", period=span, **people),
-        "cities_filed": filed("SUM(CASE WHEN kind = ? THEN value END)", "city"), "counties_filed": filed("SUM(CASE WHEN kind = ? THEN value END)", "county"),
-        **{f"seattle_{year}": filed("SUM(CASE WHEN id = ? THEN value END)", "city:seattle", year=year) for year in ("2017", "2020", "2021", "2024")},
-        **{f"{kind}_count": db.figure(FILED + "SELECT COUNT(*) FROM filed WHERE kind = ?", "2024", kind, unit="count", period="2024", source_id="sao_filings")
-           for kind in ("city", "county")},
-        "authority": db.figure("SELECT value FROM figures WHERE government_id = 'special:3268' AND measure_id = 'sao_spending' AND category = '' AND period = '2024'",
-                               unit="usd", period="2024", source_id="sao_filings"),
-        "rent_relief": db.figure(WA, "homeless_rent_relief", "", "FY2022", unit="usd", period="year ending June 2022", **money),
     }
 
+    # Stop when a sentence would stop being true.
     v = {key: figure.value for key, figure in figures.items()}
-    if not (v["spending_up"] > v["count_up"] > v["residents_up"] > v["records_up"] > 0 and v["count_from_2024"] > 0 and v["from_2024"] > 0):
-        raise AnswerError("the order of the changes moved; reread the page before publishing it")
-    exits = {name: {r["period"][2:]: r["value"] for r in db.rows(
-        "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'homeless_household_exits_outside_king' AND category = ? ORDER BY period", name)}
-        for name in EXITS}
-    if not (all(exits[name]["2026"] < exits[name]["2019"] for name in ("Emergency shelter", "Rapid rehousing")) and v["king_intake_then"] < 100
-            and abs(v["reported_now"] - v["reported_then"]) < 5):
-        raise AnswerError("the exits or the reporting moved; reread those sections before publishing them")
-    if db.value(FILED + "SELECT COUNT(*) FROM filed WHERE id = 'city:seattle'", "2018") or db.value(FILED + "SELECT COUNT(*) FROM filed WHERE id = 'city:seattle'", "2019"):
-        raise AnswerError("Seattle now has an amount for 2018 or 2019; rewrite the section on city and county filings")
-    others = FILED + "SELECT SUM(value) FROM filed WHERE kind = 'city' AND id <> 'city:seattle'"
-    if db.value(others, "2021") > db.value(others, "2020"):
-        raise AnswerError("other cities also rose in 2021; Seattle no longer accounts for the whole jump")
+    if not (95 < v["spending_up"] < 125 and v["spending_up"] > v["count_up"] > v["residents_up"] > v["records_up"] > 0 and v["outside_up"] > v["sheltered_up"] > 0):
+        raise AnswerError("spending no longer about doubled, or the order of the changes moved; reread the page before publishing it")
+    if abs(v["reported_now"] - v["reported_then"]) > 5 or v["king_reported_then"] > 50 or v["king_reported_now"] < 60:
+        raise AnswerError("the share of projects that report dollars moved; rewrite what the page says about better reporting")
+    if not (v["state_cents"] > 60 and v["grant_now"] > 6 * v["grant_then"] and v["state_share"] > v["local_share"] > v["federal_share"]):
+        raise AnswerError("the state no longer supplied most of the added money; rewrite why spending rose")
+    if not (v["bed_now"] > 1.6 * v["bed_then"] and v["shelter_beds_up"] > 25 and v["supportive_beds_up"] > 25):
+        raise AnswerError("beds or the cost of a bed moved; rewrite what the money bought")
+    # If every 2019 dollar without a program type had been for shelter, a bed would still have cost much less than now.
+    lift = db.value(f"SELECT {CPI.format('?')} / {CPI.format('?')}", END, START)
+    beds = db.value(WA, "homeless_beds_outside_king", "Emergency shelter", START)
+    if v["bed_then"] + v["untyped_then"] * lift / beds > 0.85 * v["bed_now"]:
+        raise AnswerError("spending without a program type could now explain the rise in the cost of a bed")
+    if not (local("Services bought from others").value > 94 and v["own_staff"] < 5 and 8 < 100 * v["largest"] / v["total"] < 12):
+        raise AnswerError("who got the money changed; rewrite that section")
+    drops = {r["category"]: r["drop_"] for r in db.rows(
+        "SELECT a.category, a.value - COALESCE(ka.value, 0) - b.value + COALESCE(kb.value, 0) AS drop_ FROM figures a "
+        "JOIN figures b ON b.government_id = 'wa' AND b.measure_id = a.measure_id AND b.category = a.category AND b.period = 'FY2026' "
+        "LEFT JOIN figures ka ON ka.government_id = 'county:king' AND ka.measure_id = a.measure_id AND ka.category = a.category AND ka.period = a.period "
+        "LEFT JOIN figures kb ON kb.government_id = 'county:king' AND kb.measure_id = a.measure_id AND kb.category = a.category AND kb.period = b.period "
+        "WHERE a.government_id = 'wa' AND a.measure_id = 'homeless_operations' AND a.category <> '' AND a.period = 'FY2025'")}
+    if not (0.8 < v["fell_state"] / v["fell"] < 1 and max(drops, key=drops.get) == "Emergency shelter"):
+        raise AnswerError("the drop in 2026 is no longer mostly state money and shelter; rewrite that sentence and the words on the chart")
+    flow = {name: {r["period"][2:]: r["value"] for r in db.rows(
+        "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = ? ORDER BY period", measure)}
+        for name, measure in (("Came for the first time", "homeless_first_time"), ("Left for housing", "homeless_left_for_housing"))}
+    came, went = flow.values()
+    if not all(came[year] > 1.5 * went[year] for year in came) or went["2024"] > went["2019"] or abs(came["2018"] / came["2024"] - 1) > 0.05:
+        raise AnswerError("arrivals and exits moved; rewrite why the count is not falling")
+    recent = db.value(f"SELECT ({WA}) / ({WA}) - ({WA}) / ({WA})", "median_rent", "", "2025", "median_rent", "", "2023", "cpi_us", "", "2025", "cpi_us", "", "2023")
+    if recent <= 0:
+        raise AnswerError("rents no longer beat inflation while more rentals stood empty; rewrite that paragraph")
+    if not (v["rent_up"] > v["rent_inflation"] + 5 and v["empty_now"] > v["empty_then"] + 1 and v["few_added"] > 0 and v["serious_down"] > 0):
+        raise AnswerError("rents, empty rentals or the needs of homeless adults moved; rewrite those sections")
+    kinds = {r["category"]: r["value"] for r in db.rows(
+        "SELECT category, value FROM figures WHERE government_id = 'wa' AND measure_id = 'homeless_operations' AND period = ?", END)}
+    rest = kinds.pop("") - sum(kinds[name] for name in TYPES)
+    if list(TYPES)[:4] != sorted(kinds, key=kinds.get, reverse=True)[:4]:
+        raise AnswerError("the largest uses changed; rewrite what the money buys")
 
     # Counts outside King County. The state less King where both exist, otherwise the sum of the other 38 counties.
     counted = {r["period"]: r["value"] for r in db.rows(COUNTIES)}
@@ -216,71 +278,39 @@ def build(db: Database) -> PageData:
         if counted.get(r["period"], r["value"]) != r["value"]:
             raise AnswerError(f"the counties do not add up to the state less King in {r['period']}")
         counted[r["period"]] = r["value"]
-    if not (real("FY2025").value < 0 and counted["2026"] < counted["2025"]):
-        raise AnswerError("spending and the count no longer both fell in the latest year; rewrite the note on the starting year")
+    real = {r["year"]: r["value"] for r in db.rows(
+        f"SELECT SUBSTR(f.period, 3) AS year, f.value * {CPI.format('?')} / {CPI.format('f.period')} AS value FROM figures f WHERE f.government_id = 'wa' "
+        "AND f.measure_id = 'homeless_operations_outside_king' AND f.category = '' AND f.period >= ? ORDER BY f.period", END, START)}
 
-    spending = db.series("Spending", "SELECT SUBSTR(period, 3), value FROM figures WHERE government_id = 'wa' "
-                         "AND measure_id = 'homeless_operations_outside_king' AND category = '' AND period_type = 'fiscal_year' ORDER BY period")
-    prices = db.prices("fiscal_year")
-    for point in prices.points:
-        point.label = point.label.removeprefix("FY")
-    residents = db.series(
-        "Residents", "SELECT SUBSTR(w.period, 3), w.value - k.value FROM figures w JOIN figures k ON k.government_id = 'county:king' AND k.measure_id = w.measure_id "
-        "AND k.period = w.period AND k.period_type = w.period_type WHERE w.government_id = 'wa' AND w.measure_id = 'population_april' AND w.period_type = 'fiscal_year' "
-        "AND w.period >= 'FY2018' ORDER BY w.period")
-
-    payers = db.rows("SELECT category, value FROM figures WHERE government_id = 'wa' AND measure_id = 'homeless_funding' AND category <> '' AND period = ? "
-                     "ORDER BY value DESC", END)
-    kinds = {r["category"]: r["value"] for r in db.rows(
-        "SELECT category, value FROM figures WHERE government_id = 'wa' AND measure_id = 'homeless_operations' AND period = ?", END)}
-    rest = kinds.pop("") - sum(kinds[name] for name in TYPES)
-    if payers[0]["category"] != "State" or list(TYPES)[:4] != sorted(kinds, key=kinds.get, reverse=True)[:4]:
-        raise AnswerError("the largest payers or uses changed; rewrite those sections")
-    largest = db.rows(FILED + "SELECT * FROM filed ORDER BY value DESC, name LIMIT 7", "2024")
-
-    def share_reporting(government, measure):
-        return [Point(r["year"], r["value"]) for r in db.rows(
-            "SELECT SUBSTR(period, 3) AS year, value FROM figures WHERE government_id = ? AND measure_id = ? AND category = '' AND period_type = 'fiscal_year' ORDER BY period",
-            government, measure)]
+    def change(name, values, **extra):
+        return Series(name, [Point(year, 100 * (values[year] / values["2019"] - 1), **extra) for year in sorted(values) if year >= "2019"])
+    spending, count = change("Spending, after inflation", real), change("People counted", counted)
+    if abs(spending.points[-1].value - v["spending_up"]) > 0.01 or abs(count.points[-1].value - v["count_up"]) > 0.01:
+        raise AnswerError("the main chart does not end at the numbers in the answer")
     king = {r["period"]: r["value"] for r in db.rows(
         "SELECT period, value FROM figures WHERE government_id = 'county:king' AND measure_id = 'homeless_pit' AND category = '' ORDER BY period")}
 
     charts = {
         "main": Chart(
-            "pace", "Reported spending on homelessness outside King County, and the January count", "usd", [spending],
-            ["homeless_spending", "prices_and_incomes", "ofm_population"], prices=prices, people=residents, look="columns",
-            note="Spending years end in June. The state did not collect spending for 2020, and there was no full count in January 2021. "
-                 "In 2022 pandemic rent help moved to a separate sheet, which is not included. The newest inflation figure is provisional, because October 2025 prices were never published.",
-            result={"title": "People counted as homeless outside King County on one January night", "unit": "count",
-                    "series": [Series("People counted", [Point(year, counted[year]) for year in sorted(counted) if year >= "2018"])], "source_ids": ["homeless_count"]}),
-        "reporting": Chart(
-            "lines", "Share of listed projects that reported spending above zero", "percent",
-            [Series("Outside King County", share_reporting("wa", "homeless_reporting_outside_king")), Series("King County", share_reporting("county:king", "homeless_reporting"))],
-            ["homeless_spending"], lead="Outside King County", noun="Year ending June"),
-        "payers": Chart("shares", "Who paid for homeless services across Washington, year ending June 2026", "usd",
-                        [Series("Reported spending", [Point({"State": "State programs", "Local": "Cities, counties and other local sources", "Federal": "Federal programs",
-                                                             "Private": "Private donors and foundations"}[r["category"]], r["value"], highlight=r["category"] == "State")
-                                                      for r in payers])], ["homeless_spending"]),
+            "lines", "Percent change since 2019, outside King County", "percent", [spending, count], ["homeless_spending", "homeless_count", "prices_and_incomes"],
+            lead="People counted", plus=True,
+            note="Spending is for years ending in June. The state did not collect it for 2020, and there was no full count in January 2021. "
+                 "The newest inflation figure could still change a little."),
         "uses": Chart("bars", "What the money paid for across Washington, year ending June 2026", "usd",
-                      [Series("Reported spending", [*(Point(name, kinds[name], sub=sub, highlight=name == "Emergency shelter") for name, sub in TYPES.items()),
+                      [Series("Reported spending", [*(Point(plain, kinds[name], sub=sub, highlight=name == "Emergency shelter") for name, (plain, sub) in TYPES.items()),
                                                     Point("Everything else", rest, sub="such as day centers and referrals")])], ["homeless_spending"]),
-        "exits": Chart(
-            "lines", "Household exits to permanent housing outside King County, by type of program", "count",
-            [Series(short, [Point(year, value) for year, value in exits[name].items()]) for name, short in EXITS.items()],
-            ["homeless_spending"], lead="Intake", noun="Year ending June",
-            note="Intake is what the state calls coordinated entry. One household can be counted more than once. No report was made for 2020."),
+        # The home page shows this one too.
         "growth": Chart("bars", "Change outside King County from 2019 to 2026", "percent",
-                        [Series("Change", [Point("Reported spending, after inflation", v["spending_up"]), Point("People counted on one January night", v["count_up"]),
-                                           Point("Residents", v["residents_up"]), Point("Monthly estimate from service records", v["records_up"], highlight=True)])],
+                        [Series("Change", [Point("Spending, after inflation", v["spending_up"]), Point("People counted on one January night", v["count_up"], highlight=True),
+                                           Point("Residents", v["residents_up"]), Point("People homeless in January, from state records", v["records_up"])])],
                         ["homeless_spending", "homeless_count", "ofm_population"], plus=True, noun="Measure"),
-        "king": Chart("columns", "King County's January figure, as published by the state", "count",
+        "flow": Chart("lines", "People in Washington's homeless programs each year", "count",
+                      [Series(name, [Point(year, value) for year, value in values.items() if year >= "2019"]) for name, values in flow.items()],
+                      ["homeless_flow"], lead="Left for housing", noun="Year ending September", zero=True,
+                      note="Shelters, short-term programs and housing programs, statewide. It leaves out people who never came to a program."),
+        "king": Chart("columns", "King County's January number, as published by the state", "count",
                       [Series("People", [Point(y, n, highlight=y >= "2022") for y, n in king.items()])], ["homeless_count"], noun="January",
-                      note="Blue years use the method that began in 2022, so do not compare them with earlier ones. The county's homelessness authority gives a higher figure for 2024. "
-                           "The two differ on the number in shelter."),
-        "filed": Chart("bars", "The largest amounts cities and counties reported for homeless services in 2024", "usd",
-                       [Series("Homeless services", [Point(r["name"], r["value"], highlight=r["id"] == "city:seattle",
-                                                           link="/places/" + r["id"].split(":")[1] + ("-county" if r["kind"] == "county" else "")) for r in largest])],
-                       ["sao_filings"], noun="City or county"),
+                      note="From 2022 on, the number of people outside is an estimate from a survey. Do not compare those years with earlier ones."),
     }
 
     rate = db.figure("SELECT 10000.0 * c.value / p.value FROM figures c JOIN figures p ON p.government_id = 'wa' AND p.measure_id = 'population' AND p.period = c.period "

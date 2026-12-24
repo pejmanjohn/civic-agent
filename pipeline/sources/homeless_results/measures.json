@@ -1,0 +1,82 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "Operating and service dollars by funding column in the state's project workbook. Column names changed between 2019 and 2026, and counties choose the column.",
+    "id": "homeless_streams",
+    "label": "Homelessness money by program that paid",
+    "source_id": "homeless_results",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "The same columns without projects in King County.",
+    "id": "homeless_streams_outside_king",
+    "label": "Homelessness money by program that paid, outside King County",
+    "source_id": "homeless_results",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Total Project Beds in the state's project workbook, by project type. Includes projects that reported no dollars. Rapid rehousing beds are rentals in use, not buildings.",
+    "id": "homeless_beds",
+    "label": "Beds in homeless programs by type",
+    "source_id": "homeless_results",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "The same without projects in King County.",
+    "id": "homeless_beds_outside_king",
+    "label": "Beds in homeless programs outside King County by type",
+    "source_id": "homeless_results",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "People Served in the state's project workbook. One person can be counted in several projects.",
+    "id": "homeless_people_served",
+    "label": "People served by type of program",
+    "source_id": "homeless_results",
+    "unit": "people"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Operating dollars by agency as named in the state's workbook, for agencies with at least $30 million. Some appear under several names, so each amount is a minimum.",
+    "id": "homeless_agencies",
+    "label": "Homelessness money by organization that ran the project",
+    "source_id": "homeless_results",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "State yearly snapshot, Table 1, homeless only. People recorded outside or in emergency shelter in at least one month, from Medicaid, food and cash aid and homeless service records, with their household. New means not recorded as homeless at any time in the year before.",
+    "id": "homeless_over_year",
+    "label": "People homeless at some point in the year",
+    "source_id": "homeless_results",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "State Auditor, Contracted Homeless Services, Exhibit 11. Programs, not people. Programs in Seattle, Spokane, Snohomish County and Yakima County that consistently missed targets, and how many of them the government took corrective action on.",
+    "id": "homeless_audited_programs",
+    "label": "Homeless programs that kept missing their targets",
+    "source_id": "homeless_results",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "State snapshot for January 2026, Table 2. Adults 18 and older recorded as homeless or unstably housed. A condition comes from up to 36 months of diagnoses, prescriptions, treatment or arrests. People can have both.",
+    "id": "homeless_adult_needs",
+    "label": "Adults without stable housing, by health condition",
+    "source_id": "homeless_results",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "State study of single adults on Medicaid, RDA Report 11.277. The model puts each person in one group from health and justice records. Few recorded needs can also mean needs nobody has recorded.",
+    "id": "homeless_single_adults",
+    "label": "Single adults homeless during the year, by kind of need",
+    "source_id": "homeless_results",
+    "unit": "people"
+  }
+]

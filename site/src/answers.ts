@@ -127,10 +127,10 @@ export const choices: Record<string, Choices> = {
     }),
   },
   'homelessness-spending': {
-    key: ['count_up'], quick: (a) => `Outside King County the count rose {count_up} from ${f(a, 'count_up').period}.`,
+    key: ['count_up'], quick: (a) => `No. Outside King County the count rose {count_up} from ${f(a, 'count_up').period}.`,
     bar: (a) => {
-      const counts = a.charts.main.result!.series[0].points, now = last(counts), since = f(a, 'count_up').period.slice(0, 4), then = counts.find((p) => p.label === since)!;
-      return part(now.value, now.value - then.value, 'count', `More people than in ${since}`, `As many people as in ${since}`, `The width of this page is **${words(now.value, 'count')} people**, everyone counted as homeless outside King County on one night in January ${now.label}. The blue part is how many more that is than in ${since}.`);
+      const now = f(a, 'outside_now'), then = f(a, 'outside_then'), since = then.period.slice(-4);
+      return part(now.value, now.value - then.value, 'count', `More people than in ${since}`, `As many people as in ${since}`, `The width of this page is **${now.display} people**, everyone counted as homeless outside King County on one night in ${now.period}. The blue part is how many more that is than in ${since}.`);
     },
   },
   'who-raised-my-property-tax': {

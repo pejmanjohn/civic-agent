@@ -1,0 +1,58 @@
+[
+  {
+    "basis": "count",
+    "definition": "HUD System Performance Measure 5.2. People who entered emergency shelter, safe haven, transitional or permanent housing with no record in those programs in the 24 months before. Federal years run October to September. Counted once in each of six areas, then added. Not everyone who becomes homeless enters a program.",
+    "id": "homeless_first_time",
+    "label": "People who came into homeless programs for the first time",
+    "source_id": "homeless_flow",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "HUD measure 7b.1. People who left emergency shelter, safe haven, transitional housing or rapid rehousing, or other permanent housing before moving in. Federal years.",
+    "id": "homeless_left_programs",
+    "label": "People who left shelters and short-term housing programs",
+    "source_id": "homeless_flow",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "HUD measure 7b.1, exits to a permanent destination, such as a rental, a subsidized home or living with family for good. Leaves out prevention, intake and street outreach. Federal years.",
+    "id": "homeless_left_for_housing",
+    "label": "People who left those programs for permanent housing",
+    "source_id": "homeless_flow",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "HUD measure 2, all project types with street outreach. The group followed to see who came back.",
+    "id": "homeless_housed_earlier",
+    "label": "People who had left for permanent housing two years before",
+    "source_id": "homeless_flow",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "HUD measure 2. Of the group above, those with a new record in a homeless program within 24 months. Someone who becomes homeless again but uses no program, or moves to another area, is missed.",
+    "id": "homeless_returned",
+    "label": "People back in a homeless program within two years",
+    "source_id": "homeless_flow",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "HUD measure 7b.2. People in permanent housing programs other than rapid rehousing, mostly permanent supportive housing, who stayed or left during the year.",
+    "id": "homeless_lasting_homes",
+    "label": "People in long-term housing programs",
+    "source_id": "homeless_flow",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "HUD measure 7b.2. Of the group above, those who stayed or left for another permanent home.",
+    "id": "homeless_lasting_homes_kept",
+    "label": "People who kept a home through those programs",
+    "source_id": "homeless_flow",
+    "unit": "people"
+  }
+]

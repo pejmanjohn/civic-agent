@@ -15,10 +15,10 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'The state budget and state spending', ids: ['state_history', 'state_spending_detail', 'state_agency_detail', 'state_operating_budget', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt'] },
   { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts'] },
   { name: 'Taxes', ids: ['property_tax', 'tax_comparison', 'household_taxes', 'paycheck_premiums', 'tax_law_estimates', 'tax_breaks'] },
-  { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail', 'police_detail'] },
+  { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail', 'homeless_local_detail', 'police_detail'] },
   { name: 'Schools', ids: ['school_finance', 'teacher_pay', 'school_elections', 'student_results', 'student_groups', 'college_enrollment', 'national_test', 'national_test_states', 'school_spending_states'] },
   { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'seattle_costs', 'average_pay', 'census_places'] },
-  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
+  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'homeless_flow', 'homeless_results', 'housing_costs', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
 ];
 
 const ABOUT: Record<string, About> = {
@@ -59,6 +59,10 @@ const ABOUT: Record<string, About> = {
   road_projects: { what: 'The lists of highway and ferry projects that lawmakers attach to each transportation budget, with what each project was expected to cost.' },
   homeless_spending: { what: 'What each county and its service providers say they spent on shelter, housing and prevention, and who paid for it.' },
   homeless_count: { what: 'Two counts of people without a home. One is made by volunteers on a single night. The other comes from state records of people who used services.' },
+  homeless_flow: { what: 'How many people came to homeless programs for the first time each year, left them for housing, and came back.' },
+  homeless_results: { what: 'What homeless programs offer and which funds pay for them, how many people were homeless at some point in a year, and what homeless adults need.' },
+  homeless_local_detail: { what: 'What cities and counties say their homeless services money paid for, such as their own staff or groups they hired.' },
+  housing_costs: { what: 'What renters in Washington typically pay, and how many rentals stand empty, from two Census Bureau surveys.' },
   crime: { what: 'Crimes reported to police in Washington, and how many officers each department has.' },
   crime_other: { what: 'Drug crimes, vandalism, fraud and simple assaults that each police department recorded, from 2019 on.' },
   crime_state_table: { what: 'What kinds of theft were reported in Washington each year, such as shoplifting, and what share of reported crimes the police solved.' },
