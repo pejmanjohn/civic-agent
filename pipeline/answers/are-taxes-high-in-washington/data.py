@@ -158,7 +158,7 @@ def build(db: Database) -> PageData:
             note="The same estimate, the same households."),
         "kinds": Chart(
             "bars", "Where every $100 of state and local taxes came from, 2023", "usd", [Series("Of every $100", kinds)], ["state_tax_ranks"],
-            note="Everything else includes vehicle licenses. Year ending June 2023."),
+            note="Everything else includes vehicle licenses. For fiscal year 2023."),
         "move": Chart(
             "bars", "State and local taxes for an example family, 2023", "usd",
             [Series("Taxes in a year", [Point(f"{city}, making {income}", family(city, income).value, highlight=city == "Seattle", sub=home) for income, home in INCOMES.items() for city in CITIES])],
