@@ -232,6 +232,7 @@ Four quick questions. Every answer is on this page.
 
 ## Related pages
 
+- school-spending-per-student
 - what-the-state-owes
 - who-raised-my-property-tax
 - school-reserves

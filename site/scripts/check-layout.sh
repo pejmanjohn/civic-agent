@@ -9,6 +9,8 @@ pages=("$@")
 for width in ${WIDTHS:-1440 1024 820 390 320}; do
   agent-browser --session "$session" set viewport "$width" 900 >/dev/null
   for page in "${pages[@]}"; do
+    code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port$page")
+    [ "$code" = 200 ] || { bad=$((bad + 1)); echo "$page at $width: answered $code, so there is no page to check"; continue; }
     agent-browser --session "$session" open "http://127.0.0.1:$port$page" >/dev/null
     agent-browser --session "$session" eval 'document.fonts.ready.then(() => 1)' >/dev/null
     found=$(agent-browser --session "$session" eval --stdin < scripts/layout-check.js)

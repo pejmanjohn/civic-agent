@@ -112,7 +112,7 @@ function chartHeight(chart: Chart): number {
   return chart.kind === 'shares' ? 200 + Math.ceil(n / 2) * 42 : 460;
 }
 
-export function arrange(a: Answer, made?: PlaceBlock): AnswerLayout {
+export function arrange(a: Answer): AnswerLayout {
   const [first, ...rest] = sections(a), notes: Section[] = [];
   if (rest.some((s) => s.answer)) {
     const deep = rest.map((section) => ({ section, panels: panels(section) }));
@@ -124,7 +124,7 @@ export function arrange(a: Answer, made?: PlaceBlock): AnswerLayout {
     while (rest.length && !rest[0].chart && used + textHeight(rest[0]) < room * 1.1) { used += textHeight(rest[0]) + 22; notes.push(rest.shift()!); }
     if (used < room * 0.42) rest.unshift(...notes.splice(0));
   }
-  const rows: Row[] = made ? [{ kind: 'place', block: made }] : [];
+  const rows: Row[] = [];
   for (const section of rest) {
     const last = rows.at(-1);
     if (section.chart) rows.push({ kind: 'split', section });

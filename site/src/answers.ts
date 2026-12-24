@@ -16,7 +16,7 @@ export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] 
   { id: 'roads', name: 'Roads, bridges and ferries', slugs: ['why-road-projects-cost-more'] },
   { id: 'homelessness', name: 'Homelessness', slugs: ['homelessness-spending'] },
   { id: 'paid', name: 'Who the state pays', topic: 'payments', slugs: ['who-the-state-pays-most', 'what-lawsuits-cost-the-state'] },
-  { id: 'places', name: 'Cities and counties', topic: 'places', slugs: ['city-spending-per-resident', 'cities-with-thin-reserves'] },
+  { id: 'places', name: 'Cities and counties', topic: 'places', slugs: ['city-spending-per-resident'] },
 ];
 /** A long answer is a stack of small ones: its headings have answers of their own. */
 export const isLong = (a: Answer) => a.body.some((b) => 'heading' in b && b.answer);
@@ -195,13 +195,9 @@ export const choices: Record<string, Choices> = {
     bar: (a) => fromChart(a, 'shares', 0, `The width of this page is **${f(a, 'bill').display}**, the average ${f(a, 'bill').period} property tax bill on a home valued at $500,000. The part for schools is blue.`),
   },
   'city-spending-per-resident': {
-    key: ['adjusted'],
-    bar: (a) => part(f(a, 'full').value, f(a, 'adjusted').value, 'usd_per_person', 'Everything except utilities', 'Utilities such as power and water', `The width of this page is **${f(a, 'full').display}**, what Seattle spent per resident in ${f(a, 'full').period}. The rest, after the blue, is utilities.`),
-  },
-  'cities-with-thin-reserves': {
-    key: ['sunnyside'], take: 'days',
-    charts: { coverage: (_, a) => ({ suffix: ' days', noun: 'City', ref: { value: f(a, 'benchmark').value, label: `The State Auditor recommends at least ${f(a, 'benchmark').display} days` } }) },
-    bar: (a) => part(f(a, 'benchmark').value, f(a, 'sunnyside').value, 'count', 'Days Sunnyside could cover', 'More days to reach the recommended level', `The width of this page is **${f(a, 'benchmark').display} days** of costs, the cushion the State Auditor recommends. Sunnyside's ${f(a, 'sunnyside').display} days are blue.`),
+    key: ['typical'],
+    quick: 'The typical larger city spent {typical} for each resident in 2024. Most that spend far more pay for fire crews, or serve many people who live elsewhere.',
+    bar: (a) => part(f(a, 'seattle').value, f(a, 'typical').value, 'usd_per_person', 'The typical larger city', 'How much more Seattle spent', `The width of this page is **${f(a, 'seattle').display}**, what Seattle spent for each resident in ${f(a, 'seattle').period}, not counting utilities. What the typical larger city spent is blue.`),
   },
   'school-reserves': {
     key: ['under'],
@@ -213,7 +209,8 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'all').value, f(a, 'under').value, 'count', 'Districts with less than a month of savings', 'Districts with more', `The width of this page is the state's **${f(a, 'all').display} school districts**. The ${f(a, 'under').display} with less than a month of savings are blue.`),
   },
   'school-spending-per-student': {
-    charts: { range: average('statewide', 'State average'), uses: blue('Teaching') },
+    quick: 'Seattle spent {seattle} for each student and Yakima {yakima}.',
+    charts: { uses: blue('Teaching') },
     bar: (a) => fromChart(a, 'uses', 0, `The width of this page is **${f(a, 'statewide').display}**, the average cost of a year of school for one student. Teaching is blue.`),
   },
   'fewer-students-more-spending': {

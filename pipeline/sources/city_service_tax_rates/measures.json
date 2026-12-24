@@ -1,0 +1,10 @@
+[
+  {
+    "basis": "levy",
+    "definition": "Dollars per $1,000 of assessed value, regular and voted levies together, in most of the city. A few areas have different districts. Leaves out schools, the state, the county, hospitals, ports, transit, the King County ambulance levy and flat charges such as Puget Sound Fire's benefit charge. Voted levies apply to a slightly smaller tax base.",
+    "id": "city_service_tax_rate",
+    "label": "Property tax rate for city, fire, library and pool services",
+    "source_id": "city_service_tax_rates",
+    "unit": "usd_per_1000_av"
+  }
+]

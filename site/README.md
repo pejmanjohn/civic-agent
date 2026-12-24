@@ -151,7 +151,7 @@ Text can link to another page of the site with `[the words](/answers/slug)`. Onl
 
 ## Your place
 
-A `PlaceBlock` (`src/lib/place.ts`) is a question with `{place}` in it, a chart, and one row for each place with its finished sentence. The page becomes `/data/your-place/<id>.json`, loaded when the block is near the screen. `src/places.ts` makes three from existing data. To use one elsewhere, render `<YourPlace block={block} />` and make sure `allBlocks()` returns it, or its file will not exist.
+A `PlaceBlock` (`src/lib/place.ts`) is a question with `{place}` in it, a chart, and one row for each place with its finished sentence. The page becomes `/data/your-place/<id>.json`, loaded when the block is near the screen. Blocks come from an answer's `data.py`. To use one elsewhere, render `<YourPlace block={block} />` and make sure `allBlocks()` in `src/places.ts` returns it, or its file will not exist.
 
 `src/scripts/remember.ts` keeps one city, one county and one school district in the reader's browser, and which kind was picked last. Call `remember({ id, kind, county })` when someone picks a place, and `kindsOf(saved())` to open on the right one.
 

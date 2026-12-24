@@ -9,7 +9,6 @@ import Page from '../layouts/Page.astro';
 import { arrange, type Panel, type Row, type Words } from '../lib/layout.ts';
 import { dateWords } from '../lib/format.ts';
 import { clip, fill, rich } from '../lib/text.ts';
-import { madeBlock } from '../places.ts';
 import AskAI from './AskAI.astro';
 import Beside from './Beside.astro';
 import Chart from './Chart.astro';
@@ -25,7 +24,7 @@ import YourPlace from './YourPlace.astro';
 interface Props { a: Answer; path?: string; listed?: boolean }
 const { a, path = `/answers/${a.slug}`, listed = true } = Astro.props;
 
-const text = answerText(a), { lead, rows, deep } = arrange(a, madeBlock(a)), intro = lead.section.items.some((i) => 'text' in i);
+const text = answerText(a), { lead, rows, deep } = arrange(a), intro = lead.section.items.some((i) => 'text' in i);
 const places = Object.values(a.places ?? {}).flatMap((p) => p.chart.source_ids ?? []);
 const used = [...new Set([...Object.values(a.charts).flatMap((c) => [...(c.source_ids ?? []), ...(c.result?.source_ids ?? [])]), ...places, ...Object.values(a.figures).map((f) => f.source_id)])].map(source);
 const from = used.map((s) => `${s.title}, data through ${dateWords(s.data_through)}`).join('; ');

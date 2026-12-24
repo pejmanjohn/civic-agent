@@ -19,7 +19,6 @@ import { short, words } from '../lib/format.ts';
 import { sections } from '../lib/layout.ts';
 import { payeeStory, type PayeeRow } from '../lib/payees.ts';
 import { fill, rich } from '../lib/text.ts';
-import { madeBlock } from '../places.ts';
 
 const says = (slug: string, i: number) => { const a = answer(slug), texts = a.body.flatMap((b) => ('text' in b ? [b.text] : [])); return fill(texts[i], a.figures); };
 
@@ -105,7 +104,7 @@ const count = answers().length;
 
   <section class="field" aria-label="Your place">
     <div class="wrap">
-      <YourPlace block={madeBlock(answer('city-spending-per-resident'))!} />
+      <YourPlace block={answer('city-spending-per-resident').places!['my-city']} />
       <p class="elsewhere"><a class="more" href="/places">Find your county or school district</a><a class="more" href="/compare">Compare two places</a></p>
     </div>
   </section>

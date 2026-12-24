@@ -1,0 +1,15 @@
+{
+  "covers": "Workers by place of work in all 281 Washington cities and towns, survey years 2020 to 2024.",
+  "data_through": "2024",
+  "files": [
+    "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08604.dat",
+    "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_53.txt"
+  ],
+  "id": "city_workers",
+  "leaves_out": "Shoppers, students and visitors. Second jobs. The survey covers five years, two of them early in the pandemic, so it can miss recent changes.",
+  "publisher": "U.S. Census Bureau",
+  "retrieved_at": "2026-12-24",
+  "title": "People who work in each city",
+  "update_cadence": "Yearly",
+  "url": "https://data.census.gov/table/ACSDT5Y2024.B08604"
+}

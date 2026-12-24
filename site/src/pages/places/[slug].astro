@@ -108,7 +108,7 @@ const policeGap = gaps(patrol.map((p) => p.year)), policeNotes = [
 ].filter(Boolean);
 
 /* ---------- savings ---------- */
-const DAYS = answer('cities-with-thin-reserves').figures.benchmark, balances = Object.entries(place.years).filter(([, y]) => y.general_fund_days !== null && y.spending !== null && !y.flags?.general_fund_days?.includes('likely_error'));
+const DAYS = answer('city-spending-per-resident').figures.recommended, balances = Object.entries(place.years).filter(([, y]) => y.general_fund_days !== null && y.spending !== null && !y.flags?.general_fund_days?.includes('likely_error'));
 const balance = balances.filter(([, y]) => y.status === 'final').at(-1) ?? balances.at(-1), reserveNote = place.notes.filter((n) => n.measure_id === 'sao_general_coverage' && n.kind === 'likely_error').map((n) => n.note);
 const days = balance?.[1].general_fund_days ?? 0, asOf = balance && `${balance[0]}${balance[1].status === 'provisional' ? ', in an early report' : ''}`;
 const saved: Part[] = days > 0 ? [{ text: 'Enough for ' }, { text: `${count(days)} ${days === 1 ? 'day' : 'days'}`, n: true }, { text: ` of general fund costs at the end of ${asOf}.` }]
