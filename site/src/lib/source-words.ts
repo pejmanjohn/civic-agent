@@ -15,10 +15,10 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'The state budget and state spending', ids: ['state_history', 'state_spending_detail', 'state_agency_detail', 'state_operating_budget', 'state_transportation_budget', 'state_capital_budget', 'state_revenue', 'state_outlook', 'state_debt'] },
   { name: 'Who the state pays', ids: ['state_payments', 'state_lawsuit_payouts'] },
   { name: 'Taxes', ids: ['property_tax', 'tax_comparison', 'household_taxes', 'paycheck_premiums', 'tax_law_estimates', 'tax_breaks'] },
-  { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail'] },
+  { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail', 'police_detail'] },
   { name: 'Schools', ids: ['school_finance', 'teacher_pay', 'school_elections', 'student_results', 'national_test'] },
   { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'seattle_costs', 'average_pay', 'census_places'] },
-  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
+  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'police_pay', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
 ];
 
 const ABOUT: Record<string, About> = {
@@ -41,6 +41,7 @@ const ABOUT: Record<string, About> = {
   tax_breaks: { what: "The state's study of what its tax exemptions are worth, and the reports that companies must file when they use certain tax breaks." },
   sao_filings: { what: 'The financial report that each city, county and special district files with the State Auditor every year.', see: { href: '/places', label: 'Look up a place' } },
   local_account_detail: { what: 'A closer look at a few kinds of income in those same reports, such as fines and money the state shares with cities and counties.', see: { href: '/places', label: 'Look up a place' } },
+  police_detail: { what: 'What cities and counties told the State Auditor their police money was used for, what they were paid for policing other places, and what they spent on large purchases such as cars.' },
   school_finance: { what: 'What every school district took in, spent and saved, how many students it had, and how many people it employed.', see: { href: '/places', label: 'Look up a school district' } },
   teacher_pay: { what: "The state's yearly count of what full-time classroom teachers are paid on average, with and without extra contracts, and what their benefits cost." },
   school_elections: { what: 'The levies and bonds that school districts asked voters to approve, and how the votes came out.' },
@@ -63,6 +64,7 @@ const ABOUT: Record<string, About> = {
   fbi_this_year: { what: "Crimes that police in Washington's largest cities have reported to the FBI so far this year, next to the same months a year earlier." },
   crime_survey_states: { what: 'What households in Washington and other large states told a federal survey about crimes against them, and whether police heard about them.' },
   deaths_by_cause: { what: 'How many Washington residents were killed and how many died of a drug overdose, from death certificates.' },
+  police_pay: { what: 'A Census Bureau survey of how many police officers work for state and local governments in every state, and what they were paid in March.' },
   traffic_safety: { what: 'Deaths and serious injuries on the road, and the traffic tickets filed in court.' },
 };
 /* A new source needs words before the site can be built. This names every one that is missing them. */

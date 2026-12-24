@@ -1,0 +1,17 @@
+{
+  "covers": "FIT snapshot 34, 2015 to 2024. Police and sheriff spending (BARS 521) by activity, what governments were paid for police work (342.10), and large police purchases (594.21).",
+  "data_through": "2024",
+  "id": "police_detail",
+  "leaves_out": "Special districts and missing filings. Departments decide what counts as administration. 2025 filings are provisional.",
+  "publisher": "Washington State Auditor's Office",
+  "retrieved_at": "2026-12-23",
+  "title": "City and county police spending by activity",
+  "update_cadence": "Annual filings with revisions",
+  "url": "https://portal.sao.wa.gov/FIT/",
+  "urls": {
+    "activity": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20eq%20null%20and%20subElementId%20eq%20null%20and%20year%20le%202024%20and%20fsSectionId%20eq%2030%20and%20subAccountId%20eq%202083%20and%20elementId%20ne%20null&$select=mcag,year,elementId,totalAmountExclIntlSrvc&$count=true",
+    "detail": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/detail",
+    "for_others": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20eq%20null%20and%20subElementId%20eq%20null%20and%20year%20le%202024%20and%20fsSectionId%20eq%2020%20and%20elementId%20eq%206121&$select=mcag,year,elementId,totalAmountExclIntlSrvc&$count=true",
+    "large": "https://portal.sao.wa.gov/FIT/api/Snapshots(34)/Schedule1AggregationsByGovt?$filter=govTypeCode%20in%20('06','07')%20and%20fund%20eq%20null%20and%20fundTypeId%20eq%20null%20and%20fundCategoryId%20eq%20null%20and%20expenditureObjectId%20eq%20null%20and%20subElementId%20eq%20null%20and%20year%20le%202024%20and%20fsSectionId%20eq%2035%20and%20elementId%20eq%202921&$select=mcag,year,elementId,totalAmountExclIntlSrvc&$count=true"
+  }
+}
