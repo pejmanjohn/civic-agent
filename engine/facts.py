@@ -21,12 +21,14 @@ MONTHS = "January February March April May June July August September October No
 BY = {
     "U.S. Census Bureau": "Census Bureau", "Federal Bureau of Investigation": "FBI",
     "U.S. Environmental Protection Agency": "EPA", "U.S. Bureau of Labor Statistics": "Bureau of Labor Statistics",
+    "U.S. Election Assistance Commission": "Election Assistance Commission",
     "U.S. Census Bureau and National Center for Education Statistics": "Census Bureau",
     "National Center for Education Statistics": "National Center for Education Statistics",
 }
 MONEY, JOBS = "us/spending-governments/", "us/services-government-jobs/"
 PEOPLE, HOMES = "us/about-population/population", "us/about-people-and-homes/"
 SCHOOL, STUDENTS, SCORES = "us/spending-schools/", "us/services-schools/", "us/results-schools/"
+VOTES = "us/elections-run/"
 CRIME, WORK, WATER = "us/results-crime/", "us/about-jobs/", "us/results-drinking-water/"
 WANTED = {
     PEOPLE: [""], HOMES + "median_income": [""], HOMES + "median_rent": [""], HOMES + "rent_burden": [""],
@@ -37,6 +39,7 @@ WANTED = {
     CRIME + "police_violent": [""], CRIME + "police_property": [""], CRIME + "estimated_violent": [""],
     CRIME + "estimated_property": [""], CRIME + "sheriff_violent": [""],
     WORK + "unemployment_rate": [""], WORK + "weekly_pay": [""],
+    VOTES + "voted": [""], VOTES + "turnout": [""],
     WATER + "people_served": None, WATER + "health_violations": None, WATER + "still_open": None,
 }
 STEADY = [(MONEY + "spending", ""), (MONEY + "spending", "Police"), (MONEY + "revenue", "Property tax")]
@@ -233,10 +236,10 @@ class Facts:
             order = (self.spent, self.taxed, self.debt, self.staffed)
         elif kind == "state":
             order = (self.residents, self.income, self.spent, self.biggest, self.per_student, self.scores, self.graduated,
-                     self.crime, self.unemployment, self.taxed, self.debt)
+                     self.voted, self.crime, self.unemployment, self.taxed, self.debt)
         else:
             order = (self.residents, self.income, self.policed, self.spent, self.biggest, self.taxed, self.debt, self.staffed,
-                     self.crime, self.rent, self.unemployment, self.water)
+                     self.voted, self.crime, self.rent, self.unemployment, self.water)
         return [f for f in (make(place) for make in order) if f]
 
     def residents(self, p):
@@ -413,6 +416,22 @@ class Facts:
                 say += f" The number of violent crimes went {'up' if change > 0 else 'down'} {percent(abs(change))} from {int(year) - 1}."
         return self.fact("crime", "results", "How much crime is reported?", say, CRIME + kind + "_violent", violent[0],
                          f"{violent[2] / people * 1000:.1f}", f"violent crimes reported for every 1,000 residents, {year}", "safety")
+
+    def voted(self, p):
+        row = self.newest(p, VOTES + "voted")
+        if not row or row[2] < 1 or row[1] < "2020":
+            return None
+        year = row[1]
+        share = self.at(p, VOTES + "turnout", "", year)
+        say = f"{count(row[2])} people voted in {p['name']} in November {year}."
+        if share:
+            say += f" That is {percent(share[2])} of the adult citizens who live there."
+            state = self.by_id.get(p["state"])
+            there = state and state is not p and self.at(state, VOTES + "turnout", "", year)
+            if there:
+                say += f" For all of {whole(state)} it was {percent(there[2])}."
+        return self.fact("voted", "elections", "How many people vote?", say, VOTES + ("turnout" if share else "voted"), row[0],
+                         percent(share[2]) if share else count(row[2]), f"of adult citizens voted, November {year}" if share else f"people voted, November {year}")
 
     def unemployment(self, p):
         row = self.newest(p, WORK + "unemployment_rate")
