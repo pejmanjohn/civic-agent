@@ -5,6 +5,8 @@ import re
 from dataclasses import dataclass, field
 from decimal import Decimal
 
+from engine.records import CANNOT_ADD
+
 DECIDED = re.compile(r"adopted|approved|enacted|final|signed|passed", re.I)
 ONLY_PROPOSED = re.compile(r"propos|recommend|preliminary|requested|draft", re.I)
 
@@ -86,9 +88,12 @@ def spot(item: dict) -> str:
 
 def money(value, unit: str = "") -> str:
     value = Decimal(str(value))
+    if unit in CANNOT_ADD:      # A rate of 0.55644 is not 0.56. Show what the document prints.
+        text = f"{value:,f}"
+        return text + "%" if unit == "percent" else ("-$" + text[1:] if text[0] == "-" else "$" + text) if unit.startswith("usd") else text
     text = f"{value:,.0f}" if value == value.to_integral_value() else f"{value:,.2f}".rstrip("0")
     text = "-$" + text[1:] if unit == "usd" and text.startswith("-") else ("$" + text if unit == "usd" else text)
-    return text + "%" if unit == "percent" else text
+    return text
 
 
 def why_off(want: Want, unit: str, seen_elsewhere=None) -> str:

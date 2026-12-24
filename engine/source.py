@@ -112,7 +112,7 @@ SHAPES = {
         **dict.fromkeys(("title", "publisher", "url", "covers", "leaves_out", "updates", "next", "retrieved", "license", "year_ends",
                          "beside", "added_by", "none", "see"), TEXT),
         "records": WORDS, "not_private": {"*": TEXT}, "files": {"url": TEXT, "sha256": TEXT, "name": TEXT},
-        "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists"), TEXT)},
+        "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists", "whose"), TEXT)},
     },
     "proof.json": {
         "documents": [dict.fromkeys(("id", "url", "sha256", "official", "archived", "approved_by", "changes"), TEXT)],
@@ -173,6 +173,11 @@ def parse(data: bytes, name: str) -> Iterator[Row]:
     """Figures that are already in memory, such as an older version from Git."""
     raw = io.BytesIO(data)
     yield from _lines(_text(gzip.open(raw) if data[:2] == b"\x1f\x8b" else raw, BIGGEST_FILE, name), name, FIGURE_FIELDS)
+
+
+def parse_entries(data: bytes, name: str) -> list[Row]:
+    """Dated items that are already in memory, such as those in a pull request."""
+    return list(_lines(_text(io.BytesIO(data), BIGGEST_FILE, name), name, ENTRY_FIELDS))
 
 
 def figure_files(folder: Path) -> list[Path]:

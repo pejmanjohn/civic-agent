@@ -17,6 +17,14 @@ ASKS = {
 }
 
 
+MEASURE = {
+    "label": "? What is the number, in a few plain words? Rename name_it too, such as rate",
+    "unit": "? One of: " + ", ".join(sorted(records.UNITS)),
+    "basis": "? One of: " + ", ".join(records.BASES),
+    "definition": "? What is counted, and what isn't?",
+}
+
+
 class Refused(Exception):
     pass
 
@@ -39,7 +47,7 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
     record, folder = match[1], source.PLACES / name
     beside = [p.name for p in folder.parent.glob(record + "*") if p != folder and (p / "source.json").is_file()] if folder.parent.is_dir() else []
     if last != record and not beside and place.kind not in ("state", "country") and record != "about":
-        raise Refused(f"This would be the first {record} source for {place.name}. Call it {place_id}/{record}.")
+        raise Refused(f"This would be the first {record} source for {place.name}. Next: ./civic new {place_id}/{record}")
     made = []
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "source.json"
@@ -58,7 +66,7 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
     if numbers or entries:
         meta = json.loads(path.read_text(encoding="utf-8"))
         if numbers and "measures" not in meta:
-            meta["measures"] = _measures(record, kind)
+            meta["measures"] = {"name_it": {"record": record, **MEASURE}}
             _write(path, meta)
         for file, fields in (("figures.csv", source.FIGURE_FIELDS if numbers else ()), ("entries.csv", source.ENTRY_FIELDS if entries else ())):
             if fields and not (folder / file).exists():
@@ -69,16 +77,6 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
             _write(folder / "proof.json", _proof(numbers))
             made.append("proof.json")
     return _next(name, place, record, kind, made, numbers or entries)
-
-
-def _measures(record, kind):
-    shared = {k: m for k, m in records.shared().items() if k.startswith(record + "/")}
-    if shared:
-        key, m = next(iter(shared.items()))
-        return {key.split("/")[1]: {"record": record, "label": m["label"], "unit": m["unit"], "basis": m["basis"],
-                                    "definition": "? What is counted, and what isn't?", "same_as": key}}
-    return {"name_it": {"record": record, "label": "? What is the number, in a few plain words?", "unit": "count", "basis": "count",
-                        "definition": "? What is counted, and what isn't?"}}
 
 
 def _proof(numbers):
@@ -92,19 +90,21 @@ def _write(path, data):
 
 def _next(name, place, record, kind, made, more):
     said = [f"Made places/{name}/ with {', '.join(made)}." if made else f"places/{name}/ is already there, and nothing was missing."]
-    if kind.get("where_to_look"):
+    if kind.get("where_to_look") and not more:
         said += ["", f"Where to look: {kind['where_to_look']}", f"What misleads: {kind.get('misleads', '')}"]
         said += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])[:4]]
     found = [l for l in show.leads(place, [record], 3)]
-    if found:
+    if found and not more:
         said += ["", "Found by machine, not checked yet:"] + [f"  {l['title'][:70]}  {l['url']}" for l in found]
     if more:
-        shared = sorted(k for k in records.shared() if k.startswith(record + "/"))
+        shared = {k: m for k, m in records.shared().items() if k.startswith(record + "/")}
+        if shared and (source.PLACES / name / "figures.csv").exists():
+            said += ["", "If a measure means exactly the same as one of these, add \"same_as\", so people can compare places. If not, leave it out:"]
+            said += [f"  {k}: {m['label']}. {m['unit']}, {m['basis']}" for k, m in shared.items()]
         said += ["", "Next: fill in figures.csv or entries.csv, then proof.json. docs/format.md has every column."]
-        said += [f"Shared measures that let people compare places: {', '.join(shared)}."] if shared else []
     else:
         said += ["", "Next: answer each question in source.json. That is enough for a link.",
                  f"For numbers:      ./civic new {name} --numbers", f"For dated items:  ./civic new {name} --entries",
                  f"If {place.name} doesn't do this job, add two fields to source.json that say who does, with a url that shows it:",
-                 '  "none": "Boise does not run a jail. Ada County does.",  "see": "id/ada-county"']
+                 '  "none": "Riverton does not run a jail. The county does.",  "see": "<the county\'s address>"']
     return said + [f"Then: ./civic check {name}"]

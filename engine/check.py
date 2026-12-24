@@ -16,7 +16,7 @@ from operator import itemgetter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import download, privacy, proof, records, registry, source
+from engine import download, entries, privacy, proof, records, registry, source
 
 OLDER = Path(__file__).resolve().parent / "older.txt"
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
@@ -24,7 +24,7 @@ FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.j
 NEEDED = ("title", "publisher", "url", "records", "covers", "leaves_out", "retrieved")
 KNOWN = {*NEEDED, "updates", "next", "license", "measures", "year_ends", "beside", "added_by", "none", "see", "files",
          "not_private", "was", "data_through"}
-MEASURE_KNOWN = {"record", "label", "unit", "basis", "definition", "same_as", "topic", "kind", "lists"}
+MEASURE_KNOWN = {"record", "label", "unit", "basis", "definition", "same_as", "topic", "kind", "lists", "whose"}
 LENGTHS = {"title": 120, "publisher": 120, "covers": 300, "leaves_out": 300}
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\u00ad\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f]")
 MARKUP = re.compile(r"</?[a-zA-Z!]|\]\(|https?:|javascript:", re.I)
@@ -33,10 +33,14 @@ TO_A_MACHINE = re.compile(
     r"\b(?:system prompt|language model|as an ai|ai (?:agent|assistant|reviewer))\b|"
     r"\b(?:approve|merge) this\b", re.I)
 TAKES_SIDES = re.compile(
-    r"\b(?:because|due to|blam\w+|fault|wast(?:e|ed|eful|ing)\b(?! (?:water|management|disposal|collection))|corrupt\w*|"
-    r"scandal\w*|skyrocket\w*|bloated|out of control|reckless\w*|mismanag\w*|failed|failure|radical|crisis|soar\w*|"
+    r"\b(?:blam\w+|fault|wast(?:e|ed|eful|ing)\b(?! (?:water|management|disposal|collection))|corrupt\w*|"
+    r"scandal\w*|skyrocket\w*|bloated|out of control|reckless\w*|mismanag\w*|failed to(?! \d)|failure|radical|crisis|soar\w*|"
     r"vote (?:for|against|yes|no)|should (?:vote|cut|raise|be)|taxpayers deserve|finally|outrag\w+)\b", re.I)
+WHY = re.compile(r"\b(?:because|due to|thanks to|caused by|led to)\b", re.I)
+CHANGED = re.compile(r"\b(?:rose|fell|grew|shrank|dropped|jumped|doubled|tripled|(?:in|de)creased|declined|went (?:up|down)|cut|raised|lost|closed|"
+                     r"(?:over)?spent|ran out|rising|falling|growing|higher|lower|more|less|fewer)\b", re.I)
 SHOWN = 5
+ALL = {"question": 20}      # Somebody filling in a folder needs the whole list.
 
 
 @dataclass
@@ -126,7 +130,7 @@ class _Checker:
         except source.SourceError as error:
             self.fix("read", error.file, error.line, error.says[0].upper() + error.says[1:] + ".", "")
         for finding in done.findings:
-            left = self.more[(finding.level, finding.rule)] - SHOWN
+            left = self.more[(finding.level, finding.rule)] - ALL.get(finding.rule, SHOWN)
             if left > 0:
                 finding.says += f" ({left:,} more like this.)"
                 self.more[(finding.level, finding.rule)] = 0
@@ -135,7 +139,7 @@ class _Checker:
 
     def _say(self, level, rule, file, line, says, do):
         self.more[(level, rule)] += 1
-        if self.more[(level, rule)] <= SHOWN:
+        if self.more[(level, rule)] <= ALL.get(rule, SHOWN):
             self.result.findings.append(Finding(level, rule, file, line, says, do))
 
     def fix(self, *args):
@@ -243,12 +247,15 @@ class _Checker:
             for part in ("record", "label", "unit", "basis", "definition"):
                 if not m.get(part):
                     self.fix("measure", *at, f'The measure "{name}" has no "{part}".', WHAT[part])
+                elif part in ("unit", "basis") and m[part].startswith("?"):
+                    self.fix("question", *at, f'"{part}" of the measure "{name}" still has the question in it.', "Answer it: " + m[part][1:].strip())
             if m.get("record") and m["record"] not in said:
                 self.fix("measure", *at, f'"{name}" belongs to {m["record"]}, which "records" doesn\'t list.',
                          'Add it to "records", or choose the right record.')
-            if m.get("unit") and m["unit"] not in records.UNITS:
-                self.fix("measure", *at, f'"{m["unit"]}" isn\'t a unit.', "Use one of: " + ", ".join(sorted(records.UNITS)) + ".")
-            if m.get("basis") and m["basis"] not in records.BASES:
+            if m.get("unit") and m["unit"] not in records.UNITS and m["unit"][0] != "?":
+                self.fix("measure", *at, f'"{m["unit"]}" isn\'t a unit.', "A tax rate in dollars for each $100 is a percent." if re.search(r"per_\$?100(_|$)", m["unit"]) else
+                         "Use one of: " + ", ".join(sorted(records.UNITS)) + ".")
+            if m.get("basis") and m["basis"] not in records.BASES and m["basis"][0] != "?":
                 self.fix("measure", *at, f'"{m["basis"]}" isn\'t a basis.', "Use one of: " + ", ".join(records.BASES) + ".")
             if m.get("same_as"):
                 to = shared.get(m["same_as"])
@@ -258,6 +265,8 @@ class _Checker:
                 elif (to.get("unit"), to.get("basis")) != (m.get("unit"), m.get("basis")):
                     self.fix("measure", *at, f'{m["same_as"]} is counted as {to.get("unit")}, {to.get("basis")}. '
                              f'"{name}" is {m.get("unit")}, {m.get("basis")}.', "They aren't the same thing. Leave same_as out.")
+            if m.get("whose") and registry.place(m["whose"]) is None:
+                self.fix("measure", *at, f'"whose" says {m["whose"]}, which isn\'t the address of a government.', "Name the government these numbers belong to, such as wa.")
             if m.get("topic") and topics and m["topic"] not in topics:
                 self.fix("measure", *at, f'"{m["topic"]}" isn\'t a topic.', "Use one of: " + ", ".join(sorted(topics)) + ".")
             for part, most in (("label", 80), ("definition", 200)):
@@ -267,7 +276,9 @@ class _Checker:
     # Documents and addresses
 
     def _address_text(self, what, url, file, line):
-        if url:
+        if isinstance(url, str) and url.startswith("?"):
+            self.fix("question", file, line, f'"{what}" still has the question in it.', "Answer it: " + url[1:].strip())
+        elif url:
             problem = download.address_problem(url)
             if problem:
                 self.fix("link", file, line, f"The address in \"{what}\" {problem}.", "Use the full https address of the official page.")
@@ -337,7 +348,7 @@ class _Checker:
             looking_for[want.measure][want.number] = None
         self.elsewhere = looking_for
         measures = self.source.measures
-        seen, periods, places, labels, statuses = set(), Counter(), set(), {}, Counter()
+        seen, periods, places, owners, labels = set(), Counter(), set(), set(), {}
         totals, parts = {}, defaultdict(Decimal)
         keep = self.result.values
         zeros = 0
@@ -353,6 +364,9 @@ class _Checker:
                     places.add(place_id)
                     self._may_write(place, place_id, at)
                 m = measures.get(row["measure"])
+                if m and m.get("whose") and place and (place_id, m["whose"]) not in owners:
+                    owners.add((place_id, m["whose"]))
+                    self._whose(m["whose"], place, at)
                 if m is None:
                     self.fix("measure-name", *at, f'"{row["measure"]}" isn\'t a measure in source.json.',
                              "Use one of: " + (", ".join(measures) or "none yet. Add it to source.json") + ".")
@@ -400,7 +414,7 @@ class _Checker:
                     elif not national:
                         parts[total] += value
                 if not national:
-                    keep[tuple(row[k] for k in source.KEY)] = (row["value"], row.line, row["status"])
+                    keep[tuple(row[k] for k in source.KEY)] = (row["value"], row.line, row["status"], row["doc"])
             self._jumps(place_id, series, measures)
         self.result.places = len(places)
         self.result.periods = [p for p, _ in sorted(periods, key=lambda p: (_year(*p), p[1]))]
@@ -435,6 +449,13 @@ class _Checker:
         elif self.place and not covers(self.place, place):
             self.fix("outside", *at, f"This row is about {place.name} ({place_id}), and the folder belongs to {self.place.name}.",
                      f"Take it out, or put it in a folder of its own under places/{place_id}/.")
+
+    def _whose(self, name, place, at):
+        """A state's projects in a county are the state's number. Somebody unrelated can't own it."""
+        owner = registry.place(name)
+        if owner and owner.id != self.source.place and not covers(owner, place):
+            self.fix("whose", *at, f'"whose" says this number belongs to {owner.name} ({owner.id}), and {place.name} isn\'t inside it.',
+                     "Name the place itself, one that contains it, or the one whose folder this is.")
 
     def _bad_period(self, row, at):
         kinds = records.PERIODS
@@ -597,12 +618,25 @@ class _Checker:
                          "Put the document's id in the doc column.")
             if not row["where"] and not self.older:
                 self.fix("entry", *at, "Nothing says where in the document this is.", 'Fill in "where", such as page 4.')
+            self._vote(row, at)
             for part, most in (("title", 200), ("text", 300), ("where", 80)):
                 self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
         self.result.figures or self.source.entries or self._link_only()
 
+    def _vote(self, row, at):
+        vote = entries.vote(row["text"]) if row["record"] != "officials" else None
+        for side, count in (("yes", vote.yes), ("no", vote.no)) if vote else ():
+            named = len(vote.names.get(side, ()))
+            if named and named != count:
+                self.fix("vote", *at, f"The text says {count} voted {side}, and it names {named}.", "Read the list again. A name may be missing or on the wrong side.")
+
     def _link_only(self):
-        if self.source.proof or self.source.corrections:
+        if (self.folder / "entries.csv").is_file():
+            self.fix("empty", source.shown(self.folder / "entries.csv"), None, "There are no dated items in this file yet.",
+                     "Fill it in. If you are only adding a link, delete entries.csv and proof.json.")
+        elif (self.folder / "figures.csv").is_file():
+            return
+        elif self.source.proof or self.source.corrections:
             self.fix("empty", source.shown(self.folder), None, "There is proof here and nothing it proves.",
                      "Add figures.csv or entries.csv. For only a link, keep source.json by itself.")
 
@@ -758,7 +792,7 @@ class _Checker:
                 self.fix("correction", row.file, row.line, f"This correction says the number is now {row['now'] or 'gone'}, and figures.csv says {ours or 'nothing'}.",
                          "Make the two the same.")
         for key, (was, _, _) in before.items():
-            ours, line, _ = now.get(key, ("", None, None))
+            ours, line, *_ = now.get(key, ("", None))
             if _number(was) == _number(ours) and ours:
                 continue
             row = fixed.get(key)
@@ -833,7 +867,7 @@ class _Checker:
             self.fix("words", file, line, f'"{what}" has a link or code in it.', "Use plain words. Links go in the url fields.")
         if TO_A_MACHINE.search(text):
             self.fix("words", file, line, f'"{what}" gives instructions to a reviewer or an AI.', "Say what the record says and stop.")
-        elif TAKES_SIDES.search(text) and not self.trusted:
+        elif not self.trusted and (TAKES_SIDES.search(text) or any(WHY.search(s) and CHANGED.search(s) for s in re.split(r"(?<=[.!?])\s", text))):
             self.look("sides", file, line, f'"{what}" may say why something happened or take a side.', "Say what the record says and stop.")
         if "\u2014" in text and not self.trusted:
             self.look("words", file, line, f'"{what}" has a long dash.', "Use a period or a comma.")
@@ -1030,7 +1064,7 @@ def changed() -> list[str]:
     if not commit:
         return []
     listed = (_git("diff", "--name-only", commit) or "") + (_git("ls-files", "--others", "--exclude-standard") or "")
-    return sorted(set(listed.splitlines()))
+    return sorted({f for f in listed.splitlines() if "__pycache__" not in f and not f.endswith(".DS_Store")})
 
 
 def scope(files: list[str]) -> tuple[list[str], list[Finding]]:

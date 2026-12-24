@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import shutil
@@ -126,7 +127,61 @@ class Trouble(Case):
         from engine import source
         self.passes(self.online(**{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]}))
         row[6] = "Mary Sample"
-        self.refused(self.online(**{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]}), "doesn't have these words in it")
+        self.refused(self.online(**{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]}), 'book doesn\'t have "Mary Sample" in it')
+
+
+class Votes(Case):
+    """Minutes the way Amherst prints them, and one item that points to them."""
+    MINUTES = ("8c. Refer the historic district to committee\n  ROLL CALL VOTE: 4-2, with 1 absent\n  Aye: Lee, Cano-Martin, Devlin\n  Gauthier, Moss\n"
+               "  Nay: Hart, Ryan\n  Present (abstain): None\n  Absent: Walker\n\nd. Set the budget\n  VOTED unanimously 7-0")
+    TEXT = "Motion passed 4 to 2. Yes: Lee, Cano-Martin, Devlin Gauthier, Moss. No: Hart, Ryan. Absent: Walker."
+    URL = "https://www.cityofboise.org/minutes-130"
+
+    def item(self, text=TEXT, title="Send the historic district to a committee", where="page 2, item 8c", record="laws", id="130-8c"):
+        from engine import source
+        self.meta["records"], self.meta["measures"] = [record], None
+        self.proof = {"documents": self.proof["documents"]}
+        row = [id, "id/boise", record, "2026-09-28", "", title, text, "done", self.URL, "book", where]
+        return self.online(name=f"id/boise/{record}", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]})
+
+    def online(self, name="id/boise/budget", **files):
+        result = self.check(name, **files)
+        self.evidence = online.check(result)
+        return result
+
+    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+    def test_a_roll_call_is_compared_name_by_name_and_side_by_side(self):
+        self.publish(pdf(["Agenda of the town council, September 28", self.MINUTES, "Item 9 of the agenda, a public hearing"]), self.URL)
+        result = self.item()
+        self.assertEqual(result.findings, [])
+        seen = self.evidence["entries"]
+        self.assertEqual((seen["looked"], seen["found"], seen["rolls"], seen["sided"]), (8, 8, 1, 1))
+        self.assertIn("4-2, with 1 absent", seen["lines"]["130-8c"])
+        for old, new, says in (("Yes: Lee, ", "Yes: Hart, ", 'puts Hart under "yes", and page 2 of book has them under "no"'),
+                               ("Moss", "Mos", "Not beside this vote on page 2 of book: Mos."), ("4 to 2", "5 to 2", "The text says 5 voted yes, and it names 4"),
+                               (", Ryan", "", "The text says 2 voted no, and it names 1")):
+            with self.subTest(new=new):
+                self.refused(self.item(self.TEXT.replace(old, new)), says)
+        self.assertIn("It is on page 2", self.says(self.item(where="page 3"), "look"))
+
+    def test_a_bill_is_found_by_its_number_and_count(self):
+        self.publish(b"<?xml version='1.0'?><vote><legis-num>H R 6504</legis-num><totals><yea-total>182</yea-total>\n<nay-total>150</nay-total></totals></vote>", self.URL)
+        self.assertEqual(self.item("Failed, 182 yes to 150 no.", "House: Pass H.R. 6504, in our own plain words", "totals").findings, [])
+        said = self.says(self.item("Failed, 182 yes to 151 no.", "House: Pass H.R. 6505", "totals"), "look")
+        self.assertIn("Looked on book for 182 to 151, H.R. 6505, and didn't find them", said)
+
+    def test_names_split_by_tags_and_an_empty_seat(self):
+        self.publish(b"<?xml version='1.0'?><list><m><last>Sullivan</last><first>Dan</first><state>AK</state></m><seat>34th District</seat><note>Vacancy</note></list>", self.URL)
+        self.passes(self.item("Dan Sullivan", "Senator", "AK", "officials", "a"))
+        self.passes(self.item("Vacant", "Representative, 34th District", "34th District", "officials", "b"))
+        self.refused(self.item("Don Sullivan", "Senator", "AK", "officials", "a"), 'book doesn\'t have "Don Sullivan" in it')
+        self.refused(self.item("Vacant", "Representative, 35th District", "35th District", "officials", "b"), 'doesn\'t have "Vacant"')
+
+    def test_an_address_that_only_answers_a_program(self):
+        with mock.patch.object(download, "fetch", mock.Mock(side_effect=download.CouldNotOpen("api.usaspending.gov answered with error 405"))):
+            result = self.online()
+        self.passes(result)
+        self.assertIn("only answers a program that sends it a question. Ask somebody for a second look", self.says(result, "look"))
 
 
 class Tables(Case):
@@ -169,6 +224,19 @@ class Tables(Case):
         result = check.check(Case.write(self, "us/budget-cities", **{"proof.json": {**self.proof, "totals": [], "checks": []}}))
         online.check(result)
         self.refused(result, "id/boise, total, FY2027: the official file says 347821431, and figures.csv says 3478214310")
+
+    def test_a_replay_only_speaks_for_its_own_document(self):
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.proof["documents"].append({"id": "other", "url": "https://www.idaho.gov/more.csv", "sha256": "1" * 64})
+        self.rows.append(["id/kuna", "approved", "", "fiscal_year", "FY2027", "300", "final", "", "other"])
+        self.proof["totals"][0]["adds_up"] = {"measure": "approved", "period": "FY2027", "place": "id/nampa"}
+        self.proof["totals"][0].update(as_printed="242,000,000", row="Nampa")
+        self.proof["checks"].append(single("", "All cities", "FY2027", "300", place="id/kuna", row="Kuna", column="BUDGET", doc="other", page=None))
+        self.web["https://www.idaho.gov/more.csv"] = b"CITY,BUDGET\nKuna,300\n"
+        self.proof["documents"][1]["sha256"] = hashlib.sha256(self.web["https://www.idaho.gov/more.csv"]).hexdigest()
+        self.passes(self.online())
+        self.rows[-1][-1] = "book"
+        self.refused(self.online(), "id/kuna, FY2027: the official file has no number for this row")
 
     def test_a_swapped_pair_of_cities(self):
         self.rows[1][5], self.rows[2][5] = self.rows[2][5], self.rows[1][5]

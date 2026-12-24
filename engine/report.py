@@ -1,7 +1,7 @@
 """What a reviewer reads: what only a person can judge comes first."""
 from __future__ import annotations
 
-from engine import online, proof, records, registry, source
+from engine import entries, national, online, proof, records, registry, show, source
 
 
 def data(result, evidence: dict | None) -> dict:
@@ -18,19 +18,41 @@ def data(result, evidence: dict | None) -> dict:
                 "times": times, "says": want.says, "where": proof.spot({k: v for k, v in want.spot.items() if k not in ("near", "says")}),
                 "doc": want.doc, "matches": want.matches, "line": lines.get(n, "")}
         (totals if want.kind == "total" else samples).append(what)
-    questions = []
-    for record in s.meta.get("records") or []:
-        questions += records.questions(record, place.name if place else s.place)
+    held = (evidence or {}).get("entries", {}).get("lines", {})
+    items = [{"id": e["id"], "title": e["title"], "date": e["date"], "text": e["text"], "where": f"{e['doc']}, {e['where']}", "url": e["url"], "line": held.get(e["id"], "")}
+             for e in s.entries]
     return {
         "source": result.id, "ok": not result.fixes, "adds": _adds(result, place),
         "changes": [_change(c, unit(c["key"][1])) for c in result.changes],
         "publisher": s.meta.get("publisher", ""), "url": s.meta.get("url", ""),
         "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": d.get("official", ""), "approved_by": d.get("approved_by", ""),
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
-        "totals": totals, "samples": samples[:10], "words": _words(s), "cleared_names": len(s.meta.get("not_private") or {}),
+        "totals": totals, "samples": samples[:10], "entries": items[:10], "words": _words(s), "cleared_names": len(s.meta.get("not_private") or {}),
         "warnings": [f"{f.where}: {f.says}" for f in result.looks], "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
-        "checked": _checked(result, evidence), "questions": questions[:3],
+        "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
     }
+
+
+def answers(s, place=None) -> list[str]:
+    """Questions this source itself can answer about its own place, or about one inside it."""
+    only, place = place, place or registry.place(s.place)
+    if place is None:
+        return []
+    mine = [e for e in s.entries if only is None or e["place"] == place.id]
+    asked = [f"How did the vote go on \"{e['title']}\"?" for e in mine if entries.vote(e["text"])]
+    if not asked and mine:
+        asked = [str(records.load(r).get("question", "")) for r in dict.fromkeys(e["record"] for e in mine)]
+    about = [place.id] if only else [place.id] + [ids[0] for ids in show.reaches(s.folder, place.id).values()] if source.figure_files(s.folder) and place.id != "us" else []
+    for name, m in s.measures.items():
+        for id in dict.fromkeys(about):
+            periods = sorted({(records.period_year(r["period_type"], r["period"]) or 0, r["period"].replace("FY", "")) for r in national.rows_for(s.folder, id, s.meta)
+                              if r["measure"] == name})
+            if periods:
+                label, where = str(m.get("label", name)).rstrip("."), registry.place(id).name
+                first, last = periods[0][1], periods[-1][1]
+                asked.append(f'How did "{label}" change in {where}, {first} to {last}?' if first != last else f'What was "{label}" in {where} in {last}?')
+                break
+    return [q for q in asked if q]
 
 
 def _adds(result, place):
@@ -71,7 +93,7 @@ def _checked(result, evidence):
     totals = [w for w in result.wants if w.kind == "total"]
     said = []
     if result.wants:
-        said.append(f"{sum(w.matches for w in totals)} of {len(totals)} totals match")
+        said += [f"{sum(w.matches for w in totals)} of {len(totals)} totals match"] * bool(totals)
         checks = [w for w in result.wants if w.kind == "check"]
         said.append(f"{sum(w.matches for w in checks)} of {len(checks)} single figures match")
     if evidence is None:
@@ -79,11 +101,31 @@ def _checked(result, evidence):
     elif result.source.proof:
         docs = result.source.proof.get("documents") or []
         said.append(f"{evidence['opened']} of {len(docs)} documents opened")
-        said.append(f"{evidence['compared']} printed numbers looked up")
+        said += [f"{evidence['compared']} printed numbers looked up"] * bool(result.wants)
         if evidence["replayed"]:
             said.append(f"{evidence['replayed']:,} figures compared with the official file")
+    seen = (evidence or {}).get("entries") or {}
+    if seen.get("read"):
+        said.append(f"{seen['found']:,} of {seen['looked']:,} names, counts and numbers found where {seen['read']:,} dated items say they are")
+    if seen.get("rolls"):
+        said.append(f"each member's side compared with the document for {seen['sided']} of {seen['rolls']} votes")
     said.append(f"{len(result.fixes)} to fix, {len(result.looks)} to look at")
     return ", ".join(said) + "."
+
+
+def _not_checked(result, evidence):
+    """What a person still has to read, said plainly."""
+    s, said = result.source, []
+    if evidence is None:
+        said.append("anything in the official documents")
+    if s.entries:
+        said.append("whether each title says fairly what the item was about, and whether an item is missing")
+        rolls = ((evidence or {}).get("entries") or {})
+        if evidence and rolls.get("rolls", 0) > rolls.get("sided", 0):
+            said.append("who voted which way, where the document doesn't list the names under each side")
+    if result.figures > len([w for w in result.wants if w.kind == "check"]) and not (evidence or {}).get("replayed") and not result.older:
+        said.append(f"the figures that proof.json doesn't list, beyond adding up to the totals")
+    return ". ".join(x[0].upper() + x[1:] for x in said) + "." if said else ""
 
 
 def _quote(text, most=200):
@@ -123,16 +165,25 @@ def text(d: dict) -> str:
             who = "" if d["source"].startswith(s["place"] + "/") else s["place"] + ", "
             line = _quote(s["line"], 110).replace("|", "/") or f"not opened, {s['where']}"
             lines.append(f"| {who}{_quote(s['category'] or s['measure'], 40)}, {s['period']} | {s['value']} | {s['as_printed']}{'' if s['matches'] else ' DOES NOT MATCH'} | {line} |".replace("| and |", "|"))
+    if d["entries"]:
+        lines += ["", "**Dated items beside the document**", "", "| Date | Item | Ours | The line in the document |", "|---|---|---|---|"]
+        for e in d["entries"][:8]:
+            lines.append(f"| {e['date']} | {_quote(e['title'], 90)} | {_quote(e['text'], 110)} | {_quote(e['line'], 90) or _quote(e['where'], 60)} |")
+        lines += [f"| | and {len(d['entries']) - 8} more | | |"] * (len(d["entries"]) > 8)
     if d["warnings"]:
         lines += ["", "**Worth a look**", ""] + [f"- {_quote(w, 260)}" for w in d["warnings"][:7]]
         lines += [f"- and {len(d['warnings']) - 7} more"] * (len(d["warnings"]) > 7)
     lines += ["", f"**Machine checks:** {d['checked']}"]
+    if d["not_checked"]:
+        lines.append(f"**Not checked by a machine:** {d['not_checked']}")
     if d["questions"]:
-        lines += ["", "**Questions this opens:** " + " ".join(d["questions"])]
+        lines += ["", "**Questions this answers:** " + " ".join(_quote(q) for q in d["questions"])]
     return "\n".join(lines)
 
 
 def for_workflow(d: dict) -> dict:
     """The same report as data. Everything in it is text a stranger may have written."""
     samples = [{**s, "measure": f"{s['category'] or s['measure']}, {s['period']}"} for s in d["samples"]]
-    return {**d, "samples": samples}
+    samples += [{"measure": f"{e['title']}, {e['date']}", "value": e["text"], "as_printed": "", "matches": bool(e["line"]), "line": e["line"] or e["where"],
+                 "category": "", "period": e["date"], "place": "", "where": e["where"], "doc": "", "says": "", "times": "1"} for e in d["entries"]]
+    return {**d, "samples": samples[:10], "checked": d["checked"] + (f" Not checked by a machine: {d['not_checked']}" if d["not_checked"] else "")}

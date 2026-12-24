@@ -26,6 +26,11 @@ def _get(path: str):
         return None
 
 
+def silent() -> str:
+    """Why nothing came back."""
+    return "GitHub wasn't asked, because CIVIC_OFFLINE is set." if os.environ.get("CIVIC_OFFLINE") else "GitHub didn't answer. Try again in a few minutes."
+
+
 @lru_cache(maxsize=1)
 def pulls() -> list[dict] | None:
     """Open pull requests that add a source, or None when GitHub can't be reached."""
@@ -50,7 +55,7 @@ def second_looks() -> set[int]:
     """Pull requests where a second person has already written down a check."""
     found = _get("issues/comments?sort=updated&direction=desc&per_page=100") or []
     return {int(str(c.get("issue_url", "")).rsplit("/", 1)[-1]) for c in found
-            if isinstance(c, dict) and "checked by a second person" in str(c.get("body", "")).lower()}
+            if isinstance(c, dict) and re.search(r"checked by a second (?:person|agent)", str(c.get("body", "")), re.I)}
 
 
 def links() -> list[dict] | None:

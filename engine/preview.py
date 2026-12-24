@@ -5,7 +5,7 @@ import tempfile
 from html import escape
 from pathlib import Path
 
-from engine import national, records, registry, show, source
+from engine import check, national, proof, records, registry, report, show, source
 
 STYLE = """
 :root{--paper:#f7f5ef;--ink:#1c1b18;--soft:#66635a;--line:#d9d5c8;--lit:#f2c230;--link:#1f4f8f}
@@ -17,6 +17,7 @@ h1{font-size:44px;line-height:1.1;margin:16px 0 4px}h2{font-size:22px;margin:40p
 .sq{border:1px solid var(--line);padding:12px;min-height:104px}.sq b{display:block}.sq.loaded{background:var(--lit);color:#1c1b18;border-color:var(--lit)}
 .sq.loaded a{color:inherit}.sq small{display:block;margin-top:6px}.sq.loaded small{color:#3b330f}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+section{overflow-x:auto}.here{font-size:19px}
 .note{border-left:3px solid var(--lit);padding-left:12px;font-size:15px}
 """
 
@@ -29,58 +30,107 @@ def write(place) -> Path:
     return path
 
 
+MOST_YEARS, MOST_SOURCES = 8, 12
+
+
 def page(place) -> str:
+    """What is here comes first, then what is still missing."""
     found = show.squares(place)
     state = registry.place(place.state)
-    lit = sum(s.own == "loaded" for s in found.values())
     trail = " › ".join(p.name for p in (registry.place("us"), state if state and state.id != place.id else None, place) if p)
+    said, by_facts = show.opening(place)
     parts = [f"<nav>{escape(trail)}</nav><h1>{escape(place.name)}</h1><p class=soft>{escape(show.about(place))}</p>",
-             f"<p class=note>This is a preview on your computer. Nothing is public yet. {lit} of {len(found)} squares {'is' if lit == 1 else 'are'} lit.</p>"]
+             *(f"<p class=here>{escape(s)}</p>" for s in said),
+             "<p class=note>This is a preview on your computer. Nothing is public yet.</p>"]
+    lit = [s for s in found.values() if s.own == "loaded" or s.inside]
+    names = _in_order({name for s in found.values() for name in s.sources} | {source.source_id(f) for f in show._direct(place.id)}, place)
+    if lit:
+        parts.append("<h2>Here now</h2>" + "".join(f"<p class=here><b>{escape(records.NAMES[s.record])}.</b> {escape(s.words(place))}.</p>" for s in lit))
+    for name in names[:MOST_SOURCES]:
+        try:
+            s = source.read(source.PLACES / name, figures=False)
+            parts.append(_source(s, place))
+        except source.SourceError as error:
+            parts.append(f"<h2>{escape(name)}</h2><p>{escape(str(error))}</p>")
+    if len(names) > MOST_SOURCES:
+        parts.append(f"<p class=soft>and {len(names) - MOST_SOURCES} more sources</p>")
+    parts.append(f"<h2>All {len(found)} squares</h2>")
     for question, group in records.QUESTIONS:
         tiles = "".join(_tile(found[r], place) for r in group if r in found)
         parts.append(f"<h3>{escape(question)}</h3><div class=squares>{tiles}</div>")
-    words = show.national_words(place)
-    if words:
-        parts.append("<h2>What national records say</h2><ul>" + "".join(f"<li>{escape(w)}</li>" for w in words) + "</ul>")
-    for folder in show._direct(place.id):
-        try:
-            parts.append(_source(source.read(folder, figures=False), place))
-        except source.SourceError as error:
-            parts.append(f"<h2>{escape(folder.name)}</h2><p>{escape(str(error))}</p>")
     return (f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'>"
             f"<title>{escape(place.name)} preview</title><style>{STYLE}</style><main>{''.join(parts)}</main></html>")
+
+
+def newest(place) -> str:
+    """The source with a proof that somebody is most likely working on here, or ""."""
+    names = {name for s in show.squares(place).values() for name in s.sources if (source.PLACES / name / "proof.json").is_file()}
+    return next((n for n in _in_order(names, place) if n in _changed() or n.rpartition("/")[0] == place.id), "")
+
+
+def _changed():
+    return {f.split("/", 1)[1].rsplit("/", 1)[0] for f in check.changed() if f.startswith("places/")}
+
+
+def _in_order(names, place):
+    """What this branch changes, then the place's own folders, then its county's and state's."""
+    changed = _changed()
+    return sorted(names, key=lambda n: (n not in changed, n.rpartition("/")[0] != place.id, n))
 
 
 def _tile(square, place):
     words = escape(square.words(place))
     link = f' <a href="{escape(square.link)}" rel=noreferrer>Open it</a>' if square.link.startswith("https://") and square.own == "link" else ""
-    return f"<div class='sq {square.own}'><b>{escape(records.NAMES[square.record])}</b><small>{words}.{link}</small></div>"
+    return f"<div class='sq {'loaded' if square.inside else square.own}'><b>{escape(records.NAMES[square.record])}</b><small>{words}.{link}</small></div>"
 
 
 def _source(s, place):
     meta = {k: escape(str(s.meta.get(k, ""))) for k in ("title", "publisher", "covers", "leaves_out", "retrieved")}
     link = str(s.meta.get("url", ""))
-    said = [f"<h2 id='{escape(s.folder.name)}'>{meta['title']}</h2><p>{meta['covers']}</p><p><b>What it leaves out.</b> {meta['leaves_out']}</p>"]
-    rows = [r for r in national.rows_for(s.folder, place.id, s.meta)]
-    for name, m in s.measures.items():
-        mine = [r for r in rows if r["measure"] == name]
-        years = sorted({(records.period_year(r["period_type"], r["period"]) or 0, r["period"]) for r in mine})[-4:]
-        if not years:
-            continue
-        value = {(r["category"], r["period"]): float(r["value"]) for r in mine}
-        labels = sorted({c for c, _ in value if c}, key=lambda c: -abs(value.get((c, years[-1][1]), 0)))
-        head = "".join(f"<th class=n>{escape(p)}</th>" for _, p in years)
-        def line(label, shown):
-            cells = "".join(f"<td class=n>{show.big(value[(label, p)], m.get('unit', '')) if (label, p) in value else ''}</td>" for _, p in years)
-            return f"<tr><td>{escape(shown)}</td>{cells}</tr>"
-        body = (line("", "Total") if any((c == "") for c, _ in value) else "") + "".join(line(c, c) for c in labels[:15])
-        more = f"<p class=soft>and {len(labels) - 15} more</p>" if len(labels) > 15 else ""
-        said.append(f"<h3>{escape(str(m.get('label', name)))}</h3><p class=soft>{escape(str(m.get('definition', '')))}</p><table><tr><th></th>{head}</tr>{body}</table>{more}")
+    said = [f"<h2 id='{escape(s.folder.name)}'>{meta['title']}</h2>"]
+    tables = _tables(s, place)
+    if not tables and s.place == place.id:
+        for id in dict.fromkeys(ids[0] for ids in show.reaches(s.folder, place.id).values()):
+            example = registry.place(id)
+            tables += [f"<p class=here>For example, {escape(example.name)} ({escape(id)}):</p>", *_tables(s, example)]
+    asks = report.answers(s, None if s.place == place.id else place)[:3]
+    said += [f"<p class=here><b>It answers:</b> {escape(' '.join(asks))}</p>"] if asks else []
+    said += tables
     for row in [e for e in s.entries if e["place"] == place.id][:20]:
-        said.append(f"<p><b>{escape(row['date'])}</b> {escape(row['title'])}. {escape(row['text'])}</p>")
-    for note in s.notes:
-        if isinstance(note, dict) and note.get("place") == place.id:
-            said.append(f"<p class=note>{escape(str(note.get('note', '')))}</p>")
+        where = escape(row["where"] or row["doc"] or "the document")
+        at = f'<a href="{escape(row["url"])}" rel=noreferrer>{where}</a>' if row["url"].startswith("https://") else where
+        said.append(f"<p><b>{escape(row['date'])}</b> {escape(row['title'])}. {escape(row['text'])} <span class=soft>{at}</span></p>")
+    said.append(f"<p>{meta['covers']}</p><p><b>What it leaves out.</b> {meta['leaves_out']}</p>")
     where = f' <a href="{escape(link)}" rel=noreferrer>The official page</a>.' if link.startswith("https://") else ""
     said.append(f"<p class=soft>{meta['publisher']}. Read on {meta['retrieved']}.{where}</p>")
     return "<section>" + "".join(said) + "</section>"
+
+
+def _tables(s, place):
+    """A table for each measure, newest year first, with the notes that belong to it."""
+    rows, said = national.rows_for(s.folder, place.id, s.meta), []
+    for name, m in s.measures.items():
+        mine = [r for r in rows if r["measure"] == name]
+        every = sorted({(records.period_year(r["period_type"], r["period"]) or 0, r["period"]) for r in mine}, reverse=True)
+        years = [p for _, p in every[:MOST_YEARS]]
+        if not years:
+            continue
+        unit = m.get("unit", "")
+        value = {(r["category"], r["period"]): r["value"] for r in mine}
+        show_one = lambda v: proof.money(v, unit) if unit in records.CANNOT_ADD else show.big(float(v), unit)
+        labels = sorted({c for c, _ in value if c}, key=lambda c: -abs(float(value.get((c, years[0]), 0))))
+        head = "".join(f"<th class=n>{escape(p.replace('FY', ''))}</th>" for p in years)
+        body = ""
+        for label in [*([""] if any(c == "" for c, _ in value) else []), *labels[:15]]:
+            cells = "".join(f"<td class=n>{show_one(value[(label, p)]) if (label, p) in value else ''}</td>" for p in years)
+            body += f"<tr><td>{escape(label or 'Total' if labels else place.name)}</td>{cells}</tr>"
+        more = [f"{len(labels) - 15} more rows"] * (len(labels) > 15) + [f"earlier years, back to {every[-1][1].replace('FY', '')}"] * (len(every) > MOST_YEARS)
+        whose = registry.place(m["whose"]) if m.get("whose") not in (None, place.id) else None
+        said.append(f"<h3>{escape(str(m.get('label', name)))}</h3><p class=soft>{escape(str(m.get('definition', '')))}"
+                    + (f" These numbers are {escape(whose.name)}'s, not {escape(place.name)}'s." if whose else "")
+                    + f"</p><table><tr><th></th>{head}</tr>{body}</table>" + (f"<p class=soft>The folder also has {' and '.join(more)}.</p>" if more else ""))
+        for note in s.notes:
+            if isinstance(note, dict) and note.get("place") == place.id and note.get("measure") == name:
+                about = ", ".join(filter(None, (note.get("category"), str(note.get("period", "")).replace("FY", ""))))
+                said.append(f"<p class=note><b>{escape(about)}.</b> {escape(str(note.get('note', '')))}</p>")
+    return said

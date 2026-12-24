@@ -44,6 +44,8 @@ def kind(path: Path) -> str:
         return "json"
     if re.match(rb"(?is)<(!doctype html|html|head|\?xml[^>]*\?>\s*<!doctype html)", text) or b"<html" in start.lower():
         return "html"
+    if re.match(rb"<\?xml|<[A-Za-z][\w:-]*[\s/>]", text):
+        return "xml"
     return "binary" if b"\x00" in start else "text"
 
 
@@ -118,6 +120,8 @@ def text(path: Path) -> str:
         raw = re.sub(r"[ \t\r\n]+(?=<)", " ", raw)
         raw = re.sub(r"(?i)<(br|/p|/div|/tr|/li|/h\d|/table)\b[^>]*>", "\n", raw)
         return html.unescape(re.sub(r"<[^>]+>", "", raw))
+    if what == "xml":
+        return html.unescape(re.sub(r"(?s)<!--.*?-->|<[^>]+>", " ", re.sub(r"(?s)<!\[CDATA\[(.*?)\]\]>", r"\1", raw)))
     if what in ("text", "json"):
         return raw
     raise CannotRead(f"This is {'an old Office file' if what == 'old office' else 'a kind of file'} the checker can't read")

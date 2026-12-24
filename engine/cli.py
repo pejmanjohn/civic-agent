@@ -14,7 +14,11 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(prog="civic", description="Find, add and check official records for any government in the United States.")
+    parser = argparse.ArgumentParser(
+        prog="civic", formatter_class=argparse.RawDescriptionHelpFormatter,
+        description="Find, add and check official records for any government in the United States.",
+        epilog="Start with: ./civic show \"your town\"\n\nshow asks civic.sh and GitHub's public list, with no sign-in. open, links and verify <number> ask GitHub.\n"
+               "check --online and report open the official documents. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
     sub = parser.add_subparsers(dest="command", metavar="command")
 
     def add(name, run, help, *places, **more):
@@ -27,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
 
     yes = {"action": "store_true"}
     one = ("name", {"help": "such as id/boise/budget"})
-    add("ready", ready, "is this computer set up, and how to fix it if not")
+    add("ready", ready, "is this computer set up, and how to fix it if not", send={**yes, "help": "also what you need to send your work to GitHub"})
     add("find", find, "which place is meant", ("text", {"nargs": "+"}), json=yes)
     add("show", show, "what a place has, what is missing, who is working on it, what would help most", ("text", {"nargs": "+"}), json=yes)
     add("new", new, "start a folder with the questions to answer", one,
@@ -78,7 +82,7 @@ def _place(words):
     rivals = [p for p in found[1:] if p.name == found[0].name and p.state != found[0].state]
     if rivals and found[0].id != text.strip("/"):
         _list(found)
-        _stop("\nMore than one place has that name. Use the address on the left.")
+        _stop(f"\nMore than one place has that name. Ask which one, and use the address on the left, such as: ./civic show {found[0].id}")
         return None
     if len(found) > 1 and not exact:
         print(f"Taking \"{text}\" to mean {found[0].id}. Others: {', '.join(p.id for p in found[1:4])}\n")
@@ -146,7 +150,7 @@ def check(args):
         names, before = rules.scope(rules.changed())
         folders, missing = _folders(names) if names else ([], [])
         if not names and not before:
-            print("This branch changes no source folder.")
+            print("This branch changes no source folder yet. Start one with: ./civic new <place>/<record>")
             return 0
     elif args.names:
         folders, missing = _folders(args.names)
@@ -170,7 +174,9 @@ def check(args):
         if before:
             print("THIS BRANCH")
             _findings(before)
-        _say(results, args.online, bool(args.names) and len(folders) < 4)
+        elif args.changed:
+            print("This branch changes one source folder and nothing else.")
+        _say(results, args.online, bool(args.names or args.changed) and len(folders) < 4)
     return 1 if before or any(r.fixes for r in results) else 0
 
 
@@ -202,8 +208,12 @@ def _say(results, online, full):
         name = results[0].id
         if bad:
             print(f"Fix these, then run again: ./civic check{' --online' * online} {name}")
+        elif not results[0].figures and results[0].source and not results[0].source.entries:
+            print(f"A link is enough. Next: ./civic ready --send, then commit places/{name}/ and open a pull request.")
+        elif online:
+            print(f"Next: ./civic preview {name.rpartition('/')[0]}")
         else:
-            print(f"Next: ./civic {'report' if online else 'check --online'} {name}")
+            print(f"Next: ./civic check --online {name}")
 
 
 def report(args):
@@ -221,6 +231,9 @@ def report(args):
         seen = online.kept(result) or online.check(result)
     d = page.data(result, seen)
     print(json.dumps(page.for_workflow(d), indent=2, ensure_ascii=False) if args.json else page.text(d))
+    if not args.json:
+        print("\nNext: put this in the pull request, say what the person checked, and mark it ready. To see if this computer can send it: ./civic ready --send"
+              if d["ok"] else f"\nNext: ./civic check {d['source']}", file=sys.stderr)
     return 0 if d["ok"] else 1
 
 
@@ -242,6 +255,7 @@ def fingerprint(args):
         for block in iter(lambda: stream.read(1 << 20), b""):
             digest.update(block)
     print(digest.hexdigest())
+    print('Next: put this in proof.json, as the document\'s "sha256".', file=sys.stderr)
     return 0
 
 
@@ -252,6 +266,9 @@ def preview(args):
         return 2
     path = page.write(place)
     print(f"Wrote {path}")
+    mine = page.newest(place)
+    print(f"Next: show it to the person. Then have them read a few things from the document: ./civic verify {mine}" if mine else
+          f"Next: ./civic show {place.id}")
     if not args.quiet:
         import webbrowser
         webbrowser.open(path.as_uri())
@@ -262,7 +279,7 @@ def open_pulls(args):
     from engine import github
     found = github.pulls()
     if found is None:
-        return _stop("GitHub didn't answer. Try again in a few minutes.")
+        return _stop(github.silent())
     looked = github.second_looks()
     for pull in found:
         pull["second_look"] = pull["number"] in looked
@@ -305,16 +322,18 @@ def ready(args):
         good = good and (ok or not needed)
         print(f"{'ok     ' if ok else 'MISSING' if needed else 'no     '}  {what}" + (f"\n         {fix}" if not ok else ""))
 
-    version = ".".join(map(str, sys.version_info[:3]))
-    line(sys.version_info >= (3, 9), f"Python {version}", f"Python 3.9 or newer is needed. {install} python3")
-    git = shutil.which("git")
-    line(bool(git), "Git", "xcode-select --install" if mac else f"{install} git")
-    gh = shutil.which("gh")
-    line(bool(gh), "GitHub's command, gh, for sending your work", f"{install} gh, or see https://cli.github.com")
-    if gh:
-        signed = subprocess.run([gh, "auth", "status"], capture_output=True).returncode == 0
+    line(sys.version_info >= (3, 9), f"Python {'.'.join(map(str, sys.version_info[:3]))}", f"Python 3.9 or newer is needed. {install} python3")
+    line(bool(shutil.which("git")), "Git", "xcode-select --install" if mac else f"{install} git")
+    line(bool(shutil.which("pdftotext")), "pdftotext, for looking inside PDFs",
+         f"{install} {'poppler' if mac else 'poppler-utils'}. You can carry on without it. GitHub will check these pages.", needed=False)
+    if args.send:
+        gh = shutil.which("gh")
+        line(bool(gh), "GitHub's command, gh", f"{install} gh, or see https://cli.github.com")
+        signed = bool(gh) and subprocess.run([gh, "auth", "status"], capture_output=True).returncode == 0
         line(signed, "Signed in to GitHub", "gh auth login. A free account is enough: https://github.com/signup")
-    pdf = shutil.which("pdftotext")
-    line(bool(pdf), "pdftotext, for looking inside PDFs", f"{install} {'poppler' if mac else 'poppler-utils'}. You can carry on without it. GitHub will check these pages.", needed=False)
-    print("\nReady. Next: ./civic find \"your town\"" if good else "\nFix what is missing, then run ./civic ready again.")
+        after = "Next: commit your folder, push it to your fork, and open a pull request."
+    else:
+        print("\nNeeded later, only to send your work: a free GitHub account. When you get there: ./civic ready --send")
+        after = 'Next: ./civic show "your town"'
+    print(f"\nReady. {after}" if good else f"\nFix what is missing, then run: ./civic ready{' --send' * args.send}")
     return 0 if good else 1

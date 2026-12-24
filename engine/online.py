@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
 
-from engine import documents, download, proof, records, registry, source
+from engine import documents, download, entries, proof, records, registry, source
 from engine.check import Finding, Result, _hosts_of, _is_official, _number
 
 THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
@@ -29,7 +29,8 @@ MEANS = {"enacted_budget": "approved", "proposed_budget": "proposed", "filed_act
 def check(result: Result) -> dict:
     """Add what the documents say to the result's findings. Returns the evidence for the report."""
     s = result.source
-    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0}
+    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0,
+                "entries": {"read": 0, "looked": 0, "found": 0, "rolls": 0, "sided": 0, "lines": {}}}
     if s is None:
         return evidence
     file = source.shown(s.folder / "proof.json")
@@ -54,8 +55,10 @@ def check(result: Result) -> dict:
         for spec in _replays(s.proof):
             if spec.get("doc") in paths:
                 _replay(spec, paths[spec["doc"]], Path(folder), result, say, evidence)
-        _entries(s, paths, say)
+        if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
+            _entries(s, paths, say, evidence["entries"])
         _linked(s, docs, Path(folder), evidence)
+    say.close()
     result.findings.sort(key=lambda f: f.level != "fix")
     _keep(result, evidence)
     return evidence
@@ -65,12 +68,18 @@ class _Sayer:
     def __init__(self, result, file, path):
         self.result, self.file, self.path, self.count = result, file, path, {}
 
-    def __call__(self, level, rule, line, says, do):
-        self.count[rule] = self.count.get(rule, 0) + 1
-        if self.count[rule] <= 8:
+    def __call__(self, level, rule, line, says, do, file=None):
+        self.count.setdefault((level, rule), []).append(None)
+        if len(self.count[level, rule]) <= 8:
             if isinstance(line, str):
                 line = source.line_of(self.path, line)
-            self.result.findings.append(Finding(level, "online-" + rule, self.file, line, says, do))
+            self.count[level, rule][-1] = Finding(level, "online-" + rule, file or self.file, line, says, do)
+            self.result.findings.append(self.count[level, rule][-1])
+
+    def close(self):
+        for said in self.count.values():
+            if len(said) > 8:
+                said[0].says += f" ({len(said) - 8:,} more like this.)"
 
 
 def _open(doc, folder):
@@ -82,6 +91,9 @@ def _open(doc, folder):
     try:
         got = download.fetch(doc["url"], folder)
     except download.CouldNotOpen as error:
+        if "error 405" in str(error):
+            return _archived(doc, folder, wanted) or (None, "look", f"{BY_HAND}. This address only answers a program that sends it a question.",
+                                                      "Ask somebody for a second look. They run extract.py, which holds the question, and compare.")
         return _archived(doc, folder, wanted) or (None, "look", f"{COULD_NOT}. {_sentence(error)}",
                                                   "A person has to open it and look. Some city websites refuse computers.")
     except download.TooLarge as error:
@@ -123,7 +135,7 @@ def _archived(doc, folder, wanted):
 
 def _sentence(error):
     text = str(error)
-    return text[:1].upper() + text[1:] + "."
+    return (text if "." in text.split(" ")[0] else text[:1].upper() + text[1:]) + "."
 
 
 def _link(url, folder, say, evidence):
@@ -404,10 +416,11 @@ def _replay(spec, path, folder, result, say, evidence):
         say("look", "replay", line, f"{BY_HAND}. {error}.", SECOND_LOOK)
         return
     covered = {(k[1], k[2], k[3]) for k in theirs}
-    ours = {(k[0], k[1], k[2], k[4]): v for k, v in result.values.items()}
-    if not ours:    # The check doesn't hold a national file's rows, so read the ones this table covers again.
+    # A measure can hold rows from several documents. This table only speaks for its own.
+    ours = {(k[0], k[1], k[2], k[4]): v[:3] for k, v in result.values.items() if v[3] in ("", str(spec["doc"]))}
+    if not result.values:    # The check doesn't hold a national file's rows, so read the ones this table covers again.
         ours = {(r["place"], r["measure"], r["category"], r["period"]): (r["value"], r.line, r["status"])
-                for r in source.rows(s.folder, s.meta) if (r["measure"], r["category"], r["period"]) in covered}
+                for r in source.rows(s.folder, s.meta) if (r["measure"], r["category"], r["period"]) in covered and r["doc"] in ("", str(spec["doc"]))}
     at = source.shown(s.folder / "figures.csv")
     wrong = []
     for key, (value, number, _) in ours.items():
@@ -425,7 +438,8 @@ def _replay(spec, path, folder, result, say, evidence):
         result.findings.append(Finding("fix", "online-replay", at, number, says, do))
     if len(wrong) > 8:
         result.findings.append(Finding("fix", "online-replay", at, None, f"{len(wrong) - 8:,} more rows don't match the official file.", "Fix how the file was read, then make figures.csv again."))
-    left = [k for k in theirs if k not in ours]
+    others = {(k[0], k[1], k[2], k[4]) for k in result.values}
+    left = [k for k in theirs if k not in ours and k not in others]
     if left:
         say("look", "replay-left", line, f"The official file has {len(left):,} numbers that aren't in figures.csv, such as {left[0][0]}, {left[0][3]}.", 'Add them, or say why in "leaves_out".')
     if unknown:
@@ -435,26 +449,120 @@ def _replay(spec, path, folder, result, say, evidence):
 
 # Dated items
 
-def _entries(s, paths, say):
-    told = {}
-    for row in s.entries[:400]:
+def _entries(s, paths, say, seen):
+    """Look for each item's names and numbers on the page it points to."""
+    unread = set()
+    for row in s.entries:
         path = paths.get(row["doc"])
-        if not path:
+        if not path or path in unread:
             continue
-        if path not in told:
-            try:
-                told[path] = _squeeze(documents.text(path))
-            except documents.CannotRead as error:
-                told[path] = None
-                say("look", "unread", f'"{row["doc"]}"', f"{BY_HAND}. {error}, so its entries weren't looked for.", SECOND_LOOK)
-        words = told[path]
-        if words is None:
+        try:
+            text = _entry_text(path, entries.page(row["where"]))
+        except documents.CannotRead as error:
+            unread.add(path)
+            say("look", "unread", f'"{row["doc"]}"', f"{BY_HAND}. {error}, so its entries weren't looked for.", SECOND_LOOK)
             continue
-        looked = [row["text"]] if row["record"] == "officials" else [row["id"], row["title"]]
-        if not any(w and _squeeze(w) in words for w in looked):
-            level = "fix" if row["record"] == "officials" else "look"
-            say(level, "entry", None, f"entries.csv, line {row.line}: the document {row['doc']} doesn't have these words in it.",
-                "Copy the name or title as the document prints it.")
+        except documents.NotThere as error:
+            say("fix", "entry", row.line, f"{error}, and this entry says \"{row['where']}\".", "Say where in the document it is.", row.file)
+            continue
+        seen["read"] += 1
+        if row["record"] == "officials":
+            _seat(row, text, say, seen)
+        else:
+            _item(row, text, path, say, seen)
+
+
+def _entry_text(path, number):
+    """The page an entry points to and the start of the next one, because a list of names can run over."""
+    if documents.kind(path) != "pdf" or not number:
+        return documents.text(path)
+    text = documents.page(path, number)
+    if len(_squeeze(text)) < 20:
+        raise documents.CannotRead(f"Page {number} is a picture")
+    return text + "\n" + _try_page(path, number + 1)[:1500]
+
+
+def _has(words, text):
+    return f" {_squeeze(words)} " in f" {text} "
+
+
+def _seat(row, text, say, seen):
+    """The name of the person in this office, or a word that says the seat is empty."""
+    words, plain = entries.name_words(row["text"]), _squeeze(text).split()
+    if words in (["vacant"], ["empty"]):
+        about = "" if entries.page(row["where"]) else row["where"]
+        found = any(re.match("vacan|empty|unfilled", w) for w in plain) and (not about or _has(about, " ".join(plain)))
+    else:
+        near = (plain[max(0, n - 8):n + 9] for n, w in enumerate(plain) if words and w == words[-1])
+        found = any(set(words) <= set(around) for around in near)
+    seen["looked"] += 1
+    seen["found"] += found
+    if not found:
+        say("fix", "entry", row.line, f"{row['doc']} doesn't have \"{row['text']}\" in it.", "Copy the name as the document prints it.", row.file)
+
+
+def _item(row, text, path, say, seen):
+    number = entries.page(row["where"])
+    spot = f"page {number} of {row['doc']}" if number else row["doc"]
+    vote = entries.vote(row["text"])
+    names = [(side, name) for side, listed in (vote.names if vote else {}).items() for name in listed]
+    start, end = _tally(vote, names, text) if vote else (0, 0)
+    around = _squeeze(text[max(0, start - 600):end + 1500] if end else text)
+    whole = _squeeze(text)
+    missing = [name for _, name in names if not _has(name, around)]
+    asked = [*entries.bills(row["title"]), *entries.numbers(row["text"])]
+    gone = [words for words in asked if not _has(words, whole)]
+    if vote and not end:
+        gone.insert(0, f"{vote.yes} to {vote.no}")
+    seen["looked"] += len(names) + len(asked) + bool(vote)
+    seen["found"] += len(names) - len(missing) + len(asked) - len(gone) + bool(vote)
+    seen["lines"][row["id"]] = " ".join(text[text.rfind("\n", 0, start) + 1:text.find("\n", end) if "\n" in text[end:] else None].split())[:200] if end else ""
+    if names:
+        seen["rolls"] += 1
+        wrong = _sides(vote, text[end:end + 2000]) if end else None
+        seen["sided"] += wrong is not None
+        for name, side, there in wrong or ():
+            say("fix", "side", row.line, f"This entry puts {name} under \"{side}\", and {spot} has them under \"{there}\".", "Read the vote again.", row.file)
+    if vote and not end and number and documents.kind(path) == "pdf":
+        other = next((n for n in (number - 1, number + 1, number - 2, number + 2) if n > 0 and any(_tally(vote, names, _try_page(path, n)))), None)
+        if other:
+            say("look", "entry", row.line, f"{vote.yes} to {vote.no} isn't on page {number} of {row['doc']}. It is on page {other}.",
+                f"Write page {other}, if that is this vote. Pages count from the first page of the file.", row.file)
+            return
+    if missing:
+        level = "fix" if len(missing) < len(names) else "look"
+        say(level, "entry", row.line, f"Not beside this vote on {spot}: {', '.join(missing)}.", "Read the list of names again, and spell each as the document does.", row.file)
+    if gone:
+        level = "fix" if vote and not end and entries.TALLY.search(text) and not missing and names else "look"
+        say(level, "entry", row.line, f"Looked on {spot} for {', '.join(gone)}, and didn't find {'it' if len(gone) == 1 else 'them'}.", "Read it again. If the document says it another way, a reviewer has to look.", row.file)
+    if not vote and not asked:
+        seen["looked"] += 1
+        found = any(w and _has(w, whole) for w in (row["id"], row["title"]))
+        seen["found"] += found
+        if not found:
+            say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "If the title is in your own words, that's fine. A reviewer has to read it.", row.file)
+
+
+def _tally(vote, names, text):
+    """Where the document prints this vote's count: the one with the most of its names around it."""
+    count = rf"(?<![\d.,-]){vote.yes}(?![\d]|[.,]\d)[^\d]{{1,60}}{vote.no}(?![\d]|[.,]\d)"
+    labeled = rf"(?i:{entries.SIDES['yes']})\W{{0,20}}{vote.yes}\b.{{1,900}}?\b(?i:{entries.SIDES['no']})\W{{0,20}}{vote.no}\b"
+    spots = [m.span() for pattern in (count, labeled) for m in re.finditer(pattern, text, re.S)]
+    near = lambda spot: sum(_has(name, _squeeze(text[max(0, spot[0] - 600):spot[1] + 1500])) for _, name in names)
+    return max(spots, key=near, default=(0, 0))
+
+
+def _sides(vote, text):
+    """Names the document puts on another side: [(name, ours, theirs)], or None when it has no list for each side."""
+    lists = {}
+    for side, said in entries.sections(text):
+        if side in lists:
+            break
+        lists[side] = _squeeze(re.split(r"\n\s*\n", said)[0])
+    if not {"yes", "no"} <= lists.keys():
+        return None
+    under = {name: [there for there, said in lists.items() if _has(name, said)] for listed in vote.names.values() for name in listed}
+    return [(name, side, under[name][0]) for side, listed in vote.names.items() for name in listed if under[name] and side not in under[name]]
 
 
 def _linked(s, docs, folder, evidence):
@@ -478,7 +586,7 @@ def _linked(s, docs, folder, evidence):
 # What the report shows later
 
 def _mark(folder):
-    digest = hashlib.sha256()
+    digest = hashlib.sha256(b"2")
     for name in ("proof.json", "figures.csv", "figures.csv.gz", "entries.csv"):
         path = folder / name
         digest.update(name.encode() + (path.read_bytes() if path.is_file() else b""))

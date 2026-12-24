@@ -30,7 +30,7 @@ def judge(sent: dict) -> tuple[str, str]:
 def run(write: bool) -> int:
     found = github.links()
     if found is None:
-        print("GitHub didn't answer. Try again in a few minutes.")
+        print(github.silent())
         return 2
     made = 0
     for sent in found:

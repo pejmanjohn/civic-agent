@@ -67,8 +67,29 @@ def inside(place_id: str) -> list[Place]:
         return []
     around = set(here.counties) or {place_id}
     found = [p for p in places(here.state).values()
-             if p.id != place_id and p.active and (p.id in around or around.intersection(p.counties))]
+             if p.id != place_id and p.active and (p.id in around or around.intersection(p.counties) or _shares_name(here, p))]
     return sorted(found, key=lambda p: (-(p.population or 0), p.id))
+
+
+def _shares_name(a, b):
+    """San Francisco has no county government, so nothing but the name ties its schools and its housing authority to it."""
+    if a.counties or b.counties or "county" in (a.kind, b.kind):
+        return False
+    one, two = slug(a.name), slug(b.name)
+    return any(re.search(rf"(?:^|-of-){re.escape(core)}(?:-|$)", whole) for core, whole in ((_core(one), two), (_core(two), one)) if len(core) > 2)
+
+
+@lru_cache(maxsize=1)
+def nicknames() -> dict[str, tuple[str, ...]]:
+    """Other names people use, such as HISD, from registry/nicknames.tsv."""
+    path = FOLDER / "nicknames.tsv"
+    found = {}
+    if path.is_file():
+        with path.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                if row.get("name") and place(row.get("place") or ""):
+                    found.setdefault(slug(row["name"]), []).append(row["place"])
+    return {name: tuple(ids) for name, ids in found.items()}
 
 
 def find(text: str, limit: int = 8) -> list[Place]:
@@ -77,6 +98,8 @@ def find(text: str, limit: int = 8) -> list[Place]:
     if exact:
         return [exact]
     said = slug(text)
+    if said in nicknames():
+        return [place(id) for id in nicknames()[said]][:limit]
     said = ALSO_CALLED.get(said, said)
     names = {slug(_rows(s)[0]["name"]): s for s in states() if s not in ("us", "tribes") and _rows(s)}
     readings = [(said, "")]
@@ -109,7 +132,7 @@ def find(text: str, limit: int = 8) -> list[Place]:
 
 ALSO_CALLED = {"nyc": "new-york-ny", "new-york-city": "new-york-ny", "la": "los-angeles-ca", "sf": "san-francisco-ca",
                "washington-dc": "dc", "usa": "us", "united-states": "us", "philly": "philadelphia-pa"}
-KINDS = {"school-district": "school", "public-schools": "school", "schools": "school", "county": "county",
+KINDS = {"school-district": "school", "public-schools": "school", "schools": "school", **dict.fromkeys(("isd", "usd", "cisd", "cusd", "sd"), "school"), "county": "county",
          "parish": "county", "township": "town", "town": "town", "district": "district", "city": "city"}
 RANK = {"state": 0, "country": 0, "city": 1, "county": 1, "town": 2, "tribe": 2, "school": 3, "district": 4}
 SHORT = {"saint": "st", "mount": "mt", "fort": "ft"}
@@ -139,6 +162,8 @@ def _score(words, kind, row, st):
         score = 100
     elif kind and kind == row["kind"] and _bare(want) in (_bare(address), _bare(name)):
         score = 95
+    elif kind == row["kind"] == "school" and _core(want) in (_core(address), _core(name)):
+        score = 92
     elif _bare(name) == want or _bare(address) == want:
         score = 80
     elif name.startswith(want + "-") or address.startswith(want + "-"):
@@ -150,6 +175,12 @@ def _score(words, kind, row, st):
     else:
         return 0
     return score - (0 if row["active"] != "N" else 30)
+
+
+def _core(name):
+    """'houston-isd' and 'houston-independent-school-district' are both 'houston'."""
+    return re.sub(r"(?:-(?:independent|unified|consolidated|community|public|city|county|town|central|union|elementary|area|regional|local|"
+                  r"schools?|district|corporation|system|isd|usd|cisd|cusd|sd|housing|authority|\d+))+$", "", name)
 
 
 def _bare(name):

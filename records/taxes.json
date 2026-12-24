@@ -48,6 +48,14 @@
       "unit": "usd",
       "basis": "filed_actual",
       "topic": "general"
+    },
+    "rate": {
+      "id": "rate",
+      "label": "Property tax rate",
+      "definition": "What this one government charges, as a percent of taxable value. That is the dollars for each $100. If yours is printed for each $1,000, divide it by 10.",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general"
     }
   },
   "look_for": [

@@ -29,7 +29,7 @@
       "id": "council-minutes",
       "name": "Minutes and votes",
       "question": "How did each member vote?",
-      "where_to_look": "Check approved minutes and the list of votes by name. Use the recording to identify the motion.",
+      "where_to_look": "Check approved minutes and the list of votes by name. Many towns post them in the agenda system, not with older minutes. A list marked unofficial isn't enough.",
       "misleads": "A vote to end debate can differ from the final vote. Count absences separately.",
       "who_has_it": [
         "country",

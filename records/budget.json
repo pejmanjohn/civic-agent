@@ -18,7 +18,7 @@
     "school",
     "tribe"
   ],
-  "where_to_look": "Find the signed budget and the vote adopting it. Check for later changes.",
+  "where_to_look": "Find the adopted budget and check for later changes. The vote adopting it is good to have, not needed. If you find it, write it in approved_by.",
   "usually": "The budget office posts a book and tables for each year.",
   "misleads": "A proposal can change before the vote. A project plan can cover several years.",
   "needs_care": false,
@@ -38,8 +38,8 @@
       "id": "adopted-budget",
       "name": "Adopted budget",
       "question": "What could each department spend?",
-      "where_to_look": "Find the signed spending law, the original department totals and later amendments.",
-      "misleads": "Money moved between accounts can appear twice in the grand total.",
+      "where_to_look": "Find the adopted book or spending law, the original department totals and later amendments.",
+      "misleads": "Many printed totals count money moved between funds twice. Use the total without it, if the book prints one. If not, leave same_as off and say so in leaves_out.",
       "who_has_it": [
         "country",
         "state",

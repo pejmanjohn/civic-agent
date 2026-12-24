@@ -55,7 +55,7 @@
       "name": "Test scores and graduation",
       "question": "What share of students graduated on time?",
       "where_to_look": "Read the state report card for one class, graduation year and diploma type.",
-      "misleads": "Students can change schools. Keep small groups hidden when the publisher does.",
+      "misleads": "The class of 2025 is the school year 2024-25. Students can change schools. Keep small groups hidden when the publisher does.",
       "who_has_it": [
         "country",
         "state",
