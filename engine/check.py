@@ -1139,47 +1139,81 @@ def published_entries(folder: Path) -> dict[str, dict]:
     return {row["id"]: row for row in source.parse_entries(raw, "entries.csv on main")} if raw else {}
 
 
-def _pieces(name: str, data) -> dict[str, str]:
-    """Every statement in one of the small files, under a name a reviewer can find it by."""
-    if name == "notes.json":
-        return {f"the note on {', '.join(str(n.get(k) or 'total') for k in ('place', 'measure', 'category', 'period'))}": f"{n.get('note')} ({n.get('kind')})"
-                for n in data or [] if isinstance(n, dict)}
-    found, stack = {}, [((), data or {})]
-    while stack:
-        path, value = stack.pop()
-        if isinstance(value, dict):
-            stack += [((*path, str(k)), v) for k, v in value.items()]
-        elif isinstance(value, list) and name == "proof.json":
-            ids = [str(v.get("id") or n) if isinstance(v, dict) else str(n) for n, v in enumerate(value)] if path == ("documents",) else None
-            if ids:
-                stack += [((*path, i), v) for i, v in zip(ids, value)]
-            else:
-                found.update({f"{path[0]}: {json.dumps(v, sort_keys=True, ensure_ascii=False)}": "" for v in value})
-        else:
-            found[", ".join(path)] = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+def _pieces(data, path=()) -> Counter:
+    """Every statement in one of the small files, with the exact path to it. A list counts as a bag of statements."""
+    found = Counter()
+    if isinstance(data, dict):
+        for key, value in data.items():
+            found += _pieces(value, (*path, str(key)))
+    elif isinstance(data, list):
+        for item in data:
+            found[(path, json.dumps(item, sort_keys=True, ensure_ascii=False))] += 1
+    else:
+        found[(path, data if isinstance(data, str) else json.dumps(data, ensure_ascii=False))] += 1
     return found
+
+
+def _named(name: str, data):
+    """Documents and notes under their own ids, so a changed one shows as changed."""
+    if name == "proof.json" and isinstance(data, dict) and isinstance(data.get("documents"), list):
+        ids = Counter(str(d.get("id")) for d in data["documents"] if isinstance(d, dict))
+        if all(isinstance(d, dict) for d in data["documents"]) and max(ids.values(), default=1) == 1:
+            return {**data, "documents": {str(d.get("id")): d for d in data["documents"]}}
+    if name == "notes.json":
+        found = {}
+        for note in data or []:
+            about = ", ".join(str(note.get(k) or "total") for k in ("place", "measure", "category", "period"))
+            found.setdefault("the note on " + about, []).append({k: note.get(k) for k in ("kind", "note")})
+        return found
+    return data or {}
 
 
 def rewritten(folder: Path, ours: source.Source, before: dict, now: dict) -> list[str]:
     """What else changes in a published folder: its words, its links, its proof, and how each figure is marked."""
     if not is_published(folder) or ours.id.startswith("us/"):
         return []
+
+    def quote(text):
+        text = str(text)
+        return "text with something private in it" if privacy.text_problem(text) else f'"{text}"'
+
     said = []
     for spot, name in ((2, "status"), (3, "last day covered"), (4, "document")):
         moved = [(k, row[spot], now[k][spot]) for k, row in before.items() if k in now and row[spot] != now[k][spot]]
         if moved:
             key, was, is_now = moved[0]
-            said.append(f"changes the {name} of {len(moved):,} figure{'s' * (len(moved) != 1)}, such as {', '.join(p or 'total' for p in key)}: "
-                        f"\"{was or 'none'}\" is now \"{is_now or 'none'}\".")
+            said.append(f"changes the {name} of {len(moved):,} figure{'s' * (len(moved) != 1)}, such as {quote(', '.join(p or 'total' for p in key))}: "
+                        f"{quote(was or 'none')} is now {quote(is_now or 'none')}.")
     for name, data in (("source.json", ours.meta), ("notes.json", ours.notes), ("proof.json", ours.proof)):
         raw = _git("show", f"{base()}:places/{ours.id}/{name}")
-        old, new = _pieces(name, json.loads(raw) if raw else None), _pieces(name, data)
-        for what, was in old.items():
-            if what in ("retrieved", "next") or new.get(what) == was:
+        was, new = _named(name, json.loads(raw) if raw else None), _named(name, data)
+        held = {path[:2] for path, _ in _pieces(was)}
+        gone, added = _pieces(was) - _pieces(new), _pieces(new) - _pieces(was)
+        for path, text in gone:
+            if path in (("retrieved",), ("next",)) or path[0] == "not_private":
                 continue
-            said.append(f"changes {what} in {name}: \"{was}\" is now \"{new[what]}\"." if what in new
-                        else f"takes this out of {name}: {what}{': ' * bool(was)}{was}.")
+            what = quote(", ".join(path))
+            other = next((t for q, t in added if q == path), None) if path[0] not in ("totals", "checks", "replay") else None
+            if other is None:
+                said.append(f"takes this out of {name}: {what}, {quote(text)}.")
+            else:
+                added.pop((path, other))
+                said.append(f"changes {what} in {name}: {quote(text)} is now {quote(other)}.")
+        for path, text in added:
+            if path[0] == "not_private":
+                said.append(f"clears a name as not private in {name}.")
+            elif _about_the_old(name, path, held, before):
+                said.append(f"adds {quote(', '.join(path))} to {name}: {quote(text)}.")
     return said
+
+
+def _about_the_old(name, path, held, before) -> bool:
+    """A new year brings its own measures, documents, proof and notes. This is something new about what was already there."""
+    if name == "notes.json":
+        return any(path[0] == "the note on " + ", ".join(p or "total" for p in (k[0], k[1], k[2], k[4])) for k in before)
+    if len(path) > 1:
+        return path[:2] in held
+    return name == "source.json" and path[0] not in ("retrieved", "next")
 
 
 def changed() -> list[str]:

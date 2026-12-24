@@ -4,6 +4,8 @@
 
 Each file starts with a question for a resident. Its `look_for` list describes the documents that could answer it. Read `who_has_it` as a starting point. A school board may hold its own votes while a county counts the ballots. For a small district start with people in office, meetings, spending, taxes, services and audits.
 
+[First](first.json) is the short list: what to look for before anything else in a county, a city, a school district or a water district, and where it usually is. `./civic show` reads it. If your state does it differently, tell us.
+
 Use [topics](topics.json) to connect related questions. A police budget and a crime report both concern safety. Their numbers answer different questions.
 
 ## Comparing figures

@@ -507,19 +507,44 @@ class Published(Case):
         self.assertIn("This takes out an item that is already published", said)
         self.assertEqual([c["entry"] for c in result.changes], ["vote-1", "vote-2"])
 
+    def said(self, **files):
+        return "\n".join(c["says"] for c in self.check(**files).changes)
+
     def test_words_links_and_proof_that_change(self):
         self.assertEqual(self.check().changes, [])
         self.meta["measures"]["approved"]["label"] = "What it spent"
         self.meta["covers"] = "Everything the city does."
         self.meta["retrieved"] = "2026-12-24"
-        self.row("Police")[6] = "estimate"
+        self.row("Police")[6] = "estimated"
         self.proof["checks"].pop()
         self.publish(b"another document", "https://www.cityofboise.org/other.pdf")
-        said = "\n".join(c["says"] for c in self.check().changes)
-        for words in ("changes the status of 1 figure, such as id/boise, approved, Police", '"final" is now "estimate"', "changes measures, approved, label in source.json",
-                      'is now "What it spent"', "changes covers in source.json", "takes this out of proof.json: checks", "changes documents, book, url in proof.json"):
+        said = self.said()
+        for words in ('changes the status of 1 figure, such as "id/boise, approved, Police', '"final" is now "estimated"', 'changes "measures, approved, label" in source.json',
+                      'is now "What it spent"', 'changes "covers" in source.json', 'takes this out of proof.json: "checks"', 'changes "documents, book, url" in proof.json'):
             self.assertIn(words, said)
         self.assertNotIn("retrieved", said)
+
+    def test_something_new_about_what_is_already_there(self):
+        self.meta["measures"]["approved"]["whose"] = "id/ada-county"
+        self.meta["beside"] = "It stands beside the yearly filing."
+        self.proof["documents"][0]["official"] = "The city links to it."
+        self.meta["not_private"] = {"Robert Johnson": "a park"}
+        note = {"place": "id/boise", "measure": "approved", "category": "Police", "period": "FY2027", "kind": "other", "note": "It includes animal control."}
+        said = self.said(**{"notes.json": [note, {**note, "note": "It leaves out dispatch."}]})
+        for words in ('adds "measures, approved, whose" to source.json: "id/ada-county"', 'adds "beside" to source.json', 'adds "documents, book, official" to proof.json',
+                      "clears a name as not private in source.json.", "It includes animal control.", "It leaves out dispatch."):
+            self.assertIn(words, said)
+        self.assertNotIn("Robert", said)
+
+    def test_two_names_that_join_into_one(self):
+        self.assertNotEqual(check._pieces({"a, b": {"c": "x"}}), check._pieces({"a": {"b, c": "x"}}))
+        self.assertEqual(sum((check._pieces([1, 1]) - check._pieces([1])).values()), 1)
+
+    def test_a_private_name_is_not_repeated(self):
+        self.meta["covers"] = "Sued by Robert Johnson."
+        said = self.said()
+        self.assertIn('changes "covers" in source.json', said)
+        self.assertNotIn("Robert", said)
 
     def test_new_years_are_free(self):
         for c in ("", "Library"):

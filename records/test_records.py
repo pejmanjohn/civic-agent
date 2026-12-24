@@ -35,7 +35,7 @@ class Records(unittest.TestCase):
         self.assertEqual([q["question"] for q in questions],
                          ["Who decided?", "What did it cost?", "What came of it?"])
         self.assertEqual([k for q in questions for k in q["records"]], list(DOCUMENTS)[:-1])
-        self.assertEqual({p.stem for p in ROOT.glob("*.json")}, set(DOCUMENTS) | {"questions", "topics"})
+        self.assertEqual({p.stem for p in ROOT.glob("*.json")}, set(DOCUMENTS) | {"questions", "topics", "first"})
         for q in questions:
             self.assertEqual(len(q["records"]), 4)
             for k in q["records"]:
@@ -49,6 +49,20 @@ class Records(unittest.TestCase):
                 self.assertEqual(applies, list(DOCUMENTS)[:-1])
             self.assertEqual(applies[:2], ["officials", "meetings"])
             self.assertIn("spending" if kind == "district" else "budget", applies[:5])
+
+    def test_what_to_look_for_first(self):
+        first = load("first")
+        self.assertEqual(set(first["kinds"]), KINDS - {"country"})
+        groups = [*first["kinds"].items(), *(("school" if k == "Colleges" else "district", v) for k, v in first["does"].items())]
+        for kind, items in groups:
+            for x in items:
+                r = load(x["record"])
+                self.assertIn(kind, r["who_has_it"], x["asks"])
+                if "document" in x:
+                    self.assertIn(x["document"], DOCUMENTS[x["record"]].split())
+                self.assertRegex(x["asks"], r"^[^?\n]+\?$")
+                self.assertNotRegex(x["asks"] + x["look"], JARGON)
+                self.assertLessEqual(len(x["look"]), 180)
 
     def test_plain_questions_and_documents(self):
         seen = []

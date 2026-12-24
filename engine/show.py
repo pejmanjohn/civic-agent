@@ -264,7 +264,7 @@ def _statewide(place, state, found, missing) -> dict | None:
 
 
 def help_most(place, found, taken=()) -> list[dict]:
-    """The one or two sources to add first. A state's file for everybody comes before a local one."""
+    """The two or three sources to add first. A state's file for everybody comes before a local one."""
     ideas = []
     state = registry.place(place.state)
     missing = [r for r in found if found[r].own != "loaded" and not found[r].inside and not found[r].elsewhere]
@@ -272,13 +272,12 @@ def help_most(place, found, taken=()) -> list[dict]:
         idea = _statewide(place, state, found, missing)
         if idea and idea["source"] not in taken:
             ideas.append(idea)
-    order = ("audits", "spending", "officials", "meetings") if place.kind == "district" else ("budget", "officials", "laws", "spending", "meetings", "audits", "elections")
-    for record in order:
-        if len(ideas) >= 2:
+    for start in records.first(place.kind, does(place)):
+        name = f"{place.id}/{start['record']}"
+        if len(ideas) >= 3:
             break
-        if record in found and found[record].own != "loaded" and not any(i["source"] == f"{place.id}/{record}" for i in ideas) and f"{place.id}/{record}" not in taken:
-            opens = records.questions(record, place.name)
-            ideas.append({"source": f"{place.id}/{record}", "record": record, "url": "", "why": (f'It would answer "{opens[0]}"' if opens else records.NAMES[record])})
+        if start["record"] in missing and name not in taken and not any(i["source"] == name for i in ideas):
+            ideas.append({"source": name, "record": start["record"], "url": "", "why": f"{start['asks'].format(place=place.name)} {start['look']}"})
     return ideas
 
 
@@ -337,6 +336,7 @@ def about_record(place, record) -> str:
     lines += [f"Being worked on: {p['source']}, by {p['by']}. {p['url']}" for p in pulls[:3]]
     lines += ["", "What it can answer"] + [f"  {q}" for q in records.questions(record, place.name)]
     lines += ["", f"Where to look: {kind.get('where_to_look', '')}", f"What misleads: {kind.get('misleads', '')}"]
+    lines += [f"  In a government like this one: {s['asks'].format(place=place.name)} {s['look']}" for s in records.first(place.kind, does(place)) if s["record"] == record]
     lines += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])]
     nearby_leads = leads(place, [record], 4)
     if nearby_leads:

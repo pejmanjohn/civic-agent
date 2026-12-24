@@ -1,0 +1,93 @@
+{
+ "kinds": {
+  "state": [
+   {"record": "budget", "document": "adopted-budget", "asks": "Where does {place} plan to spend its money?", "look": "The budget act the governor signed, by agency. The budget office or the legislature's fiscal office posts tables."},
+   {"record": "taxes", "document": "tax-rates", "asks": "What property tax rate does every city, county and school district in {place} charge?", "look": "The revenue department or comptroller often prints one table for all of them. It fills a square for hundreds of places."},
+   {"record": "spending", "document": "annual-filing", "asks": "What did every city and county in {place} spend?", "look": "The state auditor or comptroller collects a yearly report from each one. Look for the whole table, not one report at a time."},
+   {"record": "results", "document": "graduation", "asks": "How are students doing in every district in {place}?", "look": "The education department's yearly download. Use graduation rates or test results, with the state's own district numbers."},
+   {"record": "laws", "document": "legislation", "asks": "How did my legislator vote?", "look": "The legislature's site has roll calls. Many have a download or an API."},
+   {"record": "elections", "document": "results-at-polls", "asks": "Who won, and how many people voted, in every county?", "look": "The secretary of state or elections board certifies one file for the whole state."},
+   {"record": "audits", "document": "findings", "asks": "What problems did the state auditor find?", "look": "The state auditor's list of reports, with the date and the finding."}
+  ],
+  "county": [
+   {"record": "budget", "document": "adopted-budget", "asks": "How much goes to the sheriff, the jail, roads and health?", "look": "The adopted budget by department. Commissioners, supervisors or a county court pass it."},
+   {"record": "taxes", "document": "tax-rates", "asks": "Who gets the money from a property tax bill in {place}?", "look": "The assessor, treasurer, auditor or clerk prints a yearly table with the rate of every city, school and special district in the county. It can fill a square for all of them."},
+   {"record": "elections", "document": "results-at-polls", "asks": "How did each part of {place} vote?", "look": "The county clerk or elections office certifies results by precinct."},
+   {"record": "lawsuits", "document": "courts", "asks": "How many people are in jail in {place}, and how long do they wait for a trial?", "look": "The sheriff or jail posts a population report. Use the totals. Never copy a list of people in custody."},
+   {"record": "laws", "document": "council-minutes", "asks": "How did each commissioner vote?", "look": "The minutes list each motion and how each member voted. Start with the vote on the budget."},
+   {"record": "results", "document": "health", "asks": "What did the health department find?", "look": "The health department's yearly report, or its inspection totals."},
+   {"record": "audits", "document": "findings", "asks": "What did the auditors tell {place} to fix?", "look": "The yearly audit, on the county's site or the state auditor's."}
+  ],
+  "city": [
+   {"record": "budget", "document": "adopted-budget", "asks": "What will {place} spend on police, fire, parks and streets next year?", "look": "The adopted budget by department, usually a book on the finance page."},
+   {"record": "laws", "document": "council-minutes", "asks": "How did each council member vote?", "look": "The minutes list each motion and how each member voted. Start with the vote on the budget."},
+   {"record": "results", "document": "response", "asks": "How long does it take for help to arrive?", "look": "The police or fire department's yearly report, or the city's performance page."},
+   {"record": "taxes", "document": "fees", "asks": "What does a household in {place} pay for water, sewer and trash?", "look": "The fee schedule the council adopts each year."},
+   {"record": "services", "document": "permits", "asks": "How many new homes were approved?", "look": "The building department's monthly or yearly permit report."},
+   {"record": "officials", "document": "officeholders", "asks": "Who represents me, and when does their term end?", "look": "The council page and the clerk's list of terms. Only what they hold office for."},
+   {"record": "audits", "document": "findings", "asks": "What did the auditors tell {place} to fix?", "look": "The yearly audit, on the city's site or the state auditor's."}
+  ],
+  "town": [
+   {"record": "budget", "document": "adopted-budget", "asks": "What did {place} agree to spend this year?", "look": "The budget voters or the board approved. In a small town it is often in the town report or the minutes."},
+   {"record": "officials", "document": "officeholders", "asks": "Who runs {place}?", "look": "The town's page of boards and officers, with their terms."},
+   {"record": "laws", "document": "council-minutes", "asks": "What did the town meeting or board decide?", "look": "The minutes list each motion and how each member voted. Start with the vote on the budget."},
+   {"record": "taxes", "document": "tax-rates", "asks": "What is the tax rate in {place}?", "look": "The assessor's page, or the state's or county's table of rates."},
+   {"record": "services", "document": "roads", "asks": "Which roads are being fixed?", "look": "The highway or public works department's plan or yearly report."},
+   {"record": "audits", "document": "findings", "asks": "What did the auditors tell {place} to fix?", "look": "The yearly audit or financial review, on the town's site or the state auditor's."}
+  ],
+  "school": [
+   {"record": "budget", "document": "adopted-budget", "asks": "What will {place} spend on teaching this year?", "look": "The budget the school board adopted, usually in the business office's pages."},
+   {"record": "results", "document": "graduation", "asks": "What share of students finish on time, and how do they do on state tests?", "look": "The state education department's report card. Check first if one file covers every district."},
+   {"record": "elections", "document": "ballot-measures", "asks": "Which bonds and levies did voters pass, and what did they pay for?", "look": "The county or state elections office has the result. The district has the measure."},
+   {"record": "services", "document": "enrollment", "asks": "How many students are there for each teacher and counselor?", "look": "The state's staff and enrollment files, or the district's own report."},
+   {"record": "laws", "document": "council-minutes", "asks": "How did each school board member vote?", "look": "The minutes list each motion and how each member voted. Start with the vote on the budget."},
+   {"record": "spending", "document": "pay", "asks": "What do teachers earn in {place}?", "look": "The salary schedule the board adopts. Use the schedule and averages, never a person's name."},
+   {"record": "audits", "document": "findings", "asks": "What did the auditors tell {place} to fix?", "look": "The yearly audit, on the district's site or the state auditor's."}
+  ],
+  "district": [
+   {"record": "taxes", "document": "tax-rates", "asks": "What does a household pay {place}?", "look": "The rate or levy the board adopts, on its site or in the county's table."},
+   {"record": "spending", "document": "annual-filing", "asks": "What did {place} spend, and on what?", "look": "The yearly report it files with the state, or its financial statements."},
+   {"record": "officials", "document": "officeholders", "asks": "Who runs {place}, and how did they get the job?", "look": "The board page. Many boards are elected with few voters, or appointed by a county or city."},
+   {"record": "audits", "document": "findings", "asks": "What did the auditors tell {place} to fix?", "look": "The state auditor's list, or the district's yearly audit."},
+   {"record": "meetings", "document": "agendas", "asks": "When can I speak at a board meeting?", "look": "The board's calendar and agendas."}
+  ],
+  "tribe": [
+   {"record": "officials", "document": "officeholders", "asks": "Who sits on the council?", "look": "Only what the nation publishes for everyone on its own site."},
+   {"record": "laws", "document": "legislation", "asks": "What laws has {place} passed?", "look": "The nation's own code and resolutions, where it shares them with the public."},
+   {"record": "services", "document": "parks", "asks": "What does {place} provide?", "look": "The nation's own pages about its departments."}
+  ]
+ },
+ "does": {
+  "Water": [
+   {"record": "services", "asks": "Is the water safe to drink?", "look": "The yearly water quality report the utility sends to customers."},
+   {"record": "taxes", "document": "fees", "asks": "What does water cost a household?", "look": "The rate schedule the board adopts."}
+  ],
+  "Sewers": [
+   {"record": "taxes", "document": "fees", "asks": "What does sewer service cost a household?", "look": "The rate schedule the board adopts."}
+  ],
+  "Fire": [
+   {"record": "services", "asks": "How long does it take for help to arrive?", "look": "The fire district's yearly report, or the minutes where the chief reports to the board."}
+  ],
+  "Transit": [
+   {"record": "services", "document": "transit", "asks": "How many people ride, and how often do buses run on time?", "look": "The agency's monthly performance report."}
+  ],
+  "Roads": [
+   {"record": "services", "document": "roads", "asks": "Which roads and projects are being fixed?", "look": "The project list or yearly plan."}
+  ],
+  "Parks": [
+   {"record": "services", "document": "parks", "asks": "What is open, and what is being built?", "look": "The yearly report or the capital plan."}
+  ],
+  "Libraries": [
+   {"record": "services", "asks": "How many people use the library?", "look": "The yearly report, or the state library's statistics for every library."}
+  ],
+  "Housing": [
+   {"record": "services", "asks": "How many homes are there, and how long is the wait?", "look": "The authority's yearly plan or annual report. Totals only."}
+  ],
+  "Hospitals": [
+   {"record": "spending", "document": "audited-accounts", "asks": "What does the hospital earn and spend?", "look": "The audited accounts."}
+  ],
+  "Colleges": [
+   {"record": "results", "document": "graduation", "asks": "How many students finish or transfer?", "look": "The state's report on public colleges, or the college's own."}
+  ]
+ }
+}

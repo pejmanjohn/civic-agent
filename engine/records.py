@@ -73,6 +73,17 @@ def load(record: str) -> dict:
 
 
 @lru_cache(maxsize=None)
+def _first() -> dict:
+    return json.loads((FOLDER / "first.json").read_text(encoding="utf-8"))
+
+
+def first(kind: str, does: str = "") -> list[dict]:
+    """What to look for first in a government like this one, in order. What it does comes before what it is."""
+    said = _first()
+    return said["does"].get(does, []) + said["kinds"].get(kind, [])
+
+
+@lru_cache(maxsize=None)
 def shared() -> dict[str, dict]:
     """The measures any source may point to with same_as, such as budget/total."""
     found = {}
