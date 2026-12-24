@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import date, timedelta
@@ -47,6 +48,15 @@ class Files(unittest.TestCase):
             for path, days in kept:
                 self.assertRegex(path, r"^(report|verdict|\$\{\{ runner\.temp \}\}/weekly)\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
                 self.assertLessEqual(int(days), 15)
+
+    def test_every_script_starts_the_way_its_workflow_starts_it(self):
+        """With -I, Python doesn't look beside the script or in this folder, so each one has to say where its neighbors are."""
+        used = sorted({(flag, name) for text in FILES.values() for flag, name in re.findall(r"python3 (-I )?(?:trusted/)?\.github/ci/(\w+\.py)", text)})
+        self.assertGreater(len(used), 9)
+        started = [(name, subprocess.Popen([sys.executable, *flag.split(), "-c", f"import runpy; runpy.run_path('.github/ci/{name}', run_name='only imported')" if flag else
+                                            f"import sys; sys.path.insert(0, '.github/ci'); import {name[:-3]}"], stderr=subprocess.PIPE, text=True)) for flag, name in used]
+        for name, process in started:
+            self.assertEqual((name, process.communicate()[1]), (name, ""))
 
     def test_every_action_is_named_by_its_commit(self):
         for name, text in FILES.items():

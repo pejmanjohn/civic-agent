@@ -4,8 +4,10 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import branch
 from report import FIX
 
