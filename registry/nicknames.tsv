@@ -12,10 +12,13 @@ Austin ISD	tx/schools/austin
 Austin schools	tx/schools/austin
 Austin TX	tx/austin
 Baltimore City	md/baltimore
+BART	ca/districts/san-francisco-bay-area-rapid-transit-district
 Beantown	ma/boston
 Bellevue schools	wa/schools/bellevue
 Bellevue SD	wa/schools/bellevue
+Bham WA	wa/bellingham
 Big D	tx/dallas
+Block Island	ri/new-shoreham-town
 Boise City	id/boise
 Boise ID	id/boise
 Boston MA	ma/boston
@@ -32,6 +35,8 @@ Chicago IL	il/chicago
 Chicago Public Schools	il/schools/chicago
 Chicago schools	il/schools/chicago
 ChiTown	il/chicago
+Choctaw Nation	tribes/the-choctaw-nation-of-oklahoma
+Choctaw Nation of Oklahoma	tribes/the-choctaw-nation-of-oklahoma
 Cinci	oh/cincinnati
 Cincy	oh/cincinnati
 City and County of Denver	co/denver
@@ -57,12 +62,13 @@ DC	dc
 DCPS	dc
 Denver CO	co/denver
 Detroit MI	mi/detroit
-DFW	tx/fort-worth
 DFW	tx/dallas
+DFW	tx/fort-worth
 Diné Nation	tribes/navajo-nation
 DISD	tx/schools/dallas
 District of Columbia Public Schools	dc
 Durham NC	nc/durham
+EBMUD	ca/districts/east-bay-municipal-utility-district
 El Paso TX	tx/el-paso
 Emerald City	wa/seattle
 federal government	us
@@ -80,8 +86,10 @@ Houston schools	tx/schools/houston
 Houston TX	tx/houston
 Indianapolis IN	in/indianapolis
 Indy	in/indianapolis
+Jackson Hole	wy/jackson
 Jacksonville FL	fl/jacksonville
 Jax	fl/jacksonville
+JCPS	ky/schools/jefferson-county
 Kansas City KS	ks/kansas-city
 Kansas City MO	mo/kansas-city
 KC	ks/kansas-city
@@ -91,8 +99,8 @@ KCMO	mo/kansas-city
 Kings County NY	ny/new-york
 L A	ca/los-angeles
 L A County	ca/los-angeles-county
-LA	la
 LA	ca/los-angeles
+LA	la
 LA City	ca/los-angeles
 LA County	ca/los-angeles-county
 LA schools	ca/schools/los-angeles
@@ -110,6 +118,8 @@ Louisville Metro	ky/louisville
 LWSD	wa/schools/lake-washington
 Madison WI	wi/madison
 Manhattan	ny/new-york
+Mat Su	ak/matanuska-susitna-borough
+MatSu	ak/matanuska-susitna-borough
 Memphis TN	tn/memphis
 Miami Dade	fl/miami-dade-county
 Miami FL	fl/miami
@@ -168,8 +178,8 @@ Queen City Ohio	oh/cincinnati
 Queens	ny/new-york
 Queens County NY	ny/new-york
 Raleigh NC	nc/raleigh
-RDU	nc/raleigh
 RDU	nc/durham
+RDU	nc/raleigh
 Renton schools	wa/schools/renton
 Renton SD	wa/schools/renton
 Richmond County NY	ny/new-york
@@ -180,6 +190,7 @@ S F	ca/san-francisco
 Sac CA	ca/sacramento
 Sac Town	ca/sacramento
 Sacramento CA	ca/sacramento
+Saint Croix	vi
 Saint Louis	mo/st-louis
 Saint Louis County	mo/st-louis-county
 Saint Paul	mn/st-paul
@@ -221,6 +232,7 @@ Spokane schools	wa/schools/spokane
 Spokane SD	wa/schools/spokane
 Spokane WA	wa/spokane
 SPS	wa/schools/seattle
+St Croix	vi
 St Louis	mo/st-louis
 St Louis City	mo/st-louis
 St Louis County MO	mo/st-louis-county
@@ -229,6 +241,7 @@ St Pete	fl/st-petersburg
 Staten Island	ny/new-york
 Steel City	pa/pittsburgh
 STL	mo/st-louis
+T or C	nm/truth-or-consequences
 Tacoma schools	wa/schools/tacoma
 Tacoma SD	wa/schools/tacoma
 Tacoma WA	wa/tacoma
@@ -247,9 +260,9 @@ the whole country	us
 Tri Cities	wa/kennewick
 Tri Cities	wa/pasco
 Tri Cities	wa/richland
+Tri Cities WA	wa/kennewick
 Tri Cities WA	wa/pasco
 Tri Cities WA	wa/richland
-Tri Cities WA	wa/kennewick
 TriCities	wa/kennewick
 TriCities	wa/pasco
 TriCities	wa/richland
@@ -259,12 +272,14 @@ Twin Cities	mn/st-paul
 U S A	us
 United States federal government	us
 United States of America	us
+US Virgin Islands	vi
 USA	us
 VA Beach	va/virginia-beach
 Vancouver schools	wa/schools/vancouver
 Vancouver SD	wa/schools/vancouver
 Vancouver USA	wa/vancouver
 Vegas	nv/las-vegas
+Virgin Islands	vi
 WA state	wa
 Wash DC	dc
 Wash State	wa
@@ -272,8 +287,10 @@ Washington D C	dc
 Washington DC	dc
 Washington District of Columbia	dc
 Washington State	wa
+West Pierce Fire	wa/districts/west-pierce-fire-and-rescue
 whole country	us
 Windy City	il/chicago
 Winston Salem	nc/winston-salem
 Yakima schools	wa/schools/yakima
 Yakima SD	wa/schools/yakima
+Ybor City	fl/tampa

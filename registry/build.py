@@ -475,11 +475,11 @@ Michigan Minnesota Mississippi Montana Nebraska Nevada Oklahoma Oregon Texas Uta
 
 def tribes(raw):
     def key(name):
-        return slug(name.split(" (")[0]).replace("-", "")
+        return slug(name.split(" (")[0].replace("—", " ")).replace("-", "")
 
     bia = {key(a["tribefullname"]): a for feature in json.loads((raw / "bia.json").read_text())["features"]
            if (a := feature["attributes"])["tribalcomponent"] == "Tribe"}
-    names = [" ".join("".join(x.itertext()).split()) for x in ET.parse(raw / "tribes.xml").findall(".//FP")]
+    names = [" ".join("".join(x.itertext()).replace("Tribe—Eastern", "Tribe, Eastern").replace("—", " ").split()) for x in ET.parse(raw / "tribes.xml").findall(".//FP")]
     assert len(names) == len(bia) == 577 and set(map(key, names)) == set(bia)
     states = "|".join(STATES)
     short = {full: re.sub(rf",(?: (?:{states}|and|&),?)+$", "", re.split(r" \(", full)[0]) for full in names}

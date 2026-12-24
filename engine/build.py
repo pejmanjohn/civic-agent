@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import math
+import re
 import sqlite3
 import sys
 import tempfile
@@ -226,7 +227,7 @@ def period_key(period):
     return period.removeprefix("FY")
 
 
-def catalog(db, item, ids):
+def catalog(db, item, ids, heads):
     m = item.meta
     owner = ids[item.place]
     national = item.place == "us"
@@ -253,6 +254,16 @@ def catalog(db, item, ids):
             if period_key(period) > period_key(span[1]):
                 span[1] = period
 
+    order = {name: i for i, name in enumerate(item.measures)}
+
+    def head(pk, record, rank, period, question, answer):
+        """The one line a lit square shows: the first measure's newest total, from the most local source."""
+        own = -len(item.place)
+        held = heads.get((pk, record))
+        key = (own, rank)
+        if held is None or key < held[0] or key == held[0] and period_key(period) > period_key(held[1]):
+            heads[pk, record] = (key, period, question, answer)
+
     if national:
         categories = dict(db.execute("SELECT category,pk FROM categories"))
         periods = {(k, p): i for i, k, p in db.execute("SELECT * FROM periods")}
@@ -270,6 +281,9 @@ def catalog(db, item, ids):
             whose = item.measures[measure].get("whose")
             if not whose or whose == r["place"]:
                 cover(pk, item.measures[measure]["record"], r["period"])
+                if not national and not r["category"]:
+                    says = item.measures[measure]
+                    head(pk, says["record"], order[measure], r["period"], says["label"], (value, says["unit"]))
             if national:
                 category = categories.setdefault(r["category"], len(categories) + 1)
                 period = periods.setdefault((r["period_type"], r["period"]), len(periods) + 1)
@@ -287,6 +301,8 @@ def catalog(db, item, ids):
     for row in item.entries:
         pk = ids[row["place"]]
         cover(pk, row["record"], row["date"])
+        if not national:
+            head(pk, row["record"], -1, row["date"], row["title"], row["text"].split(". ")[0].rstrip(".") + ".")
         db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (key, row["id"], pk, *(row[k] for k in source.ENTRY_FIELDS[2:])))
     for record in m["records"]:
@@ -301,7 +317,7 @@ def catalog(db, item, ids):
         for (place, record), (first, last) in spans.items()))
 
 
-def cards(db, places):
+def cards(db, places, heads):
     notes = defaultdict(list)
     for pk, measure, category, period, kind, note in db.execute("""
         SELECT n.place,m.id,n.category,n.period,n.kind,n.note FROM notes n JOIN measures m ON m.pk=n.measure
@@ -340,20 +356,42 @@ def cards(db, places):
                 if elsewhere:
                     square["elsewhere"] = elsewhere
             current, group = next(groups, (None, ()))
+            for record, square in squares.items():
+                if square.get("own") == "loaded" and (i, record) in heads:
+                    _, period, question, answer = heads[i, record]
+                    square["say"] = (dict(question=question, answer=answer) if isinstance(answer, str) else
+                                     dict(question=f"{question}, {spoken(period)}", answer=printed(*answer)))
         lit = sum(s.get("own") == "loaded" for s in squares.values())
         yield p.id, encode(dict(id=p.id, name=p.name, kind=p.kind, state=p.state, county="|".join(p.counties),
                                 population=p.population, website=p.website, squares=squares, about=about,
                                 leads=leads.get(i, []), notes=notes.get(i, []), lit=lit))
 
 
+def spoken(period):
+    return f"fiscal year {period[2:]}" if re.fullmatch(r"FY\d{4}", period) else period
+
+
+def printed(value, unit):
+    if unit == "usd":
+        return ("-" if value < 0 else "") + facts.money(value, exact=True)
+    if unit == "percent":
+        return f"{value:.5f}".rstrip("0").rstrip(".") + "%"
+    if unit == "usd_per_1000_av":
+        return f"${value:,.2f} for each $1,000 of property value"
+    text = f"{value:,.0f}" if float(value).is_integer() else f"{value:,.1f}"
+    words = dict(people="people", students="students", fte="full-time jobs", households="households", offenses="offenses", claims="claims", minutes="minutes")
+    return f"{text} {words[unit]}" if unit in words else text
+
+
 def us_db(folders, release):
     with database("us", US_SCHEMA) as db:
         places, ids = directory(db)
+        heads = {}
         for folder in folders:
             db.execute("SAVEPOINT publication")
             try:
                 item = source.read(folder, figures=False)
-                catalog(db, item, ids)
+                catalog(db, item, ids, heads)
             except (ValueError, KeyError, OSError, sqlite3.IntegrityError) as error:
                 db.execute("ROLLBACK TO publication")
                 if release or not source.source_id(folder).startswith("us/"):
@@ -361,7 +399,7 @@ def us_db(folders, release):
                 print(f"Skipped {source.source_id(folder)}: {error}", file=sys.stderr)
             db.execute("RELEASE publication")
         db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
-        db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places))
+        db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, heads))
         facts.write(db)
 
 

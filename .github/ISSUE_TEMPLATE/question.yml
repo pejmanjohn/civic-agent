@@ -1,0 +1,24 @@
+name: Suggest a question
+description: Something you'd like to be able to look up.
+title: "[question] "
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Don't post private information here. Leave out names.
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      description: Your town, county, school district or state.
+    validations:
+      required: true
+  - type: input
+    id: question
+    attributes:
+      label: Your question
+      description: One question, the way you'd ask a neighbor.
+      placeholder: Why did our garbage bill go up?
+    validations:
+      required: true

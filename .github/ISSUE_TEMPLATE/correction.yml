@@ -26,7 +26,20 @@ body:
     id: link
     attributes:
       label: Link
-      description: The page or figure that looks wrong.
+      description: The page that looks wrong.
       placeholder: "https://"
     validations:
       required: true
+  - type: input
+    id: figure
+    attributes:
+      label: Which number or sentence?
+      description: Copy it from the page.
+      placeholder: "Police, fiscal year 2026: $9.3 million"
+    validations:
+      required: true
+  - type: input
+    id: document
+    attributes:
+      label: What does the official document say, and where?
+      description: The page number helps most. Leave it blank if you don't know.
