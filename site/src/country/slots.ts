@@ -1,7 +1,7 @@
 /* The parts of a place's page, as finished HTML. The template in src/pages/_place.astro has one element for
    each, marked data-place="…". An empty part means the element goes away. No Node, no Astro and no database
    here, because the Worker runs this too. */
-import { order, record, rows } from './records.ts';
+import { firstFor, order, record, rows } from './records.ts';
 import type { Card, Fact, Held, Kind, Named, Other, RecordId, Square, View } from './types.ts';
 import { esc, full, its, list, marked, month, noun, promptFor } from './words.ts';
 import { within, type Near } from './view.ts';
@@ -41,11 +41,14 @@ const ASKS: Partial<Record<Kind, Partial<Record<RecordId, number>>>> = {
   state: { spending: 2, services: 1, results: 1 }, county: { services: 1 }, city: { services: 1 }, town: { spending: 2, services: 1 },
   school: { spending: 1, results: 1 }, district: { spending: 2, services: 1 }, tribe: { services: 1 },
 };
-/** What national records already say on the page. A square must not ask for it again, or ask a city about its students. */
+/** What national records already say on the page. A square must not ask for it again. */
 const ANSWERED: Record<string, RegExp> = { police: /police/, 'per-student': /per student/, 'property-tax': /property tax/, debt: /owe/, students: /students attend/, graduation: /graduated/, water: /drinking water/ };
+/** What a kind of government doesn't do, so nobody asks a school district about its roads. */
+const NOT_THEIRS: Partial<Record<Kind, RegExp>> = { state: /emergency|police/, county: /student/, city: /student/, town: /student/, school: /police|roads|buses|emergency|drinking/, district: /police|student|emergency/ };
+const answered = (facts: Fact[]) => facts.flatMap((f) => ANSWERED[f.id] ?? []);
 function asks(r: RecordId, kind: Kind, name: string, facts: Fact[]): string {
-  const all = record(r).opens, first = ASKS[kind]?.[r] ?? 0, order = [all[first], ...all.filter((_, i) => i !== first)], known = [...facts.flatMap((f) => ANSWERED[f.id] ?? []), ...(kind === 'school' || kind === 'state' ? [] : [/student/])];
-  return (order.find((q) => !known.some((k) => k.test(q))) ?? order[0]).replaceAll('{place}', name);
+  const all = record(r).opens, first = ASKS[kind]?.[r] ?? 0, order = [all[first], ...all.filter((_, i) => i !== first)], known = [...answered(facts), NOT_THEIRS[kind] ?? /^$/];
+  return (order.find((q) => !known.some((k) => k.test(q))) ?? record(r).question).replaceAll('{place}', name);
 }
 
 /** The wall. An empty square is a question. A filled one holds its answer. With `pick`, an empty one is a button that writes the prompt. */
@@ -122,7 +125,7 @@ function neighbor(v: View): string {
   const how = whole ? 'the nearest state with records' : v.edge === 'the river' ? 'across the river' : n.miles < 1 ? 'next door' : close ? `${n.miles} ${n.miles === 1 ? 'mile' : 'miles'} away` : 'about the same size';
   return `<h2 class="qa l"><span class="q">What would you know if ${esc(v.card.name)} had its records here?</span> <span class="a">What people in ${esc(n.name)} can look up.</span></h2>
 <div class="pairs"><p class="hd l">${esc(v.card.name)}</p><p class="hd r">${link(n.id, there)}, ${how}</p>
-${n.said.map((s) => `<div class="l"><p class="qa s"><span class="q">${esc(s.question.replaceAll(n.name, v.card.name))}</span></p><span class="unknown" role="img" aria-label="No answer yet"></span></div><div class="r"><p class="who">${esc(there)}, ${how}</p><p class="qa s">${qa(s.question, s.answer)}</p></div>`).join('')}</div>`;
+${n.said.map((s) => `<div class="l"><p class="qa s"><span class="q">${esc(s.question.replaceAll(n.name, v.card.name))}</span></p><span class="noanswer" role="img" aria-label="No answer yet"></span></div><div class="r"><p class="who">${esc(there)}, ${how}</p><p class="qa s">${qa(s.question, s.answer)}</p></div>`).join('')}</div>`;
 }
 
 const lights = (n: number, of: number) => `**${n}** of its ${of} squares ${n === 1 ? 'is' : 'are'} on.`;
@@ -141,9 +144,15 @@ function lede(v: View): string {
   if (n && v.edge) return `${start} ${v.edge === 'the river' ? 'Across the river' : 'Just over the line'}, anyone in <a href="/${esc(n.id)}">${esc(them!)}</a> can look up ${/spend/.test(n.said[0]?.question ?? '') ? `what their ${esc(noun(v.card))} spends` : `some of what their ${esc(noun(v.card))} does`}. Here, you could be the one who starts it.`;
   return `${start} An AI agent can do the reading. It needs somebody who knows ${esc(v.card.name)}, and that could be you.`;
 }
-const asking = ({ card }: View) => (card.lit
-  ? `<h2 class="qa l"><span class="q">What is here so far?</span> <span class="a">Open a yellow square, or pick one that is missing.</span></h2><p class="dek">Each square is one kind of public record. A yellow one is on, and opens what is here. Pick any other, and the words for your agent change with it.</p>`
-  : `<h2 class="qa l"><span class="q">Which question would you ask first?</span> <span class="a">Pick a square.</span></h2><p class="dek">Each square is one kind of public record, and none of these is here yet. Pick one, and the words for your agent change with it. One is enough to turn the light on.</p>`);
+/** Three good ones to begin with, for this kind of government. They say where to look, and pick their square. */
+export function firsts({ card, does, facts }: Pick<View, 'card' | 'does' | 'facts'>): string {
+  const known = answered(facts), seen = new Set<string>();
+  const three = firstFor(card.kind, does).filter((f) => card.squares[f.record] && card.squares[f.record]!.own !== 'loaded' && !known.some((k) => k.test(f.asks)) && !seen.has(f.record) && seen.add(f.record)).slice(0, 3);
+  return three.length ? `<ol class="firsts">${three.map((f) => `<li><button type="button" aria-pressed="false" data-pick="${esc(record(f.record).name)}"><b>${esc(record(f.record).name)}</b><span class="qa s"><span class="q">${esc(f.asks.replaceAll('{place}', card.name))}</span></span><span class="look">${esc(f.look)}</span></button></li>`).join('')}</ol>` : '';
+}
+const asking = (v: View) => (v.card.lit
+  ? `<h2 class="qa l"><span class="q">What is here so far?</span> <span class="a">Open a yellow square, or pick one that is missing.</span></h2><p class="dek">Each square is one kind of public record. A yellow one is on, and opens what is here. Pick any other, and the words for your agent change with it.</p>${firsts(v) && `<p class="give">Good ones to add next</p>${firsts(v)}`}`
+  : `<h2 class="qa l"><span class="q">Which question would you ask first?</span> <span class="a">Good places to start:</span></h2><p class="dek">Pick one, and the words for your agent change with it. One is enough to turn the light on.</p>${firsts(v)}<p class="give">Or any of these. Each square is one kind of public record, and none of them is here yet.</p>`);
 
 function map(v: View, near: Near): string {
   if (!v.crop) return '';

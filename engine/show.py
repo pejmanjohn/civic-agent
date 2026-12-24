@@ -158,9 +158,9 @@ def national_words(place, most: int = 3) -> list[str]:
 
 
 DOES = {
-    "highway": "Roads", "fire": "Fire", "librar": "Libraries", "transit": "Transit", "park": "Parks", "water supply": "Water",
+    "highway": "Roads", "fire": "Fire", "librar": "Libraries", "transit": "Transit", "parks": "Parks", "park and": "Parks", "water supply": "Water",
     "water/sewer": "Water", "sewer": "Sewers", "hospital": "Hospitals", "health": "Health", "housing": "Housing",
-    "port": "Ports", "air": "Airports", "electric": "Power", "correction": "Jails", "police": "Police", "law enforcement": "Police",
+    "port": "Ports", "airport": "Airports", "air transport": "Airports", "electric": "Power", "correction": "Jails", "police": "Police", "law enforcement": "Police",
     "elementary": "Schools", "school": "Schools", "secondary": "Schools", "post-secondary": "Colleges",
 }
 
@@ -174,11 +174,11 @@ def does(place) -> str:
     said = place.function.lower()
     if place.kind == "school":
         return "Colleges" if college(place) else "Schools"
-    return next((word for key, word in DOES.items() if key in said), "")
+    return next((word for key, word in DOES.items() if re.search(r"\b" + key, said)), "")
 
 
 ORDER = ("County", "Schools", "Roads", "Fire", "Police", "Jails", "Water", "Sewers", "Transit", "Libraries", "Parks", "Health",
-         "Hospitals", "Housing", "Ports", "Power")
+         "Hospitals", "Housing", "Airports", "Ports", "Power")
 
 
 def nearby(place) -> list[str]:

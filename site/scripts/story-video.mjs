@@ -1,6 +1,7 @@
 /* Films every story that has no video of itself as it is now: 1080 by 1920, 30 frames a second, no sound.
      npm run build:fast && npm run video
      node scripts/story-video.mjs --check     only says whether each built page offers its own video
+     node scripts/story-video.mjs --fetch     downloads the videos that are missing here, before a build
    It opens the built page, plays each slide one frame at a time, and holds it long enough to read. Needs
    agent-browser and ffmpeg. The videos go in public/video, which Git ignores. */
 import { execFileSync, spawn } from 'node:child_process';
@@ -22,6 +23,20 @@ if (process.argv.includes('--check')) {
   const missing = stories.filter((s) => { const page = `dist/wa/stories/${s.slug}.html`; return !existsSync(`dist/video/${s.name}`) || !existsSync(page) || !readFileSync(page, 'utf8').includes(`/video/${s.name}`); });
   if (missing.length) { console.error(`No current video of ${missing.map((s) => s.slug).join(', ')}. In site/, run: npm run build:fast && npm run video`); process.exit(1); }
   console.log(`${stories.length} ${stories.length === 1 ? 'story has' : 'stories have'} a video of the slides as they are now.`);
+  process.exit(0);
+}
+
+/* A maintainer films on their own computer and puts the file on this release, because a runner has no camera. */
+const RELEASE = process.env.VIDEO_FROM ?? 'https://github.com/pejmanjohn/civic-agent/releases/download/videos';
+if (process.argv.includes('--fetch')) {
+  mkdirSync('public/video', { recursive: true });
+  for (const { slug, name, filmed } of stories) {
+    if (filmed) { console.log(`${name} is here already.`); continue; }
+    const reply = await fetch(`${RELEASE}/${name}`).catch((error) => ({ ok: false, status: error.message })), film = reply.ok ? Buffer.from(await reply.arrayBuffer()) : undefined;
+    /* An mp4 says so in its fifth to eighth bytes. A sign-in page or an error page does not. */
+    if (film?.subarray(4, 8).toString() === 'ftyp') { writeFileSync(join('public/video', name), film); console.log(`Downloaded ${name}, ${(film.length / 1e6).toFixed(1)} MB.`); }
+    else console.log(`No video of ${slug}. ${name} is not on the "videos" release (${film ? 'what came back is not a video' : reply.status}). The story still works, without a video to download. To film it: npm run build:fast && npm run video`);
+  }
   process.exit(0);
 }
 

@@ -172,8 +172,8 @@ async function publish() {
 try {
   const [, , mode, version] = process.argv;
   if (mode === "--prepare") await retry(prepare);
-  else if (!env.CLOUDFLARE_API_TOKEN)
-    throw Error("The owner must add CLOUDFLARE_API_TOKEN to the production environment or export it locally.");
+  else if (!env.CLOUDFLARE_API_TOKEN && env.CIVIC_SIGNED_IN !== "1")
+    throw Error("The owner must add CLOUDFLARE_API_TOKEN to the production environment. On your own computer, sign in with cf auth login and set CIVIC_SIGNED_IN=1.");
   else if (mode === "--rollback") await rollback(version);
   else {
     if (!mode) {

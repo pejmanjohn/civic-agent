@@ -88,7 +88,8 @@ const LAMP = [255, 226, 154], DIM = [127, 163, 141], WIDE = 2400;
 /** One picture of the points that are off, or of those that are on. Two of them always add up to the whole country. */
 const pictures = new Map<boolean, Promise<Buffer>>();
 export const lights = (dots: Dot[], on: boolean) => pictures.get(on) ?? pictures.set(on, draw(dots, on)).get(on)!;
-async function draw(dots: Dot[], on: boolean): Promise<Buffer> {
+/** The same points in another color, for a picture on another ground. */
+export async function draw(dots: Dot[], on: boolean, tint = on ? LAMP : DIM): Promise<Buffer> {
   const h = Math.round((WIDE * FRAME[3]) / FRAME[2]), k = WIDE / FRAME[2], glow = new Uint8Array(WIDE * h);
   /* The first few lights in a state are drawn larger, so that one new place can be seen from across the country. */
   const count = new Map<string, [number, number]>();
@@ -104,7 +105,7 @@ async function draw(dots: Dot[], on: boolean): Promise<Buffer> {
       if (c >= 0 && c < WIDE && r >= 0 && r < h) glow[r * WIDE + c] = Math.min(255, Math.max(first, glow[r * WIDE + c] + (on ? 40 : 95)));
     }
   }
-  const pixels = Buffer.alloc(WIDE * h * 4), tint = on ? LAMP : DIM;
+  const pixels = Buffer.alloc(WIDE * h * 4);
   glow.forEach((v, i) => { if (v) { pixels.set(tint, i * 4); pixels[i * 4 + 3] = v; } });
   return sharp(pixels, { raw: { width: WIDE, height: h, channels: 4 } }).webp({ lossless: true, effort: 6 }).toBuffer();
 }

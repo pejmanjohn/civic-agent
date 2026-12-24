@@ -2,7 +2,9 @@
 # Walks the paths people take, in a real browser: find a town and copy the words for it, pick a square, move between
 # states, use the keyboard, find where a number came from, and report one. Needs agent-browser and npm run serve.
 cd "$(dirname "$0")/.." || exit 1
-base="http://127.0.0.1:${PORT:-4321}"; mkdir -p "${TMPDIR:-/tmp}/civic-paths"; out="${TMPDIR:-/tmp}/civic-paths"; rm -f "$out"/*
+port="${PORT:-4321}"; base="http://127.0.0.1:$port"
+curl -sf -o /dev/null "http://127.0.0.1:$port/" || { echo "No pages on port $port. Build the site first, then: npm run serve"; exit 1; }
+mkdir -p "${TMPDIR:-/tmp}/civic-paths"; out="${TMPDIR:-/tmp}/civic-paths"; rm -f "$out"/*
 b() { agent-browser --session "civic-path-$name" "$@"; }
 arrive() { for _ in $(seq 40); do [ "$(js "location.pathname")" = "$1" ] && return; sleep .1; done; }
 js() { b eval "$1" 2>/dev/null | sed 's/^"//; s/"$//'; }
@@ -12,7 +14,7 @@ town() { name=$1; b set viewport "$2" 844 >/dev/null; b open "$base/" >/dev/null
   b press Enter >/dev/null; arrive "/tx/marfa"; want "lands on Marfa" "$(js 'location.pathname')" "/tx/marfa"
   want "the words name the town" "$(js 'document.querySelector("#picked").textContent')" "Marfa, Texas to civic.sh"
   js 'document.querySelector("[data-pick]:not([aria-pressed=true])").click()' >/dev/null; want "picking a square changes them" "$(js 'document.querySelector("#picked").textContent')" "Start with this record:"
-  want "one square is pressed" "$(js 'String(document.querySelectorAll("[aria-pressed=true]").length)')" "1"; }
+  want "one record is picked" "$(js 'String(new Set([...document.querySelectorAll("[aria-pressed=true]")].map((b) => b.dataset.pick)).size)')" "1"; }
 header() { name=header; b set viewport 1440 900 >/dev/null; b open "$base/wa/spokane" >/dev/null; b click '#find' >/dev/null; b keyboard type "boise, id" >/dev/null; b wait '#find-list li[id]' >/dev/null; want "finds a city in another state" "$(js 'document.querySelector("#find-list").innerText')" "Boise"
   b press Escape >/dev/null; js 'const i=document.querySelector("#find"); i.value=""; i.dispatchEvent(new Event("input"))' >/dev/null; b keyboard type "zzzzqq" >/dev/null; b wait 600 >/dev/null; want "says so when nothing matches" "$(js 'document.querySelector("#find-list").innerText')" "No match"; }
 idaho() { name=idaho; b set viewport 1440 900 >/dev/null; b open "$base/wa/spokane" >/dev/null; js 'document.querySelector(".trail a[href=\"/wa\"]").click()' >/dev/null; arrive "/wa"; b click '.trail summary' >/dev/null; js 'document.querySelector(".hop-list a[href=\"/id\"]").click()' >/dev/null; arrive "/id"; want "Spokane to Idaho" "$(js 'document.querySelector("h1").innerText')" "Idaho"; }

@@ -2,10 +2,10 @@
 import sharp from 'sharp';
 import { dots, states } from '../country/db.ts';
 import { litHeadline } from '../country/lit.ts';
-import { FRAME, lights, nightFile, statePath } from '../country/map.ts';
+import { draw, FRAME, lights, nightFile, statePath } from '../country/map.ts';
 import { mapOf } from '../country/near.ts';
 import { num } from '../country/words.ts';
-import { balance, besley, franklin, shape } from './lettering.ts';
+import { balance, besley, franklin, shape, wide as wideOf } from './lettering.ts';
 
 const W = 1200, H = 630, EDGE = 56, NIGHT = '#10231a', INK = '#e4eedf', QUIET = '#aac0b0', LAMP = '#ffe29a';
 const png = (svg: string) => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}">${svg}</svg>`)).png({ palette: true, colours: 128, compressionLevel: 9 }).toBuffer();
@@ -34,6 +34,18 @@ const country = () => (map ??= (async () => {
 
 export async function countryPicture(question = 'Every light is a government.', answer = litHeadline(states())): Promise<Buffer> {
   return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/><image x="450" y="104" width="746" height="440" href="data:image/png;base64,${await country()}"/>${name}${lines(question, answer, 158, 420, 400, 58)}`);
+}
+
+/** The map on paper, for the README. scripts/readme-map.mjs puts it in docs/. */
+export async function paperPicture(): Promise<Buffer> {
+  const w = 1600, wide = 1480, high = Math.round((wide * FRAME[3]) / FRAME[2]), top = 176, h = top + high + 40, dark = '#10231a';
+  const [off, on] = await Promise.all([draw(dots(), false, [92, 124, 103]), draw(dots(), true, [16, 35, 26])]), order = states().toSorted((a, b) => a.lit / a.all - b.lit / b.all);
+  const shapes = order.map((s) => `<path d="${statePath(s.id)}" fill="${LAMP}" fill-opacity="${(s.lit / s.all).toFixed(2)}" stroke="${s.lit ? dark : '#a3b8a4'}" stroke-width="${s.lit ? 1.6 : 0.8}"/>`).join('');
+  const at = `x="${(w - wide) / 2}" y="${top}" width="${wide}" height="${high}"`, say = (text: string, x: number, weight: 400 | 800) => shape(text, x, 116, { font: besley[weight], size: 60, color: dark, tracking: -0.026 });
+  const first = 'Every light is a government.', style = { font: besley[400], size: 60, color: dark, tracking: -0.026 };
+  const picture = (p: Buffer) => `<image ${at} href="data:image/png;base64,${p.toString('base64')}"/>`, layers = await Promise.all([off, on].map((p) => sharp(p).png().toBuffer()));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#dfe9da"/>${say(first, 60, 400)}${say(litHeadline(states()), 60 + wideOf(first, style) + 18, 800)}<svg ${at} viewBox="${FRAME.join(' ')}"><rect x="${FRAME[0]}" y="${FRAME[1]}" width="${FRAME[2]}" height="${FRAME[3]}" fill="none"/>${shapes}</svg>${layers.map(picture).join('')}</svg>`;
+  return sharp(Buffer.from(svg)).png({ palette: true, colours: 96, compressionLevel: 9 }).toBuffer();
 }
 
 export async function statePicture(id: string): Promise<Buffer> {

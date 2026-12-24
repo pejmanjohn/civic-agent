@@ -87,7 +87,7 @@ export interface Row {
   /** Spending for each resident or student, with utilities and without. Schools have one figure. */
   all: number; core: number;
   services: Service[];
-  /** A figure the pipeline marked as a likely mistake. Never drawn or compared. */
+  /** A figure the engine marked as a likely mistake. Never drawn or compared. */
   wrong: boolean;
   /** Utility lines that jumped, so the total without utilities may have moved because of bookkeeping. */
   shaky: boolean;
@@ -146,7 +146,7 @@ export const priceNote = (last: string) => (priceIndex()[last]?.status === 'prov
 
 /* ---------- small helpers ---------- */
 
-/** Charts from the pipeline carry empty text, nulls and false for every field they do not use. */
+/** Charts from the engine carry empty text, nulls and false for every field they do not use. */
 export function tidy<T>(value: T): T {
   if (Array.isArray(value)) return value.map(tidy) as T;
   if (value === null || typeof value !== 'object') return value;
