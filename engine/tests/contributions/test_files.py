@@ -6,6 +6,7 @@ import os
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 from engine import check, registry, source
 from engine.tests import sample
@@ -154,12 +155,9 @@ class Sizes(PullRequest):
         self.stopped(self.send(self.files(**{"figures.csv": bytes(300_000_000)})), "large file")
 
     def test_a_small_file_that_unpacks_into_a_huge_one(self):
-        out = io.BytesIO()
-        with gzip.GzipFile(fileobj=out, mode="wb") as z:
-            z.write((",".join(source.FIGURE_FIELDS) + "\n").encode())
-            for _ in range(250):
-                z.write(b"id/boise,approved,x,fiscal_year,FY2027,1,final,,book\n" * 20_000)
-        self.stopped(self.send(self.files(**{"figures.csv": None, "figures.csv.gz": out.getvalue()})), "too large to read")
+        rows = b",".join(name.encode() for name in source.FIGURE_FIELDS) + b"\n" + b"id/boise,approved,x,fiscal_year,FY2027,1,final,,book\n" * 60_000
+        with mock.patch.object(source, "BIGGEST_FILE", 2_000_000):      # The real limit is 200 MB, and reading that far takes 40 seconds.
+            self.stopped(self.send(self.files(**{"figures.csv": None, "figures.csv.gz": gzip.compress(rows)})), "too large to read")
 
     def test_a_zip_that_lies_about_its_size(self):
         out = io.BytesIO()
