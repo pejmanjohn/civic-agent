@@ -120,6 +120,12 @@ class Workflows(unittest.TestCase):
         outside = re.sub("<code>.*?</code>", "", body)
         for bad in ("@", "#42", "\x60", "person"):
             self.assertNotIn(bad, outside)
+        for field in ("adds", "checked", "publisher", "url"):
+            tricky = document()
+            tricky["sources"][0][field] = "[text](https://evil.example)\n\n![x](https://evil.example/x.png)"
+            for line in report.render(report.validate(tricky), True)[0].splitlines():
+                if "evil.example" in line:
+                    self.assertTrue(line.startswith("<table>") and line.endswith("</table>"), line)
         self.assertNotIn("<a ", report.link('https://city.gov/"onclick="x'))
         self.assertNotIn("<a ", report.link("https://city.gov@evil.com/a"))
         data["sources"][0]["warnings"] = ["Check the publisher"]

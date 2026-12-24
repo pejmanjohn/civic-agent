@@ -93,7 +93,7 @@ def artifact(run):
 
 
 def literal(value, most=500):
-    """A stranger's text, as data. GitHub makes no links or mentions inside code, and nothing here is Markdown or HTML."""
+    """A stranger's text, as data. Use it only inside table(): in an HTML block GitHub reads no Markdown, and in code it makes no links or mentions."""
     text = "".join(c if unicodedata.category(c)[0] != "C" else " " for c in value)[:most]
     return "<code>" + escape(text).replace("\x60", "&#96;") + "</code>" if text.strip() else ""
 
@@ -118,7 +118,7 @@ def render(doc, success):
     for card in doc["sources"]:
         say = lines.append
         say(f"### {card['source']}\n")
-        say(literal(card["adds"]) + "\n")
+        say(table((), [[literal(card["adds"])]]))
         if card["warnings"]:
             say("**Look closely**\n")
             say(table((), [[literal(w)] for w in card["warnings"]]))
@@ -139,7 +139,7 @@ def render(doc, success):
         if card["questions"]:
             say("**What people can ask once this is in**\n")
             say(table((), [[literal(q)] for q in card["questions"]]))
-        say(("Changes no published number. " if not card["changes"] else "") + "Machine checks: " + literal(card["checked"]) + "\n")
+        say(table((), [["Published numbers changed", literal(str(len(card["changes"])) if card["changes"] else "None")], ["Machine checks", literal(card["checked"])]]))
         caution |= bool(card["changes"] or card["warnings"])
     lines.append("Every machine check passed. What is left is yours to judge." if success else "Checks failed. Open the failed job before merging.")
     return "\n".join(lines), LABELS[1] if not success else LABELS[2] if caution else LABELS[0]
