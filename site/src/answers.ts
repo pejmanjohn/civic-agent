@@ -146,8 +146,8 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'now').value, f(a, 'added').value, 'usd', 'More than first planned', 'First planned', `The width of this page is **${f(a, 'now').display}**, what lawmakers expected four big highway projects to cost in ${f(a, 'now').period}. The blue part is how much more that is than in ${f(a, 'then').period}.`),
   },
   'why-school-bonds-fail': {
-    key: ['short'], quick: 'A bond needs {bond_rule} yes votes, not half. Since 2010, {short} of {votes} won a majority and still failed.',
-    bar: (a) => part(f(a, 'votes').value, f(a, 'short').value, 'count', 'Won a majority and failed', 'Every other bond vote', `The width of this page is **${f(a, 'votes').display} school bond votes**, every one on file from ${f(a, 'votes').period}. The ${f(a, 'short').display} that won a majority but fell short of ${f(a, 'bond_rule').display} are blue.`),
+    key: ['lost_majority'], quick: 'A bond needs {bond_rule} yes votes, not half. Since 2010, {lost_majority} of {votes} won a majority and still failed.',
+    bar: (a) => part(f(a, 'votes').value, f(a, 'lost_majority').value, 'count', 'Won a majority and failed', 'Every other bond vote', `The width of this page is **${f(a, 'votes').display} school bond votes**, every one on file from ${f(a, 'votes').period}. The ${f(a, 'lost_majority').display} that won a majority and still failed are blue.`),
   },
   'taxes-and-paychecks': {
     quick: 'In the past year, yes. Since 2019 they come out about even.',
