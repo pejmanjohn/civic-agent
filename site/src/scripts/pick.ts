@@ -1,5 +1,5 @@
-/* On a place with empty squares. Picking one changes the words to copy. If somebody is already working on a
-   square, GitHub's public list says so: branches named add/<place>/<record>. Nothing else is read from it,
+/* On a place with missing records. Picking one changes the line to copy. If somebody is already working on a
+   record, GitHub's public list says so: branches named add/<place>/<record>. Nothing else is read from it,
    and if GitHub doesn't answer, the page stays as it is. */
 const picked = document.querySelector<HTMLElement>('#picked'), first = picked?.textContent ?? '';
 export {};
@@ -7,7 +7,7 @@ const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')]
 
 for (const b of buttons) b.addEventListener('click', () => {
   const on = b.getAttribute('aria-pressed') !== 'true';
-  /* A question to begin with and its square are the same record, so both show it. */
+  /* A question to begin with and its record further down are the same, so both show it. */
   for (const x of buttons) x.setAttribute('aria-pressed', String(x.dataset.pick === b.dataset.pick && on));
   if (picked) picked.textContent = on ? `${first}\nStart with this record: ${b.dataset.pick}.` : first;
 });

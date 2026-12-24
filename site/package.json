@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev --port 4321",
-    "build": "node scripts/story-video.mjs --fetch && astro check && astro build",
+    "build": "node scripts/story-video.mjs --fetch && astro check && astro build && node scripts/ready.mjs",
     "build:fast": "astro build",
     "serve": "node scripts/serve.mjs",
     "check": "astro check",

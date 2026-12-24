@@ -47,11 +47,13 @@ const rowsOf = (panel: Panel, first: number) => {
 };
 /* Sources that support one section are listed with it. The rest stay at the end. */
 const elsewhere = deep ? a.outside.filter((o) => !o.section) : a.outside;
+/* The headline holds at most 20 words. The whole answer stands under it when it says a good deal more. */
+const count = (t: string) => t.split(/\s+/).length, fuller = count(text) - count(quickParts(a).map((p) => p.text).join('')) >= 12;
 const contents = deep?.map(({ section }) => ({ id: section.id, label: section.contents, part: section.part })) ?? [];
 ---
 <Page title={a.question} description={clip(text)} path={path} image={listed ? `/share/${a.slug}.png` : undefined} imageAlt={`${a.question} ${text}`} bar={answerBar(a)} listed={listed} fix={false}>
   <article>
-    <div class="wrap ask"><QA as="h1" size="big" question={a.question} answer={quickParts(a)} /><p class="dek whole">{text}</p>{a.story && <StoryLink a={a} story={a.story} />}</div>
+    <div class="wrap ask"><QA as="h1" size="big" question={a.question} answer={quickParts(a)} />{fuller && <p class="dek in-full">{text}</p>}{a.story && <StoryLink a={a} story={a.story} />}</div>
 
     {lead.side && lead.section.chart ? (
       <div class="wrap lead beside" style={`--rows:${lead.notes.length + (intro ? 1 : 0)}`}>
@@ -138,7 +140,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
 </Page>
 
 <style>
-  .whole { margin-top: 20px; }
+  .in-full { margin-top: 20px; }
   .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
   .ask :global(.qa) { max-width: 24em; }
   .ask :global(.longer) { max-width: 27em; }

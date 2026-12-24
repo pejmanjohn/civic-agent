@@ -1,8 +1,10 @@
-/* What the site knows about a government. The tables are described in docs/build.md. */
+import type { Peers } from './view.ts';
+
+/* What the site knows about a place. The tables are described in docs/build.md. */
 export type RecordId = 'officials' | 'meetings' | 'laws' | 'elections' | 'budget' | 'spending' | 'taxes' | 'payments' | 'services' | 'results' | 'audits' | 'lawsuits';
 export type Kind = 'country' | 'state' | 'county' | 'city' | 'town' | 'school' | 'district' | 'tribe';
 
-/** One square. `{}` means nobody has looked yet. */
+/** One kind of record. `{}` means nobody has looked yet. */
 export interface Square { own?: 'loaded' | 'link' | 'none'; first_period?: string; last_period?: string; sources?: string[]; national?: boolean; elsewhere?: string; /** Its newest number or entry. */ say?: Said }
 export interface Lead { record: string; title: string; url: string }
 export interface Card {
@@ -28,15 +30,19 @@ export interface Fact {
   bars?: { id: string; name: string; value: number; through: string }[];
 }
 
-/** The nearest place of the same kind with records, and what it can say. */
-export interface Neighbor extends Named { state: string; stateName: string; miles: number; said: Said[] }
+/** The place with records just across the state line, where the lights stop at that line. */
+export interface Neighbor extends Named { stateName: string; /** People there can look up what it spends. */ spends?: boolean }
 
-/** What a lit square shows, and where it leads. */
-export interface Held extends Said { href: string }
+/** What is in a record that is here, and where it leads. */
+export interface Held extends Said { href: string; /** The source it comes from. */ title: string }
+/** What opens the page of a place with records. `printed` and `picture` are finished HTML, worked out when the site is built. */
+export interface News extends Held { /** The question as the card has it. */ asked?: string; peers?: Peers; printed?: string; picture?: string }
 
 export interface View {
   card: Card;
   held: Partial<Record<RecordId, Held>>;
+  /** The best first. Nothing for a place that has no record of its own. */
+  news: News[];
   stateName: string;
   /** What a special government does, in the Census Bureau's words. */
   does: string;

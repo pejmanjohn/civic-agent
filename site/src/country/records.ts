@@ -22,6 +22,8 @@ const all = { officials, meetings, laws, elections, budget, spending, taxes, pay
 export const rows = questions as { id: string; question: string; records: RecordId[] }[];
 export const order = rows.flatMap((r) => r.records);
 export const record = (id: RecordId) => all[id];
+/** What it is called inside a sentence: "Cuyahoga County’s payments". */
+export const thing = (id: RecordId) => ({ officials: 'officials', payments: 'payments' } as Partial<Record<RecordId, string>>)[id] ?? all[id].name.toLowerCase();
 
 /** A good record to look for first, as a question a resident would ask. */
 export interface First { record: RecordId; asks: string; look: string }

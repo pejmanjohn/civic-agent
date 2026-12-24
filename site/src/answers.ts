@@ -137,7 +137,7 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'now').value + f(a, 'cameras').value, f(a, 'cameras').value, 'count', 'From cameras', 'From officers', `The width of this page is all the tickets that officers and traffic cameras gave drivers in ${f(a, 'now').period}. The blue part is the **${f(a, 'cameras').display}** that came from cameras.`),
   },
   'are-traffic-cameras-about-safety-or-money': {
-    quick: (a) => "They bring in money, about {left} each after costs, the state estimates. Whether they prevent crashes here isn't settled.",
+    quick: () => "They bring in money, about {left} each after costs, the state estimates. Whether they prevent crashes here isn't settled.",
     bar: (a) => part(f(a, 'collected').value, f(a, 'left').value, 'usd', 'Left for the city', 'What it cost to run', `The width of this page is **${f(a, 'collected').display}**, the state's estimate of what the average traffic camera collected in fines in ${f(a, 'collected').period}. It covers ${f(a, 'measured').display} cameras in ${f(a, 'sixteen').display} cities. The blue part is what was left after costs.`),
   },
   'are-students-doing-better': {
