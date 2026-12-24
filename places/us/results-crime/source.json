@@ -1,10 +1,12 @@
 {
-  "title": "Crimes reported to police and FBI state estimates",
+  "title": "Crimes reported to police, and FBI estimates since 1979",
   "publisher": "Federal Bureau of Investigation",
   "url": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads",
-  "records": ["results"],
-  "covers": "FBI annual tables for 2022 to 2025. Local counts cover one police department or sheriff's office. Los Angeles changed how it reported in 2024, so its series starts then. The FBI estimates state totals, filling gaps in reports. It usually counts only the most serious crime in an incident.",
-  "leaves_out": "Crimes police never heard about. We omit agencies without 12 months of reports or a clear match. Service areas can change. Later monthly files may differ. The FBI flags limited data in Florida, in Illinois, Maryland and Pennsylvania in 2022, and in North Dakota in 2025.",
+  "records": [
+    "results"
+  ],
+  "covers": "FBI estimates for the country and every state, 1979 to 2025. Counts from city, county and sheriff departments that sent a full year, 2022 to 2025. Each department is matched to its government by the FBI's agency number. Los Angeles starts in 2024, when it changed how it reports.",
+  "leaves_out": "Crimes police never heard about. Departments that sent less than a full year, or that several governments share. Counts a later FBI file changed by more than a fifth. The FBI's older count of rape for 2013 to 2016. Few Florida departments sent full years.",
   "updates": "yearly",
   "next": "2027-09-30",
   "retrieved": "2026-12-24",
@@ -12,36 +14,78 @@
   "license": "public record",
   "measures": {
     "estimated_violent": {
-      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
-      "label": "Violent crimes statewide, FBI estimate",
-      "definition": "The FBI's estimate of murders, nonnegligent manslaughters, rapes, robberies and aggravated assaults known to police across the state."
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Violent crimes, FBI estimate",
+      "definition": "The FBI's estimate of murders, rapes, robberies and serious assaults known to police. Rape has a wider meaning from 2013 on, so later totals are a little higher. Don't compare 2021 with other years."
     },
     "estimated_property": {
-      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
-      "label": "Property crimes statewide, FBI estimate",
-      "definition": "The FBI's estimate of burglaries, thefts and vehicle thefts known to police across the state. It excludes arson."
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Property crimes, FBI estimate",
+      "definition": "The FBI's estimate of burglaries, thefts and vehicle thefts known to police. It leaves out arson. Don't compare 2021 with other years."
+    },
+    "crime_population": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "people",
+      "basis": "context",
+      "label": "People, as the FBI counted them for crime rates",
+      "definition": "The population the FBI used with its crime estimates that year. Divide crimes by this number to compare years or states of different sizes."
     },
     "police_violent": {
       "same_as": "results/police_violent",
-      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
       "label": "Violent crimes reported by local police",
-      "definition": "Murders, nonnegligent manslaughters, rapes, robberies and aggravated assaults the local department reported. Other agencies may also serve the city or town."
+      "definition": "Murders, rapes, robberies and serious assaults reported by the police department that serves this place. Some departments also serve nearby areas, and other agencies may work here too."
     },
     "police_property": {
       "same_as": "results/police_property",
-      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
       "label": "Property crimes reported by local police",
-      "definition": "Burglaries, thefts and vehicle thefts the local department reported. This excludes arson and reports to other agencies."
+      "definition": "Burglaries, thefts and vehicle thefts reported by the police department that serves this place. It leaves out arson and reports to other agencies."
     },
     "sheriff_violent": {
-      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
       "label": "Violent crimes in the sheriff's service area",
       "definition": "Murders, nonnegligent manslaughters, rapes, robberies and aggravated assaults the sheriff reported. This is not a county total."
     },
     "sheriff_property": {
-      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
       "label": "Property crimes in the sheriff's service area",
       "definition": "Burglaries, thefts and vehicle thefts the sheriff reported. This excludes arson. It is not a county total."
+    },
+    "county_police_violent": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Violent crimes in the county police department's area",
+      "definition": "Murders, rapes, robberies and serious assaults the county's police department reported. Cities with their own police are not in it, so it is not a county total."
+    },
+    "county_police_property": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Property crimes in the county police department's area",
+      "definition": "Burglaries, thefts and vehicle thefts the county's police department reported. It leaves out arson and cities with their own police. It is not a county total."
     }
   }
 }
