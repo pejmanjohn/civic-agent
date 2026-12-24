@@ -364,7 +364,17 @@ async function remoteLoad(id) {
     writeFileSync(file, JSON.stringify(list.map((sql) => ({ sql }))));
     return cf("query", id, "--batch:file", file).map((r) => r.results);
   };
-  const value = (sql) => send([sql])[0][0].n;
+  // A read changes nothing, so try it again when the database is briefly busy.
+  const value = async (sql) => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return send([sql])[0][0].n;
+      } catch (error) {
+        if (attempt === 5) throw error;
+        await delay(attempt * 5000);
+      }
+    }
+  };
   const hash = createHash("sha256");
   let total = 0;
   for (const group of requests()) {
@@ -377,10 +387,10 @@ async function remoteLoad(id) {
   ])[0];
   if (!held.length) send(["CREATE TABLE load_steps(step INTEGER PRIMARY KEY, version TEXT NOT NULL)"]);
   else if (!held.some((t) => t.name === "load_steps")) throw new Error(name + " is not empty.");
-  else if (value(`SELECT count(*) n FROM load_steps WHERE version<>'${version}'`))
+  else if (await value(`SELECT count(*) n FROM load_steps WHERE version<>'${version}'`))
     throw new Error(name + " holds part of another snapshot. Start with a new database.");
   const finished = () => value("SELECT coalesce(max(step),0) n FROM load_steps");
-  let done = finished();
+  let done = await finished();
   let step = 0;
   try {
     for (const group of requests()) {
@@ -393,7 +403,7 @@ async function remoteLoad(id) {
         } catch (error) {
           if (attempt === 4) throw new Error(`Step ${step} failed. ${String(error.stderr).slice(0, 600)}`);
           await delay(attempt * 3000);
-          done = finished();
+          done = await finished();
         }
       }
       if (step % 20 === 0 || step === total) console.log(name, step, "of", total);
