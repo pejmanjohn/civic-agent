@@ -294,7 +294,7 @@ def catalog(db, item, ids, heads):
                 cover(pk, item.measures[measure]["record"], r["period"])
                 if not national and not r["category"]:
                     says = item.measures[measure]
-                    head(pk, says["record"], order[measure], r["period"], says["label"], (value, says["unit"]))
+                    head(pk, says["record"], order[measure], r["period"], says["label"], (value, says["unit"], says["basis"] == "levy"))
             if national:
                 category = categories.setdefault(r["category"], len(categories) + 1)
                 period = periods.setdefault((r["period_type"], r["period"]), len(periods) + 1)
@@ -390,14 +390,14 @@ def spoken(period):
     return f"fiscal year {period[2:]}" if re.fullmatch(r"FY\d{4}", period) else period
 
 
-def printed(value, unit):
+def printed(value, unit, rate=False):
     if unit == "usd":
         return ("-" if value < 0 else "") + facts.money(value, exact=True)
-    if unit == "percent":
-        return f"{value:.5f}".rstrip("0").rstrip(".") + "%"
+    if unit == "percent":    # A tax rate needs its decimals. A share of students doesn't.
+        return f"{value:.{5 if rate else 1 if abs(value) >= 1 else 2}f}".rstrip("0").rstrip(".") + "%"
     if unit == "usd_per_1000_av":
         return f"${value:,.2f} for each $1,000 of property value"
-    text = f"{value:,.0f}" if float(value).is_integer() else f"{value:,.1f}"
+    text = f"{value:,.0f}" if float(value).is_integer() or value >= 100 else f"{value:,.1f}"
     words = dict(people="people", students="students", fte="full-time jobs", households="households", offenses="offenses", claims="claims", minutes="minutes")
     return f"{text} {words[unit]}" if unit in words else text
 

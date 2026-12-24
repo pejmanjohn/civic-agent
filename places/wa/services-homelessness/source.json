@@ -86,7 +86,7 @@
       "basis": "count",
       "definition": "State Auditor, Contracted Homeless Services, Exhibit 11. Programs, not people.",
       "label": "Homeless programs that kept missing their targets",
-      "unit": "people",
+      "unit": "count",
       "record": "audits",
       "topic": "homelessness",
       "full_definition": "State Auditor, Contracted Homeless Services, Exhibit 11. Programs, not people. Programs in Seattle, Spokane, Snohomish County and Yakima County that consistently missed targets, and how many of them the government took corrective action on."
