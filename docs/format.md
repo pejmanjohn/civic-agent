@@ -61,12 +61,22 @@ A folder writes about its own place and the places inside it. A state's folder c
 | `title` `publisher` `url` `records` `covers` `leaves_out` `retrieved` | Always needed |
 | `updates` `next` | When the publisher puts out a new one. `next` is a date |
 | `measures` | Needed with `figures.csv` |
+| `headline` | The one thing to know in this record. It opens the place's page. Asked for with figures or dated items: see below |
 | `year_ends` | The last day of its fiscal year, as `06-30`, when every figure shares it. Otherwise fill in `through` on each row. You never need both |
 | `beside` | Why a second source for the same record is needed, and which one it stands beside. Also needed when two sources use the same document |
 | `not_private` | To clear a false alarm about a private name: `{"the exact words": "how you know it is an organization"}` |
 | `added_by` | Your GitHub name, only if you want it shown. It gives credit, not ownership. Anyone can bring the folder up to date |
 | `none`, `see` | Instead of figures: "Riverton does not run a jail. River County does." and the county's address. `url` must show it |
 | `files` | Only for very large national files: where to download them, with their fingerprint |
+
+**headline** is one question and its answer:
+
+```json
+"headline": {"asks": "What is Riverton spending more on?",
+             "answers": "The airport. Its budget doubles to $46 million in 2027."}
+```
+
+`asks` ends with a question mark. `answers` has at most 25 words. Every number in it has to be a figure in this folder, rounded fairly, or a plain comparison of two: two years, a part and its total, or how many times one is the other. Don't say why.
 
 `covers` and `leaves_out` have up to 300 characters. Other sentences have up to 200. Say what the record says. Don't say why something happened or who is to blame.
 

@@ -25,6 +25,12 @@ MEASURE = {
 }
 
 
+HEADLINE = {
+    "asks": "? What is the one question a neighbor would ask of this? It opens the place's page. Or take headline out",
+    "answers": "? The answer, in 25 words or fewer, with numbers from this folder",
+}
+
+
 class Refused(Exception):
     pass
 
@@ -67,7 +73,9 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
         meta = json.loads(path.read_text(encoding="utf-8"))
         if numbers and "measures" not in meta:
             meta["measures"] = {"name_it": {"record": record, **MEASURE}}
-            _write(path, meta)
+        if "headline" not in meta:
+            meta["headline"] = dict(HEADLINE)
+        _write(path, meta)
         for file, fields in (("figures.csv", source.FIGURE_FIELDS if numbers else ()), ("entries.csv", source.ENTRY_FIELDS if entries else ())):
             if fields and not (folder / file).exists():
                 with (folder / file).open("w", encoding="utf-8", newline="") as stream:

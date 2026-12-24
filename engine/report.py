@@ -7,7 +7,7 @@ from engine import check, entries, national, online, proof, records, registry, s
 
 
 # Worth knowing, and no reason to doubt the work. Every other remark earns "look closely", and the contributor can answer it.
-MILD = {"words", "zeros", "gap", "year-ends", "proof-doc", "proof-years", "settled", "online-replay-unknown", "online-replay-left", "online-replay-spelled"}
+MILD = {"headline-none", "words", "zeros", "gap", "year-ends", "proof-doc", "proof-years", "settled", "online-replay-unknown", "online-replay-left", "online-replay-spelled"}
 # What somebody hides or fakes comes before what somebody got wrong.
 FIRST = ("online-orders", "online-unseen", "lookalike", "host", "online-document", "online-link", "none", "proposal", "online-cover", "online-replay-names", "unproven")
 
@@ -125,7 +125,8 @@ def _change(change, unit):
 
 
 def _words(s, result):
-    said = [(f, s.meta[f]) for f in ("title", "covers", "leaves_out", "updates", "beside", "none", "license") if s.meta.get(f)]
+    said = [(f"headline, {part}", text) for part, text in (s.meta.get("headline") or {}).items() if text]
+    said += [(f, s.meta[f]) for f in ("title", "covers", "leaves_out", "updates", "beside", "none", "license") if s.meta.get(f)]
     for name, m in s.measures.items():
         said += [(f"{name}, {part}", m[part]) for part in ("label", "definition") if m.get(part)]
     said += [("note", n["note"]) for n in s.notes if isinstance(n, dict) and n.get("note")]

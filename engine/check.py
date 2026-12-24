@@ -17,7 +17,7 @@ from operator import itemgetter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import download, entries, privacy, proof, records, registry, source
+from engine import download, entries, headline, privacy, proof, records, registry, source
 
 OLDER = Path(__file__).resolve().parent / "older.txt"
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
@@ -123,6 +123,7 @@ class _Checker:
             self._numbers()
             self._entries()
             self._notes()
+            self._headline()
             self._proof()
             self._changes()
             self._beside()
@@ -841,6 +842,29 @@ class _Checker:
                 self.fix("note", shown, line, "This note is about a figure that isn't here.", "Match its place, measure, category and period to a row.")
             self._words(shown, "note", said, 200, line)
 
+    def _headline(self):
+        """The one question and answer that opens the place's page."""
+        given = self.meta.get("headline")
+        if not given:
+            if not self.trusted and (self.result.figures or self.source.entries):
+                self.look("headline-none", self.json, None, "There is no headline, the one thing to know in this record. It opens the place's page.", f"Add one, such as {headline.EXAMPLE}")
+            return
+        for part, most in (("asks", 120), ("answers", 200)):
+            if given.get(part):
+                self._words(self.json, part, given[part], most, causes=True)
+            else:
+                self.fix("headline", *self.in_source('"headline"'), f'The headline has no "{part}".', f"It needs both, such as {headline.EXAMPLE}")
+        asks, answers = given.get("asks") or "?", given.get("answers") or "?"
+        if not asks.endswith("?"):
+            self.fix("headline", *self.in_source('"asks"'), '"asks" isn\'t a question.', "End it with a question mark.")
+        if answers.startswith("?"):
+            return
+        if len(answers.split()) > headline.MOST_WORDS:
+            self.fix("headline", *self.in_source('"answers"'), f'"answers" has {len(answers.split())} words. The most is {headline.MOST_WORDS}.', "Say the one thing, and stop.")
+        for number, hint in headline.unknown_numbers(answers, self.result):
+            self.look("headline", *self.in_source('"answers"'), f'The headline says "{number}", and that isn\'t a figure here or a plain comparison of two. {hint}'.strip(),
+                      "Copy the figure and round it fairly. You may compare two years, or a part and its total.")
+
     # proof.json
 
     def _wants(self):
@@ -1076,7 +1100,7 @@ class _Checker:
 
     # Words and dates
 
-    def _words(self, file, what, text, most, line=None, officials=False):
+    def _words(self, file, what, text, most, line=None, officials=False, causes=False):
         if not text:
             return
         if not isinstance(text, str):
@@ -1097,7 +1121,7 @@ class _Checker:
             self.fix("words", file, line, f'"{what}" has a link or code in it.', "Use plain words. Links go in the url fields.")
         if TO_A_MACHINE.search(text):
             self.fix("words", file, line, f'"{what}" gives instructions to a reviewer or an AI.', "Say what the record says and stop.")
-        elif not self.trusted and (TAKES_SIDES.search(text) or any(WHY.search(s) and CHANGED.search(s) for s in re.split(r"(?<=[.!?])\s", text))):
+        elif not self.trusted and (TAKES_SIDES.search(text) or any(WHY.search(s) and (causes or CHANGED.search(s)) for s in re.split(r"(?<=[.!?])\s", text))):
             self.look("sides", file, line, f'"{what}" may say why something happened or take a side.', "Say what the record says and stop.")
         if "\u2014" in text and not self.trusted:
             self.look("words", file, line, f'"{what}" has a long dash.', "Use a period or a comma.")

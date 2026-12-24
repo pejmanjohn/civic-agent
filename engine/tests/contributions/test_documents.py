@@ -152,7 +152,7 @@ def council(case, rows=None, page=None, **more):
     case.web[MINUTES] = data
     row = {"id": "2026-311", "place": "id/boise", "record": "laws", "date": "2026-12-15", "until": "", "title": "Adopt the 2027 budget",
            "text": "Passed 5 to 1. Yes: Hallyburton, Nash, Stead, Willits, Corless. No: Morales.", "status": "done", "url": MINUTES, "doc": "minutes-1215", "where": "page 2"}
-    case.meta.update(title="How Boise's council voted", records=["laws"], covers="Votes in December 2026.", leaves_out="Other months.", url="https://www.cityofboise.org/council")
+    case.meta.update(title="How Boise's council voted", records=["laws"], covers="Votes in December 2026.", headline={"asks": "Did the council adopt the 2027 budget?", "answers": "Yes, 5 to 1."}, leaves_out="Other months.", url="https://www.cityofboise.org/council")
     case.meta.pop("measures", None)
     case.meta.pop("year_ends", None)
     case.proof = {"documents": [{"id": "minutes-1215", "url": MINUTES, "sha256": hashlib.sha256(data).hexdigest()}]}
