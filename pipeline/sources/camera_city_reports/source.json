@@ -1,0 +1,11 @@
+{
+  "covers": "What ten cities say their cameras cost and bring in, what they pay the camera companies, who gets the tickets and how often, plus the state's limit on fines and its work zone cameras.",
+  "data_through": "2026-10-31",
+  "id": "camera_city_reports",
+  "leaves_out": "Cities whose reports we could not open or that do not say. Cities count these things in their own ways, so they are not a statewide total.",
+  "publisher": "Washington cities and state agencies",
+  "retrieved_at": "2026-12-24",
+  "title": "City camera reports, contracts and budgets",
+  "update_cadence": "Yearly for most city reports",
+  "url": "https://wtsc.wa.gov/safe-driving/patient-driving/ase/"
+}

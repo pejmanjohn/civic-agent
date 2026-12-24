@@ -88,7 +88,7 @@ Those cents show how the extra money was split. They are not the size of anyone'
 
 **Salaries.** This is everyone's pay, including civilian staff and overtime. The state's records don't separate those. When a department is short of officers, others work the extra hours. City staff say that happened in Seattle from 2021 to 2023.
 
-**Benefits.** This includes health insurance, pensions and payroll taxes. Pension costs grew about as fast as pay did. The main police pension plan cost employers a little over 5% of an officer's pay in both 2015 and 2024.
+**Benefits.** This includes health insurance, pensions and payroll taxes. Pension costs grew about as fast as pay did. The main police pension plan cost employers a little over 5% of an officer's pay in both 2015 and 2024. [See if there is enough money for public pensions](/answers/is-there-enough-for-public-pensions).
 
 **Services.** They took {services_cents} cents. That includes what cities pay when they hire the sheriff.
 

@@ -1,0 +1,23 @@
+{
+  "covers": "People served by nine kinds of care since 2018, single budget items and rates that explain why care costs more, and the federal part of Medicaid spending since 2015.",
+  "data_through": "FY2025",
+  "id": "care_costs",
+  "leaves_out": "What each person's care cost, and why. The items are what lawmakers set aside, not what was spent.",
+  "publisher": "Washington Legislature (LEAP), Centers for Medicare and Medicaid Services, and Office of Financial Management",
+  "reports": {
+    "2021 poverty level": "https://aspe.hhs.gov/2021-poverty-guidelines",
+    "Medicaid spending": "https://download.medicaid.gov/data/medicaid-cms-64-new-adult-group-expenditures-dataset-02172026.csv",
+    "budget law 2019": "https://lawfilesext.leg.wa.gov/biennium/2019-20/Htm/Bills/Session%20Laws/House/1109-S.SL.htm",
+    "budget law 2025": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5167-S.SL.htm",
+    "budget notes 2020": "https://fiscal.wa.gov/lbns/2020LBN.pdf",
+    "budget notes 2021": "https://fiscal.wa.gov/lbns/2021LBN.pdf",
+    "budget notes 2023": "https://fiscal.wa.gov/lbns/2023LBN.pdf",
+    "budget notes 2025": "https://fiscal.wa.gov/lbns/2025LBN.pdf",
+    "child care law": "https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bill%20Reports/Senate/5237-S2.E%20SBR%20FBR%2021.pdf",
+    "governor's book": "https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf"
+  },
+  "retrieved_at": "2026-12-24",
+  "title": "Care the state pays for",
+  "update_cadence": "Each spring for the budget notes, each quarter for Medicaid spending",
+  "url": "https://fiscal.wa.gov/lbns/2025LBN.pdf"
+}
