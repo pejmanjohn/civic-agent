@@ -1,4 +1,5 @@
 import { cardFor } from "./cards";
+import { repository } from "./config";
 import type { Databases } from "./data";
 import { ask, asked, file, held, minute, sent, stamp, today, type Now } from "./live";
 import { locate, normalize } from "./lookup";
@@ -121,7 +122,7 @@ const toRead = (n: Waiting): Item => ({
   why: "Are its numbers what the document says? It is waiting for a second reader.",
   lights: 1,
   people: 0,
-  where: "",
+  where: repository + "/pull/" + n.pull,
   file: "",
   format: "",
   known: "opened",
@@ -279,10 +280,18 @@ async function which(db: D1Database, ids: string[]) {
   }));
 }
 
+function words(path: string) {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return "";
+  }
+}
+
 export async function next(request: Request, env: Databases, ctx: ExecutionContext, address: string) {
   if (request.method !== "GET") return answer({ error: "Use GET." }, 405, { Allow: "GET" });
   const { pathname, searchParams: query } = new URL(request.url);
-  const path = decodeURIComponent(pathname.slice("/next".length)).replace(/^\/|\/$/g, "");
+  const path = words(pathname.slice("/next".length)).replace(/^\/|\/$/g, "");
   const said = (path || query.get("for") || "").trim().slice(0, 200);
   const token = query.get("token")?.match(/^[a-z0-9]{8,40}$/)?.[0];
   const drop = query.get("drop");

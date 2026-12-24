@@ -28,13 +28,14 @@ export async function wantedHere(env: Databases, { ctx }: Visit, id: string) {
     asked(env, ctx),
   ]);
   const files = await statewide(env, place, list, mine);
+  const times = (i: { id: string; asked: number }) => counts.find((a) => a.id === i.id)?.times ?? i.asked;
+  mine.sort((a, b) => times(b) - times(a));
   const chosen = [...files.slice(0, place.id === place.state ? 3 : 1), ...mine].filter(
     (i, n, all) => all.findIndex((x) => x.id === i.id) === n,
   );
   return {
     wanted: chosen.slice(0, 3).map((i) => {
       const now = holds(i);
-      const times = counts.find((a) => a.id === i.id)?.times ?? i.asked;
       return {
         id: i.id,
         title: i.title,
@@ -42,7 +43,7 @@ export async function wantedHere(env: Databases, { ctx }: Visit, id: string) {
         where: i.where,
         known: i.known,
         ...(i.lights > 1 && { lights: i.lights }),
-        ...(times >= enough && { asked_in_30_days: times }),
+        ...(times(i) >= enough && { asked_in_30_days: times(i) }),
         ...(now ? { state: now.step, since: now.since } : { state: "nobody has it" }),
       };
     }),

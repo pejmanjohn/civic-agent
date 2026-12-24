@@ -14,7 +14,7 @@ execFileSync("npm", ["run", "fixture"], { stdio: "inherit" });
 // Miniflare uses one client address for loopback and keeps its quota with the data. Each group gets its own copy.
 const first = Number(process.env.MCP_TEST_PORT || 4641);
 const groups = [
-  ["test/protocol.test.mjs", "test/limits.test.mjs", "test/sql.test.mjs", "test/read.test.mjs"],
+  ["test/protocol.test.mjs", "test/limits.test.mjs", "test/sql.test.mjs", "test/read.test.mjs", "test/publish.test.mjs"],
   ["test/figures.test.mjs", "test/search.test.mjs", "test/rank.test.mjs"],
   ["test/grammar.test.mjs", "test/places.test.mjs", "test/missing.test.mjs"],
   ["test/next.test.mjs"],

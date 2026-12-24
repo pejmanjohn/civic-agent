@@ -83,10 +83,12 @@ async function fromWorkflow(env: Databases): Promise<Written> {
       });
       if (response.ok) {
         const said = shape.parse(await response.json());
+        // People who asked for credit are named in the file, and never in our database.
+        const copy = { ...said, new: said.new.map((n) => ({ ...n, by: null })) };
         await env.LIVE.prepare(
           "INSERT INTO kept VALUES('live',?1,?2) ON CONFLICT(name) DO UPDATE SET json=?1,at=?2 WHERE kept.at<?2",
         )
-          .bind(JSON.stringify(said), said.at)
+          .bind(JSON.stringify(copy), said.at)
           .run()
           .catch(() => {});
         return said;

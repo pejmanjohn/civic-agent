@@ -26,7 +26,7 @@ const written = {
     { id: "../../etc/passwd", step: "sent" },
     pull("or/bend/budget", "stolen", 14),
   ],
-  new: [{ id: "id/boise/budget", name: "Boise, Idaho", lights: 1, steps: {} }],
+  new: [{ id: "id/boise/budget", name: "Boise, Idaho", lights: 1, steps: {}, by: "a-person" }],
   fixed: [],
   readers_wanted: 14,
 };
@@ -109,5 +109,7 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   assert.ok(asked > before);
   assert.deepEqual(later.counts, live.counts);
   assert.ok(later.now.some((n) => n.id === "or/salem/budget"));
+  assert.equal(live.new[0].by, "a-person");
+  assert.equal(later.new[0].by, null);
   db.close();
 });

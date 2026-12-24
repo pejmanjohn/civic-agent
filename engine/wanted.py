@@ -13,7 +13,7 @@ from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 
-from engine import records, registry, source
+from engine import github, records, registry, source
 
 FOLDER = registry.FOLDER / "wanted"
 FIELDS = ("source", "record", "topic", "title", "publisher", "url", "file", "covers", "places", "years", "format", "access", "notes")
@@ -163,7 +163,8 @@ def reading(lit: Lit, state: str, ledger, live) -> list[dict]:
     for n in waiting:
         place, record = registry.place(n["place"]), n["record"]
         if place and record in records.NAMES and record != "payments":
-            found.append(check(n["id"], place, record, f"{whose(place.name)} {records.NAMES[record].lower()}", "", 1, place.population, .5, n["pull"]))
+            found.append(check(n["id"], place, record, f"{whose(place.name)} {records.NAMES[record].lower()}",
+                               f"https://github.com/{github.REPO}/pull/{int(n['pull'])}", 1, place.population, .5, n["pull"]))
     for sid, owner, title, url, home, lights, people in lit.sources:
         record = source.SOURCE_NAME.fullmatch(sid.rpartition("/")[2])[1]
         if home == state and record != "payments" and not (ledger and (ledger / "reads" / f"{sid.replace('/', '__')}.jsonl").is_file()):

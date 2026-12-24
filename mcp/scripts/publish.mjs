@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { paired } from "./local.ts";
+import { liveName, liveTables, paired } from "./local.ts";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -49,7 +49,7 @@ function prepare() {
     const lookups=randomUUID();
     return [code, { lookups, queries: paired(code)?randomUUID():lookups }];
   }));
-  run("cf", ["build"], { ...clean, CIVIC_LIVE: "1", CIVIC_DATABASES: JSON.stringify(placeholders) });
+  run("cf", ["build"], { ...clean, CIVIC_LIVE: "1", CIVIC_DATABASES: JSON.stringify(placeholders), CIVIC_LIVE_DB: randomUUID() });
   writeFileSync("../build/bindings.json", JSON.stringify(placeholders));
 }
 
@@ -89,6 +89,19 @@ async function database(all, live, code, hash, role) {
   return db.uuid;
 }
 
+// People write to this one. It is made once and never replaced or emptied, so if it is gone a person has to look.
+async function peoples(all, old) {
+  const bound = old.resources?.bindings?.find(b => b.type === "d1" && b.name === "LIVE")?.id;
+  const named = all.filter(d => d.name === liveName);
+  if (named.length > 1) throw Error(`Two databases are called ${liveName}. Stop and inspect them.`);
+  if (bound && named[0]?.uuid !== bound) throw Error(`The live Worker writes to a ${liveName} that isn't in the list. Stop and inspect it.`);
+  const db = named[0] ?? await cf("d1", "create", "--name", liveName);
+  if (db.name !== liveName || !uuid.test(db.uuid)) throw Error("Unexpected database identity.");
+  await cf("d1", "query", db.uuid, "--batch", JSON.stringify(liveTables.map(sql => ({ sql }))));
+  console.log(named.length ? "Kept" : "Made", liveName);
+  return db.uuid;
+}
+
 async function smoke() {
   async function get(url, options) {
     const response = await fetch(url, { ...options, redirect: "error", signal: AbortSignal.timeout(15000),
@@ -112,7 +125,8 @@ async function publish() {
   if (output.name !== worker || output.domains?.length !== 1 || output.domains[0] !== "civic.sh"
       || output.routes?.length || output.workersDev !== false) throw Error("Unexpected Worker or route.");
   const placeholders = JSON.parse(readFileSync("../build/bindings.json"));
-  const bindings = Object.values(output.env).filter(b => b.type === "d1");
+  const { LIVE, ...others } = output.env;
+  const bindings = Object.values(others).filter(b => b.type === "d1");
   const codes = states();
   const targets = codes.flatMap(code => (paired(code)?Object.keys(roles):["lookups"]).map(key => {
     const slot = bindings.find(b => b.id === placeholders[code]?.[key]);
@@ -136,6 +150,7 @@ async function publish() {
     }
     databases[code].queries ??= databases[code].lookups;
   }
+  if (LIVE) LIVE.id = await peoples(all, old);
   if (await deployment() !== previous) throw Error("Another release went live. Rebuild from main.");
   const original = readFileSync(config);
   try {
@@ -143,7 +158,7 @@ async function publish() {
     await retry(async attempt => {
       if (attempt > 1 && await deployment() !== previous) return;
       run("cf", ["deploy", "--prebuilt", "--no-provision"], {
-        ...env, CIVIC_LIVE: "1", CIVIC_DATABASES: JSON.stringify(databases),
+        ...env, CIVIC_LIVE: "1", CIVIC_DATABASES: JSON.stringify(databases), ...(LIVE && { CIVIC_LIVE_DB: LIVE.id }),
       });
     });
     if (await deployment() === previous) throw Error("The Worker version did not change.");

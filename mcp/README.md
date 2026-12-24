@@ -24,6 +24,25 @@ Open <http://127.0.0.1:8797/>. The MCP endpoint is `http://127.0.0.1:8797/mcp`. 
 
 Read a place card from `GET /<place>.json` (for example `/id/boise.json`) with its facts, coverage, nearby governments, leads and sources. It supports cross-origin reads and caches successful replies for one day.
 
+## Hand out work and show what is live
+
+| Address | What it does |
+| --- | --- |
+| `GET /next?for=<place>` or `/next/<id>` | Gives one thing to add or read, holds it for 90 minutes and offers another. `&kind=check` gives a record to read. `&token=` returns the same thing. `&drop=<id>` with its token lets it go. A name that fits two places returns `which` and holds nothing. |
+| `GET /live.json` | The file a workflow writes to the `live` branch, joined with the holds. Kept for a minute. If GitHub is silent, it uses the last good copy. |
+| `POST /read` | Compares a number somebody read with ours. It accepts only the numbers whose author gave a page in `proof.json`, and only from our own pages. The key is the place, measure, category and period with a vertical bar between them. |
+| `GET /read?source=<id>` | How often each number was read, and how often it was the same. `?differ=1` lists the numbers that readers on two different days agree on and that aren't ours. |
+
+[engine/wanted.py](../engine/wanted.py) writes the lists at the end of the build. [vite.config.ts](vite.config.ts) puts them beside the pages, with the [numbers a person can look up](scripts/readable.py). [src/next.ts](src/next.ts) looks in this order: a checked statewide file, the place's own missing squares, the governments that serve it, something to read in the state, the rest of the state's list, and the country's list. One SQL statement picks and holds, so two people at once never get the same thing while another is free.
+
+One address gets two new holds a minute. After that it still gets an answer, with `token` and `held_until` empty. Without `LIVE`, `/next` still answers and holds nothing.
+
+**`LIVE`** is the one database that people change. [local.ts](scripts/local.ts) lists its tables. The publisher makes `civic-live` once, never replaces it, and runs `CREATE … IF NOT EXISTS` at each release. Only ever add to the list. It holds no address, no name and no words of a question. Each hour the Worker deletes holds older than a day and counts of questions older than 31 days. After 90 days a reading keeps its count and loses its day.
+
+When `find_data`, `place`, `search` or `/next` meets a record we don't have, it adds one for that place, record and day. The same address counts once a minute for each. Five or more in 30 days raise the item's score and appear in `place`, `/next` and `/live.json`.
+
+To try a workflow file locally, serve it and start the Worker with `LIVE_FILE=http://127.0.0.1:<port>/live.json`. Without it a local Worker never asks GitHub. Set `CIVIC_LEDGER=<folder>` during a build to leave out records that somebody has read, and `CIVIC_LIVE_JSON=<file>` to add what waits for a reader and what people asked for.
+
 ## Connect a client
 
 Use `https://civic.sh/mcp`. For a local server, use `http://127.0.0.1:8797/mcp` from a client on the same machine. Hosted services cannot reach that one. Workspace policies may restrict custom connectors.
@@ -124,7 +143,7 @@ npm test
 npm run build
 ```
 
-The test runner loads an isolated fixture under `.local/test-state` and starts `cf dev` on loopback port 4641 (override with `MCP_TEST_PORT`). It verifies both SDK generations, the eight tools and throttling. With the real snapshot loaded and the regular dev server running, run each of these checks in a separate minute. They share the local client's limits.
+The test runner loads an isolated fixture and starts five servers from loopback port 4641 (override with `MCP_TEST_PORT`), each with its own copy of the data. It verifies both SDK generations, the eight tools, throttling, the publisher and the routes above. One test sends 500 people from ten states to `/next` and moves the clock past 90 minutes. Another waits a minute to see GitHub go silent. With the real snapshot loaded and the regular dev server running, run each of these checks in a separate minute, or give each its own `TEST_ADDRESS=10.0.0.<n>`. Checks from one address share its limits.
 
 | Command | Check |
 | --- | --- |
@@ -157,8 +176,21 @@ Large SQL calls use more than three base reads or a combined input above one sma
 
 SQL input is limited to 2,400 characters, 240 tokens, 24 opening parentheses, 30 commas and 10 levels of nesting. One statement can have six SELECT scopes and seven base reads, including at most four figures reads and one raw payments read. Results stop at 100 rows or 12,000 bytes including row links. The overall tool text limit is 20,000 bytes before MCP framing. A four-second response timeout cannot cancel a D1 statement. CPU time is separately capped in [cloudflare.config.ts](cloudflare.config.ts).
 
+## What it costs
+
+Cloudflare's prices on December 24, 2026, from its [Workers](https://developers.cloudflare.com/workers/platform/pricing/) and [D1](https://developers.cloudflare.com/d1/platform/pricing/) pages: $5 a month for the paid plan, with 10 million requests, 30 million CPU milliseconds, 25 billion rows read and 50 million rows written. After that it is $0.30 for a million requests, $0.02 for a million CPU milliseconds, $0.001 for a million rows read and $1 for a million rows written. A file served without the Worker is free.
+
+These are estimates, not bills. A visitor opens four pages, keeps one open for a few minutes and asks for one thing: about 9 Worker requests of 10 CPU milliseconds, and 20,000 rows read.
+
+| Visitors a day | Worker requests a month | Cost a month |
+| --- | --- | --- |
+| 5,000 | 1.4 million | $5, all of it the plan |
+| 50,000 | 13.5 million | About $13: the plan, $1 for requests, $2 for CPU and $5 for rows |
+
+Scripts, fonts, pictures, maps and downloads skip the Worker (`runWorkerFirst` in [cloudflare.config.ts](cloudflare.config.ts)). Before that, a visitor made about 28 Worker requests. Pages still go through it, because it fills in places and sends http to https. A place page is kept for a day in each location, and `/live.json` for a minute.
+
 ## Database versions
 
 [The loader](scripts/load.mjs) uses two D1 bindings each for Washington and the United States. Other states share one binding between lookups and analysis. The national import excludes cards, coverage, links, local sources, local measures and local entries. Local records come from the state databases. The site supplies coverage and sources in 64 card files per state under `/cards`, and neighbors under `/near`. It replays the checked answers, validates payee privacy, checks counts and payment cents, and rebuilds indexes and the national figures view. Use `node scripts/load.mjs --hash us` to print the first twelve hexadecimal characters of the import digest. This command uses local files only.
 
-The [publisher](scripts/publish.mjs) supplies `CIVIC_LIVE=1` and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. The remote loader accepts only the matching `civic-<code>-<digest>-lookups` or `civic-<code>-<digest>-rankings` database. Each batch records its step in the same transaction so an interrupted import can resume. Never change a live database in place.
+The [publisher](scripts/publish.mjs) supplies `CIVIC_LIVE=1`, `CIVIC_LIVE_DB` with the id of `civic-live`, and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. The remote loader accepts only the matching `civic-<code>-<digest>-lookups` or `civic-<code>-<digest>-rankings` database. Each batch records its step in the same transaction so an interrupted import can resume. Never change one of these databases in place.
