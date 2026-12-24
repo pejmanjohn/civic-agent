@@ -108,9 +108,9 @@ That counts more than the tickets above. It adds cameras, parking, and crimes su
 
 ^ We use 2024 here because the 2025 money reports aren't final. The share is {ticket_share}.
 
-**Who keeps the money?** When an officer writes the ticket, most of the money goes to the state. In the newest official split we found, from 2019, about $48 of a $136 ticket stayed with the city or county.^ When a city's camera sent the ticket in 2025, the money went to the city.
+**Who keeps the money?** When an officer writes the ticket, most of the money goes to the state. A basic ticket costs $150, and about $48 of it stays with the city or county.^ When a city's camera sent the ticket in 2025, the money went to the city.
 
-^ A basic ticket cost $136 from July 2015 to July 2019. It has cost $145 since 2023.
+^ The price went up from $145 in July 2025.
 
 A few small cities with cameras get much more of their money from fines. [See which ones](/answers/are-traffic-cameras-about-safety-or-money#do-cities-count-on-the-money).
 
@@ -201,7 +201,8 @@ Key: fewer
 
 ### A way to make money?
 
-- [Washington Courts, traffic infraction penalty calculations](https://customerservices.courts.wa.gov/support/solutions/articles/72000578053-traffic-infraction-penalty-calculations) A basic ticket is $145 from January 2023. The local share is given only for older ones: $47.94 of the $136 ticket that began in July 2015.
+- [Washington Courts, Anatomy of a Standard Infraction Penalty, July 2025](https://www.courts.wa.gov/content/publicUpload/Internet_KM_article/ANATOMY%20OF%20A%20STANDARD%20INFRACTION%20PENALTY%20July%202025.doc) A basic ticket comes to $150 with every fee added. The city or county gets $48.11 of it.
+- [Washington Courts, traffic infraction penalty calculations](https://customerservices.courts.wa.gov/support/solutions/articles/72000578053-traffic-infraction-penalty-calculations) A basic ticket was $145 from January 2023.
 - [Revised Code of Washington 3.50.100](https://app.leg.wa.gov/RCW/default.aspx?cite=3.50.100) Cities send 32% of court money to the state, but not money from parking infractions.
 
 ### Who gets them
@@ -245,6 +246,7 @@ Key: fewer
 - 911
 - 683
 - 50
-- $136
+- $150
 - $145
+- July 2025
 - $48

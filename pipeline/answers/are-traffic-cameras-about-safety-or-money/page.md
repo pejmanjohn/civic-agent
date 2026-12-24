@@ -27,7 +27,7 @@ Contents: The short version
 
 3. The camera company can't take a share of your fine. But some cities pay it more when a camera sends a lot of tickets.
 
-4. Most studies here found slower driving near cameras. Studies in other places found fewer crashes too, but the evidence here is thin.
+4. Drivers slowed down near school cameras in Kenmore and Seattle. A test with camera vans in Seattle found no change. Studies in other places found fewer crashes too, but the evidence here is thin.
 
 Want to look up your city? [Go to the end of the page](/answers/are-traffic-cameras-about-safety-or-money#does-my-city-have-cameras).
 
@@ -41,7 +41,7 @@ Key: cap
 
 ^ The higher fine limit also applies in crash prevention zones, a new kind that a 2026 law allows on a few stretches of highway.
 
-**How long you have.** Answer by the date on the ticket. If it came in the mail, that is 33 days from when it was mailed. You can pay, ask for a hearing, or ask for a payment plan.
+**How long you have.** Answer by the date on the ticket. If a city mailed it, that is 33 days from the mailing. For a state ticket from a highway work zone, it is 30 days from when you get it. You can pay, ask for a hearing, or ask for a payment plan.
 
 **Your record.** It stays off your driving record. Cities such as Tacoma say they don't report it to insurance companies either.
 
@@ -55,7 +55,7 @@ Key: cap
 
 **If you ignore it.** The fine can go up and be sent to a collection agency. The state can refuse to renew your car's registration, the tabs on your plate, until you pay.
 
-**If you think it's wrong.** Ask for a hearing. A police officer or a trained city worker has to look at the pictures before a ticket goes out. State totals suggest that in 2025 cities threw out about 1 in {turned} cases at that step and mailed nothing.^
+**If you think it's wrong.** Ask for a hearing. A police officer or a trained city worker has to look at the pictures before a ticket goes out. State totals suggest that in 2025 about 1 in {turned} cases ended there, with no ticket and no warning.^
 
 ^ This is rough, because some cities' numbers in the state report don't fit together.
 
@@ -71,7 +71,7 @@ The cost covers the camera company, the people who check the pictures and the co
 
 **What can the city spend the rest on?** If a city had cameras before 2024, it can mostly spend the money from red-light and school-zone cameras as it likes, unless its own rules are stricter. Seattle's are. If a city started later, or the camera is a newer kind, such as a speed camera by a park, the money has to go to running the cameras or making streets safer.^
 
-^ This is the law as of December 2026. It changed in 2024, 2025 and 2026. An older city can add 10% more camera locations, or one if it had fewer than ten, before the newer rule applies to the added ones. Once a camera first used after June 6, 2024 has run for four years, the state gets a quarter of what it has left after costs.
+^ This is the law as of December 2026. It changed in 2024, 2025 and 2026. An older city can add a few more red-light and school-zone cameras before the newer rule applies to the added ones. For most cameras first used after June 6, 2024, the state starts to get a quarter of what is left after costs, four years later.
 
 ## Do cities count on the money?
 Contents: Do cities count on it?
@@ -84,7 +84,7 @@ This chart counts traffic and parking fines of every kind, before any costs, bec
 
 **Why so much in Lake Forest Park?** In 2024 it began running two cameras near a school day and night. Outside school hours alone, those two sent {park_speed} tickets in 2025. Kenmore made a similar change, and its share went from {ken_before} cents in 2024 to {ken_now} in 2025.
 
-**Do they plan on it?** Lake Forest Park's budget for 2025 and 2026 counted on {park_plan} from the day-and-night cameras, and on another {park_plan} in each two-year budget through 2030. If fewer people speed, it could collect less.
+**Do they plan on it?** Lake Forest Park's budget for 2025 and 2026 counted on {park_plan} from the day-and-night cameras, and on another {park_plan} in each two-year budget through 2030. The law says that money can only go to traffic safety or to running the cameras. If fewer people speed, it could collect less.
 
 **What if the money falls short?** Halfway through 2025, the budget that pays for most of Lynnwood's services had spent $5.2 million more than it took in. The city gave three main reasons. Sales tax, building permits and camera fines had all brought in too little.
 
@@ -191,7 +191,7 @@ Four quick questions.
 - Have the ticket moved to her driving record
 = The ticket normally goes to the owner, but the owner can say under oath that someone else had the car.
 
-? Who collected city camera fines in 2025?
+? Who got the money from city cameras in 2025?
 * The city
 - The state
 - The camera company
@@ -250,6 +250,7 @@ Four quick questions.
 
 - [Revised Code of Washington 46.63.220](https://app.leg.wa.gov/RCW/default.aspx?cite=46.63.220) The limit on fines, half off for people on public assistance or WIC, and no driving record.
 - [Revised Code of Washington 46.63.075](https://app.leg.wa.gov/RCW/default.aspx?cite=46.63.075) The owner is presumed to be the driver unless the owner says under oath that the car was stolen or someone else had it.
+- [Revised Code of Washington 46.63.200](https://app.leg.wa.gov/RCW/default.aspx?cite=46.63.200) The owner has 30 days from getting a state work zone ticket to answer it.
 - [Court rule IRLJ 2.4](https://www.courts.wa.gov/court_rules/pdf/IRLJ/CLJ_IRLJ_02_04_00.pdf) You have 33 days to answer a mailed ticket, and can pay, ask for a hearing or say you can't pay in full.
 - [Revised Code of Washington 46.61.090](https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.090) Where crash prevention zones can be. Until 2029 that is three stretches of highway.
 - [Revised Code of Washington 46.16A.120](https://app.leg.wa.gov/RCW/default.aspx?cite=46.16A.120) Unpaid camera tickets can be reported to the state and hold up car tabs.
@@ -267,7 +268,7 @@ Four quick questions.
 
 ### Do cities count on it?
 
-- [City of Lake Forest Park, 2025-2026 budget](https://mrsc.org/getmedia/ae948d0b-14c1-4d79-8a4b-2081e73cd562/l35bb2025-2026.pdf) Camera money in the main budget and in the traffic safety fund, the six-year forecast, and the reasons for the new cameras.
+- [City of Lake Forest Park, 2025-2026 budget](https://mrsc.org/getmedia/ae948d0b-14c1-4d79-8a4b-2081e73cd562/l35bb2025-2026.pdf) Camera money in the main budget and in the traffic safety fund, the six-year forecast, and the reasons for the new cameras. Pages 9 and 91 say the money from the day-and-night cameras can be spent only on traffic safety and on running the cameras.
 - [Cambridge Mobile Telematics, Kenmore study, December 2025](https://wtsc.wa.gov/wp-content/uploads/dlm_uploads/2026/03/CMT_SDiD-Analysis-of-New-School-Zone-Speeding-Enforcement-Camera-Hours-in-Kenmore-WA.pdf) Cameras near two schools began running day and night on November 2, 2024.
 - [Lynnwood City Council papers, July 28, 2025](https://d3n9y02raazwpg.cloudfront.net/lynnwoodwa/3c22c01a-9d50-11ef-ab4b-005056a89546-c7224d29-184e-4347-aafe-b0bf5ec6866d-1753386703.pdf) Page 54. Halfway through 2025 the general fund had spent $5.2 million more than it took in, largely because of shortfalls in sales tax, building permits and photo enforcement.
 
@@ -360,7 +361,6 @@ Four quick questions.
 - June 6, 2024
 - 800
 - 1 in
-- 10%
 - 8%
 - 4%
 - 30%
@@ -368,6 +368,7 @@ Four quick questions.
 - 60%
 - 21 days
 - 33 days
+- 30 days
 - 30 mph
 - 13 years
 - $5.2 million
