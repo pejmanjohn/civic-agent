@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
 import { connect } from "./client.mjs";
 
-const { call } = await connect();
+const { call, requests } = await connect();
+// The server allows 120 requests a minute, and every page here needs up to seven.
+let counted = 0;
+async function stayUnderLimit() {
+  if (requests.length - counted < 112) return;
+  await delay(61000);
+  counted = requests.length;
+}
 function inputs(doc, figure) {
   if (!doc.input_key) return figure.inputs;
   const expanded = doc.inputs.flatMap((i) =>
@@ -22,6 +30,7 @@ async function whole(doc, name) {
 for (const file of readdirSync("../build/answers").filter((name) => name.endsWith(".json"))) {
   const page = JSON.parse(readFileSync("../build/answers/" + file));
   test("checked answer " + page.slug, async () => {
+    await stayUnderLimit();
     const query = page.question;
     const { answer } = await call("find_data", { query });
     const first = (await call("search", { query })).results[0];
