@@ -1,0 +1,16 @@
+---
+/* The second screen of an answer about the country: what it says about one place. */
+import type { PlaceBlock } from '../lib/place.ts';
+import { marked } from '../lib/text.ts';
+interface Props { block: PlaceBlock }
+const { block } = Astro.props, row = block.rows[0];
+---
+<div class="country-place" data-country-place={block.id}>
+  <div class="qa l">
+    <h2 class="q">{block.question.replace('{place}', row.name)}</h2>
+    <p class="a" data-say>{marked(row.say).map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</p>
+  </div>
+</div>
+<style>
+  h2 { font: inherit; }
+</style>

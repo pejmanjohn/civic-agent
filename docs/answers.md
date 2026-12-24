@@ -9,6 +9,29 @@ Each question has a folder, `places/wa/answers/<slug>/`, with two files:
 
 Run `python3 -m engine.answers <slug>`. It prints the page as a reader will see it. Read it aloud. Then look at it on the real site.
 
+## A page about the whole country
+
+It works the same way, with four differences.
+
+- **The folder is `places/us/answers/<slug>/`**, and the page is at `civic.sh/us/answers/<slug>`. Print it with `python3 -m engine.answers us/<slug>`. The `us/` is needed only when Washington has a page by the same name.
+- **It reads `build/us.db` through one table called `f`**, a row for each number: `id` `name` `kind` `state` `active` `reg_pop` for the place, `measure` `category` `period_type` `period` for what it is, then `value` `status` `through`. `measure` leaves out `us/`, as in `measure = 'spending-schools/current'`. A total has `category = ''`. `f` also holds governments that have closed, so say `active = 1` when you count places. `places` and `counties` are there too. Sources are named in full: `source_id="us/spending-schools"`.
+- **The answer under the question has at most 20 words.** The next paragraph says the rest. A test score or a change in one has the unit `index`, which keeps a tenth of a point.
+- **"Your place" comes second.** Put `[place: mine]` in the page once. The site shows it right under the first picture. One block holds every place and also each state's own line, which readers in that state see without typing.
+
+`db.place_rows()` makes the rows from a query with an `id` and one column for each figure. Names, kinds and counties come from the registry. Leave out places whose number can't be trusted: a reader who picks one is told that we have nothing for it.
+
+```python
+def say(row):
+    return "**{now}** students go to {place}, {change} " + ("fewer" if row["down"] else "more") + " than ten years ago."
+
+spec = dict(now=dict(unit="count", period="fall 2025", source_id="us/services-schools"),
+            change=dict(unit="percent", period="2015 to 2025", source_id="us/services-schools"))
+rows = [*db.place_rows(DISTRICTS, say=say, **spec), *db.place_rows(STATES, say=say_state, **spec)]
+places = {"mine": Places("Is {place} losing students?", "", "oh/schools/olentangy", {}, rows)}
+```
+
+To see it on the site: `python3 -m engine.answers us/<slug> && python3 -m engine.export us`, then `npx astro build` in `site/`.
+
 ## What a good page does
 
 1. **Settles the question in the first sentence, with a number.** The question appears right before it in lighter type, so do not repeat it. Two sentences at most.
@@ -16,7 +39,7 @@ Run `python3 -m engine.answers <slug>`. It prints the page as a reader will see 
 3. **Reads like a stack of small answers.** Each section is a question a resident would ask next, a one-sentence answer with a number in it, and one chart or a short paragraph. Someone who reads only the headings and their answers still learns the whole story.
 4. **Goes deep enough to be worth ten minutes.** Expect 600 to 1,500 words, four to eight charts, and at least one thing the reader did not know they wanted to know. Stop when it stops being interesting.
 5. **Answers "is that a lot?", "what grew?" and "what did we get?"** wherever they apply.
-6. **Stays at the right level.** Most pages are about the whole state. Add a "your place" block only when the local answer is really different and the data is good.
+6. **Stays at the right level.** Most pages are about the whole state. Add a "your place" block only when the local answer is really different and the data is good. A page about the country always has one.
 7. **Stops the wrong conclusion** at the point where a reader might draw it, in one plain sentence.
 8. **Ends honestly:** `how_we_know` in three or four short points, and `not_found` for what we looked for and could not establish.
 
@@ -49,7 +72,7 @@ To test a page, give its text to several people or models that have not seen it,
 
 ## Rules
 
-- Every number comes from SQL on `build/wa.db`. Dates and names such as "2024" go in `literals`. A number from an official page that is not in the database cannot be used until someone adds it to a source.
+- Every number comes from SQL on `build/wa.db`, or on `build/us.db` for a page about the country. Dates and names such as "2024" go in `literals`. A number from an official page that is not in the database cannot be used until someone adds it to a source.
 - A fact the data cannot prove goes in `outside`, with a primary source you opened yourself.
 - Check the `notes` table for every series. Leave out `likely_error`. Never present a `series_break` as a real change. Never join two counting systems into one line.
 - Never add a total (category is empty) to its own parts.

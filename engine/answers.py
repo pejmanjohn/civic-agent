@@ -8,8 +8,12 @@ no figure, a figure is never used, or prose contains a digit that is not a
 placeholder or a declared literal. So a number on the site cannot drift from the
 data, and nobody can type one in by hand.
 
-    python3 -m engine.answers            build every answer
-    python3 -m engine.answers <slug>     build one
+Washington's pages are in places/wa/answers and read build/wa.db. Pages about the
+whole country are in places/us/answers and read build/us.db.
+
+    python3 -m engine.answers               build every answer
+    python3 -m engine.answers <slug>        build one, wherever it is
+    python3 -m engine.answers us/<slug>     build the country's, when Washington has one by that name
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import shutil
 import sqlite3
 import sys
 from dataclasses import MISSING, asdict, dataclass, field
@@ -29,7 +34,23 @@ ANSWERS = ROOT / "places/wa/answers"
 DB = ROOT / "build" / "wa.db"
 OUT = ROOT / "build" / "answers"
 
-TOPICS = {"state", "places", "schools", "taxes", "payments"}
+
+@dataclass(frozen=True)
+class Home:
+    """Whose questions these are: one state's, or the country's."""
+
+    id: str
+    pages: Path
+    db: Path
+    out: Path
+
+
+HOMES = {home.id: home for home in (
+    Home("wa", ANSWERS, DB, OUT),
+    Home("us", ROOT / "places/us/answers", DB.with_name("us.db"), OUT / "us"),
+)}
+
+TOPICS = {"state", "places", "schools", "taxes", "payments", "people", "safety", "elections"}
 
 # What each chart is for. The site draws them all in one style.
 CHARTS = {
@@ -46,8 +67,9 @@ CHARTS = {
     "map": "Counties shaded by value",
     "versus": "Two places side by side",
 }
-UNITS = {"usd", "usd_per_person", "usd_per_student", "usd_per_1000_av", "percent", "count", "times"}
-PLACE_KINDS = {"city", "county", "school"}
+UNITS = {"usd", "usd_per_person", "usd_per_student", "usd_per_1000_av", "percent", "count", "times", "index"}
+HEADLINE = 20  # words in heavy type on a page about the country. When everything is heavy, nothing is the answer
+PLACE_KINDS = {"city", "county", "school", "town", "district", "state"}
 
 
 class AnswerError(ValueError):
@@ -77,6 +99,8 @@ def display(figure: Figure) -> str:
         return f"{value:.1f} times"
     if unit == "count":
         return f"{value:,.0f}"
+    if unit == "index":  # a test score or its change, where a tenth of a point matters
+        return f"{value:,.1f}"
     if unit == "usd_per_1000_av":
         return f"${value:,.2f}"
     if value < 0:
@@ -149,7 +173,7 @@ class Chart:
 
 @dataclass
 class PlaceRow:
-    id: str              # "spokane", "king-county" or "17001"
+    id: str              # "spokane", "king-county" or "17001". For the country the whole address: "or/eugene", or "or" for a state
     kind: str
     name: str
     figures: dict[str, Figure]
@@ -210,10 +234,37 @@ class Answer:
     story: dict = field(default_factory=dict)  # slides, from story.md. See story.py
 
 
+# us.db keeps one number for each place, measure and period, and no names beside them. `f` puts the names back.
+# `measure` is the measure without "us/", such as 'spending-schools/current'. A total has category ''.
+# Governments that no longer exist are in it too. Say `active = 1` to count places.
+NATIONAL_VIEW = """
+CREATE TEMP TABLE national_measures AS SELECT substr(id, 4) AS name, pk FROM main.measures WHERE id LIKE 'us/%';
+CREATE UNIQUE INDEX temp.national_names ON national_measures(name, pk);
+CREATE TEMP VIEW f AS
+  SELECT p.pk, p.id, p.name, p.kind, p.state, p.active, p.population AS reg_pop, m.name AS measure, c.category,
+         t.period_type, t.period, o.value, e.status, e.through
+  FROM observations o JOIN places p ON p.pk = o.place JOIN national_measures m ON m.pk = o.measure
+  JOIN categories c ON c.pk = o.category JOIN periods t ON t.pk = o.period JOIN editions e ON e.pk = o.edition;
+"""
+
+
+def both(counties: list[str]) -> str:
+    """"Lane County", or "Greene and Montgomery counties" for a place in two."""
+    if len(counties) < 2:
+        return "".join(counties)
+    if not all(name.endswith(" County") for name in counties):
+        return " and ".join(counties[:2])
+    names = [name[:-len(" County")] for name in counties]
+    return f"{', '.join(names[:-1])} and {names[-1]} counties" if len(names) < 4 else f"{', '.join(names[:2])} and {len(names) - 2} more counties"
+
+
 class Database:
-    def __init__(self, path: Path = DB):
-        self.conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    def __init__(self, home: str = "wa"):
+        self.home = home
+        self.conn = sqlite3.connect(f"file:{HOMES[home].db}?mode=ro", uri=True)
         self.conn.row_factory = sqlite3.Row
+        if home == "us":
+            self.conn.executescript(NATIONAL_VIEW)
 
     def rows(self, sql: str, *params) -> list[dict]:
         return [dict(row) for row in self.conn.execute(sql, params)]
@@ -230,6 +281,26 @@ class Database:
         return Figure(self.value(sql, *params), unit, period, source_id, " ".join(sql.split()), params, status, exact)
 
 
+    def place_rows(self, sql: str, *params, say=None, **figures) -> list[PlaceRow]:
+        """Rows for a "your place" block on a page about the country, one for each place the query returns.
+
+        The query returns `id` and one column for each figure. Say what each figure is by its name:
+        now=dict(unit="count", period="July 2025", source_id="us/about-population").
+        Other columns, such as a sign, are only passed to say(row), which picks the sentence for that place.
+        Names, kinds and counties come from the registry. A state's row is the line readers there see first.
+        """
+        known = {r["id"]: r for r in self.rows("SELECT id, name, kind, county FROM places WHERE active = 1")}
+        text, found = " ".join(sql.split()), []
+        for r in self.rows(sql, *params):
+            place = known.get(r["id"])
+            if not place:
+                raise AnswerError(f"there is no active place called {r['id']!r}")
+            counties = [known[c]["name"] for c in place["county"].split("|") if c in known and c != r["id"]]
+            values = {k: Figure(float(r[k]), sql=text, params=params, **spec) for k, spec in figures.items() if r[k] is not None}
+            found.append(PlaceRow(r["id"], place["kind"], place["name"], values, sub=both(counties),
+                                  link="/" + r["id"], say=say(r) if say else ""))
+        return found
+
     def series(self, name: str, sql: str, *params) -> Series:
         """A chart series from a query that returns (label, value) or (label, value, partial)."""
         rows = self.conn.execute(sql, params).fetchall()
@@ -237,6 +308,9 @@ class Database:
 
     def prices(self, period_type: str) -> Series:
         """National consumer prices, for pace charts. See engine/prices.py for the method."""
+        if self.home == "us":
+            return self.series("Prices", "SELECT period, value FROM f WHERE id = 'us' AND measure = 'about-inflation/cpi_us' "
+                               "AND category = '' AND period_type = ? ORDER BY period", period_type)
         return self.series(
             "Prices", "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'wa/about-income-and-inflation/cpi_us' "
             "AND category = '' AND period_type = ? ORDER BY period", period_type)
@@ -450,16 +524,31 @@ def place_problems(block: Places, literals: list[str], source_ids: set[str]) -> 
     return problems[:8]
 
 
+def place_say(block: Places, row: PlaceRow) -> str:
+    words = {"place": row.name, **{k: display(f) for k, f in row.figures.items()}}
+    return PLACEHOLDER.sub(lambda match: words[match.group(1)], row.say or block.sentence)
+
+
+def by_state(block: dict) -> dict[str, dict]:
+    """One small file for each state, so a reader downloads only their own. Takes a finished block and leaves the
+    states' own lines and the starting place in it."""
+    files: dict[str, dict] = {}
+    for row in block["rows"]:
+        if row["kind"] != "state":
+            files.setdefault(row["id"].partition("/")[0], {"rows": []})["rows"].append(row)
+    block["states"] = {row["id"]: {"name": row["name"], "say": row["say"]} for row in block["rows"] if row["kind"] == "state"}
+    block["held"] = {state: len(held["rows"]) for state, held in sorted(files.items())}
+    block["rows"] = [row for row in block["rows"] if row["id"] == block["start"]]
+    return files
+
+
 def place_block(key: str, block: Places) -> dict:
     """The finished file the site loads. Every sentence is filled in here."""
-    def say(row: PlaceRow) -> str:
-        words = {"place": row.name, **{k: display(f) for k, f in row.figures.items()}}
-        return PLACEHOLDER.sub(lambda match: words[match.group(1)], row.say or block.sentence)
-
-    rows = [
-        {**prune({k: v for k, v in asdict(row).items() if k not in ("figures", "say")}), "say": say(row)}
-        for row in block.rows
-    ]
+    rows = []
+    for row in block.rows:
+        held = {name: getattr(row, name) for name in PlaceRow.__dataclass_fields__ if name not in ("figures", "say")}
+        held["bars"] = [asdict(point) for point in row.bars]
+        rows.append({**prune(held), "say": place_say(block, row)})
     return {"id": key, "question": block.question, "start": block.start, "chart": block.chart, "rows": rows}
 
 
@@ -467,6 +556,10 @@ OPTIONAL = {
     name for cls in (Point, Chart, PlaceRow) for name, spec in cls.__dataclass_fields__.items()
     if spec.default is not MISSING or spec.default_factory is not MISSING
 } - {"partial", "note", "link", "highlight"}
+
+
+def encode(data) -> str:
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
 def unset(value) -> bool:
@@ -745,6 +838,7 @@ def read_page(path: Path, data: PageData) -> Answer:
 
 
 def folders(root: Path):
+    """Every folder that holds a page, finished or not."""
     return sorted({path.parent for name in ("answer.py", "page.md", "data.py") for path in root.glob("*/" + name)})
 
 
@@ -792,12 +886,22 @@ def build_answer(folder: Path, db: Database) -> Answer:
         raise AnswerError(f"{source}:{line}: Check this calculation. {error}") from error
 
 
-def page_json(answer: Answer) -> str:
+def page_json(answer: Answer, home: str = "wa") -> tuple[str, dict[str, dict]]:
+    """The page, and for the country one file of places for each state."""
+    blocks, answer.places = answer.places, {}
     page = asdict(answer)
+    answer.places = blocks
     page["charts"] = prune(page["charts"])
     if page["story"]:
         page["story"]["charts"] = prune(page["story"]["charts"])
     page["places"] = {key: place_block(key, block) for key, block in answer.places.items()}
+    states = {}
+    if home == "us":  # the site keys every page by its slug, and Washington has some of the same names
+        page["slug"] = "us/" + answer.slug
+        page["related"] = [name if "/" in name else "us/" + name for name in answer.related]
+        for block in page["places"].values():
+            block["id"] = page["slug"]
+            states = by_state(block)
     for name in ("places", "how_we_know", "not_found", "story"):
         if not page[name]:
             del page[name]
@@ -806,22 +910,49 @@ def page_json(answer: Answer) -> str:
             del source["section"]
     for key, figure in answer.figures.items():
         page["figures"][key]["display"] = display(figure)
-    return json.dumps(page, indent=1, ensure_ascii=False) + "\n"
+    return json.dumps(page, indent=1, ensure_ascii=False) + "\n", states
 
 
-def main(slugs=None) -> None:
-    wanted = set(slugs or ())
-    if not DB.exists():
-        sys.exit("Build the data first with ./civic build wa.")
-    db = Database()
-    source_ids = {row["id"] for row in db.rows("SELECT id FROM sources")}
-    OUT.mkdir(parents=True, exist_ok=True)
+def wanted_pages(names) -> dict[str, set[str]]:
+    """Which pages of which home. A bare name means every page called that."""
+    found = {home: set() for home in HOMES}
+    for name in names:
+        home, _, slug = name.rpartition("/")
+        homes = [home] if home else list(HOMES)
+        if home and home not in HOMES:
+            sys.exit(f"Write {' or '.join(f'{h}/{slug}' for h in HOMES)}.")
+        held = [h for h in homes if (HOMES[h].pages / slug).is_dir()]
+        if not held:
+            sys.exit(f"Check the folder name. There is no page at " + " or ".join(f"places/{h}/answers/{slug}" for h in homes))
+        for h in held:
+            found[h].add(slug)
+    return found
+
+
+def tell(answer: Answer) -> None:
+    """Print the page the way a reader meets it."""
+    for block in answer.places.values():
+        for row in [r for r in block.rows if r.id == block.start or r.id == "oh"]:  # a place, and one state's own line
+            print(f"     [{row.name}] {place_say(block, row)}")
+    for block in answer.body:
+        words = " ".join(filter(None, (block.get("heading"), block.get("answer"), block.get("text"))))
+        print("     " + render(words or f"[{next(iter(block.items()))}]", answer))
+        beside = [*block.get("notes", ()), *(answer.charts[block["chart"]].callouts if "chart" in block else ())]
+        for note in beside:
+            print("       * " + render(" ".join(filter(None, (note.get("from"), note["text"]))), answer))
+    for name in ("how_we_know", "not_found"):
+        for text in getattr(answer, name):
+            print(f"     {name}: {render(text, answer)}")
+
+
+def build_home(home: Home, wanted: set[str]) -> int:
+    """Build this home's pages, or only the wanted ones. Returns how many failed."""
+    db = Database(home.id)
+    source_ids = {row["id"] for row in db.rows("SELECT id FROM sources") if home.id != "us" or row["id"].startswith("us/")}
+    home.out.mkdir(parents=True, exist_ok=True)
     failed = 0
     place_owner: dict[str, str] = {}
-    pages = folders(ANSWERS)
-    slugs = {folder.name for folder in pages}
-    if not pages or wanted - slugs:
-        sys.exit("Check the folder name in places/wa/answers. No page found for " + ", ".join(sorted(wanted - slugs)))
+    pages = folders(home.pages)
     for folder in pages:
         if wanted and folder.name not in wanted:
             continue
@@ -831,7 +962,12 @@ def main(slugs=None) -> None:
                 raise AnswerError(f"{folder.name}: slug is {answer.slug}")
             try:
                 check(answer, source_ids)
-                content = page_json(answer)
+                if home.id == "us":
+                    if len(answer.places) > 1:
+                        raise AnswerError("a page about the country has one place block, which also holds each state's line")
+                    if len(render(answer.answer, answer).split()) > HEADLINE:
+                        raise AnswerError(f"the answer under the question can have {HEADLINE} words. Say the rest in the next paragraph")
+                content, states = page_json(answer, home.id)
             except AnswerError as error:
                 path = folder / ("page.md" if (folder / "page.md").exists() else "answer.py")
                 raise AnswerError(f"{path}:1: {error}") from error
@@ -842,25 +978,42 @@ def main(slugs=None) -> None:
             failed += 1
             print(f"FAIL {error}")
             continue
-        (OUT / f"{answer.slug}.json").write_text(content, encoding="utf-8")
+        (home.out / f"{answer.slug}.json").write_text(content, encoding="utf-8")
+        if home.id == "us":
+            shutil.rmtree(home.out / answer.slug, ignore_errors=True)
+            for state, held in states.items():
+                (home.out / answer.slug).mkdir(exist_ok=True)
+                (home.out / answer.slug / f"{state}.json").write_text(encode(held), encoding="utf-8")
         print(f"ok   {answer.slug}: {len(answer.figures)} figures, {len(answer.charts)} charts")
         print(f"     {answer.question} {render(answer.answer, answer)}")
         if wanted:
-            for block in answer.body:
-                words = " ".join(filter(None, (block.get("heading"), block.get("answer"), block.get("text"))))
-                print("     " + render(words or f"[{next(iter(block.items()))}]", answer))
-                beside = [*block.get("notes", ()), *(answer.charts[block["chart"]].callouts if "chart" in block else ())]
-                for note in beside:
-                    print("       * " + render(" ".join(filter(None, (note.get("from"), note["text"]))), answer))
-            for name in ("how_we_know", "not_found"):
-                for text in getattr(answer, name):
-                    print(f"     {name}: {render(text, answer)}")
-    if failed:
-        sys.exit(f"{failed} answers failed")
-    if not wanted:
-        for old in OUT.glob("*.json"):
+            tell(answer)
+    db.conn.close()
+    if not wanted and not failed:
+        slugs = {folder.name for folder in pages}
+        for old in home.out.glob("*.json"):
             if old.stem not in slugs:
                 old.unlink()
+                shutil.rmtree(old.with_suffix(""), ignore_errors=True)
+    return failed
+
+
+def main(names=None) -> None:
+    wanted = wanted_pages(names or ())
+    failed = 0
+    built = False
+    for home in HOMES.values():
+        if names and not wanted[home.id] or not folders(home.pages):
+            continue
+        if not home.db.exists():
+            print(f"Skipped places/{home.id}/answers. It reads build/{home.db.name}, which ./civic build makes.")
+            continue
+        built = True
+        failed += build_home(home, wanted[home.id])
+    if not built:
+        sys.exit("Build the data first with ./civic build wa.")
+    if failed:
+        sys.exit(f"{failed} answers failed")
 
 
 if __name__ == "__main__":

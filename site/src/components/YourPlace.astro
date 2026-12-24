@@ -3,7 +3,7 @@
    chart rewrite themselves from /data/your-place/<id>.json. Any page can use it. */
 import { describe, chartHtml, chartTable, tableHtml, type Shapes } from '../charts/index.ts';
 import { load, source } from '../data.ts';
-import { fillPlace, placeChart, sayParts, type PlaceBlock } from '../lib/place.ts';
+import { fillPlace, placeChart, sayParts, type PlaceBlock, type PlaceKind } from '../lib/place.ts';
 import { marked, rich } from '../lib/text.ts';
 import Blank from './Blank.astro';
 import From from './From.astro';
@@ -12,7 +12,7 @@ const { block, size = 'l', as: Tag = 'h2', brief = false } = Astro.props;
 const row = block.rows.find((r) => r.id === block.start);
 if (!row) throw new Error(`"${block.question}" starts at ${block.start}, which is not in its list`);
 const [before, after] = block.question.split('{place}'), chart = placeChart(block, row.id), kinds = new Set(block.rows.map((r) => r.kind));
-const what = [...kinds].map((k) => ({ city: 'city or town', county: 'county', school: 'school district' })[k]).join(' or ');
+const KIND: Partial<Record<PlaceKind, string>> = { city: 'city or town', county: 'county', school: 'school district' }, what = [...kinds].map((k) => KIND[k]).join(' or ');
 const from = (chart.source_ids ?? []).map(source), { answer, more } = sayParts(row.say);
 ---
 <div class="your-place" data-your-place={block.id} data-id={row.id}>
