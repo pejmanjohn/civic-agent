@@ -60,6 +60,16 @@ def kept_up(start: str = FIRST, end: str = LAST) -> str:
     return f"({ratio('cpi_us', start, end)}) * ({ratio('population_april', start, end)})"
 
 
+def closed_count(*measures: str) -> str:
+    """People in the year ending June 2025, from the forecast council's closed counts. The deficit page adds them the same way."""
+    names = ", ".join(f"'{m}'" for m in measures)
+    return f"(SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND category = '' AND period = '{LAST}' AND measure_id IN ({names}))"
+
+
+MEDICAL_NOW = closed_count("medical_families", "medical_aged_disabled", "medical_low_income_adults")
+MEDICAL_THEN = f"(SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = 'care_people' AND category = 'Apple Health' AND period = '{FIRST}')"
+
+
 def beyond(measure: str, *categories: str, start: str = FIRST, end: str = LAST) -> str:
     """Growth in dollars after taking out what inflation and population growth explain, as SQL."""
     names = ", ".join(f"'{c}'" for c in categories)
@@ -112,8 +122,7 @@ def build(db: Database) -> PageData:
         "early_cents": db.figure(f"SELECT 100.0 * (({ONE}) - ({ONE})) / (({ONE}) - ({ONE}))", "main_account_programs", EARLY, LAST, "main_account_programs", EARLY, FIRST,
                                  AGENCY, "Children, Youth, and Families", LAST, AGENCY, "Children, Youth, and Families", FIRST, unit="count", period=SPAN, **agencies),
         "early_all_then": spent("all_funds_programs", EARLY, "FY2020", **agencies),
-        "moved": db.figure(f"SELECT ({ONE}) - ({ONE})", AGENCY, "Economic Services Administration", FIRST, AGENCY, "Economic Services Administration", "FY2020",
-                           unit="usd", period="2019 to 2020", **detail),
+        "infants": db.figure(ONE, "care_budget_items", "Infant and toddler program moved from the schools budget", "2019-21", unit="usd", period="September 2020 to June 2021", source_id="care_costs"),
         "early_all_now": spent("all_funds_programs", EARLY, LAST, **agencies),
         "insurance": db.figure("SELECT SUM(amount) FROM payments WHERE agency = 'Children, Youth, and Families' AND vendor = 'DES RISK MGMT SELF INSUR CLAIM' AND fiscal_year = 2025",
                                unit="usd", period=year[LAST], source_id="state_payments"),
@@ -127,6 +136,12 @@ def build(db: Database) -> PageData:
         "long_now": spent(AGENCY, "Long-Term Care", LAST, **detail),
         "food_then": spent(AGENCY, "Economic Services Administration", FIRST, **detail),
         "food_now": spent(AGENCY, "Economic Services Administration", LAST, **detail),
+        "med_people": db.figure(f"SELECT 100.0 * ({MEDICAL_NOW} / {MEDICAL_THEN} - 1)", unit="percent", period=SPAN, source_id="care_costs", status="provisional"),
+        "med_each": db.figure(f"SELECT 100.0 * (({ONE}) / {MEDICAL_NOW} / (({ONE}) / {MEDICAL_THEN}) - 1)", "main_account_programs", "Health Care Authority / Medical Assistance", LAST,
+                              "main_account_programs", "Health Care Authority / Medical Assistance", FIRST, unit="percent", period=SPAN, source_id="care_costs", status="provisional"),
+        "ltc_people": db.figure(f"SELECT 100.0 * ({closed_count('home_care_clients', 'nursing_home_clients')} / ({ONE}) - 1)", "care_people", "Long-term care", FIRST,
+                                unit="percent", period=SPAN, source_id="care_costs", status="provisional"),
+        "food_line": db.figure(ONE, "care_budget_items", "Added to food and cash help in one line", AFTER, unit="usd", period=year[LAST], source_id="care_costs"),
         # Everything else.
         "commerce_then": spent(AGENCY, "Department of Commerce", FIRST, **detail),
         "commerce_now": spent(AGENCY, "Department of Commerce", LAST, **detail),
@@ -189,8 +204,8 @@ def build(db: Database) -> PageData:
     early = {y: (value("main_account_programs", EARLY, f"FY{y}"), value("all_funds_programs", EARLY, f"FY{y}")) for y in range(2019, 2026)}
     if not (early[2022][0] / early[2022][1] < 0.4 and early[2025][0] / early[2025][1] > 0.75):
         raise AnswerError("the main account no longer took over child care from other money after 2022")
-    if early[2025][1] / early[2020][1] < 2.4 or figures["moved"].value > 0.1 * (early[2025][0] - early[2019][0]):
-        raise AnswerError("child care grew less, or the program that moved explains more of it")
+    if early[2025][1] / early[2020][1] < 2.4:
+        raise AnswerError("child care grew less than the page says")
     if value(AGENCY, "Mental Health", LAST) / value(AGENCY, "Mental Health", FIRST) < 1.7 or value(AGENCY, "Department of Health", LAST) < 3.5 * value(AGENCY, "Department of Health", FIRST):
         raise AnswerError("state hospitals or public health grew less than the page says")
     staff = "state_staff_by_agency"

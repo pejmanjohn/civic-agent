@@ -94,6 +94,50 @@ SCHOOLS = """
     SELECT SUM(CASE period WHEN '2025-26' THEN value ELSE -value END) FROM figures
     WHERE government_id = 'wa' AND measure_id = 'school_spending' AND category = ? AND period IN ('2017-18', '2025-26')
 """
+AGENCY, PROGRAM = "outlook_agency_spending", "main_account_programs"
+COVERAGE, LONG_TERM, DISABILITY, HOSPITALS = "WA State Health Care Authority", "Long-Term Care", "Developmental Disabilities", "Mental Health"
+MEDICAL, TREATMENT, DRUGS = (f"Health Care Authority / {name}" for name in ("Medical Assistance", "Mental Health", "Alcohol And Substance Abuse"))
+EARLY = "Children, Youth, and Families / Early Learning"
+
+
+def spent(measure: str, category: str, period: str) -> str:
+    return f"(SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = '{measure}' AND category = '{category}' AND period = '{period}')"
+
+
+def closed_count(*measures: str) -> str:
+    """People in the year ending June 2025, from the forecast council's closed counts."""
+    names = ", ".join(f"'{m}'" for m in measures)
+    return f"(SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND category = '' AND period = 'FY2025' AND measure_id IN ({names}))"
+
+
+# Health and long-term care: where the money is, and how many people it served in 2019 and 2025. Some counts cover only part of a
+# program: outpatients for mental health, personal care for disability services, the main hospitals for state mental hospitals.
+# Running the health agency has no count, so its growth is never put down to more people.
+PATIENTS = {
+    "medical": ((PROGRAM, MEDICAL), "Apple Health", closed_count("medical_families", "medical_aged_disabled", "medical_low_income_adults")),
+    "treatment": ((PROGRAM, TREATMENT), "Mental health treatment", ""),
+    "drugs": ((PROGRAM, DRUGS), "Drug and alcohol treatment", ""),
+    "long_term": ((AGENCY, LONG_TERM), "Long-term care", closed_count("home_care_clients", "nursing_home_clients")),
+    "disability": ((AGENCY, DISABILITY), "Personal care for people with developmental disabilities", ""),
+    "hospitals": ((AGENCY, HOSPITALS), "State mental hospitals", ""),
+}
+
+
+def served(program: str, period: str) -> str:
+    _, name, closed = PATIENTS[program]
+    return closed if closed and period == "FY2025" else spent("care_people", name, period)
+
+
+HEALTH = (COVERAGE, LONG_TERM, DISABILITY, HOSPITALS)
+HEALTH_THEN = "(" + " + ".join(spent(AGENCY, name, "FY2019") for name in HEALTH) + ")"
+HEALTH_ADDED = "(" + " + ".join(f"{spent(AGENCY, name, 'FY2025')} - {spent(AGENCY, name, 'FY2019')}" for name in HEALTH) + ")"
+# What the extra people cost if each one cost what people did on average in 2019, and then in 2025. The page gives both.
+MORE_PEOPLE = "(" + " + ".join(f"{spent(*PATIENTS[p][0], 'FY2019')} * ({served(p, 'FY2025')} / {served(p, 'FY2019')} - 1)" for p in PATIENTS) + ")"
+MORE_PEOPLE_NOW = "(" + " + ".join(f"{spent(*PATIENTS[p][0], 'FY2025')} * (1 - {served(p, 'FY2019')} / {served(p, 'FY2025')})" for p in PATIENTS) + ")"
+INFLATION = f"({spent('cpi_us', '', 'FY2025')} / {spent('cpi_us', '', 'FY2019')} - 1)"
+MORE_INFLATION = f"(({HEALTH_THEN} + {MORE_PEOPLE}) * {INFLATION})"
+FEDERAL_CENTS = "SELECT 100.0 * f.value / t.value FROM figures f JOIN figures t ON t.government_id = f.government_id AND t.category = f.category AND t.period = f.period " \
+    "WHERE f.government_id = 'wa' AND f.measure_id = 'medicaid_federal' AND t.measure_id = 'medicaid_spending' AND f.category = ? AND f.period = ?"
 BY_TYPE = "SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = 'state_spending_by_type' AND category = ? AND period = ?"
 
 
@@ -106,8 +150,8 @@ def build(db: Database) -> PageData:
     june = {**outlook, "period": "June 30, 2028"}
     closed = {"unit": "usd", "source_id": "state_history", "status": "final"}
 
-    def total(measure, period, when, **extra):
-        return db.figure(ONE, measure, "", period, **{**outlook, "period": when, **extra})
+    def total(measure, period, when, category="", **extra):
+        return db.figure(ONE, measure, category, period, **{**outlook, "period": when, **extra})
 
     def growth(column, start, end, **extra):
         return db.figure(GROWTH.format(column), start, end, **{**closed, "unit": "percent", "period": f"{name(start)} to {name(end)}", **extra})
@@ -132,6 +176,25 @@ def build(db: Database) -> PageData:
     def more(measure, start, end, **kind):
         return db.figure(f"SELECT 100.0 * (({ONE}) / ({ONE}) - 1)", measure, "", end, measure, "", start, **kind)
 
+    def care(sql, period="July 2024 to June 2025", **kind):
+        return db.figure(f"SELECT {sql}", **{"unit": "usd", "source_id": "care_costs", "status": "provisional", "period": period, **kind})
+
+    def each(program, period):
+        """Main account dollars for each person in a year, to the nearest hundred."""
+        years = {"FY2019": "July 2018 to June 2019", "FY2025": "July 2024 to June 2025"}
+        return care(f"ROUND({spent(*PATIENTS[program][0], period)} / {served(program, period)} / 100) * 100", years[period])
+
+    def limit(period, when):
+        """The most a family of three could earn, to the nearest thousand."""
+        return db.figure(f"SELECT ROUND(({ONE}) / 1000) * 1000", "child_care_income_limit", "Family of three", period, unit="usd", period=when, source_id="care_costs")
+
+    def item(name, period, when):
+        return db.figure(ONE, "care_budget_items", name, period, unit="usd", period=when, source_id="care_costs")
+
+    def federal(category, period):
+        return db.figure(FEDERAL_CENTS, category, period, unit="count", period=name(period), source_id="care_costs")
+
+    two_years = "July 2023 to June 2025"
     everything = ADDED.format("''")
     figures = {
         # The site reads "staff" and "year_spending" for the bar at the top of the page.
@@ -158,6 +221,34 @@ def build(db: Database) -> PageData:
         # Cents of every extra dollar. A percent here read like the size of a raise. Same years as the page about schools.
         "admin_cents": db.figure(f"SELECT 100.0 * (({SCHOOLS}) + ({SCHOOLS})) / ({SCHOOLS})", *ADMINISTRATION, "", unit="count",
                                  source_id="school_finance", status="final", period="2017-18 to 2025-26"),
+        # Care.
+        "care_added": db.figure(CARE_ADDED, unit="usd", period="2019 to 2025", source_id="state_spending_detail"),
+        "health_added": db.figure(f"SELECT {HEALTH_ADDED}", unit="usd", period="2019 to 2025", source_id="state_spending_detail"),
+        "people_low": care(f"100.0 * {MORE_PEOPLE} / {HEALTH_ADDED}", "2019 to 2025", unit="count"),
+        "people_high": care(f"100.0 * {MORE_PEOPLE_NOW} / {HEALTH_ADDED}", "2019 to 2025", unit="count"),
+        "med_people": care(f"100.0 * ({served('medical', 'FY2025')} / {served('medical', 'FY2019')} - 1)", "2019 to 2025", unit="percent"),
+        "ltc_people": care(f"100.0 * ({served('long_term', 'FY2025')} / {served('long_term', 'FY2019')} - 1)", "2019 to 2025", unit="percent"),
+        "med_each": care(f"100.0 * (({spent(PROGRAM, MEDICAL, 'FY2025')} / {served('medical', 'FY2025')}) / ({spent(PROGRAM, MEDICAL, 'FY2019')} / {served('medical', 'FY2019')}) - 1)", "2019 to 2025", unit="percent"),
+        "ltc_then": each("long_term", "FY2019"),
+        "ltc_now": each("long_term", "FY2025"),
+        "nursing_then": care(spent("nursing_home_day_rate", "", "FY2019"), "July 2018 to June 2019", status="final"),
+        "nursing_now": care(spent("nursing_home_day_rate", "", "FY2025"), status="final"),
+        "early_then": total(PROGRAM, "FY2019", "July 2018 to June 2019", **closed, category=EARLY),
+        "early_now": total(PROGRAM, "FY2025", "July 2024 to June 2025", **closed, category=EARLY),
+        "limit_then": limit("FY2021", "until September 2021"),
+        "limit_now": limit("FY2022", "from October 2021"),
+        "infants": item("Infant and toddler program moved from the schools budget", "2019-21", "September 2020 to June 2021"),
+        "care_pay": item("Higher pay and rates in long-term care", "2023-25", two_years),
+        "treatment_pay": item("Mental health and drug treatment rates up 15%", "2023-25", two_years),
+        "immigrant_cost": item("Coverage regardless of immigration status", "2023-25", "July 2024 to June 2025"),
+        "law_federal": item("Child care law, paid with federal money", "2021-23", "July 2021 to June 2023"),
+        "fed_cents": federal("", "FY2025"),
+        "adults_then": federal("Low-income adults", "FY2019"),
+        "adults_now": federal("Low-income adults", "FY2025"),
+        "adults_cost": db.figure(f"SELECT ({ONE}) * (({FEDERAL_CENTS}) - ({FEDERAL_CENTS})) / 100.0", "medicaid_spending", "Low-income adults", "FY2025", "Low-income adults", "FY2019",
+                                 "Low-income adults", "FY2025", unit="usd", period="July 2024 to June 2025", source_id="care_costs"),
+        "coming": db.figure(ONE, "care_federal_loss", "", "2027-29", unit="usd", period="July 2027 to June 2029", source_id="care_costs", status="provisional"),
+        "food_line": item("Added to food and cash help in one line", "2023-25", "July 2024 to June 2025"),
         # State government.
         "jobs_up": more("state_fte", "FY2019", "FY2025", **{**state, "period": "2019 to 2025"}),
         "people_up": more("population_april", "FY2019", "FY2025", unit="percent", source_id="prices_and_incomes", status="final", period="2019 to 2025"),
@@ -277,6 +368,53 @@ def build(db: Database) -> PageData:
     if figures["schools_up"].value - figures["prices_up"].value > 8:
         raise AnswerError("school spending rose much faster than prices; rewrite why")
 
+    # What the section about care says.
+    def value(measure, category, period):
+        return db.value(ONE, measure, category, period)
+
+    def added(measure, category):
+        return value(measure, category, "FY2025") - value(measure, category, "FY2019")
+
+    if figures["health_added"].value < 0.6 * figures["care_added"].value:
+        raise AnswerError("health and long-term care are no longer the biggest part of what care added")
+    if round(db.value(FEDERAL_CENTS, "", "FY2019")) != round(figures["fed_cents"].value):
+        raise AnswerError("the federal part of Medicaid is no longer the same in 2019 and 2025")
+    if not (value("medicaid_federal", "", "FY2022") / value("medicaid_spending", "", "FY2022") > 0.68):
+        raise AnswerError("the federal part of Medicaid was not higher in the pandemic")
+    if not 14 < figures["people_low"].value < figures["people_high"].value < 26.5:
+        raise AnswerError("more people explains a different part of what health and long-term care added")
+    for year in range(2020, 2025):  # the two counts of people have to agree where they overlap
+        ltc = value("home_care_clients", "", f"FY{year}") + value("nursing_home_clients", "", f"FY{year}")
+        apple = sum(value(m, "", f"FY{year}") for m in ("medical_families", "medical_aged_disabled", "medical_low_income_adults"))
+        if abs(ltc / value("care_people", "Long-term care", f"FY{year}") - 1) > 0.01 or abs(apple / value("care_people", "Apple Health", f"FY{year}") - 1) > 0.01:
+            raise AnswerError(f"the counts of people in {year} no longer agree")
+    if not value("care_people", "Mental health treatment", "FY2025") > 1.1 * value("care_people", "Mental health treatment", "FY2019"):
+        raise AnswerError("the number of people in treatment did not grow")
+    if figures["nursing_now"].value / figures["nursing_then"].value - 1 < 2 * figures["prices_up"].value / 100:
+        raise AnswerError("the nursing home rate no longer rose much faster than inflation")
+    office = "Children, Youth, and Families / Program Support"
+    if not 0.44 < added(PROGRAM, office) / (added(AGENCY, "Children, Youth, and Families") - added(PROGRAM, EARLY)) < 0.5:
+        raise AnswerError("running the department is no longer nearly half of what else the children's department added")
+    if value("nursing_home_clients", "", "FY2025") > 0.2 * value("home_care_clients", "", "FY2025"):
+        raise AnswerError("most people in long-term care may no longer be outside nursing homes")
+    medical = added(AGENCY, COVERAGE) - added(PROGRAM, TREATMENT) - added(PROGRAM, DRUGS)
+    if not medical < 1.05 * added(PROGRAM, MEDICAL):
+        raise AnswerError("running the health coverage agency is no longer a small part of medical care")
+    children = "Children, Youth, and Families"
+    kinds = ranked([
+        Point("Medical care", medical, part_of="Health coverage"),
+        Point("Mental health and drug treatment", added(PROGRAM, TREATMENT) + added(PROGRAM, DRUGS), part_of="Health coverage"),
+        Point("Long-term care", added(AGENCY, LONG_TERM)),
+        Point("Child care and preschool", added(PROGRAM, EARLY), part_of="Children and families"),
+        Point("Child welfare, juvenile justice and running the department", added(AGENCY, children) - added(PROGRAM, EARLY), part_of="Children and families"),
+        Point("Food and cash help", added(AGENCY, "Economic Services Administration")),
+        Point("Developmental disabilities", added(AGENCY, DISABILITY)),
+        Point("State mental hospitals", added(AGENCY, HOSPITALS)),
+    ])
+    if abs(sum(p.value for p in kinds) - db.value(CARE_ADDED)) > 1:
+        raise AnswerError("the kinds of care do not add up to what care added")
+    more_people, more_inflation = (db.value(f"SELECT {sql}") for sql in (MORE_PEOPLE, MORE_INFLATION))
+
     recent = [y for y in years if "FY2019" <= y["period"] <= "FY2026"]
 
     plan = db.value("SELECT SUM(value) FROM figures WHERE government_id = 'wa' AND measure_id = 'ofm_shortfall_actions' AND period = 'FY2028'")
@@ -297,8 +435,19 @@ def build(db: Database) -> PageData:
         "grew": Chart(
             "bars", "Where the {increase} increase in yearly spending went, 2019 to 2025", "percent",
             [Series("Share of the increase", pieces)], ["state_history", "state_spending_detail"],
-            note="Children and families is mostly child care and foster care. Everything else includes public health, prisons, courts, elections and lawmakers' own offices. "
+            note="Children and families is mostly child care and foster care. Developmental disabilities are lifelong conditions such as autism or cerebral palsy. Everything else includes public health, prisons, courts, elections and lawmakers' own offices. "
                  "Main account only, years ending in June."),
+        "care": Chart(
+            "bars", "Where the added {care_added} a year for care went, 2019 to 2025", "usd",
+            [Series("Added", kinds)], ["state_spending_detail", "state_agency_detail"], noun="Kind of care",
+            note="The {health_added} for health and long-term care adds up medical care, mental health and drug treatment, long-term care, developmental disabilities and state mental hospitals. Medical care includes the cost of running the program. Compares the yearly amounts, not adjusted for inflation. Main account only, years ending in June."),
+        "why": Chart(
+            "shares", "The added {health_added} a year for health and long-term care, in three parts", "usd",
+            [Series("Added", [Point("More people, by our low estimate", more_people, highlight=True), Point("Keeping up with inflation", more_inflation),
+                              Point("The rest, which no record splits up", figures["health_added"].value - more_people - more_inflation)])],
+            ["care_costs", "state_history", "state_spending_detail", "state_agency_detail", "prices_and_incomes"],
+            note="Our own math, main account only. The low estimate is what the extra people would cost at 2019 costs. Then we added {prices_up} for inflation. "
+                 "The next paragraph gives some of the reasons."),
         "counts": Chart(
             "bars", "How far short the main account would be on June 30, 2028", "usd",
             [Series("Shortfall", [Point("Lawmakers' budget staff", figures["staff"].value, highlight=True), *(

@@ -23,7 +23,7 @@ Contents: The short version
 
 1. During the pandemic many services were shut and people had stimulus checks, so they bought things instead of services. Home sales boomed too. The state taxes goods and home sales, so tax money poured in. By June 2022 the main account had {peak} left over, enough to pay the bills for {days_peak} days.
 
-2. Then the housing boom ended and sales tax went flat, so the money coming in slowed down. Spending kept climbing, mostly on health care, long-term care and schools. So the state has had a deficit every year since 2024.
+2. Then the housing boom ended and sales tax went flat, so the money coming in slowed down. Spending kept climbing, mostly on health care, long-term care and schools. Health and long-term care cost more mostly because the state spends more on each person. So the state has had a deficit every year since 2024.
 
 3. Leftover money covered about half of those deficits. Most of the rest came from other state accounts, including the state's savings, called the rainy day fund. That can't last. By June 2027 there would be only enough left to pay the bills for about {days_left} days.
 
@@ -92,13 +92,58 @@ Key: care_share
 
 [chart: grew]
 
-**Care.** The governor's office says more people need long-term care, and health coverage costs more for each person. The state also used one-time pandemic money to start or expand some programs. That money is gone, but the programs still cost money.
+**Care.** Health coverage, long-term care, help for children and the other care programs add up to the biggest piece. The next section goes through them.
 
 **Public schools.** They are the state's biggest cost, so even a rise close to inflation is a lot of money. State spending on schools rose {schools_up}, and inflation was {prices_up}. The number of students fell, but most of the cost is pay, and pay goes up with inflation. Special education also costs more. [See why schools spend more with fewer students](/answers/fewer-students-more-spending).
 
 **Colleges.** They got {colleges_share}. A 2019 law put a new tax on some large businesses to pay for student aid, college staff pay and job training.
 
 **The smaller pieces.** The Commerce Department passes most of its money on as grants, such as for housing and homelessness. Spending at the Department of Revenue, the tax agency, rose mostly because it now sends tax credits to working families with low incomes. Debt payments cover money the state borrowed for construction.
+
+## Why does care cost the state so much more?
+Contents: Why care costs more
+> Care cost {care_added} more in 2025 than in 2019. Health and long-term care were {health_added} of that, mostly because the state spends more on each person.
+Key: care_added
+
+[chart: care]
+
+@ Medical care: More spent on each person. This is mostly Apple Health, the state's name for Medicaid, which covers people with low incomes.
+
+@ Mental health and drug treatment: More people. And in January 2024 health plans began paying 15% more for treatment outside hospitals. Lawmakers set aside {treatment_pay} over two years.
+
+@ Long-term care: More people, and higher pay for caregivers. They help with bathing and meals.
+
+@ Child care and preschool: A 2021 law helps more families pay.
+
+@ Child welfare, juvenile justice and running the department: Nearly half of this went to running the state's children's department, including lawsuit costs.
+
+@ Food and cash help: More people get cash aid, and payments went up. In 2025 lawmakers also added {food_line} in one line of the budget, without saying what for.
+
+@ Developmental disabilities: Higher pay for caregivers here too.
+
+@ State mental hospitals: A court ordered faster treatment for people in jail who are too ill to stand trial. The state added staff and beds.
+
+**More people, or more for each person?** Mostly more for each person. In health and long-term care, we estimate that more people explain about {people_low} to {people_high} cents of each extra dollar.^ Long-term care had {ltc_people} more people, but spending on each went from about {ltc_then} to {ltc_now} a year. Medical care had {med_people} more, but spending on each rose {med_each}.
+
+^ This is our own math, without federal money. It is {people_low} cents at 2019's cost for each person, and {people_high} at 2025's. Some counts cover only part of a program.
+
+[chart: why]
+
+**Why does each person cost more?** Partly because the same care costs more. On average, Medicaid could pay nursing homes up to {nursing_then} a day for each person in 2019 and {nursing_now} in 2025, federal money included.^ In 2023 lawmakers added {care_pay} over two years to pay home care workers, their agencies and care homes more. We found no record of how much each reason added.
+
+^ This leaves out a separate payment tied to a fee.
+
+**What was expanded?** [Child care](/answers/what-the-state-spends-more-on#why-did-spending-on-children-triple) is the clearest example. In October 2021 the most a family of three could earn and get help rose from about {limit_then} a year to about {limit_now}. Families also pay less, and providers get more. Lawmakers started with {law_federal} in federal money over two years. Later the main account paid most of the cost of child care and preschool: {early_now} in 2025, up from {early_then} in 2019.^
+
+^ Some of that only moved here: help paying for child care in July 2019, and {infants} for babies and toddlers with developmental delays in September 2020.
+
+In July 2024 the state also began covering some immigrants: adults with low incomes whose immigration status keeps them out of federal coverage. Places were limited. Lawmakers budgeted {immigrant_cost} for the first year.
+
+**Was it federal cuts?** Only a little that we can put a number on, through June 2025. In 2014 Medicaid opened to more adults with low incomes. The federal share of their costs went from about {adults_then} cents of each dollar in 2019 to {adults_now} in 2025, as a 2010 law planned. At the old share, the state would have paid about {adults_cost} less in 2025.^ We couldn't find a total for every federal change.
+
+^ That counts all state accounts. For all of Medicaid, the federal share was about {fed_cents} cents in both years. Extra pandemic money came and went in between.
+
+**The big federal cuts came later.** Congress passed them in July 2025. With other federal changes, the governor's office expects the state to lose {coming} for health care and other help in the two years from July 2027. Lawmakers' staff list federal changes as one cause of the shortfall, but give no amount.
 
 ## Did the extra money go to administrators, or to waste?
 Contents: Administrators? Waste?
@@ -314,6 +359,34 @@ Six quick questions. Every answer is on this page.
 - [Revised Code of Washington 82.08.0206, Working families' tax credit](https://app.leg.wa.gov/RCW/default.aspx?cite=82.08.0206) The state pays a refundable credit to eligible people with low incomes, starting with calendar year 2022.
 - [Fiscal WA, spending by object](https://fiscal.wa.gov/Spending/SpendHistObjectStatewide.aspx) Grants and benefits paid by the Department of Revenue went from $2 million in the 2017-19 budget to $375 million in 2023-25. Commerce's grants grew from $259 million in 2019 to $1.3 billion in 2023. The University of Washington's professional contracts went from $300 million to $1.6 billion between the same budgets, out of a state total that went from $1.2 billion to $3.7 billion.
 
+### Why care costs more
+
+- [Legislative Budget Notes, 2025-27, workload history tables, pages 247, 256, 266, 297 and 314 of the file](https://fiscal.wa.gov/lbns/2025LBN.pdf#page=266) The average number of people who got each kind of care in every year since 2018. The numbers for the year ending June 2025 are estimates, so for long-term care and Apple Health we use the Caseload Forecast Council's closed counts for that year. Outpatients stand in for all of mental health treatment, and personal care for all of disability services.
+- [Caseload Forecast Council, November 2026 forecast, pages 51 to 59](https://cfc.wa.gov/sites/default/files/Documents/ForecastNarratives.pdf#page=51) Closed counts for the year ending June 2025 of people on Apple Health, in nursing homes, and getting long-term care at home or in the community.
+- [Legislative Budget Notes, 2023-25, Long-Term Care, items 1 to 5 and 16 to 20, page 286 of the file](https://fiscal.wa.gov/lbns/2023LBN.pdf#page=286) Pay for home care workers and rates for home care agencies, adult family homes, nursing homes, assisted living and other care homes, for two years. The total includes $13 million for administration. Page 277 lists the same raises for caregivers in disability services.
+- [Legislative Budget Notes, 2023-25, Community Behavioral Health, item 10, pages 314 and 318 of the file](https://fiscal.wa.gov/lbns/2023LBN.pdf#page=318) Medicaid rates for mental health and drug treatment outside hospitals went up 15% in January 2024 for care paid through health plans.
+- [Legislative Budget Notes, 2023-25, Mental Health, pages 270 to 273 of the file](https://fiscal.wa.gov/lbns/2023LBN.pdf#page=270) New treatment beds and staff for state mental hospitals, and costs of the Trueblood case.
+- [Legislative Budget Notes, 2020 supplemental, Early Learning, item 23, pages 230 and 233 of the file](https://fiscal.wa.gov/lbns/2020LBN.pdf#page=230) A program for infants and toddlers with delays moved from the schools budget to the children's department, with $86 million. Help paying for child care had moved from the Department of Social and Health Services in July 2019.
+- [Chapter 415, Laws of 2019, long-term care](https://lawfilesext.leg.wa.gov/biennium/2019-20/Htm/Bills/Session%20Laws/House/1109-S.SL.htm) The average Medicaid rate for nursing homes could be no more than $216.64 a day in the year ending June 2019. An extra payment for a safety net fee is not counted.
+- [Chapter 424, Laws of 2025, sections 1204, 1211 and 1215](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5167-S.SL.htm) The same cap was $376.54 a day in the year ending June 2025. The law also sets aside $64.6 million and $5.8 million that year for health coverage and treatment for adults 19 and older with incomes up to 138% of the poverty level, whose immigration status rules out federal Medicaid or subsidies.
+- [Washington State Health Care Authority, Apple Health Expansion](https://www.hca.wa.gov/about-hca/programs-and-initiatives/apple-health-medicaid/apple-health-expansion) This is the coverage for immigrants. Enrollment is limited, and the limit has been reached.
+- [Legislative Budget Notes, 2026 supplemental, Program Support, item 17, page 245 of the file](https://fiscal.wa.gov/lbns/2026LBN.pdf#page=245) The children's department pays its share of the state's fund for lawsuits from this part of its budget.
+- [Revised Code of Washington 71A.10.020](https://app.leg.wa.gov/RCW/default.aspx?cite=71A.10.020) The law's meaning of developmental disability.
+- [Final bill report, E2SSB 5237, 2021](https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bill%20Reports/Senate/5237-S2.E%20SBR%20FBR%2021.pdf) From October 2021 the income limit for help with child care rose from twice the federal poverty level to 60% of the state median income, which was $86,340 for a family of three. The law also lowered what families pay and raised what the state pays providers.
+- [US Department of Health and Human Services, 2021 poverty guidelines](https://aspe.hhs.gov/2021-poverty-guidelines) The poverty level for a family of three was $21,960. Twice that is $43,920.
+- [Legislative Budget Notes, 2021-23, Early Learning, items 14 to 18, pages 237, 314, 316 and 317 of the file](https://fiscal.wa.gov/lbns/2021LBN.pdf#page=314) Federal money, some of it pandemic aid, for the higher income limit, lower payments by families, student parents, and higher rates for child care and preschool providers. The notes say state money pays from the 2023-25 budget on.
+- [Centers for Medicare and Medicaid Services, spending on adults who became eligible in 2014](https://data.medicaid.gov/dataset/00505e90-f8ac-5921-b12f-5e23ba7ffcf3) Medicaid spending in Washington by quarter, in all and for these adults, with the federal part of each.
+- [Medicaid and CHIP Payment and Access Commission, data book of December 2020, exhibits 6 and 16](https://www.macpac.gov/wp-content/uploads/2020/12/MACStats-Medicaid-and-CHIP-Data-Book-December-2020.pdf) The federal part of Medicaid benefits in Washington was 63% in 2019. Under the 2010 health law, the federal rate for newly eligible adults went from 100% to 90% by 2020.
+- [Medicaid and CHIP Payment and Access Commission, data book of December 2026, exhibit 16](https://www.macpac.gov/wp-content/uploads/2026/12/MACSTATS_Dec2026_WEB-508.pdf) The federal part of Medicaid benefits in Washington was 63% in 2025.
+- [Public Law 116-127, section 6008](https://www.congress.gov/116/plaws/publ127/PLAW-116publ127.htm) The regular federal share of Medicaid rose by 6.2 percentage points in January 2020.
+- [Public Law 117-328, section 5131](https://www.congress.gov/117/plaws/publ328/PLAW-117publ328.htm) The increase shrank in April, July and October 2023 and ended that December.
+- [Public Law 119-21](https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm) The law was approved on July 4, 2025. Its limits on Medicaid for immigrants start in October 2026.
+- [Governor's Proposed 2027-29 Budget and Policy Highlights, page 79](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf#page=79) The governor's office expects to lose $1.2 billion in federal money for health care and core human services in 2027-29.
+- [Legislative Budget Notes, 2025 supplemental, item 131, page 598 of the file](https://fiscal.wa.gov/lbns/2025LBN.pdf#page=598) Food and cash help got $367 million more from the main accounts, with no explanation. Page 272 shows that families on cash aid went from 25,424 in 2019 to an estimated 36,311 in 2025, and older, blind or disabled adults from 20,293 to 34,627.
+- [Legislative Budget Notes, 2023-25, Economic Services Administration, item 14, page 297 of the file](https://fiscal.wa.gov/lbns/2023LBN.pdf#page=297) Cash aid went up 8% in January 2024. It had gone up 15% for families in July 2021.
+- [House Appropriations Committee staff, December 10, 2026, slide 6](https://app.leg.wa.gov/committeeschedules/Home/Document/301004#page=6) Staff list federal policy changes among the causes of the shortfall in 2028, without an amount.
+- [Department of Social and Health Services, Trueblood v. Washington State DSHS](https://www.dshs.wa.gov/bha/trueblood-et-al-v-washington-state-dshs) The state is ordered to provide treatment within seven days to people in jail who are not able to stand trial.
+
 ### Administrators? Waste?
 
 - [Revised Code of Washington 43.09.470](https://app.leg.wa.gov/RCW/default.aspx?cite=43.09.470) The State Auditor does independent performance audits of state agencies and programs.
@@ -375,6 +448,13 @@ Six quick questions. Every answer is on this page.
 
 ## Dates and other fixed labels
 
+- 15%
+- July 2024
+- July 2019
+- September 2020
+- October 2021
+- January 2024
+- July 2025
 - $4 billion
 - $1 million
 - 1%
