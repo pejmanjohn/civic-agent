@@ -12,7 +12,7 @@ from pathlib import Path
 def parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="civic", formatter_class=argparse.RawDescriptionHelpFormatter,
-        description="Find, add and check official records for any government in the United States.",
+        description="Find, add and check official records for any city, county, school district or state in the United States.",
         epilog="Start with: ./civic next \"your town\"\n\nnext and show ask civic.sh, and show asks GitHub's public list, with no sign-in. open, links and verify <number> ask GitHub.\n"
                "check --online, report and send open the official documents. Only send makes anything public. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
     sub = parser.add_subparsers(dest="command", metavar="command")
@@ -44,8 +44,8 @@ def parser() -> argparse.ArgumentParser:
         links={**yes, "help": "only the documents and where to look, to read them before our numbers"},
         sample={"type": int, "metavar": "80", "help": "that many figures to look up in a big table, without our numbers"})
     add("send", send, "send one finished folder to GitHub. Run it again any time: it goes on from where it stopped", one,
-        job={"default": "", "metavar": "ANSWER", "help": "do they work for this government, a campaign, or a company that sells to it"},
-        credit={"default": "", "choices": ["yes", "no"], "help": "their GitHub name on the record"}, agent={"default": "", "metavar": "NAME", "help": "which agent helped"},
+        job={"default": "", "metavar": "ANSWER", "help": "do they work for the place, for a campaign, or for a company that sells to it"},
+        no_name={**yes, "help": "keep their GitHub name off civic.sh"}, agent={"default": "", "metavar": "NAME", "help": "which agent helped"},
         second_look={**yes, "help": "somebody sent this record first: post how the two compare"}, also={**yes, "help": "somebody sent it first: send yours too"},
         replace={**yes, "help": "your pull request was changed elsewhere: send yours over it"})
     add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
@@ -87,7 +87,7 @@ def _place(words, command="show"):
     text = " ".join(words)
     found = registry.find(text)
     if not found:
-        _stop(f'No government here is called "{text}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
+        _stop(f'No place here is called "{text}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
         return None
     typed = registry.slug(text)
     exact = found[0].id == text.strip("/") or any(part in typed for part in (registry.slug(found[0].name), found[0].id.rsplit("/", 1)[-1]))
@@ -116,7 +116,7 @@ def find(args):
         print(json.dumps([{"id": p.id, "name": p.name, "kind": p.kind, "population": p.population, "website": p.website} for p in found], indent=2))
         return 0 if found else 1
     if not found:
-        return _stop(f'No government here is called "{" ".join(args.text)}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
+        return _stop(f'No place here is called "{" ".join(args.text)}". Try the full name with its state, such as: ./civic find "springfield, illinois"')
     _list(found)
     print(f"\nNext: ./civic show {found[0].id}")
     return 0
@@ -312,7 +312,7 @@ def send(args):
         print("Nothing has been sent.")
         return 1
     try:
-        print(out.send(result, seen, args.job, args.credit, args.agent, args.second_look, args.also, args.replace))
+        print(out.send(result, seen, args.job, args.agent, not args.no_name, args.second_look, args.also, args.replace))
         return 0
     except out.Stop as why:
         return _stop(str(why))

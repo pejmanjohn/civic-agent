@@ -26,8 +26,9 @@ BIGGEST = 50_000_000
 START, END = "<!-- civic send -->", "<!-- /civic send -->"
 SECOND = "<!-- civic second look -->"
 LINK_FORM = f"https://github.com/{github.REPO}/issues/new?template=link.yml"
-JOB = "Do you work for this government, a campaign, or a company that sells to it? Any answer is fine. The reviewer will see it."
-CREDIT = 'Want your GitHub name on the record? It would say "Added by" and your name.'
+NAMELESS = "<!-- civic no name -->"
+NAMED = "Your GitHub name shows on what you add, on the map and beside the record."
+UNNAMED = "Your name stays off civic.sh. GitHub itself still shows who sent it."
 NO_NETWORK = re.compile(r"could(?: not|n't) (?:resolve|connect)|failed to connect|timed? ?out|connection (?:refused|reset|was)|unreachable|"
                         r"hung up|early EOF|RPC failed|returned error: 5\d\d|recv failure|SSL_|gnutls", re.I)
 AGENTS = {"CLAUDECODE": "Claude Code", "CODEX_THREAD_ID": "Codex", "CODEX_SANDBOX": "Codex", "GEMINI_CLI": "Gemini CLI", "CURSOR_AGENT": "Cursor"}
@@ -207,19 +208,21 @@ def _read_by(s) -> str:
 
 # Sending
 
-def send(result, seen, job: str = "", credit: str = "", agent: str = "", second: bool = False, also: bool = False, replace: bool = False) -> str:
+def send(result, seen, job: str = "", agent: str = "", named: bool = True, second: bool = False, also: bool = False, replace: bool = False) -> str:
     """Do whatever is left to do, and return the last words. Raises Stop when a person is needed."""
     s = result.source
     job = re.sub(r'["`$\\\\]', "'", job)         # It goes back into the line to run again.
-    again = f"./civic send {s.id}" + f' --job "{job or "no"}" --credit {credit or "yes"}' * (not second) + " --also" * also + " --replace" * replace + " --second-look" * second
-    asks = [] if second else [JOB] * (not job) + [CREDIT] * (not credit)
+    again = f"./civic send {s.id}" + f' --job "{job or "no"}"' * (not second) + " --no-name" * (not named) + " --also" * also + " --replace" * replace + " --second-look" * second
+    name = registry.place(s.place).name if registry.place(s.place) else "this place"
+    asks = [f"Do you work for {name}, for a campaign, or for a company that sells to {name}? Any answer is fine. The reviewer will see it."] * (not job and not second)
+    told = (NAMED + " To leave it off, add --no-name." if named else UNNAMED) if not second else ""
     if os.environ.get("CIVIC_OFFLINE"):
         raise Stop("CIVIC_OFFLINE is set, so nothing can be sent. Unset it, then run the same line again.")
     so_far = ["Nothing has been sent yet."]
     try:
         me, missing = needs()
         if missing:
-            raise Stop(_not_yet(s, _ready_words(result), missing, asks, again))
+            raise Stop(_not_yet(s, _ready_words(result), missing, asks, told, again))
         _allowed(s)
         pulls = [p for p in _pulls() if any(str(f).startswith(f"places/{s.id}/") for f in p.files)]
         mine = next((p for p in pulls if p.by == me["login"]), None)
@@ -232,8 +235,8 @@ def send(result, seen, job: str = "", credit: str = "", agent: str = "", second:
         if second:
             raise Stop(f"Nobody else has open work on {s.id}, so there is nothing to compare. To send yours: ./civic send {s.id}")
         if asks:
-            raise Stop(_not_yet(s, _ready_words(result), [], asks, again))
-        return _deliver(result, seen, me, mine, job, credit, agent, replace, so_far)
+            raise Stop(_not_yet(s, _ready_words(result), [], asks, told, again))
+        return _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far)
     except Lost:
         raise Stop(f"The connection to GitHub was lost. {so_far[-1]} Your work is saved here. The same line goes on from where it stopped:\n  {again}") from None
     except SignedOut:
@@ -242,14 +245,14 @@ def send(result, seen, job: str = "", credit: str = "", agent: str = "", second:
         raise Stop(f"{'Git' if str(error).startswith(('fatal', 'error')) else 'GitHub'} said no: {str(error).rstrip('.')}. {so_far[-1]} Your work is saved here. When that is settled, run the same line again:\n  {again}") from None
 
 
-def _deliver(result, seen, me, mine, job, credit, agent, replace, so_far) -> str:
+def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far) -> str:
     s = result.source
     main = f"https://github.com/{github.REPO}"
     _git("fetch", "--quiet", "--no-tags", main, "+refs/heads/main:refs/civic/main", reach=main)
     base = _git("rev-parse", "refs/civic/main")
     was, now = _folder(check.base() or "HEAD", s.id), _folder(base, s.id)
     if not now:
-        _credit(s, me, credit)
+        _credit(s, me, named)
     tree = _tree(s, base)
     ours = _folder(tree, s.id)
     if ours == now:
@@ -265,12 +268,14 @@ def _deliver(result, seen, me, mine, job, credit, agent, replace, so_far) -> str
     if not tip or _folder(tip, s.id) != ours:
         if mine and not replace and tip != _holds("rev-parse", "--verify", "--quiet", f"refs/civic/sent/{s.id}"):
             raise Stop(f"Your pull request holds a different version of this folder, changed by a reviewer or sent from another computer: {mine.url}\n"
-                       f"To see what differs: git diff refs/civic/there/{s.id} -- places/{s.id}\nTo send yours over it: ./civic send {s.id} --job \"{job}\" --credit {credit} --replace")
+                       f"To see what differs: git diff refs/civic/there/{s.id} -- places/{s.id}\nTo send yours over it: {again} --replace")
+        if not now:
+            print(NAMED.replace("Your GitHub name shows", f"Your GitHub name, {me['login']}, shows") + " --no-name leaves it off." if named else UNNAMED, flush=True)
         words = f"{_title(s, now)}\n\n{report._adds(result, registry.place(s.place))}"
         tip = _push(url, branch, tree, base, tip, words, me)
         so_far.append("Your folder is on GitHub, and the pull request isn't open yet.")
     _git("update-ref", f"refs/civic/sent/{s.id}", tip)
-    page = _open(s, _title(s, now), _text(result, seen, job, agent), f"{me['login']}:{branch}", mine)
+    page = _open(s, _title(s, now), _text(result, seen, job, agent, named), f"{me['login']}:{branch}", mine)
     hand.done_with(s.id)
     return _ending(result, page, "Sent" if not mine else "Sent again" if len(so_far) > 1 else "Already sent, and nothing has changed since", bool(now))
 
@@ -288,7 +293,7 @@ def _already(s) -> list[str]:
     return [f"Somebody else sent this record {hand.ago(sent.get('since'))}: https://github.com/{github.REPO}/pull/{sent['pull']}. Yours can go beside it as a second look, and that needs an account too."] if sent else []
 
 
-def _not_yet(s, ready, missing, asks, again) -> str:
+def _not_yet(s, ready, missing, asks, told, again) -> str:
     lines = [f"{ready} Nothing has left this computer."]
     lines += _already(s) if missing else []
     if missing:
@@ -297,7 +302,8 @@ def _not_yet(s, ready, missing, asks, again) -> str:
             lines += [f"  {n}. {what}", *(f"     {fix}" for fix in fixes)]
     if asks:
         lines += ["", "Ask the person:"] + [f"  - {a}" for a in asks]
-    return "\n".join([*lines, "", "Then, with their answers:" if asks else "Then:", f"  {again}",
+    lines += ["", "Tell them:", f"  - {told}"] if told else []
+    return "\n".join([*lines, "", "Then, with their answer:" if asks else "Then:", f"  {again}",
                       f"It can wait. places/{s.id}/ stays as it is, and that line sends it any day."])
 
 
@@ -338,11 +344,11 @@ def _pulls() -> list[Pull]:
         after = page["pageInfo"]["endCursor"]
 
 
-def _credit(s, me, credit):
-    """Their name comes from the sign-in, never from typing, and only when they want it."""
+def _credit(s, me, named):
+    """Their name comes from the sign-in, never from typing. They can leave it off."""
     path = s.folder / "source.json"
     meta = json.loads(path.read_text(encoding="utf-8-sig"))
-    wanted = me["login"] if credit == "yes" else None
+    wanted = me["login"] if named else None
     if meta.get("added_by") != wanted:
         meta.pop("added_by", None)
         meta.update({"added_by": wanted} if wanted else {})
@@ -441,10 +447,11 @@ def _made_with(agent) -> str:
     return f"Made with {' '.join(name.split())[:60]}." if name else "The sender didn't say which agent helped."
 
 
-def _text(result, seen, job, agent) -> str:
+def _text(result, seen, job, agent, named) -> str:
     body = report.text(report.data(result, seen))[:55_000]
-    return "\n\n".join([START, body, "---", _made_with(agent), _read_by(result.source),
-                        f"**Works for this government, a campaign or a company that sells to it?** {report._quote(job, 300)}", END])
+    place = registry.place(result.source.place)
+    return "\n\n".join([START, *[NAMELESS] * (not named), body, "---", _made_with(agent), _read_by(result.source),
+                        f"**Works for {place.name}, for a campaign, or for a company that sells to it?** {report._quote(job, 300)}", END])
 
 
 # Somebody else sent it first

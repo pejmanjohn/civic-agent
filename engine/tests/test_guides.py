@@ -44,7 +44,14 @@ class Guides(unittest.TestCase):
         self.assertLessEqual(len((ROOT / START).read_text(encoding="utf-8").splitlines()), 35)
         for guide in (START, ADD, "AGENTS.md"):
             text = (ROOT / guide).read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"(?i)[\u2013\u2014]|accountab|transparen|watchdog|taxpayer|democra", guide)
+            self.assertNotRegex(text, r"(?i)[\u2013\u2014]|accountab|transparen|watchdog|taxpayer|democra|turn on your town", guide)
+
+    def test_nobody_calls_a_city_a_government(self):
+        for guide in (START, ADD, "AGENTS.md"):
+            text = (ROOT / guide).read_text(encoding="utf-8").replace("A tribal nation is a government of its own", "")
+            self.assertNotRegex(text, r"(?i)\b(?:a|the|this|every|any|other|their) governments?\b", guide)
+        said = "".join((ROOT / "engine" / f"{name}.py").read_text(encoding="utf-8") for name in ("cli", "next", "send", "new", "links"))
+        self.assertNotRegex(said, r"(?i)\b(?:a|this|no|any) governments?\b")
 
     def test_github_comes_last(self):
         text = (ROOT / ADD).read_text(encoding="utf-8")

@@ -186,7 +186,7 @@ def _about(item) -> list[str]:
     lines = ["  " + " ".join(first)] if first else []
     more = []
     if _count(item.get("lights")) > 1:
-        more.append(f"One file, {_count(item['lights']):,} governments.")
+        more.append(f"One file, {_count(item['lights']):,} places.")
     if _count(item.get("asked")) >= ENOUGH_ASKED:
         more.append(f"{_count(item['asked']):,} people looked for this in the last 30 days.")
     if item.get("kind") == "link":

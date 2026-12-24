@@ -13,7 +13,7 @@ from engine.tests import hub
 from engine.tests.sample import PAGE, Case, pdf
 
 NAME = "id/boise/budget"
-ANSWERS = ("--job", "no", "--credit", "yes")
+ANSWERS = ("--job", "no")
 
 
 @unittest.skipIf(os.name == "nt", "the stand-ins for gh and git are scripts")
@@ -75,7 +75,7 @@ class Sending(Case):
         pull, = self.pulls()
         self.assertEqual(self.hub.files_in(1), [f"places/{NAME}/{f}" for f in ("figures.csv", "proof.json", "source.json")])
         self.assertEqual((pull["draft"], pull["head"]["label"], pull["title"]), (False, f"sam:add/{NAME}", f"Add Boise's adopted budget ({NAME})"))
-        for words in ("### id/boise/budget", "Made with Claude Code.", "Nobody has read these numbers by hand", "sells to it?** no"):
+        for words in ("### id/boise/budget", "Made with Claude Code.", "Nobody has read these numbers by hand", "**Works for Boise, for a campaign, or for a company that sells to it?** no"):
             self.assertIn(words, pull["body"])
         self.assertIn(f"Sent. https://github.com/{hub.REPO}/pull/1", said)
         self.assertIn("Boise shows on the map as being added: https://civic.sh/id/boise", said)
@@ -172,19 +172,26 @@ class Sending(Case):
         self.send()
         self.assertIn("DOES NOT MATCH", self.pulls()[0]["body"])
 
-    def test_the_two_questions_come_first_when_nobody_asked_them(self):
+    def test_the_question_comes_first_when_nobody_asked_it(self):
         self.write()
         said = self.send(answers=(), expect=2)
-        self.assertIn("Do you work for this government", said)
-        self.assertIn("Want your GitHub name on the record?", said)
-        self.assertIn(f'./civic send {NAME} --job "no" --credit yes', said)
+        self.assertIn("Do you work for Boise, for a campaign, or for a company that sells to Boise?", said)
+        self.assertIn("Your GitHub name shows on what you add, on the map and beside the record. To leave it off, add --no-name.", said)
+        self.assertIn(f'./civic send {NAME} --job "no"\n', said)
         self.nothing_public()
 
-    def test_no_credit_takes_the_name_out(self):
+    def test_their_name_shows_and_they_hear_it_before_it_goes(self):
+        self.write()
+        said = self.send()
+        self.assertLess(said.index("Your GitHub name, sam, shows on what you add"), said.index("Sent."))
+        self.assertNotIn(send.NAMELESS, self.pulls()[0]["body"])
+
+    def test_no_name_keeps_it_off(self):
         self.meta["added_by"] = "somebody-else"
         self.write()
-        self.send(answers=("--job", "no", "--credit", "no"))
+        self.assertIn("Your name stays off civic.sh. GitHub itself still shows who sent it.", self.send("--no-name"))
         self.assertNotIn("added_by", json.loads(self.hub.show(f"add/{NAME}:places/{NAME}/source.json")))
+        self.assertIn(send.NAMELESS, self.pulls()[0]["body"])
 
     # What this computer lacks
 
@@ -327,7 +334,7 @@ class Sending(Case):
                 self.hub.set(lose=[lost])
                 said = self.send(expect=2)
                 self.assertIn("The connection to GitHub was lost.", said)
-                self.assertIn(f'./civic send {NAME} --job "no" --credit yes', said)
+                self.assertIn(f'./civic send {NAME} --job "no"', said)
                 self.assertIn("pull request isn't open yet" if lost.startswith("POST") else "Nothing has been sent yet", said)
                 self.assertEqual(self.pulls(), [])
         pushed = self.hub.branch(f"add/{NAME}")

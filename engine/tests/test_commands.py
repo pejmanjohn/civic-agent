@@ -193,7 +193,7 @@ class Commands(Case):
         self.assertIn('"unit" of the measure "name_it" still has the question in it', self.run_civic("check", "id/boise/budget", expect=1))
 
     def test_new_refuses_with_the_right_address(self):
-        for name, hint in (("id/boise", "id/boise/budget"), ("id/boise/budget-2027", "Leave the year out"), ("id/bosie/budget", "isn't the address of a government"),
+        for name, hint in (("id/boise", "id/boise/budget"), ("id/boise/budget-2027", "Leave the year out"), ("id/bosie/budget", "isn't an address we know"),
                            ("id/boise/budget-police", "Next: ./civic new id/boise/budget"), ("id/boise/jail", "isn't a record")):
             with self.subTest(name=name):
                 self.assertIn(hint, self.run_civic("new", name, expect=2))

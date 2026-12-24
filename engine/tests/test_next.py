@@ -51,7 +51,7 @@ class Next(Case):
     def test_it_says_something_true_and_offers_two(self):
         said = self.next("eugene, oregon")
         order = ["Eugene spent $1,100", "Yours to take: or/eugene/budget", 'It would answer "How much did Eugene approve for next year?"', "42 people looked for this", "A machine found this page",
-                 "https://www.eugene-or.gov/budget", "Nobody else has it. It is held for you until ", "Or, bigger: or/taxes", "One file, 276 governments.",
+                 "https://www.eugene-or.gov/budget", "Nobody else has it. It is held for you until ", "Or, bigger: or/taxes", "One file, 276 places.",
                  "or/audits, picked up 12 minutes ago", "./civic new or/eugene/budget", "./civic next --drop"]
         spots = [said.index(words) for words in order]
         self.assertEqual(spots, sorted(spots))
