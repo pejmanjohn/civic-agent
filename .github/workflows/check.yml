@@ -134,7 +134,10 @@ jobs:
           CIVIC_SLOW: "1"
         run: |
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-          python3 -m unittest discover -s engine/tests
+          python3 -m unittest discover -s engine/tests & tests=$!
+          python3 -I engine/tests/mutations.py & planted=$!
+          wait $tests
+          wait $planted
           python3 -m unittest discover -s registry
           python3 -m unittest discover -s records
       - working-directory: site
