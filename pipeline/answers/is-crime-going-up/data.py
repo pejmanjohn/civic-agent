@@ -10,7 +10,6 @@ Two police counts appear on this page and never share a line: fbi_crime for the 
 and counties. Violent crime before 2013 used a narrower definition of rape, so the words compare it only with a peak.
 Death certificates and the national victim survey check the police counts.
 
-police-spending imports CITIES, so both pages leave out the same cities.
 """
 
 from answers import AnswerError, PageData, Chart, Database, Figure, PlaceRow, Places, Point, Series
@@ -110,8 +109,8 @@ VIOLENT = ON_TIME + """, both AS (
         FROM on_time c JOIN runs a ON a.id = c.id AND a.year = c.start JOIN runs b ON b.id = c.id AND b.year = 2025
         WHERE c.start = 2019 AND MIN(a.violent, b.violent) >= 100)
 """
-# The ten cities whose police have sent the FBI every month so far this year.
-THIS_YEAR = "SELECT 100 * (1 - SUM(value * (period = '2026')) / SUM(value * (period = '2025'))) FROM figures WHERE measure_id = ?"
+# The largest cities whose police have sent the FBI every month so far this year. Bellingham's June 2026 is far too low to be complete.
+THIS_YEAR = "SELECT 100 * (1 - SUM(value * (period = '2026')) / SUM(value * (period = '2025'))) FROM figures WHERE measure_id = ? AND government_id <> 'city:bellingham'"
 COVERED = 0.9
 # People found outside or in cars on one January night. King County changed how it counts in 2022.
 OUTSIDE = "SELECT w.value - k.value FROM figures w JOIN figures k USING (measure_id, category, period) WHERE w.government_id = 'wa' " \
@@ -279,6 +278,10 @@ def build(db: Database) -> PageData:
         raise AnswerError("the share of cases solved is no longer much like 2019")
     if any(abs(db.value(THIS_YEAR + " AND government_id = 'city:seattle'", f"fbi_to_date_{o}")) > 2 for o in ("property_crime", "violent_crime")):
         raise AnswerError("Seattle's numbers for this year now differ from last year's")
+    rose = [r["id"] for r in db.rows("SELECT a.government_id AS id FROM figures a JOIN figures b USING (government_id, measure_id, category) WHERE measure_id = "
+                                      "'fbi_to_date_violent_crime' AND a.period = '2025' AND b.period = '2026' AND b.value > a.value ORDER BY id")]
+    if rose != ["city:federal-way", "city:spokane-valley"]:
+        raise AnswerError(f"violent crime this year is now up in {rose}")
     if abs(db.value(one, "ncvs_state_property_reported", "Washington", "2019") - figures["heard_wa"].value) > 2 or db.value(
             "SELECT b.value / a.value FROM figures a JOIN figures b USING (measure_id, category) WHERE a.measure_id = 'ncvs_us_property_rate' "
             "AND category = 'Property crime' AND a.period = ? AND b.period = '2024'", BEFORE) < 0.95:
@@ -313,7 +316,7 @@ def build(db: Database) -> PageData:
                         [db.series("Car thefts, including attempts", "SELECT period, value FROM figures WHERE measure_id = "
                                    "'fbi_wa_motor_vehicle_theft' ORDER BY period")], fbi, noun="Year"),
         "killings": Chart("lines", "People killed in Washington each year, counted two ways", "count", killings, ["fbi_crime", "deaths_by_cause"],
-                          lead="Police", noun="Year", note="Death certificates have been counted by year through 2024."),
+                          lead="Police", noun="Year", note="Death certificates have been counted by year through 2024. They count residents of Washington, wherever they were killed."),
         "others": Chart("multiples", "Reported crimes for each resident, compared with 2019", "percent", list(others.values()),
                         ["crime_other", "crime"], lead="Vandalism", plus=True, noun="Year",
                         note="The laws on drugs changed in 2021 and 2023. Nearly all of the drop in arson comes from the King County Sheriff."),
@@ -370,7 +373,7 @@ def places(db: Database) -> tuple[dict[str, Places], dict[str, Figure]]:
             if max(start["violent"], end["violent"]) < KEEP_COUNTS_UNDER / 2:
                 say += " Numbers that small jump around."
         if last != years[-1]:
-            say += f" Its police sent some {years[-1]} numbers late, so we stop at {last}."
+            say += f" Police there sent some {years[-1]} numbers late, so we stop at {last}."
         by_year = {str(d["year"]): round(1000 * d["property"] / d["residents"], 1) for d in data}
         rows.append(PlaceRow(id=link(gid).split("/")[-1], kind=kind, name=name, sub=sub, county=county, figures=own,
                              link=link(gid), values=[by_year.get(y) for y in years], say=say))
@@ -389,7 +392,7 @@ def places(db: Database) -> tuple[dict[str, Places], dict[str, Figure]]:
     for gid, data in by_city.items():
         moved = row(gid, "city", data[0]["name"], county_words(data[0]["county"]), slug(data[0]["county"]),
                     data if gid in on_time else data[:-1], sql, SMALLEST)
-        moves += [moved] if gid in on_time else []
+        moves += [moved] if gid in on_time and data[0]["year"] == 2019 else []
 
     sql = COUNTIES + "SELECT c.*, g.id, g.name, n.value AS everyone FROM counties c JOIN governments g ON g.name = c.county || ' County' " \
         "AND g.kind = 'county' JOIN figures n ON n.government_id = g.id AND n.measure_id = 'population' AND n.category = '' " \
@@ -399,9 +402,10 @@ def places(db: Database) -> tuple[dict[str, Places], dict[str, Figure]]:
         by_county.setdefault(r["id"], []).append(r)
     for gid, data in by_county.items():
         if len(data) == len(years) and data[-1]["residents"] >= COVERED * data[-1]["everyone"]:
-            row(gid, "county", data[0]["name"], "Sheriff and city police together", gid.split(":")[1] + "-county", data, sql, None)
+            # The King County Sheriff sent some 2025 numbers late, so the county stops at 2024 like the cities the sheriff polices.
+            row(gid, "county", data[0]["name"], "Sheriff and city police together", gid.split(":")[1] + "-county", data[:-1] if gid == "county:king" else data, sql, None)
 
-    counts = ON_TIME + "SELECT {} FROM on_time c JOIN runs a ON a.id = c.id AND a.year = c.start JOIN runs b ON b.id = c.id AND b.year = 2025"
+    counts = ON_TIME + "SELECT {} FROM on_time c JOIN runs a ON a.id = c.id AND a.year = c.start JOIN runs b ON b.id = c.id AND b.year = 2025 WHERE c.start = 2019"
     down = counts.format("SUM(b.property / b.residents < a.property / a.residents)")
     everyone = counts.format("COUNT(*)")
     share = RETURNS + "SELECT 100 * SUM(residents) / (SELECT value FROM figures WHERE government_id = 'wa' AND measure_id = " \

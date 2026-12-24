@@ -21,7 +21,7 @@ Contents: The short version
 
 2. Then it fell even faster. By 2025 both were lower than in 2019, though murder and serious assault were still a little higher.
 
-3. Nobody has shown why. Many things changed at the same time.
+3. We found no study that explains all of it. Many things changed at the same time.
 
 4. Most property crime is never reported. But murder and car theft are hard to hide, and both went up and came back down too.
 
@@ -31,7 +31,7 @@ Contents: The short version
 Part: What happened
 Contents: The last few years
 Key: violent_rise
-> Yes. From 2019 to 2022 violent crime rose {violent_rise} for each resident and property crime rose {property_rise}. Both were the second-biggest jump of any state.
+> Yes. From 2019 to 2022 violent crime rose {violent_rise} for each resident and property crime rose {property_rise}. The FBI estimates that only one state had a bigger rise in each.
 
 [chart: since_2019]
 
@@ -45,16 +45,16 @@ Then it turned. By 2025 violent crime was {violent_fall} below 2022, and propert
 
 Not everything came all the way back. There were {murders_2025} murders in 2025. The state has grown since 2019, but even for each resident that is {murder_since} more than in 2019. Serious assaults were {assault_since} higher for each resident. Violent crime as a whole is lower only because robbery and rape fell. Break-ins at homes and businesses were {burglary_since} lower than in 2019.^
 
-^ We start in 2019 because it was the last year before the pandemic and the jump. Starting earlier doesn't change the answer. The 2025 violent crime rate was the lowest since at least 2013, when the FBI began to count rape more broadly. Even with that wider count, it was {violent_from_peak} below its peak in 1992. Police add late reports, so the 2025 numbers can still change a little.
+^ We start in 2019 because it was the last year before the pandemic and the jump. Starting earlier doesn't change the answer. The 2025 violent crime rate was the lowest since at least 2013, when the FBI began to count rape more broadly. Even with that wider count, it was {violent_from_peak} below its peak in 1992. But police add late reports, and a few more could undo that record.
 
 ## What about where I live?
 Contents: Where I live
 Key: cities_down
-> Property crime is down in most places. It fell for each resident in {cities_down} of the {cities_all} cities we can compare, from 2019 to 2025. Pick yours below.
+> Property crime is down in most places. From 2019 to 2025 it fell for each resident in {cities_down} of the {cities_all} cities we can compare. Pick yours below.
 
 These boxes use the police chiefs' own count, which runs a little higher than the FBI's. So Washington is at {state_here} here for 2025, not {property}. The ups and downs are the same.^
 
-^ When several crimes happen at once, the police chiefs count each one, and the FBI's yearly totals count only the most serious. If your city isn't in the list, it is very small, its police missed some reports, or the area they serve changed. Each city has at least five full years of reports in a row, ending in 2025. Some start in 2020 or 2021. Cities policed by the King County Sheriff, such as Shoreline, stop at 2024 and are not in the count above, because some of their 2025 numbers came in late. We leave out places with fewer than {smallest} people, and cities whose police serve a noticeably larger or smaller population than the city itself.
+^ When several crimes happen at once, the police chiefs count each one, and the FBI's yearly totals count only the most serious. If your city isn't in the list, it is very small, its police missed some reports, or the area they serve changed. Each city has at least five full years of reports in a row, ending in 2025. Some start in 2020 or 2021. Cities policed by the King County Sheriff, such as Shoreline, stop at 2024, and so does King County as a whole, because some of their 2025 numbers came in late. The count above leaves out both groups. We leave out places with fewer than {smallest} people, and cities whose police serve a noticeably larger or smaller population than the city itself.
 
 [place: crime-near-me]
 
@@ -63,13 +63,13 @@ These boxes use the police chiefs' own count, which runs a little higher than th
 ## What about this year?
 Contents: This year
 Key: this_year_property
-> It looks lower again so far. In ten large cities, police recorded {this_year_property} fewer property crimes from January to August 2026 than in the same months of 2025.
+> It looks lower again so far. In nine large cities, police recorded {this_year_property} fewer property crimes from January to August 2026 than in the same months of 2025.
 
-Violent crime was {this_year_violent} lower. Seattle was the exception. Both kinds of crime were about the same there as a year earlier.
+Violent crime was {this_year_violent} lower. It didn't fall everywhere. In Seattle both counts were about the same as a year earlier, and violent crime rose in Federal Way and Spokane Valley.
 
-The ten are Seattle, Spokane, Tacoma, Vancouver, Bellevue, Everett, Spokane Valley, Federal Way, Yakima and Bellingham. Their police have reported every month so far.^
+The nine are Seattle, Spokane, Tacoma, Vancouver, Bellevue, Everett, Spokane Valley, Federal Way and Yakima. We have numbers from their police for every month, but some may still be low.^
 
-^ They are the ten largest cities where that is true. Late reports can still raise the numbers.
+^ They are the largest cities where that is true. We left out Bellingham, because its number for June 2026 looks incomplete.
 
 ## So why does it feel worse?
 Part: Why it can feel worse
@@ -89,16 +89,16 @@ We can't measure a feeling. But these things got worse, or never got better. For
 
 **Shoplifting.** It hardly fell. Police recorded {shop_2019} cases in 2019, {shop_2024} in 2024 and {shop_2025} in 2025, and stores don't report every one. Theft from cars fell by almost half over the same years.
 
-**Cases that go nowhere.** Police solved about {solved} of the property crimes reported in 2025, and {solved_cars} of car thefts.^ The shares were about the same in 2019.
+**Cases that go nowhere.** The number of property crimes that police solved in 2025 was about {solved} of the number reported. For car theft it was {solved_cars}.^ Both were about the same in 2019.
 
-^ This count of property crimes also includes vandalism and fraud. Solved means police made an arrest, or knew who did it but couldn't arrest them for a reason outside their control. These statewide counts cover the police agencies that reported, and some sent less than a full year.
+^ Some of the solved cases were from earlier years. This count of property crimes also includes vandalism and fraud. Solved means police made an arrest, or knew who did it but couldn't arrest them for a reason outside their control. These statewide counts cover the police agencies that reported, and some sent less than a full year.
 
 ## Is it really lower, or do people just not report it?
 Contents: Unreported crime
 Key: heard_wa
-> Murder and car theft really did fall. For smaller thefts we can't be sure, because police hear about only {heard_wa} of property crimes here.
+> Murder and car theft really did fall. For smaller thefts we can't be sure. Households here say police hear about only {heard_wa} of the property crimes that happen to them.
 
-That comes from a federal survey of households, for 2020 to 2022. It was about the same for 2017 to 2019, so police have missed most property crime for years. What matters is whether they miss more of it now.
+That comes from a federal survey, for 2020 to 2022. It was about the same for 2017 to 2019, so police have missed most property crime for years. What matters is whether they miss more of it now.
 
 **Murder: the drop is real.** Death certificates don't come from police, and they show the same rise and fall. They count more killings, because they include some that police don't call murder. By that count there were {deaths_latest} killings in the twelve months through July 2026, the same as in all of 2019.^
 
@@ -144,24 +144,24 @@ Why? Two reasons come up most.^
 
 ^ The count was almost as high in 2005, when the state had far fewer people.
 
-**Cars that were easy to steal.** Hyundai and Kia sold millions of cars without a common anti-theft part, and thieves shared the trick on social media. Washington and other states say this caused a wave of thefts across the country, and that thieves easily got around the carmakers' 2023 software fix.
+**Cars that were easy to steal.** Hyundai and Kia sold millions of cars without a common anti-theft part, and thieves shared the trick on social media. Washington and other states say this caused a wave of thefts across the country, and that thieves easily got around the carmakers' 2023 software fix. Insurance researchers did find that cars with the fix were stolen far less often.
 
 **Limits on police chases.** From July 2021, police could no longer chase someone just for stealing a car. The sheriffs and police chiefs say that added to the rise. Since June 2024 they can again, if the person is a danger to others and letting them go looks riskier than the chase.^
 
 ^ In between, in 2023, lawmakers eased the limits for some serious crimes, but not for car theft.
 
-Car theft fell across the country too, by {stolen_fall_us} for each resident from 2023 to 2025, and by {stolen_fall} here. So the chase law can't be the only reason. These counts can't tell us how much it mattered.
+Car theft fell across the country too, by {stolen_fall_us} for each resident from 2023 to 2025, and by {stolen_fall} here. And thefts here were already falling in the months before the law changed. So the chase law can't be the only reason. These counts can't tell us how much it mattered.
 
 ## So why did crime jump, and then fall?
 Contents: Why it moved
 Key: states_murder
-> Nobody has shown why. From 2019 to 2022 murder rose in {states_murder} of the 50 states. Property crime rose in only {states_property}, and Washington was one of them.
+> We found no study that explains the whole rise and fall. From 2019 to 2022 murder rose in {states_murder} of the 50 states. Property crime rose in only {states_property}, and Washington was one of them.
 
 Murder rose almost everywhere, so a law or a mayor here can't be the whole reason. But it rose more here than in all but two states. Something was different here too, and these records can't say what.
 
 What about the fall? In 2026 the state's sheriffs and police chiefs listed things that may have helped: more active policing, more officers in many departments, the looser chase law, faster courts, and programs to treat addiction and prevent violence. They called these anecdotal, meaning they come from what police have seen and not from a study.
 
-All of that happened at about the same time, and crime fell in the rest of the country too. So nobody can say yet which of these worked, if any did. [See what we spend on police](/answers/police-spending).
+All of that happened at about the same time, and crime fell in the rest of the country too. So we can't tell which of these worked, if any did. [See what we spend on police](/answers/police-spending).
 
 ## What about drugs, vandalism and fraud?
 Part: Other crimes
@@ -175,7 +175,7 @@ Key: vandal_rise
 
 ^ Police decide whether damage is serious enough to count. The crimes in this part are not in the violent and property crime numbers above. We add up the {steady} police agencies that reported every month from 2019 to 2025. They serve {steady_share} of residents. Starting earlier gives the same answer. For the {steady_2016} agencies that also reported every month since 2016, all five rates were lower in 2025 than in 2016. The real drops may be a little smaller, because the King County Sheriff sent some 2025 numbers late.
 
-**Drugs.** The law changed, so this count can't tell us how many people use drugs, in public or at home. In 2021 the state Supreme Court struck down the law against possessing drugs. Lawmakers made it a crime again that year, but a less serious one, and raised the penalty in 2023. The count fell {drug_low} by 2022. It has climbed since, but in 2025 it was still below 2019. Seattle was the exception, at {seattle_drugs} above 2019.^
+**Drugs.** The law changed, so this count can't tell us how many people use drugs, in public or at home. In 2021 the state Supreme Court struck down the law against possessing drugs. Lawmakers made it a crime again that year, but a less serious one, and raised the penalty in 2023. The count fell {drug_low} by 2022. It has climbed since, but in 2025 it was still below 2019. Some cities went the other way. Seattle was up {seattle_drugs}.^
 
 ^ Most of the drop since 2019 is in cases about drug equipment, such as pipes. The 2021 law also stopped treating some uses of it as crimes.
 
@@ -217,7 +217,7 @@ Five quick questions. Every answer is on this page.
 ? What made crime fall after 2022?
 - The new chase law.
 - More police.
-* Nobody has shown what did.
+* No study we found settles it.
 = Several things changed at about the same time, and crime fell in the rest of the country too.
 
 ---
@@ -226,10 +226,10 @@ Five quick questions. Every answer is on this page.
 
 - The statewide numbers are the FBI's yearly estimates for Washington, the other states and the country, through 2025. The FBI turns all police reports into one older style of counting, so the years can be compared. It fills in for police agencies that did not send a full year. On December 23, 2026 its file still had the same Washington numbers as this page.
 - Rates in the statewide numbers use the FBI's population figures. Rates for cities and counties, and for drug crimes, vandalism, fraud, arson and minor assault, use the population each police agency reported serving.
-- City and county numbers come from the yearly reports of the Washington Association of Sheriffs and Police Chiefs. We start in 2019, when every department had moved to the new way of counting, and use only full years with no gap. We never join them to the FBI's lines. The King County Sheriff and the cities it polices sent more 2025 numbers after the report was printed. We compared nearly every city here with what the FBI has now. The gaps were large only in cities that sheriff polices, so we stop those at 2024. King County's own box still runs to 2025, so its drop may be a little too big.
+- City and county numbers come from the yearly reports of the Washington Association of Sheriffs and Police Chiefs. We start in 2019, when every department had moved to the new way of counting, and use only full years with no gap. We never join them to the FBI's lines. The King County Sheriff and the cities it polices sent more 2025 numbers after the report was printed. We compared nearly every city here with what the FBI has now. The gaps were large only in cities that sheriff polices, so we stop those at 2024. King County's own box stops at 2024 too.
 - Drug crimes, vandalism, fraud, arson and minor assaults come from the same reports and the state's own download of them. The two agree on nearly every count. Drug crimes include sales and equipment as well as possession.
 - The FBI's 2021 numbers for the whole country can't be compared with other years, so we leave that year out.
-- The numbers for 2026 are what the ten police departments had sent the FBI by December 15, 2026. Kent and Renton are larger than some of the ten, but at least one month was missing.
+- The numbers for 2026 are what the nine police departments had sent the FBI by December 15, 2026. Kent and Renton are larger than some of the nine, but at least one month was missing. Bellingham's number of property crimes for June 2026 was less than a tenth of the one a year earlier, so we left that city out.
 - The survey of victims is the federal government's National Crime Victimization Survey. Its numbers for Washington are averages of three years, because it talks to too few people here to say anything about one year.
 
 ## What we couldn't find
@@ -276,6 +276,8 @@ Five quick questions. Every answer is on this page.
 
 ### Car theft
 
+- [Highway Loss Data Institute, study of the Hyundai and Kia software fix](https://www.iihs.org/news/detail/anti-theft-software-tamps-down-viral-theft-trend-targeting-hyundai-kia-vehicles) Claims for a stolen vehicle were 64% less frequent for cars with the fix than for the same models without it, as of December 2023. The institute is paid for by insurers.
+- [FBI Crime Data Explorer, car thefts by month in Washington](https://cde.ucr.cjis.gov/) From January to May 2024, before the chase law changed, police recorded 23% fewer car thefts than in the same months of 2023.
 - [Washington Attorney General, December 2025](https://www.atg.wa.gov/news/news-releases/states-settle-hyundai-kia-over-failure-equip-vehicles-anti-theft-technology) State attorneys general say missing anti-theft parts led to an epidemic of car thefts, that thieves shared the method on social media, and that they easily bypassed the 2023 software update.
 - [Washington Legislature, final bill report on Initiative 2113](https://lawfilesext.leg.wa.gov/biennium/2023-24/Pdf/Bill%20Reports/House/I2113%20HIB%20FBR%2024.pdf) Washington restricted police chases in 2021 and eased the limits for certain crimes in 2023. Since June 6, 2024, police can chase someone suspected of any crime if the safety conditions are met.
 - [Washington Association of Sheriffs and Police Chiefs, statement of January 24, 2023](https://www.waspc.org/assets/WASPC%20Statement%20on%20Pursuits%20Legislation%20012423.pdf) It says the change in the chase law was not the only factor in the rise in auto theft, but was clearly a contributing one. The association was asking lawmakers to change the law.
