@@ -58,6 +58,11 @@ class Question:
         r = self.row
         return "/".join(filter(None, (r["id"],) if "id" in r else (r.get("place"), r.get("measure"), r.get("category"), r.get("period")))) or self.kind
 
+    @property
+    def blanks(self):
+        """What the reader fills in. Without a document in the record, they also say which one they opened."""
+        return ("url",) * (not self.doc and "url" not in BLANKS[self.kind]) + BLANKS[self.kind]
+
 
 def _lot(draw, *what):
     return hashlib.sha256("|".join([draw, *map(str, what)]).encode()).hexdigest()
@@ -88,6 +93,8 @@ def questions(s: source.Source, draw: str) -> list[Question]:
     """Three things to look up. None of the rows to find is in proof.json."""
     if s.meta.get("none"):
         return [Question("says", "", {"id": s.id})]
+    if len(_documents(s)) < len(s.proof.get("documents") or []):
+        raise Refused(f"{s.id} names a document nobody should open. Next: ./civic check {s.id}")
     if s.meta.get("files"):
         raise Refused(f"{s.id} is one very large national file. Maintainers read those.")
     order = lambda r: _lot(draw, *_key(r))
@@ -123,7 +130,9 @@ def questions(s: source.Source, draw: str) -> list[Question]:
 
 
 def _documents(s):
-    return {str(d["id"]): d for d in s.proof.get("documents") or [] if d.get("id") and not download.address_problem(d.get("url"))}
+    """Only those with a real fingerprint, or none. It becomes a file name, and "../../secrets" would open another file."""
+    return {str(d["id"]): d for d in s.proof.get("documents") or []
+            if d.get("id") and not download.address_problem(d.get("url")) and re.fullmatch(r"(?:[0-9a-f]{64})?", str(d.get("sha256") or "").lower())}
 
 
 def _spread(rows, count):
@@ -218,9 +227,28 @@ def statements(s: source.Source, draw: str = "", most: int = 18) -> list[dict]:
     said += [{"what": "name", "ours": r["category"], "row": r} for r in listed]
     notes = [{"what": "note", "ours": " ".join(filter(None, (n.get("category") or n.get("measure") or "", n.get("period") or ""))) + ": " + str(n["note"])} for n in s.notes if n.get("note")]
     said += notes if not draw else sorted(notes, key=lambda n: _lot(draw, n["ours"]))[:8]
+    said += [{"what": "jump", "ours": f"{b['category']}: {_money(a)} for {_period(a)}, {_money(b)} for {_period(b)}. No note says why."} for a, b in _jumps(s)]
     items = [{"what": "item", "ours": f"{e['title']}. {e['text']}", "item": e} for e in s.entries]
     said += items if not draw else sorted(items, key=lambda i: _lot(draw, i["item"]["id"]))[:8]
     return list({item["ours"]: item for item in ({**item, "ours": _clean(item["ours"], 600)} for item in reversed(said))}.values())[::-1]
+
+
+def _jumps(s):
+    """The three largest changes from one period to the next that the notes don't mention."""
+    held, totals = defaultdict(list), Counter()
+    noted = {(n.get("category"), n.get("period")) for n in s.notes}
+    for r in s.figures:
+        if r["category"] and s.measures.get(r["measure"], {}).get("unit") == "usd" and not s.measures[r["measure"]].get("lists"):
+            held[r["place"], r["measure"], r["category"]].append(r)
+            totals[r["place"], r["measure"], r["period"]] += abs(Decimal(r["value"]))
+    found = []
+    for rows in held.values():
+        rows.sort(key=lambda r: r["period"])
+        for a, b in zip(rows, rows[1:]):
+            was, now = Decimal(a["value"]), Decimal(b["value"])
+            if was and (b["category"], b["period"]) not in noted and not Decimal("0.6") < now / was < Decimal("1.6") and abs(now - was) > totals[b["place"], b["measure"], b["period"]] / 100:
+                found.append((abs(now - was), b["category"], b["period"], a, b))
+    return [(a, b) for *_, a, b in sorted(found, key=lambda f: f[:3], reverse=True)[:3]]
 
 
 def mark(folder: Path) -> str:
@@ -303,17 +331,20 @@ class Papers:
         return best[1]
 
     def _cell(self, path, row, number):
+        """(sheet, the row's name, the heading of the column)"""
         listed = {sheet for *_, sheet in self.spots[row["doc"]] if sheet} or set(list(documents.sheets(path))[:3])
+        place = registry.place(row["place"])
+        mine, best = set(_stems(f"{place.name if place else ''} {row['category']}")), (0, None)
         for sheet in sorted(listed):
-            try:
-                for _, cells in online.documents._sheet(path, sheet):
-                    if any(_equal(v, number) for v in cells.values()):
-                        words = next((v for v in cells.values() if re.search(r"[^\W\d_]{2}", v)), "")
-                        if words:
-                            return sheet, words
-            except documents.CannotRead:
-                return None
-        return None
+            headings = {}
+            for _, cells in documents._sheet(path, sheet):
+                for column in [c for c, v in cells.items() if _equal(v, number)] if best[0] < 2 else ():
+                    names = sorted((v for v in cells.values() if re.search(r"[^\W\d_]{2}", v)), key=lambda v: (not mine & set(_stems(v)), -len(v)))
+                    score = 1 + bool(names and mine & set(_stems(names[0])))
+                    if names and score > best[0]:
+                        best = score, (sheet, _clean(names[0], 120), _clean(headings.get(column, ""), 80))
+                headings.update({c: v for c, v in cells.items() if re.search(r"[^\W\d_]{2}", v)})
+        return best[1]
 
     def prose(self, path):
         """The same pages in reading order, which keeps the sentences of a page with two columns whole."""
@@ -406,12 +437,15 @@ def _row_words(text, at):
 def _equal(cell, number):
     """A spreadsheet keeps 0.6427 as 0.64270000000000005."""
     value = online._loose(cell)
-    return value is not None and abs(value - number) <= abs(number) / 10**9
+    return value is not None and value.is_finite() and abs(value - number) <= abs(number) / 10**9
 
 
 def _cells(cells):
     """A spreadsheet's row the way a person sees it."""
-    plain = lambda v: f"{Decimal(v).quantize(Decimal(1).scaleb(-10)).normalize():f}" if re.fullmatch(r"-?\d*\.\d+(?:E-?\d+)?|-?\d+(?:\.\d+)?E-?\d+", v) else v
+    def plain(v):
+        if re.fullmatch(r"-?\d{0,15}\.\d+(?:E-?\d\d?)?|-?\d{1,15}(?:\.\d+)?E-?\d\d?", v) and Decimal(v).adjusted() < 15:
+            return f"{Decimal(v).quantize(Decimal(1).scaleb(-10)).normalize():f}"
+        return v
     return _clean(" | ".join(plain(v) for v in cells.values() if v), 220)
 
 
@@ -442,7 +476,7 @@ def _safe(text, most=160):
 def judge(answer: str, s: source.Source, draw: str = "") -> dict:
     """What a machine finds of what a reader says they found. `s` is load(<source id>) as it is now, `draw` the one the workflow gave.
 
-    ok        it counts as a read. If not, `problems` says why, in words for the reader
+    ok        it counts as a read: the machine itself found at least one row, and refused none. If not, `problems` says why, in words for the reader
     verdict   agrees, words (a misleading word with its proof), disputed (their number is there and ours isn't) or two numbers (both are)
     rows      found is None when the machine couldn't open or read the document. matches is None when there is no number to compare
     says      the lines to answer with. They are ours, and every quote in them is safe to post
@@ -462,7 +496,11 @@ def judge(answer: str, s: source.Source, draw: str = "") -> dict:
         wrong("The record changed after this read started. Start again: ./civic read")
     if found["problems"]:
         return {**found, "says": found["problems"][0]}
-    asked = questions(s, found["draw"])
+    try:
+        asked = questions(s, found["draw"])
+    except Refused as error:
+        wrong(str(error))
+        return {**found, "says": str(error)}
     given = said.get("rows") if isinstance(said.get("rows"), list) else []
     given = {str(a.get("key")): a for a in given[:10] if isinstance(a, dict)}
     if not {_clean(q.key, 200) for q in asked} & set(given):
@@ -500,7 +538,7 @@ def _page(value):
 
 
 def _judge_row(q, a, s, papers) -> dict:
-    a = {k: str(a.get(k) or "")[:2000] for k in (*BLANKS[q.kind], "why")}
+    a = {k: str(a.get(k) or "")[:2000] for k in (*q.blanks, "why")}
     row = {"key": q.key, "kind": q.kind, "doc": q.doc, "page": _page(a.get("page")), "near": _clean(a.get("near", ""), 200),
            "as_printed": _clean(a.get("as_printed", ""), 60), "found": False, "matches": None, "line": "", "says": "", "why": _clean(a["why"], 300)}
     row.update({k: _clean(a[k], 300) for k in ("url", "what") if a.get(k)})
@@ -514,7 +552,7 @@ def _judge_row(q, a, s, papers) -> dict:
         return {**row, "says": "No words from the row were given."}
     path = None
     try:
-        path, doc_says = _other(a["url"], q.row.get("place") or s.place, papers) if q.kind in ("elsewhere", "says") or not q.doc else papers.path(q.doc)
+        path, doc_says = _other(a.get("url", ""), q.row.get("place") or s.place, papers) if q.kind in ("elsewhere", "says") or not q.doc else papers.path(q.doc)
         if path is None:
             return {**row, "found": None, "says": doc_says}
         if documents.kind(path) == "pdf" and not isinstance(row["page"], int):
@@ -531,8 +569,8 @@ def _judge_row(q, a, s, papers) -> dict:
         return {**row, "found": None, "says": f"The machine can't read it. {error}."}
     except documents.NotThere as error:
         return {**row, "says": f"{error}."}
-    except (ValueError, KeyError, IndexError, ArithmeticError, OSError, subprocess.SubprocessError) as error:      # A damaged file from a page the reader named.
-        return {**row, "found": None, "says": f"The machine can't read it ({type(error).__name__})."}
+    except (ValueError, KeyError, IndexError, ArithmeticError, OSError, subprocess.SubprocessError):      # A damaged file. Not found, so it can't pass for a read.
+        return {**row, "says": "The machine couldn't make sense of that page."}
 
 
 def _other(url, place, papers):
@@ -570,8 +608,10 @@ def _judge_number(q, row, path, s, papers):
         row["slipped"] = row["found"] and "column" in rules
     if row["found"]:
         rate = s.measures.get(ours["measure"], {}).get("unit") in records.CANNOT_ADD
-        tries = [times] if q.doc and q.kind != "elsewhere" or rate else [Decimal(1), Decimal(1000), Decimal(1_000_000)]      # Another page may print thousands.
-        row["matches"] = any(online._same(ours["value"], number * n, rate, n) for n in tries)
+        row["matches"] = online._same(ours["value"], number * times, rate, times)
+        if not row["matches"] and not rate and (q.kind == "elsewhere" or not q.doc) and len(row["as_printed"].strip("0.,$ ")) >= 3:
+            text, value = _around(path, row["page"], papers), Decimal(ours["value"])
+            row["matches"] = any(words.search(text) and abs(number * n - value) <= abs(value) / 200 for words, n in ((online.THOUSANDS, 1000), (online.MILLIONS, 1_000_000)))
         if q.kind == "twin" and row["matches"]:
             ids = [k for spec in online._replays(s.proof) for k, place in (spec.get("places") or {}).items() if place == ours["place"]]
             if ids and not any(_plain(i) in _plain(row["line"]) for i in ids):
@@ -715,8 +755,8 @@ def _sum_up(found):
     if len(looked) < len(rows):
         first = next(r for r in rows if r not in looked)
         found["problems"].append(f"{_safe(first['key'], 100)}: {_safe(first['says'], 200)}")
-    if not any(r["found"] or r["found"] is None for r in rows):
-        found["problems"].append("The machine found none of it in the document.")
+    if not any(r["found"] for r in rows):
+        found["problems"].append("The machine couldn't open the document, so a person has to decide." if any(r["found"] is None for r in rows) else "The machine found none of it in the document.")
     if len(words) < 3:
         found["problems"].append("The words weren't judged yet.")
     found["ok"] = not found["problems"] and not found["practice"]
@@ -819,7 +859,7 @@ def begin(name: str = "", draw: str = "") -> str:
         blanks["1"] = {"title": ""}
         for n, q in enumerate(asked, 2):
             lines += [f"{n}. {line}" if not i else f"   {line}" for i, line in enumerate(_ask(q, s, papers))]
-            blanks[str(n)] = dict.fromkeys(BLANKS[q.kind], "")
+            blanks[str(n)] = dict.fromkeys(q.blanks, "")
     n = len(asked) + 2
     lines += [f"{n}. Look around where you found them. Is there another total, fund, tax, version or final vote that a neighbor could take for this one?",
               "   Which page, its words, and what it is? If there is none, write \"none\" in \"what\".",
@@ -917,7 +957,7 @@ def _numbers(held, given, s):
             seen = _judge_row(q, a, s, papers)
             if seen["found"] is False and seen["as_printed"] != NOT_THERE:
                 again.append(f"{n}. {seen['says']}")
-            rows.append({"key": _clean(q.key, 200), **{k: str(a.get(k) or "") for k in BLANKS[q.kind]}, "seen": seen})
+            rows.append({"key": _clean(q.key, 200), **{k: str(a.get(k) or "") for k in q.blanks}, "seen": seen})
         last = len(asked) + 2
         near, expected = given.get(str(last)) or {}, (given.get(str(last + 1)) or {}).get("expected")
         title = (given.get("1") or {}).get("title")
@@ -929,7 +969,11 @@ def _numbers(held, given, s):
         lines = ["Your answers are kept. Now ours."]
         for n, (q, r) in enumerate(zip(asked, rows), 2):
             lines.append(f"  {n}. {_beside(q, r['seen'], papers)}")
-        lines += ["", "The words. Read each as a neighbor would, beside the document. Is it fair, does it mislead, or can't you tell?", ""]
+        lines += ["", "The words. Read each as a neighbor would, beside the document. Is it fair, does it mislead, or can't you tell?"]
+        names = [item["ours"] for item in listed if item["what"] == "name"]
+        if names and not any(m.get("lists") for m in s.measures.values()):
+            lines.append(f"Look inside the largest first: {' and '.join(names[:2])}. What are their biggest lines? A name can hide them.")
+        lines.append("")
         spots = [(q.doc, r["seen"]["page"]) for q, r in zip(asked, rows) if q.doc and r["seen"]["found"]]
         wrote = {q.key: r["seen"]["what"] for q, r in zip(asked, rows) if r["seen"].get("what")}
         for n, item in enumerate(listed, 1):
@@ -963,6 +1007,8 @@ def _beside(q, seen, papers):
         return f"You didn't find it. We have {_clean(ours, 200)}" + (f", and the machine sees that on {_where(spot)}." if spot else ".")
     if seen.get("slipped"):
         return f"You read {seen['as_printed']}. {seen['says']} We have {ours}."
+    if seen["says"]:
+        return f"You read {seen['as_printed']}. {seen['says']} We have {_clean(ours, 200)} from the row we matched."
     return f"You read {seen['as_printed']}. We have {_clean(ours, 200)}. If you know why they differ, say so in \"why\" beside a word it touches."
 
 
@@ -971,18 +1017,20 @@ def _where(spot):
 
 
 def _money(row):
-    return proof.money(row["value"], row.get("unit", ""))
+    said = proof.money(row["value"], row.get("unit", ""))
+    return said + "0" * (row.get("unit") == "usd" and bool(re.search(r"\.\d$", said)))
 
 
 def _show(n, item, papers, spots):
-    names = {"title": "Title", "covers": "It covers", "leaves_out": "It leaves out", "none": "It says", "measure": "The number", "same as": "Compared", "status": "Status", "note": "Note", "item": "Item"}
+    names = {"title": "Title", "covers": "It covers", "leaves_out": "It leaves out", "none": "It says", "measure": "The number", "same as": "Compared", "status": "Status", "jump": "A big change", "note": "Note", "item": "Item"}
     if item["what"] != "name":
         return [f"{n}. {names[item['what']]}: \"{item['ours']}\""]
     spot = papers.locate(item["row"])
     if spot and isinstance(spot[0], int):
         spots.append((item["row"]["doc"], spot[0]))
-    head = f"{n}. \"{spot[1]}\"  ->  \"{item['ours']}\"  {_money(item['row'])}" if spot else f"{n}. (the machine didn't find this row)  ->  \"{item['ours']}\"  {_money(item['row'])}"
-    told = papers.tells(item["row"]["doc"], spot[1]) if spot else None
+    words = spot[2] if spot and len(spot) > 2 and spot[2] else spot[1] if spot else ""      # In a spreadsheet a category is a column.
+    head = f"{n}. \"{words}\"  ->  \"{item['ours']}\"  {_money(item['row'])}" if spot else f"{n}. (the machine didn't find this row)  ->  \"{item['ours']}\"  {_money(item['row'])}"
+    told = papers.tells(item["row"]["doc"], words) if spot else None
     return [head] + ([f"     {told[1]} (page {told[0]})"] if told else [])
 
 

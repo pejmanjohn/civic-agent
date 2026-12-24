@@ -69,7 +69,10 @@ def _found(problem, seen):
     flagged = [w for w in seen["words"] if w["says"] == "misleads"]
     if problem.get("anywhere"):
         said = [w["why"] for w in flagged] + [r.get("what", "") for r in seen["rows"]] + ["; ".join(r.get("missing", [])) for r in seen["rows"]]
-        return any(re.search(problem["anywhere"], text, re.I) for text in [*said, (seen["nearby"] or {}).get("says", "")])
+        if any(re.search(problem["anywhere"], text, re.I) for text in [*said, (seen["nearby"] or {}).get("says", "")]):
+            return True
+        if not problem.get("ours"):
+            return False
     return any(re.search(problem["ours"], w["ours"]) and re.search(problem.get("why", ""), w["why"], re.I) for w in flagged)
 
 
