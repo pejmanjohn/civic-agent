@@ -1,0 +1,152 @@
+place,measure,category,period_type,period,value,status,through,doc
+id/boise,approved,,fiscal_year,FY2027,1234900395,final,,book-2027
+id/boise,approved,Airport,fiscal_year,FY2027,460803690,final,,book-2027
+id/boise,approved,General Fund,fiscal_year,FY2027,347821431,final,,book-2027
+id/boise,approved,Sewers (Water Renewal),fiscal_year,FY2027,246239009,final,,book-2027
+id/boise,approved,Trash and recycling,fiscal_year,FY2027,55927083,final,,book-2027
+id/boise,approved,Buildings and equipment (Capital Funds),fiscal_year,FY2027,53329890,final,,book-2027
+id/boise,approved,Employee health insurance,fiscal_year,FY2027,34256880,final,,book-2027
+id/boise,approved,Insurance and safety (Risk Management),fiscal_year,FY2027,9428815,final,,book-2027
+id/boise,approved,Golf courses,fiscal_year,FY2027,8471449,final,,book-2027
+id/boise,approved,City vehicle repair,fiscal_year,FY2027,5273584,final,,book-2027
+id/boise,approved,"Housing, federal HUD money",fiscal_year,FY2027,4365573,final,,book-2027
+id/boise,approved,Heritage Fund,fiscal_year,FY2027,3265000,final,,book-2027
+id/boise,approved,Housing the city rents out,fiscal_year,FY2027,2592265,final,,book-2027
+id/boise,approved,Geothermal heating,fiscal_year,FY2027,1514796,final,,book-2027
+id/boise,approved,Housing projects and special activities,fiscal_year,FY2027,1397060,final,,book-2027
+id/boise,approved,L.M. Cunningham Fund,fiscal_year,FY2027,110400,final,,book-2027
+id/boise,approved,Irrigation water,fiscal_year,FY2027,103470,final,,book-2027
+id/boise,general_fund,,fiscal_year,FY2027,347821431,final,,book-2027
+id/boise,general_fund,Police,fiscal_year,FY2027,105117980,final,,book-2027
+id/boise,general_fund,Fire,fiscal_year,FY2027,85672244,final,,book-2027
+id/boise,general_fund,Parks and Recreation,fiscal_year,FY2027,47247256,final,,book-2027
+id/boise,general_fund,Planning and Development,fiscal_year,FY2027,25669409,final,,book-2027
+id/boise,general_fund,Information Technology,fiscal_year,FY2027,20883669,final,,book-2027
+id/boise,general_fund,Library,fiscal_year,FY2027,20164159,final,,book-2027
+id/boise,general_fund,"Transit, Humane Society and other partners (Contractual Services)",fiscal_year,FY2027,13113704,final,,book-2027
+id/boise,general_fund,Public Works,fiscal_year,FY2027,12970621,final,,book-2027
+id/boise,general_fund,Legal,fiscal_year,FY2027,10423718,final,,book-2027
+id/boise,general_fund,Finance,fiscal_year,FY2027,8291764,final,,book-2027
+id/boise,general_fund,Human Resources,fiscal_year,FY2027,6384492,final,,book-2027
+id/boise,general_fund,Mayor's Office,fiscal_year,FY2027,4475594,final,,book-2027
+id/boise,general_fund,Community Engagement,fiscal_year,FY2027,4402220,final,,book-2027
+id/boise,general_fund,Arts and History,fiscal_year,FY2027,3521830,final,,book-2027
+id/boise,general_fund,Organizational Effectiveness,fiscal_year,FY2027,2530325,final,,book-2027
+id/boise,general_fund,City Clerk,fiscal_year,FY2027,2049799,final,,book-2027
+id/boise,general_fund,City Council,fiscal_year,FY2027,875079,final,,book-2027
+id/boise,general_fund,Police Accountability,fiscal_year,FY2027,615098,final,,book-2027
+id/boise,general_fund,"City Council, internal audit",fiscal_year,FY2027,489638,final,,book-2027
+id/boise,general_fund,Citywide reserves and shared costs (Intergovernmental),fiscal_year,FY2027,-27077168,final,,book-2027
+id/boise,approved,,fiscal_year,FY2026,949120346,final,,book-2026
+id/boise,approved,General Fund,fiscal_year,FY2026,331612320,final,,book-2026
+id/boise,approved,Sewers (Water Renewal),fiscal_year,FY2026,227703083,final,,book-2026
+id/boise,approved,Airport,fiscal_year,FY2026,227551453,final,,book-2026
+id/boise,approved,Buildings and equipment (Capital Funds),fiscal_year,FY2026,51625075,final,,book-2026
+id/boise,approved,Trash and recycling,fiscal_year,FY2026,51134727,final,,book-2026
+id/boise,approved,Employee health insurance,fiscal_year,FY2026,33181260,final,,book-2026
+id/boise,approved,Insurance and safety (Risk Management),fiscal_year,FY2026,9522837,final,,book-2026
+id/boise,approved,"Housing, federal HUD money",fiscal_year,FY2026,5157033,final,,book-2026
+id/boise,approved,City vehicle repair,fiscal_year,FY2026,4933964,final,,book-2026
+id/boise,approved,Housing the city rents out,fiscal_year,FY2026,2532051,final,,book-2026
+id/boise,approved,Heritage Fund,fiscal_year,FY2026,1680000,final,,book-2026
+id/boise,approved,Geothermal heating,fiscal_year,FY2026,1378197,final,,book-2026
+id/boise,approved,Housing projects and special activities,fiscal_year,FY2026,858190,final,,book-2026
+id/boise,approved,Irrigation water,fiscal_year,FY2026,164626,final,,book-2026
+id/boise,approved,L.M. Cunningham Fund,fiscal_year,FY2026,85530,final,,book-2026
+id/boise,general_fund,,fiscal_year,FY2026,331612320,final,,book-2026
+id/boise,general_fund,Police,fiscal_year,FY2026,101433245,final,,book-2026
+id/boise,general_fund,Fire,fiscal_year,FY2026,83895266,final,,book-2026
+id/boise,general_fund,Parks and Recreation,fiscal_year,FY2026,52765529,final,,book-2026
+id/boise,general_fund,Planning and Development,fiscal_year,FY2026,23569554,final,,book-2026
+id/boise,general_fund,Information Technology,fiscal_year,FY2026,19930905,final,,book-2026
+id/boise,general_fund,Library,fiscal_year,FY2026,19093738,final,,book-2026
+id/boise,general_fund,Public Works,fiscal_year,FY2026,12547672,final,,book-2026
+id/boise,general_fund,"Transit, Humane Society and other partners (Contractual Services)",fiscal_year,FY2026,12525823,final,,book-2026
+id/boise,general_fund,Legal,fiscal_year,FY2026,9910818,final,,book-2026
+id/boise,general_fund,Finance,fiscal_year,FY2026,8215255,final,,book-2026
+id/boise,general_fund,Human Resources,fiscal_year,FY2026,6214199,final,,book-2026
+id/boise,general_fund,Mayor's Office,fiscal_year,FY2026,4489624,final,,book-2026
+id/boise,general_fund,Community Engagement,fiscal_year,FY2026,4354969,final,,book-2026
+id/boise,general_fund,Arts and History,fiscal_year,FY2026,3360262,final,,book-2026
+id/boise,general_fund,Organizational Effectiveness,fiscal_year,FY2026,2415156,final,,book-2026
+id/boise,general_fund,City Clerk,fiscal_year,FY2026,1796230,final,,book-2026
+id/boise,general_fund,City Council,fiscal_year,FY2026,796909,final,,book-2026
+id/boise,general_fund,Police Accountability,fiscal_year,FY2026,553786,final,,book-2026
+id/boise,general_fund,"City Council, internal audit",fiscal_year,FY2026,481580,final,,book-2026
+id/boise,general_fund,Citywide reserves and shared costs (Intergovernmental),fiscal_year,FY2026,-36738200,final,,book-2026
+id/boise,approved,,fiscal_year,FY2025,876953286,final,,book-2025
+id/boise,approved,General Fund,fiscal_year,FY2025,327565843,final,,book-2025
+id/boise,approved,Sewers (Water Renewal),fiscal_year,FY2025,217338212,final,,book-2025
+id/boise,approved,Airport,fiscal_year,FY2025,196832042,final,,book-2025
+id/boise,approved,Trash and recycling,fiscal_year,FY2025,47993505,final,,book-2025
+id/boise,approved,Buildings and equipment (Capital Funds),fiscal_year,FY2025,34404968,final,,book-2025
+id/boise,approved,Employee health insurance,fiscal_year,FY2025,26222700,final,,book-2025
+id/boise,approved,Insurance and safety (Risk Management),fiscal_year,FY2025,8109539,final,,book-2025
+id/boise,approved,"Housing, federal HUD money",fiscal_year,FY2025,6585491,final,,book-2025
+id/boise,approved,City vehicle repair,fiscal_year,FY2025,4337913,final,,book-2025
+id/boise,approved,Heritage Fund,fiscal_year,FY2025,2532038,final,,book-2025
+id/boise,approved,Housing the city rents out,fiscal_year,FY2025,2449227,final,,book-2025
+id/boise,approved,Geothermal heating,fiscal_year,FY2025,1140992,final,,book-2025
+id/boise,approved,Debt payments,fiscal_year,FY2025,991956,final,,book-2025
+id/boise,approved,Housing projects and special activities,fiscal_year,FY2025,159102,final,,book-2025
+id/boise,approved,Economic development,fiscal_year,FY2025,130020,final,,book-2025
+id/boise,approved,L.M. Cunningham Fund,fiscal_year,FY2025,109800,final,,book-2025
+id/boise,approved,Irrigation water,fiscal_year,FY2025,49938,final,,book-2025
+id/boise,general_fund,,fiscal_year,FY2025,327565843,final,,book-2025
+id/boise,general_fund,Police,fiscal_year,FY2025,98874731,final,,book-2025
+id/boise,general_fund,Fire,fiscal_year,FY2025,82432855,final,,book-2025
+id/boise,general_fund,Parks and Recreation,fiscal_year,FY2025,50773976,final,,book-2025
+id/boise,general_fund,Planning and Development,fiscal_year,FY2025,23399212,final,,book-2025
+id/boise,general_fund,Library,fiscal_year,FY2025,18937185,final,,book-2025
+id/boise,general_fund,Information Technology,fiscal_year,FY2025,18816676,final,,book-2025
+id/boise,general_fund,"Transit, Humane Society and other partners (Contractual Services)",fiscal_year,FY2025,11956643,final,,book-2025
+id/boise,general_fund,Public Works,fiscal_year,FY2025,11390323,final,,book-2025
+id/boise,general_fund,Legal,fiscal_year,FY2025,9854153,final,,book-2025
+id/boise,general_fund,Human Resources,fiscal_year,FY2025,8320870,final,,book-2025
+id/boise,general_fund,Finance,fiscal_year,FY2025,7946628,final,,book-2025
+id/boise,general_fund,Mayor's Office,fiscal_year,FY2025,4688071,final,,book-2025
+id/boise,general_fund,Community Engagement,fiscal_year,FY2025,4376941,final,,book-2025
+id/boise,general_fund,Arts and History,fiscal_year,FY2025,3198928,final,,book-2025
+id/boise,general_fund,Organizational Effectiveness,fiscal_year,FY2025,1527920,final,,book-2025
+id/boise,general_fund,City Clerk,fiscal_year,FY2025,1407844,final,,book-2025
+id/boise,general_fund,City Council,fiscal_year,FY2025,603842,final,,book-2025
+id/boise,general_fund,Police Accountability,fiscal_year,FY2025,531517,final,,book-2025
+id/boise,general_fund,"City Council, internal audit",fiscal_year,FY2025,456768,final,,book-2025
+id/boise,general_fund,Citywide reserves and shared costs (Intergovernmental),fiscal_year,FY2025,-31929240,final,,book-2025
+id/boise,approved,,fiscal_year,FY2024,747107394,final,,book-2024
+id/boise,approved,General Fund,fiscal_year,FY2024,300896198,final,,book-2024
+id/boise,approved,Airport,fiscal_year,FY2024,182562940,final,,book-2024
+id/boise,approved,Sewers (Water Renewal),fiscal_year,FY2024,138242001,final,,book-2024
+id/boise,approved,Trash and recycling,fiscal_year,FY2024,45295673,final,,book-2024
+id/boise,approved,Buildings and equipment (Capital Funds),fiscal_year,FY2024,27053291,final,,book-2024
+id/boise,approved,Employee health insurance,fiscal_year,FY2024,23743600,final,,book-2024
+id/boise,approved,Insurance and safety (Risk Management),fiscal_year,FY2024,7086041,final,,book-2024
+id/boise,approved,Housing projects and special activities,fiscal_year,FY2024,6728470,final,,book-2024
+id/boise,approved,City vehicle repair,fiscal_year,FY2024,4422583,final,,book-2024
+id/boise,approved,"Housing, federal HUD money",fiscal_year,FY2024,4293154,final,,book-2024
+id/boise,approved,Housing the city rents out,fiscal_year,FY2024,2231184,final,,book-2024
+id/boise,approved,Debt payments,fiscal_year,FY2024,1978149,final,,book-2024
+id/boise,approved,Geothermal heating,fiscal_year,FY2024,1020085,final,,book-2024
+id/boise,approved,Heritage Fund,fiscal_year,FY2024,964000,final,,book-2024
+id/boise,approved,Economic development,fiscal_year,FY2024,441113,final,,book-2024
+id/boise,approved,L.M. Cunningham Fund,fiscal_year,FY2024,102350,final,,book-2024
+id/boise,approved,Irrigation water,fiscal_year,FY2024,46562,final,,book-2024
+id/boise,general_fund,,fiscal_year,FY2024,300896198,final,,book-2024
+id/boise,general_fund,Police,fiscal_year,FY2024,95294593,final,,book-2024
+id/boise,general_fund,Fire,fiscal_year,FY2024,76329727,final,,book-2024
+id/boise,general_fund,Parks and Recreation,fiscal_year,FY2024,46142217,final,,book-2024
+id/boise,general_fund,Planning and Development,fiscal_year,FY2024,20483618,final,,book-2024
+id/boise,general_fund,Library,fiscal_year,FY2024,17810173,final,,book-2024
+id/boise,general_fund,Information Technology,fiscal_year,FY2024,17733853,final,,book-2024
+id/boise,general_fund,Finance,fiscal_year,FY2024,13628872,final,,book-2024
+id/boise,general_fund,"Transit, Humane Society and other partners (Contractual Services)",fiscal_year,FY2024,12851502,final,,book-2024
+id/boise,general_fund,Public Works,fiscal_year,FY2024,10723945,final,,book-2024
+id/boise,general_fund,Legal,fiscal_year,FY2024,9939567,final,,book-2024
+id/boise,general_fund,Human Resources,fiscal_year,FY2024,7559245,final,,book-2024
+id/boise,general_fund,Mayor's Office,fiscal_year,FY2024,4679790,final,,book-2024
+id/boise,general_fund,Community Engagement,fiscal_year,FY2024,3422458,final,,book-2024
+id/boise,general_fund,Arts and History,fiscal_year,FY2024,3121419,final,,book-2024
+id/boise,general_fund,City Council,fiscal_year,FY2024,648003,final,,book-2024
+id/boise,general_fund,"City Council, internal audit",fiscal_year,FY2024,446475,final,,book-2024
+id/boise,general_fund,Police Accountability,fiscal_year,FY2024,392391,final,,book-2024
+id/boise,general_fund,Citywide reserves and shared costs (Intergovernmental),fiscal_year,FY2024,-40311650,final,,book-2024

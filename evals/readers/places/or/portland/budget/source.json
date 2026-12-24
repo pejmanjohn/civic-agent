@@ -1,0 +1,31 @@
+{
+  "title": "Portland's adopted budget by service area",
+  "publisher": "City of Portland, City Budget Office",
+  "url": "https://www.portland.gov/budget/2026-2027-budget/development/adopted",
+  "records": [
+    "budget"
+  ],
+  "covers": "What Portland budgeted for eight service areas from July 2026 through June 2027. The city shows program costs across all funds and the General Fund budget separately. The two overlap, so don't add them together.",
+  "leaves_out": "Actual spending, later budget changes and a citywide total for all spending. Portland changed which offices belong to each service area, so earlier years aren't comparable.",
+  "updates": "Every year",
+  "retrieved": "2026-12-24",
+  "year_ends": "06-30",
+  "measures": {
+    "programs": {
+      "record": "budget",
+      "label": "Program budget across all funds",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "Figure 9 covers staff, materials, services and capital projects across all city funds. It excludes debt payments, reserves and transfers between funds.",
+      "topic": "general"
+    },
+    "general_fund": {
+      "record": "budget",
+      "label": "General Fund budget",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "Figure 10 shows how Portland allocated its General Fund, including money set aside for specific uses. Some of this money also pays for programs in Figure 9.",
+      "topic": "general"
+    }
+  }
+}

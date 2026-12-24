@@ -1,0 +1,22 @@
+{
+  "title": "Local property tax rates in Texas",
+  "publisher": "Texas Comptroller of Public Accounts",
+  "url": "https://comptroller.texas.gov/taxes/property-tax/rates/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The 2025 property tax rates for 1,089 cities, 253 counties, 1,008 school districts and 1,477 special districts. Each rate applies to one government.",
+  "leaves_out": "Your full bill, exemptions and collections. We left out 347 missing reports, 69 other college rows where rates can vary by campus and 619 rows we could not match confidently to one government.",
+  "updates": "Yearly, with later revisions",
+  "retrieved": "2026-12-24",
+  "measures": {
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate",
+      "unit": "percent",
+      "basis": "levy",
+      "definition": "The tax this government charges for each $100 of taxable property value. Other local governments may also tax the same property.",
+      "topic": "general"
+    }
+  }
+}

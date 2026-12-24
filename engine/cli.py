@@ -48,6 +48,10 @@ def parser() -> argparse.ArgumentParser:
         no_name={**yes, "help": "keep their GitHub name off civic.sh"}, agent={"default": "", "metavar": "NAME", "help": "which agent helped"},
         second_look={**yes, "help": "somebody sent this record first: post how the two compare"}, also={**yes, "help": "somebody sent it first: send yours too"},
         replace={**yes, "help": "your pull request was changed elsewhere: send yours over it"})
+    add("read", read, "read somebody else's record against the document, before you see their answer",
+        ("name", {"nargs": "?", "default": "", "help": "a source, or a pull request number. With none, one by lot to practice on"}),
+        answer={**yes, "help": "take what you wrote, and show what comes next"}, draw={"default": "", "help": "the letters and digits you were given with it"},
+        find={"default": "", "metavar": "WORDS", "help": "search the documents of the record you are reading"})
     add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
     add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
@@ -316,6 +320,15 @@ def send(args):
         return 0
     except out.Stop as why:
         return _stop(str(why))
+
+
+def read(args):
+    from engine import read as reading, source
+    try:
+        print(reading.find(args.find) if args.find else reading.answer() if args.answer else reading.begin(args.name, args.draw))
+        return 0
+    except (reading.Refused, source.SourceError) as error:
+        return _stop(str(error))
 
 
 def fingerprint(args):

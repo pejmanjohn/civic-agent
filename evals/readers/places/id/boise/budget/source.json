@@ -1,0 +1,33 @@
+{
+  "title": "Boise's adopted budget",
+  "publisher": "City of Boise",
+  "url": "https://www.cityofboise.org/departments/finance/budget-and-financial-management/budget-library/",
+  "records": [
+    "budget"
+  ],
+  "covers": "What Boise's city council approved for each year from 2024 to 2027. Shows every city fund, such as the airport and sewers, and each department paid from the General Fund, such as police and parks.",
+  "leaves_out": "What was really spent, where the money comes from, and later changes. Also $570 million in 2027 that lets the budget grow during the year, mostly for unfinished projects. With it, the city's printed total is $1.8 billion.",
+  "updates": "every fall",
+  "next": "2027-10-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "09-30",
+  "measures": {
+    "approved": {
+      "record": "budget",
+      "label": "Approved spending, all city funds",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "Every city fund added up, as the city prints it. Money moved between funds is counted twice, such as $26.3 million from the General Fund to the Capital Fund in 2027.",
+      "topic": "general"
+    },
+    "general_fund": {
+      "record": "budget",
+      "label": "Approved General Fund spending, by department",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "The General Fund pays for most services that taxes support. It is one of the funds in the all-funds total, so don't add the two together.",
+      "topic": "general"
+    }
+  }
+}

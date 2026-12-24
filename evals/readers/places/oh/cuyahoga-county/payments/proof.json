@@ -1,0 +1,139 @@
+{
+  "documents": [
+    {
+      "id": "report-2025",
+      "url": "https://cuyahogacms.blob.core.windows.net/home/docs/default-source/fiscal-library/financial-audit-reports/2025-financialaudit.pdf",
+      "sha256": "78a503f9ac9b64f80f009391f97c25eeca94993bbb482f4126ad7135ec8c0808",
+      "official": "The county keeps its files on this host. A search engine's copy of its Financial Audit Reports page lists this report. The page itself turned our program away."
+    }
+  ],
+  "totals": [
+    {
+      "says": "Total Contractual Commitments",
+      "doc": "report-2025",
+      "page": 181,
+      "as_printed": "$165,536,098",
+      "times": 1,
+      "adds_up": {
+        "measure": "paid_so_far",
+        "period": "2025",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Total Contractual Commitments",
+      "doc": "report-2025",
+      "page": 181,
+      "as_printed": "$269,735,874",
+      "times": 1,
+      "adds_up": {
+        "measure": "contract_size",
+        "period": "2025",
+        "category": "*"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "measure": "paid_so_far",
+      "category": "Fabrizi Recycling Inc. (sewers)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 179,
+      "near": "Fabrizi Recycling, Incorporation",
+      "as_printed": "10,285,107",
+      "column": "Amount Paid"
+    },
+    {
+      "measure": "paid_so_far",
+      "category": "Tri Mor Corporation (airport)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 179,
+      "near": "Tri Mor Coporation",
+      "as_printed": "6,219,354",
+      "column": "Amount Paid"
+    },
+    {
+      "measure": "paid_so_far",
+      "category": "Ruhlin Company (roads and bridges)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 179,
+      "near": "Ruhlin Company",
+      "as_printed": "26,493,970",
+      "column": "Amount Paid"
+    },
+    {
+      "measure": "contract_size",
+      "category": "Ruhlin Company (roads and bridges)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 179,
+      "near": "Ruhlin Company",
+      "as_printed": "55,653,960",
+      "column": "Contract Amount"
+    },
+    {
+      "measure": "paid_so_far",
+      "category": "Perk Co Inc. (roads and bridges)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 179,
+      "near": "Perk Co Incorpation",
+      "as_printed": "11,188,558",
+      "column": "Amount Paid"
+    },
+    {
+      "measure": "paid_so_far",
+      "category": "AT&T (technology)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 180,
+      "near": "AT&T",
+      "as_printed": "7,717,621",
+      "column": "Amount Paid"
+    },
+    {
+      "measure": "contract_size",
+      "category": "CEP Renewables (buildings)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 180,
+      "near": "CEP Renewables",
+      "as_printed": "18,900,000",
+      "column": "Contract Amount"
+    },
+    {
+      "measure": "paid_so_far",
+      "category": "Cold Harbor Building (buildings)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 180,
+      "near": "Cold Harbor Building",
+      "as_printed": "8,800,482",
+      "column": "Amount Paid"
+    },
+    {
+      "measure": "paid_so_far",
+      "category": "Cold Harbor Building (second buildings contract)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 180,
+      "near": "Cold Harbor Building",
+      "as_printed": "301,837",
+      "column": "Amount Paid"
+    },
+    {
+      "measure": "paid_so_far",
+      "category": "The Murphy Contracting Company (buildings)",
+      "period": "2025",
+      "doc": "report-2025",
+      "page": 181,
+      "near": "The Murphy Contracting Company",
+      "as_printed": "2,158,466",
+      "column": "Amount Paid",
+      "times": 1
+    }
+  ]
+}
