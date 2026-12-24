@@ -9,7 +9,7 @@ import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 /* What people wonder about, and the answers to it in the order to read them. Long answers come first in each.
    An answer that is not listed here goes under the group that takes its topic. */
 export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
-  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'is-there-enough-for-public-pensions', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for'] },
+  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'is-there-enough-for-public-pensions', 'what-the-state-spends-more-on', 'why-state-health-costs-are-rising', 'state-budget-what-it-pays-for'] },
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'are-taxes-high-in-washington', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
   { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending', 'are-police-writing-fewer-tickets', 'are-traffic-cameras-about-safety-or-money'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
@@ -106,6 +106,10 @@ export const choices: Record<string, Choices> = {
   'what-the-state-spends-more-on': {
     quick: 'Mostly care and other help for people, such as child care, health coverage and long-term care.',
     bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Care and other help for people', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state's main account spent in ${f(a, 'extra').period.slice(-4)} than inflation and population growth explain since ${f(a, 'extra').period.slice(0, 4)}. Care and other help for people is blue.`),
+  },
+  'why-state-health-costs-are-rising': {
+    quick: 'Mostly because the state spends more on each person who gets care. Lawmakers raised pay and rates and added programs.',
+    bar: (a) => part(f(a, 'now').value, f(a, 'added').value, 'usd', `More than in ${f(a, 'added').period.slice(0, 4)}`, `As much as in ${f(a, 'added').period.slice(0, 4)}`, `The width of this page is **${f(a, 'now').display}**, what the state's main account spent on health and long-term care from ${f(a, 'now').period}. The blue part is how much more that is than in ${f(a, 'added').period.slice(0, 4)}.`),
   },
   'what-cities-and-counties-spend-more-on': {
     key: ['city_more', 'county_more'],

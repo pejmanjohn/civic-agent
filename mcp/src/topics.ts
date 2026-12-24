@@ -157,6 +157,12 @@ const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
   { page: "city-spending-per-resident", about: /\bmy (city|town)\b/, asks: /spen[dt]|savings|trouble|broke|wast(e|ing)/ },
   { page: "what-cities-and-counties-spend-more-on", about: /\b(cities|counties|my county|local governments?)\b/, asks: /spend\w* more|spending (going )?up|more money|costs? (rise|rising|more)/ },
   { page: "why-washington-has-a-deficit", about: /deficit/, not: /forecast|billion/ },
+  {
+    page: "why-state-health-costs-are-rising",
+    about: /\b(medicaid|medicare|apple health|health ?care|health (costs?|spending|money|budget)|long.term care|nursing homes?)\b/,
+    asks: /\bwhy\b|\bwhere\b|cost|spen[dt]|expensive|fraud|wast(e|ed|ing)|insurers|profit|immigrants?|federal|other states|\bcuts?\b|going up|ris(e|es|ing)/,
+    not: /deficit|shortfall|\bmost\b|\d{4}|counties|cities|\bcounty\b|\bcity\b|employees|retire/,
+  },
   { page: "what-lawsuits-cost-the-state", about: /lawsuit|settlement/, not: /\d{4}/ },
   { page: "what-the-state-spends-more-on", about: /spend|spent/, asks: /inflation|more on|used to/ },
   { page: "who-raised-my-property-tax", about: /property tax/, asks: /raised|higher|going up|increas/, not: /limit/ },
