@@ -57,6 +57,10 @@ const everyday = {
   "What is the debt of Tacoma?": null,
   "How much did King County collect in property tax?": null,
   "How many people died in crashes on state roads?": null,
+  "Why does California have a deficit?": null,
+  "why are taxes so high in new jersey": null,
+  "Is crime going up in Texas?": null,
+  "Why do school bonds fail in Idaho?": null,
 };
 test("everyday questions reach their page", async () => {
   const wrong = [];
