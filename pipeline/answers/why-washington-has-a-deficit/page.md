@@ -109,7 +109,7 @@ Key: care_added
 
 @ Medical care: More spent on each person. This is mostly Apple Health, the state's name for Medicaid, which covers people with low incomes.
 
-@ Mental health and drug treatment: More people. And in January 2024 health plans began paying 15% more for treatment outside hospitals. Lawmakers set aside {treatment_pay} over two years.
+@ Mental health and drug treatment: More people. And in January 2024 Medicaid health plans had to pay many treatment providers outside hospitals 15% more. Lawmakers set aside {treatment_pay} over two years.
 
 @ Long-term care: More people, and higher pay for caregivers. They help with bathing and meals.
 
@@ -117,7 +117,7 @@ Key: care_added
 
 @ Child welfare, juvenile justice and running the department: Nearly half of this went to running the state's children's department, including lawsuit costs.
 
-@ Food and cash help: More people get cash aid, and payments went up. In 2025 lawmakers also added {food_line} in one line of the budget, without saying what for.
+@ Food and cash help: More people get cash aid, and payments went up. In 2025 lawmakers also added {food_line} to keep programs going. The budget notes don't break it down.
 
 @ Developmental disabilities: Higher pay for caregivers here too.
 
@@ -129,19 +129,19 @@ Key: care_added
 
 [chart: why]
 
-**Why does each person cost more?** Partly because the same care costs more. On average, Medicaid could pay nursing homes up to {nursing_then} a day for each person in 2019 and {nursing_now} in 2025, federal money included.^ In 2023 lawmakers added {care_pay} over two years to pay home care workers, their agencies and care homes more. We found no record of how much each reason added.
+**Why does each person cost more?** Partly because the same care costs more. The most Medicaid could pay nursing homes, on average, rose from {nursing_then} a day in 2019 to {nursing_now} in 2025, federal money included.^ In 2023 lawmakers added {care_pay} over two years to pay home care workers, their agencies and care homes more. We found no record of how much each reason added. And spending on each person can't tell you if money was wasted, or if care got better.
 
 ^ This leaves out a separate payment tied to a fee.
 
-**What was expanded?** [Child care](/answers/what-the-state-spends-more-on#why-did-spending-on-children-triple) is the clearest example. In October 2021 the most a family of three could earn and get help rose from about {limit_then} a year to about {limit_now}. Families also pay less, and providers get more. Lawmakers started with {law_federal} in federal money over two years. Later the main account paid most of the cost of child care and preschool: {early_now} in 2025, up from {early_then} in 2019.^
+**What was expanded?** [Child care](/answers/what-the-state-spends-more-on#why-did-spending-on-children-triple) is the clearest example. In October 2021 the most a family of three could earn when it first asked for help rose from about {limit_then} a year to about {limit_now}. Families also pay less, and providers get more. Lawmakers started with {law_federal} in federal money over two years. Later the main account paid most of the cost of child care and preschool: {early_now} in 2025, up from {early_then} in 2019.^
 
 ^ Some of that only moved here: help paying for child care in July 2019, and {infants} for babies and toddlers with developmental delays in September 2020.
 
 In July 2024 the state also began covering some immigrants: adults with low incomes whose immigration status keeps them out of federal coverage. Places were limited. Lawmakers budgeted {immigrant_cost} for the first year.
 
-**Was it federal cuts?** Only a little that we can put a number on, through June 2025. In 2014 Medicaid opened to more adults with low incomes. The federal share of their costs went from about {adults_then} cents of each dollar in 2019 to {adults_now} in 2025, as a 2010 law planned. At the old share, the state would have paid about {adults_cost} less in 2025.^ We couldn't find a total for every federal change.
+**Was it federal cuts?** We could put a number on only one change through June 2025, and it is small. In 2014 Medicaid opened to more adults with low incomes. The federal share of their costs went from about {adults_then} cents of each dollar in 2019 to {adults_now} in 2025, as a 2010 law planned. At the old share, the state would have paid about {adults_cost} less in 2025.^ We couldn't find a total for every federal change.
 
-^ That counts all state accounts. For all of Medicaid, the federal share was about {fed_cents} cents in both years. Extra pandemic money came and went in between.
+^ That counts all state accounts. Across all Medicaid benefits, federal money paid about {fed_cents} cents of each dollar in both years. Extra pandemic money came and went in between.
 
 **The big federal cuts came later.** Congress passed them in July 2025. With other federal changes, the governor's office expects the state to lose {coming} for health care and other help in the two years from July 2027. Lawmakers' staff list federal changes as one cause of the shortfall, but give no amount.
 

@@ -14,7 +14,7 @@ Those amounts are for the state's main account, which is mostly state taxes.^ It
 
 @ Long-term care: More people need it, and caregivers are paid more.
 
-@ Food and cash help: More people get cash aid, and the payments went up. In 2025 lawmakers also added {food_line} in one line of the budget. They didn't say what for.
+@ Food and cash help: More people get cash aid, and the payments went up. In 2025 lawmakers also added {food_line} to keep programs going. The budget notes don't break it down.
 
 @ Disability services: Many of the same caregivers, so their pay raises count here too.
 
@@ -97,7 +97,7 @@ Key: care_two_now
 
 **State mental hospitals.** People charged with a crime but too ill to stand trial were waiting in jail for treatment. After a lawsuit, the state is under orders to admit them within seven days, and courts fine it when it is late. So it opened more beds and hired more staff.
 
-**Food and cash help.** It went from {food_then} to {food_now}. More people get cash aid, and lawmakers raised the payments in 2021 and 2023.^ In 2025 they also added {food_line} in one line of the budget. They didn't say what it was for, or how much of it went to new help.
+**Food and cash help.** It went from {food_then} to {food_now}. More people get cash aid, and lawmakers raised the payments in 2021 and 2023.^ In 2025 they also added {food_line} to keep programs going. The budget notes don't break it down, so we can't tell how much went to new help.
 
 ^ From 2019 to 2025 the number of older or disabled adults on cash aid rose about 70%, and the number of families about 40%. The 2025 numbers are estimates that the Legislature published that spring.
 
