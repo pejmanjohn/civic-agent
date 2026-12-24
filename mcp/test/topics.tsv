@@ -1,0 +1,30 @@
+Is crime going up in Tacoma?	city:tacoma	crime_nibrs	Violent crime
+crime	answer	is-crime-going-up
+car theft in Spokane	city:spokane	crime_nibrs	Motor vehicle theft
+Are test scores getting better?	answer	are-students-doing-better
+How many people are homeless in King County?	county:king	homeless_pit
+homeless	answer	homelessness-spending
+rent relief	wa	homeless_rent_relief
+what are average wages in Washington?	wa	average_annual_pay
+What does the state owe?	wa	debt_total
+how much debt per person?	wa	debt_per_person
+tax breaks	wa	tax_break_state_savings
+Microsoft	vendor	MICROSOFT CORPORATION
+Microsoft tax breaks in 2025	wa	tax_break_claimed	MICROSOFT CORPORATION | Data Center Sales & Use Tax Exemption	2025
+I-5 bridge replacement	wa	ibr_cost	I-5 Interstate Bridge, full five miles
+which school districts lost a levy and what happened next?	query	school_ballot_passed
+levy failed	query	school_ballot_passed
+traffic deaths	wa	traffic_deaths
+How much do lawsuits cost Washington?	answer	what-lawsuits-cost-the-state
+Are taxes rising faster than wages?	answer	taxes-and-paychecks
+Why is Washington running a deficit?	answer	why-washington-has-a-deficit
+How much more does the state spend per person than in 2014, after inflation?	answer	what-the-state-spends-more-on
+How have prices changed?	wa	cpi_us
+Seattle school math scores	school:17001	student_math
+National reading test scores in fourth grade	wa	naep_score	Grade 4 reading
+median household income in King County	county:king	median_household_income
+How much do we spend on police?	answer	police-spending
+How many police officers does Tacoma have?	city:tacoma	police_officers
+What are Washington's rainy day savings?	wa	budget_stabilization
+Why is my property tax bill going up?	answer	who-raised-my-property-tax
+How many students graduate in Seattle schools?	school:17001	student_graduation

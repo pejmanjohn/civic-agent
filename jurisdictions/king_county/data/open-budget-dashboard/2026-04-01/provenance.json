@@ -99,6 +99,15 @@
       "Year"
     ]
   },
+  "department_history_extension": {
+    "extended_at": "2026-07-17T00:27:51.463784+00:00",
+    "generated_by": "jurisdictions/king_county/scripts/extract_open_budget_department_history.py",
+    "generated_from_live_powerbi": true,
+    "live_model_last_refresh_time": "2026-04-01T21:37:44.693",
+    "matches_snapshot_model_refresh_time": true,
+    "restated_history_note": "Department x year history is restated onto the CURRENT org chart: DLS - Local Services (created 2019) reports 2017-2018 values. Trends are internally consistent but will not match archived budget-book PDFs, and a model refresh can silently rewrite history.",
+    "snapshot_model_refresh_time": "2026-04-01T21:37:44.693"
+  },
   "extracted_at": "2026-06-04T04:25:26.536695+00:00",
   "generated_by": "jurisdictions/king_county/scripts/extract_open_budget.py",
   "generated_from_live_powerbi": true,
@@ -115,6 +124,13 @@
   "official_dashboard_page": "https://kingcounty.gov/en/dept/executive/governance-leadership/performance-strategy-budget/budget/budget-dashboard",
   "powerbi_report_url": "https://app.powerbigov.us/view?r=eyJrIjoiOTNmYzYwMDEtNWM5ZC00YjllLThlNzAtZDc1OGRjNzA4MmEwIiwidCI6ImJhZTUwNTlhLTc2ZjAtNDlkNy05OTk2LTcyZGZlOTVkNjljNyJ9",
   "query_templates": {
+    "department_by_year": {
+      "response_sha256": "921abecfe367bffe32c14f3fadf17a1d49058a5484348b2ccb27ad82e40ce25a",
+      "template_path": "jurisdictions/king_county/data/open-budget-dashboard/query_templates/department-by-year.query.json",
+      "template_sha256": "a8c1d919572f4a7ad879916ac0038459899f5a594553e23cf7115aa9c287e698",
+      "visual_id": "2ad918b7b77cb4d00a40",
+      "year_filter": null
+    },
     "department_fte_by_year": {
       "response_sha256": "9190edfe3a271929a2f3924afdd04e681e5fd6184eb9c22ba0dbe686112ffdde",
       "template_path": "jurisdictions/king_county/data/open-budget-dashboard/query_templates/department-fte-by-year.query.json",
@@ -144,6 +160,9 @@
     "reproduction": "python3 jurisdictions/king_county/scripts/extract_open_budget.py --live --raw-dir jurisdictions/king_county/data/open-budget-dashboard/local_raw"
   },
   "response_metrics": {
+    "department_by_year": {
+      "row_count": 242
+    },
     "department_fte_by_year": {
       "row_count": 23
     },
@@ -161,6 +180,12 @@
   },
   "source_fingerprint": {
     "checks": {
+      "department_by_year_departments": 22,
+      "department_by_year_dls_present_in_2017": true,
+      "department_by_year_fy2026_matches_department_snapshot": true,
+      "department_by_year_rows": 242,
+      "department_by_year_sums_match_overview_all_years": true,
+      "department_by_year_years": 11,
       "fy2026_department_expenditure_total": 8598795612,
       "fy2026_department_fte_rows": 21,
       "fy2026_department_fte_total": 18333,
@@ -172,6 +197,13 @@
     },
     "integrity": {
       "query_templates": {
+        "department_by_year": {
+          "response_sha256": "921abecfe367bffe32c14f3fadf17a1d49058a5484348b2ccb27ad82e40ce25a",
+          "template_path": "jurisdictions/king_county/data/open-budget-dashboard/query_templates/department-by-year.query.json",
+          "template_sha256": "a8c1d919572f4a7ad879916ac0038459899f5a594553e23cf7115aa9c287e698",
+          "visual_id": "2ad918b7b77cb4d00a40",
+          "year_filter": null
+        },
         "department_fte_by_year": {
           "response_sha256": "9190edfe3a271929a2f3924afdd04e681e5fd6184eb9c22ba0dbe686112ffdde",
           "template_path": "jurisdictions/king_county/data/open-budget-dashboard/query_templates/department-fte-by-year.query.json",
@@ -195,6 +227,9 @@
         }
       },
       "response_metrics": {
+        "department_by_year": {
+          "row_count": 242
+        },
         "department_fte_by_year": {
           "row_count": 23
         },
@@ -235,6 +270,7 @@
       ]
     },
     "row_counts": {
+      "department_by_year": 242,
       "department_fte_by_year": 21,
       "department_revenue_expenditure_by_year": 22,
       "overview_by_year": 11

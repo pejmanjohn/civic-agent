@@ -11,7 +11,7 @@ Use this skill for Washington state budget, revenue, and actual vendor-payment q
 - Revenue by biennium: General Fund (001) estimated revenue, actual revenue, and actual-minus-estimate trends from 2003-05 through 2025-27, with 2025-27 partial through April 2026.
 - Open Checkbook: state agency vendor payments from 2013-15 through the current 2025-27 partial biennium, backed by a managed local SQLite database built from official Fiscal WA XLSX files.
 - OFM population: April 1 official resident population estimates for counties, cities, towns, and state totals, used only as denominator context for Scale recipes.
-- FIT filed actuals: annual total revenues and expenditures as filed with the State Auditor (and OSPI for school districts) for the REVIEWED local governments in `washington.fit_filed_actuals` - currently Spokane, Tacoma, Walla Walla, Vancouver, Everett, King County, Pierce County, Snohomish County, Sound Transit, the King County Regional Homelessness Authority, Seattle School District No. 1, and Evergreen School District (Clark County).
+- FIT filed actuals: annual total revenues and expenditures as filed with the State Auditor (and OSPI for school districts) for the REVIEWED local governments in `washington.fit_filed_actuals` - currently Spokane, Tacoma, Walla Walla, Vancouver, Everett, Bellevue, Redmond, Kirkland, King County, Pierce County, Snohomish County, Sound Transit, the King County Regional Homelessness Authority, Seattle School District No. 1, and Evergreen School District (Clark County). Verified 2024 filed revenues: Bellevue `$728,857,371`, Redmond `$290,245,671`, Kirkland `$294,511,388` (FIT headline basis, excludes internal service funds). OFM April 1, 2025 denominators for the three: Bellevue 158,000, Redmond 82,380, Kirkland 97,850.
 - DOR property tax levies: certified levy amounts and rates for every taxing district statewide, tax years due 2024-2025, used for "who levies property tax and how much did it change" questions at district level.
 
 Do not mix these source families. Operating budget rows are budget authority, revenue rows are General Fund estimate/actual revenue, Open Checkbook rows are actual vendor payments, and OFM population rows are resident denominators. Do not use this skill for procurement contract terms, payroll, staffing/FTE, capital budget, transportation budget, Seattle budget analysis, King County budget analysis, or cross-jurisdiction comparison unless a separate source explicitly supports that question. Do not treat the 2025-27 revenue or checkbook values as full-biennium final actuals.
@@ -64,23 +64,23 @@ Treat this as budgeted/authorized operating budget data, not actual spending. Am
 - Official report page: `https://fiscal.wa.gov/Revenue/RevenueGeneral.aspx`
 - Context page: `https://fiscal.wa.gov/Revenue/RevenueOverview.aspx`
 - Source card: `jurisdictions/washington/sources/revenue-by-biennium.source.json`
-- Snapshot version: `2025-27-revenue-through-2026-05`
-- Snapshot generated from live ReportViewer exports: see `jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-05/provenance.json`
+- Snapshot version: `2025-27-revenue-through-2026-11`
+- Snapshot generated from live ReportViewer exports: see `jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-11/provenance.json`
 - Actual data through: `2026-04` (`Actual Data Through April 2026`)
 
 For local dev-plugin testing, read revenue snapshot files from the repo checkout at this relative path:
 
 ```text
-jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-05/
+jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-11/
 ```
 
 For hosted/fresh-agent use after the source is pushed, checked-in revenue snapshot files will be available under:
 
 ```text
-https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-05/normalized/general-fund-revenue-by-biennium.jsonl
-https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-05/normalized/general-fund-revenue-by-area-account.jsonl
-https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-05/summary.json
-https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-05/provenance.json
+https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-11/normalized/general-fund-revenue-by-biennium.jsonl
+https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-11/normalized/general-fund-revenue-by-area-account.jsonl
+https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-11/summary.json
+https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-11/provenance.json
 ```
 
 Treat revenue `estimated_revenue` as the revenue-budget measure for this source. The same rows include actual revenue collected and actual-minus-estimate. For the in-progress 2025-27 biennium, all three measures are partial through April 2026.
@@ -96,8 +96,8 @@ Treat revenue `estimated_revenue` as the revenue-budget measure for this source.
 - Normal answer source: local SQLite database built from official XLSX files
 - Current official XLSX: `https://fiscal.wa.gov/Spending/VendorPayments2527.xlsx`
 - Historical official XLSX coverage: `2013-15` through `2025-27`
-- Current actual data through: `2026-05` (`Payments through May 2026`)
-- Hosted aggregate snapshot: `jurisdictions/washington/data/open-checkbook/2025-27-through-2026-05/`
+- Current actual data through: `2026-11` (`Payments through November 2026`)
+- Hosted aggregate snapshot: `jurisdictions/washington/data/open-checkbook/2025-27-through-2026-11/`
 
 For source-checking before answering:
 
@@ -119,12 +119,12 @@ Do not parse the XLSX files during normal answer generation. The first ensure/re
 If the agent host cannot run this repo's CLI or access the local database (the hosted/fresh-agent path), answer aggregate checkbook questions from the checked-in hosted aggregate snapshot instead of dead-ending:
 
 ```text
-jurisdictions/washington/data/open-checkbook/2025-27-through-2026-05/aggregates/category-breakdown.jsonl
-jurisdictions/washington/data/open-checkbook/2025-27-through-2026-05/aggregates/agency-totals.jsonl
-jurisdictions/washington/data/open-checkbook/2025-27-through-2026-05/aggregates/vendor-totals.jsonl
-jurisdictions/washington/data/open-checkbook/2025-27-through-2026-05/aggregates/monthly-trend.jsonl
-jurisdictions/washington/data/open-checkbook/2025-27-through-2026-05/summary.json
-jurisdictions/washington/data/open-checkbook/2025-27-through-2026-05/provenance.json
+jurisdictions/washington/data/open-checkbook/2025-27-through-2026-11/aggregates/category-breakdown.jsonl
+jurisdictions/washington/data/open-checkbook/2025-27-through-2026-11/aggregates/agency-totals.jsonl
+jurisdictions/washington/data/open-checkbook/2025-27-through-2026-11/aggregates/vendor-totals.jsonl
+jurisdictions/washington/data/open-checkbook/2025-27-through-2026-11/aggregates/monthly-trend.jsonl
+jurisdictions/washington/data/open-checkbook/2025-27-through-2026-11/summary.json
+jurisdictions/washington/data/open-checkbook/2025-27-through-2026-11/provenance.json
 ```
 
 Hosted equivalents are available under `https://raw.githubusercontent.com/pejmanjohn/civic-agent/main/` plus the same relative paths.
@@ -133,7 +133,7 @@ Hosted aggregate answer rules:
 
 - Supported grains: per-biennium totals by category, by agency, by calendar month, and top-100 vendors per biennium. Rows carry `biennium`, `name`, `amount`, `payment_rows` (vendor rows add `rank`).
 - `vendor-totals.jsonl` is truncated to the top 100 vendors per biennium by total amount. For top-N questions ("which vendors got the MOST money"), the truncated aggregate FULLY answers the question - declare `exact`, with the truncation stated as a caveat for anyone wanting the deeper tail. Route exhaustive vendor, sub-object, or filtered questions to the managed local database path.
-- Label answers with the snapshot version `2025-27-through-2026-05` and the `data_through` boundary from `summary.json`; the in-progress 2025-27 biennium is partial through May 2026.
+- Label answers with the snapshot version `2025-27-through-2026-11` and the `data_through` boundary from `summary.json`; the in-progress 2025-27 biennium is partial through November 2026.
 - `summary.json` records per-biennium totals with a category/agency/monthly reconciliation check; cite it as the validation evidence in traces.
 
 Treat this as actual state agency vendor-payment data, not budget authority, revenue, contracts, invoices, payroll, staffing, or service outcomes.
@@ -255,7 +255,7 @@ The Open Checkbook source can safely support:
 
 - State agency vendor-payment totals by biennium, fiscal year, fiscal month, calendar month, agency, object category, subobject category, or vendor.
 - Category, agency, vendor, and monthly actual-payment rankings for a selected biennium or fiscal period.
-- Historical vendor-payment trends from 2013-15 through 2025-27, with the current biennium labeled partial through May 2026 until refreshed.
+- Historical vendor-payment trends from 2013-15 through 2025-27, with the current biennium labeled partial through November 2026 until refreshed.
 - Plain-English explanations of how checkbook actual payments differ from budget authority, revenue, contracts, invoices, payroll, staffing, and service outcomes.
 
 Do not use Open Checkbook for budget authority, appropriations, revenue, procurement contract terms, invoices, purchase orders, payroll, employee compensation, FTE, staffing, service quality, program outcomes, or local government spending outside Washington state agency vendor payments.
@@ -632,7 +632,7 @@ Use this as the supported high-level policy grouping for historical Washington o
 Read:
 
 ```text
-jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-05/normalized/general-fund-revenue-by-biennium.jsonl
+jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-11/normalized/general-fund-revenue-by-biennium.jsonl
 ```
 
 Known checks:
@@ -640,9 +640,9 @@ Known checks:
 ```text
 rows = 12
 coverage = 2003-05 through 2025-27
-2025-27 estimated_revenue = 51267621520
-2025-27 actual_revenue = 50914382425.63
-2025-27 actual_minus_estimate = -353239094.37
+2025-27 estimated_revenue = 83328093214
+2025-27 actual_revenue = 80485433946.72
+2025-27 actual_minus_estimate = -2842659267.28
 2025-27 actual_data_status = partial
 actual_data_through = 2026-04
 ```
@@ -654,7 +654,7 @@ Use this for General Fund revenue trend questions. For closed biennia, `actual_d
 Read:
 
 ```text
-jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-05/normalized/general-fund-revenue-by-area-account.jsonl
+jurisdictions/washington/data/revenue-by-biennium/2025-27-revenue-through-2026-11/normalized/general-fund-revenue-by-area-account.jsonl
 ```
 
 Use this only for General Fund (001) revenue rows by biennium, `revenue_area`, and `account_or_agency`. Known check: 934 detail rows, and detail totals reconcile to the statewide biennium totals within rounding tolerance.
@@ -667,7 +667,7 @@ Ensure the managed local database exists, then run:
 python3 scripts/source_data.py --json query washington.open_checkbook category_breakdown --param biennium=2025-27 --param limit=10
 ```
 
-Use this for questions like "What categories drive Washington state vendor payments?" State that this is actual vendor-payment data and that 2025-27 is partial through May 2026 unless the manifest reports a newer `data_through`.
+Use this for questions like "What categories drive Washington state vendor payments?" State that this is actual vendor-payment data and that 2025-27 is partial through November 2026 unless the manifest reports a newer `data_through`.
 
 ### Open Checkbook agency totals
 
@@ -723,9 +723,54 @@ Use `historical-biennium-summary.jsonl` for statewide trends. Use the historical
 
 Say the current Washington snapshot is the 2025-27 enacted biennial operating budget with current model refresh time `2025-07-22T17:18:33.94`. Historical trend rows use the prior summary model with refresh time `2025-12-29T18:08:24.87`. The separate 2026 supplemental report has been probed but is not implemented in this source slice.
 
-For current Washington revenue questions, say the current revenue snapshot is `2025-27-revenue-through-2026-05`; 2025-27 revenue values are partial through April 2026.
+For current Washington revenue questions, say the current revenue snapshot is `2025-27-revenue-through-2026-11`; 2025-27 revenue values are partial through November 2026.
 
 For current Washington checkbook questions, inspect the managed local manifest. The source card's reviewed current boundary is `Payments through April 2026`; a refreshed local database may report a newer `data_through`. Always use the manifest value when it exists.
+
+## Capital Budget Source Of Truth
+
+- Snapshot: `jurisdictions/washington/data/capital-budget/` (summary.json, by-agency/by-functional-area/by-county/top-projects JSONL)
+- Source card: `washington.capital_budget`; builder replays the LEAP Power BI surfaces live (22 enforced checks)
+- Coverage: 2025-27 biennium, both enacted versions. Verified 2026-07-14: revised (4/1/2026, incl. 2026 supplemental) new appropriations `$8,459,039K` + reappropriations `$10,085,604K`; original enacted (5/20/2025) `$7,569,484K`; King County new appropriations `$1,007,037K` original / `$1,126,106K` revised
+
+Rules: ALL amounts are THOUSANDS - convert before quoting. Name the measure (new appropriations vs reappropriations) and the version (original vs supplemental-revised) on every total. County figures come from the county-map surface, which runs +7.5-10.5% above summary-model totals (residual in State/Federal appropriation types) - attribute county numbers to that surface and never mix the two in arithmetic. The statewide bucket (county 98, ~$4.1-4.4B) is not attributable to any county. Enacted appropriations, never delivery.
+
+## Transportation Budget Source Of Truth
+
+- Snapshot: `jurisdictions/washington/data/transportation-budget/` (summary.json, agency-program rollup, top-15 projects)
+- Source card: `washington.transportation_budget`; builder replays the LEAP Power BI surfaces live (12 enforced checks)
+- Coverage: 2025-27 biennium as revised 4/1/2026. Verified 2026-07-14: total `$17,948,487K` = operating `$6,732,571K` + capital `$11,215,916K` (exact partition); ferries Marine operating (X00) `$776,088K`, WSF capital (W0C) `$1,166,000K`; Highway Improvements `$5,852,420K`, Preservation `$1,713,424K`
+
+Rules: ALL amounts are THOUSANDS. The ENACTED version REVISES IN PLACE on supplementals (snapshot records the model CreateDate as the drift tell); original May-2025 totals are not in the summary model. THE TWO-MODEL WALL: projects-search amounts are multi-biennium LEAP plan totals, NOT biennial appropriations (ferries Program W: $6.1B plan vs $1.166B biennial - 5.25x); label every named-project amount as a plan total. Program codes differ per model (W vs W0C). Appropriations, never delivery or service levels.
+
+## Statewide Ballot Measures Source Of Truth
+
+- Snapshot: `jurisdictions/washington/data/statewide-measures/measures.jsonl` (extended per election via the extractor)
+- Source card: `jurisdictions/washington/sources/statewide-measures.source.json`
+- Coverage: every measure on the Nov 2016/2019/2020/2024 general ballots (34 measures); 39-county sums reconcile EXACTLY to the state rollup
+- Validation (verified 2026-07-16): I-2109 capital-gains repeal REJECTED `64.11%` no; I-2117 CCA repeal REJECTED (`38.05%` yes); I-976 approved `52.99%`; I-1433 approved `57.42%`
+
+Rules: quote the ballot's own response labels verbatim - Yes/No (initiatives), Approved/Rejected (referendums, constitutional amendments), Repealed/Maintained (advisory votes, which are NONBINDING tax advisories and must be labeled as such). Race strings differ per surface and era (prefixes, even leading spaces) - match on recorded verbatim strings. Certified-final only. Compose with `washington.fiscal_notes` as separate labeled facts (what the fiscal note estimated vs how the vote went); a vote result never proves what the policy later did. Unseeded elections: name the extractor path; 2026+ needs a new-platform probe.
+
+## Fiscal Notes Source Of Truth
+
+- Access: on-demand lookup (never bulk) - POST `https://fnspublic.ofm.wa.gov/FNSPublicSearch/DoSearch` (SessionYear = biennium code = (startYear-1887)/2, e.g. 2025-26 -> 69; RequestType=bill, or initiative with SessionYear=all) then GET `/GetPDF?packageID=` and `pdftotext -layout`
+- Source card: `jurisdictions/washington/sources/fiscal-notes.source.json`; coverage 2001-02 through the current biennium
+- Citizen deep link: `https://fnspublic.ofm.wa.gov/FNSPublicSearch/Search/bill/{billNumber}/{bienniumCode}` (the URL bill pages link as "Get fiscal note")
+- Validation (verified 2026-07-15): ESSB 5813 passed-legislature Final = package `75010`: receipts +`$160.9M` FY2026 / +`$321.6M` 2025-27; ten-year FNS066 recomputes cleanly
+
+Rules: VERSION SELECTION is the wall - one bill can carry 17 packages (per version, per amendment, Partial/Final); only `BillType=Final` backs a number, `Qualifier=PL` for enacted bills, and every answer names the version + publish date (a wrong-version distractor exists for 5813: package 74878). These are agency ESTIMATES reviewed by OFM - say "the fiscal note estimates", never "the bill will cost". Receipts and expenditures are separate tables; never net them silently. Indeterminate flags make totals lower bounds. The ten-year table exists ONLY for tax/fee increases (I-960); everything else is a 6-year horizon. Absence of a note is not zero cost. Resolve the current bill version first via wslwebservices.leg.wa.gov GetCurrentStatus.
+
+## School District Enrollment And Per-Pupil Source Of Truth
+
+Two OSPI checked-in snapshots cover school districts statewide (claims are limited to the statewide row plus the eight validated districts: Seattle 17001, Bellevue 17405, Lake Washington 17414, Kent 17415, Highline 17401, Renton 17403, Federal Way 17210, Evergreen/Clark 06114):
+
+- Enrollment: `jurisdictions/washington/data/ospi-enrollment/enrollment.jsonl` (P-223 K-12 FTE incl ALE; SY2001-02 through 2024-25 final + 2025-26 provisional labeled "June 2026"). Card: `washington.ospi_enrollment`.
+- Finance + per-pupil: `jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl` (F-196 GF revenues/expenditures and per-pupil, SY2014-15 through 2024-25; enrollment on the Total Full Enrollment basis). Card: `washington.ospi_per_pupil`. Verified 2024-25 per-pupil expenditure: Seattle `$23,660.61`, Bellevue `$21,631.67`, Kent `$20,923.22`.
+
+THE DENOMINATOR TRAP (load-bearing): two official enrollment bases differ ~4% - P-223 K-12 FTE (Seattle 2024-25: 48,570.11) vs F-196 Total Full Enrollment (50,542.03). OSPI's own per-pupil figures use Total Full Enrollment; every per-pupil answer names its basis or it will look wrong against OSPI publications. Never divide one basis's dollars by the other basis's students.
+
+Rules: F-196 is FILED ACTUALS (General Fund only) - not budget authority, and not the SAO Schedule 01 basis behind `washington.fit_filed_actuals`; the two filing bases sit side by side, never reconciled arithmetically. Statewide rollup rows in the per-pupil snapshot carry `ccddd=OSPI` - exclude them when summing districts. 2013-14 finance fields are null, not zero. 2025-26 enrollment is provisional and must say so.
 
 ## Interpretation Rules
 
@@ -763,21 +808,21 @@ Known checks from snapshot `2025-27-enacted-2025-05-20`:
 
 If a result differs materially, verify the snapshot version, budget version filter, fund view, and whether the user asked for budgeted values or actuals.
 
-Known revenue checks from snapshot `2025-27-revenue-through-2026-05`:
+Known revenue checks from snapshot `2025-27-revenue-through-2026-11`:
 
 - General Fund revenue biennium rows: 12
-- General Fund revenue detail rows: 934
+- General Fund revenue detail rows: 945
 - Historical coverage: 2003-05 through 2025-27
-- Actual data through: April 2026
+- Actual data through: November 2026
 - 2025-27 actual data status: partial
-- 2025-27 estimated revenue: $45.099B
-- 2025-27 actual revenue: $46.143B
+- 2025-27 estimated revenue: $83.328B
+- 2025-27 actual revenue: $80.485B
 - Detail totals reconcile to statewide biennium totals within rounding tolerance
 
 Known Open Checkbook checks from source card `washington.open_checkbook`:
 
 - Current official file: `VendorPayments2527.xlsx`
-- Current file rows: 382,783
+- Current file rows: 668,152 (both fiscal-year sheets)
 - Current file periods: 10
 - Current file fiscal year/month range: `2026-01` through `2026-10`
 - Current file data through: April 2026
@@ -826,7 +871,7 @@ Revenue trace example:
 
 ```text
 Trace:
-- Source: Fiscal WA Revenue by Biennium, snapshot 2025-27-revenue-through-2026-05
+- Source: Fiscal WA Revenue by Biennium, snapshot 2025-27-revenue-through-2026-11
 - Public source: https://fiscal.wa.gov/Revenue/RevenueGeneral.aspx
 - Data-through: Actual Data Through April 2026
 - Grain: biennium
@@ -847,6 +892,6 @@ Trace:
 - Grain: category
 - Measure: amount
 - Filters/query logic: source_data.py query washington.open_checkbook category_breakdown --param biennium=2025-27 --param limit=10
-- Check: local manifest row_count and source_files row counts; current source-card probe observed 382,783 current-file rows
-- Caveats: actual vendor payments, not budget authority, revenue, contracts, invoices, payroll, staffing, or outcomes; 2025-27 is partial through May 2026 unless refreshed
+- Check: local manifest row_count and source_files row counts; current source-card probe observed 668,152 current-file rows
+- Caveats: actual vendor payments, not budget authority, revenue, contracts, invoices, payroll, staffing, or outcomes; 2025-27 is partial through November 2026 unless refreshed
 ```

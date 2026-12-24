@@ -10,8 +10,8 @@ EXPECTATION_LOG_PATH = ROOT / "benchmarks" / "wa-citizen" / "expectation-log.md"
 TAXONOMY_PATH = ROOT / "docs" / "coverage-taxonomy.md"
 SOURCE_ROOT = ROOT / "jurisdictions"
 
-EXPECTED_CASE_COUNT = 20
-EXPECTED_ANCHOR_COUNT = 5
+EXPECTED_CASE_COUNT = 40
+EXPECTED_ANCHOR_COUNT = 8
 
 REQUIRED_FIELDS = {
     "id",
@@ -238,7 +238,7 @@ class WaCitizenBenchmarkContractTest(unittest.TestCase):
         self.source_ids = load_source_ids()
         self.active_categories = load_active_taxonomy_categories()
 
-    def test_suite_has_exactly_twenty_cases(self):
+    def test_suite_has_expected_case_count(self):
         self.assertEqual(len(self.cases), EXPECTED_CASE_COUNT)
 
     def test_case_ids_are_unique(self):

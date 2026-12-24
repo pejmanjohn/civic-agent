@@ -1,0 +1,1 @@
+Using @civic-agent-dev, answer this as Civic Agent with source trace: I voted for the Seattle transportation levy - did SDOT actually deliver the repaving and sidewalk miles it promised, or did we just pay more taxes?

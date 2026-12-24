@@ -1,0 +1,122 @@
+[
+  {
+    "basis": "enacted_budget",
+    "definition": "Total printed in the enacted list for this project number, including future years. Scope and funding sources can change.",
+    "id": "road_project_list",
+    "label": "Listed project total",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Ongoing work, recurring preservation, packages and reserves. The number of years funded can change.",
+    "id": "road_program_list",
+    "label": "Listed program or reserve",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Unclassified or administrative amounts. Excluded from project comparisons.",
+    "id": "road_other_list",
+    "label": "Other transportation lines",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "New law through 2011-13. A number can also appear under current law.",
+    "id": "road_2003_new",
+    "label": "2003 new law, state funds only",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Current law through 2011-13. Do not join to a new law line as one cost.",
+    "id": "road_2003_current",
+    "label": "2003 current law",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "2015 NL-1 funding through 2029-31. Separate from the earlier May list. The same number can appear in both.",
+    "id": "road_2015_package",
+    "label": "Connecting Washington package",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "2022 NL-1 non-CCA funding over 16 years. May add money to existing projects. Line numbers apply only to this document.",
+    "id": "road_2022_package",
+    "label": "Move Ahead WA package",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Estimate displayed on the program website in the observation year.",
+    "id": "wsdot_cost",
+    "label": "WSDOT cost estimate",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "Funding shown on a program page in the observation year. May cover several project numbers.",
+    "id": "wsdot_funding",
+    "label": "WSDOT funding",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Rounded cost WSDOT reported at operational completion. Closeout work can continue.",
+    "id": "wsdot_completion",
+    "label": "Cost at opening",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Joint Washington and Oregon year-of-expenditure estimate, shown under Washington for context. The core is part of the full program.",
+    "id": "ibr_cost",
+    "label": "Interstate Bridge estimate",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Budget reported in a dated Sound Transit release. Years without observations are omitted.",
+    "id": "sound_transit_budget",
+    "label": "Sound Transit project budget",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Estimated cost including supporting vehicles and maintenance facilities.",
+    "id": "sound_transit_cost",
+    "label": "Sound Transit project estimate",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Lower end of the published estimate range at the named stage.",
+    "id": "sound_transit_low",
+    "label": "Sound Transit estimate, low end",
+    "source_id": "road_projects",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Upper end of the published estimate range at the named stage.",
+    "id": "sound_transit_high",
+    "label": "Sound Transit estimate, high end",
+    "source_id": "road_projects",
+    "unit": "usd"
+  }
+]

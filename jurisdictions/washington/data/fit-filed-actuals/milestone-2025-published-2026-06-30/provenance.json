@@ -8,7 +8,7 @@
     "name": "2025 Filing Milestone Snapshot (created 06/30/26 5:46 PM PDT)",
     "total_revenues_all_filers": 85489701170.74
   },
-  "generated_at": "2026-07-14T05:52:32+00:00",
+  "generated_at": "2026-07-16T04:19:45+00:00",
   "generator": "jurisdictions/washington/scripts/extract_fit_actuals.py",
   "official_bulk_fallback": "https://portal.sao.wa.gov/FIT/extracts/FullExtract(year=<YYYY>)",
   "queries": {
@@ -18,7 +18,10 @@
   "snapshot_version": "milestone-2025-published-2026-06-30",
   "source_fingerprint": {
     "checks": {
+      "bellevue_2024_revenues": 728857371.0,
       "kcrha_2024_expenditures": 191618113.0,
+      "kirkland_2024_revenues": 294511388.0,
+      "redmond_2024_revenues": 290245671.0,
       "seattle_sd_2025_revenues": 1518641110.55,
       "sound_transit_2024_revenues": 2599304000.0,
       "spokane_2024_expenditures": 648638448.0,
@@ -29,7 +32,7 @@
       "https://portal.sao.wa.gov/FIT/"
     ],
     "row_counts": {
-      "government-annual-totals.jsonl": 110,
+      "government-annual-totals.jsonl": 143,
       "school-district-annual-totals.jsonl": 12
     },
     "snapshot_version": "milestone-2025-published-2026-06-30"

@@ -1,0 +1,34 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "BARS 335 and 336. Fuel tax shares for city streets (336.00.87) and county roads (336.00.89) are separate from multimodal distributions (336.00.71 and 336.00.75). These are receipts. Their use cannot be traced to individual projects.",
+    "id": "local_shared_state",
+    "label": "Shared state revenue by account",
+    "source_id": "local_account_detail",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "BARS 35, local revenue only. Traffic infractions (353.10) exclude criminal traffic fines (355). Civil parking (354) includes red-light photo tickets. No separate camera account. Includes criminal costs (357) and non-court penalties (359), such as late utility payments. Excludes the state share. Receipts do not count tickets.",
+    "id": "local_fines",
+    "label": "Fines and penalties by account",
+    "source_id": "local_account_detail",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "BARS 343 sales and services. Electricity and gas share 343.30. Combined systems use 343.80. Includes cemetery services. Excludes utility taxes and separate districts.",
+    "id": "local_utilities",
+    "label": "Utility charges by account",
+    "source_id": "local_account_detail",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "BARS 521, 2015 to 2024. Salaries include wages (10), benefits are personnel benefits (20), supplies are object 30 and services are 40/50. Other covers any remaining objects. Only filed amounts appear. Contract payments can also appear in another government's spending.",
+    "id": "local_police_spending",
+    "label": "Police and sheriff spending by type",
+    "source_id": "local_account_detail",
+    "unit": "usd"
+  }
+]

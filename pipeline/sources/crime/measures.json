@@ -1,0 +1,82 @@
+[
+  {
+    "basis": "context",
+    "definition": "WASPC full-time commissioned employees. County means the sheriff only. State includes state, local, tribal and campus agencies. Contract officers may appear under the provider. No civilians, vacancies or zero-staff returns.",
+    "id": "police_officers",
+    "label": "Full-time commissioned officers",
+    "source_id": "crime",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "Statewide returns in the printed 1980, 1982 and 1983 reports. Violent includes murder, rape, robbery and aggravated assault. Property covers burglary, larceny and motor vehicle theft. Excludes arson. Agencies and months varied.",
+    "id": "crime_srs_early",
+    "label": "Early statewide summary offenses",
+    "source_id": "crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Violent includes murder, rape, robbery and aggravated assault. The hierarchy rule generally counts the most serious offense per incident. From 2012 through 2018 this covers only remaining summary returns. Property here is burglary, larceny, motor vehicle theft and arson. Categories overlap. County sums reporting agencies assigned to the county, including cities and sheriff. Cross-county departments count once. Cities represent police returns, sometimes under contract.",
+    "id": "crime_srs",
+    "label": "Reported offenses, summary reporting",
+    "source_id": "crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Population listed in the corresponding police returns. County sums available figures and is not a census. County sums reporting agencies assigned to the county, including cities and sheriff. Cross-county departments count once. Cities represent police returns, sometimes under contract.",
+    "id": "crime_srs_population",
+    "label": "Population reported, summary reporting",
+    "source_id": "crime",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "Violent includes murder, rape, robbery and aggravated assault. The hierarchy rule generally counts the most serious offense per incident. From 2012 through 2018 this covers only remaining summary returns. Property here is burglary, larceny, motor vehicle theft and arson. Categories overlap. Sheriff's return only. Includes unincorporated areas and may include contract cities. Never add it to the county figure.",
+    "id": "crime_srs_sheriff",
+    "label": "Reported offenses, summary reporting by sheriff",
+    "source_id": "crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Population listed in the corresponding police returns. County sums available figures and is not a census. Sheriff's return only. Includes unincorporated areas and may include contract cities. Never add it to the county figure.",
+    "id": "crime_srs_sheriff_population",
+    "label": "Population reported, summary reporting by sheriff",
+    "source_id": "crime",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "Violent follows the WASPC grouping of murder, all four forcible sex offenses, robbery and aggravated assault. Multiple offenses can count per incident. The 2012 to 2018 rollout changed coverage. Property here is burglary, larceny, motor vehicle theft and arson. Categories overlap. County sums reporting agencies assigned to the county, including cities and sheriff. Cross-county departments count once. Cities represent police returns, sometimes under contract.",
+    "id": "crime_nibrs",
+    "label": "Reported offenses, incident reporting",
+    "source_id": "crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Population listed in the corresponding police returns. County sums available figures and is not a census. County sums reporting agencies assigned to the county, including cities and sheriff. Cross-county departments count once. Cities represent police returns, sometimes under contract.",
+    "id": "crime_nibrs_population",
+    "label": "Population reported, incident reporting",
+    "source_id": "crime",
+    "unit": "people"
+  },
+  {
+    "basis": "context",
+    "definition": "Violent follows the WASPC grouping of murder, all four forcible sex offenses, robbery and aggravated assault. Multiple offenses can count per incident. The 2012 to 2018 rollout changed coverage. Property here is burglary, larceny, motor vehicle theft and arson. Categories overlap. Sheriff's return only. Includes unincorporated areas and may include contract cities. Never add it to the county figure.",
+    "id": "crime_nibrs_sheriff",
+    "label": "Reported offenses, incident reporting by sheriff",
+    "source_id": "crime",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "Population listed in the corresponding police returns. County sums available figures and is not a census. Sheriff's return only. Includes unincorporated areas and may include contract cities. Never add it to the county figure.",
+    "id": "crime_nibrs_sheriff_population",
+    "label": "Population reported, incident reporting by sheriff",
+    "source_id": "crime",
+    "unit": "people"
+  }
+]

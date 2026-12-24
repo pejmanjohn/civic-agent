@@ -15,9 +15,11 @@
   "model_refresh_time": "2026-04-01T21:37:44.693",
   "notes": [
     "Amounts are authorized or budgeted dashboard values, not actual spending or actual revenue earned.",
-    "Future years in the dashboard are budget years, not completed actuals."
+    "Future years in the dashboard are budget years, not completed actuals.",
+    "Department x year history is restated onto the CURRENT org chart: DLS - Local Services (created 2019) reports 2017-2018 values. Trends are internally consistent but will not match archived budget-book PDFs, and a model refresh can silently rewrite history."
   ],
   "row_counts": {
+    "department_by_year": 242,
     "department_fte_by_year": 21,
     "department_revenue_expenditure_by_year": 22,
     "overview_by_year": 11
@@ -25,6 +27,12 @@
   "snapshot_version": "2026-04-01",
   "source_fingerprint": {
     "checks": {
+      "department_by_year_departments": 22,
+      "department_by_year_dls_present_in_2017": true,
+      "department_by_year_fy2026_matches_department_snapshot": true,
+      "department_by_year_rows": 242,
+      "department_by_year_sums_match_overview_all_years": true,
+      "department_by_year_years": 11,
       "fy2026_department_expenditure_total": 8598795612,
       "fy2026_department_fte_rows": 21,
       "fy2026_department_fte_total": 18333,
@@ -99,6 +107,7 @@
       ]
     },
     "row_counts": {
+      "department_by_year": 242,
       "department_fte_by_year": 21,
       "department_revenue_expenditure_by_year": 22,
       "overview_by_year": 11
@@ -123,6 +132,12 @@
   },
   "source_id": "king_county.open_budget_dashboard",
   "validation_checks": {
+    "department_by_year_departments": 22,
+    "department_by_year_dls_present_in_2017": true,
+    "department_by_year_fy2026_matches_department_snapshot": true,
+    "department_by_year_rows": 242,
+    "department_by_year_sums_match_overview_all_years": true,
+    "department_by_year_years": 11,
     "fy2026_department_expenditure_total": 8598795612,
     "fy2026_department_fte_rows": 21,
     "fy2026_department_fte_total": 18333,

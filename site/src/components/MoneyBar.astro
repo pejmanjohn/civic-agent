@@ -1,0 +1,15 @@
+---
+/* The bar as wide as the page. Thin under the masthead by default. `tall` is for the home page. */
+import { moneyBar, type MoneyBar } from '../charts/index.ts';
+import { richBold } from '../lib/text.ts';
+interface Props { bar: MoneyBar; tall?: boolean; animate?: boolean }
+const { bar, tall = false, animate = false } = Astro.props;
+---
+<div class:list={[!tall && 'thin-bar', animate && 'print-in']} role={tall ? undefined : 'region'} aria-label={tall ? undefined : 'What the bar across this page stands for'}>
+  {tall && <p class="wrap width" set:html={richBold(bar.caption)} />}
+  <div class="plot" data-chart="bar" role="group" aria-label={`Bar. ${bar.caption.replaceAll('**', '')}`}>
+    <Fragment set:html={moneyBar(bar, tall)} />
+    <slot />
+  </div>
+  {!tall && <p class="wrap width" set:html={richBold(bar.caption)} />}
+</div>

@@ -649,12 +649,20 @@ def validate_king_county_open_budget_snapshot(
         "department_fte_by_year_jsonl",
     )
 
+    department_history_rows = load_jsonl_artifact(
+        snapshot_dir / "normalized" / "department-by-year.jsonl",
+        checks,
+        "department_by_year_jsonl",
+    )
+
     if overview_rows is not None and department_rows is not None and fte_rows is not None:
         row_counts = {
             "overview_by_year": len(overview_rows),
             "department_revenue_expenditure_by_year": len(department_rows),
             "department_fte_by_year": len(fte_rows),
         }
+        if department_history_rows is not None:
+            row_counts["department_by_year"] = len(department_history_rows)
         compare_value(checks, "row_counts", row_counts, summary.get("row_counts"))
         fy2026 = next((row for row in overview_rows if row.get("year") == 2026), None)
         if fy2026:
@@ -1118,6 +1126,17 @@ def validate_washington_fit_snapshot(
             ),
             expected["kcrha_2024_expenditures"],
         )
+        for city_key, city_name in (
+            ("bellevue", "City of Bellevue"),
+            ("redmond", "City of Redmond"),
+            ("kirkland", "City of Kirkland"),
+        ):
+            compare_value(
+                checks,
+                f"{city_key}_2024_revenues",
+                total(governments, city_name, 2024, "total_revenues"),
+                expected[f"{city_key}_2024_revenues"],
+            )
         compare_value(
             checks,
             "seattle_sd_2025_revenues",

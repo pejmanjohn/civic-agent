@@ -1,0 +1,1375 @@
+{
+  "amount_units": "thousands_of_dollars",
+  "amount_units_note": "All amounts are exact integer thousands of dollars, as published ('Dollars in Thousands' marker asserted in both Power BI report explorations). Amounts are appropriations (budgeted authority), not actual spending.",
+  "biennium": "2025-27",
+  "budget_versions": {
+    "county_model_versions": [
+      {
+        "biennium": "2025-27",
+        "expected_version_code": "ENACTED",
+        "id": "enacted_original",
+        "label": "original enacted (2025 regular session)",
+        "session_type": "R1",
+        "version_code": "ENACTED",
+        "version_code_matches_pin": true,
+        "version_date": "05-20-2025",
+        "version_title": "Enacted (05-20-2025)"
+      },
+      {
+        "biennium": "2025-27",
+        "expected_version_code": "ENACTED3",
+        "id": "enacted_supplemental",
+        "label": "enacted including 2026 supplemental",
+        "session_type": "S1",
+        "version_code": "ENACTED3",
+        "version_code_matches_pin": true,
+        "version_date": "04-01-2026",
+        "version_title": "Enacted (04-01-2026)"
+      }
+    ],
+    "summary_model_all_versions": [
+      {
+        "create_date": "2025-09-12T12:35:54.370000",
+        "publish_date": "2025-12-19T00:00:00",
+        "session_type": "S1",
+        "version_code": "AGYRQST",
+        "version_label": "Agency Request - 12/19/2025",
+        "version_title": "Agency Request"
+      },
+      {
+        "create_date": "2026-03-11T10:34:18.950000",
+        "publish_date": "2026-03-11T00:00:00",
+        "session_type": "S1",
+        "version_code": "CONFPRO3",
+        "version_label": "Proposed Compromise - 3/11/2026",
+        "version_title": "Proposed Compromise"
+      },
+      {
+        "create_date": "2026-04-01T14:35:18.203000",
+        "publish_date": "2026-04-01T00:00:00",
+        "session_type": "S1",
+        "version_code": "ENACTED3",
+        "version_label": "Enacted - 4/1/2026",
+        "version_title": "Enacted"
+      },
+      {
+        "create_date": "2026-01-23T14:07:50.613000",
+        "publish_date": "2026-01-23T00:00:00",
+        "session_type": "S1",
+        "version_code": "GOVJANUP",
+        "version_label": "Governor Revised - 1/23/2026",
+        "version_title": "Governor Revised"
+      },
+      {
+        "create_date": "2025-09-12T12:36:55.660000",
+        "publish_date": "2025-12-23T00:00:00",
+        "session_type": "S1",
+        "version_code": "GOVNL",
+        "version_label": "Governor Proposed - 12/23/2025",
+        "version_title": "Governor Proposed"
+      },
+      {
+        "create_date": "2026-02-22T09:45:10.577000",
+        "publish_date": "2026-02-23T00:00:00",
+        "session_type": "S1",
+        "version_code": "HBA3",
+        "version_label": "House Chair & Ranking - 2/23/2026",
+        "version_title": "House Chair & Ranking"
+      },
+      {
+        "create_date": "2026-02-26T10:43:05.273000",
+        "publish_date": "2026-02-26T00:00:00",
+        "session_type": "S1",
+        "version_code": "HBB3",
+        "version_label": "House Committee - 2/26/2026",
+        "version_title": "House Committee"
+      },
+      {
+        "create_date": "2026-03-16T11:42:11.250000",
+        "publish_date": "2026-03-12T00:00:00",
+        "session_type": "S1",
+        "version_code": "LEGFIN3",
+        "version_label": "Passed Legislature - 3/12/2026",
+        "version_title": "Passed Legislature"
+      },
+      {
+        "create_date": "2026-02-22T16:35:01.047000",
+        "publish_date": "2026-02-23T00:00:00",
+        "session_type": "S1",
+        "version_code": "SBA3",
+        "version_label": "Senate Chair & Ranking - 2/23/2026",
+        "version_title": "Senate Chair & Ranking"
+      },
+      {
+        "create_date": "2026-02-26T15:07:59.090000",
+        "publish_date": "2026-02-26T00:00:00",
+        "session_type": "S1",
+        "version_code": "SBB3",
+        "version_label": "Senate Committee - 2/26/2026",
+        "version_title": "Senate Committee"
+      },
+      {
+        "create_date": "2026-02-28T11:54:17.963000",
+        "publish_date": "2026-02-27T00:00:00",
+        "session_type": "S1",
+        "version_code": "SBC3",
+        "version_label": "Senate Passed - 2/27/2026",
+        "version_title": "Senate Passed"
+      }
+    ],
+    "summary_model_enacted": {
+      "biennium": "2025-27",
+      "create_date": "2026-04-01T14:35:18.203000",
+      "expected_version_code": "ENACTED3",
+      "publish_date": "2026-04-01T00:00:00",
+      "session_type": "S1",
+      "version_code": "ENACTED3",
+      "version_code_matches_pin": true,
+      "version_label": "Enacted - 4/1/2026",
+      "version_title": "Enacted"
+    }
+  },
+  "counties": {
+    "all_counties_sum_thousands_by_version": {
+      "enacted_original": 8365066,
+      "enacted_supplemental": 9094454
+    },
+    "focus_counties": [
+      {
+        "county_code": "17",
+        "county_name": "King County",
+        "new_appropriations_thousands_by_version": {
+          "enacted_original": 1007037,
+          "enacted_supplemental": 1126106
+        },
+        "top_named_projects_by_version": {
+          "enacted_original": [
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 263100,
+              "project_id": "91000016",
+              "project_title": "Ctr for Advanced Materials and Clean Energy Research Test Beds",
+              "rank": 1
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 185000,
+              "project_id": "40000146",
+              "project_title": "Chemical Sciences & Bagley Hall",
+              "rank": 2
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 39350,
+              "project_id": "40000159",
+              "project_title": "Infrastructure Renewal 25-27",
+              "rank": 3
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 33426,
+              "project_id": "40000959",
+              "project_title": "Statewide: Communications Systems Condition Assessment",
+              "rank": 4
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 25825,
+              "project_id": "91000029",
+              "project_title": "Preventive Facility Maintenance and Building System Repairs",
+              "rank": 5
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 22611,
+              "project_id": "40001182",
+              "project_title": "Statewide - Infrastructure: Emergency Generator Replacement",
+              "rank": 6
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 22080,
+              "project_id": "40000163",
+              "project_title": "UW Seattle - Asset Preservation (Minor Works) 25-27",
+              "rank": 7
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 19500,
+              "project_id": "40000650",
+              "project_title": "2026 FIFA World Cup",
+              "rank": 8
+            },
+            {
+              "agency": "Military Department",
+              "agency_code": "245",
+              "new_appropriations_thousands": 16041,
+              "project_id": "40000346",
+              "project_title": "Minor Works Preservation 2025-27 Biennium",
+              "rank": 9
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 12000,
+              "project_id": "92002217",
+              "project_title": "Open Doors Multicultural Village",
+              "rank": 10
+            }
+          ],
+          "enacted_supplemental": [
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 263100,
+              "project_id": "91000016",
+              "project_title": "Ctr for Advanced Materials and Clean Energy Research Test Beds",
+              "rank": 1
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 185000,
+              "project_id": "40000146",
+              "project_title": "Chemical Sciences & Bagley Hall",
+              "rank": 2
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 47500,
+              "project_id": "40000213",
+              "project_title": "Power Plant Electrification & Campus Hot Water Loop - Phase 1",
+              "rank": 3
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 39350,
+              "project_id": "40000159",
+              "project_title": "Infrastructure Renewal 25-27",
+              "rank": 4
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 33426,
+              "project_id": "40000959",
+              "project_title": "Statewide: Communications Systems Condition Assessment",
+              "rank": 5
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 25825,
+              "project_id": "91000029",
+              "project_title": "Preventive Facility Maintenance and Building System Repairs",
+              "rank": 6
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 22611,
+              "project_id": "40001182",
+              "project_title": "Statewide - Infrastructure: Emergency Generator Replacement",
+              "rank": 7
+            },
+            {
+              "agency": "University of Washington",
+              "agency_code": "360",
+              "new_appropriations_thousands": 22080,
+              "project_id": "40000163",
+              "project_title": "UW Seattle - Asset Preservation (Minor Works) 25-27",
+              "rank": 8
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 19500,
+              "project_id": "40000650",
+              "project_title": "2026 FIFA World Cup",
+              "rank": 9
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 13800,
+              "project_id": "92002217",
+              "project_title": "Open Doors Multicultural Village",
+              "rank": 10
+            }
+          ]
+        }
+      },
+      {
+        "county_code": "27",
+        "county_name": "Pierce County",
+        "new_appropriations_thousands_by_version": {
+          "enacted_original": 743896,
+          "enacted_supplemental": 698391
+        },
+        "top_named_projects_by_version": {
+          "enacted_original": [
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 282000,
+              "project_id": "91000067",
+              "project_title": "Western State Hospital: New Forensic Hospital",
+              "rank": 1
+            },
+            {
+              "agency": "Military Department",
+              "agency_code": "245",
+              "new_appropriations_thousands": 64164,
+              "project_id": "40000346",
+              "project_title": "Minor Works Preservation 2025-27 Biennium",
+              "rank": 2
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 55710,
+              "project_id": "40000959",
+              "project_title": "Statewide: Communications Systems Condition Assessment",
+              "rank": 3
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 45222,
+              "project_id": "40001182",
+              "project_title": "Statewide - Infrastructure: Emergency Generator Replacement",
+              "rank": 4
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 33656,
+              "project_id": "40001155",
+              "project_title": "Minor Works 2025-27",
+              "rank": 5
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 27162,
+              "project_id": "40001089",
+              "project_title": "Western State Hospital-Water System: Assessment and Improvements",
+              "rank": 6
+            },
+            {
+              "agency": "Military Department",
+              "agency_code": "245",
+              "new_appropriations_thousands": 19770,
+              "project_id": "40000345",
+              "project_title": "Minor Works Program 2025-27 Biennium",
+              "rank": 7
+            },
+            {
+              "agency": "Community/Technical College System",
+              "agency_code": "699",
+              "new_appropriations_thousands": 15000,
+              "project_id": "40001336",
+              "project_title": "COP for Clover Park Technical College: Eastside Training Facility",
+              "rank": 8
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 8448,
+              "project_id": "40000263",
+              "project_title": "WCCW: MSC Living Unit Bathroom Renovations",
+              "rank": 9
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 6749,
+              "project_id": "40000770",
+              "project_title": "WCCW: Replace Roofs Bldgs C, H, B, G, U & W",
+              "rank": 10
+            }
+          ],
+          "enacted_supplemental": [
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 282000,
+              "project_id": "91000067",
+              "project_title": "Western State Hospital: New Forensic Hospital",
+              "rank": 1
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 55710,
+              "project_id": "40000959",
+              "project_title": "Statewide: Communications Systems Condition Assessment",
+              "rank": 2
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 45222,
+              "project_id": "40001182",
+              "project_title": "Statewide - Infrastructure: Emergency Generator Replacement",
+              "rank": 3
+            },
+            {
+              "agency": "Social and Health Services",
+              "agency_code": "300",
+              "new_appropriations_thousands": 27162,
+              "project_id": "40001089",
+              "project_title": "Western State Hospital-Water System: Assessment and Improvements",
+              "rank": 4
+            },
+            {
+              "agency": "Recreation and Conservation Office",
+              "agency_code": "467",
+              "new_appropriations_thousands": 22808,
+              "project_id": "40000803",
+              "project_title": "2025-27 Family Forest Fish Passage Program",
+              "rank": 5
+            },
+            {
+              "agency": "Military Department",
+              "agency_code": "245",
+              "new_appropriations_thousands": 19770,
+              "project_id": "40000345",
+              "project_title": "Minor Works Program 2025-27 Biennium",
+              "rank": 6
+            },
+            {
+              "agency": "Community/Technical College System",
+              "agency_code": "699",
+              "new_appropriations_thousands": 15000,
+              "project_id": "40001336",
+              "project_title": "COP for Clover Park Technical College: Eastside Training Facility",
+              "rank": 7
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 8448,
+              "project_id": "40000263",
+              "project_title": "WCCW: MSC Living Unit Bathroom Renovations",
+              "rank": 8
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 6749,
+              "project_id": "40000770",
+              "project_title": "WCCW: Replace Roofs Bldgs C, H, B, G, U & W",
+              "rank": 9
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 6577,
+              "project_id": "40000666",
+              "project_title": "Clear Creek Floodplain Reconnection Project [Near-Term Actions]",
+              "rank": 10
+            }
+          ]
+        }
+      },
+      {
+        "county_code": "31",
+        "county_name": "Snohomish County",
+        "new_appropriations_thousands_by_version": {
+          "enacted_original": 166449,
+          "enacted_supplemental": 220058
+        },
+        "top_named_projects_by_version": {
+          "enacted_original": [
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 20000,
+              "project_id": "40000754",
+              "project_title": "Weyerhaeuser Mill A",
+              "rank": 1
+            },
+            {
+              "agency": "Military Department",
+              "agency_code": "245",
+              "new_appropriations_thousands": 16041,
+              "project_id": "40000346",
+              "project_title": "Minor Works Preservation 2025-27 Biennium",
+              "rank": 2
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 13897,
+              "project_id": "40000246",
+              "project_title": "MCC: SOU and TRU - Domestic Water and HVAC Piping System",
+              "rank": 3
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 10309,
+              "project_id": "40000678",
+              "project_title": "Community Floodplain Solutions (CFS) Ph. 4 Implementation & Eval",
+              "rank": 4
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 9650,
+              "project_id": "40000523",
+              "project_title": "SW: Security Electronics Renewal & Adaptation",
+              "rank": 5
+            },
+            {
+              "agency": "Community/Technical College System",
+              "agency_code": "699",
+              "new_appropriations_thousands": 9000,
+              "project_id": "40001152",
+              "project_title": "COP for Edmonds College Student Housing Acquisition",
+              "rank": 6
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 8840,
+              "project_id": "40000679",
+              "project_title": "Stillaguamish Watershed: Improving Floodplains & Farmlands",
+              "rank": 7
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 7239,
+              "project_id": "40000641",
+              "project_title": "2025-27 ASARCO Everett Smelter Plume Cleanup",
+              "rank": 8
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 6700,
+              "project_id": "91002734",
+              "project_title": "City of Everett - Joint Firefighting Training Center",
+              "rank": 9
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 6445,
+              "project_id": "40000525",
+              "project_title": "SW: Perimeter Fence Detection Stabilization Project",
+              "rank": 10
+            }
+          ],
+          "enacted_supplemental": [
+            {
+              "agency": "Recreation and Conservation Office",
+              "agency_code": "467",
+              "new_appropriations_thousands": 45616,
+              "project_id": "40000803",
+              "project_title": "2025-27 Family Forest Fish Passage Program",
+              "rank": 1
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 27772,
+              "project_id": "40000246",
+              "project_title": "MCC: SOU and TRU - Domestic Water and HVAC Piping System",
+              "rank": 2
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 20000,
+              "project_id": "40000754",
+              "project_title": "Weyerhaeuser Mill A",
+              "rank": 3
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 10309,
+              "project_id": "40000678",
+              "project_title": "Community Floodplain Solutions (CFS) Ph. 4 Implementation & Eval",
+              "rank": 4
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 9650,
+              "project_id": "40000523",
+              "project_title": "SW: Security Electronics Renewal & Adaptation",
+              "rank": 5
+            },
+            {
+              "agency": "Community/Technical College System",
+              "agency_code": "699",
+              "new_appropriations_thousands": 9000,
+              "project_id": "40001152",
+              "project_title": "COP for Edmonds College Student Housing Acquisition",
+              "rank": 6
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 8840,
+              "project_id": "40000679",
+              "project_title": "Stillaguamish Watershed: Improving Floodplains & Farmlands",
+              "rank": 7
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 7239,
+              "project_id": "40000641",
+              "project_title": "2025-27 ASARCO Everett Smelter Plume Cleanup",
+              "rank": 8
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 6700,
+              "project_id": "91002734",
+              "project_title": "City of Everett - Joint Firefighting Training Center",
+              "rank": 9
+            },
+            {
+              "agency": "Corrections",
+              "agency_code": "310",
+              "new_appropriations_thousands": 6445,
+              "project_id": "40000525",
+              "project_title": "SW: Perimeter Fence Detection Stabilization Project",
+              "rank": 10
+            }
+          ]
+        }
+      },
+      {
+        "county_code": "98",
+        "county_name": "Statewide",
+        "new_appropriations_thousands_by_version": {
+          "enacted_original": 4067378,
+          "enacted_supplemental": 4369755
+        },
+        "top_named_projects_by_version": {
+          "enacted_original": [
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 614000,
+              "project_id": "40000625",
+              "project_title": "2025-27 Water Pollution Control Revolving Program",
+              "rank": 1
+            },
+            {
+              "agency": "Public Schools",
+              "agency_code": "350",
+              "new_appropriations_thousands": 429572,
+              "project_id": "40000153",
+              "project_title": "2025-27 School Construction Assistance Program",
+              "rank": 2
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 365000,
+              "project_id": "40000672",
+              "project_title": "2025-27 Public Works Board",
+              "rank": 3
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 215000,
+              "project_id": "40000694",
+              "project_title": "Multifamily/Rental Units",
+              "rank": 4
+            },
+            {
+              "agency": "Community/Technical College System",
+              "agency_code": "699",
+              "new_appropriations_thousands": 169974,
+              "project_id": "92001125",
+              "project_title": "Minor Works Preservation and Program",
+              "rank": 5
+            },
+            {
+              "agency": "Natural Resources",
+              "agency_code": "490",
+              "new_appropriations_thousands": 131000,
+              "project_id": "40000656",
+              "project_title": "State Trust Land Replacement",
+              "rank": 6
+            },
+            {
+              "agency": "Health",
+              "agency_code": "303",
+              "new_appropriations_thousands": 120000,
+              "project_id": "40000084",
+              "project_title": "2025-27 DWSRF Repayment Appropriation",
+              "rank": 7
+            },
+            {
+              "agency": "Recreation and Conservation Office",
+              "agency_code": "467",
+              "new_appropriations_thousands": 105000,
+              "project_id": "40000550",
+              "project_title": "2025-27 Salmon Recovery Funding Board Grant Programs",
+              "rank": 8
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 95750,
+              "project_id": "40000692",
+              "project_title": "Apple Health & Home Permanent Supportive Housing",
+              "rank": 9
+            },
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 75029,
+              "project_id": "40000724",
+              "project_title": "2025-27 Chehalis Basin Strategy",
+              "rank": 10
+            }
+          ],
+          "enacted_supplemental": [
+            {
+              "agency": "Ecology",
+              "agency_code": "461",
+              "new_appropriations_thousands": 614000,
+              "project_id": "40000625",
+              "project_title": "2025-27 Water Pollution Control Revolving Program",
+              "rank": 1
+            },
+            {
+              "agency": "Public Schools",
+              "agency_code": "350",
+              "new_appropriations_thousands": 450782,
+              "project_id": "40000153",
+              "project_title": "2025-27 School Construction Assistance Program",
+              "rank": 2
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 379500,
+              "project_id": "92002473",
+              "project_title": "PWB Competitive Grants and Loans",
+              "rank": 3
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 265000,
+              "project_id": "40000694",
+              "project_title": "Multifamily/Rental Units",
+              "rank": 4
+            },
+            {
+              "agency": "Community/Technical College System",
+              "agency_code": "699",
+              "new_appropriations_thousands": 169974,
+              "project_id": "92001125",
+              "project_title": "Minor Works Preservation and Program",
+              "rank": 5
+            },
+            {
+              "agency": "Natural Resources",
+              "agency_code": "490",
+              "new_appropriations_thousands": 131000,
+              "project_id": "40000656",
+              "project_title": "State Trust Land Replacement",
+              "rank": 6
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 127500,
+              "project_id": "40000695",
+              "project_title": "Homeownership",
+              "rank": 7
+            },
+            {
+              "agency": "Health",
+              "agency_code": "303",
+              "new_appropriations_thousands": 120000,
+              "project_id": "40000084",
+              "project_title": "2025-27 DWSRF Repayment Appropriation",
+              "rank": 8
+            },
+            {
+              "agency": "Recreation and Conservation Office",
+              "agency_code": "467",
+              "new_appropriations_thousands": 105000,
+              "project_id": "40000550",
+              "project_title": "2025-27 Salmon Recovery Funding Board Grant Programs",
+              "rank": 9
+            },
+            {
+              "agency": "Commerce",
+              "agency_code": "103",
+              "new_appropriations_thousands": 90000,
+              "project_id": "92001933",
+              "project_title": "Preservation",
+              "rank": 10
+            }
+          ]
+        }
+      }
+    ],
+    "statewide_bucket_note": "County code 98 is Fiscal WA's 'Statewide' bucket for projects not attributed to a single county, not the sum of all counties."
+  },
+  "county_vs_summary_reconciliation": {
+    "by_approp_type_enacted_supplemental": [
+      {
+        "approp_type": "1",
+        "approp_type_title": "State",
+        "county_minus_summary_thousands": 559419,
+        "county_model_enacted_supplemental_thousands": 7005711,
+        "summary_model_total_budgeted_cumulative_thousands": 6446292
+      },
+      {
+        "approp_type": "2",
+        "approp_type_title": "Federal",
+        "county_minus_summary_thousands": 75996,
+        "county_model_enacted_supplemental_thousands": 591456,
+        "summary_model_total_budgeted_cumulative_thousands": 515460
+      },
+      {
+        "approp_type": "6",
+        "approp_type_title": "Non-Appropriated",
+        "county_minus_summary_thousands": 0,
+        "county_model_enacted_supplemental_thousands": 355250,
+        "summary_model_total_budgeted_cumulative_thousands": 355250
+      },
+      {
+        "approp_type": "7",
+        "approp_type_title": "Local",
+        "county_minus_summary_thousands": 0,
+        "county_model_enacted_supplemental_thousands": 35259,
+        "summary_model_total_budgeted_cumulative_thousands": 35259
+      },
+      {
+        "approp_type": "B",
+        "approp_type_title": "Bonds / Alternative Financing",
+        "county_minus_summary_thousands": 0,
+        "county_model_enacted_supplemental_thousands": 1106778,
+        "summary_model_total_budgeted_cumulative_thousands": 1106778
+      }
+    ],
+    "county_model_by_approp_type": {
+      "enacted_original": [
+        {
+          "approp_type": "1",
+          "approp_type_title": "State",
+          "new_appropriations_thousands": 6490784
+        },
+        {
+          "approp_type": "2",
+          "approp_type_title": "Federal",
+          "new_appropriations_thousands": 742226
+        },
+        {
+          "approp_type": "6",
+          "approp_type_title": "Non-Appropriated",
+          "new_appropriations_thousands": 345250
+        },
+        {
+          "approp_type": "7",
+          "approp_type_title": "Local",
+          "new_appropriations_thousands": 4000
+        },
+        {
+          "approp_type": "B",
+          "approp_type_title": "Bonds / Alternative Financing",
+          "new_appropriations_thousands": 782806
+        }
+      ],
+      "enacted_supplemental": [
+        {
+          "approp_type": "1",
+          "approp_type_title": "State",
+          "new_appropriations_thousands": 7005711
+        },
+        {
+          "approp_type": "2",
+          "approp_type_title": "Federal",
+          "new_appropriations_thousands": 591456
+        },
+        {
+          "approp_type": "6",
+          "approp_type_title": "Non-Appropriated",
+          "new_appropriations_thousands": 355250
+        },
+        {
+          "approp_type": "7",
+          "approp_type_title": "Local",
+          "new_appropriations_thousands": 35259
+        },
+        {
+          "approp_type": "B",
+          "approp_type_title": "Bonds / Alternative Financing",
+          "new_appropriations_thousands": 1106778
+        }
+      ]
+    },
+    "enacted_original": {
+      "county_model_statewide_sum_thousands": 8365066,
+      "gap_pct": 10.51,
+      "gap_thousands": 795582,
+      "summary_model_derived_original_enacted_thousands": 7569484
+    },
+    "enacted_supplemental": {
+      "county_model_statewide_sum_thousands": 9094454,
+      "gap_pct": 7.51,
+      "gap_thousands": 635415,
+      "summary_model_cumulative_thousands": 8459039
+    },
+    "explanation": "The county map view (CapitalProjectsCountyView) carries a broader project universe than the summary comparison model's Total Budgeted cell, so its statewide sum runs high (probe brief: ~10.5% for the original enacted version). Reconciling by AppropType shows the alternative-financing side (6 Non-Appropriated, 7 Local, B Bonds/Alternative Financing) matches the summary model exactly for the supplemental enacted version, while appropriated types 1 (State) and 2 (Federal) carry more in the county view. County-level numbers should therefore be attributed to the county map surface, not mixed with summary-model totals.",
+    "probe_expected_gap_pct_approx": 10.5,
+    "status": "documented_not_enforced"
+  },
+  "default_fund_view": "Total Budgeted",
+  "default_supp_scope": "Biennial + Supplemental",
+  "derived_original_enacted": {
+    "Debt Limit Bonds": {
+      "new_appropriations_thousands": 4494840,
+      "reappropriations_thousands": 4851569
+    },
+    "Total Budgeted": {
+      "new_appropriations_thousands": 7569484,
+      "reappropriations_thousands": 10340175
+    },
+    "note": "The summary comparison model only retains supplemental-session versions; the original 5/20/2025 enacted budget is derived as cumulative (Biennial + Supplemental) minus Supplemental Changes for each fund view."
+  },
+  "extracted_at": "2026-07-15T05:00:14.106653+00:00",
+  "fund_views": [
+    "Debt Limit Bonds",
+    "Total Budgeted"
+  ],
+  "notes": [
+    "Amounts are budgeted/authorized appropriations, not actual spending.",
+    "FundingCap rows duplicate across the fund-view (title) and supplemental-format (Supp) slicers; every cell here is keyed on both, and the unfiltered double-count trap is asserted in validation_checks.",
+    "Versions are pinned by date-bearing label strings (VersionInfoCap.VerTtlDate / county-view VersionDate), not version codes alone, because codes drift across republishes.",
+    "ProjectId is not unique across agencies; project rows are keyed on agency_code + project_id.",
+    "County map totals do not reconcile exactly with the summary comparison model; see county_vs_summary_reconciliation."
+  ],
+  "probe_expectations": {
+    "county_vs_summary_gap_pct_approx": 10.5,
+    "derived_original_enacted_new_approps_thousands": 7569484,
+    "king_county_enacted_new_approp_thousands": 1007037,
+    "total_budgeted_cumulative_new_approps_thousands": 8459039,
+    "total_budgeted_cumulative_reapprops_thousands": 10085604,
+    "total_budgeted_supplemental_changes_new_approps_thousands": 889555,
+    "unfiltered_double_count_new_approps_thousands": 14713572
+  },
+  "row_counts": {
+    "by_agency": 138,
+    "by_county": 80,
+    "by_functional_area": 20,
+    "top_projects_by_county": 80,
+    "totals_by_fund_view_and_supp": 4
+  },
+  "source_id": "washington.capital_budget",
+  "supp_scopes": [
+    "Biennial + Supplemental",
+    "Supplemental Changes"
+  ],
+  "surfaces": {
+    "capital_county_map_powerbi": {
+      "dataset_display_name": "CapitalProjectMapCountyMobile",
+      "dataset_id": "1328fcef-f071-412f-a9e2-114f6768c00d",
+      "dollars_in_thousands_marker_count": 1,
+      "model_id": 10723624,
+      "model_last_refresh_time": "2026-06-24T22:14:51.313",
+      "official_dashboard_page": "https://fiscal.wa.gov/statebudgets/CapitalCountyMap.aspx",
+      "pinned_model_id": 10723624,
+      "pinned_resource_key": "227caf3e-be4e-49d1-9758-2e070ea4b1b8",
+      "resource_key": "227caf3e-be4e-49d1-9758-2e070ea4b1b8",
+      "resource_key_source": "aspx_scrape_confirmed_pin"
+    },
+    "capital_summary_comparison_supp_powerbi": {
+      "dataset_display_name": "BudCapitalSummaryComparisonSupp",
+      "dataset_id": "e66d5d40-6ca5-4792-806f-fe16613cc5f3",
+      "dollars_in_thousands_marker_count": 1,
+      "model_id": 12435677,
+      "model_last_refresh_time": "2026-06-24T21:56:20.543",
+      "official_dashboard_page": "https://fiscal.wa.gov/statebudgets/Capitalsummarycomparisonsupp.aspx",
+      "pinned_model_id": 12435677,
+      "pinned_resource_key": "11832d10-7124-4ff8-901a-688bb1c1f92c",
+      "resource_key": "11832d10-7124-4ff8-901a-688bb1c1f92c",
+      "resource_key_source": "aspx_scrape_confirmed_pin"
+    }
+  },
+  "top_agencies_default_view": [
+    {
+      "agency": "Department of Commerce",
+      "new_appropriations_thousands": 2572308,
+      "reappropriations_thousands": 3669315
+    },
+    {
+      "agency": "Department of Ecology",
+      "new_appropriations_thousands": 1315885,
+      "reappropriations_thousands": 1938644
+    },
+    {
+      "agency": "Public Schools",
+      "new_appropriations_thousands": 1064258,
+      "reappropriations_thousands": 790449
+    },
+    {
+      "agency": "University of Washington",
+      "new_appropriations_thousands": 629050,
+      "reappropriations_thousands": 171853
+    },
+    {
+      "agency": "Community/Technical College System",
+      "new_appropriations_thousands": 482414,
+      "reappropriations_thousands": 302826
+    },
+    {
+      "agency": "Recreation and Conservation Office",
+      "new_appropriations_thousands": 476037,
+      "reappropriations_thousands": 818312
+    },
+    {
+      "agency": "Dept of Social and Health Services",
+      "new_appropriations_thousands": 407904,
+      "reappropriations_thousands": 745128
+    },
+    {
+      "agency": "Department of Natural Resources",
+      "new_appropriations_thousands": 291974,
+      "reappropriations_thousands": 71492
+    }
+  ],
+  "top_functional_areas_default_view": [
+    {
+      "functional_area": "Governmental Operations",
+      "new_appropriations_thousands": 2880453,
+      "reappropriations_thousands": 3946393
+    },
+    {
+      "functional_area": "Natural Resources",
+      "new_appropriations_thousands": 2317784,
+      "reappropriations_thousands": 3274425
+    },
+    {
+      "functional_area": "Higher Education",
+      "new_appropriations_thousands": 1403420,
+      "reappropriations_thousands": 772206
+    },
+    {
+      "functional_area": "Other Education",
+      "new_appropriations_thousands": 1099772,
+      "reappropriations_thousands": 817820
+    },
+    {
+      "functional_area": "Human Services",
+      "new_appropriations_thousands": 757610,
+      "reappropriations_thousands": 1274760
+    }
+  ],
+  "totals_by_fund_view_and_supp": [
+    {
+      "amount_units": "thousands_of_dollars",
+      "biennium": "2025-27",
+      "budget_version_code": "ENACTED3",
+      "budget_version_label": "Enacted - 4/1/2026",
+      "fund_view": "Debt Limit Bonds",
+      "new_appropriations_thousands": 4929909,
+      "reappropriations_thousands": 4776567,
+      "session_type": "S1",
+      "supp_scope": "Biennial + Supplemental"
+    },
+    {
+      "amount_units": "thousands_of_dollars",
+      "biennium": "2025-27",
+      "budget_version_code": "ENACTED3",
+      "budget_version_label": "Enacted - 4/1/2026",
+      "fund_view": "Debt Limit Bonds",
+      "new_appropriations_thousands": 435069,
+      "reappropriations_thousands": -75002,
+      "session_type": "S1",
+      "supp_scope": "Supplemental Changes"
+    },
+    {
+      "amount_units": "thousands_of_dollars",
+      "biennium": "2025-27",
+      "budget_version_code": "ENACTED3",
+      "budget_version_label": "Enacted - 4/1/2026",
+      "fund_view": "Total Budgeted",
+      "new_appropriations_thousands": 8459039,
+      "reappropriations_thousands": 10085604,
+      "session_type": "S1",
+      "supp_scope": "Biennial + Supplemental"
+    },
+    {
+      "amount_units": "thousands_of_dollars",
+      "biennium": "2025-27",
+      "budget_version_code": "ENACTED3",
+      "budget_version_label": "Enacted - 4/1/2026",
+      "fund_view": "Total Budgeted",
+      "new_appropriations_thousands": 889555,
+      "reappropriations_thousands": -254571,
+      "session_type": "S1",
+      "supp_scope": "Supplemental Changes"
+    }
+  ],
+  "validation_checks": [
+    {
+      "actual": true,
+      "description": "Report exploration metadata contains the 'Dollars in Thousands' unit marker",
+      "enforced": true,
+      "expected": true,
+      "name": "capital_summary_comparison_supp_powerbi.dollars_in_thousands_marker",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": true,
+      "description": "Report exploration metadata contains the 'Dollars in Thousands' unit marker",
+      "enforced": true,
+      "expected": true,
+      "name": "capital_county_map_powerbi.dollars_in_thousands_marker",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 8459039,
+      "description": "Total Budgeted / Biennial + Supplemental new appropriations for 2025-27 Enacted - 4/1/2026 (thousands)",
+      "enforced": true,
+      "expected": 8459039,
+      "name": "total_budgeted_enacted_supplemental_new_approps",
+      "passed": true,
+      "tolerance_pct": 0.1
+    },
+    {
+      "actual": 10085604,
+      "description": "Total Budgeted / Biennial + Supplemental reappropriations (thousands)",
+      "enforced": true,
+      "expected": 10085604,
+      "name": "total_budgeted_enacted_supplemental_reapprops",
+      "passed": true,
+      "tolerance_pct": 0.1
+    },
+    {
+      "actual": 7569484,
+      "description": "Derived original enacted new appropriations = cumulative minus Supplemental Changes (thousands); matches the publicly reported ~$7.6B original 5/20/2025 enacted capital budget",
+      "enforced": true,
+      "expected": 7569484,
+      "name": "derived_original_enacted_new_approps",
+      "passed": true,
+      "tolerance_pct": 0.1
+    },
+    {
+      "actual": 14713572,
+      "description": "Unfiltered FundingCap sum (no title/Supp filter) equals the sum of all four fund-view x supp cells, i.e. it double-counts and must never be reported as a budget total",
+      "enforced": true,
+      "expected": 14713572,
+      "name": "unfiltered_double_count_trap",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 14713572,
+      "description": "Unfiltered double-count magnitude matches probe brief",
+      "enforced": false,
+      "expected": 14713572,
+      "name": "unfiltered_double_count_vs_probe",
+      "passed": true,
+      "tolerance_pct": 0.1
+    },
+    {
+      "actual": {
+        "Debt Limit Bonds | Biennial + Supplemental": 4929909,
+        "Debt Limit Bonds | Supplemental Changes": 435069,
+        "Total Budgeted | Biennial + Supplemental": 8459039,
+        "Total Budgeted | Supplemental Changes": 889555
+      },
+      "description": "agency rollup new appropriations cross-foot statewide totals for every fund-view x supp cell",
+      "enforced": true,
+      "expected": {
+        "Debt Limit Bonds | Biennial + Supplemental": 4929909,
+        "Debt Limit Bonds | Supplemental Changes": 435069,
+        "Total Budgeted | Biennial + Supplemental": 8459039,
+        "Total Budgeted | Supplemental Changes": 889555
+      },
+      "name": "agency_rollup_new_approps_crossfoot",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": {
+        "Debt Limit Bonds | Biennial + Supplemental": 4776567,
+        "Debt Limit Bonds | Supplemental Changes": -75002,
+        "Total Budgeted | Biennial + Supplemental": 10085604,
+        "Total Budgeted | Supplemental Changes": -254571
+      },
+      "description": "agency rollup reappropriations cross-foot statewide totals for every fund-view x supp cell",
+      "enforced": true,
+      "expected": {
+        "Debt Limit Bonds | Biennial + Supplemental": 4776567,
+        "Debt Limit Bonds | Supplemental Changes": -75002,
+        "Total Budgeted | Biennial + Supplemental": 10085604,
+        "Total Budgeted | Supplemental Changes": -254571
+      },
+      "name": "agency_rollup_reapprops_crossfoot",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": {
+        "Debt Limit Bonds | Biennial + Supplemental": 4929909,
+        "Debt Limit Bonds | Supplemental Changes": 435069,
+        "Total Budgeted | Biennial + Supplemental": 8459039,
+        "Total Budgeted | Supplemental Changes": 889555
+      },
+      "description": "functional_area rollup new appropriations cross-foot statewide totals for every fund-view x supp cell",
+      "enforced": true,
+      "expected": {
+        "Debt Limit Bonds | Biennial + Supplemental": 4929909,
+        "Debt Limit Bonds | Supplemental Changes": 435069,
+        "Total Budgeted | Biennial + Supplemental": 8459039,
+        "Total Budgeted | Supplemental Changes": 889555
+      },
+      "name": "functional_area_rollup_new_approps_crossfoot",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": {
+        "Debt Limit Bonds | Biennial + Supplemental": 4776567,
+        "Debt Limit Bonds | Supplemental Changes": -75002,
+        "Total Budgeted | Biennial + Supplemental": 10085604,
+        "Total Budgeted | Supplemental Changes": -254571
+      },
+      "description": "functional_area rollup reappropriations cross-foot statewide totals for every fund-view x supp cell",
+      "enforced": true,
+      "expected": {
+        "Debt Limit Bonds | Biennial + Supplemental": 4776567,
+        "Debt Limit Bonds | Supplemental Changes": -75002,
+        "Total Budgeted | Biennial + Supplemental": 10085604,
+        "Total Budgeted | Supplemental Changes": -254571
+      },
+      "name": "functional_area_rollup_reapprops_crossfoot",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 8365066,
+      "description": "Sum of per-county NewApprop equals the independent per-AppropType sum for the same version (county model internal cross-foot)",
+      "enforced": true,
+      "expected": 8365066,
+      "name": "county_rollup_crossfoot::enacted_original",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 1007037,
+      "description": "Project-grain rows for county 17 (King County) sum to the county rollup",
+      "enforced": true,
+      "expected": 1007037,
+      "name": "project_rows_crossfoot::enacted_original::17",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 743896,
+      "description": "Project-grain rows for county 27 (Pierce County) sum to the county rollup",
+      "enforced": true,
+      "expected": 743896,
+      "name": "project_rows_crossfoot::enacted_original::27",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 166449,
+      "description": "Project-grain rows for county 31 (Snohomish County) sum to the county rollup",
+      "enforced": true,
+      "expected": 166449,
+      "name": "project_rows_crossfoot::enacted_original::31",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 4067378,
+      "description": "Project-grain rows for county 98 (Statewide) sum to the county rollup",
+      "enforced": true,
+      "expected": 4067378,
+      "name": "project_rows_crossfoot::enacted_original::98",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 9094454,
+      "description": "Sum of per-county NewApprop equals the independent per-AppropType sum for the same version (county model internal cross-foot)",
+      "enforced": true,
+      "expected": 9094454,
+      "name": "county_rollup_crossfoot::enacted_supplemental",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 1126106,
+      "description": "Project-grain rows for county 17 (King County) sum to the county rollup",
+      "enforced": true,
+      "expected": 1126106,
+      "name": "project_rows_crossfoot::enacted_supplemental::17",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 698391,
+      "description": "Project-grain rows for county 27 (Pierce County) sum to the county rollup",
+      "enforced": true,
+      "expected": 698391,
+      "name": "project_rows_crossfoot::enacted_supplemental::27",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 220058,
+      "description": "Project-grain rows for county 31 (Snohomish County) sum to the county rollup",
+      "enforced": true,
+      "expected": 220058,
+      "name": "project_rows_crossfoot::enacted_supplemental::31",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 4369755,
+      "description": "Project-grain rows for county 98 (Statewide) sum to the county rollup",
+      "enforced": true,
+      "expected": 4369755,
+      "name": "project_rows_crossfoot::enacted_supplemental::98",
+      "passed": true,
+      "tolerance_pct": null
+    },
+    {
+      "actual": 1007037,
+      "description": "King County 2025-27 original enacted (05-20-2025) NewApprop (thousands, county map model)",
+      "enforced": true,
+      "expected": 1007037,
+      "name": "king_county_enacted_new_approp",
+      "passed": true,
+      "tolerance_pct": 0.1
+    }
+  ],
+  "warnings": []
+}

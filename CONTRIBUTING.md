@@ -1,70 +1,84 @@
-# Contributing To Civic Agent
+# Help correct Public Money
 
-Civic Agent turns official government data into agent-readable skills with citations and caveats. The one non-negotiable is source trust: every accepted source declares what it can answer, what it cannot, how to validate it, and where it drifts. This runbook enumerates every artifact a new source touches - written from the additions of `pierce_county.open_budget`, `pierce_county.open_checkbook`, and `washington.fit_filed_actuals` (all 2026-07-13).
+You can help even if you have never used GitHub. [Report a mistake](https://github.com/pejmanjohn/civic-agent/issues/new?template=correction.yml) or [suggest a question](https://github.com/pejmanjohn/civic-agent/issues/new?template=question.yml). GitHub asks you to sign in. Include the page address and tell us what you noticed.
 
-An agent-native workflow is expected: point your coding agent at this file and the exemplar source listed in each step.
+**If you see a private person's name, [report it privately](https://github.com/pejmanjohn/civic-agent/security/advisories/new).** Say where to look without repeating the name. Keep it out of public issues, screenshots and proposed edits. [Read the privacy instructions](SECURITY.md).
 
-## Before Writing Anything: The Probe
+## Fix a sentence in your browser
 
-Every new source family starts with a probe brief - no source card without one.
+1. On the question page, follow the link to edit it. You can also [browse the question folders](pipeline/answers) and open the one matching the last part of the page address.
+2. Open `page.md` and choose the pencil icon. If GitHub asks you to make a copy of the project (a fork), accept.
+3. Change the words. Keep names in braces such as `{cost}` where the number belongs. The site fills them in from the public records.
+4. Choose **Commit changes**, write a short description, and follow GitHub's prompts to propose the change and open a pull request. A pull request lets others check the edit before it appears on the site.
 
-1. Copy `docs/templates/source-probe-brief.md` into `docs/source-probes/<slug>.md`.
-2. Probe the official source LIVE. Record exact URLs, dataset/report ids, field lists, quirks, and 3-5 verified numeric facts with reproduction commands. Unverified claims are worthless; the probe is the evidence base for every later validation check.
-3. Decide the storage tier per `docs/source-data-storage.md`: `live` (documented API, cheap aggregates - see Pierce), `checked_in_snapshot` (small reviewed slice of a bigger surface - see FIT), `managed_local_db` (bulk files - see the WA checkbook), or `context_only`/`watchlist`/`reject`.
-4. If the source needs a NEW coverage category, follow the taxonomy promotion rule in `docs/coverage-taxonomy.md` (the probe must document owner, access, measures, grains, validation checks, and unsupported claims before a category is promoted).
+## Fix a number, source or chart
 
-## The Artifact Checklist
+Tell us which year, place, and unit you checked. A link to the official table and its page or row number helps us reproduce the result. For a chart, tell us which bar, line, or label looks wrong.
 
-Adding source `<jurisdiction>.<dataset>` touches, in rough order:
+Use an original public record, such as a city filing, a school district report, a state agency spreadsheet, a law, or a federal survey. A news story can help locate a record. Trace the claim to the record itself. For a changed total, check it a second way and explain any difference.
 
-| # | Artifact | Exemplar | Enforced by |
-|---|---|---|---|
-| 1 | Probe brief `docs/source-probes/<slug>.md` | `pierce-county-open-data.md`, `washington-fit-filed-actuals.md` | review |
-| 2 | Source card `jurisdictions/<slug>/sources/<dataset>.source.json` | `pierce_county/sources/open-budget.source.json` (live), `washington/sources/fit-filed-actuals.source.json` (snapshot) | `tests/test_source_storage_policy.py` (tier vocab, fingerprint keys), `tests/test_source_coverage.py` (claims, semantics, evidence refs) |
-| 3 | Extractor/builder script (snapshot and managed tiers) | `washington/scripts/extract_fit_actuals.py` | validator |
-| 4 | Snapshot artifacts under `jurisdictions/<slug>/data/<dataset>/<version>/` - normalized JSONL + `summary.json` + `provenance.json`, BOTH carrying an embedded `source_fingerprint` with `row_counts`, `checks`, `public_inspection_urls` | FIT snapshot dir | `scripts/source_data.py` validator |
-| 5 | Validator function + registration in `scripts/source_data.py` `load_validator()` (snapshot/managed tiers; live tier validates generically) | `validate_washington_fit_snapshot` | `tests/test_source_data_validation.py` |
-| 6 | Drift decision in `scripts/drift.py`: a `LIVE_CHECKS` entry (fingerprint a CLOSED period so routine current-period growth is not "drift") or a documented `SKIP_REASONS` entry | `check_pierce_open_budget`, `check_fit_filed_actuals` | `tests/test_drift.py` completeness contract |
-| 7 | Jurisdiction skill (`jurisdictions/<slug>/skill.md`, new jurisdiction) or a section in an existing skill, with query recipes, validation checks, vocabulary walls, and answer style | `pierce_county/skill.md` | reference-sync tests |
-| 8 | Routes in BOTH routers: `skill.md` (hosted) and `skills/civic-agent/SKILL.md` (installable) | Pierce County sections | `tests/test_packaging_hygiene.py` router-consistency test |
-| 9 | Marketplace keyword for a new jurisdiction in `.claude-plugin/marketplace.json` | `pierce-county` | `tests/test_packaging_hygiene.py` |
-| 10 | Test-constant registrations: `EXPECTED_CURRENT_CLAIMS` (test_source_coverage), `EXPECTED_POLICY_TIERS` (test_source_storage_policy), validate statuses (test_source_data_validation), `EXPECTED_ACTIVE_CATEGORIES` only on category promotion | see 2026-07-13 commits | the tests themselves |
-| 11 | Regenerate: `python3 scripts/package_plugin.py` and `python3 scripts/coverage.py` | - | their `--check` modes in CI |
-| 12 | Benchmark movement: if a WA-20 case's claims now resolve, ratchet its expectations in `benchmarks/wa-citizen/cases.json` WITH an `expectation-log.md` entry; regenerate `python3 scripts/wa20.py` | expectation-log entries for M3/M6/M7 | `scripts/wa20.py --check` and `--ratchet-check` in CI |
+If you want to edit the calculation yourself, open the question's `data.py`. Find the figure name or chart name from `page.md`. Check the query, filters, years and units. Chart titles, series and labels live beside the queries. To move a chart, move its entire `[chart: name]` line in the Markdown.
 
-## Definition Of Done
+For a supporting statement, edit the link and claim under **Sources**. For an error in the underlying data, find the source in [pipeline/sources](pipeline/sources). Update its extraction code and rerun it. Record the official link, retrieval date, coverage and exclusions. Check that all years and sheets were read, compare at least two published totals, and include the regenerated public files. Never type a correction into the generated website.
 
-A source PR is mergeable when all of these pass locally (CI runs the same):
+## Keep the comparison fair
 
-```bash
-python3 -m unittest discover -s tests
-python3 scripts/package_plugin.py --check
-python3 scripts/coverage.py --check
-python3 scripts/wa20.py --check
-python3 scripts/wa20.py --ratchet-check origin/main
-python3 scripts/drift.py            # optional but recommended: live fingerprints hold
+- Lead with the answer. Explain budget terms in everyday words. Give the strongest evidence for competing readings and say what remains unknown.
+- Compare the same time spans and definitions. Separate proposed budgets, approved budgets, payments and actual spending. Mark partial years. Never add a total to its parts.
+- Check for changes in reporting, missing years, inflation and population growth. Leave gaps visible. A change in spending alongside a change in results does not establish a cause.
+- Identify an organization only when the records support it. Keep possible personal names and uncertain payees under the shared label. Never try to identify someone from an amount.
+
+Your name stays on your change in the project's public history. By proposing a change, you agree to share it under [the same terms as the rest of the project](licenses/README.md).
+
+When people disagree, maintainers compare the cited records and calculations. They explain the decision in the pull request. If the evidence supports more than one reading, describe the difference. If a claim cannot be checked, leave it out. A new official record is a reason to reopen the discussion.
+
+## Edit a Markdown page
+
+The first heading is the question. The first paragraph answers it. Use one line per paragraph and a blank line between paragraphs. This example uses a figure named `cost` and a chart named `annual` from the same folder's `data.py`.
+
+```md
+# What did the city spend on parks?
+
+The city spent {cost} on parks last year.
+
+[chart: annual]
+
+## What did that cover?
+
+The total includes park maintenance.
+
+---
+
+## How we know
+
+- We checked the city's annual filing.
+
+## What this leaves out
+
+- The county runs its own parks.
 ```
 
-plus one non-mechanical bar: **a WA-20 benchmark case moved or was added**, with its expectation-log entry. A source that moves no benchmark case needs a written reason it exists.
+Below a section heading, use `> ` for a short answer with a figure. Optional lines `Key: cost` and `Contents: Parks` select the figure to highlight and the short name for navigation. A place picker uses `[place: name]`. On a long page, `Part: How we got here` groups the sections from there on. Lines starting `1.` and `2.` make a numbered list. For a self-check question, write the question after `? `, each wrong choice after `- `, the right one after `* `, and the reason after `= `.
 
-## Source Trust Rules (the short version)
+After `---`, each list starts with a `##` heading. Under **Sources**, write `- [Report title](https://example.org/report) What the report establishes.` Other lists include **What we couldn't find**, **Ask next**, **Related pages** (folder names), and **Dates and other fixed labels**. Reserve the last list for fixed text such as a year or the name of a program. A measured amount always needs a query.
 
-- Official sources only; every card names `human_inspection_urls` a reader can open.
-- Claims are source-scoped and reviewed: `unsupported` means "unsupported by this source", never "the jurisdiction lacks this data". Do not imply jurisdiction coverage from one source.
-- Vocabulary walls are mandatory: budgeted/approved/adopted vs actual vs filed vs estimated; biennial vs annual; never numerically merge incompatible frames - present side by side or refuse with a path.
-- Validation checks pin verified numbers with reproduction commands and their verification date.
-- Partial current periods always carry a data-through boundary.
-- Edit canonical files under `jurisdictions/` - never the generated `plugins/` copies.
+## Check a change locally
 
-## Cheap Paths For New Jurisdictions
+Public pull requests run the checks automatically. Open **Checks** and the first failed step. For a page error, open the file and line shown. A misspelled figure name, a missing chart marker or a number typed by hand can stop a build. Ask for help on the pull request if the error is unclear. Passing checks still leave factual accuracy and fairness for a person to review.
 
-- **Socrata portal** (Tacoma? Everett has one): copy the Pierce pattern - live tier, no extractor, SoQL recipes in the skill, closed-period drift fingerprints. An afternoon.
-- **FIT extension** (any WA city/county/school/special district): add the government to `REVIEWED_GOVERNMENTS` (or `REVIEWED_SCHOOL_DISTRICTS`) in `jurisdictions/washington/scripts/extract_fit_actuals.py`, re-run it, add the `coverage_jurisdictions` entry to the FIT card, update the card/validator row counts, and ratchet any benchmark case it unlocks. Under an hour - this is the paved road for the long tail of WA governments.
-- **Everything else** starts with a probe brief and an honest tier decision.
+Use Python 3.12 and Node.js 24. From the repository root, run the following commands.
 
-## Local Ops (local-first; GitHub is the publish step, not the compute)
+```sh
+python3 pipeline/build.py
+python3 pipeline/answers.py
+find pipeline -name 'test*.py' -type f -print0 | xargs -0 python3 -m unittest
+python3 pipeline/export_site.py
+(cd site && npm ci && npm run build)
+(cd mcp && npm ci && npm run check && npm test)
+```
 
-- `bash scripts/gates.sh` - every quality gate in one shot. `bash scripts/install-hooks.sh` installs it as a git pre-push hook so nothing leaves the machine without passing.
-- `python3 scripts/drift.py --status` - the freshness ledger, run manually whenever you want to check on the sources (exit is always 0 in status mode; plain `python3 scripts/drift.py` exits nonzero on drift/error if you want the alarm form). No scheduled checks anywhere, by choice - staleness is also visible per-source at answer time via the cards' freshness blocks, and the Tier 0 scoreboard fails loudly if a stale source crosses a case's bound.
-- `bash scripts/refresh-all.sh` - the deliberate Monday-coffee command: attempts the four cheap snapshot refreshes and prints each review checklist. Refreshes are never scheduled; they change reviewed artifacts.
-- The GitHub workflows under `.github/workflows/` are push-triggered CI (`ci.yml`) plus manual-dispatch fallbacks for drift and refresh - no scheduled Actions compute.
+For one question, run `python3 pipeline/answers.py home-care-payments`. To see the site locally after exporting, run `cd site && npm run dev`. The [site guide](site/README.md) and [MCP guide](mcp/README.md) cover more checks. The server tests use sample data.
+
+The build uses the [public payment file](pipeline/sources/state_payments/README.md) in a fresh checkout. Never upload `build/`, the original checkbook, a local database, withheld names or hashes of those names. Maintainers run `python3 pipeline/check_privacy.py` privately before publishing. Fork checks cannot compare prose with a private list of payees.
+
+For the older skill and plugin, see the [original contribution guide](docs/contributing-skills.md). Its checks run separately.

@@ -1,0 +1,82 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "FIT GovernmentMetrics expenditures. Service rows use Schedule 1 section 30, excluding internal service and agency funds. Transfers, debt payments and capital outlays are separate from this total. Other charges between funds may still appear twice. In 39 filings the FIT headline exceeds section 30. A separate difference row shows the exact gap without assigning it to a service.",
+    "id": "sao_spending",
+    "label": "Total spending",
+    "source_id": "sao_filings",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "FIT GovernmentMetrics revenues. City and county rows use Schedule 1 section 20 excluding internal service and agency funds. Excludes transfers in, borrowing and other financing sources. Utility charges and utility taxes are separate.",
+    "id": "sao_revenue",
+    "label": "Total revenue",
+    "source_id": "sao_filings",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "BARS 594 and 595 in section 35, outside total spending. Includes purchases and construction reported there, excluding internal service funds.",
+    "id": "sao_capital",
+    "label": "Capital spending",
+    "source_id": "sao_filings",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "BARS 591 and 592 in section 35, outside total spending. Principal, interest and other debt costs, excluding internal service funds and separate refunding accounts.",
+    "id": "sao_debt_payments",
+    "label": "Debt payments",
+    "source_id": "sao_filings",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "FIT CASH56 or GAAP67. Principal and interest divided by revenue for governmental funds. Excludes enterprise funds.",
+    "id": "sao_debt_load",
+    "label": "Debt payments as a share of revenue",
+    "source_id": "sao_filings",
+    "unit": "percent"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "FIT CASH54 or GAAP64. Revenue less spending and debt payments, as a percent of governmental fund revenue. Excludes enterprise funds and capital outlays.",
+    "id": "sao_margin",
+    "label": "Revenue left after spending and debt payments",
+    "source_id": "sao_filings",
+    "unit": "percent"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "FIT CASH57 or GAAP68. Principal and interest as a percentage of each fund's revenue. Do not add percentages across funds.",
+    "id": "sao_enterprise_debt_load",
+    "label": "Debt payments by enterprise fund",
+    "source_id": "sao_filings",
+    "unit": "percent"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "FIT CASH47 or GAAP58. Ending cash and investments for cash filers or ending fund balance for GAAP filers. Costs include spending, debt service and transfers. FIT days divided by 365 and multiplied by 100. Multiply this percentage by 3.65 and round to recover days.",
+    "id": "sao_general_coverage",
+    "label": "General fund reserves as a share of annual costs",
+    "source_id": "sao_filings",
+    "unit": "percent"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "FIT CASH48 or GAAP59. Includes the general fund. Ending cash and investments for cash filers or ending fund balance for GAAP filers. Costs include spending, debt service and transfers. FIT days divided by 365 and multiplied by 100. Multiply this percentage by 3.65 and round to recover days.",
+    "id": "sao_governmental_coverage",
+    "label": "Governmental fund reserves as a share of annual costs",
+    "source_id": "sao_filings",
+    "unit": "percent"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "FIT CASH49 or GAAP59A. Cash and investments compared with spending, debt service and transfers for cash filers or expenses less depreciation for GAAP filers. Do not add percentages across funds. FIT days divided by 365 and multiplied by 100. Multiply this percentage by 3.65 and round to recover days.",
+    "id": "sao_enterprise_coverage",
+    "label": "Cash as a share of annual costs by enterprise fund",
+    "source_id": "sao_filings",
+    "unit": "percent"
+  }
+]

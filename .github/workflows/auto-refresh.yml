@@ -9,7 +9,7 @@ name: Auto-refresh (manual fallback)
 # The 411MB checkbook rebuild stays a manual scripts/refresh.py run.
 
 # Local-first ops: refreshes run manually via scripts/refresh-all.sh
-# (see CONTRIBUTING.md Local Ops). Manual fallback trigger only.
+# (see docs/contributing-skills.md Local Ops). Manual fallback trigger only.
 on:
   workflow_dispatch:
 
@@ -22,9 +22,9 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
@@ -72,7 +72,7 @@ jobs:
           git push -u origin "$BRANCH"
           gh pr create \
             --title "Weekly auto-refresh $(date -u +%Y-%m-%d)" \
-            --body "Automated snapshot refresh. Tests pass, but REVIEW THE DIFF: values can revise in place under unchanged boundaries. Check the expectation-log / benchmark impact per CONTRIBUTING.md before merging. Never merge without human eyes." \
+            --body "Automated snapshot refresh. Tests pass, but REVIEW THE DIFF: values can revise in place under unchanged boundaries. Check the expectation-log / benchmark impact per docs/contributing-skills.md before merging. Never merge without human eyes." \
             --label "auto-refresh" || true
 
       - name: Open issue (refresh needs human card sync)

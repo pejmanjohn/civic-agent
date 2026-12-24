@@ -1,0 +1,48 @@
+---
+/* The sections of a long answer. A quiet list at the side on a wide screen. On a phone, one line that
+   stays at the top, says where you are, and opens the list. */
+interface Props { sections: { id: string; label: string; part?: string }[]; where: 'side' | 'top' }
+const { sections, where } = Astro.props;
+const list = sections.map((s) => ({ ...s, href: `#${s.id}` }));
+---
+{where === 'side' ? (
+  <nav class="contents side" aria-label="In this answer"><p>In this answer</p><ol>{list.map((s) => <li>{s.part && <span class="part">{s.part}</span>}<a href={s.href}>{s.label}</a></li>)}</ol></nav>
+) : (
+  <nav class="contents top" aria-label="In this answer"><details><summary><b>In this answer</b><span data-now data-cut></span></summary><ol>{list.map((s) => <li>{s.part && <span class="part">{s.part}</span>}<a href={s.href}>{s.label}</a></li>)}</ol></details></nav>
+)}
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.contents a')], now = document.querySelector<HTMLElement>('.contents [data-now]'), drop = document.querySelector<HTMLDetailsElement>('.contents details');
+  const spots = [...new Set(links.map((a) => a.hash.slice(1)))].map((id) => document.getElementById(id)!).filter(Boolean);
+  const mark = (id: string) => {
+    links.forEach((a) => { if (a.hash === `#${id}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (now) now.textContent = links.find((a) => a.hash === `#${id}`)?.textContent ?? '';
+  };
+  /* The section that crosses a line near the top of the screen is the one being read. */
+  const watch = new IntersectionObserver((seen) => { const at = seen.filter((s) => s.isIntersecting).at(-1); if (at) mark(at.target.id); }, { rootMargin: '-22% 0px -72% 0px' });
+  spots.forEach((s) => watch.observe(s));
+  drop?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) drop.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drop?.open) { drop.open = false; drop.querySelector('summary')!.focus(); } });
+</script>
+<style>
+  .contents a { display: block; text-decoration: none; }
+  .contents a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .side { position: sticky; top: 24px; font-size: 15px; line-height: 1.3; }
+  .side p { font-weight: 700; margin-bottom: 8px; }
+  .side a { padding: 7px 0 7px 12px; border-left: 2px solid var(--line); color: var(--ink-2); }
+  .part { display: block; color: var(--ink); font-weight: 700; }
+  .side .part { padding: 18px 0 6px; }
+  .top .part { padding: 18px 0 4px; font-size: 16px; }
+  .side a[aria-current] { border-left: 5px solid var(--ink); padding-left: 9px; color: var(--ink); font-weight: 700; }
+  .top { display: none; position: sticky; z-index: 20; top: 0; margin-inline: calc(-1 * var(--gut)); background: var(--paper); border-block: 1px solid var(--ink); font-size: 15px; }
+  .top summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 46px; padding-inline: var(--gut); }
+  .top summary::-webkit-details-marker { display: none; }
+  .top summary::after { content: ""; flex: none; margin-left: auto; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+  .top details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .top b { flex: none; }
+  .top summary span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+  .top ol { position: absolute; left: 0; right: 0; max-height: 70vh; overflow: auto; background: var(--lift); border-bottom: 2px solid var(--ink); padding: 6px var(--gut) 12px; }
+  .top a { padding-block: 10px; border-top: 1px solid var(--line); }
+  .top li:first-child a { border-top: 0; }
+  .top a[aria-current] { font-weight: 700; }
+  @media (max-width: 1100px) { .side { display: none; } .top { display: block; } }
+</style>

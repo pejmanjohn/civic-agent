@@ -1,0 +1,248 @@
+{
+  "id": "washington.ospi_per_pupil",
+  "jurisdiction_id": "washington",
+  "jurisdiction_name": "Washington State",
+  "jurisdiction_level": "state",
+  "budget_family": "education",
+  "provider": "OSPI (Office of Superintendent of Public Instruction)",
+  "dataset_name": "OSPI F-196 school district General Fund actuals and per-pupil finance (10-year file)",
+  "access_method": "xlsx_extraction_snapshot",
+  "coverage_jurisdictions": [
+    {
+      "jurisdiction_id": "washington",
+      "jurisdiction_name": "Washington State"
+    },
+    {
+      "jurisdiction_id": "seattle_sd",
+      "jurisdiction_name": "Seattle School District No. 1",
+      "ccddd": "17001"
+    },
+    {
+      "jurisdiction_id": "bellevue_sd",
+      "jurisdiction_name": "Bellevue School District",
+      "ccddd": "17405"
+    },
+    {
+      "jurisdiction_id": "lake_washington_sd",
+      "jurisdiction_name": "Lake Washington School District",
+      "ccddd": "17414"
+    },
+    {
+      "jurisdiction_id": "kent_sd",
+      "jurisdiction_name": "Kent School District (King County)",
+      "ccddd": "17415"
+    },
+    {
+      "jurisdiction_id": "highline_sd",
+      "jurisdiction_name": "Highline School District",
+      "ccddd": "17401"
+    },
+    {
+      "jurisdiction_id": "renton_sd",
+      "jurisdiction_name": "Renton School District",
+      "ccddd": "17403"
+    },
+    {
+      "jurisdiction_id": "federal_way_sd",
+      "jurisdiction_name": "Federal Way School District",
+      "ccddd": "17210"
+    },
+    {
+      "jurisdiction_id": "evergreen_sd_clark",
+      "jurisdiction_name": "Evergreen School District (Clark County)",
+      "ccddd": "06114"
+    }
+  ],
+  "coverage_jurisdictions_note": "OSPI files cover all ~300+ districts statewide. Claimed jurisdictions are the statewide row plus the eight districts with named validation checks; promote more by adding a target CCDDD to the extractor validations, re-running, and adding the entry here (identity via data/ospi-crosswalk/ccddd-crosswalk.json - no MCAG exists in any OSPI file).",
+  "storage_policy": {
+    "tier": "checked_in_snapshot",
+    "normal_answer_source": "repo_snapshot",
+    "freshness_check": "manual_snapshot_version",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "builder",
+      "normalized_snapshot",
+      "summary",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "download_latest_ospi_files_and_rerun_extractor"
+  },
+  "freshness": {
+    "data_through": "2025",
+    "data_through_kind": "fiscal_year",
+    "observed_at": "2026-07-14",
+    "cadence": {
+      "expected_interval_days": 365,
+      "expected_lag_days": 120,
+      "pattern": "annual F-196 posting ~Dec (3-4 months after the Aug 31 school-year end); the SY2025-26 edition is expected ~Dec 2026"
+    },
+    "upstream_probe": "none:OSPI Drupal URLs mutate in place with yearly slug drift; no cheap machine fingerprint - manual refresh from https://ospi.k12.wa.us/safs-data-files"
+  },
+  "human_inspection_urls": [
+    {
+      "label": "OSPI SAFS data files (discovery page)",
+      "url": "https://ospi.k12.wa.us/safs-data-files"
+    },
+    {
+      "label": "OSPI financial reporting summary",
+      "url": "https://ospi.k12.wa.us/policy-funding/school-apportionment/financial-reporting-summary"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://ospi.k12.wa.us/safs-data-files"
+    ],
+    "machine_access": {
+      "type": "xlsx_extraction",
+      "builder": "jurisdictions/washington/scripts/extract_ospi_per_pupil.py",
+      "snapshot": "jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl",
+      "note": "Reads only raw back matrix sheets (front lookup sheets carry stale cached formulas); recomputes an OSPI-cached per-pupil cell to <$0.01 as the denominator-drift guard."
+    },
+    "retrieval_context": {
+      "measures": [
+        "gf_revenue",
+        "gf_expenditure",
+        "per_pupil_revenue",
+        "per_pupil_expenditure",
+        "total_full_enrollment"
+      ],
+      "grain": "ccddd x school_year",
+      "statewide_sentinel": "ccddd=OSPI",
+      "denominator_basis": "F-196 Total Full Enrollment (the basis OSPI itself uses for per-pupil figures), NOT P-223 K-12 FTE"
+    },
+    "version_boundary": {
+      "finance_years": "2014-15 through 2024-25",
+      "enrollment_years": "2013-14 through 2024-25",
+      "freshness_check": "manual_snapshot_version"
+    },
+    "row_counts": {
+      "all_rows": 3864,
+      "district_year_rows": 3852
+    },
+    "checks": {
+      "seattle_2024_25_per_pupil_expenditure": 23660.61,
+      "seattle_2023_24_per_pupil_expenditure": 22563.84,
+      "bellevue_2024_25_per_pupil_expenditure": 21631.67,
+      "statewide_2024_25_total_full_enrollment": 1088261.99
+    }
+  },
+  "primary_measures": [
+    "gf_revenue",
+    "gf_expenditure",
+    "per_pupil_revenue",
+    "per_pupil_expenditure",
+    "total_full_enrollment"
+  ],
+  "primary_measure": "per_pupil_expenditure",
+  "hierarchy_fields": [
+    "ccddd",
+    "district_name",
+    "school_year"
+  ],
+  "safe_answer_patterns": [
+    "District General Fund revenues/expenditures and per-pupil figures, SY2014-15 through 2024-25, on OSPI's own denominator.",
+    "District-vs-district per-pupil comparisons (Seattle vs Bellevue) with the denominator basis named.",
+    "Enrollment trends on the Total Full Enrollment basis beside the finance figures."
+  ],
+  "not_supported_by_this_source": [
+    "Budgeted school district amounts (F-196 is filed actuals, not budget authority).",
+    "Fund/account/object drill-downs (district-year GF totals only; the item-level CSVs are unaccepted).",
+    "Levy amounts or rates (use washington.dor_property_tax_levies).",
+    "SY2013-14 finance (enrollment only that year - nulls are not zeros)."
+  ],
+  "coverage_claims": [
+    {
+      "category": "budget_finance.filed_annual_actuals",
+      "status": "supported",
+      "measures": [
+        "gf_revenue",
+        "gf_expenditure",
+        "per_pupil_revenue",
+        "per_pupil_expenditure",
+        "total_full_enrollment"
+      ],
+      "grains": [
+        "ccddd",
+        "district_name",
+        "school_year"
+      ],
+      "time_coverage": "GF finance SY2014-15 through 2024-25; enrollment from SY2013-14.",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.seattle_2024_25_per_pupil_expenditure",
+        "validation_checks.ospi_cached_cell_recompute",
+        "validation_checks.statewide_equals_district_sum"
+      ],
+      "caveats": [
+        "F-196 filed actuals (General Fund): not budget authority, not the SAO Schedule 01 basis FIT uses - never mix in one figure.",
+        "Per-pupil denominator is F-196 Total Full Enrollment (Seattle 2024-25: 50,542.03), ~4% larger than P-223 K-12 FTE (48,570.11); name the basis in every per-pupil answer.",
+        "Statewide rollup rows carry ccddd=OSPI; summing districts must exclude them or double-count."
+      ],
+      "semantics": {
+        "amount_basis": "actual",
+        "budget_frame": "filed_annual_actuals",
+        "period_type": "fiscal_year",
+        "period_status": "actualized",
+        "unit": "dollars",
+        "government_scope": "school_district",
+        "geography_basis": "resident_jurisdiction",
+        "comparability_notes": [
+          "OSPI F-196 GF totals and SAO FIT Schedule 01 totals are different filing bases; present side by side, never reconcile arithmetically.",
+          "Per-pupil figures are only comparable when both sides use the same denominator basis and year.",
+          "General Fund only - capital projects, debt service, and ASB funds are excluded."
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "ccddd",
+      "type": "text"
+    },
+    {
+      "name": "district_name",
+      "type": "text"
+    },
+    {
+      "name": "school_year",
+      "type": "text"
+    },
+    {
+      "name": "total_full_enrollment",
+      "type": "number"
+    },
+    {
+      "name": "gf_revenue",
+      "type": "number"
+    },
+    {
+      "name": "gf_expenditure",
+      "type": "number"
+    },
+    {
+      "name": "per_pupil_revenue",
+      "type": "number"
+    },
+    {
+      "name": "per_pupil_expenditure",
+      "type": "number"
+    }
+  ],
+  "validation_checks": {
+    "seattle_2024_25_per_pupil_expenditure": 23660.61,
+    "seattle_2023_24_per_pupil_expenditure": 22563.84,
+    "bellevue_2024_25_per_pupil_expenditure": 21631.67,
+    "kent_2024_25_per_pupil_expenditure": 20923.22,
+    "statewide_2024_25_total_full_enrollment": 1088261.99,
+    "ospi_cached_cell_recompute": "statewide 2024-25 per-pupil rev/exp recomputed to <$0.01 vs OSPI's cached cells",
+    "statewide_equals_district_sum": "worst relative diff 1.1e-14 across all sheets and years"
+  },
+  "caveats": [
+    "Extracted 2026-07-14 from the OSPI 10-year F-196 file (sha256-pinned); Table 3 file used only for the cached-cell validation.",
+    "Denominator basis: F-196 Total Full Enrollment - the basis behind OSPI's own per-pupil publications.",
+    "2013-14 finance fields are null (matrices start 2014-15); null is not zero."
+  ]
+}

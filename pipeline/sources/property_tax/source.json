@@ -1,0 +1,179 @@
+{
+  "covers": "Every property tax levy billed in all 39 counties, tax years 2002 to 2025. The tax year is the year the bill is due. Includes the state school levy and all local districts. A city or school district that crosses a county line is added into one.",
+  "data_through": "2025",
+  "explainers": [
+    {
+      "answer": "The 1% limit applies to the total each taxing district bills, not to your own bill. Each year a district may raise its regular levy by 1% over its highest lawful levy, or by inflation if inflation is lower and the district has at least 10,000 people. It can add tax from new construction, which the new buildings pay. Your own bill can rise by more than 1% for three main reasons. Voters approved a new levy, a bond or a levy increase above the limit. Your home gained value faster than others in the district, so your share grew. Or a district started a levy it had not billed before. School enrichment levies, school building levies and voter-approved bonds are outside the limit.",
+      "exceptions": "A district of 10,000 or more people may still use the full 1% when inflation is lower if its board finds a substantial need by a supermajority vote. A district that took less than allowed in earlier years may use that unused room later. The state school levy was exempt for bills due from 2018 to 2021 (part 1 from 2019). The state rate for bills due in 2027 is set in law at $2.075355 per $1,000 of state equalized value, and the limit applies again from 2028.",
+      "question": "Why did my property tax go up if there is a 1% limit?",
+      "sources": [
+        "https://dor.wa.gov/forms-publications/publications-subject/tax-topics/property-tax-how-1-property-tax-levy-limit-works",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=84.55.010",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=84.55.005",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=84.55.0101",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=84.55.050",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=84.55.092",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.065"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "levies": 2357,
+      "sha256": "dca5924d6a531dd523a39f579f8be7a519ee9cb19a2b54e755b5537311265b49",
+      "tax_year": 2002,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2002.xls"
+    },
+    {
+      "levies": 2364,
+      "sha256": "5e5f6f134aad7f8dcf51491be94a10bc437db85409345ade0793af07b95f1eea",
+      "tax_year": 2003,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2003.xls"
+    },
+    {
+      "levies": 2340,
+      "sha256": "23993b52680b28a03790d1b3090c25297adb848dd95a5a8b0b98c5a6669fc8c8",
+      "tax_year": 2004,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2004.xls"
+    },
+    {
+      "levies": 2339,
+      "sha256": "dfd16e879c4fb4168b0e17e2a5a4d33039f896815a97692fbf8d5c5d8a8c64ab",
+      "tax_year": 2005,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2005.xls"
+    },
+    {
+      "levies": 2334,
+      "sha256": "36925875c0941ed68007fc413c24d242c61d455689f0c74883705d7bc5837774",
+      "tax_year": 2006,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2006.xls"
+    },
+    {
+      "levies": 2344,
+      "sha256": "4cf6cb0e25359a4d1e9b2fe70172334fe0fac681e863ee49a47ef6ba4d039bbc",
+      "tax_year": 2007,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2007.xls"
+    },
+    {
+      "levies": 2337,
+      "sha256": "4c8fb83b7bcf8279f952a6ab4fd819255d20fe4414abc8abad258f7b2145cd24",
+      "tax_year": 2008,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2008.xls"
+    },
+    {
+      "levies": 2328,
+      "sha256": "7d866378bb227880d6d2285e99e97050bd6385092bf285de6e78c9db7d0468b7",
+      "tax_year": 2009,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2009.xls"
+    },
+    {
+      "levies": 2319,
+      "sha256": "0d9a6203ec6bafae03f6dc1601aca8d81049ace8b7204367819bd6c6dca721f6",
+      "tax_year": 2010,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2010.xlsx"
+    },
+    {
+      "levies": 2370,
+      "sha256": "71ce069c7fc69a644f648029afd6f0d4cd494d661d6eef9b204e39efcca3e709",
+      "tax_year": 2011,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2011.xlsx"
+    },
+    {
+      "levies": 2398,
+      "sha256": "fd57eb925b5a0450a25c714dff3c6b4e479975f6fd5b6da61a63885fab27f89b",
+      "tax_year": 2012,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2012.xlsx"
+    },
+    {
+      "levies": 2394,
+      "sha256": "847bde666c345f0b3fd90b4f66722c35c93b6f7e039bca2f4e62db2519f691e8",
+      "tax_year": 2013,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2013.xlsx"
+    },
+    {
+      "levies": 2352,
+      "sha256": "6a20e668d69f24f5480637d27784e8a4929a465d327826c6fb31e17fee164efc",
+      "tax_year": 2014,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2014.xlsx"
+    },
+    {
+      "levies": 2359,
+      "sha256": "c4f59704f106113196970e280a589dec42d565ebee40c85c028da668393d3bf8",
+      "tax_year": 2015,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2015.xlsx"
+    },
+    {
+      "levies": 2353,
+      "sha256": "921655e5c88475536a5d27e0de881c62fb17c14f168509b06c8118357c393096",
+      "tax_year": 2016,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2016.xlsx"
+    },
+    {
+      "levies": 2353,
+      "sha256": "aabbdee9c747fa252c0dc6acb010180ace98e3e686227770055c0773f440389e",
+      "tax_year": 2017,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2017.xlsx"
+    },
+    {
+      "levies": 2393,
+      "sha256": "15553e6d72b95269345b82812aca3c5a45e090b18cadb49c88afaf22823a2b14",
+      "tax_year": 2018,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2018.xlsx"
+    },
+    {
+      "levies": 2397,
+      "sha256": "1346955d46361ac33d0633638155a67fc664ab14ef1cd973b45e9da8ecb36756",
+      "tax_year": 2019,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2019.xlsx"
+    },
+    {
+      "levies": 2391,
+      "sha256": "343f4f0bbd5f97a35c9a1a2148df0b65357bfcd7ae4bba43ef8714ce3572be06",
+      "tax_year": 2020,
+      "url": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2020.xlsx"
+    },
+    {
+      "levies": 2388,
+      "sha256": "76ad102290853d56b7c86b358fab71a5a2f912d454fa964276cd127ed4442e7b",
+      "tax_year": 2021,
+      "url": "https://dor.wa.gov/sites/default/files/2022-04/All_County_Levy_Detail_2021.xlsx"
+    },
+    {
+      "levies": 2375,
+      "sha256": "8a96d79043e0000fa047f12a936bc2bbd442d4685697a58c7afd7fcef07aee0d",
+      "tax_year": 2022,
+      "url": "https://dor.wa.gov/sites/default/files/2022-10/All_County_Levy_Detail_2022.xlsx"
+    },
+    {
+      "levies": 2319,
+      "sha256": "606223443ed7fad056fca4a283cdc473a1a79c0e8acf7ad2a84dcc197f94116e",
+      "tax_year": 2023,
+      "url": "https://dor.wa.gov/sites/default/files/2023-10/All_County_Levy_Detail_2023.xlsx"
+    },
+    {
+      "levies": 2305,
+      "sha256": "5be5d7d90ac688cf18a67fa8a40a0d0987c19ac1099c4b3d9a1aec40cee1f850",
+      "tax_year": 2024,
+      "url": "https://dor.wa.gov/sites/default/files/2025-02/All_County_Levy_Detail_2024.xlsx"
+    },
+    {
+      "levies": 2288,
+      "sha256": "893d2f6f3c347fb85e62372c643c5e1941a03b9cfa2c3677242bdd051f36544f",
+      "tax_year": 2025,
+      "url": "https://dor.wa.gov/sites/default/files/2025-10/All_County_Levy_Detail_2025.xlsx"
+    }
+  ],
+  "id": "property_tax",
+  "known_issues": [
+    "The 2016 and 2017 files end with six Yakima County rows left over from 2015, worth $5,856,850. They are removed, which matches the Department's own totals.",
+    "Rows whose code contradicts their name were moved to the right place: Asotin County in 2004, Sultan in 2005 and 2006, Castle Rock in 2010 and 2011, Port of Orcas in 2002, and bonds coded as operating levies for Wahkiakum (2002 to 2006) and White Pass (2002 and 2003).",
+    "The Department's county table differs from its levy detail in King 2006 ($494,228), Clallam 2014 ($240,553), Clark 2019 ($470) and Klickitat 2020 ($537,093). Figures here follow the levy detail.",
+    "Before 2025 most of Seattle's voter-approved levy increases were coded as regular levies. From 2025 more are billed separately, so Seattle's regular levy falls and its separate levy rises without the total doing the same."
+  ],
+  "leaves_out": "Individual homes, parcels and addresses. Charges that are not based on property value, such as fire benefit charges, stormwater fees and special assessments. Amounts are billed, not collected. Tax increment and timber tax details are not shown. The code for a regular levy does not say whether voters approved it, so the share that needed a vote is higher than the voted categories show.",
+  "publisher": "Washington State Department of Revenue",
+  "retrieved_at": "2026-12-23",
+  "title": "Local taxing district levy detail",
+  "update_cadence": "Once a year, usually in October, for bills due that year",
+  "url": "https://dor.wa.gov/about/statistics-reports/data-statistics/local-taxing-district-levy-detail"
+}

@@ -1,0 +1,27 @@
+{
+  "covers": "Outlook funds. Money left each June from 2019 to 2026, from earlier outlooks. April 22 adopted outlook, November 16 cash forecast, December 7 and 10 staff previews, and December 18 proposal. Separate March fiscal note for ESSB 6346. Fiscal years overlap biennia.",
+  "data_through": "2026-12-18",
+  "documents": {
+    "april": "https://erfc.wa.gov/sites/default/files/2026-04/20260422_Enacted_Sup_BO_Adopted.pdf",
+    "closed_2020": "https://erfc.wa.gov/sites/default/files/2026-09/20210128_Outlook_Final.pdf",
+    "closed_2022": "https://erfc.wa.gov/sites/default/files/2025-03/20230613%20FY2023-25EnactedOutlook.pdf",
+    "closed_2024": "https://erfc.wa.gov/sites/default/files/2025-06/2025%20Enacted%20Outlook%20Final.pdf",
+    "final_6346": "https://fnspublic.ofm.wa.gov/FNSPublicSearch/GetPDF?packageID=77653",
+    "first_payments": "https://www.sos.wa.gov/sites/default/files/2026-07/FIS%20-%20Initiative%20645%20-%20FINAL.pdf",
+    "highlights": "https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf",
+    "house": "https://app.leg.wa.gov/committeeschedules/Home/Document/301004",
+    "november": "https://erfc.wa.gov/sites/default/files/2026-11/rev20261116.pdf",
+    "proposal": "https://ofm.wa.gov/wp-content/uploads/2026/12/2027-Supp-2027-29-Biennial-Highlights-Bal-Sheet.pdf",
+    "quarterly": "https://erfc.wa.gov/sites/default/files/2026-12/nov26pub.pdf",
+    "senate": "https://app.leg.wa.gov/committeeschedules/Home/Document/300834"
+  },
+  "id": "state_outlook",
+  "leaves_out": "These scenarios use different assumptions. Only the April table is the adopted outlook. No final spending. Tables in millions may differ by rounding.",
+  "memo_url": "https://ofm.wa.gov/wp-content/uploads/2026/11/Budget-Reductions-Instructions-for-FY27-and-27-29.pdf",
+  "outlook_url": "https://erfc.wa.gov/budget-outlook",
+  "publisher": "Economic and Revenue Forecast Council, Department of Revenue, legislative fiscal staff and Office of Financial Management",
+  "retrieved_at": "2026-12-23",
+  "title": "Washington revenue forecast and budget outlooks",
+  "update_cadence": "Quarterly forecasts, adopted outlooks after enactment and dated budget proposals",
+  "url": "https://erfc.wa.gov/forecasts/revenue-forecast"
+}

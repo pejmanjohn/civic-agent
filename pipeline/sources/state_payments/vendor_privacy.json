@@ -1,0 +1,20 @@
+{
+  "grouped": 443801,
+  "eligible_before_filter": 73872,
+  "retained": 24672,
+  "removed": 49200,
+  "outcomes": {
+    "person": {
+      "count": 40220,
+      "cents": 1590793669042
+    },
+    "unsure": {
+      "count": 8980,
+      "cents": 295598502703
+    },
+    "organization": {
+      "count": 24672,
+      "cents": 32740889188081
+    }
+  }
+}

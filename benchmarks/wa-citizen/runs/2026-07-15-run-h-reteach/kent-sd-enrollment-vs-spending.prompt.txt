@@ -1,0 +1,1 @@
+Using @civic-agent-dev, answer this as Civic Agent with source trace: Kent schools keep saying enrollment is dropping, but the district's budget looks bigger every year. Per student, are they spending more or less than they used to?

@@ -1,0 +1,167 @@
+{
+  "id": "washington.fiscal_notes",
+  "jurisdiction_id": "washington",
+  "jurisdiction_name": "Washington State",
+  "jurisdiction_level": "state",
+  "budget_family": "budget_finance",
+  "provider": "OFM Fiscal Note System (fnspublic.ofm.wa.gov)",
+  "dataset_name": "WA fiscal notes (agency cost/revenue estimates per bill)",
+  "access_method": "live_lookup",
+  "storage_policy": {
+    "tier": "live",
+    "normal_answer_source": "official_api",
+    "freshness_check": "api_metadata",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "lookup_bill_at_answer_time_never_bulk_snapshot"
+  },
+  "freshness": {
+    "data_through": "2026-07-15",
+    "data_through_kind": "date",
+    "observed_at": "2026-07-15",
+    "cadence": {
+      "expected_interval_days": 1,
+      "expected_lag_days": 14,
+      "pattern": "packages publish continuously during session (new package per bill version/amendment); on-demand lookup means freshness = the newest Final package for the requested bill"
+    },
+    "upstream_probe": "none:on-demand lookup - every answer re-searches by bill number; nothing checked in to drift"
+  },
+  "human_inspection_urls": [
+    {
+      "label": "OFM fiscal note public search",
+      "url": "https://fnspublic.ofm.wa.gov/FNSPublicSearch/"
+    },
+    {
+      "label": "Per-bill deep link (the URL app.leg.wa.gov uses)",
+      "url": "https://fnspublic.ofm.wa.gov/FNSPublicSearch/Search/bill/5813/69"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://fnspublic.ofm.wa.gov/FNSPublicSearch/"
+    ],
+    "machine_access": {
+      "type": "http_json_plus_pdf",
+      "search": "POST https://fnspublic.ofm.wa.gov/FNSPublicSearch/DoSearch (SessionYear=biennium code, BillNumber, RequestType=bill|initiative with SessionYear=all)",
+      "pdf": "GET https://fnspublic.ofm.wa.gov/FNSPublicSearch/GetPDF?packageID={id} (born-digital; pdftotext -layout)",
+      "note": "Biennium code = (biennium_start_year - 1887) / 2, e.g. 2025-26 -> 69. Undocumented internal endpoints; re-resolve via the deep-link pattern on failure."
+    },
+    "retrieval_context": {
+      "package_selection": "BillType='Final' only; Qualifier='PL' (passed legislature) for enacted bills; else newest Final for the requested version. NEVER the first search hit.",
+      "companion_join": "wslwebservices.leg.wa.gov LegislationService GetCurrentStatus resolves the current bill version first"
+    },
+    "version_boundary": {
+      "coverage": "2001-02 through 2025-26 biennia (codes 57-69), ~3,700-5,700 packages each",
+      "freshness_check": "api_metadata"
+    },
+    "row_counts": {
+      "packages_2025_26": 5728
+    },
+    "checks": {
+      "essb_5813_pl_package": 75010,
+      "essb_5813_fy2026_receipts_millions": 160.9,
+      "essb_5813_2025_27_receipts_millions": 321.6
+    }
+  },
+  "primary_measure": "estimated_cash_receipts_and_expenditures",
+  "hierarchy_fields": [
+    "bill_number",
+    "biennium",
+    "package",
+    "bill_version",
+    "account",
+    "fiscal_year"
+  ],
+  "safe_answer_patterns": [
+    "What a specific bill or initiative is ESTIMATED to cost or raise, from its Final fiscal note package, with version + publish date cited (verified: ESSB 5813 raises $160.9M FY2026 / $321.6M 2025-27 per package 75010).",
+    "Ten-year revenue analysis for tax/fee-increase bills (FNS066, the I-960 requirement).",
+    "Which agencies bear a bill's costs (multi-agency summary pages).",
+    "History back to the 2001-02 biennium."
+  ],
+  "not_supported_by_this_source": [
+    "Certainty framing: these are agency ESTIMATES reviewed (not audited) by OFM - never 'the bill will cost X'.",
+    "Actuals or appropriations (a fiscal note is neither).",
+    "Ten-year horizons for non-tax bills (standard horizon is 6 years; FNS066 exists only for tax/fee increases).",
+    "Local-government fiscal impact (Commerce local notes unverified - do not claim).",
+    "Zero-cost claims from an empty search (absence of a note is not 'no fiscal impact')."
+  ],
+  "coverage_claims": [
+    {
+      "category": "budget_finance.fiscal_notes",
+      "status": "supported",
+      "measures": [
+        "estimated_cash_receipts_and_expenditures"
+      ],
+      "grains": [
+        "bill_number",
+        "biennium",
+        "bill_version",
+        "account",
+        "fiscal_year"
+      ],
+      "time_coverage": "2001-02 through current biennium, on-demand per bill.",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.essb_5813_pl_package",
+        "validation_checks.essb_5813_2025_27_receipts_millions"
+      ],
+      "caveats": [
+        "VERSION SELECTION is the wall: one bill can carry 17 packages; only BillType=Final backs a number, Qualifier=PL for enacted bills, and the cited answer names version + publish date.",
+        "Estimates, not appropriations or actuals; indeterminate-cost flags make printed totals lower bounds.",
+        "Receipts and expenditures are separate tables - a bill can raise money AND cost money; never net them silently."
+      ],
+      "semantics": {
+        "amount_basis": "estimated",
+        "budget_frame": "fiscal_notes",
+        "period_type": "biennium",
+        "period_status": "official_estimate",
+        "unit": "dollars",
+        "government_scope": "state",
+        "geography_basis": "statewide",
+        "comparability_notes": [
+          "Never compare fiscal-note estimates against enacted appropriations or actuals without labeling all three bases.",
+          "Amended bills supersede their notes; state which version the newest Final estimate covers."
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "packageId",
+      "type": "number"
+    },
+    {
+      "name": "billNumber",
+      "type": "text"
+    },
+    {
+      "name": "billType",
+      "type": "text"
+    },
+    {
+      "name": "qualifier",
+      "type": "text"
+    },
+    {
+      "name": "publishedDate",
+      "type": "text"
+    }
+  ],
+  "validation_checks": {
+    "essb_5813_pl_package": 75010,
+    "essb_5813_fy2026_receipts_millions": 160.9,
+    "essb_5813_2025_27_receipts_millions": 321.6,
+    "packages_2025_26": 5728,
+    "wrong_version_distractor": "package 74878 (original SB 5813, pub 2025-04-16) must NOT be quoted for the enacted bill"
+  },
+  "caveats": [
+    "On-demand lookup source: never bulk-snapshot (5,700+ PDFs/biennium would be abusive); every answer re-searches by bill number.",
+    "Verified end-to-end 2026-07-15 on ESSB 5813 (capital gains) incl. the ten-year FNS066 table recomputing cleanly.",
+    "Undocumented internal endpoints - treat shape changes as expected; the /Search/bill/{n}/{code} deep link is the stable citizen-facing URL."
+  ]
+}

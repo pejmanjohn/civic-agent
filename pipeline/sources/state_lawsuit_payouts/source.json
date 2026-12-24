@@ -1,0 +1,28 @@
+{
+  "covers": "Settlements and court judgments paid on tort claims against state agencies, July 2005 through June 2026, and the cost of defending the state. Fourteen yearly reports. Includes claims against the state ferries.",
+  "data_through": "2026-06",
+  "files": [
+    "https://des.wa.gov/sites/default/files/2022-06/FY2013TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2014TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2015TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2016TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2017TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2018TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY2019TortClaimIndemnityPayoutAnalysisW-Graphs.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/Fiscal%2520Year%25202020.pdf",
+    "https://des.wa.gov/sites/default/files/2022-06/FY21TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2023-04/FY22TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2023-09/FY23TortClaimIndemnityPayoutAnalysis.pdf",
+    "https://des.wa.gov/sites/default/files/2024-10/2024-tort-claim-indemnity-payout-analysis.pdf",
+    "https://des.wa.gov/sites/default/files/2025-10/2025-tort-claim-indemnity-payout-analysis.pdf",
+    "https://des.wa.gov/sites/default/files/2026-10/2026-indemnity-payout-analysis-report.pdf"
+  ],
+  "id": "state_lawsuit_payouts",
+  "index_url": "https://des.wa.gov/about/publications-reports",
+  "leaves_out": "The University of Washington. Refunds from insurers, which are not subtracted. How many claims were paid, and separate amounts for settlements and for judgments. Each report names only the four or five agencies with the largest amounts.",
+  "publisher": "Washington Department of Enterprise Services, Office of Risk Management",
+  "retrieved_at": "2026-12-23",
+  "title": "Tort Claim Indemnity Payout Analysis, fiscal years 2013 through 2026",
+  "update_cadence": "Yearly, between August and October. Each report restates the previous seven years.",
+  "url": "https://des.wa.gov/sites/default/files/2026-10/2026-indemnity-payout-analysis-report.pdf"
+}

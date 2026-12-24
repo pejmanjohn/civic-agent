@@ -1,0 +1,152 @@
+{
+  "denominator_basis": "total_full_enrollment = F-196 Total Full Enrollment (K-12 incl TK/RS/Open Doors/Ancillary/NonStd, plus ages 3-5 SPED and Institution Ed). NOT the P-223 K-12 FTE, which runs ~4% lower (Seattle 2024-25: 50,542.03 vs 48,570.11). OSPI's own cached per-pupil cells use this basis; every per-pupil answer must name it.",
+  "discovery_pages": [
+    "https://ospi.k12.wa.us/safs-data-files",
+    "https://ospi.k12.wa.us/policy-funding/school-apportionment/financial-reporting-summary"
+  ],
+  "district_counts_by_year": {
+    "2013-14": 323,
+    "2014-15": 323,
+    "2015-16": 314,
+    "2016-17": 323,
+    "2017-18": 323,
+    "2018-19": 323,
+    "2019-20": 319,
+    "2020-21": 319,
+    "2021-22": 319,
+    "2022-23": 319,
+    "2023-24": 321,
+    "2024-25": 326
+  },
+  "generated_at": "2026-07-15T04:53:10+00:00",
+  "generator": "jurisdictions/washington/scripts/extract_ospi_per_pupil.py",
+  "grain": "one row per district per school year (plus a statewide roll-up row with ccddd='OSPI'); districts sum to the statewide row",
+  "measures": [
+    "total_full_enrollment (annual average full enrollment, F-196 basis)",
+    "gf_revenue (general fund revenues, dollars)",
+    "gf_expenditure (general fund expenditures, dollars)",
+    "per_pupil_revenue = gf_revenue / total_full_enrollment",
+    "per_pupil_expenditure = gf_expenditure / total_full_enrollment"
+  ],
+  "probe_brief": "docs/source-probes/ospi-enrollment-per-pupil.md",
+  "row_counts": {
+    "per-pupil.jsonl": 3864
+  },
+  "school_years": {
+    "enrollment": [
+      "2013-14",
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "finance": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "note": "enrollment starts 2013-14; revenues/expenditures start 2014-15"
+  },
+  "snapshot_version": "f196-10yr-2024-25",
+  "source_files": [
+    {
+      "bytes": 196999,
+      "filename": "10_year_f-196_data_2024-25.xlsx",
+      "probed_url_2026_07_14": "https://ospi.k12.wa.us/sites/default/files/2025-12/10_year_f-196_data_2024-25.xlsx",
+      "role": "ten_year_f196_matrices",
+      "sha256": "a4d5bd7796c6eb364e625c2ff46844c4539ceb224648d1f852cfadeb12900098"
+    },
+    {
+      "bytes": 346797,
+      "filename": "table-3-district-comparison-tool-24-25.xlsx",
+      "probed_url_2026_07_14": "https://ospi.k12.wa.us/sites/default/files/2025-12/table-3-district-comparison-tool-24-25.xlsx",
+      "role": "table3_cached_per_pupil_validation",
+      "sha256": "af06c20cc50e1a7c9f36d2db62b75e320b91a01239a4745cbb46f59e4c7aa995"
+    }
+  ],
+  "source_fingerprint": {
+    "checks": {
+      "cached_cells_year": "2024-25",
+      "cached_pp_expenditure_abs_diff": 3.637978807091713e-12,
+      "cached_pp_expenditure_ospi_cached": 19371.313205508533,
+      "cached_pp_expenditure_recomputed": 19371.313205508537,
+      "cached_pp_revenue_abs_diff": 3.637978807091713e-12,
+      "cached_pp_revenue_ospi_cached": 19336.021204939807,
+      "cached_pp_revenue_recomputed": 19336.021204939803,
+      "district_rows_enrollment": 326,
+      "district_rows_expenditure": 326,
+      "district_rows_revenue": 326,
+      "seattle_pp_expenditure_2023-24": 22563.843300472727,
+      "seattle_pp_expenditure_2024-25": 23660.606134735775,
+      "statewide_vs_district_sum_worst_rel_diff": 1.1102128256049115e-14,
+      "table3_vs_ten_year_statewide_enrollment_diff": 4.656612873077393e-10,
+      "target_present_06114": true,
+      "target_present_17001": true,
+      "target_present_17210": true,
+      "target_present_17401": true,
+      "target_present_17403": true,
+      "target_present_17405": true,
+      "target_present_17414": true,
+      "target_present_17415": true
+    },
+    "public_inspection_urls": [
+      "https://ospi.k12.wa.us/safs-data-files",
+      "https://ospi.k12.wa.us/policy-funding/school-apportionment/financial-reporting-summary"
+    ],
+    "row_counts": {
+      "per-pupil.jsonl": 3864
+    },
+    "snapshot_version": "f196-10yr-2024-25"
+  },
+  "source_id": "washington.ospi_f196_per_pupil",
+  "statewide_ccddd": "OSPI",
+  "target_districts": {
+    "06114": "Evergreen (Clark)",
+    "17001": "Seattle",
+    "17210": "Federal Way",
+    "17401": "Highline",
+    "17403": "Renton",
+    "17405": "Bellevue",
+    "17414": "Lake Washington",
+    "17415": "Kent"
+  },
+  "validation_checks": {
+    "cached_cells_year": "2024-25",
+    "cached_pp_expenditure_abs_diff": 3.637978807091713e-12,
+    "cached_pp_expenditure_ospi_cached": 19371.313205508533,
+    "cached_pp_expenditure_recomputed": 19371.313205508537,
+    "cached_pp_revenue_abs_diff": 3.637978807091713e-12,
+    "cached_pp_revenue_ospi_cached": 19336.021204939807,
+    "cached_pp_revenue_recomputed": 19336.021204939803,
+    "district_rows_enrollment": 326,
+    "district_rows_expenditure": 326,
+    "district_rows_revenue": 326,
+    "seattle_pp_expenditure_2023-24": 22563.843300472727,
+    "seattle_pp_expenditure_2024-25": 23660.606134735775,
+    "statewide_vs_district_sum_worst_rel_diff": 1.1102128256049115e-14,
+    "table3_vs_ten_year_statewide_enrollment_diff": 4.656612873077393e-10,
+    "target_present_06114": true,
+    "target_present_17001": true,
+    "target_present_17210": true,
+    "target_present_17401": true,
+    "target_present_17403": true,
+    "target_present_17405": true,
+    "target_present_17414": true,
+    "target_present_17415": true
+  }
+}

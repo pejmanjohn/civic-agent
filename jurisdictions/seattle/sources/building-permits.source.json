@@ -1,0 +1,201 @@
+{
+  "id": "seattle.building_permits",
+  "jurisdiction_id": "seattle",
+  "jurisdiction_name": "City of Seattle",
+  "jurisdiction_level": "city",
+  "budget_family": "housing_permitting",
+  "provider": "Socrata / data.seattle.gov (SDCI)",
+  "dataset_name": "Building Permits",
+  "dataset_id": "76t5-zqzr",
+  "access_method": "socrata",
+  "storage_policy": {
+    "tier": "live",
+    "normal_answer_source": "official_api",
+    "freshness_check": "api_metadata",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "query_official_source_at_answer_time"
+  },
+  "freshness": {
+    "data_through": "2026-07-14",
+    "data_through_kind": "date",
+    "observed_at": "2026-07-16",
+    "cadence": {
+      "expected_interval_days": 1,
+      "expected_lag_days": 3,
+      "pattern": "daily FULL-REPLACE refresh (~2-day data lag); closed-year figures can silently restate - fingerprint closed-year aggregates, never timestamps"
+    },
+    "upstream_probe": "drift:seattle.building_permits"
+  },
+  "json_endpoint": "https://data.seattle.gov/resource/76t5-zqzr.json",
+  "metadata_endpoint": "https://data.seattle.gov/api/views/76t5-zqzr",
+  "human_inspection_urls": [
+    {
+      "label": "Socrata dataset page",
+      "url": "https://data.seattle.gov/d/76t5-zqzr"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://data.seattle.gov/d/76t5-zqzr"
+    ],
+    "machine_access": {
+      "type": "socrata",
+      "json_endpoint": "https://data.seattle.gov/resource/76t5-zqzr.json",
+      "metadata_endpoint": "https://data.seattle.gov/api/views/76t5-zqzr"
+    },
+    "retrieval_context": {
+      "dataset_id": "76t5-zqzr",
+      "grain": "one row per SDCI permit record (permitnum unique); applications included - 27% never/not-yet issued",
+      "three_clocks": "applieddate vs issueddate vs completeddate (completion only since 2005); 'permitted last year' pins the ISSUED clock",
+      "units_recipe": "new housing units = sum(housingunitsadded) where permittypedesc='New' and permittypemapped='Building', with the phased-duplication band stated"
+    },
+    "version_boundary": {
+      "coverage": "applied/issued 1986-present",
+      "freshness_check": "api_metadata",
+      "refresh_frequency_declared": "daily full-replace"
+    },
+    "row_counts": {
+      "all_rows": 191510
+    },
+    "checks": {
+      "permits_issued_2024": 5890,
+      "new_units_gross_2024": 6519
+    }
+  },
+  "primary_measure": "row_count_aggregations",
+  "hierarchy_fields": [
+    "issueddate",
+    "applieddate",
+    "permittypemapped",
+    "permittypedesc",
+    "permitclassmapped",
+    "statuscurrent",
+    "housingunits"
+  ],
+  "safe_answer_patterns": [
+    "Permit counts by issued year, type, and class (verified 2024: 5,890 issued = 1,031 New + 3,811 Add/Alt + 539 Demo + 275 Roof + 17 Grading).",
+    "METHOD-PINNED housing units: gross units on New-construction building permits by issued year (2024: 6,519; 5,976 excluding phased children) - always state the method.",
+    "Applied-to-issued timing for issued cohorts BY PERMIT TYPE (Add/Alt ~33 days vs New Multifamily ~539 days - never one blended median), with the survivorship caveat.",
+    "Neighborhood-grain activity where geography fields allow, with the same method pins."
+  ],
+  "not_supported_by_this_source": [
+    "A single 'homes permitted' number: all-type or net unit sums are contaminated by demolition phantom adds (the same 734 units proven on 3 permit records at one address) - method-pinned slices only.",
+    "Summing with the Land Use / MUP dataset (ht3q-kdvx) - a project appears in both pipelines.",
+    "Comparisons to Census/HUD 'units permitted' without an explicit mapping.",
+    "Status-history analysis (statuscurrent is current-state-only) or housing production/completion claims (permits are permission, not construction)."
+  ],
+  "coverage_claims": [
+    {
+      "category": "housing_permitting_land.building_permits",
+      "status": "supported",
+      "measures": [
+        "row_count_aggregations"
+      ],
+      "grains": [
+        "issueddate",
+        "applieddate",
+        "permittypemapped",
+        "permittypedesc",
+        "permitclassmapped",
+        "housingunits"
+      ],
+      "time_coverage": "Applied/issued 1986-present (daily refresh, ~2-day lag); completion clock only since 2005.",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.permits_issued_2024",
+        "validation_checks.new_units_gross_2024"
+      ],
+      "caveats": [
+        "Three clocks - name which one every count uses; 27% of rows are applications never/not-yet issued.",
+        "housingunits is NET; added/removed are null on 52.4% of rows; demolition permits carry phantom adds - unit answers are method-pinned or wrong.",
+        "Issued counts include later-expired permits (15.9%); permits are permission, never construction or completion."
+      ],
+      "semantics": {
+        "amount_basis": "actual",
+        "budget_frame": "housing_permitting",
+        "period_type": "calendar_year",
+        "period_status": "partial_current_period",
+        "unit": "count",
+        "government_scope": "city",
+        "geography_basis": "resident_jurisdiction",
+        "comparability_notes": [
+          "Never additive with the MUP/land-use dataset.",
+          "Full-replace refresh: closed-year figures can restate; drift uses closed-year aggregates.",
+          "Permit volume reflects development activity and code cycles, not housing need."
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "permitnum",
+      "type": "text"
+    },
+    {
+      "name": "permittypemapped",
+      "type": "text"
+    },
+    {
+      "name": "permittypedesc",
+      "type": "text"
+    },
+    {
+      "name": "permitclassmapped",
+      "type": "text"
+    },
+    {
+      "name": "applieddate",
+      "type": "calendar_date"
+    },
+    {
+      "name": "issueddate",
+      "type": "calendar_date"
+    },
+    {
+      "name": "completeddate",
+      "type": "calendar_date"
+    },
+    {
+      "name": "statuscurrent",
+      "type": "text"
+    },
+    {
+      "name": "housingunits",
+      "type": "number"
+    },
+    {
+      "name": "housingunitsadded",
+      "type": "number"
+    },
+    {
+      "name": "housingunitsremoved",
+      "type": "number"
+    },
+    {
+      "name": "relatedmup",
+      "type": "text"
+    },
+    {
+      "name": "parentpermitnum",
+      "type": "text"
+    }
+  ],
+  "validation_checks": {
+    "all_rows": 191510,
+    "permits_issued_2024": 5890,
+    "new_units_gross_2024": 6519,
+    "new_units_excl_phased_2024": 5976,
+    "net_identity": "0 violations of housingunits = added - removed on 91,162 non-null rows"
+  },
+  "caveats": [
+    "Verified 2026-07-16 (5,890 permits issued 2024; 6,519 gross New-construction units).",
+    "'How many homes did Seattle permit' has NO single number - method-pinned slices only.",
+    "Full-replace nightly refresh; the drift check fingerprints closed-2024 aggregates."
+  ]
+}

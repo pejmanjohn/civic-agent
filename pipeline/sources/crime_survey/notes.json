@@ -1,0 +1,226 @@
+[
+  {
+    "category": "Violent crime",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Rape or sexual assault",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Robbery",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Aggravated assault",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Simple assault",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Violent crime excluding simple assault",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Personal theft",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Personal theft",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS flags this estimate for caution because of limited precision.",
+    "period": "2020"
+  },
+  {
+    "category": "Personal theft",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS flags this estimate for caution because of limited precision.",
+    "period": "2021"
+  },
+  {
+    "category": "Violent crime",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_person_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Rape or sexual assault",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_person_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Robbery",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_person_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Aggravated assault",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_person_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Simple assault",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_person_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Violent crime excluding simple assault",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_person_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Personal theft",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_person_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Property crime",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Burglary or trespassing",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Motor vehicle theft",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Other theft",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Burglary",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Trespassing",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_reported",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Property crime",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_property_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Burglary or trespassing",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_property_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Motor vehicle theft",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_property_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Other theft",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_property_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Burglary",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_property_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  },
+  {
+    "category": "Trespassing",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "ncvs_us_property_rate",
+    "note": "BJS says 2006 cannot be compared with any other year.",
+    "period": "2006"
+  }
+]

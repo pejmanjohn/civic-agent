@@ -424,6 +424,187 @@ def freshness_state(card: dict, entry_status: str, today: dt.date) -> dict:
     }
 
 
+def check_seattle_capital_budget(card: dict) -> list[dict]:
+    """Fingerprint the closed FY2025 capital total; movement = restatement."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected = card.get("validation_checks", {})
+    query = urllib.parse.urlencode(
+        {"$select": "sum(amount) as total", "$where": "fiscal_year=2025"}
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.capital_fy2025", "error", detail="empty SODA response")]
+    live_total = float(payload[0].get("total", 0.0))
+    expected_total = expected.get("fy2025_total")
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.capital_fy2025_total",
+            "ok" if relative <= APPROX_RELATIVE_TOLERANCE else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%}",
+        )
+    ]
+
+
+def check_seattle_wage_data(card: dict) -> list[dict]:
+    """Roster snapshots update quarterly; a newer rowsUpdatedAt than the card's
+    observed date is the refresh signal (update freshness.data_through)."""
+    meta_url = card["source_fingerprint"]["machine_access"]["metadata_endpoint"] + ".json"
+    payload = http_get_json(meta_url)
+    import datetime as _dt
+    updated = _dt.datetime.utcfromtimestamp(payload.get("rowsUpdatedAt", 0)).date().isoformat()
+    recorded = card["freshness"]["data_through"]
+    return [
+        check(
+            "seattle.wage_rows_updated_at",
+            "ok" if updated <= recorded else "drift",
+            expected=recorded,
+            actual=updated,
+            detail="newer roster snapshot published; update freshness.data_through",
+        )
+    ]
+
+
+def check_seattle_crime_offenses(card: dict) -> list[dict]:
+    """Closed-year offense count; NIBRS reclassification churns history, so a
+    wide 2% tolerance separates normal churn from a restatement."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["offenses_2025_by_offense_date"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(offense_id) as n",
+            "$where": "offense_date between '2025-01-01T00:00:00' and '2025-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.crime_2025", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.crime_2025_offense_count",
+            "ok" if relative <= 0.02 else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%} (2% churn tolerance)",
+        )
+    ]
+
+
+def check_seattle_service_request_tracking(card: dict) -> list[dict]:
+    """Pilot tracker: closed-2024 row count is the fingerprint. Loose 1%
+    tolerance - the ETL emits literal duplicate rows and can churn counts
+    without semantic change."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["closed_rows_updated_2024"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(servicerequestnumber) as n",
+            "$where": "statuscategory='Closed' and updateddate between "
+            "'2024-01-01T00:00:00' and '2024-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.311_tracking_2024", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.311_tracking_closed_2024_rows",
+            "ok" if relative <= 0.01 else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%} (pilot ETL churn tolerance 1%)",
+        )
+    ]
+
+
+def check_seattle_building_permits(card: dict) -> list[dict]:
+    """Closed-2024 issued count; the dataset is a nightly FULL REPLACE, so
+    movement here means SDCI restated history."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["permits_issued_2024"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(1) as n",
+            "$where": "issueddate between '2024-01-01T00:00:00' and '2024-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.permits_2024", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.permits_issued_2024",
+            "ok" if relative <= APPROX_RELATIVE_TOLERANCE else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%} (full-replace restatement signal)",
+        )
+    ]
+
+
+def check_kcso_crime_offenses(card: dict) -> list[dict]:
+    """Closed-year offense count; rows vanish/reappear with approval status
+    and Tier-2 backfills, so a wide 2% tolerance separates churn from a
+    restatement."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["offenses_2023_by_incident_year"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(id) as n",
+            "$where": "incident_datetime between '2023-01-01T00:00:00' and '2023-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("king_county.crime_2023", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "king_county.crime_2023_offense_count",
+            "ok" if relative <= 0.02 else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%} (2% churn tolerance)",
+        )
+    ]
+
+
+def check_seattle_service_requests(card: dict) -> list[dict]:
+    """Closed-year request count; 311 history is stable, so movement beyond
+    the standard tolerance means a backfill or re-platform."""
+    endpoint = card["source_fingerprint"]["machine_access"]["json_endpoint"]
+    expected_total = card["validation_checks"]["requests_2024"]
+    query = urllib.parse.urlencode(
+        {
+            "$select": "count(servicerequestnumber) as n",
+            "$where": "createddate between '2024-01-01T00:00:00' and '2024-12-31T23:59:59'",
+        }
+    )
+    payload = http_get_json(f"{endpoint}?{query}")
+    if not payload:
+        return [check("seattle.311_2024", "error", detail="empty SODA response")]
+    live_total = int(payload[0]["n"])
+    relative = abs(live_total - expected_total) / expected_total
+    return [
+        check(
+            "seattle.311_2024_request_count",
+            "ok" if relative <= APPROX_RELATIVE_TOLERANCE else "drift",
+            expected=expected_total,
+            actual=live_total,
+            detail=f"relative difference {relative:.4%}",
+        )
+    ]
+
+
 LIVE_CHECKS = {
     "seattle.operating_budget": check_seattle_operating_budget,
     "washington.open_checkbook": check_open_checkbook,
@@ -433,11 +614,30 @@ LIVE_CHECKS = {
     "pierce_county.open_checkbook": check_pierce_open_checkbook,
     "washington.fit_filed_actuals": check_fit_filed_actuals,
     "washington.dor_property_tax_levies": check_dor_levy_detail,
+    "seattle.capital_budget": check_seattle_capital_budget,
+    "seattle.wage_data": check_seattle_wage_data,
+    "seattle.crime_offenses": check_seattle_crime_offenses,
+    "seattle.service_requests": check_seattle_service_requests,
+    "seattle.service_request_tracking": check_seattle_service_request_tracking,
+    "king_county.crime_offenses": check_kcso_crime_offenses,
+    "seattle.building_permits": check_seattle_building_permits,
 }
 
 # Power BI and ReportViewer surfaces have no cheap unauthenticated freshness
 # signal; their staleness is tracked by data-through boundaries in wa20.py.
 SKIP_REASONS = {
+    "washington.fiscal_notes": "On-demand lookup source; nothing checked in to drift - every answer re-searches by bill number.",
+    "king_county.metro_route_trips": "GTFS rotates in place per service change; refresh = rerun the extractor on the new feed - no cheap fingerprint survives rotation.",
+    "washington.statewide_measures": "Certified results are immutable; coverage extends per-election via the extractor - data_through is the honesty signal.",
+    "king_county.election_results": "Certified results are immutable; coverage extends by manual curation and the card's data_through is the honesty signal.",
+    "seattle.council_actions": "Legistar OData needs a JSON Accept-header client; fingerprint (2024 ordinances = 183) verified manually - drift check pending an http path that sets headers.",
+    "king_county.council_actions": "Legistar OData needs a JSON Accept-header client; fingerprint (2025 ordinances = 161) verified manually - drift check pending an http path that sets headers.",
+    "washington.capital_budget": "Power BI resource keys rotate and version sets roll over; refresh = rerun the extractor live (it fails loudly on drift).",
+    "washington.transportation_budget": "Power BI ENACTED version revises in place (CreateDate is the tell, recorded in the snapshot); rerun the extractor live to detect.",
+    "washington.ospi_enrollment": "OSPI Drupal URLs mutate in place with yearly slug drift; manual refresh via the SAFS listing page (monthly in-year, finals each fall).",
+    "washington.ospi_per_pupil": "OSPI Drupal URLs mutate in place with yearly slug drift; manual refresh via the SAFS listing page (annual, ~Dec).",
+    "king_county.acfr_budget_vs_actual": "Annual ACFR PDF; CDN URL rotates rev/hash params - manual refresh when the next even-year edition publishes (~mid-2027).",
+    "seattle.acfr_budget_vs_actual": "Annual ACFR PDF; filename convention changes yearly - manual refresh from the landing page each summer.",
     "king_county.open_budget_dashboard": "Power BI Gov model refresh requires a report session; no cheap HEAD signal.",
     "washington.operating_budget": "Power BI report surfaces; snapshot age is tracked via wa20.py data-through staleness.",
     "washington.revenue_by_biennium": "ReportViewer export; snapshot age is tracked via wa20.py data-through staleness.",

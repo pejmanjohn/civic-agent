@@ -1,0 +1,15 @@
+{
+  "allotment_url": "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/budget/instructions/other/2025-27/2025-27AllotmentInstructions.pdf",
+  "covers": "Fiscal WA General Fund (001) from 2003-05. Both 2025-27 columns are partial. OFM Table 12 supplies separate full-period estimates for selected taxes.",
+  "data_through": "2026-11",
+  "full_tax_estimate_url": "https://ofm.wa.gov/budget/state-budget-2027-29/proposed-biennial/summaries/table-12-new-law/",
+  "glossary_url": "https://fiscal.wa.gov/HelpAndSupport/Glossary.aspx",
+  "id": "state_revenue",
+  "leaves_out": "Only actuals have an explicit cutoff. Agencies revise monthly allotments. Fiscal WA identifies no single forecast date. The difference cannot establish a state budget shortfall. All 32 current tax detail labels are blank in Fiscal WA.",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "retrieved_at": "2026-12-23",
+  "statewide_url": "https://fiscal.wa.gov/Revenue/RevenueGeneral.aspx",
+  "title": "Washington General Fund revenue",
+  "update_cadence": "Monthly, with revisions. OFM tax estimates at budget release.",
+  "url": "https://fiscal.wa.gov/Revenue/RevenueByFund.aspx"
+}

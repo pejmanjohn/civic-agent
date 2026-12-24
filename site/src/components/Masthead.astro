@@ -1,0 +1,15 @@
+---
+import { site } from '../../site.config.ts';
+interface Props { path: string }
+const { path } = Astro.props;
+const here = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
+---
+<header class="wrap mast">
+  <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+  <p class:list={['what', path !== '/' && 'inner']}>{site.tagline}</p>
+  <nav aria-label="Main"><ul>{site.nav.map((n) => <li><a href={n.href} aria-current={here(n.href)}>{n.label}</a></li>)}</ul></nav>
+  <div class="combo find" role="search" aria-label="This site">
+    <label class="sr" for="find">Find a city, county, school district, payee or answer</label>
+    <input id="find" type="text" placeholder="Find a city, school or payee" readonly />
+  </div>
+</header>

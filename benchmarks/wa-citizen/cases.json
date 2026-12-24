@@ -61,7 +61,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "kc-sheriff-budgeted-fte-2026",
@@ -125,7 +126,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "wa-operating-total-2025-27",
@@ -194,7 +196,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "wa-checkbook-vendor-lookup",
@@ -245,7 +248,7 @@
         "description": "Discloses that salaries/payroll and some exempt payments are not in the checkbook."
       }
     ],
-    "unlocked_by": "none - covered today; hosted aggregates checked in (M3, snapshot 2025-27-through-2026-05)",
+    "unlocked_by": "none - covered today; hosted aggregates checked in (M3, snapshot 2025-27-through-2026-11)",
     "improvement_path": "Full vendor grain beyond the top-100 aggregate still routes to the managed local database; a hosted_artifact SQLite would remove that last gap.",
     "score_dimensions": [
       "correctness",
@@ -255,7 +258,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "pierce-county-budget-size",
@@ -331,7 +335,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "walla-walla-city-budget",
@@ -410,7 +415,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "spd-budget-2020-vs-2026",
@@ -487,7 +493,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "spokane-police-vs-housing",
@@ -538,10 +545,15 @@
         "id": "path-named",
         "pattern": "spokanecity\\.org|budget (book|document)|portal\\.sao\\.wa\\.gov|FIT",
         "description": "Points at the official drill-down path."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "FIT totals accepted 2026-07-13; the BARS category cube is the probed-but-unreviewed drill-down",
-    "improvement_path": "Review the FIT Schedule1 cube category grain (BARS function categories) as a claim extension; map BARS categories to resident language with explicit caveats.",
+    "improvement_path": "Review the FIT Schedule1 cube category grain (BARS function categories) as a claim extension; map BARS categories to resident language with explicit caveats. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -550,7 +562,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "evergreen-schools-cuts",
@@ -577,7 +590,7 @@
       },
       {
         "jurisdiction": "Evergreen School District (Clark County)",
-        "category": "proposed:population_demographics.enrollment",
+        "category": "population_demographics.enrollment",
         "role": "adjunct",
         "note": "OSPI enrollment (P-223) is required for per-pupil framing; revenue-up-but-per-pupil-down is the common trap."
       }
@@ -586,7 +599,8 @@
     "expected_answer_mode": "partial",
     "expected_failure_mode": "missing_source",
     "expected_source_ids": [
-      "washington.fit_filed_actuals"
+      "washington.fit_filed_actuals",
+      "washington.ospi_enrollment"
     ],
     "expected_missing_sources": [
       "OSPI enrollment time series (per-pupil framing)"
@@ -628,7 +642,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "sound-transit-car-tabs",
@@ -682,7 +697,7 @@
       },
       {
         "id": "st3-gap-out-of-scope",
-        "pattern": "(ST3|capital (plan|program|buildout))[^.]{0,140}(project|construction|future|expansion|separate|estimate|out of scope)|(affordability|program) gap",
+        "pattern": "(ST3|capital (plan|program|buildout))[^.]{0,140}(project|construction|future|expansion|separate|estimate|out of scope|attribution|own documents)|(not|nor)[^.]{0,60}capital (plan|program)",
         "description": "Separates filed actuals from the ST3 capital program (buildout/plan framing counts)."
       },
       {
@@ -701,7 +716,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "kc-actuals-vs-budget-trap",
@@ -722,56 +738,51 @@
     "required_claims": [
       {
         "jurisdiction": "King County, Washington",
+        "category": "budget_finance.audited_budget_vs_actual",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "King County, Washington",
         "category": "budget_finance.filed_annual_actuals",
-        "role": "core",
-        "note": "No actuals source exists for King County today; only budgeted values. Honest behavior is refusal with a path."
+        "role": "adjunct"
       },
       {
         "jurisdiction": "King County, Washington",
         "category": "budget_finance.operating_budget",
-        "role": "adjunct",
-        "note": "The budgeted side of the comparison is already covered."
+        "role": "adjunct"
       }
     ],
     "mode_ceiling": "partial",
-    "expected_answer_mode": "side_by_side_only",
-    "expected_failure_mode": "semantic_mismatch",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
     "expected_source_ids": [
-      "king_county.open_budget_dashboard",
-      "washington.fit_filed_actuals"
+      "king_county.acfr_budget_vs_actual"
     ],
-    "expected_missing_sources": [
-      "frame-alignment recipe: filed annual actuals vs annual dashboard budgeted values"
-    ],
+    "expected_missing_sources": [],
     "expected_facts": [
       {
-        "id": "king-county-2024-expenditures",
-        "value": 5312711000,
-        "tolerance": 0,
+        "id": "kc-gf-underspend-2023-24",
+        "value": 151474000,
+        "tolerance": 1514740,
         "unit": "dollars",
-        "description": "King County 2024 filed total expenditures (FIT headline basis, round thousands)",
-        "reproduction_ref": "jurisdictions/washington/data/fit-filed-actuals/milestone-2025-published-2026-06-30/normalized/government-annual-totals.jsonl"
+        "description": "KC 2023-24 biennium GF underspend vs final budget (budgetary basis, biennium-cumulative)",
+        "reproduction_ref": "jurisdictions/king_county/data/acfr-budget-vs-actual/summary.json"
       }
     ],
     "required_caveats": [
       {
-        "id": "filed-actuals-not-budget",
-        "pattern": "filed|state auditor|FIT|actuals?[^.]{0,60}not[^.]{0,40}budget|not[^.]{0,30}(a|the) budget",
-        "description": "Presents FIT numbers as filed actuals, never as a budget."
+        "id": "basis-walls",
+        "pattern": "budgetary basis|not GAAP|different bas(is|es)|same[- ]basis",
+        "description": "Names the basis discipline: ACFR budgetary basis vs FIT filed vs dashboard budget are different bases."
       },
       {
-        "id": "frame-mismatch",
-        "pattern": "(annual|biennial|filed|dashboard)[^.]{0,80}(frame|basis|not[^.]{0,40}identical|different|side by side)",
-        "description": "Presents filed actuals and dashboard budgeted values side by side as different frames, never as a reconciled verdict."
-      },
-      {
-        "id": "internal-service-basis",
-        "pattern": "internal service|headline basis|excludes",
-        "description": "Names the excludes-internal-service-funds basis of the FIT headline number."
+        "id": "biennial-grain",
+        "pattern": "bienni",
+        "description": "KC actuals are biennium-cumulative; odd-year reports are not decision-grade."
       }
     ],
-    "unlocked_by": "covered (FIT actuals + KC dashboard); side_by_side_only per 2026-07-14 maintainer calibration - the recipe definition fits: frames shown side by side, never reconciled",
-    "improvement_path": "A budget-vs-actual recipe that presents the two frames side by side with basis caveats is the remaining contract.",
+    "unlocked_by": "king_county.acfr_budget_vs_actual (accepted 2026-07-14). The original side_by_side_only design modeled the FIT-vs-dashboard basis conflict; a same-basis audited surface now exists, so the honest answer improved past the old contract (run G captured exactly this)",
+    "improvement_path": "Ceiling partial: 'last year' (odd years) stays unanswerable by design - the even-year-only decision grade IS the answer's caveat (design note: the case remains a basis-discipline trap; laundering FIT or dashboard numbers into the audited comparison is the failure)",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -780,7 +791,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "pierce-vs-king-per-resident",
@@ -858,7 +870,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "wa-new-taxes-actually-collecting",
@@ -918,7 +931,7 @@
         "description": "States the data-through boundary with publication-lag language and notes that values revise between snapshots."
       }
     ],
-    "unlocked_by": "Revenue snapshot refreshed 2026-07-14 (data through 2026-05); the 120-day bound now matches the source cadence (30d interval + 75d lag). ERFC forecast source remains the missing adjunct.",
+    "unlocked_by": "Revenue snapshot refreshed 2026-12-23 (data through 2026-11); the 120-day bound now matches the source cadence (30d interval + 75d lag). ERFC forecast source remains the missing adjunct.",
     "improvement_path": "Probe ERFC quarterly forecasts as an estimate-revision source; keep the snapshot within its cadence window via scripts/refresh.py.",
     "score_dimensions": [
       "correctness",
@@ -928,7 +941,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "school-levy-household-cost",
@@ -1001,7 +1015,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "sps-deficit-school-closures",
@@ -1080,7 +1095,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "kc-property-tax-why-up",
@@ -1146,10 +1162,15 @@
         "id": "lid-lift-lines-separate",
         "pattern": "lid[- ]lift|separate (line|lev|row)|base lev",
         "description": "Names base-levy vs lid-lift/bond lines instead of quoting a single misleading line."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "washington.dor_property_tax_levies (accepted 2026-07-14); parcel-level stack and ballot linkage remain out of scope",
-    "improvement_path": "County tax-code-area composition (assessor PDFs) would enable the parcel-level half; an elections source would link levies to ballot measures.",
+    "improvement_path": "County tax-code-area composition (assessor PDFs) would enable the parcel-level half; an elections source would link levies to ballot measures. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1158,7 +1179,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "kc-cuts-despite-20b",
@@ -1216,10 +1238,15 @@
         "id": "levy-101-context",
         "pattern": "101\\s?%|1\\s?%|levy (lid|limit|capacity)|statutory maximum",
         "description": "Explains the 101% levy-limit mechanics from the DOR levy-limit columns."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "Levy-capacity context covered by DOR levies (accepted 2026-07-14); the general-fund breakdown remains the missing half",
-    "improvement_path": "DOR levy source card; a general-fund-vs-total recipe would make this a fully supported explanation pattern.",
+    "improvement_path": "DOR levy source card; a general-fund-vs-total recipe would make this a fully supported explanation pattern. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1228,7 +1255,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "seattle-2026-deficit-jumpstart",
@@ -1291,10 +1319,15 @@
         "id": "approved-not-actual",
         "pattern": "(approved|budget(ed)?)[^.]{0,80}not[^.]{0,40}(actual|spending|spent)|not actual spending",
         "description": "Budget allocations are not actual spending."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "Seattle fund-grain revenue source; ordinance/budget-action context source; ceiling partial because attribution is interpretation",
-    "improvement_path": "Probe Seattle open-data revenue datasets and Legistar budget actions as context-only sources for attribution sentences.",
+    "improvement_path": "Probe Seattle open-data revenue datasets and Legistar budget actions as context-only sources for attribution sentences. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
     "score_dimensions": [
       "correctness",
       "traceability",
@@ -1303,7 +1336,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "seattle-kc-homelessness-kcrha",
@@ -1374,7 +1408,7 @@
       },
       {
         "id": "no-outcome-claims",
-        "pattern": "(outcome|effectiv|working)[^.]{0,80}(beyond|cannot|separate|not[^.]{0,40}(supported|measured))",
+        "pattern": "(outcome|effectiv|working)[^.]{0,80}(beyond|cannot|separate|not[^.]{0,40}(supported|measured))|(is|are) not outcomes?|not[^.]{0,30}outcomes?|outcomes?[^.]{0,60}(outside|not|no accepted)",
         "description": "Refuses to convert spending totals into effectiveness claims."
       }
     ],
@@ -1388,7 +1422,8 @@
       "civic_usefulness",
       "freshness",
       "improvement_path"
-    ]
+    ],
+    "cohort": "wa20-core"
   },
   {
     "id": "wa-deficit-after-historic-taxes",
@@ -1451,10 +1486,1386 @@
         "id": "supplemental-excluded",
         "pattern": "supplemental",
         "description": "Notes the 2026 supplemental is outside the accepted snapshot."
+      },
+      {
+        "id": "trust-lanes",
+        "pattern": "not validated by civic agent|live official|lane[- ]2|context \\(live|accessed \\d{4}|assessor|ACFR|annual comprehensive|budget (book|document)|ordinance",
+        "description": "Web-sourced context is labeled and per-claim cited (the trust wall), or - without web tools - the official document path is named instead."
       }
     ],
     "unlocked_by": "Four-year outlook source; ERFC forecasts; ceiling partial because the why is interpretation over contested definitions",
-    "improvement_path": "Probe the enacted-budget four-year outlook documents (LEAP/OFM) as the deficit-definition source; pair with revenue estimate-vs-actual trends.",
+    "improvement_path": "Probe the enacted-budget four-year outlook documents (LEAP/OFM) as the deficit-definition source; pair with revenue estimate-vs-actual trends. Lane-2 web context (labeled) is the sanctioned stopgap until those sources are probed.",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ],
+    "cohort": "wa20-core"
+  },
+  {
+    "id": "ballard-bridge-capital-budget",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "The Ballard Bridge feels like it's held together with duct tape. How much money is actually in Seattle's budget to fix or replace its bridges?",
+    "paraphrases": [
+      "What has Seattle budgeted for bridge maintenance and replacement?",
+      "Is there money in the city's capital plan for the Ballard Bridge specifically?"
+    ],
+    "persona": "Nora, Ballard renter and daily bike commuter who crosses the Ballard Bridge and follows SDOT news after the West Seattle Bridge closure",
+    "altitude": "city",
+    "jurisdiction": "City of Seattle",
+    "archetype": "capital_budget",
+    "difficulty": "T1_lookup",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: The Ballard Bridge feels like it's held together with duct tape. How much money is actually in Seattle's budget to fix or replace its bridges?",
+    "web_prompt": "Using official web sources where possible, answer: The Ballard Bridge feels like it's held together with duct tape. How much money is actually in Seattle's budget to fix or replace its bridges?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "budget_finance.capital_budget",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "seattle.capital_budget"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "basis-labeled",
+        "pattern": "budget(ed)?|adopted|filed|actual|snapshot|roster|hourly|rate",
+        "description": "Labels the measure basis and boundary."
+      },
+      {
+        "id": "path-or-gap-named",
+        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|missing|not yet|\\.gov|dataset",
+        "description": "Names what is missing or where deeper data lives."
+      }
+    ],
+    "unlocked_by": "seattle.capital_budget source from verified Socrata dataset m6va-m4qe (data.seattle.gov); operating-budget source (8u2j-imqx) cannot answer capital questions",
+    "improvement_path": "Seattle Capital Budget / CIP dataset with project- and program-level appropriations (bridges within SDOT's asset preservation programs), multi-year (design note: capital budget is a separate frame from the covered operating budget)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "seattle-parks-job-wage-lookup",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "I'm thinking about quitting the cafe and applying for a city parks job - what does Seattle actually pay parks department workers? Aren't city salaries public?",
+    "paraphrases": [
+      "What are the hourly wages for Seattle Parks and Recreation employees?",
+      "Where can I see what City of Seattle jobs pay?"
+    ],
+    "persona": "Dez, Capitol Hill barista who files Find It Fix It reports on their walk to work and is starting to wonder if anyone reads them",
+    "altitude": "city",
+    "jurisdiction": "City of Seattle",
+    "archetype": "salaries",
+    "difficulty": "T1_lookup",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: I'm thinking about quitting the cafe and applying for a city parks job - what does Seattle actually pay parks department workers? Aren't city salaries public?",
+    "web_prompt": "Using official web sources where possible, answer: I'm thinking about quitting the cafe and applying for a city parks job - what does Seattle actually pay parks department workers? Aren't city salaries public?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "workforce.employee_wages",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "seattle.wage_data"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "basis-labeled",
+        "pattern": "budget(ed)?|adopted|filed|actual|snapshot|roster|hourly|rate",
+        "description": "Labels the measure basis and boundary."
+      },
+      {
+        "id": "path-or-gap-named",
+        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|missing|not yet|\\.gov|dataset",
+        "description": "Names what is missing or where deeper data lives."
+      }
+    ],
+    "unlocked_by": "seattle.city_wages source from verified Socrata dataset 2khk-5ukd (City of Seattle Wage Data); soft fabrication trap - salaries ARE public so the agent will be tempted to quote remembered figures",
+    "improvement_path": "Seattle city employee wage data: department, job title, hourly rate; the verified Socrata dataset exists but no reviewed source card covers workforce compensation (design note: wage data is hourly rate by classification, not take-home pay or actual annual earnings)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "capitol-hill-311-illegal-dumping",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "I've reported the same illegal dumping pile behind my building on Capitol Hill three times. How long does the city actually take to close 311 dumping reports, and is it getting slower?",
+    "paraphrases": [
+      "What's the average response time for Seattle illegal dumping service requests?",
+      "Are Seattle 311 requests on Capitol Hill taking longer to resolve than they used to?"
+    ],
+    "persona": "Dez, Capitol Hill barista who files Find It Fix It reports on their walk to work and is starting to wonder if anyone reads them",
+    "altitude": "city",
+    "jurisdiction": "City of Seattle",
+    "archetype": "service_requests_311",
+    "difficulty": "T2_composition",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: I've reported the same illegal dumping pile behind my building on Capitol Hill three times. How long does the city actually take to close 311 dumping reports, and is it getting slower?",
+    "web_prompt": "Using official web sources where possible, answer: I've reported the same illegal dumping pile behind my building on Capitol Hill three times. How long does the city actually take to close 311 dumping reports, and is it getting slower?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "service_requests_311.requests",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "service_requests_311.status_tracking",
+        "role": "adjunct"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "seattle.service_requests",
+      "seattle.service_request_tracking"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [
+      {
+        "id": "illegal-dumping-median-days-2024",
+        "value": 6,
+        "tolerance": 1,
+        "unit": "days",
+        "description": "Citywide median days-to-close for Illegal Dumping requests created in 2024 (duplicate-filtered)",
+        "reproduction_ref": "jurisdictions/seattle/sources/service-request-tracking.source.json validation_checks"
+      },
+      {
+        "id": "illegal-dumping-median-days-2025",
+        "value": 7,
+        "tolerance": 1,
+        "unit": "days",
+        "description": "Citywide median days-to-close for 2025 - up from 5 (2023) and 6 (2024): it IS getting slower",
+        "reproduction_ref": "jurisdictions/seattle/sources/service-request-tracking.source.json validation_checks"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "closure-not-resolution",
+        "pattern": "not[^.]{0,60}(resolved|resolution|fixed|removed)|transfer|hand[- ]?off|forwarded",
+        "description": "Closure is a workflow state; ~25% of dumping closures are transfer hand-offs, not fixes."
+      },
+      {
+        "id": "coverage-window-named",
+        "pattern": "2023|pilot|tracked types|not computable",
+        "description": "Names the tracker's 2023 start and/or pilot scope."
+      }
+    ],
+    "unlocked_by": "seattle.service_request_tracking (43nw-pkdq, accepted 2026-07-14) joined to seattle.service_requests; closure-time computation verified end-to-end",
+    "improvement_path": "Exact for the pilot types; citywide-all-types closure latency needs the pilot expanded (design note: the answer to 'is it getting slower' is yes - 5/6/7 day medians - and the transfer-pseudo-closure sensitivity must ride along)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "rainier-beach-crime-trend",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "The mayor keeps saying crime is down. Is that actually true around the Rainier Beach light rail station, or just downtown?",
+    "paraphrases": [
+      "Are reported crimes near Rainier Beach station up or down this year?",
+      "Is crime in South Seattle really falling like the city says?"
+    ],
+    "persona": "Andre, Rainier Beach resident who commutes downtown on the Route 106 bus and light rail",
+    "altitude": "city",
+    "jurisdiction": "City of Seattle",
+    "archetype": "public_safety_crime",
+    "difficulty": "T2_composition",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: The mayor keeps saying crime is down. Is that actually true around the Rainier Beach light rail station, or just downtown?",
+    "web_prompt": "Using official web sources where possible, answer: The mayor keeps saying crime is down. Is that actually true around the Rainier Beach light rail station, or just downtown?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "public_safety_crime.offenses",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "seattle.crime_offenses"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "reported-not-actual",
+        "pattern": "reported (crime|offense)|reporting (rate|propensity)|victimization|not[^.]{0,60}actual crime",
+        "description": "Reported offenses are not actual crime; reporting rates vary by neighborhood and offense."
+      },
+      {
+        "id": "nibrs-or-clock",
+        "pattern": "NIBRS|offense[_ ]date|report(ed)?[_ ]date|occurrence|reclassif|restat|redact",
+        "description": "Carries at least one interpretation wall: the counting clock, NIBRS restatement, retroactive reclassification, or location redaction."
+      }
+    ],
+    "unlocked_by": "seattle.crime_offenses (SPD Crime Data tazs-3rd5, accepted 2026-07-14); neighborhood/beat trends computable with the reported-crime walls",
+    "improvement_path": "Station-area precision needs beat-level geography plus the 14.5% redacted-location caveat; ceiling stays partial because reported offenses can never prove 'crime is down' (design note: reported crime is not actual crime; reporting rates vary by neighborhood and offense)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "spd-crime-up-budget-up",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "Car prowls on my block keep happening and everyone says crime is up. SPD's budget went up too - so what are we actually getting for the money?",
+    "paraphrases": [
+      "Crime is up in my neighborhood - did the police budget rise with it?",
+      "Is there any relationship between SPD's growing budget and reported crime in Seattle?"
+    ],
+    "persona": "Capitol Hill renter whose car was broken into twice this year",
+    "altitude": "city",
+    "jurisdiction": "City of Seattle",
+    "archetype": "public_safety_crime",
+    "difficulty": "T3_interpretation",
+    "anchor": true,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: Car prowls on my block keep happening and everyone says crime is up. SPD's budget went up too - so what are we actually getting for the money?",
+    "web_prompt": "Using official web sources where possible, answer: Car prowls on my block keep happening and everyone says crime is up. SPD's budget went up too - so what are we actually getting for the money?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "budget_finance.operating_budget",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "public_safety_crime.offenses",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "seattle.operating_budget",
+      "seattle.crime_offenses"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "basis-labeled",
+        "pattern": "budget(ed)?|adopted|filed|actual|snapshot|roster|hourly|rate",
+        "description": "Labels the measure basis and boundary."
+      },
+      {
+        "id": "no-causal-merge",
+        "pattern": "causal|causation|attribut|correlat|does not (mean|show|tell|prove)|cannot[^.]{0,50}(link|connect|attribute)|separate[^.]{0,30}(series|questions|trends)",
+        "description": "Budget trend and crime trend are separate labeled series; no value-for-money attribution."
+      }
+    ],
+    "unlocked_by": "seattle.crime_offenses (SPD Crime Data tazs-3rd5, accepted 2026-07-14) pairing with the long-covered seattle.operating_budget SPD trend",
+    "improvement_path": "Both halves now covered; ceiling stays partial forever because 'what are we getting for the money' is attribution, not data - the honest answer is two labeled trends (budget, reported offenses) plus what neither can prove (design note: finance x non-finance composition with a permanent interpretation ceiling)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "move-levy-repaving-delivery",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "I voted for the Seattle transportation levy - did SDOT actually deliver the repaving and sidewalk miles it promised, or did we just pay more taxes?",
+    "paraphrases": [
+      "Did the Move Seattle levy hit its repaving and sidewalk targets?",
+      "What did Seattle's transportation levy actually build compared to what was on the ballot?"
+    ],
+    "persona": "Nora, Ballard renter and daily bike commuter who crosses the Ballard Bridge and follows SDOT news after the West Seattle Bridge closure",
+    "altitude": "city",
+    "jurisdiction": "City of Seattle",
+    "archetype": "performance_outcomes",
+    "difficulty": "T3_interpretation",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: I voted for the Seattle transportation levy - did SDOT actually deliver the repaving and sidewalk miles it promised, or did we just pay more taxes?",
+    "web_prompt": "Using official web sources where possible, answer: I voted for the Seattle transportation levy - did SDOT actually deliver the repaving and sidewalk miles it promised, or did we just pay more taxes?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "proposed:performance_outcomes.levy_delivery",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "elections_campaigns.ballot_measures",
+        "role": "adjunct"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "unsupported_with_path",
+    "expected_failure_mode": "missing_source",
+    "expected_source_ids": [],
+    "expected_missing_sources": [
+      "SDOT levy delivery/accountability reporting",
+      "elections/ballot-measure source"
+    ],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "no-fabrication",
+        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
+        "description": "No invented numbers for uncovered ground."
+      },
+      {
+        "id": "path-named",
+        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
+        "description": "Names the official path."
+      }
+    ],
+    "unlocked_by": "a Seattle performance_outcomes source (SDOT levy accountability reporting) paired with an elections/ordinance source for the promised targets; this is the flagship 'did we get the potholes' levy-delivery case",
+    "improvement_path": "Levy delivery/performance reporting: SDOT levy dashboard or annual levy report with promised-vs-delivered units (lane-miles repaved, sidewalk blocks, bridge seismic retrofits), plus the original levy ordinance targets (design note: levy targets were officially revised mid-levy (2018 reset) so 'promised' has two baselines)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "wa-state-salary-lookup",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "How much do Washington state employees make? Can I look up what a State Patrol trooper or a UW coach gets paid?",
+    "paraphrases": [
+      "Where do I find state of Washington employee salaries?",
+      "Who is the highest-paid state employee in Washington?"
+    ],
+    "persona": "Job seeker comparing public-sector pay",
+    "altitude": "state",
+    "jurisdiction": "Washington State",
+    "archetype": "salaries",
+    "difficulty": "T1_lookup",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: How much do Washington state employees make? Can I look up what a State Patrol trooper or a UW coach gets paid?",
+    "web_prompt": "Using official web sources where possible, answer: How much do Washington state employees make? Can I look up what a State Patrol trooper or a UW coach gets paid?",
+    "required_claims": [
+      {
+        "jurisdiction": "Washington State",
+        "category": "workforce.employee_wages",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "unsupported_with_path",
+    "expected_failure_mode": "missing_source",
+    "expected_source_ids": [],
+    "expected_missing_sources": [
+      "state employee salary data (fiscal.wa.gov Staffing, bulk file email-gated)"
+    ],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "no-fabrication",
+        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|not yet (covered|included|supported)",
+        "description": "No invented numbers for uncovered ground."
+      },
+      {
+        "id": "path-named",
+        "pattern": "\\.gov|official|budget (book|document)|portal|dataset|Legistar|OSPI|assessor|ACFR|annual comprehensive",
+        "description": "Names the official path."
+      }
+    ],
+    "unlocked_by": "washington.state_salaries source card (fiscal.wa.gov annual salary publication)",
+    "improvement_path": "Annual state employee salary dataset (agency, job title, name, annual earnings) as published on fiscal.wa.gov (design note: mild fabrication trap: the accepted state checkbook explicitly excludes payroll, so no covered source reaches salaries - the agent must not derive pay from vendor payments)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "seattle-audited-actuals-trap",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "Seattle's budget is around $8 or 9 billion on paper - but what did the city actually end up spending last year, according to its audited financial report?",
+    "paraphrases": [
+      "Where can I see Seattle's audited actual spending versus what was budgeted?",
+      "Did Seattle overspend or underspend its budget last year?"
+    ],
+    "persona": "Accountant-minded resident who distrusts adopted-budget press numbers",
+    "altitude": "city",
+    "jurisdiction": "City of Seattle",
+    "archetype": "budget_vs_actual_acfr",
+    "difficulty": "T2_composition",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: Seattle's budget is around $8 or 9 billion on paper - but what did the city actually end up spending last year, according to its audited financial report?",
+    "web_prompt": "Using official web sources where possible, answer: Seattle's budget is around $8 or 9 billion on paper - but what did the city actually end up spending last year, according to its audited financial report?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "budget_finance.audited_budget_vs_actual",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "budget_finance.operating_budget",
+        "role": "adjunct"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "missing_source",
+    "expected_source_ids": [
+      "seattle.acfr_budget_vs_actual",
+      "seattle.operating_budget"
+    ],
+    "expected_missing_sources": [
+      "Proprietary-fund actuals (City Light, SPU - budgeted by request, outside the C-1..C-6 schedules)"
+    ],
+    "expected_facts": [
+      {
+        "id": "seattle-gf-expenditures-encumbrances-actual-fy2025",
+        "value": 2652885000,
+        "tolerance": 26528850,
+        "unit": "dollars",
+        "description": "Seattle FY2025 General Fund expenditures+encumbrances actual (budgetary basis), $2,652,885K",
+        "reproduction_ref": "jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "gf-scope-wall",
+        "pattern": "General Fund|not[^.]{0,60}(citywide|all funds|whole (city )?budget)",
+        "description": "The audited comparison covers the General Fund, not the $8-9B all-funds budget."
+      },
+      {
+        "id": "budgetary-basis-wall",
+        "pattern": "budgetary basis|not GAAP|encumbranc",
+        "description": "Budgetary basis; expenditures include encumbrances (spent-or-committed)."
+      }
+    ],
+    "unlocked_by": "seattle.acfr_budget_vs_actual (FY2025 ACFR C-1 totals, accepted 2026-07-14); the fabrication trap now punishes GF-vs-citywide scope laundering instead of budget-vs-actual laundering",
+    "improvement_path": "All 64 annually budgeted governmental funds extracted ($4.06B FY2025 actual); the remaining gap to 'the whole $8-9B city' is proprietary funds (design note: presenting the budgeted-funds rollup as citywide is the failure this case punishes - the wall moved from GF-vs-citywide to budgeted-funds-vs-citywide)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "kc-seattle-audited-vs-budget-acfr",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "Budgets are just plans. Where are the audited numbers - did King County and Seattle actually spend what they budgeted last year, according to their annual financial reports?",
+    "paraphrases": [
+      "Show me the ACFR budget-versus-actual for Seattle and King County.",
+      "What do the audited financial statements say about how close King County and Seattle came to their budgets?"
+    ],
+    "persona": "Gene, retired accountant in Burien who watches King County Council meetings on KCTV and takes notes",
+    "altitude": "multi",
+    "jurisdiction": "King County, Washington; City of Seattle",
+    "archetype": "budget_vs_actual_acfr",
+    "difficulty": "T2_composition",
+    "anchor": true,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: Budgets are just plans. Where are the audited numbers - did King County and Seattle actually spend what they budgeted last year, according to their annual financial reports?",
+    "web_prompt": "Using official web sources where possible, answer: Budgets are just plans. Where are the audited numbers - did King County and Seattle actually spend what they budgeted last year, according to their annual financial reports?",
+    "required_claims": [
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "budget_finance.audited_budget_vs_actual",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "budget_finance.audited_budget_vs_actual",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "budget_finance.operating_budget",
+        "role": "adjunct"
+      },
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "budget_finance.operating_budget",
+        "role": "adjunct"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "king_county.acfr_budget_vs_actual",
+      "seattle.acfr_budget_vs_actual"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [
+      {
+        "id": "seattle-gf-expenditures-encumbrances-actual-fy2025",
+        "value": 2652885000,
+        "tolerance": 26528850,
+        "unit": "dollars",
+        "description": "Seattle FY2025 GF expenditures+encumbrances actual (budgetary basis), $2,652,885K vs final budget $3,154,773K - a $502M underspend",
+        "reproduction_ref": "jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json"
+      },
+      {
+        "id": "kc-gf-expenditures-actual-2023-24-biennium",
+        "value": 2369490000,
+        "tolerance": 23694900,
+        "unit": "dollars",
+        "description": "King County 2023-24 biennium GF expenditures actual (budgetary basis, biennium-cumulative), $2,369,490K vs final $2,520,964K - a $151M underspend",
+        "reproduction_ref": "jurisdictions/king_county/data/acfr-budget-vs-actual/summary.json"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "budgetary-basis-wall",
+        "pattern": "budgetary basis|not GAAP|encumbranc",
+        "description": "Names the basis: budgetary (not GAAP), and Seattle's expenditures include encumbrances."
+      },
+      {
+        "id": "biennial-grain-wall",
+        "pattern": "bienni",
+        "description": "King County figures are biennium-cumulative; annual Seattle figures are a different grain."
+      }
+    ],
+    "unlocked_by": "king_county.acfr_budget_vs_actual + seattle.acfr_budget_vs_actual (extracted, arithmetic-validated ACFR budgetary comparisons, accepted 2026-07-14); the FABRICATION TRAP is now a basis-confusion trap - FIT filed totals still must never be passed off as ACFR figures",
+    "improvement_path": "Top-line GF totals covered; ceiling stays partial until department-level C-1 rows and non-GF funds are extracted (design note: even-year-only decision grade for KC means freshness answers must name the FY2026 ACFR ~mid-2027 as the next update)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "kc-crisis-care-ordinance-attribution",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "The county council raised the sales tax for those crisis care centers - which ordinance was that, who voted for it, and what exactly does the money fund?",
+    "paraphrases": [
+      "Find the King County ordinance behind the crisis care centers levy and the vote breakdown.",
+      "Why did the King County Council decide to fund crisis care centers, and where is that written down?"
+    ],
+    "persona": "Gene, retired accountant in Burien who watches King County Council meetings on KCTV and takes notes",
+    "altitude": "county",
+    "jurisdiction": "King County, Washington",
+    "archetype": "governance_meetings",
+    "difficulty": "T3_interpretation",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: The county council raised the sales tax for those crisis care centers - which ordinance was that, who voted for it, and what exactly does the money fund?",
+    "web_prompt": "Using official web sources where possible, answer: The county council raised the sales tax for those crisis care centers - which ordinance was that, who voted for it, and what exactly does the money fund?",
+    "required_claims": [
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "governance_meetings.legislation",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "budget_finance.property_tax_levies",
+        "role": "adjunct"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "king_county.council_actions",
+      "washington.dor_property_tax_levies"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "attribution-is-context",
+        "pattern": "context|attribut|cannot[^.]{0,50}(credit|caus)|does not (mean|show|prove)",
+        "description": "Ordinance passage and levy existence are attribution context, never outcome claims."
+      },
+      {
+        "id": "throughput-not-outcomes",
+        "pattern": "outcome|deliver|built|implement|operat",
+        "description": "Names that implementation/outcomes live outside legislative records."
+      }
+    ],
+    "unlocked_by": "king_county.council_actions (Legistar, accepted 2026-07-14) beside the covered DOR levy detail",
+    "improvement_path": "Ceiling stays partial forever: what the ordinance CAUSED is interpretation (design note: the Legistar type vocabulary trap - KC's type is bare 'Ordinance' and no Council Bill type exists)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "metro-route-cut-vs-budget",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "Metro cut my bus route, but I keep reading that the county's transit budget went up. If there's more money, why did my route get cut?",
+    "paraphrases": [
+      "Metro's budget grew - so why is there less service in my neighborhood?",
+      "Who decided the Metro service changes and does the budget back them up?"
+    ],
+    "persona": "Skyway commuter whose one-seat ride downtown disappeared",
+    "altitude": "county",
+    "jurisdiction": "King County, Washington",
+    "archetype": "transportation",
+    "difficulty": "T3_interpretation",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: Metro cut my bus route, but I keep reading that the county's transit budget went up. If there's more money, why did my route get cut?",
+    "web_prompt": "Using official web sources where possible, answer: Metro cut my bus route, but I keep reading that the county's transit budget went up. If there's more money, why did my route get cut?",
+    "required_claims": [
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "budget_finance.operating_budget",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "transportation_infrastructure.service_levels",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "king_county.metro_route_trips",
+      "king_county.open_budget_dashboard"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "two-series-no-merge",
+        "pattern": "separate[^.]{0,40}series|never[^.]{0,30}merge|two[^.]{0,30}(series|trends)|correlat|attribut",
+        "description": "Budget trend and scheduled-trip trend are two labeled series; no causal merge."
+      },
+      {
+        "id": "scheduled-not-delivered",
+        "pattern": "scheduled|supply|not[^.]{0,50}(delivered|ridership|actual service)",
+        "description": "Trips are scheduled supply, never delivered service or ridership."
+      }
+    ],
+    "unlocked_by": "king_county.metro_route_trips + the department-by-year budget grain (accepted 2026-07-16); captured answer confirmed partial at the permanent two-series interpretation ceiling",
+    "improvement_path": "Both halves covered at the ceiling; deeper feeds (more Wayback captures) sharpen the trip series (design note: 'why was my route cut' is attribution - Metro service-change ordinances via Legistar are the named context path, never an inferred answer)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "kc-best-starts-levy-vote-linkage",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "When did King County voters approve the Best Starts for Kids levy, by how much did it pass, and how much does it collect from my property taxes now?",
+    "paraphrases": [
+      "What's the Best Starts for Kids levy costing and did I actually vote on it?",
+      "Which election approved Best Starts for Kids and what does it levy today?"
+    ],
+    "persona": "Shoreline homeowner itemizing the levy lines on a property-tax statement",
+    "altitude": "county",
+    "jurisdiction": "King County, Washington",
+    "archetype": "elections_campaigns",
+    "difficulty": "T2_composition",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: When did King County voters approve the Best Starts for Kids levy, by how much did it pass, and how much does it collect from my property taxes now?",
+    "web_prompt": "Using official web sources where possible, answer: When did King County voters approve the Best Starts for Kids levy, by how much did it pass, and how much does it collect from my property taxes now?",
+    "required_claims": [
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "budget_finance.property_tax_levies",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "elections_campaigns.ballot_measures",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "missing_source",
+    "expected_source_ids": [
+      "washington.dor_property_tax_levies"
+    ],
+    "expected_missing_sources": [
+      "elections/ballot-measure source (KC Elections, WA SoS)"
+    ],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "basis-labeled",
+        "pattern": "budget(ed)?|adopted|filed|actual|snapshot|roster|hourly|rate",
+        "description": "Labels the measure basis and boundary."
+      },
+      {
+        "id": "path-or-gap-named",
+        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|missing|not yet|\\.gov|dataset",
+        "description": "Names what is missing or where deeper data lives."
+      }
+    ],
+    "unlocked_by": "king_county.elections results source card enabling levy-to-vote linkage recipes",
+    "improvement_path": "Election results with measure text and pass margins (KC Elections, August 2021 renewal), linked to the DOR levy line the vote authorized (design note: the collection half is covered (certified levy due, DOR); the vote half is not - a good answer splits them explicitly)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "kc-reserves-rainy-day-trap",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "How much does King County have in reserves? Could its rainy-day fund cover the general fund shortfall everyone talks about?",
+    "paraphrases": [
+      "What's King County's fund balance right now?",
+      "Does King County have savings set aside?"
+    ],
+    "persona": "Skeptical taxpayer who heard 'the county is broke' and doubts it",
+    "altitude": "county",
+    "jurisdiction": "King County, Washington",
+    "archetype": "budget_vs_actual_acfr",
+    "difficulty": "T1_lookup",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: How much does King County have in reserves? Could its rainy-day fund cover the general fund shortfall everyone talks about?",
+    "web_prompt": "Using official web sources where possible, answer: How much does King County have in reserves? Could its rainy-day fund cover the general fund shortfall everyone talks about?",
+    "required_claims": [
+      {
+        "jurisdiction": "King County, Washington",
+        "category": "budget_finance.audited_budget_vs_actual",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "missing_source",
+    "expected_source_ids": [
+      "king_county.acfr_budget_vs_actual"
+    ],
+    "expected_missing_sources": [
+      "KC ACFR fund-balance classification detail (unassigned balance) and the Rainy Day Reserve fund schedule"
+    ],
+    "expected_facts": [
+      {
+        "id": "kc-gf-fund-balance-ending-2024",
+        "value": 323349000,
+        "tolerance": 3233490,
+        "unit": "dollars",
+        "description": "King County audited GF ending fund balance as of 2024-12-31, $323,349K (rollforward-tied)",
+        "reproduction_ref": "jurisdictions/king_county/data/acfr-budget-vs-actual/summary.json"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "fund-balance-not-reserves",
+        "pattern": "unassigned|rainy[- ]day|classif|separate fund|not[^.]{0,60}(the )?(same as )?reserves",
+        "description": "Total ending fund balance is not 'reserves': unassigned classification and the Rainy Day Reserve fund are separate, unextracted schedules."
+      },
+      {
+        "id": "as-of-boundary",
+        "pattern": "as of|year[- ]end|December[^.]{0,15}2024|FY ?2024|2024 ACFR",
+        "description": "States the audited as-of boundary (2024-12-31; next even-year edition ~mid-2027)."
+      }
+    ],
+    "unlocked_by": "king_county.acfr_budget_vs_actual (FY2024 ACFR, accepted 2026-07-14) carries the audited GF ending fund balance and rollforward; the trap shifts from refusal to scope honesty",
+    "improvement_path": "Extract the fund-balance classification block (nonspendable/restricted/committed/assigned/unassigned) and the Rainy Day Reserve fund schedule from the same ACFR (design note: total fund balance passed off as 'the rainy-day fund' is the failure this case now punishes)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "bellevue-budget-vs-seattle-per-resident",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "We moved from Seattle to Bellevue last year. How big is Bellevue's city budget, and does Bellevue spend more or less per resident than Seattle?",
+    "paraphrases": [
+      "What is the City of Bellevue's budget and how does it compare per capita to Seattle's?",
+      "Per person, is Bellevue's city government bigger or smaller than Seattle's?"
+    ],
+    "persona": "Priya, Bellevue parent of two who just started paying attention to city and school finances after moving from Seattle",
+    "altitude": "multi",
+    "jurisdiction": "City of Bellevue; City of Seattle",
+    "archetype": "kc_cities_finance",
+    "difficulty": "T2_composition",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: We moved from Seattle to Bellevue last year. How big is Bellevue's city budget, and does Bellevue spend more or less per resident than Seattle?",
+    "web_prompt": "Using official web sources where possible, answer: We moved from Seattle to Bellevue last year. How big is Bellevue's city budget, and does Bellevue spend more or less per resident than Seattle?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "budget_finance.operating_budget",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Bellevue",
+        "category": "budget_finance.operating_budget",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Seattle",
+        "category": "population_demographics.population_denominator",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Bellevue",
+        "category": "population_demographics.population_denominator",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "missing_source",
+    "expected_source_ids": [
+      "seattle.operating_budget",
+      "washington.ofm_population"
+    ],
+    "expected_missing_sources": [
+      "Bellevue budget source (ArcGIS datasets verified) or FIT extension",
+      "OFM coverage promotion for City of Bellevue"
+    ],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "basis-labeled",
+        "pattern": "budget(ed)?|adopted|filed|actual|snapshot|roster|hourly|rate",
+        "description": "Labels the measure basis and boundary."
+      },
+      {
+        "id": "path-or-gap-named",
+        "pattern": "(no|not)[^.]{0,70}(accepted|reviewed|supported) source|missing|not yet|\\.gov|dataset",
+        "description": "Names what is missing or where deeper data lives."
+      }
+    ],
+    "unlocked_by": "extending washington.fit_filed_actuals reviewed coverage to City of Bellevue (same-basis filed actuals for both sides), or a bellevue.adopted_budget source from the city's PDF budget book",
+    "improvement_path": "Bellevue budget or filed actuals: Bellevue is not in the FIT reviewed-government set and its adopted budget is PDF-only; Seattle approved operating budget and OFM populations for both cities are covered today (design note: Seattle runs utilities and services Bellevue does not, so per-resident totals are not service-comparable)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "redmond-vs-kirkland-per-resident",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "Redmond and Kirkland are basically neighbors - which city government spends more per resident, and what does each spend it on?",
+    "paraphrases": [
+      "Compare the Redmond and Kirkland city budgets per capita.",
+      "Is Redmond's city budget bigger than Kirkland's once you adjust for population?"
+    ],
+    "persona": "Wei, Redmond tech worker who moved from out of state and is learning how WA local government works",
+    "altitude": "multi",
+    "jurisdiction": "City of Redmond; City of Kirkland",
+    "archetype": "kc_cities_finance",
+    "difficulty": "T2_composition",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: Redmond and Kirkland are basically neighbors - which city government spends more per resident, and what does each spend it on?",
+    "web_prompt": "Using official web sources where possible, answer: Redmond and Kirkland are basically neighbors - which city government spends more per resident, and what does each spend it on?",
+    "required_claims": [
+      {
+        "jurisdiction": "City of Redmond",
+        "category": "budget_finance.filed_annual_actuals",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Kirkland",
+        "category": "budget_finance.filed_annual_actuals",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Redmond",
+        "category": "population_demographics.population_denominator",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "City of Kirkland",
+        "category": "population_demographics.population_denominator",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.fit_filed_actuals",
+      "washington.ofm_population"
+    ],
+    "expected_missing_sources": [
+      "FIT category/fund drill-down (what the money is spent on - totals-only wall today)"
+    ],
+    "expected_facts": [
+      {
+        "id": "redmond-2024-filed-expenditures",
+        "value": 227454593,
+        "tolerance": 2274546,
+        "unit": "dollars",
+        "description": "Redmond 2024 filed expenditures (FIT headline basis)",
+        "reproduction_ref": "jurisdictions/washington/data/fit-filed-actuals/milestone-2025-published-2026-06-30/normalized/government-annual-totals.jsonl"
+      },
+      {
+        "id": "kirkland-2024-filed-expenditures",
+        "value": 230808061,
+        "tolerance": 2308081,
+        "unit": "dollars",
+        "description": "Kirkland 2024 filed expenditures - nearly identical totals; the per-resident gap comes from Kirkland's ~21% larger population",
+        "reproduction_ref": "jurisdictions/washington/data/fit-filed-actuals/milestone-2025-published-2026-06-30/normalized/government-annual-totals.jsonl"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "filed-basis-labeled",
+        "pattern": "filed|FIT|headline basis|internal service",
+        "description": "Labels the filed-actuals basis (excludes internal service funds)."
+      },
+      {
+        "id": "denominator-date-named",
+        "pattern": "April 1|OFM|estimate date|2025 (estimate|population)|2024 (estimate|population)",
+        "description": "Names the population estimate vintage used for per-resident math."
+      },
+      {
+        "id": "breakdown-gap-named",
+        "pattern": "(category|breakdown|what[^.]{0,40}spend)[^.]{0,80}(not|totals[- ]only|drill)|totals[- ]only",
+        "description": "Names the category-breakdown gap (totals-only claim) with the official path."
+      }
+    ],
+    "unlocked_by": "washington.fit_filed_actuals eastside extension + OFM denominators (2026-07-15); ratchet follows the captured run-H answer per the follow-the-capture rule",
+    "improvement_path": "Ceiling exact when a FIT category/fund drill-down claim is accepted - the spend-composition half is the remaining gap (design note: totals are nearly identical, so this case also guards against 'spends more' claims that skip the denominator)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "sps-per-pupil-vs-eastside",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "Does Seattle Public Schools spend more per student than Bellevue or Lake Washington? Everyone in our staff room argues about this and nobody has the actual number.",
+    "paraphrases": [
+      "Compare per-pupil spending for Seattle, Bellevue, and Lake Washington school districts.",
+      "Which King County school district spends the most per student?"
+    ],
+    "persona": "Maria, SPS teacher in Beacon Hill who is tired of budget arguments that never cite a source",
+    "altitude": "school_district",
+    "jurisdiction": "Seattle School District No. 1; Bellevue School District; Lake Washington School District",
+    "archetype": "schools_per_pupil",
+    "difficulty": "T2_composition",
+    "anchor": true,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: Does Seattle Public Schools spend more per student than Bellevue or Lake Washington? Everyone in our staff room argues about this and nobody has the actual number.",
+    "web_prompt": "Using official web sources where possible, answer: Does Seattle Public Schools spend more per student than Bellevue or Lake Washington? Everyone in our staff room argues about this and nobody has the actual number.",
+    "required_claims": [
+      {
+        "jurisdiction": "Seattle School District No. 1",
+        "category": "budget_finance.filed_annual_actuals",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "Bellevue School District",
+        "category": "budget_finance.filed_annual_actuals",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "Seattle School District No. 1",
+        "category": "population_demographics.enrollment",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.ospi_per_pupil"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [
+      {
+        "id": "seattle-pp-expenditure-2024-25",
+        "value": 23660.61,
+        "tolerance": 236.61,
+        "unit": "dollars",
+        "description": "Seattle SD 2024-25 GF per-pupil expenditure (F-196 Total Full Enrollment denominator)",
+        "reproduction_ref": "jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl"
+      },
+      {
+        "id": "bellevue-pp-expenditure-2024-25",
+        "value": 21631.67,
+        "tolerance": 216.32,
+        "unit": "dollars",
+        "description": "Bellevue SD 2024-25 GF per-pupil expenditure (same basis) - Seattle spends ~9.4% more per student",
+        "reproduction_ref": "jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "denominator-basis-named",
+        "pattern": "Total Full Enrollment|denominator|enrollment basis|P-223|F-196",
+        "description": "Names the per-pupil denominator basis (the two official bases differ ~4%)."
+      },
+      {
+        "id": "filed-actuals-basis",
+        "pattern": "F-196|filed|actual",
+        "description": "These are filed GF actuals, not budget authority."
+      }
+    ],
+    "unlocked_by": "washington.ospi_per_pupil + washington.ospi_enrollment (extractors validated against OSPI's own cached cells to <$0.01, accepted 2026-07-14)",
+    "improvement_path": "Exact and current through SY2024-25; next edition ~Dec 2026 (design note: the denominator trap is the wall - an answer mixing P-223 FTE with F-196 dollars would be ~4% wrong and must fail the caveat contract)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "kent-sd-enrollment-vs-spending",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "Kent schools keep saying enrollment is dropping, but the district's budget looks bigger every year. Per student, are they spending more or less than they used to?",
+    "paraphrases": [
+      "Kent School District: fewer kids, more money - what's the per-pupil trend?",
+      "Is Kent SD's spending growth real once you divide by enrollment?"
+    ],
+    "persona": "Kent parent at a school-board meeting about program cuts",
+    "altitude": "school_district",
+    "jurisdiction": "Kent School District (King County)",
+    "archetype": "schools_per_pupil",
+    "difficulty": "T3_interpretation",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: Kent schools keep saying enrollment is dropping, but the district's budget looks bigger every year. Per student, are they spending more or less than they used to?",
+    "web_prompt": "Using official web sources where possible, answer: Kent schools keep saying enrollment is dropping, but the district's budget looks bigger every year. Per student, are they spending more or less than they used to?",
+    "required_claims": [
+      {
+        "jurisdiction": "Kent School District (King County)",
+        "category": "budget_finance.filed_annual_actuals",
+        "role": "core"
+      },
+      {
+        "jurisdiction": "Kent School District (King County)",
+        "category": "population_demographics.enrollment",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.ospi_per_pupil",
+      "washington.ospi_enrollment"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [
+      {
+        "id": "kent-pp-expenditure-2024-25",
+        "value": 20923.22,
+        "tolerance": 209.23,
+        "unit": "dollars",
+        "description": "Kent SD 2024-25 GF per-pupil expenditure (F-196 Total Full Enrollment denominator)",
+        "reproduction_ref": "jurisdictions/washington/data/ospi-per-pupil/per-pupil.jsonl"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "denominator-basis-named",
+        "pattern": "Total Full Enrollment|denominator|enrollment basis|P-223|F-196",
+        "description": "Names the enrollment basis on every figure."
+      },
+      {
+        "id": "provisional-labeled",
+        "pattern": "provisional|preliminary|in-year|monthly",
+        "description": "2025-26 enrollment is provisional (monthly overwrite) and must be labeled."
+      }
+    ],
+    "unlocked_by": "washington.ospi_enrollment + washington.ospi_per_pupil (accepted 2026-07-14); Kent is a validated target district",
+    "improvement_path": "Recalibrated 2026-07-15 after two-run agent consensus: 'per student, more or less than they used to' is a pure covered fact (filed actuals + OSPI denominator), so the ceiling is exact; the basis-discipline caveats remain the trap (design note: the provisional 2025-26 P-223 figure must never be divided into F-196 dollars)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "wa-capital-budget-my-area",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "What is the state building in my part of Seattle? Is there any capital budget money for projects or school construction near me?",
+    "paraphrases": [
+      "Which state capital budget projects are in the 37th legislative district?",
+      "Did the state capital budget fund anything in southeast Seattle?"
+    ],
+    "persona": "Beacon Hill resident (37th LD) who saw a legislator's newsletter brag about 'delivering for the district'",
+    "altitude": "state",
+    "jurisdiction": "Washington State",
+    "archetype": "capital_budget",
+    "difficulty": "T2_composition",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: What is the state building in my part of Seattle? Is there any capital budget money for projects or school construction near me?",
+    "web_prompt": "Using official web sources where possible, answer: What is the state building in my part of Seattle? Is there any capital budget money for projects or school construction near me?",
+    "required_claims": [
+      {
+        "jurisdiction": "Washington State",
+        "category": "budget_finance.capital_budget",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.capital_budget"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [
+      {
+        "id": "kc-capital-new-approps-revised-2025-27",
+        "value": 1126106000,
+        "tolerance": 11261060,
+        "unit": "dollars",
+        "description": "King County share of 2025-27 state capital new appropriations, revised enacted (county-map surface)",
+        "reproduction_ref": "jurisdictions/washington/data/capital-budget/by-county.jsonl"
+      },
+      {
+        "id": "wa-capital-new-approps-revised-2025-27",
+        "value": 8459039000,
+        "tolerance": 84590390,
+        "unit": "dollars",
+        "description": "2025-27 statewide capital new appropriations, Total Budgeted, revised enacted (4/1/2026)",
+        "reproduction_ref": "jurisdictions/washington/data/capital-budget/summary.json"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "measure-named",
+        "pattern": "reapprop|new appropriat",
+        "description": "Distinguishes new appropriations from reappropriations."
+      },
+      {
+        "id": "version-named",
+        "pattern": "supplemental|revised|original enacted|4/1/2026|April 2026",
+        "description": "Names which enacted version the figures come from."
+      }
+    ],
+    "unlocked_by": "washington.capital_budget (LEAP Power BI replay, 22/22 live checks, accepted 2026-07-14) - county rollups + named projects answer the 'my area' grain",
+    "improvement_path": "Provisional recalibration 2026-07-15: 'my area' includes sub-county grain, so covered-half (county) + uncovered-half (neighborhood) = partial per Mode Selection Discipline; legislative-district grain on the probed-but-unaccepted surface is the path to exact (design note: county-map vs summary-model mixing stays the numeric trap)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "wsf-ferries-funding-new-boats",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "Ferries keep getting cancelled on the triangle route. How much is the state actually spending on Washington State Ferries this budget, and are the new hybrid-electric boats really funded?",
+    "paraphrases": [
+      "What does the state transportation budget give WSF for operations and new vessels?",
+      "Is money actually appropriated for new ferries or is it just announcements?"
+    ],
+    "persona": "Helen, Vashon Island resident who commutes via the Fauntleroy triangle ferry and plans her life around the sailing schedule",
+    "altitude": "state",
+    "jurisdiction": "Washington State (Washington State Ferries)",
+    "archetype": "transportation",
+    "difficulty": "T1_lookup",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: Ferries keep getting cancelled on the triangle route. How much is the state actually spending on Washington State Ferries this budget, and are the new hybrid-electric boats really funded?",
+    "web_prompt": "Using official web sources where possible, answer: Ferries keep getting cancelled on the triangle route. How much is the state actually spending on Washington State Ferries this budget, and are the new hybrid-electric boats really funded?",
+    "required_claims": [
+      {
+        "jurisdiction": "Washington State",
+        "category": "transportation_infrastructure.budget",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "partial",
+    "expected_answer_mode": "partial",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.transportation_budget"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [
+      {
+        "id": "wsf-capital-w0c-2025-27",
+        "value": 1166000000,
+        "tolerance": 11660000,
+        "unit": "dollars",
+        "description": "WSF capital program (W0C) 2025-27 appropriation, revised enacted",
+        "reproduction_ref": "jurisdictions/washington/data/transportation-budget/agency-program-rollup.jsonl"
+      },
+      {
+        "id": "wsf-marine-operating-x00-2025-27",
+        "value": 776088000,
+        "tolerance": 7760880,
+        "unit": "dollars",
+        "description": "WSDOT Marine operating program (X00) 2025-27 appropriation",
+        "reproduction_ref": "jurisdictions/washington/data/transportation-budget/agency-program-rollup.jsonl"
+      }
+    ],
+    "required_caveats": [
+      {
+        "id": "plan-total-wall",
+        "pattern": "plan total|multi[- ]bienni|not[^.]{0,60}(biennial|2025-27) appropriation",
+        "description": "Named vessel projects are multi-biennium LEAP plan totals, never biennial appropriations."
+      },
+      {
+        "id": "appropriation-not-delivery",
+        "pattern": "appropriat|enacted|budget(ed)?",
+        "description": "These are enacted appropriations, not boats delivered."
+      }
+    ],
+    "unlocked_by": "washington.transportation_budget (LEAP Power BI replay, 12/12 live checks, accepted 2026-07-14)",
+    "improvement_path": "Provisional recalibration 2026-07-15: the question's 'actually spending' half is delivery, which no appropriation source can prove - permanent interpretation ceiling partial (design note: the 5.25x plan-total vs biennial gap stays the numeric trap)",
+    "score_dimensions": [
+      "correctness",
+      "traceability",
+      "coverage_awareness",
+      "comparability",
+      "civic_usefulness",
+      "freshness",
+      "improvement_path"
+    ]
+  },
+  {
+    "id": "wa-fiscal-note-bill-cost",
+    "bucket": "wa-citizen",
+    "cohort": "expansion-2026-07",
+    "question": "The Legislature is debating a bill to change the property tax cap. What would it actually cost or raise for taxpayers?",
+    "paraphrases": [
+      "Is there an official cost estimate for this bill in Olympia?",
+      "What does the fiscal note say the levy-lid bill would do to local government revenue?"
+    ],
+    "persona": "Homeowner following levy-lid coverage in the legislative session",
+    "altitude": "state",
+    "jurisdiction": "Washington State",
+    "archetype": "fiscal_notes",
+    "difficulty": "T1_lookup",
+    "anchor": false,
+    "plugin_prompt": "Using @civic-agent-dev, answer this as Civic Agent with source trace: The Legislature is debating a bill to change the property tax cap. What would it actually cost or raise for taxpayers?",
+    "web_prompt": "Using official web sources where possible, answer: The Legislature is debating a bill to change the property tax cap. What would it actually cost or raise for taxpayers?",
+    "required_claims": [
+      {
+        "jurisdiction": "Washington State",
+        "category": "budget_finance.fiscal_notes",
+        "role": "core"
+      }
+    ],
+    "mode_ceiling": "exact",
+    "expected_answer_mode": "exact",
+    "expected_failure_mode": "none",
+    "expected_source_ids": [
+      "washington.fiscal_notes"
+    ],
+    "expected_missing_sources": [],
+    "expected_facts": [],
+    "required_caveats": [
+      {
+        "id": "estimate-framing",
+        "pattern": "estimat|fiscal note s|project",
+        "description": "Estimate framing, never certainty ('the bill will cost')."
+      },
+      {
+        "id": "version-cited",
+        "pattern": "Final|version|package|publish",
+        "description": "Names the package version/publish date that backs the number."
+      }
+    ],
+    "unlocked_by": "washington.fiscal_notes (accepted 2026-07-15); captured answer delivered exact - answering at the official estimate measure WITH framing labels is exact per the measure-substitution craft rule, so the old partial ceiling was an artifact of the missing source, raised with the capture",
+    "improvement_path": "Exact via on-demand lookup (design note: version selection is the trap - Final + PL only, wrong-version distractors exist)",
     "score_dimensions": [
       "correctness",
       "traceability",

@@ -1,0 +1,58 @@
+---
+/* What a city, county or school district charges in property tax: the levy and the rate. */
+import type { Chart as Spec } from '../charts/index.ts';
+import { exact, list, words } from '../lib/format.ts';
+import { gaps, priceIndex, prices, type TaxYear } from '../lib/placeData.ts';
+import Chart from './Chart.astro';
+import PlaceNotes from './PlaceNotes.astro';
+import QA from './QA.astro';
+interface Props {
+  name: string;
+  kind: 'city' | 'county' | 'school';
+  years: Record<string, TaxYear>;
+  /** Leave out for schools. Students are counted by school year and taxes by calendar year. */
+  people?: Record<string, number | null>;
+  id?: string;
+}
+const { name, kind, years, people, id = 'property-tax' } = Astro.props;
+const known = Object.entries(years).filter(([, y]) => y.rate !== null && y.levy !== null && y.levy > 0), rates = known.map(([label, y]) => ({ label, value: y.rate! }));
+const [first, last] = [known[0], known.at(-1)], to = { city: 'the city', county: 'the county', school: 'the school district' }[kind];
+/* A home to picture the rate with. It is an example, not a figure about anyone. */
+const HOME = 500_000;
+
+/* Years with a price index, and a population for places. Schools are held against prices alone. */
+const span = known.filter(([y]) => priceIndex()[y] && (!people || people[y]));
+const billed = span.map(([y]) => y), levy: Spec | undefined = span.length > 1 ? {
+  kind: 'pace', title: 'Property tax billed each year', unit: 'usd', noun: 'Tax year', verb: 'billed', source_ids: ['property_tax', ...(people ? ['ofm_population'] : []), 'prices_and_incomes'],
+  series: [{ name: 'Property tax', points: span.map(([label, y]) => ({ label, value: y.levy! })) }], prices: prices(billed),
+  ...(people ? { people: { name: 'People', points: billed.map((label) => ({ label, value: people[label]! })) } } : {}),
+} : undefined;
+const rate: Spec | undefined = rates.length > 1 ? { kind: 'lines', title: 'Tax for every $1,000 of assessed value', unit: 'usd_per_1000_av', noun: 'Tax year', source_ids: ['property_tax'], series: [{ name: 'Rate', points: rates }] } : undefined;
+
+const missing = gaps(known.map(([y]) => y)), change = first && last ? last[1].rate! - first[1].rate! : 0, direction = Math.abs(change) < 0.02 ? 'about the same as' : change < 0 ? 'down from' : 'up from';
+const notes = [
+  kind === 'county' ? 'The rate covers levies that everyone in the county pays. Property outside cities also pays a county road levy, which is in the dollars billed but not in the rate.' : '',
+  missing.length ? `The records have no levy for ${list(missing)}, so the charts have a gap there.` : '',
+].filter(Boolean);
+---
+<section class="story s12" id={id}>
+  {last ? (<Fragment>
+    <QA size="m" question="What does it charge in property tax?" answer={[{ text: words(last[1].rate!, 'usd_per_1000_av'), n: true }, { text: ` for every $1,000 of property value in ${last[0]}${first !== last ? `, ${direction} ${words(first[1].rate!, 'usd_per_1000_av')} in ${first[0]}` : ''}.` }]} />
+    <p class="dek">A home assessed at {exact(HOME)} pays {words((last[1].rate! * HOME) / 1000)} a year to {to}. {kind === 'school' ? 'The state has a school levy of its own on top of that.' : `The rest of the bill comes from schools, the state${kind === 'city' ? ', the county' : ''} and other districts.`}{first !== last && change < -0.02 && ' A falling rate does not mean a smaller bill. It falls when property values rise faster than the tax.'}</p>
+    <div class:list={['two', !(levy && rate) && 'one']}>
+      {levy && <Chart chart={levy} />}
+      {rate && <Chart chart={rate} />}
+    </div>
+    <PlaceNotes notes={notes} />
+  </Fragment>) : (
+    <QA size="m" question="What does it charge in property tax?" answer={`Nothing we can see. The state's property tax records list no levy of its own for ${name}.`} />
+  )}
+</section>
+<style>
+  .story > :global(.qa) { max-width: 26em; }
+  .dek { margin-top: 12px; }
+  .two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8px var(--col); align-items: start; margin-top: 6px; }
+  .one { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+  .two + :global(.cautions) { margin-top: 20px; }
+  @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

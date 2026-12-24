@@ -1,0 +1,597 @@
+[
+  {
+    "code": "14400",
+    "ospi_code": "14400",
+    "duplicate_of": null,
+    "date": "2016-02-09",
+    "ospi_date": "2016-02-09",
+    "type": "M&O",
+    "detail": "",
+    "category": "2016-02-09 Maintenance and operations levy",
+    "result_status": "final",
+    "validation": null,
+    "amount": 752800,
+    "threshold": 50,
+    "yes_percent": 50.0,
+    "ospi_percent": 50.0,
+    "ospi_flag": "P",
+    "clears_share": false,
+    "passed": false,
+    "reason": "Returns show 205 yes and 205 no. A levy requires more yes votes than no votes.",
+    "returns": {
+      "no": 205,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20160209/export/20160209_AllCounties.csv",
+          "Grays Harbor",
+          "Sch Dist 400 - Oakville PROPOSITION 1 MAINTENANCE &amp; OPERATION REPLACEMENT LEVY",
+          198,
+          198
+        ],
+        [
+          "https://results.vote.wa.gov/results/20160209/export/20160209_AllCounties.csv",
+          "Lewis",
+          "Oakville School District #400 PROPOSITION 1 MAINTENANCE &amp; OPERATION REPLACEMENT LEVY",
+          7,
+          7
+        ]
+      ],
+      "yes": 205
+    },
+    "book": "history",
+    "rows": [
+      [
+        2051,
+        2017,
+        376400,
+        5000
+      ],
+      [
+        2052,
+        2018,
+        376400,
+        5000
+      ]
+    ],
+    "district": "Oakville School District"
+  },
+  {
+    "code": "17403",
+    "ospi_code": "17403",
+    "duplicate_of": null,
+    "date": "2012-04-17",
+    "ospi_date": "2012-04-17",
+    "type": "BO",
+    "detail": "",
+    "category": "2012-04-17 Bond $97,000,000",
+    "result_status": "provisional",
+    "validation": null,
+    "amount": 97000000,
+    "threshold": 60,
+    "yes_percent": 60.569864,
+    "ospi_percent": 59.49,
+    "ospi_flag": "F",
+    "clears_share": true,
+    "passed": true,
+    "reason": "Returns show 10,395 yes and 6,767 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "returns": {
+      "no": 6767,
+      "parts": [
+        [
+          "https://cdn.kingcounty.gov/-/media/king-county/depts/elections/results/2012/201204.pdf",
+          "King",
+          "Renton School District No. 403 Proposition No. 1",
+          10395,
+          6767
+        ]
+      ],
+      "yes": 10395
+    },
+    "book": "history",
+    "rows": [
+      [
+        2569,
+        2013,
+        97000000,
+        5949
+      ]
+    ],
+    "district": "Renton School District"
+  },
+  {
+    "code": "17403",
+    "ospi_code": "17403",
+    "duplicate_of": null,
+    "date": "2019-02-12",
+    "ospi_date": "2019-02-12",
+    "type": "BO",
+    "detail": "21 yrs",
+    "category": "2019-02-12 Bond (21 yrs) $249,600,000",
+    "result_status": "final",
+    "validation": {
+      "ballots": 17190,
+      "minimum": 18578,
+      "urls": [
+        "https://kingcounty.gov/en/dept/elections/results/2019/february-special",
+        "https://aqua.kingcounty.gov/elections/2019/feb-special/results.pdf"
+      ]
+    },
+    "amount": 249600000,
+    "threshold": 60,
+    "yes_percent": 62.649757,
+    "ospi_percent": 61.13,
+    "ospi_flag": "P",
+    "clears_share": true,
+    "passed": false,
+    "reason": "King County counted 17,190 ballots. The minimum was 18,578.",
+    "returns": {
+      "no": 6391,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20190212/export/20190212_AllCounties.csv",
+          "King",
+          "Renton School District No. 403 Proposition No. 1 Building for Excellence Bonds to Improve, Construct and Renovate School Facilities",
+          10720,
+          6391
+        ]
+      ],
+      "yes": 10720
+    },
+    "book": "history",
+    "rows": [
+      [
+        2579,
+        2020,
+        249600000,
+        6113
+      ]
+    ],
+    "district": "Renton School District"
+  },
+  {
+    "code": "17417",
+    "ospi_code": "17417",
+    "duplicate_of": null,
+    "date": "2022-02-08",
+    "ospi_date": "2022-02-08",
+    "type": "BO",
+    "detail": "21 yrs",
+    "category": "2022-02-08 Bond (21 yrs) $425,000,000",
+    "result_status": "provisional",
+    "validation": null,
+    "amount": 425000000,
+    "threshold": 60,
+    "yes_percent": 61.197117,
+    "ospi_percent": 59.93,
+    "ospi_flag": "F",
+    "clears_share": true,
+    "passed": true,
+    "reason": "Returns show 18,935 yes and 12,006 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "returns": {
+      "no": 12006,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20220208/export/20220208_AllCounties.csv",
+          "King",
+          "NORTHSHORE SCHOOL DISTRICT NO. 417 Proposition No. 2",
+          12480,
+          7614
+        ],
+        [
+          "https://results.vote.wa.gov/results/20220208/export/20220208_AllCounties.csv",
+          "Snohomish",
+          "NORTHSHORE SCHOOL DISTRICT NO. 417 Proposition No. 2",
+          6455,
+          4392
+        ]
+      ],
+      "yes": 18935
+    },
+    "book": "history",
+    "rows": [
+      [
+        3125,
+        2023,
+        425000000,
+        5993
+      ]
+    ],
+    "district": "Northshore School District"
+  },
+  {
+    "code": "18400",
+    "ospi_code": "18400",
+    "duplicate_of": null,
+    "date": "2024-02-13",
+    "ospi_date": "2024-02-13",
+    "type": "BO",
+    "detail": "20 yrs",
+    "category": "2024-02-13 Bond (20 yrs) $242,138,000",
+    "result_status": "final",
+    "validation": null,
+    "amount": 242138000,
+    "threshold": 60,
+    "yes_percent": 36.440371,
+    "ospi_percent": 36.44,
+    "ospi_flag": "P",
+    "clears_share": false,
+    "passed": false,
+    "reason": "Returns show 6,044 yes and 10,542 no. Bonds need at least 60%.",
+    "returns": {
+      "no": 10542,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20240213/export/20240213_AllCounties.csv",
+          "Kitsap",
+          "North Kitsap School District No. 400 Proposition No. 1",
+          6044,
+          10542
+        ]
+      ],
+      "yes": 6044
+    },
+    "book": "history",
+    "rows": [
+      [
+        3249,
+        2025,
+        242138000,
+        3644
+      ]
+    ],
+    "district": "North Kitsap School District"
+  },
+  {
+    "code": "19403",
+    "ospi_code": "19403",
+    "duplicate_of": null,
+    "date": "2026-02-10",
+    "ospi_date": "2026-02-10",
+    "type": "CP",
+    "detail": "",
+    "category": "2026-02-10 Capital levy",
+    "result_status": "final",
+    "validation": null,
+    "amount": 1600000,
+    "threshold": 50,
+    "yes_percent": 50.055006,
+    "ospi_percent": 50.06,
+    "ospi_flag": "F",
+    "clears_share": true,
+    "passed": true,
+    "reason": "Returns show 455 yes and 454 no. A levy requires more yes votes than no votes.",
+    "returns": {
+      "no": 454,
+      "parts": [
+        [
+          "https://results.votewa.gov/results/public/api/elections/kittitas-county-wa/20260210/data",
+          "kittitas-county-wa",
+          "Kittitas School District No. 403 Proposition No. 2",
+          455,
+          454
+        ]
+      ],
+      "yes": 455
+    },
+    "book": "history",
+    "rows": [
+      [
+        3478,
+        2027,
+        400000,
+        5006
+      ],
+      [
+        3479,
+        2028,
+        400000,
+        5006
+      ],
+      [
+        3480,
+        2029,
+        400000,
+        5006
+      ],
+      [
+        3481,
+        2030,
+        400000,
+        5006
+      ]
+    ],
+    "district": "Kittitas School District"
+  },
+  {
+    "code": "27003",
+    "ospi_code": "27003",
+    "duplicate_of": null,
+    "date": "2025-02-11",
+    "ospi_date": "2025-02-11",
+    "type": "BO",
+    "detail": "21 yrs",
+    "category": "2025-02-11 Bond (21 yrs) $800,000,000",
+    "result_status": "unresolved",
+    "validation": null,
+    "amount": 800000000,
+    "threshold": 60,
+    "yes_percent": 63.36112,
+    "ospi_percent": 63.36,
+    "ospi_flag": "P",
+    "clears_share": true,
+    "passed": null,
+    "reason": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "returns": {
+      "no": 9318,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20250211/export/20250211_AllCounties.csv",
+          "Pierce",
+          "PUYALLUP SCHOOL DISTRICT NO. 3 Special Election - Proposition No. 1",
+          16114,
+          9318
+        ]
+      ],
+      "yes": 16114
+    },
+    "book": "history",
+    "rows": [
+      [
+        4876,
+        2026,
+        800000000,
+        6336
+      ]
+    ],
+    "district": "Puyallup School District"
+  },
+  {
+    "code": "27003",
+    "ospi_code": "27003",
+    "duplicate_of": null,
+    "date": "2025-04-22",
+    "ospi_date": "2025-04-22",
+    "type": "BO",
+    "detail": "21 years",
+    "category": "2025-04-22 Bond (21 years) $800,000,000",
+    "result_status": "provisional",
+    "validation": null,
+    "amount": 800000000,
+    "threshold": 60,
+    "yes_percent": 60.918079,
+    "ospi_percent": 60.92,
+    "ospi_flag": "F",
+    "clears_share": true,
+    "passed": false,
+    "reason": "Above 60%. Turnout validation unconfirmed. OSPI reports an April failure after the same request in February. Exclude February from settled results.",
+    "returns": {
+      "no": 9527,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20250422/export/20250422_AllCounties.csv",
+          "Pierce",
+          "PUYALLUP SCHOOL DISTRICT NO. 3 Special Election - Proposition No. 1",
+          14850,
+          9527
+        ]
+      ],
+      "yes": 14850
+    },
+    "book": "history",
+    "rows": [
+      [
+        4877,
+        2026,
+        800000000,
+        6092
+      ]
+    ],
+    "district": "Puyallup School District"
+  },
+  {
+    "code": "30002",
+    "ospi_code": "30002",
+    "duplicate_of": null,
+    "date": "2011-11-08",
+    "ospi_date": "2011-11-08",
+    "type": "M&O",
+    "detail": "",
+    "category": "2011-11-08 Maintenance and operations levy",
+    "result_status": "final",
+    "validation": null,
+    "amount": 350000,
+    "threshold": 50,
+    "yes_percent": 47.435897,
+    "ospi_percent": 52.1,
+    "ospi_flag": "P",
+    "clears_share": false,
+    "passed": false,
+    "reason": "Returns show 148 yes and 164 no. A levy requires more yes votes than no votes.",
+    "returns": {
+      "no": 164,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20111108/export/20111108_Skamania.csv",
+          "Skamania",
+          "SKAMANIA SCHOOL PROPOSITION NO. 1 EDUCATIONAL PROGRAMS & OPERATIONS LEVY",
+          148,
+          164
+        ]
+      ],
+      "yes": 148
+    },
+    "book": "history",
+    "rows": [
+      [
+        5730,
+        2012,
+        175000,
+        5210
+      ],
+      [
+        5731,
+        2013,
+        175000,
+        5210
+      ]
+    ],
+    "district": "Skamania School District"
+  },
+  {
+    "code": "32414",
+    "ospi_code": "32414",
+    "duplicate_of": null,
+    "date": "2024-02-13",
+    "ospi_date": "2024-02-13",
+    "type": "BO",
+    "detail": "21 yrs",
+    "category": "2024-02-13 Bond (21 yrs) $62,000,000",
+    "result_status": "final",
+    "validation": null,
+    "amount": 62000000,
+    "threshold": 60,
+    "yes_percent": 49.449449,
+    "ospi_percent": 49.45,
+    "ospi_flag": "P",
+    "clears_share": false,
+    "passed": false,
+    "reason": "Returns show 1,976 yes and 2,020 no. Bonds need at least 60%.",
+    "returns": {
+      "no": 2020,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20240213/export/20240213_AllCounties.csv",
+          "Pend Oreille",
+          "DEER PARK SCHOOL DISTRICT Proposition No. 2",
+          3,
+          11
+        ],
+        [
+          "https://results.vote.wa.gov/results/20240213/export/20240213_AllCounties.csv",
+          "Spokane",
+          "DEER PARK SCHOOL DISTRICT Proposition No. 2",
+          1543,
+          1436
+        ],
+        [
+          "https://results.vote.wa.gov/results/20240213/export/20240213_AllCounties.csv",
+          "Stevens",
+          "DEER PARK SCHOOL DISTRICT Proposition No. 2",
+          430,
+          573
+        ]
+      ],
+      "yes": 1976
+    },
+    "book": "history",
+    "rows": [
+      [
+        6708,
+        2025,
+        62000000,
+        4945
+      ]
+    ],
+    "district": "Deer Park School District"
+  },
+  {
+    "code": "32414",
+    "ospi_code": "32414",
+    "duplicate_of": null,
+    "date": "2024-11-05",
+    "ospi_date": "2024-11-05",
+    "type": "BO",
+    "detail": "27 yrs",
+    "category": "2024-11-05 Bond (27 yrs) $55,100,000",
+    "result_status": "final",
+    "validation": null,
+    "amount": 55100000,
+    "threshold": 60,
+    "yes_percent": 51.841323,
+    "ospi_percent": 51.84,
+    "ospi_flag": "P",
+    "clears_share": false,
+    "passed": false,
+    "reason": "Returns show 4,012 yes and 3,727 no. Bonds need at least 60%.",
+    "returns": {
+      "no": 3727,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20241105/export/20241105_AllCounties.csv",
+          "Pend Oreille",
+          "DEER PARK SCHOOL DISTRICT Proposition No. 1",
+          30,
+          27
+        ],
+        [
+          "https://results.vote.wa.gov/results/20241105/export/20241105_AllCounties.csv",
+          "Spokane",
+          "DEER PARK SCHOOL DISTRICT Proposition No. 1",
+          3020,
+          2624
+        ],
+        [
+          "https://results.vote.wa.gov/results/20241105/export/20241105_AllCounties.csv",
+          "Stevens",
+          "DEER PARK SCHOOL DISTRICT Proposition No. 1",
+          962,
+          1076
+        ]
+      ],
+      "yes": 4012
+    },
+    "book": "history",
+    "rows": [
+      [
+        6712,
+        2025,
+        55100000,
+        5184
+      ]
+    ],
+    "district": "Deer Park School District"
+  },
+  {
+    "code": "37501",
+    "ospi_code": "37501",
+    "duplicate_of": null,
+    "date": "2022-02-08",
+    "ospi_date": "2022-02-08",
+    "type": "BO",
+    "detail": "20 yrs",
+    "category": "2022-02-08 Bond (20 yrs) $122,000,000",
+    "result_status": "provisional",
+    "validation": null,
+    "amount": 122000000,
+    "threshold": 60,
+    "yes_percent": 60.602194,
+    "ospi_percent": 59.29,
+    "ospi_flag": "F",
+    "clears_share": true,
+    "passed": true,
+    "reason": "Returns show 16,625 yes and 10,808 no. Bonds need at least 60%. Share cleared. Validation turnout has not been independently verified.",
+    "returns": {
+      "no": 10808,
+      "parts": [
+        [
+          "https://results.vote.wa.gov/results/20220208/export/20220208_AllCounties.csv",
+          "Whatcom",
+          "Bellingham School District 501 Proposition 2022-3 General Obligation Bonds - $122,000,000",
+          16625,
+          10808
+        ]
+      ],
+      "yes": 16625
+    },
+    "book": "history",
+    "rows": [
+      [
+        7524,
+        2023,
+        122000000,
+        5929
+      ]
+    ],
+    "district": "Bellingham School District"
+  }
+]

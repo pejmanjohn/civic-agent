@@ -1,0 +1,61 @@
+{
+  "government": "City of Seattle",
+  "report_fiscal_year": 2025,
+  "budget_period": "fiscal year 2025",
+  "decision_grade": true,
+  "basis": "Budgetary basis (not GAAP), in thousands of dollars. EXPENDITURES INCLUDE ENCUMBRANCES.",
+  "general_fund": {
+    "revenues": {
+      "original": 2114841.0,
+      "final": 2114841.0,
+      "change": 0.0,
+      "actual": 2407090.0,
+      "variance": 292249.0
+    },
+    "expenditures_and_encumbrances": {
+      "original": 2725337.0,
+      "final": 3154773.0,
+      "change": -429436.0,
+      "actual": 2652885.0,
+      "variance": -501888.0
+    },
+    "other_financing_sources_uses": {
+      "original": -60756.0,
+      "final": -42969.0,
+      "change": -17787.0,
+      "actual": -39173.0,
+      "variance": 3796.0
+    },
+    "net_change_in_fund_balance": {
+      "original": -671252.0,
+      "final": -1082901.0,
+      "change": 411649.0,
+      "actual": -284968.0,
+      "variance": 797933.0
+    },
+    "fund_balance_beginning": 1100169.0,
+    "non_budgetary_items": 352273.0,
+    "fund_balance_ending": 1167474.0
+  },
+  "units": "thousands",
+  "validations": {
+    "revenue_variance_recomputes": true,
+    "expenditure_variance_recomputes": true,
+    "change_column_is_original_minus_final": true,
+    "net_change_cross_foots": true,
+    "fund_balance_rolls_forward": true
+  },
+  "provenance": {
+    "landing_page": "https://www.seattle.gov/city-finance/financial-and-audit-reports/annual-financial-reports/annual-comprehensive-financial-report",
+    "pdf_sha256": "483e5cf89d457712f519fa479a09a461d4f36607fb019a5c1f7a6d707892fb05",
+    "pdf_pages_c1": [
+      168,
+      169,
+      170,
+      171,
+      172,
+      173
+    ],
+    "extraction": "pdftotext -layout + C-1 header regex + label parse"
+  }
+}

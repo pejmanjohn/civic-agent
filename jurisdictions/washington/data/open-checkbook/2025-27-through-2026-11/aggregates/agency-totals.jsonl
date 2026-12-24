@@ -1,0 +1,723 @@
+{"agency_code": "107", "amount": 15288836175.2, "biennium": "2013-15", "name": "Health Care Authority", "payment_rows": 108943}
+{"agency_code": "300", "amount": 6706202715.21, "biennium": "2013-15", "name": "Social and Health Services", "payment_rows": 829569}
+{"agency_code": "405", "amount": 3898103808.05, "biennium": "2013-15", "name": "Transportation", "payment_rows": 59697}
+{"agency_code": "103", "amount": 1127529412.64, "biennium": "2013-15", "name": "Commerce", "payment_rows": 16908}
+{"agency_code": "350", "amount": 1016320553.9399999, "biennium": "2013-15", "name": "Public Schools", "payment_rows": 34991}
+{"agency_code": "461", "amount": 633088697.31, "biennium": "2013-15", "name": "Ecology", "payment_rows": 28926}
+{"agency_code": "303", "amount": 632339652.33, "biennium": "2013-15", "name": "Health", "payment_rows": 31383}
+{"agency_code": "310", "amount": 599329938.12, "biennium": "2013-15", "name": "Corrections", "payment_rows": 37551}
+{"agency_code": "357", "amount": 432884926.06, "biennium": "2013-15", "name": "Early Learning", "payment_rows": 7302}
+{"agency_code": "179", "amount": 368759210.27, "biennium": "2013-15", "name": "Enterprise Services", "payment_rows": 12799}
+{"agency_code": "490", "amount": 276242584.81, "biennium": "2013-15", "name": "Natural Resources", "payment_rows": 28133}
+{"agency_code": "477", "amount": 226793448.51, "biennium": "2013-15", "name": "Fish and Wildlife", "payment_rows": 42158}
+{"agency_code": "245", "amount": 215790103.43, "biennium": "2013-15", "name": "Military Department", "payment_rows": 10005}
+{"agency_code": "235", "amount": 213600569.46, "biennium": "2013-15", "name": "Labor and Industries", "payment_rows": 38149}
+{"agency_code": "467", "amount": 194160705.98, "biennium": "2013-15", "name": "Rec and Conservation Funding Board", "payment_rows": 4469}
+{"agency_code": "163", "amount": 185060598.96, "biennium": "2013-15", "name": "Consolidated Technology Services", "payment_rows": 3702}
+{"agency_code": "225", "amount": 182046786.92, "biennium": "2013-15", "name": "State Patrol", "payment_rows": 25012}
+{"agency_code": "407", "amount": 181571335.49, "biennium": "2013-15", "name": "Transportation Improvement Board", "payment_rows": 2492}
+{"agency_code": "540", "amount": 146902899.58, "biennium": "2013-15", "name": "Employment Security Department", "payment_rows": 17632}
+{"agency_code": "105", "amount": 121142600.12, "biennium": "2013-15", "name": "Financial Management", "payment_rows": 5396}
+{"agency_code": "240", "amount": 120852702.27, "biennium": "2013-15", "name": "Licensing", "payment_rows": 14151}
+{"agency_code": "465", "amount": 84736871.37, "biennium": "2013-15", "name": "State Parks and Recreation Comm", "payment_rows": 13625}
+{"agency_code": "340", "amount": 77046099.65, "biennium": "2013-15", "name": "Council for Higher Education", "payment_rows": 5448}
+{"agency_code": "055", "amount": 74096420.32, "biennium": "2013-15", "name": "Administrative Office of the Courts", "payment_rows": 14345}
+{"agency_code": "056", "amount": 64438178.57, "biennium": "2013-15", "name": "Public Defense", "payment_rows": 8517}
+{"agency_code": "495", "amount": 60753114.12, "biennium": "2013-15", "name": "Agriculture", "payment_rows": 20577}
+{"agency_code": "140", "amount": 58972593.16, "biennium": "2013-15", "name": "Revenue", "payment_rows": 18496}
+{"agency_code": "100", "amount": 54547256.18, "biennium": "2013-15", "name": "Attorney General", "payment_rows": 15416}
+{"agency_code": "354", "amount": 43437112.02, "biennium": "2013-15", "name": "Workforce Trng & Educ Coord Board", "payment_rows": 1378}
+{"agency_code": "228", "amount": 41986466.87, "biennium": "2013-15", "name": "Traffic Safety Commission", "payment_rows": 4611}
+{"agency_code": "406", "amount": 41538800.66, "biennium": "2013-15", "name": "County Road Administration Board", "payment_rows": 1274}
+{"agency_code": "305", "amount": 39385747.4, "biennium": "2013-15", "name": "Veterans' Affairs", "payment_rows": 8693}
+{"agency_code": "227", "amount": 39320785.44, "biennium": "2013-15", "name": "Criminal Justice Training Cmsn", "payment_rows": 5197}
+{"agency_code": "085", "amount": 36225168.74, "biennium": "2013-15", "name": "Secretary of State", "payment_rows": 5206}
+{"agency_code": "471", "amount": 26078149.36, "biennium": "2013-15", "name": "Conservation Commission", "payment_rows": 2403}
+{"agency_code": "057", "amount": 24182345.21, "biennium": "2013-15", "name": "Civil Legal Aid", "payment_rows": 467}
+{"agency_code": "215", "amount": 21731663.9, "biennium": "2013-15", "name": "Utilities and Transportation Cmsn", "payment_rows": 3475}
+{"agency_code": "195", "amount": 21724468.32, "biennium": "2013-15", "name": "Liquor Control Board", "payment_rows": 4226}
+{"agency_code": "124", "amount": 18113287.16, "biennium": "2013-15", "name": "Retirement Systems", "payment_rows": 2757}
+{"agency_code": "462", "amount": 17745840.26, "biennium": "2013-15", "name": "Pollution Liability Insurance Prog", "payment_rows": 717}
+{"agency_code": "095", "amount": 15805192.44, "biennium": "2013-15", "name": "Auditor", "payment_rows": 9216}
+{"agency_code": "478", "amount": 15167377.87, "biennium": "2013-15", "name": "Puget Sound Partnership", "payment_rows": 2487}
+{"agency_code": "315", "amount": 15073796.82, "biennium": "2013-15", "name": "Services for the Blind", "payment_rows": 6803}
+{"agency_code": "102", "amount": 14474251.71, "biennium": "2013-15", "name": "Financial Institutions", "payment_rows": 7406}
+{"agency_code": "411", "amount": 13655448.04, "biennium": "2013-15", "name": "Freight Mobility Strategic Investmt", "payment_rows": 487}
+{"agency_code": "160", "amount": 13312807.27, "biennium": "2013-15", "name": "Insurance Commissioner", "payment_rows": 4996}
+{"agency_code": "190", "amount": 11653870.31, "biennium": "2013-15", "name": "Industrial Insurance Appeals", "payment_rows": 4838}
+{"agency_code": "390", "amount": 10576709.55, "biennium": "2013-15", "name": "Historical Society", "payment_rows": 1132}
+{"agency_code": "126", "amount": 9108927.19, "biennium": "2013-15", "name": "State Investment Board", "payment_rows": 3340}
+{"agency_code": "038", "amount": 8804716.67, "biennium": "2013-15", "name": "Joint Legislative Systems Committee", "payment_rows": 1609}
+{"agency_code": "011", "amount": 8053387.43, "biennium": "2013-15", "name": "House of Representatives", "payment_rows": 6972}
+{"agency_code": "110", "amount": 7682916.49, "biennium": "2013-15", "name": "Administrative Hearings", "payment_rows": 3072}
+{"agency_code": "117", "amount": 6437979.6, "biennium": "2013-15", "name": "Gambling Commission", "payment_rows": 3662}
+{"agency_code": "012", "amount": 6353440.7, "biennium": "2013-15", "name": "Senate", "payment_rows": 3987}
+{"agency_code": "116", "amount": 6225523.15, "biennium": "2013-15", "name": "Lottery Commission", "payment_rows": 2185}
+{"agency_code": "075", "amount": 5905319.57, "biennium": "2013-15", "name": "Governor", "payment_rows": 1816}
+{"agency_code": "048", "amount": 5653186.14, "biennium": "2013-15", "name": "Court of Appeals", "payment_rows": 1443}
+{"agency_code": "353", "amount": 5261304.63, "biennium": "2013-15", "name": "Childhood Deafness & Hearing Loss", "payment_rows": 2268}
+{"agency_code": "387", "amount": 4932315.99, "biennium": "2013-15", "name": "Arts Commission", "payment_rows": 1966}
+{"agency_code": "355", "amount": 4840901.71, "biennium": "2013-15", "name": "Archaeology & Historic Preservation", "payment_rows": 1155}
+{"agency_code": "090", "amount": 4205281.85, "biennium": "2013-15", "name": "Treasurer", "payment_rows": 1727}
+{"agency_code": "351", "amount": 4012040.8, "biennium": "2013-15", "name": "School for the Blind", "payment_rows": 2549}
+{"agency_code": "010", "amount": 3147768.6, "biennium": "2013-15", "name": "Bond Retirement and Interest", "payment_rows": 252}
+{"agency_code": "185", "amount": 2709683.83, "biennium": "2013-15", "name": "Horse Racing Commission", "payment_rows": 1601}
+{"agency_code": "135", "amount": 2612497.8, "biennium": "2013-15", "name": "Innovate Washington", "payment_rows": 232}
+{"agency_code": "014", "amount": 2282020.19, "biennium": "2013-15", "name": "Joint Leg Audit & Review Committee", "payment_rows": 879}
+{"agency_code": "275", "amount": 2100039.18, "biennium": "2013-15", "name": "Public Employment Relations Cmsn", "payment_rows": 1804}
+{"agency_code": "410", "amount": 2090772.1, "biennium": "2013-15", "name": "Transportation Commission", "payment_rows": 872}
+{"agency_code": "037", "amount": 1919120.07, "biennium": "2013-15", "name": "Legislative Support Svcs", "payment_rows": 1549}
+{"agency_code": "046", "amount": 1830652.63, "biennium": "2013-15", "name": "Law Library", "payment_rows": 703}
+{"agency_code": "045", "amount": 1458350.95, "biennium": "2013-15", "name": "Supreme Court", "payment_rows": 970}
+{"agency_code": "147", "amount": 1390359.85, "biennium": "2013-15", "name": "Minority & Women's Business Enterp", "payment_rows": 853}
+{"agency_code": "120", "amount": 1360310.6300000001, "biennium": "2013-15", "name": "Human Rights Commission", "payment_rows": 1173}
+{"agency_code": "076", "amount": 1318000.0, "biennium": "2013-15", "name": "Special Approps to the Governor", "payment_rows": 5}
+{"agency_code": "205", "amount": 1312796.19, "biennium": "2013-15", "name": "Pilotage Commissioners", "payment_rows": 707}
+{"agency_code": "082", "amount": 1258965.96, "biennium": "2013-15", "name": "Public Disclosure Commission", "payment_rows": 644}
+{"agency_code": "040", "amount": 1114062.3, "biennium": "2013-15", "name": "Statute Law Committee", "payment_rows": 635}
+{"agency_code": "395", "amount": 957347.16, "biennium": "2013-15", "name": "Eastern WA State Historical Society", "payment_rows": 177}
+{"agency_code": "165", "amount": 955992.44, "biennium": "2013-15", "name": "Accountancy", "payment_rows": 964}
+{"agency_code": "020", "amount": 896145.48, "biennium": "2013-15", "name": "LEAP Committee", "payment_rows": 534}
+{"agency_code": "468", "amount": 860442.75, "biennium": "2013-15", "name": "Environ & Land Use Hearings Office", "payment_rows": 999}
+{"agency_code": "341", "amount": 805679.17, "biennium": "2013-15", "name": "LEOFF 2 Retirement Board", "payment_rows": 971}
+{"agency_code": "035", "amount": 789489.16, "biennium": "2013-15", "name": "Actuary", "payment_rows": 576}
+{"agency_code": "460", "amount": 709586.21, "biennium": "2013-15", "name": "Columbia River Gorge Commission", "payment_rows": 930}
+{"agency_code": "707", "amount": 665360.3099999999, "biennium": "2013-15", "name": "Sundry Claims", "payment_rows": 22}
+{"agency_code": "013", "amount": 655099.02, "biennium": "2013-15", "name": "Joint Transportation Committee", "payment_rows": 719}
+{"agency_code": "101", "amount": 527088.36, "biennium": "2013-15", "name": "Caseload Forecast Council", "payment_rows": 503}
+{"agency_code": "050", "amount": 380316.8, "biennium": "2013-15", "name": "Judicial Conduct", "payment_rows": 833}
+{"agency_code": "142", "amount": 314435.97, "biennium": "2013-15", "name": "Tax Appeals", "payment_rows": 373}
+{"agency_code": "220", "amount": 293746.72, "biennium": "2013-15", "name": "Volunteer Firefighters", "payment_rows": 530}
+{"agency_code": "080", "amount": 247846.07, "biennium": "2013-15", "name": "Lieutenant Governor", "payment_rows": 471}
+{"agency_code": "104", "amount": 233677.32, "biennium": "2013-15", "name": "Economic & Revenue Forecast Council", "payment_rows": 398}
+{"agency_code": "118", "amount": 230615.64, "biennium": "2013-15", "name": "Hispanic Affairs", "payment_rows": 646}
+{"agency_code": "167", "amount": 210710.52000000002, "biennium": "2013-15", "name": "Forensic Investigations Council", "payment_rows": 92}
+{"agency_code": "086", "amount": 184257.7, "biennium": "2013-15", "name": "Indian Affairs", "payment_rows": 500}
+{"agency_code": "119", "amount": 131465.97, "biennium": "2013-15", "name": "African American Affairs", "payment_rows": 463}
+{"agency_code": "087", "amount": 103269.16, "biennium": "2013-15", "name": "Asian Pacific American Affairs", "payment_rows": 457}
+{"agency_code": "099", "amount": 78838.39, "biennium": "2013-15", "name": "Salaries for Elected Officials", "payment_rows": 494}
+{"agency_code": "091", "amount": 35.0, "biennium": "2013-15", "name": "Redistricting Commission", "payment_rows": 1}
+{"agency_code": "107", "amount": 18040629431.59, "biennium": "2015-17", "name": "Health Care Authority", "payment_rows": 100829}
+{"agency_code": "300", "amount": 8768867694.14, "biennium": "2015-17", "name": "Social and Health Services", "payment_rows": 651226}
+{"agency_code": "405", "amount": 3525531718.8, "biennium": "2015-17", "name": "Transportation", "payment_rows": 59984}
+{"agency_code": "103", "amount": 933347928.38, "biennium": "2015-17", "name": "Commerce", "payment_rows": 17324}
+{"agency_code": "350", "amount": 810604078.62, "biennium": "2015-17", "name": "Public Schools", "payment_rows": 33478}
+{"agency_code": "461", "amount": 787422733.93, "biennium": "2015-17", "name": "Ecology", "payment_rows": 27599}
+{"agency_code": "310", "amount": 693755343.43, "biennium": "2015-17", "name": "Corrections", "payment_rows": 42531}
+{"agency_code": "303", "amount": 629755820.22, "biennium": "2015-17", "name": "Health", "payment_rows": 34897}
+{"agency_code": "357", "amount": 506603324.55, "biennium": "2015-17", "name": "Early Learning", "payment_rows": 15932}
+{"agency_code": "179", "amount": 304534124.54, "biennium": "2015-17", "name": "Enterprise Services", "payment_rows": 13352}
+{"agency_code": "490", "amount": 299893539.89, "biennium": "2015-17", "name": "Natural Resources", "payment_rows": 30464}
+{"agency_code": "467", "amount": 257646399.04, "biennium": "2015-17", "name": "Rec and Conservation Funding Board", "payment_rows": 4917}
+{"agency_code": "245", "amount": 251960989.83, "biennium": "2015-17", "name": "Military Department", "payment_rows": 9330}
+{"agency_code": "477", "amount": 227279264.07, "biennium": "2015-17", "name": "Fish and Wildlife", "payment_rows": 40014}
+{"agency_code": "235", "amount": 219172742.54, "biennium": "2015-17", "name": "Labor and Industries", "payment_rows": 36376}
+{"agency_code": "407", "amount": 199156632.59, "biennium": "2015-17", "name": "Transportation Improvement Board", "payment_rows": 2561}
+{"agency_code": "225", "amount": 194931883.39, "biennium": "2015-17", "name": "State Patrol", "payment_rows": 25514}
+{"agency_code": "163", "amount": 173679614.72, "biennium": "2015-17", "name": "Consolidated Technology Services", "payment_rows": 4948}
+{"agency_code": "540", "amount": 163007656.15, "biennium": "2015-17", "name": "Employment Security Department", "payment_rows": 18546}
+{"agency_code": "240", "amount": 151040131.25, "biennium": "2015-17", "name": "Licensing", "payment_rows": 15332}
+{"agency_code": "105", "amount": 116820441.29, "biennium": "2015-17", "name": "Financial Management", "payment_rows": 5139}
+{"agency_code": "465", "amount": 111991512.5, "biennium": "2015-17", "name": "State Parks and Recreation Comm", "payment_rows": 14128}
+{"agency_code": "140", "amount": 90857649.65, "biennium": "2015-17", "name": "Revenue", "payment_rows": 18189}
+{"agency_code": "305", "amount": 80612639.14, "biennium": "2015-17", "name": "Veterans' Affairs", "payment_rows": 9421}
+{"agency_code": "340", "amount": 74896226.73, "biennium": "2015-17", "name": "Council for Higher Education", "payment_rows": 4898}
+{"agency_code": "495", "amount": 72871592.52, "biennium": "2015-17", "name": "Agriculture", "payment_rows": 22157}
+{"agency_code": "56", "amount": 64198646.72, "biennium": "2015-17", "name": "Public Defense", "payment_rows": 8030}
+{"agency_code": "55", "amount": 61036456.59, "biennium": "2015-17", "name": "Administrative Office of the Courts", "payment_rows": 12811}
+{"agency_code": "100", "amount": 55650944.83, "biennium": "2015-17", "name": "Attorney General", "payment_rows": 16659}
+{"agency_code": "227", "amount": 46397849.71, "biennium": "2015-17", "name": "Criminal Justice Training Cmsn", "payment_rows": 5819}
+{"agency_code": "406", "amount": 39915613.97, "biennium": "2015-17", "name": "County Road Administration Board", "payment_rows": 1260}
+{"agency_code": "354", "amount": 37578204.06, "biennium": "2015-17", "name": "Workforce Trng & Educ Coord Board", "payment_rows": 1482}
+{"agency_code": "471", "amount": 37468850.38, "biennium": "2015-17", "name": "Conservation Commission", "payment_rows": 2595}
+{"agency_code": "85", "amount": 36499613.05, "biennium": "2015-17", "name": "Secretary of State", "payment_rows": 4559}
+{"agency_code": "215", "amount": 29281814.36, "biennium": "2015-17", "name": "Utilities and Transportation Cmsn", "payment_rows": 3736}
+{"agency_code": "462", "amount": 27641567.88, "biennium": "2015-17", "name": "Pollution Liability Insurance Prog", "payment_rows": 903}
+{"agency_code": "124", "amount": 26297761.07, "biennium": "2015-17", "name": "Retirement Systems", "payment_rows": 2707}
+{"agency_code": "57", "amount": 24972735.7, "biennium": "2015-17", "name": "Civil Legal Aid", "payment_rows": 1098}
+{"agency_code": "195", "amount": 24800079.53, "biennium": "2015-17", "name": "Liquor Control Board", "payment_rows": 4598}
+{"agency_code": "228", "amount": 20144564.93, "biennium": "2015-17", "name": "Traffic Safety Commission", "payment_rows": 5107}
+{"agency_code": "055", "amount": 16076001.36, "biennium": "2015-17", "name": "Administrative Office of the Courts", "payment_rows": 2009}
+{"agency_code": "102", "amount": 15993232.81, "biennium": "2015-17", "name": "Financial Institutions", "payment_rows": 7780}
+{"agency_code": "160", "amount": 15633183.58, "biennium": "2015-17", "name": "Insurance Commissioner", "payment_rows": 5076}
+{"agency_code": "95", "amount": 15094433.68, "biennium": "2015-17", "name": "Auditor", "payment_rows": 9413}
+{"agency_code": "390", "amount": 14723330.05, "biennium": "2015-17", "name": "Historical Society", "payment_rows": 1708}
+{"agency_code": "315", "amount": 14684775.86, "biennium": "2015-17", "name": "Services for the Blind", "payment_rows": 5884}
+{"agency_code": "085", "amount": 12185560.16, "biennium": "2015-17", "name": "Secretary of State", "payment_rows": 802}
+{"agency_code": "190", "amount": 11259237.53, "biennium": "2015-17", "name": "Industrial Insurance Appeals", "payment_rows": 4745}
+{"agency_code": "478", "amount": 10902655.82, "biennium": "2015-17", "name": "Puget Sound Partnership", "payment_rows": 2167}
+{"agency_code": "126", "amount": 10503679.64, "biennium": "2015-17", "name": "State Investment Board", "payment_rows": 3509}
+{"agency_code": "411", "amount": 10222426.52, "biennium": "2015-17", "name": "Freight Mobility Strategic Investmt", "payment_rows": 514}
+{"agency_code": "056", "amount": 8617262.24, "biennium": "2015-17", "name": "Public Defense", "payment_rows": 1149}
+{"agency_code": "116", "amount": 7342980.23, "biennium": "2015-17", "name": "Lottery Commission", "payment_rows": 2221}
+{"agency_code": "38", "amount": 7117148.68, "biennium": "2015-17", "name": "Joint Legislative Systems Committee", "payment_rows": 1384}
+{"agency_code": "355", "amount": 6912388.7700000005, "biennium": "2015-17", "name": "Archaeology & Historic Preservation", "payment_rows": 1147}
+{"agency_code": "11", "amount": 6874601.66, "biennium": "2015-17", "name": "House of Representatives", "payment_rows": 6043}
+{"agency_code": "117", "amount": 6850169.39, "biennium": "2015-17", "name": "Gambling Commission", "payment_rows": 3371}
+{"agency_code": "353", "amount": 6008165.12, "biennium": "2015-17", "name": "Childhood Deafness & Hearing Loss", "payment_rows": 2634}
+{"agency_code": "110", "amount": 5999029.33, "biennium": "2015-17", "name": "Administrative Hearings", "payment_rows": 2628}
+{"agency_code": "387", "amount": 5201949.78, "biennium": "2015-17", "name": "Arts Commission", "payment_rows": 2033}
+{"agency_code": "48", "amount": 5122594.34, "biennium": "2015-17", "name": "Court of Appeals", "payment_rows": 1348}
+{"agency_code": "057", "amount": 4896103.34, "biennium": "2015-17", "name": "Civil Legal Aid", "payment_rows": 164}
+{"agency_code": "12", "amount": 4482789.15, "biennium": "2015-17", "name": "Senate", "payment_rows": 3757}
+{"agency_code": "395", "amount": 3988207.75, "biennium": "2015-17", "name": "Eastern WA State Historical Society", "payment_rows": 1315}
+{"agency_code": "351", "amount": 3977171.34, "biennium": "2015-17", "name": "School for the Blind", "payment_rows": 2510}
+{"agency_code": "707", "amount": 3410705.0, "biennium": "2015-17", "name": "Sundry Claims", "payment_rows": 47}
+{"agency_code": "90", "amount": 3336184.04, "biennium": "2015-17", "name": "Treasurer", "payment_rows": 1540}
+{"agency_code": "185", "amount": 2786396.96, "biennium": "2015-17", "name": "Horse Racing Commission", "payment_rows": 1642}
+{"agency_code": "75", "amount": 2740661.36, "biennium": "2015-17", "name": "Governor", "payment_rows": 1600}
+{"agency_code": "038", "amount": 2662809.5, "biennium": "2015-17", "name": "Joint Legislative Systems Committee", "payment_rows": 218}
+{"agency_code": "275", "amount": 2599492.81, "biennium": "2015-17", "name": "Public Employment Relations Cmsn", "payment_rows": 1883}
+{"agency_code": "095", "amount": 2592539.7399999998, "biennium": "2015-17", "name": "Auditor", "payment_rows": 1202}
+{"agency_code": "012", "amount": 2207846.72, "biennium": "2015-17", "name": "Senate", "payment_rows": 551}
+{"agency_code": "10", "amount": 2109624.65, "biennium": "2015-17", "name": "Bond Retirement and Interest", "payment_rows": 157}
+{"agency_code": "37", "amount": 1952361.61, "biennium": "2015-17", "name": "Legislative Support Svcs", "payment_rows": 1363}
+{"agency_code": "075", "amount": 1590055.72, "biennium": "2015-17", "name": "Governor", "payment_rows": 234}
+{"agency_code": "46", "amount": 1579818.2, "biennium": "2015-17", "name": "Law Library", "payment_rows": 679}
+{"agency_code": "205", "amount": 1566603.97, "biennium": "2015-17", "name": "Pilotage Commissioners", "payment_rows": 724}
+{"agency_code": "82", "amount": 1548494.56, "biennium": "2015-17", "name": "Public Disclosure Commission", "payment_rows": 715}
+{"agency_code": "147", "amount": 1461038.23, "biennium": "2015-17", "name": "Minority & Women's Business Enterp", "payment_rows": 864}
+{"agency_code": "120", "amount": 1381992.61, "biennium": "2015-17", "name": "Human Rights Commission", "payment_rows": 1315}
+{"agency_code": "45", "amount": 1343571.89, "biennium": "2015-17", "name": "Supreme Court", "payment_rows": 906}
+{"agency_code": "011", "amount": 1310354.25, "biennium": "2015-17", "name": "House of Representatives", "payment_rows": 763}
+{"agency_code": "13", "amount": 1242407.99, "biennium": "2015-17", "name": "Joint Transportation Committee", "payment_rows": 548}
+{"agency_code": "410", "amount": 1121776.88, "biennium": "2015-17", "name": "Transportation Commission", "payment_rows": 872}
+{"agency_code": "14", "amount": 999036.86, "biennium": "2015-17", "name": "Joint Leg Audit & Review Committee", "payment_rows": 818}
+{"agency_code": "048", "amount": 936728.67, "biennium": "2015-17", "name": "Court of Appeals", "payment_rows": 205}
+{"agency_code": "35", "amount": 932906.49, "biennium": "2015-17", "name": "Actuary", "payment_rows": 563}
+{"agency_code": "090", "amount": 921375.37, "biennium": "2015-17", "name": "Treasurer", "payment_rows": 236}
+{"agency_code": "165", "amount": 896159.45, "biennium": "2015-17", "name": "Accountancy", "payment_rows": 1054}
+{"agency_code": "037", "amount": 853510.49, "biennium": "2015-17", "name": "Legislative Support Svcs", "payment_rows": 167}
+{"agency_code": "341", "amount": 847566.51, "biennium": "2015-17", "name": "LEOFF 2 Retirement Board", "payment_rows": 943}
+{"agency_code": "20", "amount": 840437.49, "biennium": "2015-17", "name": "LEAP Committee", "payment_rows": 483}
+{"agency_code": "468", "amount": 804914.81, "biennium": "2015-17", "name": "Environ & Land Use Hearings Office", "payment_rows": 962}
+{"agency_code": "40", "amount": 800917.43, "biennium": "2015-17", "name": "Statute Law Committee", "payment_rows": 595}
+{"agency_code": "460", "amount": 709031.17, "biennium": "2015-17", "name": "Columbia River Gorge Commission", "payment_rows": 893}
+{"agency_code": "101", "amount": 676807.34, "biennium": "2015-17", "name": "Caseload Forecast Council", "payment_rows": 533}
+{"agency_code": "076", "amount": 400000.0, "biennium": "2015-17", "name": "Special Approps to the Governor", "payment_rows": 2}
+{"agency_code": "035", "amount": 377989.43, "biennium": "2015-17", "name": "Actuary", "payment_rows": 66}
+{"agency_code": "142", "amount": 376290.87, "biennium": "2015-17", "name": "Tax Appeals", "payment_rows": 460}
+{"agency_code": "50", "amount": 370803.7, "biennium": "2015-17", "name": "Judicial Conduct", "payment_rows": 704}
+{"agency_code": "045", "amount": 369843.3, "biennium": "2015-17", "name": "Supreme Court", "payment_rows": 177}
+{"agency_code": "046", "amount": 333929.81, "biennium": "2015-17", "name": "Law Library", "payment_rows": 105}
+{"agency_code": "010", "amount": 321240.4, "biennium": "2015-17", "name": "Bond Retirement and Interest", "payment_rows": 29}
+{"agency_code": "104", "amount": 318374.55, "biennium": "2015-17", "name": "Economic & Revenue Forecast Council", "payment_rows": 485}
+{"agency_code": "014", "amount": 293430.84, "biennium": "2015-17", "name": "Joint Leg Audit & Review Committee", "payment_rows": 116}
+{"agency_code": "80", "amount": 288747.66, "biennium": "2015-17", "name": "Lieutenant Governor", "payment_rows": 465}
+{"agency_code": "220", "amount": 273811.77, "biennium": "2015-17", "name": "Volunteer Firefighters", "payment_rows": 625}
+{"agency_code": "118", "amount": 246186.79, "biennium": "2015-17", "name": "Hispanic Affairs", "payment_rows": 749}
+{"agency_code": "76", "amount": 246000.0, "biennium": "2015-17", "name": "Special Approps to the Governor", "payment_rows": 1}
+{"agency_code": "167", "amount": 232296.8, "biennium": "2015-17", "name": "Forensic Investigations Council", "payment_rows": 108}
+{"agency_code": "040", "amount": 228951.6, "biennium": "2015-17", "name": "Statute Law Committee", "payment_rows": 100}
+{"agency_code": "082", "amount": 200082.81, "biennium": "2015-17", "name": "Public Disclosure Commission", "payment_rows": 113}
+{"agency_code": "86", "amount": 196251.25, "biennium": "2015-17", "name": "Indian Affairs", "payment_rows": 493}
+{"agency_code": "020", "amount": 141713.26, "biennium": "2015-17", "name": "LEAP Committee", "payment_rows": 70}
+{"agency_code": "119", "amount": 126079.38, "biennium": "2015-17", "name": "African American Affairs", "payment_rows": 517}
+{"agency_code": "87", "amount": 86079.55, "biennium": "2015-17", "name": "Asian Pacific American Affairs", "payment_rows": 488}
+{"agency_code": "050", "amount": 67531.39, "biennium": "2015-17", "name": "Judicial Conduct", "payment_rows": 81}
+{"agency_code": "99", "amount": 62816.2, "biennium": "2015-17", "name": "Salaries for Elected Officials", "payment_rows": 423}
+{"agency_code": "013", "amount": 59596.05, "biennium": "2015-17", "name": "Joint Transportation Committee", "payment_rows": 89}
+{"agency_code": "086", "amount": 39832.61, "biennium": "2015-17", "name": "Indian Affairs", "payment_rows": 75}
+{"agency_code": "080", "amount": 38246.27, "biennium": "2015-17", "name": "Lieutenant Governor", "payment_rows": 73}
+{"agency_code": "087", "amount": 17184.17, "biennium": "2015-17", "name": "Asian Pacific American Affairs", "payment_rows": 76}
+{"agency_code": "099", "amount": 16478.329999999998, "biennium": "2015-17", "name": "Salaries for Elected Officials", "payment_rows": 70}
+{"agency_code": "107", "amount": 19941481402.59, "biennium": "2017-19", "name": "Health Care Authority", "payment_rows": 94984}
+{"agency_code": "300", "amount": 9719439985.1, "biennium": "2017-19", "name": "Social and Health Services", "payment_rows": 373060}
+{"agency_code": "405", "amount": 3464652145.1, "biennium": "2017-19", "name": "Transportation", "payment_rows": 62335}
+{"agency_code": "350", "amount": 1131039108.13, "biennium": "2017-19", "name": "Public Schools", "payment_rows": 31854}
+{"agency_code": "103", "amount": 953706293.54, "biennium": "2017-19", "name": "Commerce", "payment_rows": 17786}
+{"agency_code": "303", "amount": 756100119.25, "biennium": "2017-19", "name": "Health", "payment_rows": 36957}
+{"agency_code": "310", "amount": 703786911.84, "biennium": "2017-19", "name": "Corrections", "payment_rows": 39779}
+{"agency_code": "461", "amount": 566191153.12, "biennium": "2017-19", "name": "Ecology", "payment_rows": 27435}
+{"agency_code": "307", "amount": 545035487.12, "biennium": "2017-19", "name": "Children, Youth, and Families", "payment_rows": 84909}
+{"agency_code": "357", "amount": 340945881.39, "biennium": "2017-19", "name": "Early Learning", "payment_rows": 10878}
+{"agency_code": "179", "amount": 304666655.53, "biennium": "2017-19", "name": "Enterprise Services", "payment_rows": 12683}
+{"agency_code": "490", "amount": 303258620.76, "biennium": "2017-19", "name": "Natural Resources", "payment_rows": 30727}
+{"agency_code": "407", "amount": 271444107.77, "biennium": "2017-19", "name": "Transportation Improvement Board", "payment_rows": 2846}
+{"agency_code": "235", "amount": 252713424.31, "biennium": "2017-19", "name": "Labor and Industries", "payment_rows": 36087}
+{"agency_code": "467", "amount": 250058776.56, "biennium": "2017-19", "name": "Recreation and Conservation Office", "payment_rows": 4865}
+{"agency_code": "477", "amount": 238367826.9, "biennium": "2017-19", "name": "Fish and Wildlife", "payment_rows": 36367}
+{"agency_code": "225", "amount": 221168005.87, "biennium": "2017-19", "name": "State Patrol", "payment_rows": 25895}
+{"agency_code": "245", "amount": 212966062.89000002, "biennium": "2017-19", "name": "Military Department", "payment_rows": 8875}
+{"agency_code": "540", "amount": 174846715.39, "biennium": "2017-19", "name": "Employment Security Department", "payment_rows": 21588}
+{"agency_code": "240", "amount": 171813595.53, "biennium": "2017-19", "name": "Licensing", "payment_rows": 16487}
+{"agency_code": "163", "amount": 168693398.23, "biennium": "2017-19", "name": "Consolidated Technology Services", "payment_rows": 3999}
+{"agency_code": "105", "amount": 130751355.72, "biennium": "2017-19", "name": "Financial Management", "payment_rows": 5171}
+{"agency_code": "465", "amount": 96863703.46, "biennium": "2017-19", "name": "State Parks and Recreation Comm", "payment_rows": 13087}
+{"agency_code": "140", "amount": 89659125.81, "biennium": "2017-19", "name": "Revenue", "payment_rows": 17292}
+{"agency_code": "100", "amount": 82876812.48, "biennium": "2017-19", "name": "Attorney General", "payment_rows": 18440}
+{"agency_code": "056", "amount": 82134579.72, "biennium": "2017-19", "name": "Public Defense", "payment_rows": 9941}
+{"agency_code": "495", "amount": 75976662.16, "biennium": "2017-19", "name": "Agriculture", "payment_rows": 20130}
+{"agency_code": "340", "amount": 75049061.98, "biennium": "2017-19", "name": "Student Achievement Council", "payment_rows": 4802}
+{"agency_code": "055", "amount": 73347454.71, "biennium": "2017-19", "name": "Administrative Office of the Courts", "payment_rows": 14828}
+{"agency_code": "085", "amount": 54073185.56, "biennium": "2017-19", "name": "Secretary of State", "payment_rows": 5723}
+{"agency_code": "305", "amount": 52459301.38, "biennium": "2017-19", "name": "Veterans' Affairs", "payment_rows": 9324}
+{"agency_code": "227", "amount": 49651997.94, "biennium": "2017-19", "name": "Criminal Justice Training Cmsn", "payment_rows": 6112}
+{"agency_code": "354", "amount": 47157487.78, "biennium": "2017-19", "name": "Workforce Trng & Educ Coord Board", "payment_rows": 1602}
+{"agency_code": "471", "amount": 46410513.03, "biennium": "2017-19", "name": "Conservation Commission", "payment_rows": 2648}
+{"agency_code": "406", "amount": 44301802.95, "biennium": "2017-19", "name": "County Road Administration Board", "payment_rows": 1308}
+{"agency_code": "057", "amount": 40808071.5, "biennium": "2017-19", "name": "Civil Legal Aid", "payment_rows": 1898}
+{"agency_code": "462", "amount": 30360677.93, "biennium": "2017-19", "name": "Pollution Liability Insurance Prog", "payment_rows": 1138}
+{"agency_code": "195", "amount": 30063443.03, "biennium": "2017-19", "name": "Liquor and Cannabis Board", "payment_rows": 5166}
+{"agency_code": "215", "amount": 29195686.27, "biennium": "2017-19", "name": "Utilities and Transportation Cmsn", "payment_rows": 3697}
+{"agency_code": "124", "amount": 26605233.32, "biennium": "2017-19", "name": "Retirement Systems", "payment_rows": 2665}
+{"agency_code": "228", "amount": 23512578.29, "biennium": "2017-19", "name": "Traffic Safety Commission", "payment_rows": 4955}
+{"agency_code": "102", "amount": 18429156.54, "biennium": "2017-19", "name": "Financial Institutions", "payment_rows": 7494}
+{"agency_code": "095", "amount": 17433359.17, "biennium": "2017-19", "name": "Auditor", "payment_rows": 11245}
+{"agency_code": "315", "amount": 17408876.81, "biennium": "2017-19", "name": "Services for the Blind", "payment_rows": 5072}
+{"agency_code": "160", "amount": 15367412.26, "biennium": "2017-19", "name": "Insurance Commissioner", "payment_rows": 4619}
+{"agency_code": "411", "amount": 13105960.049999999, "biennium": "2017-19", "name": "Freight Mobility Strategic Investmt", "payment_rows": 531}
+{"agency_code": "126", "amount": 12451588.62, "biennium": "2017-19", "name": "State Investment Board", "payment_rows": 3754}
+{"agency_code": "190", "amount": 12301957.33, "biennium": "2017-19", "name": "Industrial Insurance Appeals", "payment_rows": 4559}
+{"agency_code": "390", "amount": 10983902.28, "biennium": "2017-19", "name": "Historical Society", "payment_rows": 1219}
+{"agency_code": "038", "amount": 10867172.77, "biennium": "2017-19", "name": "Joint Legislative Systems Committee", "payment_rows": 1748}
+{"agency_code": "011", "amount": 8840596.23, "biennium": "2017-19", "name": "House of Representatives", "payment_rows": 7034}
+{"agency_code": "478", "amount": 8276192.32, "biennium": "2017-19", "name": "Puget Sound Partnership", "payment_rows": 2084}
+{"agency_code": "117", "amount": 7702146.33, "biennium": "2017-19", "name": "Gambling Commission", "payment_rows": 3507}
+{"agency_code": "110", "amount": 7666935.34, "biennium": "2017-19", "name": "Administrative Hearings", "payment_rows": 2664}
+{"agency_code": "012", "amount": 6912144.04, "biennium": "2017-19", "name": "Senate", "payment_rows": 4555}
+{"agency_code": "048", "amount": 6474231.62, "biennium": "2017-19", "name": "Court of Appeals", "payment_rows": 1583}
+{"agency_code": "075", "amount": 6460925.94, "biennium": "2017-19", "name": "Governor", "payment_rows": 1997}
+{"agency_code": "387", "amount": 6204830.29, "biennium": "2017-19", "name": "Arts Commission", "payment_rows": 2083}
+{"agency_code": "353", "amount": 6161939.1, "biennium": "2017-19", "name": "Childhood Deafness & Hearing Loss", "payment_rows": 2492}
+{"agency_code": "116", "amount": 5964927.87, "biennium": "2017-19", "name": "Lottery Commission", "payment_rows": 2136}
+{"agency_code": "351", "amount": 4905287.59, "biennium": "2017-19", "name": "School for the Blind", "payment_rows": 2603}
+{"agency_code": "090", "amount": 4845706.88, "biennium": "2017-19", "name": "Treasurer", "payment_rows": 1769}
+{"agency_code": "355", "amount": 4215641.89, "biennium": "2017-19", "name": "Archaeology & Historic Preservation", "payment_rows": 1121}
+{"agency_code": "205", "amount": 3865183.2199999997, "biennium": "2017-19", "name": "Pilotage Commissioners", "payment_rows": 790}
+{"agency_code": "395", "amount": 3144616.34, "biennium": "2017-19", "name": "Eastern WA State Historical Society", "payment_rows": 1026}
+{"agency_code": "082", "amount": 2951765.87, "biennium": "2017-19", "name": "Public Disclosure Commission", "payment_rows": 808}
+{"agency_code": "014", "amount": 2888488.58, "biennium": "2017-19", "name": "Joint Leg Audit & Review Committee", "payment_rows": 967}
+{"agency_code": "275", "amount": 2611955.54, "biennium": "2017-19", "name": "Public Employment Relations Cmsn", "payment_rows": 1884}
+{"agency_code": "185", "amount": 2572063.33, "biennium": "2017-19", "name": "Horse Racing Commission", "payment_rows": 1519}
+{"agency_code": "013", "amount": 2257087.16, "biennium": "2017-19", "name": "Joint Transportation Committee", "payment_rows": 692}
+{"agency_code": "037", "amount": 2203577.85, "biennium": "2017-19", "name": "Office of Legislative Support Svcs", "payment_rows": 1611}
+{"agency_code": "046", "amount": 1978027.42, "biennium": "2017-19", "name": "Law Library", "payment_rows": 849}
+{"agency_code": "010", "amount": 1949624.69, "biennium": "2017-19", "name": "Bond Retirement and Interest", "payment_rows": 135}
+{"agency_code": "045", "amount": 1841534.82, "biennium": "2017-19", "name": "Supreme Court", "payment_rows": 1100}
+{"agency_code": "120", "amount": 1575466.99, "biennium": "2017-19", "name": "Human Rights Commission", "payment_rows": 1113}
+{"agency_code": "147", "amount": 1567975.49, "biennium": "2017-19", "name": "Minority & Women's Business Enterp", "payment_rows": 897}
+{"agency_code": "707", "amount": 1382824.0, "biennium": "2017-19", "name": "Sundry Claims", "payment_rows": 33}
+{"agency_code": "410", "amount": 1172108.59, "biennium": "2017-19", "name": "Transportation Commission", "payment_rows": 925}
+{"agency_code": "035", "amount": 1088617.85, "biennium": "2017-19", "name": "Actuary", "payment_rows": 684}
+{"agency_code": "165", "amount": 1034577.84, "biennium": "2017-19", "name": "Accountancy", "payment_rows": 933}
+{"agency_code": "040", "amount": 1027920.58, "biennium": "2017-19", "name": "Statute Law Committee", "payment_rows": 735}
+{"agency_code": "020", "amount": 1018754.38, "biennium": "2017-19", "name": "LEAP Committee", "payment_rows": 504}
+{"agency_code": "142", "amount": 1004364.21, "biennium": "2017-19", "name": "Tax Appeals", "payment_rows": 662}
+{"agency_code": "468", "amount": 940738.44, "biennium": "2017-19", "name": "Environ & Land Use Hearings Office", "payment_rows": 883}
+{"agency_code": "101", "amount": 752998.48, "biennium": "2017-19", "name": "Caseload Forecast Council", "payment_rows": 552}
+{"agency_code": "341", "amount": 752848.32, "biennium": "2017-19", "name": "LEOFF 2 Retirement Board", "payment_rows": 923}
+{"agency_code": "050", "amount": 692251.33, "biennium": "2017-19", "name": "Judicial Conduct", "payment_rows": 812}
+{"agency_code": "460", "amount": 647599.93, "biennium": "2017-19", "name": "Columbia River Gorge Commission", "payment_rows": 922}
+{"agency_code": "080", "amount": 556006.8, "biennium": "2017-19", "name": "Lieutenant Governor", "payment_rows": 584}
+{"agency_code": "167", "amount": 383361.44, "biennium": "2017-19", "name": "Forensic Investigations Council", "payment_rows": 133}
+{"agency_code": "086", "amount": 318213.95, "biennium": "2017-19", "name": "Indian Affairs", "payment_rows": 577}
+{"agency_code": "220", "amount": 318104.71, "biennium": "2017-19", "name": "Volunteer Firefighters", "payment_rows": 630}
+{"agency_code": "118", "amount": 309993.59, "biennium": "2017-19", "name": "Hispanic Affairs", "payment_rows": 727}
+{"agency_code": "119", "amount": 264614.84, "biennium": "2017-19", "name": "African American Affairs", "payment_rows": 469}
+{"agency_code": "104", "amount": 256805.59, "biennium": "2017-19", "name": "Economic & Revenue Forecast Council", "payment_rows": 499}
+{"agency_code": "087", "amount": 245296.72, "biennium": "2017-19", "name": "Asian Pacific American Affairs", "payment_rows": 709}
+{"agency_code": "076", "amount": 211862.0, "biennium": "2017-19", "name": "Special Approps to the Governor", "payment_rows": 1}
+{"agency_code": "099", "amount": 149172.37, "biennium": "2017-19", "name": "Salaries for Elected Officials", "payment_rows": 621}
+{"agency_code": "359", "amount": 65609.56999999999, "biennium": "2017-19", "name": "Washington Charter School Comm", "payment_rows": 53}
+{"agency_code": "107", "amount": 23128393754.68, "biennium": "2019-21", "name": "Health Care Authority", "payment_rows": 88417}
+{"agency_code": "300", "amount": 10962223051.35, "biennium": "2019-21", "name": "Social and Health Services", "payment_rows": 180593}
+{"agency_code": "405", "amount": 3826891621.11, "biennium": "2019-21", "name": "Transportation", "payment_rows": 45765}
+{"agency_code": "103", "amount": 2255547094.4, "biennium": "2019-21", "name": "Commerce", "payment_rows": 16734}
+{"agency_code": "307", "amount": 2043329062.22, "biennium": "2019-21", "name": "Children, Youth, and Families", "payment_rows": 214332}
+{"agency_code": "350", "amount": 1527218629.19, "biennium": "2019-21", "name": "Public Schools", "payment_rows": 22410}
+{"agency_code": "303", "amount": 1421405895.15, "biennium": "2019-21", "name": "Health", "payment_rows": 25013}
+{"agency_code": "245", "amount": 798164556.19, "biennium": "2019-21", "name": "Military Department", "payment_rows": 7398}
+{"agency_code": "310", "amount": 781663928.83, "biennium": "2019-21", "name": "Corrections", "payment_rows": 31980}
+{"agency_code": "179", "amount": 705819249.51, "biennium": "2019-21", "name": "Enterprise Services", "payment_rows": 10757}
+{"agency_code": "461", "amount": 591676345.8100001, "biennium": "2019-21", "name": "Ecology", "payment_rows": 19841}
+{"agency_code": "467", "amount": 323716124.05, "biennium": "2019-21", "name": "Recreation and Conservation Office", "payment_rows": 4405}
+{"agency_code": "235", "amount": 300593496.39, "biennium": "2019-21", "name": "Labor and Industries", "payment_rows": 28024}
+{"agency_code": "490", "amount": 293005645.7, "biennium": "2019-21", "name": "Natural Resources", "payment_rows": 23757}
+{"agency_code": "540", "amount": 247327061.05, "biennium": "2019-21", "name": "Employment Security Department", "payment_rows": 12925}
+{"agency_code": "477", "amount": 242405360.26, "biennium": "2019-21", "name": "Fish and Wildlife", "payment_rows": 27303}
+{"agency_code": "407", "amount": 235085826.85999998, "biennium": "2019-21", "name": "Transportation Improvement Board", "payment_rows": 2324}
+{"agency_code": "495", "amount": 217205841.96, "biennium": "2019-21", "name": "Agriculture", "payment_rows": 15125}
+{"agency_code": "225", "amount": 204500476.27, "biennium": "2019-21", "name": "State Patrol", "payment_rows": 19934}
+{"agency_code": "163", "amount": 186303173.93, "biennium": "2019-21", "name": "Consolidated Technology Services", "payment_rows": 3180}
+{"agency_code": "240", "amount": 161249626.05, "biennium": "2019-21", "name": "Licensing", "payment_rows": 9892}
+{"agency_code": "105", "amount": 154952775.09, "biennium": "2019-21", "name": "Financial Management", "payment_rows": 4375}
+{"agency_code": "465", "amount": 118314621.43, "biennium": "2019-21", "name": "State Parks and Recreation Comm", "payment_rows": 10314}
+{"agency_code": "100", "amount": 103591076.72, "biennium": "2019-21", "name": "Attorney General", "payment_rows": 11734}
+{"agency_code": "056", "amount": 99284811.71, "biennium": "2019-21", "name": "Public Defense", "payment_rows": 9620}
+{"agency_code": "085", "amount": 88291705.1, "biennium": "2019-21", "name": "Secretary of State", "payment_rows": 4379}
+{"agency_code": "340", "amount": 78409101.26, "biennium": "2019-21", "name": "Student Achievement Council", "payment_rows": 3954}
+{"agency_code": "055", "amount": 76860721.2, "biennium": "2019-21", "name": "Administrative Office of the Courts", "payment_rows": 9865}
+{"agency_code": "140", "amount": 73873096.84, "biennium": "2019-21", "name": "Revenue", "payment_rows": 10570}
+{"agency_code": "305", "amount": 69587523.26, "biennium": "2019-21", "name": "Veterans' Affairs", "payment_rows": 8334}
+{"agency_code": "227", "amount": 59962752.44, "biennium": "2019-21", "name": "Criminal Justice Training Cmsn", "payment_rows": 4382}
+{"agency_code": "057", "amount": 57480104.06, "biennium": "2019-21", "name": "Civil Legal Aid", "payment_rows": 1996}
+{"agency_code": "406", "amount": 47709247.49, "biennium": "2019-21", "name": "County Road Administration Board", "payment_rows": 1189}
+{"agency_code": "471", "amount": 47409221.35, "biennium": "2019-21", "name": "Conservation Commission", "payment_rows": 2259}
+{"agency_code": "354", "amount": 41257636.62, "biennium": "2019-21", "name": "Workforce Trng & Educ Coord Board", "payment_rows": 1155}
+{"agency_code": "124", "amount": 40605509.91, "biennium": "2019-21", "name": "Retirement Systems", "payment_rows": 2143}
+{"agency_code": "195", "amount": 33691446.51, "biennium": "2019-21", "name": "Liquor and Cannabis Board", "payment_rows": 3567}
+{"agency_code": "215", "amount": 26775980.56, "biennium": "2019-21", "name": "Utilities and Transportation Cmsn", "payment_rows": 2243}
+{"agency_code": "411", "amount": 23875844.43, "biennium": "2019-21", "name": "Freight Mobility Strategic Investmt", "payment_rows": 451}
+{"agency_code": "228", "amount": 21342721.87, "biennium": "2019-21", "name": "Traffic Safety Commission", "payment_rows": 3002}
+{"agency_code": "160", "amount": 15980351.58, "biennium": "2019-21", "name": "Insurance Commissioner", "payment_rows": 3355}
+{"agency_code": "095", "amount": 14538016.37, "biennium": "2019-21", "name": "Auditor", "payment_rows": 5693}
+{"agency_code": "315", "amount": 14290804.04, "biennium": "2019-21", "name": "Services for the Blind", "payment_rows": 3959}
+{"agency_code": "038", "amount": 13941329.45, "biennium": "2019-21", "name": "Joint Legislative Systems Committee", "payment_rows": 1677}
+{"agency_code": "075", "amount": 13205015.370000001, "biennium": "2019-21", "name": "Governor", "payment_rows": 1764}
+{"agency_code": "390", "amount": 12808800.34, "biennium": "2019-21", "name": "Historical Society", "payment_rows": 1225}
+{"agency_code": "102", "amount": 12803356.88, "biennium": "2019-21", "name": "Financial Institutions", "payment_rows": 3431}
+{"agency_code": "190", "amount": 12149385.7, "biennium": "2019-21", "name": "Industrial Insurance Appeals", "payment_rows": 3118}
+{"agency_code": "387", "amount": 11668301.55, "biennium": "2019-21", "name": "Arts Commission", "payment_rows": 2616}
+{"agency_code": "478", "amount": 11628539.46, "biennium": "2019-21", "name": "Puget Sound Partnership", "payment_rows": 1593}
+{"agency_code": "126", "amount": 11408469.99, "biennium": "2019-21", "name": "State Investment Board", "payment_rows": 2089}
+{"agency_code": "462", "amount": 8797173.55, "biennium": "2019-21", "name": "Pollution Liability Insurance Prog", "payment_rows": 887}
+{"agency_code": "011", "amount": 8665569.64, "biennium": "2019-21", "name": "House of Representatives", "payment_rows": 4989}
+{"agency_code": "110", "amount": 8281930.87, "biennium": "2019-21", "name": "Administrative Hearings", "payment_rows": 1774}
+{"agency_code": "353", "amount": 8064920.55, "biennium": "2019-21", "name": "Deaf and Hard of Hearing Youth", "payment_rows": 2362}
+{"agency_code": "048", "amount": 7443389.69, "biennium": "2019-21", "name": "Court of Appeals", "payment_rows": 1333}
+{"agency_code": "117", "amount": 7402882.72, "biennium": "2019-21", "name": "Gambling Commission", "payment_rows": 2953}
+{"agency_code": "116", "amount": 7244674.25, "biennium": "2019-21", "name": "Lottery Commission", "payment_rows": 1489}
+{"agency_code": "355", "amount": 6840274.3, "biennium": "2019-21", "name": "Archaeology & Historic Preservation", "payment_rows": 797}
+{"agency_code": "351", "amount": 6492749.5, "biennium": "2019-21", "name": "School for the Blind", "payment_rows": 2108}
+{"agency_code": "012", "amount": 6084870.08, "biennium": "2019-21", "name": "Senate", "payment_rows": 3355}
+{"agency_code": "205", "amount": 4964987.04, "biennium": "2019-21", "name": "Pilotage Commissioners", "payment_rows": 644}
+{"agency_code": "082", "amount": 4792909.81, "biennium": "2019-21", "name": "Public Disclosure Commission", "payment_rows": 983}
+{"agency_code": "090", "amount": 4430198.38, "biennium": "2019-21", "name": "Treasurer", "payment_rows": 1179}
+{"agency_code": "395", "amount": 4156861.04, "biennium": "2019-21", "name": "Eastern WA State Historical Society", "payment_rows": 1021}
+{"agency_code": "010", "amount": 3006136.19, "biennium": "2019-21", "name": "Bond Retirement and Interest", "payment_rows": 144}
+{"agency_code": "165", "amount": 2613982.37, "biennium": "2019-21", "name": "Accountancy", "payment_rows": 821}
+{"agency_code": "045", "amount": 2381186.55, "biennium": "2019-21", "name": "Supreme Court", "payment_rows": 910}
+{"agency_code": "166", "amount": 2142001.9, "biennium": "2019-21", "name": "Bd of Reg Prof Eng & Land Surveyors", "payment_rows": 419}
+{"agency_code": "120", "amount": 2121853.6, "biennium": "2019-21", "name": "Human Rights Commission", "payment_rows": 876}
+{"agency_code": "275", "amount": 2116253.17, "biennium": "2019-21", "name": "Public Employment Relations Cmsn", "payment_rows": 1079}
+{"agency_code": "013", "amount": 2094309.44, "biennium": "2019-21", "name": "Joint Transportation Committee", "payment_rows": 663}
+{"agency_code": "046", "amount": 2080561.6600000001, "biennium": "2019-21", "name": "Law Library", "payment_rows": 660}
+{"agency_code": "147", "amount": 2076045.01, "biennium": "2019-21", "name": "Minority & Women's Business Enterp", "payment_rows": 739}
+{"agency_code": "037", "amount": 1858842.58, "biennium": "2019-21", "name": "Office of Legislative Support Svcs", "payment_rows": 1283}
+{"agency_code": "185", "amount": 1735728.2, "biennium": "2019-21", "name": "Horse Racing Commission", "payment_rows": 1128}
+{"agency_code": "014", "amount": 1681907.51, "biennium": "2019-21", "name": "Joint Leg Audit & Review Committee", "payment_rows": 595}
+{"agency_code": "035", "amount": 1671002.16, "biennium": "2019-21", "name": "Actuary", "payment_rows": 457}
+{"agency_code": "142", "amount": 1534864.69, "biennium": "2019-21", "name": "Tax Appeals", "payment_rows": 615}
+{"agency_code": "468", "amount": 1470767.8499999999, "biennium": "2019-21", "name": "Environ & Land Use Hearings Office", "payment_rows": 767}
+{"agency_code": "080", "amount": 1441330.21, "biennium": "2019-21", "name": "Lieutenant Governor", "payment_rows": 498}
+{"agency_code": "101", "amount": 1219513.04, "biennium": "2019-21", "name": "Caseload Forecast Council", "payment_rows": 490}
+{"agency_code": "410", "amount": 1092368.63, "biennium": "2019-21", "name": "Transportation Commission", "payment_rows": 597}
+{"agency_code": "341", "amount": 931162.69, "biennium": "2019-21", "name": "LEOFF 2 Retirement Board", "payment_rows": 733}
+{"agency_code": "040", "amount": 805223.72, "biennium": "2019-21", "name": "Statute Law Committee", "payment_rows": 648}
+{"agency_code": "020", "amount": 802554.58, "biennium": "2019-21", "name": "LEAP Committee", "payment_rows": 464}
+{"agency_code": "707", "amount": 718249.0, "biennium": "2019-21", "name": "Sundry Claims", "payment_rows": 15}
+{"agency_code": "050", "amount": 649029.57, "biennium": "2019-21", "name": "Judicial Conduct", "payment_rows": 561}
+{"agency_code": "460", "amount": 598097.47, "biennium": "2019-21", "name": "Columbia River Gorge Commission", "payment_rows": 707}
+{"agency_code": "118", "amount": 571971.05, "biennium": "2019-21", "name": "Hispanic Affairs", "payment_rows": 668}
+{"agency_code": "220", "amount": 506131.95, "biennium": "2019-21", "name": "Volunteer Firefighters", "payment_rows": 541}
+{"agency_code": "167", "amount": 379190.07, "biennium": "2019-21", "name": "Forensic Investigations Council", "payment_rows": 108}
+{"agency_code": "091", "amount": 332416.82, "biennium": "2019-21", "name": "Redistricting Commission", "payment_rows": 50}
+{"agency_code": "104", "amount": 314266.58, "biennium": "2019-21", "name": "Economic & Revenue Forecast Council", "payment_rows": 392}
+{"agency_code": "086", "amount": 304656.47, "biennium": "2019-21", "name": "Indian Affairs", "payment_rows": 441}
+{"agency_code": "087", "amount": 223091.35, "biennium": "2019-21", "name": "Asian Pacific American Affairs", "payment_rows": 537}
+{"agency_code": "119", "amount": 209600.46, "biennium": "2019-21", "name": "African American Affairs", "payment_rows": 415}
+{"agency_code": "099", "amount": 162469.65, "biennium": "2019-21", "name": "Salaries for Elected Officials", "payment_rows": 411}
+{"agency_code": "107", "amount": 28071754707.3, "biennium": "2021-23", "name": "Health Care Authority", "payment_rows": 85052}
+{"agency_code": "300", "amount": 13466617580.39, "biennium": "2021-23", "name": "Social and Health Services", "payment_rows": 172369}
+{"agency_code": "405", "amount": 4065040672.21, "biennium": "2021-23", "name": "Transportation", "payment_rows": 46458}
+{"agency_code": "103", "amount": 3258742444.98, "biennium": "2021-23", "name": "Commerce", "payment_rows": 20489}
+{"agency_code": "307", "amount": 2639976344.59, "biennium": "2021-23", "name": "Children, Youth, and Families", "payment_rows": 166678}
+{"agency_code": "303", "amount": 2369463504.56, "biennium": "2021-23", "name": "Health", "payment_rows": 30830}
+{"agency_code": "350", "amount": 1626764374.45, "biennium": "2021-23", "name": "Public Schools", "payment_rows": 21618}
+{"agency_code": "245", "amount": 915126832.84, "biennium": "2021-23", "name": "Military Department", "payment_rows": 9165}
+{"agency_code": "461", "amount": 906874138.4, "biennium": "2021-23", "name": "Ecology", "payment_rows": 19071}
+{"agency_code": "310", "amount": 855107466.82, "biennium": "2021-23", "name": "Corrections", "payment_rows": 32098}
+{"agency_code": "490", "amount": 480662730.92, "biennium": "2021-23", "name": "Natural Resources", "payment_rows": 26674}
+{"agency_code": "179", "amount": 410112279.43, "biennium": "2021-23", "name": "Enterprise Services", "payment_rows": 9972}
+{"agency_code": "467", "amount": 360075394.31, "biennium": "2021-23", "name": "Recreation and Conservation Office", "payment_rows": 5067}
+{"agency_code": "235", "amount": 342307790.68, "biennium": "2021-23", "name": "Labor and Industries", "payment_rows": 21792}
+{"agency_code": "477", "amount": 338001905.7, "biennium": "2021-23", "name": "Fish and Wildlife", "payment_rows": 30895}
+{"agency_code": "163", "amount": 263861406.14000002, "biennium": "2021-23", "name": "Consolidated Technology Services", "payment_rows": 3390}
+{"agency_code": "540", "amount": 261636880.15, "biennium": "2021-23", "name": "Employment Security Department", "payment_rows": 10754}
+{"agency_code": "495", "amount": 255757771.85, "biennium": "2021-23", "name": "Agriculture", "payment_rows": 15623}
+{"agency_code": "225", "amount": 252172254.19, "biennium": "2021-23", "name": "State Patrol", "payment_rows": 20786}
+{"agency_code": "240", "amount": 165017250.72, "biennium": "2021-23", "name": "Licensing", "payment_rows": 8828}
+{"agency_code": "465", "amount": 152324072.86, "biennium": "2021-23", "name": "State Parks and Recreation Comm", "payment_rows": 11108}
+{"agency_code": "407", "amount": 146650494.9, "biennium": "2021-23", "name": "Transportation Improvement Board", "payment_rows": 2035}
+{"agency_code": "105", "amount": 145697762.75, "biennium": "2021-23", "name": "Financial Management", "payment_rows": 4288}
+{"agency_code": "055", "amount": 121911391.72, "biennium": "2021-23", "name": "Administrative Office of the Courts", "payment_rows": 8723}
+{"agency_code": "056", "amount": 117382479.1, "biennium": "2021-23", "name": "Public Defense", "payment_rows": 9958}
+{"agency_code": "100", "amount": 115266708.82, "biennium": "2021-23", "name": "Attorney General", "payment_rows": 11540}
+{"agency_code": "340", "amount": 107284438.9, "biennium": "2021-23", "name": "Student Achievement Council", "payment_rows": 4186}
+{"agency_code": "057", "amount": 97575880.17, "biennium": "2021-23", "name": "Civil Legal Aid", "payment_rows": 2340}
+{"agency_code": "140", "amount": 90244877.84, "biennium": "2021-23", "name": "Revenue", "payment_rows": 11050}
+{"agency_code": "085", "amount": 84496432.73, "biennium": "2021-23", "name": "Secretary of State", "payment_rows": 4358}
+{"agency_code": "305", "amount": 77346156.7, "biennium": "2021-23", "name": "Veterans' Affairs", "payment_rows": 8607}
+{"agency_code": "227", "amount": 71912639.82, "biennium": "2021-23", "name": "Criminal Justice Training Cmsn", "payment_rows": 4949}
+{"agency_code": "471", "amount": 52304577.11, "biennium": "2021-23", "name": "Conservation Commission", "payment_rows": 2368}
+{"agency_code": "354", "amount": 44110650.84, "biennium": "2021-23", "name": "Workforce Trng & Educ Coord Board", "payment_rows": 1301}
+{"agency_code": "406", "amount": 38069120.910000004, "biennium": "2021-23", "name": "County Road Administration Board", "payment_rows": 1254}
+{"agency_code": "124", "amount": 37919559.05, "biennium": "2021-23", "name": "Retirement Systems", "payment_rows": 2192}
+{"agency_code": "195", "amount": 34127305.88, "biennium": "2021-23", "name": "Liquor and Cannabis Board", "payment_rows": 3725}
+{"agency_code": "215", "amount": 28034716.52, "biennium": "2021-23", "name": "Utilities and Transportation Cmsn", "payment_rows": 2236}
+{"agency_code": "228", "amount": 22607495.8, "biennium": "2021-23", "name": "Traffic Safety Commission", "payment_rows": 3755}
+{"agency_code": "160", "amount": 18887208.98, "biennium": "2021-23", "name": "Insurance Commissioner", "payment_rows": 3458}
+{"agency_code": "353", "amount": 18839734.43, "biennium": "2021-23", "name": "Deaf and Hard of Hearing Youth", "payment_rows": 3026}
+{"agency_code": "095", "amount": 18407232.0, "biennium": "2021-23", "name": "Auditor", "payment_rows": 4479}
+{"agency_code": "315", "amount": 17393697.4, "biennium": "2021-23", "name": "Services for the Blind", "payment_rows": 4268}
+{"agency_code": "387", "amount": 17338049.26, "biennium": "2021-23", "name": "Arts Commission", "payment_rows": 2751}
+{"agency_code": "478", "amount": 16770362.22, "biennium": "2021-23", "name": "Puget Sound Partnership", "payment_rows": 1591}
+{"agency_code": "351", "amount": 15684394.94, "biennium": "2021-23", "name": "School for the Blind", "payment_rows": 2379}
+{"agency_code": "390", "amount": 14554471.18, "biennium": "2021-23", "name": "Historical Society", "payment_rows": 1329}
+{"agency_code": "102", "amount": 13908510.290000001, "biennium": "2021-23", "name": "Financial Institutions", "payment_rows": 3214}
+{"agency_code": "126", "amount": 13392138.07, "biennium": "2021-23", "name": "State Investment Board", "payment_rows": 2205}
+{"agency_code": "110", "amount": 13029879.92, "biennium": "2021-23", "name": "Administrative Hearings", "payment_rows": 1806}
+{"agency_code": "038", "amount": 12527058.11, "biennium": "2021-23", "name": "Joint Legislative Systems Committee", "payment_rows": 1533}
+{"agency_code": "190", "amount": 11784098.67, "biennium": "2021-23", "name": "Industrial Insurance Appeals", "payment_rows": 2636}
+{"agency_code": "355", "amount": 11549624.45, "biennium": "2021-23", "name": "Archaeology & Historic Preservation", "payment_rows": 913}
+{"agency_code": "011", "amount": 11095350.76, "biennium": "2021-23", "name": "House of Representatives", "payment_rows": 5235}
+{"agency_code": "075", "amount": 9905239.15, "biennium": "2021-23", "name": "Governor", "payment_rows": 2016}
+{"agency_code": "012", "amount": 8543648.03, "biennium": "2021-23", "name": "Senate", "payment_rows": 3573}
+{"agency_code": "117", "amount": 8227499.42, "biennium": "2021-23", "name": "Gambling Commission", "payment_rows": 3241}
+{"agency_code": "048", "amount": 7355044.58, "biennium": "2021-23", "name": "Court of Appeals", "payment_rows": 1416}
+{"agency_code": "462", "amount": 6645310.53, "biennium": "2021-23", "name": "Pollution Liability Insurance Prog", "payment_rows": 898}
+{"agency_code": "411", "amount": 6227542.23, "biennium": "2021-23", "name": "Freight Mobility Strategic Investmt", "payment_rows": 568}
+{"agency_code": "116", "amount": 6070067.72, "biennium": "2021-23", "name": "Lottery Commission", "payment_rows": 1583}
+{"agency_code": "090", "amount": 5564173.31, "biennium": "2021-23", "name": "Treasurer", "payment_rows": 1198}
+{"agency_code": "395", "amount": 5377320.06, "biennium": "2021-23", "name": "Eastern WA State Historical Society", "payment_rows": 931}
+{"agency_code": "229", "amount": 5125211.2, "biennium": "2021-23", "name": "Independent Investigations", "payment_rows": 463}
+{"agency_code": "205", "amount": 5056595.56, "biennium": "2021-23", "name": "Pilotage Commissioners", "payment_rows": 519}
+{"agency_code": "082", "amount": 3943184.33, "biennium": "2021-23", "name": "Public Disclosure Commission", "payment_rows": 1126}
+{"agency_code": "147", "amount": 3788001.71, "biennium": "2021-23", "name": "Minority & Women's Business Enterp", "payment_rows": 762}
+{"agency_code": "463", "amount": 3587869.9699999997, "biennium": "2021-23", "name": "Energy Facility Site Eval Council", "payment_rows": 297}
+{"agency_code": "010", "amount": 2723176.6, "biennium": "2021-23", "name": "Bond Retirement and Interest", "payment_rows": 129}
+{"agency_code": "013", "amount": 2613080.32, "biennium": "2021-23", "name": "Joint Transportation Committee", "payment_rows": 585}
+{"agency_code": "014", "amount": 2578914.41, "biennium": "2021-23", "name": "Joint Leg Audit & Review Committee", "payment_rows": 589}
+{"agency_code": "468", "amount": 2402600.02, "biennium": "2021-23", "name": "Environ & Land Use Hearings Office", "payment_rows": 749}
+{"agency_code": "120", "amount": 2388012.62, "biennium": "2021-23", "name": "Human Rights Commission", "payment_rows": 725}
+{"agency_code": "165", "amount": 2292636.52, "biennium": "2021-23", "name": "Accountancy", "payment_rows": 739}
+{"agency_code": "045", "amount": 2245435.21, "biennium": "2021-23", "name": "Supreme Court", "payment_rows": 728}
+{"agency_code": "185", "amount": 2237827.66, "biennium": "2021-23", "name": "Horse Racing Commission", "payment_rows": 1166}
+{"agency_code": "275", "amount": 2197581.22, "biennium": "2021-23", "name": "Public Employment Relations Cmsn", "payment_rows": 870}
+{"agency_code": "410", "amount": 2173288.93, "biennium": "2021-23", "name": "Transportation Commission", "payment_rows": 635}
+{"agency_code": "035", "amount": 2153009.71, "biennium": "2021-23", "name": "Actuary", "payment_rows": 506}
+{"agency_code": "037", "amount": 2069309.85, "biennium": "2021-23", "name": "Office of Legislative Support Svcs", "payment_rows": 1396}
+{"agency_code": "166", "amount": 2029343.46, "biennium": "2021-23", "name": "Bd of Reg Prof Eng & Land Surveyors", "payment_rows": 860}
+{"agency_code": "046", "amount": 2011055.39, "biennium": "2021-23", "name": "Law Library", "payment_rows": 672}
+{"agency_code": "220", "amount": 1695006.58, "biennium": "2021-23", "name": "Volunteer Firefighters", "payment_rows": 593}
+{"agency_code": "080", "amount": 1591992.97, "biennium": "2021-23", "name": "Lieutenant Governor", "payment_rows": 593}
+{"agency_code": "142", "amount": 1263292.79, "biennium": "2021-23", "name": "Tax Appeals", "payment_rows": 543}
+{"agency_code": "101", "amount": 1093396.85, "biennium": "2021-23", "name": "Caseload Forecast Council", "payment_rows": 461}
+{"agency_code": "341", "amount": 1071218.54, "biennium": "2021-23", "name": "LEOFF 2 Retirement Board", "payment_rows": 712}
+{"agency_code": "091", "amount": 990458.14, "biennium": "2021-23", "name": "Redistricting Commission", "payment_rows": 212}
+{"agency_code": "040", "amount": 980754.04, "biennium": "2021-23", "name": "Statute Law Committee", "payment_rows": 674}
+{"agency_code": "020", "amount": 755487.08, "biennium": "2021-23", "name": "LEAP Committee", "payment_rows": 395}
+{"agency_code": "119", "amount": 732964.41, "biennium": "2021-23", "name": "African American Affairs", "payment_rows": 503}
+{"agency_code": "460", "amount": 731516.31, "biennium": "2021-23", "name": "Columbia River Gorge Commission", "payment_rows": 589}
+{"agency_code": "050", "amount": 648770.16, "biennium": "2021-23", "name": "Judicial Conduct", "payment_rows": 399}
+{"agency_code": "167", "amount": 588491.72, "biennium": "2021-23", "name": "Forensic Investigations Council", "payment_rows": 77}
+{"agency_code": "086", "amount": 438070.61, "biennium": "2021-23", "name": "Indian Affairs", "payment_rows": 521}
+{"agency_code": "087", "amount": 380900.16, "biennium": "2021-23", "name": "Asian Pacific American Affairs", "payment_rows": 624}
+{"agency_code": "118", "amount": 354607.9, "biennium": "2021-23", "name": "Hispanic Affairs", "payment_rows": 573}
+{"agency_code": "104", "amount": 261279.08, "biennium": "2021-23", "name": "Economic & Revenue Forecast Council", "payment_rows": 399}
+{"agency_code": "083", "amount": 209777.13, "biennium": "2021-23", "name": "Washington State Leadership Board", "payment_rows": 106}
+{"agency_code": "099", "amount": 190241.06, "biennium": "2021-23", "name": "Salaries for Elected Officials", "payment_rows": 498}
+{"agency_code": "707", "amount": 134759.0, "biennium": "2021-23", "name": "Sundry Claims", "payment_rows": 8}
+{"agency_code": "036", "amount": 34643.05, "biennium": "2021-23", "name": "State Legislative Labor Relations", "payment_rows": 28}
+{"agency_code": "107", "amount": 31622594410.41, "biennium": "2023-25", "name": "Health Care Authority", "payment_rows": 82179}
+{"agency_code": "300", "amount": 16983250728.03, "biennium": "2023-25", "name": "Social and Health Services", "payment_rows": 209480}
+{"agency_code": "405", "amount": 6522593256.79, "biennium": "2023-25", "name": "Transportation", "payment_rows": 54715}
+{"agency_code": "103", "amount": 3941850096.67, "biennium": "2023-25", "name": "Commerce", "payment_rows": 28901}
+{"agency_code": "307", "amount": 3157130138.21, "biennium": "2023-25", "name": "Children, Youth, and Families", "payment_rows": 76537}
+{"agency_code": "303", "amount": 1742253119.41, "biennium": "2023-25", "name": "Health", "payment_rows": 45229}
+{"agency_code": "245", "amount": 1538632049.75, "biennium": "2023-25", "name": "Military Department", "payment_rows": 10158}
+{"agency_code": "461", "amount": 1255931970.77, "biennium": "2023-25", "name": "Ecology", "payment_rows": 24654}
+{"agency_code": "350", "amount": 1191848977.83, "biennium": "2023-25", "name": "Public Schools", "payment_rows": 23360}
+{"agency_code": "310", "amount": 1028995329.88, "biennium": "2023-25", "name": "Corrections", "payment_rows": 39761}
+{"agency_code": "179", "amount": 674402523.1, "biennium": "2023-25", "name": "Enterprise Services", "payment_rows": 11641}
+{"agency_code": "490", "amount": 661662046.43, "biennium": "2023-25", "name": "Natural Resources", "payment_rows": 34724}
+{"agency_code": "467", "amount": 531545541.7, "biennium": "2023-25", "name": "Recreation and Conservation Office", "payment_rows": 5986}
+{"agency_code": "477", "amount": 410162436.65, "biennium": "2023-25", "name": "Fish and Wildlife", "payment_rows": 36516}
+{"agency_code": "540", "amount": 345054023.4, "biennium": "2023-25", "name": "Employment Security Department", "payment_rows": 12630}
+{"agency_code": "235", "amount": 342036494.72, "biennium": "2023-25", "name": "Labor and Industries", "payment_rows": 22121}
+{"agency_code": "163", "amount": 334283232.11, "biennium": "2023-25", "name": "Washington Technology Solutions", "payment_rows": 4023}
+{"agency_code": "225", "amount": 329193841.05, "biennium": "2023-25", "name": "State Patrol", "payment_rows": 23035}
+{"agency_code": "495", "amount": 264559909.39, "biennium": "2023-25", "name": "Agriculture", "payment_rows": 18080}
+{"agency_code": "407", "amount": 254885565.03, "biennium": "2023-25", "name": "Transportation Improvement Board", "payment_rows": 2689}
+{"agency_code": "240", "amount": 214814576.35999998, "biennium": "2023-25", "name": "Licensing", "payment_rows": 10270}
+{"agency_code": "105", "amount": 204085958.32, "biennium": "2023-25", "name": "Financial Management", "payment_rows": 4627}
+{"agency_code": "465", "amount": 184324321.48, "biennium": "2023-25", "name": "State Parks and Recreation Comm", "payment_rows": 10802}
+{"agency_code": "340", "amount": 163922941.35, "biennium": "2023-25", "name": "Student Achievement Council", "payment_rows": 5085}
+{"agency_code": "100", "amount": 154656049.66, "biennium": "2023-25", "name": "Attorney General", "payment_rows": 13785}
+{"agency_code": "055", "amount": 149097648.54, "biennium": "2023-25", "name": "Administrative Office of the Courts", "payment_rows": 15503}
+{"agency_code": "057", "amount": 143556563.25, "biennium": "2023-25", "name": "Civil Legal Aid", "payment_rows": 3584}
+{"agency_code": "056", "amount": 139847773.65, "biennium": "2023-25", "name": "Public Defense", "payment_rows": 12648}
+{"agency_code": "085", "amount": 119472282.61, "biennium": "2023-25", "name": "Secretary of State", "payment_rows": 5526}
+{"agency_code": "227", "amount": 113528207.32, "biennium": "2023-25", "name": "Criminal Justice Training Cmsn", "payment_rows": 7134}
+{"agency_code": "305", "amount": 106771434.24, "biennium": "2023-25", "name": "Veterans' Affairs", "payment_rows": 9271}
+{"agency_code": "140", "amount": 105455827.51, "biennium": "2023-25", "name": "Revenue", "payment_rows": 13816}
+{"agency_code": "471", "amount": 101121377.68, "biennium": "2023-25", "name": "Conservation Commission", "payment_rows": 2740}
+{"agency_code": "353", "amount": 68194331.32, "biennium": "2023-25", "name": "Deaf and Hard of Hearing Youth", "payment_rows": 3462}
+{"agency_code": "406", "amount": 66226131.19, "biennium": "2023-25", "name": "County Road Administration Board", "payment_rows": 1305}
+{"agency_code": "354", "amount": 63591140.86, "biennium": "2023-25", "name": "Workforce Trng & Educ Coord Board", "payment_rows": 1585}
+{"agency_code": "124", "amount": 57685596.57, "biennium": "2023-25", "name": "Retirement Systems", "payment_rows": 2393}
+{"agency_code": "195", "amount": 56464032.71, "biennium": "2023-25", "name": "Liquor and Cannabis Board", "payment_rows": 4669}
+{"agency_code": "228", "amount": 40149057.38, "biennium": "2023-25", "name": "Traffic Safety Commission", "payment_rows": 4806}
+{"agency_code": "315", "amount": 28579790.95, "biennium": "2023-25", "name": "Services for the Blind", "payment_rows": 5080}
+{"agency_code": "075", "amount": 24435111.11, "biennium": "2023-25", "name": "Governor", "payment_rows": 3869}
+{"agency_code": "160", "amount": 22426396.31, "biennium": "2023-25", "name": "Insurance Commissioner", "payment_rows": 4169}
+{"agency_code": "478", "amount": 22055453.32, "biennium": "2023-25", "name": "Puget Sound Partnership", "payment_rows": 2358}
+{"agency_code": "095", "amount": 21438651.9, "biennium": "2023-25", "name": "Auditor", "payment_rows": 6904}
+{"agency_code": "215", "amount": 19991716.15, "biennium": "2023-25", "name": "Utilities and Transportation Cmsn", "payment_rows": 2352}
+{"agency_code": "387", "amount": 19810584.91, "biennium": "2023-25", "name": "Arts Commission", "payment_rows": 4181}
+{"agency_code": "038", "amount": 19077528.5, "biennium": "2023-25", "name": "Joint Legislative Systems Committee", "payment_rows": 1496}
+{"agency_code": "390", "amount": 18484284.4, "biennium": "2023-25", "name": "Historical Society", "payment_rows": 1431}
+{"agency_code": "102", "amount": 18164843.8, "biennium": "2023-25", "name": "Financial Institutions", "payment_rows": 5452}
+{"agency_code": "126", "amount": 15077322.34, "biennium": "2023-25", "name": "State Investment Board", "payment_rows": 2746}
+{"agency_code": "190", "amount": 15050387.74, "biennium": "2023-25", "name": "Industrial Insurance Appeals", "payment_rows": 2774}
+{"agency_code": "011", "amount": 15000888.1, "biennium": "2023-25", "name": "House of Representatives", "payment_rows": 7148}
+{"agency_code": "351", "amount": 13793270.28, "biennium": "2023-25", "name": "School for the Blind", "payment_rows": 2875}
+{"agency_code": "110", "amount": 13775413.95, "biennium": "2023-25", "name": "Administrative Hearings", "payment_rows": 2071}
+{"agency_code": "463", "amount": 12522862.57, "biennium": "2023-25", "name": "Energy Facility Site Eval Council", "payment_rows": 770}
+{"agency_code": "012", "amount": 12013142.68, "biennium": "2023-25", "name": "Senate", "payment_rows": 4559}
+{"agency_code": "048", "amount": 11212312.41, "biennium": "2023-25", "name": "Court of Appeals", "payment_rows": 1650}
+{"agency_code": "117", "amount": 11065234.0, "biennium": "2023-25", "name": "Gambling Commission", "payment_rows": 3320}
+{"agency_code": "355", "amount": 10076312.86, "biennium": "2023-25", "name": "Archaeology & Historic Preservation", "payment_rows": 1144}
+{"agency_code": "229", "amount": 9385820.4, "biennium": "2023-25", "name": "Independent Investigations", "payment_rows": 1442}
+{"agency_code": "116", "amount": 7741052.68, "biennium": "2023-25", "name": "Lottery Commission", "payment_rows": 1558}
+{"agency_code": "045", "amount": 6920763.9799999995, "biennium": "2023-25", "name": "Supreme Court", "payment_rows": 1183}
+{"agency_code": "090", "amount": 6571317.59, "biennium": "2023-25", "name": "Treasurer", "payment_rows": 1409}
+{"agency_code": "462", "amount": 5716041.29, "biennium": "2023-25", "name": "Pollution Liability Insurance Prog", "payment_rows": 975}
+{"agency_code": "147", "amount": 5486704.24, "biennium": "2023-25", "name": "Minority & Women's Business Enterp", "payment_rows": 1240}
+{"agency_code": "395", "amount": 5346572.05, "biennium": "2023-25", "name": "Eastern WA State Historical Society", "payment_rows": 989}
+{"agency_code": "120", "amount": 4552179.93, "biennium": "2023-25", "name": "Human Rights Commission", "payment_rows": 891}
+{"agency_code": "010", "amount": 4365497.51, "biennium": "2023-25", "name": "Bond Retirement and Interest", "payment_rows": 183}
+{"agency_code": "082", "amount": 3825883.15, "biennium": "2023-25", "name": "Public Disclosure Commission", "payment_rows": 870}
+{"agency_code": "013", "amount": 3743493.69, "biennium": "2023-25", "name": "Joint Transportation Committee", "payment_rows": 698}
+{"agency_code": "220", "amount": 3267236.34, "biennium": "2023-25", "name": "Volunteer Firefighters", "payment_rows": 597}
+{"agency_code": "185", "amount": 3178083.33, "biennium": "2023-25", "name": "Horse Racing Commission", "payment_rows": 1075}
+{"agency_code": "275", "amount": 2807507.15, "biennium": "2023-25", "name": "Public Employment Relations Cmsn", "payment_rows": 1082}
+{"agency_code": "014", "amount": 2722228.48, "biennium": "2023-25", "name": "Joint Leg Audit & Review Committee", "payment_rows": 639}
+{"agency_code": "165", "amount": 2626576.38, "biennium": "2023-25", "name": "Accountancy", "payment_rows": 836}
+{"agency_code": "468", "amount": 2526687.18, "biennium": "2023-25", "name": "Environ & Land Use Hearings Office", "payment_rows": 853}
+{"agency_code": "037", "amount": 2491957.07, "biennium": "2023-25", "name": "Office of Legislative Support Svcs", "payment_rows": 1531}
+{"agency_code": "035", "amount": 2454306.14, "biennium": "2023-25", "name": "Actuary", "payment_rows": 530}
+{"agency_code": "460", "amount": 2208143.6, "biennium": "2023-25", "name": "Columbia River Gorge Commission", "payment_rows": 744}
+{"agency_code": "410", "amount": 2138563.03, "biennium": "2023-25", "name": "Transportation Commission", "payment_rows": 855}
+{"agency_code": "411", "amount": 2122119.18, "biennium": "2023-25", "name": "Freight Mobility Strategic Investmt", "payment_rows": 441}
+{"agency_code": "205", "amount": 1759374.3800000001, "biennium": "2023-25", "name": "Pilotage Commissioners", "payment_rows": 528}
+{"agency_code": "166", "amount": 1687775.32, "biennium": "2023-25", "name": "Bd of Reg Prof Eng & Land Surveyors", "payment_rows": 1004}
+{"agency_code": "142", "amount": 1506274.76, "biennium": "2023-25", "name": "Tax Appeals", "payment_rows": 563}
+{"agency_code": "707", "amount": 1445820.0, "biennium": "2023-25", "name": "Sundry Claims", "payment_rows": 26}
+{"agency_code": "080", "amount": 1360394.5, "biennium": "2023-25", "name": "Lieutenant Governor", "payment_rows": 715}
+{"agency_code": "341", "amount": 1324020.16, "biennium": "2023-25", "name": "LEOFF 2 Retirement Board", "payment_rows": 868}
+{"agency_code": "101", "amount": 1251106.61, "biennium": "2023-25", "name": "Caseload Forecast Council", "payment_rows": 539}
+{"agency_code": "050", "amount": 1196379.14, "biennium": "2023-25", "name": "Judicial Conduct", "payment_rows": 646}
+{"agency_code": "118", "amount": 1149057.57, "biennium": "2023-25", "name": "Hispanic Affairs", "payment_rows": 834}
+{"agency_code": "040", "amount": 1109149.81, "biennium": "2023-25", "name": "Statute Law Committee", "payment_rows": 584}
+{"agency_code": "020", "amount": 833066.62, "biennium": "2023-25", "name": "LEAP Committee", "payment_rows": 366}
+{"agency_code": "083", "amount": 707618.24, "biennium": "2023-25", "name": "Washington State Leadership Board", "payment_rows": 562}
+{"agency_code": "087", "amount": 691645.4400000001, "biennium": "2023-25", "name": "Asian Pacific American Affairs", "payment_rows": 730}
+{"agency_code": "086", "amount": 605034.44, "biennium": "2023-25", "name": "Indian Affairs", "payment_rows": 526}
+{"agency_code": "167", "amount": 534865.69, "biennium": "2023-25", "name": "Forensic Investigations Council", "payment_rows": 80}
+{"agency_code": "119", "amount": 484701.65, "biennium": "2023-25", "name": "African American Affairs", "payment_rows": 588}
+{"agency_code": "104", "amount": 347753.93, "biennium": "2023-25", "name": "Economic & Revenue Forecast Council", "payment_rows": 436}
+{"agency_code": "099", "amount": 259270.91, "biennium": "2023-25", "name": "Salaries for Elected Officials", "payment_rows": 588}
+{"agency_code": "046", "amount": 34266.72, "biennium": "2023-25", "name": "Law Library", "payment_rows": 24}
+{"agency_code": "036", "amount": 27391.02, "biennium": "2023-25", "name": "State Legislative Labor Relations", "payment_rows": 101}
+{"agency_code": "107", "amount": 26805768787.61, "biennium": "2025-27", "name": "Health Care Authority", "payment_rows": 58948}
+{"agency_code": "300", "amount": 14102351219.77, "biennium": "2025-27", "name": "Social and Health Services", "payment_rows": 151323}
+{"agency_code": "405", "amount": 5306634467.96, "biennium": "2025-27", "name": "Transportation", "payment_rows": 37476}
+{"agency_code": "307", "amount": 3667067521.53, "biennium": "2025-27", "name": "Children, Youth, and Families", "payment_rows": 55611}
+{"agency_code": "103", "amount": 3117852745.02, "biennium": "2025-27", "name": "Commerce", "payment_rows": 17679}
+{"agency_code": "303", "amount": 1120421708.7, "biennium": "2025-27", "name": "Health", "payment_rows": 25905}
+{"agency_code": "245", "amount": 1083547316.27, "biennium": "2025-27", "name": "Military Department", "payment_rows": 6651}
+{"agency_code": "350", "amount": 979918377.44, "biennium": "2025-27", "name": "Public Schools", "payment_rows": 13291}
+{"agency_code": "461", "amount": 838781728.68, "biennium": "2025-27", "name": "Ecology", "payment_rows": 14292}
+{"agency_code": "310", "amount": 736089040.88, "biennium": "2025-27", "name": "Corrections", "payment_rows": 24952}
+{"agency_code": "490", "amount": 707121772.69, "biennium": "2025-27", "name": "Natural Resources", "payment_rows": 24090}
+{"agency_code": "179", "amount": 455050977.61, "biennium": "2025-27", "name": "Enterprise Services", "payment_rows": 7590}
+{"agency_code": "467", "amount": 347766178.03, "biennium": "2025-27", "name": "Recreation and Conservation Office", "payment_rows": 3722}
+{"agency_code": "477", "amount": 279972933.19, "biennium": "2025-27", "name": "Fish and Wildlife", "payment_rows": 23821}
+{"agency_code": "540", "amount": 253251442.68, "biennium": "2025-27", "name": "Employment Security Department", "payment_rows": 7653}
+{"agency_code": "225", "amount": 250121826.7, "biennium": "2025-27", "name": "State Patrol", "payment_rows": 16003}
+{"agency_code": "235", "amount": 234922851.31, "biennium": "2025-27", "name": "Labor and Industries", "payment_rows": 10943}
+{"agency_code": "163", "amount": 223397548.38, "biennium": "2025-27", "name": "Washington Technology Solutions", "payment_rows": 2574}
+{"agency_code": "407", "amount": 196839066.76, "biennium": "2025-27", "name": "Transportation Improvement Board", "payment_rows": 1816}
+{"agency_code": "495", "amount": 186619162.26, "biennium": "2025-27", "name": "Agriculture", "payment_rows": 11422}
+{"agency_code": "105", "amount": 165772768.76, "biennium": "2025-27", "name": "Financial Management", "payment_rows": 2304}
+{"agency_code": "240", "amount": 138123662.75, "biennium": "2025-27", "name": "Licensing", "payment_rows": 6636}
+{"agency_code": "056", "amount": 136179391.53, "biennium": "2025-27", "name": "Public Defense", "payment_rows": 10931}
+{"agency_code": "465", "amount": 134934487.31, "biennium": "2025-27", "name": "State Parks and Recreation Comm", "payment_rows": 6796}
+{"agency_code": "057", "amount": 106797930.72, "biennium": "2025-27", "name": "Civil Legal Aid", "payment_rows": 2960}
+{"agency_code": "055", "amount": 92845872.08, "biennium": "2025-27", "name": "Administrative Office of the Courts", "payment_rows": 10916}
+{"agency_code": "340", "amount": 87396543.38, "biennium": "2025-27", "name": "Student Achievement Council", "payment_rows": 3206}
+{"agency_code": "100", "amount": 83755092.22, "biennium": "2025-27", "name": "Attorney General", "payment_rows": 8718}
+{"agency_code": "471", "amount": 77852221.41, "biennium": "2025-27", "name": "Conservation Commission", "payment_rows": 1837}
+{"agency_code": "227", "amount": 75296973.11, "biennium": "2025-27", "name": "Criminal Justice Training Cmsn", "payment_rows": 5805}
+{"agency_code": "140", "amount": 72721047.59, "biennium": "2025-27", "name": "Revenue", "payment_rows": 9161}
+{"agency_code": "305", "amount": 61576838.51, "biennium": "2025-27", "name": "Veterans' Affairs", "payment_rows": 5793}
+{"agency_code": "085", "amount": 58851938.66, "biennium": "2025-27", "name": "Secretary of State", "payment_rows": 4059}
+{"agency_code": "124", "amount": 50798062.05, "biennium": "2025-27", "name": "Retirement Systems", "payment_rows": 1371}
+{"agency_code": "354", "amount": 40886408.13, "biennium": "2025-27", "name": "Workforce Trng & Educ Coord Board", "payment_rows": 806}
+{"agency_code": "406", "amount": 39858328.48, "biennium": "2025-27", "name": "County Road Administration Board", "payment_rows": 894}
+{"agency_code": "228", "amount": 32523987.19, "biennium": "2025-27", "name": "Traffic Safety Commission", "payment_rows": 3211}
+{"agency_code": "195", "amount": 28620705.28, "biennium": "2025-27", "name": "Liquor and Cannabis Board", "payment_rows": 2331}
+{"agency_code": "353", "amount": 24205169.36, "biennium": "2025-27", "name": "Deaf and Hard of Hearing Youth", "payment_rows": 2438}
+{"agency_code": "160", "amount": 19068888.28, "biennium": "2025-27", "name": "Insurance Commissioner", "payment_rows": 2753}
+{"agency_code": "075", "amount": 17426917.669999998, "biennium": "2025-27", "name": "Governor", "payment_rows": 2321}
+{"agency_code": "315", "amount": 16166684.8, "biennium": "2025-27", "name": "Services for the Blind", "payment_rows": 2961}
+{"agency_code": "478", "amount": 15649103.38, "biennium": "2025-27", "name": "Puget Sound Partnership", "payment_rows": 1536}
+{"agency_code": "095", "amount": 14556674.25, "biennium": "2025-27", "name": "Auditor", "payment_rows": 4591}
+{"agency_code": "117", "amount": 14014334.69, "biennium": "2025-27", "name": "Gambling Commission", "payment_rows": 2215}
+{"agency_code": "038", "amount": 13478110.25, "biennium": "2025-27", "name": "Joint Legislative Systems Committee", "payment_rows": 916}
+{"agency_code": "102", "amount": 12774526.13, "biennium": "2025-27", "name": "Financial Institutions", "payment_rows": 3458}
+{"agency_code": "126", "amount": 12062365.620000001, "biennium": "2025-27", "name": "State Investment Board", "payment_rows": 1850}
+{"agency_code": "387", "amount": 11997916.77, "biennium": "2025-27", "name": "Arts Commission", "payment_rows": 2172}
+{"agency_code": "390", "amount": 11880824.5, "biennium": "2025-27", "name": "Historical Society", "payment_rows": 947}
+{"agency_code": "190", "amount": 11539553.66, "biennium": "2025-27", "name": "Industrial Insurance Appeals", "payment_rows": 1691}
+{"agency_code": "215", "amount": 11521479.11, "biennium": "2025-27", "name": "Utilities and Transportation Cmsn", "payment_rows": 1795}
+{"agency_code": "462", "amount": 11370888.8, "biennium": "2025-27", "name": "Pollution Liability Insurance Prog", "payment_rows": 667}
+{"agency_code": "229", "amount": 9062245.03, "biennium": "2025-27", "name": "Independent Investigations", "payment_rows": 1165}
+{"agency_code": "011", "amount": 8692428.89, "biennium": "2025-27", "name": "House of Representatives", "payment_rows": 4443}
+{"agency_code": "355", "amount": 7106991.85, "biennium": "2025-27", "name": "Archaeology & Historic Preservation", "payment_rows": 658}
+{"agency_code": "048", "amount": 6614624.36, "biennium": "2025-27", "name": "Court of Appeals", "payment_rows": 1124}
+{"agency_code": "110", "amount": 6496386.12, "biennium": "2025-27", "name": "Administrative Hearings", "payment_rows": 964}
+{"agency_code": "012", "amount": 6357686.28, "biennium": "2025-27", "name": "Senate", "payment_rows": 3236}
+{"agency_code": "351", "amount": 6339254.8, "biennium": "2025-27", "name": "School for the Blind", "payment_rows": 1845}
+{"agency_code": "463", "amount": 6142902.54, "biennium": "2025-27", "name": "Energy Facility Site Eval Council", "payment_rows": 552}
+{"agency_code": "116", "amount": 5595040.06, "biennium": "2025-27", "name": "Lottery Commission", "payment_rows": 852}
+{"agency_code": "045", "amount": 4843284.75, "biennium": "2025-27", "name": "Supreme Court", "payment_rows": 1030}
+{"agency_code": "395", "amount": 4550199.6, "biennium": "2025-27", "name": "Eastern WA State Historical Society", "payment_rows": 649}
+{"agency_code": "090", "amount": 4027963.95, "biennium": "2025-27", "name": "Treasurer", "payment_rows": 903}
+{"agency_code": "010", "amount": 3237797.0, "biennium": "2025-27", "name": "Bond Retirement and Interest", "payment_rows": 129}
+{"agency_code": "147", "amount": 3235260.78, "biennium": "2025-27", "name": "Minority & Women's Business Enterp", "payment_rows": 759}
+{"agency_code": "707", "amount": 2838488.0, "biennium": "2025-27", "name": "Sundry Claims", "payment_rows": 32}
+{"agency_code": "013", "amount": 2706731.23, "biennium": "2025-27", "name": "Joint Transportation Committee", "payment_rows": 576}
+{"agency_code": "082", "amount": 2693084.12, "biennium": "2025-27", "name": "Public Disclosure Commission", "payment_rows": 495}
+{"agency_code": "120", "amount": 2584776.85, "biennium": "2025-27", "name": "Human Rights Commission", "payment_rows": 509}
+{"agency_code": "037", "amount": 2014715.71, "biennium": "2025-27", "name": "Office of Legislative Support Svcs", "payment_rows": 1021}
+{"agency_code": "205", "amount": 1908123.04, "biennium": "2025-27", "name": "Pilotage Commissioners", "payment_rows": 478}
+{"agency_code": "275", "amount": 1547405.9, "biennium": "2025-27", "name": "Public Employment Relations Cmsn", "payment_rows": 819}
+{"agency_code": "165", "amount": 1545617.0, "biennium": "2025-27", "name": "Accountancy", "payment_rows": 458}
+{"agency_code": "468", "amount": 1413407.85, "biennium": "2025-27", "name": "Environ & Land Use Hearings Office", "payment_rows": 451}
+{"agency_code": "185", "amount": 1403320.28, "biennium": "2025-27", "name": "Horse Racing Commission", "payment_rows": 664}
+{"agency_code": "166", "amount": 1230427.06, "biennium": "2025-27", "name": "Bd of Reg Prof Eng & Land Surveyors", "payment_rows": 575}
+{"agency_code": "035", "amount": 1195218.68, "biennium": "2025-27", "name": "Actuary", "payment_rows": 308}
+{"agency_code": "014", "amount": 1145503.14, "biennium": "2025-27", "name": "Joint Leg Audit & Review Committee", "payment_rows": 373}
+{"agency_code": "410", "amount": 1122842.08, "biennium": "2025-27", "name": "Transportation Commission", "payment_rows": 527}
+{"agency_code": "341", "amount": 991773.9, "biennium": "2025-27", "name": "LEOFF 2 Retirement Board", "payment_rows": 669}
+{"agency_code": "142", "amount": 933005.07, "biennium": "2025-27", "name": "Tax Appeals", "payment_rows": 338}
+{"agency_code": "101", "amount": 870492.17, "biennium": "2025-27", "name": "Caseload Forecast Council", "payment_rows": 343}
+{"agency_code": "087", "amount": 845050.09, "biennium": "2025-27", "name": "Asian Pacific American Affairs", "payment_rows": 498}
+{"agency_code": "050", "amount": 748280.97, "biennium": "2025-27", "name": "Judicial Conduct", "payment_rows": 445}
+{"agency_code": "118", "amount": 730748.77, "biennium": "2025-27", "name": "Hispanic Affairs", "payment_rows": 492}
+{"agency_code": "080", "amount": 730013.23, "biennium": "2025-27", "name": "Lieutenant Governor", "payment_rows": 469}
+{"agency_code": "040", "amount": 687859.23, "biennium": "2025-27", "name": "Statute Law Committee", "payment_rows": 324}
+{"agency_code": "460", "amount": 570244.11, "biennium": "2025-27", "name": "Columbia River Gorge Commission", "payment_rows": 382}
+{"agency_code": "220", "amount": 555405.33, "biennium": "2025-27", "name": "Volunteer Firefighters", "payment_rows": 421}
+{"agency_code": "086", "amount": 530898.2, "biennium": "2025-27", "name": "Indian Affairs", "payment_rows": 345}
+{"agency_code": "020", "amount": 420578.09, "biennium": "2025-27", "name": "LEAP Committee", "payment_rows": 219}
+{"agency_code": "083", "amount": 394460.47000000003, "biennium": "2025-27", "name": "Washington State Leadership Board", "payment_rows": 326}
+{"agency_code": "167", "amount": 341894.21, "biennium": "2025-27", "name": "Forensic Investigations Council", "payment_rows": 67}
+{"agency_code": "104", "amount": 306909.59, "biennium": "2025-27", "name": "Economic & Revenue Forecast Council", "payment_rows": 302}
+{"agency_code": "119", "amount": 218804.38999999998, "biennium": "2025-27", "name": "African American Affairs", "payment_rows": 336}
+{"agency_code": "411", "amount": 210138.49, "biennium": "2025-27", "name": "Freight Mobility Strategic Investmt", "payment_rows": 332}
+{"agency_code": "099", "amount": 161703.26, "biennium": "2025-27", "name": "Salaries for Elected Officials", "payment_rows": 307}
+{"agency_code": "036", "amount": 44726.15, "biennium": "2025-27", "name": "State Legislative Labor Relations", "payment_rows": 134}

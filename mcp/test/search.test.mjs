@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { connect } from "./client.mjs";
+
+const { call } = await connect();
+for (const [query, government_id, measure_id, category, period] of [
+  ["Spokane police", "city:spokane", "spending", "Police", "2024"],
+  ["Spokane police spending per resident", "city:spokane", "spending", "Police", "2024"],
+  ["Tacoma spending", "city:tacoma", "spending", ""],
+  ["Spokan polcie", "city:spokane", "spending", "Police"],
+  [
+    "How much did Seattle spend on fire protection in 2023?",
+    "city:seattle",
+    "spending",
+    "Fire protection",
+    "2023",
+  ],
+  ["Seatt police 2024", "city:seattle", "spending", "Police", "2024"],
+  ["Tacoma revenue", "city:tacoma", "income"],
+  ["King County sheriff", "county:king", "spending", "Sheriff"],
+  ["Bellevue property taxes", "city:bellevue", "levy"],
+  ["Walla Walla spending 2023", "city:walla-walla", "spending", "", "2023"],
+  ["Spokane County spending 2024", "county:spokane", "spending", "", "2024"],
+  ["Tacoma residents", "city:tacoma", "population"],
+  ["Seattle population 2023", "city:seattle", "population", "", "2023"],
+  ["Spokane schools enrollment", "school:32081", "students"],
+  ["school expenditures 2023-24", "school:32081", "education"],
+  ["Washington state operating budget 2025-27", "wa", "budget", ""],
+  ["WA revenue forecast", "wa", "outlook"],
+  ["Spokane FY2024", "city:spokane", "spending", "", "FY2024"],
+  ["King County tax levy", "county:king", "levy"],
+])
+  test("search " + query, async () => {
+    const data = await call("find_data", { query });
+    const hit = data.figures?.[0];
+    assert.equal(hit?.government_id, government_id, JSON.stringify(data));
+    assert.equal(hit.measure_id, measure_id);
+    if (category !== undefined) assert.equal(hit.category, category);
+    if (period) assert.equal(hit.period, period);
+  });
+for (const [query, group, expected] of [
+  ["Payments to Microsoft", "vendors", "Microsoft Corporation"],
+  ["Who does the state pay the most?", "vendors", "O'Brien, Inc."],
+  ["Microsfot", "vendors", "Microsoft Corporation"],
+  ["Acme Constr", "vendors", "Acme Construction"],
+  ["WSDOT payments", "agencies", "Department of Transportation"],
+  ["Transportation agency", "agencies", "Department of Transportation"],
+  ["405", "agencies", "Department of Transportation"],
+])
+  test("payment search " + query, async () => {
+    const result = await call("find_data", { query });
+    const first = result[group]?.[0];
+    assert.equal(first?.vendor ?? first?.name, expected);
+    assert.deepEqual(result.payments.fiscal_years, [2025]);
+  });
+for (const query of [
+  "crime in Seattle",
+  "Oregon police",
+  "Tacoma permits",
+  "Spokane police 1997",
+  "bus trips",
+])
+  test("coverage " + query, async () => {
+    const result = await call("find_data", { query });
+    assert.ok(!result.figures && result.coverage);
+  });
+
+test("answers precede figures and carry the original periods, sources and caveats", async () => {
+  const query = "state budget shortfall forecast";
+  const r = await call("find_data", { query });
+  assert.equal(r.answer.answer, "The gap is $2 billion.");
+  const first = (await call("search", { query })).results[0];
+  assert.equal(first.id, r.answer.id);
+  assert.equal(first.answer, r.answer.answer);
+  assert.equal(first.url, r.answer.page);
+  assert.deepEqual(
+    first.inputs.map((i) => [i.measure_id, i.period]),
+    [
+      ["budget", "2025-27"],
+      ["outlook", "2025-27"],
+    ],
+  );
+  const doc = JSON.parse((await call("fetch", { id: first.id })).text);
+  assert.deepEqual(doc.figures.gap.inputs, first.inputs);
+  assert.match(doc.body[0], /\$2 billion/);
+  assert.equal(doc.sources.fixture.url, doc.outside[0].url);
+  assert.deepEqual(doc.leaves_out, ["Reserves."]);
+});
+test("absent and suppressed names get the same privacy explanation", async () => {
+  for (const query of ["payments to ZXYTEST", "payments to QQQTEST"]) {
+    const r = await call("find_data", { query });
+    assert.match(r.vendor_privacy, /Name withheld \(may be a person\)/);
+    assert.ok(!r.vendors?.length);
+  }
+});

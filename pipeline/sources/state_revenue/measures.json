@@ -1,0 +1,42 @@
+[
+  {
+    "basis": "forecast",
+    "definition": "Fiscal WA monthly allotments. The November report gives a partial comparison, without a separate estimate cutoff or single forecast date. General Fund (001) includes federal and private money, transfers and other accounting entries. It differs from General Fund-State.",
+    "id": "general_fund_estimate",
+    "label": "General Fund revenue plan by source",
+    "source_id": "state_revenue",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Reported amounts through November 2026 for 2025-27. General Fund (001) includes federal and private money, transfers and other accounting entries. It differs from General Fund-State.",
+    "id": "general_fund_actual",
+    "label": "General Fund revenue recorded by source",
+    "source_id": "state_revenue",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Fiscal WA's named detail within Taxes. Through 2023-25. Excludes other revenue.",
+    "id": "general_fund_tax_estimate",
+    "label": "General Fund tax estimates by tax",
+    "source_id": "state_revenue",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Fiscal WA's named detail within Taxes. Through 2023-25. Includes tax adjustments and distributions where reported.",
+    "id": "general_fund_tax_actual",
+    "label": "General Fund taxes recorded by tax",
+    "source_id": "state_revenue",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "OFM Table 12 in the December 2026 budget proposal. Seven taxes over all 24 months. Separate from Fiscal WA's partial allotments.",
+    "id": "ofm_general_fund_tax_estimate",
+    "label": "Selected General Fund taxes, full 2025-27 estimate",
+    "source_id": "state_revenue",
+    "unit": "usd"
+  }
+]

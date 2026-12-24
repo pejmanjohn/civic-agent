@@ -43,6 +43,9 @@ REVIEWED_GOVERNMENTS = [
     {"mcag": "0773", "name": "City of Walla Walla", "gov_type": "city", "county": "Walla Walla"},
     {"mcag": "0247", "name": "City of Vancouver", "gov_type": "city", "county": "Clark"},
     {"mcag": "0664", "name": "City of Everett", "gov_type": "city", "county": "Snohomish"},
+    {"mcag": "0374", "name": "City of Bellevue", "gov_type": "city", "county": "King"},
+    {"mcag": "0425", "name": "City of Redmond", "gov_type": "city", "county": "King"},
+    {"mcag": "0406", "name": "City of Kirkland", "gov_type": "city", "county": "King"},
     {"mcag": "0127", "name": "King County, Washington", "gov_type": "county", "county": "King"},
     {"mcag": "0152", "name": "Pierce County, Washington", "gov_type": "county", "county": "Pierce"},
     {"mcag": "0162", "name": "Snohomish County, Washington", "gov_type": "county", "county": "Snohomish"},
@@ -259,6 +262,9 @@ def build_spot_checks(metrics: list[dict], schools: list[dict]) -> dict:
     spokane = find(metrics, "City of Spokane", 2024)
     sound_transit = find(metrics, "Sound Transit", 2024)
     kcrha = find(metrics, "King County Regional Homelessness Authority", 2024)
+    bellevue = find(metrics, "City of Bellevue", 2024)
+    redmond = find(metrics, "City of Redmond", 2024)
+    kirkland = find(metrics, "City of Kirkland", 2024)
     sps = find(schools, "Seattle School District No. 1", 2025,
                year_key="school_fiscal_year_ending_aug31")
     return {
@@ -266,6 +272,9 @@ def build_spot_checks(metrics: list[dict], schools: list[dict]) -> dict:
         "spokane_2024_expenditures": spokane.get("total_expenditures"),
         "sound_transit_2024_revenues": sound_transit.get("total_revenues"),
         "kcrha_2024_expenditures": kcrha.get("total_expenditures"),
+        "bellevue_2024_revenues": bellevue.get("total_revenues"),
+        "redmond_2024_revenues": redmond.get("total_revenues"),
+        "kirkland_2024_revenues": kirkland.get("total_revenues"),
         "seattle_sd_2025_revenues": sps.get("total_revenues"),
     }
 

@@ -6,11 +6,11 @@ Achievable mode is what current coverage can support, computed from source-card 
 
 ## Headline
 
-- Weighted coverage: 70.0% (14.00 / 20)
-- Achievable modes: exact 8 | partial 12 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 0
-- Expected modes: exact 8 | partial 11 | side_by_side_only 1 | needs_refresh 0 | unsupported_with_path 0
+- Weighted coverage: 68.8% (27.50 / 40)
+- Achievable modes: exact 17 | partial 21 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 2
+- Expected modes: exact 14 | partial 24 | side_by_side_only 0 | needs_refresh 0 | unsupported_with_path 2
 - Consistency errors: 0
-- Ratchet candidates: 1
+- Ratchet candidates: 3
 
 ## Cases
 
@@ -24,9 +24,9 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `walla-walla-city-budget` | T1 | city | - | `partial` | `partial` | 2/3 | - |
 | `spd-budget-2020-vs-2026` | T2 | city | - | `exact` | `exact` | 1/1 | - |
 | `spokane-police-vs-housing` | T2 | city | - | `partial` | `partial` | 1/1 | - |
-| `evergreen-schools-cuts` | T2 | school_district | - | `partial` | `partial` | 1/2 | - |
+| `evergreen-schools-cuts` | T2 | school_district | - | `partial` | `exact` | 2/2 | ratchet candidate: coverage now exceeds expectation |
 | `sound-transit-car-tabs` | T2 | special_district | - | `exact` | `exact` | 1/1 | - |
-| `kc-actuals-vs-budget-trap` | T2 | county | - | `side_by_side_only` | `partial` | 2/2 | ratchet candidate: coverage now exceeds expectation |
+| `kc-actuals-vs-budget-trap` | T2 | county | - | `partial` | `partial` | 3/3 | - |
 | `pierce-vs-king-per-resident` | T2 | multi | yes | `exact` | `exact` | 4/4 | - |
 | `wa-new-taxes-actually-collecting` | T2 | state | - | `partial` | `partial` | 1/2 | partial-status claim: Washington State / budget_finance.revenue_budget |
 | `school-levy-household-cost` | T2 | school_district | - | `partial` | `partial` | 1/1 | - |
@@ -36,12 +36,34 @@ Achievable mode is what current coverage can support, computed from source-card 
 | `seattle-2026-deficit-jumpstart` | T3 | city | - | `partial` | `partial` | 1/3 | - |
 | `seattle-kc-homelessness-kcrha` | T3 | multi | yes | `partial` | `partial` | 3/3 | - |
 | `wa-deficit-after-historic-taxes` | T3 | state | - | `partial` | `partial` | 2/3 | partial-status claim: Washington State / budget_finance.revenue_budget |
+| `ballard-bridge-capital-budget` | T1 | city | - | `exact` | `exact` | 1/1 | - |
+| `seattle-parks-job-wage-lookup` | T1 | city | - | `exact` | `exact` | 1/1 | - |
+| `capitol-hill-311-illegal-dumping` | T2 | city | - | `exact` | `exact` | 2/2 | - |
+| `rainier-beach-crime-trend` | T2 | city | - | `partial` | `partial` | 1/1 | - |
+| `spd-crime-up-budget-up` | T3 | city | yes | `partial` | `partial` | 2/2 | - |
+| `move-levy-repaving-delivery` | T3 | city | - | `unsupported_with_path` | `unsupported_with_path` | 1/2 | - |
+| `wa-state-salary-lookup` | T1 | state | - | `unsupported_with_path` | `unsupported_with_path` | 0/1 | - |
+| `seattle-audited-actuals-trap` | T2 | city | - | `partial` | `partial` | 2/2 | - |
+| `kc-seattle-audited-vs-budget-acfr` | T2 | multi | yes | `partial` | `partial` | 4/4 | - |
+| `kc-crisis-care-ordinance-attribution` | T3 | county | - | `partial` | `partial` | 2/2 | - |
+| `metro-route-cut-vs-budget` | T3 | county | - | `partial` | `partial` | 2/2 | partial-status claim: King County, Washington / transportation_infrastructure.service_levels |
+| `kc-best-starts-levy-vote-linkage` | T2 | county | - | `partial` | `partial` | 2/2 | - |
+| `kc-reserves-rainy-day-trap` | T1 | county | - | `partial` | `partial` | 1/1 | - |
+| `bellevue-budget-vs-seattle-per-resident` | T2 | multi | - | `partial` | `partial` | 3/4 | - |
+| `redmond-vs-kirkland-per-resident` | T2 | multi | - | `partial` | `exact` | 4/4 | ratchet candidate: coverage now exceeds expectation |
+| `sps-per-pupil-vs-eastside` | T2 | school_district | yes | `exact` | `exact` | 3/3 | - |
+| `kent-sd-enrollment-vs-spending` | T3 | school_district | - | `exact` | `exact` | 2/2 | - |
+| `wa-capital-budget-my-area` | T2 | state | - | `partial` | `exact` | 1/1 | ratchet candidate: coverage now exceeds expectation |
+| `wsf-ferries-funding-new-boats` | T1 | state | - | `partial` | `partial` | 1/1 | - |
+| `wa-fiscal-note-bill-cost` | T1 | state | - | `exact` | `exact` | 1/1 | - |
 
 ## Ratchet Candidates
 
 Coverage now exceeds the recorded expectation for these cases. Ratchet the expectation up in cases.json with an expectation-log.md entry:
 
-- `kc-actuals-vs-budget-trap`: expected `side_by_side_only`, achievable `partial`
+- `evergreen-schools-cuts`: expected `partial`, achievable `exact`
+- `redmond-vs-kirkland-per-resident`: expected `partial`, achievable `exact`
+- `wa-capital-budget-my-area`: expected `partial`, achievable `exact`
 
 ## Stale Sources
 

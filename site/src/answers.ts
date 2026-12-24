@@ -1,0 +1,267 @@
+/* What the site decides about each answer that the data file does not say:
+   which number is blue, what the page-wide bar stands for, and how a chart is drawn.
+   Everything here names a figure or a label. Nothing here is a number. */
+import type { Chart, MoneyBar, Point, Slice } from './charts/index.ts';
+import { answer, answers, paymentYear, type Answer, type Topic } from './data.ts';
+import { exact, per, sentences, words } from './lib/format.ts';
+import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
+
+/* What people wonder about, and the answers to it in the order to read them. Long answers come first in each.
+   An answer that is not listed here goes under the group that takes its topic. */
+export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
+  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for', 'where-state-money-comes-from', 'state-taxes-on-target'] },
+  { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'who-raised-my-property-tax', 'where-property-tax-goes'] },
+  { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending'] },
+  { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'school-reserves'] },
+  { id: 'homelessness', name: 'Homelessness', slugs: ['homelessness-spending'] },
+  { id: 'paid', name: 'Who the state pays', topic: 'payments', slugs: ['who-the-state-pays-most', 'what-lawsuits-cost-the-state', 'home-care-payments', 'why-state-payments-grew'] },
+  { id: 'places', name: 'Cities and counties', topic: 'places', slugs: ['city-spending-per-resident', 'cities-with-thin-reserves'] },
+];
+/** A long answer is a stack of small ones: its headings have answers of their own. */
+export const isLong = (a: Answer) => a.body.some((b) => 'heading' in b && b.answer);
+/** Every answer, once, under what it is about. */
+export function grouped(): { id: string; name: string; answers: Answer[] }[] {
+  const listed = GROUPS.flatMap((g) => g.slugs), all = answers();
+  return GROUPS.map((g) => {
+    const mine = [...g.slugs.flatMap((s) => all.find((a) => a.slug === s) ?? []), ...all.filter((a) => a.topic === g.topic && !listed.includes(a.slug))];
+    return { id: g.id, name: g.name, answers: [...mine.filter(isLong), ...mine.filter((a) => !isLong(a))] };
+  }).filter((g) => g.answers.length);
+}
+
+interface Choices {
+  /** Figures in the answer that are blue. Defaults to the first. */
+  key?: string[];
+  /** A word after the key figure that belongs to it. */
+  take?: string;
+  /** The answer in a few words, for the front page. It says nothing the page does not. When the answer
+      itself opens with a word or two, such as "No.", those come first by themselves. */
+  quick?: string | ((a: Answer) => string);
+  /** Changes to a chart from the answer file, by chart id. */
+  charts?: Record<string, (chart: Chart, a: Answer) => Partial<Chart>>;
+  bar: (a: Answer) => MoneyBar;
+}
+
+/* ---------- helpers for the charts ---------- */
+
+const points = (chart: Chart, change: (p: Point) => Partial<Point>) => ({
+  series: chart.series.map((s) => ({ ...s, points: s.points.map((p) => ({ ...p, ...change(p) })) })),
+});
+/** Put blue on these labels and nothing else. A label that is not in the chart stops the build. */
+const blue = (...labels: string[]) => (chart: Chart) => {
+  const all = chart.series.flatMap((s) => s.points.map((p) => p.label)), lost = labels.find((l) => !all.includes(l));
+  if (lost) throw new Error(`"${chart.title}" has no part named "${lost}"`);
+  return points(chart, (p) => ({ highlight: labels.includes(p.label) }));
+};
+const line = (name: string, extra: Partial<Chart> = {}) => (chart: Chart) => {
+  if (!chart.series.some((s) => s.name === name)) throw new Error(`"${chart.title}" has no line named "${name}"`);
+  return { lead: name, ...extra };
+};
+/** Name the marked places in ink and keep blue for the average. */
+const average = (key: string, label: string) => (chart: Chart, a: Answer) => ({
+  ...points(chart, (p) => ({ highlight: false, named: p.highlight })), ref: { value: a.figures[key].value, label, answer: true },
+});
+
+/* ---------- helpers for the bar ---------- */
+
+const share = (value: number, total: number) => `${words((value / total) * 100, 'percent')} of the width`;
+
+/** The bar as the parts of a chart on the same page, with the same parts in blue. */
+function fromChart(a: Answer, id: string, total: number, caption: string): MoneyBar {
+  const chart = drawn(a, id), points = chart.series[0].points;
+  /* The last step is the total of the others. */
+  const all = (chart.kind === 'steps' ? points.slice(0, -1) : points).filter((p) => p.value > 0);
+  const sum = all.reduce((n, p) => n + p.value, 0);
+  return { total: sum, caption, slices: all.map((p) => ({ value: p.value, label: p.label, answer: p.highlight, tip: [chart.unit === 'percent' ? words(total * p.value / 100) : exact(p.value, chart.unit) + per[chart.unit], p.label] })) };
+}
+
+/** Two amounts: the whole and the part that is the answer. */
+const part = (total: number, value: number, unit: 'usd' | 'count' | 'usd_per_person', name: string, rest: string, caption: string): MoneyBar => ({
+  total, caption, rest: [exact(total - value, unit), rest],
+  slices: [{ value, label: name, answer: true, tip: [exact(value, unit), name] }],
+});
+
+/** Every payment in the last full year, one slice for each of the largest recipients. */
+export function checkbook(answerName: string, slices = 40): MoneyBar & { vendors: Slice[] } {
+  const [, year] = paymentYear(), top = year.top_vendors.slice(0, slices);
+  if (!top.some((v) => v.name === answerName)) throw new Error(`${answerName} is not among the largest recipients`);
+  const vendors = top.map((v) => ({ value: v.amount, label: v.name, answer: v.name === answerName, link: v.slug ? `/payments/${v.slug}` : undefined, tip: [exact(v.amount), v.name, `${words((v.amount / year.total) * 100, 'percent')} of all payments`] }));
+  const rest = year.total - top.reduce((n, v) => n + v.amount, 0);
+  return { total: year.total, slices: vendors, vendors, caption: '', rest: [words(rest), 'Everyone else', `${words((rest / year.total) * 100, 'percent')} of all payments`] };
+}
+
+const f = (a: Answer, key: string) => a.figures[key];
+const last = <T>(list: T[]) => list.at(-1)!;
+
+export const choices: Record<string, Choices> = {
+  /* ---------- the long answers ---------- */
+  'why-washington-has-a-deficit': {
+    quick: (a) => `It spends more than it collects, and the money left over from better years is running out. It would be {staff} short by ${f(a, 'staff').period.replace(/ \d+,/, '')}.`,
+    bar: (a) => part(f(a, 'year_spending').value, f(a, 'staff').value, 'usd', `Short by ${f(a, 'staff').period.replace(/ \d+,/, '')}`, 'Covered', `The width of this page is **${f(a, 'year_spending').display}**, what the state's main account would spend from ${f(a, 'year_spending').period}. The blue part is how far short it would be.`),
+  },
+  'what-the-state-spends-more-on': {
+    quick: 'Mostly human services, such as health coverage and long-term care.',
+    bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Human services', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state spent in ${f(a, 'extra').period.slice(-4)} than prices and population explain since ${f(a, 'extra').period.slice(0, 4)}. Human services are blue.`),
+  },
+  'is-crime-going-up': {
+    quick: 'Property crime is at its lowest in at least {years} years.',
+    charts: { property: (c) => { const top = c.series[0].points.reduce((x, p) => (p.value > x.value ? p : x)); return points(c, (p) => ({ highlight: p === top })); } },
+    bar: (a) => {
+      const years = a.charts.property.series[0].points, top = years.reduce((x, p) => (p.value > x.value ? p : x)), now = last(years);
+      return {
+        total: top.value, rest: [words(top.value - now.value, 'count'), `Fewer for every 1,000 people than in ${top.label}`],
+        slices: [{ value: now.value, label: now.label, answer: true, tip: [f(a, 'property').display, `Property crimes for every 1,000 people in ${now.label}`] }],
+        caption: `The width of this page is **${words(top.value, 'count')} property crimes** for every 1,000 people, the rate in ${top.label}, when it was highest. The blue part is the rate in ${now.label}.`,
+      };
+    },
+  },
+  'police-spending': {
+    quick: (a) => `{total} in ${f(a, 'total').period}, up {rose} since ${f(a, 'rose').period.slice(0, 4)}. Prices and population together grew {needed}.`,
+    bar: (a) => part(f(a, 'total').value, f(a, 'over').value, 'usd', 'More than prices and population explain', 'What prices and population explain', `The width of this page is **${f(a, 'total').display}**, what cities and counties reported spending on police and sheriffs in ${f(a, 'total').period}. The blue part is more than prices and population explain since ${f(a, 'rose').period.slice(0, 4)}.`),
+  },
+  'are-students-doing-better': {
+    key: ['english_now', 'math_now'], quick: 'Spending per student rose {spending_up} after inflation, and state test scores fell.',
+    bar: (a) => ({
+      total: 100, rest: [words(100 - f(a, 'math_now').value, 'percent'), 'Did not meet the standard'],
+      slices: [{ value: f(a, 'math_now').value, label: 'Met the standard', answer: true, tip: [f(a, 'math_now').display, 'Met the state math standard'] }],
+      caption: `The width of this page is **every student tested in math** in spring 20${f(a, 'math_now').period.slice(-2)}. The ${f(a, 'math_now').display} who met the state standard are blue.`,
+    }),
+  },
+  'homelessness-spending': {
+    key: ['count_up'], quick: (a) => `Outside King County the count rose {count_up} from ${f(a, 'count_up').period}.`,
+    bar: (a) => {
+      const counts = a.charts.main.result!.series[0].points, now = last(counts), since = f(a, 'count_up').period.slice(0, 4), then = counts.find((p) => p.label === since)!;
+      return part(now.value, now.value - then.value, 'count', `More people than in ${since}`, `As many people as in ${since}`, `The width of this page is **${words(now.value, 'count')} people**, everyone counted as homeless outside King County on one night in January ${now.label}. The blue part is how many more that is than in ${since}.`);
+    },
+  },
+  'who-raised-my-property-tax': {
+    quick: "Mostly schools, above all the state's own school levy.",
+    charts: { over_time: () => ({ verb: 'billed' }) },
+    bar: (a) => part(f(a, 'beyond').value, f(a, 'beyond_schools').value, 'usd', 'Schools', 'Everyone else', `The width of this page is **${f(a, 'beyond').display}**, how much more property tax was billed in ${f(a, 'beyond').period.slice(-4)} than prices and population explain since ${f(a, 'beyond').period.slice(0, 4)}. The part for schools is blue.`),
+  },
+  'taxes-and-paychecks': {
+    quick: "Not overall. But prices used up most of the typical household's raise since 2019.",
+    bar: (a) => part(f(a, 'income').value, f(a, 'taxes').value, 'usd', 'State taxes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, all the income of Washington residents from ${f(a, 'income').period}. State taxes are blue.`),
+  },
+
+  /* ---------- the short ones ---------- */
+  'who-the-state-pays-most': {
+    bar: (a) => ({ ...checkbook(a.charts.top.series[0].points[0].label), caption: `The width of this page is **${paymentYear()[1].display}**, every payment in the state's checkbook from ${f(a, 'molina').period}. Molina's part is blue.` }),
+  },
+  'why-state-payments-grew': {
+    charts: { steps: blue('Health insurers, home care companies and other service providers') },
+    bar: (a) => fromChart(a, 'steps', 0, `The width of this page is **${f(a, 'after').display}**, every payment in the state's checkbook from ${f(a, 'after').period}. The blue part is what service providers got beyond ${f(a, 'care').period.split(' to ')[0]}.`),
+  },
+  'home-care-payments': {
+    charts: { switch: line('Consumer Direct Care Network') },
+    bar: (a) => ({ ...checkbook('Consumer Direct Care Network Washington'), caption: `The width of this page is **${paymentYear()[1].display}**, every payment in the state's checkbook from ${f(a, 'now').period}. Consumer Direct's part is blue.` }),
+  },
+  /* Payouts only. Money going into the fund is a different thing and never shares a chart or a bar with them. */
+  'what-lawsuits-cost-the-state': {
+    bar: (a) => {
+      const years = a.charts.payouts.series[0].points, total = years.reduce((n, p) => n + p.value, 0), last = years.at(-1)!;
+      return {
+        total, caption: `The width of this page is **${words(total)}**, every settlement and judgment the state reported from ${years[0].label} to ${last.label}. The last year is blue.`,
+        slices: years.map((p) => ({ value: p.value, label: p.label, answer: p === last, tip: [exact(p.value), `Paid out in ${p.label}`, share(p.value, total)] })),
+      };
+    },
+  },
+  'state-budget-what-it-pays-for': {
+    bar: (a) => fromChart(a, 'all', f(a, 'total').value, `The width of this page is the **${f(a, 'total').display}** operating budget. The Health Care Authority and public schools are blue.`),
+  },
+  'state-taxes-on-target': {
+    charts: { plan: line('Taxes', { plus: true, noun: 'Two-year budget' }) },
+    bar: (a) => part(f(a, 'taxes').value, f(a, 'over').value, 'usd', 'More than the estimate', 'What the state expected', `The width of this page is **${f(a, 'taxes').display}**, the taxes collected from ${f(a, 'taxes').period}. The blue sliver is how much of that was more than expected.`),
+  },
+  'where-state-money-comes-from': {
+    charts: {
+      sources: (c) => points(c, (p) => ({ highlight: !/^(Federal government|Everything else)/.test(p.label) })),
+      trend: line('Taxes', { noun: 'Two-year budget' }),
+    },
+    bar: (a) => fromChart(a, 'sources', f(a, 'total').value, `The width of this page is **${f(a, 'total').display}**, the General Fund's money from ${f(a, 'total').period}. Taxes are blue.`),
+  },
+  'where-property-tax-goes': {
+    charts: { counties: average('schools', 'Statewide') },
+    bar: (a) => fromChart(a, 'shares', f(a, 'total').value, `The width of this page is **${f(a, 'total').display}**, all the property tax billed in ${f(a, 'total').period}. The part for schools is blue.`),
+  },
+  'city-spending-per-resident': {
+    key: ['adjusted'],
+    bar: (a) => part(f(a, 'full').value, f(a, 'adjusted').value, 'usd_per_person', 'Everything except utilities', 'Utilities such as power and water', `The width of this page is **${f(a, 'full').display}**, what Seattle spent per resident in ${f(a, 'full').period}. The rest, after the blue, is utilities.`),
+  },
+  'cities-with-thin-reserves': {
+    key: ['sunnyside'], take: 'days',
+    charts: { coverage: (_, a) => ({ suffix: ' days', noun: 'City', ref: { value: f(a, 'benchmark').value, label: `The State Auditor recommends at least ${f(a, 'benchmark').display} days` } }) },
+    bar: (a) => part(f(a, 'benchmark').value, f(a, 'sunnyside').value, 'count', 'Days Sunnyside could cover', 'More days to reach the recommended level', `The width of this page is **${f(a, 'benchmark').display} days** of costs, the cushion the State Auditor recommends. Sunnyside's ${f(a, 'sunnyside').display} days are blue.`),
+  },
+  'school-reserves': {
+    charts: { history: line('Vancouver', { noun: 'School year' }), lowest: () => ({ noun: 'School district' }) },
+    bar: (a) => part(f(a, 'all').value, f(a, 'under').value, 'count', 'Districts with less than a month of savings', 'Districts with more', `The width of this page is the state's **${f(a, 'all').display} school districts**. The ${f(a, 'under').display} with less than a month of savings are blue.`),
+  },
+  'school-spending-per-student': {
+    charts: { range: average('statewide', 'State average'), uses: blue('Teaching') },
+    bar: (a) => fromChart(a, 'uses', 0, `The width of this page is **${f(a, 'statewide').display}**, the average cost of a year of school for one student. Teaching is blue.`),
+  },
+  'fewer-students-more-spending': {
+    charts: {
+      change: line('Spending', { plus: true, noun: 'School year' }),
+      types: blue('Salaries: teachers, principals and others in certificated jobs', 'Salaries: aides, drivers, office and other staff', 'Employee benefits'),
+    },
+    bar: (a) => {
+      const chart = drawn(a, 'types'), pieces = chart.series[0].points.slice(1, -1).filter((p) => p.value > 0);
+      return { total: pieces.reduce((n, p) => n + p.value, 0), caption: `The width of this page is **${f(a, 'spending_added').display}**, how much yearly school spending grew from ${f(a, 'spending_added').period}. Salaries and benefits are blue.`, slices: pieces.map((p) => ({ value: p.value, label: p.label, answer: p.highlight, tip: [exact(p.value), p.label] })) };
+    },
+  },
+};
+
+/* An answer the site has not been told about still works: its first figure is blue and it has no bar. */
+const chosen = (slug: string): Partial<Choices> => choices[slug] ?? {};
+
+/* A choice names figures and charts in an answer file. Those files change, so check every name before
+   anything is drawn. A name that is gone would leave a hole in a page without a word. */
+{
+  const wrong: string[] = [], names = (text: string) => [...text.matchAll(/\{([a-z0-9_]+)\}/g)].map((m) => m[1]), say = (list: string[]) => list.map((k) => `{${k}}`).join(', ') || 'no figures';
+  for (const [slug, c] of Object.entries(choices)) {
+    const a = answers().find((x) => x.slug === slug);
+    if (!a) { wrong.push(`There is no answer called ${slug}. Take its entry out of choices.`); continue; }
+    const open = names(a.answer);
+    for (const k of c.key ?? []) if (!open.includes(k)) wrong.push(`${slug}: the blue figure "${k}" is not in the opening of the page, so the short answer would be empty. The opening has ${say(open)}. Name one of those in \`key\`, or leave \`key\` out to use the first.`);
+    for (const k of names(typeof c.quick === 'function' ? c.quick(a) : c.quick ?? '')) if (!a.figures[k]) wrong.push(`${slug}: \`quick\` uses {${k}}, and the page has no figure by that name.`);
+    for (const id of Object.keys(c.charts ?? {})) if (!a.charts[id]) wrong.push(`${slug}: there is no chart called "${id}". It has ${Object.keys(a.charts).join(', ')}.`);
+  }
+  for (const slug of GROUPS.flatMap((g) => g.slugs)) if (!answers().some((a) => a.slug === slug)) wrong.push(`There is no answer called ${slug}. Take it out of GROUPS.`);
+  if (wrong.length) throw new Error(`site/src/answers.ts no longer matches the answers:\n${wrong.map((w) => `  - ${w}`).join('\n')}`);
+}
+
+export const keys = (a: Answer) => chosen(a.slug).key ?? [a.answer.match(/\{([a-z0-9_]+)\}/)![1]];
+
+/** The whole answer, or just enough of it to stand alone in a list. */
+export const answerParts = (a: Answer, brief = false): Part[] =>
+  parts(brief ? shortAnswer(a, keys(a)) : a.answer, a.figures, keys(a), chosen(a.slug).take);
+
+/** The answer in a few words, or in its first sentences when nobody has written a shorter one. */
+export const quickParts = (a: Answer): Part[] => {
+  const [first] = sentences(a.answer), opens = first.length < 40 && !first.includes('{') ? `${first} ` : '', own = chosen(a.slug).quick, text = own && opens + (typeof own === 'string' ? own : own(a)), named = text?.match(/\{([a-z0-9_]+)\}/g)?.map((k) => k.slice(1, -1)) ?? [];
+  if (!text) return answerParts(a, true);
+  return parts(text, a.figures, named.some((k) => keys(a).includes(k)) ? keys(a) : named.slice(0, 1), chosen(a.slug).take);
+};
+
+export const answerText = (a: Answer, brief = false) => plain(answerParts(a, brief));
+
+export const answerBar = (a: Answer): MoneyBar | undefined => chosen(a.slug).bar?.(a);
+
+/** A chart from an answer file with its text filled in and the site's choices applied. */
+export function drawn(a: Answer, id: string): Chart {
+  const raw = a.charts[id], change = chosen(a.slug).charts?.[id]?.(raw, a) ?? {}, chart = { ...raw, ...change };
+  const say = (text = '') => plain(parts(text, a.figures));
+  const marked = chart.series.some((s) => s.points.some((p) => p.highlight || p.named));
+  /* Mark the bar the answer talks about when the file does not mark one. */
+  const said = [...a.answer.matchAll(/\{([a-z0-9_]+)\}/g)].map((m) => a.figures[m[1]].value);
+  const series = marked || chart.kind === 'lines' ? chart.series : chart.series.map((s) => ({ ...s, points: s.points.map((p, i, all) => ({ ...p, highlight: said.includes(p.value) && !(chart.kind === 'steps' && (!i || i === all.length - 1)) })) }));
+  return { ...chart, series, title: say(raw.title), note: say(raw.note) };
+}
+
+/** Related answers first, then others on the same topic, then the rest, so there are always three. */
+export function related(a: Answer, count = 3): Answer[] {
+  const others = answers().filter((b) => b.slug !== a.slug && !a.related.includes(b.slug));
+  return [...a.related.map(answer), ...others.filter((b) => b.topic === a.topic), ...others.filter((b) => b.related.includes(a.slug)), ...others]
+    .filter((b, i, all) => all.findIndex((c) => c.slug === b.slug) === i).slice(0, count);
+}

@@ -1,0 +1,34 @@
+---
+/* The end of a place, school or district page: what is left out, words to quote, answers to read next,
+   and questions for the reader's own agent. */
+import { site } from '../../site.config.ts';
+import { answer, source } from '../data.ts';
+import { dateWords } from '../lib/format.ts';
+import { rich } from '../lib/text.ts';
+import AskAI from './AskAI.astro';
+import Correct from './Correct.astro';
+import Quote from './Quote.astro';
+import Related from './Related.astro';
+interface Props { leavesOut: string[]; quote: string; path: string; sources: string[]; next: string[]; questions: string[] }
+const { leavesOut, quote, path, sources, next, questions } = Astro.props;
+const used = sources.map(source), from = used.map((s) => `${s.title}, data through ${dateWords(s.data_through)}`).join('; ');
+---
+<section class="field">
+  <div class="wrap split ends">
+    <div>
+      <h2 class="qa m"><span class="a">What it leaves out</span></h2>
+      <ul class="rows">{leavesOut.map((t) => <li set:html={rich(t)} />)}</ul>
+      <p class="from">{used.length > 1 ? 'Sources' : 'Source'}: {used.map((s, i) => <>{i > 0 && ', '}<a href={`/sources/${s.id}`}>{s.title}</a></>)}.</p>
+      <Correct path={path} />
+    </div>
+    <Quote text={`${quote} ${used.length > 1 ? 'Sources' : 'Source'}: ${from}. Worked out by ${site.name}: ${site.address}${path}`} />
+  </div>
+</section>
+<Related answers={next.map(answer)} />
+<AskAI questions={questions} />
+<style>
+  .ends { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--col); }
+  .ends .rows { margin-top: 16px; }
+  .from { margin: 18px 0 4px; font-size: 15px; color: var(--ink-2); }
+  @media (max-width: 960px) { .ends { grid-template-columns: minmax(0, 1fr); } }
+</style>

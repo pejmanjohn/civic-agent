@@ -5,7 +5,52 @@
   "fit_snapshot_id": 33,
   "fit_snapshot_name": "2025 Filing Milestone Snapshot (created 06/30/26 5:46 PM PDT)",
   "governments": {
+    "City of Bellevue": {
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
     "City of Everett": {
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    "City of Kirkland": {
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    "City of Redmond": {
       "years": [
         2015,
         2016,
@@ -161,7 +206,7 @@
     "school_districts": "OSPI F-196 modified accrual; school fiscal year ends Aug 31; 'year' is the ending calendar year."
   },
   "row_counts": {
-    "government-annual-totals.jsonl": 110,
+    "government-annual-totals.jsonl": 143,
     "school-district-annual-totals.jsonl": 12
   },
   "school_districts": {
@@ -189,7 +234,10 @@
   "snapshot_version": "milestone-2025-published-2026-06-30",
   "source_fingerprint": {
     "checks": {
+      "bellevue_2024_revenues": 728857371.0,
       "kcrha_2024_expenditures": 191618113.0,
+      "kirkland_2024_revenues": 294511388.0,
+      "redmond_2024_revenues": 290245671.0,
       "seattle_sd_2025_revenues": 1518641110.55,
       "sound_transit_2024_revenues": 2599304000.0,
       "spokane_2024_expenditures": 648638448.0,
@@ -200,14 +248,17 @@
       "https://portal.sao.wa.gov/FIT/"
     ],
     "row_counts": {
-      "government-annual-totals.jsonl": 110,
+      "government-annual-totals.jsonl": 143,
       "school-district-annual-totals.jsonl": 12
     },
     "snapshot_version": "milestone-2025-published-2026-06-30"
   },
   "source_id": "washington.fit_filed_actuals",
   "spot_checks": {
+    "bellevue_2024_revenues": 728857371.0,
     "kcrha_2024_expenditures": 191618113.0,
+    "kirkland_2024_revenues": 294511388.0,
+    "redmond_2024_revenues": 290245671.0,
     "seattle_sd_2025_revenues": 1518641110.55,
     "sound_transit_2024_revenues": 2599304000.0,
     "spokane_2024_expenditures": 648638448.0,

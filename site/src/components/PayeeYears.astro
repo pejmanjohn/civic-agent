@@ -1,0 +1,13 @@
+---
+/* What one recipient got each year. The house chart when the payments are steady enough for prices to
+   mean something, and plain columns when they are not. */
+import Chart from './Chart.astro';
+import { firstYear, yearsChart, type Payee } from '../lib/payee-data.ts';
+interface Props { p: Payee }
+const { p } = Astro.props, chart = yearsChart(p), first = firstYear(p), gaps = chart.series[0].points.some((q) => !q.value);
+const note = [
+  first !== p.full_years[0] && `The checkbook starts in ${p.full_years[0]} and first shows this name in ${first}.`,
+  gaps && 'A year at $0 has no payment to this name.', 'Not adjusted for inflation.',
+].filter(Boolean).join(' ');
+---
+<Chart chart={chart.kind === 'pace' ? chart : { ...chart, note }} />

@@ -99,7 +99,8 @@
       "fy2026_expenditure_total": 8598795612,
       "fy2026_fte_total": 18333,
       "fy2026_department_rows": 22,
-      "fy2026_department_fte_rows": 21
+      "fy2026_department_fte_rows": 21,
+      "department_by_year_rows": 242
     }
   },
   "powerbi_resource_key": "93fc6001-5c9d-4b9e-8e70-d758dc7082a0",
@@ -169,7 +170,8 @@
       ],
       "caveats": [
         "The dashboard shows authorized or budgeted amounts, not actual spending.",
-        "Future years in the dashboard are budget years, not completed actuals."
+        "Future years in the dashboard are budget years, not completed actuals.",
+        "Department x year history (2017-2027, 242 rows) is RESTATED onto today's org chart - trends are internally consistent but will not match archived budget-book PDFs; per-year department sums reconcile to the overview totals to the dollar."
       ],
       "semantics": {
         "amount_basis": "budgeted",
@@ -334,7 +336,10 @@
     "fy2026_expenditure_total": 8598795612,
     "fy2026_department_rows": 22,
     "fy2026_fte_total": 18333,
-    "fy2026_department_fte_rows": 21
+    "fy2026_department_fte_rows": 21,
+    "department_by_year_rows": 242,
+    "mtd_2017_budgeted_expenditure": 805481388,
+    "mtd_2027_budgeted_expenditure": 1548246542
   },
   "caveats": [
     "The dashboard shows authorized or budgeted amounts, not actual spending or actual revenue earned.",

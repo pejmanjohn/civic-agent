@@ -1,0 +1,41 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "check": "tsc --noEmit",
+    "load": "node scripts/load.mjs",
+    "load:answers": "python3 -B ../pipeline/answers.py && node scripts/load.mjs --answers",
+    "test": "node test/run.mjs",
+    "fixture": "python3 -B test/fixture.py && node scripts/load.mjs --fixture",
+    "build": "cf build",
+    "deploy": "PUBLIC_MONEY_LIVE=1 cf deploy",
+    "test:real": "node --test test/real.mjs",
+    "test:answers": "node --test test/answers-real.mjs",
+    "test:expanded": "node --test test/expanded-real.mjs",
+    "test:links": "node test/links.mjs",
+    "test:questions": "node test/questions.mjs",
+    "test:regression": "node --test test/regression.mjs",
+    "test:rank": "node --test test/rank-real.mjs",
+    "test:analysis": "node test/analysis.mjs",
+    "test:largest": "node test/largest.mjs",
+    "test:cost": "node test/cost.mjs",
+    "test:search": "node test/score.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "agents": "0.38.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "26.6.12",
+    "cf": "1.4.0",
+    "miniflare": "5.20261217.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}

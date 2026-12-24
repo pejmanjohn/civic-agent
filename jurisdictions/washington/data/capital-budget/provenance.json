@@ -1,0 +1,413 @@
+{
+  "api_host": "https://wabi-west-us-api.analysis.windows.net",
+  "extracted_at": "2026-07-15T05:00:14.106653+00:00",
+  "filters": {
+    "biennium": "2025-27",
+    "county_versions": [
+      {
+        "biennium": "2025-27",
+        "expected_version_code": "ENACTED",
+        "id": "enacted_original",
+        "label": "original enacted (2025 regular session)",
+        "session_type": "R1",
+        "version_code": "ENACTED",
+        "version_code_matches_pin": true,
+        "version_date": "05-20-2025",
+        "version_title": "Enacted (05-20-2025)"
+      },
+      {
+        "biennium": "2025-27",
+        "expected_version_code": "ENACTED3",
+        "id": "enacted_supplemental",
+        "label": "enacted including 2026 supplemental",
+        "session_type": "S1",
+        "version_code": "ENACTED3",
+        "version_code_matches_pin": true,
+        "version_date": "04-01-2026",
+        "version_title": "Enacted (04-01-2026)"
+      }
+    ],
+    "focus_county_codes": [
+      "17",
+      "27",
+      "31",
+      "98"
+    ],
+    "fund_views": [
+      "Debt Limit Bonds",
+      "Total Budgeted"
+    ],
+    "summary_version": {
+      "biennium": "2025-27",
+      "create_date": "2026-04-01T14:35:18.203000",
+      "expected_version_code": "ENACTED3",
+      "publish_date": "2026-04-01T00:00:00",
+      "session_type": "S1",
+      "version_code": "ENACTED3",
+      "version_code_matches_pin": true,
+      "version_label": "Enacted - 4/1/2026",
+      "version_title": "Enacted"
+    },
+    "supp_scopes": [
+      "Biennial + Supplemental",
+      "Supplemental Changes"
+    ]
+  },
+  "generated_by": "jurisdictions/washington/scripts/extract_capital_budget.py",
+  "generated_from_live_powerbi": true,
+  "queries": {
+    "by_agency": {
+      "parsed_row_count": 138,
+      "payload_sha256": "0f04fc0288da70648237553071c3bbad7bb994975e46477873776aaa88d2f992",
+      "reported_row_count": 138,
+      "response_sha256": "5e83837d23937801e45a62ae944703346e76c5d7436fd275ca412c049ee3b11a",
+      "surface_id": "capital_summary_comparison_supp_powerbi",
+      "window_count": 2000
+    },
+    "by_approp_type": {
+      "parsed_row_count": 14,
+      "payload_sha256": "01373d19130f3c32c369ebffd85f6a60bddef8be657e843764d1cec0cfaee669",
+      "reported_row_count": 14,
+      "response_sha256": "88e3b4157ad89b0743e1028d21ea5abd442b2118b51b41eeee9fb262a4aea89f",
+      "surface_id": "capital_summary_comparison_supp_powerbi",
+      "window_count": 500
+    },
+    "by_county::enacted_original": {
+      "parsed_row_count": 40,
+      "payload_sha256": "248a7e461b838a9a3612ee4b782401854de3e5019be637cac3cf68185269a6fc",
+      "reported_row_count": 40,
+      "response_sha256": "2f7225a0ffa83313edafb2fdff4ef90565f2879f4a3bb78a93ed9016d7aeab96",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 500
+    },
+    "by_county::enacted_supplemental": {
+      "parsed_row_count": 40,
+      "payload_sha256": "8a74324a995f18c84b38c2061025beb3e71c028b00d024457ea6fea99d8f9e50",
+      "reported_row_count": 40,
+      "response_sha256": "58540f81782b7ceed6c0319b5883caf2f5d6e58a3f9b988964198f236bd8af24",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 500
+    },
+    "by_functional_area": {
+      "parsed_row_count": 20,
+      "payload_sha256": "05fdee5740bcee0d22c5931dbf8791af2053cb3f25339c897b52571580b29cd4",
+      "reported_row_count": 20,
+      "response_sha256": "db159ccb23665a139970987097707bccc129f814832ffb7e9dde0642ea12b015",
+      "surface_id": "capital_summary_comparison_supp_powerbi",
+      "window_count": 500
+    },
+    "county_by_approp_type::enacted_original": {
+      "parsed_row_count": 5,
+      "payload_sha256": "c5d9bd437e1491cebc45bfd9114c12b96139a170283ff5e72908ff206e33e648",
+      "reported_row_count": 5,
+      "response_sha256": "c97733acb93f934ab4d14d85e0a860a8f6502d591aa29ddc9d17d410a791bdd7",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 100
+    },
+    "county_by_approp_type::enacted_supplemental": {
+      "parsed_row_count": 5,
+      "payload_sha256": "b24a2271a50936d38b6876e304889f842ad86d3a96dab657ca5f3e97af8a05be",
+      "reported_row_count": 5,
+      "response_sha256": "2b8dcc86155640a861f57717b233c2cee6940f5dc2f6d30d0d63eff50a4665ad",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 100
+    },
+    "county_names": {
+      "parsed_row_count": 40,
+      "payload_sha256": "5c81c133fb76be218bbdf6031205e8ee52bd230eab21f0e788aa38b130a15ef8",
+      "reported_row_count": 40,
+      "response_sha256": "40e85f91fb6e0e56921c2630eeba43175367d12451e23db9a6545a8cc21f07b7",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 500
+    },
+    "county_projects::enacted_original::17": {
+      "parsed_row_count": 206,
+      "payload_sha256": "60c909d5b185b016d99eb0b9c8544a458bf29c824ee737e6fa982c2283e34cf1",
+      "reported_row_count": 206,
+      "response_sha256": "036c4715bc19cc23b62e5661f594b0c51c153066254ad81bef99252a23195c83",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 8000
+    },
+    "county_projects::enacted_original::27": {
+      "parsed_row_count": 142,
+      "payload_sha256": "965b4a6019951e4328704ccfc119c31e954267b45b6d88a84fb0aea7566f7baf",
+      "reported_row_count": 142,
+      "response_sha256": "05d466d776143eef3fc06a44d48bbfb17bd1e6d2d881d65ce33213b97be816ff",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 8000
+    },
+    "county_projects::enacted_original::31": {
+      "parsed_row_count": 72,
+      "payload_sha256": "c3116a66a0360a670eb8fd94dd451df316c6086828d3352fedab6ecdf36035a1",
+      "reported_row_count": 72,
+      "response_sha256": "2f7fc4cdd7853c48d76da36222e95c73a9ec97e177cd18d7f0fc8f09d38c0f01",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 8000
+    },
+    "county_projects::enacted_original::98": {
+      "parsed_row_count": 190,
+      "payload_sha256": "0cdadb43a4fe00f6b599c5dec6f6b96559f1d88e4225469e7c287aa946628d0d",
+      "reported_row_count": 190,
+      "response_sha256": "2e541863f7c7f38564a543c25ba6796a7b68cfb0d0bcdbf906f041fd0f33461b",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 8000
+    },
+    "county_projects::enacted_supplemental::17": {
+      "parsed_row_count": 288,
+      "payload_sha256": "7a6d578631890722a12163b63779640ea31a7a22c5ec1c286073fc57a12cdb90",
+      "reported_row_count": 288,
+      "response_sha256": "867780c4359a07432e1855886c2ecdd7e6cf0350a67a477456552c822eaa8e5d",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 8000
+    },
+    "county_projects::enacted_supplemental::27": {
+      "parsed_row_count": 181,
+      "payload_sha256": "2d6037681287f03bb716ea345fb5002b8155bf84f73b88536f9fbaca9ae7d828",
+      "reported_row_count": 181,
+      "response_sha256": "04355b6c9670b02d935cf06d747d3e152b214c32579c1ba1e3ad1e5463280734",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 8000
+    },
+    "county_projects::enacted_supplemental::31": {
+      "parsed_row_count": 88,
+      "payload_sha256": "ae150e45711182d5a5834498d438e6e067f75c4996436f879d270a9b299b9ba5",
+      "reported_row_count": 88,
+      "response_sha256": "9547b80f0440b6a90a497cf7d3493d39b52824466f7a67c17216a7a1be62f651",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 8000
+    },
+    "county_projects::enacted_supplemental::98": {
+      "parsed_row_count": 213,
+      "payload_sha256": "16871b1051b4ed2ded6f19e73f515e8d1010e7aef9df91a47e3cfdbdaa5d3088",
+      "reported_row_count": 213,
+      "response_sha256": "f5f53a3f537841d356419ab562f522a9b9a1fd742b9cc70e6c34a97c18bb9451",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 8000
+    },
+    "county_version_info": {
+      "parsed_row_count": 22,
+      "payload_sha256": "63b3633353e68ca898f1054f4c23ffde1af554cdad952d33bef02638b72a70b2",
+      "reported_row_count": 22,
+      "response_sha256": "9dc4295a5e1266f1c581d41754b8d36463ab8c788ce4a0c218df53263760f52c",
+      "surface_id": "capital_county_map_powerbi",
+      "window_count": 500
+    },
+    "totals_by_fund_view_and_supp": {
+      "parsed_row_count": 4,
+      "payload_sha256": "e01119b05f07173cd42cc744b4e24523fcb7b6626d225c274cd5187f410f3375",
+      "reported_row_count": 4,
+      "response_sha256": "abe86204c31659fd17c1c679b2e464f2102aa23bfeb98b940dba40f16e6bdb3e",
+      "surface_id": "capital_summary_comparison_supp_powerbi",
+      "window_count": 100
+    },
+    "unfiltered_double_count_check": {
+      "parsed_row_count": 1,
+      "payload_sha256": "d28696efc30f65d3a1819b02e6b54f18f0657094f01d3f1331a19b48d05567ab",
+      "reported_row_count": 1,
+      "response_sha256": "2ccb29a7681a857eddfb7a46e59466dfa04ebe5f0bc1a2ce572a009ddd2edf94",
+      "surface_id": "capital_summary_comparison_supp_powerbi",
+      "window_count": 10
+    },
+    "version_info": {
+      "parsed_row_count": 11,
+      "payload_sha256": "ddf4cfa93c4e64ab0b74b4cd84b8e46d3e5c956a5d3732725349b7fafc667528",
+      "reported_row_count": 11,
+      "response_sha256": "7664c6a7ed61133da15810ff54bde29667538c096accc9b72ca8329ada6eba51",
+      "surface_id": "capital_summary_comparison_supp_powerbi",
+      "window_count": 500
+    }
+  },
+  "querydata_endpoint": "https://wabi-west-us-api.analysis.windows.net/public/reports/querydata?synchronous=true",
+  "raw_response_policy": {
+    "committed_raw_live_responses": false,
+    "reproduction": "python3 jurisdictions/washington/scripts/extract_capital_budget.py --live"
+  },
+  "source_id": "washington.capital_budget",
+  "source_probe_brief": "docs/source-probes/washington-capital-transportation-budgets.md",
+  "surfaces": {
+    "capital_county_map_powerbi": {
+      "conceptual_entity_fields": {
+        "CapitalProjectsCountyView": [
+          "Biennium",
+          "SessionType",
+          "VersionCode",
+          "Agency",
+          "AgencyTitle",
+          "ProjectId",
+          "ProjectTitle",
+          "ProjectLevel",
+          "ParentProjectId",
+          "ParentProjectTitle",
+          "ItemGroup",
+          "Latitude",
+          "Longitude",
+          "AmountPrePrior",
+          "AmountReapprop",
+          "AmountNewAppropFY1",
+          "AmountNewAppropFY2",
+          "AmountEnsuingBiennium1",
+          "AmountEnsuingBiennium2",
+          "AmountEnsuingBiennium3",
+          "AmountEnsuingBiennium4",
+          "AmountAuthorityAdjustment",
+          "ProjectDescription",
+          "VersionTitle",
+          "MW",
+          "COP",
+          "PPTtl",
+          "NewApprop",
+          "Session",
+          "SearchText",
+          "ProjectLevelTtl",
+          "VersionDate",
+          "ItemGrpID",
+          "BudgetType",
+          "Fund",
+          "AppropType",
+          "County",
+          "PublishDate"
+        ],
+        "Titles_County": [
+          "County",
+          "Title10",
+          "Title20",
+          "Title35",
+          "Title50"
+        ]
+      },
+      "conceptual_schema_endpoint": "https://wabi-west-us-api.analysis.windows.net/public/reports/227caf3e-be4e-49d1-9758-2e070ea4b1b8/conceptualschema",
+      "metadata_endpoint": "https://wabi-west-us-api.analysis.windows.net/public/reports/227caf3e-be4e-49d1-9758-2e070ea4b1b8/modelsAndExploration?preferReadOnlySession=true",
+      "model_metadata": {
+        "dataset_id": "1328fcef-f071-412f-a9e2-114f6768c00d",
+        "display_name": "CapitalProjectMapCountyMobile",
+        "exploration_id": 46401364,
+        "last_refresh_time": "2026-06-24T22:14:51.313",
+        "model_id": 10723624,
+        "report_id": 11523660,
+        "report_object_id": "eddd1d7f-627e-4c31-bad2-cb35a1bc377e"
+      },
+      "official_dashboard_page": "https://fiscal.wa.gov/statebudgets/CapitalCountyMap.aspx",
+      "pinned_dataset_id": "1328fcef-f071-412f-a9e2-114f6768c00d",
+      "pinned_model_id": 10723624,
+      "resource_key": "227caf3e-be4e-49d1-9758-2e070ea4b1b8",
+      "resource_key_resolution": {
+        "official_dashboard_page": "https://fiscal.wa.gov/statebudgets/CapitalCountyMap.aspx",
+        "pinned_resource_key": "227caf3e-be4e-49d1-9758-2e070ea4b1b8",
+        "resource_key": "227caf3e-be4e-49d1-9758-2e070ea4b1b8",
+        "resource_key_source": "aspx_scrape_confirmed_pin",
+        "scrape_error": null,
+        "scraped_candidate_keys": [
+          "ba62f237-3fbb-46fe-8dd3-0f9f89463c6e",
+          "227caf3e-be4e-49d1-9758-2e070ea4b1b8"
+        ]
+      },
+      "resource_key_source": "aspx_scrape_confirmed_pin"
+    },
+    "capital_summary_comparison_supp_powerbi": {
+      "conceptual_entity_fields": {
+        "Agency": [
+          "Biennium",
+          "Agency",
+          "FunctionalArea",
+          "FunctionalAreaCap",
+          "FunctionalAreaTranspo",
+          "BudgetType",
+          "Chamber",
+          "HouseCommittee",
+          "Title10",
+          "Title20",
+          "Title35",
+          "Title50",
+          "LBNTitle80",
+          "TOCTitle80",
+          "WebTitle35",
+          "BillTitle",
+          "TranspoFundBalanceFlag",
+          "BudgetReductionsProgramLevelFlag",
+          "BudgetGroupingsProgramLevelFlag"
+        ],
+        "FunctionalArea": [
+          "SystemCode",
+          "BudgetType",
+          "FunctionalArea",
+          "Title10",
+          "Title20",
+          "Title35",
+          "Title50",
+          "BillPartTitle"
+        ],
+        "FundingCap": [
+          "Biennium",
+          "SessionType",
+          "VersionCode",
+          "Agency",
+          "ProjectId",
+          "ItemGroup",
+          "Fund",
+          "AppropType",
+          "AmountPrePrior",
+          "AmountPrior",
+          "AmountReapprop",
+          "AmountNewAppropFY1",
+          "AmountNewAppropFY2",
+          "AmountEnsuingBiennium1",
+          "AmountEnsuingBiennium2",
+          "AmountEnsuingBiennium3",
+          "AmountEnsuingBiennium4",
+          "AmountAuthorityAdjustment",
+          "FundID",
+          "NewAproppAmt",
+          "VersionID",
+          "ItemGrpID",
+          "BudgetType",
+          "Supp",
+          "title",
+          "ttl"
+        ],
+        "VersionInfoCap": [
+          "Biennium",
+          "SessionType",
+          "VersionCode",
+          "Final",
+          "Title10",
+          "Title20",
+          "Title35",
+          "VersionInformation",
+          "CreateDate",
+          "ChangedBy",
+          "VersionID",
+          "VerTtlDate",
+          "WebDisplayOK",
+          "PublishDate"
+        ]
+      },
+      "conceptual_schema_endpoint": "https://wabi-west-us-api.analysis.windows.net/public/reports/11832d10-7124-4ff8-901a-688bb1c1f92c/conceptualschema",
+      "metadata_endpoint": "https://wabi-west-us-api.analysis.windows.net/public/reports/11832d10-7124-4ff8-901a-688bb1c1f92c/modelsAndExploration?preferReadOnlySession=true",
+      "model_metadata": {
+        "dataset_id": "e66d5d40-6ca5-4792-806f-fe16613cc5f3",
+        "display_name": "BudCapitalSummaryComparisonSupp",
+        "exploration_id": 46401167,
+        "last_refresh_time": "2026-06-24T21:56:20.543",
+        "model_id": 12435677,
+        "report_id": 13334522,
+        "report_object_id": "ef1c6f16-2ba5-4846-b811-b5b59ddbe078"
+      },
+      "official_dashboard_page": "https://fiscal.wa.gov/statebudgets/Capitalsummarycomparisonsupp.aspx",
+      "pinned_dataset_id": "e66d5d40-6ca5-4792-806f-fe16613cc5f3",
+      "pinned_model_id": 12435677,
+      "resource_key": "11832d10-7124-4ff8-901a-688bb1c1f92c",
+      "resource_key_resolution": {
+        "official_dashboard_page": "https://fiscal.wa.gov/statebudgets/Capitalsummarycomparisonsupp.aspx",
+        "pinned_resource_key": "11832d10-7124-4ff8-901a-688bb1c1f92c",
+        "resource_key": "11832d10-7124-4ff8-901a-688bb1c1f92c",
+        "resource_key_source": "aspx_scrape_confirmed_pin",
+        "scrape_error": null,
+        "scraped_candidate_keys": [
+          "11832d10-7124-4ff8-901a-688bb1c1f92c",
+          "a27928e7-23ea-462a-b493-fb7efa4ae5f8"
+        ]
+      },
+      "resource_key_source": "aspx_scrape_confirmed_pin"
+    }
+  }
+}

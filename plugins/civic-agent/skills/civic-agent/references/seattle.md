@@ -1,6 +1,6 @@
 ---
 name: seattle-budget-analyst
-description: Use when answering questions about Seattle operating budget spending, departments, programs, funds, labor/non-labor split, budget line items, accounting offsets, or year-over-year budget changes.
+description: Use when answering questions about Seattle operating budget spending, departments, programs, funds, labor/non-labor split, budget line items, accounting offsets, year-over-year budget changes, capital projects, city employee pay, reported crime, 311 service requests, or audited budget-vs-actual (ACFR) results.
 ---
 
 # Seattle Budget Analyst
@@ -221,6 +221,86 @@ Group by `fund_type` or `fund`. Explain that fund-based views are about financin
 ### Investigate weird rows
 
 Look for negative, zero, and blank `approved_amount` rows. Treat negative rows as likely accounting offsets, recoveries, transfers, or internal cost allocation unless the raw row shows otherwise.
+
+## Capital Budget Source Of Truth
+
+- Dataset: City of Seattle Capital Budget, Socrata `m6va-m4qe` (live)
+- JSON endpoint: `https://data.seattle.gov/resource/m6va-m4qe.json`
+- Source card: `jurisdictions/seattle/sources/capital-budget.source.json`
+- Coverage: FY2018-FY2026; measure `amount`; grains deptname / bclname / projecttitle / fundname
+- Validation (verified 2026-07-14): FY2026 total `$1,638,616,398.71` over 586 rows, 8 departments
+
+Rules: adopted CAPITAL amounts - a separate frame from the operating budget. Never sum capital and operating without labeling the result total appropriations and citing both cards. Capital is lumpy by nature: single-year swings are not trends. Project questions ("bridge money"): filter projecttitle/bclname with `like`, and say budgeted amounts are not delivery commitments. Historical row grain varies (FY2022 ~9,175 rows); compare totals, never row counts.
+
+## Wage Data Source Of Truth
+
+- Dataset: City of Seattle Wage Data, Socrata `2khk-5ukd` (live)
+- JSON endpoint: `https://data.seattle.gov/resource/2khk-5ukd.json`
+- Source card: `jurisdictions/seattle/sources/wage-data.source.json`
+- Coverage: current roster snapshot (rows updated 2026-05-22); measure `hourly_rate`; 14,194 employees, 41 departments, 1,190 titles
+
+Rules: hourly BASE rates, not annual earnings, overtime, or total compensation - annualizing (rate x 2080) must be labeled an approximation. Roster snapshot, not budgeted FTE: never treat row counts as authorized positions. PRIVACY POSTURE: rows are named individuals under public records; answer at department/job-title aggregate grain by default (avg/median/min-max), and quote an individual's row ONLY when the user explicitly asks about a named public employee, with the public-records framing stated.
+
+## Crime Data Source Of Truth
+
+- Dataset: SPD Crime Data 2008-Present, Socrata `tazs-3rd5` (live, daily refresh)
+- JSON endpoint: `https://data.seattle.gov/resource/tazs-3rd5.json`
+- Source card: `jurisdictions/seattle/sources/crime-offenses.source.json`
+- Coverage: reported offenses 2008-present; grains offense/report dates, category, sub-category, NIBRS code, precinct, neighborhood, beat
+- Validation (verified 2026-07-14): 2025 offenses by offense_date `77,875` (PROPERTY 36,627 / ALL OTHER 36,134 / VIOLENT 5,114); 1,547,543 total rows
+
+Rules: OFFENSE grain (one report can carry several offenses) - never call these incidents. Name the clock on every count: `offense_date` (occurrence) vs `report_date_time` (reporting) differ. Counts are finalized-report only and RECLASSIFY retroactively: treat the trailing ~2 weeks as incomplete and re-run rather than reuse historical figures. Never compare against pre-2019 UCR-published stats (May 2019 NIBRS restatement). `offense_category` has 3 coarse buckets with ~46% in ALL OTHER - use `offense_sub_category`. 14.5% of rows have redacted locations (person/society crimes), so geographic breakdowns undercount those categories. These are reported offenses, never victimization or outcomes; no clearance/arrest fields here. Crime trend beside budget trend = two separate labeled series, never a causal merge.
+
+## 311 Service Requests Source Of Truth
+
+- Dataset: Customer Service Requests (311 / Find It Fix It), Socrata `5ngg-rpne` (live, daily refresh)
+- JSON endpoint: `https://data.seattle.gov/resource/5ngg-rpne.json`
+- Source card: `jurisdictions/seattle/sources/service-requests.source.json`
+- Coverage: service requests 2013-present; grains type, department, channel, status, council district, police precinct, ZIP
+- Validation (verified 2026-07-14): 2025 requests `337,937` (2024: `296,409`); top 2025 types Unauthorized Encampment 76,790, Abandoned Vehicle 60,690, Graffiti 35,367
+
+Rules: request VOLUMES measure reporting propensity, not conditions - 76,790 encampment reports is not 76,790 encampments, and volume growth can be app adoption. Duplicates are flagged, not removed (~3.6%): filter duplicate statuses for distinct-issue counts. NO closed-date field exists HERE: closure-time questions route to the companion tracking source below. Never sum with the standalone per-type datasets (Graffiti, Illegal Dumping, Encampments) - they overlap this one. Status values are workflow states, not outcomes.
+
+## 311 Status Tracking Source Of Truth (closure times)
+
+- Dataset: Customer Service Request Tracking Data (pilot), Socrata `43nw-pkdq` (live, daily refresh)
+- JSON endpoint: `https://data.seattle.gov/resource/43nw-pkdq.json`
+- Source card: `jurisdictions/seattle/sources/service-request-tracking.source.json`
+- Join: `servicerequestnumber` == the main 311 dataset's `servicerequestnumber` (NEVER `linkedrequestnumber` - that points to the SUCCESSOR request created on transfer)
+- Validation (verified 2026-07-14): Illegal Dumping median days-to-close, duplicate-filtered: 2023: `5` (n=20,180), 2024: `6` (n=21,685), 2025: `7` (n=25,141)
+
+Rules: PILOT SCOPE - closure times exist only for Abandoned Vehicle, Illegal Dumping, Graffiti, and Public Litter Cans (Streetlight Repair is in the data but UNSAFE at 9.4% join coverage; everything else, encampments included, has no tracking). NOTHING before 2023: latency questions spanning 2022 say "not computable from public data" for those years. Closure = min(updateddate) among Closed rows after deduping (request, date, text) triples - literal duplicate rows exist. Closure is a workflow state, not resolution: 25.4% of 2024 Illegal Dumping closures are transfer hand-offs, and excluding them raises the median 6 to 7 days - state that sensitivity. Timestamps are date-grain; truncate before differencing. `statusorder` is a category code, not a sequence.
+
+## Council Actions Source Of Truth (Legistar)
+
+- API: `https://webapi.legistar.com/v1/seattle` (OData v3, no key, JSON via Accept header, $top max 1000, no server-side count)
+- Source card: `jurisdictions/seattle/sources/council-actions.source.json`
+- Coverage: 2015-present. Validation (verified 2026-07-14): ordinances passed 2023: `243`, 2024: `183`, 2025: `211`
+
+Rules: THE RETYPING TRAP - passed Council Bills are re-typed to `Ordinance (Ord)`; count passage as MatterTypeName eq 'Ordinance (Ord)' + MatterPassedDate window (the naive Council-Bill query returns bulk-retirement junk). MatterPassedDate = completion (mayor signature/attestation), NOT the floor-vote date - floor votes live in `/matters/{id}/histories`. Roll-call chain: histories row with passed-flag 'Pass' -> its MatterHistoryId IS the EventItemId -> `/eventitems/{id}/votes`. Roster via `/officerecords` (council body + end-date bounded), never `/persons`. Full text and fiscal notes are attachments, not the texts endpoint. Ordinances are attribution CONTEXT for budget questions ("which ordinance created the levy"), never outcome claims.
+
+## Audited Budget vs Actual Source Of Truth
+
+- Dataset: Seattle ACFR General Fund budgetary comparison, schedule C-1 (checked-in snapshot)
+- Snapshot: `jurisdictions/seattle/data/acfr-budget-vs-actual/summary.json`
+- Source card: `jurisdictions/seattle/sources/acfr-budget-vs-actual.source.json`
+- Coverage: FY2025 (published ~June 2026), top-line GF totals in thousands, budgetary basis
+- Validation (extracted + cross-footed 2026-07-14): GF revenues actual `$2,407,090K` vs budget `$2,114,841K` (+`$292M`); expenditures+encumbrances actual `$2,652,885K` vs final budget `$3,154,773K` (a `$502M` / 15.9% underspend against a final budget that grew `$429M` from original)
+
+Rules: this is the ONLY over/underspend surface for Seattle - the operating budget source is approved amounts, never actuals. Budgetary basis, not GAAP, and EXPENDITURES INCLUDE ENCUMBRANCES: say "spent or committed", never bare "spent", when citing these. Name original vs final budget when quoting variances (the $502M underspend is against the amended budget). Annual grain - not comparable to King County's biennium-cumulative figures without saying so. Never merge with operating-budget dollars; side by side, bases labeled.
+
+Fund grain: `funds.jsonl` carries every annually budgeted governmental fund across schedules C-1..C-6 (FY2025: 64 funds - GF, Transportation, 25 special revenue, 3 debt service, 33 capital projects, 1 permanent), with `allfunds-summary.json` rolling up to FY2025 actual revenues `$3,826,477K` (~$3.83B) and expenditures+encumbrances `$4,056,495K` (~$4.06B) vs a `$4,906,981K` final budget. THE SCOPE WALL: this rollup is annually budgeted governmental funds ONLY - proprietary funds (City Light, SPU) are excluded, so $4.06B is NOT the whole $8-9B city and must never be presented as citywide. Overspend answers carry their mechanics: the largest FY2025 fund overspend (General Bond Interest & Redemption, $128.1M actual vs $21.3M final, +503%) is debt-refunding activity covered by unbudgeted transfers in - not runaway operational spending; Business Improvement Areas ($49.0M vs zero budget) is unappropriated pass-through assessments. Say so, or the number lies.
+
+Department grain: `departments.jsonl` carries every C-1 expenditure program row (FY2025: 163 programs, 47 departments) plus computed department subtotals - the PDF prints no subtotals, and every column ties exactly to the printed GF total. FY2025 verified: POLICE actual `$468,102K` vs final `$468,126K` (fully spent) vs original `$447,905K`; top departments by actual: POLICE, HUMAN RESOURCES `$443,129K`, FIRE `$340,741K`, HUMAN SERVICES `$259,069K`, PARKS & RECREATION `$152,524K`. The fiscal year travels via the sibling summary.json - always read the pair. GENERAL FUND ONLY: departmental GF rows are not a department's whole budget (capital and other funds live elsewhere); say so whenever a department's GF actual looks smaller than its publicized budget.
+
+## Building Permits Source Of Truth
+
+- Dataset: SDCI Building Permits, Socrata `76t5-zqzr` (live, daily FULL-REPLACE refresh, ~2-day lag)
+- JSON endpoint: `https://data.seattle.gov/resource/76t5-zqzr.json`
+- Source card: `jurisdictions/seattle/sources/building-permits.source.json`
+- Validation (verified 2026-07-16): 2024 permits issued `5,890` (1,031 New / 3,811 Add-Alt / 539 Demo / 275 Roof / 17 Grading); gross New-construction units `6,519`
+
+Rules: THREE CLOCKS - name applied vs issued vs completed on every count ("permitted last year" = the ISSUED clock; 27% of rows are applications never/not-yet issued). "How many homes permitted" has NO single number: the honest recipe is gross `housingunitsadded` on `permittypedesc='New'` + `permittypemapped='Building'` permits, with the phased-duplication band stated (2024: 6,519, or 5,976 excluding phased children). NEVER sum units across all types - demolition permits carry phantom adds (the same 734 units appear on 3 records at one address). `housingunits` is NET; added/removed are null on half the rows. Never additive with the MUP dataset. Timing answers go BY TYPE (Add/Alt ~33 days vs New Multifamily ~539), never one median, with the survivorship caveat. Permits are permission - never construction, completion, or housing production.
 
 ## Interpretation Rules
 

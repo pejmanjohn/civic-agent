@@ -1,0 +1,689 @@
+"""Question pages: worked-out answers in which every number comes from a query.
+
+Each page has page.md and data.py with build(db) returning PageData.
+Older folders can still supply answer.py with build(db) returning Answer.
+
+Text uses {key} placeholders for figures. The build fails when a placeholder has
+no figure, a figure is never used, or prose contains a digit that is not a
+placeholder or a declared literal. So a number on the site cannot drift from the
+data, and nobody can type one in by hand.
+
+    python3 pipeline/answers.py            build every answer
+    python3 pipeline/answers.py <slug>     build one
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+import sqlite3
+import sys
+from dataclasses import MISSING, asdict, dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ANSWERS = ROOT / "pipeline" / "answers"
+DB = ROOT / "build" / "public-money.db"
+OUT = ROOT / "build" / "answers"
+
+TOPICS = {"state", "places", "schools", "taxes", "payments"}
+
+# What each chart is for. The site draws them all in one style.
+CHARTS = {
+    "bars": "Ranked amounts, one bar each",
+    "columns": "One amount per period; partial periods are marked",
+    "lines": "Up to four series over time",
+    "dots": "Every place on one scale, a few of them named",
+    "steps": "How one number becomes another, piece by piece",
+    "shares": "Parts of one whole",
+    "pace": "Money over time against prices and population. The house chart",
+    "grew": "Which parts grew, ranked, and whether each beat prices",
+    "multiples": "Many places on one scale",
+    "scatter": "Two measures for every place",
+    "map": "Counties shaded by value",
+    "versus": "Two places side by side",
+}
+UNITS = {"usd", "usd_per_person", "usd_per_student", "usd_per_1000_av", "percent", "count", "times"}
+PLACE_KINDS = {"city", "county", "school"}
+
+
+class AnswerError(ValueError):
+    pass
+
+
+@dataclass
+class Figure:
+    value: float
+    unit: str
+    period: str          # as a reader would say it: "July 2025 to June 2026"
+    source_id: str
+    sql: str
+    params: tuple = ()
+    status: str = "final"
+    exact: bool = False  # show every digit instead of "$5.7 billion"
+
+
+def display(figure: Figure) -> str:
+    """The words a reader sees. The site shows this string and never rounds on its own."""
+    value, unit = figure.value, figure.unit
+    if unit not in UNITS:
+        raise AnswerError(f"display() has no words for the unit {unit!r}. Without this it would add a dollar sign.")
+    if unit == "percent":
+        return f"{value:.1f}%" if figure.exact or abs(value) < 2 else f"{value:.0f}%"
+    if unit == "times":
+        return f"{value:.1f} times"
+    if unit == "count":
+        return f"{value:,.0f}"
+    if unit == "usd_per_1000_av":
+        return f"${value:,.2f}"
+    if value < 0:
+        raise AnswerError(f"say 'below zero' in words and pass a positive amount: {figure.sql}")
+    if unit == "usd" and not figure.exact:
+        if value >= 999_500_000:
+            return f"${value / 1e9:,.1f} billion"
+        if value >= 1e6:
+            return f"${value / 1e6:,.1f} million" if value < 9_950_000 else f"${value / 1e6:,.0f} million"
+    return f"${value:,.0f}"
+
+
+@dataclass
+class Point:
+    label: str
+    value: float
+    partial: bool = False
+    note: str = ""
+    link: str = ""       # a page on this site, such as /places/spokane
+    highlight: bool = False
+    size: float | None = None        # dots: sets the area, such as residents
+    x: float | None = None           # scatter: where it sits from left to right
+    named: bool = False              # name it without coloring it
+    second: bool = False             # the other place in a comparison, drawn in ink
+    sub: str = ""                    # small words after the label
+    more: list[str] = field(default_factory=list)  # extra tooltip lines
+    unit: str = ""                   # versus: each row can have its own
+
+
+@dataclass
+class Series:
+    name: str
+    points: list[Point]
+
+
+@dataclass
+class Chart:
+    kind: str
+    title: str           # what the chart shows, as a sentence
+    unit: str
+    series: list[Series]
+    source_ids: list[str]
+    note: str = ""
+    lead: str = ""                   # lines, multiples: the series drawn in blue
+    ref: dict | None = None          # {"value", "label"}: a dashed line across the chart
+    compare: Series | None = None    # multiples: one line in every panel
+    x: dict | None = None            # scatter: {"label", "unit", "log"}
+    breaks: list[float] = field(default_factory=list)
+    suffix: str = ""
+    noun: str = ""
+    measure: str = ""
+    zero: bool = False
+    plus: bool = False
+    # pace only. Pass dollars as spent. The site works out the rest.
+    prices: Series | None = None
+    people: Series | None = None
+    incomes: Series | None = None
+    keep_up: list[str] = field(default_factory=list)
+    people_words: dict | None = None  # {"one": "student", "many": "enrollment"}
+    look: str = ""
+    result: dict | None = None        # {"title", "unit", "series", "source_ids"}: what the money bought
+    verb: str = ""                   # pace: spent, billed, collected or paid
+    forecast: dict | None = None     # columns, lines, pace: {"from": first projected label, "note": optional text}
+
+
+@dataclass
+class PlaceRow:
+    id: str              # "spokane", "king-county" or "17001"
+    kind: str
+    name: str
+    figures: dict[str, Figure]
+    sub: str = ""
+    county: str = ""
+    link: str = ""
+    value: float | None = None
+    size: float | None = None
+    x: float | None = None
+    values: list[float | None] = field(default_factory=list)
+    bars: list[Point] = field(default_factory=list)
+    say: str = ""        # leave empty to use the block's sentence
+
+
+@dataclass
+class Places:
+    """The reader picks a place and the sentence and chart rewrite themselves."""
+
+    question: str        # with {place} in it
+    sentence: str        # with {figure} names that every row defines; put the key one in **bold**
+    start: str
+    chart: dict          # as PlaceBlock.chart in site/src/lib/place.ts
+    rows: list[PlaceRow]
+
+
+@dataclass
+class Outside:
+    """A statement our data cannot prove, with the page that supports it."""
+
+    claim: str
+    title: str
+    url: str
+
+
+@dataclass
+class Answer:
+    slug: str
+    topic: str
+    question: str        # the words a resident would use
+    answer: str          # one or two sentences with the number in them
+    figures: dict[str, Figure]
+    # {"text"}, {"chart"}, {"place"} or {"heading"}. A heading with an "answer" is a small
+    # question and answer of its own. Optional: "key" (the blue figure), "contents" (short name) and
+    # "part" (names a group of sections, starting here). {"steps"} is a numbered list and {"quiz"} holds
+    # multiple-choice questions.
+    body: list[dict]
+    charts: dict[str, Chart]
+    leaves_out: list[str]
+    outside: list[Outside] = field(default_factory=list)
+    literals: list[str] = field(default_factory=list)
+    ask_next: list[str] = field(default_factory=list)
+    related: list[str] = field(default_factory=list)
+    places: dict[str, Places] = field(default_factory=dict)
+    how_we_know: list[str] = field(default_factory=list)
+    not_found: list[str] = field(default_factory=list)
+
+
+class Database:
+    def __init__(self, path: Path = DB):
+        self.conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        self.conn.row_factory = sqlite3.Row
+
+    def rows(self, sql: str, *params) -> list[dict]:
+        return [dict(row) for row in self.conn.execute(sql, params)]
+
+    def value(self, sql: str, *params) -> float:
+        rows = self.conn.execute(sql, params).fetchall()
+        if len(rows) != 1 or len(rows[0]) != 1 or rows[0][0] is None:
+            raise AnswerError(f"expected exactly one value from: {sql} {params}")
+        return float(rows[0][0])
+
+    def figure(self, sql: str, *params, unit: str, period: str, source_id: str, status: str = "final", exact: bool = False) -> Figure:
+        return Figure(self.value(sql, *params), unit, period, source_id, " ".join(sql.split()), params, status, exact)
+
+
+    def series(self, name: str, sql: str, *params) -> Series:
+        """A chart series from a query that returns (label, value) or (label, value, partial)."""
+        rows = self.conn.execute(sql, params).fetchall()
+        return Series(name, [Point(str(r[0]), float(r[1]), partial=bool(r[2]) if len(r) > 2 else False) for r in rows])
+
+    def prices(self, period_type: str) -> Series:
+        """National consumer prices, for pace charts. See pipeline/prices.py for the method."""
+        return self.series(
+            "Prices", "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'cpi_us' "
+            "AND category = '' AND period_type = ? ORDER BY period", period_type)
+
+
+PLACEHOLDER = re.compile(r"\{([a-z0-9_]+)\}")
+
+
+def check(answer: Answer, source_ids: set[str]) -> None:
+    errors = []
+    prose = [answer.answer, *answer.leaves_out, *(b["text"] for b in answer.body if "text" in b)]
+    prose += [b[part] for b in answer.body for part in ("heading", "answer", "contents", "part") if part in b]
+    prose += [text for b in answer.body for text in b.get("steps", ())]
+    prose += [text for b in answer.body for q in b.get("quiz", ()) for text in (q["question"], *q["choices"], q["why"])]
+    prose += [text for chart in answer.charts.values() for text in (chart.title, chart.note)]
+    prose += [chart.ref["label"] for chart in answer.charts.values() if chart.ref]
+    errors += [f"chart {key}: the site does not fill in {{figures}} in a ref label"
+               for key, chart in answer.charts.items() if chart.ref and PLACEHOLDER.search(chart.ref["label"])]
+    prose += [chart.result["title"] for chart in answer.charts.values() if chart.result]
+    prose += [c.forecast["note"] for c in answer.charts.values()
+              if isinstance(c.forecast, dict) and isinstance(c.forecast.get("note"), str)]
+    prose += [*answer.how_we_know, *answer.not_found]
+    used = {key for text in prose for key in PLACEHOLDER.findall(text)}
+    errors += [f"no figure for {{{key}}}" for key in sorted(used - set(answer.figures))]
+    errors += [f"figure {key} is never used" for key in sorted(set(answer.figures) - used)]
+    for text in [*prose, answer.question]:
+        bare = PLACEHOLDER.sub("", text)
+        for literal in sorted(answer.literals, key=len, reverse=True):
+            bare = bare.replace(literal, "")
+        if re.search(r"\d", bare):
+            errors.append(f"number typed by hand in: {text[:110]!r}")
+        if "\u2014" in text:
+            errors.append(f"long dash in: {text[:110]!r}")
+    if not PLACEHOLDER.search(answer.answer):
+        errors.append("the answer has no figure in it")
+    if answer.topic not in TOPICS:
+        errors.append(f"unknown topic {answer.topic}")
+    for key, figure in answer.figures.items():
+        if figure.unit not in UNITS or figure.source_id not in source_ids:
+            errors.append(f"figure {key}: bad unit or source")
+    for key, chart in answer.charts.items():
+        if chart.kind not in CHARTS or chart.unit not in UNITS or set(chart.source_ids) - source_ids:
+            errors.append(f"chart {key}: bad kind, unit or source")
+        if not chart.series or not all(series.points for series in chart.series):
+            errors.append(f"chart {key}: no data")
+        if chart.verb != "" and (chart.kind != "pace" or chart.verb not in ("spent", "billed", "collected", "paid")):
+            errors.append(f"chart {key}: use spent, billed, collected or paid only on a pace chart")
+        if chart.forecast is not None:
+            errors += [f"chart {key}: {problem}" for problem in forecast_problems(chart)]
+        if chart.kind == "pace" and chart.series:
+            errors += [f"chart {key}: {problem}" for problem in pace_problems(chart)]
+        if chart.kind == "scatter" and (not chart.x or any(p.x is None for s in chart.series for p in s.points)):
+            errors.append(f"chart {key}: a scatter needs x on the chart and on every point")
+        if chart.result and (chart.result["unit"] not in UNITS or set(chart.result["source_ids"]) - source_ids):
+            errors.append(f"chart {key}: bad unit or source in its result")
+    shown = {b["chart"] for b in answer.body if "chart" in b}
+    if shown != set(answer.charts):
+        errors.append(f"charts shown {sorted(shown)} differ from charts defined {sorted(answer.charts)}")
+    placed = {b["place"] for b in answer.body if "place" in b}
+    if placed != set(answer.places):
+        errors.append(f"place blocks shown {sorted(placed)} differ from those defined {sorted(answer.places)}")
+    for key, block in answer.places.items():
+        errors += [f"places {key}: {problem}" for problem in place_problems(block, answer.literals, source_ids)]
+    for block in answer.body:
+        if "answer" in block and not PLACEHOLDER.search(block["answer"]):
+            errors.append(f"section {block['heading']!r}: its answer has no figure in it")
+        if block.get("key") and "{" + block["key"] + "}" not in block.get("answer", ""):
+            errors.append(f"section {block['heading']!r}: key {block['key']} is not in its answer")
+    if not answer.leaves_out:
+        errors.append("say what the answer leaves out")
+    if errors:
+        raise AnswerError(f"{answer.slug}:\n  " + "\n  ".join(errors))
+
+
+def bare_digits(text: str, literals: list[str]) -> bool:
+    text = PLACEHOLDER.sub("", text)
+    for literal in sorted(literals, key=len, reverse=True):
+        text = text.replace(literal, "")
+    return bool(re.search(r"\d", text))
+
+
+def forecast_problems(chart: Chart) -> list[str]:
+    mark = chart.forecast
+    if chart.kind not in ("columns", "lines", "pace"):
+        return ["a forecast needs columns, lines or pace"]
+    if (not isinstance(mark, dict) or set(mark) - {"from", "note"} or not isinstance(mark.get("from"), str)
+            or not mark["from"].strip() or not isinstance(mark.get("note", ""), str)):
+        return ['give the forecast a "from" label and an optional "note", both in words']
+    if "{" in mark.get("note", "") or "}" in mark.get("note", ""):
+        return ["the site does not fill in {figures} in a forecast note"]
+    points = [p for series in chart.series for p in series.points]
+    periods = list(dict.fromkeys(p.label for p in points))
+    if mark["from"] not in periods:
+        return [f'the forecast starts at {mark["from"]!r}, which is missing from the chart']
+    # The site sorts years across lines even when one line has gaps.
+    if all(re.fullmatch(r"(?:FY|[A-Z][a-z]+ )?\d{4}(?:-\d{2})?", label) for label in periods):
+        periods.sort(key=lambda label: int(re.search(r"\d{4}", label)[0]))
+    projected = set(periods[periods.index(mark["from"]):])
+    return [f"{p.label} cannot be both a forecast and partial" for p in points if p.partial and p.label in projected]
+
+
+def pace_problems(chart: Chart) -> list[str]:
+    problems = []
+    if not (chart.prices or chart.incomes):
+        problems.append("a pace chart needs prices or incomes")
+    known = [p.label for p in chart.series[0].points]
+    if len(known) < 4:
+        problems.append("a pace chart needs at least four periods")
+    for series in filter(None, (chart.prices, chart.people, chart.incomes)):
+        labels = {p.label for p in series.points}
+        if known[0] not in labels:
+            problems.append(f"{series.name} has no value for the first period, {known[0]}")
+        if not labels & set(known[-2:]):
+            problems.append(f"{series.name} stops before the last two periods")
+    return problems
+
+
+def place_problems(block: Places, literals: list[str], source_ids: set[str]) -> list[str]:
+    problems = []
+    if "{place}" not in block.question:
+        problems.append("the question needs {place}")
+    if bare_digits(block.question + block.sentence, literals):
+        problems.append("a number is typed by hand in the question or sentence")
+    needed = set(PLACEHOLDER.findall(block.sentence)) - {"place"}
+    ids = [row.id for row in block.rows]
+    if len(ids) != len(set(ids)) or block.start not in ids:
+        problems.append("place ids must be unique and include the starting place")
+    for row in block.rows:
+        if row.kind not in PLACE_KINDS:
+            problems.append(f"{row.id}: unknown kind {row.kind}")
+        missing = (set(PLACEHOLDER.findall(row.say)) if row.say else needed) - {"place"} - set(row.figures)
+        if missing or (row.say and bare_digits(row.say, literals)):
+            problems.append(f"{row.id}: missing figures {sorted(missing)} or a number typed by hand")
+        if any(f.unit not in UNITS or f.source_id not in source_ids for f in row.figures.values()):
+            problems.append(f"{row.id}: bad unit or source")
+    return problems[:8]
+
+
+def place_block(key: str, block: Places) -> dict:
+    """The finished file the site loads. Every sentence is filled in here."""
+    def say(row: PlaceRow) -> str:
+        words = {"place": row.name, **{k: display(f) for k, f in row.figures.items()}}
+        return PLACEHOLDER.sub(lambda match: words[match.group(1)], row.say or block.sentence)
+
+    rows = [
+        {**prune({k: v for k, v in asdict(row).items() if k not in ("figures", "say")}), "say": say(row)}
+        for row in block.rows
+    ]
+    return {"id": key, "question": block.question, "start": block.start, "chart": block.chart, "rows": rows}
+
+
+OPTIONAL = {
+    name for cls in (Point, Chart, PlaceRow) for name, spec in cls.__dataclass_fields__.items()
+    if spec.default is not MISSING or spec.default_factory is not MISSING
+} - {"partial", "note", "link", "highlight"}
+
+
+def unset(value) -> bool:
+    """A real zero is a value, so compare by identity. In Python, 0.0 == False."""
+    return value is None or value is False or value == "" or value == []
+
+
+def prune(value):
+    """Leave out optional fields nobody set, so the site sees only what matters."""
+    if isinstance(value, dict):
+        return {k: prune(v) for k, v in value.items() if not (k in OPTIONAL and unset(v))}
+    if isinstance(value, list):
+        return [prune(v) for v in value]
+    return value
+
+
+def render(text: str, answer: Answer) -> str:
+    return PLACEHOLDER.sub(lambda match: display(answer.figures[match.group(1)]), text)
+
+
+@dataclass
+class PageData:
+    topic: str
+    figures: dict[str, Figure]
+    charts: dict[str, Chart]
+    places: dict[str, Places] = field(default_factory=dict)
+
+
+LISTS = {
+    "How we know": "how_we_know",
+    "What we couldn't find": "not_found",
+    "What this leaves out": "leaves_out",
+    "Sources": "outside",
+    "Ask next": "ask_next",
+    "Related pages": "related",
+    "Dates and other fixed labels": "literals",
+}
+SECTION_FIELDS = {"Contents: ": "contents", "Part: ": "part", "Key: ": "key", "> ": "answer"}
+
+
+def read_page(path: Path, data: PageData) -> Answer:
+    """Read a small Markdown vocabulary. Body and end lists are separated by a rule."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+
+    def fail(line, reason):
+        raise AnswerError(f"{path}:{line}: {reason}")
+
+    if not lines or not lines[0].startswith("# ") or not lines[0][2:].strip():
+        fail(1, "Start with # followed by the question.")
+    values = {field: [] for field in LISTS.values()}
+    prose = [(1, lines[0][2:].strip())]
+    body = []
+    answer = ""
+    section = None
+    quiz = None
+    lists = False
+    current = None
+    seen = set()
+    positions = {"chart": data.charts, "place": data.places}
+    shown = {kind: set() for kind in positions}
+    for number, raw in enumerate(lines[1:], 2):
+        line = raw.strip()
+        if not line:
+            continue
+        if line == "---" and not lists:
+            if quiz:
+                fail(number, "The last question needs a line starting with = to explain the answer.")
+            lists = True
+            continue
+        if lists:
+            if line.startswith("## "):
+                title = line[3:]
+                if title not in LISTS or title in seen:
+                    fail(number, "Use each list heading once. Choose from " + ", ".join(LISTS) + ".")
+                seen.add(title)
+                current = LISTS[title]
+                continue
+            if not current or not line.startswith("- ") or not line[2:].strip():
+                fail(number, "Use a ## list heading and start each item with - followed by a space.")
+            item = line[2:].strip()
+            if current == "outside":
+                link = re.fullmatch(r"\[(.+?)\]\((https?://[^\s]+)\) (.+)", item)
+                if not link:
+                    fail(number, "Write a source as - [Title](https://example.org/report) What it shows.")
+                title, url, claim = link.groups()
+                item = Outside(claim, title, url)
+            elif current in {"how_we_know", "not_found", "leaves_out"}:
+                prose.append((number, item))
+            values[current].append(item)
+            continue
+        if not answer:
+            if not PLACEHOLDER.search(line):
+                fail(number, "Put the short answer here and include a {figure} from data.py.")
+            answer = line
+            prose.append((number, line))
+            continue
+        if line.startswith("## ") and line[3:].strip():
+            if quiz:
+                fail(number, "The last question needs a line starting with = to explain the answer.")
+            section = {"heading": line[3:].strip()}
+            body.append(section)
+            prose.append((number, section["heading"]))
+            continue
+        prefix = next((p for p in SECTION_FIELDS if line.startswith(p)), None)
+        if prefix:
+            field = SECTION_FIELDS[prefix]
+            if section is None or field in section:
+                fail(number, f"Put {prefix.strip()} once below a ## section heading.")
+            section[field] = line[len(prefix):].strip()
+            if field == "answer" and not PLACEHOLDER.search(section[field]):
+                fail(number, "Include a {figure} in this section answer.")
+            if field == "key":
+                if section[field] not in data.figures:
+                    fail(number, "After Key: give a figure name from data.py without braces.")
+            else:
+                prose.append((number, section[field]))
+            if "key" in section and "answer" in section and "{" + section["key"] + "}" not in section["answer"]:
+                fail(number, "Use the Key figure in this section answer or change the key.")
+            continue
+        section = None
+        if line.startswith("? ") and line[2:].strip():
+            quiz = {"question": line[2:].strip(), "choices": [], "right": None, "why": ""}
+            if body and "quiz" in body[-1]:
+                body[-1]["quiz"].append(quiz)
+            else:
+                body.append({"quiz": [quiz]})
+            prose.append((number, quiz["question"]))
+            continue
+        if quiz and line.startswith(("- ", "* ", "= ")):
+            words = line[2:].strip()
+            if line.startswith("= "):
+                if len(quiz["choices"]) < 2 or quiz["right"] is None:
+                    fail(number, "Before the explanation, give at least two choices and mark the right one with *.")
+                quiz["why"] = words
+                quiz = None
+            else:
+                if line.startswith("* "):
+                    if quiz["right"] is not None:
+                        fail(number, "Mark only one choice with *.")
+                    quiz["right"] = len(quiz["choices"])
+                quiz["choices"].append(words)
+            prose.append((number, words))
+            continue
+        step = re.fullmatch(r"\d+\. (.+)", line)
+        if step and not quiz:
+            if body and "steps" in body[-1]:
+                body[-1]["steps"].append(step.group(1))
+            else:
+                body.append({"steps": [step.group(1)]})
+            prose.append((number, step.group(1)))
+            continue
+        if quiz:
+            fail(number, "Finish the question first. Give choices starting with - or *, then a line starting with = to explain.")
+        if line.startswith("["):
+            marker = re.fullmatch(r"\[(chart|place): ([a-zA-Z0-9_-]+)\]", line)
+            if not marker:
+                fail(number, "Write [chart: name] or [place: name] on a line of its own.")
+            kind, key = marker.groups()
+            if key not in positions[kind] or key in shown[kind]:
+                fail(number, f"Use each {kind} once. The names in data.py are {', '.join(positions[kind]) or 'none'}.")
+            shown[kind].add(key)
+            body.append({kind: key})
+        elif line.startswith(("#", ">", "- ", "Key:", "Contents:")):
+            fail(number, "Check the heading or section marker. Put --- before the end lists.")
+        else:
+            prose.append((number, line))
+            body.append({"text": line})
+    if not answer:
+        fail(1, "Add a short answer with a {figure} after the question.")
+    if not values["leaves_out"]:
+        fail(len(lines), "Add --- and a ## What this leaves out list with at least one item.")
+    for kind in positions:
+        missing = positions[kind].keys() - shown[kind]
+        if missing:
+            fail(len(lines), f"Before --- add [{kind}: {sorted(missing)[0]}] on its own line.")
+    for number, text in prose:
+        for key in PLACEHOLDER.findall(text):
+            if number == 1 or key not in data.figures:
+                fail(number, f"Check {{{key}}}. Use figure names from data.py only in the answer or body.")
+        if re.search("[{}]", PLACEHOLDER.sub("", text)):
+            fail(number, "Check the braces around each figure, for example {total}.")
+        if bare_digits(text, values["literals"]):
+            fail(number, "Replace the typed number with a {figure}. List dates under Dates and other fixed labels.")
+        if "—" in text:
+            fail(number, "Replace the long dash with a comma or start a new sentence.")
+    for block in body:
+        if "key" in block and "answer" not in block:
+            number = next(n for n, line in enumerate(lines, 1) if line.strip() == "Key: " + block["key"])
+            fail(number, "Add a section answer starting with > and include the key figure.")
+    return Answer(path.parent.name, data.topic, prose[0][1], answer, data.figures, body,
+                  data.charts, places=data.places, **values)
+
+
+def folders(root: Path):
+    return sorted({path.parent for name in ("answer.py", "page.md", "data.py") for path in root.glob("*/" + name)})
+
+
+def load(folder: Path):
+    """Other pages can also import shared calculations from this module."""
+    page = folder / "page.md"
+    source = folder / "data.py"
+    if (folder / "answer.py").exists():
+        if page.exists() or source.exists():
+            raise AnswerError(f"{page}:1: Keep either page.md with data.py or the old answer.py.")
+        source = folder / "answer.py"
+    elif not page.exists() or not source.exists():
+        raise AnswerError(f"{page}:1: This page needs both page.md and data.py in the same folder.")
+    spec = importlib.util.spec_from_file_location(f"answer_{folder.name}", source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if page.exists():
+        calculate = module.build
+
+        def build(db):
+            data = calculate(db)
+            if not isinstance(data, PageData):
+                raise AnswerError(f"{source}:1: build(db) must return PageData.")
+            return read_page(page, data)
+
+        module.build = build
+    return module
+
+
+def build_answer(folder: Path, db: Database) -> Answer:
+    source = folder / ("data.py" if (folder / "data.py").exists() else "answer.py")
+    try:
+        return load(folder).build(db)
+    except SyntaxError as error:
+        raise AnswerError(f"{source}:{error.lineno}: Check the Python syntax. {error.msg}") from error
+    except (sqlite3.Error, AttributeError, KeyError, TypeError, ValueError, NameError) as error:
+        if isinstance(error, AnswerError) and str(error).startswith(str(folder)):
+            raise
+        trace = error.__traceback__
+        line = 1
+        while trace:
+            if trace.tb_frame.f_code.co_filename == str(source):
+                line = trace.tb_lineno
+            trace = trace.tb_next
+        raise AnswerError(f"{source}:{line}: Check this calculation. {error}") from error
+
+
+def page_json(answer: Answer) -> str:
+    page = asdict(answer)
+    page["charts"] = prune(page["charts"])
+    page["places"] = {key: place_block(key, block) for key, block in answer.places.items()}
+    for name in ("places", "how_we_know", "not_found"):
+        if not page[name]:
+            del page[name]
+    for key, figure in answer.figures.items():
+        page["figures"][key]["display"] = display(figure)
+    return json.dumps(page, indent=1, ensure_ascii=False) + "\n"
+
+
+def main() -> None:
+    sys.modules.setdefault("answers", sys.modules[__name__])
+    wanted = set(sys.argv[1:])
+    if not DB.exists():
+        sys.exit("Build the data first with python3 pipeline/build.py.")
+    db = Database()
+    source_ids = {row["id"] for row in db.rows("SELECT id FROM sources")}
+    OUT.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    place_owner: dict[str, str] = {}
+    pages = folders(ANSWERS)
+    slugs = {folder.name for folder in pages}
+    if not pages or wanted - slugs:
+        sys.exit("Check the folder name in pipeline/answers. No page found for " + ", ".join(sorted(wanted - slugs)))
+    for folder in pages:
+        if wanted and folder.name not in wanted:
+            continue
+        try:
+            answer = build_answer(folder, db)
+            if answer.slug != folder.name:
+                raise AnswerError(f"{folder.name}: slug is {answer.slug}")
+            try:
+                check(answer, source_ids)
+                content = page_json(answer)
+            except AnswerError as error:
+                path = folder / ("page.md" if (folder / "page.md").exists() else "answer.py")
+                raise AnswerError(f"{path}:1: {error}") from error
+            for key in answer.places:  # each block becomes one file, named by its key
+                if place_owner.setdefault(key, answer.slug) != answer.slug:
+                    raise AnswerError(f"{answer.slug}: place block {key!r} is already used by {place_owner[key]}")
+        except (AnswerError, sqlite3.Error) as error:
+            failed += 1
+            print(f"FAIL {error}")
+            continue
+        (OUT / f"{answer.slug}.json").write_text(content, encoding="utf-8")
+        print(f"ok   {answer.slug}: {len(answer.figures)} figures, {len(answer.charts)} charts")
+        print(f"     {answer.question} {render(answer.answer, answer)}")
+        if wanted:
+            for block in answer.body:
+                words = " ".join(filter(None, (block.get("heading"), block.get("answer"), block.get("text"))))
+                print("     " + render(words or f"[{next(iter(block.items()))}]", answer))
+            for name in ("how_we_know", "not_found"):
+                for text in getattr(answer, name):
+                    print(f"     {name}: {render(text, answer)}")
+    if failed:
+        sys.exit(f"{failed} answers failed")
+    if not wanted:
+        for old in OUT.glob("*.json"):
+            if old.stem not in slugs:
+                old.unlink()
+
+
+if __name__ == "__main__":
+    main()

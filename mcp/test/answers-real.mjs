@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+import { connect } from "./client.mjs";
+
+const { call } = await connect();
+function inputs(doc, figure) {
+  if (!doc.input_key) return figure.inputs;
+  const expanded = doc.inputs.flatMap((i) =>
+    i.periods
+      ? i.periods.map((period) => ({ measure_id: i.measure_id, period_type: i.period_type, period }))
+      : [i],
+  );
+  return figure.inputs.map((index) => expanded[index]);
+}
+for (const file of readdirSync("../build/answers").filter((name) => name.endsWith(".json"))) {
+  const page = JSON.parse(readFileSync("../build/answers/" + file));
+  test("checked answer " + page.slug, async () => {
+    const query = page.question;
+    const { answer } = await call("find_data", { query });
+    const first = (await call("search", { query })).results[0];
+    assert.equal(first.id, "answer:" + page.slug);
+    assert.equal(answer.id, first.id);
+    assert.equal(first.url, answer.page);
+    const text = page.answer.replace(/\{(\w+)\}/g, (_, key) => page.figures[key].display);
+    assert.equal(first.answer, text);
+    assert.equal(answer.answer, text);
+    const doc = JSON.parse((await call("fetch", { id: first.id })).text);
+    const body = doc.body_id ? JSON.parse((await call("fetch", { id: doc.body_id })).text) : doc.body;
+    for (const block of page.body) {
+      for (const k of ["heading", "answer", "text"])
+        if (block[k])
+          assert.ok(body.includes(block[k].replace(/\{(\w+)\}/g, (_, key) => page.figures[key].display)));
+    }
+    assert.equal(doc.answer, text);
+    assert.doesNotMatch(JSON.stringify(doc), /\{\w+\}/);
+    const outside = doc.outside_id ? JSON.parse((await call("fetch", { id: doc.outside_id })).text) : doc.outside;
+    assert.deepEqual(outside, page.outside);
+    assert.equal(doc.leaves_out.length, page.leaves_out.length);
+    assert.deepEqual(first.inputs, doc.inputs);
+    for (const [key, figure] of Object.entries(page.figures)) {
+      assert.equal(doc.figures[key].value, figure.value);
+      assert.ok(doc.sources[figure.source_id].url);
+      assert.ok(doc.figures[key].inputs.length || doc.figures[key].calculation);
+      for (const ref of inputs(doc, doc.figures[key])) assert.ok(ref?.period);
+    }
+  });
+}
+test("the client's original shortfall query leads to both FY2028 estimates", async () => {
+  const r = await call("find_data", { query: "state budget shortfall forecast" });
+  const doc = JSON.parse((await call("fetch", { id: r.answer.id })).text);
+  for (const [key, measure_id] of [
+    ["staff", "staff_ending"],
+    ["ofm", "ofm_shortfall"],
+  ])
+    assert.deepEqual(inputs(doc, doc.figures[key]), [
+      { measure_id, period_type: "fiscal_year", period: "FY2028" },
+    ]);
+  assert.equal(doc.figures.staff.value, 1527000000);
+  assert.equal(doc.figures.ofm.value, 4000000000);
+  assert.ok((doc.outside_id || doc.outside.length) && doc.leaves_out.length);
+});

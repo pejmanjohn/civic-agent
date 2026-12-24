@@ -1,0 +1,198 @@
+---
+/* A whole answer page. Short answers are one main chart and its notes. Long ones are a stack of small
+   questions and answers with a contents list. The data file decides: a heading with its own answer
+   makes a page long. */
+import { site } from '../../site.config.ts';
+import { answerBar, answerParts, answerText, related } from '../answers.ts';
+import { source, type Answer } from '../data.ts';
+import Page from '../layouts/Page.astro';
+import { arrange, type Row } from '../lib/layout.ts';
+import { dateWords } from '../lib/format.ts';
+import { clip, fill, rich, richBold } from '../lib/text.ts';
+import { madeBlock } from '../places.ts';
+import AskAI from './AskAI.astro';
+import Chart from './Chart.astro';
+import Contents from './Contents.astro';
+import Correct from './Correct.astro';
+import Prose from './Prose.astro';
+import QA from './QA.astro';
+import Quiz from './Quiz.astro';
+import Quote from './Quote.astro';
+import Related from './Related.astro';
+import Steps from './Steps.astro';
+import YourPlace from './YourPlace.astro';
+interface Props { a: Answer; path?: string; listed?: boolean }
+const { a, path = `/answers/${a.slug}`, listed = true } = Astro.props;
+
+const text = answerText(a), { lead, rows, deep } = arrange(a, madeBlock(a)), intro = lead.section.items.some((i) => 'text' in i);
+const places = Object.values(a.places ?? {}).flatMap((p) => p.chart.source_ids ?? []);
+const used = [...new Set([...Object.values(a.charts).flatMap((c) => [...(c.source_ids ?? []), ...(c.result?.source_ids ?? [])]), ...places, ...Object.values(a.figures).map((f) => f.source_id)])].map(source);
+const from = used.map((s) => `${s.title}, data through ${dateWords(s.data_through)}`).join('; ');
+const quote = `${a.question} ${text} ${used.length > 1 ? 'Sources' : 'Source'}: ${from}. Worked out by ${site.name}: ${site.address}${path}`;
+
+/* A place block is a band across the page, so it splits the stories around it. */
+const groups: Row[][] = [];
+for (const row of rows) {
+  if (row.kind === 'place' || !groups.length || groups.at(-1)![0].kind === 'place') groups.push([row]);
+  else groups.at(-1)!.push(row);
+}
+const isQuestion = (t: string) => t.endsWith('?');
+const contents = deep?.map(({ section }) => ({ id: section.id, label: section.contents, part: section.part })) ?? [];
+---
+<Page title={a.question} description={clip(text)} path={path} image={listed ? `/share/${a.slug}.png` : undefined} imageAlt={`${a.question} ${text}`} bar={answerBar(a)} listed={listed} fix={false}>
+  <article>
+    <div class="wrap ask"><QA as="h1" size="big" question={a.question} answer={answerParts(a)} /></div>
+
+    {lead.side && lead.section.chart ? (
+      <div class="wrap lead beside" style={`--rows:${lead.notes.length + (intro ? 1 : 0)}`}>
+        {intro && <div><Prose section={lead.section} /></div>}
+        <div class="shown"><Chart chart={lead.section.chart} /></div>
+        {lead.notes.map((section) => <div><Prose section={section} size="note" /></div>)}
+      </div>
+    ) : lead.section.items.length > 0 && (
+      <div class="wrap lead"><Prose section={lead.section} dek><Chart chart={lead.section.chart!} /></Prose></div>
+    )}
+
+    {deep ? (
+      <div class="wrap deep">
+        <Contents sections={contents} where="top" />
+        <div class="rail"><Contents sections={contents} where="side" /></div>
+        <div class="stack">
+          {deep.map(({ section, panels }) => (
+            <section class="story" id={section.id}>
+              {section.part && <p class="part">{section.part}</p>}
+              {panels.map((panel, i) => (
+                <div class:list={['panel', panel.wide ? 'across' : panel.show ? 'pair' : 'plain']} style={`--rows:${panel.before.length + panel.after.length + (i ? 0 : 1)}`}>
+                  {i === 0 && (section.answer
+                    ? <QA as="h2" size="m" question={section.heading} answer={section.answer} />
+                    : <h2 class="qa m"><span class={isQuestion(section.heading!) ? 'q' : 'a'} set:html={rich(section.heading!)} /></h2>)}
+                  {panel.before.map((t) => (typeof t === 'string' ? <p class="say" set:html={richBold(t)} /> : <Steps items={t.steps} />))}
+                  {panel.show && ('chart' in panel.show ? <div class="shown"><Chart chart={panel.show.chart} /></div> : <div class="shown boxed"><YourPlace block={panel.show.place} size="m" as="h3" /></div>)}
+                  {panel.after.map((t) => (typeof t === 'string' ? <p class="say" set:html={richBold(t)} /> : <Steps items={t.steps} />))}
+                </div>
+              ))}
+              {section.quiz && <Quiz items={section.quiz} />}
+            </section>
+          ))}
+        </div>
+      </div>
+    ) : groups.length ? groups.map((group) => group[0].kind === 'place' ? (
+      <section class="field place-band"><div class="wrap"><YourPlace block={group[0].block} /></div></section>
+    ) : (
+      <div class="wrap stories">
+        {group.map((row) => row.kind === 'split' ? (
+          <section class="story s12 split chart-story" style={`--rows:${row.section.items.length}`}>
+            <Prose section={row.section} size="m"><div class="shown"><Chart chart={row.section.chart!} /></div></Prose>
+          </section>
+        ) : row.kind === 'notes' && (row.sections.length === 1 ? (
+          <section class="story s12 split alone">
+            <h2 class="qa m"><span class={isQuestion(row.sections[0].heading!) ? 'q' : 'a'} set:html={rich(row.sections[0].heading!)} /></h2>
+            <div><Prose section={{ ...row.sections[0], heading: undefined }} /></div>
+          </section>
+        ) : row.sections.map((section) => (
+          <section class:list={['story', row.sections.length % 3 === 0 || row.sections.length === 5 ? 's4' : 's6']}><Prose section={section} /></section>
+        ))))}
+      </div>
+    )) : <div class="after-lead" />}
+  </article>
+
+  <section class:list={['field', 'close', rows.at(-1)?.kind === 'place' && 'follows']}>
+    <div class="wrap split ends">
+      <div class="notes">
+        {a.how_we_know && <div><h2 class="qa m"><span class="a">How we know</span></h2>{a.how_we_know.map((t) => <p class="say" set:html={rich(fill(t, a.figures))} />)}</div>}
+        {a.not_found && <div><h2 class="qa m"><span class="a">What we could not find out</span></h2><ul class="rows">{a.not_found.map((t) => <li set:html={rich(fill(t, a.figures))} />)}</ul></div>}
+        <div><h2 class="qa m"><span class="a">What it leaves out</span></h2><ul class="rows">{a.leaves_out.map((t) => <li set:html={rich(fill(t, a.figures))} />)}</ul></div>
+      </div>
+      <Quote text={quote} />
+    </div>
+  </section>
+
+  <section class="wrap where" aria-labelledby="where-h">
+    <h2 class="qa m" id="where-h"><span class="a">Where this comes from</span></h2>
+    <div class="split">
+      <h3>The numbers</h3>
+      <ul class="rows open outside">
+        {used.map((s) => <li><a href={s.url}>{s.title}</a><span class="note">{s.publisher}. Data through {dateWords(s.data_through)}. We copied it on {dateWords(s.retrieved_at)}. <a href={`/sources/${s.id}`}>What it covers</a></span></li>)}
+      </ul>
+      {a.outside.length > 0 && <><h3>What the numbers cannot show by themselves</h3>
+      <ul class="rows open outside">
+        {a.outside.map((o) => <li><span set:html={rich(o.claim)} /><span class="note"><a href={o.url}>{o.title}</a></span></li>)}
+      </ul></>}
+    </div>
+    <div class="fix-line"><Correct path={path} slug={a.slug} /></div>
+  </section>
+
+  <Related answers={related(a)} />
+  <AskAI questions={a.ask_next} />
+</Page>
+
+<style>
+  .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  .ask :global(.qa) { max-width: 24em; }
+  .ask :global(.longer) { max-width: 27em; }
+  .ask :global(.longest) { max-width: 30em; }
+  .lead { padding-top: clamp(24px, 2.8vw, 40px); }
+  .lead > :global(.fig) { margin-top: clamp(28px, 3.2vw, 44px); }
+  .lead > :global(.fig + .dek) { margin-top: 24px; }
+  .beside { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-rows: repeat(var(--rows), auto) 1fr; gap: 22px clamp(32px, 5vw, 80px); align-items: start; }
+  .beside > * { grid-column: 2; }
+  .beside > .shown { grid-column: 1; grid-row: 1 / span calc(var(--rows) + 1); }
+  .beside :global(.fig) { margin-top: 0; }
+  .after-lead { height: var(--gap); }
+
+  /* Heading and text on the left, the chart on the right, in the order they were written. */
+  .chart-story { grid-template-rows: repeat(var(--rows), auto) 1fr; row-gap: 0; }
+  .chart-story > :global(*) { grid-column: 1; }
+  .chart-story > :global(.shown + .para) { margin-top: 12px; }
+  .chart-story > .shown { grid-column: 2; grid-row: 1 / span calc(var(--rows) + 1); }
+  .alone { gap: 12px var(--col); }
+  .place-band { margin-top: var(--gap); }
+
+  /* A long page: the contents list on the left, small answers down the right. */
+  .deep { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 0 var(--col); padding-block: var(--gap); }
+  .rail { grid-row: 1; }
+  .stack { display: grid; gap: clamp(52px, 5.5vw, 88px); min-width: 0; }
+  .deep .story { scroll-margin-top: 20px; }
+  .part { margin-bottom: 14px; color: var(--ink-2); font-weight: 700; font-size: 17px; }
+  .panel + .panel { margin-top: 40px; }
+  .say { max-width: 40em; margin-top: 12px; }
+  .panel > .say:first-child { margin-top: 0; }
+  .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--rows), auto) 1fr; column-gap: var(--col); align-items: start; }
+  .pair > :global(*) { grid-column: 1; }
+  .pair > .shown { grid-column: 2; grid-row: 1 / span calc(var(--rows) + 1); }
+  .pair :global(.fig) { margin-top: 0; }
+  .across > :global(.qa), .plain > :global(.qa) { max-width: 26em; }
+  .across > .shown { margin-top: 26px; }
+  .across > .shown + .say { margin-top: 22px; }
+  .boxed { --bg: var(--field); --blue: var(--field-blue); background: var(--field); padding: clamp(18px, 2.4vw, 32px) clamp(16px, 2.4vw, 32px); }
+
+  .follows { border-top: 1px solid var(--line); }
+  .ends { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--col); }
+  .ends .rows { margin-top: 16px; }
+  .notes { display: grid; gap: 40px; }
+  .where { padding-top: var(--gap); }
+  .where .split { margin-top: 16px; row-gap: 32px; }
+  .where h3 { font-size: 17px; padding-top: 12px; }
+  .where li { display: grid; gap: 2px; }
+  .where .note { font-size: 15px; }
+  .fix-line { margin-top: 30px; }
+  @media (max-width: 1100px) {
+    .deep { grid-template-columns: minmax(0, 1fr); }
+    .rail { display: none; }
+    .stack { margin-top: 32px; }
+    .deep .story { scroll-margin-top: 66px; }
+  }
+  @media (max-width: 960px) {
+    .beside { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .beside > *, .beside > .shown { grid-column: 1; grid-row: auto; }
+    .beside > .shown { margin-block: 8px; }
+    .chart-story { grid-template-rows: none; }
+    .chart-story > .shown { grid-column: 1; grid-row: auto; margin-block: 22px 8px; }
+    .pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .pair > .shown { grid-column: 1; grid-row: auto; margin-block: 24px 10px; }
+    .boxed { margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
+    .ends { grid-template-columns: minmax(0, 1fr); }
+    .where .split { row-gap: 8px; }
+    .where h3 { padding-top: 20px; }
+  }
+</style>

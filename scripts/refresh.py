@@ -79,6 +79,82 @@ REFRESH_PLANS = {
         "commands": [],
         "notes": "Live tier - update the card's freshness.data_through after verifying max(accounting_date) live.",
     },
+    "seattle.capital_budget": {
+        "commands": [],
+        "notes": "Live tier - update card validation checks and freshness when a new fiscal year publishes (annual, fall cycle).",
+    },
+    "seattle.wage_data": {
+        "commands": [],
+        "notes": "Live tier - roster snapshot; when drift reports a newer rowsUpdatedAt, refresh the card's freshness.data_through and re-verify the roster counts.",
+    },
+    "seattle.crime_offenses": {
+        "commands": [],
+        "notes": "Live tier - daily refresh; closed-year counts churn (retroactive reclassification), so when drift trips the 2% tolerance re-verify the closed-year fingerprint and note the restatement in the card, never silently overwrite.",
+    },
+    "seattle.service_requests": {
+        "commands": [],
+        "notes": "Live tier - daily refresh; drift beyond tolerance on the closed-2024 count means a backfill or re-platform - re-probe before trusting history.",
+    },
+    "king_county.crime_offenses": {
+        "commands": [],
+        "notes": "Live tier - 24h refresh; closed-year counts churn (rows vanish/reappear with approval status, Tier-2 backfills) - drift uses a 2% tolerance and movement beyond it means re-verify, note, never silently overwrite.",
+    },
+    "washington.fiscal_notes": {
+        "commands": [],
+        "notes": "On-demand lookup; refresh is meaningless (every answer re-searches). If the DoSearch/GetPDF endpoints change shape, re-probe via the /Search/bill/{n}/{code} deep link.",
+    },
+    "king_county.metro_route_trips": {
+        "commands": None,
+        "notes": "Per service change (SPR/FAL): run jurisdictions/king_county/scripts/extract_metro_route_trips.py --url https://metro.kingcounty.gov/GTFS/google_transit.zip --service-date <mid-period Wednesday> with probe-anchor expectations, and bump the card. Historical depth via Wayback id_ URLs.",
+    },
+    "seattle.building_permits": {
+        "commands": [],
+        "notes": "Live tier - daily full-replace refresh; drift beyond tolerance on closed-2024 aggregates means SDCI restated history - re-verify and note, never silently accept.",
+    },
+    "washington.statewide_measures": {
+        "commands": None,
+        "notes": "Per-election: after certification run jurisdictions/washington/scripts/extract_statewide_measures.py for the new election date and bump the card's data_through. 2026+ elections need the new-platform (results.votewa.gov) probe first - the extractor hard-refuses them.",
+    },
+    "king_county.election_results": {
+        "commands": None,
+        "notes": "Manual per-election curation: after certification (~3 weeks post-election), discover the new Final precinct dataset id, verify the measure's race string, add a measure-map row with a provenance query, and bump the card's data_through.",
+    },
+    "seattle.service_request_tracking": {
+        "commands": [],
+        "notes": "Live tier - daily refresh; pilot dataset, so drift beyond the 1% tolerance means restatement or scope change - re-probe before trusting closure-time history.",
+    },
+    "seattle.council_actions": {
+        "commands": [],
+        "notes": "Live tier - continuously updated; closed-year passage counts (2024: 183) are the fingerprint to re-verify.",
+    },
+    "king_county.council_actions": {
+        "commands": [],
+        "notes": "Live tier - continuously updated; closed-year passage counts (2025: 161) are the fingerprint to re-verify.",
+    },
+    "washington.capital_budget": {
+        "commands": [["python3", "jurisdictions/washington/scripts/extract_capital_budget.py", "--live"]],
+        "notes": "Live Power BI replay; 22 enforced checks fail loudly on version drift or key rotation. A new supplemental adds a version (pins are date strings) - update the pinned version dates in the extractor and card, then re-run.",
+    },
+    "washington.transportation_budget": {
+        "commands": [["python3", "jurisdictions/washington/scripts/extract_transportation_budget.py", "--live"]],
+        "notes": "Live Power BI replay; the ENACTED version REVISES IN PLACE (CreateDate tell recorded in the snapshot). If CreateDate moved, treat it as a restatement: re-verify program totals and note the revision, never silently overwrite history.",
+    },
+    "washington.ospi_enrollment": {
+        "commands": None,
+        "notes": "Manual: rediscover current file URLs on https://ospi.k12.wa.us/safs-data-files (Drupal slugs drift), download, then run jurisdictions/washington/scripts/extract_ospi_enrollment.py --historical <workbook> [--current <monthly file>]. When a school year's final sheet lands in the historical workbook, drop --current for that year (the extractor hard-errors if you don't).",
+    },
+    "washington.ospi_per_pupil": {
+        "commands": None,
+        "notes": "Manual annual (~Dec): download the new 10-year F-196 file and Table 3 comparison tool from the SAFS listing page, then run jurisdictions/washington/scripts/extract_ospi_per_pupil.py --ten-year-file <file> --table3-file <file>. The cached-cell recompute guards the denominator; if it fails, OSPI changed its per-pupil basis - re-probe, do not force.",
+    },
+    "king_county.acfr_budget_vs_actual": {
+        "commands": None,
+        "notes": "Manual annual: download the newest ACFR PDF from the landing page (URL params rotate), then run jurisdictions/king_county/scripts/extract_acfr_budget_vs_actual.py --pdf <file>. The extractor refuses odd-year editions (partial-biennium actuals); next decision-grade edition is the FY2026 ACFR, ~mid-2027.",
+    },
+    "seattle.acfr_budget_vs_actual": {
+        "commands": None,
+        "notes": "Manual annual: download the newest ACFR PDF from the landing page (filename changes yearly), then run jurisdictions/seattle/scripts/extract_acfr_budget_vs_actual.py --pdf <file>.",
+    },
 }
 
 

@@ -1,0 +1,90 @@
+[
+  {
+    "basis": "enacted_budget",
+    "definition": "First enactment for each biennium, including May 20, 2025 for 2025-27. Includes federal and other budgeted accounts. Excludes the separate transportation and capital budgets.",
+    "id": "operating_total_original",
+    "label": "Operating budget by area, all budgeted funds (original)",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "First enactment for each biennium, including May 20, 2025 for 2025-27. Includes federal and other budgeted accounts. Excludes the separate transportation and capital budgets.",
+    "id": "operating_total_original_agency",
+    "label": "Operating budget by agency, all budgeted funds (original)",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Latest enacted version for each period, including April 1, 2026 for 2025-27. Includes federal and other budgeted accounts. Excludes the separate transportation and capital budgets.",
+    "id": "operating_total_revised",
+    "label": "Operating budget by area, all budgeted funds (revised)",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Latest enacted version for each period, including April 1, 2026 for 2025-27. Includes federal and other budgeted accounts. Excludes the separate transportation and capital budgets.",
+    "id": "operating_total_revised_agency",
+    "label": "Operating budget by agency, all budgeted funds (revised)",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "December 18, 2026 proposal for 2027-29. Includes federal and other budgeted accounts. Before expected unspent amounts. Excludes the separate transportation and capital budgets.",
+    "id": "operating_total_proposed",
+    "label": "Governor's proposed operating budget, all budgeted funds",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "First enactment for each biennium, including May 20, 2025 for 2025-27. Near General Fund-Outlook (NGF-O), the state General Fund and related accounts in the budget outlook. Fund membership can change. Excludes the separate transportation and capital budgets.",
+    "id": "operating_outlook_original",
+    "label": "Operating budget by area, Outlook funds (original)",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "First enactment for each biennium, including May 20, 2025 for 2025-27. Near General Fund-Outlook (NGF-O), the state General Fund and related accounts in the budget outlook. Fund membership can change. Excludes the separate transportation and capital budgets.",
+    "id": "operating_outlook_original_agency",
+    "label": "Operating budget by agency, Outlook funds (original)",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Latest enacted version for each period, including April 1, 2026 for 2025-27. Near General Fund-Outlook (NGF-O), the state General Fund and related accounts in the budget outlook. Fund membership can change. Excludes the separate transportation and capital budgets.",
+    "id": "operating_outlook_revised",
+    "label": "Operating budget by area, Outlook funds (revised)",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Latest enacted version for each period, including April 1, 2026 for 2025-27. Near General Fund-Outlook (NGF-O), the state General Fund and related accounts in the budget outlook. Fund membership can change. Excludes the separate transportation and capital budgets.",
+    "id": "operating_outlook_revised_agency",
+    "label": "Operating budget by agency, Outlook funds (revised)",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "proposed_budget",
+    "definition": "December 18, 2026 proposal for 2027-29. Near General Fund-Outlook (NGF-O), the state General Fund and related accounts in the budget outlook. Fund membership can change. Before expected unspent amounts. Excludes the separate transportation and capital budgets.",
+    "id": "operating_outlook_proposed",
+    "label": "Governor's proposed operating budget, Outlook funds",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "2026 Legislative Budget Notes, page O-231, Program Support, item 17, Self-Insurance Liability Premium. Already included in the department's revised 2025-27 budget.",
+    "id": "operating_dcyf_liability_premium",
+    "label": "Children, Youth, and Families liability insurance adjustment",
+    "source_id": "state_operating_budget",
+    "unit": "usd"
+  }
+]

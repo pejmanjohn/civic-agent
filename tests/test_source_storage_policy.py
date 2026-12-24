@@ -10,6 +10,25 @@ EXPECTED_POLICY_TIERS = {
     "seattle.operating_budget": "live",
     "pierce_county.open_budget": "live",
     "pierce_county.open_checkbook": "live",
+    "seattle.capital_budget": "live",
+    "seattle.wage_data": "live",
+    "seattle.crime_offenses": "live",
+    "seattle.service_requests": "live",
+    "king_county.acfr_budget_vs_actual": "checked_in_snapshot",
+    "seattle.acfr_budget_vs_actual": "checked_in_snapshot",
+    "washington.ospi_enrollment": "checked_in_snapshot",
+    "washington.ospi_per_pupil": "checked_in_snapshot",
+    "washington.capital_budget": "checked_in_snapshot",
+    "washington.transportation_budget": "checked_in_snapshot",
+    "seattle.service_request_tracking": "live",
+    "king_county.crime_offenses": "live",
+    "washington.fiscal_notes": "live",
+    "king_county.election_results": "checked_in_snapshot",
+    "washington.statewide_measures": "checked_in_snapshot",
+    "seattle.building_permits": "live",
+    "king_county.metro_route_trips": "checked_in_snapshot",
+    "seattle.council_actions": "live",
+    "king_county.council_actions": "live",
     "washington.fit_filed_actuals": "checked_in_snapshot",
     "washington.dor_property_tax_levies": "checked_in_snapshot",
     "king_county.open_budget_dashboard": "checked_in_snapshot",
@@ -168,7 +187,7 @@ class SourceStoragePolicyTest(unittest.TestCase):
             / "washington"
             / "data"
             / "revenue-by-biennium"
-            / "2025-27-revenue-through-2026-05",
+            / "2025-27-revenue-through-2026-11",
             SOURCE_ROOT
             / "washington"
             / "data"

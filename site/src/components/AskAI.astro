@@ -1,0 +1,36 @@
+---
+/* The dark band. Questions to ask your own AI agent, and how to connect it. */
+import { mcpUrl, questionUrl } from '../../site.config.ts';
+import QA from './QA.astro';
+interface Props {
+  questions: string[];
+  /** Asks "Is your question missing?" and offers the form to suggest one. For pages that list the answers. */
+  missing?: boolean;
+  question?: string;
+}
+const { questions, missing = false, question = missing ? 'Is your question missing?' : 'Want to dig further?' } = Astro.props;
+---
+<section class="slab" aria-labelledby="ai-q">
+  <div class="wrap slab-in">
+    <div>
+      <QA id="ai-q" size="l" question={question} answer="Ask your own AI agent. It can use the same data as this site." />
+      <div class="try">
+        <p class="quiet">Questions to try</p>
+        <ul>{questions.map((q) => <li><span>{q}</span><button type="button" data-copy={q} aria-label={`Copy the question: ${q}`}><span data-words>Copy</span></button></li>)}</ul>
+      </div>
+      {missing && <p class="suggest">Or tell us what you want to know. <a href={questionUrl}>Suggest a question</a></p>}
+    </div>
+    <div>
+      <ol class="how">
+        <li><div>Copy this address.<div class="addr"><span id="mcp" tabindex="0">{mcpUrl}</span><button type="button" data-copy="#mcp" aria-label="Copy the address"><span data-words>Copy</span></button></div></div></li>
+        <li><div>In Claude, ChatGPT or another agent, add it as a connector. Some apps call this an MCP server.</div></li>
+        <li><div>Ask in plain words. Your agent looks up the figures and tells you which source each one came from.</div></li>
+      </ol>
+      <p class="quiet" style="margin-top:24px">This site has no chat box and runs no AI. Every answer here was worked out ahead of time and checked. <a href="/use-your-ai">More about using your AI</a></p>
+    </div>
+  </div>
+</section>
+<style>
+  .suggest { margin-top: 22px; }
+  .suggest a { font-weight: 700; }
+</style>

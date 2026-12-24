@@ -1,0 +1,82 @@
+[
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_payouts",
+    "note": "One settlement over the Taylor Bridge Fire was $59.75 million. Insurers paid $49.75 million of it.",
+    "period": "FY2016"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_payouts",
+    "note": "One landslide settlement was $51.18 million. Insurers paid $40 million of it.",
+    "period": "FY2017"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_payouts",
+    "note": "Two settlements, over a vehicle accident and a landslide, came to about $41 million. Insurers paid about $28 million of that.",
+    "period": "FY2019"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_payouts",
+    "note": "One child abuse settlement was $101 million.",
+    "period": "FY2023"
+  },
+  {
+    "category": "Children, Youth, and Families",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "lawsuit_payouts",
+    "note": "The report says this department was newly formed in July 2018. Child welfare payouts before FY2019 are under Social and Health Services.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Social and Health Services",
+    "government_id": "wa",
+    "kind": "series_break",
+    "measure_id": "lawsuit_payouts",
+    "note": "Child welfare claims moved to the new Department of Children, Youth, and Families this year.",
+    "period": "FY2019"
+  },
+  {
+    "category": "Corrections",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_payouts",
+    "note": "Page 3 of the FY2026 report shows a different amount for this agency in FY2022. Page 7 of that report and four earlier reports agree on this one.",
+    "period": "FY2022"
+  },
+  {
+    "category": "Transportation",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_payouts",
+    "note": "Page 3 of the FY2026 report shows a different amount for this agency in FY2022. Page 7 of that report and four earlier reports agree on this one.",
+    "period": "FY2022"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_defense_costs",
+    "note": "DES reports since FY2024 show $33.2 million for this year, which counts outside lawyers twice. This figure is from the FY2022 report. Its Attorney General's Office part matches the state's audited annual report.",
+    "period": "FY2022"
+  },
+  {
+    "category": "",
+    "government_id": "wa",
+    "kind": "context",
+    "measure_id": "lawsuit_defense_costs",
+    "note": "DES reports since FY2024 show $56.6 million for this year and do not explain the change. Part of it appears to be outside lawyers counted twice. This figure is from the FY2023 report. Its Attorney General's Office part matches the state's audited annual report.",
+    "period": "FY2023"
+  }
+]

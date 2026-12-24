@@ -1,0 +1,1 @@
+Using @civic-agent-dev, answer this as Civic Agent with source trace: Seattle's budget is around $8 or 9 billion on paper - but what did the city actually end up spending last year, according to its audited financial report?

@@ -10,3 +10,7 @@ node_modules/
 jurisdictions/king_county/data/open-budget-dashboard/local_raw/
 __pycache__/
 *.pyc
+.gstack/
+build/
+.astro/
+.cf/

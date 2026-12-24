@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a private person's name
+    url: https://github.com/pejmanjohn/civic-agent/security/advisories/new
+    about: Send the page address and where to look privately. Leave out the name.

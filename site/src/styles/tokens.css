@@ -1,0 +1,61 @@
+/* Public Money
+   Two inks on green newsprint. Black-green ink says everything. Blue ink is only ever the answer.
+   Besley, a Clarendon, asks and answers. Libre Franklin does everything else. */
+
+@font-face {
+  font-family: "Besley"; font-weight: 400 900; font-display: swap;
+  src: url("@fontsource-variable/besley/files/besley-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Franklin"; font-weight: 100 900; font-display: swap;
+  src: url("@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2") format("woff2");
+}
+/* System fonts resized to the same width and height, so nothing moves when the real ones arrive. */
+@font-face { font-family: "Besley Stand-in"; font-weight: 400; src: local("Georgia"), local("Noto Serif"); size-adjust: 112.6%; ascent-override: 111.0124%; descent-override: 37.7442%; line-gap-override: 0%; }
+@font-face { font-family: "Besley Stand-in"; font-weight: 800; src: local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"); size-adjust: 109.7%; ascent-override: 113.9471%; descent-override: 38.7420%; line-gap-override: 0%; }
+@font-face { font-family: "Franklin Stand-in"; font-weight: 400 500; src: local("Arial"), local("Roboto"); size-adjust: 104.3%; ascent-override: 92.6174%; descent-override: 23.5858%; line-gap-override: 0%; }
+@font-face { font-family: "Franklin Stand-in"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 100%; ascent-override: 96.6000%; descent-override: 24.6000%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light;
+  --paper: #dfe9da; --field: #cddccb; --lift: #f0f6ec;
+  --ink: #10231a; --ink-2: #3d5347; --line: #b3c7b2;
+  --blue: #1f35d6; --on-blue: #ffffff;
+  --mid: #5c7c67; --rest: #c3d3c0; --on-mid: #ffffff;
+  --slab: #10231a; --slab-ink: #e4eedf; --slab-ink-2: #aac0b0; --slab-line: #38513f;
+  --field-blue: #1f35d6;
+  /* Five shades for maps, each with the ink that can be read on it. */
+  --r1: #8baa95; --r2: #6f917b; --r3: #547560; --r4: #395946; --r5: #1f3e2d;
+  --on-r1: #10231a; --on-r2: #10231a; --on-r3: #fff; --on-r4: #fff; --on-r5: #fff;
+
+  --head: "Besley", "Besley Stand-in", "Rockwell", Georgia, serif;
+  --text: "Libre Franklin", "Franklin Stand-in", "Helvetica Neue", Arial, sans-serif;
+
+  --gut: clamp(16px, 3.4vw, 48px);
+  --col: clamp(28px, 3.4vw, 56px);
+  --band: clamp(36px, 5vw, 72px);
+  --gap: clamp(44px, 5.5vw, 84px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #153025; --field: #1d3e31; --lift: #2a5040;
+    --ink: #e4eedf; --ink-2: #b1c7b7; --line: #3a5a4a;
+    --blue: #8092ff; --on-blue: #0b1610;
+    --mid: #6c9d82; --rest: #2e5141; --on-mid: #0b1610;
+    --slab: #0c1f17; --slab-ink: #e4eedf; --slab-ink-2: #b1c7b7; --slab-line: #35503f;
+    --r1: #4b7360; --r2: #678f7b; --r3: #85ab97; --r4: #a4c5b2; --r5: #c6dfd0;
+  --field-blue: #929fff; --on-r1: #fff; --on-r2: #0b1610; --on-r3: #0b1610; --on-r4: #0b1610; --on-r5: #0b1610;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #153025; --field: #1d3e31; --lift: #2a5040;
+  --ink: #e4eedf; --ink-2: #b1c7b7; --line: #3a5a4a;
+  --blue: #8092ff; --on-blue: #0b1610;
+  --mid: #6c9d82; --rest: #2e5141; --on-mid: #0b1610;
+  --slab: #0c1f17; --slab-ink: #e4eedf; --slab-ink-2: #b1c7b7; --slab-line: #35503f;
+  --r1: #4b7360; --r2: #678f7b; --r3: #85ab97; --r4: #a4c5b2; --r5: #c6dfd0;
+  --field-blue: #929fff; --on-r1: #fff; --on-r2: #0b1610; --on-r3: #0b1610; --on-r4: #0b1610; --on-r5: #0b1610;
+}

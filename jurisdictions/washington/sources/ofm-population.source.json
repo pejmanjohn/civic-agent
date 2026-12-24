@@ -39,6 +39,18 @@
     {
       "jurisdiction_id": "walla_walla",
       "jurisdiction_name": "City of Walla Walla"
+    },
+    {
+      "jurisdiction_id": "bellevue",
+      "jurisdiction_name": "City of Bellevue"
+    },
+    {
+      "jurisdiction_id": "redmond",
+      "jurisdiction_name": "City of Redmond"
+    },
+    {
+      "jurisdiction_id": "kirkland",
+      "jurisdiction_name": "City of Kirkland"
     }
   ],
   "coverage_jurisdictions_note": "The official OFM April 1 file covers every Washington county, city, and town. Entries above are the jurisdictions promoted for recipes and benchmark claims so far; promote more by verifying the snapshot row and adding the entry. School districts and special-purpose districts are NOT in this source.",
@@ -250,7 +262,10 @@
     "king_county_incorporated_2025_population": 2161475,
     "king_county_city_town_sum_2025": 2161475,
     "king_county_incorporated_reconciles": true,
-    "king_county_total_reconciles": true
+    "king_county_total_reconciles": true,
+    "bellevue_2025_population": 158000,
+    "redmond_2025_population": 82380,
+    "kirkland_2025_population": 97850
   },
   "caveats": [
     "The official file revises in place (2026-06-30: notation-only changes to the 2025 vintage, same values). Verify the vintage, not just the file date, before declaring newer data."

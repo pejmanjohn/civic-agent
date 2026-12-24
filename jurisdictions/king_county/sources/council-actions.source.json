@@ -1,0 +1,161 @@
+{
+  "id": "king_county.council_actions",
+  "jurisdiction_id": "king_county",
+  "jurisdiction_name": "King County, Washington",
+  "jurisdiction_level": "county",
+  "budget_family": "governance",
+  "provider": "Granicus Legistar Web API",
+  "dataset_name": "King County, Washington legislative actions (Legistar)",
+  "dataset_id": "kingcounty",
+  "access_method": "legistar_odata",
+  "storage_policy": {
+    "tier": "live",
+    "normal_answer_source": "official_api",
+    "freshness_check": "api_metadata",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "query_official_source_at_answer_time"
+  },
+  "freshness": {
+    "data_through": "2026-07-14",
+    "data_through_kind": "date",
+    "observed_at": "2026-07-14",
+    "cadence": {
+      "expected_interval_days": 1,
+      "expected_lag_days": 7,
+      "pattern": "continuously updated legislative system; passage records appear after signature/attestation"
+    },
+    "upstream_probe": "none:closed-year passage counts are the fingerprint; OData surface needs a JSON Accept-header client - drift check pending a verified http path in drift.py"
+  },
+  "json_endpoint": "https://webapi.legistar.com/v1/kingcounty/matters",
+  "human_inspection_urls": [
+    {
+      "label": "Legistar web calendar/legislation",
+      "url": "https://kingcounty.legistar.com"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://kingcounty.legistar.com"
+    ],
+    "machine_access": {
+      "type": "legistar_odata_v3",
+      "base": "https://webapi.legistar.com/v1/kingcounty",
+      "note": "No key; JSON via Accept header; $top max 1000 ($top=2000 is HTTP 400); NO server-side count - page exhaustively with $skip + $orderby=MatterId."
+    },
+    "retrieval_context": {
+      "passed_query": "MatterTypeName eq 'Ordinance' and MatterPassedDate ge datetime'YYYY-01-01' and MatterPassedDate lt datetime'YYYY+1-01-01'",
+      "votes_chain": "/matters/{id}/histories -> row where passed-flag='Pass' -> its MatterHistoryId IS the EventItemId -> /eventitems/{id}/votes",
+      "roster": "/officerecords filtered to the council body and end-date >= today (NEVER /persons - it includes staff and system accounts)",
+      "date_semantics": "MatterPassedDate = passage COMPLETED (signature/attestation), NOT the floor-vote date (floor votes live in histories)"
+    },
+    "version_boundary": {
+      "coverage_floor": "2015",
+      "freshness_check": "api_metadata"
+    },
+    "row_counts": {},
+    "checks": {
+      "ordinances_passed_2025": 161
+    }
+  },
+  "primary_measure": "matter_count",
+  "hierarchy_fields": [
+    "MatterTypeName",
+    "MatterPassedDate",
+    "MatterFile",
+    "MatterEnactmentNumber"
+  ],
+  "safe_answer_patterns": [
+    "What council passed by type and year (2015-present), via the ordinance-type + MatterPassedDate recipe.",
+    "How a named councilmember voted on a named matter (roll-call chain, verified end-to-end).",
+    "Legislative history and status of a named bill/ordinance, resolved by file number, enactment number, or title substring.",
+    "Composition with budget/levy sources as CONTEXT (which ordinance created it), never as outcome claims."
+  ],
+  "not_supported_by_this_source": [
+    "Pre-2015 legislation (not in the API).",
+    "Naive 'Council Bill'-type passage queries - passed bills are RE-TYPED to Ordinance; the naive query returns retirement junk.",
+    "Full ordinance text via the texts endpoint (title-level only; full text and fiscal notes are PDF/DOCX attachments).",
+    "Outcome or implementation claims (an ordinance existing is not a result delivered)."
+  ],
+  "coverage_claims": [
+    {
+      "category": "governance_meetings.legislation",
+      "status": "supported",
+      "measures": [
+        "matter_count"
+      ],
+      "grains": [
+        "MatterTypeName",
+        "MatterPassedDate",
+        "MatterFile"
+      ],
+      "time_coverage": "2015-present (spot-verified); 161 ordinances passed in 2025; roll-call chain verified in the 2026-07-14 sweep.",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.ordinances_passed_2025"
+      ],
+      "caveats": [
+        "Passed legislation is typed 'Ordinance' - never query passed Council Bills by their CB type.",
+        "MatterPassedDate is the completion (signature) date, not the council floor-vote date; floor votes live in matter histories.",
+        "Counting requires exhaustive $skip paging (no server-side count).",
+        "KC has NO 'Council Bill' type at all (37 types incl. Motion, R&R, district types)."
+      ],
+      "semantics": {
+        "amount_basis": "actual",
+        "budget_frame": "governance",
+        "period_type": "calendar_year",
+        "period_status": "actualized",
+        "unit": "count",
+        "government_scope": "county",
+        "geography_basis": "resident_jurisdiction",
+        "comparability_notes": [
+          "Matter-type vocabularies are client-specific literals (Seattle 'Ordinance (Ord)' vs KC bare 'Ordinance'); never share type strings across clients.",
+          "Passage counts measure legislative throughput, not policy outcomes."
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "MatterId",
+      "type": "number"
+    },
+    {
+      "name": "MatterFile",
+      "type": "text"
+    },
+    {
+      "name": "MatterTypeName",
+      "type": "text"
+    },
+    {
+      "name": "MatterTitle",
+      "type": "text"
+    },
+    {
+      "name": "MatterStatusName",
+      "type": "text"
+    },
+    {
+      "name": "MatterPassedDate",
+      "type": "calendar_date"
+    },
+    {
+      "name": "MatterEnactmentNumber",
+      "type": "text"
+    }
+  ],
+  "validation_checks": {
+    "ordinances_passed_2025": 161
+  },
+  "caveats": [
+    "Verified 2026-07-14 end-to-end (passage counts, roll-call chain, roster recipe).",
+    "Coverage floor 2015; pre-2015 legislation is not in the API.",
+    "An ordinance passing is context for budget questions, never an outcome claim."
+  ]
+}

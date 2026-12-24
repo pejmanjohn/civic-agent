@@ -1,0 +1,7 @@
+# Pages that a newer one replaced.
+/answers/state-shortfall /answers/why-washington-has-a-deficit 301
+/answers/police-spending-per-resident /answers/police-spending 301
+/answers/homeless-services-spending /answers/homelessness-spending 301
+/answers/why-property-tax-went-up /answers/who-raised-my-property-tax 301
+# The town of Index. A file named index.html would answer for the whole folder.
+/places/index /places/town-of-index 301

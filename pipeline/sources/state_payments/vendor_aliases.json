@@ -1,0 +1,2467 @@
+[
+  {
+    "display_name": "Molina Healthcare of Washington",
+    "raw_names": [
+      "MOLINA HEALTHCARE OF WASHINGTON",
+      "MOLINA HEALTHCARE OF WA INC"
+    ],
+    "kind": "health insurer",
+    "description": "The Health Care Authority records direct provider payments to this Apple Health managed care plan.",
+    "flag": null,
+    "evidence_url": "https://www.hca.wa.gov/assets/billers-and-providers/eqr-technical-report-2025.pdf"
+  },
+  {
+    "display_name": "Community Health Plan of Washington",
+    "raw_names": [
+      "COMMUNITY HEALTH PLAN OF WASHING",
+      "COMMUNITY HEALTH PLAN OF WASH"
+    ],
+    "kind": "health insurer",
+    "description": "The Health Care Authority records direct provider payments to this Apple Health managed care plan.",
+    "flag": null,
+    "evidence_url": "https://www.hca.wa.gov/assets/billers-and-providers/eqr-technical-report-2025.pdf"
+  },
+  {
+    "display_name": "UnitedHealthcare of Washington",
+    "raw_names": [
+      "UNITED HEALTH CARE OF WASHINGTON",
+      "UNITEDHEALTHCARE OF WASHINGTON"
+    ],
+    "kind": "health insurer",
+    "description": "The Health Care Authority records direct provider payments to this Apple Health managed care plan.",
+    "flag": null,
+    "evidence_url": "https://www.hca.wa.gov/assets/billers-and-providers/eqr-technical-report-2025.pdf"
+  },
+  {
+    "display_name": "Coordinated Care of Washington",
+    "raw_names": [
+      "COORDINATED CARE OF WASHINGTON I",
+      "COORDINATED CARE OF WA INC"
+    ],
+    "kind": "health insurer",
+    "description": "The Health Care Authority records direct provider payments to this Apple Health managed care plan.",
+    "flag": null,
+    "evidence_url": "https://www.hca.wa.gov/assets/billers-and-providers/eqr-technical-report-2025.pdf"
+  },
+  {
+    "display_name": "Consumer Direct Care Network Washington",
+    "raw_names": [
+      "CONSUMER DIRECT CARE NETWORK WAS",
+      "CONSUMER DIRECT CARE NETWORK WA"
+    ],
+    "kind": "home care",
+    "description": "The Department of Social and Health Services records direct provider payments to the employer that runs payroll for individual home care workers.",
+    "flag": "payroll intermediary",
+    "evidence_url": "https://www.dshs.wa.gov/adult-and-aging-services/information-long-term-care-professionals-and-providers/consumer-directed-employer"
+  },
+  {
+    "display_name": "Wellpoint Washington",
+    "raw_names": [
+      "AMERIGROUP WASHINGTON INC",
+      "WELLPOINT WASHINGTON INC"
+    ],
+    "kind": "health insurer",
+    "description": "The Health Care Authority records direct provider payments to this Apple Health plan under both Amerigroup and Wellpoint.",
+    "flag": null,
+    "evidence_url": "https://www.hca.wa.gov/assets/billers-and-providers/eqr-technical-report-2025.pdf"
+  },
+  {
+    "display_name": "Public Partnerships",
+    "raw_names": [
+      "PUBLIC PARTNERSHIPS LLC"
+    ],
+    "kind": "home care",
+    "description": "The Department of Social and Health Services recorded direct provider payments and management services under this home care payroll contractor’s name.",
+    "flag": "payroll intermediary",
+    "evidence_url": "https://www.dshs.wa.gov/sites/default/files/ALTSA/stakeholders/documents/CDE/12_15_20_Public_Webinar_FINAL.pdf"
+  },
+  {
+    "display_name": "Enterprise Services self-insurance claims",
+    "raw_names": [
+      "DES RISK MGMT SELF INSUR CLAIM"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies pay into the state’s self-insurance program, mostly under insurance.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://des.wa.gov/policies-legal/risk-management/state-agency-self-insurance-liability-program"
+  },
+  {
+    "display_name": "U.S. Bank purchasing card program",
+    "raw_names": [
+      "US BANK PURCHASING CARD PROGRAM"
+    ],
+    "kind": "other company",
+    "description": "Agencies record supplies and other purchases under the card program, which can hide the final seller.",
+    "flag": "purchase card intermediary",
+    "evidence_url": "https://des.wa.gov/purchase/purchase-cards"
+  },
+  {
+    "display_name": "Public Consulting Group",
+    "raw_names": [
+      "PUBLIC CONSULTING GROUP INC"
+    ],
+    "kind": "other company",
+    "description": "It hands out Medicaid incentive money to health care groups for the Health Care Authority, and also does consulting work. The checkbook does not separate the two.",
+    "flag": null,
+    "evidence_url": "https://www.hca.wa.gov/assets/financial-executor-faq.pdf"
+  },
+  {
+    "display_name": "Clark Construction LLC",
+    "raw_names": [
+      "CLARK CONSTRUCTION LLC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "King County",
+    "raw_names": [
+      "KING COUNTY"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Harborview Medical Center",
+    "raw_names": [
+      "HARBORVIEW MEDICAL CENTER"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://doh.wa.gov/data-and-statistical-reports/healthcare-washington/hospital-and-patient-data/hospital-financial-data/year-end-reports/2024-hospital-year-end-reports"
+  },
+  {
+    "display_name": "Attorney General legal services",
+    "raw_names": [
+      "ATG LEGAL SVCS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "State agencies pay for legal services from the Attorney General.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Department of Children, Youth, and Families",
+    "raw_names": [
+      "DCYF"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Social and Health Services records direct provider payments to the children’s department.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "University of Washington",
+    "raw_names": [
+      "UNIVERSITY OF WASHINGTON",
+      "UNIV OF WA"
+    ],
+    "kind": "school or college",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "state university",
+    "evidence_url": "https://www.washington.edu/about/"
+  },
+  {
+    "display_name": "MultiCare Health System",
+    "raw_names": [
+      "MULTICARE HEALTH SYSTEM"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://doh.wa.gov/data-and-statistical-reports/healthcare-washington/hospital-and-patient-data/hospital-financial-data/year-end-reports/2024-hospital-year-end-reports"
+  },
+  {
+    "display_name": "Res-Care of Washington",
+    "raw_names": [
+      "RES-CARE OF WASHINGTON INC."
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Washington Health Benefit Exchange",
+    "raw_names": [
+      "WASHINGTON HEALTH BENEFIT EXCHNG"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records contract payments to this public-private partnership, which state law places outside state government.",
+    "flag": "public-private partnership",
+    "evidence_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=43.71.020"
+  },
+  {
+    "display_name": "Coordinated Care Corporation",
+    "raw_names": [
+      "COORDINATED CARE CORPORATION"
+    ],
+    "kind": "health insurer",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.coordinatedcarehealth.com/"
+  },
+  {
+    "display_name": "Correctional Industries",
+    "raw_names": [
+      "DOC CORRECTIONAL INDUSTRIES"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Corrections records contract services under its own Correctional Industries program.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Washington State Department of Health",
+    "raw_names": [
+      "WASH STATE DEPT OF HEALTH"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Military Department records payments for grants, benefits or other client services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "King County Finance",
+    "raw_names": [
+      "KING CO FINANCE"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Kiewit Infrastructure West",
+    "raw_names": [
+      "KIEWIT INFRASTRUCTURE WEST CO"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Skanska USA Civil West, California District",
+    "raw_names": [
+      "SKANSKA USA CIVIL WEST CA DIST"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Seattle Children's Hospital",
+    "raw_names": [
+      "SEATTLE CHILDRENS HOSPITAL"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://doh.wa.gov/data-and-statistical-reports/healthcare-washington/hospital-and-patient-data/hospital-financial-data/year-end-reports/2024-hospital-year-end-reports"
+  },
+  {
+    "display_name": "Regence BlueShield",
+    "raw_names": [
+      "REGENCE BLUESHIELD"
+    ],
+    "kind": "health insurer",
+    "description": "The Health Care Authority records payments for public employee benefits under the BH/CH label.",
+    "flag": null,
+    "evidence_url": "https://www.regence.com/"
+  },
+  {
+    "display_name": "Seattle Tunnel Partners joint venture",
+    "raw_names": [
+      "SEATTLE TUNNEL PARTNERS JV"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Spokane County",
+    "raw_names": [
+      "SPOKANE COUNTY"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Graham Contracting",
+    "raw_names": [
+      "GRAHAM CONTRACTING LTD"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Catholic Community Services of Western Washington",
+    "raw_names": [
+      "CATHOLIC COMMUNITY SERVICES OF W"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Social and Health Services records direct provider payments for client services.",
+    "flag": null,
+    "evidence_url": "https://ccsww.org/"
+  },
+  {
+    "display_name": "Swedish Health Services",
+    "raw_names": [
+      "SWEDISH HEALTH SERVICES"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.swedish.org/"
+  },
+  {
+    "display_name": "King County Public Health",
+    "raw_names": [
+      "KING CO PUBLIC HEALTH"
+    ],
+    "kind": "local government",
+    "description": "The Department of Health records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Guy F. Atkinson Construction",
+    "raw_names": [
+      "GUY F ATKINSON CONST LLC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Department of Health grants",
+    "raw_names": [
+      "DOH GRANTS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Military Department records payments for grants, benefits or other client services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Granite Construction",
+    "raw_names": [
+      "GRANITE CONSTRUCTION COMPANY"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Consolidated Technology Services allocations",
+    "raw_names": [
+      "CTS CTS ALLOCATIONS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies pay for shared data processing.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "North Sound Regional Support Network",
+    "raw_names": [
+      "NORTH SOUND REGIONAL SUPPORT NET"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://nsbhaso.org/who-we-are/"
+  },
+  {
+    "display_name": "DSHS Economic Services headquarters",
+    "raw_names": [
+      "DSHS ECONOMIC SVS HQ"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The former Department of Early Learning records payments for grants, benefits or other client services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "King County Housing and Community Development",
+    "raw_names": [
+      "KING CO HOUSING & COMM DEV"
+    ],
+    "kind": "local government",
+    "description": "The Department of Commerce records payments for grants, benefits or other client services.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Scarsella Bros.",
+    "raw_names": [
+      "SCARSELLA BROS INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Ambitions of Washington",
+    "raw_names": [
+      "AMBITIONS OF WASHINGTON"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Washington State Consolidated Technology Services",
+    "raw_names": [
+      "WA STATE CONSOLIDATED TECH SVCS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies pay for data processing services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Rainier Inc.",
+    "raw_names": [
+      "RAINIER INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Transportation records payments for vehicle maintenance and operating costs.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "SHI International",
+    "raw_names": [
+      "SHI INTERNATIONAL CORP"
+    ],
+    "kind": "technology",
+    "description": "Agencies pay for software licenses and maintenance.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Flatiron West and The Lane Construction…",
+    "raw_names": [
+      "FLATIRON WEST INC THE LANE CONST"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "United Behavioral Health",
+    "raw_names": [
+      "UNITED BEHAVIORAL HEALTH INC"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Hopelink",
+    "raw_names": [
+      "HOPELINK"
+    ],
+    "kind": "nonprofit",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.hopelink.org/"
+  },
+  {
+    "display_name": "State Board for Community and Technical Colleges, Fund 001",
+    "raw_names": [
+      "SBCTC FUND 001"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Corrections records direct provider payments to this state college board fund.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://www.sbctc.edu/"
+  },
+  {
+    "display_name": "Korean Women's Association",
+    "raw_names": [
+      "KOREAN WOMENS ASSOCIATION"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "Sea-Mar Community Health Center",
+    "raw_names": [
+      "SEA-MAR COMMUNITY HEALTH CENTER"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.seamar.org/"
+  },
+  {
+    "display_name": "Thurston County",
+    "raw_names": [
+      "THURSTON COUNTY"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Seattle Human Services",
+    "raw_names": [
+      "SEATTLE  CITY OF HUMAN SERVICES",
+      "SEATTLE CITY OF HUMAN SERVICES"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"
+  },
+  {
+    "display_name": "Sisters of Providence, Provide…",
+    "raw_names": [
+      "SISTER'S OF PROVIDENCE - PROVIDE"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.providence.org/"
+  },
+  {
+    "display_name": "First Choice In-Home Care",
+    "raw_names": [
+      "FIRST CHOICE IN-HOME CARE, INC."
+    ],
+    "kind": "home care",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Clark Construction Group",
+    "raw_names": [
+      "CLARK CONSTRUCTION GROUP LLC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Social and Health Services records payments for building projects.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Franciscan Health System",
+    "raw_names": [
+      "FRANCISCAN HEALTH SYSTEM"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://doh.wa.gov/data-and-statistical-reports/healthcare-washington/hospital-and-patient-data/hospital-financial-data/year-end-reports/2024-hospital-year-end-reports"
+  },
+  {
+    "display_name": "BNSF Railway",
+    "raw_names": [
+      "BNSF RAILWAY COMPANY"
+    ],
+    "kind": "other company",
+    "description": "The Department of Transportation records payments for architecture and engineering.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Kiewit General Manson joint venture",
+    "raw_names": [
+      "KIEWIT GENERAL MANSON A JOINT"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Merck Sharp and Dohme",
+    "raw_names": [
+      "MERCK SHARP AND DOHME CORP"
+    ],
+    "kind": "other company",
+    "description": "The Department of Health records payments for supplies and materials.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Consolidated Technology Services account",
+    "raw_names": [
+      "CTS SERVICES"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies record data processing services and some payments without a stated purpose.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Snohomish County Human Services",
+    "raw_names": [
+      "SNOHOMISH COUNTY HUMAN SERVICES"
+    ],
+    "kind": "local government",
+    "description": "The Department of Commerce records payments for grants, benefits or other client services.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Geocko",
+    "raw_names": [
+      "GEOCKO INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Yakima Valley Farm Workers Clinic",
+    "raw_names": [
+      "YAKIMA VALLEY FARM WORKERS CLINI"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Enterprise Services office facilities",
+    "raw_names": [
+      "DES OFFICE FACILITIES"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies pay for facilities and related services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "University of Washington grant and contract accounting",
+    "raw_names": [
+      "UW-GRANT & CONTRACT ACCOUNTING"
+    ],
+    "kind": "school or college",
+    "description": "The Military Department records payments for grants, benefits or other client services.",
+    "flag": "state university",
+    "evidence_url": "https://finance.uw.edu/gca/"
+  },
+  {
+    "display_name": "Alpha Supported Living Services",
+    "raw_names": [
+      "ALPHA SUPPORTED LIVING SERVICES"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "Max J. Kuney Company",
+    "raw_names": [
+      "MAX J KUNEY COMPANY"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Kitsap County",
+    "raw_names": [
+      "KITSAP COUNTY"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "WSP USA",
+    "raw_names": [
+      "WSP USA INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for architecture and engineering.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Puget Sound Educational Service District 121",
+    "raw_names": [
+      "PUGET SOUND EDUC SVC DIST 121"
+    ],
+    "kind": "school or college",
+    "description": "The Department of Children, Youth, and Families records payments for direct payments for services to clients.",
+    "flag": "public education",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Chesterfield Services",
+    "raw_names": [
+      "CHESTERFIELD SERVICES INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Greater Columbia Behavioral Health (HEAL…)",
+    "raw_names": [
+      "GREATER COLUMBIA BEHAVIORAL HEAL"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://www.gcbhllc.org/"
+  },
+  {
+    "display_name": "Aacres Washington",
+    "raw_names": [
+      "AACRES WA LLC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Snohomish County",
+    "raw_names": [
+      "SNOHOMISH COUNTY"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Central Washington Asphalt",
+    "raw_names": [
+      "CENTRAL WASHINGTON ASPHALT INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Vigor Marine",
+    "raw_names": [
+      "VIGOR MARINE LLC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for construction improvements other than buildings.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Seattle-King County Health Department",
+    "raw_names": [
+      "SEATTLE KING CTY DPT OF HEALTH"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Public Hospital District 1 of Ki…",
+    "raw_names": [
+      "PUBLIC HOSPITAL DISTRICT 1 OF KI"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Pierce County",
+    "raw_names": [
+      "PIERCE COUNTY"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "HDR Engineering",
+    "raw_names": [
+      "HDR ENGINEERING INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for architecture and engineering.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Enterprise Services consolidated mail",
+    "raw_names": [
+      "DES CONSOLIDATED MAIL SERVICES"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies record payments to the shared mail service under facilities and services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "HNTB",
+    "raw_names": [
+      "HNTB CORP"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for architecture and engineering.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Enterprise Services motor transport",
+    "raw_names": [
+      "DES MOTOR TRANS DIV"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Fish and Wildlife records payments for shared vehicle services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Fish and Wildlife general account",
+    "raw_names": [
+      "DFW GENERAL ACCOUNT"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Recreation and Conservation Office records payments for grants, benefits or other client services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "King County Natural Resources",
+    "raw_names": [
+      "KING CO NATURAL RESOURCES"
+    ],
+    "kind": "local government",
+    "description": "The Department of Ecology records payments for loans.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Submittable Holdings",
+    "raw_names": [
+      "SUBMITTABLE HOLDINGS INC"
+    ],
+    "kind": "technology",
+    "description": "Commerce records grants and client services here, including a period when the company helped distribute pandemic relief grants.",
+    "flag": "grant intermediary",
+    "evidence_url": "https://www.commerce.wa.gov/commerce-awards-234-million-in-fourth-round-of-working-wa-small-business-grants/"
+  },
+  {
+    "display_name": "North Sound Behavioral Health Organization",
+    "raw_names": [
+      "NORTH SOUND BEHAVIORAL HLTH ORG"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://nsbhaso.org/who-we-are/"
+  },
+  {
+    "display_name": "Enterprise Services administrative services",
+    "raw_names": [
+      "DES ADMIN SVC DIVISION"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Health records payments for contract work without a more specific description.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Commerce general account",
+    "raw_names": [
+      "COM GENERAL ACCT"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Social and Health Services records payments for contract work without a more specific description.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "KUEHG Corp.",
+    "raw_names": [
+      "KUEHG CORP"
+    ],
+    "kind": "other company",
+    "description": "The Department of Children, Youth, and Families records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Stillaguamish Tribe of Indians",
+    "raw_names": [
+      "STILLAGUAMISH TRIBE OF INDIANS"
+    ],
+    "kind": "tribal government",
+    "description": "The Health Care Authority records direct provider payments to the tribe.",
+    "flag": "tribal government",
+    "evidence_url": "https://goia.wa.gov/tribal-directory/federally-recognized-tribes-washington-state"
+  },
+  {
+    "display_name": "Hoffman-Pacific joint venture",
+    "raw_names": [
+      "HOFFMAN-PACIFIC A JV"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for construction improvements other than buildings.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Natural Resources deposit account",
+    "raw_names": [
+      "DNR DEPOSIT ACCT"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Military Department records payments for grants, benefits or other client services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Carahsoft Technology",
+    "raw_names": [
+      "CARAHSOFT TECHNOLOGY CORPORATION"
+    ],
+    "kind": "technology",
+    "description": "Agencies pay for software licenses and maintenance.",
+    "flag": null,
+    "evidence_url": "https://www.carahsoft.com/"
+  },
+  {
+    "display_name": "PeaceHealth",
+    "raw_names": [
+      "PEACEHEALTH"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://doh.wa.gov/data-and-statistical-reports/healthcare-washington/hospital-and-patient-data/hospital-financial-data/year-end-reports/2024-hospital-year-end-reports"
+  },
+  {
+    "display_name": "Yakima Valley Memorial Hospital",
+    "raw_names": [
+      "YAKIMA VALLEY MEMORIAL HOSPITAL"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://doh.wa.gov/data-and-statistical-reports/healthcare-washington/hospital-and-patient-data/hospital-financial-data/year-end-reports/2024-hospital-year-end-reports"
+  },
+  {
+    "display_name": "Employment Security general fund",
+    "raw_names": [
+      "ESD GENERAL FUND ACCOUNT"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Office of Administrative Hearings",
+    "raw_names": [
+      "OFFICE OF ADMIN HEARINGS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Employment Security Department records payments for administrative hearings services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Puget Sound Energy",
+    "raw_names": [
+      "PUGET SOUND ENERGY INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Enterprise Services records payments for utilities.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "International Business Machines",
+    "raw_names": [
+      "INTERNATIONAL BUSINESS MACHINES"
+    ],
+    "kind": "technology",
+    "description": "The Department of Social and Health Services records payments for contract work without a more specific description.",
+    "flag": null,
+    "evidence_url": "https://www.ibm.com/"
+  },
+  {
+    "display_name": "Community Health Association of Spokane",
+    "raw_names": [
+      "COMMUNITY HEALTH ASSOCIATION OF"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://chas.org/"
+  },
+  {
+    "display_name": "Sea Mar Community Health Centers",
+    "raw_names": [
+      "SEA MAR COMMUNITY HEALTH CENTERS"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.seamar.org/"
+  },
+  {
+    "display_name": "Northwest Justice Project",
+    "raw_names": [
+      "NORTHWEST JUSTICE PROJECT"
+    ],
+    "kind": "nonprofit",
+    "description": "The Office of Civil Legal Aid records payments for other professional services.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "City of Seattle",
+    "raw_names": [
+      "CITY OF SEATTLE"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Spokane County Community Services",
+    "raw_names": [
+      "SPOKANE CO COMMUNITY SVC"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Addus Healthcare",
+    "raw_names": [
+      "ADDUS HEALTHCARE INC."
+    ],
+    "kind": "home care",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.addus.com/"
+  },
+  {
+    "display_name": "Superintendent of Public Instruction general fund 001",
+    "raw_names": [
+      "OSPI GENERAL FUND 001"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The state workforce board records payments for grants, benefits or other client services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "HealthPoint",
+    "raw_names": [
+      "HEALTHPOINT"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.healthpointchc.org/"
+  },
+  {
+    "display_name": "Providence Health and Services",
+    "raw_names": [
+      "PROVIDENCE HEALTH AND SERVICES"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.providence.org/"
+  },
+  {
+    "display_name": "FYI Properties",
+    "raw_names": [
+      "FYI PROPERTIES"
+    ],
+    "kind": "other company",
+    "description": "Consolidated Technology Services records payments for interest.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Health Care Authority administrative accounting",
+    "raw_names": [
+      "HCA ADMIN ACCOUNTING"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Corrections records payments for direct payments for services to clients.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Deloitte Consulting",
+    "raw_names": [
+      "DELOITTE CONSULTING LLP"
+    ],
+    "kind": "other company",
+    "description": "The Employment Security Department records payments for computer and information services.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Paratransit Services",
+    "raw_names": [
+      "PARATRANSIT SERVICES"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Virginia Mason Medical Center",
+    "raw_names": [
+      "VIRGINIA MASON MEDICAL CENTER"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.vmfh.org/our-hospitals/virginia-mason-medical-center"
+  },
+  {
+    "display_name": "Sunrise Services",
+    "raw_names": [
+      "SUNRISE SERVICES INC."
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Kennewick School District 17",
+    "raw_names": [
+      "KENNEWICK SCHOOL DISTRICT  17",
+      "KENNEWICK SCHOOL DISTRICT 17"
+    ],
+    "kind": "school or college",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "public education",
+    "evidence_url": "https://fiscal.wa.gov/Spending/VendorPayments1315.xlsx"
+  },
+  {
+    "display_name": "Providence Health & Services, W…",
+    "raw_names": [
+      "PROVIDENCE HEALTH & SERVICES - W"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.providence.org/"
+  },
+  {
+    "display_name": "Office of Financial Management",
+    "raw_names": [
+      "OFFICE OF FINANCIAL MANAGEMENT"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies record data processing and other contract services here.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Amicable Health Care",
+    "raw_names": [
+      "AMICABLE HEALTH CARE"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Seattle Department of Transportation",
+    "raw_names": [
+      "SEATTLE  CITY OF DEPT OF TRANSP",
+      "SEATTLE CITY OF DEPT OF TRANSP"
+    ],
+    "kind": "local government",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"
+  },
+  {
+    "display_name": "Alliant Insurance Services",
+    "raw_names": [
+      "ALLIANT INSURANCE SERVICES INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Enterprise Services records payments for insurance.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "DSHS FSO interagency account",
+    "raw_names": [
+      "DSHS FSO INTERAGENCY"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Community Living",
+    "raw_names": [
+      "COMMUNITY LIVING"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Office of Financial Management core financial systems",
+    "raw_names": [
+      "OFM CORE FINANCIALS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies pay for data processing and other contract services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Community Health Center of Snohomish County",
+    "raw_names": [
+      "COMMUNITY HEALTH CENTER OF SNOHO"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "Insight Public Sector",
+    "raw_names": [
+      "INSIGHT PUBLIC SECTOR INC"
+    ],
+    "kind": "technology",
+    "description": "Washington Technology Solutions records payments for software licenses and maintenance.",
+    "flag": null,
+    "evidence_url": "https://www.insight.com/en_US/public-sector.html"
+  },
+  {
+    "display_name": "Senior Life Resources Northwest",
+    "raw_names": [
+      "SENIOR LIFE RESOURCES NORTHWEST,"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://gencare.org/about-us/"
+  },
+  {
+    "display_name": "Cardinal Health 130",
+    "raw_names": [
+      "CARDINAL HEALTH 130 LLC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Corrections records payments for supplies and materials.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "FAST Enterprises",
+    "raw_names": [
+      "FAST ENTERPRISES LLC"
+    ],
+    "kind": "technology",
+    "description": "The Department of Revenue records payments for management and organizational services.",
+    "flag": null,
+    "evidence_url": "https://www.fastenterprises.com/"
+  },
+  {
+    "display_name": "State Board for Community and Technical Colleges",
+    "raw_names": [
+      "STATE BOARD FOR COMMUNITY & TECH"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Corrections records direct provider payments to the state college board.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://www.sbctc.edu/"
+  },
+  {
+    "display_name": "Kadlec Regional Medical Center",
+    "raw_names": [
+      "KADLEC REGIONAL MEDICAL CENTER"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://doh.wa.gov/data-and-statistical-reports/healthcare-washington/hospital-and-patient-data/hospital-financial-data/year-end-reports/2024-hospital-year-end-reports"
+  },
+  {
+    "display_name": "Washington Institute for Coagulation",
+    "raw_names": [
+      "WASHINGTON INSTITUTE FOR COAGULA"
+    ],
+    "kind": "nonprofit",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "Spokane Regional Health District",
+    "raw_names": [
+      "SPOKANE REGIONAL HEALTH DIST"
+    ],
+    "kind": "local government",
+    "description": "The Department of Health records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Greater Columbia Behavioral Health (HLTH)",
+    "raw_names": [
+      "GREATER COLUMBIA BEHAVIORAL HLTH"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://www.gcbhllc.org/"
+  },
+  {
+    "display_name": "Pfizer",
+    "raw_names": [
+      "PFIZER INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Health records payments for supplies and materials.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Providence Health and Services W…",
+    "raw_names": [
+      "PROVIDENCE HEALTH AND SERVICES W"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.providence.org/"
+  },
+  {
+    "display_name": "Hope Human Services",
+    "raw_names": [
+      "HOPE HUMAN SERVICES LLC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "American Behavioral Health Systems",
+    "raw_names": [
+      "AMERICAN BEHAVIORAL HEALTH SYS"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Department of Corrections records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.americanbehavioralhealth.net/"
+  },
+  {
+    "display_name": "Hamilton Construction Company",
+    "raw_names": [
+      "HAMILTON CONSTRUCTION COMPANY"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Geras",
+    "raw_names": [
+      "GERAS LLC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Pierce County Human Services",
+    "raw_names": [
+      "PIERCE COUNTY HUMAN SERVICES"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Enterprise Services technology leasing",
+    "raw_names": [
+      "DES TECHNOLOGY LEASING"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies pay to rent or lease furniture, equipment and software.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Enterprise Services printing and imaging",
+    "raw_names": [
+      "DES PRINTING & IMAGING SERVICES"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies pay for printing and reproduction.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Client Network Services LLC",
+    "raw_names": [
+      "CLIENT NETWORK SERVICES LLC"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for contract work without a more specific description.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Jacobs Engineering Group",
+    "raw_names": [
+      "JACOBS ENGINEERING GROUP INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for architecture and engineering.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Recreation and Conservation Funding Board capital projects",
+    "raw_names": [
+      "RCFB CAPITAL PROJECTS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Ecology records payments for management and organizational services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Washington State Housing Finance Commission",
+    "raw_names": [
+      "WASH ST HOUSING FINANCECOMM"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Commerce records payments for grants, benefits or other client services.",
+    "flag": "public financing body",
+    "evidence_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=43.180.040"
+  },
+  {
+    "display_name": "Spokane Public School District 81",
+    "raw_names": [
+      "SPOKANE PUBLIC SCHOOL DIST  81",
+      "SPOKANE PUBLIC SCHOOL DIST 81"
+    ],
+    "kind": "school or college",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "public education",
+    "evidence_url": "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"
+  },
+  {
+    "display_name": "Office of Financial Management enterprise systems fee",
+    "raw_names": [
+      "OFM ENTERPRISE SYSTEMS FEE"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "Agencies pay for shared data processing and other contract services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Puyallup Tribal Health Authority",
+    "raw_names": [
+      "PUYALLUP TRIBAL HEALTH AUTHORITY"
+    ],
+    "kind": "tribal government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "tribal government",
+    "evidence_url": "https://www.eptha.com/"
+  },
+  {
+    "display_name": "Association of University Physicians",
+    "raw_names": [
+      "ASSOC OF UNIVERSITY PHYSICIANS"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Tacoma-Pierce County Health Department",
+    "raw_names": [
+      "TACOMA PIERCE COUNTY HEALTH DEPT"
+    ],
+    "kind": "local government",
+    "description": "The Department of Health records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Carelon Behavioral Health",
+    "raw_names": [
+      "CARELON BEHAVIORAL HEALTH INC"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.carelonbehavioralhealth.com/"
+  },
+  {
+    "display_name": "Department of Revenue excise tax",
+    "raw_names": [
+      "DOR EXCISE TAX"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Social and Health Services records payments for other goods and services.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Central Puget Sound Transit Authority",
+    "raw_names": [
+      "CENTRAL PUGET SOUND TRANSIT AUTH"
+    ],
+    "kind": "local government",
+    "description": "The Department of Transportation records payments for contract work without a more specific description.",
+    "flag": "local government",
+    "evidence_url": "https://www.soundtransit.org/get-to-know-us"
+  },
+  {
+    "display_name": "Southeast Washington Aging and Long Term Care",
+    "raw_names": [
+      "SOUTHEAST WA AGING & LONG TERM"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://www.dshs.wa.gov/adult-and-aging-services/information-long-term-care-providers/area-agencies-aging-contractors/area-agency-aging-contacts"
+  },
+  {
+    "display_name": "US Fab",
+    "raw_names": [
+      "US FAB LLC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for construction improvements other than buildings.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Pitney Bowes Bank",
+    "raw_names": [
+      "PITNEY BOWES BANK"
+    ],
+    "kind": "other company",
+    "description": "The Department of Enterprise Services records payments for communications and telecommunications.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Northwest Regional Council",
+    "raw_names": [
+      "NORTHWEST REGIONAL COUNCIL"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://www.nwrcwa.org/about/"
+  },
+  {
+    "display_name": "Pierce County Budget and Finance",
+    "raw_names": [
+      "PIERCE COUNTY BUDGET & FINANCE"
+    ],
+    "kind": "local government",
+    "description": "The Department of Children, Youth, and Families records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Opportunity Council",
+    "raw_names": [
+      "OPPORTUNITY COUNCIL"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Commerce records payments for grants, benefits or other client services.",
+    "flag": null,
+    "evidence_url": "https://www.oppco.org/about/"
+  },
+  {
+    "display_name": "Department of Revenue non-tax payments",
+    "raw_names": [
+      "DOR NON TAX PAYMENTS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Transportation records payments for supplies and materials.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Rehabco",
+    "raw_names": [
+      "REHABCO, INC."
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Seattle solid waste utility",
+    "raw_names": [
+      "SEATTLE  CITY OF UTIL SOLID WST",
+      "SEATTLE CITY OF UTIL SOLID WST"
+    ],
+    "kind": "local government",
+    "description": "The Department of Ecology records payments for loans.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"
+  },
+  {
+    "display_name": "Lummi Indian Business Council",
+    "raw_names": [
+      "LUMMI INDIAN BUSINESS COUNCIL"
+    ],
+    "kind": "tribal government",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "tribal government",
+    "evidence_url": "https://goia.wa.gov/tribal-directory/federally-recognized-tribes-washington-state"
+  },
+  {
+    "display_name": "Pierce County Housing Programs",
+    "raw_names": [
+      "PIERCE COUNTY HOUSING PROGRAMS"
+    ],
+    "kind": "local government",
+    "description": "The Department of Commerce records payments for grants, benefits or other client services.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Great Rivers Behavioral Health Organization",
+    "raw_names": [
+      "GREAT RIVERS BEHAVIORAL HEALTH O"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://www.greatriversbho.org/about"
+  },
+  {
+    "display_name": "Walgreen Co.",
+    "raw_names": [
+      "WALGREEN CO"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Washington State Department of Social and Health Services",
+    "raw_names": [
+      "WA STATE DSHS"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Health Care Authority records payments for contract work without a more specific description.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Ceccanti",
+    "raw_names": [
+      "CECCANTI INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Flatiron West",
+    "raw_names": [
+      "FLATIRON WEST INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Enterprise Services risk management division",
+    "raw_names": [
+      "DES RISK MGMT DIVISION"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Department of Transportation records payments for insurance.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Client Network Services Inc.",
+    "raw_names": [
+      "CLIENT NETWORK SERVICES INC"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for contract work without a more specific description.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "National Railroad Passenger Corporation",
+    "raw_names": [
+      "NATIONAL RAILROAD PASSENGER CORP"
+    ],
+    "kind": "other company",
+    "description": "The Department of Transportation records payments for contract work without a more specific description.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "SAILS Washington",
+    "raw_names": [
+      "SAILS WASHINGTON INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Accredo Health Group",
+    "raw_names": [
+      "ACCREDO HEALTH GROUP INC"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Clark County Community Services",
+    "raw_names": [
+      "CLARK COUNTY COMMUNITY SERVICES"
+    ],
+    "kind": "local government",
+    "description": "The Department of Commerce records payments for grants, benefits or other client services.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Dungarvin Washington Supported L…",
+    "raw_names": [
+      "DUNGARVIN WASHINGTON SUPPORTED L"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Lakeside Industries",
+    "raw_names": [
+      "LAKESIDE INDUSTRIES INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Consolidated Resources Health Ca…",
+    "raw_names": [
+      "CONSOLIDATED RESOURCES HEALTH CA"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Full Life Care",
+    "raw_names": [
+      "FULL LIFE CARE"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "King County Public Hospital District…",
+    "raw_names": [
+      "KING COUNTY PUBLIC HOSPITAL DIST"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "SEIU 775 Multiemployer Health…",
+    "raw_names": [
+      "SEIU 775 MULTIEMPLOYER HEALTH"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Evergreen Washington Healthcare",
+    "raw_names": [
+      "EVERGREEN WASHINGTON HEALTHCARE"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Federal Way Public Schools",
+    "raw_names": [
+      "FEDERAL WAY PUBLIC SCHOOLS"
+    ],
+    "kind": "school or college",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "public education",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Providence Health and Services-W…",
+    "raw_names": [
+      "PROVIDENCE HEALTH AND SERVICES-W"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.providence.org/"
+  },
+  {
+    "display_name": "Clark County",
+    "raw_names": [
+      "CLARK COUNTY"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Beacon Health Options",
+    "raw_names": [
+      "BEACON HEALTH OPTIONS INC"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Pasco School District 1",
+    "raw_names": [
+      "PASCO SCHOOL DISTRICT NO 1"
+    ],
+    "kind": "school or college",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "public education",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "International Community Health Services",
+    "raw_names": [
+      "INTERNATIONAL COMMUNITY HEALTH S"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "DSHS Aging and Adult Services headquarters",
+    "raw_names": [
+      "DSHS AGING ADULT SV ADMIN HQ"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Health Care Authority records payments for contract work without a more specific description.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Neighborcare Health",
+    "raw_names": [
+      "NEIGHBORCARE HEALTH"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://neighborcare.org/"
+  },
+  {
+    "display_name": "PeaceHealth Southwest Medical Center",
+    "raw_names": [
+      "PEACEHEALTH SOUTHWEST MEDICAL CE"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://doh.wa.gov/data-and-statistical-reports/healthcare-washington/hospital-and-patient-data/hospital-financial-data/year-end-reports/2024-hospital-year-end-reports"
+  },
+  {
+    "display_name": "Dell Marketing",
+    "raw_names": [
+      "DELL MARKETING LP"
+    ],
+    "kind": "technology",
+    "description": "The Department of Enterprise Services records payments for furnishings and equipment.",
+    "flag": null,
+    "evidence_url": "https://www.dell.com/"
+  },
+  {
+    "display_name": "Kiewit-General joint venture",
+    "raw_names": [
+      "KIEWIT-GENERAL A JOINT VENTURE"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Family Impact Network",
+    "raw_names": [
+      "FAMILY IMPACT NETWORK"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Children, Youth, and Families records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "State Patrol general fund",
+    "raw_names": [
+      "WSP GENERAL FUND"
+    ],
+    "kind": "state agency or internal fund",
+    "description": "The Military Department records grants, benefits or client services for this state fund.",
+    "flag": "state agency or fund",
+    "evidence_url": "https://ofm.wa.gov/accounting/fund-reference-manual/active-agency/"
+  },
+  {
+    "display_name": "Universal Language Service",
+    "raw_names": [
+      "UNIVERSAL LANGUAGE SERVICE INC"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "City of Tacoma",
+    "raw_names": [
+      "CITY OF TACOMA"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Aero-Flite",
+    "raw_names": [
+      "AERO-FLITE INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Natural Resources records payments for furniture, equipment or software leases.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Central Valley School District 356",
+    "raw_names": [
+      "CENTRAL VALLEY SCHOOL DIST  356",
+      "CENTRAL VALLEY SCHOOL DIST 356"
+    ],
+    "kind": "school or college",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "public education",
+    "evidence_url": "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"
+  },
+  {
+    "display_name": "Public Hospital District 1, Skag…",
+    "raw_names": [
+      "PUBLIC HOSPITAL DISTRICT 1 SKAG"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Moda Health Plan",
+    "raw_names": [
+      "MODA HEALTH PLAN INC"
+    ],
+    "kind": "health insurer",
+    "description": "The Health Care Authority records payments for public employee benefits under the BH/CH label.",
+    "flag": null,
+    "evidence_url": "https://www.modahealth.com/"
+  },
+  {
+    "display_name": "Community Health Care, Tacoma",
+    "raw_names": [
+      "COMMUNITY HEALTH CARE - TACOMA"
+    ],
+    "kind": "hospital or clinic",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.commhealth.org/"
+  },
+  {
+    "display_name": "Washington State Community Colleges District 17",
+    "raw_names": [
+      "WASH ST COMM COLLEGES DIST 17"
+    ],
+    "kind": "school or college",
+    "description": "The Department of Children, Youth, and Families records payments for direct payments for services to clients.",
+    "flag": "public education",
+    "evidence_url": "https://www.sbctc.edu/"
+  },
+  {
+    "display_name": "Muckleshoot Indian Tribe",
+    "raw_names": [
+      "MUCKLESHOOT INDIAN TRIBE"
+    ],
+    "kind": "tribal government",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "tribal government",
+    "evidence_url": "https://goia.wa.gov/tribal-directory/federally-recognized-tribes-washington-state"
+  },
+  {
+    "display_name": "PROVAIL",
+    "raw_names": [
+      "PROVAIL"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "Bloodworks",
+    "raw_names": [
+      "BLOODWORKS"
+    ],
+    "kind": "nonprofit",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "Life Force Services",
+    "raw_names": [
+      "LIFE FORCE SERVICES INC."
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Sanofi Pasteur",
+    "raw_names": [
+      "SANOFI PASTEUR INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Health records payments for supplies and materials.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Thornburg Computer Services",
+    "raw_names": [
+      "THORNBURG COMPUTER SERVICES LLC"
+    ],
+    "kind": "technology",
+    "description": "The Department of Enterprise Services records payments for furnishings and equipment.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Jamestown S'Klallam Tribe",
+    "raw_names": [
+      "JAMESTOWN SKLALLAM TRIBE"
+    ],
+    "kind": "tribal government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "tribal government",
+    "evidence_url": "https://goia.wa.gov/tribal-directory/federally-recognized-tribes-washington-state"
+  },
+  {
+    "display_name": "Cowlitz County Aging and Disabilit…",
+    "raw_names": [
+      "COWLITZ COUNTY - AGING DISABILIT"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Beneficial In-Home Care",
+    "raw_names": [
+      "BENEFICIAL IN-HOME CARE, INC."
+    ],
+    "kind": "home care",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Hoffman Construction Company of…",
+    "raw_names": [
+      "HOFFMAN CONSTRUCTION COMPANY OF"
+    ],
+    "kind": "construction",
+    "description": "The Department of Enterprise Services records payments for building projects.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Washington State University",
+    "raw_names": [
+      "WA STATE UNIV"
+    ],
+    "kind": "school or college",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "state university",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Global Healthcare Product Soluti…",
+    "raw_names": [
+      "GLOBAL HEALTHCARE PRODUCT SOLUTI"
+    ],
+    "kind": "other company",
+    "description": "The Department of Enterprise Services records payments for supplies and materials.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Quinault Indian Nation",
+    "raw_names": [
+      "QUINAULT INDIAN NATION"
+    ],
+    "kind": "tribal government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "tribal government",
+    "evidence_url": "https://goia.wa.gov/tribal-directory/federally-recognized-tribes-washington-state"
+  },
+  {
+    "display_name": "SEIU Healthcare Northwest Health Trust",
+    "raw_names": [
+      "SEIU HEALTHCARE NW HEALTH TRUST"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "City of Pasco",
+    "raw_names": [
+      "PASCO  CITY OF",
+      "PASCO CITY OF"
+    ],
+    "kind": "local government",
+    "description": "The Department of Ecology records payments for loans.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"
+  },
+  {
+    "display_name": "Bethel School District 403",
+    "raw_names": [
+      "BETHEL SCHOOL DISTRICT 403"
+    ],
+    "kind": "school or college",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "public education",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Aecon Pacific Northwest",
+    "raw_names": [
+      "AECON PACIFIC NORTHWEST INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "City of Spokane",
+    "raw_names": [
+      "SPOKANE  CITY OF",
+      "SPOKANE CITY OF"
+    ],
+    "kind": "local government",
+    "description": "The Department of Ecology records payments for loans.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/VendorPayments2325.xlsx"
+  },
+  {
+    "display_name": "Evergreen School District 114",
+    "raw_names": [
+      "EVERGREEN SCHOOL DISTRICT 114"
+    ],
+    "kind": "school or college",
+    "description": "The state public schools office records payments for grants, benefits or other client services.",
+    "flag": "public education",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Puget Sound Regional Services",
+    "raw_names": [
+      "PUGET SOUND REGIONAL SERVICES, I"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "ResCare of Washington",
+    "raw_names": [
+      "RESCARE OF WASHINGTON INC."
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "GlaxoSmithKline",
+    "raw_names": [
+      "GLAXOSMITHKLINE LLC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Health records payments for supplies and materials.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "People for People",
+    "raw_names": [
+      "PEOPLE FOR PEOPLE"
+    ],
+    "kind": "nonprofit",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.irs.gov/pub/irs-soi/eo_wa.csv"
+  },
+  {
+    "display_name": "Southwest Washington Behavioral…",
+    "raw_names": [
+      "SOUTHWEST WASHINGTON BEHAVIORAL"
+    ],
+    "kind": "other company",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Clallam County Public Hospital District…",
+    "raw_names": [
+      "CLALLAM COUNTY PUBLIC HOSPITAL D"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "IMCO General Construction",
+    "raw_names": [
+      "IMCO GENERAL CONSTRUCTION INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for construction improvements other than buildings.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Right Systems",
+    "raw_names": [
+      "RIGHT SYSTEMS INC"
+    ],
+    "kind": "technology",
+    "description": "Agencies pay for software licenses, maintenance and equipment.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Kitsap County Human Services",
+    "raw_names": [
+      "KITSAP COUNTY HUMAN SERVICES"
+    ],
+    "kind": "local government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Whatcom County",
+    "raw_names": [
+      "WHATCOM COUNTY"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Community Integrated Services",
+    "raw_names": [
+      "COMMUNITY INTEGRATED SERVICES, I"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "SunBridge Healthcare",
+    "raw_names": [
+      "SUNBRIDGE HEALTHCARE LLC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Snohomish County Division on…",
+    "raw_names": [
+      "SNOHOMISH COUNTY DIVISION ON"
+    ],
+    "kind": "local government",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": "local government",
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Swinomish Indian Tribal Community",
+    "raw_names": [
+      "SWINOMISH INDIAN TRIBAL COMMUNIT"
+    ],
+    "kind": "tribal government",
+    "description": "The Health Care Authority records payments for direct payments for services to clients.",
+    "flag": "tribal government",
+    "evidence_url": "https://goia.wa.gov/tribal-directory/federally-recognized-tribes-washington-state"
+  },
+  {
+    "display_name": "Bud Clary Chevrolet Cadillac",
+    "raw_names": [
+      "BUD CLARY CHEVROLET CADILLAC INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Transportation records payments for furnishings and equipment.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Service Alternatives",
+    "raw_names": [
+      "SERVICE ALTERNATIVES INC."
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "iHealth Labs",
+    "raw_names": [
+      "IHEALTH LABS INC"
+    ],
+    "kind": "other company",
+    "description": "The Department of Health records payments for supplies and materials.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Volunteers of America Western Washington",
+    "raw_names": [
+      "VOLUNTEERS OF AMERICA WESTERN WA"
+    ],
+    "kind": "nonprofit",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://www.voaww.org/"
+  },
+  {
+    "display_name": "Integrated Living Services",
+    "raw_names": [
+      "INTEGRATED LIVING SERVICES"
+    ],
+    "kind": "other company",
+    "description": "The Department of Social and Health Services records payments for direct payments for services to clients.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  },
+  {
+    "display_name": "Interwest Construction",
+    "raw_names": [
+      "INTERWEST CONSTRUCTION INC"
+    ],
+    "kind": "construction",
+    "description": "The Department of Transportation records payments for highway construction.",
+    "flag": null,
+    "evidence_url": "https://fiscal.wa.gov/Spending/Checkbook.aspx"
+  }
+]

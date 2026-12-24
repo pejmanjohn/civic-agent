@@ -476,28 +476,33 @@ def insert_payment(conn: sqlite3.Connection, row: dict[str, Any]) -> None:
 
 
 def parse_xlsx_rows(path: Path):
+    """Yield payment rows from every sheet. Fiscal WA publishes one sheet per fiscal year."""
     with ZipFile(path) as zf:
         shared_strings = load_shared_strings(zf)
-        sheet_path = first_sheet_path(zf)
-        headers: list[str] | None = None
-        with zf.open(sheet_path) as handle:
-            for event, elem in ET.iterparse(handle, events=("end",)):
-                if not elem.tag.endswith("}row"):
-                    continue
-                values = row_values(elem, shared_strings)
-                elem.clear()
-                if not values:
-                    continue
-                if headers is None:
-                    headers = normalize_headers(values)
-                    validate_headers(headers)
-                    continue
-                row = {
-                    header: values[index] if index < len(values) else ""
-                    for index, header in enumerate(headers)
-                }
-                if any(value != "" for value in row.values()):
-                    yield row
+        for sheet_path in sheet_paths(zf):
+            yield from parse_sheet_rows(zf, sheet_path, shared_strings)
+
+
+def parse_sheet_rows(zf: ZipFile, sheet_path: str, shared_strings: list[str]):
+    headers: list[str] | None = None
+    with zf.open(sheet_path) as handle:
+        for _event, elem in ET.iterparse(handle, events=("end",)):
+            if not elem.tag.endswith("}row"):
+                continue
+            values = row_values(elem, shared_strings)
+            elem.clear()
+            if not values:
+                continue
+            if headers is None:
+                headers = normalize_headers(values)
+                validate_headers(headers)
+                continue
+            row = {
+                header: values[index] if index < len(values) else ""
+                for index, header in enumerate(headers)
+            }
+            if any(value != "" for value in row.values()):
+                yield row
 
 
 def load_shared_strings(zf: ZipFile) -> list[str]:
@@ -510,20 +515,14 @@ def load_shared_strings(zf: ZipFile) -> list[str]:
     return shared
 
 
-def first_sheet_path(zf: ZipFile) -> str:
+def sheet_paths(zf: ZipFile) -> list[str]:
     workbook = ET.fromstring(zf.read("xl/workbook.xml"))
     rels = ET.fromstring(zf.read("xl/_rels/workbook.xml.rels"))
     relmap = {rel.attrib["Id"]: rel.attrib["Target"] for rel in rels}
-    first_sheet = workbook.find("a:sheets/a:sheet", NS)
-    if first_sheet is None:
+    targets = [relmap[sheet.attrib[REL_NS]] for sheet in workbook.findall("a:sheets/a:sheet", NS)]
+    if not targets:
         raise CheckbookExtractError("XLSX workbook has no sheets.")
-    rel_id = first_sheet.attrib[REL_NS]
-    target = relmap[rel_id]
-    if target.startswith("/xl/"):
-        return target.lstrip("/")
-    if target.startswith("xl/"):
-        return target
-    return "xl/" + target.lstrip("/")
+    return ["xl/" + target.lstrip("/").removeprefix("xl/") for target in targets]
 
 
 def row_values(elem: ET.Element, shared_strings: list[str]) -> list[str]:
@@ -575,7 +574,7 @@ def validate_headers(headers: list[str]) -> None:
 
 def normalize_payment_row(row: dict[str, str]) -> dict[str, Any]:
     fiscal_year = int(number_text(row["FY"]))
-    fiscal_month = int(number_text(row["FMonth"]))
+    fiscal_month = month_of_fiscal_year(int(number_text(row["FMonth"])))
     return {
         "biennium": clean(row["Bien"]),
         "fiscal_year": fiscal_year,
@@ -601,6 +600,13 @@ def number_text(value: str) -> str:
     if text.startswith("(") and text.endswith(")"):
         text = "-" + text[1:-1]
     return text
+
+
+def month_of_fiscal_year(biennium_month: int) -> int:
+    """Second-year sheets number months 13-24 across the biennium; return 1-12."""
+    if not 1 <= biennium_month <= 24:
+        raise CheckbookExtractError(f"Invalid fiscal month: {biennium_month}")
+    return (biennium_month - 1) % 12 + 1
 
 
 def calendar_month_from_fiscal(fiscal_year: int, fiscal_month: int) -> str:

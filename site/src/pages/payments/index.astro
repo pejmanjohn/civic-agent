@@ -1,0 +1,231 @@
+---
+/* Who got paid? A search over every organization we list, and what is worth knowing before you search. */
+import { checkbook } from '../../answers.ts';
+import { chartHtml, describe, type Chart as Spec } from '../../charts/index.ts';
+import AskAI from '../../components/AskAI.astro';
+import Chart from '../../components/Chart.astro';
+import QA from '../../components/QA.astro';
+import Story from '../../components/Story.astro';
+import { answer, load, payments, source } from '../../data.ts';
+import Page from '../../layouts/Page.astro';
+import { dateWords, short, words } from '../../lib/format.ts';
+import { BEFORE, FULL, LAST, amount, kindWords, kingCounty, listed, more, moves, payee, payees, soFar, span, yearWords, type Move } from '../../lib/payee-data.ts';
+import { rich } from '../../lib/text.ts';
+
+const last = LAST(), before = BEFORE(), all = payments()[last], now = soFar()!, count = listed().length;
+const least = load<{ minimum: number }>('payments/search/index.json').minimum;
+const start = `July ${Number(FULL()[0].slice(2)) - 1}`;
+
+/* ---------- the largest ---------- */
+const byYear = [...payees()].filter((p) => amount(p, last)).sort((a, b) => amount(b, last) - amount(a, last)), top = byYear.slice(0, 12);
+const lead = byYear.slice(0, 6), insurers = lead.filter((p) => p.kind === 'health insurer').length, sum = lead.reduce((n, p) => n + amount(p, last), 0), part = words((sum / all.total) * 100, 'percent');
+const NUMBER = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+const mostAnswer = insurers === 5 && lead.some((p) => p.kind === 'home care')
+  ? [{ text: `${NUMBER[insurers]} health insurers and a home care company. Together they got ` }, { text: part, n: true }, { text: ' of it.' }]
+  : [{ text: `${lead[0].title}. The six largest together got ` }, { text: part, n: true }, { text: ' of it.' }];
+const largest: Spec = {
+  kind: 'bars', unit: 'usd', title: `The twelve largest recipients, ${span(last)}`, noun: 'Recipient', measure: last, source_ids: ['state_payments'],
+  note: 'Payments between state agencies are in the checkbook too, so some of these are part of state government.',
+  series: [{ name: 'Paid', points: top.map((p) => ({ label: p.title, sub: kindWords(p)?.replace(/^An? /, '').replace(/^\w/, (c) => c.toUpperCase()), value: amount(p, last), highlight: lead.includes(p), link: `/payments/${p.slug}` })) }],
+};
+const book = checkbook(lead[0].name), blue = new Set(lead.map((p) => p.name));
+const bar = { ...book, slices: book.vendors.map((v) => ({ ...v, answer: blue.has(v.label) })), caption: `The width of this page is **${all.display}**, every payment in the state's checkbook from ${span(last)}. The six largest recipients are blue.` };
+
+/* ---------- names most people do not know ---------- */
+const get = (name: string) => payee(name), care = get('Consumer Direct Care Network Washington'), pcg = get('Public Consulting Group'), cards = get('U.S. Bank purchasing card program'),
+  claims = get('Enterprise Services self-insurance claims'), exchange = get('Washington Health Benefit Exchange'), grants = get('Submittable Holdings');
+const peak = FULL().reduce((a, y) => (amount(grants, y) > amount(grants, a) ? y : a), FULL()[0]);
+const claimsNow = amount(claims, now.year), claimsBefore = FULL().slice(-5).reduce((n, y) => n + amount(claims, y), 0);
+const small = (p: typeof care, year = last): Spec => ({
+  kind: 'columns', unit: 'usd', title: 'Paid each fiscal year', noun: 'Fiscal year', source_ids: ['state_payments'],
+  series: [{ name: 'Paid', points: [...FULL().map((y) => ({ label: y, value: amount(p, y), highlight: y === year })), ...(p === claims ? [{ label: now.year, value: amount(p, now.year), partial: true, note: now.words }] : [])] }],
+});
+const unknown = [
+  { p: care, says: `It is the legal employer of caregivers who help people in their own homes. The state pays it by the hour of care.`, more: { href: '/answers/home-care-payments', label: 'What it does' } },
+  { p: pcg, says: more(pcg).text, more: { href: more(pcg).href, label: more(pcg).label } },
+  { p: cards, says: 'Agencies buy supplies with cards from this program. The checkbook shows the bank, not the store.' },
+  { p: claims, says: `This is an account inside state government. Agencies pay into it to cover claims against the state.${claimsNow > claimsBefore ? ` From ${now.words} it took in ${claims.years[now.year].display}, more than in the last five full years put together.` : ''}`, more: { href: '/answers/what-lawsuits-cost-the-state', label: 'What lawsuits cost the state' } },
+  { p: exchange, says: 'State law set it up as a public-private partnership, outside state government. The state pays it for contract work.' },
+  { p: grants, year: peak, says: 'The Department of Commerce used this software company to help hand out pandemic relief grants. The total can include money meant for others.' },
+];
+
+/* ---------- up and down ---------- */
+const change = moves(8);
+/* Two amounts that round to the same words get another digit. */
+const fromTo = (a: number, b: number) => (short(a) === short(b) && a >= 1e9 ? [a, b].map((v) => `$${(v / 1e9).toFixed(2)}B`) : [short(a), short(b)]).join(' to ');
+const say = (m: Move) => ({ label: m.p.title, sub: fromTo(amount(m.p, before), amount(m.p, last)), value: m.change, link: `/payments/${m.p.slug}` });
+const moved = (list: Move[], title: string): Spec => ({ kind: 'bars', unit: 'usd', plus: true, title, noun: 'Recipient', measure: `Change, ${before} to ${last}`, source_ids: ['state_payments'], series: [{ name: 'Change', points: list.map((m, i) => ({ ...say(m), highlight: i === 0 })) }] });
+const up = change.rose[0], down = change.fell[0];
+
+/* ---------- one county, many names ---------- */
+const king = kingCounty(), [together, alone] = king.chart.series.map((s) => s.points), three = together.at(-3)!, times = Math.round(alone.at(-1)!.value / alone.at(-3)!.value), diff = (together.at(-1)!.value / three.value - 1) * 100;
+
+const FOLD: Record<number, string> = { 5: 'fivefold', 6: 'sixfold', 7: 'sevenfold', 8: 'eightfold', 9: 'ninefold', 10: 'tenfold' };
+
+/* ---------- what is missing ---------- */
+const history = load<{ state_history: Record<string, { periods: Record<string, { value: number; display: string; status: string }> }> }>('state.json').state_history.budgeted_spending.periods;
+const both = Object.keys(history).filter((y) => payments()[y]?.status === 'final').at(-1)!, share = (payments()[both].total / history[both].value) * 100;
+const privacy = load<{ vendor_privacy: { eligible_before_filter: number; retained: number; removed: number; outcomes: Record<string, { cents: number }> } }>('manifest.json').vendor_privacy;
+const everything = FULL().reduce((n, y) => n + payments()[y].total, 0), hidden = (privacy.outcomes.person.cents + privacy.outcomes.unsure.cents) / 100;
+const partOf = (n: number) => (n < 50 ? 'It is less than half.' : 'Not all of it.');
+
+const tries = ['Microsoft', 'YMCA', 'Yakama', 'Children’s Hospital', 'Port of Seattle'];
+---
+<Page title="Who got paid?" path="/payments" description={`Search ${words(count, 'count')} companies, nonprofits, cities, tribes and agencies that got money from Washington State. The state's checkbook shows ${all.display} in ${yearWords(last)}.`} bar={bar}>
+  <section class="wrap search" aria-labelledby="who-h" data-least={words(least)} data-start={start} data-year={yearWords(last)} data-end={`June ${last.slice(2)}`} data-pages={words(payees().length, 'count')}>
+    <QA as="h1" id="who-h" size="big" question="Who got paid?" answer={[{ text: 'The state paid out ' }, { text: all.display, n: true }, { text: ` in ${yearWords(last)}. Look up who got it.` }]} />
+    <form id="look" action="/payments" role="search">
+      <label for="q">Company, nonprofit, city, tribe or agency</label>
+      <div class="box"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name" aria-describedby="look-note" /></div>
+      <p class="note" id="look-note">{words(count, 'count')} organizations. <span class="tries">Try {tries.map((t, i) => <>{i > 0 && (i === tries.length - 1 ? ' or ' : ', ')}<button class="plain" type="button" data-try={t}>{t}</button></>)}.</span></p>
+    </form>
+    <noscript><style is:inline>#look { display: none; }</style><p class="dek">The search box needs JavaScript. Without it, you can <a href="/payments/largest">read the list of the {words(payees().length, 'count')} largest recipients</a>.</p></noscript>
+    <p class="sr" id="look-said" role="status"></p>
+    <div id="found" hidden>
+      <div class="split">
+        <div id="found-answer" class="qa l"></div>
+        <div>
+          <div class="cols" aria-hidden="true"><span>Name</span><span>{last}</span><span>Since {start}</span></div>
+          <ol class="rows" id="found-list"></ol>
+          <p class="note" id="found-more"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="before">
+    <div class="wrap stories first">
+      <section class="story s12 split">
+        <div>
+          <QA size="l" question="Who got the most?" answer={mostAnswer} />
+          <p class="dek gap">These insurers run most of Apple Health, the state's Medicaid program. The state pays them a monthly rate for each member, and they pay the doctors, hospitals and clinics.</p>
+          <p class="links"><a class="btn" href="/payments/largest">See the {words(payees().length, 'count')} largest</a><a class="more" href="/answers/who-the-state-pays-most">Why the money goes to insurers</a></p>
+        </div>
+        <Chart chart={largest} />
+      </section>
+    </div>
+
+    <section class="wrap unknown" aria-labelledby="unknown-h">
+      <h2 class="qa l" id="unknown-h"><span class="q">Have you heard of these?</span> <span class="a">Each one handled a large sum of state money.</span></h2>
+      <ol class="stories">
+        {unknown.map(({ p, says, more: next, year = last }) => (
+          <li class="story s4">
+            <h3 class="qa s"><a href={`/payments/${p.slug}`}><span class="q">{p.title}</span> <span class="a"><span class="n" set:html={rich(p.years[year].display!)} /> in {year}</span></a></h3>
+            <p class="tell"><Fragment set:html={rich(says)} />{next && <> <a class="more" href={next.href}>{next.label}</a></>}</p>
+            <figure class="fig small">
+              <figcaption>Paid each fiscal year</figcaption>
+              <div class="plot" data-chart="columns" role="group" aria-label={describe(small(p, year))} set:html={chartHtml({ ...small(p, year), compact: true })} />
+            </figure>
+          </li>
+        ))}
+      </ol>
+      <p class="note from">Each name links to its yearly amounts. Source: <a href="/sources/state_payments">{source('state_payments').title}</a>, data through {dateWords(source('state_payments').data_through)}.</p>
+    </section>
+
+    <div class="wrap stories">
+      <section class="story s6">
+        <QA question="Who got a lot more than the year before?" answer={[{ text: `${up.p.title}, up ` }, { text: words(up.change), n: true }, { text: '.' }]} />
+        <Chart chart={moved(change.rose, `Largest increases, ${before} to ${last}`)} />
+      </section>
+      <section class="story s6">
+        <QA question="Who got a lot less?" answer={[{ text: `${down.p.title}, down ` }, { text: words(-down.change), n: true }, { text: '.' }]} />
+        <Chart chart={moved(change.fell, `Largest decreases, ${before} to ${last}`)} />
+      </section>
+      <div class="s12 split careful">
+        <h2 class="qa s"><span class="a">Read these two lists with care</span></h2>
+        <ul class="rows">
+          <li>A change does not say why. A road project ends, a grant comes once, or more people sign up for a health plan.</li>
+          <li>We left out {words(change.left, 'count')} names with changes this large, because the change could be only a new name. They are state accounts, cities and counties, names that start or stop in these years, and names with a look-alike that moved the other way.</li>
+          <li>These amounts are not adjusted for inflation.</li>
+        </ul>
+      </div>
+      <section class="story s12 split">
+        <div>
+          <QA size="l" question={`Did the state's payments to King County really ${FOLD[times] ? `jump ${FOLD[times]}` : `grow to ${times} times what they were`}?`} answer={[{ text: 'No. One name took over from the others. Added up, those names got ' }, { text: `${words(Math.abs(diff), 'percent')} ${diff < 0 ? 'less' : 'more'}`, n: true }, { text: ` in ${last} than in ${three.label}.` }]} />
+          <p class="dek gap">The checkbook used to list King County's departments one by one, such as Public Health and Metro Transit. In {before} most of those names stopped and one, “King County,” took their place. Other counties and cities changed the same way. So check for other names before you call a change real.</p>
+          <p class="links"><a class="more" href={`/payments/${king.one.slug}`}>King County and its other names</a></p>
+        </div>
+        <Chart chart={{ ...king.chart, note: `Adds up ${words(king.names.length, 'count')} names. It leaves out separate bodies such as hospital districts, the housing authority and the regional homelessness authority.` }} />
+      </section>
+    </div>
+
+    <section class="field" aria-labelledby="missing-h">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <QA id="missing-h" size="l" question="Is this everything the state spends?" answer={[{ text: `No. ${partOf(share)} In ${both} the checkbook held ` }, { text: words(share, 'percent'), n: true }, { text: ' of state spending.' }]} />
+            <p class="dek gap">In {yearWords(both)} the state spent {history[both].display}. Its checkbook shows {payments()[both].display} of that.</p>
+          </div>
+          <div>
+            <h3 class="qa s"><span class="a">What the checkbook leaves out</span></h3>
+            <ul class="rows">
+              <li>Pay and benefits for state workers</li>
+              <li>Regular state aid to school districts</li>
+              <li>Payments on the state's debt</li>
+              <li>Tax refunds</li>
+              <li>Payments made through other systems, such as lottery prizes, workers' compensation and what universities spend</li>
+              <li>Payments the law keeps private</li>
+            </ul>
+            <p class="note"><a href="/sources/state_payments">More about the checkbook</a></p>
+          </div>
+        </div>
+        <div class="split private">
+          <h3 class="qa m"><span class="q">Can't find a name?</span> <span class="a">That does not mean nobody was paid.</span></h3>
+          <div>
+            <p class="dek">We only list a name when it is clearly an organization. {words(privacy.removed, 'count')} other names could belong to a private person, or we could not tell. We do not show them. They got about {words((hidden / everything) * 100, 'percent')} of the money since {start}, and it is still in the totals.</p>
+            <p class="dek">We also leave out names that got less than {words(least)} in all.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap stories">
+      <Story slug="why-state-payments-grew" chart="steps" span={7} />
+      <Story slug="what-lawsuits-cost-the-state" chart="payouts" span={5} />
+    </div>
+  </div>
+  <AskAI questions={[...answer('who-the-state-pays-most').ask_next.slice(1, 3), 'Which agencies used the U.S. Bank purchasing card program the most?']} />
+</Page>
+
+<script>import '../../scripts/payee-search.ts';</script>
+
+<style>
+  .search { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  form { margin-top: clamp(22px, 2.6vw, 36px); max-width: 1000px; }
+  label { display: block; font-weight: 700; margin-bottom: 8px; }
+  .box input { width: 100%; height: clamp(58px, 5.4vw, 80px); padding: 0 clamp(14px, 1.5vw, 22px); border: 3px solid var(--ink); border-radius: 0; background: var(--lift); font: 700 clamp(22px, 2.4vw, 36px)/1 var(--head); letter-spacing: -.016em; appearance: none; }
+  .box input::placeholder { color: var(--ink-2); opacity: 1; font-weight: 400; }
+  .box input::-webkit-search-cancel-button { width: 22px; height: 22px; }
+  form .note { margin-top: 10px; }
+  .tries button { font-size: inherit; padding: 3px 0; color: var(--ink); }
+  #found { margin-top: clamp(30px, 3.4vw, 52px); padding-bottom: var(--gap); min-height: 460px; }
+  #look { scroll-margin-top: 12px; }
+  .cols, #found-list :global(li) { display: grid; grid-template-columns: minmax(0, 1fr) 7.4rem 8rem; gap: 4px 14px; align-items: baseline; }
+  .cols { font-size: 14px; font-weight: 700; color: var(--ink-2); padding-bottom: 8px; }
+  .cols span + span, #found-list :global(b), #found-list :global(i) { text-align: right; }
+  #found-list :global(i) { font-style: normal; }
+  #found-list :global(li) { padding-block: 11px; }
+  #found-list :global(li.on) { background: var(--lift); box-shadow: -10px 0 var(--lift), 10px 0 var(--lift); }
+  #found-list :global(a), #found-list :global(span) { overflow-wrap: anywhere; font-weight: 600; }
+  #found-list :global(span) { font-weight: 400; }
+  #found-more { margin-top: 12px; }
+  #found-answer :global(p) { margin-top: 16px; font: 400 18px/1.5 var(--text); letter-spacing: 0; max-width: 34em; text-wrap: wrap; }
+  #found-answer :global(.btn) { font: 700 16px/1.5 var(--text); letter-spacing: 0; }
+  .first { padding-bottom: 0; }
+  .gap { margin-top: 16px; }
+  .unknown { padding-top: var(--gap); }
+  .unknown .stories { padding-block: 26px 0; }
+  .unknown li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .unknown .fig { margin-top: 18px; }
+  .unknown .q, .unknown h3 .a { display: block; }
+  .unknown h2 .q { display: inline; }
+  .from { margin-top: 22px; }
+  .tell { margin-top: 10px; max-width: 38em; }
+  .careful { margin-top: calc(-.4 * var(--gap)); }
+  .field .rows { margin-block: 14px; }
+  .private { margin-top: var(--band); padding-top: 26px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .cols, #found-list :global(li) { grid-template-columns: minmax(0, 1fr) 6.4rem; }
+    .cols span:last-child, #found-list :global(i) { display: none; }
+  }
+</style>

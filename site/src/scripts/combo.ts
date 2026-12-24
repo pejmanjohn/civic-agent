@@ -1,0 +1,135 @@
+/* A text box that lists matches. Used by the site search and by the blank in a question.
+   Follows the ARIA combobox pattern: arrow keys move, Enter picks, Escape closes. */
+import { find, type Item } from './find.ts';
+
+interface Options {
+  /** The list, or a way to fetch it the first time the box is used. */
+  items: Item[] | (() => Promise<Item[]>);
+  pick(item: Item): void;
+  /** Words shown when nothing matches. */
+  none: string;
+  /** Words shown when the list cannot be fetched. */
+  failed?: string;
+  /** Keep the picked name in the box, and show the whole list on a click. For the blank in a question. */
+  keep?: boolean;
+}
+
+const make = (tag: string, props: Record<string, string> = {}, ...kids: (Node | string)[]) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) node.setAttribute(k, v);
+  node.append(...kids);
+  return node;
+};
+
+export function combo(input: HTMLInputElement, { items, pick, none, failed = none, keep = false }: Options) {
+  const box = input.closest<HTMLElement>('.combo')!, id = `${input.id}-list`, ghost = box.querySelector('.ghost');
+  const list = make('ul', { class: 'list', role: 'listbox', id, 'aria-label': input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent ?? 'Matches', hidden: '' });
+  const status = make('span', { class: 'sr', role: 'status' });
+  box.append(list);
+  document.body.append(status);
+  for (const [k, v] of Object.entries({ role: 'combobox', autocomplete: 'off', spellcheck: 'false', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': id })) input.setAttribute(k, v);
+  if (keep) input.placeholder = 'Type to search';
+  input.readOnly = false;
+
+  let all: Item[] | undefined = Array.isArray(items) ? items : undefined, loading: Promise<void> | undefined, broken = false;
+  let hits: Item[] = [], at = 0, kept = input.value, whole = false;
+  const load = () => (all || loading ? loading : (loading = (items as () => Promise<Item[]>)().then((got) => { all = got; broken = false; }, () => { broken = true; loading = undefined; }).then(() => { if (!list.hidden) open(whole); })));
+  /* The ghost gives the box its size. Closed, it is the name people read, and it can wrap. Open, it follows the typing. */
+  const fit = () => {
+    if (!ghost) return;
+    ghost.textContent = list.hidden ? kept : input.value || input.placeholder;
+    if (list.hidden) box.classList.toggle('long', kept.length > 15);
+  };
+  /** Keep the open box and its list inside what can be seen, which is less when a phone shows its keyboard. */
+  const place = () => {
+    const view = visualViewport!, start = view.pageTop - scrollY, least = Math.min(all?.length ?? 1, 5) * 45 + 12, gap = 14;
+    const room = () => { const { top, bottom } = input.getBoundingClientRect(); return { above: top - start - gap, below: start + view.height - bottom - gap }; };
+    let { above, below } = room();
+    if (Math.max(above, below) < least) { box.scrollIntoView({ block: 'start' }); ({ above, below } = room()); }
+    const up = below < least && above > below;
+    list.classList.toggle('up', up);
+    list.style.setProperty('--room', `${Math.max(up ? above : below, 100)}px`);
+    const over = input.getBoundingClientRect().right - (parseFloat(box.style.left) || 0) - document.documentElement.clientWidth + 16;
+    box.style.left = `${Math.min(0, -over)}px`;
+  };
+  const close = () => {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    visualViewport!.removeEventListener('resize', again);
+    if (!keep) return;
+    input.value = kept;
+    box.classList.remove('open');
+    box.removeAttribute('style');
+    fit();
+    if (document.activeElement === input) input.select();
+  };
+  const mark = (i: number) => {
+    at = i;
+    [...list.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
+    const li = list.children[i];
+    if (li?.id) { input.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+  };
+  const again = () => { place(); if (hits.length) mark(at); };
+  const choose = (i: number) => {
+    const hit = hits[i];
+    if (!hit) return;
+    if (keep) kept = hit.label; else input.value = '';
+    close();
+    /* A phone's keyboard would stay up and cover the answer. */
+    if (keep && !matchMedia('(hover: hover)').matches) input.blur();
+    pick(hit);
+  };
+  const say = (text: string) => { list.replaceChildren(make('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }, text)); status.textContent = text; input.removeAttribute('aria-activedescendant'); };
+  function open(everything = false) {
+    whole = everything;
+    if (everything) input.value = '';
+    if (!all) { hits = []; say(broken ? failed : 'Loading names'); }
+    else {
+      hits = everything ? all : find(all, input.value, keep ? 40 : 12);
+      if (hits.length) {
+        list.replaceChildren(...hits.map((h, i) => {
+          const li = make('li', { role: 'option', id: `${id}-${i}` }, make('span', {}, h.label), make('span', {}, h.sub));
+          li.addEventListener('click', () => choose(i));
+          return li;
+        }));
+        status.textContent = `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}`;
+      } else say(none);
+    }
+    if (keep && list.hidden) {
+      /* The sentence keeps the room the old name had, so it stays still while the box grows over it. */
+      const { width, height } = box.getBoundingClientRect();
+      box.style.setProperty('--was', `${width}px`);
+      box.style.height = `${height}px`;
+      box.classList.add('open');
+    }
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    visualViewport!.addEventListener('resize', again);
+    fit();
+    place();
+    if (!hits.length) return;
+    mark(everything ? Math.max(0, hits.findIndex((h) => h.label === kept)) : 0);
+    /* The name in use sits in the middle, so it is plain that the list goes on. */
+    list.scrollTop = (list.children[at] as HTMLElement).offsetTop - list.clientHeight / 2;
+  }
+  const onArrow = (e: MouseEvent) => e.offsetX > input.offsetWidth - parseFloat(getComputedStyle(input).paddingRight);
+  /* Focus moves on mousedown. Safari on a phone sends that after a tap even when pointerdown was cancelled. */
+  list.addEventListener('mousedown', (e) => e.preventDefault());
+  input.addEventListener('focus', () => { load(); if (keep) input.select(); });
+  input.addEventListener('click', (e) => { if (keep && (list.hidden || onArrow(e))) { load(); open(true); } });
+  input.addEventListener('input', () => { if (input.value.trim()) open(); else if (keep) open(true); else close(); });
+  input.addEventListener('blur', close);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!keep && !input.value.trim()) return;
+      e.preventDefault();
+      if (list.hidden) open(keep); else if (hits.length) mark((at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!list.hidden) choose(at); else if (keep) open(true);
+    } else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); close(); }
+  });
+  fit();
+  return { set(value: string) { kept = value; if (list.hidden) { input.value = value; fit(); } } };
+}

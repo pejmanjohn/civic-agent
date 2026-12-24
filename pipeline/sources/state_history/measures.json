@@ -1,0 +1,242 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "State government only. Includes taxes, charges, other general revenue and money from other governments. Excludes insurance trusts, utilities and liquor stores. Different from the state General Fund.",
+    "id": "census_state_revenue",
+    "label": "State general revenue, Census definition",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Census total expenditure, including benefits and payments to other governments. Ends in 2021 because the 2022 total excludes insurance trust payments. Do not splice to state fund reports.",
+    "id": "census_state_spending",
+    "label": "State expenditures including insurance trusts",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Census state general expenditure through 2011. Includes payments to local governments. Excludes liquor stores, utilities and insurance trusts.",
+    "id": "census_general_spending",
+    "label": "State general spending by function, including transfers",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Census direct general expenditure from 2012. Excludes payments to other governments, including most school district funding. Do not join to the earlier series that includes those payments.",
+    "id": "census_direct_spending",
+    "label": "State general spending by function, excluding transfers",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Fiscal WA Total Budgeted (TOT-B). Operating and capital, including transportation. Funds subject to appropriation or allotment, including federal and local money. Excludes enacted columns. Earlier agencies can be recast to today's structure.",
+    "id": "budgeted_spending",
+    "label": "Spending from all budgeted funds",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Fiscal WA Funds Subject to Outlook (NGF-O). Operating and capital, including transportation. The narrower state account group used for the budget outlook. Its membership changed over time. Excludes enacted columns. Earlier agencies can be recast to today's structure.",
+    "id": "outlook_actual_spending",
+    "label": "Spending from Outlook funds",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Fiscal WA Total General Fund - State (001-S). Operating and capital, including transportation. The state share of the General Fund. Excludes federal and local funding. Excludes enacted columns. Earlier agencies can be recast to today's structure.",
+    "id": "gfs_spending",
+    "label": "General Fund-State spending",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OFM Schedule 4. All governmental fund types. Excludes business activities and fiduciary funds. Includes debt service and capital outlays. Excludes transfers out. Annual financial reports, modified accrual, rounded to millions.",
+    "id": "governmental_spending",
+    "label": "Expenditures in governmental funds",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OFM Schedule 4. All governmental fund types. Excludes business activities and fiduciary funds. Excludes borrowing and transfers in. Taxes include the separate tax breakdown. Annual financial reports, modified accrual, rounded to millions.",
+    "id": "governmental_revenue",
+    "label": "Revenue in governmental funds",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OFM Schedule 4. All governmental fund types. Excludes business activities and fiduciary funds. Part of revenue. The excise line does not isolate capital gains. Annual financial reports, modified accrual, rounded to millions.",
+    "id": "governmental_taxes",
+    "label": "Tax revenue in governmental funds",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OFM Schedule 5. Includes federal money and administrative accounts, including the rainy day account. Broader than General Fund-State. Includes debt service and capital outlays. Excludes transfers out. Annual financial reports, modified accrual, rounded to millions.",
+    "id": "acfr_general_spending",
+    "label": "Expenditures in the accounting General Fund",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OFM Schedule 5. Includes federal money and administrative accounts, including the rainy day account. Broader than General Fund-State. Excludes borrowing and transfers in. Taxes include the separate tax breakdown. Annual financial reports, modified accrual, rounded to millions.",
+    "id": "acfr_general_revenue",
+    "label": "Revenue in the accounting General Fund",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OFM Schedule 5. Includes federal money and administrative accounts, including the rainy day account. Broader than General Fund-State. Part of revenue. The excise line does not isolate capital gains. Annual financial reports, modified accrual, rounded to millions.",
+    "id": "acfr_general_taxes",
+    "label": "Tax revenue in the accounting General Fund",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "OFM Schedule 25. Operating and capital plus nonbudgeted higher education. Annual paid hours in full-time jobs, not people. Excludes local school staff.",
+    "id": "state_fte",
+    "label": "State staff in full-time equivalents",
+    "source_id": "state_history",
+    "unit": "fte"
+  },
+  {
+    "basis": "count",
+    "definition": "OFM Schedule 26. Annual full-time equivalents paid from the state share of the General Fund.",
+    "id": "gfs_fte",
+    "label": "General Fund-State staff in full-time equivalents",
+    "source_id": "state_history",
+    "unit": "fte"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "OFM fund balance note. Amount committed for budget stabilization on June 30. Excludes the unrestricted ending balance and other reserves.",
+    "id": "budget_stabilization",
+    "label": "Rainy day fund balance",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "ERFC November 2026 Table 3.17. History under the current fund definition, rounded to millions. No federal money.",
+    "id": "gfs_cash_revenue",
+    "label": "General Fund-State cash revenue",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "ERFC Table 3.17, current definition. Includes General Fund-State and applicable education accounts. Excludes certain FY2014-15 lottery transfers. Includes FY2008-09 pension stabilization interest. Rounded to millions.",
+    "id": "outlook_cash_revenue",
+    "label": "Cash revenue for Outlook accounts",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Department of Revenue Table 2, net state taxes, mostly cash collections. Includes taxes outside the General Fund. Timing and scope differ from the audited tax series.",
+    "id": "dor_tax_collections",
+    "label": "State tax collections by tax",
+    "source_id": "state_history",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 2. Annual average. Includes Running Start, Open Doors, summer school and part-time public services for private and home-schooled students.",
+    "id": "common_school_fte",
+    "label": "Public school enrollment",
+    "source_id": "state_history",
+    "unit": "fte"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 4. Annual average. School-year average. Eligibility and funding rules changed.",
+    "id": "special_education_students",
+    "label": "Students in special education",
+    "source_id": "state_history",
+    "unit": "students"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 6. Annual average. School-year average headcount.",
+    "id": "bilingual_students",
+    "label": "Students receiving bilingual education",
+    "source_id": "state_history",
+    "unit": "students"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 23. Annual average. Includes state prisons and partial confinement facilities.",
+    "id": "prison_population",
+    "label": "Adults in state custody",
+    "source_id": "state_history",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 36. Annual average. Basic Food, including SNAP and the state Food Assistance Program.",
+    "id": "basic_food_households",
+    "label": "Households getting food assistance",
+    "source_id": "state_history",
+    "unit": "households"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 38. Annual average. Working Connections Child Care. FY2026 is still a forecast in this release.",
+    "id": "child_care_households",
+    "label": "Households getting child care subsidies",
+    "source_id": "state_history",
+    "unit": "households"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 51. Annual average. Health Care Authority adult caretaker and child programs. Caseloads can overlap other medical programs.",
+    "id": "medical_families",
+    "label": "Health coverage for children and caretakers",
+    "source_id": "state_history",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 53. Annual average. Medicaid expansion adults plus state Apple Health Expansion from July 2024. Excludes other eligibility groups.",
+    "id": "medical_low_income_adults",
+    "label": "Apple Health for low-income adults",
+    "source_id": "state_history",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 55. Annual average. Nine medical assistance programs, including Medicare assistance and emergency coverage. Do not sum the medical series as unique people.",
+    "id": "medical_aged_disabled",
+    "label": "Health assistance for older and disabled residents and others",
+    "source_id": "state_history",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 57. Annual average. Medicaid clients in licensed nursing facilities.",
+    "id": "nursing_home_clients",
+    "label": "Nursing home clients",
+    "source_id": "state_history",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Caseload Forecast Council, November 2026, page 59. Annual average. Long-term care at home, in residential settings or through managed care.",
+    "id": "home_care_clients",
+    "label": "Home and community care clients",
+    "source_id": "state_history",
+    "unit": "people"
+  }
+]

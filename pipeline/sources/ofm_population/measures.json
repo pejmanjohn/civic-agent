@@ -1,0 +1,34 @@
+[
+  {
+    "basis": "count",
+    "definition": "All residents on April 1, including city residents in each county total. OFM census counts in 2010 and 2020, including OFM adjustments. Other years use estimates.",
+    "id": "population",
+    "label": "Population",
+    "source_id": "ofm_population",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "All residents on April 1, including city residents in each county total. Separate OFM estimates for 2010 and 2020 based on the preceding census. Use population measures without this suffix for the census counts.",
+    "id": "population_postcensal",
+    "label": "Population (prior census estimate)",
+    "source_id": "ofm_population",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "County residents outside cities and towns on April 1. OFM census counts in 2010 and 2020, including OFM adjustments. Other years use estimates.",
+    "id": "population_unincorporated",
+    "label": "Unincorporated population",
+    "source_id": "ofm_population",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "County residents outside cities and towns on April 1. Separate OFM estimates for 2010 and 2020 based on the preceding census. Use population measures without this suffix for the census counts.",
+    "id": "population_unincorporated_postcensal",
+    "label": "Unincorporated population (prior census estimate)",
+    "source_id": "ofm_population",
+    "unit": "people"
+  }
+]

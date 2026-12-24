@@ -1,0 +1,20 @@
+How much did the city of Everett spend on fire in 2024?	city:everett	sao_spending	Fire and emergency medical services	2024
+King county corrections spending	county:king	sao_spending	Courts and jail
+Spokane parks budget	city:spokane	sao_spending	Parks
+What does the Port of Tacoma spend?	special:1752	sao_spending
+How much revenue did Sound Transit get?	special:0987	sao_revenue
+What is the population of Bellevue?	city:bellevue	population
+Yakima police budget	city:yakima	sao_spending	Police and sheriff
+Seattle debt payments	city:seattle	sao_debt_payments
+Original Washington operating budget for 2023	wa	operating_total_original		2023-25
+State transportation budget 2025	wa	transportation_budget		2025-27
+Washington general fund revenue	wa	general_fund_actual
+top vendors paid by Washington in FY2024	query	payments_by_vendor		2024
+What did the state pay Molina in FY2025?	vendor	Molina Healthcare of Washington		2025
+HCA payments	agency	107
+How many teachers in Bellevue schools?	school:17405	school_staff	Teachers
+Everett school district spending 2024-25	school:31002	school_spending		2024-25
+Spokane schools revenue per student	school:32081	school_revenue_per_student
+Tacoma property taxes 2024	city:tacoma	property_tax_own_levy		2024
+Pierce county average property tax rate	county:pierce	property_tax_average_rate
+How much does Kent School District levy?	school:17415	property_tax_own_levy

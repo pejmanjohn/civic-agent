@@ -1,0 +1,213 @@
+{
+  "id": "king_county.crime_offenses",
+  "jurisdiction_id": "king_county",
+  "jurisdiction_name": "King County, Washington",
+  "jurisdiction_level": "county",
+  "budget_family": "public_safety",
+  "provider": "Socrata / data.kingcounty.gov",
+  "dataset_name": "KCSO Offense Reports: 2020 to Present",
+  "dataset_id": "4kmt-kfqf",
+  "access_method": "socrata",
+  "storage_policy": {
+    "tier": "live",
+    "normal_answer_source": "official_api",
+    "freshness_check": "api_metadata",
+    "repo_artifacts": [
+      "source_card",
+      "probe",
+      "tests",
+      "docs"
+    ],
+    "local_artifacts": [],
+    "refresh_behavior": "query_official_source_at_answer_time"
+  },
+  "freshness": {
+    "data_through": "2026-07-15",
+    "data_through_kind": "date",
+    "observed_at": "2026-07-15",
+    "cadence": {
+      "expected_interval_days": 1,
+      "expected_lag_days": 30,
+      "pattern": "24h refresh; finalized case reports only - rows appear late, VANISH and REAPPEAR with approval status, and Tier-2 offenses backfill as investigations close"
+    },
+    "upstream_probe": "drift:king_county.crime_offenses"
+  },
+  "json_endpoint": "https://data.kingcounty.gov/resource/4kmt-kfqf.json",
+  "metadata_endpoint": "https://data.kingcounty.gov/api/views/4kmt-kfqf",
+  "human_inspection_urls": [
+    {
+      "label": "Socrata dataset page",
+      "url": "https://data.kingcounty.gov/d/4kmt-kfqf"
+    }
+  ],
+  "source_fingerprint": {
+    "public_inspection_urls": [
+      "https://data.kingcounty.gov/d/4kmt-kfqf"
+    ],
+    "machine_access": {
+      "type": "socrata",
+      "json_endpoint": "https://data.kingcounty.gov/resource/4kmt-kfqf.json",
+      "metadata_endpoint": "https://data.kingcounty.gov/api/views/4kmt-kfqf"
+    },
+    "retrieval_context": {
+      "dataset_id": "4kmt-kfqf",
+      "grain": "NIBRS offense on a finalized case report (id unique, case_number groups up to 10)",
+      "two_clocks": "incident_datetime (occurrence; contains garbage legacy dates) vs created_at (clean 2020+, the inclusion filter)",
+      "answer_filters": [
+        "incident_datetime",
+        "created_at",
+        "nibrs_code",
+        "city",
+        "precinct",
+        "district",
+        "reporting_area"
+      ]
+    },
+    "version_boundary": {
+      "coverage": "case reports created 2020-01-01 to present",
+      "freshness_check": "api_metadata",
+      "refresh_frequency_declared": "24h"
+    },
+    "row_counts": {
+      "all_rows": 157573,
+      "distinct_case_numbers": 145365
+    },
+    "checks": {
+      "offenses_2023_by_incident_year": 24167,
+      "offenses_2024_by_incident_year": 24089,
+      "shoreline_2024": 2979,
+      "tier2_share_2024_pct": 2.8
+    }
+  },
+  "primary_measure": "offense_count",
+  "hierarchy_fields": [
+    "incident_datetime",
+    "created_at",
+    "nibrs_code",
+    "nibrs_code_name",
+    "city",
+    "precinct",
+    "district",
+    "reporting_area"
+  ],
+  "safe_answer_patterns": [
+    "Tier-1 offense counts and trends (larceny, fraud, MVT, vandalism, simple assault, DUI...) for KCSO-served areas: contract cities (Shoreline, Burien, SeaTac, Covington, Maple Valley, Woodinville, Sammamish, Kenmore, Newcastle...) all years; unincorporated CDPs (White Center, Bryn Mawr-Skyway, Fairwood, Vashon...) from 2023 only.",
+    "Shoreline trend verified: 2020: 3,301 / 2024: 2,979 / 2025: 2,781 reported offenses.",
+    "Composition beside KC budget sources as separate labeled series."
+  ],
+  "not_supported_by_this_source": [
+    "Homicide, rape, aggravated assault, burglary, kidnapping COUNTS OR TRENDS: Tier-2 codes appear only when the case is no longer open-active, so those counts are open-case-censored and never representative (the dataset's own documentation says so).",
+    "County-wide crime (KCSO jurisdiction only - 21% of 2024 rows carry other agencies' city labels: SEATTLE-labeled rows are Metro Transit districts and courthouse blocks, not SPD territory).",
+    "Summing with SPD or any city police data.",
+    "CDP-label trends before 2023 (city-label regime change ~2022: naive White Center 2020-2024 fabricates +940%).",
+    "Address-level mapping (no lat/long; block-rounded addresses, 5% null)."
+  ],
+  "coverage_claims": [
+    {
+      "category": "public_safety_crime.offenses",
+      "status": "partial",
+      "measures": [
+        "offense_count"
+      ],
+      "grains": [
+        "incident_datetime",
+        "created_at",
+        "nibrs_code",
+        "city",
+        "precinct"
+      ],
+      "time_coverage": "Case reports created 2020-present (24h refresh); CDP geography comparable from 2023.",
+      "evidence": [
+        "primary_measure",
+        "validation_checks.offenses_2024_by_incident_year",
+        "validation_checks.shoreline_2024"
+      ],
+      "caveats": [
+        "PARTIAL by design: Tier-1 offense categories only - Tier-2 (homicide, rape, agg assault, burglary, kidnapping) is open-case-censored and unclaimable.",
+        "KCSO jurisdiction only (contract cities + unincorporated), never county-wide, never additive with SPD.",
+        "Rows vanish/reappear with approval status; closed-year counts churn (2% tolerance on drift).",
+        "Name the clock: incident_datetime (occurrence, has garbage legacy dates) vs created_at (inclusion filter)."
+      ],
+      "semantics": {
+        "amount_basis": "actual",
+        "budget_frame": "public_safety",
+        "period_type": "calendar_year",
+        "period_status": "partial_current_period",
+        "unit": "count",
+        "government_scope": "county",
+        "geography_basis": "service_area",
+        "comparability_notes": [
+          "Never compare or sum with SPD (different agency, different territory, different suppression posture).",
+          "City-label regime change ~2022: postal -> CDP labels; pre-2023 CDP trends are artifacts.",
+          "WASPC 'Crime in Washington' is the official series; this dataset explicitly is not it."
+        ]
+      }
+    }
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "type": "text"
+    },
+    {
+      "name": "case_number",
+      "type": "text"
+    },
+    {
+      "name": "incident_datetime",
+      "type": "calendar_date"
+    },
+    {
+      "name": "created_at",
+      "type": "calendar_date"
+    },
+    {
+      "name": "updated_at",
+      "type": "calendar_date"
+    },
+    {
+      "name": "nibrs_code",
+      "type": "text"
+    },
+    {
+      "name": "nibrs_code_name",
+      "type": "text"
+    },
+    {
+      "name": "city",
+      "type": "text"
+    },
+    {
+      "name": "block_address",
+      "type": "text"
+    },
+    {
+      "name": "zip",
+      "type": "text"
+    },
+    {
+      "name": "reporting_area",
+      "type": "text"
+    },
+    {
+      "name": "district",
+      "type": "text"
+    },
+    {
+      "name": "precinct",
+      "type": "text"
+    }
+  ],
+  "validation_checks": {
+    "all_rows": 157573,
+    "offenses_2023_by_incident_year": 24167,
+    "offenses_2024_by_incident_year": 24089,
+    "shoreline_2024": 2979,
+    "tier2_share_2024_pct": 2.8
+  },
+  "caveats": [
+    "Verified 2026-07-15 (157,573 rows; 2024 offenses by incident year 24,089; Shoreline 2,979).",
+    "The claim is PARTIAL on purpose: violent/property Tier-2 categories are suppressed while cases are open.",
+    "Metro Transit policing (MT* districts) rides in this dataset under city labels like SEATTLE."
+  ]
+}

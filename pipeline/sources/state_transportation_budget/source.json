@@ -1,0 +1,12 @@
+{
+  "checks_url": "https://fiscal.wa.gov/lbns/2026LBN.pdf",
+  "covers": "2025-27 including the 2026 supplemental. Total budgeted funds, including nonappropriated funds.",
+  "data_through": "2026-04-01",
+  "id": "state_transportation_budget",
+  "leaves_out": "No actual spending or future years in long-term project plans. The supplemental change is already included.",
+  "publisher": "Washington Legislature (LEAP) and Office of Financial Management",
+  "retrieved_at": "2026-12-23",
+  "title": "Washington transportation budget",
+  "update_cadence": "At enactment",
+  "url": "https://fiscal.wa.gov/statebudgets/Transportationsummarygraphicprior.aspx"
+}

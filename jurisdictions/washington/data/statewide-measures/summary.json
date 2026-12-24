@@ -1,0 +1,69 @@
+{
+  "elections": [
+    "2016-11-08 general",
+    "2019-11-05 general",
+    "2020-11-03 general",
+    "2024-11-05 general"
+  ],
+  "empty_elections": [],
+  "grain": "one row per statewide measure per election; state-rollup numbers, validated against the 39-county sum",
+  "measures": [
+    "yes_votes",
+    "no_votes",
+    "yes_pct (ballot responses only)"
+  ],
+  "response_semantics": {
+    "advisory_vote": "Repealed/Maintained (NONBINDING; 'yes' side = Repealed)",
+    "constitutional_amendment": "Approved/Rejected",
+    "initiative": "Yes/No",
+    "referendum": "Approved/Rejected"
+  },
+  "row_counts": {
+    "measures.jsonl": 34
+  },
+  "source_fingerprint": {
+    "checks": {
+      "all_county_sums_match_state_rollup": true,
+      "anchor_initiative_1433_result": "approved",
+      "anchor_initiative_1433_yes_pct": 57.42,
+      "anchor_initiative_2109_result": "rejected",
+      "anchor_initiative_2109_yes_pct": 35.89,
+      "anchor_initiative_2117_result": "rejected",
+      "anchor_initiative_2117_yes_pct": 38.05,
+      "anchor_initiative_976_result": "approved",
+      "anchor_initiative_976_yes_pct": 52.99,
+      "elections": 4,
+      "measures": 34,
+      "measures_2016-11-08": 9,
+      "measures_2019-11-05": 15,
+      "measures_2020-11-03": 6,
+      "measures_2024-11-05": 4,
+      "min_total_votes": 1820910
+    },
+    "public_inspection_urls": [
+      "https://results.vote.wa.gov"
+    ],
+    "row_counts": {
+      "measures.jsonl": 34
+    }
+  },
+  "source_id": "washington.statewide_ballot_measures",
+  "validation_checks": {
+    "all_county_sums_match_state_rollup": true,
+    "anchor_initiative_1433_result": "approved",
+    "anchor_initiative_1433_yes_pct": 57.42,
+    "anchor_initiative_2109_result": "rejected",
+    "anchor_initiative_2109_yes_pct": 35.89,
+    "anchor_initiative_2117_result": "rejected",
+    "anchor_initiative_2117_yes_pct": 38.05,
+    "anchor_initiative_976_result": "approved",
+    "anchor_initiative_976_yes_pct": 52.99,
+    "elections": 4,
+    "measures": 34,
+    "measures_2016-11-08": 9,
+    "measures_2019-11-05": 15,
+    "measures_2020-11-03": 6,
+    "measures_2024-11-05": 4,
+    "min_total_votes": 1820910
+  }
+}

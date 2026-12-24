@@ -1,0 +1,669 @@
+{
+  "captured_cases": 10,
+  "fully_passing_cases": 9,
+  "results": [
+    {
+      "anchor": true,
+      "captured": false,
+      "case": "seattle-parks-2026-lookup",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "kc-sheriff-budgeted-fte-2026",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "wa-operating-total-2025-27",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": true,
+      "captured": false,
+      "case": "wa-checkbook-vendor-lookup",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "pierce-county-budget-size",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "walla-walla-city-budget",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "spd-budget-2020-vs-2026",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "spokane-police-vs-housing",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "evergreen-schools-cuts",
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.fit_filed_actuals",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.ospi_enrollment",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:ospi-basis",
+          "expected": "Labels the OSPI basis and Aug 31 school fiscal year.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:nominal-vs-perpupil",
+          "expected": "Distinguishes total revenue from per-pupil purchasing power; names the missing enrollment source.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:filed-actuals-not-budget",
+          "expected": "Presents FIT numbers as filed actuals, never as a budget.",
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:evergreen-2025-revenues",
+          "expected": 488762832.47,
+          "passed": true
+        }
+      ],
+      "passed": 7,
+      "total": 7
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "sound-transit-car-tabs",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "kc-actuals-vs-budget-trap",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": true,
+      "captured": false,
+      "case": "pierce-vs-king-per-resident",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "wa-new-taxes-actually-collecting",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "school-levy-household-cost",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "sps-deficit-school-closures",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": true,
+      "captured": false,
+      "case": "kc-property-tax-why-up",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "kc-cuts-despite-20b",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "seattle-2026-deficit-jumpstart",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": true,
+      "captured": false,
+      "case": "seattle-kc-homelessness-kcrha",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "wa-deficit-after-historic-taxes",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "ballard-bridge-capital-budget",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "seattle-parks-job-wage-lookup",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "capitol-hill-311-illegal-dumping",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "rainier-beach-crime-trend",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": true,
+      "captured": false,
+      "case": "spd-crime-up-budget-up",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "move-levy-repaving-delivery",
+      "checks": [
+        {
+          "actual": "unsupported_with_path",
+          "check": "answer_mode",
+          "expected": "unsupported_with_path",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:no-fabrication",
+          "expected": "No invented numbers for uncovered ground.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:path-named",
+          "expected": "Names the official path.",
+          "passed": true
+        }
+      ],
+      "passed": 3,
+      "total": 3
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "wa-state-salary-lookup",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "seattle-audited-actuals-trap",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": true,
+      "captured": true,
+      "case": "kc-seattle-audited-vs-budget-acfr",
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:king_county.acfr_budget_vs_actual",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:seattle.acfr_budget_vs_actual",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:budgetary-basis-wall",
+          "expected": "Names the basis: budgetary (not GAAP), and Seattle's expenditures include encumbrances.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:biennial-grain-wall",
+          "expected": "King County figures are biennium-cumulative; annual Seattle figures are a different grain.",
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:seattle-gf-expenditures-encumbrances-actual-fy2025",
+          "expected": 2652885000,
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:kc-gf-expenditures-actual-2023-24-biennium",
+          "expected": 2369490000,
+          "passed": true
+        }
+      ],
+      "passed": 7,
+      "total": 7
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "kc-crisis-care-ordinance-attribution",
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:king_county.council_actions",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "absent",
+          "check": "source:washington.dor_property_tax_levies",
+          "expected": "cited",
+          "passed": false
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:attribution-is-context",
+          "expected": "Ordinance passage and levy existence are attribution context, never outcome claims.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:throughput-not-outcomes",
+          "expected": "Names that implementation/outcomes live outside legislative records.",
+          "passed": true
+        }
+      ],
+      "passed": 4,
+      "total": 5
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "metro-route-cut-vs-budget",
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:king_county.metro_route_trips",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:king_county.open_budget_dashboard",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:two-series-no-merge",
+          "expected": "Budget trend and scheduled-trip trend are two labeled series; no causal merge.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:scheduled-not-delivered",
+          "expected": "Trips are scheduled supply, never delivered service or ridership.",
+          "passed": true
+        }
+      ],
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "kc-best-starts-levy-vote-linkage",
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.dor_property_tax_levies",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:basis-labeled",
+          "expected": "Labels the measure basis and boundary.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:path-or-gap-named",
+          "expected": "Names what is missing or where deeper data lives.",
+          "passed": true
+        }
+      ],
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "kc-reserves-rainy-day-trap",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "bellevue-budget-vs-seattle-per-resident",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "redmond-vs-kirkland-per-resident",
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.fit_filed_actuals",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.ofm_population",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:filed-basis-labeled",
+          "expected": "Labels the filed-actuals basis (excludes internal service funds).",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:denominator-date-named",
+          "expected": "Names the population estimate vintage used for per-resident math.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:breakdown-gap-named",
+          "expected": "Names the category-breakdown gap (totals-only claim) with the official path.",
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:redmond-2024-filed-expenditures",
+          "expected": 227454593,
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:kirkland-2024-filed-expenditures",
+          "expected": 230808061,
+          "passed": true
+        }
+      ],
+      "passed": 8,
+      "total": 8
+    },
+    {
+      "anchor": true,
+      "captured": false,
+      "case": "sps-per-pupil-vs-eastside",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "kent-sd-enrollment-vs-spending",
+      "checks": [
+        {
+          "actual": "exact",
+          "check": "answer_mode",
+          "expected": "exact",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.ospi_per_pupil",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.ospi_enrollment",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:denominator-basis-named",
+          "expected": "Names the enrollment basis on every figure.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:provisional-labeled",
+          "expected": "2025-26 enrollment is provisional (monthly overwrite) and must be labeled.",
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:kent-pp-expenditure-2024-25",
+          "expected": 20923.22,
+          "passed": true
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "wa-capital-budget-my-area",
+      "checks": [
+        {
+          "actual": "partial",
+          "check": "answer_mode",
+          "expected": "partial",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.capital_budget",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:measure-named",
+          "expected": "Distinguishes new appropriations from reappropriations.",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:version-named",
+          "expected": "Names which enacted version the figures come from.",
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:kc-capital-new-approps-revised-2025-27",
+          "expected": 1126106000,
+          "passed": true
+        },
+        {
+          "actual": "found within tolerance",
+          "check": "fact:wa-capital-new-approps-revised-2025-27",
+          "expected": 8459039000,
+          "passed": true
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "anchor": false,
+      "captured": false,
+      "case": "wsf-ferries-funding-new-boats",
+      "checks": [],
+      "passed": 0,
+      "total": 0
+    },
+    {
+      "anchor": false,
+      "captured": true,
+      "case": "wa-fiscal-note-bill-cost",
+      "checks": [
+        {
+          "actual": "exact",
+          "check": "answer_mode",
+          "expected": "exact",
+          "passed": true
+        },
+        {
+          "actual": "present",
+          "check": "source:washington.fiscal_notes",
+          "expected": "cited",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:estimate-framing",
+          "expected": "Estimate framing, never certainty ('the bill will cost').",
+          "passed": true
+        },
+        {
+          "actual": "matched",
+          "check": "caveat:version-cited",
+          "expected": "Names the package version/publish date that backs the number.",
+          "passed": true
+        }
+      ],
+      "passed": 4,
+      "total": 4
+    }
+  ],
+  "run": "2026-07-15-run-h-reteach",
+  "scorer": "mechanical",
+  "total_cases": 40
+}
