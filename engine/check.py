@@ -794,6 +794,8 @@ class _Checker:
         except ValueError:
             self.fix("proof", shown, line, '"times" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
             return None
+        if self.source.measures.get(about.get("measure"), {}).get("unit") not in records.CANNOT_ADD and times not in (1, 1000, 1_000_000, 1_000_000_000):
+            self.fix("proof", shown, line, f'"times" is {times:f}, and no table is printed that way.', "Use 1, 1000 or 1000000, whichever the page says. If the page says nothing, it is 1.")
         doc = item.get("doc", "")
         if doc not in self.documents:
             hint = 'The format calls this field "doc", not "document".' if "document" in item else "Use the id of a document in this file."
