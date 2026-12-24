@@ -163,10 +163,11 @@ export const choices: Record<string, Choices> = {
   },
   /* Payouts only. Money going into the fund is a different thing and never shares a chart or a bar with them. */
   'what-lawsuits-cost-the-state': {
+    quick: '{payouts} in 2026, {times} what it paid in 2022. Most of it was for people who say the state failed to protect them as children.',
     bar: (a) => {
       const years = a.charts.payouts.series[0].points, total = years.reduce((n, p) => n + p.value, 0), last = years.at(-1)!;
       return {
-        total, caption: `The width of this page is **${words(total)}**, every settlement and judgment the state reported from ${years[0].label} to ${last.label}. The last year is blue.`,
+        total, caption: `The width of this page is **${words(total)}**, every settlement and judgment the state reported from ${years[0].label} to ${last.label}, by the year ending in June. The last year is blue.`,
         slices: years.map((p) => ({ value: p.value, label: p.label, answer: p === last, tip: [exact(p.value), `Paid out in ${p.label}`, share(p.value, total)] })),
       };
     },

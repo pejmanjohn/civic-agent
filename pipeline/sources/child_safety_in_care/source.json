@@ -1,0 +1,11 @@
+{
+  "covers": "Children in the state's care for more than seven days whom the department counts as abused or neglected in that time, April 2024 to March 2025.",
+  "data_through": "2025-03",
+  "id": "child_safety_in_care",
+  "leaves_out": "Harm that nobody reported. Young people in the state's juvenile rehabilitation centers who are not foster children.",
+  "publisher": "Washington Department of Children, Youth, and Families",
+  "retrieved_at": "2026-12-24",
+  "title": "Child and Family Services Review, Round 4, Statewide Assessment",
+  "update_cadence": "Once for each federal review. The department also publishes a yearly progress report.",
+  "url": "https://www.dcyf.wa.gov/sites/default/files/pdf/reports/washington-statewide-assessment-cfsr-round-4-pac-wcag-report.pdf"
+}
