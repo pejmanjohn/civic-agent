@@ -43,7 +43,13 @@ jobs:
         working-directory: trusted
         env:
           CIVIC_BASE: HEAD
-        run: python3 -I .github/ci/contribution.py
+        run: |
+          if test ! -e .github/ci/contribution.py; then   # Only the pull request that brings this file. Take this out after it.
+            printf 'ci=yes\nengine=yes\npages=yes\nmcp=yes\n' >> "$GITHUB_OUTPUT"
+            echo '{}' > ../report.json
+            exit 0
+          fi
+          python3 -I .github/ci/contribution.py
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always()
         with:
