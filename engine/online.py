@@ -125,10 +125,9 @@ class _Sayer:
 
 def _open(doc, folder, hosts=()):
     """The document's file, or None, with what to say about it."""
-    wanted = str(doc.get("sha256") or "").lower()
-    kept = source.CACHE / "documents" / wanted
-    came = kept.with_suffix(".from")
-    if wanted and kept.is_file():      # GitHub starts with nothing kept. A file kept here before .from existed says nothing about its way here.
+    kept = source.kept_document(doc)
+    wanted, came = (kept.name, kept.with_suffix(".from")) if kept else ("", None)
+    if kept and kept.is_file():      # GitHub starts with nothing kept. A file kept here before .from existed says nothing about its way here.
         return kept, *_away(doc["url"], came.read_text() if came.is_file() else doc["url"], hosts)
     try:
         got = download.read(doc["url"], folder)
