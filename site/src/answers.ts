@@ -103,7 +103,7 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Care and other help for people', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state's main account spent in ${f(a, 'extra').period.slice(-4)} than inflation and population growth explain since ${f(a, 'extra').period.slice(0, 4)}. Care and other help for people is blue.`),
   },
   'is-crime-going-up': {
-    quick: 'Property crime is at its lowest in at least {years} years.',
+    quick: 'It jumped in 2021 and 2022, then fell. Property crime is at its lowest in at least {years} years.',
     charts: { property: (c) => { const top = c.series[0].points.reduce((x, p) => (p.value > x.value ? p : x)); return points(c, (p) => ({ highlight: p === top })); } },
     bar: (a) => {
       const years = a.charts.property.series[0].points, top = years.reduce((x, p) => (p.value > x.value ? p : x)), now = last(years);

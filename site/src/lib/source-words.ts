@@ -18,7 +18,7 @@ export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'Cities, counties and special districts', ids: ['sao_filings', 'local_account_detail'] },
   { name: 'Schools', ids: ['school_finance', 'teacher_pay', 'school_elections', 'student_results', 'national_test'] },
   { name: 'People, inflation and pay', ids: ['ofm_population', 'prices_and_incomes', 'seattle_costs', 'average_pay', 'census_places'] },
-  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'crime_other', 'fbi_crime', 'crime_survey', 'traffic_safety'] },
+  { name: 'What the money was for', ids: ['road_projects', 'homeless_spending', 'homeless_count', 'crime', 'crime_other', 'crime_state_table', 'fbi_crime', 'fbi_states', 'fbi_this_year', 'crime_survey', 'crime_survey_states', 'deaths_by_cause', 'traffic_safety'] },
 ];
 
 const ABOUT: Record<string, About> = {
@@ -56,8 +56,13 @@ const ABOUT: Record<string, About> = {
   homeless_count: { what: 'Two counts of people without a home. One is made by volunteers on a single night. The other comes from state records of people who used services.' },
   crime: { what: 'Crimes reported to police in Washington, and how many officers each department has.' },
   crime_other: { what: 'Drug crimes, vandalism, fraud and simple assaults that each police department recorded, from 2019 on.' },
+  crime_state_table: { what: 'What kinds of theft were reported in Washington each year, such as shoplifting, and what share of reported crimes the police solved.' },
   fbi_crime: { what: "The FBI's yearly estimate of crime in Washington and the whole country. It fills in for police departments that did not report." },
   crime_survey: { what: 'A yearly survey that asks households across the country whether they were victims of a crime. It counts crimes that nobody reported to the police.' },
+  fbi_states: { what: "The FBI's yearly estimate of crime in every state. It shows how Washington compares with the others." },
+  fbi_this_year: { what: "Crimes that police in Washington's largest cities have reported to the FBI so far this year, next to the same months a year earlier." },
+  crime_survey_states: { what: 'What households in Washington and other large states told a federal survey about crimes against them, and whether police heard about them.' },
+  deaths_by_cause: { what: 'How many Washington residents were killed and how many died of a drug overdose, from death certificates.' },
   traffic_safety: { what: 'Deaths and serious injuries on the road, and the traffic tickets filed in court.' },
 };
 /* A new source needs words before the site can be built. This names every one that is missing them. */

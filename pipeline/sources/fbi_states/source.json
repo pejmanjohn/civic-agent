@@ -1,0 +1,11 @@
+{
+  "covers": "Property crime, violent crime, murder and car theft in the 50 states from 2019 to 2025.",
+  "data_through": "2025",
+  "id": "fbi_states",
+  "leaves_out": "The District of Columbia, and crime that nobody reported.",
+  "publisher": "Federal Bureau of Investigation",
+  "retrieved_at": "2026-12-23",
+  "title": "Estimated crime in every state",
+  "update_cadence": "Annual",
+  "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/srs/estimated_crimes_1979_2025.csv"
+}

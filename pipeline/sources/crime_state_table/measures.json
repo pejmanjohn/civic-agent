@@ -1,0 +1,18 @@
+[
+  {
+    "basis": "context",
+    "definition": "From the statewide pages of the yearly report. They cover the agencies that reported, and some sent less than a full year. Theft leaves out burglary and stolen cars.",
+    "id": "crime_state_theft",
+    "label": "Thefts reported in Washington, by kind",
+    "source_id": "crime_state_table",
+    "unit": "offenses"
+  },
+  {
+    "basis": "context",
+    "definition": "From the statewide pages of the yearly report. They cover the agencies that reported, and some sent less than a full year. The report says cleared. Police made an arrest, or knew who did it but could not arrest them for a reason outside their control. Crimes against property include vandalism and fraud. A case solved now can be from an earlier year.",
+    "id": "crime_state_solved",
+    "label": "Share of reported crimes that police solved",
+    "source_id": "crime_state_table",
+    "unit": "percent"
+  }
+]
