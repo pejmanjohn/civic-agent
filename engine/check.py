@@ -349,8 +349,8 @@ class _Checker:
             level = self.look if doc.get("official") else self.fix
             level("lookalike", shown, line, f"{host} looks like {fake}, and it is a different website.",
                   f'Use the file on {fake}. If the government really moved, say in "official" where it says so.')
-        elif other:
-            self.look("host", shown, line, f"{host} is the website of {other.name} ({other.id}), not {self.place.name}.",
+        elif other and (doc.get("official") or _is_official(host, hosts)):
+            self.look("host", shown, line, f"{host} is the website of {other.name} ({other.id}), not {self.place.name} ({self.place.id}).",
                       "Make sure this is the right government.")
         elif not _is_official(host, hosts):
             shares = _is_shared(host)
@@ -1058,9 +1058,23 @@ def _is_official(host, hosts):
     host = host[4:] if host.startswith("www.") else host
     if _is_shared(host):
         return False
-    if re.search(r"\.(gov|mil)$|\.(gov|gob)\.pr$|\.gov\.(vi|gu|mp|as)$|\.(k12|co|ci|state|town|twp|cnty|vil|boro|lib|cc)\.[a-z]{2}\.us$|\.[a-z]{2}\.us$", host):
+    if re.search(r"\.(gov|mil)$|\.(gov|gob)\.pr$|\.gov\.(vi|gu|mp|as)$", host) or _state_us(host):
         return True
     return any(host == h or host.endswith("." + h) for h in hosts)
+
+
+def _state_us(host):
+    """The state in an address such as ci.boise.id.us. tv.us and go.us belong to whoever bought them."""
+    found = re.search(r"\.([a-z]{2})\.us$", host)
+    return found[1] if found and found[1] in registry.states() else None
+
+
+@lru_cache(maxsize=None)
+def _owners(host):
+    """Every government in the country whose own website this is, or is part of."""
+    above = host.split(".")
+    names = {name for name in (".".join(above[n:]) for n in range(len(above) - 1)) if not _is_shared(name)}
+    return [registry.place(row["id"]) for state in registry.states() for row in registry._rows(state) if row["website"] and _host(row["website"]) in names]
 
 
 def _lookalike(host, hosts):
@@ -1091,13 +1105,12 @@ def _near(a, b):
 
 
 def _someone_elses(host, place, hosts):
-    """Another government with the same name whose website this is."""
-    if not place or _is_shared(host) or any(host.endswith(h) for h in hosts):
+    """Another government whose website this is."""
+    host = _host(host)
+    if not place or _is_shared(host) or any(host == h or host.endswith("." + h) for h in hosts):
         return None
-    for other in registry.find(place.name, 12):
-        if other.id != place.id and other.state != place.state and other.website and _host(other.website) == _host(host):
-            return other
-    return None
+    state = _state_us(host)
+    return next(iter(_owners(host)), None) or (registry.place(state) if state and state != place.state else None)
 
 
 def _shape(measure):
