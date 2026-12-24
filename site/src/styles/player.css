@@ -1,0 +1,90 @@
+/* The story player. Until its script runs, and on a screen too short for a tall slide, the slides are a column to scroll. */
+body { background: #10231a; }
+.stage { padding: 0 0 40px; }
+.slide { position: relative; width: min(100%, 480px); margin: 0 auto 20px; overflow: hidden; }
+.slide svg { display: block; width: 100%; height: auto; }
+.ask, .reply, .off { display: none; }
+.reply.mine { display: inline; }
+.tools { --on: #e4eedf; position: relative; display: flex; justify-content: flex-end; width: min(100%, 480px); margin: 0 auto; padding: 4px; color: var(--on); }
+.tools button, .tools a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border: 0; background: none; color: var(--on); font: 600 15px/1 var(--text); text-decoration: none; }
+.tools svg { width: 20px; height: 20px; fill: currentColor; }
+.tools :focus-visible { outline: 3px solid var(--on); outline-offset: -3px; }
+.tools :disabled { opacity: .3; }
+.ticks, html:not(.playing) .tools [data-go] { display: none; }
+.end { display: flex; gap: 10px; width: min(calc(100% - 32px), 448px); margin: 0 auto; }
+.end a, .end button { flex: 1 1 auto; padding: 15px 14px; border: 2px solid #fff; background: none; color: #fff; font: 700 16px/1.2 var(--text); text-align: center; text-decoration: none; }
+.end a { background: #fff; color: #1f35d6; }
+
+.playing, .playing body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--around); }
+.playing { --around: #10231a; --on: #e4eedf; --bar: calc(58px + env(safe-area-inset-top)); --room: calc(100dvh - var(--bar) + 26px - env(safe-area-inset-bottom)); --w: min(100vw, var(--room) * 9 / 16); --h: calc(var(--w) * 16 / 9); }
+.playing[data-ground="paper"] { --around: #dfe9da; --on: #10231a; }
+.playing main { position: fixed; inset: 0; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.playing.zoomed main { touch-action: auto; }
+.playing .stage { position: absolute; left: 50%; top: calc(var(--bar) - 26px + max(0px, var(--room) - var(--h)) * .4); width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); padding: 0; }
+.playing .slide { position: absolute; inset: 0; width: auto; margin: 0; overflow: visible; visibility: hidden; }
+.playing .slide.on { visibility: visible; }
+/* Bands of color run past the slide to the edges of the screen. */
+.playing .slide svg { overflow: visible; }
+.playing .tools { position: absolute; z-index: 3; inset: 0 0 auto; width: var(--w); height: var(--bar); align-items: flex-end; padding: 0 6px 2px; --on: inherit; }
+/* The buttons keep a ground of their own, so they can be read while the color behind them changes. */
+.playing .tools::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vw; background: var(--around); }
+.playing .ticks { position: absolute; display: flex; gap: 4px; inset: calc(8px + env(safe-area-inset-top)) 14px auto; }
+.ticks i { flex: 1; height: 3px; background: currentColor; opacity: .3; transition: opacity .3s; }
+.ticks .past { opacity: 1; }
+.playing #share { margin-left: auto; }
+.playing .end { position: absolute; z-index: 2; left: 7.8%; right: 7.8%; top: 80.5%; width: auto; animation: up .45s 1.2s both; }
+.playing .end a, .playing .end button { padding: calc(var(--w) * .032) calc(var(--w) * .02); font-size: clamp(14px, calc(var(--w) * .043), 21px); }
+.playing .end :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.playing .end:focus-within { animation: none; }
+
+/* ---------- how a slide arrives ---------- */
+@keyframes up { from { opacity: 0; transform: translateY(30px); } }
+@keyframes gone { to { opacity: 0; } }
+@keyframes trace { from { stroke-dashoffset: 1; } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes across { from { transform: scaleX(0); } }
+.slide rect { transform-box: view-box; }
+.slide .grow { transform-origin: 0 var(--edge); } .slide .across { transform-origin: var(--edge) 0; }
+.on .up { animation: up .45s cubic-bezier(.2, .8, .3, 1) calc(var(--at) + var(--wait, 0s)) both; }
+.on .grow { animation: grow var(--long, .6s) cubic-bezier(.3, 0, .15, 1) calc(var(--at) + var(--wait, 0s)) both; }
+.on .trace { stroke-dasharray: 1; animation: trace 1.05s linear calc(.15s + var(--wait, 0s)) both; }
+.on .across { animation: across var(--long, .6s) cubic-bezier(.3, 0, .15, 1) calc(var(--at) + var(--wait, 0s)) both; }
+/* The slide before stays underneath while the new one comes over it. Its words go first. */
+.playing .slide.leaving { visibility: visible; } .playing .slide.on { z-index: 1; }
+.leaving text { animation: gone .12s both; }
+/* Words that don't move wait until the slide before is out of the way. */
+@keyframes there { from { opacity: 0; } }
+.arriving text, .arriving path { animation: there .16s .22s both; }
+.arriving .pick, .arriving .asker { animation: there .2s .36s both; }
+.last { opacity: 0; }
+
+/* ---------- guessing ---------- */
+.asking .shown, .asking .source, .asking .words, .slide:not(.asking) .question { display: none; }
+.asking .ask { display: inline; }
+.asker { position: absolute; inset: 0; pointer-events: none; }
+.asker > *, .asker-bar button { pointer-events: auto; }
+.asker-area { position: absolute; inset-inline: 0; touch-action: pinch-zoom; cursor: pointer; }
+.zoomed .asker-area { touch-action: auto; }
+/* In a column the finger scrolls. The slider and the buttons still take a guess. */
+html:not(.playing) .asker-area { display: none; }
+.asker-range { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.asker-range:focus-visible ~ .asker-area { outline: 3px solid var(--on); }
+/* A band is the whole width of the window, and so is its button. */
+.asker-pick { position: absolute; inset-inline: -100vw; border: 0; background: none; cursor: pointer; }
+@media (hover: hover) { .asker-pick:hover { box-shadow: inset 0 0 0 4px var(--on); } }
+.asker-pick:focus-visible { outline: 4px solid var(--on); outline-offset: -4px; }
+.asker-bar { position: absolute; z-index: 1; right: 7.8%; bottom: .8%; display: flex; }
+.touched .ask .hint { display: none; }
+.asker-bar button { min-height: 44px; padding: 0 16px; border: 2px solid var(--on); background: transparent; color: var(--on); font: 700 15px/1 var(--text); }
+.asker-bar .main { background: var(--on); color: var(--around); }
+
+@media (min-width: 760px) {
+  .playing { --bar: 66px; --room: min(100dvh - 72px, 940px); }
+  .playing .stage { top: calc(var(--bar) - 26px + (100dvh - var(--bar) + 26px - var(--h)) / 2); }
+  /* The arrows stand on either side of the slide. */
+  .playing .tools [data-go] { position: fixed; top: 50%; width: 60px; height: 60px; margin-top: -30px; background: var(--on); color: var(--around); box-shadow: 0 0 0 3px var(--around); }
+  .playing .tools [data-go] svg { width: 30px; height: 30px; }
+  .playing .tools [data-go="-1"] { left: calc(50% - var(--w) / 2 - 92px); } .playing .tools [data-go="1"] { right: calc(50% - var(--w) / 2 - 92px); }
+  .playing .tools :disabled { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .on .up, .on .grow, .on .across, .on .trace, .playing .end { animation: none; } }

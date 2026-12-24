@@ -9,9 +9,9 @@ import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 /* What people wonder about, and the answers to it in the order to read them. Long answers come first in each.
    An answer that is not listed here goes under the group that takes its topic. */
 export const GROUPS: { id: string; name: string; topic?: Topic; slugs: string[] }[] = [
-  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for'] },
+  { id: 'budget', name: 'The deficit and the state budget', topic: 'state', slugs: ['why-washington-has-a-deficit', 'what-the-state-owes', 'is-there-enough-for-public-pensions', 'what-the-state-spends-more-on', 'state-budget-what-it-pays-for'] },
   { id: 'taxes', name: 'Taxes and paychecks', topic: 'taxes', slugs: ['taxes-and-paychecks', 'are-taxes-high-in-washington', 'who-raised-my-property-tax', 'what-tax-breaks-cost', 'where-property-tax-goes'] },
-  { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending', 'are-police-writing-fewer-tickets'] },
+  { id: 'safety', name: 'Crime and police', slugs: ['is-crime-going-up', 'police-spending', 'are-police-writing-fewer-tickets', 'are-traffic-cameras-about-safety-or-money'] },
   { id: 'schools', name: 'Schools', topic: 'schools', slugs: ['are-students-doing-better', 'school-spending-per-student', 'fewer-students-more-spending', 'why-school-bonds-fail', 'school-reserves'] },
   { id: 'roads', name: 'Roads, bridges and ferries', slugs: ['why-road-projects-cost-more'] },
   { id: 'homelessness', name: 'Homelessness', slugs: ['homelessness-spending'] },
@@ -98,6 +98,11 @@ export const choices: Record<string, Choices> = {
     quick: '{total}, or {person} for each resident. Most of it went into things that last, such as roads, bridges and buildings.',
     bar: (a) => part(f(a, 'income').value, f(a, 'total').value, 'usd', 'What the state owes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, everything Washington residents earned in ${f(a, 'income').period}. What the state owed on ${f(a, 'total').period} is blue.`),
   },
+  'is-there-enough-for-public-pensions': {
+    key: ['pers1', 'trs1'], take: 'cents',
+    quick: 'Two old plans are a little short, with {pers1} and {trs1} cents for each dollar of pensions earned so far. The rest have at least a dollar, if investments earn what the plans count on.',
+    bar: (a) => part(100, f(a, 'pers1').value, 'count', 'Set aside', 'Still short', `The width of this page is **every dollar** of pensions earned so far in the old plan for public employees. The blue part is what it had set aside on ${f(a, 'pers1').period}.`),
+  },
   'what-the-state-spends-more-on': {
     quick: 'Mostly care and other help for people, such as child care, health coverage and long-term care.',
     bar: (a) => part(f(a, 'extra').value, f(a, 'care_extra').value, 'usd', 'Care and other help for people', 'Everything else', `The width of this page is **${f(a, 'extra').display}**, how much more the state's main account spent in ${f(a, 'extra').period.slice(-4)} than inflation and population growth explain since ${f(a, 'extra').period.slice(0, 4)}. Care and other help for people is blue.`),
@@ -126,6 +131,10 @@ export const choices: Record<string, Choices> = {
   'are-police-writing-fewer-tickets': {
     quick: (a) => `{down} fewer in ${f(a, 'now').period} than in ${f(a, 'down').period.slice(0, 4)}, but rising since ${f(a, 'low').period}. Cameras now send out more tickets than officers write.`,
     bar: (a) => part(f(a, 'now').value + f(a, 'cameras').value, f(a, 'cameras').value, 'count', 'From cameras', 'From officers', `The width of this page is all the tickets that officers and traffic cameras gave drivers in ${f(a, 'now').period}. The blue part is the **${f(a, 'cameras').display}** that came from cameras.`),
+  },
+  'are-traffic-cameras-about-safety-or-money': {
+    quick: (a) => `They bring in money and can slow drivers down. The state estimates that {measured} cameras in {sixteen} cities had about {left} each left after costs in ${f(a, 'left').period}. Whether they prevent crashes here isn't settled.`,
+    bar: (a) => part(f(a, 'collected').value, f(a, 'left').value, 'usd', 'Left for the city', 'What it cost to run', `The width of this page is **${f(a, 'collected').display}**, the state's estimate of what the average traffic camera collected in fines in ${f(a, 'collected').period}. It covers ${f(a, 'measured').display} cameras in ${f(a, 'sixteen').display} cities. The blue part is what was left after costs.`),
   },
   'are-students-doing-better': {
     key: ['english_now', 'math_now'], quick: 'Spending per student rose {spending_up} after inflation, and state test scores fell.',

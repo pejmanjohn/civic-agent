@@ -1,0 +1,226 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, schedules of net pension liability. Market value of each plan's investments on June 30. Divide by pension_promised for the share set aside. Never add years. One plan's money can't pay another plan's pensions.",
+    "id": "pension_held",
+    "label": "What pension plans hold",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, same schedules, total pension liability. An estimate that assumes yearly investment returns of 7.25% in 2026 and 7% in 2022 to 2025. A higher assumption makes the promise look smaller. Covers workers of cities, counties and schools too, not only the state.",
+    "id": "pension_promised",
+    "label": "What pension plans have promised for work already done",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, Note 4, sensitivity to the discount rate. What the plan holds plus the printed net pension liability at 6.25%. This changes only the assumption. It is not a forecast of what happens if investments earn less.",
+    "id": "pension_promised_if_lower",
+    "label": "The same promises on the same day, priced at 6.25% a year instead of 7.25%",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, schedules of changes in net pension liability, PERS Plan 1 and TRS Plan 1 together. In 2022 the State Actuary began counting yearly raises of 2% that lawmakers have not passed but are expected to keep giving. In 2026 new assumptions, mainly a 7.25% return instead of 7%, made the promises look smaller.",
+    "id": "pension_old_plans_changed",
+    "label": "What changed the promises of the two old plans in 2022 and 2026",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, Note 2. Counts places in a plan, so someone in two plans counts twice. Paid a pension includes survivors, former spouses and two small plans for judges.",
+    "id": "pension_people",
+    "label": "People in the state's pension plans",
+    "source_id": "public_pensions",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, schedules of benefit recipients, year ended June 30, 2025. All plans except the two small ones for judges. Leaves out former spouses. Includes survivors. The top group is everyone over $4,000.",
+    "id": "pension_recipients_by_size",
+    "label": "People paid a pension, by monthly amount",
+    "source_id": "public_pensions",
+    "unit": "people"
+  },
+  {
+    "basis": "count",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, same schedules, LEOFF and WSPRS plans.",
+    "id": "pension_over_4000_police_fire",
+    "label": "Police, firefighters and troopers paid over $4,000 a month",
+    "source_id": "public_pensions",
+    "unit": "people"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Office of the State Actuary, 2025 Actuarial Valuation Report, all systems. Includes people who worked a few years and people who worked thirty. Before taxes.",
+    "id": "pension_average",
+    "label": "Average yearly pension",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Office of the State Actuary, 2025 Actuarial Valuation Report, all systems.",
+    "id": "pension_average_pay",
+    "label": "Average pay of workers in the plans",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "Office of the State Actuary, 2025 Actuarial Valuation Report, funded status on an actuarial value basis, for the two old plans that are short. Do not mix with pension_held divided by pension_promised.",
+    "id": "pension_actuary_share",
+    "label": "Share of promises set aside, by the State Actuary's method",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, schedules of average benefit payments to service retirees, retired July 2024 to June 2025.",
+    "id": "pension_new_monthly",
+    "label": "Average monthly pension for new retirees in PERS Plan 2, by years worked",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, same schedules.",
+    "id": "pension_new_final_pay",
+    "label": "Average final monthly pay of the same new retirees",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "count",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, same schedules.",
+    "id": "pension_new_people",
+    "label": "How many new retirees that is",
+    "source_id": "public_pensions",
+    "unit": "people"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Department of Retirement Systems, annual report for the year ended June 30, 2026, statement of changes in fiduciary net position. Leaves out workers' own Plan 3 accounts, the deferred compensation program and the judges' plans. Employers include state agencies, colleges, schools, cities, counties and utilities.",
+    "id": "pension_yearly_money",
+    "label": "Money paid into and out of the pension plans",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "context",
+    "definition": "Office of the State Actuary, 2025 Actuarial Valuation Report, page 35. All plans over the past 20 years, about.",
+    "id": "pension_income_from_investments",
+    "label": "Share of pension plan income that came from investments",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "context",
+    "definition": "Department of Retirement Systems, employer handbook chapter 6. Rate on June 30 for state agencies (PERS Plan 2) and school districts (TRS Plan 2). Includes extra payments for the old plans and an administrative fee of about 0.2%.",
+    "id": "pension_rate_employers",
+    "label": "What employers pay into pensions, as a share of pay",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "context",
+    "definition": "Same tables as pension_rate_employers.",
+    "id": "pension_rate_workers",
+    "label": "What Plan 2 workers pay into pensions, as a share of pay",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "context",
+    "definition": "State Investment Board, quarterly report for June 30, 2026, for the Commingled Trust Fund, the shared fund that holds the plans' money. After investment costs. Each plan's own return differs a little.",
+    "id": "pension_return",
+    "label": "What the plans' shared investment fund earned, average per year",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "context",
+    "definition": "Office of the State Actuary, from the State Investment Board. Years end June 30.",
+    "id": "pension_return_yearly",
+    "label": "What the plans' shared investment fund earned in one year",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "context",
+    "definition": "Office of the State Actuary, 2025 Actuarial Valuation Report.",
+    "id": "pension_return_assumed",
+    "label": "What the plans assume investments will earn each year",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Office of the State Actuary, risk assessment page, updated in fall 2026. Any time from July 2029 to June 2039, over 2,000 simulated futures. The page gives a range.",
+    "id": "pension_extra_payments_chance",
+    "label": "Chance that the two old plans need extra payments beyond those already scheduled",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Office of the State Actuary, fiscal note for ESSB 5357 as passed, May 8, 2025, appendix B. What all employers pay from July 2025 to June 2040 for raises given to retirees from 2018 to 2025, compared with the old schedule, which ended in June 2034. Adds up dollars as they are paid. The actuary says the two schedules have a similar value in today's money. The state pays about $487 million of it and local governments $224 million. Not comparable with pension_law_2025_savings for the general fund, which is one payer, two years and both parts of the law. Leaves out the pause in the other extra payments, which the actuary did not expect to add costs unless investments fall short.",
+    "id": "pension_pause_later_cost",
+    "label": "What putting off payments for the two old plans adds by June 2040",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Office of the State Actuary, fiscal note for ESSB 5357 as passed, May 8, 2025. Counts both a higher assumed return, for all plans but police and fire, and the pause in extra payments for the two old plans. By two-year budget. The general fund is only one of the accounts that pay. Payments for the old plans are higher from 2031 to 2040.",
+    "id": "pension_law_2025_savings",
+    "label": "What the 2025 pension law saves employers",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Office of the State Actuary, fiscal note for E2SHB 2034 as passed, April 3, 2026. On June 30, 2029, after the plan keeps 110% of what it expects to pay. The law sets the formula, not the amount. The low and high estimates assume returns of 2.25% and 12.25% a year until then, and the amount could fall outside them.",
+    "id": "pension_old_police_fire_moved",
+    "label": "Money the 2026 law would move out of the old police and firefighter plan",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Office of the State Actuary, same fiscal note. Share of 2,000 simulated futures in which the plan needs money from the state.",
+    "id": "pension_old_police_fire_risk",
+    "label": "Chance that the old police and firefighter plan falls short by 2045",
+    "source_id": "public_pensions",
+    "unit": "percent"
+  },
+  {
+    "basis": "filed_actual",
+    "definition": "Select Committee on Pension Policy, LEOFF 1 Study, November 18, 2025. Payments from 1971 to 2000, not adjusted for inflation and without investment earnings.",
+    "id": "pension_old_police_fire_paid_in",
+    "label": "Who paid into the old police and firefighter plan",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Year ending June 2029. Economic and Revenue Forecast Council outlook of April 22, 2026, and the governor's proposed 2027-29 budget, page 17.",
+    "id": "pension_surplus_to_rainy_day",
+    "label": "Pension surplus counted on for the rainy day fund",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  },
+  {
+    "basis": "forecast",
+    "definition": "Office of the State Actuary, 2010 Risk Assessment, figure 2.15. PERS Plan 1 and TRS Plan 1 together, rounded. Payments too small adds negative amortization and the funding shortfall.",
+    "id": "pension_old_plans_gap",
+    "label": "How the gap in the two old plans changed from 1990 to 2009",
+    "source_id": "public_pensions",
+    "unit": "usd"
+  }
+]

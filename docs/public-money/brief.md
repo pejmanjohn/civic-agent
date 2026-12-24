@@ -7,7 +7,7 @@ One dataset about public money in Washington State, served two ways.
 1. **A website.** Anyone can open it and get a clear answer to a question they care about. It runs no AI model. Every answer is worked out ahead of time and checked. Interactive parts work in the browser from static data.
 2. **An MCP server.** People add it to Claude, ChatGPT or another agent to run their own analysis on the same data.
 
-The reader is a Washington resident with no budget background. A local reporter or council aide should also trust it. [interesting.md](interesting.md) describes that reader and what makes an answer worth publishing. [answers.md](answers.md) explains how to write one.
+The reader is a Washington resident with no budget background. A local reporter or council aide should also trust it. [interesting.md](interesting.md) describes that reader and what makes an answer worth publishing. [answers.md](answers.md) explains how to write one, and [stories.md](stories.md) how to tell it in slides.
 
 Scope is public money: budgets, actual spending, payments to vendors, revenue, property tax and school finance. We also keep the few facts of life that tell a resident whether the money is a lot and what it bought: population, prices, incomes, crime, homelessness and student results. Those appear next to spending, never as a section of their own.
 

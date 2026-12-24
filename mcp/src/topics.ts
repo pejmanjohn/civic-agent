@@ -122,6 +122,11 @@ const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
     asks: /\b(broke|clos(e|es|ed|ing|ures?)|run(ning)? (out|low)|insolven\w*|binding conditions|financial trouble|layoffs?|laying off)\b/,
   },
   {
+    page: "is-there-enough-for-public-pensions",
+    about: /\b(pensions?|retirement (plans?|system)|leoff|(pers|trs) ?[123]?)\b|\bretired (state workers?|teachers?|troopers?|firefighters?|police)\b/,
+    not: /social security|per (person|capita|resident)/,
+  },
+  {
     page: "what-the-state-owes",
     about: /\b(debt|owes?|owed|bankrupt\w*|credit rating|borrow\w*)\b/,
     not: /\b(schools?|districts?|cit(y|ies)|count(y|ies)|lawsuits?|claims|per (person|capita|resident)|payments?)\b/,
@@ -132,7 +137,12 @@ const pages: { page: string; about: RegExp; asks?: RegExp; not?: RegExp }[] = [
     asks: /\b(other states|oregon|idaho|california|rank\w*|tax burden)\b|\btaxes (are )?(high|higher|highest|too high)\b/,
     not: /property tax|tax breaks?/,
   },
-  { page: "are-police-writing-fewer-tickets", about: /\b(traffic|speeding|red.light) (tickets?|cameras?)\b|\bspeed cameras?\b/, not: /\b(money|revenue|fines?)\b/ },
+  {
+    page: "are-traffic-cameras-about-safety-or-money",
+    about: /\b(red.light|speed|speeding|traffic|school.zone|photo) (enforcement )?cameras?\b|\bcameras? (tickets?|fines?)\b/,
+    not: /\bbody cameras?\b/,
+  },
+  { page: "are-police-writing-fewer-tickets", about: /\b(traffic|speeding) tickets?\b/, not: /\b(money|revenue|fines?)\b/ },
   {
     page: "why-road-projects-cost-more",
     about: /\b(highways?|roads?|freeways?|bridges?|construction projects?)\b/,

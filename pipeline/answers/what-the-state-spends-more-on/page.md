@@ -14,7 +14,7 @@ Those amounts are for the state's main account, which is mostly state taxes.^ It
 
 @ Long-term care: More people need it, and caregivers are paid more.
 
-@ Food and cash help: More people get cash aid, and the payments went up.
+@ Food and cash help: More people get cash aid, and the payments went up. In 2025 lawmakers also added {food_line} to keep programs going. The budget notes don't break it down.
 
 @ Disability services: Many of the same caregivers, so their pay raises count here too.
 
@@ -68,15 +68,15 @@ Key: children_now
 
 [chart: early]
 
-@ 2022 to 2023: The new law starts. Federal pandemic money paid for much of it at first.
+@ 2022 to 2023: The new law starts. Federal money, including pandemic aid, paid for much of it at first.
 
-@ 2024 to 2025: The main account takes over. The pandemic money ran out, and the program kept growing.
+@ 2024 to 2025: The main account pays most of the cost. The pandemic money was running out, and the program kept growing.
 
-**What changed?** Lawmakers passed the Fair Start for Kids Act in 2021 to make child care cheaper and easier to find. Families can earn more and still get help, and they pay less of the bill. The state pays child care providers more for each child.^ A small part of the rise is a program that moved here from another department in July 2019.^
+**What changed?** Lawmakers passed the Fair Start for Kids Act in 2021 to make child care cheaper and easier to find. Families can earn more and still get help, and they pay less of the bill. The state pays child care providers more for each child.^ Part of the growth is two programs that moved here from other parts of the state budget. One helps pay for child care, and one is for babies and toddlers with developmental delays.^
 
 ^ Counting federal money too, spending on child care and preschool went from {early_all_then} in 2020 to {early_all_now} in 2025. So this is not only a bill that moved from federal money to the main account.
 
-^ It helps families pay for child care. The department it came from spent {moved} less from the main account the next year, so the move explains no more than that.
+^ Help paying for child care moved here in July 2019. The program for babies and toddlers came from the schools budget in September 2020, with {infants}.
 
 **What about lawsuits?** They were a small part of the growth through 2025. The bigger bill came in 2026, after the years this page covers. Lawmakers added {insurance_added} for claims, nearly all of it one time.^ Court rulings have made it easier for people to sue over abuse they suffered as children in state care, even decades later. See [what lawsuits cost the state](/answers/what-lawsuits-cost-the-state).
 
@@ -89,19 +89,17 @@ Contents: Health and long-term care
 > More people need some of it, and each person costs more. The main account's spending on health coverage and long-term care went from {care_two_then} in 2019 to {care_two_now} in 2025.
 Key: care_two_now
 
-**Health coverage.** This is mostly Apple Health, Washington's name for Medicaid, which covers people with low incomes. The federal government pays for most of it. The main account's part went from {health_then} to {health_now}. The number of people covered jumped in the pandemic and has fallen since 2023, so it explains only a little. What rose is the spending for each person. The governor's office says people are using more care.^ Lawmakers also raised rates for mental health and drug treatment, and spending on that treatment more than doubled.
+**Health coverage.** This is mostly Apple Health, Washington's name for Medicaid, which covers people with low incomes. The federal government pays for most of it. The main account's part went from {health_then} to {health_now}. The number of people covered jumped in the pandemic and has fallen since 2023, so it explains only a little. What rose is the spending for each person.^ The governor's office reported in 2026 that people on Apple Health were using more services. Lawmakers also raised rates for mental health and drug treatment, and spending on that treatment more than doubled.
 
-^ The governor's office compares the two-year budgets for 2021-23 and 2025-27. It expects the number of people covered to be down by nearly 5% and spending for each of them to be up by nearly 44%.
+^ This compares medical care alone, without mental health and drug treatment or the cost of running the agency. The average number of people covered rose {med_people} from 2019 to 2025, and main account spending on each one rose {med_each}. The 2025 count includes a state program for some immigrants that began in July 2024.
 
-**Long-term care.** This is help with things like bathing, dressing and meals, for older or disabled people with low incomes. It went from {long_then} to {long_now}. The population is getting older, so more people need it. Pay went up too. In 2023 lawmakers added more than half a billion dollars from the main account, over two years, to pay home care workers, nursing homes and other care homes more.
+**Long-term care.** This is help with things like bathing, dressing and meals, for older or disabled people with low incomes. It went from {long_then} to {long_now}. The population is getting older, so more people need it. It served {ltc_people} more people in 2025 than in 2019. Pay went up too. In 2023 lawmakers added more than half a billion dollars from the main account, over two years, to pay home care workers, nursing homes and other care homes more.
 
 **State mental hospitals.** People charged with a crime but too ill to stand trial were waiting in jail for treatment. After a lawsuit, the state is under orders to admit them within seven days, and courts fine it when it is late. So it opened more beds and hired more staff.
 
-**Food and cash help.** It went from {food_then} to {food_now}. More people get cash aid, and lawmakers raised the payments in 2021 and 2023.^ That doesn't explain all of it, and we couldn't find a document that explains the rest.^
+**Food and cash help.** It went from {food_then} to {food_now}. More people get cash aid, and lawmakers raised the payments in 2021 and 2023.^ In 2025 they also added {food_line} to keep programs going. The budget notes don't break it down, so we can't tell how much went to new help.
 
 ^ From 2019 to 2025 the number of older or disabled adults on cash aid rose about 70%, and the number of families about 40%. The 2025 numbers are estimates that the Legislature published that spring.
-
-^ In 2025 the Legislature added $367 million to this part of the budget. Its own summary doesn't say what for.
 
 ## What else grew, and what about schools?
 Contents: What else grew?
@@ -190,7 +188,7 @@ Four quick questions. Every answer is on this page.
 * Lawmakers passed a law to help more families pay for it.
 - There are far more children than before.
 - The federal government ordered it.
-= The law passed in 2021. Federal pandemic money paid for much of it at first.
+= The law passed in 2021. Federal money, including pandemic aid, paid for much of it at first.
 
 ? Which state employer added the most jobs?
 - The governor's office.
@@ -216,9 +214,8 @@ Four quick questions. Every answer is on this page.
 
 ## What we couldn't find
 
-- What the $367 million increase for food and cash help in 2025 was for.
-- What the state pays for each person in each program. Without that, we can't say how much of the growth is more people and how much is higher cost.
-- Counts of people served before 2020 that were measured the same way.
+- A document that says what the {food_line} added to food and cash help in 2025 was for.
+- Why each person's care costs more, with a number on each reason.
 - How much of the jump in the University of Washington's contracts is new spending, and how much comes from its new accounting system.
 - Why state jobs in education fell in 2026.
 
@@ -226,13 +223,13 @@ Four quick questions. Every answer is on this page.
 
 - Spending by cities, counties and school districts, except for the state money they receive.
 - Money for building things, unless the main account paid for it.
-- The number of low-income adults on Apple Health. That count began to include a new state program in July 2024, so its years don't compare.
+- The chart of people served leaves out low-income adults on Apple Health. That count began to include a new state program in July 2024, so its years don't compare.
 - The accounts that make up the main account changed. A college and job training account joined in the year ending June 2020, and a child care account in the year ending June 2022.
 
 ## Sources
 
 - [Fiscal WA, spending history by agency and program](https://fiscal.wa.gov/Spending/SpendHistFundAgency.aspx) Yearly spending from the accounts subject to the budget outlook, for each program of an agency.
-- [Governor's Proposed 2027-29 Budget and Policy Highlights, pages 10, 13, 19 and 20](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) The governor's office says the state started or expanded programs, sometimes with pandemic-era funds that are gone, and has kept paying for them. It lists population, long-term care, health care costs and court cases as reasons for growth. It expects state spending on medical assistance to rise by nearly $2 billion between the 2021-23 and 2025-27 budgets while the number of people falls nearly 5% and spending per person rises nearly 44%.
+- [Governor's Proposed 2027-29 Budget and Policy Highlights, pages 10, 13, 19, 20 and 94](https://ofm.wa.gov/wp-content/uploads/2026/12/WA-Governors_2027-29_Proposed_Budget_Full.pdf) The governor's office says the state started or expanded programs, sometimes with pandemic-era funds that are gone, and has kept paying for them. It lists population, long-term care, health care costs and court cases as reasons for growth. Page 94 mentions rising use of services by people on Apple Health.
 
 ### Children and families
 
@@ -240,6 +237,7 @@ Four quick questions. Every answer is on this page.
 - [Legislative Budget Notes, 2021-23, Department of Children, Youth, and Families, Early Learning](https://fiscal.wa.gov/lbns/2021LBN.pdf) Lawmakers paid for the higher income limit, lower copayments and higher provider rates with money from outside the main accounts.
 - [Legislative Budget Notes, 2023-25, Department of Children, Youth, and Families, Early Learning, page O-391](https://fiscal.wa.gov/lbns/2023LBN.pdf) Main account spending on early learning went from $851 million in the 2021-23 budget to $1,764 million in 2023-25, while other money fell from $1,186 million to $599 million.
 - [Caseload Forecast Council, November 2026 forecast, pages 37 to 39](https://cfc.wa.gov/sites/default/files/Documents/ForecastNarratives.pdf) The number of households getting help with child care was 25,291 in the year ending June 2020 and 34,382 in the year ending June 2025. The council expects slower growth.
+- [Legislative Budget Notes, 2020 supplemental, Early Learning, item 23, page 233 of the file](https://fiscal.wa.gov/lbns/2020LBN.pdf#page=233) The program for infants and toddlers moved from the schools budget with $86 million from the main accounts.
 - [Final bill report, SHB 2689, 2026](https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bill%20Reports/House/2689-S%20HBR%20FBR%2026.pdf) The law keeps the income limit at 60% of the state median and lowers provider rates to the 75th percentile of the market from July 2027.
 - [Tort Study Committee report, November 2026, page 9](https://oah.wa.gov/sites/default/files/2026-11/Tort%20Study%20Committee%20Report.pdf) The department told the committee that claims are driven by childhood sexual abuse in child welfare and juvenile rehabilitation long ago, and that court decisions widened the state's liability.
 - [Office of Financial Management, Central Service Model, enacted 2026 supplemental, pages 1 and 70](https://ofm.wa.gov/wp-content/uploads/2026/04/CSM2026SupplementalEnacted.pdf) Of the $1,103.1 million that agencies were given for the fund, $1,073.7 million was a one-time backfill.
@@ -247,13 +245,15 @@ Four quick questions. Every answer is on this page.
 
 ### Health and long-term care
 
-- [Legislative Budget Notes, 2023-25, Department of Social and Health Services, Long-Term Care, page O-271](https://fiscal.wa.gov/lbns/2023LBN.pdf) Items for home care worker rates, home care agencies, adult family homes, nursing homes, assisted living and other care homes add up to about $551 million from the main accounts and $656 million from other money.
-- [Legislative Budget Notes, 2023-25, Health Care Authority, item 10](https://fiscal.wa.gov/lbns/2023LBN.pdf) Lawmakers raised Medicaid rates for mental health and drug treatment outside hospitals by 15% from January 2024.
+- [Legislative Budget Notes, 2023-25, Department of Social and Health Services, Long-Term Care, page O-271](https://fiscal.wa.gov/lbns/2023LBN.pdf) Items for home care worker rates, home care agencies, adult family homes, nursing homes, assisted living and other care homes add up to about $551 million from the main accounts and $656 million from other money. That includes $13 million of main account money for administration.
+- [Legislative Budget Notes, 2023-25, Health Care Authority, item 10](https://fiscal.wa.gov/lbns/2023LBN.pdf) Lawmakers raised Medicaid rates for mental health and drug treatment outside hospitals by 15% from January 2024, for care paid through health plans.
 - [Department of Social and Health Services, long-term care workforce report, June 2026](https://www.dshs.wa.gov/sites/default/files/2026-08/research-8-37.pdf) The department says growing demand is driven by the rising number of older residents, and describes the help as daily tasks such as bathing, dressing and meals.
-- [Department of Social and Health Services, Trueblood v. Washington State DSHS](https://www.dshs.wa.gov/bha/trueblood-et-al-v-washington-state-dshs) The state is ordered to provide treatment within seven days to people in jail who are not able to stand trial, and is fined when it misses the deadline.
-- [Legislative Budget Notes, 2023-25, Department of Social and Health Services, Mental Health, items 12 to 23](https://fiscal.wa.gov/lbns/2023LBN.pdf) Lawmakers paid for new treatment beds in Vancouver and at Maple Lane, more direct care staff and costs of the Trueblood case.
+- [Department of Social and Health Services, the court case over long waits in jail for treatment](https://www.dshs.wa.gov/bha/trueblood-et-al-v-washington-state-dshs) The state is ordered to provide treatment within seven days to people in jail who are not able to stand trial, and is fined when it misses the deadline.
+- [Legislative Budget Notes, 2023-25, Department of Social and Health Services, Mental Health, items 12 to 23](https://fiscal.wa.gov/lbns/2023LBN.pdf) Lawmakers paid for new treatment beds in Vancouver and at Maple Lane, more direct care staff and costs of the court case over long waits in jail for treatment.
 - [Legislative Budget Notes, 2023-25, Economic Services Administration, item 14](https://fiscal.wa.gov/lbns/2023LBN.pdf) Lawmakers raised cash aid by 8%. The 2021-23 budget had raised cash aid for families by 15%.
-- [Legislative Budget Notes, 2025-27 and 2025 supplemental, Economic Services Administration, page O-257 and item 131](https://fiscal.wa.gov/lbns/2025LBN.pdf#page=272) The average number of adults on cash aid for people who are older, blind or disabled went from 20,293 in 2019 to an estimated 34,627 in 2025. Families on cash aid went from 25,424 to 36,311. Item 131 adds $367 million from the main accounts for 2025 and has no explanation.
+- [Legislative Budget Notes, 2025-27 and 2025 supplemental, Economic Services Administration, page O-257 and item 131](https://fiscal.wa.gov/lbns/2025LBN.pdf#page=272) The average number of adults on cash aid for people who are older, blind or disabled went from 20,293 in 2019 to an estimated 34,627 in 2025. Families on cash aid went from 25,424 to 36,311. Item 131, on page 598 of the file, adds $367 million from the main accounts for 2025 and has no explanation.
+- [Legislative Budget Notes, 2025-27, workload history tables, pages 266 and 314 of the file](https://fiscal.wa.gov/lbns/2025LBN.pdf#page=266) Average numbers of people in long-term care and on Apple Health in 2019.
+- [Caseload Forecast Council, November 2026 forecast, pages 51 to 59](https://cfc.wa.gov/sites/default/files/Documents/ForecastNarratives.pdf#page=51) Average numbers of people on Apple Health and in long-term care in the year ending June 2025.
 
 ### What else grew?
 
@@ -309,12 +309,11 @@ Four quick questions. Every answer is on this page.
 
 ## Dates and other fixed labels
 
+- September 2020
 - $952 million
 - July 2019
 - 2017-19
-- 2021-23
 - 2023-25
-- 2025-27
 - July 2023
 - July 2024
 - July 2027
@@ -327,12 +326,9 @@ Four quick questions. Every answer is on this page.
 - 2024
 - 2025
 - 2026
-- $367 million
-- 44%
 - 70%
 - 40%
 - 50%
 - 16%
 - 7%
-- 5%
 - 1%

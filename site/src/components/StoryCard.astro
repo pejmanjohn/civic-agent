@@ -1,0 +1,24 @@
+---
+/* Three slides of a story near the end of its page. The middle one asks its question and keeps its answer. */
+import type { Answer } from '../data.ts';
+import { drawSlide } from '../stories/draw.ts';
+import type { Story } from '../stories/types.ts';
+import '../styles/stories.css';
+interface Props { a: Answer; story: Story }
+const { a, story } = Astro.props, last = story.slides.length - 1;
+const shown = [...new Set([0, story.picture, last])];
+---
+<div class="pass">
+  <h2 class="qa m"><span class="a">See it as a story</span></h2>
+  <p>The short version, in {story.slides.length} slides you can send to someone.</p>
+  <a class="three" href={`/stories/${a.slug}`} aria-label={`See this answer in ${story.slides.length} slides`}>{shown.map((i) => <span set:html={drawSlide(a, story, i, i === story.picture ? 'question' : 'still')} />)}</a>
+  <a class="btn" href={`/stories/${a.slug}`}>Start</a>
+</div>
+<style>
+  .pass p { margin-top: 12px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 18px; max-width: 520px; }
+  .three span { overflow: hidden; }
+  .three:hover, .three:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .three :global(svg) { display: block; width: 100%; }
+  @media print { .pass { display: none; } }
+</style>

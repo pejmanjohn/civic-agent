@@ -1,4 +1,8 @@
-"""Tickets from traffic cameras in 2025, from the first statewide report on them."""
+"""Tickets from traffic cameras in 2025, from the first statewide report on them.
+
+The report's start years are not all right. Issaquah and DuPont are listed as 2025, but both reported camera money
+before that, and a 2020 state report lists Issaquah among the cities using cameras. Do not count new cities from them.
+"""
 import hashlib
 import re
 import subprocess
@@ -20,10 +24,16 @@ KINDS = {"Red-light": ("Red-light cameras", 381_298), "School zone": ("School zo
 CITIES, CAMERAS, NEW, ISSUED = 29, 416, 50, 846_133
 # Page 29. Sixteen cities whose 228 cameras all ran for the whole year and that reported every cost.
 MONEY = {"Collected": 172_458.84, "Cost": 77_334.35}
+# Table 1's columns after the new cameras.
+PLACED = ("Red lights", "School zones", "School zones, day and night", "Other speed cameras", "Bus lanes and blocked intersections")
+# Page 18: everything the cameras flagged, and what cities did with it after looking.
+REVIEWED = {"Sent to cities to check": 1_128_314, "Tickets sent": ISSUED, "Warnings sent": 120_081}
 MEASURES = {
     "camera_tickets": ("Tickets from traffic cameras", "offenses", "Infractions issued from fixed city cameras in 2025. Excludes warnings, school bus cameras and the state's work zone cameras."),
     "traffic_cameras": ("Traffic cameras in use", "index", "Fixed city cameras operating on December 31, 2025. The category New in 2025 is part of the total."),
-    "camera_program_start": ("Year a city's camera program began", "index", "Only programs still running at the end of 2025."),
+    "cameras_by_place": ("Traffic cameras by what they watch", "index", "Parts of the cameras operating on December 31, 2025. School zone cameras that also enforce the normal limit at other hours are counted apart."),
+    "camera_reviews": ("What cities did with what cameras flagged", "offenses", "Events that camera companies sent to 29 cities to check in 2025. The rest got neither a ticket nor a warning. The report's numbers do not fit together for every city. Pasco has more tickets and warnings than events."),
+    "camera_program_start": ("Year a city's camera program began", "index", "Only programs still running at the end of 2025. Wrong for Issaquah and DuPont, which had cameras before 2025."),
     "camera_money": ("Money for each traffic camera", "usd", "Average for each of 228 cameras in 16 cities that ran them all year and reported all costs. The report calls it a rough estimate."),
 }
 
@@ -74,8 +84,16 @@ def main():
     emit("traffic_cameras", NEW, "New in 2025")
     for kind, (label, total) in KINDS.items():
         emit("camera_tickets", total, label)
-    for city, (start, cameras, new, *_) in programs.items():
+    for label, n in zip(PLACED, map(sum, zip(*(p[3:] for p in programs.values())))):
+        emit("cameras_by_place", n, label)
+    for label, n in REVIEWED.items():
+        check(f"{n:,}" in text, True, label)
+        emit("camera_reviews", n, label)
+    for city, (start, cameras, new, *placed) in programs.items():
         area = government_id("city", city)
+        for label, n in zip(PLACED, placed):
+            if n:
+                emit("cameras_by_place", n, label, area)
         emit("camera_program_start", start, area=area)
         emit("traffic_cameras", cameras, area=area)
         emit("traffic_cameras", new, "New in 2025", area)
@@ -91,12 +109,16 @@ def main():
              note="The text of the report says 63,354 red-light tickets. Both of its tables say 62,354, and only that adds up to the printed total."),
         dict(government_id="city:lake-forest-park", measure_id="camera_tickets", category="", period="2025", kind="context",
              note="The text says 38,041 speed tickets. Both tables say 30,841, and only that adds up to the printed total."),
+        dict(government_id="city:issaquah", measure_id="camera_program_start", category="", period="2025", kind="likely_error",
+             note="A 2020 state report lists Issaquah among the cities using speed cameras, and the city reported camera or parking fines of about $1 million a year before 2025."),
+        dict(government_id="city:dupont", measure_id="camera_program_start", category="", period="2025", kind="likely_error",
+             note="DuPont reported about $2 million in camera or parking fines for 2024, before the start year in this report."),
     ]
     write_source(
         dict(id=HERE.name, title="Automated Safety Enforcement, 2025", publisher="Washington Traffic Safety Commission", url=URL, retrieved_at=date.today().isoformat(),
              data_through="2025-12-31", update_cadence="Annual, since July 2026",
-             covers="City red-light, school zone, speed, bus lane and intersection cameras in 2025: how many, where, tickets issued, and the average cost and income of a camera in 16 cities.",
-             leaves_out="Earlier years, school bus cameras, the state's work zone cameras, tickets that were dismissed or never paid, and city programs that ended."),
+             covers="City red-light, school zone, speed, bus lane and intersection cameras in 2025: how many, where, tickets issued, whether or not they were paid, and the average cost and income of a camera in 16 cities.",
+             leaves_out="Earlier years, school bus cameras, the state's work zone cameras, and city programs that ended."),
         [dict(id=k, label=a, basis="count" if u == "offenses" else "context", unit=u, definition=d, source_id=HERE.name) for k, (a, u, d) in MEASURES.items()], figures, notes=notes)
     print(len(figures), "figures.", ISSUED, "tickets in", len(programs), "cities")
 

@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import type { Chart } from './charts/types.ts';
 import type { Unit } from './lib/format.ts';
 import type { PlaceBlock } from './lib/place.ts';
+import type { Story } from './stories/types.ts';
 
 /* Astro always runs from site/. */
 const ROOT = resolve(process.env.SITE_DATA ?? '../build/site');
@@ -67,6 +68,8 @@ export interface Answer {
   how_we_know?: string[];
   /** What we looked for and could not find. */
   not_found?: string[];
+  /** The same answer told in slides. */
+  story?: Story;
 }
 
 export type Topic = 'state' | 'taxes' | 'payments' | 'places' | 'schools';

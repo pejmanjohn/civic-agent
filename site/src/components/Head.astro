@@ -1,0 +1,32 @@
+---
+/* What goes in the head of every page. */
+import besley from '@fontsource-variable/besley/files/besley-latin-wght-normal.woff2?url';
+import franklin from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
+import { site } from '../../site.config.ts';
+interface Props { title?: string; description: string; path: string; image?: string; imageAlt?: string; listed?: boolean; /** Runs under the phone's own bars. */ full?: boolean }
+const { title, description, path, image = '/share/home.png', imageAlt = `${site.name}. ${site.tagline}`, listed = true, full = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline.replace(/\.$/, '')}`;
+const address = site.address + (path === '/' ? '/' : path);
+---
+<meta charset="utf-8" />
+<meta name="viewport" content={`width=device-width, initial-scale=1${full ? ', viewport-fit=cover' : ''}`} />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{listed ? <link rel="canonical" href={address} /> : <meta name="robots" content="noindex" />}
+<link rel="preload" href={besley} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={franklin} as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/share/icon.png" />
+<meta name="theme-color" content="#dfe9da" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#153025" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content={path === '/' ? 'website' : 'article'} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title ?? site.name} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={address} />
+<meta property="og:image" content={site.address + image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<script is:inline>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
