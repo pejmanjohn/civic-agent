@@ -1,0 +1,32 @@
+name: Today
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: today
+  cancel-in-progress: false
+
+jobs:
+  today:
+    name: Write the owner's list
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I .github/ci/today.py
+        env:
+          CIVIC_OFFLINE: "1"
+          GH_TOKEN: ${{ github.token }}

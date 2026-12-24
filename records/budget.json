@@ -3,6 +3,7 @@
   "tab": "money",
   "order": 5,
   "name": "Budget",
+  "line": "What they plan to spend, and on what.",
   "question": "What spending did officials approve?",
   "opens": [
     "How much did {place} approve for next year?",

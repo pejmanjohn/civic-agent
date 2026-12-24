@@ -3,6 +3,7 @@
   "tab": "decisions",
   "order": 1,
   "name": "People in office",
+  "line": "Who holds each office, how they got it, when their term ends, ethics rules and rulings.",
   "question": "Who represents me?",
   "opens": [
     "Who holds office in {place}?",

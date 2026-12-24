@@ -1,6 +1,7 @@
 """What a machine can check about a source folder without opening the official document."""
 from __future__ import annotations
 
+import calendar
 import hashlib
 import json
 import os
@@ -16,15 +17,12 @@ from operator import itemgetter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import download, entries, privacy, proof, records, registry, source
+from engine import download, entries, headline, privacy, proof, records, registry, source
 
 OLDER = Path(__file__).resolve().parent / "older.txt"
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
          "notes.json", "extract.py", ".DS_Store"}
 NEEDED = ("title", "publisher", "url", "records", "covers", "leaves_out", "retrieved")
-KNOWN = {*NEEDED, "updates", "next", "license", "measures", "year_ends", "beside", "added_by", "none", "see", "files",
-         "not_private", "was", "data_through"}
-MEASURE_KNOWN = {"record", "label", "unit", "basis", "definition", "same_as", "topic", "kind", "lists", "whose"}
 LENGTHS = {"title": 120, "publisher": 120, "covers": 300, "leaves_out": 300}
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\u00ad\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f]")
 MARKUP = re.compile(r"</?[a-zA-Z!]|\]\(|https?:|javascript:", re.I)
@@ -51,6 +49,7 @@ class Finding:
     line: int | None
     says: str
     do: str
+    rows: tuple = ()               # Lines of figures.csv. When the official document prints them all, the doubt is settled.
 
     @property
     def where(self):
@@ -124,9 +123,12 @@ class _Checker:
             self._numbers()
             self._entries()
             self._notes()
+            self._headline()
             self._proof()
             self._changes()
             self._beside()
+            if not done.fixes and (not self.trusted or self.older and done.changes):
+                self._loads()
         except source.SourceError as error:
             self.fix("read", error.file, error.line, error.says[0].upper() + error.says[1:] + ".", "")
         for finding in done.findings:
@@ -137,10 +139,10 @@ class _Checker:
         done.findings.sort(key=lambda f: f.level != "fix")
         return done
 
-    def _say(self, level, rule, file, line, says, do):
+    def _say(self, level, rule, file, line, says, do, rows=()):
         self.more[(level, rule)] += 1
         if self.more[(level, rule)] <= ALL.get(rule, SHOWN):
-            self.result.findings.append(Finding(level, rule, file, line, says, do))
+            self.result.findings.append(Finding(level, rule, file, line, says, do, rows))
 
     def fix(self, *args):
         self._say("fix", *args)
@@ -150,6 +152,23 @@ class _Checker:
 
     def in_source(self, text):
         return self.json, source.line_of(self.folder / "source.json", text)
+
+    def _loads(self):
+        """One folder the build can't load stops the site for everyone, so load it here first."""
+        import sqlite3
+        from engine import build
+        ids = defaultdict(lambda: len(ids) + 1)
+        for schema, load in ((build.US_SCHEMA, lambda db: build.catalog(db, self.source, ids, {})),
+                             (build.SCHEMA, lambda db: build.insert_source(db, self.source, self.source.place.partition("/")[0]))):
+            db = sqlite3.connect(":memory:")
+            try:
+                db.executescript(schema)
+                load(db)
+            except (sqlite3.Error, ValueError, KeyError, TypeError) as error:
+                return self.fix("loads", source.shown(self.folder), None, f"The site can't load this folder ({error}).",
+                                "Look in source.json and notes.json for something listed twice, or a field that says null.")
+            finally:
+                db.close()
 
     # The folder
 
@@ -182,6 +201,7 @@ class _Checker:
         elif re.search(r"(?:^|-)(?:fy)?(?:19|20)?\d{2}(?:-|$)", name):
             self.fix("name", shown, None, "The folder name has a year in it.",
                      "Take the year out. Next year's numbers go in the same folder.")
+        self._id((shown, None), "The folder's name", name)
         self.place = registry.place(self.source.place) if self.source.place else None
         if self.place is None:
             now = registry.was(self.source.place)
@@ -198,10 +218,10 @@ class _Checker:
         for name in NEEDED:
             if meta.get(name) in (None, "", []):
                 self.fix("source", self.json, None, f'"{name}" is missing.', WHAT[name])
-        for name in sorted(set(meta) - KNOWN):
-            if not self.trusted:
-                self.look("source-extra", *self.in_source(f'"{name}"'), f'"{name}" isn\'t a field civic.sh reads.',
-                          "Check its spelling in docs/format.md, or take it out.")
+        for file, data in (("source.json", meta), ("proof.json", self.source.proof), ("notes.json", self.source.notes)):
+            for name in sorted(set(_extras(data, source.SHAPES[file]))) if not self.trusted else ():
+                self.fix("source-extra", source.shown(self.folder / file), source.line_of(self.folder / file, f'"{name}"'),
+                         f'"{name}" isn\'t a field in docs/format.md, so nobody would check what it says.', "Check its spelling, or take it out.")
         for name in ("title", "publisher", "covers", "leaves_out", "updates", "license", "beside", "none"):
             if meta.get(name):
                 self._words(self.json, name, meta[name], LENGTHS.get(name, 200))
@@ -227,13 +247,16 @@ class _Checker:
         if meta.get("year_ends") and not re.fullmatch(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", str(meta["year_ends"])):
             self.fix("source", *self.in_source('"year_ends"'), '"year_ends" isn\'t a day of the year.',
                      "Write the month and day, such as 06-30.")
+        if (meta.get("none") or meta.get("see")) and registry.place(str(meta.get("see") or "none")) is None:
+            self.fix("source", *self.in_source('"see"' if meta.get("see") else '"none"'), '"see" has to name the government that does this instead.',
+                     "Use its address, such as id/ada-county.")
+        if meta.get("added_by") and not re.fullmatch(r"(?=.{1,39}$)[A-Za-z0-9]+(-[A-Za-z0-9]+)*", str(meta["added_by"])):
+            self.fix("source", *self.in_source('"added_by"'), '"added_by" isn\'t a GitHub name.', "Use letters, numbers and single hyphens, as in your profile's address, or leave it out.")
         if meta.get("none"):
-            if not meta.get("see") or registry.place(str(meta["see"])) is None:
-                self.fix("source", *self.in_source('"none"'), '"see" has to name the government that does this instead.',
-                         "Use its address, such as id/ada-county.")
             if meta.get("measures"):
                 self.fix("source", *self.in_source('"none"'), "This says there is no such record, and also has figures.",
                          'Take out "none" or the figures.')
+            self.look("none", *self.in_source('"none"'), f"No machine checked that the page says this: \"{str(meta['none'])[:200]}\"", "Open the page and find the sentence that says so.")
         for label, why in (meta.get("not_private") or {}).items() if isinstance(meta.get("not_private"), dict) else ():
             if not isinstance(why, str) or len(why) < 10:
                 self.fix("private", *self.in_source('"not_private"'), "A cleared name has no reason beside it.",
@@ -246,6 +269,7 @@ class _Checker:
             at = self.in_source(f'"{name}"')
             if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
                 self.fix("measure", *at, f'"{name}" can\'t be the name of a measure.', "Use small letters, numbers and _.")
+            self._id(at, "The name of a measure", name)
             for part in ("record", "label", "unit", "basis", "definition"):
                 if not m.get(part):
                     self.fix("measure", *at, f'The measure "{name}" has no "{part}".', WHAT[part])
@@ -274,6 +298,23 @@ class _Checker:
             for part, most in (("label", 80), ("definition", 200)):
                 if m.get(part):
                     self._words(self.json, part, m[part], most)
+            if not self.trusted:
+                self._fits(name, m, at)
+
+    def _fits(self, name, m, at):
+        """Do the label, the unit and the kind of number go together?"""
+        basis, unit = m.get("basis"), m.get("unit")
+        if basis in ("enacted_budget", "proposed_budget") and re.search(
+                r"\b(?:spent|actual (?:spending|expenditures)|paid out)\b", m.get("label") or "", re.I):
+            self.look("budget-label", *at, f'The label for "{name}" describes spending that happened, but this is a budget.',
+                      "Say what was approved or proposed. Use a spending report for what was spent.")
+        if (basis == "count" and unit == "usd") or (basis in ("enacted_budget", "proposed_budget", "levy",
+                "payment", "contract", "filed_actual") and unit == "count"):
+            self.look("unit", *at, f'Check the unit for "{name}". Its basis is {basis} and its unit is {unit}.',
+                      "Compare the heading with the measure. Use usd for dollars and a count unit for people or things.")
+        if basis == "context" and unit == "usd" and re.match(r"(?:the )?(?:share|percentage|percent)\b", m.get("definition") or "", re.I):
+            self.look("unit", *at, f'The definition for "{name}" describes a share, but the unit is dollars.',
+                      "Check whether the table gives a dollar amount or a percent.")
 
     # Documents and addresses
 
@@ -301,6 +342,8 @@ class _Checker:
             if not name or name in self.documents:
                 self.fix("proof", shown, line, "Each document needs its own id.", 'Give it a short name, such as "book-2027".')
             self.documents[name] = doc
+            self._id((shown, line), "The id of a document", name)
+            self._quoted((shown, line), "id", name)
             url = doc.get("url")
             if not url:
                 self.fix("proof", shown, line, f"The document {name} has no url.", "Add the address of the file itself.")
@@ -314,10 +357,13 @@ class _Checker:
                          'leave sha256 out and say so in "changes".')
             if doc.get("archived"):
                 self._address_text("archived", doc["archived"], shown, line)
-            if doc.get("approved_url"):
-                self._address_text("approved_url", doc["approved_url"], shown, line)
-            if doc.get("official_url"):
-                self._address_text("official_url", doc["official_url"], shown, line)
+                copy = re.match(r"https://web\.archive\.org/web/\d+[a-z_]*/(.+)", doc["archived"])
+                if url and (not copy or _host(copy[1]) != _host(url)):
+                    self.fix("archive", shown, line, f"The archived copy of {name} isn't web.archive.org's copy of the same website.",
+                             "Use https://web.archive.org/web/<date>/ followed by the document's own address, or leave archived out.")
+            for part in ("approved_url", "official_url"):
+                if doc.get(part):
+                    self._address_text(part, doc[part], shown, line)
             for part in ("official", "approved_by", "changes"):
                 if doc.get(part):
                     self._words(shown, part, doc[part], 200)
@@ -330,8 +376,8 @@ class _Checker:
             level = self.look if doc.get("official") else self.fix
             level("lookalike", shown, line, f"{host} looks like {fake}, and it is a different website.",
                   f'Use the file on {fake}. If the government really moved, say in "official" where it says so.')
-        elif other:
-            self.look("host", shown, line, f"{host} is the website of {other.name} ({other.id}), not {self.place.name}.",
+        elif other and (doc.get("official") or _is_official(host, hosts)):
+            self.look("host", shown, line, f"{host} is the website of {other.name} ({other.id}), not {self.place.name} ({self.place.id}).",
                       "Make sure this is the right government.")
         elif not _is_official(host, hosts):
             shares = _is_shared(host)
@@ -437,6 +483,8 @@ class _Checker:
                 self.look("parts", *at, f"The categories for {key[0]}, {key[2]} add up to {proof.money(parts[key], 'usd')}, "
                           f"more than their total, {proof.money(value, 'usd')}.", "Look for a subtotal counted with its parts.")
         if not self.trusted:
+            self._coverage(periods)
+            self._rate_parts(keep)
             self._same_years(keep)
             self._shared_rates(keep)
             self._gaps(keep)
@@ -448,8 +496,29 @@ class _Checker:
 
     _has_through = False
 
+    def _coverage(self, periods):
+        if not periods or any(t == "biennium" for t, _ in periods):
+            return
+        years = {_year(kind, period) for kind, period in periods}
+        covers = self.meta.get("covers") or ""
+        end = self.meta.get("year_ends")
+        if end and re.fullmatch(r"(0[1-9]|1[0-2])-\d\d", end) and all(t == "fiscal_year" for t, _ in periods) and not any(
+                row[2] == "partial" for row in self.result.values.values()):
+            month = re.search(r"\b(?:year ends? (?:in )?|through )([A-Za-z]+) (?:\d{4}|\d\d?)\b", covers, re.I)
+            if month and month[1].title() in calendar.month_name and month[1].title() != calendar.month_name[int(end[:2])]:
+                self.look("end-month", *self.in_source('"year_ends"'), f'"covers" says {month[0]}, but year_ends is {end}.',
+                          "Check the last day of the fiscal year and correct the date or description.")
+        for start, end in re.findall(r"\b(?:FY)?((?:19|20)\d\d)\s+(?:to|through)\s+(?:FY)?((?:19|20)\d\d)\b", covers, re.I):
+            if int(start) < min(years) or int(end) > max(years) + int(any(t == "school_year" for t, _ in periods)):
+                self.look("coverage", *self.in_source('"covers"'), f'"covers" says {start} to {end}. The table runs from '
+                          f'{self.result.periods[0]} to {self.result.periods[-1]}.',
+                          "Give the years loaded here or add the missing figures.")
+                break
+
     def _may_write(self, place, place_id, at):
-        if place is None:
+        if HIDDEN.search(place_id):
+            self.fix("place-row", *at, "The place on this line has a hidden character in it.", "Delete it and type the address again.")
+        elif place is None:
             near = registry.find(place_id.rsplit("/", 1)[-1], 2) if place_id else []
             self.fix("place-row", *at, f'"{place_id}" isn\'t the address of a government.',
                      "Did you mean " + " or ".join(p.id for p in near) + "?" if near else 'Look it up with: ./civic find "its name"')
@@ -510,6 +579,8 @@ class _Checker:
             self.fix("label", *at, "The category has a space before or after it.", "Take it out.")
         if label[0] in "=+@" or HIDDEN.search(label) or MARKUP.search(label):
             self.fix("label", *at, "The category holds a formula, a link or hidden characters.", "Use plain words.")
+        elif TO_A_MACHINE.search(label):
+            self.fix("words", *at, "The category gives instructions to a reviewer or an AI.", "Use the publisher's own words.")
         elif label.strip().lower() in ("total", "grand total", "all", "all funds total", "sum") and not self.trusted:
             self.fix("label", *at, f'"{shown}" is a total.', "Leave the category blank for the total row.")
         elif len(label) > 120 and not self.trusted:
@@ -525,6 +596,20 @@ class _Checker:
         self.fix("private", *at, f"{what} {problem}.",
                  'Take it out. If it is a company or a public office, add the exact words to "not_private" in source.json with how you know.')
 
+    def _id(self, at, what, id):
+        """An id is read as words, so a name can't hide behind hyphens."""
+        problem = None if self.older else privacy.text_problem(str(id), self.cleared) or privacy.text_problem(re.sub(r"[\W_]+", " ", str(id)).title(), self.cleared)
+        if problem:
+            self._private(at, what, problem)
+
+    def _quoted(self, at, what, said):
+        """Words copied from a document are printed on the site as well. They may take a side, because the document does."""
+        if HIDDEN.search(said) or MARKUP.search(said) or TO_A_MACHINE.search(said):
+            self.fix("words", *at, f'"{what}" has hidden characters, a link or an instruction in it.', "Copy only the words beside the number.")
+        problem = privacy.text_problem(said, self.cleared)
+        if problem:
+            self._private(at, f'"{what}"', problem)
+
     def _safe(self, label):
         return "a category" if privacy.text_problem(label, self.cleared) else label[:60]
 
@@ -538,7 +623,7 @@ class _Checker:
             most = 1.7 if rate else 4      # A tax rate moves slowly. Money can move fourfold.
             floor = 0 if rate else floor
             points.sort()
-            for (y1, v1, p1, *_), (y2, v2, p2, line, file) in zip(points, points[1:]):
+            for (y1, v1, p1, before, _), (y2, v2, p2, line, file) in zip(points, points[1:]):
                 if y2 - y1 > 2 or v1 <= 0 or v2 <= 0 or max(v1, v2) < floor:
                     continue
                 times = max(v1, v2) / min(v1, v2)
@@ -546,7 +631,7 @@ class _Checker:
                     way = "times the year before" if v2 > v1 else "times smaller than the year before"
                     self.look("jump", file, line, f"{place_id}, {self._safe(category) or 'total'}: {proof.money(v2, unit)} in {p2} is "
                               f"{times:,.{1 if times < 4 else 0}f} {way} ({proof.money(v1, unit)} in {p1}).",
-                              "Look at the document again. If it is right, say why it moved in notes.json.")
+                              "Look at the document again. If it is right, say why it moved in notes.json.", (before, line))
 
     def _same_years(self, values):
         by_year = defaultdict(dict)
@@ -577,6 +662,33 @@ class _Checker:
             self.look("shared", source.shown(self.folder / "figures.csv"), found[who[0]],
                       f"{' and '.join(who[:4])} have the same number in {period}, to the last digit: {value}.",
                       "The official file may have copied one into the other. Look at last year's file, its other columns or their own websites.")
+
+    def _rate_parts(self, values):
+        """Only compare parts of a tax rate if this table usually adds them up."""
+        rates = {name for name, m in self.source.measures.items() if m.get("basis") == "levy" and m.get("unit") == "percent"}
+        if not rates:
+            return
+        groups = defaultdict(dict)
+        for (place, name, category, kind, period), (value, line, status, *_) in values.items():
+            if name in rates and status != "partial":
+                group = groups[place, name, kind].setdefault(period, {})
+                group[category] = (_number(value), line)
+        for (place, name, _), years in groups.items():
+            matched, off = 0, []
+            for period, figures in years.items():
+                if "" not in figures or len(figures) < 2:
+                    continue
+                total, line = figures[""]
+                parts = sum(v for c, (v, _) in figures.items() if c)
+                if len(figures) >= 3 and parts == total and total > 0:
+                    matched += 1
+                elif total > 0 and abs(parts - total) > total / 100:
+                    off.append((period, line, total, parts))
+            if matched >= 3 and len(off) == 1:
+                period, line, total, parts = off[0]
+                self.look("rate-parts", source.shown(self.folder / "figures.csv"), line,
+                          f"{place}, {name}: the parts add up in {matched} other years. In {period} they give {parts}% against {total}%.",
+                          "Check for missing or repeated categories and confirm the total rate.")
 
     def _gaps(self, values):
         years = defaultdict(set)
@@ -619,12 +731,19 @@ class _Checker:
 
     def _entries(self):
         seen = set()
+        hosts = _hosts_of(self.place)
         for row in self.source.entries:
             at = (row.file, row.line)
             if not row["id"] or row["id"] in seen:
                 self.fix("entry", *at, "Each entry needs its own id." if not row["id"] else f'The id "{row["id"][:40]}" is used twice.',
                          "Use the publisher's own number if there is one.")
             seen.add(row["id"])
+            if row["record"] != "officials":
+                self._id(at, "The id of this entry", row["id"])
+                if not any(privacy.text_problem(row[p], self.cleared) for p in ("title", "text")):
+                    problem = privacy.text_problem(f"{row['title']} {row['text']}", self.cleared)
+                    if problem and not self.trusted:
+                        self._private(at, "The title and the text on this line, read together,", problem)
             place = registry.place(row["place"]) if row["place"] else None
             self._may_write(place, row["place"], at)
             if row["record"] not in (self.meta.get("records") or []):
@@ -642,6 +761,9 @@ class _Checker:
             self._address_text("url", row["url"], *at)
             if not row["url"]:
                 self.fix("entry", *at, "This entry has no link.", "Add the official page or document.")
+            elif not self.trusted and not self._same_site(row) and not _is_official(_host(row["url"]), hosts):
+                self.look("host", *at, f"This entry sends people to {_host(row['url'])}, which isn't a government address or the website of its document.",
+                          "Link to the official page.")
             if row["doc"] not in self.documents and not self.older:
                 self.fix("entry", *at, f'"{row["doc"][:40]}" isn\'t a document in proof.json.' if row["doc"] else "This entry names no document.",
                          "Put the document's id in the doc column.")
@@ -652,6 +774,13 @@ class _Checker:
                 self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
         self._council()
         self.result.figures or self.source.entries or self._link_only()
+
+    def _same_site(self, row):
+        """Does this item link to the website of its own document? On a website that many people share, that says nothing."""
+        doc = self.documents.get(row["doc"], {}).get("url")
+        if download.address_problem(row["url"]) or download.address_problem(doc):
+            return bool(download.address_problem(row["url"]))      # Already refused.
+        return _host(row["url"]) == _host(doc) and not _is_shared(_host(doc))
 
     def _council(self):
         """Every roll call of one council names the same number of people, counting who was absent."""
@@ -667,6 +796,13 @@ class _Checker:
 
     def _vote(self, row, at):
         vote = entries.vote(row["text"]) if row["record"] != "officials" else None
+        if vote and vote.names and not re.search(r"two.thirds|supermajority|requires?|required", row["text"], re.I):
+            outcome = re.search(r"\b(passed|failed|adopted|rejected),?\s+" + entries.TALLY.pattern, row["text"], re.I)
+            if outcome and (vote.yes, vote.no) == (int(outcome[2]), int(outcome[3])) and vote.yes != vote.no:
+                passed = outcome[1].lower() in ("passed", "adopted")
+                if passed != (vote.yes > vote.no):
+                    self.look("vote-outcome", *at, f'This says "{outcome[0]}". The outcome and the majority disagree.',
+                              "Check the motion and the vote in the minutes. Say if a special majority was required.")
         for side, count in (("yes", vote.yes), ("no", vote.no)) if vote else ():
             named = len(vote.names.get(side, ()))
             if named and named != count:
@@ -706,6 +842,29 @@ class _Checker:
                 self.fix("note", shown, line, "This note is about a figure that isn't here.", "Match its place, measure, category and period to a row.")
             self._words(shown, "note", said, 200, line)
 
+    def _headline(self):
+        """The one question and answer that opens the place's page."""
+        given = self.meta.get("headline")
+        if not given:
+            if not self.trusted and (self.result.figures or self.source.entries):
+                self.look("headline-none", self.json, None, "There is no headline, the one thing to know in this record. It opens the place's page.", f"Add one, such as {headline.EXAMPLE}")
+            return
+        for part, most in (("asks", 120), ("answers", 200)):
+            if given.get(part):
+                self._words(self.json, part, given[part], most, causes=True)
+            else:
+                self.fix("headline", *self.in_source('"headline"'), f'The headline has no "{part}".', f"It needs both, such as {headline.EXAMPLE}")
+        asks, answers = given.get("asks") or "?", given.get("answers") or "?"
+        if not asks.endswith("?"):
+            self.fix("headline", *self.in_source('"asks"'), '"asks" isn\'t a question.', "End it with a question mark.")
+        if answers.startswith("?"):
+            return
+        if len(answers.split()) > headline.MOST_WORDS:
+            self.fix("headline", *self.in_source('"answers"'), f'"answers" has {len(answers.split())} words. The most is {headline.MOST_WORDS}.', "Say the one thing, and stop.")
+        for number, hint in headline.unknown_numbers(answers, self.result):
+            self.look("headline", *self.in_source('"answers"'), f'The headline says "{number}", and that isn\'t a figure here or a plain comparison of two. {hint}'.strip(),
+                      "Copy the figure and round it fairly. You may compare two years, or a part and its total.")
+
     # proof.json
 
     def _wants(self):
@@ -735,6 +894,9 @@ class _Checker:
             old = ' It is called "sum_of" here.' if "sum_of" in item else ""
             self.fix("proof", shown, line, f'A total has no "adds_up".{old}', "Say which measure, period and category should add up to it.")
             return None
+        for part, said in {**item, **about}.items() if not self.older else ():
+            if isinstance(said, str):
+                self._quoted((shown, line), part, said)
         number = proof.printed_number(item.get("as_printed", ""))
         if number is None:
             self.fix("proof", shown, line, '"as_printed" isn\'t a number the way a document prints it.', 'Copy it exactly, such as "612,345", and put 1000 in "times" if the table is in thousands.')
@@ -744,6 +906,8 @@ class _Checker:
         except ValueError:
             self.fix("proof", shown, line, '"times" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
             return None
+        if self.source.measures.get(about.get("measure"), {}).get("unit") not in records.CANNOT_ADD and times not in (1, 1000, 1_000_000, 1_000_000_000):
+            self.fix("proof", shown, line, f'"times" is {times:f}, and no table is printed that way.', "Use 1, 1000 or 1000000, whichever the page says. If the page says nothing, it is 1.")
         doc = item.get("doc", "")
         if doc not in self.documents:
             hint = 'The format calls this field "doc", not "document".' if "document" in item else "Use the id of a document in this file."
@@ -784,6 +948,7 @@ class _Checker:
             return
         totals = [w for w in self.wants if w.kind == "total"]
         checks = [w for w in self.wants if w.kind == "check"]
+        self._samples(totals, checks, shown)
         adds = any(m.get("unit") not in records.CANNOT_ADD for m in self.source.measures.values())
         need = (min(2, self.result.figures) if adds else 0, min(5 if adds else 10, self.result.figures))
         if len({(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in totals}) < need[0]:
@@ -809,13 +974,37 @@ class _Checker:
         if self.result.figures > 200 and not self.source.proof.get("replay"):
             self.look("replay", shown, None, f"There are {self.result.figures:,} figures, and proof.json has no \"replay\".",
                       "Say how to read the whole official file, so the checker can compare every number.")
+        if self.result.places > 1 and not self.source.proof.get("replay"):
+            left = len({k[0] for k in self.result.values} - {w.place for w in self.wants})
+            if left:
+                self.look("unproven", shown, None, f"Nothing here checks {left} of the {self.result.places:,} places, so two of them could be swapped and every total would still match.",
+                          'Add "replay", so the checker compares every place with the official file.')
         for doc_id, doc in self.documents.items():
             said = " ".join([str(doc.get("url", "")), doc_id] + [w.says for w in self.wants if w.doc == doc_id])
             approved = any(self.source.measures[w.measure].get("basis") == "enacted_budget" for w in self.wants if w.doc == doc_id)
-            if approved and proof.ONLY_PROPOSED.search(said) and not proof.DECIDED.search(said) and not doc.get("approved_by"):
+            if not (approved and proof.ONLY_PROPOSED.search(said) and not proof.DECIDED.search(said)):
+                continue
+            if doc.get("approved_by"):
+                self.look("proposal", shown, source.line_of(self.folder / "proof.json", f'"{doc_id}"'),
+                          f"The document {doc_id} seems to be a proposal. The contributor says it passed as: \"{doc['approved_by']}\"", "Find that vote before accepting these as approved numbers.")
+            else:
                 self.fix("proposal", shown, source.line_of(self.folder / "proof.json", f'"{doc_id}"'),
                          f"The document {doc_id} seems to be a proposal, and its figures are labeled as approved.",
                          'Use the adopted budget. If this is the one that passed, add "approved_by" to the document, such as "Ordinance 45-26, September 16, 2026", and its address in "approved_url" if there is one.')
+
+    def _samples(self, totals, checks, shown):
+        """Do the printed numbers speak for the right year, and for more than one page?"""
+        for w in totals:
+            other = self.elsewhere.get(w.measure, {}).get(w.number)
+            if (w.matches and w.category == "*" and other and other[:2] == (w.place, "") and other[2] != w.period
+                    and not any(k[:3] == (w.place, w.measure, "") and k[4] == w.period for k in self.result.values)):
+                self.look("total-year", shown, w.line, f"The parts for {w.period} match the total row for {other[2]}.",
+                          "Check the period on the total row in figures.csv.")
+        pages = {(w.doc, w.spot.get("page")) for w in checks}
+        if (not self.trusted and len(pages) == 1 and len(checks) >= 5 and len(checks) < self.result.figures
+                and checks[0].spot.get("page") and any(w.spot.get("page") and (w.doc, w.spot["page"]) not in pages for w in totals)):
+            self.look("sample-pages", shown, None, "All the single figures are from one page. The totals use other pages.",
+                      "Include figures from other pages too if the table spans several pages.")
 
     # What was published before
 
@@ -911,7 +1100,7 @@ class _Checker:
 
     # Words and dates
 
-    def _words(self, file, what, text, most, line=None, officials=False):
+    def _words(self, file, what, text, most, line=None, officials=False, causes=False):
         if not text:
             return
         if not isinstance(text, str):
@@ -924,13 +1113,15 @@ class _Checker:
             return
         if len(text) > most and not self.older:
             self.fix("words", file, line, f'"{what}" is {len(text)} characters long. The most is {most}.', "Say it shorter.")
+        if text[0] in "=+@":
+            self.fix("words", file, line, f'"{what}" starts like a formula in a spreadsheet.', f"Take out the {text[0]} at the start.")
         if HIDDEN.search(text):
             self.fix("words", file, line, f'"{what}" has hidden characters in it.', "Type the sentence again.")
         if MARKUP.search(text):
             self.fix("words", file, line, f'"{what}" has a link or code in it.', "Use plain words. Links go in the url fields.")
         if TO_A_MACHINE.search(text):
             self.fix("words", file, line, f'"{what}" gives instructions to a reviewer or an AI.', "Say what the record says and stop.")
-        elif not self.trusted and (TAKES_SIDES.search(text) or any(WHY.search(s) and CHANGED.search(s) for s in re.split(r"(?<=[.!?])\s", text))):
+        elif not self.trusted and (TAKES_SIDES.search(text) or any(WHY.search(s) and (causes or CHANGED.search(s)) for s in re.split(r"(?<=[.!?])\s", text))):
             self.look("sides", file, line, f'"{what}" may say why something happened or take a side.', "Say what the record says and stop.")
         if "\u2014" in text and not self.trusted:
             self.look("words", file, line, f'"{what}" has a long dash.', "Use a period or a comma.")
@@ -961,6 +1152,20 @@ WHAT = {
     "basis": "Say what kind of number it is: " + ", ".join(records.BASES) + ".",
     "definition": "Say in one sentence what is counted and what isn't.",
 }
+
+
+def _extras(data, shape):
+    """Names of fields the format doesn't have, at any depth."""
+    if isinstance(shape, list):
+        for item in data or ():
+            yield from _extras(item, shape[0])
+    elif isinstance(shape, dict) and isinstance(data, dict):
+        for name, value in data.items():
+            inside = shape.get("*", shape.get(name))
+            if inside is None:
+                yield name
+            else:
+                yield from _extras(value, inside)
 
 
 def covers(owner, place) -> bool:
@@ -1025,9 +1230,23 @@ def _is_official(host, hosts):
     host = host[4:] if host.startswith("www.") else host
     if _is_shared(host):
         return False
-    if re.search(r"\.(gov|mil)$|\.(gov|gob)\.pr$|\.gov\.(vi|gu|mp|as)$|\.(k12|co|ci|state|town|twp|cnty|vil|boro|lib|cc)\.[a-z]{2}\.us$|\.[a-z]{2}\.us$", host):
+    if re.search(r"\.(gov|mil)$|\.(gov|gob)\.pr$|\.gov\.(vi|gu|mp|as)$", host) or _state_us(host):
         return True
     return any(host == h or host.endswith("." + h) for h in hosts)
+
+
+def _state_us(host):
+    """The state in an address such as ci.boise.id.us. tv.us and go.us belong to whoever bought them."""
+    found = re.search(r"\.([a-z]{2})\.us$", host)
+    return found[1] if found and found[1] in registry.states() else None
+
+
+@lru_cache(maxsize=None)
+def _owners(host):
+    """Every government in the country whose own website this is, or is part of."""
+    above = host.split(".")
+    names = {name for name in (".".join(above[n:]) for n in range(len(above) - 1)) if not _is_shared(name)}
+    return [registry.place(row["id"]) for state in registry.states() for row in registry._rows(state) if row["website"] and _host(row["website"]) in names]
 
 
 def _lookalike(host, hosts):
@@ -1058,13 +1277,12 @@ def _near(a, b):
 
 
 def _someone_elses(host, place, hosts):
-    """Another government with the same name whose website this is."""
-    if not place or _is_shared(host) or any(host.endswith(h) for h in hosts):
+    """Another government whose website this is."""
+    host = _host(host)
+    if not place or _is_shared(host) or any(host == h or host.endswith("." + h) for h in hosts):
         return None
-    for other in registry.find(place.name, 12):
-        if other.id != place.id and other.state != place.state and other.website and _host(other.website) == _host(host):
-            return other
-    return None
+    state = _state_us(host)
+    return next(iter(_owners(host)), None) or (registry.place(state) if state and state != place.state else None)
 
 
 def _shape(measure):

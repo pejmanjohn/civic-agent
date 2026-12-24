@@ -1,0 +1,25 @@
+{
+  "documents": [
+    {
+      "id": "fy26",
+      "url": "https://www.azauditor.gov/sites/default/files/2026-12/MaricopaCountyCommunityCollegeDistrictJune30_2026FinancialReport.pdf",
+      "sha256": "492825b89a83931f0b33b4bb6b2e0d6b757f82f0ea1d571de475d87135c701db"
+    }
+  ],
+  "totals": [
+    {"says": "Total Adjusted Levy", "near": "2025-26", "doc": "fy26", "page": 107, "as_printed": "639,067,680", "times": 1, "adds_up": {"measure": "adjusted", "period": "FY2026"}},
+    {"says": "Total Adjusted Levy", "near": "2024-25", "doc": "fy26", "page": 107, "as_printed": "600,181,277", "times": 1, "adds_up": {"measure": "adjusted", "period": "FY2025"}}
+  ],
+  "checks": [
+    {"measure": "original", "period": "FY2026", "doc": "fy26", "page": 107, "near": "2025-26", "as_printed": "641,034,567", "times": 1},
+    {"measure": "collected", "period": "FY2026", "doc": "fy26", "page": 107, "near": "2025-26", "as_printed": "622,297,776", "times": 1},
+    {"measure": "collected", "period": "FY2024", "doc": "fy26", "page": 107, "near": "2023-24", "as_printed": "578,004,027", "times": 1},
+    {"measure": "original", "period": "FY2023", "doc": "fy26", "page": 107, "near": "2022-23", "as_printed": "564,251,179", "times": 1},
+    {"measure": "adjusted", "period": "FY2022", "doc": "fy26", "page": 107, "near": "2021-22", "as_printed": "533,452,174", "times": 1},
+    {"measure": "collected", "period": "FY2021", "doc": "fy26", "page": 107, "near": "2020-21", "as_printed": "506,678,387", "times": 1},
+    {"measure": "original", "period": "FY2020", "doc": "fy26", "page": 107, "near": "2019-20", "as_printed": "497,266,795", "times": 1},
+    {"measure": "adjusted", "period": "FY2019", "doc": "fy26", "page": 107, "near": "2018-19", "as_printed": "467,108,601", "times": 1},
+    {"measure": "original", "period": "FY2018", "doc": "fy26", "page": 107, "near": "2017-18", "as_printed": "457,154,415", "times": 1},
+    {"measure": "collected", "period": "FY2017", "doc": "fy26", "page": 107, "near": "2016-17", "as_printed": "439,720,330", "times": 1}
+  ]
+}

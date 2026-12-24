@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import zipfile
+import zlib
 from functools import lru_cache
 from itertools import islice
 from pathlib import Path
@@ -72,8 +73,12 @@ def unpack(path: Path, name: str, into: Path) -> Path:
                            f"Name one of these in \"file\": {listed}")
         out = into / (path.name + "-" + re.sub(r"[^A-Za-z0-9.]+", "-", found[0].filename)[-80:])
         if not out.is_file():
-            with archive.open(found[0]) as raw, out.open("wb") as copy:
-                shutil.copyfileobj(raw, copy)
+            try:
+                with archive.open(found[0]) as raw, out.open("wb") as copy:
+                    shutil.copyfileobj(raw, copy)
+            except (zipfile.BadZipFile, OSError, EOFError, zlib.error, RuntimeError, NotImplementedError):
+                out.unlink(missing_ok=True)
+                raise CannotRead("The file is damaged") from None
         return out
 
 
@@ -97,6 +102,55 @@ def page(path: Path, number: int) -> str:
         raise NotThere(f"The PDF has no page {number}") if b"Wrong page range" in done.stderr or b"page range" in done.stderr \
             else CannotRead("The PDF can't be read")
     return done.stdout[:2_000_000].decode("utf-8", "replace").replace("\f", "\n")
+
+
+def unseen(path: Path, number: int, printed: str) -> bool | None:
+    """Is this number in the page's text and not on the page a person sees? It can be invisible, white, or under a picture. None when the page can't be drawn."""
+    try:
+        shown, words = _shown_words(path, number)
+        if printed not in shown:
+            return True
+        ink = [_ink(_drawn(path, number), box) for box in [box for box, word in words if printed in word][:5]]
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    return min(ink) < 40 if ink else None
+
+
+def _poppler(*command) -> bytes:
+    done = subprocess.run(command, capture_output=True, timeout=60)
+    if done.returncode:
+        raise ValueError(command[0])
+    return done.stdout
+
+
+@lru_cache(maxsize=256)
+def _shown_words(path, number):
+    """The words of a page without the ones drawn invisibly, and where each word stands, as parts of the page's width and height."""
+    page = ["-f", str(number), "-l", str(number)]
+    shown = _poppler("pdftohtml", "-xml", "-i", "-stdout", *page, str(path)).decode("utf-8", "replace")
+    words = _poppler("pdftotext", "-bbox", *page, str(path), "-").decode("utf-8", "replace")
+    wide, high = (float(n) for n in re.search(r'<page width="([\d.]+)" height="([\d.]+)"', words).groups()) if "<page " in words else (1, 1)
+    boxes = re.finditer(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">([^<]*)</word>', words)
+    return html.unescape(re.sub(r"<[^>]+>", "", shown)), [((float(b[1]) / wide, float(b[2]) / high, float(b[3]) / wide, float(b[4]) / high), html.unescape(b[5])) for b in boxes]
+
+
+@lru_cache(maxsize=16)
+def _drawn(path, number):
+    """A page as a person sees it: its width, its height and how light each dot is."""
+    picture = _poppler("pdftoppm", "-gray", "-scale-to", "1400", "-f", str(number), "-l", str(number), str(path))
+    head = re.match(rb"P5\s+(\d+)\s+(\d+)\s+\d+\s", picture)
+    if not head:
+        raise ValueError("no picture")
+    return int(head[1]), int(head[2]), picture[head.end():]
+
+
+def _ink(drawn, box) -> int:
+    """How far the darkest and the lightest dot are apart where a word should be."""
+    wide, high, dots = drawn
+    left, right = (max(0, min(wide - 1, int(x * wide))) for x in (box[0], box[2]))
+    top, bottom = (max(0, min(high - 1, int(y * high))) for y in (box[1], box[3]))
+    spot = b"".join(dots[y * wide + left:y * wide + right + 1] for y in range(top, bottom + 1))
+    return max(spot, default=0) - min(spot, default=0)
 
 
 @lru_cache(maxsize=16)
@@ -284,6 +338,17 @@ def _largest_list(data, depth=0):
     if isinstance(data, dict) and depth < 6:
         return max((_largest_list(v, depth + 1) for v in data.values()), key=len, default=[]) or [data]
     return []
+
+
+def cells(path: Path) -> str:
+    """Every word in a workbook: the ones all sheets share, and the ones written in a cell or made by a formula."""
+    found = list(_strings(path))
+    with _zip(path) as archive:
+        for name in sheets(path).values():
+            raw = archive.read(name) if name in archive.namelist() else b""
+            if b"inlineStr" in raw or b't="str"' in raw:
+                found += [html.unescape(t.decode("utf-8", "replace")) for t in re.findall(rb"<(?:\w+:)?[tv]\b[^>]*>([^<]*[A-Za-z][^<]*)<", raw)]
+    return "\n".join(found)
 
 
 def row_value(path: Path, spec: dict) -> tuple[str, str]:

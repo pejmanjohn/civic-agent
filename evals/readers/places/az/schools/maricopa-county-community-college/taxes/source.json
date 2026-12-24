@@ -1,0 +1,36 @@
+{
+  "title": "Maricopa County Community College District property taxes",
+  "publisher": "Arizona Auditor General",
+  "url": "https://www.azauditor.gov/maricopa-county-community-college-district-june-30-2026-annual-financial-related-reports",
+  "records": [
+    "taxes"
+  ],
+  "covers": "How much the district billed in property taxes before and after adjustments, and how much it collected on those bills in the same fiscal year. Covers 2016–17 through 2025–26.",
+  "leaves_out": "Collections on prior years’ bills, individual tax bills and debt. The district groups payments by the year the tax was levied, so these amounts differ from its financial statements.",
+  "updates": "annually",
+  "retrieved": "2026-12-24",
+  "year_ends": "06-30",
+  "measures": {
+    "original": {
+      "record": "taxes",
+      "label": "Property tax originally billed",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "The district’s total property tax levy for the fiscal year before adjustments."
+    },
+    "adjusted": {
+      "record": "taxes",
+      "label": "Property tax billed after adjustments",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "The original levy plus the adjustments reported in the district’s 2026 financial report."
+    },
+    "collected": {
+      "record": "taxes",
+      "label": "Property tax collected in the year billed",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Payments on that fiscal year’s levy received by June 30 of the same fiscal year. Excludes payments on earlier levies."
+    }
+  }
+}

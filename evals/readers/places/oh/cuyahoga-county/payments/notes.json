@@ -1,0 +1,18 @@
+[
+  {
+    "place": "oh/cuyahoga-county",
+    "measure": "paid_so_far",
+    "category": "Cold Harbor Building (second buildings contract)",
+    "period": "2025",
+    "kind": "other",
+    "note": "The report lists this company twice under buildings, with a different contract amount each time."
+  },
+  {
+    "place": "oh/cuyahoga-county",
+    "measure": "contract_size",
+    "category": "Cold Harbor Building (second buildings contract)",
+    "period": "2025",
+    "kind": "other",
+    "note": "The report lists this company twice under buildings, with a different contract amount each time."
+  }
+]

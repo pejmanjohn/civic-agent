@@ -1,6 +1,8 @@
 name: Check a contribution
 on:
-  pull_request:
+  # Runs our code from main for everybody, new people too, and waits for nobody's approval. The pull request is read as data and nothing it brings is run,
+  # so this needs no secret, no cache and no right to write. Code that a pull request does bring runs in code.yml.
+  pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
 
@@ -11,44 +13,27 @@ concurrency:
   group: check-${{ github.event.number }}
   cancel-in-progress: true
 
-env:
-  CF_TELEMETRY_DISABLED: "1"
-  ASTRO_TELEMETRY_DISABLED: "1"
-
 jobs:
-  review:
+  # The one check that main requires. No other job in this repository may have this name.
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-    outputs:
-      digest: ${{ steps.review.outputs.digest }}
-      pages: ${{ steps.review.outputs.pages }}
-      mcp: ${{ steps.review.outputs.mcp }}
-      engine: ${{ steps.review.outputs.engine }}
-      ci: ${{ steps.review.outputs.ci }}
-      base: ${{ steps.trusted.outputs.commit }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: trusted
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        id: trusted
         with:
           path: trusted
           ref: main
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          path: proposed
-          fetch-depth: 2
-          persist-credentials: false
       - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-      - id: review
-        working-directory: trusted
+      - name: Fetch what it changes, as data
+        run: python3 -I .github/ci/proposed.py
+      - name: Check it with the code from main
         env:
           CIVIC_BASE: HEAD
         run: |
-          if test ! -e .github/ci/contribution.py; then   # Only the pull request that brings this file. Take this out after it.
-            printf 'ci=yes\nengine=yes\npages=yes\nmcp=yes\n' >> "$GITHUB_OUTPUT"
-            echo '{}' > ../report.json
-            exit 0
-          fi
           python3 -I .github/ci/contribution.py
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always()
@@ -56,110 +41,4 @@ jobs:
           name: report-${{ github.run_attempt }}
           path: report.json
           if-no-files-found: error
-          retention-days: 7
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        if: steps.review.outputs.digest != ''
-        with:
-          name: inputs-${{ github.run_attempt }}
-          path: inputs/
-          if-no-files-found: error
-          retention-days: 1
-
-  extract:
-    needs: review
-    if: needs.review.outputs.digest != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    outputs:
-      digest: ${{ steps.run.outputs.digest }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: ${{ needs.review.outputs.base }}
-          persist-credentials: false
-          sparse-checkout: .github/ci
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
-        with:
-          name: inputs-${{ github.run_attempt }}
-          path: inputs
-      - id: run
-        run: python3 -I .github/ci/extract.py
-
-  checks:
-    name: checks
-    needs: [review, extract]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - name: Compare the regenerated files
-        env:
-          REVIEW: ${{ needs.review.result }}
-          EXTRACT: ${{ needs.extract.result }}
-          EXPECTED: ${{ needs.review.outputs.digest }}
-          ACTUAL: ${{ needs.extract.outputs.digest }}
-        run: |
-          test "$REVIEW" = success || { echo "See the contribution report for what to change."; exit 1; }
-          if test -n "$EXPECTED"; then
-            test "$EXTRACT" = success && test "$EXPECTED" = "$ACTUAL" || {
-              echo "Run extract.py in a clean source folder. Save the exact files it creates."
-              exit 1
-            }
-          fi
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        if: needs.review.outputs.ci == 'yes'
-        with:
-          persist-credentials: false
-      - if: needs.review.outputs.ci == 'yes'
-        run: python3 -m unittest discover -s .github/ci
-
-  pages:
-    name: Data, answers and website
-    needs: review
-    if: needs.review.outputs.pages == 'yes'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: "24"
-          package-manager-cache: false
-      - run: ./civic build
-      - if: needs.review.outputs.engine == 'yes'
-        env:
-          CIVIC_OFFLINE: "1"
-        run: |
-          python3 -m unittest discover -s engine/tests
-          python3 -m unittest discover -s registry
-          python3 -m unittest discover -s records
-      - working-directory: site
-        run: |
-          npm ci --no-audit --no-fund
-          npm run build
-          npm run check:data
-          npm run check:pace
-          npm run check:stories
-          npm run check:text
-
-  mcp:
-    name: MCP with sample data
-    needs: review
-    if: needs.review.outputs.mcp == 'yes'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: "24"
-          package-manager-cache: false
-      - working-directory: mcp
-        run: |
-          npm ci --no-audit --no-fund
-          npm run check
-          npm test
+          retention-days: 3

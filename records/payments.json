@@ -3,6 +3,7 @@
   "tab": "money",
   "order": 8,
   "name": "Who gets paid",
+  "line": "Contracts, bids and payments to companies and groups.",
   "question": "Which organizations received public money?",
   "opens": [
     "Which companies did {place} pay most?",

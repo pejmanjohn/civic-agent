@@ -1,0 +1,69 @@
+{
+  "title": "Who Cuyahoga County pays on its big contracts",
+  "publisher": "Cuyahoga County Fiscal Officer",
+  "url": "https://cuyahogacounty.gov/fiscal-officer/departments/general-accounting/financial-audit-reports",
+  "records": [
+    "payments"
+  ],
+  "covers": "Each company on the county's list of significant contracts with money left to pay on December 31, 2025. It shows what the contract is worth and what the county had paid on it by then.",
+  "leaves_out": "Finished contracts, smaller ones, and everyone else the county pays, such as its own workers. The report doesn't say how big a contract must be to count. The 2024 list is not here: its rows come to $469,500 less than its own total.",
+  "updates": "once a year",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "paid_so_far": {
+      "record": "payments",
+      "label": "Paid so far on each contract",
+      "unit": "usd",
+      "basis": "payment",
+      "topic": "general",
+      "lists": "payees",
+      "definition": "Everything paid from the start of the contract to December 31, 2025. It is not one year's payments. A company with two kinds of work has two rows."
+    },
+    "contract_size": {
+      "record": "payments",
+      "label": "What each contract is worth",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "topic": "general",
+      "lists": "payees",
+      "definition": "The full contract amount in the report on December 31, 2025, whether or not it has been paid yet."
+    }
+  },
+  "not_private": {
+    "C&K Industrial (sewers)": "C&K Industrial Services, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Fabrizi Recycling Inc. (sewers)": "Fabrizi Recycling, Inc is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "United Survey Inc. (sewers)": "United Survey, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Wade Trim Inc. (sewers)": "Wade Trim Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "C & S Engineers Inc. (airport)": "C & S Engineers, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Lakeland Electric (airport)": "Lakeland Electric Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Tri Mor Corporation (airport)": "Tri Mor Corp is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Anthony Allega Cement (roads and bridges)": "Anthony Allega Cement Contractor, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Carr Bros (roads and bridges)": "Carr Bros Inc is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "DLZ Ohio (roads and bridges)": "DLZ Ohio Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "HNTB Ohio (roads and bridges)": "HNTB Ohio, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Independence Excavating (roads and bridges)": "Independence Excavating, Inc is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Karvo Companies (roads and bridges)": "Karvo Companies, Inc. is on the county's own list of bidders for road work, RQ11147.",
+    "Michael Baker International (roads and bridges)": "Michael Baker International, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "MS Consultants (roads and bridges)": "ms consultants, inc is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Patrick Engineering (roads and bridges)": "Patrick Engineering is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Quality Control (roads and bridges)": "It names a service, not a person. Two companies on the county's list of registered contractors start with these words.",
+    "Ronyak Paving Inc. (roads and bridges)": "Ronyak Paving, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Sailing Inc. (roads and bridges)": "The report prints it as Sailing Incorporation, which is a company's legal form.",
+    "AT&T (technology)": "AT&T Corp is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Databank IMX (technology)": "DataBank IMX LLC is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "IT Federal Sales (technology)": "IT Federal Sales LLC is a federal contractor listed on USAspending.gov.",
+    "CEP Renewables (buildings)": "CEP Renewables LLC is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Cold Harbor Building (buildings)": "Cold Harbor Building Company is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Cold Harbor Building (second buildings contract)": "Cold Harbor Building Company is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "DS Architecture (buildings)": "DS Architecture, LLC is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Duct Fabricators (buildings)": "Duct Fabricators, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Hasenstab Architects (buildings)": "Hasenstab Architects, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "K2M Design (buildings)": "K2M Design, Inc is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Professional Service Industry (buildings)": "Professional Service Industries, Inc. (PSI) is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Quality Control Inspection (buildings)": "Quality Control Inspection, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Relocation Specialists (buildings)": "Relocation Specialists, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Richard L Bowen and Associates (buildings)": "Richard L. Bowen & Associates, Inc. is on the county Inspector General's list of registered contractors, December 17, 2026.",
+    "Sona Construction (buildings)": "SONA Construction, LLC is on the county Inspector General's list of registered contractors, December 17, 2026."
+  }
+}

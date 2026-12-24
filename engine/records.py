@@ -16,9 +16,9 @@ QUESTIONS = (
     ("What came of it?", RECORDS[8:12]),
 )
 NAMES = {
-    "officials": "People in office", "meetings": "Meetings", "laws": "Votes and laws", "elections": "Elections",
-    "budget": "Budget", "spending": "Spending", "taxes": "Taxes and debt", "payments": "Who gets paid",
-    "services": "Services", "results": "Results", "audits": "Audits", "lawsuits": "Claims and lawsuits",
+    "officials": "People in office", "meetings": "Meetings", "laws": "Votes, laws and rules", "elections": "Elections",
+    "budget": "Budget", "spending": "Spending and pay", "taxes": "Taxes, fees and debt", "payments": "Who gets paid",
+    "services": "Services", "results": "Results", "audits": "Audits", "lawsuits": "Courts and claims",
     "about": "About the place",
 }
 SMALL_DISTRICT = ("officials", "meetings", "spending", "taxes", "services", "audits")
