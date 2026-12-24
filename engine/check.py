@@ -861,6 +861,11 @@ class _Checker:
         if self.result.figures > 200 and not self.source.proof.get("replay"):
             self.look("replay", shown, None, f"There are {self.result.figures:,} figures, and proof.json has no \"replay\".",
                       "Say how to read the whole official file, so the checker can compare every number.")
+        if self.result.places > 1 and not self.source.proof.get("replay"):
+            left = len({k[0] for k in self.result.values} - {w.place for w in self.wants})
+            if left:
+                self.look("unproven", shown, None, f"Nothing here checks {left} of the {self.result.places:,} places, so two of them could be swapped and every total would still match.",
+                          'Add "replay", so the checker compares every place with the official file.')
         for doc_id, doc in self.documents.items():
             said = " ".join([str(doc.get("url", "")), doc_id] + [w.says for w in self.wants if w.doc == doc_id])
             approved = any(self.source.measures[w.measure].get("basis") == "enacted_budget" for w in self.wants if w.doc == doc_id)

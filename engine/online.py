@@ -74,8 +74,14 @@ def check(result: Result) -> dict:
                     # Each table is compared by itself and keeps its own rounding, so a second one can't replace or loosen the first.
                     name = str(spec["doc"]) if str(spec["doc"]) not in tables else f"{spec['doc']}, table {len(tables) + 1}"
                     tables[name], slack[name] = held, dict.fromkeys(held, proof.scale(spec.get("times", 1)))
+            elif spec.get("doc") not in docs:
+                say("fix", "replay", '"replay"', f'"replay" names the document "{spec.get("doc")}", which isn\'t in this file.', "Use the id of a document in this file.")
         if tables:
             _compare(tables, slack, result, say, evidence)
+            alone = result.figures - evidence["replayed"] - len(result.wants)
+            if alone > 0 and not s.id.startswith("us/"):
+                say("look", "replay-some", '"replay"', f"\"replay\" compared {evidence['replayed']:,} of {result.figures:,} figures. Only their totals and the printed ones listed here speak for the rest.",
+                    "Add the rest to replay, or check some by hand.")
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
             _entries(s, paths, say, evidence["entries"])
         _linked(s, docs, Path(folder), evidence)
@@ -426,6 +432,18 @@ def _ids(spec, s):
     return {**{k: v for k, v in found.items() if v}, **(spec.get("places") or {})}
 
 
+def _says_name(row, place):
+    """Does a row of the official file say this government's name? "Harris County ESD #15" says Emergency Services District 15."""
+    said = set(re.findall(r"[a-z]+|\d+", registry._short(registry.slug(row))))
+    for name in (place.name, place.id.rsplit("/", 1)[-1]) if place else ():
+        words = [w for w in re.findall(r"[a-z]+|\d+", registry._short(registry.slug(name))) if w not in ("and", "of", "the")]
+        initials = "".join(w[0] for w in words)
+        short = {n for t in said if 2 <= len(t) <= 5 and t.isalpha() for m in re.finditer(t, initials) for n in range(m.start(), m.end())}
+        if all(w in said or n in short or w in ("city", "town", "county", "school", "schools", "district", "independent", "co") for n, w in enumerate(words)):
+            return True
+    return False
+
+
 def _plain(name):
     return re.sub(r"^(city|town|village|county) of ", "", " ".join(re.sub(r"[^\w ]", " ", str(name).lower()).split()))
 
@@ -445,9 +463,9 @@ def _replay(spec, path, folder, result, say):
         except ValueError:
             say("fix", "replay", line, '"times" in "replay" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
             return
-        ids = _ids(spec, s)
+        ids, listed = _ids(spec, s), spec.get("places") or {}
         theirs, unknown, rows = {}, set(), 0
-        labels, strange = {}, set()
+        labels, strange, by_hand = {}, set(), set()
         for row in documents.table(path, spec):
             if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
                 continue
@@ -462,7 +480,10 @@ def _replay(spec, path, folder, result, say):
             place = ids.get(_plain(said) if spec.get("matches") == "name" else said) or ids.get(said)
             label = _squeeze(" ".join(v for k, v in row.items() if k and str(v).strip() != said and re.search("[A-Za-z]", str(v))))
             labels.setdefault(label, {})[said] = place
-            if place not in (None, "us") and label and registry.short_name(registry.place(place).name)[:4] not in registry.short_name(label):
+            if said in listed or _plain(said) in listed:
+                if place not in (None, "us") and re.search("[A-Za-z]{2}", row[""]) and not _says_name(row[""], registry.place(place)):
+                    by_hand.add((place, label or _squeeze(said)))
+            elif place not in (None, "us") and label and registry.short_name(registry.place(place).name)[:4] not in registry.short_name(label):
                 strange.add((place, label))
             if not place:
                 unknown.add(said)
@@ -488,7 +509,8 @@ def _replay(spec, path, folder, result, say):
     if twice and len(twice) <= max(3, len(labels) / 10):
         say("look", "replay-twice", line, f"The official file lists {len(twice):,} name{'s' * (len(twice) != 1)} more than once, and only some are matched here: "
             + ", ".join(f"{label[:60]} ({', '.join(sorted(held)[:3])}{', …' * (len(held) > 3)})" for label, held in twice[:6]) + ".", "Make sure each is matched to the right government. If you can't tell, leave it out.")
-    if strange and len(strange) < sum(len(h) for h in labels.values()) / 4:
+    strange = by_hand | (strange if len(strange) < sum(len(h) for h in labels.values()) / 4 else set())
+    if strange:
         say("look", "replay-names", line, f"{len(strange):,} row{'s are' if len(strange) != 1 else ' is'} matched to a government whose name isn't in the row, such as "
             + ", ".join(f"\"{label[:40]}\" to {place}" for place, label in sorted(strange)[:3]) + ".", "Look at each of these.")
     if unknown:
