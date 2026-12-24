@@ -139,8 +139,9 @@ function figureKey({ government_id, measure_id, period_type, period, category }:
   return { government_id, measure_id, period_type, period, category };
 }
 
-// Words in place names that questions also use for other things. "Do school bonds pass?" has not named White Pass School District.
-const ordinary = new Set(["school", "district", "county", "city", "town", "pass"]);
+// Words in place names that questions also use for other things. "Do school bonds pass?" has not named White Pass School District,
+// and "Where does the health care money go?" has not named Vashon Health Care District.
+const ordinary = new Set("school district county city town pass health care long term federal".split(" "));
 
 const filler = new Set(
   "a an the by to and on in of for how much many what which is with last did does was who are do has from show me work get per resident capita year years annual most top biggest largest department total cost costs spending budget washington state wa city county district school payments payment pay paid vendor vendors contracts contractors agency agencies checkbook s".split(

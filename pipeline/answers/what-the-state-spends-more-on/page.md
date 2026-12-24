@@ -304,6 +304,7 @@ Four quick questions. Every answer is on this page.
 - who-the-state-pays-most
 - why-road-projects-cost-more
 - why-washington-has-a-deficit
+- why-state-health-costs-are-rising
 - state-budget-what-it-pays-for
 - homelessness-spending
 

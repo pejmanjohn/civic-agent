@@ -1,0 +1,26 @@
+[
+  {
+    "basis": "filed_actual",
+    "definition": "Fiscal WA Expenditure History by Agency, Total Budgeted (TOT-B). Includes federal money and other accounts. Leaves out the cost of running the Health Care Authority.",
+    "id": "health_all_money",
+    "label": "Health and long-term care spending, all money",
+    "source_id": "health_raises",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "Our rough estimate, for one year. State money from the main accounts. It uses 25 amounts that the final 2023-25 budget law, chapter 424, Laws of 2025, sets for the year ending June 2025, and 121 changes of at least $4 million picked from the Legislative Budget Notes from 2019 to 2025, each divided by the months it covered. Some include bonuses, other costs, gradual openings or one-time changes. These are amounts set aside, not spending. They overlap with growth in the number of people.",
+    "id": "health_added",
+    "label": "Raises and new services in one year's budget, added since 2019",
+    "source_id": "health_raises",
+    "unit": "usd"
+  },
+  {
+    "basis": "enacted_budget",
+    "definition": "From the same lines. Coverage for some immigrants, Olympic Heritage, recovery navigators, state hospital beds and crisis teams are what the final law set aside for the year ending June 2025. More paid hours of home care is the yearly average in the 2021-23 budget. Letting people in home care keep more income is the year ending June 2023.",
+    "id": "health_programs",
+    "label": "What some new or bigger health programs were budgeted for a year",
+    "source_id": "health_raises",
+    "unit": "usd"
+  }
+]

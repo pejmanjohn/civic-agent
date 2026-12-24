@@ -464,6 +464,7 @@ Six quick questions. Every answer is on this page.
 - why-road-projects-cost-more
 - what-tax-breaks-cost
 - what-the-state-spends-more-on
+- why-state-health-costs-are-rising
 - state-budget-what-it-pays-for
 
 ## Dates and other fixed labels
