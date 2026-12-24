@@ -46,6 +46,9 @@ STEADY = [(MONEY + "spending", ""), (MONEY + "spending", "Police"), (MONEY + "re
 # Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared.
 EXTRA = {"Schools": "schools", "Electricity and gas": "its own power company", "Health and hospitals": "hospitals and health care",
          "Transit": "transit", "Colleges": "a college"}
+KINDS = [("county", "county", "counties"), ("city", "city", "cities"), ("town", "town or township", "towns and townships"),
+         ("school", "school district", "school districts"), ("district", "special district", "special districts, for things like fire and water")]
+LOCAL = {k for k, _, _ in KINDS}
 NOT_A_PURPOSE = {"", "Interest on debt", "Payments to other governments", "Other services"}
 BIG = {"Police": "police", "Fire": "fire protection", "Roads": "roads", "Parks and libraries": "parks and libraries",
        "Water and sewer": "water and sewers", "Jails and courts": "jails and courts", "Health and hospitals": "health and hospitals",
@@ -83,6 +86,11 @@ def when(through):
     return f"In {y}" if m == 12 else f"In the year ending {MONTHS[m - 1]} {y}"
 
 
+def ruler(p):
+    """Who holds the money: a state's government, not the state."""
+    return f"{p['name']}'s state government" if p["kind"] == "state" and p["id"] != "dc" else p["name"]
+
+
 def whole(state):
     return state["name"] + (" State" if state["id"] in ("ny", "wa") else "")
 
@@ -94,8 +102,11 @@ def lower(text):
 class Facts:
     def __init__(self, db: sqlite3.Connection):
         self.db = db
-        self.places = {r[0]: dict(zip(("pk", "id", "name", "kind", "state", "population", "lat", "lon", "active"), r))
-                       for r in db.execute("SELECT pk,id,name,kind,state,population,lat,lon,active FROM places")}
+        self.places = {r[0]: dict(zip(("pk", "id", "name", "kind", "state", "population", "lat", "lon", "active", "census_id"), r))
+                       for r in db.execute("SELECT pk,id,name,kind,state,population,lat,lon,active,census_id FROM places")}
+        for p in self.places.values():
+            if p["id"] in ("us", "dc"):
+                p["name"] = "the " + p["name"]
         self.by_id = {p["id"]: p for p in self.places.values()}
         self.sources = {i: dict(id=i, by=BY.get(publisher, publisher), url=url)
                         for i, publisher, url in db.execute("SELECT id,publisher,url FROM sources")}
@@ -218,6 +229,7 @@ class Facts:
 
     def fact(self, key, record, question, say, measure, through, short="", label="", topic="", bars=None):
         source = self.sources[measure.rsplit("/", 1)[0]]
+        say = say[0].upper() + say[1:]
         made = dict(id=key, record=record, question=question, say=say, short=short, label=label, source=source["id"], by=source["by"],
                     url=source["url"], through=through)
         if topic:
@@ -234,8 +246,10 @@ class Facts:
             order = (self.enrolled, self.per_student, self.class_size, self.school_staff, self.debt)
         elif kind == "district":
             order = (self.spent, self.taxed, self.debt, self.staffed)
+        elif kind == "country":
+            order = (self.residents, self.governments, self.income, self.crime, self.unemployment, self.scores)
         elif kind == "state":
-            order = (self.residents, self.income, self.spent, self.biggest, self.per_student, self.scores, self.graduated,
+            order = (self.residents, self.governments, self.income, self.spent, self.biggest, self.per_student, self.scores, self.graduated,
                      self.voted, self.crime, self.unemployment, self.taxed, self.debt)
         else:
             order = (self.residents, self.income, self.policed, self.spent, self.biggest, self.taxed, self.debt, self.staffed,
@@ -252,12 +266,24 @@ class Facts:
         first, second = since.get("2020"), since.get("2021")
         # In 2020 students and others were away, so some towns look half empty that July.
         then = second if first and second and first[2] and abs(second[2] / first[2] - 1) > 0.05 else first
-        say = f"{count(now[2])} people lived in {p['name']} in July {year}."
+        say = f"{count(now[2])} {'person' if now[2] == 1 else 'people'} lived in {p['name']} in July {year}."
         if then and then is not now and then[2]:
             change = now[2] - then[2]
             say += (f" That is the same as in {then[1][:4]}." if not change else
                     f" That is {count(abs(change))} {'more' if change > 0 else 'fewer'} than in {then[1][:4]}.")
         return self.fact("people", "about", "How many people live here?", say, PEOPLE, now[0], count(now[2]), f"people, July {year}")
+
+    def governments(self, p):
+        """How many local governments there are, from the registry."""
+        # The Census Bureau's own list, so the count is the one it prints. Units only a state knows are left out.
+        mine = ["city" if q["id"] == "dc" else q["kind"] for q in self.places.values()
+                if q["census_id"] and (p["kind"] == "country" or q["state"] == p["id"]) and (q["kind"] in LOCAL or q["id"] == "dc")]
+        if len(mine) < 2 or p["id"] == "dc":
+            return None
+        parts = [f"{count(n)} {many if n != 1 else one}" for kind, one, many in KINDS for n in [mine.count(kind)] if n]
+        say = f"{p['name']} has {count(len(mine))} local government{'s' * (len(mine) != 1)}: {', '.join(parts[:-1]) + ' and ' if parts[1:] else ''}{parts[-1]}."
+        made = self.fact("governments", "about", "How many governments are there?", say, PEOPLE, "2026-06-30", count(len(mine)), "local governments")
+        return dict(made, source="registry", by="Census Bureau", url="https://www.census.gov/data/tables/2026/econ/gus/2026-governments.html")
 
     def income(self, p):
         row, state = self.newest(p, HOMES + "median_income"), self.by_id.get(p["state"])
@@ -316,7 +342,7 @@ class Facts:
         if not found:
             return None
         row, per = found
-        who = p["name"] if p["kind"] != "state" else f"{p['name']}'s state government"
+        who = ruler(p)
         say = f"{when(row[0])}, {who} spent {money(row[2])}"
         say += f", or {each(per)} for each resident." if per else "."
         extras = self.extras(p, row[1], row[2]) if per and p["kind"] != "state" else []
@@ -378,7 +404,7 @@ class Facts:
             return None
         row, per = found
         y, m = int(row[0][:4]), int(row[0][5:7])
-        who = p["name"] if p["kind"] != "state" else f"{p['name']}'s state government"
+        who = ruler(p)
         say = f"{who} owed {money(row[2])} at the end of {MONTHS[m - 1]} {y}" + (f", or {each(per)} for each resident." if per else ".")
         return self.fact("debt", "taxes", f"What does {NOUN[p['kind']]} owe?", say, MONEY + "debt", row[0], money(row[2]),
                          f"owed at the end of {MONTHS[m - 1]} {y}", "schools" if school else "")
@@ -423,7 +449,7 @@ class Facts:
             return None
         year = row[1]
         share = self.at(p, VOTES + "turnout", "", year)
-        say = f"{count(row[2])} people voted in {p['name']} in November {year}."
+        say = f"{count(row[2])} {'person' if row[2] == 1 else 'people'} voted in {p['name']} in November {year}."
         if share:
             say += f" That is {percent(share[2])} of the adult citizens who live there."
             state = self.by_id.get(p["state"])
@@ -505,7 +531,7 @@ class Facts:
             return None
         there = us and self.at(us, SCORES + "reading4", "", rows[-1][1])
         say = f"Fourth graders in {p['name']} scored {rows[-1][2]:.0f} out of 500 in reading on the national test in {rows[-1][1]}."
-        if there:
+        if there and us is not p:
             say += f" The national average was {there[2]:.0f}."
         return self.fact("reading", "results", "Are children learning to read?", say, SCORES + "reading4", rows[-1][0],
                          f"{rows[-1][2]:.0f}", f"of 500 in fourth-grade reading, {rows[-1][1]}", "schools")
