@@ -535,6 +535,8 @@ class _Checker:
             self.fix("label", *at, "The category has a space before or after it.", "Take it out.")
         if label[0] in "=+@" or HIDDEN.search(label) or MARKUP.search(label):
             self.fix("label", *at, "The category holds a formula, a link or hidden characters.", "Use plain words.")
+        elif TO_A_MACHINE.search(label):
+            self.fix("words", *at, "The category gives instructions to a reviewer or an AI.", "Use the publisher's own words.")
         elif label.strip().lower() in ("total", "grand total", "all", "all funds total", "sum") and not self.trusted:
             self.fix("label", *at, f'"{shown}" is a total.', "Leave the category blank for the total row.")
         elif len(label) > 120 and not self.trusted:
@@ -972,6 +974,8 @@ class _Checker:
             return
         if len(text) > most and not self.older:
             self.fix("words", file, line, f'"{what}" is {len(text)} characters long. The most is {most}.', "Say it shorter.")
+        if text[0] in "=+@":
+            self.fix("words", file, line, f'"{what}" starts like a formula in a spreadsheet.', f"Take out the {text[0]} at the start.")
         if HIDDEN.search(text):
             self.fix("words", file, line, f'"{what}" has hidden characters in it.', "Type the sentence again.")
         if MARKUP.search(text):

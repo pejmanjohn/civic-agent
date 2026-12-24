@@ -120,9 +120,11 @@ def card(folder):
     if data["cleared_names"]:
         warnings.insert(0, "Check the names the contributor cleared in source.json.")
     if (folder / "extract.py").exists():
-        warnings.append("Read extract.py before merging. It can contact other websites.")
+        warnings.insert(0, "Read extract.py before merging. It can contact other websites.")
     words = [[key[:80], text[:500]] for key, text in data["words"]]
-    if len(words) > 40 or len(data["changes"]) > 10 or len(data["official"]) > 6 or len(data["totals"]) > 6:
+    held = source.read(folder, figures=False)
+    hidden = held.entries and len(held.entries) + len(held.proof.get("checks") or []) > len(data["samples"])
+    if len(words) > 40 or hidden or len(warnings) > 9 or len(data["changes"]) > 10 or len(data["official"]) > 6 or len(data["totals"]) > 6:
         warnings.insert(0, "This report is shortened. Check the full changes in the folder.")
     samples = []
     for row in data["samples"]:

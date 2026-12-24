@@ -1,6 +1,8 @@
 """What a reviewer reads: what only a person can judge comes first."""
 from __future__ import annotations
 
+import textwrap
+
 from engine import check, entries, national, online, proof, records, registry, show, source
 
 
@@ -27,8 +29,8 @@ def data(result, evidence: dict | None) -> dict:
         "publisher": s.meta.get("publisher", ""), "url": s.meta.get("url", ""),
         "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": " ".join(filter(None, (d.get("official"), d.get("official_url")))), "approved_by": " ".join(filter(None, (d.get("approved_by"), d.get("approved_url")))),
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
-        "totals": totals, "samples": samples[:10], "entries": items[:10], "words": _words(s), "cleared_names": len(s.meta.get("not_private") or {}),
-        "warnings": [f"{f.where}: {f.says}" for f in result.looks], "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
+        "totals": totals, "samples": samples[:10], "entries": items[:10], "words": _words(s, result), "cleared_names": len(s.meta.get("not_private") or {}),
+        "warnings": [f"{f.where}: {f.says}" for f in sorted(result.looks, key=lambda f: f.rule in ("words", "sides", "zeros", "gap", "year-ends"))], "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
         "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
     }
 
@@ -95,12 +97,13 @@ def _change(change, unit):
     return f"{place}, {measure}, {category or 'total'}, {period}: {proof.money(change['was'], unit)} -> {now}. {change['reason'] or 'No reason given.'}"
 
 
-def _words(s):
-    said = [(f, s.meta[f]) for f in ("title", "covers", "leaves_out", "updates", "beside", "none") if s.meta.get(f)]
+def _words(s, result):
+    said = [(f, s.meta[f]) for f in ("title", "covers", "leaves_out", "updates", "beside", "none", "license") if s.meta.get(f)]
     for name, m in s.measures.items():
         said += [(f"{name}, {part}", m[part]) for part in ("label", "definition") if m.get(part)]
     said += [("note", n["note"]) for n in s.notes if isinstance(n, dict) and n.get("note")]
     said += [("correction", c["reason"]) for c in s.corrections if c["reason"]]
+    said += [("categories", line) for line in textwrap.wrap("; ".join(dict.fromkeys(k[2] for k in result.values if k[2])), 480)]
     return [[where, str(text)] for where, text in said]
 
 
