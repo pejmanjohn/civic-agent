@@ -169,12 +169,19 @@ class Commands(Case):
         path.write_bytes(b"\xd0\xcf\x11\xe0" + b"x" * 99)
         self.assertIn("Look for the same table as .xlsx, CSV or PDF first", self.run_civic("fingerprint", str(path)))
 
-    def test_show_names_open_work_and_forgets_quiet_drafts(self):
-        pull = {"number": 7, "draft": True, "user": {"login": "sam"}, "head": {"ref": "add/id/boise/budget"}, "updated_at": "2020-01-01T00:00:00Z"}
-        for days, words in (("2020-01-01T00:00:00Z", "It has been quiet for a week"), ("2999-01-01T00:00:00Z", "Being worked on: id/boise/budget, by sam")):
+    def test_show_names_open_work_from_the_live_file(self):
+        item = {"id": "id/boise/budget", "step": "sent", "since": "2026-12-20T00:00:00Z", "pull": 7}
+        live = lambda *items: json.dumps({"now": list(items)}).encode()
+        for address, items, words in (("https://civic.sh/live.json", [item], "Being worked on: id/boise/budget, by somebody"), ("https://civic.sh/live.json", [{**item, "pull": None, "step": "held"}], "https://civic.sh/id/boise"),
+                                      (github.LIVE[1], [item], f"https://github.com/{github.REPO}/pull/7"), ("https://civic.sh/live.json", [{**item, "id": "id/boise/$(curl x)"}, {"id": 5}, None], "Nobody has open work")):
             github.pulls.cache_clear()
-            with mock.patch.object(github, "_get", lambda path: [{**pull, "updated_at": days}, {**pull, "head": {"ref": "add/$(curl x)"}}]):
+            self.web = {address: live(*items)}
+            with mock.patch.dict(os.environ):
+                del os.environ["CIVIC_OFFLINE"]
                 self.assertIn(words, self.run_civic("show", "id/boise"))
+        github.pulls.cache_clear()
+        with mock.patch.object(github, "_json", return_value={"now": [{**item, "step": "ready"}, {**item, "id": "id/nampa/budget", "pull": 8}]}):
+            self.assertEqual(github.second_looks(), {7})
         github.pulls.cache_clear()
 
     def test_new_then_fill_in_then_check(self):
