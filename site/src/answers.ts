@@ -187,7 +187,7 @@ export const choices: Record<string, Choices> = {
     },
   },
   'where-property-tax-goes': {
-    key: ['schools'], quick: 'Mostly to schools. They get {cents} cents of every dollar.',
+    key: ['schools'], quick: 'They get {cents} cents of every dollar.',
     bar: (a) => fromChart(a, 'shares', 0, `The width of this page is **${f(a, 'bill').display}**, the average ${f(a, 'bill').period} property tax bill on a home valued at $500,000. The part for schools is blue.`),
   },
   'city-spending-per-resident': {

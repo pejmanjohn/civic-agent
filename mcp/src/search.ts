@@ -139,6 +139,9 @@ function figureKey({ government_id, measure_id, period_type, period, category }:
   return { government_id, measure_id, period_type, period, category };
 }
 
+// Words in place names that questions also use for other things. "Do school bonds pass?" has not named White Pass School District.
+const ordinary = new Set(["school", "district", "county", "city", "town", "pass"]);
+
 const filler = new Set(
   "a an the by to and on in of for how much many what which is with last did does was who are do has from show me work get per resident capita year years annual most top biggest largest department total cost costs spending budget washington state wa city county district school payments payment pay paid vendor vendors contracts contractors agency agencies checkbook s".split(
     " ",
@@ -337,7 +340,8 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
     db.prepare("SELECT fiscal_year FROM payment_periods ORDER BY 1 DESC LIMIT 30"),
     db.prepare("SELECT summary FROM answers ORDER BY slug"),
   ]);
-  if (has("levy", "bond") && /fail|lost|reject|defeat|vot|pass/i.test(query)) {
+  const page = answerTopic(query.toLowerCase());
+  if (!page && has("levy", "bond") && /fail|lost|reject|defeat|vot|pass/i.test(query)) {
     return {
       unmatched: [],
       coverage:
@@ -353,9 +357,9 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
   const places = JSON.parse((gov.results[0] as { places: string }).places) as Gov[];
   const locations = government(places, terms, school).filter(
     ({ item }) =>
-      (!broad && !answerTopic(query.toLowerCase())) ||
+      (!broad && !page) ||
       item.kind === "state" ||
-      words(item.name).some((w) => w.length > 2 && !filler.has(w) && terms.includes(w)),
+      words(item.name).some((w) => w.length > 2 && !filler.has(w) && !ordinary.has(w) && terms.includes(w)),
   );
   const local = !!locations[0] && locations[0].item.kind !== "state";
   const subject = topic(query, local);
@@ -378,7 +382,7 @@ export async function findData(db: D1Database, query: string): Promise<Result> {
       "vendor",
     );
   const names = terms.filter((t) => !filler.has(t));
-  if (has("oregon", "california", "idaho") && !pay && !has("health", "university", "univ", "inc", "llc"))
+  if (!page && has("oregon", "california", "idaho") && !pay && !has("health", "university", "univ", "inc", "llc"))
     return { coverage: scope, vendor_privacy: privacy, unmatched: names };
   const agencyMatches = code
     ? (agency.results as Agency[]).filter((a) => a.code === code)

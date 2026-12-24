@@ -1,6 +1,6 @@
 /* "Your place" blocks the site makes from build/site, for answers whose data file has none.
    The answer files can carry their own blocks in `places`, in the same shape. */
-import { answer, cities, load, type Answer } from './data.ts';
+import { cities, load, type Answer } from './data.ts';
 import { exact, list, words } from './lib/format.ts';
 import { countySlug, type PlaceBlock, type PlaceRow } from './lib/place.ts';
 
@@ -46,23 +46,8 @@ function schoolSpending(): PlaceBlock {
   };
 }
 
-function propertyTax(): PlaceBlock {
-  const a = answer('where-property-tax-goes'), points = a.charts.counties.series[0].points, year = a.figures.schools.period, state = a.figures.schools;
-  return {
-    id: 'where-property-tax-goes', question: 'How much of the property tax in {place} goes to schools?', start: 'king-county',
-    chart: { ...a.charts.counties, kind: 'map', noun: 'County', series_name: 'Share for schools', title: `Share of property tax that goes to schools in each county, ${year}` },
-    rows: points.map((p): PlaceRow => {
-      const mine = words(p.value, 'percent'), more = p.value - state.value;
-      return {
-        id: countySlug(p.label), kind: 'county', name: `${p.label} County`, county: countySlug(p.label), link: `/places/${countySlug(p.label)}`, value: p.value,
-        say: `**${mine}** in ${year}. ${mine === state.display ? 'That matches the state as a whole.' : `The figure for the whole state is ${state.display}, so schools get a ${more > 0 ? 'larger' : 'smaller'} share here.`}`,
-      };
-    }),
-  };
-}
-
 const MADE: Record<string, () => PlaceBlock> = {
-  'city-spending-per-resident': citySpending, 'school-spending-per-student': schoolSpending, 'where-property-tax-goes': propertyTax,
+  'city-spending-per-resident': citySpending, 'school-spending-per-student': schoolSpending,
 };
 const cache = new Map<string, PlaceBlock>();
 

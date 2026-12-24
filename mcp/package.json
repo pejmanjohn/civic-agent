@@ -12,6 +12,7 @@
     "deploy": "PUBLIC_MONEY_LIVE=1 cf deploy",
     "test:real": "node --test test/real.mjs",
     "test:answers": "node --test test/answers-real.mjs",
+    "test:everyday": "node --test test/everyday-real.mjs",
     "test:expanded": "node --test test/expanded-real.mjs",
     "test:links": "node test/links.mjs",
     "test:questions": "node test/questions.mjs",
