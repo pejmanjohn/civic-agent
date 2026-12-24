@@ -1,26 +1,77 @@
 # civic.sh: the website
 
-Static Astro site. It reads `../build/site` and makes plain pages. Every page is complete without JavaScript. Small scripts add search, exact values on charts, and copy buttons.
+Static Astro site for every government in the United States. It reads what `./civic build` leaves in `../build`: `us.db` for the country, `cards/` for each place, and `site/` for Washington's answers. Every page is complete without JavaScript. Small scripts add search, exact values on charts, and copy buttons.
 
 ```sh
 npm ci
 npm run dev            # http://localhost:4321
 npm run build          # type check, then dist/
 npm run serve          # dist/ as Cloudflare will serve it, on 4321
-npm run check:data     # our number words match the pipeline's
+npm run check:data     # our number words match the engine's
 npm run check:pace     # the keep-up arithmetic, the rules every chart shares, and that every mark is drawn to scale
 npm run check:stories  # every slide of every story: words that fit, marks drawn to scale, blocks that carry over
 npm run check:text     # every built page: broken links, unfilled figures, long dashes, bad data, one h1, under 150 KB
+npm run check:places   # opens 1,500 places at random and the hard cases, the way a visitor would. Needs npm run serve.
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
 npm run check:pickers  # every blank in a question: opens, picks, types and leaves. Needs agent-browser and npm run serve.
+npm run check:paths    # what people come to do: find a town, copy the words, change states, report a number. Needs agent-browser and npm run serve.
 DESIGN=1 npm run build:fast   # also makes /design (every component) and /design-deep (a long answer)
 ```
 
-`DIST` points `serve`, `check:text` and `check:layout` at another folder. `SITE_DATA` points the build at other data. Two builds in this folder at the same time break each other, so copy the folder first.
+`DIST` points `serve`, `check:text` and `check:layout` at another folder. `SITE_DATA`, `US_DB` and `CIVIC_PLACES` point the build at other data. Two builds in this folder at the same time break each other, so copy the folder first.
 
-If a file in `build/site` is missing, run `python3 pipeline/answers.py && python3 pipeline/export_site.py` from the repo root. The site's name, address, navigation and the address of the code are in `site.config.ts` and nowhere else.
+If a file in `build/site` is missing, run `./civic build wa` from the repo root. The site's name, address, navigation and the address of the code are in `site.config.ts` and nowhere else.
 
 The build stops with a list of what to fix when `src/answers.ts` names a figure, chart or answer that is gone, and when a source has no description in `src/lib/source-words.ts`.
+
+## The country
+
+**Every government is a light.** A place is on when it has at least one loaded record of its own. National figures never turn a light on.
+
+| | |
+|---|---|
+| Night page | A place with nothing of its own. The body has the class `night` |
+| Day page | A place with records |
+| Lamp yellow (`--lamp`) | A light that is on, or a square that is filled. Nothing else is this color |
+| A square | One of the twelve records in `records/`. Filled, it holds its newest number, its newest entry, or an answer. Empty, it asks a question |
+
+**Which pages are built and which are drawn on request**
+
+| Address | Made by |
+|---|---|
+| `/` `/us` `/tribes` `/build` `/records/…` `/about` `/ask` | Built |
+| `/<state>`, all 56 | `src/pages/[state].astro`, built |
+| `/wa/…` | Built. Cities, counties, schools and districts have pages of their own, with the squares in `Squares.astro` |
+| A place with its own folder in `places/` | `src/pages/[state]/[...place].astro`, built |
+| A source, at the address of its folder | `src/pages/[...source].astro`, and `src/pages/wa/[...source].astro` for Washington |
+| Every other place, about 90,000 | The Worker fills `/_place` when somebody opens it, with `view()` and `slots()` from `src/country/` |
+
+`npm run serve` does what the Worker does, through `scripts/place.mjs`.
+
+**In `src/country/`**
+
+| File | |
+|---|---|
+| `db.ts` | Reads `us.db` while building. Not for the Worker |
+| `map.ts` `geo.ts` | Draw the points of the country and one upright map per state. The first few lights in a state are drawn larger, so one new place can be seen |
+| `near.ts` | For each place, the nearest one with records and what it can say. Written to `/near/<state>.json` |
+| `view.ts` | Everything one page needs. Runs in the build and in the Worker |
+| `slots.ts` | The parts of a place's page as HTML. Runs in both |
+| `lit.ts` | The second line over the map, worked out from what is on |
+| `where.ts` | The trail in the header, worked out from the address |
+| `sources.ts` | Reads the folders in `places/` for source pages |
+
+`slots.ts` and `view.ts` must never import Node, Astro or a database.
+
+**Things that must stay true**
+
+- "The lights stop at the river" is only said when they do: a lit place within 25 miles across the line, and none on this side within 60.
+- A lit square never shows the question of an empty one.
+- A place that isn't on the registry's map gets no pin. A special district's point sits somewhere in its county, and the home page says so.
+- Style names in `country.css` are global. The charts use short names too, so check for a clash before adding one.
+- Astro ignores `set:html` inside a spread. Write it out.
+
+`src/lib/pictures.ts` draws the pictures people see when an address is pasted into a message.
 
 ## Add a page
 
@@ -32,7 +83,7 @@ import Chart from '../components/Chart.astro';
 import { load } from '../data.ts';
 const place = load<Place>('places/spokane.json');
 ---
-<Page title="Spokane" path="/places/spokane" description="One sentence with a number." bar={bar}>
+<Page title="Spokane" path="/wa/spokane" description="One sentence with a number." bar={bar}>
   <div class="wrap"><QA as="h1" size="big" question="What does Spokane spend?" answer={[{ text: money, n: true }, { text: ' in 2024.' }]} /></div>
   <div class="wrap stories">
     <article class="story s7">…</article>
@@ -41,7 +92,7 @@ const place = load<Place>('places/spokane.json');
 </Page>
 ```
 
-Use one `h1`. Links have no `.html` and no slash at the end. Search and the sitemap pick pages up by themselves. When a page is replaced, add its old address to `public/_redirects`. The routes other parts link to are `/places/<slug>`, `/schools/<code>`, `/districts/<mcag>`, `/payments/<slug>`, `/sources/<id>`, `/state`, `/compare` and `/use-your-ai`.
+Use one `h1`. Links have no `.html` and no slash at the end. Search and the sitemap pick pages up by themselves. An address is the place's id from the registry. The header works out its own trail from it.
 
 ## Components, in `src/components`
 
@@ -74,7 +125,7 @@ Classes that need no component: `wrap`, `field` (darker band), `stories` with `s
 
 ## Charts
 
-A chart is data: `{ kind, title, unit, series: [{ name, points: [{ label, value }] }], source_ids, note }`. This is the shape in `pipeline/answers.py`. Points can also have `highlight`, `partial`, `note`, `link`, `sub` and `more` (extra tooltip lines). `src/charts/types.ts` lists every field.
+A chart is data: `{ kind, title, unit, series: [{ name, points: [{ label, value }] }], source_ids, note }`. This is the shape in `engine/answers.py`. Points can also have `highlight`, `partial`, `note`, `link`, `sub` and `more` (extra tooltip lines). `src/charts/types.ts` lists every field.
 
 Three things work the same on every chart over time:
 
@@ -140,7 +191,7 @@ The arithmetic is in `src/charts/pace-math.ts`. Made-up numbers for the gallery 
 
 A text can have `notes: [{ at, text }]`, from the `^` lines in `page.md`. On a wide screen a note sits beside its paragraph, or under the chart when the paragraph has one next to it. On a phone a small mark opens it at the foot of the screen. That is the browser's own popover, so it needs no script. An item in `outside` with a `section` is listed in that section, behind "Documents behind this part". Two or more paragraphs in a row that open with a date and a colon become a list of dates.
 
-Text can link to another page of the site with `[the words](/answers/slug)`. Only addresses on this site work. Pages elsewhere go in `outside`.
+Text can link to another page of the site with `[the words](/wa/answers/slug)`. Only addresses on this site work. Pages elsewhere go in `outside`.
 
 ## Changing what the site does with an answer
 
@@ -153,7 +204,7 @@ Text can link to another page of the site with `[the words](/answers/slug)`. Onl
 
 ## Stories
 
-`/stories/<slug>` tells an answer in slides. The words are in `pipeline/answers/<slug>/story.md`, and [stories.md](../docs/public-money/stories.md) says how to write one.
+`/stories/<slug>` tells an answer in slides. The words are in `places/wa/stories/<slug>/story.md`, and [stories.md](../docs/public-money/stories.md) says how to write one.
 
 - `src/stories/draw.ts` draws each kind of slide at rest, on a sheet 1080 by 1920. `board.ts` sets the type and stops the build when words don't fit.
 - `src/scripts/story.ts` plays them. A block marked `lands` starts where the block named in `From:` was on the slide before.
@@ -169,7 +220,7 @@ A `PlaceBlock` (`src/lib/place.ts`) is a question with `{place}` in it, a chart,
 
 `src/scripts/remember.ts` keeps one city, one county and one school district in the reader's browser, and which kind was picked last. Call `remember({ id, kind, county })` when someone picks a place, and `kindsOf(saved())` to open on the right one.
 
-The town of Index is at `/places/town-of-index`, because a page called `index` would answer for the whole folder. `src/data.ts` renames it as the data is read.
+The town of Index is at `/wa/index`, and its schools at `/wa/schools/index`. A file called `index.html` answers for its whole folder on most hosts, so the Worker and `scripts/serve.mjs` look for it by name.
 
 ## Sources
 
@@ -178,7 +229,7 @@ Every link to a source uses the address in `sources()` from `src/data.ts`. When 
 ## Numbers
 
 - Never type a number into a page. Use `load()` and the `display` strings in the data.
-- For a number you work out, use `words()` ("$6.0 billion"), `short()` ("$6.0B") or `exact()` from `src/lib/format.ts`. They follow the pipeline's rounding.
+- For a number you work out, use `words()` ("$6.0 billion"), `short()` ("$6.0B") or `exact()` from `src/lib/format.ts`. They follow the engine's rounding.
 - An answer with no entry in `src/answers.ts` still works: its first figure is blue and it has no bar.
 - Years such as 2025-26 and amounts such as $6.0 billion never break across lines. `src/middleware.ts` does that for every page.
 

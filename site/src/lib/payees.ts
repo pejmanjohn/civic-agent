@@ -13,7 +13,7 @@ export function payeeStory(rows: PayeeRow[], total: number, name: string): { cha
     answer: [{ text: words(rows[i][2]), n: true }, { text: ` last fiscal year. That is ${share(rows[i][2])} of all the payments in its checkbook.` }],
     chart: {
       kind: 'bars', unit: 'usd', noun: 'Recipient', title: i < size ? 'The largest recipients' : `The five largest recipients, and ${name} with its neighbors in size`,
-      series: [{ name: 'Payments', points: shown.map((r) => ({ label: r[0], value: r[2], highlight: r[0] === name, link: r[1] ? `/payments/${r[1]}` : '', more: [`${share(r[2])} of all payments`] })) }],
+      series: [{ name: 'Payments', points: shown.map((r) => ({ label: r[0], value: r[2], highlight: r[0] === name, link: r[1] ? `/wa/payments/${r[1]}` : '', more: [`${share(r[2])} of all payments`] })) }],
     },
   };
 }

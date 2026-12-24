@@ -101,7 +101,7 @@ export const notes = (p: Payee) => [...new Set(p.notes.map((n) => n.note))];
 
 /* ---------- charts ---------- */
 
-const index = load<{ prices_and_incomes: Record<string, { periods: Record<string, { value?: number }> }> }>('state.json').prices_and_incomes.cpi_us.periods;
+const index = load<{ 'wa/about-income-and-inflation': Record<string, { periods: Record<string, { value?: number }> }> }>('state.json')['wa/about-income-and-inflation']['wa/about-income-and-inflation/cpi_us'].periods;
 export const prices = (years: string[]): Series => ({ name: 'Prices', points: years.flatMap((y) => (index[y]?.value ? [{ label: y, value: index[y].value! }] : [])) });
 
 /** Paid in every full year, with no year more than two and a half times its neighbor. Only then does a
@@ -121,8 +121,8 @@ export function yearsChart(p: Payee): Chart {
   const from = Math.min(at, Math.max(0, p.full_years.length - 5)), shown = p.full_years.slice(from);
   const partial = now && p.years[now.year]?.amount ? [{ label: now.year, value: p.years[now.year].amount!, partial: true, note: `${now.words} only` }] : [];
   const points: Point[] = [...shown.map((y) => ({ label: y, value: amount(p, y), highlight: y === last, more: p.years[y]?.amount == null ? ['No payment in the checkbook'] : [] })), ...partial];
-  const base = { unit: 'usd' as const, source_ids: ['state_payments'], title: `Paid to ${p.title} each fiscal year` };
-  if (steady(p)) return { ...base, kind: 'pace', look: 'columns', verb: 'paid', series: [{ name: 'Payments', points: points.map(({ highlight, more, ...q }) => q) }], prices: prices(p.full_years), source_ids: ['state_payments', 'prices_and_incomes'] };
+  const base = { unit: 'usd' as const, source_ids: ['wa/payments'], title: `Paid to ${p.title} each fiscal year` };
+  if (steady(p)) return { ...base, kind: 'pace', look: 'columns', verb: 'paid', series: [{ name: 'Payments', points: points.map(({ highlight, more, ...q }) => q) }], prices: prices(p.full_years), source_ids: ['wa/payments', 'wa/about-income-and-inflation'] };
   return { ...base, kind: 'columns', noun: 'Fiscal year', series: [{ name: 'Paid', points }] };
 }
 
@@ -134,7 +134,7 @@ export function partsChart(p: Payee, year: string, field: 'top_agencies' | 'top_
   const sorted = [...rows].sort((a, b) => b[1] - a[1]), total = p.years[year].amount!, shown = sorted.slice(0, 6), rest = total - shown.reduce((n, r) => n + r[1], 0);
   const points = shown.map(([label, value], i) => ({ label, value, highlight: i === 0, more: [`${words((value / total) * 100, 'percent')} of its payments`] }));
   if (rest > total * 0.0005 && sorted.length > 6) points.push({ label: 'Everything else', value: rest, highlight: false, more: [`${words((rest / total) * 100, 'percent')} of its payments`] });
-  return { kind: 'bars', unit: 'usd', title, noun: field === 'top_agencies' ? 'Agency' : 'Purpose', measure: `${year}`, source_ids: ['state_payments'], series: [{ name: 'Paid', points }] };
+  return { kind: 'bars', unit: 'usd', title, noun: field === 'top_agencies' ? 'Agency' : 'Purpose', measure: `${year}`, source_ids: ['wa/payments'], series: [{ name: 'Paid', points }] };
 }
 
 /** "Mostly X, which paid 84%." Shares are of the year's payments. */
@@ -159,8 +159,8 @@ export function peers(p: Payee): { title: string; note?: string; chart: Chart; p
   const purposeWords = purpose(what ?? 'x'), title = useKind ? `${KINDS[p.kind!].many} the state paid in ${LAST()}` : `Paid mostly by ${agencyWords(who)}, mostly for ${purposeWords[0].toLowerCase()}${purposeWords.slice(1)}, in ${LAST()}`;
   return {
     title, place: at + 1, of: same.length, note: useKind ? 'Only recipients whose names we have reviewed.' : undefined,
-    chart: { kind: 'bars', unit: 'usd', title, noun: 'Recipient', measure: LAST(), source_ids: ['state_payments'], note: at < 7 ? undefined : `The four largest, and ${p.title} with its neighbors in size.`,
-      series: [{ name: 'Paid', points: shown.map((o) => ({ label: o.title, value: amount(o, LAST()), highlight: o === p, link: o === p ? undefined : `/payments/${o.slug}` })) }] },
+    chart: { kind: 'bars', unit: 'usd', title, noun: 'Recipient', measure: LAST(), source_ids: ['wa/payments'], note: at < 7 ? undefined : `The four largest, and ${p.title} with its neighbors in size.`,
+      series: [{ name: 'Paid', points: shown.map((o) => ({ label: o.title, value: amount(o, LAST()), highlight: o === p, link: o === p ? undefined : `/wa/payments/${o.slug}` })) }] },
   };
 }
 
@@ -233,7 +233,7 @@ export function kingCounty(): { names: Payee[]; chart: Chart; one: Payee } {
   const names = payees().filter((p) => /^king co(unty)?\b/i.test(p.name) && !/homeless|hosp|housing auth|sexual|bar assoc|fire|library/i.test(p.name)), one = payee('King County'), years = FULL().slice(-6);
   return {
     names, one, chart: {
-      kind: 'lines', unit: 'usd', title: "The state's payments to King County, by name", noun: 'Fiscal year', lead: 'Every department name together', source_ids: ['state_payments'],
+      kind: 'lines', unit: 'usd', title: "The state's payments to King County, by name", noun: 'Fiscal year', lead: 'Every department name together', source_ids: ['wa/payments'],
       series: [
         { name: 'Every department name together', points: years.map((y) => ({ label: y, value: names.reduce((n, p) => n + amount(p, y), 0) })) },
         { name: 'The name “King County” alone', points: years.map((y) => ({ label: y, value: amount(one, y) })) },

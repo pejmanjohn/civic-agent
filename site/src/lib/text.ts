@@ -46,7 +46,7 @@ export function clip(text: string, max = 160): string {
   return kept || text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[,;:]$/, '') + '\u2026';
 }
 
-/* [the words](/answers/slug). Only pages of this site: an address starts with one slash and holds nothing
+/* [the words](/wa/answers/slug). Only pages of this site: an address starts with one slash and holds nothing
    but small letters, digits and hyphens. Anything else stays as plain text. Outside pages go in `outside`. */
 const LINK = /\[([^\]]+)\]\((\/[a-z0-9-]+(?:\/[a-z0-9-]+)*(?:#[a-z0-9-]+)?)\)/g;
 

@@ -1,0 +1,75 @@
+/* Reads the source folders in places/ while the site is built: what a source says about itself, its numbers
+   or its entries, how it is proved, and what was corrected. The format is in docs/format.md. */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { rows } from './db.ts';
+import type { RecordId } from './types.ts';
+import { num } from './words.ts';
+
+const ROOT = resolve(process.env.CIVIC_PLACES ?? '../places');
+type Row = Record<string, string>;
+export interface Measure { record: RecordId | 'about'; label: string; unit: string; definition: string; topic?: string }
+export interface Meta { title: string; publisher: string; url: string; records: string[]; covers: string; leaves_out: string; retrieved: string; updates?: string; measures?: Record<string, Measure>; beside?: string; added_by?: string; none?: string; see?: string }
+export interface Shown { says?: string; measure?: string; category?: string; period?: string; doc: string; page?: number; sheet?: string; cell?: string; near?: string; as_printed: string; times?: number; adds_up?: { measure: string; period: string } }
+export interface Source { id: string; place: string; name: string; meta: Meta; figures: Row[]; entries: Row[]; notes: Row[]; corrections: Row[]; proof: { documents?: { id: string; url: string; official?: string; archived?: string }[]; totals?: Shown[]; checks?: Shown[] }; big: boolean }
+
+/** A CSV with quoted cells, as rows by column name. */
+export function csv(text: string): Row[] {
+  const lines: string[][] = [[]];
+  let cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+    else if (c === '"') quoted = true;
+    else if (c === ',') { lines.at(-1)!.push(cell); cell = ''; }
+    else if (c === '\n') { lines.at(-1)!.push(cell.replace(/\r$/, '')); cell = ''; lines.push([]); }
+    else cell += c;
+  }
+  if (cell || lines.at(-1)!.length) lines.at(-1)!.push(cell); else lines.pop();
+  const [head, ...rest] = lines;
+  return rest.filter((l) => l.length > 1).map((l) => Object.fromEntries(head.map((h, i) => [h, l[i] ?? ''])));
+}
+
+const read = <T>(folder: string, file: string, turn: (text: string) => T, none: T): T => { const f = join(ROOT, folder, file); return existsSync(f) ? turn(readFileSync(f, 'utf8')) : none; };
+
+/** Every folder with a source.json at or below an address. */
+export function folders(under: string): string[] {
+  const at = join(ROOT, under);
+  if (!existsSync(at)) return [];
+  if (existsSync(join(at, 'source.json'))) return [under];
+  return readdirSync(at, { withFileTypes: true }).filter((d) => d.isDirectory() && !/^[_.]|^(answers|stories)$/.test(d.name)).flatMap((d) => folders(under ? `${under}/${d.name}` : d.name));
+}
+
+/** One source, or undefined when it has no folder. */
+export function find(id: string): Source | undefined {
+  const at = id.lastIndexOf('/'), meta = read<Meta | undefined>(id, 'source.json', JSON.parse, undefined);
+  return meta && {
+    id, place: id.slice(0, at), name: id.slice(at + 1), meta,
+    figures: id.startsWith('us/') ? [] : read(id, 'figures.csv', csv, []), entries: read(id, 'entries.csv', csv, []), notes: read(id, 'notes.json', JSON.parse, []),
+    corrections: read(id, 'corrections.csv', csv, []), proof: read(id, 'proof.json', JSON.parse, {}), big: id.startsWith('us/'),
+  };
+}
+
+export function source(id: string): Source {
+  const s = find(id);
+  if (!s) throw new Error(`No source.json in places/${id}`);
+  return s;
+}
+
+/** Sources that are not Washington's, whose pages come from the older data. */
+export const elsewhere = (): string[] => folders('').filter((id) => !id.startsWith('wa/') && rows('SELECT 1 FROM sources WHERE id = ?', id).length > 0);
+/** How many places a source has numbers or entries for. */
+export const reach = (id: string) => rows<{ n: number }>('SELECT count(DISTINCT c.place) AS n FROM coverage c JOIN sources s ON s.pk = c.source WHERE s.id = ?', id)[0].n;
+
+/** A value as a reader says it. */
+export function said(value: number, unit: string): string {
+  const v = Math.abs(value), sign = value < 0 ? '-' : '';
+  if (unit === 'percent') return `${sign}${v < 10 ? Number(v.toPrecision(3)) : v.toFixed(1)}%`;
+  if (!unit.startsWith('usd')) return sign + num(v);
+  if (unit !== 'usd') return `${sign}$${v.toFixed(2)}`;
+  if (v >= 999_500_000) return `${sign}$${(v / 1e9).toFixed(1)} billion`;
+  return v >= 1e6 ? `${sign}$${(v / 1e6).toFixed(v < 9_950_000 ? 1 : 0)} million` : `${sign}$${num(v)}`;
+}
+export const exact = (value: number, unit: string) => (unit === 'usd' ? `${value < 0 ? '-' : ''}$${num(Math.abs(value))}` : said(value, unit));
+/** "2027 budget year", "2025". */
+export const yearly = (period: string) => (/^FY\d{4}$/.test(period) ? `fiscal year ${period.slice(2)}` : period);

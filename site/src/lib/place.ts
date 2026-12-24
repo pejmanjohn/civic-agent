@@ -6,7 +6,7 @@ import { sentences } from './format.ts';
 export type PlaceKind = 'city' | 'county' | 'school';
 
 export interface PlaceRow {
-  /** The part of its page address after the last slash: "spokane", "king-county", "17001". */
+  /** The part of its page address after the last slash: "spokane", "king-county", "seattle". */
   id: string;
   kind: PlaceKind;
   name: string;

@@ -1,4 +1,4 @@
-/* The state's own money, read from build/site/state.json for /state. Build time only.
+/* The state's own money, read from build/site/state.json for /wa. Build time only.
    One ledger runs through the page: the audited yearly reports, all governmental funds, FY2008 on. */
 import type { Chart, Point, Series } from '../charts/index.ts';
 import { load } from '../data.ts';
@@ -35,11 +35,11 @@ export const part = (m: Measure, year: string, name: string): Part => {
   return found;
 };
 
-export const spending = measure('state_history', 'governmental_spending'), revenue = measure('state_history', 'governmental_revenue'), taxes = measure('state_history', 'governmental_taxes');
-export const people = measure('prices_and_incomes', 'population_april'), prices = measure('prices_and_incomes', 'cpi_us'), income = measure('prices_and_incomes', 'personal_income');
-export const staff = measure('state_history', 'state_fte'), savings = measure('state_history', 'budget_stabilization');
-export const debt = measure('state_debt', 'debt_total'), owed = measure('state_debt', 'debt_per_person'), debtShare = measure('state_debt', 'debt_income_share'), limitUsed = measure('state_debt', 'debt_used');
-export const taxHere = measure('tax_comparison', 'tax_wa_per_1000_income'), taxThere = measure('tax_comparison', 'tax_us_per_1000_income'), taxRank = measure('tax_comparison', 'tax_rank_per_1000_income'), taxPerPerson = measure('tax_comparison', 'tax_rank_per_person');
+export const spending = measure('wa/spending-state-history', 'wa/spending-state-history/governmental_spending'), revenue = measure('wa/spending-state-history', 'wa/spending-state-history/governmental_revenue'), taxes = measure('wa/spending-state-history', 'wa/spending-state-history/governmental_taxes');
+export const people = measure('wa/about-income-and-inflation', 'wa/about-income-and-inflation/population_april'), prices = measure('wa/about-income-and-inflation', 'wa/about-income-and-inflation/cpi_us'), income = measure('wa/about-income-and-inflation', 'wa/about-income-and-inflation/personal_income');
+export const staff = measure('wa/spending-state-history', 'wa/spending-state-history/state_fte'), savings = measure('wa/spending-state-history', 'wa/spending-state-history/budget_stabilization');
+export const debt = measure('wa/taxes-debt', 'wa/taxes-debt/debt_total'), owed = measure('wa/taxes-debt', 'wa/taxes-debt/debt_per_person'), debtShare = measure('wa/taxes-debt', 'wa/taxes-debt/debt_income_share'), limitUsed = measure('wa/taxes-debt', 'wa/taxes-debt/debt_used');
+export const taxHere = measure('wa/taxes-comparison', 'wa/taxes-comparison/tax_wa_per_1000_income'), taxThere = measure('wa/taxes-comparison', 'wa/taxes-comparison/tax_us_per_1000_income'), taxRank = measure('wa/taxes-comparison', 'wa/taxes-comparison/tax_rank_per_1000_income'), taxPerPerson = measure('wa/taxes-comparison', 'wa/taxes-comparison/tax_rank_per_person');
 
 /* ---------- plain names for the lines in the state's reports ---------- */
 

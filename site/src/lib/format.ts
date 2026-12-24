@@ -1,5 +1,5 @@
 /* Number and date words. Safe in the browser.
-   words() gives the same strings as display() in pipeline/answers.py, and
+   words() gives the same strings as display() in engine/answers.py, and
    scripts/check-data.mjs compares the two for every figure in the answers.
    Use a ready-made display string when the data has one. */
 

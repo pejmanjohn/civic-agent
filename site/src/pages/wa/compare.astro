@@ -1,0 +1,138 @@
+---
+/* Two to four cities, counties or school districts, side by side. It opens on a pair worth seeing, and
+   that pair is complete without JavaScript. The choices are in the address, so a link keeps them. */
+import AskAI from '../../components/AskAI.astro';
+import Blank from '../../components/Blank.astro';
+import QA from '../../components/QA.astro';
+import { chartHtml, chartTable, describe, tableHtml } from '../../charts/index.ts';
+import { source } from '../../data.ts';
+import Page from '../../layouts/Page.astro';
+import { choices, comparePlace } from '../../lib/compareData.ts';
+import { addressOf, bestYear, compare, say, TOTAL, type CompareKind } from '../../lib/compareTable.ts';
+import { dateWords, words } from '../../lib/format.ts';
+import { rich, type Part } from '../../lib/text.ts';
+
+/* The same number of residents, and one spends about twice as much. */
+const START = ['renton', 'spokane-valley'] as const, places = START.map((s) => comparePlace('city', s)), year = bestYear(places)!, here = places.map((p) => p.years.find((y) => y.year === year)!);
+if (Math.abs(here[0].people / here[1].people - 1) > 0.03 || here[0].core / here[1].core < 1.5) throw new Error('The pair that opens /wa/compare is no longer alike in size and different in spending. Pick another in src/pages/compare.astro.');
+const first = compare({ kind: 'city', places, year, utilities: false, show: TOTAL }), years = [...new Set(places.flatMap((p) => p.years.map((y) => y.year)))].sort();
+const kinds: { id: CompareKind; label: string }[] = [{ id: 'city', label: 'Cities and towns' }, { id: 'county', label: 'Counties' }, { id: 'school', label: 'School districts' }];
+const all = Object.fromEntries(kinds.map((k) => [k.id, choices(k.id)]));
+const html = (parts: Part[]) => parts.map((p) => (p.n ? `<span class="n">${rich(p.text)}</span>` : rich(p.text))).join('');
+
+/* Pairs that are alike in size and far apart in money. The sentences are worked out, not written. */
+const pairs: { kind: CompareKind; slugs: string[] }[] = [
+  { kind: 'city', slugs: ['maple-valley', 'camas'] }, { kind: 'city', slugs: ['seattle', 'tacoma', 'spokane', 'vancouver'] }, { kind: 'county', slugs: ['king-county', 'pierce-county', 'snohomish-county'] },
+  { kind: 'county', slugs: ['ferry-county', 'pend-oreille-county'] }, { kind: 'school', slugs: ['seattle', 'spokane', 'tacoma'] }, { kind: 'school', slugs: ['lake-washington', 'kent'] },
+];
+const ideas = pairs.map(({ kind, slugs }) => {
+  const list = slugs.map((s) => comparePlace(kind, s)), y = bestYear(list)!, spent = list.map((p) => ({ name: say(p), v: p.years.find((r) => r.year === y)!.core })).sort((a, b) => b.v - a.v), unit = kind === 'school' ? 'usd_per_student' : 'usd_per_person';
+  return { href: addressOf({ kind, slugs, utilities: false, show: TOTAL }), names: list.map(say).join(', ').replace(/, ([^,]*)$/, ' and $1') + (kind === 'school' ? ' schools' : ''), said: `From ${words(spent.at(-1)!.v, unit)} to ${words(spent[0].v, unit)} per ${kind === 'school' ? 'student' : 'resident'}` };
+});
+const used = ['wa/spending-cities-and-counties', 'wa/about-population', 'wa/spending-schools'].map(source);
+---
+<Page title="Compare cities, counties and schools" description={`Put two to four Washington cities, counties or school districts side by side. ${first.answer.map((p) => p.text).join('')}`} path="/wa/compare">
+  <div class="wrap ask">
+    <h1 class="sr">Compare Washington cities, counties and school districts</h1>
+    <form class="tools" id="tools">
+      <fieldset class="choice"><legend>Compare</legend>{kinds.map((k, i) => <label><input type="radio" name="kind" value={k.id} checked={i === 0} />{k.label}</label>)}</fieldset>
+    </form>
+    <div class="qa big fill question">
+      <p class="q">How do <span id="blanks">{places.map((p, i) => <Fragment>{i > 0 && ' and '}<Blank id={`pick-${i}`} value={p.name} label={i ? 'Second place' : 'First place'} /></Fragment>)}</span> compare?</p>
+      <p class="a" id="answer" set:html={html(first.answer)} />
+    </div>
+    <p class="sr" id="said" role="status"></p>
+    <form class="tools more-tools" id="options">
+      <button class="btn" type="button" id="instead" hidden></button>
+      <button class="btn" type="button" id="add">Add another</button>
+      <span id="drops"></span>
+      <label class="pick">Year <select id="year">{[...years].reverse().map((y) => <option value={y} selected={y === year}>{y}</option>)}</select></label>
+      <fieldset class="choice" id="utilities"><legend>Utilities</legend><label><input type="radio" name="utilities" value="out" checked />Leave them out</label><label><input type="radio" name="utilities" value="in" />Count them</label></fieldset>
+      <button class="plain" type="button" id="copy" data-copy=""><span data-words>Copy a link to this</span></button>
+    </form>
+    <noscript><style is:inline>#tools, #options, #over, #ideas { display: none !important; }</style><p class="note">Choosing other places here needs JavaScript. Every place also has <a href="/wa/places">a page of its own</a> with the same figures.</p></noscript>
+    <ul class="cautions" id="notes" aria-label="Before you compare">{first.notes.map((n) => <li set:html={rich(n)} />)}</ul>
+  </div>
+
+  <div class="wrap stories" id="result">
+    <section class="story s12" id="services">
+      <QA size="m"><span class="q">Where do they differ most?</span> <span class="a" id="widest" set:html={html(first.widest ?? [])} /></QA>
+      <div class="table" id="table" set:html={first.table} />
+      <p class="note star">Bars in one list share one scale. A star marks a line that changed more than fourfold from the year before.</p>
+    </section>
+    <section class="story s12" id="time">
+      <div class="time-head"><h2 class="qa m"><span class="q">And over time?</span></h2>
+        <form class="tools" id="over"><label class="pick">Show <select id="show"><option value={TOTAL}>{TOTAL}</option>{first.services.map((s) => <option value={s}>{s}</option>)}</select></label></form></div>
+      <figure class="fig">
+        <figcaption id="chart-title">{first.chart!.title}</figcaption>
+        <div class="plot" id="plot" data-chart="lines" role="group" aria-label={describe(first.chart!)} set:html={chartHtml(first.chart!)} />
+        <div class="src">
+          <p>Not adjusted for inflation. A break in a line is a year with no figure.</p>
+          <p>Sources: {used.map((s, i) => <>{i > 0 && ' '}<a href={`/${s.id}`}>{s.title}</a>, through {dateWords(s.data_through)}.</>)}</p>
+          <details><summary>What it leaves out</summary><ul><li>Construction, debt payments and money moved between a government's own funds.</li><li>What other governments spend in the same place. A city total does not include its schools, its county or a separate fire district.</li><li>Whether the service was any good. Spending more can mean more service, higher costs or both.</li></ul></details>
+          <details><summary>See the numbers</summary><div class="tbl" id="chart-table" role="region" tabindex="0" aria-label="Table: spending each year" set:html={tableHtml(chartTable(first.chart!))} /></details>
+        </div>
+      </figure>
+    </section>
+  </div>
+
+  <section class="field" id="ideas" aria-labelledby="ideas-h"><div class="wrap">
+    <h2 class="qa m" id="ideas-h"><span class="a">Others worth a look</span></h2>
+    <ul class="ideas">{ideas.map((i) => <li><a href={i.href}>{i.names}</a><span>{i.said}</span></li>)}</ul>
+  </div></section>
+
+  <AskAI question="Want to compare something else?" questions={[`Compare ${say(places[0])} and ${say(places[1])} on police, parks and streets for every year since ${years[0]}.`, 'Which cities between 20,000 and 40,000 residents spend the most per resident on parks?', 'Which school districts near the size of Omak spend the most per student on teaching?']} />
+  <script type="application/json" id="compare-data" set:html={JSON.stringify({ all, first: places, total: TOTAL }).replaceAll('<', '\\u003c')} />
+</Page>
+<script>import '../../scripts/compare.ts';</script>
+
+<style is:global>
+  .ct { font-variant-numeric: tabular-nums; --cols: minmax(0, 4fr) repeat(var(--n), minmax(0, 3fr)); }
+  .ct-row { display: grid; grid-template-columns: var(--cols); gap: 2px clamp(14px, 2vw, 28px); align-items: center; padding-block: 9px; border-top: 1px solid var(--line); }
+  .ct-head { border-top: 0; padding-block: 0 10px; align-items: end; }
+  .ct-head .ct-cell { font: 800 clamp(19px, 1.6vw, 24px)/1.15 var(--head); letter-spacing: -.012em; overflow-wrap: break-word; }
+  .ct-what { font-size: 16px; line-height: 1.3; }
+  .ct-cell b { display: block; font-size: 16px; font-weight: 700; }
+  .ct-cell i { display: block; height: 8px; margin-top: 4px; min-width: 2px; background: var(--ink); }
+  .ct-cell.one i { background: var(--blue); } .ct-cell.three i { background: var(--mid); } .ct-cell.four i { background: var(--r1); }
+  .ct-none { color: var(--ink-2); font-size: 15px; }
+  .ct-total .ct-what { font-weight: 700; }
+  .ct-total .ct-cell b { font: 800 clamp(22px, 2vw, 30px)/1.15 var(--head); letter-spacing: -.02em; }
+  .ct-total .ct-cell i { height: 12px; }
+  .ct-top { background: var(--lift); box-shadow: 0 0 0 8px var(--lift); position: relative; z-index: 1; }
+  .ct-top .ct-what { font-weight: 800; }
+  .ct-group { display: block; font-size: 14px; font-weight: 600; color: var(--ink-2); padding-block: 22px 7px; border-top: 0; }
+  @media (max-width: 760px) {
+    .ct-row { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px 14px; }
+    .ct-what { grid-column: 1 / -1; }
+    .ct-head { position: sticky; top: 0; z-index: 5; background: var(--paper); padding-block: 10px 8px; border-bottom: 1px solid var(--ink); }
+    .ct-head .ct-what { display: none; }
+    .ct-head .ct-cell { font-size: 16px; }
+    .ct-cell b { font-size: 15px; }
+    .ct-group { display: block; }
+  }
+</style>
+<style>
+  .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  .question { max-width: 21em; font-size: clamp(28px, 3.5vw, 58px); }
+  .question .q { line-height: 1.52; }
+  .question + .sr + .tools { margin-top: 24px; }
+  #drops { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  #drops:empty { display: none; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+  .tools[hidden] { display: none; }
+  #tools { margin-bottom: 22px; }
+  .pick { font-weight: 700; font-size: 16px; }
+  select { height: 44px; max-width: min(78vw, 360px); margin-left: 8px; padding: 0 34px 0 12px; border: 2px solid var(--ink); border-radius: 0; background: var(--lift); color: var(--ink); font: 600 16px/1 var(--text); appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: right 17px center, right 11px center; background-size: 6px 6px; background-repeat: no-repeat; }
+  .cautions { margin-top: 26px; border-left: 5px solid var(--mid); padding-left: 14px; font-size: 15px; line-height: 1.45; max-width: 52em; }
+  .cautions :global(li + li) { margin-top: 8px; }
+  .cautions:empty { display: none; }
+  .table { margin-top: 22px; }
+  .star { margin-top: 14px; }
+  .time-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; }
+  .ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--col); margin-top: 16px; }
+  .ideas li { display: grid; gap: 2px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .ideas a { font-weight: 700; }
+  .ideas span { font-size: 15px; color: var(--ink-2); }
+  @media (max-width: 960px) { .ideas { grid-template-columns: minmax(0, 1fr); } }
+</style>

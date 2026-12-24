@@ -1,0 +1,30 @@
+---
+/* The twelve squares: what each one is, and how many places have it. */
+import QA from '../../components/QA.astro';
+import { rows as query } from '../../country/db.ts';
+import { record, rows } from '../../country/records.ts';
+import { num } from '../../country/words.ts';
+import Page from '../../layouts/Page.astro';
+
+const lit = Object.fromEntries(query<{ record: string; n: number }>(`SELECT c.record, count(DISTINCT c.place) AS n FROM coverage c JOIN places p ON p.pk = c.place WHERE c.own = 'loaded' AND p.active = 1 GROUP BY 1`).map((r) => [r.record, r.n]));
+---
+<Page title="The twelve records" path="/records" description="Who decided? What did it cost? What came of it? Twelve kinds of public record answer those three questions, for every government in the United States." fix={false}>
+  <div class="wrap top"><QA as="h1" size="big" question="What can you find out about a government?" answer="Twelve things, if somebody opens the records." />
+    <p class="dek">Every city, county, school district and state keeps the same kinds of public record. Here each kind is one square. Together they answer three questions.</p></div>
+  {rows.map((r) => <section class="wrap cut" aria-labelledby={r.id}>
+    <h2 class="qa l" id={r.id}><span class="a">{r.question}</span></h2>
+    <ul class="kinds">{r.records.map((id) => { const k = record(id); return <li>
+      <h3 class="qa m"><a href={`/records/${id}`}><span class="a">{k.name}</span></a></h3>
+      <p class="qa s"><span class="q">{k.opens[1].replaceAll('{place}', 'your town')}</span></p>
+      <p class="note">{k.look_for.map((l) => l.name).join(', ')}</p>
+      <p class="n2">{lit[id] ? <>On in <b>{num(lit[id])}</b> {lit[id] === 1 ? 'place' : 'places'}</> : 'Nobody has added one yet'}</p>
+    </li>; })}</ul>
+  </section>)}
+  <section class="field"><div class="wrap split"><QA size="l" question="What about people, incomes and rent?" answer="They are shown beside the squares." /><p class="dek">Those numbers describe a place, not its government. National surveys collect them for every town, so they are on every page already. They never light a square.</p></div></section>
+</Page>
+<style>
+  .top { padding-top: clamp(26px, 3.2vw, 46px); } .top .dek { margin-top: 18px; }
+  .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px var(--col); margin-top: 24px; } .kinds li { border-top: 5px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; } .kinds .n2 { margin-top: auto; font-size: 15px; }
+  .cut { padding-block: clamp(36px, 4vw, 60px); }
+  @media (max-width: 1120px) { .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 620px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
+</style>

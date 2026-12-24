@@ -4,7 +4,7 @@
 # scripts/check-pickers.sh [path ...]     PORT and PM_SESSION change the defaults
 cd "$(dirname "$0")/.." || exit 1
 port="${PORT:-4321}"; name="${PM_SESSION:-pm-pickers}"
-pages=("$@"); [ ${#pages[@]} -eq 0 ] && pages=(/ /compare /answers/is-crime-going-up /answers/police-spending /answers/school-spending-per-student)
+pages=("$@"); [ ${#pages[@]} -eq 0 ] && pages=(/ /wa/compare /wa/answers/is-crime-going-up /wa/answers/police-spending /wa/answers/school-spending-per-student)
 check() {
   local width=$1 session="$name-$1" bad=0 page found
   agent-browser --session "$session" set viewport "$width" 800 >/dev/null

@@ -23,22 +23,22 @@ interface Table { columns: string[]; periods: Record<string, { status: string }>
 const table = load<Table>('compare/cities.json'), { year, cities: all } = cities(), core = table.columns.indexOf('per_resident_without_utilities');
 const biggest = [...all].sort((a, b) => b.population - a.population).slice(0, 12), finals = Object.entries(table.periods).filter(([, p]) => p.status === 'final').map(([y]) => y);
 const multiples: Spec = {
-  kind: 'multiples', title: `Spending per resident in the twelve largest cities, ${finals[0]} to ${finals.at(-1)}, without utilities`, unit: 'usd_per_person', source_ids: ['sao_filings', 'ofm_population'], lead: 'Seattle', note: 'Not adjusted for inflation.',
-  series: biggest.map((c) => { const r = table.rows.find((x) => x.slug === c.slug)!; return { name: c.name, link: `/places/${c.slug}`, points: finals.flatMap((y) => (r.years[y]?.[core] == null ? [] : [{ label: y, value: r.years[y][core]! }])) }; }),
+  kind: 'multiples', title: `Spending per resident in the twelve largest cities, ${finals[0]} to ${finals.at(-1)}, without utilities`, unit: 'usd_per_person', source_ids: ['wa/spending-cities-and-counties', 'wa/about-population'], lead: 'Seattle', note: 'Not adjusted for inflation.',
+  series: biggest.map((c) => { const r = table.rows.find((x) => x.slug === c.slug)!; return { name: c.name, link: `/wa/${c.slug}`, points: finals.flatMap((y) => (r.years[y]?.[core] == null ? [] : [{ label: y, value: r.years[y][core]! }])) }; }),
 };
 const scatter: Spec = {
-  kind: 'scatter', title: `City size and spending per resident in ${year}, without utilities`, unit: 'usd_per_person', measure: 'Spending per resident', x: { label: 'Residents', unit: 'count', log: true }, source_ids: ['sao_filings', 'ofm_population'],
-  series: [{ name: 'Spending per resident', points: all.map((c) => ({ label: c.name, value: c.core, x: c.population, link: `/places/${c.slug}`, highlight: c.slug === 'seattle', named: ['tacoma', 'spokane', 'vancouver', 'medina', 'farmington', 'tukwila', 'leavenworth'].includes(c.slug) })) }],
+  kind: 'scatter', title: `City size and spending per resident in ${year}, without utilities`, unit: 'usd_per_person', measure: 'Spending per resident', x: { label: 'Residents', unit: 'count', log: true }, source_ids: ['wa/spending-cities-and-counties', 'wa/about-population'],
+  series: [{ name: 'Spending per resident', points: all.map((c) => ({ label: c.name, value: c.core, x: c.population, link: `/wa/${c.slug}`, highlight: c.slug === 'seattle', named: ['tacoma', 'spokane', 'vancouver', 'medina', 'farmington', 'tukwila', 'leavenworth'].includes(c.slug) })) }],
 };
 const counties = load<Table>('compare/counties.json'), countyColumn = counties.columns.indexOf('per_resident_without_utilities');
 const map: Spec = {
-  kind: 'map', title: `County government spending per resident in ${year}, without utilities`, unit: 'usd_per_person', source_ids: ['sao_filings', 'ofm_population'],
-  series: [{ name: 'Per resident', points: counties.rows.flatMap((r) => { const v = r.years[year]?.[countyColumn]; return v == null ? [] : [{ label: r.name.replace(/ County$/, ''), value: v, link: `/places/${r.slug}`, named: ['king-county', 'spokane-county'].includes(r.slug) }]; }) }],
+  kind: 'map', title: `County government spending per resident in ${year}, without utilities`, unit: 'usd_per_person', source_ids: ['wa/spending-cities-and-counties', 'wa/about-population'],
+  series: [{ name: 'Per resident', points: counties.rows.flatMap((r) => { const v = r.years[year]?.[countyColumn]; return v == null ? [] : [{ label: r.name.replace(/ County$/, ''), value: v, link: `/wa/${r.slug}`, named: ['king-county', 'spokane-county'].includes(r.slug) }]; }) }],
 };
 const pick = (slug: string) => all.find((c) => c.slug === slug)!, [one, two] = [pick('kennewick'), pick('pasco')];
 const versus: Spec = {
-  kind: 'versus', title: `${one.name} and ${two.name}, ${year}`, unit: 'usd', source_ids: ['sao_filings', 'ofm_population'],
-  series: [one, two].map((c) => ({ name: c.name, link: `/places/${c.slug}`, points: [
+  kind: 'versus', title: `${one.name} and ${two.name}, ${year}`, unit: 'usd', source_ids: ['wa/spending-cities-and-counties', 'wa/about-population'],
+  series: [one, two].map((c) => ({ name: c.name, link: `/wa/${c.slug}`, points: [
     { label: 'Residents', value: c.population, unit: 'count' }, { label: 'Spent per resident', sub: 'Without utilities', value: c.core, unit: 'usd_per_person' }, { label: 'Spent per resident', sub: 'With utilities', value: c.all, unit: 'usd_per_person' }, { label: 'Spent in all', value: c.all * c.population, unit: 'usd' },
   ].map((p) => ({ ...p, label: p.sub ? `${p.label}, ${p.sub.toLowerCase()}` : p.label, sub: undefined })) as Spec['series'][number]['points'] })),
 };

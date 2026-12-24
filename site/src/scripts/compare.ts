@@ -1,4 +1,4 @@
-/* Picking places on /compare. The address holds every choice. Each place is one small file. */
+/* Picking places on /wa/compare. The address holds every choice. Each place is one small file. */
 import { chartHtml, chartTable, describe, tableHtml } from '../charts/index.ts';
 import { addressOf, bestYear, compare, type CompareKind, type ComparePlace } from '../lib/compareTable.ts';
 import { combo } from './combo.ts';
@@ -6,13 +6,13 @@ import { say as fill } from './dom.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const { all, first, total } = JSON.parse($('compare-data').textContent!) as { all: Record<CompareKind, [string, string, string][]>; first: ComparePlace[]; total: string };
-const START: Record<CompareKind, string[]> = { city: first.map((p) => p.slug), county: ['king-county', 'pierce-county'], school: ['17001', '32081'] };
+const START: Record<CompareKind, string[]> = { city: first.map((p) => p.slug), county: ['king-county', 'pierce-county'], school: ['seattle', 'spokane'] };
 const ORDER = ['First', 'Second', 'Third', 'Fourth'], MOST = 4;
 
 const files = new Map<string, Promise<ComparePlace>>(first.map((p) => [`city/${p.slug}`, Promise.resolve(p)]));
 const get = (kind: CompareKind, slug: string) => {
   const key = `${kind}/${slug}`;
-  if (!files.has(key)) files.set(key, fetch(`/${kind === 'school' ? 'schools' : 'places'}/${slug}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<ComparePlace>; }).catch((e) => { files.delete(key); throw e; }));
+  if (!files.has(key)) files.set(key, fetch(`/wa/${kind === 'school' ? 'schools/' : ''}${slug}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<ComparePlace>; }).catch((e) => { files.delete(key); throw e; }));
   return files.get(key)!;
 };
 

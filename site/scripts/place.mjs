@@ -1,0 +1,39 @@
+/* What the Worker does for a place with no page of its own, for the local server and the checks: the same
+   view() and slots(), the same template, with build/us.db in place of D1. */
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { pathToFileURL } from 'node:url';
+import { rolldown } from 'rolldown';
+
+const here = import.meta.dirname, db = new DatabaseSync(resolve(process.env.US_DB ?? join(here, '../../build/us.db')), { readOnly: true });
+const out = join(mkdtempSync(join(tmpdir(), 'civic-place-')), 'place.mjs');
+const entry = `export { view, NOWHERE } from ${JSON.stringify(join(here, '../src/country/view.ts'))}; export { slots } from ${JSON.stringify(join(here, '../src/country/slots.ts'))};`;
+const bundle = await rolldown({ input: 'entry', plugins: [{ name: 'entry', resolveId: (id) => (id === 'entry' ? id : null), load: (id) => (id === 'entry' ? entry : null) }] });
+await bundle.write({ file: out, format: 'esm' });
+const { view, slots, NOWHERE } = await import(pathToFileURL(out));
+
+const sql = { all: async (text, ...values) => db.prepare(text).all(...values) };
+
+/** The finished page, or undefined when there is no such place. */
+export async function page(id, template, near = NOWHERE) {
+  const row = db.prepare('SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE c.id = ? AND p.active = 1').get(id);
+  if (!row) return undefined;
+  const v = await view(sql, id, near, JSON.parse(row.json)), parts = slots(v, near), html = (text) => () => text;
+  let done = template.replace(/(<(\w+)[^>]*\sdata-place="([a-z]+)"[^>]*>)[\s\S]*?<\/\2>/g, (_, open, tag, name) => (parts[name] ? `${open}${parts[name]}</${tag}>` : ''));
+  if (!parts.squares) done = done.replace(/<section[^>]*data-place="squares-section"[\s\S]*?<\/section>/, '');
+  if (!parts.ground) done = done.replace('<body class="night">', '<body>');
+  const say = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'), address = `https://civic.sh/${id}`;
+  return done.replace(/<title>[^<]*/, html(`<title>${say(parts.title)} | civic.sh`))
+    .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, (_, a) => a + say(parts.description))
+    .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + say(parts.title)).replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + address)
+    .replace('<meta name="robots" content="noindex">', html(`<link rel="canonical" href="${address}">`));
+}
+
+const kinds = "CASE p.kind WHEN 'state' THEN 0 WHEN 'city' THEN 1 WHEN 'county' THEN 1 WHEN 'town' THEN 2 ELSE 3 END";
+/** Like the Worker's /find, only plainer: names that begin with what was typed, larger places first. */
+export function find(typed) {
+  const [name, st] = typed.toLowerCase().replace(/[^a-z0-9, ]/g, '').split(',').map((s) => s.trim());
+  return db.prepare(`SELECT p.id, p.name, p.kind, p.county FROM aliases a JOIN places p ON p.pk = a.place WHERE a.name >= ? AND a.name < ? AND p.active = 1 ${st ? 'AND p.state = ?' : ''} GROUP BY p.pk ORDER BY ${kinds}, p.population DESC LIMIT 12`).all(name, `${name}~`, ...(st ? [st.slice(0, 2)] : []));
+}

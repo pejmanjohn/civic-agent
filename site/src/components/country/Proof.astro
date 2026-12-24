@@ -1,0 +1,46 @@
+---
+/* What backs up a source: its entries, its corrections, and where each checked number is printed. A source page puts this below its own words. */
+import { correctionUrl, site } from '../../../site.config.ts';
+import { yearly, type Shown, type Source } from '../../country/sources.ts';
+import { day } from '../../country/words.ts';
+interface Props { s: Source }
+const { s } = Astro.props, { documents = [], totals = [], checks = [] } = s.proof;
+const entries = s.entries.toSorted((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)), doc = (id: string) => documents.find((d) => d.id === id);
+const where = (x: Shown) => [x.page && `page ${x.page}`, x.sheet && `sheet ${x.sheet}`, x.cell && `cell ${x.cell}`, x.near && `beside “${x.near}”`].filter(Boolean).join(', ');
+const label = (k = '') => s.meta.measures?.[k]?.label ?? k, STATUS: Record<string, string> = { planned: 'Planned', cancelled: 'Cancelled' };
+const file = (url: string) => { try { return `${new URL(url).hostname.replace(/^www\./, '')}`; } catch { return url; } };
+const FIRST = 8;
+---
+{entries.length > 0 && <section class="wrap cut" aria-labelledby="entries-h">
+  <h2 class="qa l" id="entries-h"><span class="q">What does it say?</span> <span class="a"><span class="n">{entries.length}</span> {entries.length === 1 ? 'entry' : 'entries'}, newest first.</span></h2>
+  <ol class="entries">{entries.map((e) => <li id={`e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`}>
+    <p class="when">{day(e.date)}{STATUS[e.status] && <b> {STATUS[e.status]}</b>}</p>
+    <div><h3>{e.title}</h3><p>{e.text}</p><p class="note"><a href={e.url || doc(e.doc)?.url}>Open the record</a>{e.where && `. ${e.where}`}</p></div>
+  </li>)}</ol>
+</section>}
+
+{s.corrections.length > 0 && <section class="wrap cut" aria-labelledby="fixed-h">
+  <h2 class="qa m" id="fixed-h"><span class="q">What have we corrected?</span> <span class="a">{s.corrections.length} {s.corrections.length === 1 ? 'number' : 'numbers'}.</span></h2>
+  <ul class="rows gap">{s.corrections.map((c) => <li><b>{day(c.date)}.</b> {label(c.measure)}{c.category && `, ${c.category}`}, {yearly(c.period)}: we had {c.was}. It is {c.now}. {c.reason}</li>)}</ul>
+</section>}
+
+<section class="field" aria-labelledby="proof-h"><div class="wrap split">
+  <div>
+    <h2 class="qa l" id="proof-h"><span class="q">How do we know?</span> <span class="a">{documents.length ? 'Look for yourself.' : 'Open the original.'}</span></h2>
+    <p class="dek">{totals.length || checks.length ? 'A machine opens each document and finds the numbers below where we say they are. A person reads every change before it goes in.' : entries.length ? 'Every line above links to the document it came from.' : 'This one was checked against the original before we began to keep the proof of each number here. Open the original to compare.'}</p>
+    <p class="links"><a class="btn" href={correctionUrl(`/${s.id}`)}>This looks wrong</a>{!documents.length && <a class="more" href={s.meta.url}>Open the original</a>}<a class="more" href={`${site.repo}/tree/main/places/${s.id}`}>The files behind this page</a></p>
+  </div>
+  <div class="proof">
+    {totals.length > 0 && <><h3>Totals the government printed, that ours match</h3><ul class="rows">{totals.slice(0, FIRST).map((t) => <li><b>{t.as_printed}</b>{t.times && t.times > 1 ? ` (in ${t.times === 1000 ? 'thousands' : `units of ${t.times.toLocaleString('en-US')}`})` : ''} as “{t.says}”{where(t) && `, ${where(t)}`} of <a href={doc(t.doc)?.url}>{t.adds_up ? yearly(t.adds_up.period) : file(doc(t.doc)?.url ?? '')}</a></li>)}</ul></>}
+    {checks.length > 0 && <><h3>Single numbers, checked one by one</h3><ul class="rows">{checks.slice(0, FIRST).map((c) => <li><b>{c.as_printed}</b> for {label(c.measure).toLowerCase()}{c.category && `, ${c.category}`}, {yearly(c.period ?? '')}{where(c) && `: ${where(c)}`} of <a href={doc(c.doc)?.url}>the document</a></li>)}</ul></>}
+    {documents.length > 0 && <><h3>{documents.length === 1 ? 'The document' : 'The documents'}</h3><ul class="rows">{documents.slice(0, 12).map((d) => <li><a href={d.url}>{file(d.url)}</a> <span class="note">{d.id}{d.official && `. ${d.official}`}</span>{d.archived && <> <a class="note" href={d.archived}>Saved copy</a></>}</li>)}</ul></>}
+  </div>
+</div></section>
+<style>
+  .entries { margin-top: 26px; border-bottom: 1px solid var(--line); }
+  .entries li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 28px; padding-block: 18px; border-top: 1px solid var(--line); }
+  .entries li:first-child { border-top: 5px solid var(--ink); }
+  .entries .when { font-weight: 600; } .entries h3 { font: 800 clamp(20px, 1.6vw, 24px)/1.2 var(--head); letter-spacing: -.012em; } .entries h3 + p { margin-top: 6px; max-width: 46em; } .entries .note { margin-top: 6px; }
+  .proof h3 { font-size: 17px; margin: 26px 0 8px; } .proof h3:first-child { margin-top: 0; } .proof li { overflow-wrap: anywhere; } .gap { margin-top: 18px; }
+  @media (max-width: 760px) { .entries li { grid-template-columns: minmax(0, 1fr); } }
+</style>

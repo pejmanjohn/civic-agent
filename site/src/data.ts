@@ -1,4 +1,4 @@
-/* Reads build/site, the output of pipeline/export_site.py. Build time only.
+/* Reads build/site, the output of engine/export.py. Build time only.
    A page gets every number from here. It never types one. */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -13,17 +13,12 @@ const cache = new Map<string, unknown>();
 
 export const has = (path: string) => existsSync(resolve(ROOT, path));
 
-/* The town of Index. A page named index.html answers for its whole folder, so the site gives the town
-   another address, here and nowhere else. public/_redirects sends the old one to it. */
-const INDEX = 'town-of-index';
-const rename = (text: string) => text.replace(/"(slug|id)":(\s*)"index"/g, `"$1":$2"${INDEX}"`).replaceAll('"/places/index"', `"/places/${INDEX}"`).replaceAll('"city:index"', `"city:${INDEX}"`);
-
 /** Any file in build/site, such as load<Place>('places/spokane.json'). Read once. */
 export function load<T>(path: string): T {
   if (!cache.has(path)) {
-    const file = path.replace(`places/${INDEX}.json`, 'places/index.json');
-    if (!has(file)) throw new Error(`Missing ${file}. Run python3 pipeline/export_site.py first.`);
-    cache.set(path, JSON.parse(rename(readFileSync(resolve(ROOT, file), 'utf8'))));
+    const file = path;
+    if (!has(file)) throw new Error(`Missing ${file}. Run python3 -m engine.export first.`);
+    cache.set(path, JSON.parse(readFileSync(resolve(ROOT, file), 'utf8')));
   }
   return cache.get(path) as T;
 }
@@ -87,12 +82,12 @@ export const answers = () => answerSlugs().map(answer);
 /* The address in the data for these opens a raw file or a page of code. This is the page for people.
    sources() applies it, so every link on the site uses it. */
 const READER_URL: Record<string, string> = {
-  average_pay: 'https://www.bls.gov/cew/',
-  census_places: 'https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html',
-  fbi_crime: 'https://cde.ucr.cjis.gov/',
-  local_account_detail: 'https://portal.sao.wa.gov/FIT/',
-  ofm_population: 'https://ofm.wa.gov/data-research/population-demographics/estimates/april-1-official/',
-  sao_filings: 'https://portal.sao.wa.gov/FIT/',
+  'wa/about-pay': 'https://www.bls.gov/cew/',
+  'wa/about-city-locations': 'https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html',
+  'wa/results-federal-crime-counts': 'https://cde.ucr.cjis.gov/',
+  'wa/spending-local-accounts': 'https://portal.sao.wa.gov/FIT/',
+  'wa/about-population': 'https://ofm.wa.gov/data-research/population-demographics/estimates/april-1-official/',
+  'wa/spending-cities-and-counties': 'https://portal.sao.wa.gov/FIT/',
 };
 export const sources = () => load<Source[]>('sources.json').map((s) => ({ ...s, url: READER_URL[s.id] ?? s.url }));
 export const source = (id: string): Source => {

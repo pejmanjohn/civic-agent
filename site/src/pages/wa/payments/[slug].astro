@@ -1,0 +1,166 @@
+---
+/* One recipient of state payments. The 2,000 largest have a page. */
+import { site } from '../../../../site.config.ts';
+import { checkbook } from '../../../answers.ts';
+import AskAI from '../../../components/AskAI.astro';
+import Chart from '../../../components/Chart.astro';
+import PayeeYears from '../../../components/PayeeYears.astro';
+import QA from '../../../components/QA.astro';
+import Quote from '../../../components/Quote.astro';
+import { payments, source } from '../../../data.ts';
+import type { MoneyBar } from '../../../charts/index.ts';
+import Page from '../../../layouts/Page.astro';
+import { dateWords, exact, words } from '../../../lib/format.ts';
+import {
+  BEFORE, LAST, alike, amount, description, few, firstYear, kindWords, lastYear, listed, maybeRenamed, more, mostly, notes, ordinal, ownPage, partsChart, payees, peers, rank, soFar, span, yearWords, type Payee,
+} from '../../../lib/payee-data.ts';
+import { agencyWords, cutOff, purpose, upper } from '../../../lib/payee-names.ts';
+import { withThe } from '../../../lib/payee-find.ts';
+import { clip, rich } from '../../../lib/text.ts';
+
+export const getStaticPaths = () => payees().map((p) => ({ params: { slug: p.slug }, props: { p } }));
+interface Props { p: Payee }
+const { p } = Astro.props, last = LAST(), year = lastYear(p), now = soFar(), current = year === last, name = p.title;
+const paid = p.years[year].display!, value = amount(p, year), total = payments()[year].total, share = (value / total) * 100;
+const ago = now && p.years[now.year]?.amount ? p.years[now.year].display : undefined;
+
+const inside = p.flag === 'state agency or fund';
+const question = inside ? `How much ${current ? 'do' : 'did'} state agencies pay ${withThe(name)}?` : `How much ${current ? 'does' : 'did'} the state pay ${withThe(name)}?`;
+const answer = [{ text: paid, n: true }, { text: current ? ` in ${yearWords(year)}.` : ` in ${yearWords(year)}, the last full year with a payment to this name.` }];
+const said = question + ' ' + answer.map((a) => a.text).join('');
+
+/* ---------- the bar ---------- */
+const large = current && share >= 1;
+const bar: MoneyBar = large ? { ...checkbook(p.name), caption: `The width of this page is **${payments()[year].display}**, every payment in the state's checkbook from ${span(year)}. The part for ${name} is blue.` } : {
+  total: p.total, caption: `The width of this page is **${p.display.total}**, every payment to ${name} from July ${Number(p.full_years[0].slice(2)) - 1} to June ${last.slice(2)}. ${yearWords(year).replace('the', 'The')} is blue.`,
+  slices: p.full_years.filter((y) => amount(p, y) > 0).map((y) => ({ value: amount(p, y), label: y, answer: y === year, tip: [exact(amount(p, y)), y, `${words((amount(p, y) / p.total) * 100, 'percent')} of the width`] })),
+};
+
+/* ---------- words ---------- */
+const place = current ? rank(value) : 0, many = listed().length;
+const lead = [
+  current && (place === 1 ? 'No other organization on our list got more.' : `It ranks ${ordinal(place)} of the ${words(many, 'count')} organizations on our list.`),
+  current && share >= 0.1 && `That is ${words(share, 'percent')} of all the payments in the state's checkbook that year.`,
+].filter(Boolean).join(' ');
+const change = current && amount(p, BEFORE()) > 0 ? value - amount(p, BEFORE()) : undefined;
+const facts = [
+  [`Since July ${Number(p.full_years[0].slice(2)) - 1}`, `${p.display.total} in all, through June ${last.slice(2)}`],
+  change !== undefined && Math.abs(change) >= 1 && [`Since ${BEFORE()}`, `${change > 0 ? 'Up' : 'Down'} ${words(Math.abs(change))}, from ${p.years[BEFORE()].display}${maybeRenamed(p) ? '. Some of that may only be a new name.' : ''}`],
+  ago && now && ['This year so far', `${ago}, ${now.words}`],
+  firstYear(p) !== p.full_years[0] && ['First year here', firstYear(p)],
+].filter(Boolean) as [string, string][];
+
+const what = kindWords(p), about = description(p), own = ownPage(p), cautions = notes(p).filter((t) => !(inside && t.startsWith('This name identifies a state agency')));
+const placeKind = own && (own.href.startsWith('/wa/schools') ? 'A school district' : own.href.endsWith('-county') ? 'A county' : 'A city or town');
+const extra = more(p);
+const plan = p.kind === 'health insurer' && /Apple Health/.test(p.description ?? '');
+
+/* ---------- who paid, and for what ---------- */
+const by = mostly(p, year, 'top_agencies'), use = mostly(p, year, 'top_kinds');
+const portion = (n: number) => `${words(n, 'percent')}`;
+/* A second agency that paid $67 is not worth a chart. */
+const single = (m: { share: number; count: number }) => m.count === 1 || m.share >= 99.5;
+const byAnswer = single(by) ? [{ text: `${upper(agencyWords(by.name))}. It paid ${by.count === 1 ? 'all' : 'nearly all'} of it in ${year}.` }] : [{ text: by.share > 50 ? `Mostly ${agencyWords(by.name)}, ` : `${upper(agencyWords(by.name))} paid the most, ` }, { text: portion(by.share), n: true }, { text: ` in ${year}.` }];
+const useWords = purpose(use.name), useLow = useWords[0].toLowerCase() + useWords.slice(1);
+const useAnswer = single(use) ? [{ text: `${useWords}. That is ${use.count === 1 ? 'all' : 'nearly all'} of it in ${year}.` }] : [{ text: use.share > 50 ? `Mostly ${useLow}, ` : `Several things. The largest is ${useLow}, ` }, { text: portion(use.share), n: true }, { text: ` in ${year}.` }];
+const byChart = !single(by) ? partsChart(p, year, 'top_agencies', `Who paid ${name} in ${year}`) : undefined, useChart = !single(use) ? partsChart(p, year, 'top_kinds', `What the ${year} payments were for`) : undefined;
+const group = peers(p), similar = alike(p);
+const range = (o: Payee) => { const a = firstYear(o), b = o.years[now?.year ?? '']?.amount ? now!.year : lastYear(o); return a === b ? a : `${a} to ${b}`; };
+
+const from = source('wa/payments');
+const quote = `${said} Source: ${from.title}, data through ${dateWords(from.data_through)}. Worked out by ${site.name}: ${site.address}/payments/${p.slug}`;
+const ask = [
+  `Which agencies paid ${name} each year since ${p.full_years[0]}, and for what?`,
+  `Who else did ${agencyWords(by.name)} pay for ${useLow} in ${year}?`,
+  `Search the state's payments for names like ${name} and add them up by year.`,
+];
+---
+<Page title={`What the state paid ${name}`} path={`/wa/payments/${p.slug}`} description={clip(said, 200)} bar={bar}>
+  <article>
+    <div class="wrap ask"><QA as="h1" size="big" question={question} answer={answer} /></div>
+
+    <div class="wrap top">
+      <div class="years"><PayeeYears p={p} /></div>
+      <div class="side">
+        <section aria-labelledby="what-h">
+          <h2 class="qa s" id="what-h"><span class="q">What is it?</span> <span class="a">{what ? `${what}.` : placeKind ? `${placeKind}.` : p.reviewed ? 'Here is what the checkbook shows.' : 'We only have the name.'}</span></h2>
+          {about ? <p class="say">{about}</p> : <p class="say">We have not looked {placeKind ? 'into these payments' : 'this one up'}. The rest of this page is what the checkbook records.</p>}
+          {plan && <p class="say">The state pays the plan a monthly rate for each member. The plan then pays doctors, hospitals and clinics. <a href="/wa/answers/who-the-state-pays-most">Why the money goes to insurers</a></p>}
+          {extra && <p class="say">{extra.text} <a href={extra.href}>{extra.label}</a></p>}
+          {inside && <p class="say">This is one part of the state paying another, so the money has not left state government.</p>}
+          {cautions.map((t) => <p class="say" set:html={rich(t)} />)}
+          {p.kind === 'home care' && p.flag && <p class="say"><a href="/wa/answers/who-the-state-pays-most#what-is-consumer-direct-care-network">What this company does</a></p>}
+          {own && <p class="say"><a href={own.href}>See everything on {own.name}</a></p>}
+        </section>
+        <section aria-label="The amounts in brief">
+          {lead && <p class="say">{lead}</p>}
+          <dl class="rows facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd set:html={rich(v)} /></div>)}</dl>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap stories">
+      <section class="story s6"><QA question="Which agencies paid it?" answer={byAnswer} />{byChart && <Chart chart={byChart} />}</section>
+      <section class="story s6"><QA question="What was it for?" answer={useAnswer} />{useChart && <Chart chart={useChart} />}</section>
+      {group && (
+        <section class:list={['story', similar.length ? 's6' : 's12 split']}>
+          <QA question="Who else gets paid like this?" answer={`${few(group.of - 1, true)} others. ${name} ${group.place === 1 ? 'got the most.' : `is number ${group.place} by size.`}`} />
+          <Chart chart={{ ...group.chart, note: [group.chart.note, group.note].filter(Boolean).join(' ') || undefined }} />
+        </section>
+      )}
+      {similar.length > 0 && (
+        <section class:list={['story', group ? 's6' : 's12 split']}>
+          <div><QA question="Is it listed under other names?" answer="Maybe. These look similar." />
+          <p class="say">They may be the same organization, a part of it, or a different one. We do not add them together.</p></div>
+          <ul class="rows names">{similar.map((o) => <li><a href={`/wa/payments/${o.slug}`}>{o.title === name ? o.name : o.title}</a><span>{o.display.total}, <span class="nb">{range(o)}</span></span></li>)}</ul>
+        </section>
+      )}
+    </div>
+  </article>
+
+  <section class="field">
+    <div class="wrap split ends">
+      <div class="notes">
+        <div>
+          <h2 class="qa m"><span class="a">What this leaves out</span></h2>
+          <ul class="rows">
+            <li>What {withThe(name)} did with the money. The checkbook stops at the payment. It does not show what was passed on, spent or left over.</li>
+            <li>Payments that are not in the checkbook at all, such as state workers' pay, regular aid to school districts, debt payments and tax refunds.</li>
+            <li>Payments from cities, counties, school districts and the federal government.</li>
+            <li>The checkbook has not been audited.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="qa m"><span class="a">{p.raw_names.length > 1 ? 'The names it is filed under' : 'The name it is filed under'}</span></h2>
+          <ul class="rows filed">{p.raw_names.map((n) => <li>{n}</li>)}</ul>
+          <p class="say">{p.raw_names.length > 1 ? 'We checked that these belong together and added them up.' : p.reviewed ? 'We reviewed this name and did not combine it with any other.' : 'We have not checked for other spellings.'}{p.raw_names.some(cutOff) && ' The checkbook cuts long names short.'}</p>
+        </div>
+      </div>
+      <Quote text={quote} />
+    </div>
+  </section>
+
+  <p class="wrap links again"><a class="btn" href="/wa/payments">Look up someone else</a><a class="more" href="/wa/answers/who-the-state-pays-most">Who the state pays the most</a><a class="more" href="/wa/answers/who-the-state-pays-most#why-did-all-payments-grow-so-much">Why payments more than doubled</a></p>
+  <AskAI questions={ask} />
+</Page>
+
+<style>
+  .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
+  .ask :global(.qa) { max-width: 24em; }
+  .top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px clamp(32px, 5vw, 80px); padding-top: clamp(24px, 2.8vw, 40px); align-items: start; }
+  .top :global(.fig) { margin-top: 0; }
+  .side { display: grid; gap: 26px; }
+  .side .rows { margin-top: 14px; }
+  .side .facts > div { grid-template-columns: 8.4em minmax(0, 1fr); }
+  .say { max-width: 38em; margin-top: 10px; }
+  .names { margin-top: 18px; }
+  .names li, .filed li { overflow-wrap: anywhere; }
+  .names li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; }
+  .names li > span { color: var(--ink-2); font-size: 15px; }
+  .split .names { margin-top: 0; }
+  .ends { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--col); }
+  .ends .rows { margin-top: 16px; }
+  .notes { display: grid; gap: 40px; }
+  .again { margin-block: var(--gap); }
+  @media (max-width: 960px) { .top, .ends { grid-template-columns: minmax(0, 1fr); } .side { order: -1; } }
+</style>

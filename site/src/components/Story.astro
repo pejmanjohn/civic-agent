@@ -21,13 +21,13 @@ const a = answer(slug);
 ---
 <article class:list={['story', `s${span}`, span === 12 && 'split']}>
   <div>
-    <QA size={size} question={a.question} answer={answerParts(a, true)} href={`/answers/${slug}`} />
+    <QA size={size} question={a.question} answer={answerParts(a, true)} href={`/wa/answers/${slug}`} />
     <slot name="text" />
   </div>
   <div class="shown">{chart ? <Chart chart={drawn(a, chart)} /> : <slot />}</div>
   <div>
     <Sections a={a} names={parts} />
-    {span === 12 && <p class="links"><a class="btn" href={`/answers/${slug}`}>Read the whole answer</a></p>}
+    {span === 12 && <p class="links"><a class="btn" href={`/wa/answers/${slug}`}>Read the whole answer</a></p>}
   </div>
 </article>
 <style>

@@ -1,5 +1,5 @@
 ---
-/* Every page. Head, masthead, the thin money bar, footer.
+/* Every page. Head, header with the trail, the thin money bar, footer.
    Give it a title, a description and the path. Put one h1 in the slot. */
 import type { MoneyBar as Bar } from '../charts/index.ts';
 import Footer from '../components/Footer.astro';
@@ -9,13 +9,14 @@ import MoneyBar from '../components/MoneyBar.astro';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/charts.css';
+import '../styles/country.css';
 import '../styles/print.css';
 
 interface Props {
   /** Without the site name. Leave it out on the home page only. */
   title?: string;
   description: string;
-  /** The address of this page, such as /answers/school-reserves. */
+  /** The address of this page, such as /wa/answers/school-reserves. */
   path: string;
   /** A share image, such as /share/school-reserves.png. */
   image?: string;
@@ -26,17 +27,23 @@ interface Props {
   listed?: boolean;
   /** Set to false when the page puts <Correct> beside its own sources. */
   fix?: boolean;
+  /** The whole page on the night ground, for a place with nothing of its own. */
+  night?: boolean;
+  /** Where the page is, as list items from country/slots.ts. Worked out from the path when left out. */
+  trail?: string;
+  /** The page draws the header itself, inside its first section. */
+  bare?: boolean;
 }
-const { title, description, path, image, imageAlt, bar, listed = true, fix = listed } = Astro.props;
+const { title, description, path, image, imageAlt, bar, listed = true, fix = listed, night = false, trail, bare = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
-  <head><Head title={title} description={description} path={path} image={image} imageAlt={imageAlt} listed={listed} /></head>
-  <body>
+  <head><Head title={title} description={description} path={path} image={image} imageAlt={imageAlt} listed={listed} night={night} /></head>
+  <body class={night ? 'night' : undefined}>
     <a class="sr skip" href="#main">Skip to the page</a>
-    <Masthead path={path} />
+    {!bare && <Masthead path={path} trail={trail} title={title} />}
     {bar && <MoneyBar bar={bar} />}
-    <main id="main" tabindex="-1"><slot /></main>
+    {bare ? <slot /> : <main id="main" tabindex="-1"><slot /></main>}
     <Footer path={fix ? path : undefined} />
     <script>import '../scripts/site.ts';</script>
   </body>

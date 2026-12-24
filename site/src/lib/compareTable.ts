@@ -20,7 +20,7 @@ export interface ComparePlace { slug: string; name: string; kind: CompareKind; t
 export interface Choice { kind: CompareKind; places: ComparePlace[]; year: string; utilities: boolean; show: string }
 
 export const TOTAL = 'Everything';
-const WORDS = { city: { one: 'resident', unit: 'usd_per_person', href: '/places/', many: 'places' }, county: { one: 'resident', unit: 'usd_per_person', href: '/places/', many: 'counties' }, school: { one: 'student', unit: 'usd_per_student', href: '/schools/', many: 'schools' } } as const;
+const WORDS = { city: { one: 'resident', unit: 'usd_per_person', href: '/wa/', many: 'places' }, county: { one: 'resident', unit: 'usd_per_person', href: '/wa/', many: 'counties' }, school: { one: 'student', unit: 'usd_per_student', href: '/wa/schools/', many: 'schools' } } as const;
 export const wordsFor = (kind: CompareKind) => WORDS[kind];
 const at = (p: ComparePlace, year: string) => p.years.find((y) => y.year === year && !y.wrong);
 const low = (t: string) => t.charAt(0).toLowerCase() + t.slice(1), count = (v: number) => words(v, 'count');
@@ -108,7 +108,7 @@ function overTime(places: ComparePlace[], utilities: boolean, show: string, kind
   const series = places.map((p) => ({ name: say(p), points: p.years.filter((y) => !y.wrong && value(y) !== undefined).map((y) => ({ label: y.year, value: Math.round(value(y)! * 100) / 100, ...(y.early ? { partial: true, note: 'early reports that may change' } : {}) })) })).filter((s) => s.points.length > 1);
   if (!series.length) return undefined;
   return {
-    kind: 'lines', unit: w.unit, noun: kind === 'school' ? 'School year' : 'Year', lead: say(places[0]), series, source_ids: kind === 'school' ? ['school_finance'] : ['sao_filings', 'ofm_population'],
+    kind: 'lines', unit: w.unit, noun: kind === 'school' ? 'School year' : 'Year', lead: say(places[0]), series, source_ids: kind === 'school' ? ['wa/spending-schools'] : ['wa/spending-cities-and-counties', 'wa/about-population'],
     title: `${show === TOTAL ? 'Spending' : `${show}: spending`} per ${w.one} each year${show === TOTAL && kind !== 'school' ? (utilities ? ', with utilities' : ', without utilities') : ''}`, note: 'Not adjusted for inflation.',
   };
 }
@@ -116,5 +116,5 @@ function overTime(places: ComparePlace[], utilities: boolean, show: string, kind
 /** The address for a choice, with nothing in it that the page would pick anyway. */
 export function addressOf(c: { kind: CompareKind; slugs: string[]; year?: string; utilities: boolean; show: string }): string {
   const q = [`kind=${c.kind}`, `with=${c.slugs.map(encodeURIComponent).join(',')}`, c.year && `year=${c.year}`, c.utilities && 'utilities=in', c.show !== TOTAL && `show=${encodeURIComponent(c.show)}`].filter(Boolean);
-  return `/compare?${q.join('&')}`;
+  return `/wa/compare?${q.join('&')}`;
 }

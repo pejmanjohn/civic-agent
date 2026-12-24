@@ -1,0 +1,29 @@
+---
+/* One state, turned upright. Its counties are links, and every point is a government. */
+import { dots, rows } from '../../country/db.ts';
+import { cone } from '../../country/geo.ts';
+import { mapOf } from '../../country/near.ts';
+interface Props { id: string; name: string }
+const { id, name } = Astro.props;
+const m = mapOf(id), at = cone(m.cone);
+const county = Object.fromEntries(rows<{ id: string; name: string; geoid: string }>(`SELECT id, name, geoid FROM places WHERE state = ? AND kind = 'county' AND active = 1`, id).map((c) => [c.geoid, c]));
+
+/* The largest cities get names, as long as no two names are close enough to touch. */
+const labels: { name: string; x: number; y: number; flip: boolean; minor: boolean }[] = [];
+const wide = (n: string) => n.length * 14 + 34;
+for (const c of dots().filter((d) => d.state === id && (d.kind === 'city' || (d.kind === 'town' && d.population)) && d.lat !== null).sort((a, b) => (b.population ?? 0) - (a.population ?? 0)).slice(0, 60)) {
+  const [x, y] = at(c.lon!, c.lat!), flip = x + wide(c.name) > m.width * 0.97, left = flip ? x - wide(c.name) : x;
+  if (labels.length < 14 && !labels.some((l) => { const lx = l.flip ? l.x - wide(l.name) : l.x; return Math.abs(l.y - y) < 34 && left < lx + wide(l.name) && lx < left + wide(c.name); })) labels.push({ name: c.name, x, y, flip, minor: labels.length >= 4 });
+}
+const size = [3.4, 5, 6.6, 9.5];
+---
+<div class="day-map">
+  <svg viewBox={`0 0 ${m.width} ${m.height}`} role="group" aria-label={`Map of ${name}. Each county is a link. Each point is a government.`}>
+    <path class="near" d={m.near} />
+    {m.counties.map((c) => county[c.geoid] ? <a href={`/${county[c.geoid].id}`} aria-label={county[c.geoid].name}><title>{county[c.geoid].name}</title><path d={c.d} /></a> : <a><path d={c.d} /></a>)}
+    <path class="edge" d={m.edge} />
+    {m.off && <path class="dot d0" stroke-width="3" d={m.off} />}
+    {m.on.map((d, i) => d && <><path class={`dot d${i + 1}`} stroke-width={size[i + 1]} d={d} />{i > 0 && <path class="dot core" stroke-width={size[i + 1] - 3} d={d} />}</>)}
+  </svg>
+  {labels.map((l) => <span class:list={['town', l.flip && 'flip', l.minor && 'minor']} aria-hidden="true" style={`left:${((l.x / m.width) * 100).toFixed(1)}%;top:${((l.y / m.height) * 100).toFixed(1)}%`}>{l.name}</span>)}
+</div>

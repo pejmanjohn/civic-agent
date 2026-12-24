@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   # This host only. Never add includeSubDomains, because other sites live under civic.sh.
@@ -8,3 +8,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /video/*
   Cache-Control: public, max-age=31536000, immutable
+/start*
+  Content-Type: text/plain; charset=utf-8

@@ -1,0 +1,37 @@
+---
+/* One kind of record across the country: what it answers, where it is kept, what misleads, and who has it here. */
+import QA from '../../components/QA.astro';
+import Prompt from '../../components/country/Prompt.astro';
+import { rows as query } from '../../country/db.ts';
+import { order, record, rows } from '../../country/records.ts';
+import type { RecordId } from '../../country/types.ts';
+import { list, num } from '../../country/words.ts';
+import Page from '../../layouts/Page.astro';
+
+export const getStaticPaths = () => order.map((r) => ({ params: { record: r } }));
+const id = Astro.params.record as RecordId, r = record(id), row = rows.find((x) => x.records.includes(id))!, next = order[(order.indexOf(id) + 1) % order.length];
+const by = query<{ id: string; name: string; n: number }>(`SELECT s.id, s.name, count(DISTINCT p.pk) AS n FROM coverage c JOIN places p ON p.pk = c.place JOIN places s ON s.id = p.state WHERE c.record = ? AND c.own = 'loaded' AND p.active = 1 GROUP BY 1 ORDER BY n DESC, 2`, id), total = by.reduce((n, s) => n + s.n, 0);
+const sources = query<{ id: string; title: string; place: string }>(`SELECT DISTINCT s.id, s.title, h.name AS place FROM coverage c JOIN sources s ON s.pk = c.source JOIN places h ON h.pk = s.place WHERE c.record = ? AND c.own = 'loaded' ORDER BY s.id`, id);
+const national = query<{ id: string; title: string }>(`SELECT DISTINCT s.id, s.title FROM measures m JOIN sources s ON s.pk = m.source WHERE m.record = ? AND s.id LIKE 'us/%' ORDER BY s.title`, id);
+const ask = (q: string) => q.replaceAll('{place}', 'your town'), WHO: Record<string, string> = { country: 'the federal government', state: 'states', county: 'counties', city: 'cities', town: 'towns', school: 'school districts', district: 'special districts', tribe: 'tribes' };
+---
+<Page title={`${r.name}: ${r.question.toLowerCase().replace(/\?$/, '')}`} path={`/records/${id}`} description={`${ask(r.opens[0])} ${ask(r.opens[1])} Where this record is kept, what to watch for, and which places have it on civic.sh.`} fix={false}>
+  <div class="wrap top"><p class="note"><a href="/records">The twelve records</a> / {row.question}</p>
+    <QA as="h1" size="big" question={r.question} answer={`${r.name}.`} />
+    <div class="split under"><p class="dek">{r.usually} {list(r.who_has_it.filter((k) => k !== 'country').map((k) => WHO[k])).replace(/^./, (c) => c.toUpperCase())} keep it.</p>
+      <ul class="rows asks">{r.opens.map((q) => <li class="qa s"><span class="q">{ask(q)}</span></li>)}</ul></div></div>
+  <section class="wrap cut" aria-labelledby="look"><QA id="look" size="l" question="What counts?" answer={r.look_for.length === 1 ? 'This.' : 'Any of these.'} />
+    <div class="look">{r.look_for.map((l) => <article id={l.id}><h3>{l.name}</h3><p class="qa s"><span class="q">{l.question}</span></p><p>{l.where_to_look}</p><p class="note">{l.misleads}</p></article>)}</div></section>
+  <section class="field" aria-labelledby="have"><div class="wrap split">
+    <div><QA id="have" size="l" question="Who has it here?" answer={total ? [{ text: num(total), n: true }, { text: ` ${total === 1 ? 'place' : 'places'}, in ${by.length} ${by.length === 1 ? 'state' : 'states'}.` }] : 'Nobody yet.'} />
+      {by.length > 0 && <ul class="rows gap">{by.map((s) => <li><a href={`/${s.id}`}><b>{s.name}</b></a>, {num(s.n)} {s.n === 1 ? 'place' : 'places'}</li>)}</ul>}</div>
+    <div>{sources.length > 0 && <><h3>Where it came from</h3><ul class="rows">{sources.slice(0, 14).map((s) => <li><a href={`/${s.id}`}>{s.title}</a> <span class="note">{s.place}</span></li>)}</ul>{sources.length > 14 && <p class="note">And {sources.length - 14} more, <a href="/wa/sources">listed under Washington</a>.</p>}</>}
+      {national.length > 0 && <><h3>National records that touch it</h3><ul class="rows">{national.map((s) => <li><a href={`/${s.id}`}>{s.title}</a></li>)}</ul></>}</div>
+  </div></section>
+  <section class="wrap cut split" aria-labelledby="add"><div><QA id="add" size="l" question="Is your town’s missing?" answer="Your agent can add it." /><p class="dek">Put your town where the line is.</p></div><div><Prompt /><p class="links"><a class="more" href="/build">How it works</a><a class="more" href={`/records/${next}`}>Next: {record(next).name}</a></p></div></section>
+</Page>
+<style>
+  .top { padding-top: clamp(22px, 2.6vw, 36px); } .top .note { margin-bottom: 14px; } .under { margin-top: 24px; } .asks li { padding-block: 14px; } .cut { padding-block: clamp(36px, 4vw, 60px); } .cut .dek { margin-top: 14px; }
+  .look { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 30px var(--col); margin-top: 24px; } .look article { border-top: 1px solid var(--ink-2); padding-top: 12px; display: grid; gap: 8px; align-content: start; } h3 { font-size: 17px; }
+  .gap { margin-top: 18px; } .field h3 { margin: 26px 0 8px; } .field h3:first-child { margin-top: 0; }
+</style>

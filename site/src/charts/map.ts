@@ -64,7 +64,7 @@ export function mapChart(chart: Chart, shapes: Shapes): string {
     ...shapes, breaks, values: Object.fromEntries(points.map((p) => [slug(p.label)!, p.value])),
     names: [`Under ${say(breaks[0])}`, ...breaks.slice(0, -1).map((b, i) => `${say(b)} to ${say(whole ? breaks[i + 1] - 1 : breaks[i + 1])}`), `${say(breaks.at(-1)!)} or more`],
     tip: (s, name) => { const p = bySlug.get(s); return p ? [full(chart, p.value), `${name} County`, ...(p.more ?? [])] : ['No figure', `${name} County`]; },
-    link: (s) => bySlug.get(s)?.link || `/places/${s}`,
+    link: (s) => bySlug.get(s)?.link || `/wa/${s}`,
     answer: slug(points.find((p) => p.highlight)?.label ?? ''),
     named: points.filter((p) => p.highlight || p.named).map((p) => ({ slug: slug(p.label)!, text: label(chart, p.value) })),
   });

@@ -10,6 +10,8 @@ interface Options {
   none: string;
   /** Words shown when the list cannot be fetched. */
   failed?: string;
+  /** Also ask the server, once typing pauses. Its matches come first, and the list still works without them. */
+  ask?: (typed: string) => Promise<Item[]>;
   /** Keep the picked name in the box, and show the whole list on a click. For the blank in a question. */
   keep?: boolean;
 }
@@ -21,7 +23,7 @@ const make = (tag: string, props: Record<string, string> = {}, ...kids: (Node | 
   return node;
 };
 
-export function combo(input: HTMLInputElement, { items, pick, none, failed = none, keep = false }: Options) {
+export function combo(input: HTMLInputElement, { items, pick, none, failed = none, keep = false, ask }: Options) {
   const box = input.closest<HTMLElement>('.combo')!, id = `${input.id}-list`, ghost = box.querySelector('.ghost');
   const list = make('ul', { class: 'list', role: 'listbox', id, 'aria-label': input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent ?? 'Matches', hidden: '' });
   const status = make('span', { class: 'sr', role: 'status' });
@@ -32,6 +34,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = non
   input.readOnly = false;
 
   let all: Item[] | undefined = Array.isArray(items) ? items : undefined, loading: Promise<void> | undefined, broken = false;
+  let answered = { typed: '', items: [] as Item[] }, timer: ReturnType<typeof setTimeout> | undefined;
   let hits: Item[] = [], at = 0, kept = input.value, whole = false;
   const load = () => (all || loading ? loading : (loading = (items as () => Promise<Item[]>)().then((got) => { all = got; broken = false; }, () => { broken = true; loading = undefined; }).then(() => { if (!list.hidden) open(whole); })));
   /* The ghost gives the box its size. Closed, it is the name people read, and it can wrap. Open, it follows the typing. */
@@ -84,9 +87,11 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = non
   function open(everything = false) {
     whole = everything;
     if (everything) input.value = '';
-    if (!all) { hits = []; say(broken ? failed : 'Loading names'); }
+    const typed = input.value.trim(), first = answered.typed === typed ? answered.items : [], waiting = ask && answered.typed !== typed;
+    if (!all && !first.length) { hits = []; say(broken ? failed : 'Loading names'); }
     else {
-      hits = everything ? all : find(all, input.value, keep ? 40 : 12);
+      const near = everything ? all! : find(all ?? [], input.value, keep ? 40 : 12);
+      hits = [...first, ...near.filter((n) => !first.some((f) => f.href === n.href))].slice(0, keep ? 40 : 14);
       if (hits.length) {
         list.replaceChildren(...hits.map((h, i) => {
           const li = make('li', { role: 'option', id: `${id}-${i}` }, make('span', {}, h.label), make('span', {}, h.sub));
@@ -94,7 +99,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = non
           return li;
         }));
         status.textContent = `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}`;
-      } else say(none);
+      } else say(waiting ? 'Looking' : none);
     }
     if (keep && list.hidden) {
       /* The sentence keeps the room the old name had, so it stays still while the box grows over it. */
@@ -118,7 +123,13 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = non
   list.addEventListener('mousedown', (e) => e.preventDefault());
   input.addEventListener('focus', () => { load(); if (keep) input.select(); });
   input.addEventListener('click', (e) => { if (keep && (list.hidden || onArrow(e))) { load(); open(true); } });
-  input.addEventListener('input', () => { if (input.value.trim()) open(); else if (keep) open(true); else close(); });
+  const later = () => {
+    clearTimeout(timer);
+    const typed = input.value.trim();
+    if (!ask || typed.length < 2) return;
+    timer = setTimeout(() => { ask(typed).catch(() => []).then((items) => { answered = { typed, items }; if (input.value.trim() === typed && !list.hidden) open(); }); }, 140);
+  };
+  input.addEventListener('input', () => { later(); if (input.value.trim()) open(); else if (keep) open(true); else close(); });
   input.addEventListener('blur', close);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
