@@ -268,7 +268,7 @@ def help_most(place, found, taken=()) -> list[dict]:
     ideas = []
     state = registry.place(place.state)
     missing = [r for r in found if found[r].own != "loaded" and not found[r].inside and not found[r].elsewhere]
-    checked = [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
+    checked = [] if college(place) else [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
     for row in checked[:4 if place.id == place.state else 1]:
         ideas.append({"source": row["source"], "record": row["record"], "url": row["url"], "why": wanted.says(row, place), "file": row["file"], "notes": row["notes"]})
     if state and not checked and place.state not in ("tribes", "us"):
@@ -332,14 +332,14 @@ def about_record(place, record) -> str:
     title = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
     lines = [f"{title}  ({place.id})", ""]
     if square is None:
-        lines.append(f"{records.NAMES[record]}: a government like this one doesn't usually have this record. Look at: ./civic show {place.id}")
+        lines.append(f"{records.NAMES[record]}: a place like this one doesn't usually have this record. Look at: ./civic show {place.id}")
         return "\n".join(lines)
     lines.append(f"{records.NAMES[record]}: {square.words(place)}" + (f": {square.link}" if square.own == "link" and square.link else "."))
     pulls = [p for p in github.pulls() or () if p["source"].startswith(f"{place.id}/{record}") and not p["stale"]]
     lines += [f"Being worked on: {p['source']}, by {p['by']}. {p['url']}" for p in pulls[:3]]
     lines += ["", "What it can answer"] + [f"  {q}" for q in records.questions(record, place.name)]
     lines += ["", f"Where to look: {kind.get('where_to_look', '')}", f"What misleads: {kind.get('misleads', '')}"]
-    lines += [f"  In a government like this one: {s['asks'].format(place=place.name)} {s['look']}" for s in records.first(place.kind, does(place)) if s["record"] == record]
+    lines += [f"  In a place like this one: {s['asks'].format(place=place.name)} {s['look']}" for s in records.first(place.kind, does(place)) if s["record"] == record]
     lines += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])]
     nearby_leads = leads(place, [record], 4)
     if nearby_leads:
@@ -354,7 +354,7 @@ def text(place) -> str:
     title = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
     lines = [f"{title}  ({place.id})", d["about"]]
     if not place.active:
-        lines.append("The Census Bureau says this government has ended.")
+        lines.append("The Census Bureau says this place no longer runs itself.")
     lines += ["", *d["opening"], ""] if d["opening"] else [""]
     by_record = {s["record"]: s for s in d["squares"]}
     here = [s for s in d["squares"] if s["words"] != "Not here yet"]
@@ -369,7 +369,7 @@ def text(place) -> str:
         if empty:
             lines.append(f"{question:<18} Not here yet: {', '.join(empty)}")
     if d["nearby"]:
-        lines += ["", "Other governments here, which may hold the record instead"] + _fill_lines(d["nearby"], 5)
+        lines += ["", "Also here, and may hold the record instead"] + _fill_lines(d["nearby"], 5)
     lines.append("")
     if d["working"] is None:
         lines.append(f"Who is working on it isn't known right now. {github.silent()}")

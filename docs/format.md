@@ -61,12 +61,22 @@ A folder writes about its own place and the places inside it. A state's folder c
 | `title` `publisher` `url` `records` `covers` `leaves_out` `retrieved` | Always needed |
 | `updates` `next` | When the publisher puts out a new one. `next` is a date |
 | `measures` | Needed with `figures.csv` |
+| `headline` | The one thing to know in this record. It opens the place's page. Asked for with figures or dated items: see below |
 | `year_ends` | The last day of its fiscal year, as `06-30`, when every figure shares it. Otherwise fill in `through` on each row. You never need both |
 | `beside` | Why a second source for the same record is needed, and which one it stands beside. Also needed when two sources use the same document |
 | `not_private` | To clear a false alarm about a private name: `{"the exact words": "how you know it is an organization"}` |
 | `added_by` | Your GitHub name, only if you want it shown. It gives credit, not ownership. Anyone can bring the folder up to date |
 | `none`, `see` | Instead of figures: "Riverton does not run a jail. River County does." and the county's address. `url` must show it |
 | `files` | Only for very large national files: where to download them, with their fingerprint |
+
+**headline** is one question and its answer:
+
+```json
+"headline": {"asks": "What is Riverton spending more on?",
+             "answers": "The airport. Its budget doubles to $46 million in 2027."}
+```
+
+`asks` ends with a question mark. `answers` has at most 25 words. Every number in it has to be a figure in this folder, rounded fairly, or a plain comparison of two: two years, a part and its total, or how many times one is the other. Don't say why.
 
 `covers` and `leaves_out` have up to 300 characters. Other sentences have up to 200. Say what the record says. Don't say why something happened or who is to blame.
 
@@ -218,6 +228,25 @@ A note is about one figure. Something that is true every year goes in the measur
 
 An unknown place, record, measure, unit or period. A folder that writes about places outside its own. A value that isn't a finite number. The same row twice. The same record of the same place in two folders without `beside`. The same document in two folders. A link that isn't `https`. A name that may belong to a private person. Totals that don't add up. A published number that changed without a correction. More than one source folder in one pull request, from a newcomer.
 
-It also refuses a blank value. If there is no number, leave the row out.
+It also refuses:
 
-It warns, and shows the reviewer: a number four times the year before, a tax rate 1.7 times, two neighbors with the same rate to the last digit, a name the file lists twice, spending per person far from similar places, and a website that isn't a government's.
+- A blank value. If there is no number, leave the row out.
+- A field this page doesn't have. Nobody would check what it says.
+- A `sha256` that isn't 64 letters and numbers.
+- A `times` other than 1, 1000, 1000000 or 1000000000 for money and counts.
+- A column whose own heading names another year, or a proposal, when the figure says otherwise.
+- An `archived` address that isn't web.archive.org's copy of the same website.
+- A folder the site can't load, such as one that lists a record twice.
+
+It warns, and shows the reviewer: a number four times the year before, a tax rate 1.7 times, two neighbors with the same rate to the last digit, a name the file lists twice, spending per person far from similar places, a website that isn't a government's, places that nothing checks, a number nobody can see on the page, and a description that doesn't fit the figures.
+
+## What earns "look closely"
+
+A pull request gets that label when a machine has a doubt it can't settle, or when it changes something already published. Everything else is `ready`, and small remarks are listed under "Also noted".
+
+You can settle most doubts yourself:
+
+- A number that jumps: give both years in `checks`, or say why it moved in `notes.json`.
+- A document on another website: put the government's own page that links to it in `official_url`.
+- Places that nothing checks: add `replay`.
+- `extract.py`: read only the documents' own websites, with Python's ordinary modules.

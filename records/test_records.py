@@ -11,13 +11,13 @@ DOCUMENTS = {
     "laws": "council-minutes legislation fiscal-notes rules",
     "elections": "results-at-polls ballot-measures campaigns voting",
     "budget": "adopted-budget forecast building-plan",
-    "spending": "annual-filing audited-accounts pay",
-    "taxes": "debt pensions tax-rates fees grants",
+    "spending": "annual-filing audited-accounts pay grants",
+    "taxes": "debt pensions tax-rates fees",
     "payments": "checkbook contracts",
-    "services": "enrollment roads transit permits parks requests",
+    "services": "enrollment roads transit permits parks requests public-records",
     "results": "graduation crime response water homelessness health",
     "audits": "findings investigations",
-    "lawsuits": "settlements courts public-records",
+    "lawsuits": "settlements courts",
     "about": "housing population",
 }
 JARGON = re.compile(r"[—–]|\b(?:GAAP|ACFR|CIP|OPEB|KPI|NIBRS|imputation|encumbrances?|"
@@ -72,6 +72,9 @@ class Records(unittest.TestCase):
             self.assertIn(r["shape"], {"figures", "entries", "both"})
             self.assertIsInstance(r["needs_care"], bool)
             self.assertTrue(r["usually"].strip())
+            if key != "about":
+                self.assertRegex(r["line"], r"^[A-Z].{20,130}\.$")
+                self.assertNotRegex(r["line"], JARGON)
             self.assertEqual(len(set(r["opens"])), 3)
             for q in r["opens"]:
                 self.assertIn("{place}", q)

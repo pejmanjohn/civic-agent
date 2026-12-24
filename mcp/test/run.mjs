@@ -1,5 +1,7 @@
-import { spawn, execFileSync } from "node:child_process";
+import { spawn, execFile, execFileSync } from "node:child_process";
+import { constants, cpSync, rmSync } from "node:fs";
 import { once } from "node:events";
+import { promisify } from "node:util";
 
 import { setTimeout as delay } from "node:timers/promises";
 import assert from "node:assert/strict";
@@ -9,43 +11,80 @@ process.env.SITE_DIR = ".local/assets";
 delete process.env.CIVIC_LIVE;
 execFileSync("python3", ["-B", "test/privacy_check.py"], { stdio: "inherit" });
 execFileSync("npm", ["run", "fixture"], { stdio: "inherit" });
-// Miniflare uses one client address for loopback. Keep each group within the real quota.
-for (const files of [
-  ["test/protocol.test.mjs", "test/limits.test.mjs", "test/sql.test.mjs"],
+// Miniflare uses one client address for loopback and keeps its quota with the data. Each group gets its own copy.
+const first = Number(process.env.MCP_TEST_PORT || 4641);
+const groups = [
+  ["test/protocol.test.mjs", "test/limits.test.mjs", "test/sql.test.mjs", "test/read.test.mjs", "test/publish.test.mjs"],
   ["test/figures.test.mjs", "test/search.test.mjs", "test/rank.test.mjs"],
-  ["test/grammar.test.mjs", "test/places.test.mjs"],
-]) {
-  if (process.env.TEST_URL) await delay(61000);
-  const port = Number(process.env.MCP_TEST_PORT || 4641);
-  process.env.TEST_URL = `http://127.0.0.1:${port}/mcp`;
-  const server = spawn("cf", ["dev", "--port", String(port), "--bypass-lock"], {
+  ["test/grammar.test.mjs", "test/places.test.mjs", "test/missing.test.mjs"],
+  ["test/next.test.mjs"],
+  ["test/live.test.mjs"],
+].map((files, i) => {
+  const port = first + i;
+  const state = ".local/test-state-" + i;
+  const env = {
+    ...process.env,
+    MCP_LOCAL_STATE: state,
+    TEST_URL: `http://127.0.0.1:${port}/mcp`,
+    // This stands in for GitHub. The test that needs it answers there.
+    ...(files.includes("test/live.test.mjs") && { LIVE_FILE: `http://127.0.0.1:${first + 50}/live.json` }),
+  };
+  return { files, port, state, env, log: "" };
+});
+
+async function start(group) {
+  rmSync(group.state, { recursive: true, force: true });
+  cpSync(".local/test-state", group.state, { recursive: true, mode: constants.COPYFILE_FICLONE });
+  group.server = spawn("cf", ["dev", "--port", String(group.port), "--bypass-lock"], {
     detached: true,
     stdio: ["ignore", "ignore", "pipe"],
+    env: group.env,
   });
-  let startup = "";
-  server.stderr.on("data", (chunk) => {
-    startup = (startup + chunk).slice(-4000);
+  group.server.stderr.on("data", (chunk) => {
+    group.log = (group.log + chunk).slice(-4000);
   });
-  try {
-    for (let i = 0; i < 150; i++) {
-      if (server.exitCode !== null) throw new Error("cf dev stopped. " + startup);
-      if (
-        await fetch(new URL("/", process.env.TEST_URL))
-          .then((r) => r.ok)
-          .catch(() => false)
-      )
-        break;
-      await delay(200);
+  for (let i = 0; i < 300; i++) {
+    if (group.server.exitCode !== null) throw new Error("cf dev stopped. " + group.log);
+    const up = await fetch(new URL("/", group.env.TEST_URL)).then(
+      (r) => r.ok,
+      () => false,
+    );
+    if (up) return;
+    await delay(200);
+  }
+  throw new Error("cf dev did not start. " + group.log);
+}
+
+async function check({ files, env }) {
+  const run = promisify(execFile)(process.execPath, ["--test", "--test-concurrency=4", ...files], {
+    env,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  const { stdout, stderr } = await run.catch((error) => error);
+  process.stdout.write(stdout + stderr);
+  if (run.child.exitCode) throw new Error("Failed: " + files.join(" "));
+  let status;
+  for (let i = 0; i < 125 && status !== 429; i++) status = (await fetch(env.TEST_URL)).status;
+  assert.equal(status, 429);
+}
+
+try {
+  await Promise.all(groups.map(start));
+  const done = await Promise.allSettled(groups.map(check));
+  const failed = done.flatMap((d) => (d.status === "rejected" ? [d.reason.message] : []));
+  if (failed.length) throw new Error(failed.join("\n"));
+  console.log("Verified per-client rate limit");
+} finally {
+  for (const { server, state } of groups) {
+    if (server && server.exitCode === null) {
+      const gone = once(server, "exit");
+      try {
+        process.kill(-server.pid, "SIGTERM");
+        await gone;
+      } catch {
+        // It stopped by itself.
+      }
     }
-    execFileSync(process.execPath, ["--test", "--test-concurrency=4", ...files], { stdio: "inherit" });
-    let status;
-    for (let i = 0; i < 125 && status !== 429; i++) status = (await fetch(process.env.TEST_URL)).status;
-    assert.equal(status, 429);
-    console.log("Verified per-client rate limit");
-  } finally {
-    if (server.exitCode === null) {
-      process.kill(-server.pid, "SIGTERM");
-      await once(server, "exit");
-    }
+    rmSync(state, { recursive: true, force: true });
   }
 }

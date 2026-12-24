@@ -1,0 +1,43 @@
+{
+  "documents": [
+    {
+      "id": "book-2027",
+      "url": "https://www.portland.gov/budget/2026-2027-budget/documents/fy-26-27-adopted-budget-book-volume-1-0/download",
+      "sha256": "2c3e3a3998f156e7ac20cd6109db2d176756c331e357e3729d59bdb087d7044e",
+      "official": "The City Budget Office links to Volume 1 of the FY 2026-27 Adopted Budget on its budget page.",
+      "approved_by": "Portland City Council passed Ordinance 192195 as amended on June 17, 2026."
+    }
+  ],
+  "totals": [
+    {
+      "says": "Figure 9, Total City Bureau Expenses", "doc": "book-2027", "page": 29,
+      "near": "Grand Total", "as_printed": "$4,484,113,529",
+      "adds_up": {"measure": "programs", "period": "FY2027", "category": "*"}
+    },
+    {
+      "says": "Figure 10, General Fund", "doc": "book-2027", "page": 30,
+      "near": "Grand Total", "as_printed": "$1,186,002,037",
+      "adds_up": {"measure": "general_fund", "period": "FY2027", "category": "*"}
+    }
+  ],
+  "checks": [
+    {"measure": "programs", "period": "FY2027", "doc": "book-2027", "page": 65, "near": "Bureau Expense", "column": "FY 2026-27 Adopted", "as_printed": "$4,484,113,529"},
+    {"measure": "programs", "category": "City Administrator", "period": "FY2027", "doc": "book-2027", "page": 29, "near": "City Administrator", "as_printed": "$279,392,757"},
+    {"measure": "programs", "category": "City Council", "period": "FY2027", "doc": "book-2027", "page": 29, "near": "City Council", "as_printed": "$20,816,116"},
+    {"measure": "programs", "category": "City Operations", "period": "FY2027", "doc": "book-2027", "page": 29, "near": "City Operations", "as_printed": "$820,897,837"},
+    {"measure": "programs", "category": "Community & Economic Development", "period": "FY2027", "doc": "book-2027", "page": 29, "near": "Community & Economic", "as_printed": "$690,205,363"},
+    {"measure": "programs", "category": "Office of the City Auditor", "period": "FY2027", "doc": "book-2027", "page": 29, "near": "Office of the City", "as_printed": "$14,599,982"},
+    {"measure": "programs", "category": "Office of the Mayor", "period": "FY2027", "doc": "book-2027", "page": 29, "near": "Office of the Mayor", "as_printed": "$3,525,479"},
+    {"measure": "programs", "category": "Public Safety", "period": "FY2027", "doc": "book-2027", "page": 29, "near": "Public Safety", "as_printed": "$616,503,210"},
+    {"measure": "programs", "category": "Public Works", "period": "FY2027", "doc": "book-2027", "page": 29, "near": "Public Works", "as_printed": "$2,038,172,785"},
+    {"measure": "general_fund", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "Grand Total", "as_printed": "$1,186,002,037"},
+    {"measure": "general_fund", "category": "City Administrator", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "City Administrator", "as_printed": "$234,666,519"},
+    {"measure": "general_fund", "category": "City Council", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "City Council", "as_printed": "$20,816,116"},
+    {"measure": "general_fund", "category": "City Operations", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "City Operations", "as_printed": "$91,268,628"},
+    {"measure": "general_fund", "category": "Community & Economic Development", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "Community & Economic", "as_printed": "$60,339,960"},
+    {"measure": "general_fund", "category": "Office of the City Auditor", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "Office of the City", "as_printed": "$14,599,982"},
+    {"measure": "general_fund", "category": "Office of the Mayor", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "Office of the Mayor", "as_printed": "$3,525,479"},
+    {"measure": "general_fund", "category": "Public Safety", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "Public Safety", "as_printed": "$560,861,338"},
+    {"measure": "general_fund", "category": "Public Works", "period": "FY2027", "doc": "book-2027", "page": 30, "near": "Public Works", "as_printed": "$199,924,015"}
+  ]
+}

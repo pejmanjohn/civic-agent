@@ -136,9 +136,23 @@ db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/marfa"], json.dumps([dict(
     id="visits", record="services", question="How many visits were reported?", say="The test office estimated 100 visits in 2024.",
     through="2024-12-31", short="100", label="visits in 2024", source="us/services", by="Test office", url="https://example.org"
 )])))
+# One lit square outside Washington, so there is something to read again.
+db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(2,'id/boise/budget',?,'Boise’s budget','https://example.org/budget','City')", (ids["id/boise"],))
+db.execute("INSERT INTO coverage VALUES(?,'budget',2,'loaded','FY2027','FY2027',0,'')", (ids["id/boise"],))
 db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, {}))
 build.BUILD = path.parent / "assets"
 shutil.copytree("placeholder", build.BUILD, dirs_exist_ok=True)
 build.write_cards(db)
 db.commit()
 db.close()
+
+from engine import wanted
+
+wanted.write(path.parent)
+proof = path.parent / "places/id/boise/budget/proof.json"
+proof.parent.mkdir(parents=True, exist_ok=True)
+proof.write_text(json.dumps(dict(checks=[
+    dict(measure="approved", category="Police", period="FY2027", page=44, as_printed="$41,210", times=1000),
+    dict(measure="approved", category="Charged to other funds", period="FY2027", page=44, as_printed="(27,077,168)"),
+    dict(measure="approved", category="Parks", period="FY2027", sheet="A", cell="B2", as_printed="5"),
+])))

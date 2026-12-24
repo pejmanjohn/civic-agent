@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import { bucket } from "./src/buckets.ts";
@@ -13,6 +13,16 @@ const registry = execFileSync("python3", ["-I", "scripts/registry.py"], {
 });
 const publicDir =
   process.env.SITE_DIR ?? (existsSync("../site/dist/index.html") ? "../site/dist" : "placeholder");
+// The Worker reads these two beside the pages: what is wanted, and the numbers a person can look up.
+const built = process.env.FIXTURE_TEST ? ".local" : (process.env.MCP_BUILD ?? "../build");
+if (existsSync(built + "/site/wanted"))
+  cpSync(built + "/site/wanted", publicDir + "/wanted", { recursive: true });
+execFileSync("python3", [
+  "-I",
+  "scripts/readable.py",
+  process.env.FIXTURE_TEST ? ".local/places" : (process.env.CIVIC_PLACES ?? "../places"),
+  publicDir + "/readable",
+]);
 // Static assets redirect /index to its parent. Index is also a town and a school district.
 const indexes: Record<string, string> = {};
 for (const [id, name] of JSON.parse(registry)) {
@@ -27,10 +37,10 @@ export default defineConfig({
     __INDEX_PAGES__: JSON.stringify(indexes),
     __PLACE_NAMES__: JSON.stringify(names.map((group) => gzipSync(JSON.stringify(group)).toString("base64"))),
   },
-  cacheDir: process.env.FIXTURE_TEST
-    ? ".local/test-cache"
-    : process.env.MCP_LOCAL_STATE
-      ? state + "/cache"
+  cacheDir: process.env.MCP_LOCAL_STATE
+    ? state + "/cache"
+    : process.env.FIXTURE_TEST
+      ? ".local/test-cache"
       : "node_modules/.vite",
   publicDir,
   plugins: [
