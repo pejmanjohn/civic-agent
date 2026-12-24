@@ -187,10 +187,10 @@ def _look(want, path, folder, s, say, evidence):
         if spot.get("cell"):
             value, row, above = documents.cell(path, str(spot.get("sheet") or ""), str(spot["cell"]))
             line = "  ".join(v for v in row if v)[:200]
-            header = above
+            header = [v for v in above if _loose(v) is None or re.fullmatch(r"(?:19|20)\d\d", v)][-3:]
         elif spot.get("row") and spot.get("column"):
             value, line = documents.row_value(path, spot)
-            header = []
+            header = [str(spot["column"])]
         else:
             return _on_page(want, path, spot, s, say, evidence)
     except documents.NotThere as error:
@@ -207,10 +207,26 @@ def _look(want, path, folder, s, say, evidence):
         say("fix", "number", want.line, f"The document has {value[:40]!r} at {proof.spot(want.spot)}, and the proof says it prints {want.printed}.",
             "Open it and copy the number again.")
         return line
-    wrong = _wrong_year(want, _years_in(" ".join(header[-3:]))) if header else None
-    if wrong:
-        say("fix", "column", want.line, f"{want.printed} is in the column for {wrong}, and the figure says {want.period}.", "Read the next column.")
+    _heading(want, " ".join(header), s, say)
     return line[:200]
+
+
+def _heading(want, words, s, say):
+    """Does the column's own heading name only another year, or another kind of number?"""
+    wrong = _wrong_year(want, _years_in(words))
+    if wrong:
+        say("fix", "column", want.line, f"{want.printed} is in the column for {wrong}, and the figure says {want.period}. The heading is \"{words[:80]}\".", "Read the next column.")
+    _kind(want, words, s, say)
+
+
+def _kind(want, words, s, say):
+    meant = MEANS.get(s.measures[want.measure].get("basis"))
+    kinds = {k for k, said in KINDS.items() if said.search(words)}
+    if meant and len(kinds) == 1 and meant not in kinds:
+        passed = any(d.get("id") == want.doc and d.get("approved_by") for d in s.proof["documents"])
+        words = {"proposed": "a proposal", "approved": "an approved budget", "happened": "what really happened"}
+        say("look" if passed else "fix", "kind", want.line, f"{want.printed} is in a column for {words[kinds.pop()]}, and the figure is labeled as {words[meant]}.",
+            "Read the right column, or change the measure's basis. If lawmakers passed the proposal unchanged, add \"approved_by\" to the document.")
 
 
 def _loose(value):
@@ -297,6 +313,8 @@ def _on_page(want, path, spot, s, say, evidence):
         _column(want, lines, n, start, end, s, say)
     elif _squeeze(str(spot["column"])) not in _squeeze(text):
         say("fix", "column", want.line, f"The column \"{spot['column']}\" isn't on page {number}.", "Copy the heading as printed.")
+    else:
+        _heading(want, str(spot["column"]), s, say)
     return " ".join(lines[n].split())[:200]
 
 
@@ -368,15 +386,9 @@ def _column(want, lines, n, start, end, s, say):
             say("fix", "column", want.line, f"{want.printed} is under \"{nearest[3].strip()}\", and the figure says {want.period}.",
                 f"The number for {want.period} is in another column. If this is the right one, copy its heading into \"column\".")
             return
-        meant = MEANS.get(s.measures[want.measure].get("basis"))
-        if meant and mine & nearest[0]:
+        if mine & nearest[0]:
             left, right = nearest[1] - 8, nearest[2] + 8
-            said = " ".join(line[max(0, left):right] for line in lines[max(0, up - 2):up + 3])
-            kinds = {k for k, words in KINDS.items() if words.search(said)}
-            if len(kinds) == 1 and meant not in kinds:
-                words = {"proposed": "a proposal", "approved": "an approved budget", "happened": "what really happened"}
-                say("fix", "kind", want.line, f"{want.printed} is in a column for {words[kinds.pop()]}, and the figure is labeled as {words[meant]}.",
-                    'Read the right column, or change the measure\'s basis. If this is right, copy its heading into "column".')
+            _kind(want, " ".join(line[max(0, left):right] for line in lines[max(0, up - 2):up + 3]), s, say)
         return
 
 
