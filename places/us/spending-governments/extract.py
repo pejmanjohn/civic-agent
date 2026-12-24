@@ -1,0 +1,468 @@
+import csv
+import gzip
+import hashlib
+import io
+import json
+import sys
+import urllib.request
+import zipfile
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+from itertools import groupby
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REGISTRY = HERE.parents[2] / "registry"
+BASE = "https://www2.census.gov/programs-surveys/"
+CACHE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/civic-work/vision/work/census/money")
+OUTPUT = Path("/tmp/civic-work/vision/cache") / HERE.name
+HEADER = "place,measure,category,period_type,period,value,status,through,doc".split(",")
+PURPOSE = {
+    "12": "Schools",
+    "16": "Colleges",
+    "18": "Colleges",
+    "62": "Police",
+    "24": "Fire",
+    "04": "Jails and courts",
+    "05": "Jails and courts",
+    "25": "Jails and courts",
+    "44": "Roads",
+    "45": "Roads",
+    "94": "Transit",
+    "32": "Health and hospitals",
+    "36": "Health and hospitals",
+    "40": "Health and hospitals",
+    "50": "Housing",
+    "52": "Parks and libraries",
+    "61": "Parks and libraries",
+    "80": "Water and sewer",
+    "91": "Water and sewer",
+    "92": "Electricity and gas",
+    "93": "Electricity and gas",
+    "23": "Running the government",
+    "29": "Running the government",
+    "31": "Running the government",
+    **dict.fromkeys("67 68 74 75 77 79".split(), "Public assistance"),
+}
+
+
+def fetch(proof, key, rel):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / rel.split("/")[-1]
+    url = BASE + rel
+    if not path.exists():
+        req = urllib.request.Request(url, headers={"User-Agent": "civic-data-client/1.0"})
+        with urllib.request.urlopen(req, timeout=180) as response:
+            raw = response.read()
+        if path.suffix in (".zip", ".xlsx"):
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                if z.testzip():
+                    raise ValueError(url)
+        path.write_bytes(raw)
+    proof["documents"].append(dict(id=key, url=url, sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+    return path
+
+
+def places():
+    result = {}
+    for path in sorted(REGISTRY.glob("??.csv")):
+        with path.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                pid = r.get("census_id")
+                if not pid:
+                    continue
+                if pid in result:
+                    raise ValueError(f"Duplicate Census ID {pid}")
+                result[pid] = r["id"]
+    if not result:
+        raise ValueError(f"Missing registry at {REGISTRY}")
+    return result
+
+
+def save(file, data):
+    (HERE / file).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def add(parts, metric, category, value, estimated):
+    cell = parts[metric, category]
+    cell[0] += value
+    cell[1] += abs(value)
+    if estimated:
+        cell[2] += abs(value)
+        cell[3] = True
+
+
+def export():
+    ids = places()
+    proof = dict(documents=[], totals=[], checks=[], read_by_a_person=0)
+    folder = CACHE / "figures"
+    folder.mkdir(parents=True, exist_ok=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as stack:
+        writers = {}
+        for year, records in editions(proof):
+            counts = Counter()
+            seen = set()
+            for pid, through, parts in records:
+                if pid in seen:
+                    raise ValueError((year, pid))
+                seen.add(pid)
+                place = ids.get(pid)
+                if not place or not through:
+                    reason = "unmatched" if not place else "no date"
+                    counts[reason] += 1
+                    counts[reason + " rows"] += len(parts) + sum(
+                        not c and m in SHARES and a[1] and a[3] for (m, c), a in parts.items()
+                    )
+                    continue
+                if not parts:
+                    continue
+                counts["places"] += 1
+                state = place.split("/")[0]
+                if state not in writers:
+                    raw = stack.enter_context((folder / (state + ".csv.gz")).open("wb"))
+                    gz = gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0, compresslevel=9)
+                    text = stack.enter_context(io.TextIOWrapper(gz, encoding="utf-8", newline=""))
+                    writers[state] = csv.writer(text, lineterminator="\n")
+                    writers[state].writerow(HEADER)
+                writer = writers[state]
+                for (metric, cat), (value, total, imputed, flag) in sorted(parts.items()):
+                    status = "estimated" if flag else "final"
+                    doc = document(metric, year)
+                    writer.writerow([place, metric, cat, PERIOD, prefix(year), value, status, through, doc])
+                    counts["rows"] += 1
+                    if flag and not cat and total and metric in SHARES:
+                        writer.writerow(
+                            [
+                                place,
+                                "estimated_share",
+                                SHARES[metric],
+                                PERIOD,
+                                prefix(year),
+                                round(100 * imputed / total, 2),
+                                "estimated",
+                                through,
+                                doc,
+                            ]
+                        )
+                        counts["rows"] += 1
+                        if imputed * 2 > total:
+                            counts["mostly estimated totals"] += 1
+            print(year, dict(counts))
+    if len(writers) != 51:
+        raise ValueError("Expected all states and DC")
+    receipts(proof, ids)
+    verify_and_package(proof, folder, writers)
+
+
+PERIOD = "fiscal_year"
+
+
+def prefix(y):
+    return f"FY{y}"
+
+
+def document(metric, year):
+    return f"units{year}"
+
+
+SHARES = {"spending": "Spending", "revenue": "Money in", "debt": "Debt"}
+
+
+def measure(record, label, definition, unit="usd"):
+    return dict(
+        record=record,
+        label=label,
+        definition=definition,
+        unit=unit,
+        basis="filed_actual" if unit == "usd" else "context",
+    )
+
+
+SOURCE = dict(
+    title="What the government collected, spent and owed",
+    publisher="U.S. Census Bureau",
+    url="https://www.census.gov/data/datasets/2024/econ/local/public-use-datasets.html",
+    records=["spending", "taxes"],
+    covers="Finances for 2017, 2022 and the 2024 survey, before adjusting for inflation. FY2022 covers Seattle through December 2021 and its schools through August 2022. Census checks statewide figures. It has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
+    leaves_out="Census asks most small governments only in years ending in 2 and 7. Missing figures or closing dates stay out. Estimates include amounts Census filled in. No local error range. In 2022 Census removed insurance funds from income and spending and excluded some debt issued for others.",
+    beside="This covers the whole government. See spending-schools for school accounts and services-government-jobs for March payroll.",
+    retrieved="2026-12-24",
+    updates="Yearly, about two years after the year shown.",
+    next="2027-07-31",
+    license="public record",
+    measures={
+        "spending": measure(
+            "spending",
+            "Spending",
+            "Includes buildings and interest. Count aid to other governments once. A separate district may run schools, fire or water. Local figures for 2017 omit pension funds.",
+        ),
+        "revenue": measure(
+            "taxes",
+            "Money in",
+            "Excludes borrowing. Sales tax covers specific goods and gross receipts too. Fees include utility bills. Everything else includes other taxes, investments and money from local governments.",
+        ),
+        "debt": measure(
+            "taxes",
+            "Debt at year end",
+            "Long-term and short-term borrowing still owed. Includes utility debt. Excludes future pension payments. A drop in 2022 can reflect a change in which debts Census counts.",
+        ),
+        "capital": measure(
+            "spending",
+            "Buildings, equipment and land",
+            "Part of spending. Buying one fire engine or replacing a school can make one year look unusually high. Do not add this to the total again.",
+        ),
+        "borrowed": measure(
+            "taxes",
+            "Long-term debt issued",
+            "New long-term borrowing during the year. It can replace older debt. It does not count as income.",
+        ),
+        "estimated_share": measure(
+            "spending",
+            "Share Census estimated",
+            "Percent of the named total that Census filled in. Above 50% means most was estimated. Count negative items at their size before subtracting. Shown for totals with flagged items and a measurable base.",
+            "percent",
+        ),
+    },
+)
+
+NOTES = [
+    dict(
+        place="mi/soo-township",
+        measure="spending",
+        category="Fire",
+        period="FY2022",
+        kind="other",
+        note="Of the $600,000 for fire protection, $549,000 went to buildings, equipment or land. The other $51,000 paid for operations.",
+    ),
+    dict(
+        place="ny/new-york",
+        measure="spending",
+        category="",
+        period="FY2022",
+        kind="other",
+        note="The city's spending includes its public schools. In Seattle a separate district runs the schools.",
+    ),
+    dict(
+        place="wa/districts/bainbridge-island-fire-department",
+        measure="spending",
+        category="",
+        period="FY2022",
+        kind="other",
+        note="The district spent $10,621,000 on fire protection and $458,000 on interest. Both are in this total.",
+    ),
+]
+
+
+def classify(k, y):
+    a, n = k[0], k[1:]
+    if k in ("E27", "F27", "M27", "Z00", "Z01", "19U", "19T", "61V", "34T", "39U") or a == "W":
+        return
+    if k in ("44T", "49U", "64V"):
+        return "debt", "Short term" if k == "64V" else "Long term"
+    if k in ("24T", "29U"):
+        return "borrowed", ""
+    if a in "XY":
+        if y >= 2022 or k in ("Y07", "Y08", "Y21", "Y61"):
+            return
+        if k in ("X40", "X80", "Y05", "Y06", "Y14", "Y53"):
+            return "spending", "Other services"
+        return "revenue", "Everything else"
+    if a == "T":
+        if k == "T01":
+            return "revenue", "Property tax"
+        if 9 <= int(n) <= 19:
+            return "revenue", "Sales tax"
+        if k in ("T40", "T41"):
+            return "revenue", "Income tax"
+    if a == "A" and k != "A90":
+        return "revenue", "Fees and charges"
+    if a == "B":
+        return "revenue", "From the federal government"
+    if a == "C":
+        return "revenue", "From the state"
+    if a in "ADTU":
+        return "revenue", "Everything else"
+    if a == "I":
+        return "spending", "Interest on debt"
+    if a in "LMQS":
+        return "spending", "Payments to other governments"
+    if a in "EFGJ":
+        return "spending", PURPOSE.get(n, "Other services")
+    raise ValueError(k)
+
+
+def records(z, y):
+    dates = {}
+    with z.open(next(n for n in z.namelist() if "Fin_PID" in n)) as f:
+        for r in f:
+            uid = r[:12]
+            md = r[140:144].decode().strip()
+            if not md:
+                dates[uid] = None
+                continue
+            # School finance follows the school year, including August and September closings.
+            school = (
+                uid[2:3] == b"5"
+                and r[138:140] != b"04"
+                and (
+                    (uid[:2] in (b"48", b"53", b"31") and md == "0831")
+                    or (uid[:2] in (b"01", b"11") and md == "0930")
+                )
+            )
+            end = y - 1 if md > "0630" and not school else y
+            dates[uid] = f"{end}-{md[:2]}-{md[2:]}"
+    # The state government is a single unit. These level 2 codes are missing from its unit file.
+    extra = defaultdict(dict)
+    with z.open(next(n for n in z.namelist() if "statetypepu" in n)) as f:
+        for r in f:
+            if r[2:3] == b"2" and (r[4:5] == b"X" or r[4:7] == b"T18"):
+                extra[r[:2]][r[4:7].decode()] = (int(r[8:20]), False)
+    with z.open(next(n for n in z.namelist() if "modp" in n)) as f:
+        for uid, lines in groupby(f, lambda r: r[:12]):
+            items = {}
+            for line in lines:
+                k = line[12:15].decode()
+                if (
+                    k in items
+                    or int(line[27:31]) != y
+                    or line[31:].strip() not in (b"R", b"I", b"M", b"S", b"A", b"N")
+                ):
+                    raise ValueError(line)
+                items[k] = (int(line[15:27]), line[31:32] == b"I")
+            if uid[2:3] == b"0":
+                for k, v in extra[uid[:2]].items():
+                    items.setdefault(k, v)
+            parts = defaultdict(lambda: [0, 0, 0, False])
+            for k, (v, flag) in items.items():
+                pair = classify(k, y)
+                if not pair:
+                    continue
+                m, cat = pair
+                add(parts, m, "", v * 1000, flag)
+                if cat:
+                    add(parts, m, cat, v * 1000, flag)
+                if k[0] in "FG":
+                    add(parts, "capital", "", v * 1000, flag)
+            yield uid[6:].decode(), dates[uid], parts
+
+
+def editions(proof):
+    for year in (2017, 2022, 2024):
+        suffix = "s" if year == 2024 else ""
+        rel = f"gov-finances/tables/{year}/{year}_Individual_Unit_File{suffix}.zip"
+        with zipfile.ZipFile(fetch(proof, f"units{year}", rel)) as z:
+            yield year, records(z, year)
+
+
+def receipts(proof, ids):
+    fetch(proof, "summary2017", "gov-finances/tables/2017/17slsstab1.xlsx")
+    fetch(proof, "summary", "gov-finances/data/api_dataset/GOVSLOCALFINTIMESERIES.zip")
+    for year, place, m, amount, cell in [
+        (2017, "wa", "spending", 56042354, "IK77"),
+        (2017, "wa", "revenue", 63125622, "IK15"),
+        (2022, "wa", "spending", 67509837, "LF0090"),
+        (2022, "ca", "revenue", 467481413, "LF0001"),
+        (2024, "ca", "spending", 520734957, "LF0090"),
+        (2024, "ak", "debt", 5721235, "LF0231"),
+        (2024, "wa", "revenue", 73890503, "LF0001"),
+    ]:
+        if year == 2017:
+            loc = dict(doc="summary2017", sheet="2017_US_WY", cell=cell)
+        else:
+            st, name = {"wa": ("53", "Washington"), "ca": ("06", "California"), "ak": ("02", "Alaska")}[place]
+            label = dict(
+                LF0090="Expenditure - Total",
+                LF0001="Revenue - Total Revenue",
+                LF0231="Debt - Total Debt Outstanding",
+            )[cell]
+            loc = dict(
+                doc="summary",
+                file="GOVSLOCALFINTIMESERIES.dat",
+                row=f"{year}|02|{st}|0400000US{st}|{name}||{cell}|{label}|002|State|",
+                column="AMOUNT",
+            )
+        proof["totals"].append(
+            dict(
+                says=f"{place.upper()} state government {m}, thousands of dollars",
+                **loc,
+                as_printed=str(amount),
+                times=1000,
+                adds_up=dict(place=place, measure=m, period=prefix(year), category="*"),
+            )
+        )
+    for y, pid, k, v in [
+        (2017, "194463", "T01", 528814),
+        (2017, "105885", "T01", 1449),
+        (2017, "184255", "T01", 543943),
+        (2022, "208351", "T01", 202),
+        (2022, "194647", "T01", 539872),
+        (2022, "166534", "T01", 285220),
+        (2022, "194805", "49U", 127158571),
+        (2022, "158997", "49U", 11500),
+        (2022, "176394", "T01", 937352),
+        (2022, "183396", "C89", 808006),
+        (2022, "190499", "E62", 86),
+        (2024, "209716", "64V", 168600),
+        (2024, "226349", "49U", 163730277),
+        (2024, "184255", "T01", 906343),
+        (2024, "227543", "64V", 12005),
+    ]:
+        m, cat = classify(k, y)
+        file = next(d["url"].split("/")[-1] for d in proof["documents"] if d["id"] == f"units{y}")
+        with zipfile.ZipFile(CACHE / file) as z:
+            member = next(n for n in z.namelist() if "modp" in n)
+        proof["checks"].append(
+            dict(
+                place=ids[pid],
+                measure=m,
+                category=cat,
+                period=prefix(y),
+                doc=f"units{y}",
+                file=member,
+                row=pid + k,
+                column="16-27",
+                as_printed=str(v),
+                times=1000,
+            )
+        )
+
+
+def verify_and_package(proof, folder, writers):
+    expect = {}
+    for check in proof["checks"] + proof["totals"]:
+        r = check.get("adds_up", check)
+        key = (r["place"], r["measure"], r["period"], r.get("category", ""))
+        expect[key] = int(check["as_printed"]) * check.get("times", 1)
+    actual = Counter()
+    for state in {k[0].split("/")[0] for k in expect}:
+        with gzip.open(folder / (state + ".csv.gz"), "rt", newline="") as f:
+            reader = csv.reader(f)
+            if next(reader) != HEADER:
+                raise ValueError(state)
+            for place, metric, cat, _, period, value, _, _, _ in reader:
+                key = place, metric, period, cat
+                if key in expect:
+                    actual[key] += int(value)
+                total = place, metric, period, "*"
+                if cat and total in expect:
+                    actual[total] += int(value)
+    errors = [(k, v, actual.get(k)) for k, v in expect.items() if actual.get(k) != v]
+    if errors:
+        raise ValueError(errors)
+    path = OUTPUT / "figures.zip"
+    with zipfile.ZipFile(path, "w") as z:
+        for state in sorted(writers):
+            filename = state + ".csv.gz"
+            z.writestr(zipfile.ZipInfo("figures/" + filename), (folder / filename).read_bytes())
+    SOURCE["files"] = dict(
+        name=path.name, size=path.stat().st_size, url="", sha256=hashlib.sha256(path.read_bytes()).hexdigest()
+    )
+    save("proof.json", proof)
+    save("notes.json", NOTES)
+    save("source.json", SOURCE)
+    print(len(expect), "checks passed", SOURCE["files"])
+
+
+if __name__ == "__main__":
+    export()

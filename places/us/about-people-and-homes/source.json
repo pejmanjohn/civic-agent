@@ -1,0 +1,189 @@
+{
+  "title": "People and homes, 2020 to 2024",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+  "records": [
+    "about"
+  ],
+  "updates": "Yearly",
+  "next": "2027-01-21",
+  "retrieved": "2026-12-24",
+  "beside": "The five-year survey describes residents and housing. The annual July 1 estimate is in about-population.",
+  "data_through": "2020 to 2024",
+  "license": "public domain",
+  "covers": "American Community Survey and Puerto Rico Community Survey estimates for 2020 through 2024. The Bureau fills in some missing answers. School figures cover all residents of the district at the time. Some districts have closed or changed boundaries. Even a zero can have a wide margin of error.",
+  "leaves_out": "Add and subtract the margin of error for a 90% confidence range. We omit shares with margins over 10 percentage points. We skip other estimates and group sizes with margins over half the value. Census gives no margin for totals fixed to other records. Calculated margins are approximate.",
+  "measures": {
+    "population": {
+      "record": "about",
+      "label": "Residents in the five-year survey",
+      "unit": "people",
+      "basis": "context",
+      "definition": "Everyone living in the area, including people in group housing.",
+      "topic": "general"
+    },
+    "median_income": {
+      "record": "about",
+      "label": "Median household income",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "The middle household income before taxes for the past 12 months, in 2024 dollars.",
+      "topic": "jobs",
+      "same_as": "about/income"
+    },
+    "poverty": {
+      "record": "about",
+      "label": "People below the poverty line",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of people living below the poverty line, among those the Census Bureau could classify.",
+      "topic": "general"
+    },
+    "child_poverty": {
+      "record": "about",
+      "label": "Children below the poverty line",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of children under 18 whose family income fell below the poverty line. Excludes children the survey could not classify.",
+      "topic": "general"
+    },
+    "median_rent": {
+      "record": "about",
+      "label": "Median monthly rent with utilities",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "The middle monthly cost among homes where people pay rent, in 2024 dollars. Includes fuel and utilities.",
+      "topic": "housing",
+      "same_as": "about/rent"
+    },
+    "rent_burden": {
+      "record": "about",
+      "label": "Renters spending at least 30% of income on housing",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of renting households paying that much for rent, utilities and fuel. Excludes homes where the survey could not calculate the share.",
+      "topic": "housing"
+    },
+    "home_value": {
+      "record": "about",
+      "label": "Median value of owner-occupied homes",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "What owners thought their homes would sell for, in 2024 dollars. Half the estimates were higher and half lower.",
+      "topic": "housing"
+    },
+    "homeownership": {
+      "record": "about",
+      "label": "Households that own their home",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of occupied homes where the owner lives, including homes with a mortgage.",
+      "topic": "housing"
+    },
+    "uninsured": {
+      "record": "about",
+      "label": "People without health insurance",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of civilians without coverage. Excludes people in institutions such as nursing homes and prisons.",
+      "topic": "health"
+    },
+    "bachelors": {
+      "record": "about",
+      "label": "Adults 25 and older with a bachelor's degree or higher",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of people 25 and older who have a bachelor's, graduate or professional degree.",
+      "topic": "schools"
+    },
+    "commute": {
+      "record": "about",
+      "label": "Average one-way trip to work",
+      "unit": "minutes",
+      "basis": "context",
+      "definition": "Minutes to get to work for workers 16 and older who worked away from home.",
+      "topic": "jobs"
+    },
+    "foreign_born": {
+      "record": "about",
+      "label": "People born abroad without U.S. citizenship at birth",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Includes people who later became citizens. People born in Puerto Rico or other U.S. territories count as U.S. born.",
+      "topic": "general"
+    },
+    "median_age": {
+      "record": "about",
+      "label": "Median age in years",
+      "unit": "count",
+      "basis": "context",
+      "definition": "Half of residents were older and half were younger.",
+      "topic": "general"
+    },
+    "under_18": {
+      "record": "about",
+      "label": "Residents under 18",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of all residents younger than 18.",
+      "topic": "general"
+    },
+    "age_65_plus": {
+      "record": "about",
+      "label": "Residents 65 and older",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of all residents who were at least 65.",
+      "topic": "general"
+    },
+    "broadband": {
+      "record": "about",
+      "label": "Households with a broadband subscription",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of households with a broadband internet plan. Includes households with only a cellular data plan.",
+      "topic": "general"
+    },
+    "margin_people": {
+      "record": "about",
+      "label": "Margin of error in people",
+      "unit": "people",
+      "basis": "context",
+      "definition": "Add or subtract this many people from the estimate named in the category for a 90% confidence range."
+    },
+    "margin_usd": {
+      "record": "about",
+      "label": "Margin of error in dollars",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "Add or subtract this many dollars from the estimate named in the category for a 90% confidence range."
+    },
+    "margin_percent": {
+      "record": "about",
+      "label": "Margin of error in percentage points",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Add or subtract this many percentage points from the estimate named in the category for a 90% confidence range."
+    },
+    "margin_count": {
+      "record": "about",
+      "label": "Margin of error in years",
+      "unit": "count",
+      "basis": "context",
+      "definition": "Add or subtract this many years from the estimate named in the category for a 90% confidence range."
+    },
+    "margin_minutes": {
+      "record": "about",
+      "label": "Margin of error in minutes",
+      "unit": "minutes",
+      "basis": "context",
+      "definition": "Add or subtract this many minutes from the estimate named in the category for a 90% confidence range."
+    }
+  },
+  "files": {
+    "name": "figures.csv.gz",
+    "size": 9799724,
+    "url": "",
+    "sha256": "4cd66e4584675401dd5e39492ba8a6a0f1dcb593cb582ba4fd919f2577930a15"
+  }
+}

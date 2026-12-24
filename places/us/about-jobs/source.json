@@ -1,0 +1,45 @@
+{
+  "title": "Unemployment, labor force and weekly pay",
+  "publisher": "U.S. Bureau of Labor Statistics",
+  "url": "https://www.bls.gov/lau/",
+  "records": ["about"],
+  "covers": "Yearly averages since 2015 for states, counties and cities or towns of at least 25,000. Unemployment and labor force estimates count residents. The latest month in these files is February or March 2026. Weekly pay counts jobs by work location through June 2026.",
+  "leaves_out": "Most local annual estimates stop in 2024. Most 2025 averages omit October. The monthly figures have no seasonal adjustment. BLS does not give margins of error in these files. Pay excludes most self-employed workers. Areas without a matching government and withheld values are omitted.",
+  "updates": "Labor estimates monthly and wages quarterly",
+  "next": "2026-07-31",
+  "retrieved": "2026-12-24",
+  "data_through": "2026-06-30",
+  "license": "public record",
+  "measures": {
+    "labor_force": {
+      "record": "about", "topic": "jobs", "unit": "people", "basis": "count",
+      "label": "Residents in the labor force, annual average",
+      "definition": "Estimated residents age 16 or older who were working or unemployed. This excludes active military personnel and people living in institutions."
+    },
+    "unemployment_rate": {
+      "record": "about", "topic": "jobs", "unit": "percent", "basis": "context", "same_as": "about/unemployment",
+      "label": "Annual unemployment rate",
+      "definition": "The estimated share of the civilian labor force that was out of work and looking for a job or on temporary layoff. BLS uses annual averages without seasonal adjustment."
+    },
+    "monthly_labor_force": {
+      "record": "about", "topic": "jobs", "unit": "people", "basis": "count",
+      "label": "Residents in the labor force by month",
+      "definition": "Estimated civilian residents age 16 or older who were working or unemployed in the month shown. Seasonal patterns can affect this number."
+    },
+    "monthly_unemployment_rate": {
+      "record": "about", "topic": "jobs", "unit": "percent", "basis": "context",
+      "label": "Monthly unemployment rate",
+      "definition": "The estimated share of the civilian labor force that was unemployed in the month shown. Seasonal patterns can affect this rate."
+    },
+    "weekly_pay": {
+      "record": "about", "topic": "jobs", "unit": "usd", "basis": "context",
+      "label": "Average weekly pay per job, full year",
+      "definition": "Annual wages divided by average employment and 52 weeks. Includes full-time and part-time jobs covered by unemployment insurance. Dollars are not adjusted for inflation."
+    },
+    "quarter_weekly_pay": {
+      "record": "about", "topic": "jobs", "unit": "usd", "basis": "context",
+      "label": "Average weekly pay per job, April to June",
+      "definition": "For the three months ending in June, wages divided by average employment and 13 weeks. Includes full-time and part-time jobs covered by unemployment insurance."
+    }
+  }
+}

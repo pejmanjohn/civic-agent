@@ -98,7 +98,7 @@ id/boise,approved,Police,fiscal_year,FY2027,98765000,final,2027-09-30,book-2027
 | `place` | The address, in full |
 | `measure` | A name from `source.json` |
 | `category` | Blank for the total. Otherwise the publisher's own words, made plain |
-| `period_type`, `period` | `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25, `biennium` 2025-27, `tax_year` 2025, `month` 2026-11 |
+| `period_type`, `period` | `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25, `biennium` 2025-27, `tax_year` 2025, `quarter` 2026-Q2, `month` 2026-11 |
 | `value` | A plain number, in whole units. No commas, no "in thousands". Leave the row out if there is no value |
 | `status` | `final`, `partial`, `provisional`, `proposed`, or `estimated` if the publisher filled it in |
 | `through` | The last day the number covers. Needed when it is partial, or when places close their year on different days |

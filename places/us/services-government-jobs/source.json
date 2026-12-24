@@ -1,0 +1,66 @@
+{
+  "title": "Government employees and March payroll",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/programs-surveys/apes/data.html",
+  "records": [
+    "services",
+    "spending"
+  ],
+  "covers": "Employees and pay for March 2015, 2017, 2022 and 2025. The pay period includes March 12. Two jobs can count twice. Census checks statewide figures. It gives no local error range and has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
+  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated figures include values Census filled in. A final figure can have no flag. Contractors and unpaid volunteers stay out.",
+  "beside": "See spending-governments for a year's spending and services-schools for school staffing. These March counts cover the whole government.",
+  "retrieved": "2026-12-24",
+  "updates": "Every year, usually the following year.",
+  "next": "2027-06-30",
+  "license": "public record",
+  "measures": {
+    "employees": {
+      "record": "services",
+      "label": "Paid employees",
+      "definition": "Full-time and part-time staff count equally. Police and fire include support staff. A city with its own schools can have more staff than one where a separate district runs schools.",
+      "unit": "people",
+      "basis": "count"
+    },
+    "full_time": {
+      "record": "services",
+      "label": "Full-time employees",
+      "definition": "Employees the government counts as full time. They are part of the total.",
+      "unit": "people",
+      "basis": "count"
+    },
+    "part_time": {
+      "record": "services",
+      "label": "Part-time employees",
+      "definition": "Employees the government counts as part time. They are part of the total.",
+      "unit": "people",
+      "basis": "count"
+    },
+    "fte": {
+      "record": "services",
+      "label": "Full-time equivalent jobs",
+      "definition": "Hours expressed as full-time jobs. Census changed its method in 2019. For 2022 and 2025 it gives estimates for state governments only here. Do not compare across the change.",
+      "unit": "fte",
+      "basis": "count"
+    },
+    "payroll": {
+      "record": "spending",
+      "label": "March payroll",
+      "definition": "Gross pay for 31 days, before deductions. Excludes employer benefits. Hours and pay vary by month. Do not multiply by 12 to get annual pay. Parts can differ from the total by rounding.",
+      "unit": "usd",
+      "basis": "filed_actual"
+    },
+    "estimated_share": {
+      "record": "services",
+      "label": "Share Census estimated",
+      "definition": "Percent of the March total Census filled in. Uses flags for staff or pay, by service in 2015 and on the total since then. Above 50% means most was estimated. Only shown for positive flagged totals.",
+      "unit": "percent",
+      "basis": "context"
+    }
+  },
+  "files": {
+    "name": "figures.zip",
+    "size": 13082829,
+    "url": "",
+    "sha256": "8e095205a744747d8c91b0abc790b8d06744fab52ac817a755ba628be8ddac98"
+  }
+}

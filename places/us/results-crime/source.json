@@ -1,0 +1,47 @@
+{
+  "title": "Crimes reported to police and FBI state estimates",
+  "publisher": "Federal Bureau of Investigation",
+  "url": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads",
+  "records": ["results"],
+  "covers": "FBI annual tables for 2022 to 2025. Local counts cover one police department or sheriff's office. Los Angeles changed how it reported in 2024, so its series starts then. The FBI estimates state totals, filling gaps in reports. It usually counts only the most serious crime in an incident.",
+  "leaves_out": "Crimes police never heard about. We omit agencies without 12 months of reports or a clear match. Service areas can change. Later monthly files may differ. The FBI flags limited data in Florida, in Illinois, Maryland and Pennsylvania in 2022, and in North Dakota in 2025.",
+  "updates": "yearly",
+  "next": "2027-09-30",
+  "retrieved": "2026-12-24",
+  "data_through": "2025",
+  "license": "public record",
+  "measures": {
+    "estimated_violent": {
+      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "label": "Violent crimes statewide, FBI estimate",
+      "definition": "The FBI's estimate of murders, nonnegligent manslaughters, rapes, robberies and aggravated assaults known to police across the state."
+    },
+    "estimated_property": {
+      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "label": "Property crimes statewide, FBI estimate",
+      "definition": "The FBI's estimate of burglaries, thefts and vehicle thefts known to police across the state. It excludes arson."
+    },
+    "police_violent": {
+      "same_as": "results/police_violent",
+      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "label": "Violent crimes reported by local police",
+      "definition": "Murders, nonnegligent manslaughters, rapes, robberies and aggravated assaults the local department reported. Other agencies may also serve the city or town."
+    },
+    "police_property": {
+      "same_as": "results/police_property",
+      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "label": "Property crimes reported by local police",
+      "definition": "Burglaries, thefts and vehicle thefts the local department reported. This excludes arson and reports to other agencies."
+    },
+    "sheriff_violent": {
+      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "label": "Violent crimes in the sheriff's service area",
+      "definition": "Murders, nonnegligent manslaughters, rapes, robberies and aggravated assaults the sheriff reported. This is not a county total."
+    },
+    "sheriff_property": {
+      "record": "results", "topic": "safety", "unit": "offenses", "basis": "context",
+      "label": "Property crimes in the sheriff's service area",
+      "definition": "Burglaries, thefts and vehicle thefts the sheriff reported. This excludes arson. It is not a county total."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "place": "mi/soo-township",
+    "measure": "employees",
+    "category": "",
+    "period": "2022-03",
+    "kind": "other",
+    "note": "All 24 employees worked part time. This count does not tell you how many hours they worked."
+  },
+  {
+    "place": "wa/districts/bainbridge-island-fire-department",
+    "measure": "employees",
+    "category": "Fire",
+    "period": "2022-03",
+    "kind": "other",
+    "note": "The 48 employees include 39 firefighters and 9 other staff."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "employees",
+    "category": "",
+    "period": "2022-03",
+    "kind": "other",
+    "note": "This count includes public school employees. A separate school district employs them in many other cities."
+  }
+]

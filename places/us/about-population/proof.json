@@ -1,0 +1,214 @@
+{
+  "documents": [
+    {
+      "id": "pop26",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv",
+      "sha256": "cacbfeec147ad84e830597f231ded7dfce786e671deb5fa7372be3463ab08aec"
+    },
+    {
+      "id": "sub25",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+      "sha256": "e3508f5201465913476d4ddf91740f191f7977c9f2614a2a7e30b5fd22027934"
+    },
+    {
+      "id": "pr",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+      "sha256": "016d638e0a1d22240e3f0aae471e938706956ccdbf5a5bc62ad0206085f499bb"
+    },
+    {
+      "id": "local10",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/cities/sub-est2020int.csv",
+      "sha256": "b2c63bc23d9a2de337b8c197d569b506fef10b372c8f6c46f7c23cba8284c09e"
+    },
+    {
+      "id": "pr10",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/totals/PRM-EST2020.csv",
+      "sha256": "f3ba443995a1ca2d5ba80c01f6603b165cc0c78b5cf700bae926ba89ffc2f7c5"
+    },
+    {
+      "id": "us10",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/national/asrh/nc-est2020int-agesex-res.csv",
+      "sha256": "494672c99edd48ebc3f8052a0fdae54083ef7bc1467d9c5394de47cd8a1525e3"
+    }
+  ],
+  "totals": [
+    {
+      "doc": "pop26",
+      "row": "010,0,0,00,United States",
+      "column": "POPESTIMATE2026",
+      "as_printed": "342294771",
+      "times": 1,
+      "says": "United States resident population, July 1, 2026",
+      "adds_up": {
+        "place": "us",
+        "measure": "population",
+        "period": "2026"
+      }
+    },
+    {
+      "doc": "pop26",
+      "row": "040,X,X,72,Puerto Rico",
+      "column": "POPESTIMATE2026",
+      "as_printed": "3175130",
+      "times": 1,
+      "says": "Puerto Rico resident population, July 1, 2026",
+      "adds_up": {
+        "place": "pr",
+        "measure": "population",
+        "period": "2026"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "doc": "pop26",
+      "row": "040,4,9,53,Washington",
+      "column": "POPESTIMATE2026",
+      "as_printed": "8023225",
+      "times": 1,
+      "place": "wa",
+      "measure": "population",
+      "period": "2026"
+    },
+    {
+      "doc": "pop26",
+      "row": "040,4,9,06,California",
+      "column": "POPESTIMATE2024",
+      "as_printed": "39323281",
+      "times": 1,
+      "place": "ca",
+      "measure": "population",
+      "period": "2024"
+    },
+    {
+      "doc": "pop26",
+      "row": "040,3,5,11,District of Columbia",
+      "column": "POPESTIMATE2026",
+      "as_printed": "690772",
+      "times": 1,
+      "place": "dc",
+      "measure": "population",
+      "period": "2026"
+    },
+    {
+      "doc": "sub25",
+      "row": "050,53,033,00000,00000,00000",
+      "column": "POPESTIMATE2025",
+      "as_printed": "2344939",
+      "times": 1,
+      "place": "wa/king-county",
+      "measure": "population",
+      "period": "2025"
+    },
+    {
+      "doc": "sub25",
+      "row": "162,53,000,33175,00000,00000",
+      "column": "POPESTIMATE2025",
+      "as_printed": "165",
+      "times": 1,
+      "place": "wa/index",
+      "measure": "population",
+      "period": "2025"
+    },
+    {
+      "doc": "sub25",
+      "row": "162,02,000,00065,00000,00000",
+      "column": "POPESTIMATE2021",
+      "as_printed": "108",
+      "times": 1,
+      "place": "ak/adak",
+      "measure": "population",
+      "period": "2021"
+    },
+    {
+      "doc": "sub25",
+      "row": "061,09,110,00000,01080,00000",
+      "column": "POPESTIMATE2025",
+      "as_printed": "3173",
+      "times": 1,
+      "place": "ct/andover-town",
+      "measure": "population",
+      "period": "2025"
+    },
+    {
+      "doc": "sub25",
+      "row": "170,18,000,00000,00000,36000",
+      "column": "POPESTIMATE2025",
+      "as_printed": "910638",
+      "times": 1,
+      "place": "in/indianapolis",
+      "measure": "population",
+      "period": "2025"
+    },
+    {
+      "doc": "sub25",
+      "row": "050,15,003,00000,00000,00000",
+      "column": "POPESTIMATE2022",
+      "as_printed": "993798",
+      "times": 1,
+      "place": "hi/honolulu",
+      "measure": "population",
+      "period": "2022"
+    },
+    {
+      "doc": "sub25",
+      "row": "170,47,000,00000,00000,52004",
+      "column": "POPESTIMATE2023",
+      "as_printed": "720989",
+      "times": 1,
+      "place": "tn/nashville",
+      "measure": "population",
+      "period": "2023"
+    },
+    {
+      "doc": "sub25",
+      "row": "162,36,000,51000,00000,00000",
+      "column": "POPESTIMATE2020",
+      "as_printed": "8751188",
+      "times": 1,
+      "place": "ny/new-york",
+      "measure": "population",
+      "period": "2020"
+    },
+    {
+      "doc": "pr",
+      "row": "050,127,San Juan Municipio,7",
+      "column": "POPESTIMATE",
+      "as_printed": "329737",
+      "times": 1,
+      "place": "pr/san-juan",
+      "measure": "population",
+      "period": "2025"
+    },
+    {
+      "doc": "local10",
+      "row": "162,53,000,63000,00000,00000",
+      "column": "POPESTIMATE2010",
+      "as_printed": "609927",
+      "times": 1,
+      "place": "wa/seattle",
+      "measure": "population",
+      "period": "2010"
+    },
+    {
+      "doc": "pr10",
+      "row": "050,72,127,Puerto Rico,San Juan Municipio",
+      "column": "POPESTIMATE2010",
+      "as_printed": "394235",
+      "times": 1,
+      "place": "pr/san-juan",
+      "measure": "population",
+      "period": "2010"
+    }
+  ],
+  "replay": {
+    "doc": "pop26",
+    "id_column": "STATE",
+    "matches": "geoid",
+    "times": 1,
+    "period": "2026",
+    "columns": {
+      "population": "POPESTIMATE2026"
+    }
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "documents": [
+    {
+      "id": "units2017",
+      "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2017/2017_Individual_Unit_File.zip",
+      "sha256": "5466020129763fdbac2e6106c387e7bc2a78213e05d9ea326157708a1ff159f6"
+    },
+    {
+      "id": "units2022",
+      "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip",
+      "sha256": "c8de889f6b3320d3be347e3880607346d6440eda82705b26db2fa410fe6e83a5"
+    },
+    {
+      "id": "units2024",
+      "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip",
+      "sha256": "0967c4d30466593796acb26f2b30c1afb37b5b9a5de43766dc65e4ccc95bd89a"
+    },
+    {
+      "id": "summary2017",
+      "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2017/17slsstab1.xlsx",
+      "sha256": "1784507c93639a400102bc8a33f819da8458901052eed9926e85a7807066cbf0"
+    },
+    {
+      "id": "summary",
+      "url": "https://www2.census.gov/programs-surveys/gov-finances/data/api_dataset/GOVSLOCALFINTIMESERIES.zip",
+      "sha256": "8ebcf25fc36df5b660df4092b7f351e1672851cc1b05942f31711800330e20a1"
+    }
+  ],
+  "totals": [
+    {
+      "says": "WA state government spending, thousands of dollars",
+      "doc": "summary2017",
+      "sheet": "2017_US_WY",
+      "cell": "IK77",
+      "as_printed": "56042354",
+      "times": 1000,
+      "adds_up": {
+        "place": "wa",
+        "measure": "spending",
+        "period": "FY2017",
+        "category": "*"
+      }
+    },
+    {
+      "says": "WA state government revenue, thousands of dollars",
+      "doc": "summary2017",
+      "sheet": "2017_US_WY",
+      "cell": "IK15",
+      "as_printed": "63125622",
+      "times": 1000,
+      "adds_up": {
+        "place": "wa",
+        "measure": "revenue",
+        "period": "FY2017",
+        "category": "*"
+      }
+    },
+    {
+      "says": "WA state government spending, thousands of dollars",
+      "doc": "summary",
+      "file": "GOVSLOCALFINTIMESERIES.dat",
+      "row": "2022|02|53|0400000US53|Washington||LF0090|Expenditure - Total|002|State|",
+      "column": "AMOUNT",
+      "as_printed": "67509837",
+      "times": 1000,
+      "adds_up": {
+        "place": "wa",
+        "measure": "spending",
+        "period": "FY2022",
+        "category": "*"
+      }
+    },
+    {
+      "says": "CA state government revenue, thousands of dollars",
+      "doc": "summary",
+      "file": "GOVSLOCALFINTIMESERIES.dat",
+      "row": "2022|02|06|0400000US06|California||LF0001|Revenue - Total Revenue|002|State|",
+      "column": "AMOUNT",
+      "as_printed": "467481413",
+      "times": 1000,
+      "adds_up": {
+        "place": "ca",
+        "measure": "revenue",
+        "period": "FY2022",
+        "category": "*"
+      }
+    },
+    {
+      "says": "CA state government spending, thousands of dollars",
+      "doc": "summary",
+      "file": "GOVSLOCALFINTIMESERIES.dat",
+      "row": "2024|02|06|0400000US06|California||LF0090|Expenditure - Total|002|State|",
+      "column": "AMOUNT",
+      "as_printed": "520734957",
+      "times": 1000,
+      "adds_up": {
+        "place": "ca",
+        "measure": "spending",
+        "period": "FY2024",
+        "category": "*"
+      }
+    },
+    {
+      "says": "AK state government debt, thousands of dollars",
+      "doc": "summary",
+      "file": "GOVSLOCALFINTIMESERIES.dat",
+      "row": "2024|02|02|0400000US02|Alaska||LF0231|Debt - Total Debt Outstanding|002|State|",
+      "column": "AMOUNT",
+      "as_printed": "5721235",
+      "times": 1000,
+      "adds_up": {
+        "place": "ak",
+        "measure": "debt",
+        "period": "FY2024",
+        "category": "*"
+      }
+    },
+    {
+      "says": "WA state government revenue, thousands of dollars",
+      "doc": "summary",
+      "file": "GOVSLOCALFINTIMESERIES.dat",
+      "row": "2024|02|53|0400000US53|Washington||LF0001|Revenue - Total Revenue|002|State|",
+      "column": "AMOUNT",
+      "as_printed": "73890503",
+      "times": 1000,
+      "adds_up": {
+        "place": "wa",
+        "measure": "revenue",
+        "period": "FY2024",
+        "category": "*"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "place": "ak/anchorage",
+      "measure": "revenue",
+      "category": "Property tax",
+      "period": "FY2017",
+      "doc": "units2017",
+      "file": "2017FinEstDAT_09202024modp_pu.txt",
+      "row": "194463T01",
+      "column": "16-27",
+      "as_printed": "528814",
+      "times": 1000
+    },
+    {
+      "place": "me/carmel-town",
+      "measure": "revenue",
+      "category": "Property tax",
+      "period": "FY2017",
+      "doc": "units2017",
+      "file": "2017FinEstDAT_09202024modp_pu.txt",
+      "row": "105885T01",
+      "column": "16-27",
+      "as_printed": "1449",
+      "times": 1000
+    },
+    {
+      "place": "wa/seattle",
+      "measure": "revenue",
+      "category": "Property tax",
+      "period": "FY2017",
+      "doc": "units2017",
+      "file": "2017FinEstDAT_09202024modp_pu.txt",
+      "row": "184255T01",
+      "column": "16-27",
+      "as_printed": "543943",
+      "times": 1000
+    },
+    {
+      "place": "mi/soo-township",
+      "measure": "revenue",
+      "category": "Property tax",
+      "period": "FY2022",
+      "doc": "units2022",
+      "file": "2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt",
+      "row": "208351T01",
+      "column": "16-27",
+      "as_printed": "202",
+      "times": 1000
+    },
+    {
+      "place": "co/denver",
+      "measure": "revenue",
+      "category": "Property tax",
+      "period": "FY2022",
+      "doc": "units2022",
+      "file": "2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt",
+      "row": "194647T01",
+      "column": "16-27",
+      "as_printed": "539872",
+      "times": 1000
+    },
+    {
+      "place": "ma/brookline-town",
+      "measure": "revenue",
+      "category": "Property tax",
+      "period": "FY2022",
+      "doc": "units2022",
+      "file": "2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt",
+      "row": "166534T01",
+      "column": "16-27",
+      "as_printed": "285220",
+      "times": 1000
+    },
+    {
+      "place": "ny/new-york",
+      "measure": "debt",
+      "category": "Long term",
+      "period": "FY2022",
+      "doc": "units2022",
+      "file": "2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt",
+      "row": "19480549U",
+      "column": "16-27",
+      "as_printed": "127158571",
+      "times": 1000
+    },
+    {
+      "place": "wa/districts/bainbridge-island-fire-department",
+      "measure": "debt",
+      "category": "Long term",
+      "period": "FY2022",
+      "doc": "units2022",
+      "file": "2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt",
+      "row": "15899749U",
+      "column": "16-27",
+      "as_printed": "11500",
+      "times": 1000
+    },
+    {
+      "place": "tx/austin",
+      "measure": "revenue",
+      "category": "Property tax",
+      "period": "FY2022",
+      "doc": "units2022",
+      "file": "2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt",
+      "row": "176394T01",
+      "column": "16-27",
+      "as_printed": "937352",
+      "times": 1000
+    },
+    {
+      "place": "wa/schools/seattle",
+      "measure": "revenue",
+      "category": "From the state",
+      "period": "FY2022",
+      "doc": "units2022",
+      "file": "2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt",
+      "row": "183396C89",
+      "column": "16-27",
+      "as_printed": "808006",
+      "times": 1000
+    },
+    {
+      "place": "mi/waterloo-township",
+      "measure": "spending",
+      "category": "Police",
+      "period": "FY2022",
+      "doc": "units2022",
+      "file": "2022_Individual_Unit_files/2022FinEstDAT_07152026modp.txt",
+      "row": "190499E62",
+      "column": "16-27",
+      "as_printed": "86",
+      "times": 1000
+    },
+    {
+      "place": "wa/king-county",
+      "measure": "debt",
+      "category": "Short term",
+      "period": "FY2024",
+      "doc": "units2024",
+      "file": "2024_Individual_Unit_Files/2024FinEstDAT_07152026modp.txt",
+      "row": "20971664V",
+      "column": "16-27",
+      "as_printed": "168600",
+      "times": 1000
+    },
+    {
+      "place": "ca",
+      "measure": "debt",
+      "category": "Long term",
+      "period": "FY2024",
+      "doc": "units2024",
+      "file": "2024_Individual_Unit_Files/2024FinEstDAT_07152026modp.txt",
+      "row": "22634949U",
+      "column": "16-27",
+      "as_printed": "163730277",
+      "times": 1000
+    },
+    {
+      "place": "wa/seattle",
+      "measure": "revenue",
+      "category": "Property tax",
+      "period": "FY2024",
+      "doc": "units2024",
+      "file": "2024_Individual_Unit_Files/2024FinEstDAT_07152026modp.txt",
+      "row": "184255T01",
+      "column": "16-27",
+      "as_printed": "906343",
+      "times": 1000
+    },
+    {
+      "place": "wa",
+      "measure": "debt",
+      "category": "Short term",
+      "period": "FY2024",
+      "doc": "units2024",
+      "file": "2024_Individual_Unit_Files/2024FinEstDAT_07152026modp.txt",
+      "row": "22754364V",
+      "column": "16-27",
+      "as_printed": "12005",
+      "times": 1000
+    }
+  ],
+  "read_by_a_person": 0
+}

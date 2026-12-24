@@ -1,0 +1,26 @@
+[
+  {
+    "place": "mi/soo-township",
+    "measure": "spending",
+    "category": "Fire",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "Of the $600,000 for fire protection, $549,000 went to buildings, equipment or land. The other $51,000 paid for operations."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "spending",
+    "category": "",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The city's spending includes its public schools. In Seattle a separate district runs the schools."
+  },
+  {
+    "place": "wa/districts/bainbridge-island-fire-department",
+    "measure": "spending",
+    "category": "",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The district spent $10,621,000 on fire protection and $458,000 on interest. Both are in this total."
+  }
+]

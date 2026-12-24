@@ -1,0 +1,51 @@
+{
+  "title": "Public school students and teachers",
+  "records": [
+    "services"
+  ],
+  "publisher": "National Center for Education Statistics",
+  "url": "https://nces.ed.gov/ccd/files.asp",
+  "updates": "Yearly",
+  "next": "2027-09-30",
+  "beside": "School counts only. See us/services-government-jobs for government payroll.",
+  "covers": "Public school enrollment and teaching jobs in 2015-16, 2020-21 and 2025-26. For New York City and five California systems, we add the districts that report finances together. We exclude the central office and require a count from each district.",
+  "leaves_out": "No missing, hidden or imputed counts. Lunch rules vary. Some schools serve everyone free. We omit districts with special meal rules or missing school reports. Oklahoma and Virginia report eligibility differently. No statewide lunch comparisons.",
+  "measures": {
+    "students": {
+      "record": "services",
+      "label": "Students enrolled",
+      "unit": "students",
+      "basis": "count",
+      "same_as": "services/students",
+      "definition": "Students enrolled in the fall, including part-time students and preschool. Excludes adult education. This is a head count.",
+      "topic": "schools"
+    },
+    "teachers": {
+      "record": "services",
+      "label": "Full-time teaching jobs",
+      "unit": "fte",
+      "basis": "count",
+      "same_as": "services/teachers",
+      "definition": "Teachers counted by time worked. Two half-time teachers count as one full-time job.",
+      "topic": "schools"
+    },
+    "students_per_teacher": {
+      "record": "services",
+      "label": "Students per teacher",
+      "unit": "count",
+      "basis": "context",
+      "definition": "Fall enrollment divided by full-time teaching jobs. Class sizes can be different.",
+      "topic": "schools"
+    },
+    "lunch": {
+      "record": "services",
+      "label": "Eligible for free or reduced-price lunch",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of fall students who qualify in 2025-26. Every school must report eligibility under the regular federal rules. This does not measure poverty.",
+      "topic": "schools"
+    }
+  },
+  "license": "public record",
+  "retrieved": "2026-12-24"
+}
