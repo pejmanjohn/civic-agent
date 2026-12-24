@@ -29,7 +29,7 @@ Contents: The short version
 
 4. Drivers pay much of it. In 2025 the gas tax went up six cents, to about {gas_tax} cents a gallon.
 
-5. That still isn't enough, so projects wait. The governor wants to put off {put_off} of work until after June 2029. He lists {i90_waits} for I-90 under "Future", with no exact year.
+5. That still isn't enough, so projects wait. The governor wants to put off {put_off} of work until after June 2029. The plan lists {i90_waits} for I-90 under "Future", with no exact year.
 
 6. Not every project went up. Of the {followed} projects from the 2015 law that we could track, {not_higher} are close to the first amount or below it.
 
@@ -45,7 +45,7 @@ Key: now
 
 **SR 167 and SR 509.** {gateway_then} became {gateway_now}. These two new highways will link the ports to I-5. The state said the jump in 2022 came from rising costs, streams it had to fix for fish, and changes to the plans for its final stages.
 
-**North Spokane Corridor.** {spokane_then} became {spokane_now}. The state said the first jump, in 2023, came from supply problems, rising costs and a shortage of workers. It gave no reason for the second, in 2025. This is only the part still being built. The north half of the freeway opened by 2012, and the state puts the whole road at about $1.9 billion.
+**North Spokane Corridor.** {spokane_then} became {spokane_now}. The state said the first jump, in 2023, came from supply problems, rising costs and a shortage of workers. It gave no reason for the second, in 2025. These amounts are for the south half, the part that was left in 2015. The north half had opened by 2012. The state puts the whole freeway at about $1.9 billion.
 
 ## Isn't that just inflation?
 Contents: Is it inflation?
