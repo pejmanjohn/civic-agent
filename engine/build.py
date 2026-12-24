@@ -254,7 +254,8 @@ def catalog(db, item, ids, heads):
             if period_key(period) > period_key(span[1]):
                 span[1] = period
 
-    order = {name: i for i, name in enumerate(item.measures)}
+    # A measure that can be compared with other places comes first.
+    order = {name: (not m.get("same_as"), i) for i, (name, m) in enumerate(item.measures.items())}
 
     def head(pk, record, rank, period, question, answer):
         """The one line a lit square shows: the first measure's newest total, from the most local source."""
@@ -302,7 +303,7 @@ def catalog(db, item, ids, heads):
         pk = ids[row["place"]]
         cover(pk, row["record"], row["date"])
         if not national:
-            head(pk, row["record"], -1, row["date"], row["title"], row["text"].split(". ")[0].rstrip(".") + ".")
+            head(pk, row["record"], (False, -1), row["date"], row["title"], row["text"].split(". ")[0].rstrip(".") + ".")
         db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (key, row["id"], pk, *(row[k] for k in source.ENTRY_FIELDS[2:])))
     for record in m["records"]:
