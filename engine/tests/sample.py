@@ -17,7 +17,7 @@ os.environ["CIVIC_OFFLINE"] = "1"
 for name in [n for n in os.environ if n.startswith("GIT_")]:
     del os.environ[name]
 
-from engine import check, documents, download, online, source
+from engine import check, documents, download, online, show, source
 
 PDF = "https://www.cityofboise.org/media/21519/fy-2027-adopted-budget.pdf"
 HEAD = "         expenditures by           FY 2024         FY 2025         FY 2026          FY 2027"
@@ -115,6 +115,7 @@ class Case(unittest.TestCase):
         self.places.mkdir()
         for target, value in ((source, {"PLACES": self.places, "CACHE": self.home / "cache"}),
                               (check, {"OLDER": self.home / "older.txt"}),
+                              (show, {"BUILT": self.home / "us.db"}),
                               (download, {"fetch": self._fetch})):
             patch = mock.patch.multiple(target, **value)
             patch.start()

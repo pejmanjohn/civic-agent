@@ -1,16 +1,61 @@
 ---
-/* The second screen of an answer about the country: what it says about one place. */
-import type { PlaceBlock } from '../lib/place.ts';
-import { marked } from '../lib/text.ts';
+/* The second screen of an answer about the country: the reader's own state, without typing, then any place
+   they look for. Each place's sentence is in /data/your-place/<slug>/<state>.json, so a reader downloads one state. */
+import { chartHtml, chartTable, describe, tableHtml } from '../charts/index.ts';
+import { source } from '../data.ts';
+import { list } from '../lib/format.ts';
+import { fillPlace, placeChart, sayParts, type PlaceBlock } from '../lib/place.ts';
+import { marked, rich } from '../lib/text.ts';
+import Blank from './Blank.astro';
+import From from './From.astro';
 interface Props { block: PlaceBlock }
-const { block } = Astro.props, row = block.rows[0];
+const { block } = Astro.props, row = block.rows[0], named = `${row.name}, ${row.id.slice(0, 2).toUpperCase()}`;
+const [before, after] = block.question.split('{place}'), { answer, more } = sayParts(row.say);
+const KIND: Record<string, string> = { city: 'city', town: 'town', county: 'county', school: 'school district', district: 'special district' };
+/* A kind with only a few places is found by name, but it isn't what the question is about. */
+const main = (block.kinds ?? []).filter((k) => !block.few?.[k]), what = list([...new Set((main.length ? main : block.kinds ?? []).map((k) => KIND[k]))]).replace(' and ', ' or ');
+const states = Object.entries(block.states ?? {}).toSorted(([, a], [, b]) => a.name.localeCompare(b.name));
+const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (chart?.source_ids ?? []).map(source);
 ---
-<div class="country-place" data-country-place={block.id}>
-  <div class="qa l">
-    <h2 class="q">{block.question.replace('{place}', row.name)}</h2>
-    <p class="a" data-say>{marked(row.say).map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</p>
+<div class="country-place" data-country-place={block.id} data-id={row.id} data-kinds={(block.kinds ?? []).join(' ')} data-few={block.few && Object.keys(block.few).length ? JSON.stringify(block.few) : undefined} data-name={row.name} data-kind={row.kind} data-chart-of={chart && JSON.stringify(block.chart)}>
+  {states.length > 0 && <div class="state" data-state-line>
+    <script type="application/json" data-states set:html={JSON.stringify(Object.fromEntries(states.map(([id, s]) => [id, s.say]))).replaceAll('<', '\\u003c')} />
+    <div class="qa m">
+      <p class="q"><label for="cp-state">What about</label> <span class="pick"><span class="ghost" aria-hidden="true">your state</span><select id="cp-state"><option value="">your state</option>{states.map(([id, s]) => <option value={id}>{s.name}</option>)}</select></span>?</p>
+      <p class="a" data-state-say aria-live="polite" />
+    </div>
+  </div>}
+  <h2 class="sr">{fillPlace(block.question, 'your place')}</h2>
+  <div class="qa l fill">
+    <p class="q">{before}<Blank id="cp-place" value={named} label={what[0].toUpperCase() + what.slice(1)} />{after}</p>
+    <p class="a" data-say aria-live="polite">{marked(answer).map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</p>
   </div>
+  <p class="more-say" data-more hidden={!more}>{more}</p>
+  {chart && <figure class="fig">
+    <figcaption data-title>{chart.title}</figcaption>
+    <div class="plot" data-chart={chart.kind} role="group" aria-label={describe(chart)} set:html={chartHtml(chart)} />
+    <div class="src">
+      {chart.note && <p set:html={rich(chart.note)} />}
+      <p class="from"><From sources={from} /></p>
+      <details><summary>See the numbers</summary><div class="tbl" data-table role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
+    </div>
+  </figure>}
+  <p class="links"><a class="btn" data-go href={`/${row.id}`}>See more about {row.name}</a><span class="note">Pick your own {what} above. We don't store your choice.</span></p>
 </div>
+<noscript><style is:inline>.country-place .state { display: none; }</style></noscript>
+<script>import '../scripts/country-place.ts';</script>
 <style>
-  h2 { font: inherit; }
+  .state { margin-bottom: clamp(32px, 4vw, 56px); padding-bottom: clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--line); }
+  /* Two lines are kept free, so the page stays still when the state's sentence arrives. */
+  .state .a { min-height: 2.4em; max-width: 34em; }
+  .pick { display: inline-grid; position: relative; font-weight: 700; }
+  .pick > * { grid-area: 1 / 1; font: inherit; letter-spacing: inherit; padding: 0 1.1em 0 .16em; border: 0; border-bottom: .07em solid var(--ink); }
+  .pick select { position: absolute; inset: 0; width: 100%; appearance: none; cursor: pointer; color: inherit; background: var(--lift); border-radius: 0; }
+  .pick .ghost { visibility: hidden; white-space: nowrap; }
+  .pick::after { content: ""; position: absolute; right: .35em; top: 50%; width: .3em; height: .3em; border: solid var(--ink); border-width: 0 .075em .075em 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  .pick select:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .pick option { color: #111; background: #fff; font: 16px/1.4 sans-serif; }
+  .more-say { margin-top: 14px; max-width: 38em; }
+  /* A school district's whole name has to fit while somebody types it on a phone. */
+  @media (max-width: 760px) { .country-place :global(.blank.open) { font-size: .6em; } }
 </style>

@@ -75,12 +75,14 @@ class NationalTest(unittest.TestCase):
         self.assertEqual([r["id"] for r in block["rows"]], ["or/eugene"])
         self.assertEqual(len(block["states"]), 52)
         self.assertEqual(set(block["held"]), {"or", "oh"})
+        self.assertEqual((block["kinds"], list(block["few"])), (["city", "town"], []))
 
     def test_each_state_has_a_file_of_its_own_places(self):
         rows = {r["id"]: r for r in self.read("is-my-town-growing/oh.json")["rows"]}
         self.assertTrue(all(name.startswith("oh/") for name in rows))
         self.assertIn("719 fewer", rows["oh/dayton"]["say"])
-        self.assertEqual((rows["oh/dayton"]["sub"], rows["oh/dayton"]["link"]), ("Greene and Montgomery counties", "/oh/dayton"))
+        self.assertEqual(rows["oh/dayton"]["sub"], "Greene and Montgomery counties")
+        self.assertNotIn("link", rows["oh/dayton"])
 
     def test_the_view_holds_every_national_number(self):
         db = A.Database("us")

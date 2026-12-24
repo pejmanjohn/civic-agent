@@ -50,6 +50,9 @@ export interface PlaceBlock {
       Then `rows` has the starting place and the rest are in /data/your-place/<id>/<state>.json. */
   states?: Record<string, { name: string; say: string }>;
   held?: Record<string, number>;
+  kinds?: PlaceKind[];
+  /** The ids of a kind that has only a few places, such as cities that run their own schools. */
+  few?: Partial<Record<PlaceKind, string[]>>;
 }
 
 /** "Grays Harbor" and "King, Pierce" become the address of the first county's page. */

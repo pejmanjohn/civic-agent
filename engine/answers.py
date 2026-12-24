@@ -24,6 +24,7 @@ import re
 import shutil
 import sqlite3
 import sys
+from collections import defaultdict
 from dataclasses import MISSING, asdict, dataclass, field
 from pathlib import Path
 
@@ -68,6 +69,8 @@ CHARTS = {
     "versus": "Two places side by side",
 }
 UNITS = {"usd", "usd_per_person", "usd_per_student", "usd_per_1000_av", "percent", "count", "times", "index"}
+ONE_PLACE = {"bars", "columns", "lines"}  # charts that need only the reader's own place
+FEW = 1000  # places of one kind that a page can name one by one
 HEADLINE = 20  # words in heavy type on a page about the country. When everything is heavy, nothing is the answer
 PLACE_KINDS = {"city", "county", "school", "town", "district", "state"}
 
@@ -535,9 +538,19 @@ def by_state(block: dict) -> dict[str, dict]:
     files: dict[str, dict] = {}
     for row in block["rows"]:
         if row["kind"] != "state":
-            files.setdefault(row["id"].partition("/")[0], {"rows": []})["rows"].append(row)
+            slim = {k: v for k, v in row.items() if k != "link"}  # its address is its id
+            if row.get("bars"):
+                slim["bars"] = [{k: round(v, 4) if isinstance(v, float) else v for k, v in bar.items() if not unset(v)} for bar in row["bars"]]
+            files.setdefault(row["id"].partition("/")[0], {"rows": []})["rows"].append(slim)
     block["states"] = {row["id"]: {"name": row["name"], "say": row["say"]} for row in block["rows"] if row["kind"] == "state"}
     block["held"] = {state: len(held["rows"]) for state, held in sorted(files.items())}
+    kinds = defaultdict(list)
+    for held in files.values():
+        for row in held["rows"]:
+            kinds[row["kind"]].append(row["id"])
+    block["kinds"] = sorted(kinds)
+    # Few cities run their own schools. The search has to know which, or it offers Houston and then has nothing to say.
+    block["few"] = {kind: sorted(ids) for kind, ids in sorted(kinds.items()) if len(ids) < FEW}
     block["rows"] = [row for row in block["rows"] if row["id"] == block["start"]]
     return files
 
@@ -965,6 +978,8 @@ def build_home(home: Home, wanted: set[str]) -> int:
                 if home.id == "us":
                     if len(answer.places) > 1:
                         raise AnswerError("a page about the country has one place block, which also holds each state's line")
+                    if any(block.chart and block.chart.get("kind") not in ONE_PLACE for block in answer.places.values()):
+                        raise AnswerError(f"a chart of one place can be {', '.join(sorted(ONE_PLACE))}. The others need every place in the country at once")
                     if len(render(answer.answer, answer).split()) > HEADLINE:
                         raise AnswerError(f"the answer under the question can have {HEADLINE} words. Say the rest in the next paragraph")
                 content, states = page_json(answer, home.id)
