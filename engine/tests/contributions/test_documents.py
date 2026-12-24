@@ -1,10 +1,54 @@
 """Documents from the wrong place, the wrong website, or with two faces."""
+import hashlib
+import io
+import json
 import re
+import zipfile
+from unittest import mock
 
+from engine import github, source, verify
 from engine.tests import sample
-from engine.tests.contributions.pull import PullRequest
+from engine.tests.contributions.pull import PullRequest, write
+
+import contribution          # In .github/ci, which pull.py adds to the path.
 
 REAL = "https://www.cityofboise.org/"
+
+
+class AnotherFile(PullRequest):
+    """A fingerprint names the file a document is kept in, so it could name any other file on the computer."""
+
+    def test_a_fingerprint_that_names_another_file(self):
+        secret = self.home / "secret.txt"
+        secret.write_text("Police 105,117,980 and my diary")
+        for mark in ("../../secret.txt", str(secret), "0" * 64 + "/../../../secret.txt", "~/secret.txt", "a" * 63, "\u0661" * 64):
+            self.proof["documents"][0].update(sha256=mark, changes="The city changes it each time.")
+            write(self.trusted, self.files())
+            with self.assertRaises(contribution.Refusal):
+                self.civic("check", "--online", "id/boise/budget")
+            self.assertIn('"sha256" has to be the 64 letters and numbers', self.said, mark)
+            self.assertNotIn("diary", self.said)
+            self.assertIsNone(source.kept_document({"sha256": mark}))
+
+    def test_a_fingerprint_that_names_another_file_in_somebody_elses_pull_request(self):
+        self.proof["documents"][0]["sha256"] = "../../secret.txt"
+        sent = {"source.json": json.dumps(self.meta).encode(), "proof.json": json.dumps(self.proof).encode()}
+        with mock.patch.object(github, "pull_file", lambda number, name: sent.get(name)), mock.patch.object(github, "pulls", lambda: []):
+            with self.assertRaisesRegex(verify.Refused, "sha256.* has to be the 64 letters and numbers"):
+                verify.documents("7")
+
+    def test_a_file_in_a_zip_and_a_document_id_that_are_paths(self):
+        (self.home / "cities.csv").write_text("Library,20164159\n")
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w") as z:
+            z.writestr("data.csv", "name,value\nLibrary,1\n")
+        for item in self.proof["totals"] + self.proof["checks"]:
+            item.update(file="../../cities.csv", row="Library", column="value", doc="../../cities.csv")
+        for r in self.rows:
+            r[8] = "../../cities.csv"
+        self.proof["documents"][0]["id"] = "../../cities.csv"
+        self.publish(out.getvalue(), "https://www.cityofboise.org/cities.zip")
+        self.stopped(self.send(), 'There is no file called "../../cities.csv" in the zip')
 
 
 class AnotherPlace(PullRequest):
@@ -111,7 +155,6 @@ def council(case, rows=None, page=None, **more):
     case.meta.update(title="How Boise's council voted", records=["laws"], covers="Votes in December 2026.", leaves_out="Other months.", url="https://www.cityofboise.org/council")
     case.meta.pop("measures", None)
     case.meta.pop("year_ends", None)
-    import hashlib
     case.proof = {"documents": [{"id": "minutes-1215", "url": MINUTES, "sha256": hashlib.sha256(data).hexdigest()}]}
     listed = [{**row, **r} for r in rows] if rows else [{**row, **more}]
     case.branch, case.title = "add/id/boise/laws", "Add how Boise's council voted"

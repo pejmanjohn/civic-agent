@@ -324,7 +324,7 @@ def exercise(name, folder, others, proof, rng, full):
 def ready(name):
     """Is this source here, with every document it needs?"""
     path = source.PLACES / name / "proof.json"
-    return path.is_file() and all((source.CACHE / "documents" / (d.get("sha256") or "-")).is_file() for d in json.loads(path.read_text(encoding="utf-8"))["documents"])
+    return path.is_file() and all((kept := source.kept_document(d)) and kept.is_file() for d in json.loads(path.read_text(encoding="utf-8"))["documents"])
 
 
 def main():
