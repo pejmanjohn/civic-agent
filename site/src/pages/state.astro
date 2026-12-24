@@ -56,7 +56,7 @@ const then = parts(spending, first), priceGrowth = growth(prices, first, last), 
 const grewBy = (name: string) => (part(spending, last, name).value / part(spending, first, name).value - 1) * 100;
 const added = at(spending, last) - at(spending, first), fromHuman = ((part(spending, last, 'Human services').value - part(spending, first, 'Human services').value) / added) * 100;
 const whatGrew: Spec = {
-  kind: 'grew', unit: 'usd', title: `Growth in each part of state spending, ${first} to ${last}`, ref: { value: priceGrowth, label: `Prices rose ${percent(priceGrowth)}` }, source_ids: ['state_history', 'prices_and_incomes'],
+  kind: 'grew', unit: 'usd', title: `Growth in each part of state spending, ${first} to ${last}`, ref: { value: priceGrowth, label: `Inflation was ${percent(priceGrowth)}` }, source_ids: ['state_history', 'prices_and_incomes'],
   note: `The population also grew ${percent(popGrowth)} in these years.`,
   series: [first, last].map((y, i) => ({ name: y, points: (i ? buys : then).map((p) => ({ label: named(BUYS, p.name), value: p.value })) })),
 };
@@ -123,21 +123,21 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
     </section>
 
     <section class="story s12" id="a-lot">
-      <QA class="cap" size="l" question="Is that a lot?" answer={[{ text: 'It is ' }, { text: words(Math.abs(beyond)), n: true }, { text: beyond > 0 ? ` more than prices and population explain since ${first}.` : ` less than it takes to keep up with prices and population since ${first}.` }]} />
+      <QA class="cap" size="l" question="Is that a lot?" answer={[{ text: 'It is ' }, { text: words(Math.abs(beyond)), n: true }, { text: beyond > 0 ? ` more than inflation and population growth explain since ${first}.` : ` less than it takes to keep up with inflation and population growth since ${first}.` }]} />
       <Chart chart={longView} />
     </section>
 
     <section class="story s12 split">
       <div>
         <QA size="l" question="Is it growing faster than what people earn?" answer={[{ text: slice(last) - slice(first) > 1 ? 'Yes. It now equals ' : 'Hardly. It equals ' }, { text: one(slice(last)), n: true }, { text: ` of all income here. In ${first} it was ${one(slice(first))}.` }]} />
-        <p class="dek gap">Income per person rose {percent(perPerson)} in these years, and prices rose {percent(growth(prices, first, last))}. So the state could spend more after inflation and still match about the same share of what people make. The share has stayed between {one(slice(low))} and {one(slice(high))}.</p>
+        <p class="dek gap">Income per person rose {percent(perPerson)} in these years, and inflation was {percent(growth(prices, first, last))}. So the state could spend more after inflation and still match about the same share of what people make. The share has stayed between {one(slice(low))} and {one(slice(high))}.</p>
       </div>
       <Chart chart={ofIncome} />
     </section>
 
     <section class="story s12" id="grew">
       <QA class="cap" size="l" question="What grew the most?" answer={[{ text: 'Human services, by far. They are ' }, { text: percent(fromHuman), n: true }, { text: ` of the whole increase since ${first}.` }]} />
-      <p class="dek gap">General government grew faster in percent, up {percent(grewBy('General government'))}, but it started small. It includes the Department of Commerce, which hands out grants for things such as housing. Education grew {percent(grewBy('Education'))}. The report does not say how much of each rise came from more people served, higher prices or new programs.</p>
+      <p class="dek gap">General government grew faster in percent, up {percent(grewBy('General government'))}, but it started small. It includes the Department of Commerce, which hands out grants for things such as housing. Education grew {percent(grewBy('Education'))}. The report does not say how much of each rise came from more people served, inflation or new programs.</p>
       <Chart chart={whatGrew} />
     </section>
   </div>
@@ -222,7 +222,7 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
         <li>A closer look inside each part. The report has one line for all human services, from Medicaid to prisons, and one for all education.</li>
         <li>What cities, counties and school districts spend from their own money. <a href="/places">Look up a place</a></li>
       </ul>
-      <p class="note used">Sources: {['state_history', 'state_debt', 'prices_and_incomes', 'tax_comparison', 'state_operating_budget', 'state_outlook'].map((id) => source(id)).map((s, i) => <>{i > 0 && ', '}<a href={`/sources/${s.id}`}>{s.title}</a></>)}. The way the state counts leases and software changed in FY2022 and FY2023, which moved some amounts between lines. Prices are national consumer prices. FY2026 prices compare 11 months, because one month was never published.</p>
+      <p class="note used">Sources: {['state_history', 'state_debt', 'prices_and_incomes', 'tax_comparison', 'state_operating_budget', 'state_outlook'].map((id) => source(id)).map((s, i) => <>{i > 0 && ', '}<a href={`/sources/${s.id}`}>{s.title}</a></>)}. The way the state counts leases and software changed in FY2022 and FY2023, which moved some amounts between lines. Inflation is the national consumer price index. For FY2026 it compares 11 months, because one month was never published.</p>
     </div>
     <Quote text={quote} />
   </section>

@@ -33,14 +33,14 @@ export interface Pace {
   /** Growth from the first year to the last, in percent. */
   rose: number;
   needed: number;
-  /** "prices and population" */
+  /** "inflation and population growth" */
   against: string;
   /** "2025 dollars per person", or "2025-26 dollars" for a school year. */
   basis: string;
 }
 
 const at = (s: Series | undefined, period: string) => s?.points.find((p) => p.label === period)?.value;
-const GROWTH = { prices: 'prices', incomes: 'incomes', people: 'population' } as const;
+const GROWTH = { prices: 'inflation', incomes: 'incomes' } as const;
 
 /** The views this chart can offer. One view needs prices and the other needs people too. */
 export const modes = (chart: Chart) => MODES.filter((m) => m.id === 'spent' || (chart.prices && (m.id === 'real' || chart.people)))
@@ -67,21 +67,19 @@ export function pace(chart: Chart, mode: Mode = 'spent'): Pace {
     return { period, partial: Boolean(p.partial), ahead: ahead(period), actual: t && p.value * t, keep: t && growth && !p.partial && !ahead(period) ? first.value * growth * t : undefined };
   });
   const from = years.find((y) => y.period === first.label)!, to = years.find((y) => y.period === last.label)!;
-  const many = chart.people_words?.many ?? GROWTH.people, one = chart.people_words?.one ?? 'person';
+  const one = chart.people_words?.one ?? 'person', shrank = (at(chart.people, last.label) ?? 0) < (at(chart.people, first.label) ?? 0);
+  const crowd = `${chart.people_words?.many ?? 'population'} ${shrank ? 'change' : 'growth'}`;
   /* In the later views prices, and then people, are already taken out of the amounts. */
   const left = factors.filter((f) => !(f === 'prices' && mode !== 'spent') && !(f === 'people' && mode === 'person'));
   return {
     mode, years, from, to, gap: to.actual! - to.keep!, rose: (to.actual! / from.actual! - 1) * 100, needed: (to.keep! / from.keep! - 1) * 100,
-    against: list((left.length ? left : factors).map((f) => (f === 'people' ? many : GROWTH[f]))),
+    against: list((left.length ? left : factors.filter((f) => f !== 'people')).map((f) => (f === 'people' ? crowd : GROWTH[f]))),
     basis: mode === 'spent' ? `Dollars as ${verb(chart)}` : `${last.label.replace(/^FY/, '')} dollars${mode === 'person' ? ` per ${one}` : ''}`,
   };
 }
 
-/** "prices and population explain", but "population growth explains". */
-const cause = (against: string, many = 'population') => {
-  const alone = against === many;
-  return { who: alone ? `${against} growth` : against, verb: alone || !/s$|\band\b/.test(against) ? 'explains' : 'explain' };
-};
+/** "inflation and population growth explain", but "inflation explains". */
+const explain = (against: string) => (/s$|\band\b/.test(against) ? 'explain' : 'explains');
 const upper = (text: string) => text[0].toUpperCase() + text.slice(1);
 const lower = (text: string) => (/^[A-Z][a-z]/.test(text) && !/^(Washington|Seattle|King|Medicaid|Apple)/.test(text) ? text[0].toLowerCase() + text.slice(1) : text);
 const percent = (v: number) => words(Math.abs(v), 'percent');
@@ -89,22 +87,21 @@ const percent = (v: number) => words(Math.abs(v), 'percent');
 /** The gap in words. The number comes first so it can be drawn in blue. */
 export function gapWords(p: Pace, chart: Chart): { amount: string; rest: string } {
   const one = chart.people_words?.one ?? 'person', unit = p.mode === 'person' ? 'usd_per_person' : 'usd', each = p.mode === 'person' ? ` per ${one}` : '';
-  /* In the per-person view of a chart held against prices and people, nothing is left to keep up with but prices. */
-  const against = p.mode === 'person' && p.against.includes('population') ? 'prices' : p.against;
-  const { who, verb } = cause(against, chart.people_words?.many);
-  if (Math.abs(p.gap) < Math.abs(p.to.keep!) * 0.01) return { amount: 'About the same', rest: ` as ${who} ${verb}` };
+  const { against } = p, verb = explain(against);
+  if (Math.abs(p.gap) < Math.abs(p.to.keep!) * 0.01) return { amount: 'About the same', rest: ` as ${against} ${verb}` };
   return p.gap > 0
-    ? { amount: words(p.gap, unit), rest: ` more${each} than ${who} ${verb}` }
+    ? { amount: words(p.gap, unit), rest: ` more${each} than ${against} ${verb}` }
     : { amount: words(-p.gap, unit), rest: ` less${each} than it takes to keep up with ${against}` };
 }
 
 /** One or two sentences that answer "is that a lot?" */
 export function paceWords(p: Pace, chart: Chart): string {
   const name = chart.series[0].name, years = `from ${p.from.period} to ${p.to.period}`, moved = (v: number) => (Math.abs(v) < 0.5 ? 'stayed about the same' : `${v > 0 ? 'rose' : 'fell'} ${percent(v)}`);
-  const { who, verb } = cause(p.against, chart.people_words?.many), together = upper(who) + (who.includes(' and ') ? ' together' : '');
+  const verb = explain(p.against), together = upper(p.against) + (p.against.includes(' and ') ? ' together' : '');
   if (p.mode === 'person') return `After inflation, ${lower(name)} per ${chart.people_words?.one ?? 'person'} ${moved(p.rose)} ${years}.`;
   const start = p.mode === 'real' ? `After inflation, ${lower(name)} ${moved(p.rose)} ${years}.` : `${name} ${moved(p.rose)} ${years}.`;
   if (Math.abs(p.needed) < 0.5) return start;
   if (p.rose > 0 && p.needed > 0 && p.rose >= p.needed) return `${start} ${together} ${verb} ${Math.round(p.needed)} points of that.`;
-  return `${start} ${upper(p.against)}${who.includes(' and ') ? ' together' : ''} ${p.needed > 0 ? 'rose' : 'fell'} ${percent(p.needed)}.`;
+  if (p.against === 'incomes') return `${start} Incomes ${p.needed > 0 ? 'rose' : 'fell'} ${percent(p.needed)}.`;
+  return `${start} ${together} would have ${p.needed > 0 ? 'raised' : 'lowered'} it ${percent(p.needed)}.`;
 }

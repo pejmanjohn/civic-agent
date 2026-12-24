@@ -59,7 +59,7 @@
   "leaves_out": "No standard 2020 one-year ACS or counties below its publication threshold. No missing-month estimates. CPI for FY2026 and school year 2025-26 compares matching published months. No statewide CPI. City medians omit suppressed values and open-ended amounts above $250,000. Income does not measure take-home pay.",
   "publisher": "BLS, BEA, Washington OFM and US Census Bureau",
   "retrieved_at": "2026-12-23",
-  "title": "Prices, population and resident incomes",
+  "title": "Inflation, population and resident incomes",
   "update_cadence": "Monthly prices, quarterly deflator, annual income",
   "url": "https://ofm.wa.gov/data-research/economy/inflation/"
 }

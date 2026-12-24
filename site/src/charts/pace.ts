@@ -1,5 +1,5 @@
 /* The house chart: money over time, and what it would have been if it had only kept up.
-   Quiet green is what prices and population explain. Blue is what they do not. When the amount
+   Quiet green is what inflation and population growth explain. Blue is what they do not. When the amount
    falls short, the missing part is striped. Works as a line or as columns, alone or above a
    panel that shows a result on the same years. A year with no figure is a gap that nothing crosses. */
 import { exact, short, tick, words } from '../lib/format.ts';
@@ -45,7 +45,7 @@ function settle(items: { y: number; h: number }[], height: number): number[] {
   return y.map((v) => v - spill);
 }
 
-const keepWords = (p: Pace) => `if it had kept up with ${p.mode === 'person' && p.against.includes('population') ? 'prices' : p.against}`;
+const keepWords = (p: Pace) => `if it had kept up with ${p.against}`;
 
 function plot(chart: Chart, p: Pace) {
   /* Years with a figure run from the first to the last. The ones missing between them keep their place. */
@@ -184,19 +184,19 @@ export function parts(chart: Chart): Part[] {
   return now.points.flatMap((p) => { const q = then.points.find((r) => r.label === p.label); return q && q.value > 0 ? [{ name: p.label, link: p.link, then: q.value, now: p.value, grew: (p.value / q.value - 1) * 100 }] : []; }).sort((a, b) => b.grew - a.grew);
 }
 
-/** A ranked list of parts. Each bar is growth: green up to what prices explain, blue past it. */
+/** A ranked list of parts. Each bar is growth: green up to what inflation explains, blue past it. */
 export function grew(chart: Chart): string {
   const list = parts(chart), prices = chart.ref!.value, [then, now] = chart.series;
   const max = Math.max(prices, ...list.map((p) => p.grew)), min = Math.min(0, ...list.map((p) => p.grew)), span = max - min || 1, at = (v: number) => (v - min) / span;
   const pr = Math.max(...list.map((p) => measure(words(p.grew, 'percent', true), 17))) + 14, pl = min < 0 ? pr : 0;
   const rows = list.map((p) => {
-    const beat = p.grew - prices, close = Math.abs(beat) < 1, verdict = close ? 'About the same as prices' : p.grew < 0 ? 'Shrank' : beat > 0 ? `Beat prices by ${Math.round(beat)} points` : `Behind prices by ${Math.round(-beat)} points`;
+    const beat = p.grew - prices, close = Math.abs(beat) < 1, verdict = close ? 'About the same as inflation' : p.grew < 0 ? 'Shrank' : beat > 0 ? `Beat inflation by ${Math.round(beat)} points` : `Behind inflation by ${Math.round(-beat)} points`;
     const base = Math.min(p.grew, prices), name = p.link ? `<a href="${esc(p.link)}">${esc(p.name)}</a>` : esc(p.name);
     return `<li class="${cls(beat >= 1 && 'beat', p.grew < 0 && 'neg')}"${tip(words(p.grew, 'percent', true), p.name, `${short(p.then)} in ${then.name}, ${short(p.now)} in ${now.name}`, verdict)}>` +
       `<span class="nm">${name}<small>${esc(short(p.then))} to ${esc(short(p.now))}</small></span><span class="tr">` +
       `<i class="under" style="--a:${at(Math.min(0, base)).toFixed(4)};--w:${(Math.abs(base) / span).toFixed(4)}"></i>${beat > 0 ? `<i class="over" style="--a:${at(prices).toFixed(4)};--w:${(beat / span).toFixed(4)}"></i>` : ''}` +
       `<b style="--a:${at(Math.min(0, p.grew)).toFixed(4)};--w:${(Math.abs(p.grew) / span).toFixed(4)}">${esc(words(p.grew, 'percent', true))}</b></span><span class="verdict">${esc(verdict)}</span></li>`;
   });
-  return `<p class="key"><span><i class="sq-mid"></i>What prices explain</span><span><i class="sq-blue"></i>Growth beyond prices</span></p>` +
+  return `<p class="key"><span><i class="sq-mid"></i>What inflation explains</span><span><i class="sq-blue"></i>Growth beyond inflation</span></p>` +
     `<ol class="${cls('grew', min < 0 && 'has-neg')}" style="--pr:${pr}px;--pl:${pl}px;--z:${at(0).toFixed(4)};--ref:${at(prices).toFixed(4)}"><li class="line" aria-hidden="true"><span class="nm"></span><span class="tr"><em>${esc(chart.ref!.label)}</em></span></li>${rows.join('')}</ol>`;
 }

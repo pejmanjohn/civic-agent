@@ -13,7 +13,7 @@ export const adjustments = {
     .boolean()
     .optional()
     .describe(
-      "Also show the total if only prices and population changed. Use annual totals for the same place. For rank set since.",
+      "Also show the total if only inflation and population growth had changed it. Use annual totals for the same place. For rank set since.",
     ),
 };
 type Options = { inflation?: boolean | string; keep_up?: boolean };

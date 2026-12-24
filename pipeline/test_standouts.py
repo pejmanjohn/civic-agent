@@ -90,7 +90,7 @@ class StandoutTest(unittest.TestCase):
                 self.assertGreaterEqual(len(chart["series"][0]["points"]), 3)
                 self.assertGreaterEqual(len(f["periods"]), 2)
                 self.assertNotIn("2025-26", f["periods"])
-                self.assertIn("prices", s["context"] + s["headline"])
+                self.assertIn("inflation", s["context"] + s["headline"])
                 continue
             self.assertGreaterEqual(len(peers), 1 if s["type"] == "twin" else 2)
             self.assertEqual(len(f["periods"][-3:]), 3)

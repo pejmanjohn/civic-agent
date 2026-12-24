@@ -323,7 +323,7 @@ def build(db: Database) -> PageData:
             "columns", "Money left in the state's main account each June", "usd",
             [Series("Left in the main account", [Point(y, value, highlight=y == "2028") for y, value in left.items()])],
             ["state_outlook"], noun="June", forecast={"from": "2027"},
-            note="2027 and 2028 are projections by lawmakers' budget staff if nothing changes. The charts over time on this page show each year's dollars. They are not adjusted for rising prices."),
+            note="2027 and 2028 are projections by lawmakers' budget staff if nothing changes. The charts over time on this page show each year's dollars. They are not adjusted for inflation."),
         "gap": Chart(
             "columns", "The surplus or deficit each year: what the state collected minus what it spent", "usd",
             [Series("Collected minus spent", [Point(name(y["period"]), y["revenue"] - y["spending"], highlight=y["period"] == "FY2025") for y in recent])],
@@ -346,9 +346,9 @@ def build(db: Database) -> PageData:
             ["state_outlook"], marks=[{"value": figures["ofm"].value, "label": "the governor's number", "answer": True}]),
         "schools": Chart(
             "bars", "Change from 2019 to 2025", "percent",
-            [Series("Change", [Point("State spending on schools", figures["schools_up"].value, highlight=True), Point("Prices", figures["prices_up"].value),
+            [Series("Change", [Point("State spending on schools", figures["schools_up"].value, highlight=True), Point("Inflation", figures["prices_up"].value),
                                Point("Students, kindergarten to grade 12", -figures["students_down"].value)])],
-            ["state_history", "prices_and_incomes", "school_finance"], plus=True, note="Spending from the main account and US consumer prices, years ending in June."),
+            ["state_history", "prices_and_incomes", "school_finance"], plus=True, note="Spending from the main account and US inflation, years ending in June."),
         "districts": Chart(
             "bars", "Where school districts' extra spending went, 2018-19 to 2024-25", "percent",
             [Series("Share of the increase", districts)], ["school_finance"],
@@ -358,8 +358,8 @@ def build(db: Database) -> PageData:
             [Series("Change", [
                 Point("What the state spends", figures["spending_up"].value, highlight=True),
                 Point("What the state collects", figures["revenue_up"].value),
-                Point("Prices and population together", figures["keep_up"].value)])],
-            ["state_history", "state_outlook", "prices_and_incomes"], plus=True, note="We worked this out from official records of spending, taxes, prices and population."),
+                Point("Inflation and population growth together", figures["keep_up"].value)])],
+            ["state_history", "state_outlook", "prices_and_incomes"], plus=True, note="We worked this out from official records of spending, taxes, inflation and population."),
         "rainy": Chart(
             "columns", "What is in the rainy day fund each June", "usd",
             [Series("Rainy day fund", [Point(name(r["period"]), r["value"], highlight=r["period"] == "FY2026") for r in db.rows(SAVINGS)])],

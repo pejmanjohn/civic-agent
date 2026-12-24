@@ -9,7 +9,7 @@ Plain answers to the questions Washington residents have about public money, wor
 - We spend more on schools. Are students doing better?
 - Who raised my property tax?
 
-Government sites publish the numbers, but they are hard to find, hard to read, and rarely lined up. We line them up: many years at once, compared with prices and population, next to what the money was meant to do.
+Government sites publish the numbers, but they are hard to find, hard to read, and rarely lined up. We line them up: many years at once, compared with inflation and population growth, next to what the money was meant to do.
 
 There are two ways to use it.
 

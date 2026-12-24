@@ -240,7 +240,7 @@ def build(db: Database) -> PageData:
         "kinds": Chart(
             "grew", "Growth in each state tax from 2019 to 2026", "usd", [by_kind(FY_START), by_kind(FY_END)],
             ["state_history", "prices_and_incomes"], ref={"value": f["prices_fy"], "label": "Price growth"},
-            note="Years end in June. Not adjusted for population. Prices for the last year are provisional."),
+            note="Years end in June. Not adjusted for population. Inflation for the last year is provisional."),
         "states": Chart(
             "lines", "State and local taxes for every $1,000 of residents' income", "usd",
             [db.series(name, "SELECT SUBSTR(period, 3), value FROM figures WHERE government_id = 'wa' AND measure_id = ? AND category = '' "

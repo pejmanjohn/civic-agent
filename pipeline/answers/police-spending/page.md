@@ -1,6 +1,6 @@
 # How much are we spending on police?
 
-Cities and counties reported spending {total} on police and sheriffs in 2024, about {each} for each person in Washington. The total rose {rose} from 2015, while prices and population together rose {needed}.
+Cities and counties reported spending {total} on police and sheriffs in 2024, about {each} for each person in Washington. The total rose {rose} from 2015, while inflation and population growth would have raised it {needed}.
 
 This is local police: city departments and county sheriffs. It leaves out the State Patrol, jails, courts and separately reported dispatch centers. Police bills can still include payments for dispatch.
 
@@ -19,7 +19,7 @@ Key: share
 
 So outside Seattle, police did not take a bigger slice of that money. The same is true if we count only the cities that reported in both years.
 
-Police spending ended up {over} above what prices and population explain. Seattle, with a tenth of the state's people, makes up {over_seattle} of that. It grew faster than the state, but allowing for that, its part is still {over_seattle_own}.^
+Police spending ended up {over} above what inflation and population growth explain. Seattle, with a tenth of the state's people, makes up {over_seattle} of that. It grew faster than the state, but allowing for that, its part is still {over_seattle_own}.^
 
 ^ Seattle's figures are also hard to compare. In 2018 it reported {seattle_2018} more for police than the year before, and stopped reporting dispatch separately. We couldn't tell how much of the jump came from moving costs between accounts. In 2024 its police salaries rose by {seattle_pay}. The city had planned a one-time payment that year for raises officers were owed since 2021.
 
@@ -58,7 +58,7 @@ Key: fewer_2021
 
 That one is Sultan. Its figure fell by more than half in a single year, and we couldn't establish why.
 
-Many more fell behind prices. After inflation, the middle city, with half spending more and half less, went from {middle_2019} for each resident in 2019 to {middle_2022} in 2022. By 2024 it was back to {middle_2024}.
+Many more fell behind inflation. After inflation, the middle city, with half spending more and half less, went from {middle_2019} for each resident in 2019 to {middle_2022} in 2022. By 2024 it was back to {middle_2024}.
 
 [chart: typical]
 
@@ -76,7 +76,7 @@ Don't read much into which one is ahead. When one government hires another for p
 ## What about jails and courts?
 Contents: Jails and courts
 Key: courts
-> They cost another {courts} in 2024. That is up {courts_rose} since 2015, a little more than prices and population explain.
+> They cost another {courts} in 2024. That is up {courts_rose} since 2015, a little more than inflation and population growth explain.
 
 Counties pay {courts_county} of it and cities pay the rest.
 
@@ -132,7 +132,7 @@ Snoqualmie's figure is high for another reason. In 2024 its police also covered 
 - The places with no 2024 report include Chelan County, Moses Lake and Gig Harbor.
 - The comparison of cities covers places with at least {smallest} people. It leaves out Medical Lake and Sultan, whose figures more than doubled or fell by more than half in a year.
 - For crime in cities we use the same cities as our page on crime. They have full police reports every year and no sharp change in the area their police serve.
-- Prices are the national consumer price index. Officer counts come from the police chiefs' yearly survey. Statewide crime rates are FBI estimates.
+- Inflation is the national consumer price index. Officer counts come from the police chiefs' yearly survey. Statewide crime rates are FBI estimates.
 
 ## What we couldn't find
 

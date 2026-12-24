@@ -90,8 +90,8 @@ Some people will say scores would have fallen further without the money. Others 
 
 ## How we know
 
-- Spending is what districts reported for running schools, divided by the state's count of full-time students. We took out inflation with national consumer prices.
-- We stop at 2024-25 in the answer because the price figure for 2025-26 is provisional. Through 2025-26 the rise is {spending_newest}, and both test shares round to the same numbers.
+- Spending is what districts reported for running schools, divided by the state's count of full-time students. We took out inflation with the national consumer price index.
+- We stop at 2024-25 in the answer because the inflation figure for 2025-26 is provisional. Through 2025-26 the rise is {spending_newest}, and both test shares round to the same numbers.
 - The starting year matters. From 2017-18 the rise in spending is {from_2017}. From 2021-22 it is {from_2021}.
 - Test shares count students who took the test. A slightly smaller share took it in 2024-25 than in 2018-19, but that dip is much smaller than the fall in results. In 2026 the state changed how it works out these shares and redid earlier years to match, so older reports show lower numbers.
 

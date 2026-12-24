@@ -77,7 +77,7 @@ def district_block(db: Database, literals_note: str) -> Places:
             return Figure(r[key], "percent", period, "student_results", one, (r["id"], measure, period))
         spent = Figure(abs(r["spending"]), "percent", f"{START} to {END}", "school_finance", REAL.replace("'wa'", "?"),
                        (r["id"], "school_spending_per_student", START, END))
-        change = ("stayed about level with prices" if abs(r["spending"]) < 0.5
+        change = ("stayed about level with inflation" if abs(r["spending"]) < 0.5
                   else ("rose" if r["spending"] > 0 else "fell") + " {spending} after inflation")
         small = " This is a small district, so a few students can move these figures." if r["students"] < 500 else ""
         figures = {"math_now": share("student_math", "math_now", NEWEST), "math_then": share("student_math", "math_then", START),
@@ -191,7 +191,7 @@ def build(db: Database) -> PageData:
                        "AND measure_id = 'school_spending_per_student' AND category = '' ORDER BY period")],
             ["school_finance", "prices_and_incomes"], prices=db.prices("school_year"),
             note="No state tests were given in spring 2020 or spring 2021. The test line starts in 2017-18, when the current rules began. "
-                 "The newest price figure is provisional, because October 2025 prices were never published.",
+                 "The newest inflation figure is provisional, because October 2025 prices were never published.",
             result={"title": "Share of tested students who met the English standard", "unit": "percent",
                     "series": [Series("Met the English standard", [Point(r["period"], r["value"]) for r in tested("student_ela", TESTED)])],
                     "source_ids": ["student_results"]}),

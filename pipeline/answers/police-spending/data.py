@@ -241,7 +241,7 @@ def build(db: Database) -> PageData:
                          ["sao_filings", "ofm_population", "prices_and_incomes"], noun="Year",
                          note="Half of the {steady} cities spent more than this and half spent less."),
         "services": Chart("grew", "Growth in local spending from 2015 to 2024", "usd", [then, now], [*filings, "prices_and_incomes"],
-                          ref={"value": db.value(LOCAL + f"SELECT 100 * ({price} - 1)"), "label": "Prices"},
+                          ref={"value": db.value(LOCAL + f"SELECT 100 * ({price} - 1)"), "label": "Inflation"},
                           note="Cities and counties, plus everything fire districts spent on operations."),
         "with_crime": Chart("multiples", "Compared with 2019", "percent", [from_2019(s) for s in (per_person, *crimes)], [*filings, "fbi_crime", "prices_and_incomes", "ofm_population"],
                             plus=True, noun="Year"),

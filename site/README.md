@@ -88,8 +88,8 @@ Three things work the same on every chart over time:
 | `dots` | Every place on one scale | `size` (circle area), `named`, `second`, `ref`, `zero` |
 | `steps` | How one number becomes another | A total comes first and last. Any piece can be blue, totals and losses too |
 | `shares` | Parts of one whole | `marks` (amounts to hold the whole against, drawn over it to the same scale), `callouts` |
-| `pace` | **The house chart.** Money over time against prices and population | See below |
-| `grew` | What grew, ranked, and whether each part beat prices | Two series, then and now. `ref` is price growth with its label |
+| `pace` | **The house chart.** Money over time against inflation and population growth | See below |
+| `grew` | What grew, ranked, and whether each part beat inflation | Two series, then and now. `ref` is inflation with its label |
 | `multiples` | Many places, one scale | `lead`, `compare` (one line in every panel). `highlight` on a point adds its value and year |
 | `scatter` | Two measures for every place | `x` on each point, `x: { label, unit, log }` on the chart, `named` |
 | `map` | Counties shaded by value. Labels are county names | `breaks` (worked out if left out), `named`, `highlight` |
@@ -128,7 +128,7 @@ The arithmetic is in `src/charts/pace-math.ts`. Made-up numbers for the gallery 
 
 ```jsonc
 "body": [
-  { "heading": "Is that a lot?", "answer": "Yes. It is {gap} more than prices explain.", "key": "gap", "contents": "Is it a lot?" },
+  { "heading": "Is that a lot?", "answer": "Yes. It is {gap} more than inflation explains.", "key": "gap", "contents": "Is it a lot?" },
   { "text": "..." }, { "chart": "over_time" }, { "place": "mine" }
 ],
 "places": { "mine": { ...PlaceBlock } },

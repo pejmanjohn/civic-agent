@@ -123,7 +123,7 @@ Be careful with trends in the filings. Seattle reported {seattle_2017} on this l
 
 ## How we know
 
-- Spending comes from a yearly state report that lists homeless and prevention projects. Counties and service providers fill it in themselves. We added up every project and took out inflation with national consumer prices.
+- Spending comes from a yearly state report that lists homeless and prevention projects. Counties and service providers fill it in themselves. We added up every project and took out inflation with the national consumer price index.
 - Each January count falls inside the spending year it is shown with. The count for January 2026 sits beside spending from July 2025 to June 2026.
 - The starting year matters. From 2018, spending rose {from_2018} and the count {count_from_2018}. From 2025 to 2026, both fell.
 - The state reran every January estimate from service records in November 2026, and we use those. Older reports show different numbers.

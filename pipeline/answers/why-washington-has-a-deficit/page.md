@@ -70,20 +70,20 @@ To cover the deficits, the state has used up most of the leftover money. Lawmake
 
 ^ Money moves in and out of the main account in ways that are neither taxes nor spending, so the yearly difference between the two does not match the change in what was left. Changes to earlier years' figures and other accounting adjustments are part of that too. Lawmakers put {set_aside} into a separate pandemic reserve in 2023. It then held {reserve}, on top of what was left in the main account, and they moved it all back in 2024 and 2025. For the two years ending in June 2027 they moved in {from_rainy} from the rainy day fund and {from_other} from smaller state accounts.
 
-Picture a household that has two unusually good years. Its monthly bills go up, some because prices rose and some because it signed up for more. Then the good years end, and the bills don't.
+Picture a household that has two unusually good years. Its monthly bills go up, some because of inflation and some because it signed up for more. Then the good years end, and the bills don't.
 
-## Wasn't that just rising prices?
-Contents: Was it just prices?
-> Only partly. From 2019 to 2025 prices and population together grew {keep_up}. Spending grew {spending_up}.
+## Wasn't that just inflation?
+Contents: Was it just inflation?
+> Only partly. Inflation and population growth would have raised spending {keep_up} from 2019 to 2025. It rose {spending_up}.
 Key: spending_up
 
 [chart: growth]
 
-Spending from the main account went from {spent_2019} in 2019 to {spent_2025} in 2025. If it had only kept up with prices and the number of residents, it would have grown {keep_up}.^ Even after the slowdown, what the state collects was up {revenue_up}. So the money coming in more than kept up too. Spending just grew faster.^
+Spending from the main account went from {spent_2019} in 2019 to {spent_2025} in 2025. If it had only kept up with inflation and the number of residents, it would have grown {keep_up}.^ Even after the slowdown, what the state collects was up {revenue_up}. So the money coming in more than kept up too. Spending just grew faster.^
 
-^ Prices are US consumer prices. We compare 2019 with 2025 because the 2026 price figure is provisional. October 2025 prices were never published. Through 2026, spending grew {spending_up_26}, collections {revenue_up_26}, and prices and population {keep_up_26}.
+^ Inflation is the change in US consumer prices. We compare 2019 with 2025 because the 2026 inflation figure is provisional. October 2025 prices were never published. Through 2026, spending grew {spending_up_26}, and collections {revenue_up_26}. Inflation and population growth would explain {keep_up_26}.
 
-^ We tested every starting year from 2014 to 2025. Spending grew faster than prices and population from all of them. It grew faster than what the state collects from every starting year through 2023.
+^ We tested every starting year from 2014 to 2025. Spending grew faster than inflation and population growth together from all of them. It grew faster than what the state collects from every starting year through 2023.
 
 ## So what did the state spend more on?
 Contents: What it paid for
@@ -102,12 +102,12 @@ The next three questions look closer at schools and state jobs. You can also [sk
 
 ## Why do schools cost more when there are fewer students?
 Contents: Why schools cost more
-> Mostly pay. State spending on schools rose {schools_up} from 2019 to 2025. Prices rose {prices_up}, while the number of students fell {students_down}.
+> Mostly pay. State spending on schools rose {schools_up} from 2019 to 2025. Inflation was {prices_up}, and the number of students fell {students_down}.
 Key: schools_up
 
 [chart: schools]
 
-In 2024-25, pay and benefits were {pay_level} of what districts spent on running schools. State law also raises the pay that the state covers every year, to keep up with prices. So costs go up with prices even when enrollment goes down. The governor's office adds that a class with fewer students may still need the same teacher and the same room.
+In 2024-25, pay and benefits were {pay_level} of what districts spent on running schools. State law also raises the pay that the state covers every year, to keep up with inflation. So costs go up with inflation even when enrollment goes down. The governor's office adds that a class with fewer students may still need the same teacher and the same room.
 
 Schools took a big part of the increase because they are the state's biggest cost. They were already {schools_2019} of the main account's spending in 2019. Their costs grew more slowly than the rest of the budget.
 

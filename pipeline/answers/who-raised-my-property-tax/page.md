@@ -1,12 +1,12 @@
 # Who raised my property tax?
 
-Mostly schools, above all the state's own school levy. From 2015 to 2025, {schools} of the increase beyond prices and population growth went to schools.
+Mostly schools, above all the state's own school levy. From 2015 to 2025, {schools} of the increase beyond inflation and population growth went to schools.
 
 Property tax is not one tax. The state, your county, your city, your school district and smaller districts for things like fire and libraries each set their own. A tax that a government puts on property is called a levy. Your bill adds them up, so the question is which ones grew.
 
 [chart: over_time]
 
-The total billed went from {start} to {end}. If it had only kept up with prices and a growing population, it would have reached {keep_up}. This page is about the other {beyond}. Schools are {beyond_schools} of it. These are totals for every home, farm, store and office in the state. They are not your bill.
+The total billed went from {start} to {end}. If it had only kept up with inflation and a growing population, it would have reached {keep_up}. This page is about the other {beyond}. Schools are {beyond_schools} of it. These are totals for every home, farm, store and office in the state. They are not your bill.
 
 ## Who added the most?
 Contents: Who added the most
@@ -34,7 +34,7 @@ In 2017 lawmakers changed two taxes. They added a second state school levy, star
 
 Lawmakers then adjusted both. They lowered the state's rate for 2019 only, so the state levy paused that year and jumped again in 2020. They also raised the local limit for 2020. State and local school taxes together were {both_before} per resident in 2017 and {both_now} in 2025, after inflation.
 
-## Is it still rising faster than prices?
+## Is it still rising faster than inflation?
 Contents: Is it still rising
 > Not compared with 2018. After inflation, property tax was {total_2018} per resident that year and {total_now} in 2025.
 Key: total_now
@@ -50,13 +50,13 @@ Contents: Since 2022
 > Not from 2022 to 2025. School taxes fell {schools_fell} per resident after inflation, and all the other levies together rose {rest_rose}.
 Key: schools_fell
 
-Fire and ambulance levies added the most, {fire_recent}. The state's school levy fell {state_recent}. It went back under the 1% limit in 2022 and has not kept up with prices since. Local school levies and bonds rose {local_recent}.
+Fire and ambulance levies added the most, {fire_recent}. The state's school levy fell {state_recent}. It went back under the 1% limit in 2022 and has not kept up with inflation since. Local school levies and bonds rose {local_recent}.
 
 [chart: recent]
 
 The starting year decides the answer. From 2019 it is schools, for {schools_2019} of the growth. But most of that is local levies climbing back from their 2019 low: {local_2019} of the {all_2019} added per resident. Every starting year from 2002 to 2017 also gives schools. From 2002, the first year in our records, schools are {schools_first} of the growth.^
 
-^ We tried every starting year from 2002 to 2024. From 2002 to 2017, and from 2019, schools are more than half of the growth beyond prices and population. From 2018, 2020 and 2021 the total did not outgrow them, so there is nothing to divide. From 2022 and 2023, school taxes fell and other levies rose.
+^ We tried every starting year from 2002 to 2024. From 2002 to 2017, and from 2019, schools are more than half of the growth beyond inflation and population growth. From 2018, 2020 and 2021 the total did not outgrow them, so there is nothing to divide. From 2022 and 2023, school taxes fell and other levies rose.
 
 ## How fast did fire levies grow?
 Contents: Fire and ambulance
@@ -130,7 +130,7 @@ Older homeowners and people with disabilities who have limited incomes may quali
 ## How we know
 
 - We added up every levy in the Department of Revenue's yearly records, which list each taxing district in all {counties} counties.
-- For each tax we took the 2015 amount, raised it by national consumer prices and by population growth, and compared the result with what was billed in 2025.
+- For each tax we took the 2015 amount, raised it by national inflation and by population growth, and compared the result with what was billed in 2025.
 - The state later revised its population estimates for 2011 to 2019. Using the revised ones moves the schools' share by less than a percentage point.
 - Per-resident figures divide all property tax, including tax on businesses and second homes, by the people who live here.
 

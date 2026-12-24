@@ -195,7 +195,7 @@ def build(db: Database) -> PageData:
 
     charts = {
         "over_time": Chart(
-            "pace", "Property tax billed in Washington, against prices and population", "usd",
+            "pace", "Property tax billed in Washington, against inflation and population growth", "usd",
             [db.series("Property tax", "SELECT period, value FROM figures WHERE government_id = 'wa' AND measure_id = 'property_tax_billed' "
                        f"AND category = '' {in_years}", START, END)], SOURCES,
             prices=db.prices("calendar_year"), verb="billed",
@@ -288,7 +288,7 @@ def counties(db: Database, tax, added, rise, needed) -> Places:
         if gaps[top] >= 0.5:
             figures["top"] = added(*(("other", "transit") if top == "other" else (top,)), place=county["id"])
         largest = f" The largest increase was in {names[top]}, up {{top}} per resident after inflation."
-        kept = "Keeping up with prices and population would have meant"
+        kept = "Keeping up with inflation and population growth would have meant"
         if up < 0:
             say = f"Property tax billed here fell **{{rise}}** from 2015 to 2025. {kept} a rise of {{needed}}."
         elif up < enough:

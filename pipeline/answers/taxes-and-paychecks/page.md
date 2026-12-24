@@ -1,8 +1,8 @@
 # Are taxes growing faster than paychecks?
 
-Not overall: state taxes take {share_now} of every $1,000 of income, just as they did in 2019. But higher prices have used up most of the typical household's raise since then.
+Not overall: state taxes take {share_now} of every $1,000 of income, just as they did in 2019. But inflation has used up most of the typical household's raise since then.
 
-The typical household's income rose {home_raise} from 2019 to 2025, and prices rose {prices}. Typical means the one in the middle: half of households have more income and half have less. Other paychecks did better, so the answer depends on whose pay you mean and which year you start from.
+The typical household's income rose {home_raise} from 2019 to 2025, and inflation was {prices}. Typical means the one in the middle: half of households have more income and half have less. Other paychecks did better, so the answer depends on whose pay you mean and which year you start from.
 
 [chart: share]
 
@@ -15,7 +15,7 @@ Key: home_up
 
 State taxes per resident were {state_2025} above 2019 in the year ending June 2025. Then lawmakers' tax increases took effect, and a year later they were {state_2026} above it. Per resident means the whole tax divided by everyone who lives here. It is not what a household pays.
 
-Household income comes from a Census survey, so it is an estimate. The survey puts the gain since 2019 between {home_low} and {home_high}, at 90% confidence. Through 2023 it was too small to tell from no gain, and so is the change from 2024 to 2025. The state's own estimate for 2025, which comes from a model, puts the typical household {model_behind} behind prices instead.
+Household income comes from a Census survey, so it is an estimate. The survey puts the gain since 2019 between {home_low} and {home_high}, at 90% confidence. Through 2023 it was too small to tell from no gain, and so is the change from 2024 to 2025. The state's own estimate for 2025, which comes from a model, puts the typical household {model_behind} behind inflation instead.
 
 [chart: since]
 
@@ -24,7 +24,7 @@ Contents: When income slowed
 > After 2019. The typical household's income rose {home_before} after inflation in the four years from 2015 to 2019. In the six years since, it rose {home_up}.
 Key: home_before
 
-Those four years were a good stretch. From 2008 to 2015, through the recession and the recovery, the typical household's income did not clearly beat prices at all.
+Those four years were a good stretch. From 2008 to 2015, through the recession and the recovery, the typical household's income did not clearly beat inflation at all.
 
 [chart: income]
 
@@ -55,7 +55,7 @@ Contents: Which taxes grew
 > Sales tax brought in the most new money, {sales_added} more a year than in 2019. The tax on business receipts grew faster, by {business_up}.
 Key: sales_added
 
-Prices rose {prices_fy} over the same years. Excise taxes grew fastest of the large ones, by {excise_up}. They include the tax on capital gains, which the state did not yet collect in 2019. The tax on business receipts is the one the state calls business and occupation tax.
+Inflation was {prices_fy} over the same years. Excise taxes grew fastest of the large ones, by {excise_up}. They include the tax on capital gains, which the state did not yet collect in 2019. The tax on business receipts is the one the state calls business and occupation tax.
 
 [chart: kinds]
 
@@ -101,7 +101,7 @@ Clearly means by more than three percentage points. Pay is counted where the job
 
 ## Has my own pay kept up?
 Contents: Your own pay
-> Prices rose {prices} from 2019 to 2025. If your pay rose less than that, it buys less than it did.
+> Inflation was {prices} from 2019 to 2025. If your pay rose less than that, it buys less than it did.
 Key: prices
 
 You can check taxes the same way. Take your property tax statement from this year and one from 2019, and see how much the total rose. Then compare it with your pay. No statewide figure can do that for you.
@@ -112,7 +112,7 @@ You can check taxes the same way. Take your property tax statement from this yea
 
 - State taxes come from the state's yearly financial reports. We divided them by residents' income for the same twelve months, as measured by the US Bureau of Economic Analysis. That income includes wages, benefits and investment income but not capital gains.
 - Average pay comes from the US Bureau of Labor Statistics and counts every job covered by unemployment insurance, including part-time ones.
-- Household income is from one source all the way through: the Census Bureau's one-year American Community Survey. We adjusted it for prices and used the survey's own margins of error. The bureau's small-area estimates, a separate program, show almost the same gain since 2019.
+- Household income is from one source all the way through: the Census Bureau's one-year American Community Survey. We adjusted it for inflation and used the survey's own margins of error. The bureau's small-area estimates, a separate program, show almost the same gain since 2019.
 - Inflation is the national consumer price index. The figure for the year ending June 2026 is provisional, because prices for October 2025 were never published.
 
 ## What we couldn't find
@@ -145,7 +145,7 @@ You can check taxes the same way. Take your property tax statement from this yea
 ## Ask next
 
 - How has average pay in my county changed each year since 2002, after inflation?
-- Which state taxes grew faster than prices since 2008?
+- Which state taxes grew faster than inflation since 2008?
 - How do Washington's taxes compare with Oregon's and Idaho's, per person and as a share of income?
 
 ## Related pages
