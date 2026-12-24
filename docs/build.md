@@ -41,13 +41,16 @@ Card notes have `measure, category, period, kind, note` for matching national fi
 
 The Washington crime series has 36,653 published notes, larger than the source reader allows in one JSON file. The build checks the archived file's fingerprint before reading it. New notes belong in `notes.json`.
 
+## Place cards
+
+`build/cards/<state>/<nn>.json` holds every place's card, 64 files for each state. `<nn>` is the FNV-1a hash of the ID, modulo 64, in two digits. A new source changes only the files that hold its places, and that state's own database. The national database stays the same, so publishing a town's budget takes one small upload.
+
 ## Static files
 
 The site loads JSON from `build/site`. Each row below describes one file or family of files. The HTML build reads IDs as strings and never joins on a display name.
 
 | File | Contents |
 | --- | --- |
-| cards/{address}.json | The matching card from us.db for a state, country, or place with its own link or record |
 | manifest.json | build_date, counts, vendor_privacy, and files keyed by relative path with byte sizes |
 | answers.json | List of slug, topic, question, answer, and main_figure |
 | answers/{slug}.json | Question, answer, figures keyed by placeholder, body blocks, charts, limits, outside sources, related pages, optional place pickers and story slides. Each figure has value, unit, period, display, source_id, status, sql, and params. The build also keeps the originals under build/answers. |

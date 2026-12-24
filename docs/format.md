@@ -64,7 +64,7 @@ A folder writes about its own place and the places inside it. A state's folder c
 | `year_ends` | The last day of its fiscal year, as `06-30`, when every figure shares it. Otherwise fill in `through` on each row. You never need both |
 | `beside` | Why a second source for the same record is needed, and which one it stands beside. Also needed when two sources use the same document |
 | `not_private` | To clear a false alarm about a private name: `{"the exact words": "how you know it is an organization"}` |
-| `added_by` | Your GitHub name, only if you want it shown |
+| `added_by` | Your GitHub name, only if you want it shown. It gives credit, not ownership. Anyone can bring the folder up to date |
 | `none`, `see` | Instead of figures: "Riverton does not run a jail. River County does." and the county's address. `url` must show it |
 | `files` | Only for very large national files: where to download them, with their fingerprint |
 
@@ -184,6 +184,8 @@ A state's school files often use the state's own district numbers. NCES prints t
 
 `python3 -I extract.py`, run inside its folder, has to make the same tables again. It gets no arguments, no registry and no engine: only the files beside it, Python's standard library and the official addresses. If it needs to know which id is which place, it can read `places` from `proof.json`.
 
+The national sources in `places/us/` are the exception. Their scripts read the registry, and [national.md](national.md) says how to run them.
+
 ## corrections.csv
 
 When a published number was wrong:
@@ -193,7 +195,7 @@ place,measure,category,period_type,period,was,now,doc,where,reason,date
 id/riverton,approved,Fire,fiscal_year,FY2026,7123000,71230000,book-2026,page 46,A zero was dropped,2026-12-24
 ```
 
-Fix the row in `figures.csv` too, so it equals `now`. The page shows the correction and its date. A number can't change without a line here.
+Fix the row in `figures.csv` too, so it equals `now`. The page shows the correction and its date. A number can't change without a line here, whoever added it first.
 
 ## notes.json
 

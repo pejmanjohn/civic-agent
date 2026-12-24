@@ -1,11 +1,11 @@
 # Writing an answer
 
-Read [brief.md](brief.md) and [interesting.md](interesting.md) first.
+Read [what makes an answer interesting](interesting.md) first. Answers are shared pages, so [open an issue](https://github.com/pejmanjohn/civic-agent/issues/new?template=question.yml) with the question before you write one.
 
 Each question has a folder, `places/wa/answers/<slug>/`, with two files:
 
-- `page.md` holds the words. Figures appear as names in braces, such as `{total}`, and charts as `[chart: name]`. [CONTRIBUTING.md](../../CONTRIBUTING.md) shows the format.
-- `data.py` holds the queries behind those figures and the charts. `engine/answers.py` defines what it can return, and [site/README.md](../../site/README.md) lists the charts.
+- `page.md` holds the words. Figures appear as names in braces, such as `{total}`, and charts as `[chart: name]`. [Why Washington has a deficit](../places/wa/answers/why-washington-has-a-deficit/page.md) uses all of it.
+- `data.py` holds the queries behind those figures and the charts. `engine/answers.py` defines what it can return, and [site/README.md](../site/README.md) lists the charts.
 
 Run `python3 -m engine.answers <slug>`. It prints the page as a reader will see it. Read it aloud. Then look at it on the real site.
 

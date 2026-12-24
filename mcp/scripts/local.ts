@@ -19,7 +19,7 @@ export function localPair(code: string): Pair {
   return { lookups: id(1), queries: paired(code) ? id(2) : id(1) };
 }
 export const databases: Record<string, Pair> =
-  process.env.PUBLIC_MONEY_LIVE === "1"
+  process.env.CIVIC_LIVE === "1"
     ? JSON.parse(process.env.CIVIC_DATABASES ?? "{}")
     : Object.fromEntries([...codes].map((code) => [code, localPair(code)]));
 if (!databases.us || !databases.wa)

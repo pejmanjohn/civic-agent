@@ -45,10 +45,6 @@ def scope(pr, names):
         folder = next(iter(folders))
         if folder.parts[1] == "us" or folder.name.split("-")[0] == "payments":
             raise Refusal("restricted")
-        if folder.exists():
-            meta = json.loads((folder / "source.json").read_text())
-            if meta.get("added_by") != pr["user"]["login"]:
-                raise Refusal("owned")
     return sorted(folders), shared
 
 

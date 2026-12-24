@@ -1,6 +1,6 @@
 # How to write a story
 
-A story is a page's answer told in about nine slides, for someone on a phone who may never open the page. It lives in `story.md`, beside the page's `page.md` and `data.py`. The first one is [why Washington has a deficit](../../places/wa/answers/why-washington-has-a-deficit/story.md). Read it before you write one.
+A story is a page's answer told in about nine slides, for someone on a phone who may never open the page. It lives in `places/<state>/stories/<slug>/story.md`, and `<slug>` is the name of the answer it tells. The first one is [why Washington has a deficit](../places/wa/stories/why-washington-has-a-deficit/story.md). Read it before you write one.
 
 A story can use only the figures and charts of its own page. So it can't say a number that the page doesn't, and it changes when the page does. Finish and fact-check the page first.
 

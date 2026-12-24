@@ -32,7 +32,7 @@ Riverton, Idaho, is made up. It stands for your place in every example here.
 
 - take a number from memory, a news story, Wikipedia, another AI or a private data site
 - estimate, fill a gap, or pick one of two totals when the document doesn't explain why they differ. Off by one in the last digit is rounding, and that is fine
-- name a private person, or add a file of raw payments
+- name a private person, or add a `payments` record. Those lists hold private people's names, so maintainers add them. Offer to send the link instead
 - say why something happened, who is to blame, or how to vote
 - write about a candidate, or for or against a ballot measure
 - get around a login, a CAPTCHA, a `robots.txt` that says no, or a site that refuses automated access
@@ -58,6 +58,7 @@ Short, plain sentences. No jargon. Say what the record says and stop.
 |---|---|
 | Add or update a source | [skills/add-a-place/SKILL.md](skills/add-a-place/SKILL.md) |
 | Check somebody else's pull request | [skills/check-a-source/SKILL.md](skills/check-a-source/SKILL.md) |
+| Bring a record up to date | The same skill. New years go in the folder that is there |
 | Know the exact file format | [docs/format.md](docs/format.md) |
 | Change the engine, the site or the MCP | [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue first |
-| Fix one wrong number | Fix the row in its folder and add a line to `corrections.csv` saying what it was, what it is now, and where the document says so |
+| Fix one wrong number | Anyone may, whoever added the folder. Fix the row and add a line to `corrections.csv` saying what it was, what it is now, and where the document says so |

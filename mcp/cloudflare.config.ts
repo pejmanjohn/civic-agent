@@ -10,6 +10,7 @@ const data = Object.fromEntries(
 
 export default defineConfig({
   worker: {
+    // The name this Worker was first published under. A new name would be a new Worker without the domain.
     name: "public-money",
     // This one hostname only. Other civic.sh subdomains belong to other Workers.
     domains: ["civic.sh"],

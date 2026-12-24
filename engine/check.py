@@ -850,6 +850,14 @@ class _Checker:
                          f"Add a line to {path.name} with the old number, the new one and the reason. If you didn't mean to, put it back.")
             elif _number(row["was"]) != _number(was):
                 self.fix("correction", row.file, row.line, f"This correction says the number was {row['was']}. The published one is {was}.", 'Copy the published number into "was".')
+        ours = {row["id"]: row for row in self.source.entries}
+        for key, row in published_entries(self.folder).items():
+            differ = [f for f in source.ENTRY_FIELDS if row[f] != ours.get(key, {}).get(f)]
+            if differ:
+                what = f"changes the {', '.join(differ)} of" if key in ours else "takes out"
+                self.result.changes.append({"entry": key, "says": f"{row['title']} ({row['date']})", "what": what})
+                self.look("changed", source.shown(self.folder / "entries.csv"), ours[key].line if key in ours else None,
+                          f"This {what} an item that is already published: {row['title']} ({row['date']}).", "Say why in the pull request.")
 
     def _beside(self):
         meta, me = self.meta, self.result.id
@@ -1102,13 +1110,17 @@ def base() -> str | None:
 def _published_folders() -> frozenset[str]:
     commit = base()
     names = _git("ls-tree", "-r", "--name-only", commit, "--", "places") if commit else None
-    return frozenset(n.rsplit("/", 1)[0] for n in (names or "").splitlines() if "/figures.csv" in n)
+    return frozenset(n.rsplit("/", 1)[0] for n in (names or "").splitlines() if n.endswith("/source.json"))
+
+
+def is_published(folder: Path) -> bool:
+    return "places/" + source.source_id(folder) in _published_folders()
 
 
 def published(folder: Path) -> dict[tuple, tuple]:
     """The rows of this folder on main, by key."""
     name = "places/" + source.source_id(folder)
-    if name not in _published_folders() or name.startswith("places/us/"):
+    if not is_published(folder) or name.startswith("places/us/"):
         return {}
     for file in ("figures.csv", "figures.csv.gz"):
         raw = _git("show", f"{base()}:{name}/{file}", text=False)
@@ -1116,6 +1128,12 @@ def published(folder: Path) -> dict[tuple, tuple]:
             rows = source.parse(raw, f"{file} on main")
             return {tuple(r[k] for k in source.KEY): (r["value"], r.line, r["status"]) for r in rows}
     return {}
+
+
+def published_entries(folder: Path) -> dict[str, dict]:
+    """The dated items of this folder on main, by id."""
+    raw = _git("show", f"{base()}:places/{source.source_id(folder)}/entries.csv", text=False) if is_published(folder) else None
+    return {row["id"]: row for row in source.parse_entries(raw, "entries.csv on main")} if raw else {}
 
 
 def changed() -> list[str]:

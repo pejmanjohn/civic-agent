@@ -28,7 +28,7 @@ Read `AGENTS.md` first if you haven't. Its list of things to stop for applies al
 
 Look for up to three. Start with what `show` and `records/<record>.json` tell you about where to look. For each one, open it and note who publishes it, what years it covers, whether it is a file, a table or a PDF, and one thing it leaves out.
 
-A source is official when the government that made the record publishes it, or the body that collects it by law. The website `show` prints for the place is its own, even when it ends in `.org`. For any other site that isn't on `.gov`, find the government's own page that links to it. If that page exists and blocks you, say so in `official`, and a person will open it. If there is no such page, leave the source out.
+A source is official when the government that made the record publishes it, or the body that collects it by law. The website `show` prints for the place comes from a national list, and is its own even when it ends in `.org`. Open it first. A few have moved or closed, and those prove nothing. For any other site that isn't on `.gov`, find the government's own page that links to it. If that page exists and blocks you, say so in `official`, and a person will open it. If there is no such page, leave the source out.
 
 ## 3. Ask, and wait
 

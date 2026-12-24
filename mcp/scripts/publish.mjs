@@ -49,7 +49,7 @@ function prepare() {
     const lookups=randomUUID();
     return [code, { lookups, queries: paired(code)?randomUUID():lookups }];
   }));
-  run("cf", ["build"], { ...clean, PUBLIC_MONEY_LIVE: "1", CIVIC_DATABASES: JSON.stringify(placeholders) });
+  run("cf", ["build"], { ...clean, CIVIC_LIVE: "1", CIVIC_DATABASES: JSON.stringify(placeholders) });
   writeFileSync("../build/bindings.json", JSON.stringify(placeholders));
 }
 
@@ -143,7 +143,7 @@ async function publish() {
     await retry(async attempt => {
       if (attempt > 1 && await deployment() !== previous) return;
       run("cf", ["deploy", "--prebuilt", "--no-provision"], {
-        ...env, PUBLIC_MONEY_LIVE: "1", CIVIC_DATABASES: JSON.stringify(databases),
+        ...env, CIVIC_LIVE: "1", CIVIC_DATABASES: JSON.stringify(databases),
       });
     });
     if (await deployment() === previous) throw Error("The Worker version did not change.");

@@ -478,7 +478,7 @@ function remote(id) {
   if (![`civic-${code}-${version}-lookups`, `civic-${code}-${version}-rankings`].includes(name))
     throw new Error("Refusing to change a database named " + name);
   const send = (list) => {
-    const folder = mkdtempSync(join(tmpdir(), "public-money-"));
+    const folder = mkdtempSync(join(tmpdir(), "civic-"));
     try {
       const file = join(folder, "request.json");
       writeFileSync(file, JSON.stringify(list.map((sql) => ({ sql }))));

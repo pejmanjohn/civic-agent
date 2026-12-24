@@ -1,7 +1,7 @@
 """What a reviewer reads: what only a person can judge comes first."""
 from __future__ import annotations
 
-from engine import entries, national, online, proof, records, registry, show, source
+from engine import check, entries, national, online, proof, records, registry, show, source
 
 
 def data(result, evidence: dict | None) -> dict:
@@ -23,7 +23,7 @@ def data(result, evidence: dict | None) -> dict:
              for e in s.entries]
     return {
         "source": result.id, "ok": not result.fixes, "adds": _adds(result, place),
-        "changes": [_change(c, unit(c["key"][1])) for c in result.changes],
+        "changes": [_change(c, unit) for c in result.changes],
         "publisher": s.meta.get("publisher", ""), "url": s.meta.get("url", ""),
         "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": " ".join(filter(None, (d.get("official"), d.get("official_url")))), "approved_by": " ".join(filter(None, (d.get("approved_by"), d.get("approved_url")))),
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
@@ -66,12 +66,13 @@ def answers(s, place=None) -> list[str]:
 
 def _adds(result, place):
     s = result.source
+    adds = "Updates" if check.is_published(s.folder) else "Adds"
     who = f"{place.name} ({place.id})" if place else s.place
     names = " and ".join(records.NAMES.get(r, r) for r in s.meta.get("records") or [])
     if s.meta.get("none"):
         return f"Says who does this for {who}: {s.meta['none']}"
     if not result.figures and not s.entries:
-        return f"Adds a link to the official page for {names}, {who}. No numbers."
+        return f"{adds} a link to the official page for {names}, {who}. No numbers."
     parts = []
     if result.figures:
         span = result.periods[0] if len(result.periods) == 1 else f"{result.periods[0]} to {result.periods[-1]}"
@@ -80,11 +81,14 @@ def _adds(result, place):
             parts.append(f"{result.places:,} places")
     if s.entries:
         parts.append(f"{len(s.entries):,} dated item{'s' * (len(s.entries) != 1)}")
-    return f"Adds {names} for {who}: {', '.join(parts)}."
+    return f"{adds} {names} for {who}: {', '.join(parts)}."
 
 
 def _change(change, unit):
+    if "entry" in change:
+        return f"This {change['what']} a published item: {change['says']}"
     place, measure, category, _, period = change["key"]
+    unit = unit(measure)
     now = proof.money(change["now"], unit) if change["now"] else "gone"
     return f"{place}, {measure}, {category or 'total'}, {period}: {proof.money(change['was'], unit)} -> {now}. {change['reason'] or 'No reason given.'}"
 
@@ -151,10 +155,10 @@ def text(d: dict) -> str:
     if d["fixes"]:
         lines += [f"**Not ready. {len(d['fixes'])} to fix first:** {_quote(d['fixes'][0], 240)}", ""]
     if d["changes"]:
-        lines += ["**Published numbers this changes**", ""] + [f"- {_quote(c)}" for c in d["changes"][:8]]
+        lines += ["**What this changes in the published record**", ""] + [f"- {_quote(c)}" for c in d["changes"][:8]]
         lines += [f"- and {len(d['changes']) - 8} more"] * (len(d["changes"]) > 8) + [""]
     else:
-        lines += ["**Published numbers this changes:** none.", ""]
+        lines += ["**What this changes in the published record:** nothing.", ""]
     lines += ["**Only a person can judge**", "", f"- Publisher: {_quote(d['publisher'])}. {d['url']}"]
     for doc in d["official"][:4]:
         why = f" The contributor says: \"{_quote(doc['why'])}\"" if doc["why"] else ""

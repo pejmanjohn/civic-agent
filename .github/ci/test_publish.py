@@ -91,7 +91,8 @@ class Release(unittest.TestCase):
         self.mcp = root / "mcp"
         scripts = self.mcp / "scripts"
         scripts.mkdir(parents=True)
-        shutil.copy("mcp/scripts/publish.mjs", scripts)
+        for file in ("publish.mjs", "local.ts"):
+            shutil.copy(f"mcp/scripts/{file}", scripts)
         (scripts / "load.mjs").write_text(LOADER)
         (self.mcp / "mock.mjs").write_text(MOCK)
         (root / "site/dist").mkdir(parents=True)

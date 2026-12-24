@@ -223,6 +223,9 @@ def _cached_rows(folder, files, limit):
         if not files.get("url"):
             raise SourceError(where, line, f"the large file for this source isn't on this computer, and it has no address yet. "
                                            f"Put it in {CACHE}/{folder.name}/, or set CIVIC_CACHE")
+        if os.environ.get("CIVIC_OFFLINE"):
+            raise SourceError(where, line, "the large file for this source isn't on this computer, and CIVIC_OFFLINE is set. "
+                                           "Unset it and build once, and the file stays in " + str(CACHE))
         try:
             download.keep(files["url"], files["sha256"], path)
         except (KeyError, download.DownloadError) as error:

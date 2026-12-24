@@ -65,8 +65,7 @@ class Workflows(unittest.TestCase):
             with self.assertRaisesRegex(contribution.Refusal, reason):
                 contribution.scope(pr, files)
         with patch.object(Path, "exists", return_value=True), patch.object(Path, "read_text", return_value="{}"):
-            with self.assertRaisesRegex(contribution.Refusal, "owned"):
-                contribution.scope(pr, [source])
+            self.assertEqual(contribution.scope(pr, [source]), ([Path(source).parent], set()), "anyone can bring a record up to date")
 
     def test_reject_oversize_and_symlink(self):
         with tempfile.TemporaryDirectory() as root, patch.object(contribution, "PROPOSED", Path(root)):

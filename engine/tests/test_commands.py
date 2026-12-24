@@ -216,7 +216,7 @@ class Commands(Case):
         self.write()
         said = self.run_civic("report", "id/boise/budget")
         self.assertLess(len(said.splitlines()), 60)
-        order = ["Adds Budget for", "Published numbers this changes", "Only a person can judge", "Publisher: City of Boise", "Every sentence that is new",
+        order = ["Adds Budget for", "What this changes in the published record", "Only a person can judge", "Publisher: City of Boise", "Every sentence that is new",
                  "Figures beside the document", "Machine checks", "Questions this answers"]
         places = [said.index(part) for part in order]
         self.assertEqual(places, sorted(places))

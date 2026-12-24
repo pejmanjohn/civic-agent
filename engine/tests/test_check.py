@@ -489,6 +489,24 @@ class Published(Case):
         lines[0][5] = "7"
         self.refused(self.change(**{"corrections.csv": [source.CORRECTION_FIELDS, *lines]}), "The published one is 20164159")
 
+    def test_a_published_item_that_changes_or_goes(self):
+        row = ["vote-1", "id/boise", "laws", "2026-12-15", "", "The council approved a bus contract", "", "done", "https://www.cityofboise.org/a", "book", "row 3"]
+        self.meta["records"] = ["laws"]
+        self.meta.pop("measures", None)
+        self.proof = {"documents": self.proof["documents"]}
+        def go(*rows):
+            return self.check("id/boise/laws", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, *rows]})
+        go(row, ["vote-2", *row[1:]])
+        for args in (["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "y"]):
+            subprocess.run(["git", "-C", str(self.home), *args], check=True, capture_output=True)
+        self.forget()
+        self.assertEqual(go(row, ["vote-2", *row[1:]]).changes, [])
+        result = go([*row[:5], "The council refused a bus contract", *row[6:]])
+        said = self.says(result, "look")
+        self.assertIn("This changes the title of an item that is already published", said)
+        self.assertIn("This takes out an item that is already published", said)
+        self.assertEqual([c["entry"] for c in result.changes], ["vote-1", "vote-2"])
+
     def test_new_years_are_free(self):
         for c in ("", "Library"):
             self.rows.append(["id/boise", "approved", c, "fiscal_year", "FY2025", "18104231", "final", "", "book"])

@@ -33,7 +33,7 @@ Use `https://civic.sh/mcp`. For a local server, use `http://127.0.0.1:8797/mcp` 
 - **[Claude Code](https://code.claude.com/docs/en/mcp)**. Run the command below and check the connection with `/mcp`.
 
 ```sh
-claude mcp add --transport http public-money https://civic.sh/mcp
+claude mcp add --transport http civic https://civic.sh/mcp
 ```
 
 The [Cloudflare stateless handler](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/) creates a fresh SDK v2 server per request. [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) clients use `server/discover` without a session. The same endpoint accepts legacy initialization for previous clients.
@@ -140,7 +140,7 @@ The test runner loads an isolated fixture under `.local/test-state` and starts `
 | `npm run test:links -- /path/to/build` | Verify every distinct local page against its built HTML, payee search strings and the 404 response. Start the server with `SITE_DIR=/path/to/build npm run dev`. |
 | `npm run test:regression` | Payment grouping, SQL warnings, comparison notes and school figures |
 | `npm run test:rank` | Five rankings checked against SQLite, reporting breaks, likely errors and a vendor spelling hint |
-| `npm run test:analysis` | [40 fixed questions and SQL statements](test/analysis.tsv) checked against the pipeline database. Waits across quota windows. |
+| `npm run test:analysis` | [40 fixed questions and SQL statements](test/analysis.tsv) checked against the built database. Waits across quota windows. |
 | `npm run test:search` | 44 fixed Washington questions and follow-ups. All four search sets report direct hits separately from hits after the caller supplies missing Washington context. |
 | `npm run test:search -- --holdout` | 20 separate questions reserved for final scoring |
 | `npm run test:search -- --topics` | 30 new questions with checked follow-ups. Add `--holdout` for the 15 reserved questions. |
@@ -161,4 +161,4 @@ SQL input is limited to 2,400 characters, 240 tokens, 24 opening parentheses, 30
 
 [The loader](scripts/load.mjs) uses two D1 bindings each for Washington and the United States. Other states share one binding between lookups and analysis. The national import excludes cards, coverage, links, local sources, local measures and local entries. Local records come from the state databases. The site supplies coverage and sources in 64 card files per state under `/cards`, and neighbors under `/near`. It replays the checked answers, validates payee privacy, checks counts and payment cents, and rebuilds indexes and the national figures view. Use `node scripts/load.mjs --hash us` to print the first twelve hexadecimal characters of the import digest. This command uses local files only.
 
-The [publisher](scripts/publish.mjs) supplies `PUBLIC_MONEY_LIVE=1` and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. The remote loader accepts only the matching `civic-<code>-<digest>-lookups` or `civic-<code>-<digest>-rankings` database. Each batch records its step in the same transaction so an interrupted import can resume. Never change a live database in place.
+The [publisher](scripts/publish.mjs) supplies `CIVIC_LIVE=1` and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. The remote loader accepts only the matching `civic-<code>-<digest>-lookups` or `civic-<code>-<digest>-rankings` database. Each batch records its step in the same transaction so an interrupted import can resume. Never change a live database in place.
