@@ -130,27 +130,33 @@ storm street streets the transit treatment utilities utility wastewater water"""
 
 def _trade(label):
     """A line of work in the name, and nothing in it that is anybody's name. Smith & Sons still has to be looked at."""
-    # One plain form first, so that every rule below reads the same letters.
-    whole = "".join(c for c in unicodedata.normalize("NFKD", label) if not unicodedata.combining(c)).upper()
-    if not re.sub(r"[’‘`´]", "'", whole).isascii() or re.search(r"[\r\n\t]", whole):
-        return False
-    whole = re.sub(r"[’‘`´]", "'", whole)
-    name, _, held = re.sub(r"[\[{<]", "(", whole).partition("(")
+    whole = label.upper()
+    name, _, held = whole.partition("(")
     if set(re.findall(r"\w+", held.lower())) - PLAIN_WORK:    # A person can hide in brackets, so somebody looks at anything but a plain word for the work.
         return False
     if not (TRADE.search(name) or BUSINESS.search(name)) or CARE.search(whole) or PERSONAL.search(whole) or SOLO.search(whole):
         return False
-    words = {w for form in (whole.replace("'S", " ").replace("'", " "), whole.replace("'", "")) for w in re.findall(r"[A-Z]+", form)}
+    split = (re.sub(r"'S\b", " ", whole).replace("'", " "), whole.replace("'", " "), whole.replace("'", ""))
+    words = {w for form in split for w in re.findall(r"[A-Z]+", form)}
     return not (GIVEN | SURNAMES) & words
 
 
 CARE = re.compile(r"\b(?:CARE|CAREGIVER|FOSTER|ADULT|FAMILY|HOME|HOMES|TRUST|ESTATE|GUARDIAN|TRUSTEE|CLIENT|DBA|ATTN|FBO|NURSE|COUNSELING|THERAPY)\b|[/@;:]|\d{6,}")
 
 
+def _plain(label):
+    """One spelling for every rule: no accents, straight apostrophes, round brackets."""
+    label = "".join(c for c in unicodedata.normalize("NFKD", label) if not unicodedata.combining(c))
+    return re.sub(r"[\[{<]", "(", re.sub(r"[’‘`´ʼ]", "'", label))
+
+
 def payee_problem(label: str, cleared=frozenset()) -> str | None:
     """Why a label in a list of payees can't be published, or None."""
     if not label or label == LABEL or label in cleared:
         return None
+    label = _plain(label)
+    if not label.isascii() or re.search(r"[\x00-\x1f]", label):
+        return "has letters or signs the check can't read"
     if _trade(label):
         return None
     return {"person": "may be a private person's name",

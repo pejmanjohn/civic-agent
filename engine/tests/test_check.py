@@ -506,7 +506,7 @@ class Published(Case):
 
 class SecurityReview(unittest.TestCase):
     def test_a_person_in_brackets_is_not_cleared_by_a_trade(self):
-        for name in ("Mary's Paving", "Johnson’s Roofing", "O'Brien Paving", "Paving Contractors （Mary Johnson）", "Paving Contractors (roads\nMary Johnson)", "Roofing Contractors [Mary Johnson]", "José Pérez Roofing Contractors", "Mary O’Brien Paving", "Roofing Contractors (Mary Johnson)", "Paving (Robert Smith)", "Excavating Contractors MD"):
+        for name in ("José Pérez Construction", "D'Souza Paving", "D’Silva Roofing", "Mary's Paving", "Johnson’s Roofing", "O'Brien Paving", "Paving Contractors （Mary Johnson）", "Paving Contractors (roads\nMary Johnson)", "Roofing Contractors [Mary Johnson]", "José Pérez Roofing Contractors", "Mary O’Brien Paving", "Roofing Contractors (Mary Johnson)", "Paving (Robert Smith)", "Excavating Contractors MD"):
             self.assertIsNotNone(privacy.payee_problem(name), name)
         self.assertIsNone(privacy.payee_problem("Granite Paving Contractors"))
 
