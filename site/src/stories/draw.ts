@@ -353,7 +353,9 @@ class Drawing {
     if (slide.show === 'count' || slide.show === 'grow') {
       /* A pile that shrinks starts full. One that grows starts with what was there. */
       const up = slide.show === 'grow', start = counted(this.a, slide, slide.of), all = this.squares(up ? roomFor(counted(this.a, slide, slide.figure)) : start), top = all.at(-1)!.y - 4, line = all[start - 1].y - 4;
-      if (this.asked(slide, ink.text, top - 20) > top - 20) b.fail('the question reaches the squares. Use fewer words.');
+      /* The handle stands 66 above its line, so the question keeps clear of that too. */
+      const clear = line - top < 60 ? 78 : 20;
+      if (this.asked(slide, ink.text, top - clear) > top - clear) b.fail('the question reaches the squares. Use fewer words.');
       b.add('<g class="squares">'); all.forEach((s, n) => b.add(`<rect x="${s.x}" y="${s.y}" width="${s.size}" height="${s.size}" fill="${n < start ? ink.mid : ink.rest}"/>`)); b.add('</g>');
       b.add(`<g class="grip" transform="translate(0 ${line})"><rect x="-2600" y="-4" width="6280" height="8" fill="${ink.text}"/><rect x="${W - 132}" y="-66" width="132" height="132" fill="${ink.text}"/><path d="M${W - 92} -12l26 -28 26 28zM${W - 92} 12l26 28 26 -28z" fill="${ink.ground}"/></g>`);
       const under = b.words(this.say(slide.label), bold(42, ink.soft));
