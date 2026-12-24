@@ -575,7 +575,7 @@ def render(g, group, names, ids, choice, data):
     mid = median(obs[p].value for p in peers)
     twin = names[peers[0]] if choice.kind == "twin" else None
     noun = "students" if group not in ("city", "county") else "residents"
-    size_text = "enrollment" if noun == "students" else "wa/about-population/population"
+    size_text = "enrollment" if noun == "students" else "population"
     if twin:
         comparison = f"1 match by {size_text}, {twin}"
     elif choice.large:
@@ -658,7 +658,7 @@ def dollars(v):
 def growth(g, name, group, data, basis, ids, index):
     school = group not in ("city", "county")
     measure, denom = (SCHOOL, ENROLL) if school else (SPEND, POP)
-    size = "enrollment" if school else "wa/about-population/population"
+    size = "enrollment" if school else "population"
     dates = [int(y[:4]) for k,c,y in data if k == measure and c == ""]
     if not dates:
         return None

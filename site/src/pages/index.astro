@@ -13,7 +13,7 @@ import { AGENT, num } from '../country/words.ts';
 import { answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
 
-const all = states(), total = all.reduce((n, s) => n + s.all, 0), on = all.reduce((n, s) => n + s.lit, 0), some = all.filter((s) => s.lit).toSorted((a, b) => b.card.lit - a.card.lit || b.lit - a.lit), most = all.toSorted((a, b) => b.all - a.all)[0];
+const all = states(), total = all.reduce((n, s) => n + s.all, 0), some = all.filter((s) => s.lit).toSorted((a, b) => b.card.lit - a.card.lit || b.lit - a.lit), most = all.toSorted((a, b) => b.all - a.all)[0];
 const lead = answer('why-washington-has-a-deficit'), more = ['is-crime-going-up', 'taxes-and-paychecks', 'homelessness-spending', 'who-raised-my-property-tax'].map(answer), written = grouped().reduce((n, g) => n + g.answers.length, 0);
 const headline = litHeadline(all);
 ---

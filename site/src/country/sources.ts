@@ -32,6 +32,12 @@ export function csv(text: string): Row[] {
 
 const read = <T>(folder: string, file: string, turn: (text: string) => T, none: T): T => { const f = join(ROOT, folder, file); return existsSync(f) ? turn(readFileSync(f, 'utf8')) : none; };
 
+/* A stranger may have written these files, so an address or a name goes into a link only when it looks like one. */
+/** An https address, or nothing. */
+export const web = (url?: string) => { try { return url && new URL(url).protocol === 'https:' ? url : undefined; } catch { return undefined; } };
+/** A GitHub name, or nothing. */
+export const github = (name?: string) => (name && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(name) ? name : undefined);
+
 /** Every folder with a source.json at or below an address. */
 export function folders(under: string): string[] {
   const at = join(ROOT, under);

@@ -2,7 +2,8 @@
   "id": "laws",
   "tab": "decisions",
   "order": 3,
-  "name": "Votes and laws",
+  "name": "Votes, laws and rules",
+  "line": "What passed, who voted how, minutes and policies.",
   "question": "What passed and how did each member vote?",
   "opens": [
     "Who voted for the budget in {place}?",
@@ -75,9 +76,9 @@
     },
     {
       "id": "rules",
-      "name": "Rules and notices",
+      "name": "Rules, policies and notices",
       "question": "When can I comment on a proposed rule?",
-      "where_to_look": "Look in the official register for the notice, deadline and final order.",
+      "where_to_look": "Look in the official register, and for police policies and student or staff handbooks on the department’s own page.",
       "misleads": "A court may have paused the rule. Leave out names of people who commented.",
       "who_has_it": [
         "country",

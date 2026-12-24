@@ -1,5 +1,5 @@
 {
-  "name": "public-money-site",
+  "name": "civic-site",
   "private": true,
   "type": "module",
   "engines": {
@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev --port 4321",
-    "build": "astro check && astro build",
+    "build": "node scripts/story-video.mjs --fetch && astro check && astro build",
     "build:fast": "astro build",
     "serve": "node scripts/serve.mjs",
     "check": "astro check",
@@ -15,9 +15,11 @@
     "check:pace": "node scripts/check-pace.mjs && node scripts/check-charts.mjs && node scripts/check-scale.mjs",
     "check:stories": "node scripts/check-stories.mjs",
     "video": "node scripts/story-video.mjs && astro build",
+    "readme-map": "node scripts/readme-map.mjs",
     "check:text": "node scripts/check-text.mjs",
     "check:places": "node scripts/check-places.mjs",
     "check:layout": "scripts/check-layout.sh",
+    "check:clash": "scripts/check-clash.sh",
     "check:pickers": "scripts/check-pickers.sh",
     "check:paths": "scripts/check-paths.sh"
   },

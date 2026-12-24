@@ -5,7 +5,7 @@ Static Astro site for every government in the United States. It reads what `./ci
 ```sh
 npm ci
 npm run dev            # http://localhost:4321
-npm run build          # type check, then dist/
+npm run build          # gets the story videos, type check, then dist/
 npm run serve          # dist/ as Cloudflare will serve it, on 4321
 npm run check:data     # our number words match the engine's
 npm run check:pace     # the keep-up arithmetic, the rules every chart shares, and that every mark is drawn to scale
@@ -13,6 +13,7 @@ npm run check:stories  # every slide of every story: words that fit, marks drawn
 npm run check:text     # every built page: broken links, unfilled figures, long dashes, bad data, one h1, under 150 KB
 npm run check:places   # opens 1,500 places at random and the hard cases, the way a visitor would. Needs npm run serve.
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
+npm run check:clash    # whether a style of the country's pages lands on one of Washington's older pages. Needs agent-browser and npm run serve.
 npm run check:pickers  # every blank in a question: opens, picks, types and leaves. Needs agent-browser and npm run serve.
 npm run check:paths    # what people come to do: find a town, copy the words, change states, report a number. Needs agent-browser and npm run serve.
 DESIGN=1 npm run build:fast   # also makes /design (every component) and /design-deep (a long answer)
@@ -68,10 +69,10 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 - "The lights stop at the river" is only said when they do: a lit place within 25 miles across the line, and none on this side within 60.
 - A lit square never shows the question of an empty one.
 - A place that isn't on the registry's map gets no pin. A special district's point sits somewhere in its county, and the home page says so.
-- Style names in `country.css` are global. The charts use short names too, so check for a clash before adding one.
+- Style names in `country.css` are global, and Washington's older pages use short names too. `npm run check:clash` asks a browser whether any of them lands on an older page.
 - Astro ignores `set:html` inside a spread. Write it out.
 
-`src/lib/pictures.ts` draws the pictures people see when an address is pasted into a message.
+`src/lib/pictures.ts` draws the pictures people see when an address is pasted into a message, and the map at the top of the repository's README. `npm run readme-map` puts that one in `docs/map.png` after a build.
 
 ## Add a page
 
@@ -204,11 +205,18 @@ Text can link to another page of the site with `[the words](/wa/answers/slug)`. 
 
 ## Stories
 
-`/stories/<slug>` tells an answer in slides. The words are in `places/wa/stories/<slug>/story.md`, and [stories.md](../docs/public-money/stories.md) says how to write one.
+`/stories/<slug>` tells an answer in slides. The words are in `places/wa/stories/<slug>/story.md`, and [docs/stories.md](../docs/stories.md) says how to write one.
 
 - `src/stories/draw.ts` draws each kind of slide at rest, on a sheet 1080 by 1920. `board.ts` sets the type and stops the build when words don't fit.
 - `src/scripts/story.ts` plays them. A block marked `lands` starts where the block named in `From:` was on the slide before.
 - `scripts/story-video.mjs` films each story from its own page, one frame at a time, with agent-browser and ffmpeg. `src/stories/video.ts` names the video after what shapes it, so an old one is never offered. Run `npm run video` after a build.
+- **The videos are not in Git.** They are on the GitHub release tagged `videos`, and `npm run build` downloads the ones it needs. If one isn't there, the build says so and the story goes out without it. When a story, or anything that shapes the film, changes, a maintainer films it and uploads it:
+
+  ```sh
+  npm run build:fast && npm run video      # needs agent-browser and ffmpeg. Prints the file's name
+  gh release upload videos public/video/<name>
+  ```
+
 - `src/scripts/keep.ts` is the button that downloads it. On an iPhone it opens the share sheet, because a plain download ends up in Files.
 - `src/styles/player.css` sizes the slide to the screen. Bands of color run past the slide to the edges of any screen.
 

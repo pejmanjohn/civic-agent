@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { Miniflare } from "miniflare";
-import { databases, localPair, state } from "./local.ts";
+import { databases, liveId, liveTables, localPair, state } from "./local.ts";
 import { indexNames } from "./names.mjs";
 
 const mode = process.argv[2];
@@ -373,7 +373,12 @@ async function verify(value) {
   for (const [table, count] of Object.entries(counts))
     await same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
   if (national) {
-    await same("SELECT count(*) n FROM figures", counts.observations, "National figures view is incomplete.");
+    // Joining every national figure in one query can run past D1's time limit, so count the places in slices.
+    const last = db.prepare("SELECT max(place) n FROM observations").get().n, size = Math.ceil((last + 1) / 24);
+    let seen = 0;
+    for (let from = 0; from <= last; from += size)
+      seen += await value(`SELECT count(*) n FROM figures WHERE place>=${from} AND place<${from + size}`);
+    if (seen !== counts.observations) throw new Error("National figures view is incomplete.");
     return;
   }
   await same("SELECT count(*) n FROM payments", counts.payment_rows, "Payments view is incomplete.");
@@ -408,12 +413,14 @@ async function localLoad() {
             mainModule: "load.js",
             modules: { "load.js": { type: "esm", contents: "export default {}" } },
           },
-          env: { DB: { type: "d1", id: localId }, ANALYTICS: { type: "d1", id: sqlId } },
+          env: { DB: { type: "d1", id: localId }, ANALYTICS: { type: "d1", id: sqlId }, LIVE: { type: "d1", id: liveId } },
         },
       },
     ],
   });
   try {
+    const live = await mf.getD1Database("LIVE");
+    await live.batch(liveTables.map((sql) => live.prepare(sql)));
     const databases = await Promise.all(
       (localId === sqlId ? ["DB"] : ["DB", "ANALYTICS"]).map((name) => mf.getD1Database(name)),
     );

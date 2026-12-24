@@ -2,12 +2,13 @@
   "id": "taxes",
   "tab": "money",
   "order": 7,
-  "name": "Taxes and debt",
+  "name": "Taxes, fees and debt",
+  "line": "What you pay: taxes, rates, fares, fines and fees. What they owe, and pensions.",
   "question": "How much did the government collect and what does it owe?",
   "opens": [
     "How much property tax did {place} collect?",
     "What did {place} owe at year end?",
-    "How much grant money did {place} receive?"
+    "What does a household in {place} pay in fees?"
   ],
   "who_has_it": [
     "country",
@@ -120,23 +121,6 @@
       "question": "What does the service cost a household?",
       "where_to_look": "Find the adopted rate sheet and effective date.",
       "misleads": "A minimum charge or higher rate for heavy use can change the bill.",
-      "who_has_it": [
-        "country",
-        "state",
-        "county",
-        "city",
-        "town",
-        "school",
-        "district",
-        "tribe"
-      ]
-    },
-    {
-      "id": "grants",
-      "name": "Grants and aid",
-      "question": "How much aid actually arrived?",
-      "where_to_look": "Match the grant award number to payments and the recipient’s annual report.",
-      "misleads": "A promise to pay can span years. A second agency may pass on the same money.",
       "who_has_it": [
         "country",
         "state",

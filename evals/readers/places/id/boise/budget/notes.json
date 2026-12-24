@@ -1,0 +1,66 @@
+[
+  {
+    "place": "id/boise",
+    "measure": "approved",
+    "category": "Airport",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "The 2027 airport budget includes about $333 million for a new Concourse A, expected to be finished in 2030 (2027 book, page 125)."
+  },
+  {
+    "place": "id/boise",
+    "measure": "approved",
+    "category": "Golf courses",
+    "period": "FY2027",
+    "kind": "moved",
+    "note": "Golf has its own fund from 2027. Before that it was paid from the General Fund, under Parks and Recreation (2027 book, page 71)."
+  },
+  {
+    "place": "id/boise",
+    "measure": "general_fund",
+    "category": "Parks and Recreation",
+    "period": "FY2027",
+    "kind": "moved",
+    "note": "Golf left Parks and Recreation in 2027 and took about $5.5 million of spending with it (2027 book, page 71)."
+  },
+  {
+    "place": "id/boise",
+    "measure": "approved",
+    "category": "Housing projects and special activities",
+    "period": "FY2025",
+    "kind": "other",
+    "note": "Housing projects had $6.7 million of federal grant money for affordable housing in 2024 (2024 book, page 132). The 2025 budget lists no building work in this fund."
+  },
+  {
+    "place": "id/boise",
+    "measure": "general_fund",
+    "category": "Finance",
+    "period": "FY2025",
+    "kind": "moved",
+    "note": "The City Clerk, printing and mail left the Finance department in 2025, so Finance looks smaller than the year before (2025 book, page 61)."
+  },
+  {
+    "place": "id/boise",
+    "measure": "general_fund",
+    "category": "City Clerk",
+    "period": "FY2025",
+    "kind": "moved",
+    "note": "The City Clerk became a separate department in 2025. It was part of Finance before (2025 book, page 61)."
+  },
+  {
+    "place": "id/boise",
+    "measure": "general_fund",
+    "category": "Organizational Effectiveness",
+    "period": "FY2025",
+    "kind": "moved",
+    "note": "Organizational Effectiveness was a new department in 2025, made partly from jobs in the Mayor's Office (2025 book, page 78)."
+  },
+  {
+    "place": "id/boise",
+    "measure": "general_fund",
+    "category": "Citywide reserves and shared costs (Intergovernmental)",
+    "period": "FY2027",
+    "kind": "as_filed",
+    "note": "The city prints its Intergovernmental line below zero in all four years, which lowers the General Fund total. The budget summary doesn't say why."
+  }
+]

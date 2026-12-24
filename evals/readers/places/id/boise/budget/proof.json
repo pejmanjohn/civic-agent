@@ -1,0 +1,204 @@
+{
+  "documents": [
+    {
+      "id": "book-2027",
+      "url": "https://www.cityofboise.org/media/21519/fy-2027-adopted-budget.pdf",
+      "sha256": "65b9d947a29908b50f95895618f40fb06445bbfca3d64916ce4cf7b61dc2c350",
+      "official": "Linked from the budget library on the City of Boise's own website"
+    },
+    {
+      "id": "book-2026",
+      "url": "https://www.cityofboise.org/media/20517/adopted-budget-2026.pdf",
+      "sha256": "a0ca611f888d9b616675b9f59d7f63373f36a22d383ff4cc28edc13852aa2327",
+      "official": "Linked from the budget library on the City of Boise's own website",
+      "archived": "https://web.archive.org/web/20260404035140/https://www.cityofboise.org/media/20517/adopted-budget-2026.pdf"
+    },
+    {
+      "id": "book-2025",
+      "url": "https://www.cityofboise.org/media/19352/fy-25-adopted-budget-ada-compressed.pdf",
+      "sha256": "08faabf8b9b68380c23f0a9007963d284cab3df8cd97e9c82d5e1389a8d933db",
+      "official": "Linked from the budget library on the City of Boise's own website",
+      "archived": "https://web.archive.org/web/20251207051448/https://www.cityofboise.org/media/19352/fy-25-adopted-budget-ada-compressed.pdf"
+    },
+    {
+      "id": "book-2024",
+      "url": "https://www.cityofboise.org/media/17669/ada-boise-budget-adopted-fy24_amended.pdf",
+      "sha256": "124ad744fc890ccf74e8eb4ed42d998bfcab285635d8c1c755c0aa7e880f4abb",
+      "official": "Linked from the budget library on the City of Boise's own website",
+      "archived": "https://web.archive.org/web/20240126190225/https://www.cityofboise.org/media/17669/ada-boise-budget-adopted-fy24_amended.pdf"
+    }
+  ],
+  "totals": [
+    {
+      "says": "Expenditures All Funds",
+      "doc": "book-2027",
+      "page": 53,
+      "as_printed": "1,234,900,395",
+      "adds_up": {
+        "measure": "approved",
+        "period": "FY2027",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Total Expenditures",
+      "doc": "book-2027",
+      "page": 56,
+      "as_printed": "347,821,431",
+      "adds_up": {
+        "measure": "general_fund",
+        "period": "FY2027",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Expenditures All Funds",
+      "doc": "book-2026",
+      "page": 50,
+      "as_printed": "949,120,346",
+      "adds_up": {
+        "measure": "approved",
+        "period": "FY2026",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Total Expenditures",
+      "doc": "book-2026",
+      "page": 53,
+      "as_printed": "331,612,320",
+      "adds_up": {
+        "measure": "general_fund",
+        "period": "FY2026",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Expenditures All Funds",
+      "doc": "book-2025",
+      "page": 50,
+      "as_printed": "876,953,286",
+      "adds_up": {
+        "measure": "approved",
+        "period": "FY2025",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Total Expenditures",
+      "doc": "book-2025",
+      "page": 53,
+      "as_printed": "327,565,843",
+      "adds_up": {
+        "measure": "general_fund",
+        "period": "FY2025",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Expenditures All Funds",
+      "doc": "book-2024",
+      "page": 52,
+      "as_printed": "747,107,394",
+      "adds_up": {
+        "measure": "approved",
+        "period": "FY2024",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Total Expenditures",
+      "doc": "book-2024",
+      "page": 55,
+      "as_printed": "300,896,198",
+      "adds_up": {
+        "measure": "general_fund",
+        "period": "FY2024",
+        "category": "*"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "measure": "approved",
+      "category": "Airport",
+      "period": "FY2027",
+      "doc": "book-2027",
+      "page": 53,
+      "near": "Airport",
+      "as_printed": "460,803,690"
+    },
+    {
+      "measure": "general_fund",
+      "category": "Police",
+      "period": "FY2027",
+      "doc": "book-2027",
+      "page": 57,
+      "near": "Police",
+      "as_printed": "105,117,980"
+    },
+    {
+      "measure": "general_fund",
+      "category": "Citywide reserves and shared costs (Intergovernmental)",
+      "period": "FY2027",
+      "doc": "book-2027",
+      "page": 56,
+      "near": "Intergovernmental",
+      "as_printed": "(27,077,168)"
+    },
+    {
+      "measure": "general_fund",
+      "category": "Fire",
+      "period": "FY2026",
+      "doc": "book-2026",
+      "page": 53,
+      "near": "Fire",
+      "as_printed": "83,895,266"
+    },
+    {
+      "measure": "approved",
+      "category": "Sewers (Water Renewal)",
+      "period": "FY2026",
+      "doc": "book-2026",
+      "page": 50,
+      "near": "Water Renewal",
+      "as_printed": "227,703,083"
+    },
+    {
+      "measure": "general_fund",
+      "category": "Library",
+      "period": "FY2025",
+      "doc": "book-2025",
+      "page": 53,
+      "near": "Library",
+      "as_printed": "18,937,185"
+    },
+    {
+      "measure": "approved",
+      "category": "Trash and recycling",
+      "period": "FY2025",
+      "doc": "book-2025",
+      "page": 50,
+      "near": "Solid Waste",
+      "as_printed": "47,993,505"
+    },
+    {
+      "measure": "general_fund",
+      "category": "Parks and Recreation",
+      "period": "FY2024",
+      "doc": "book-2024",
+      "page": 55,
+      "near": "Parks and Recreation",
+      "as_printed": "46,142,217"
+    },
+    {
+      "measure": "approved",
+      "category": "Employee health insurance",
+      "period": "FY2024",
+      "doc": "book-2024",
+      "page": 52,
+      "near": "Health Insurance",
+      "as_printed": "23,743,600"
+    }
+  ]
+}

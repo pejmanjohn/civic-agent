@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from engine import github, national, records, registry, site, source
+from engine import github, national, records, registry, site, source, wanted
 
 WIDTH = 118
 
@@ -158,9 +158,9 @@ def national_words(place, most: int = 3) -> list[str]:
 
 
 DOES = {
-    "highway": "Roads", "fire": "Fire", "librar": "Libraries", "transit": "Transit", "park": "Parks", "water supply": "Water",
+    "highway": "Roads", "fire": "Fire", "librar": "Libraries", "transit": "Transit", "parks": "Parks", "park and": "Parks", "water supply": "Water",
     "water/sewer": "Water", "sewer": "Sewers", "hospital": "Hospitals", "health": "Health", "housing": "Housing",
-    "port": "Ports", "air": "Airports", "electric": "Power", "correction": "Jails", "police": "Police", "law enforcement": "Police",
+    "port": "Ports", "airport": "Airports", "air transport": "Airports", "electric": "Power", "correction": "Jails", "police": "Police", "law enforcement": "Police",
     "elementary": "Schools", "school": "Schools", "secondary": "Schools", "post-secondary": "Colleges",
 }
 
@@ -174,11 +174,11 @@ def does(place) -> str:
     said = place.function.lower()
     if place.kind == "school":
         return "Colleges" if college(place) else "Schools"
-    return next((word for key, word in DOES.items() if key in said), "")
+    return next((word for key, word in DOES.items() if re.search(r"\b" + key, said)), "")
 
 
 ORDER = ("County", "Schools", "Roads", "Fire", "Police", "Jails", "Water", "Sewers", "Transit", "Libraries", "Parks", "Health",
-         "Hospitals", "Housing", "Ports", "Power")
+         "Hospitals", "Housing", "Airports", "Ports", "Power")
 
 
 def nearby(place) -> list[str]:
@@ -268,15 +268,18 @@ def help_most(place, found, taken=()) -> list[dict]:
     ideas = []
     state = registry.place(place.state)
     missing = [r for r in found if found[r].own != "loaded" and not found[r].inside and not found[r].elsewhere]
-    if state and place.state not in ("tribes", "us"):
+    checked = [] if college(place) else [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
+    for row in checked[:4 if place.id == place.state else 1]:
+        ideas.append({"source": row["source"], "record": row["record"], "url": row["url"], "why": wanted.says(row, place), "file": row["file"], "notes": row["notes"]})
+    if state and not checked and place.state not in ("tribes", "us"):
         idea = _statewide(place, state, found, missing)
         if idea and idea["source"] not in taken:
             ideas.append(idea)
     for start in records.first(place.kind, does(place)):
         name = f"{place.id}/{start['record']}"
-        if len(ideas) >= 3:
+        if len(ideas) >= (5 if place.id == place.state else 3):
             break
-        if start["record"] in missing and name not in taken and not any(i["source"] == name for i in ideas):
+        if start["record"] in missing and name not in taken and start["record"] not in {i["record"] for i in ideas}:
             ideas.append({"source": name, "record": start["record"], "url": "", "why": f"{start['asks'].format(place=place.name)} {start['look']}"})
     return ideas
 
@@ -329,14 +332,14 @@ def about_record(place, record) -> str:
     title = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
     lines = [f"{title}  ({place.id})", ""]
     if square is None:
-        lines.append(f"{records.NAMES[record]}: a government like this one doesn't usually have this record. Look at: ./civic show {place.id}")
+        lines.append(f"{records.NAMES[record]}: a place like this one doesn't usually have this record. Look at: ./civic show {place.id}")
         return "\n".join(lines)
     lines.append(f"{records.NAMES[record]}: {square.words(place)}" + (f": {square.link}" if square.own == "link" and square.link else "."))
     pulls = [p for p in github.pulls() or () if p["source"].startswith(f"{place.id}/{record}") and not p["stale"]]
     lines += [f"Being worked on: {p['source']}, by {p['by']}. {p['url']}" for p in pulls[:3]]
     lines += ["", "What it can answer"] + [f"  {q}" for q in records.questions(record, place.name)]
     lines += ["", f"Where to look: {kind.get('where_to_look', '')}", f"What misleads: {kind.get('misleads', '')}"]
-    lines += [f"  In a government like this one: {s['asks'].format(place=place.name)} {s['look']}" for s in records.first(place.kind, does(place)) if s["record"] == record]
+    lines += [f"  In a place like this one: {s['asks'].format(place=place.name)} {s['look']}" for s in records.first(place.kind, does(place)) if s["record"] == record]
     lines += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])]
     nearby_leads = leads(place, [record], 4)
     if nearby_leads:
@@ -351,7 +354,7 @@ def text(place) -> str:
     title = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
     lines = [f"{title}  ({place.id})", d["about"]]
     if not place.active:
-        lines.append("The Census Bureau says this government has ended.")
+        lines.append("The Census Bureau says this place no longer runs itself.")
     lines += ["", *d["opening"], ""] if d["opening"] else [""]
     by_record = {s["record"]: s for s in d["squares"]}
     here = [s for s in d["squares"] if s["words"] != "Not here yet"]
@@ -366,7 +369,7 @@ def text(place) -> str:
         if empty:
             lines.append(f"{question:<18} Not here yet: {', '.join(empty)}")
     if d["nearby"]:
-        lines += ["", "Other governments here, which may hold the record instead"] + _fill_lines(d["nearby"], 5)
+        lines += ["", "Also here, and may hold the record instead"] + _fill_lines(d["nearby"], 5)
     lines.append("")
     if d["working"] is None:
         lines.append(f"Who is working on it isn't known right now. {github.silent()}")
@@ -380,12 +383,12 @@ def text(place) -> str:
         lines += ["", "What would help most"]
         for n, idea in enumerate(d["help_most"], 1):
             lines.append(f"  {n}. {idea['source']}  {idea['why']}")
+            lines += [f"     {idea[k]}" for k in ("url", "file", "notes") if idea.get("notes") is not None and idea.get(k)]
     more = [lead for lead in d["leads"] if lead["url"] not in {i["url"] for i in d["help_most"]}][:4]
     if more:
         lines += ["", "Found by machine, not checked yet"]
         for lead in more:
             lines.append(f"  {lead['place']} {lead['record']}: {lead['title'][:70]}  {lead['url']}")
     if d["help_most"]:
-        lines += ["", "Next: find the official page for each, and ask the person which one to add. Then start its folder, such as:",
-                  f"  ./civic new {next((i['source'] for i in d['help_most'] if i['source'].startswith(place.id + '/')), d['help_most'][0]['source'])}"]
+        lines += ["", "Next: open the official page for each, and ask the person which one to add. Then start its folder, such as:", f"  ./civic new {d['help_most'][0]['source']}"]
     return "\n".join(lines)

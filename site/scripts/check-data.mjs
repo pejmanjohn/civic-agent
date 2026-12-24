@@ -1,4 +1,4 @@
-/* Checks that the site says every figure the way the pipeline does, and that no link inside an
+/* Checks that the site says every figure the way the engine does, and that no link inside an
    answer points at a place the search index does not know. Run after npm run build:fast.
    node scripts/check-data.mjs */
 import { readFileSync, readdirSync } from 'node:fs';
@@ -25,4 +25,4 @@ for (const file of readdirSync(`${root}/places`)) {
   }
 }
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
-console.log(`${figures.toLocaleString('en-US')} figures match the pipeline's words. Every link in the answers has a page to go to.`);
+console.log(`${figures.toLocaleString('en-US')} figures match the engine's words. Every link in the answers has a page to go to.`);

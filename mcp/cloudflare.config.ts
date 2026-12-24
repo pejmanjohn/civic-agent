@@ -1,5 +1,5 @@
 import { bindings, defineConfig } from "cf/config";
-import { databases, paired } from "./scripts/local.ts";
+import { databases, liveId, paired } from "./scripts/local.ts";
 
 const data = Object.fromEntries(
   Object.entries(databases).flatMap(([code, pair]) => [
@@ -19,20 +19,36 @@ export default defineConfig({
     compatibilityDate: "2026-12-17",
     compatibilityFlags: ["nodejs_compat"],
     assets: {
-      runWorkerFirst: true,
+      // Pages go through the Worker, which fills in a place and sends http to https.
+      // Files that only a page asks for don't, so they cost nothing. An exception wins over "/*".
+      runWorkerFirst: [
+        "/*",
+        ...["_a", "video", "share", "map", "near", "data"].map((folder) => `!/${folder}/*`),
+      ],
       htmlHandling: "drop-trailing-slash",
       notFoundHandling: "404-page",
     },
     env: {
       ASSETS: bindings.assets(),
       ...data,
+      LIVE: bindings.d1({ id: liveId }),
+      // A workflow writes this file. A local server reads it only when told where it is.
+      LIVE_FILE: bindings.text(
+        process.env.CIVIC_LIVE === "1"
+          ? "https://raw.githubusercontent.com/pejmanjohn/civic-agent/live/live.json"
+          : (process.env.LIVE_FILE ?? ""),
+      ),
       REQUESTS: bindings.rateLimit({ namespace: "82601", simple: { limit: 120, period: 60 } }),
       QUERIES: bindings.rateLimit({ namespace: "82602", simple: { limit: 30, period: 60 } }),
       CONNECTOR_REQUESTS: bindings.rateLimit({ namespace: "82603", simple: { limit: 240, period: 60 } }),
       CONNECTOR_QUERIES: bindings.rateLimit({ namespace: "82604", simple: { limit: 60, period: 60 } }),
       LARGE: bindings.rateLimit({ namespace: "82605", simple: { limit: 6, period: 60 } }),
       CONNECTOR_LARGE: bindings.rateLimit({ namespace: "82606", simple: { limit: 8, period: 60 } }),
+      HOLDS: bindings.rateLimit({ namespace: "82607", simple: { limit: 2, period: 60 } }),
+      READINGS: bindings.rateLimit({ namespace: "82608", simple: { limit: 10, period: 60 } }),
+      ASKS: bindings.rateLimit({ namespace: "82609", simple: { limit: 1, period: 60 } }),
     },
+    triggers: [{ type: "scheduled", schedule: "17 * * * *" }],
     limits: { cpuMs: 100 },
     observability: { enabled: false },
   },

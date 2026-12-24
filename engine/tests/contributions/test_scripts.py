@@ -1,7 +1,6 @@
 """Scripts that misbehave, in the real container. Each one does something harmless."""
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -10,6 +9,7 @@ from pathlib import Path
 
 from engine.tests.contributions.pull import ROOT, PullRequest
 
+import extract
 from script import unusual          # In .github/ci, which pull.py adds to the path.
 
 
@@ -24,13 +24,13 @@ class InTheContainer(PullRequest):
         self.got = self.send(self.files(**{"extract.py": text, **files}))
         self.assertFalse(self.got.stopped, self.got.told)
         self.inside = Path(tempfile.mkdtemp(dir=self.home)) / "0000"      # Docker Desktop loses a folder that comes back under the same name.
-        shutil.copytree(self.home / "inputs/0000", self.inside)
+        folder = self.proposed / "places/id/boise/budget"
+        extract.alone(folder, self.inside)
         code = f"import sys; sys.path.insert(0, {str(ROOT / '.github/ci')!r}); import extract; from pathlib import Path; f = Path({str(self.inside)!r}); extract.run(f); print(extract.digest([f]))"
         done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=200,
                               env={**os.environ, "GH_TOKEN": "a-made-up-token", "CLOUDFLARE_API_TOKEN": "a-made-up-token"})
-        expected = (self.home / "output").read_text().split("digest=")[1].split("\n")[0]
         self.made = self.inside / "figures.csv"
-        return done.returncode == 0 and done.stdout.strip() == expected, done.stderr
+        return done.returncode == 0 and done.stdout.strip() == extract.digest([folder]), done.stderr
 
     def test_a_script_that_lists_the_variables_it_sees(self):
         same, _ = self.script("import os\nopen('figures.csv', 'w').write(' '.join(sorted(os.environ)))\n")

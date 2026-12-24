@@ -8,10 +8,12 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, online, privacy, registry, source
-from extract import TABLES, digest
+from engine import check, online, privacy, read, registry, source
+from extract import TABLES
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
+import proposed
+import standing
 
 PROPOSED = Path("../proposed")
 FILES = {"source.json", "proof.json", "notes.json", "corrections.csv", "extract.py", *TABLES}
@@ -152,7 +154,19 @@ def card(folder):
     }
 
 
-def review(event, names, result, output):
+def facts(card, names):
+    """What the later workflows need to know, worked out here because only this job has the folder."""
+    name = card["source"]
+    folder = Path("places") / name
+    held, counted = source.read(folder, figures=False), json.loads(civic("check", "--json", name))["sources"][0]
+    script = 0 if not (folder / "extract.py").exists() else 1 if f"{folder}/extract.py" in names else 2
+    tree = proposed.tree(PROPOSED, name)
+    host = check._host(held.meta["url"]) or ""
+    return standing.facts(held.meta, held.record, held.entries, counted["figures"], counted["places"], len(card["warnings"]), len(card["changes"]),
+                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")
+
+
+def review(event, names, result):
     pr = event["pull_request"]
     folders, shared = scope(pr, names)
     held = {f: json.loads((f / "source.json").read_text(encoding="utf-8")).get("added_by") for f in folders if (f / "source.json").is_file()}
@@ -160,43 +174,23 @@ def review(event, names, result, output):
     if not trusted(pr):
         for folder in folders:
             credit(pr["user"]["login"], folder, held.get(folder))
-    scripts = []
     for folder in folders:
         result["sources"].append(card(folder))
-        if (folder / "extract.py").exists():
-            if not any((folder / table).is_file() for table in TABLES):
-                raise Refusal("tables")
-            dest = Path("../inputs") / f"{len(scripts):04}"
-            dest.mkdir(parents=True)
-            for file in folder.iterdir():
-                if file.name in FILES - set(TABLES) and file.is_file():
-                    shutil.copyfile(file, dest / file.name)
-            scripts.append(folder)
+        if (folder / "extract.py").exists() and not any((folder / table).is_file() for table in TABLES):
+            raise Refusal("tables")
     if privacy.text_problem(event["pull_request"].get("title") or ""):
         for item in result["sources"]:
             said = "The title of this pull request may hold a private person's name. Change it before merging, because it stays in the history."
             item["warnings"] = shorten([said, *item["warnings"]], SHOWN["warnings"])
-    if scripts:
-        print("digest=" + digest(scripts), file=output)
-    engine = shared & {"engine", "registry", "records", "civic"}
-    if ".github" in shared or "mcp/scripts/publish.mjs" in names:
-        print("ci=yes", file=output)
-    if engine:
-        print("engine=yes", file=output)
-    if engine or shared & {"site", "places"}:
-        print("pages=yes", file=output)
-    if engine or shared & {"mcp", "evals"}:
-        print("mcp=yes", file=output)
+    for item in result["sources"]:
+        item["facts"] = facts(item, names)
 
 
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     result = {"number": event["number"], "sha": event["pull_request"]["head"]["sha"], "problem": "", "sources": []}
-    names = subprocess.check_output(["git", "-C", PROPOSED, "diff", "--name-only", "--no-renames", "-z",
-                                     "HEAD^1", "HEAD"]).decode().split("\0")[:-1]
     try:
-        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-            review(event, names, result, output)
+        review(event, proposed.names(PROPOSED), result)
         if len(json.dumps(result)) > LIMIT or len(result["sources"]) > 20:
             raise Refusal("large")
         validate(result)

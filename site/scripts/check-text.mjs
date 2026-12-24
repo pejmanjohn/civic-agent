@@ -9,10 +9,12 @@ import { DatabaseSync } from 'node:sqlite';
 import { gzipSync } from 'node:zlib';
 
 const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), LIMIT = 150 * 1024;
-const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
+const files = (existsSync(root) ? readdirSync(root, { recursive: true }) : []).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
+if (!files.length) { console.error(`There are no pages in ${root}. Build the site first: npm run build`); process.exit(1); }
 const moved = new Set(readFileSync(join(root, '_redirects'), 'utf8').split('\n').filter((l) => l.startsWith('/') && !/ 200$/.test(l)).map((l) => l.split(' ')[0]));
 const BAD = [
   [/\bundefined\b|\bNaN\b|\[object |\bInfinity\b(?! [A-Z(])/, 'a value that is not there'], [/\{[a-z0-9_]+\}/, 'an unfilled figure'], [/\u2014/, 'a long dash'],
+  [/(?<![\w/.])(?:wa|us)\/[a-z-]+\/[a-z_]+/, 'a name from our own files'],
   [/\b(with|beat|behind|beyond|than|against|for) prices\b|\bprices (and (population|enrollment)|together|alone|explain|rose|grew|fell)\b/i, 'prices where the site says inflation'],
   [/\*\*|\]\(/, 'raw markup'], [/(?<![\d.,+\u2212])1 (cities|counties|years|districts|students|residents|days|months|sources)\b/, 'one of many'], [/\$-|--\d|\+\$0\b(?!\.\d)/, 'a badly signed amount'], [/[a-z] {2,}[a-z]|[a-z\d] +[.,;](?=\s)/, 'a stray space'],
 ];

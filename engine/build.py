@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import sqlite3
@@ -17,7 +18,7 @@ from contextlib import closing, contextmanager
 from itertools import groupby
 from pathlib import Path
 
-from engine import check, facts, records, registry, source
+from engine import check, facts, records, registry, source, wanted
 from engine.older.payments import PUBLIC, payment_rows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -488,6 +489,8 @@ def build(state=None, release=False):
             from engine import answers, export
             answers.main()
             export.main()
+    # The export removes files it didn't write, so these come last.
+    wanted.write(BUILD, os.environ.get("CIVIC_LEDGER"), os.environ.get("CIVIC_LIVE_JSON"))
 
 
 def main(argv=None):

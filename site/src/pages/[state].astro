@@ -7,7 +7,7 @@ import StateMap from '../components/country/StateMap.astro';
 import { card as cardOf, db, dots, rows, states, type Dot } from '../country/db.ts';
 import { near } from '../country/near.ts';
 import { order, record } from '../country/records.ts';
-import { mark, slots, wall } from '../country/slots.ts';
+import { firsts, mark, slots, wall } from '../country/slots.ts';
 import type { Card, Held, RecordId } from '../country/types.ts';
 import { view } from '../country/view.ts';
 import { stateTrail } from '../country/where.ts';
@@ -56,6 +56,7 @@ const title = lit ? `${state.name}: what its governments decide, spend and get d
   <section class="field" aria-labelledby="wall-q"><div class="wrap">
     <QA id="wall-q" size="l" question={`What is the ${what} government doing?`} answer={card.lit ? [{ text: `${card.lit} of its 12 squares`, n: true }, { text: ` ${card.lit === 1 ? 'is' : 'are'} on.` }] : 'Twelve questions, and no answers yet.'} />
     <p class="dek" style="margin-top:14px">{written ? 'Each square is one kind of public record. A yellow one is on, and holds an answer. The others are not here yet.' : `Each square is one kind of public record. Pick the question you would ask, and the words to give your agent change with it.`}</p>
+    {!written && <div class="asking" set:html={firsts(v)} />}
     <div class="wall" set:html={wall(card, state.name, filled, !written, v.facts)} />
     {!written && <div class="pick-line"><div class="pick-in"><p class="qa s"><span class="q">Now give this</span> <span class="a">to your AI agent.</span></p><Prompt place={state.name} on={card.lit > 0} id="picked" /></div></div>}
   </div></section>

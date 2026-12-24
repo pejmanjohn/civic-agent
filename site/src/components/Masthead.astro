@@ -18,4 +18,4 @@ const inside = site.inside[path.split('/')[1]];
     <span class="hint" aria-hidden="true"><span class="long">Find your city or county</span><span class="brief">Find a place</span></span>
   </div>
 </header>
-{inside && <nav class="wrap inside" aria-label={`In ${inside.name}`}><ul><li><span>In {inside.name}</span></li>{inside.links.map((n) => <li><a href={n.href} aria-current={n.href.split('/').length === 2 ? (path === n.href ? 'page' : undefined) : here(n.href)}>{n.label}</a></li>)}</ul></nav>}
+{inside && <nav class="wrap instate" aria-label={`In ${inside.name}`}><ul><li><span>In {inside.name}</span></li>{inside.links.map((n) => <li><a href={n.href} aria-current={n.href.split('/').length === 2 ? (path === n.href ? 'page' : undefined) : here(n.href)}>{n.label}</a></li>)}</ul></nav>}
