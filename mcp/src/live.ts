@@ -178,7 +178,7 @@ async function join(env: Databases, ctx: ExecutionContext) {
     ]).catch(() => undefined),
   ]);
   // Somebody reading a record isn't adding it.
-  const taken = (rows?.[0].results ?? []).filter((h) => !h.id.startsWith("check:") && !sent(said.now, h));
+  const taken = (rows?.[0].results ?? []).filter((h) => !h.id.includes(":") && !sent(said.now, h));
   const where = await spots(
     env.DB_us,
     taken.map((h) => parent(h.id)),
@@ -239,7 +239,7 @@ export async function tidy(db: D1Database) {
   const now = Date.now();
   await db.batch([
     db.prepare("DELETE FROM holds WHERE at<? AND instr(token,'.')=0").bind(now - day),
-    db.prepare("DELETE FROM holds WHERE at<?").bind(now - 30 * day),
+    db.prepare("DELETE FROM holds WHERE abs(at)<?").bind(now - 30 * day),
     db.prepare("DELETE FROM started WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM asked WHERE day<?").bind(ago(31)),
   ]);
