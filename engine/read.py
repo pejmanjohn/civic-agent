@@ -234,7 +234,7 @@ def statements(s: source.Source) -> list[dict]:
     said = [{"what": "headline", "ours": f"{head.get('asks', '')} {head.get('answers', '')}", "less": s.meta.get("leaves_out", "")}] if head else []
     said += [{"what": f, "ours": s.meta[f]} for f in ("title", "covers", "leaves_out", "none") if s.meta.get(f)]
     for name, m in s.measures.items():
-        who = {"enacted_budget": " Lawmakers approved it.", "proposed_budget": " It is only proposed."}.get(m.get("basis"), "")
+        who = {"enacted_budget": " It is an approved plan.", "proposed_budget": " It is only proposed."}.get(m.get("basis"), "")
         said.append({"what": "measure", "ours": f"{m.get('label', name)}: {m.get('definition', '')}{who}"})
         same = records.shared().get(m.get("same_as"))
         if same:

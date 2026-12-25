@@ -27,7 +27,7 @@ UNITS = {"usd", "usd_per_1000_av", "people", "students", "fte", "households", "o
          "index", "count", "minutes"}
 CANNOT_ADD = {"usd_per_1000_av", "percent", "index"}
 BASES = {
-    "enacted_budget": "what lawmakers approved",
+    "enacted_budget": "what was approved, by a council, a school board or lawmakers",
     "proposed_budget": "what somebody proposed",
     "filed_actual": "what the government reported it took in or spent",
     "payment": "what was paid out",
