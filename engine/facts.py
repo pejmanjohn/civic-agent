@@ -472,7 +472,7 @@ class Facts:
         say = f"{p['name']}'s police department reported {crimes} in {year}." if kind == "county_police" else f"Police in {p['name']} reported {crimes} in {year}."
         if rate:
             say += f" That is {rate:.1f} violent crimes for every 1,000 {who}."
-        elif who:
+        elif served is None:
             say += " " + who
         say += self._year_before(violent, earlier)
         return self.fact("crime", "results", "How much crime is reported?", say, CRIME + kind + "_violent", violent[0],

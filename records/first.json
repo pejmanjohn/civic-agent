@@ -2,7 +2,7 @@
  "kinds": {
   "state": [
    {"record": "budget", "document": "adopted-budget", "asks": "Where does {place} plan to spend its money?", "look": "The budget act the governor signed, by agency. The budget office or the legislature's fiscal office posts tables."},
-   {"record": "taxes", "document": "tax-rates", "asks": "What property tax rate does every city, county and school district in {place} charge?", "look": "The revenue department or comptroller often prints one table for all of them. It fills a square for hundreds of places."},
+   {"record": "taxes", "document": "tax-rates", "asks": "What property tax rate does every city, county and school district in {place} charge?", "look": "The revenue department or comptroller often prints one table for all of them. One file lights hundreds of places."},
    {"record": "spending", "document": "annual-filing", "asks": "What did every city and county in {place} spend?", "look": "The state auditor or comptroller collects a yearly report from each one. Look for the whole table, not one report at a time."},
    {"record": "results", "document": "graduation", "asks": "How are students doing in every district in {place}?", "look": "The education department's yearly download. Use graduation rates or test results, with the state's own district numbers."},
    {"record": "laws", "document": "legislation", "asks": "How did my legislator vote?", "look": "The legislature's site has roll calls. Many have a download or an API."},
