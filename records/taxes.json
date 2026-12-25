@@ -4,6 +4,7 @@
   "order": 7,
   "name": "Taxes, fees and debt",
   "line": "What you pay: taxes, rates, fares, fines and fees. What they owe, and pensions.",
+  "ask": "tax rates and fees",
   "question": "How much did the government collect and what does it owe?",
   "opens": [
     "How much property tax did {place} collect?",

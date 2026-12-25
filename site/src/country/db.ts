@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
 import type { Card, Kind, Sql } from './types.ts';
+import { called } from './words.ts';
 
 const FILE = resolve(process.env.US_DB ?? '../build/us.db');
 let open: DatabaseSync | undefined;
@@ -27,7 +28,7 @@ let points: Dot[] | undefined;
 export const dots = (): Dot[] => (points ??= rows<Dot>(`
   SELECT p.id, p.name, p.kind, p.state, p.county AS counties, p.lat, p.lon, p.population, p.geoid, json_extract(c.json, '$.lit') AS lit,
          coalesce((SELECT q.geoid FROM places q WHERE q.id = substr(p.county, 1, instr(p.county || '|', '|') - 1)), '') AS county
-  FROM places p JOIN cards c ON c.id = p.id WHERE p.active = 1 AND p.kind != 'country' ORDER BY p.id`));
+  FROM places p JOIN cards c ON c.id = p.id WHERE p.active = 1 AND p.kind != 'country' ORDER BY p.id`).map((d) => ({ ...d, name: called(d.name) })));
 
 export interface Tally { id: string; name: string; all: number; lit: number; card: Card }
 let tallies: Tally[] | undefined;

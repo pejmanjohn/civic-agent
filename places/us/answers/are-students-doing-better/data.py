@@ -225,4 +225,4 @@ def build(db):
         *db.place_rows(DISTRICTS_NOW, say=say_district(NOW, "ten"), **district(NOW)),
         *db.place_rows(DISTRICTS_MID, say=say_district(MID, "five", " Its newer figure is partly the Census Bureau's own estimate."), **district(MID)),
     ]
-    return PageData("schools", figures, charts, {"mine": Places("What about {place}?", "", "oh/schools/olentangy", {}, places)})
+    return PageData("schools", figures, charts, {"my-schools": Places("What about {place}?", "", "oh/schools/olentangy", {}, places)})

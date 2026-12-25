@@ -41,6 +41,13 @@ export function invalidPeriod(f: Point, start: string, end: string) {
   }
 }
 
+/** From 2022 on, what a place spent includes what it paid into its own pension fund. */
+export function recounted(items: { measure_id: string; period: string }[]) {
+  const years = items.filter((i) => i.measure_id === "us/spending-governments/spending").map((i) => i.period);
+  if (years.some((y) => y < "FY2022") && years.some((y) => y >= "FY2022"))
+    return "The Census Bureau changed what it counts as spending in 2022. It now adds payments into a place's own pension fund.";
+}
+
 export function prohibitedBreak(note: string) {
   return /do not bridge|do not annualize or compare/i.test(note);
 }

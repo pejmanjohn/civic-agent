@@ -6,6 +6,7 @@ Census Bureau began to count payments into a government's own pension funds, so 
 """
 
 from engine.answers import Chart, PageData, Places, Point, Series
+from engine.facts import lower, when
 
 MONEY, PEOPLE = "us/spending-governments", "us/about-population"
 YEAR = "the 2022 count"
@@ -71,7 +72,9 @@ PLACES = bills("'city', 'town', 'county'").replace("WITH", "WITH RECURSIVE", 1) 
            CASE one.id WHEN 'nv/las-vegas' THEN police.each + {SHARED_POLICE} / one.residents END AS shared_each,
            away.value AS away, unsorted.value AS unsorted,
            (SELECT value FROM f WHERE f.pk = one.pk AND measure = 'spending-governments/spending' AND period = 'FY2017'
-            AND category = '{HALL}') AS hall_2017
+            AND category = '{HALL}') AS hall_2017,
+           (SELECT through FROM f WHERE f.pk = one.pk AND measure = 'spending-governments/spending' AND period = 'FY2022'
+            AND category = '') AS closed
     FROM bills one LEFT JOIN bills two ON two.pk = one.pk AND two.place = 2
     LEFT JOIN police ON police.pk = one.pk LEFT JOIN peer ON peer.pk = one.pk
     LEFT JOIN paid away ON away.pk = one.pk AND away.service = 'Payments to other governments'
@@ -96,9 +99,9 @@ def name(service, kind="city"):
 def say_place(row):
     kind = row["kind"]
     if row["shared"]:
-        return ("{place} spent the most on **police** in its 2022 budget year: {shared}, or {shared_each} for each resident. "
+        return (f"{{place}} spent the most on **police** {lower(when(row['closed']))}: {{shared}}, or {{shared_each}} for each resident. "
                 "Most of that went to a department it shares with the county, so the count doesn't list it as police. Roads came next, at {top}.")
-    words = [f"In the 2022 count, {{place}} spent the most on **{name(row['service'], kind)}**: {{top}}, or {{share}} of its spending."]
+    words = [f"{when(row['closed'])}, {{place}} spent the most on **{name(row['service'], kind)}**: {{top}}, or {{share}} of its spending."]
     half = f" Half of {MANY[kind]} its size spent more than {{peer}}." if row["peer"] else ""
     if kind == "county":
         if row["next_service"]:
@@ -244,5 +247,5 @@ def build(db):
                        **spec("usd_per_person", "police", "peer", "shared_each")),
         *db.place_rows(STATES, say=say_state, **spec("percent", "share", "next_share"), **spec("count", "n", "cities")),
     ]
-    places = {"mine": Places("What does {place} spend the most on?", "", "oh/columbus", {}, rows)}
+    places = {"biggest-bill": Places("What does {place} spend the most on?", "", "oh/columbus", {}, rows)}
     return PageData("places", figures, charts, places)

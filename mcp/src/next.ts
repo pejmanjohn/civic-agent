@@ -217,10 +217,10 @@ function random() {
   return [...crypto.getRandomValues(new Uint8Array(20))].map((n) => (n % 36).toString(36)).join("");
 }
 
-/** One true sentence. What a place spends or gets done says more than how many people live there. */
+/** One true sentence: the one the place's page opens with. For a state, what it spends or gets done before how many live there. */
 function sentence(place: Spot) {
-  const facts = JSON.parse(place.facts ?? "[]") as { record: string; say: string }[];
-  const fact = facts.find((f) => f.record !== "about") ?? facts[0];
+  const facts = JSON.parse(place.facts ?? "[]") as { id: string; record: string; say: string }[];
+  const fact = facts.find((f) => f.id === "opening" || f.record !== "about") ?? facts[0];
   if (fact) return fact.say;
   if (place.population)
     return `${place.population.toLocaleString("en-US")} people lived in ${place.name}${place.population_year ? " in " + place.population_year : ""}.`;
@@ -298,7 +298,9 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   if (request.method !== "GET") return answer({ error: "Use GET." }, 405, { Allow: "GET" });
   const { pathname, searchParams: query } = new URL(request.url);
   const path = words(pathname.slice("/next".length)).replace(/^\/|\/$/g, "");
-  const said = (path || query.get("for") || "").trim().slice(0, 200);
+  const from = (path || query.get("for") || "").trim().slice(0, 200);
+  const folder = from + "/" + (query.get("record") ?? "").slice(0, 80);
+  const said = ID.test(from) && RECORD.test(folder) ? folder : from;
   const token = query.get("token")?.match(/^[a-z0-9]{8,40}$/)?.[0];
   const drop = query.get("drop");
   if (drop !== null) {
@@ -337,7 +339,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
       {
         error:
           ("missing" in looked && looked.missing) ||
-          "No government by that name. Give its name and state, such as Eugene, Oregon.",
+          "No place by that name. Give its name and state, such as Eugene, Oregon.",
         which: near,
       },
       404,

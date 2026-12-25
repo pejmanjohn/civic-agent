@@ -45,6 +45,8 @@ function states() {
 
 function prepare() {
   if (!existsSync("../site/dist/index.html")) throw Error("Run the site build first.");
+  // Works out every number in the answers about the country again, before anything is built from them.
+  if (existsSync("../build/answers/us")) run(process.execPath, ["scripts/national.mjs"]);
   const placeholders = Object.fromEntries(states().map(code => {
     const lookups=randomUUID();
     return [code, { lookups, queries: paired(code)?randomUUID():lookups }];

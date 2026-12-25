@@ -4,6 +4,7 @@
   "order": 5,
   "name": "Budget",
   "line": "What they plan to spend, and on what.",
+  "ask": "budget",
   "question": "What spending did officials approve?",
   "opens": [
     "How much did {place} approve for next year?",
