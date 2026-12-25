@@ -1,0 +1,17 @@
+---
+/* The header of the home page: who is behind it, then the main links. */
+import { site } from '../../../site.config.ts';
+---
+<div class="night"><header class="wrap head">
+  <a class="name" href="/" aria-current="page">{site.name}</a>
+  <p class="strap">An open project{site.signed.name && ` by ${site.signed.name}`}. Free, no ads. Not a government site.</p>
+  <nav aria-label="Main"><ul>{site.nav.map((n) => <li><a href={n.href} aria-label={n.brief && n.label}>{n.brief ? <><span class="long">{n.label}</span><span class="brief">{n.brief}</span></> : n.label}</a></li>)}</ul></nav>
+</header></div>
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding-block: 20px 0; }
+  .name { font-size: 33px; } .strap { font-size: 15px; color: var(--ink-2); margin-right: auto; } ul { display: flex; gap: 0 24px; } nav a { display: block; padding-block: 8px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; } nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .35em; } .brief { display: none; }
+  @media (max-width: 1100px) { .strap { order: 3; width: 100%; } nav { margin-left: auto; } }
+  @media (max-width: 760px) { .head { padding-block: 11px 0; gap: 0 10px; } .name { font-size: 27px; } ul { gap: 0 12px; } nav a { font-size: 14px; padding-block: 12px; } .long { display: none; } .brief { display: inline; } .strap { font-size: 13.5px; } }
+  /* About is in the footer as well. */
+  @media (max-width: 380px) { li:last-child { display: none; } }
+</style>
