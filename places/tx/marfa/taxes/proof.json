@@ -1,0 +1,181 @@
+{
+  "documents": [
+    {
+      "id": "city-2025",
+      "url": "https://comptroller.texas.gov/taxes/property-tax/docs/2025-city-rates-levies.xlsx",
+      "sha256": "47f878ee5a74bf68ec711e5e52f6c6653d797ffc41b5239b40aa06360870e4fc"
+    },
+    {
+      "id": "city-2024",
+      "url": "https://comptroller.texas.gov/taxes/property-tax/docs/2024-city-rates-levies.xlsx",
+      "sha256": "6ad101b753f4f5e1f3bdf890e6f143c7ce497cd8577e8dcaed67afaeb24e35f8"
+    },
+    {
+      "id": "city-2023",
+      "url": "https://comptroller.texas.gov/taxes/property-tax/docs/2023-city-rates-levies.xlsx",
+      "sha256": "06f7485f9bd766f54e2a718da2cbdb3ff3456a31aa93ac700741780dde36c6b5"
+    },
+    {
+      "id": "city-2022",
+      "url": "https://comptroller.texas.gov/taxes/property-tax/docs/2022-city-rates-levies.xlsx",
+      "sha256": "0589768d713aeffd1d82531ef29790463538d2447d30414caddf35c3e4a123fb"
+    },
+    {
+      "id": "city-2021",
+      "url": "https://comptroller.texas.gov/taxes/property-tax/docs/2021-city-rates-levies.xlsx",
+      "sha256": "57301ebd5ca9f7a7988f58781f7c59b174920d3ae203a0d365d62e67f75fa3ee"
+    }
+  ],
+  "checks": [
+    {
+      "measure": "rate",
+      "category": "",
+      "period": "2025",
+      "doc": "city-2025",
+      "sheet": "Detail",
+      "cell": "P976",
+      "near": "Marfa",
+      "as_printed": "0.55644"
+    },
+    {
+      "measure": "rate",
+      "category": "Maintenance and operations",
+      "period": "2025",
+      "doc": "city-2025",
+      "sheet": "Detail",
+      "cell": "N976",
+      "near": "Marfa",
+      "as_printed": "0.17716"
+    },
+    {
+      "measure": "rate",
+      "category": "Debt payments",
+      "period": "2025",
+      "doc": "city-2025",
+      "sheet": "Detail",
+      "cell": "O976",
+      "near": "Marfa",
+      "as_printed": "0.37928"
+    },
+    {
+      "measure": "rate",
+      "category": "",
+      "period": "2024",
+      "doc": "city-2024",
+      "sheet": "Detail",
+      "cell": "P975",
+      "near": "Marfa",
+      "as_printed": "0.32825"
+    },
+    {
+      "measure": "rate",
+      "category": "Maintenance and operations",
+      "period": "2024",
+      "doc": "city-2024",
+      "sheet": "Detail",
+      "cell": "N975",
+      "near": "Marfa",
+      "as_printed": "0.18022"
+    },
+    {
+      "measure": "rate",
+      "category": "Debt payments",
+      "period": "2024",
+      "doc": "city-2024",
+      "sheet": "Detail",
+      "cell": "O975",
+      "near": "Marfa",
+      "as_printed": "0.14803"
+    },
+    {
+      "measure": "rate",
+      "category": "",
+      "period": "2023",
+      "doc": "city-2023",
+      "sheet": "DETAIL",
+      "cell": "P974",
+      "near": "Marfa",
+      "as_printed": "0.32307"
+    },
+    {
+      "measure": "rate",
+      "category": "Maintenance and operations",
+      "period": "2023",
+      "doc": "city-2023",
+      "sheet": "DETAIL",
+      "cell": "N974",
+      "near": "Marfa",
+      "as_printed": "0.1848"
+    },
+    {
+      "measure": "rate",
+      "category": "Debt payments",
+      "period": "2023",
+      "doc": "city-2023",
+      "sheet": "DETAIL",
+      "cell": "O974",
+      "near": "Marfa",
+      "as_printed": "0.13827"
+    },
+    {
+      "measure": "rate",
+      "category": "",
+      "period": "2022",
+      "doc": "city-2022",
+      "sheet": "DETAIL",
+      "cell": "P970",
+      "near": "Marfa",
+      "as_printed": "0.371255"
+    },
+    {
+      "measure": "rate",
+      "category": "Maintenance and operations",
+      "period": "2022",
+      "doc": "city-2022",
+      "sheet": "DETAIL",
+      "cell": "N970",
+      "near": "Marfa",
+      "as_printed": "0.203836"
+    },
+    {
+      "measure": "rate",
+      "category": "Debt payments",
+      "period": "2022",
+      "doc": "city-2022",
+      "sheet": "DETAIL",
+      "cell": "O970",
+      "near": "Marfa",
+      "as_printed": "0.167419"
+    },
+    {
+      "measure": "rate",
+      "category": "",
+      "period": "2021",
+      "doc": "city-2021",
+      "sheet": "DETAIL",
+      "cell": "P965",
+      "near": "Marfa",
+      "as_printed": "0.362749"
+    },
+    {
+      "measure": "rate",
+      "category": "Maintenance and operations",
+      "period": "2021",
+      "doc": "city-2021",
+      "sheet": "DETAIL",
+      "cell": "N965",
+      "near": "Marfa",
+      "as_printed": "0.236861"
+    },
+    {
+      "measure": "rate",
+      "category": "Debt payments",
+      "period": "2021",
+      "doc": "city-2021",
+      "sheet": "DETAIL",
+      "cell": "O965",
+      "near": "Marfa",
+      "as_printed": "0.125888"
+    }
+  ]
+}
