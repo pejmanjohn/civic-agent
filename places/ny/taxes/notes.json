@@ -1,0 +1,727 @@
+[
+  {
+    "place": "ny/new-york",
+    "measure": "levy",
+    "period": "2020",
+    "kind": "other",
+    "note": "The city's own levy is $31,629.8 million. The state's figure takes off $1,377.5 million of tax breaks and adds $130.2 million charged for business districts."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "levy",
+    "period": "2021",
+    "kind": "other",
+    "note": "The city's own levy is $33,371.4 million. The state's figure takes off $1,538.5 million of tax breaks and adds $140.1 million charged for business districts."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "levy",
+    "period": "2022",
+    "kind": "other",
+    "note": "The city's own levy is $31,636.0 million. The state's figure takes off $1,442.3 million of tax breaks and adds $142.8 million charged for business districts."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "levy",
+    "period": "2023",
+    "kind": "other",
+    "note": "The city's own levy is $33,853.7 million. The state's figure takes off $1,564.8 million of tax breaks and adds $147.5 million charged for business districts."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "levy",
+    "period": "2024",
+    "kind": "other",
+    "note": "The city's own levy is $35,340.5 million. The state's figure takes off $1,689.8 million of tax breaks and adds $153.0 million charged for business districts."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "other",
+    "note": "The city's own levy is $36,862.3 million. The state's figure takes off $1,706.0 million of tax breaks and adds $155.2 million charged for business districts."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "other",
+    "note": "The city's own levy is $37,976.6 million. The state's figure takes off $1,839.0 million of tax breaks and adds $162.7 million charged for business districts."
+  },
+  {
+    "place": "ny/albany",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "other",
+    "note": "The city budget lists $64,555,000. The state lists $66,020,523. The tax roll shows $64,571,150.49 in city tax and $1,465,876.19 in business district charges. These totals differ."
+  },
+  {
+    "place": "ny/buffalo",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "other",
+    "note": "The city shows $113,660,142 for city purposes and $70,822,758 for schools. Only the city part appears here."
+  },
+  {
+    "place": "ny/hempstead-town",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "other",
+    "note": "The town budget lists $284,796,156.10 using preliminary assessments. The state lists $285,146,272.01, including $350,139.96 in adjustments. Separate districts have their own charges."
+  },
+  {
+    "place": "ny/ithaca",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "other",
+    "note": "The city budget lists $34,772,582 for general purposes. The state lists $35,835,602 for the city. The documents do not explain the full difference."
+  },
+  {
+    "place": "ny/west-hampton-dunes",
+    "measure": "levy",
+    "period": "2022",
+    "kind": "other",
+    "note": "The village filed its levy. The state had no equalization rate to calculate full value or the tax per $1,000."
+  },
+  {
+    "place": "ny/buffalo",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "other",
+    "note": "This is the city's part only. The property tax the city raises for schools is not counted."
+  },
+  {
+    "place": "ny/rochester",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "other",
+    "note": "This is the city's part only. The property tax the city raises for schools is not counted."
+  },
+  {
+    "place": "ny/syracuse",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "other",
+    "note": "This is the city's part only. The property tax the city raises for schools is not counted."
+  },
+  {
+    "place": "ny/yonkers",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "other",
+    "note": "This is the city's part only. The property tax the city raises for schools is not counted."
+  },
+  {
+    "place": "ny/new-york",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "other",
+    "note": "This includes the property tax that pays for city schools. In other New York cities, school tax is separate."
+  },
+  {
+    "place": "ny/bloomingburg",
+    "measure": "levy",
+    "period": "2023",
+    "kind": "other",
+    "note": "The village's filing for this year covers 14 months, June 1, 2022 to July 31, 2023. Other years cover 12 months."
+  },
+  {
+    "place": "ny/bloomingburg",
+    "measure": "rate",
+    "period": "2023",
+    "kind": "other",
+    "note": "The village's filing for this year covers 14 months, June 1, 2022 to July 31, 2023. Other years cover 12 months."
+  },
+  {
+    "place": "ny/kiryas-joel",
+    "measure": "levy",
+    "period": "2022",
+    "kind": "other",
+    "note": "The village moved its year end from May to December. June to December 2021 isn't in the state's table."
+  },
+  {
+    "place": "ny/middleburgh",
+    "measure": "levy",
+    "period": "2022",
+    "kind": "other",
+    "note": "The village moved its year end from May to December. June to December 2021 isn't in the state's table."
+  },
+  {
+    "place": "ny/schoharie",
+    "measure": "levy",
+    "period": "2021",
+    "kind": "other",
+    "note": "The village moved its year end from May to December. June to December 2020 isn't in the state's table."
+  },
+  {
+    "place": "ny/berne-town",
+    "measure": "rate",
+    "period": "2022",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $705,595 in 2021 to $168,314 in 2022."
+  },
+  {
+    "place": "ny/berne-town",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $187,349 in 2023 to $899,535 in 2024."
+  },
+  {
+    "place": "ny/bloomingburg",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the full value of taxable property going from $59,494,497 in 2023 to $105,221,769 in 2025."
+  },
+  {
+    "place": "ny/carrollton-town",
+    "measure": "rate",
+    "period": "2022",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $397,784 in 2021 to $236,523 in 2022."
+  },
+  {
+    "place": "ny/chateaugay-town",
+    "measure": "rate",
+    "period": "2021",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $207,846 in 2020 to $565,445 in 2021."
+  },
+  {
+    "place": "ny/chateaugay-town",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file shows the full value of taxable property going from $114,139,457 in 2023 to $163,909,063 in 2024."
+  },
+  {
+    "place": "ny/depeyster-town",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $257,535 in 2024 to $121,337 in 2025."
+  },
+  {
+    "place": "ny/edinburg-town",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $367,908 in 2025 to $186,413 in 2026."
+  },
+  {
+    "place": "ny/gallatin-town",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $390,398 in 2025 to $228,064 in 2026."
+  },
+  {
+    "place": "ny/genoa-town",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $475,540 in 2025 to $275,115 in 2026."
+  },
+  {
+    "place": "ny/gorham-town",
+    "measure": "rate",
+    "period": "2021",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $455,342 in 2020 to $916,825 in 2021."
+  },
+  {
+    "place": "ny/hammond-town",
+    "measure": "rate",
+    "period": "2022",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $239,092 in 2021 to $136,338 in 2022."
+  },
+  {
+    "place": "ny/holland-patent",
+    "measure": "rate",
+    "period": "2023",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $50,916 in 2022 to $118,343 in 2023."
+  },
+  {
+    "place": "ny/newport-town",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $195,822 in 2023 to $125,822 in 2024."
+  },
+  {
+    "place": "ny/otsego-town",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $704,841 in 2025 to $1,306,490 in 2026."
+  },
+  {
+    "place": "ny/pamelia-town",
+    "measure": "rate",
+    "period": "2022",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $315,044 in 2021 to $647,563 in 2022."
+  },
+  {
+    "place": "ny/pelham-town",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $1,699,526 in 2023 to $3,338,818 in 2024."
+  },
+  {
+    "place": "ny/plandome-heights",
+    "measure": "rate",
+    "period": "2022",
+    "kind": "as_filed",
+    "note": "The state's file shows the full value of taxable property going from $384,976,471 in 2021 to $159,990,556 in 2022."
+  },
+  {
+    "place": "ny/pomona",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $1,760,164 in 2024 to $1,143,038 in 2025."
+  },
+  {
+    "place": "ny/red-house-town",
+    "measure": "rate",
+    "period": "2021",
+    "kind": "as_filed",
+    "note": "The state's file shows the full value of taxable property going from $123,039,373 in 2020 to $222,788,195 in 2021."
+  },
+  {
+    "place": "ny/rye-town",
+    "measure": "rate",
+    "period": "2021",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $776,055 in 2020 to $2,274,923 in 2021."
+  },
+  {
+    "place": "ny/sands-point",
+    "measure": "rate",
+    "period": "2023",
+    "kind": "as_filed",
+    "note": "The state's file shows the full value of taxable property going from $3,041,330,000 in 2022 to $1,522,830,000 in 2023."
+  },
+  {
+    "place": "ny/sands-point",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the full value of taxable property going from $1,569,550,000 in 2024 to $2,814,238,750 in 2025."
+  },
+  {
+    "place": "ny/sardinia-town",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $15,300 in 2024 to $221,300 in 2025."
+  },
+  {
+    "place": "ny/smithtown-town",
+    "measure": "levy",
+    "category": "Other districts the town runs",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this going from $24,108,207 in 2025 to $3,582,968 in 2026."
+  },
+  {
+    "place": "ny/stanford-town",
+    "measure": "rate",
+    "period": "2021",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $428,299 in 2020 to $1,177,458 in 2021."
+  },
+  {
+    "place": "ny/tyre-town",
+    "measure": "rate",
+    "period": "2021",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $138,944 in 2020 to $445,208 in 2021."
+  },
+  {
+    "place": "ny/tyre-town",
+    "measure": "rate",
+    "period": "2022",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $445,208 in 2021 to $112,912 in 2022."
+  },
+  {
+    "place": "ny/tyre-town",
+    "measure": "rate",
+    "period": "2023",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $112,912 in 2022 to $12,883 in 2023."
+  },
+  {
+    "place": "ny/victor-town",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "moved",
+    "note": "The levy goes from $2,866 in 2025 to $2,373 in 2026. $3,885,001 of that is fire tax. The state listed $6,832,163 apart for fire districts in 2025, and $1,606,852 in 2026."
+  },
+  {
+    "place": "ny/albion-town-orleans-county",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2025",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $538,685 for separate fire districts in this town in 2025, up from $0 in 2024. That isn't in the town's total."
+  },
+  {
+    "place": "ny/alexandria-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2025",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $775,748 for separate fire districts in this town in 2025, up from $270,568 in 2024. That isn't in the town's total."
+  },
+  {
+    "place": "ny/amity-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2022",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $190,766 for separate fire districts in this town in 2022, up from $0 in 2021. That isn't in the town's total."
+  },
+  {
+    "place": "ny/annsville-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2026",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $356,233 for separate fire districts in this town in 2026, up from $22,032 in 2025. That isn't in the town's total."
+  },
+  {
+    "place": "ny/beekmantown-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2021",
+    "kind": "moved",
+    "note": "The state lists $58,209 for separate fire districts in this town in 2021, down from $183,778 in 2020. Fire tax counts in the town's total here, and theirs doesn't."
+  },
+  {
+    "place": "ny/beekmantown-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2022",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax fell. The state lists $359,828 for separate fire districts in this town in 2022, up from $58,209 in 2021. That isn't in the town's total."
+  },
+  {
+    "place": "ny/bolton-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2023",
+    "kind": "moved",
+    "note": "$821,941 in 2022, $378,082 in 2023. Over the same year the town's other districts went from $31,456 to $474,371. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/bolton-town",
+    "measure": "levy",
+    "category": "Other districts the town runs",
+    "period": "2023",
+    "kind": "moved",
+    "note": "$31,456 in 2022, $474,371 in 2023. Over the same year general and highway went from $821,941 to $378,082. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/brighton-town-monroe-county",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2022",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $8,216,593 for separate fire districts in this town in 2022, up from $5,939,374 in 2021. That isn't in the town's total."
+  },
+  {
+    "place": "ny/chautauqua-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2025",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $952,461 for separate fire districts in this town in 2025, up from $705,130 in 2024. That isn't in the town's total."
+  },
+  {
+    "place": "ny/claverack-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2026",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax fell. The state lists $857,350 for separate fire districts in this town in 2026, up from $664,772 in 2025. That isn't in the town's total."
+  },
+  {
+    "place": "ny/cohocton-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2023",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $322,027 for separate fire districts in this town in 2023, up from $127,000 in 2022. That isn't in the town's total."
+  },
+  {
+    "place": "ny/de-witt-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2026",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $12,887,229 for separate fire districts in this town in 2026, up from $6,066,356 in 2025. That isn't in the town's total."
+  },
+  {
+    "place": "ny/duanesburg-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2026",
+    "kind": "moved",
+    "note": "$1,103,105 in 2025, $634,278 in 2026. Over the same year the town's other districts went from $736,364 to $1,508,814. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/duanesburg-town",
+    "measure": "levy",
+    "category": "Other districts the town runs",
+    "period": "2026",
+    "kind": "moved",
+    "note": "$736,364 in 2025, $1,508,814 in 2026. Over the same year general and highway went from $1,103,105 to $634,278. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/east-greenbush-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2022",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $1,813,038 for separate fire districts in this town in 2022, up from $1,516,890 in 2021. That isn't in the town's total."
+  },
+  {
+    "place": "ny/enfield-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2024",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $483,691 for separate fire districts in this town in 2024, up from $0 in 2023. That isn't in the town's total."
+  },
+  {
+    "place": "ny/fleming-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2024",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $399,309 for separate fire districts in this town in 2024, up from $0 in 2023. That isn't in the town's total."
+  },
+  {
+    "place": "ny/gaines-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2025",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $333,538 for separate fire districts in this town in 2025, up from $0 in 2024. That isn't in the town's total."
+  },
+  {
+    "place": "ny/gorham-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2025",
+    "kind": "moved",
+    "note": "$366,777 in 2024, $262,640 in 2025. Over the same year the town's other districts went from $220,625 to $362,124. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/gorham-town",
+    "measure": "levy",
+    "category": "Other districts the town runs",
+    "period": "2025",
+    "kind": "moved",
+    "note": "$220,625 in 2024, $362,124 in 2025. Over the same year general and highway went from $366,777 to $262,640. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/hammond-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2022",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $228,152 for separate fire districts in this town in 2022, up from $0 in 2021. That isn't in the town's total."
+  },
+  {
+    "place": "ny/hanover-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2026",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax fell. The state lists $556,971 for separate fire districts in this town in 2026, up from $99,745 in 2025. That isn't in the town's total."
+  },
+  {
+    "place": "ny/holland-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2026",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $507,141 for separate fire districts in this town in 2026, up from $492,093 in 2025. That isn't in the town's total."
+  },
+  {
+    "place": "ny/lake-george-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2024",
+    "kind": "moved",
+    "note": "$1,758,224 in 2023, $1,379,664 in 2024. Over the same year the town's other districts went from $1,357,896 to $1,649,053. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/lake-george-town",
+    "measure": "levy",
+    "category": "Other districts the town runs",
+    "period": "2024",
+    "kind": "moved",
+    "note": "$1,357,896 in 2023, $1,649,053 in 2024. Over the same year general and highway went from $1,758,224 to $1,379,664. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/leicester-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2025",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $187,495 for separate fire districts in this town in 2025, up from $0 in 2024. That isn't in the town's total."
+  },
+  {
+    "place": "ny/marbletown-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2023",
+    "kind": "moved",
+    "note": "The state lists $1,045,843 for separate fire districts in this town in 2023, down from $1,148,483 in 2022. Fire tax counts in the town's total here, and theirs doesn't."
+  },
+  {
+    "place": "ny/monroe-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2023",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax fell. The state lists $2,201,693 for separate fire districts in this town in 2023, up from $2,126,169 in 2022. That isn't in the town's total."
+  },
+  {
+    "place": "ny/mount-morris-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2021",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $200,000 for separate fire districts in this town in 2021, up from $0 in 2020. That isn't in the town's total."
+  },
+  {
+    "place": "ny/orchard-park-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2023",
+    "kind": "moved",
+    "note": "$6,269,362 in 2022, $13,060,810 in 2023. Over the same year the town's other districts went from $11,688,734 to $5,222,812. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/orchard-park-town",
+    "measure": "levy",
+    "category": "Other districts the town runs",
+    "period": "2023",
+    "kind": "moved",
+    "note": "$11,688,734 in 2022, $5,222,812 in 2023. Over the same year general and highway went from $6,269,362 to $13,060,810. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/pendleton-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2022",
+    "kind": "moved",
+    "note": "$283,491 in 2021, $0 in 2022. Over the same year the town's other districts went from $622,248 to $948,113. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/pendleton-town",
+    "measure": "levy",
+    "category": "Other districts the town runs",
+    "period": "2022",
+    "kind": "moved",
+    "note": "$622,248 in 2021, $948,113 in 2022. Over the same year general and highway went from $283,491 to $0. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/philadelphia-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2025",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $82,033 for separate fire districts in this town in 2025, up from $0 in 2024. That isn't in the town's total."
+  },
+  {
+    "place": "ny/pittstown-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2026",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax fell. The state lists $856,325 for separate fire districts in this town in 2026, up from $800,470 in 2025. That isn't in the town's total."
+  },
+  {
+    "place": "ny/princetown-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2022",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax fell. The state lists $224,717 for separate fire districts in this town in 2022, up from $113,080 in 2021. That isn't in the town's total."
+  },
+  {
+    "place": "ny/rotterdam-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2022",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $3,450,263 for separate fire districts in this town in 2022, up from $3,352,389 in 2021. That isn't in the town's total."
+  },
+  {
+    "place": "ny/scriba-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2026",
+    "kind": "moved",
+    "note": "$587,315 in 2025, $850,337 in 2026. Over the same year the town's other districts went from $857,996 to $454,066. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/scriba-town",
+    "measure": "levy",
+    "category": "Other districts the town runs",
+    "period": "2026",
+    "kind": "moved",
+    "note": "$857,996 in 2025, $454,066 in 2026. Over the same year general and highway went from $587,315 to $850,337. The state's file doesn't say why."
+  },
+  {
+    "place": "ny/taghkanic-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2026",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $602,837 for separate fire districts in this town in 2026, up from $18,750 in 2025. That isn't in the town's total."
+  },
+  {
+    "place": "ny/vestal-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2025",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $2,684,354 for separate fire districts in this town in 2025, up from $0 in 2024. That isn't in the town's total."
+  },
+  {
+    "place": "ny/victor-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2026",
+    "kind": "moved",
+    "note": "The state lists $1,606,852 for separate fire districts in this town in 2026, down from $6,832,163 in 2025. Fire tax counts in the town's total here, and theirs doesn't."
+  },
+  {
+    "place": "ny/wheatland-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2021",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $852,144 for separate fire districts in this town in 2021, up from $348,320 in 2020. That isn't in the town's total."
+  },
+  {
+    "place": "ny/yates-town",
+    "measure": "levy",
+    "category": "Fire protection districts",
+    "period": "2023",
+    "kind": "moved",
+    "note": "This doesn't show that fire tax ended. The state lists $205,086 for separate fire districts in this town in 2023, up from $0 in 2022. That isn't in the town's total."
+  }
+]
