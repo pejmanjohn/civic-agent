@@ -6,6 +6,7 @@ import { marked } from '../lib/text.ts';
 import { combo } from './combo.ts';
 import { say } from './dom.ts';
 import { drawPlace } from './place-chart.ts';
+import { STATE, tell, TOWN } from '../charts/say.ts';
 
 interface Found { id: string; name: string; kind: string; county?: string }
 const json = async <T>(address: string): Promise<T> => { const reply = await fetch(address); if (!reply.ok) throw new Error(String(reply.status)); return (await reply.json()) as T; };
@@ -30,8 +31,10 @@ function setUp(box: HTMLElement) {
       line.querySelector('.ghost')!.textContent = select.selectedOptions[0].textContent;
       say(part('state-say'), marked(said[state]));
     };
-    select.addEventListener('change', () => show(select.value));
-    json<{ state: string }>('/where').then(({ state }) => { if (!select.value) show(state); }, () => {});
+    /* The chart above speaks of the same state. */
+    select.addEventListener('change', () => { show(select.value); tell(STATE, select.value); });
+    document.addEventListener(STATE, (e) => { const { detail } = e as CustomEvent<string>; if (detail !== select.value) show(detail); });
+    json<{ state: string }>('/where').then(({ state }) => { if (!select.value) { show(state); tell(STATE, state); } }, () => {});
   }
 
   /* Any place in the country. */
@@ -45,6 +48,7 @@ function setUp(box: HTMLElement) {
     if (chart && row) drawPlace(box, placeChart({ chart, rows: [row] } as PlaceBlock, row.id), row.name);
     go.href = `/${id}`;
     go.textContent = `See more about ${name}`;
+    tell(TOWN, { id, name, at: row?.at, value: row?.value });
   }
   const item = ({ id, name, kind, county }: Found): Item => {
     const near = (county ?? '').split('|').filter(Boolean).map((c) => titled(c).replace(/ County$/, ''));

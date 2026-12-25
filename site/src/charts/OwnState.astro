@@ -1,0 +1,16 @@
+---
+/* "Your state", above a chart that has every state on it. The choice is in the reader's browser only as long as the page is open. */
+import type { Chart } from './types.ts';
+import { statesOn } from './own.ts';
+interface Props { chart: Chart }
+const { chart } = Astro.props, states = statesOn(chart), id = `own-${(states ? chart.title : '').toLowerCase().replace(/[^a-z]+/g, '-').slice(0, 40)}`;
+/* On strands the words are at the end of the line. A map has no room for them beside a small state. */
+const says = chart.kind === 'dotmap';
+---
+{states && <p class="own-line" data-own data-says={says ? JSON.stringify(Object.fromEntries(states.map((s) => [s.id, s.says]))) : undefined}>
+  <label for={id}>Find your state</label>
+  <span class="own-pick"><select id={id}><option value="">Pick one</option>{states.map((s) => <option value={s.id}>{s.name}</option>)}</select></span>
+  {says && <b data-own-say aria-live="polite" />}
+</p>}
+{states && <noscript><style is:inline>.own-line { display: none; }</style></noscript>}
+{states && <script>import './live.ts';</script>}

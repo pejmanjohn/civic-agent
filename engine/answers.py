@@ -67,6 +67,9 @@ CHARTS = {
     "scatter": "Two measures for every place",
     "map": "Counties shaded by value",
     "versus": "Two places side by side",
+    "strands": "Every state over time in quiet lines, a few picked out, and the reader's own",
+    "dotmap": "One dot for each place on a map of the country, in one of two colors",
+    "tally": "One dot for each thing counted, two counts side by side at the same size",
 }
 UNITS = {"usd", "usd_per_person", "usd_per_student", "usd_per_1000_av", "percent", "count", "times", "index"}
 ONE_PLACE = {"bars", "columns", "lines"}  # charts that need only the reader's own place
@@ -138,6 +141,7 @@ class Point:
 class Series:
     name: str
     points: list[Point]
+    place: str = ""      # strands: the id of the state this line is about, such as "oh"
 
 
 @dataclass
@@ -172,6 +176,10 @@ class Chart:
     marks: list[dict] = field(default_factory=list)
     # Words on the chart, from the @ lines under it in page.md: {"from", "to" (optional), "text"}.
     callouts: list[dict] = field(default_factory=list)
+    picked: list[str] = field(default_factory=list)  # strands: the lines the page is about, blue and named
+    # dotmap: {"oh": [[latitude, longitude, 0 or 1], ...]}, and what 0 and 1 mean. 0 is the answer, drawn in blue.
+    dots: dict[str, list] = field(default_factory=dict)
+    sides: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -188,6 +196,7 @@ class PlaceRow:
     x: float | None = None
     values: list[float | None] = field(default_factory=list)
     bars: list[Point] = field(default_factory=list)
+    at: list[float] = field(default_factory=list)  # latitude and longitude, for a page with a map of dots
     say: str = ""        # leave empty to use the block's sentence
 
 
@@ -373,7 +382,7 @@ def check(answer: Answer, source_ids: set[str]) -> None:
             errors.append(f"chart {key}: use spent, billed, collected or paid only on a pace chart")
         if chart.callouts:
             errors += [f"chart {key}: {problem}" for problem in callout_problems(chart)]
-        errors += [f"chart {key}: {problem}" for problem in part_problems(chart)]
+        errors += [f"chart {key}: {problem}" for problem in [*part_problems(chart), *strand_problems(chart), *dot_problems(chart)]]
         if chart.marks and (chart.kind != "shares" or any(
                 not 0 < mark["value"] <= sum(p.value for p in chart.series[0].points) for mark in chart.marks)):
             errors.append(f"chart {key}: marks need a shares chart and amounts inside the whole")
@@ -473,6 +482,41 @@ def callout_problems(chart: Chart) -> list[str]:
     return problems
 
 
+def strand_problems(chart: Chart) -> list[str]:
+    if chart.kind != "strands":
+        return ["only strands have picked lines"] if chart.picked else []
+    names, periods = [s.name for s in chart.series], [[p.label for p in s.points] for s in chart.series]
+    problems = [f"there is no line called {name!r} to pick out" for name in chart.picked if name not in names]
+    if not 1 <= len(chart.picked) <= 3:
+        problems.append("pick out one to three lines. With more, none of them stands out")
+    if len(set(names)) < len(names) or any(p != periods[0] for p in periods) or len(periods[0]) < 2:
+        problems.append("every line needs a name of its own and the same periods")
+    if len({s.place for s in chart.series if s.place}) < len(chart.series):
+        problems.append('give each line the id of its state, such as place="oh", so a reader can find their own')
+    return problems
+
+
+def dot_problems(chart: Chart) -> list[str]:
+    if chart.kind == "tally":
+        whole = all(p.value >= 0 and p.value == int(p.value) for s in chart.series for p in s.points)
+        same = len({tuple(p.label for p in s.points) for s in chart.series}) == 1
+        return [] if len(chart.series) == 2 and whole and same else ["a tally has two counts of whole things, in the same parts"]
+    if chart.kind != "dotmap":
+        return ["only a dotmap has dots and sides"] if chart.dots or chart.sides else []
+    problems = [] if len(chart.sides) == 2 else ["say what the two colors mean, the blue one first"]
+    if any(len(d) != 3 or not -90 <= d[0] <= 90 or not -180 <= d[1] <= 180 or d[2] not in (0, 1) for dots in chart.dots.values() for d in dots):
+        problems.append("a dot is a latitude, a longitude and 0 or 1")
+    # The number people read for a state has to be the one they see on the map.
+    shares = {p.link.strip("/"): p.value for s in chart.series for p in s.points}
+    if set(shares) != set(chart.dots):
+        problems.append(f"the states with dots and the states with a share differ: {sorted(set(shares) ^ set(chart.dots))}")
+    for state in sorted(set(shares) & set(chart.dots)):
+        drawn = 100 * sum(d[2] == 0 for d in chart.dots[state]) / len(chart.dots[state])
+        if abs(drawn - shares[state]) > 0.5:
+            problems.append(f"{state}: {drawn:.1f}% of its dots are blue, but it says {shares[state]:.1f}%")
+    return problems
+
+
 def forecast_problems(chart: Chart) -> list[str]:
     mark = chart.forecast
     if chart.kind not in ("columns", "lines", "pace"):
@@ -566,7 +610,7 @@ def place_block(key: str, block: Places) -> dict:
 
 
 OPTIONAL = {
-    name for cls in (Point, Chart, PlaceRow) for name, spec in cls.__dataclass_fields__.items()
+    name for cls in (Point, Series, Chart, PlaceRow) for name, spec in cls.__dataclass_fields__.items()
     if spec.default is not MISSING or spec.default_factory is not MISSING
 } - {"partial", "note", "link", "highlight"}
 
@@ -577,7 +621,7 @@ def encode(data) -> str:
 
 def unset(value) -> bool:
     """A real zero is a value, so compare by identity. In Python, 0.0 == False."""
-    return value is None or value is False or value == "" or value == []
+    return value is None or value is False or value == "" or value == [] or value == {}
 
 
 def prune(value):
@@ -908,13 +952,14 @@ def page_json(answer: Answer, home: str = "wa") -> tuple[str, dict[str, dict]]:
     if page["story"]:
         page["story"]["charts"] = prune(page["story"]["charts"])
     page["places"] = {key: place_block(key, block) for key, block in answer.places.items()}
-    states = {}
+    dots = {key: chart.pop("dots") for key, chart in page["charts"].items() if "dots" in chart}
+    states = {"dots": dots} if dots else {}  # 35,000 points draw one picture while the site is built. The page doesn't hold them
     if home == "us":  # the site keys every page by its slug, and Washington has some of the same names
         page["slug"] = "us/" + answer.slug
         page["related"] = [name if "/" in name else "us/" + name for name in answer.related]
         for block in page["places"].values():
             block["id"] = page["slug"]
-            states = by_state(block)
+            states |= by_state(block)
     for name in ("places", "how_we_know", "not_found", "story"):
         if not page[name]:
             del page[name]
