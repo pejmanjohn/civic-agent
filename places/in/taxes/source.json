@@ -1,0 +1,36 @@
+{
+  "title": "Property tax levies and rates of Indiana governments",
+  "publisher": "Indiana Department of Local Government Finance",
+  "url": "https://www.in.gov/dlgf/reports-and-data/reports/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Property tax the state certified for bills due in 2024 to 2026: the levy of every county but Marion, nearly every town and township, every school district, most libraries and some special districts. A rate is shown when all or most of a government's tax areas pay it.",
+  "leaves_out": "Indianapolis and Marion County, which the file splits among several units with no combined levy. Most fire, airport, sewer and transit districts. Rates for 453 of 1,000 townships and some others in 2026: they vary by address or lack area data. What tax caps take off bills. What was collected.",
+  "updates": "every February",
+  "next": "2027-02-28",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "levy": {
+      "record": "taxes",
+      "label": "Property tax levy",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "What the state certified this government to raise in the year. Tax caps and unpaid bills can bring in less. Some include a fire territory, a fire service that can reach past their borders."
+    },
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Dollars for each $100 of taxable value, for this government alone, all funds added. Homeowners' deductions come off first, and tax caps can cut the bill. Don't compare with other states."
+    }
+  },
+  "headline": {
+    "asks": "When a city's property tax rate falls, does it raise less money?",
+    "answers": "Not in Fort Wayne. Its rate fell from 1.28% to 1.21% between 2024 and 2026. Its approved levy rose 8%, to $188 million."
+  }
+}
