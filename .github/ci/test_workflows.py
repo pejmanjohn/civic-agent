@@ -71,9 +71,11 @@ class Workflows(unittest.TestCase):
             before = extract.digest([source])
             (source / "figures.csv").write_text("100")
             self.assertNotEqual(extract.digest([source]), before)
-            with patch.dict(os.environ, {"GH_TOKEN": "never-pass"}), patch("extract.subprocess.run") as run:
+            with patch.dict(os.environ, {"GH_TOKEN": "never-pass"}), patch("extract.subprocess.Popen") as run:
+                run.return_value.wait.return_value, run.return_value.communicate.return_value = 0, (b"", None)
                 extract.run(source)
-            args = run.call_args.args[0]
+            args = run.call_args_list[0].args[0]
+            self.assertEqual(args[args.index(extract.IMAGE) + 1:], ["timeout", "-k", "5", "160", "python", "-IB", "extract.py"])
             self.assertEqual(args.count("--mount"), 1)
             self.assertEqual(args[args.index("--mount") + 1], f"type=bind,src={source.resolve()},dst=/source")
             self.assertFalse(any(a.startswith(("--env", "-e", "--privileged")) for a in args))

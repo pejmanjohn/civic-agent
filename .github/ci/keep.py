@@ -197,11 +197,11 @@ def reports(state, book_folder, at, files):
 
 def scripts(state):
     """What became of the extract.py files that still have to run. GitHub holds one back until the owner approves, when its author is new here."""
-    open_ones = {p.sha: p for p in state["pulls"].values() if p.facts.get("script") == 1 and p.ran in ("none", "running")}
+    open_ones = {p.sha: p for p in state["pulls"].values() if p.facts.get("script") == 1 and p.ran != "success"}
     if not open_ones:
         return
     for run in reversed(api("actions/workflows/code.yml/runs?event=pull_request&per_page=100")["workflow_runs"]):
-        p = open_ones.get(run["head_sha"])
+        p = open_ones.get(run["head_sha"])                   # The oldest first, so the newest try is the one that counts.
         if p:
             ran = ("none" if run["conclusion"] in ("action_required", "cancelled", "skipped") else "running" if run["status"] != "completed" else
                    "success" if run["conclusion"] == "success" else "failure")
