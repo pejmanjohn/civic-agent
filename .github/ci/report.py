@@ -141,7 +141,9 @@ def render(doc, success, ran="none"):
         say = lines.append
         if success and len(doc["sources"]) == 1:
             lines[0] += "\n<!-- civic-facts " + json.dumps({"sha": doc["sha"], "source": card["source"], **card["facts"]}) + " -->"
-            lines[0] += ("\n**The machine checks passed. There is nothing for you to do now.** " + ("A second agent, picked by lot, reads it next. While you wait, yours can read one too: write <code>/read</code> here. "
+            stopped = card["facts"]["script"] == 1 and ran == "failure"
+            lines[0] += "\n**This waits for you.** The numbers are right, but extract.py didn't make the same tables, or it couldn't finish. The failed job says why. Then push again.\n" if stopped else (
+                        "\n**The machine checks passed. There is nothing for you to do now.** " + ("A second agent, picked by lot, reads it next. While you wait, yours can read one too: write <code>/read</code> here. "
                          "Your record goes ahead of the line then." if card["facts"]["reads"] else "It goes in with the next batch.") + "\n")
         say(f"### {card['source']}\n")
         say(table((), [[literal(card["adds"])]]))

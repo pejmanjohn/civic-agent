@@ -68,7 +68,7 @@ class Files(unittest.TestCase):
                 self.assertRegex(used, r"^actions/[a-z-]+@[0-9a-f]{40}$", name)
 
     def test_a_job_that_can_write_runs_only_our_code_from_main(self):
-        # The one file that may use the event GitHub blocks until the owner allows it. The landing doesn't use it yet.
+        # The one file that may use the event GitHub blocks until the owner allows it. Not yet.
         self.assertLessEqual({n for n, t in FILES.items() if re.search(r"(?m)^  pull_request_target:", t)}, {"check.yml"})
         self.assertEqual({n for n, t in FILES.items() if re.search(r"(?m)^  pull_request:", t)}, {"check.yml", "code.yml"})
         for name, text in FILES.items():
@@ -77,8 +77,7 @@ class Files(unittest.TestCase):
             head = re.search(r"(?ms)^permissions:(.*?)^\S", text)[1].strip()
             self.assertIn(head, ("{}", "contents: read"), f"{name}: every right to write is given to one job.")
             if name != "code.yml":
-                landing = text.count("path: itself")          # Only in the pull request that brings all this.
-                self.assertEqual(text.count("actions/checkout@") - landing, len(re.findall(r"ref: (?:main|\$\{\{ needs\.release\.outputs\.revision \}\})$", text, re.M)), name)
+                self.assertEqual(text.count("actions/checkout@"), len(re.findall(r"ref: (?:main|\$\{\{ needs\.release\.outputs\.revision \}\})$", text, re.M)), name)
         self.assertNotRegex(FILES["code.yml"], r"secrets\.|github\.token|: write")
         self.assertNotRegex(FILES["check.yml"], r"secrets\.|github\.token|GH_TOKEN|: write")
         self.assertEqual([n for n, t in FILES.items() if "secrets." in t], ["publish.yml"])
@@ -133,6 +132,14 @@ class Files(unittest.TestCase):
             self.assertRegex(FILES[name], r"group: merge\n +queue: max")
         # Stopping may never wait for what it has to stop.
         self.assertNotIn("concurrency", FILES["merge.yml"][FILES["merge.yml"].index("  hear:"):FILES["merge.yml"].index("  merge:\n    name")])
+
+    def test_a_record_wakes_the_writer_once(self):
+        """The first evening it was four times, and half of its runs were cancelled ones."""
+        wakes = re.search(r"(?ms)^  workflow_run:\n(.*?)^  \w", FILES["keep.yml"])[1]
+        self.assertIn("types: [completed]", wakes)
+        self.assertNotIn("Run what a change brings", wakes)
+        for name in re.search(r"workflows: \[(.*?)\]", wakes)[1].split(", "):
+            self.assertTrue(any(t.startswith(f"name: {name}\n") for t in FILES.values()), name)
 
     def test_only_one_job_answers_and_writes_live_json(self):
         writers = {n for n, t in FILES.items() if "issues: write" in t}
@@ -662,12 +669,28 @@ class Script(unittest.TestCase):
 
             def run(copy, made="10"):
                 given.append({p.name for p in copy.iterdir()})
+                if len(given) == 1:
+                    raise extract.Stopped("The website didn't answer.")
                 (copy / "figures.csv").write_text(made)
-            with patch("extract.run", run), patch("builtins.print"):
+            with patch("extract.run", run), patch("builtins.print"), patch("extract.time.sleep"):
                 extract.main(Path(root))
-            self.assertEqual(given, [{"extract.py", "source.json"}])          # Not the answer.
+            self.assertEqual(given, [{"extract.py", "source.json"}] * 2)          # Not the answer, and the second try is as clean as the first.
             with patch("extract.run", lambda copy: run(copy, "11")), self.assertRaisesRegex(SystemExit, "exact files it creates"):
                 extract.main(Path(root))
+            said = []
+            with patch("extract.run", side_effect=extract.Stopped("no")), patch("extract.time.sleep"), patch("builtins.print", lambda *a, **k: said.append(str(a[0]))), self.assertRaisesRegex(SystemExit, "stopped twice"):
+                extract.main(Path(root))
+            self.assertEqual(said, ["no", "no"])
+
+    def test_what_a_script_says_is_only_ever_a_quote(self):
+        """The container is replaced by a shell here. What counts is what is made of its words."""
+        real = subprocess.Popen
+        for command, words in (("printf '::error::x\\n\\033[31mred\\n' >&2; exit 3", ["It ended with code 3.", "  | ::error::x", "  |  [31mred"]), ("yes noise | head -c 3000000 >&2; exit 137", ["It used more than 1 GB of memory."] + ["  | noise"] * 8),
+                               ("exit 124", ["It took longer than 160 seconds."])):
+            with tempfile.TemporaryDirectory() as folder, self.assertRaises(extract.Stopped) as why, \
+                    patch("extract.subprocess.Popen", lambda args, **more: real(["sh", "-c", command] if args[0] == "docker" else args, **more)):
+                extract.run(Path(folder))
+            self.assertEqual(str(why.exception).splitlines(), words)
 
 
 if __name__ == "__main__":
