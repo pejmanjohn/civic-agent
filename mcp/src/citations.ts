@@ -1,12 +1,15 @@
 import { z } from "zod";
-import { key, UserError } from "./figures";
-import { findAnswers, readPlace } from "./place";
-import { congress } from "./congress";
-import { figure } from "./national";
-import { countryDocument } from "./country";
-import type { Databases } from "./data";
-import type { Visit } from "./help";
-import { pages } from "./routes";
+import { key, UserError } from "./figures.ts";
+import { findData } from "./find.ts";
+import { findAnswers, readPlace } from "./place.ts";
+import type { Is } from "./straight.ts";
+import { congress } from "./congress.ts";
+import { legislature } from "./legislature.ts";
+import { figure } from "./national.ts";
+import { countryDocument } from "./country.ts";
+import type { Databases } from "./data.ts";
+import type { Visit } from "./help.ts";
+import { pages } from "./routes.ts";
 
 const citation = z.object({ id: z.string(), title: z.string(), url: z.string() });
 export const listOutput = z.object({
@@ -46,18 +49,49 @@ const cite = (a: Cited) => ({
 });
 
 export async function searchFigures(db: Databases, query: string, visit: Visit) {
-  const data = await findAnswers(db, query, visit);
-  if ("look_up" in data)
+  const [data, found] = await Promise.all([
+    findAnswers(db, query, visit),
+    // The same figure as find_data comes first here, too.
+    findData(db, query, visit).catch(() => ({})) as Promise<{
+      meaning?: Is;
+      question?: string;
+      answer_page?: string;
+      not_here?: string;
+      summary?: string;
+    }>,
+  ]);
+  const { meaning: is } = found;
+  const first =
+    is?.measure_id && is.period && is.period_type && !is.place.includes("|") && is.asks !== "list"
+      ? {
+          id: JSON.stringify({
+            government_id: is.place,
+            measure_id: is.measure_id,
+            period_type: is.period_type,
+            period: is.period,
+            category: is.category ?? "",
+          }),
+          title: [is.place, found.question ?? is.covers, is.category, is.period].filter(Boolean).join(" · "),
+          url: found.answer_page ?? pages.government(is.place),
+        }
+      : undefined;
+  if ("look_up" in data) {
+    const { look_up } = data;
+    const [kind, title, page] =
+      "state_legislators" in look_up
+        ? ["legislature:", "State legislature: ", look_up.state_legislators || "https://civic.sh"]
+        : ["congress:", "Congress: ", look_up.house_member];
     return {
       results: [
         {
-          id: "congress:" + query,
-          title: "Congress: " + query,
+          id: kind + query,
+          title: title + query,
           answer: data.summary,
-          url: ("votes" in data && data.votes?.[0]?.url) || data.look_up.house_member,
+          url: ("votes" in data && data.votes?.[0]?.url) || page,
         },
       ],
     };
+  }
   const answers = [
     ...("answer" in data && data.answer ? [data.answer] : []),
     ...("country_answer" in data ? [data.country_answer] : []),
@@ -73,38 +107,38 @@ export async function searchFigures(db: Databases, query: string, visit: Visit) 
         })),
       ],
     };
-  return {
-    results: [
-      ...answers,
-      ...(!answers.length && !data.figures?.length
-        ? [
-            {
-              id: "place:" + data.place.id,
-              title: data.not_here ? data.summary : data.place.name,
-              url: data.place.page,
-            },
-          ]
-        : []),
-      ...(data.figures ?? []).map(({ label, basis, status, ...fields }, i) => {
-        const k = key.parse(fields);
-        return {
-          id: JSON.stringify(k),
-          title: [k.government_id, label, k.category, k.period, status].filter(Boolean).join(" · "),
-          url: data.pages![i],
-        };
-      }),
-      ...data.national.map(({ government_id, measure_id, period_type, period, category, label, status }) => ({
-        id: JSON.stringify({ government_id, measure_id, period_type, period, category }),
-        title: [government_id, label, category, period, status].filter(Boolean).join(" · "),
-        url: data.place.page,
-      })),
-      ...data.alternatives.map((p) => ({
-        id: "place:" + p.id,
-        title: p.name + " (" + p.id + ")",
-        url: pages.government(p.id),
-      })),
-    ],
-  };
+  const results = [
+    ...answers,
+    ...(first ? [first] : []),
+    ...(!answers.length && !data.figures?.length && !first
+      ? [
+          {
+            id: "place:" + data.place.id,
+            title: found.not_here ? found.summary! : data.not_here ? data.summary : data.place.name,
+            url: data.place.page,
+          },
+        ]
+      : []),
+    ...(data.figures ?? []).map(({ label, basis, status, ...fields }, i) => {
+      const k = key.parse(fields);
+      return {
+        id: JSON.stringify(k),
+        title: [k.government_id, label, k.category, k.period, status].filter(Boolean).join(" · "),
+        url: data.pages![i],
+      };
+    }),
+    ...data.national.map(({ government_id, measure_id, period_type, period, category, label, status }) => ({
+      id: JSON.stringify({ government_id, measure_id, period_type, period, category }),
+      title: [government_id, label, category, period, status].filter(Boolean).join(" · "),
+      url: data.place.page,
+    })),
+    ...data.alternatives.map((p) => ({
+      id: "place:" + p.id,
+      title: p.name + " (" + p.id + ")",
+      url: pages.government(p.id),
+    })),
+  ];
+  return { results: results.filter((r, i, all) => all.findIndex((o) => o.id === r.id) === i) };
 }
 
 /** The lists that a long answer hands out in pieces. */
@@ -119,6 +153,16 @@ export async function fetchFigure(db: Databases, id: string) {
       id,
       title: "Congress: " + id.slice(9),
       url: said.look_up.house_member,
+      text: JSON.stringify(said),
+    };
+  }
+  if (id.startsWith("legislature:")) {
+    const said = await legislature(db, id.slice(12));
+    if (!said) throw new UserError("Unknown answer. Use the exact id from search.");
+    return {
+      id,
+      title: "State legislature: " + id.slice(12),
+      url: said.look_up.state_legislators || "https://civic.sh",
       text: JSON.stringify(said),
     };
   }

@@ -262,5 +262,21 @@
   "period": "FY2025",
   "kind": "as_filed",
   "note": "Very different from the year before. Both years are what the district filed. The file does not say why."
+ },
+ {
+  "place": "ca/districts/delta-lands-recl-district-770",
+  "measure": "income",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state's data has $1 of income here, after $203,689 the year before. The $1 may stand in for a missing number."
+ },
+ {
+  "place": "ca/districts/delta-lands-recl-district-770",
+  "measure": "income",
+  "category": "General services (Governmental Funds)",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state's data has $1 of income here, after $203,689 the year before. The $1 may stand in for a missing number."
  }
 ]

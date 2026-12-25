@@ -47,7 +47,7 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
   return {
     card: { ...card, name }, held, hands: handsOn(card, near.hands ?? {}), elsewhere: Object.fromEntries(jobs.map((j) => [j, nameOf(j)])), news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
     counties: inCounty.map((c) => ({ id: c, name: nameOf(c) })),
-    facts: row?.facts ? (JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[]) : [], others: others.map((o) => ({ ...o, name: called(o.name) })),
+    facts: [...(row?.facts ? (JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[]) : []), ...(card.facts ?? [])], others: others.map((o) => ({ ...o, name: called(o.name) })),
     neighbor: from && { id: from.id, name: called(from.name), stateName: nameOf(away), spends: from.spends },
     edge: from && (inCounty.some((c) => RIVER.has(c)) ? 'the river' : `the ${nameOf(away)} line`),
     crop: spot && crop(near.map, spot, from), spot,
@@ -69,15 +69,17 @@ function leading(card: Card, record: string, { sources = [] }: Square): string {
 export const PLAIN = 'What is here:';
 export function holds(card: Card): View['held'] {
   return Object.fromEntries(Object.entries(card.squares).filter(([, s]) => s.own === 'loaded').map(([record, s]): [string, Held] => {
-    const from = leading(card, record, s);
+    /* The source of the number that is shown. For one that shows none, the nearest. */
+    const from = s.say?.source ?? leading(card, record, s);
     return [record, { ...(s.say ? { question: s.say.question, answer: blue(s.say.answer) } : { question: PLAIN, answer: card.sources?.find((t) => t.id === from)?.title ?? 'Its own records' }), title: card.sources?.find((t) => t.id === from)?.title ?? '', href: `/${from}` }];
   }));
 }
 
 /** The newest number or entry of each record, as the opening of a page. A place with a folder of its own gets better words from news.ts. */
 function opening(name: string, held: View['held']): News[] {
-  const best = order.flatMap((r) => (held[r] && held[r].question !== PLAIN ? [held[r]] : []));
-  return (best.length ? best : Object.values(held).slice(0, 1)).map((held): News => {
+  /* A district that bills no tax is no news. */
+  const best = order.flatMap((r) => (held[r] && held[r].question !== PLAIN && !/^\**\$?0\**\.?$/.test(held[r].answer) ? [held[r]] : []));
+  return (best.length ? best : Object.values(held).filter((h) => h.question === PLAIN).slice(0, 1)).map((held): News => {
     const h = { ...held, asked: held.question };
     const [, rate, year] = /^((?:city |county )?property tax rate), (\d{4})$/i.exec(h.question) ?? [];
     if (rate) return { ...h, question: `What is ${its(name)} property tax rate?`, answer: `${h.answer} in ${year}.` };

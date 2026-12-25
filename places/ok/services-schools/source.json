@@ -5,8 +5,8 @@
   "records": [
     "services"
   ],
-  "covers": "Students in each school district at the fall count, 2022-23 to 2025-26, and the state's total. Charter schools sponsored by a district count as its schools. Districts were matched by state district code, using the federal school directory.",
-  "leaves_out": "Separate pages for charter schools that count as their own district. They are in the state total. Counts by school, grade, race or gender.",
+  "covers": "Students in 507 school districts at the fall count, 2022-23 to 2025-26, and the state's total. Charter schools sponsored by a district count as its schools. Districts were matched by state district code, using the federal school directory.",
+  "leaves_out": "Charter schools that count as their own district, with about 8% of the students. They are only in the state total. Counts by school, grade, race or gender.",
   "updates": "every year",
   "next": "2027-01-31",
   "retrieved": "2026-12-24",

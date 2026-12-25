@@ -17,13 +17,13 @@ from operator import itemgetter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import download, entries, headline, privacy, proof, records, registry, source
+from engine import download, entries, headline, legislature, privacy, proof, records, registry, source
 
 OLDER = Path(__file__).resolve().parent / "older.txt"
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
          "notes.json", "extract.py", ".DS_Store"}
 NEEDED = ("title", "publisher", "url", "records", "covers", "leaves_out", "retrieved")
-LENGTHS = {"title": 120, "publisher": 120, "covers": 300, "leaves_out": 300}
+LENGTHS = {"title": 120, "publisher": 120, "covers": 300, "leaves_out": 600}
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\u00ad\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f]")
 MARKUP = re.compile(r"</?[a-zA-Z!]|\]\(|https?:|javascript:", re.I)
 TO_A_MACHINE = re.compile(
@@ -295,7 +295,7 @@ class _Checker:
                 self.fix("measure", *at, f'"whose" says {m["whose"]}, which isn\'t the address of a government.', "Name the government these numbers belong to, such as wa.")
             if m.get("topic") and topics and m["topic"] not in topics:
                 self.fix("measure", *at, f'"{m["topic"]}" isn\'t a topic.', "Use one of: " + ", ".join(sorted(topics)) + ".")
-            for part, most in (("label", 80), ("definition", 200)):
+            for part, most in (("label", 80), ("definition", 300)):
                 if m.get(part):
                     self._words(self.json, part, m[part], most)
             if not self.trusted:
@@ -556,7 +556,7 @@ class _Checker:
         if status not in records.STATUSES:
             self.fix("status", *at, f'"{status[:30]}" isn\'t a status.', "Use one of: " + ", ".join(sorted(records.STATUSES)) + ".")
         if status == "proposed" and basis == "enacted_budget":
-            self.fix("proposal", *at, f'This row is "proposed", and "{row["measure"]}" means what lawmakers approved.',
+            self.fix("proposal", *at, f'This row is "proposed", and "{row["measure"]}" means what was approved.',
                      "Use a measure with the basis proposed_budget, or use the adopted budget.")
         if basis == "proposed_budget" and status == "final" and m.get("record") == "budget":
             self.fix("proposal", *at, "This row is a proposal, and its status says final.", 'Write "proposed" as the status.')
@@ -773,6 +773,7 @@ class _Checker:
             for part, most in (("title", 200), ("text", 300), ("where", 80)):
                 self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
         self._council()
+        self._legislature()
         self._votes()
         self.result.figures or self.source.entries or self._link_only()
 
@@ -783,25 +784,46 @@ class _Checker:
             return bool(download.address_problem(row["url"]))      # Already refused.
         return _host(row["url"]) == _host(doc) and not _is_shared(_host(doc))
 
+    def _legislature(self):
+        """Every seat of a state's legislature is there once, in a district the Census Bureau has."""
+        if self.folder.name != legislature.NAME or not self.place:
+            return
+        if self.place.kind != "state":
+            self.fix("seats", source.shown(self.folder), None, f"Only a state has a legislature, and {self.place.name} isn't one.", "Use another name, such as officials-council.")
+            return
+        for line, says, do in legislature.problems(self.place.id, self.source.entries) if self.source.entries else ():
+            self.fix("seats", source.shown(self.folder / "entries.csv"), line, says, do)
+
     def _votes(self):
-        """votes.csv has one line for each member, and the lines add up to the count in the entry."""
-        said = {row["id"]: entries.vote(row["text"]) for row in self.source.entries}
-        held = defaultdict(dict)
+        """votes.csv has one line for each side of a vote, and the sides add up to the count in the entry."""
+        said = {row["id"]: (row["date"], entries.vote(row["text"])) for row in self.source.entries}
+        known, held = set(), defaultdict(dict)
+        for row in source.members(self.folder):
+            at, place, year = (row.file, row.line), registry.place(row["place"]), records.period_year("biennium", row["period"])
+            if not (row["member"] and row["name"] and row["seat"] and place and place.kind == "state" and year):
+                self.fix("votes", *at, "This line needs the member's official number, name, state, seat and term, such as 2025-27.", "Copy them from the official list.")
+            elif (row["member"], year) in known:
+                self.fix("votes", *at, f"{row['name']} is here twice for {row['period']}.", "Keep one line for each member and term.")
+            known.add((row["member"], year))
         for row in source.votes(self.folder):
-            at, place = (row.file, row.line), registry.place(row["place"])
-            if not said.get(row["entry"]):
+            at, (day, count), sides = (row.file, row.line), said.get(row["entry"], ("", None)), held[row["entry"]]
+            if not count:
                 self.fix("votes", *at, f'"{row["entry"][:40]}" isn\'t an entry here with a count of votes.', "Use the id of a vote in entries.csv.")
-            elif row["vote"] not in ("yes", "no", "present", "absent"):
+                continue
+            if row["vote"] not in ("yes", "no", "present", "absent"):
                 self.fix("votes", *at, f'"{row["vote"][:20]}" isn\'t a vote.', "Use yes, no, present or absent.")
-            elif not (row["member"] and row["name"] and row["seat"] and place and place.kind == "state"):
-                self.fix("votes", *at, "This line needs the member's official number, name, state and seat.", "Copy them from the official list.")
-            elif row["member"] in held[row["entry"]]:
-                self.fix("votes", *at, f"{row['name']} is on this vote twice.", "Keep one line for each member.")
-            held[row["entry"]][row["member"]] = row["vote"]
-        for name, votes in held.items():
-            vote, counted = said.get(name), Counter(votes.values())
-            if vote and (vote.yes, vote.no) != (counted["yes"], counted["no"]):
-                self.fix("votes", source.shown(self.folder / "votes.csv"), None, f"{name} says {vote.yes} yes to {vote.no} no, and the lines add up to "
+            year = int(day[:4])      # A Congress starts on January 3 of an odd year.
+            term = year - 1 if year % 2 == 0 else year - 2 if day[5:] < "01-03" else year
+            for member in row["members"].split():
+                if member in sides:
+                    self.fix("votes", *at, f"{member} is on the vote {row['entry']} twice.", "Put each member on one side.")
+                elif (member, term) not in known:
+                    self.fix("votes", *at, f"{member} voted on {row['entry']} and isn't in members.csv for that term.", "Add the member's line.")
+                sides[member] = row["vote"]
+        for name, sides in held.items():
+            count, counted = said.get(name, ("", None))[1], Counter(sides.values())
+            if count and (count.yes, count.no) != (counted["yes"], counted["no"]):
+                self.fix("votes", source.shown(self.folder / "votes.csv"), None, f"{name} says {count.yes} yes to {count.no} no, and the lines add up to "
                          f"{counted['yes']} to {counted['no']}.", "Read the official list again.")
 
     def _council(self):
@@ -889,6 +911,14 @@ class _Checker:
 
     # proof.json
 
+    def _all_replayed(self) -> bool:
+        """Does "replay" say how to read every figure here? Then each one is compared with the official file, which proves more than two totals do."""
+        given = self.source.proof.get("replay") or []
+        tables = [t for t in (given if isinstance(given, list) else [given]) if isinstance(t, dict) and isinstance(t.get("columns"), dict)]
+        reads = {(target.partition("/")[0], None if t.get("category_column") else target.partition("/")[2], None if t.get("period_column") else str(t.get("period")))
+                 for t in tables for target in map(str, t["columns"])}
+        return bool(reads) and all(any((m, c, p) in reads for c in (None, category) for p in (None, period)) for _, m, category, _, period in self.result.values)
+
     def _wants(self):
         path, found = self.folder / "proof.json", []
         shown = source.shown(path)
@@ -972,8 +1002,10 @@ class _Checker:
         checks = [w for w in self.wants if w.kind == "check"]
         self._samples(totals, checks, shown)
         adds = any(m.get("unit") not in records.CANNOT_ADD for m in self.source.measures.values())
-        need = (min(2, self.result.figures) if adds else 0, min(5 if adds else 10, self.result.figures))
-        if len({(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in totals}) < need[0]:
+        alone = not adds or self._all_replayed()
+        printed = len({(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in totals})
+        need = (0 if alone else min(2, self.result.figures), min(10 if alone and not (adds and printed >= 2) else 5, self.result.figures))
+        if printed < need[0]:
             self.fix("proof", shown, None, f"There {'is 1 total' if len(totals) == 1 else f'are {len(totals)} totals'} here, and {need[0]} are needed.",
                      "Add a total the government printed, from another year or part of the document.")
         if len({(w.place, w.measure, w.category, w.period) for w in checks}) < need[1]:

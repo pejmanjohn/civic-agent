@@ -5,6 +5,7 @@ import { docName, web, yearly, type Shown, type Source } from '../../country/sou
 import { rows } from '../../country/db.ts';
 import { sides, grid } from '../../country/votes.ts';
 import { corrected, day, HOW, num } from '../../country/words.ts';
+import Legislature from './Legislature.astro';
 interface Props { s: Source }
 const { s } = Astro.props, { documents = [], totals = [], checks = [] } = s.proof;
 const entries = s.entries.toSorted((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)), doc = (id: string) => documents.find((d) => d.id === id);
@@ -26,7 +27,7 @@ const whose = new Map(listed.length < told.length ? rows<{ id: string; name: str
   <Fragment set:html={grid(voted.map((e) => ({ id: e.id, date: e.date, title: e.title, text: e.text, where: e.where, url: web(e.url) ?? web(doc(e.doc)?.url) })))} />
 </section>}
 
-{told.length > 0 && <section class="wrap cut" aria-labelledby="entries-h">
+{s.id === `${s.place}/officials-legislature` ? <Legislature s={s} /> : told.length > 0 && <section class="wrap cut" aria-labelledby="entries-h">
   <h2 class="qa l" id="entries-h"><span class="q">What does it say?</span> <span class="a"><span class="n">{num(told.length)}</span> {told.length === 1 ? 'entry' : 'entries'}, newest first.</span></h2>
   {listed.length < told.length && <p class="dek">Here are the {NEWEST} newest. Search for any place to see what its record says.</p>}
   <ol class="entries">{listed.map((e) => <li id={`e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`}>

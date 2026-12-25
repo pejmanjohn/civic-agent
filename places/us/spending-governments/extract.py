@@ -294,6 +294,10 @@ OWN_AUDITS = {
     ("ky/covington", "FY2024"): "The count says $190 million, and the city's audit $79.5 million. The count lists its bonds and notes as short-term debt and again as long-term debt.",
 }
 
+# Debt that is right as counted, and that somebody else repays. The audit: note on special assessment debt with no city commitment.
+OTHERS_REPAY = {("ca/irvine", period): "The city's audit for June 2022 says it isn't liable for this debt. It borrowed for property owners in certain neighborhoods, and they repay it."
+                for period in ("FY2022", "FY2024")}
+
 
 def doubtful(owed):
     """A note on every debt total that audits show can't be trusted. `owed` holds (place, period) for each debt total."""
@@ -308,6 +312,8 @@ def doubtful(owed):
                 note = KENTUCKY_2022
         if note:
             yield dict(place=place, measure="debt", category="", period=period, kind="as_filed", note=note)
+        if (place, period) in OTHERS_REPAY:
+            yield dict(place=place, measure="debt", category="", period=period, kind="other", note=OTHERS_REPAY[place, period])
 
 
 def classify(k, y):

@@ -1,6 +1,7 @@
-import type { Databases } from "./data";
+import type { Databases } from "./data.ts";
 import { UserError } from "./errors.ts";
 import { locate, normalize } from "./lookup.ts";
+import { parishOf, whyNot } from "./parish.ts";
 import { pages } from "./routes.ts";
 import {
   extras,
@@ -85,11 +86,11 @@ async function load(
   const { results } = await db
     .prepare(
       `WITH chosen AS MATERIALIZED (${chosen}), want AS MATERIALIZED (
-        SELECT json_extract(w.value,'$.key') key,m.pk measure,c.pk category,d.pk period,c.category name,d.period year FROM json_each(?) w
+        SELECT json_extract(w.value,'$.key') key,m.pk measure,c.pk category,d.pk period,c.category name,d.period year,m.unit,d.period_type kind FROM json_each(?) w
         JOIN measures m ON m.id=json_extract(w.value,'$.measure') JOIN categories c ON c.category=json_extract(w.value,'$.category')
         JOIN periods d ON d.period=json_extract(w.value,'$.period'))
       SELECT chosen.pk,json_group_object(want.key,json_array(o.value,CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure
-        AND n.category IN ('',want.name) AND n.period=want.year AND n.kind='likely_error') THEN 'likely_error' ELSE e.status END)) got FROM chosen CROSS JOIN want
+        AND n.category IN ('',want.name) AND n.period=want.year AND n.kind='likely_error') THEN 'likely_error' ELSE e.status END,e.through,want.unit,want.kind)) got FROM chosen CROSS JOIN want
       CROSS JOIN observations o ON o.place=chosen.pk AND o.measure=want.measure AND o.category=want.category AND o.period=want.period
       JOIN editions e ON e.pk=o.edition GROUP BY chosen.pk`,
     )
@@ -99,10 +100,12 @@ async function load(
     results.map(({ pk, got }) => [
       pk,
       Object.fromEntries(
-        Object.entries(JSON.parse(got) as Record<string, [number, string]>).map(([k, [value, status]]) => [
-          k,
-          { value, status },
-        ]),
+        Object.entries(JSON.parse(got) as Record<string, [number, string, string, string, string]>).map(
+          ([k, [value, status, through, unit, period_type]]) => [
+            k,
+            { value, status, through, unit, period_type },
+          ],
+        ),
       ),
     ]),
   );
@@ -142,11 +145,18 @@ async function loadAll(db: D1Database, wanted: Map<string, Series>, places: One[
 }
 
 const slot = (s: Series) => s.join("|");
+const folk = "about-population/population";
+const before = ([measure, category, period]: Series): Series => [measure, category, String(+period - 1)];
 /** The series of several subjects, each named once. */
 function series(list: Subject[], years = (s: Subject) => s.years) {
   const wanted = new Map<string, Series>();
   for (const s of list) {
-    for (const y of years(s)) for (const one of Object.values(s.series(y))) wanted.set(slot(one), one);
+    for (const y of years(s))
+      for (const one of Object.values(s.series(y))) {
+        wanted.set(slot(one), one);
+        // A year that ended in December 2021 is part of the Census Bureau's 2022, and has the people of 2021.
+        if (one[0] === folk && y.startsWith("FY")) wanted.set(slot(before(one)), before(one));
+      }
     if (s.margin?.includes("|")) {
       const [measure, category] = s.margin.split("|");
       wanted.set("margin|" + s.id, ["about-people-and-homes/" + measure, category, "2024"]);
@@ -163,7 +173,23 @@ function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined,
   if (!got) return;
   const mine = Object.fromEntries(Object.entries(s.series(year)).map(([k, one]) => [k, got[slot(one)]]));
   if (Object.values(mine).some((row) => row?.status === "likely_error")) return doubted;
-  return s.value(mine, { kind: place.kind, people: place.size, state: place.state }, beside);
+  // The people of the July nearest the middle of the year, as on the place's page and in get_figures.
+  const people = year.startsWith("FY") && Object.entries(s.series(year)).find(([, one]) => one[0] === folk);
+  const ended = Object.entries(s.series(year))
+    .map(([, one]) => (one[0].startsWith("spending-") ? got[slot(one)]?.through : undefined))
+    .find((x) => x);
+  if (people && ended && +ended.slice(0, 4) - Number(+ended.slice(5, 7) < 6) < +people[1][2])
+    mine[people[0]] = got[slot(before(people[1]))] ?? mine[people[0]];
+  const shown = year.startsWith("FY") ? year.slice(2) : year;
+  const [part] = Object.values(s.series(year));
+  const parish = people && s.id !== "debt" ? parishOf(place.id, part[0]) : undefined;
+  if (parish && mine[Object.keys(s.series(year))[0]])
+    return { why: whyNot(place.name, parish), few: "whose money is a whole parish’s" };
+  return s.value(
+    mine,
+    { kind: place.kind, people: place.size, state: place.state, name: place.name, year: shown },
+    beside,
+  );
 }
 
 const fields = "p.pk,p.id,p.name,p.kind,p.state,p.lat,p.lon";
@@ -278,10 +304,14 @@ function choose(
 }
 
 const round = (v: number) => (Math.abs(v) >= 1000 ? Math.round(v) : Number(v.toPrecision(4)));
-const show = (list: Point[], most: number) =>
-  list
-    .slice(0, most)
-    .map((p) => ({ id: p.id, name: titled(p), size: Math.round(p.size), value: round(p.value) }));
+const show = (list: Point[], most: number, s: Subject) =>
+  list.slice(0, most).map((p) => ({
+    id: p.id,
+    name: titled(p),
+    // "762,234" alone could be anything.
+    [s.size === "students" && p.kind !== "state" ? "students" : "people"]: Math.round(p.size),
+    value: round(p.value),
+  })) as { id: string; name: string; people?: number; students?: number; value: number }[];
 const line = (s: Subject, p: One, value: number, year: string, name = p.name) =>
   `${s.when(year)}, ${name} ${s.did(value, p.kind, p.state)}.`;
 
@@ -353,6 +383,8 @@ function standing(
   return {
     what: s.name,
     say: `${line(s, place, mine, year)} ${where} The middle one ${s.short(middle)}.`,
+    where,
+    when: s.when(year),
     verdict,
     value: round(mine),
     beside: {
@@ -367,11 +399,11 @@ function standing(
     ...(side && {
       [wants === "less" ? "with_less" : "with_more"]: {
         how_many: side.length,
-        closest_in_size: show(side, 10),
+        closest_in_size: show(side, 10, s),
       },
     }),
-    ...(!side && full && { closest_in_size: show(near, 5) }),
-    ...(place.kind !== "state" && !side && full && { near_here: show(there(beside.list), 3) }),
+    ...(!side && full && { closest_in_size: show(near, 5, s) }),
+    ...(place.kind !== "state" && !side && full && { near_here: show(there(beside.list), 3, s) }),
     ...(careful.length && { careful }),
     ...(beside.leftOut && full && { left_out: beside.leftOut }),
     source: Object.values(s.series(year))
@@ -405,7 +437,7 @@ function apart(place: One, got: Record<string, Row>): Why | undefined {
   if (!runs.length) return;
   const list = runs.map((r) => `${r.words} (${r.cents} cents of every dollar)`);
   return {
-    why: `${place.name} runs ${list.join(" and ")}. Many ${called(place, "")} don't, so its whole budget is bigger for that reason. We compare the rest.`,
+    why: `${place.name} pays for ${list.join(" and ")}. Many ${called(place, "")} don't, so its whole budget is bigger for that reason. We compare the rest.`,
   };
 }
 
@@ -416,10 +448,10 @@ const kindAsked = (question: string, place: One): Kind =>
   schooling(question) && place.kind !== "state" ? "school" : place.kind;
 
 /** One place beside places like it. */
-export async function beside(env: Databases, place: One, question: string, wants?: Wants) {
+export async function beside(env: Databases, place: One, question: string, wants?: Wants, only?: Subject[]) {
   const db = env.DB_us;
   const kind = kindAsked(question, place);
-  const asked = subjectsFor(question, kind);
+  const asked = only ?? subjectsFor(question, kind);
   const list = asked.length ? asked : overview[kind].map((id) => subjects.find((s) => s.id === id)!);
   const cannot: Missing[] = [];
   const unknown = asked.length ? [] : leftover(question, place);
@@ -436,8 +468,8 @@ export async function beside(env: Databases, place: One, question: string, wants
       what: "Schools",
       why:
         place.kind === "school"
-          ? `Nobody has counted the students of ${place.name} this year, so we can't tell which districts are its size.`
-          : `${place.name} doesn't run schools itself. Its school district does. Ask about that by name.`,
+          ? `We have no count of the students of ${place.name} for this year, so we can’t tell which districts are its size.`
+          : `We have no count of students for ${place.name} itself. Ask about its school district by name.`,
     });
   const groups = await Promise.all([
     others.length ? standings(db, place, others, wants, asked.length > 0) : undefined,
@@ -597,6 +629,9 @@ export async function justThis(env: Databases, place: One, question: string, bri
     }
   for (const [y, value] of values)
     if (isWhy(value) && value.value) return `${line(s, home, value.value, y)} ${value.why}`;
+  // Better to say that the file has a hole than to give the next number that looks alike.
+  const gap = values.find(([, value]) => isWhy(value))?.[1];
+  if (isWhy(gap)) return gap.why;
 }
 
 /** Two or three places share the name somebody gave, and each has the number. Then the number for each says more than
@@ -631,11 +666,52 @@ export const countyName = (id: string) =>
     .map((w) => w[0].toUpperCase() + w.slice(1))
     .join(" ");
 
+/** One subject for one place, beside places like it, with the number it stands on. */
+export async function against(env: Databases, place: One, id: string) {
+  const s = subjects.find((x) => x.id === id);
+  const home = s?.size === "students" && place.kind !== "state" ? await studentsOf(env.DB_us, place) : place;
+  if (
+    !s ||
+    !home ||
+    !s.kinds.includes(s.size === "students" && place.kind !== "state" ? "school" : place.kind)
+  )
+    return;
+  const { compared, cannot } = await standings(env.DB_us, home, [s], undefined, true);
+  const standing = compared.at(0);
+  if (!standing) return { name: home.name, standing: undefined, cannot: cannot.at(0) };
+  const { measure_id, category, period } = standing.source;
+  const row = (await loadAll(env.DB_us, series([s]), [home])).get(home.pk)?.[
+    slot([measure_id.slice(3), category, period])
+  ];
+  return {
+    name: home.name,
+    cannot: undefined,
+    standing: {
+      ...standing,
+      closest_in_size:
+        "closest_in_size" in standing ? (standing.closest_in_size as ReturnType<typeof show>) : [],
+      as_of: standing.when.replace(/^In /, ""),
+      year: standing.when.startsWith("In a survey") ? "" : `${standing.when}.`,
+      figure: {
+        measure: measure_id,
+        category,
+        period,
+        period_type: row?.period_type ?? "",
+        value: row?.value ?? standing.value,
+        unit: row?.unit ?? "",
+        status: row?.status ?? "",
+        through: row?.through ?? "",
+      },
+    },
+  };
+}
+
 /** Up to eight places that somebody named, side by side. */
-export async function together(env: Databases, places: One[], question: string) {
+export async function together(env: Databases, places: One[], question: string, only?: Subject[]) {
   const shared = new Set(places.map((p) => p.kind));
   const fits = (s: Subject) => [...shared].every((k) => s.kinds.includes(k));
-  const asked = subjectsFor(question, places[0].kind).filter(fits);
+  const asked = (only ?? subjectsFor(question, places[0].kind)).filter(fits);
+  if (only && !asked.length) return { compared: [], cannot: [] };
   const list = asked.length
     ? asked
     : overview[places[0].kind].map((id) => subjects.find((s) => s.id === id)!).filter(fits);
@@ -647,7 +723,10 @@ export async function together(env: Databases, places: One[], question: string) 
       const value = valueOf(s, y, values.get(p.pk), p);
       return isWhy(value) ? value.value : value;
     };
-    const year = s.years.find((y) => places.every((p) => at(p, y) !== undefined));
+    // A year that all of them reported comes before a newer one that the Census Bureau filled in.
+    const year =
+      s.years.find((y) => places.every((p) => typeof valueOf(s, y, values.get(p.pk), p) === "number")) ??
+      s.years.find((y) => places.every((p) => at(p, y) !== undefined));
     if (!year) {
       for (const p of places) {
         const value = valueOf(s, s.years[0], values.get(p.pk), p);
@@ -682,10 +761,17 @@ export async function together(env: Databases, places: One[], question: string) 
           line(s, most, most.value, year, titled(most)),
           ...rest.map((p) => `${titled(p)} ${s.short(p.value)}.`),
         ].join(" "),
+        when: `${s.when(year)}.`,
+        filled: filled.map((p) => ({ id: p.id, name: titled(p) })),
+        each:
+          s
+            .did(most.value, most.kind, most.state)
+            .match(/ for (?:each resident|every 1,000 people)| on each student/)?.[0]
+            .trim() ?? "",
         places: points.map((p) => ({
           id: p.id,
           name: titled(p),
-          size: Math.round(p.size),
+          [p.kind === "school" ? "people_in_the_district" : "people"]: Math.round(p.size),
           value: round(p.value),
         })),
         ...(careful.length && { careful }),
@@ -711,8 +797,20 @@ const floors: Record<"people" | "students", number[]> = {
   students: [50_000, 25_000, 10_000, 5000, 2500, 1000, 500],
 };
 /** Which places in a state, or in the country, have the most or the least of something. */
-export async function which(env: Databases, s: Subject, { kind, state, order, min, big, limit = 10 }: Which) {
+export async function which(
+  env: Databases,
+  of: Subject,
+  { kind, state, order, min, big, limit = 10 }: Which,
+) {
   const db = env.DB_us;
+  // Whoever asks for every place gets every place, also one with 400 people.
+  const every = of.id === "growth" && min !== undefined && min < 1000;
+  const s: Subject = every
+    ? {
+        ...of,
+        value: ({ now, then }) => (now && then?.value ? 100 * (now.value / then.value - 1) : undefined),
+      }
+    : of;
   const bySchool = kind === "school";
   const stateName =
     state && (await db.prepare("SELECT name FROM places WHERE id=?").bind(state).first<string>("name"));
@@ -755,6 +853,11 @@ export async function which(env: Databases, s: Subject, { kind, state, order, mi
     const enough = list.filter((p) => p.size >= 2500);
     if (enough.length >= 10) [list, floor] = [enough, 2500];
   }
+  if (bySchool && !big && min === undefined && state) {
+    // One charter school with 60 students isn't a district.
+    const enough = list.filter((p) => p.size >= 500);
+    if (enough.length >= 10) [list, floor] = [enough, 500];
+  }
   if (big && min === undefined) {
     // "Big" is the highest round number that still leaves twenty places to choose from.
     floor =
@@ -762,6 +865,8 @@ export async function which(env: Databases, s: Subject, { kind, state, order, mi
       least;
     list = list.filter((p) => p.size >= floor);
   }
+  // Three families moving in are a tenth of a place with 90 people. Whoever asks for every place gets every place.
+  if (s.id === "growth" && min === undefined && floor < 1000) floor = 1000;
   const values = await loadAll(db, series([s]), list);
   const year = s.years
     .map((y) => ({ y, held: fair(s, y, list, values) }))
@@ -771,7 +876,7 @@ export async function which(env: Databases, s: Subject, { kind, state, order, mi
         Number(a.held.points.length * 2 > b.held.points.length * 3),
     )[0];
   const points = year.held.points
-    .filter((p) => !(s.id === "growth" && p.size < 1000))
+    .filter((p) => !(s.id === "growth" && min === undefined && p.size < 1000))
     .sort((a, b) => (order === "most" ? b.value - a.value : a.value - b.value) || b.size - a.size);
   if (!points.length)
     throw new UserError(
@@ -805,14 +910,19 @@ export async function which(env: Databases, s: Subject, { kind, state, order, mi
     }${guesses.length ? ` The Census Bureau estimates that ${short(guesses[0])} ${s.short(guesses[0].value)}, so it isn't in this list.` : ""}`.trim(),
     what: s.name,
     order,
-    among: those,
+    among: `Among ${past.length ? "the other " : ""}${those}.`.replace(
+      "Among the other",
+      "Beside those, among the other",
+    ),
+    when: s.when(year.y).replace(/^In/, "in"),
+    past: past.map((p) => ({ id: p.id, name: state ? p.name : titled(p), say: p.say })),
     middle: round([...points].sort((a, b) => a.value - b.value)[Math.floor(points.length / 2)].value),
-    places: show(points, limit),
+    places: show(points, limit, s),
     ...(s.careful && {
       careful: [typeof s.careful === "function" ? s.careful(kind) : s.careful].filter(Boolean),
     }),
     ...(year.held.leftOut && { left_out: year.held.leftOut }),
-    ...(guesses.length && { estimates_left_out: show(guesses, 5) }),
+    ...(guesses.length && { estimates_left_out: show(guesses, 5, s) }),
     source: Object.values(s.series(year.y))
       .slice(0, 1)
       .map(([measure, category, period]) => ({ measure_id: "us/" + measure, category, period }))[0],
@@ -892,14 +1002,14 @@ export type Asked = {
 /** One call for every kind of comparison. */
 /** Something a state's own file can add for one place. */
 export type Extra = (place: One, question: string) => Promise<{ say: string; what: string } | undefined>;
-export async function compareAnything(env: Databases, asked: Asked, extra?: Extra) {
+export async function compareAnything(env: Databases, asked: Asked, extra?: Extra, only?: Subject[]) {
   const question = asked.question ?? "";
   const db = env.DB_us;
   const names = [asked.place, ...(asked.with ?? [])].filter((x): x is string => !!x);
   if (!names.length) {
     const heard = whichOnes(question);
     const kind = asked.kind ?? heard?.kind;
-    const subject = kind && subjectsFor(question, kind)[0];
+    const subject = kind && (only?.[0] ?? subjectsFor(question, kind)[0]);
     const found = heard?.kind === kind ? heard : kind && subject && { kind, subject, order: "most" as const };
     if (!found)
       throw new UserError(
@@ -929,11 +1039,17 @@ export async function compareAnything(env: Databases, asked: Asked, extra?: Extr
             .join(", ")}.`,
         }
       : {};
-  return { ...(await answerFor(env, chosen, question, extra)), ...other };
+  return { ...(await answerFor(env, chosen, question, extra, only)), ...other };
 }
 
 /** The words for one or several places, ready to repeat. */
-export async function answerFor(env: Databases, chosen: One[], question: string, extra?: Extra) {
+export async function answerFor(
+  env: Databases,
+  chosen: One[],
+  question: string,
+  extra?: Extra,
+  only?: Subject[],
+) {
   const odd = chosen.find((p) => !kinds.has(p.kind));
   if (odd) {
     const why =
@@ -948,7 +1064,7 @@ export async function answerFor(env: Databases, chosen: One[], question: string,
     };
   }
   if (chosen.length > 1) {
-    const { compared, cannot } = await together(env, chosen, question);
+    const { compared, cannot } = await together(env, chosen, question, only);
     return {
       summary: compared.length
         ? compared
@@ -965,9 +1081,9 @@ export async function answerFor(env: Databases, chosen: One[], question: string,
     };
   }
   const [place] = chosen;
-  const asked = subjectsFor(question, kindAsked(question, place)).length > 0;
+  const asked = !!only?.length || subjectsFor(question, kindAsked(question, place)).length > 0;
   const [{ name, compared, cannot }, local] = await Promise.all([
-    beside(env, place, question, sideOf(question)),
+    beside(env, place, question, sideOf(question), only),
     extra?.(place, question).catch(() => undefined),
   ]);
   const summary = summed({ ...place, name }, compared, cannot, asked);

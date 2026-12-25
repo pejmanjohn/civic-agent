@@ -5,8 +5,8 @@
   "records": [
     "services"
   ],
-  "covers": "The day the state lists as the date formed for 2,349 active special districts, such as fire, water and metropolitan districts, from 1938 to 2026. Also the state's id and the town of the mailing address, which can be a lawyer's or manager's office.",
-  "leaves_out": "Districts with no date, or dated January 1, which often stands for only a year. Another 312 whose names didn't match one place here. School districts. Street addresses, as some may be homes. The state doesn't guarantee its list, and some rows were last updated in 2015.",
+  "covers": "The day the state lists as the date formed for 2,349 active special districts, from 1938 to 2026. 2,153 of them are metropolitan districts, and only 61 are fire districts. Also the state's id and the town of the mailing address, which can be a lawyer's or manager's office.",
+  "leaves_out": "Most districts that are not metropolitan districts: 184 of the 245 fire districts on the list are not here. Districts with no date, or dated January 1, which often stands for only a year. Another 312 whose names didn't match one place here. School districts. Street addresses, as some may be homes. The state doesn't guarantee its list, and some rows were last updated in 2015.",
   "updates": "monthly",
   "next": "2027-01-31",
   "retrieved": "2026-12-24",

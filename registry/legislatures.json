@@ -1,0 +1,514 @@
+{
+ "ak": {
+  "upper": {
+   "name": "Alaska Senate",
+   "seats": 20
+  },
+  "lower": {
+   "name": "Alaska House of Representatives",
+   "seats": 40
+  }
+ },
+ "al": {
+  "upper": {
+   "name": "Alabama Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Alabama House of Representatives",
+   "seats": 105
+  }
+ },
+ "ar": {
+  "upper": {
+   "name": "Arkansas Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Arkansas House of Representatives",
+   "seats": 100
+  }
+ },
+ "az": {
+  "upper": {
+   "name": "Arizona Senate",
+   "seats": 30
+  },
+  "lower": {
+   "name": "Arizona House of Representatives",
+   "seats": 60
+  }
+ },
+ "ca": {
+  "upper": {
+   "name": "California State Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "California State Assembly",
+   "seats": 80
+  }
+ },
+ "co": {
+  "upper": {
+   "name": "Colorado Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Colorado House of Representatives",
+   "seats": 65
+  }
+ },
+ "ct": {
+  "upper": {
+   "name": "Connecticut Senate",
+   "seats": 36
+  },
+  "lower": {
+   "name": "Connecticut House of Representatives",
+   "seats": 151
+  }
+ },
+ "dc": {
+  "upper": {
+   "name": "Council of the District of Columbia",
+   "seats": 13
+  }
+ },
+ "de": {
+  "upper": {
+   "name": "Delaware Senate",
+   "seats": 21
+  },
+  "lower": {
+   "name": "Delaware House of Representatives",
+   "seats": 41
+  }
+ },
+ "fl": {
+  "upper": {
+   "name": "Florida Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "Florida House of Representatives",
+   "seats": 120
+  }
+ },
+ "ga": {
+  "upper": {
+   "name": "Georgia State Senate",
+   "seats": 56
+  },
+  "lower": {
+   "name": "Georgia House of Representatives",
+   "seats": 180
+  }
+ },
+ "hi": {
+  "upper": {
+   "name": "Hawaii Senate",
+   "seats": 25
+  },
+  "lower": {
+   "name": "Hawaii House of Representatives",
+   "seats": 51
+  }
+ },
+ "ia": {
+  "upper": {
+   "name": "Iowa Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "Iowa House of Representatives",
+   "seats": 100
+  }
+ },
+ "id": {
+  "upper": {
+   "name": "Idaho Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Idaho House of Representatives",
+   "seats": 70
+  }
+ },
+ "il": {
+  "upper": {
+   "name": "Illinois Senate",
+   "seats": 59
+  },
+  "lower": {
+   "name": "Illinois House of Representatives",
+   "seats": 118
+  }
+ },
+ "in": {
+  "upper": {
+   "name": "Indiana Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "Indiana House of Representatives",
+   "seats": 100
+  }
+ },
+ "ks": {
+  "upper": {
+   "name": "Kansas Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "Kansas House of Representatives",
+   "seats": 125
+  }
+ },
+ "ky": {
+  "upper": {
+   "name": "Kentucky Senate",
+   "seats": 38
+  },
+  "lower": {
+   "name": "Kentucky House of Representatives",
+   "seats": 100
+  }
+ },
+ "la": {
+  "upper": {
+   "name": "Louisiana State Senate",
+   "seats": 39
+  },
+  "lower": {
+   "name": "Louisiana House of Representatives",
+   "seats": 105
+  }
+ },
+ "ma": {
+  "upper": {
+   "name": "Massachusetts Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "Massachusetts House of Representatives",
+   "seats": 160
+  }
+ },
+ "md": {
+  "upper": {
+   "name": "Maryland Senate",
+   "seats": 47
+  },
+  "lower": {
+   "name": "Maryland House of Delegates",
+   "seats": 141
+  }
+ },
+ "me": {
+  "upper": {
+   "name": "Maine Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Maine House of Representatives",
+   "seats": 151
+  }
+ },
+ "mi": {
+  "upper": {
+   "name": "Michigan Senate",
+   "seats": 38
+  },
+  "lower": {
+   "name": "Michigan House of Representatives",
+   "seats": 110
+  }
+ },
+ "mn": {
+  "upper": {
+   "name": "Minnesota Senate",
+   "seats": 67
+  },
+  "lower": {
+   "name": "Minnesota House of Representatives",
+   "seats": 134
+  }
+ },
+ "mo": {
+  "upper": {
+   "name": "Missouri Senate",
+   "seats": 34
+  },
+  "lower": {
+   "name": "Missouri House of Representatives",
+   "seats": 163
+  }
+ },
+ "ms": {
+  "upper": {
+   "name": "Mississippi State Senate",
+   "seats": 52
+  },
+  "lower": {
+   "name": "Mississippi House of Representatives",
+   "seats": 122
+  }
+ },
+ "mt": {
+  "upper": {
+   "name": "Montana Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "Montana House of Representatives",
+   "seats": 100
+  }
+ },
+ "nc": {
+  "upper": {
+   "name": "North Carolina Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "North Carolina House of Representatives",
+   "seats": 120
+  }
+ },
+ "nd": {
+  "upper": {
+   "name": "North Dakota Senate",
+   "seats": 47
+  },
+  "lower": {
+   "name": "North Dakota House of Representatives",
+   "seats": 94
+  }
+ },
+ "ne": {
+  "upper": {
+   "name": "Nebraska Legislature",
+   "seats": 49
+  }
+ },
+ "nh": {
+  "upper": {
+   "name": "New Hampshire Senate",
+   "seats": 24
+  },
+  "lower": {
+   "name": "New Hampshire House of Representatives",
+   "seats": 400
+  }
+ },
+ "nj": {
+  "upper": {
+   "name": "New Jersey Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "New Jersey General Assembly",
+   "seats": 80
+  }
+ },
+ "nm": {
+  "upper": {
+   "name": "New Mexico Senate",
+   "seats": 42
+  },
+  "lower": {
+   "name": "New Mexico House of Representatives",
+   "seats": 70
+  }
+ },
+ "nv": {
+  "upper": {
+   "name": "Nevada Senate",
+   "seats": 21
+  },
+  "lower": {
+   "name": "Nevada Assembly",
+   "seats": 42
+  }
+ },
+ "ny": {
+  "upper": {
+   "name": "New York State Senate",
+   "seats": 63
+  },
+  "lower": {
+   "name": "New York State Assembly",
+   "seats": 150
+  }
+ },
+ "oh": {
+  "upper": {
+   "name": "Ohio Senate",
+   "seats": 33
+  },
+  "lower": {
+   "name": "Ohio House of Representatives",
+   "seats": 99
+  }
+ },
+ "ok": {
+  "upper": {
+   "name": "Oklahoma Senate",
+   "seats": 48
+  },
+  "lower": {
+   "name": "Oklahoma House of Representatives",
+   "seats": 101
+  }
+ },
+ "or": {
+  "upper": {
+   "name": "Oregon State Senate",
+   "seats": 30
+  },
+  "lower": {
+   "name": "Oregon House of Representatives",
+   "seats": 60
+  }
+ },
+ "pa": {
+  "upper": {
+   "name": "Pennsylvania State Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "Pennsylvania House of Representatives",
+   "seats": 203
+  }
+ },
+ "pr": {
+  "upper": {
+   "name": "Senate of Puerto Rico",
+   "seats": 28
+  },
+  "lower": {
+   "name": "House of Representatives of Puerto Rico",
+   "seats": 53
+  }
+ },
+ "ri": {
+  "upper": {
+   "name": "Rhode Island Senate",
+   "seats": 38
+  },
+  "lower": {
+   "name": "Rhode Island House of Representatives",
+   "seats": 75
+  }
+ },
+ "sc": {
+  "upper": {
+   "name": "South Carolina Senate",
+   "seats": 46
+  },
+  "lower": {
+   "name": "South Carolina House of Representatives",
+   "seats": 124
+  }
+ },
+ "sd": {
+  "upper": {
+   "name": "South Dakota Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "South Dakota House of Representatives",
+   "seats": 70
+  }
+ },
+ "tn": {
+  "upper": {
+   "name": "Tennessee Senate",
+   "seats": 33
+  },
+  "lower": {
+   "name": "Tennessee House of Representatives",
+   "seats": 99
+  }
+ },
+ "tx": {
+  "upper": {
+   "name": "Texas Senate",
+   "seats": 31
+  },
+  "lower": {
+   "name": "Texas House of Representatives",
+   "seats": 150
+  }
+ },
+ "ut": {
+  "upper": {
+   "name": "Utah State Senate",
+   "seats": 29
+  },
+  "lower": {
+   "name": "Utah House of Representatives",
+   "seats": 75
+  }
+ },
+ "va": {
+  "upper": {
+   "name": "Senate of Virginia",
+   "seats": 40
+  },
+  "lower": {
+   "name": "Virginia House of Delegates",
+   "seats": 100
+  }
+ },
+ "vt": {
+  "upper": {
+   "name": "Vermont Senate",
+   "seats": 30
+  },
+  "lower": {
+   "name": "Vermont House of Representatives",
+   "seats": 150
+  }
+ },
+ "wa": {
+  "upper": {
+   "name": "Washington State Senate",
+   "seats": 49
+  },
+  "lower": {
+   "name": "Washington House of Representatives",
+   "seats": 98
+  }
+ },
+ "wi": {
+  "upper": {
+   "name": "Wisconsin State Senate",
+   "seats": 33
+  },
+  "lower": {
+   "name": "Wisconsin State Assembly",
+   "seats": 99
+  }
+ },
+ "wv": {
+  "upper": {
+   "name": "West Virginia Senate",
+   "seats": 34
+  },
+  "lower": {
+   "name": "West Virginia House of Delegates",
+   "seats": 100
+  }
+ },
+ "wy": {
+  "upper": {
+   "name": "Wyoming Senate",
+   "seats": 31
+  },
+  "lower": {
+   "name": "Wyoming House of Representatives",
+   "seats": 62
+  }
+ }
+}

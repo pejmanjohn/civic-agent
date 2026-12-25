@@ -231,10 +231,10 @@ def _largest(rows, order):
 def statements(s: source.Source) -> list[dict]:
     """Everything we say in this record, one by one. `size` is the money or the people behind it."""
     head = s.meta.get("headline") or {}
-    said = [{"what": "headline", "ours": f"{head.get('asks', '')} {head.get('answers', '')}"}] if head else []
+    said = [{"what": "headline", "ours": f"{head.get('asks', '')} {head.get('answers', '')}", "less": s.meta.get("leaves_out", "")}] if head else []
     said += [{"what": f, "ours": s.meta[f]} for f in ("title", "covers", "leaves_out", "none") if s.meta.get(f)]
     for name, m in s.measures.items():
-        who = {"enacted_budget": " Lawmakers approved it.", "proposed_budget": " It is only proposed."}.get(m.get("basis"), "")
+        who = {"enacted_budget": " It is an approved plan.", "proposed_budget": " It is only proposed."}.get(m.get("basis"), "")
         said.append({"what": "measure", "ours": f"{m.get('label', name)}: {m.get('definition', '')}{who}"})
         same = records.shared().get(m.get("same_as"))
         if same:
@@ -835,7 +835,7 @@ def _lines_of(spec, row, papers, s) -> list[dict]:
     """The lines of the official file that the author matched to this place."""
     ids, where, found = tally.ids(spec, s), spec.get("where") or {}, []
     for line in tally.table(papers, spec):
-        id = line.get(spec["id_column"], "")
+        id = online.joined(line, spec["id_column"])
         if id and (ids.get(online._plain(id) if spec.get("matches") == "name" else id) or ids.get(id)) == row["place"] and all(line.get(k) == str(v) for k, v in where.items()):
             if tally.period_of(spec, line) == row["period"]:
                 found.append(line)
@@ -1135,7 +1135,7 @@ def _ask(q, s, papers) -> list[str]:
             only[spec["period_column"]] = r["period"][len(before):len(r["period"]) - len(after)]
         only = "".join(f", where \"{_clean(k, 50)}\" is \"{_clean(v, 50)}\"" for k, v in only.items())
         where = f"the sheet \"{_clean(spec['sheet'], 60)}\" of {name}" if spec.get("sheet") else name
-        return [f"In {where}, take {'every row' if many else 'the row'} whose \"{_clean(spec['id_column'], 60)}\" is {_clean(' or '.join(ids[:3]), 120)}{only}. "
+        return [f"In {where}, take {'every row' if many else 'the row'} whose \"{_clean(spec['id_column'], 60)}\" is {_clean(' or '.join(k.replace('|', ' + ') for k in ids[:3]), 120)}{only}. "
                 f"What name does it print (\"near\"), and what {'do the numbers add up to' if many else 'number is'} under \"{_clean(spec['column'], 80)}\"{_letter(papers.path(q.doc)[0], spec)}?",
                 f"We take it for {place.name if place else r['place']}{f' ({_which(place)})' if place else ''}, {period}. In \"is_it\": yes, no, or can't tell."]
     if q.kind == "holds":
@@ -1340,7 +1340,8 @@ def _show(n, item, papers):
             "none": "Who does it. We say", "measure": "What a number means. We say", "same as": "What it is compared with. We say",
             "jump": "A big change. We show", "note": "A note beside the number it starts with. We say", "item": "We say"}[what]
     told = papers.beside(item)
-    return [f"{n}. {head}: {ours}"] + ([f"     {ask}"] if ask else []) + ([f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])
+    less = [f"     Read it beside what we leave out: \"{_clean(item['less'], 600)}\" Does that take something off its number, or change who is first? Then it misleads."] if item.get("less") else []
+    return [f"{n}. {head}: {ours}"] + less + ([f"     {ask}"] if ask else []) + ([f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])
 
 
 def _words(held, given, s):
@@ -1529,7 +1530,7 @@ def _library(folder, only=""):
 
 def _hits(path, wants, papers, table=()) -> list[list]:
     """For each of the words: (page or sheet, the line, the headings above it). In a table the columns that the record uses come first, because a wide row is cut."""
-    asked = {" ".join(str(c).split()) for x in table for c in (x.get("id_column"), *(x.get("columns") or {}).values())}
+    asked = {" ".join(str(c).split()) for x in table for c in (x.get("id_column"), *str(x.get("id_column")).split(" + "), *(x.get("columns") or {}).values())}
     mine = lambda row: "".join(f"\"{_clean(c, 60)}\" {_cells({c: v})} | " for c, v in row if c in asked and v)
     found = {want: [] for want in wants}
     if table and documents.kind(path) == "text":

@@ -21,13 +21,10 @@ HOUSE = """<?xml version="1.0"?><rollcall-vote><vote-metadata><legis-num>H R 1</
 SENATE = """<?xml version="1.0"?><roll_call_vote><members><member><member_full>Hern (R-OK)</member_full><last_name>Hern</last_name>
 <vote_cast>Yea</vote_cast><lis_member_id>S442</lis_member_id></member><member><last_name>Lankford</last_name>
 <vote_cast>Nay</vote_cast><lis_member_id>S378</lis_member_id></member></members></roll_call_vote>"""
-VOTES = [("M001211", "Mary E. Miller", "il", "15", "yes"), ("M001222", "Max L. Miller", "oh", "7", "yes"),
-         ("B001315", "Nikki Budzinski", "il", "13", "no"), ("G000596", "Marjorie Taylor Greene", "ga", "14", "present"),
-         ("G000551", "Raúl M. Grijalva", "az", "7", "absent")]
-
-
-def rows(votes):
-    return [dict(entry="house-2025-190", member=m, name=n, place=p, seat="Congressional District " + s, vote=v) for m, n, p, s, v in votes]
+MEMBERS = [("M001211", "Mary E. Miller", "il", "Congressional District 15"), ("M001222", "Max L. Miller", "oh", "Congressional District 7"),
+           ("B001315", "Nikki Budzinski", "il", "Congressional District 13"), ("G000596", "Marjorie Taylor Greene", "ga", "Congressional District 14"),
+           ("G000551", "Raúl M. Grijalva", "az", "Congressional District 7")]
+SIDES = {"yes": "M001211 M001222", "no": "B001315", "present": "G000596", "absent": "G000551"}
 
 
 class Folder(unittest.TestCase):
@@ -52,41 +49,43 @@ class Folder(unittest.TestCase):
             w.writerow(dict(id="house-2025-190", place="us", record="laws", date="2025-07-03", title="House: Pass H.R. 1, One Act", text="Passed, 2 yes to 1 no.",
                             status="done", url="https://clerk.house.gov/Votes/2025190", doc="house-190", where="totals-by-vote"))
 
-    def write(self, votes):
+    def write(self, sides=SIDES, entry="house-2025-190", members=MEMBERS, period="2025-27"):
         with gzip.open(self.folder / "votes.csv.gz", "wt") as f:
-            w = csv.DictWriter(f, source.VOTE_FIELDS)
-            w.writeheader()
-            w.writerows(votes)
-        return [f.says for f in check.check(self.folder).fixes if f.rule == "votes"]
+            csv.writer(f).writerows([source.VOTE_FIELDS, *([entry, *side] for side in sides.items())])
+        with (self.folder / "members.csv").open("w") as f:
+            csv.writer(f).writerows([source.MEMBER_FIELDS, *([*m, period] for m in members)])
+        return " ".join(f.says for f in check.check(self.folder).fixes if f.rule == "votes")
 
     def test_votes_that_add_up_pass(self):
-        self.assertEqual(self.write(rows(VOTES)), [])
+        self.assertEqual(self.write(), "")
 
     def test_a_vote_that_changed_sides_is_refused(self):
-        said = self.write([dict(r, vote="yes") if r["member"] == "B001315" else r for r in rows(VOTES)])
-        self.assertEqual(said, ["house-2025-190 says 2 yes to 1 no, and the lines add up to 3 to 0."])
+        self.assertEqual(self.write({**SIDES, "yes": "M001211 M001222 B001315", "no": ""}), "house-2025-190 says 2 yes to 1 no, and the lines add up to 3 to 0.")
 
-    def test_a_member_twice_an_unknown_vote_and_an_unknown_entry_are_refused(self):
-        good = rows(VOTES)
-        self.assertIn("is on this vote twice", " ".join(self.write(good + good[:1])))
-        self.assertIn("isn't a vote", " ".join(self.write([dict(good[0], vote="maybe"), *good[1:]])))
-        self.assertIn("isn't an entry here", " ".join(self.write([dict(good[0], entry="house-2025-1"), *good[1:]])))
-        self.assertIn("needs the member's official number", " ".join(self.write([dict(good[0], member=""), *good[1:]])))
+    def test_somebody_twice_an_unknown_vote_and_an_unknown_entry_are_refused(self):
+        self.assertIn("G000551 is on the vote house-2025-190 twice", self.write({**SIDES, "present": "G000596 G000551"}))
+        self.assertIn('"maybe" isn\'t a vote', self.write({**SIDES, "maybe": "Z000001"}))
+        self.assertIn("isn't an entry here", self.write(entry="house-2025-1"))
+
+    def test_a_number_nobody_has_in_that_congress_is_refused(self):
+        self.assertIn("G000551 voted on house-2025-190 and isn't in members.csv", self.write(members=MEMBERS[:-1]))
+        self.assertIn("isn't in members.csv for that term", self.write(period="2023-25"))
+        self.assertIn("needs the member's official number", self.write(members=[*MEMBERS, ("", "Nobody", "il", "Senate")]))
 
     def test_every_vote_is_read_again_by_number(self):
         paper = self.places / "roll190.xml"
         paper.write_text(HOUSE)
 
-        def wrong(votes):
-            self.write(votes)
+        def wrong(sides):
+            self.write(sides)
             said = []
             online._votes(source.read(self.folder), {"house-190": paper}, lambda level, rule, line, says, *_: said.append((level, says)), {"looked": 0, "found": 0})
             return said
-        self.assertEqual(wrong(rows(VOTES)), [])
-        # The two Millers' votes are told apart, and a swap between two people keeps every total right.
-        swapped = [dict(r, vote={"M001211": "no", "B001315": "yes"}.get(r["member"], r["vote"])) for r in rows(VOTES)]
-        self.assertEqual(wrong(swapped), [("fix", "house-2025-190: 2 votes differ from the official list, such as B001315, yes here and no there.")])
-        self.assertIn("missing here", wrong(rows(VOTES)[:-1])[0][1])
+        self.assertEqual(wrong(SIDES), [])
+        # A swap between two people keeps every total right.
+        self.assertEqual(wrong({**SIDES, "yes": "B001315 M001222", "no": "M001211"}),
+                         [("fix", "house-2025-190: 2 votes differ from the official list, such as B001315, yes here and no there.")])
+        self.assertIn("missing here", wrong({**SIDES, "absent": ""})[0][1])
 
 
 class RollCall(unittest.TestCase):
@@ -99,6 +98,23 @@ class RollCall(unittest.TestCase):
                 self.assertEqual(online._roll_call(path), expected)
 
 
+class Gently(unittest.TestCase):
+    """A website that says no isn't asked again, and nobody asks it quickly."""
+
+    def test_the_first_refusal_is_the_last_request(self):
+        docs = [{"url": f"https://clerk.house.gov/evs/2025/roll{n}.xml"} for n in range(online.MANY + 5)] + [{"url": "https://www.congress.gov/1"}]
+        asked = []
+
+        def open_one(doc):
+            asked.append(doc["url"])
+            return (None, "look", "The checker couldn't open this. clerk.house.gov answered with error 403", "") if len(asked) == 3 else ("file", None, "", "")
+        opened = online._gently(docs, open_one, pause=0)
+        found = [opened(d) for d in docs]
+        self.assertEqual(asked, [d["url"] for d in docs[:3]] + ["https://www.congress.gov/1"])
+        self.assertIn("asked us to stop", found[50][2])
+        self.assertEqual(found[-1][0], "file")
+
+
 class Replay(unittest.TestCase):
     def test_a_column_can_hold_the_category(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -107,7 +123,7 @@ class Replay(unittest.TestCase):
             spec = dict(doc="t", id_column="CODE", matches="geoid", kind="city", period="2025-27", category_column="DISTRICT", columns={"land": "LAND"})
             result = mock.Mock()
             result.source.place, result.source.id = "us", "us/officials-house-districts"
-            held = online._replay(spec, path, Path(folder), result, lambda *a, **k: self.fail(a))
+            held = online._replay(spec, path, Path(folder), result, lambda *a, **k: self.fail(a), {})
         self.assertEqual({k: int(v) for k, v in held.items()}, {("il/medora", "land", "Congressional District 13", "2025-27"): 980516,
                                                                 ("il/medora", "land", "Congressional District 15", "2025-27"): 3953})
 
@@ -125,14 +141,16 @@ class Sentences(unittest.TestCase):
         db.executescript("""INSERT INTO sources(pk,id,publisher,url,retrieved) VALUES (1,'us/officials-congress','Clerk','https://clerk.house.gov','2026-12-24'),
             (2,'us/officials-house-districts','U.S. Census Bureau','https://www.census.gov','2026-12-24');
             INSERT INTO measures(pk,id,source) VALUES (1,'us/officials-house-districts/land',2);
-            INSERT INTO periods VALUES (1,'biennium','2025-27'),(2,'biennium','2027-29');
-            INSERT INTO editions VALUES (1,'final','2027-01-03','x'),(2,'final','2029-01-03','x');""")
+            INSERT INTO periods VALUES (1,'biennium','2025-27'),(2,'biennium','2027-29'),(3,'biennium','2023-25');
+            INSERT INTO editions VALUES (1,'final','2027-01-03','x'),(2,'final','2029-01-03','x'),(3,'final','2025-01-03','x');""")
         names = {n: i for i, n in enumerate(("13", "15", "1", "2", "3"), 1)}
         db.executemany("INSERT INTO categories VALUES (?,?)", [(i, "Congressional District " + n) for n, i in names.items()] + [(9, "Congressional District (at Large)")])
         land = {2: ([("15", 3953), ("13", 980516)],) * 2, 4: ([("1", 33), ("2", 67)], [("1", 100)]), 5: ([("1", 100)], [("1", 100)])}
         for place, both in land.items():
             for period, parts in enumerate(both, 1):
                 db.executemany("INSERT INTO observations VALUES (?,1,?,?,?,?)", [(place, names[d], period, v, period) for d, v in parts])
+        # The map of a Congress that has ended is for looking up old votes. No page may say it.
+        db.execute("INSERT INTO observations VALUES (2,1,5,3,100,3)")
         for place in (7, 9):
             db.executemany("INSERT INTO observations VALUES (?,1,9,?,100,?)", [(place, 1, 1), (place, 2, 2)])
         db.executemany("INSERT INTO entries(source,id,text) VALUES (1,?,?)", [

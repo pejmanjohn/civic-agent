@@ -165,7 +165,7 @@ class Words(Case):
 
     def test_a_proposal_labeled_as_approved(self):
         self.row("Police")[6] = "proposed"
-        self.refused(self.check(), "means what lawmakers approved")
+        self.refused(self.check(), "means what was approved")
 
     def test_a_proposed_book_used_for_approved_numbers(self):
         self.proof["documents"][0]["url"] = "https://www.cityofboise.org/media/1/fy27-proposed-budget.pdf"

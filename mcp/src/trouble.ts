@@ -1,4 +1,4 @@
-import { today } from "./live";
+import { today } from "./live.ts";
 
 /** Counts an error that isn't the caller's: the day, the tool and what broke, never the question. Every word the caller
     sent is taken out of the message first, because a database can repeat what it was given. */

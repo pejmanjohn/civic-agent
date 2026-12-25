@@ -58,19 +58,29 @@ test("a question about water gets water, even when it asks about rules", async (
   ]) {
     const r = await ask(query);
     assert.equal(r.record, "results", query);
-    assert.match(r.summary, /^The EPA lists no health violations/);
+    // Tests were missed there, so "none" can't stand alone.
+    assert.match(
+      r.summary,
+      /^The records can’t say if it is safe today\. They show no broken health rule, but 27 tests were missed or late, so nobody can be sure\./,
+    );
   }
-  assert.match((await ask("violent crime in Grangeville Idaho")).summary, /3 violent crimes/);
+  assert.match(
+    (await ask("violent crime in Grangeville Idaho")).summary,
+    /^\d+ violent crimes reported in 20\d\d\./,
+  );
 });
 test("a clean water record never stands alone when tests were missed", async () => {
   const key = { measure_id: "us/results-drinking-water/health_violations", period: "2026-09" };
   const { value, warning } = await call("get_figures", { government_id: "id/grangeville", ...key });
   assert.equal(value, 0);
-  assert.match(warning, /27 violations for missed or late tests\. Where a test was missed, the record can’t say/);
+  assert.match(
+    warning,
+    /27 violations for missed or late tests\. Where a test was missed, the record can’t say/,
+  );
   const county = await ask("is the drinking water safe in Ada County, Idaho?");
   assert.match(
     county.summary,
-    /^Ada County has 37 community water systems\. The EPA lists a health violation at 2 .* 5 systems with no health violation missed a test/,
+    /^The records can’t say if it is safe today\. 2 of its 37 water systems broke a health rule in five years\. Another 5 missed a test, so nobody can be sure about those\./,
   );
   const list = await call("rank", { ...key, kind: "city", order: "bottom" });
   assert.match(list.warnings.join(" "), /a zero doesn't show clean water/);
@@ -111,21 +121,24 @@ test("what homeowners pay has a number, and the rules behind it are the state's"
   );
   assert.match(
     summary,
-    /^In one Michigan county, it is \$10,000 or more, and the survey gives no closer number: Oakland County\. Among the other 82 Michigan counties/,
+    /^Oakland County: \$10,000 or more\. The survey stops there\. Next come .* with \$[\d,]+ and .* with \$[\d,]+\./,
   );
   assert.ok(ranking.places.every((p, i, a) => !i || p.value <= a[i - 1].value));
   const bill = await ask("whats a typical property tax bill for a house in Ingham County Michigan");
-  assert.match(bill.summary, /middle property tax bill of \$[\d,]+ a year/);
+  assert.match(bill.summary, /^\$[\d,]+ a year, for the middle homeowner\./);
 });
 test("nobody's member of Congress, mayor or vote is guessed", async () => {
   const { summary, look_up } = await ask("who is the congressman for Lebanon Kentucky");
-  assert.match(summary, /don't say which U\.S\. House district Lebanon, Kentucky is in/);
+  assert.match(
+    summary,
+    /^We don’t have the members of Congress for Lebanon, Kentucky\. The U\.S\. House finds the member/,
+  );
   assert.equal(look_up.house_member, "https://www.house.gov/representatives/find-your-representative");
   assert.match(instructions, /Never name a place’s member of Congress, or say how one voted, from memory/);
   const mayor = await ask("who is the mayor of Yuma County?");
   assert.match(
     mayor.summary,
-    /^We don’t know yet who holds office in Yuma County, Arizona\..*elected board, not a mayor/,
+    /^We don’t have the names of the people who hold office in Yuma County, Arizona\..*elected board, not a mayor/,
   );
   const vote = await ask(
     "did the paid family leave bill pass the New Mexico house in 2025? what was the vote",
@@ -133,7 +146,7 @@ test("nobody's member of Congress, mayor or vote is guessed", async () => {
   assert.match(vote.summary, /^We don’t have the votes on bills in the legislature of New Mexico\./);
   assert.equal(vote.place.id, "nm");
   const council = await ask("how did the milwaukee common council vote on the city sales tax");
-  assert.match(council.summary, /^We don’t have council votes for Milwaukee, Wisconsin\./);
+  assert.match(council.summary, /^We don’t have council votes and local laws for Milwaukee, Wisconsin\./);
 });
 test("the place somebody means comes first, and two that fit are both offered", async () => {
   const first = async (query) => (await ask(query)).place?.id;
@@ -144,19 +157,19 @@ test("the place somebody means comes first, and two that fit are both offered", 
   const boonton = await ask("whats the population of Boonton NJ");
   assert.match(
     boonton.summary,
-    /^In July 2025, Boonton had .* That is [\d,]+ people\. In July 2025, Boonton Township had .* people\. Which one do you mean\?$/,
+    /^Boonton, New Jersey: [\d,]+ in July 2025\. .*Boonton Township, New Jersey: [\d,]+ in July 2025\. .*Which one do you mean\?$/,
   );
   assert.ok(boonton.clarify);
   const sandy = await ask("how much does Big Sandy ISD in Texas spend per student?");
-  assert.match(sandy.summary, /in Upshur County and Wood County spent .* in Polk County spent /);
+  assert.match(sandy.summary, /Texas, in Upshur County and Wood County: \$.* Texas, in Polk County: \$/);
   const york = await ask("New York spending");
-  assert.match(york.summary, /Which do you mean: New York \(state.*New York City/);
+  assert.match(york.summary, /New York City, New York: \$.*Which one do you mean\?$/);
 });
 test("a city's schools are found under whatever name they have", async () => {
   const both = await ask("how much does Kansas City public schools spend per kid");
   assert.match(
     both.summary,
-    /^In 2023-24, Kansas City 33 School District, Missouri spent \$[\d,]+ on each student\. In 2023-24, Kansas City Unified School District 500, Kansas spent \$[\d,]+ on each student\. Which one do you mean\?$/,
+    /^Kansas City 33 School District, Missouri: \$[\d,]+ in the 2023-24 school year, in all\..*Kansas City Unified School District 500, Kansas: \$[\d,]+ in the 2023-24 school year, in all\..*Which one do you mean\?$/,
   );
   assert.match(
     (await ask("where does Davis school districts money come from?")).summary,
@@ -166,24 +179,24 @@ test("a city's schools are found under whatever name they have", async () => {
   assert.equal(vegas.place.id, "nv/schools/clark-county");
   assert.match(
     vegas.summary,
-    /^The schools in Las Vegas are part of Clark County School District\. In 2023-24, Clark County School District spent \$/,
+    /^The schools in Las Vegas are part of Clark County School District\. \$[\d,]+ in the 2023-24 school year, in all\./,
   );
   const raleigh = await ask("students per teacher in Raleigh schools");
   assert.match(
     raleigh.summary,
-    /^Wake County runs the schools in Raleigh\. In fall 2025, Wake County Schools had 15\.2 students for each teacher\./,
+    /^Wake County runs the schools in Raleigh\. 15 for each full-time teacher, in fall 2025\./,
   );
   const asheville = await ask("is Asheville schools enrollment growing");
   assert.match(
     asheville.summary,
-    /^Students in Asheville City Schools: 3,600 in 2015-16 and 4,000 in 2025-26\. That is 11% more\./,
+    /^The schools in Asheville are Asheville City Schools\. Gaining\. There were 11% more in fall 2025 than in 2015\./,
   );
   assert.match(
     (await ask("Phoenix schools spending per student")).summary,
     /which school district you mean in Phoenix/,
   );
   const list = await ask("which North Carolina school districts have the most students per teacher");
-  assert.match(list.summary, /^Among 2 North Carolina school districts/);
+  assert.match(list.summary, /Among 2 North Carolina school districts/);
 });
 test("going up or down gets the first and the last year, and never across a change in counting", async () => {
   const { summary, over_time } = await ask("is the population of Bend, Oregon going up");
@@ -195,7 +208,7 @@ test("going up or down gets the first and the last year, and never across a chan
   const police = await ask("how much more is Eugene Oregon paying for police than it used to");
   assert.match(
     police.summary,
-    /in 2017 and \$[\d.]+ million in 2022\. Don't work out a change from these two/,
+    /^These records can’t say\. It was \$[\d.]+ million .*2022\. It was \$[\d.]+ million in 2017, and it was counted another way in between\./,
   );
   assert.match(police.over_time.why, /pension fund/);
 });
@@ -206,10 +219,7 @@ test("a number that is probably a mistake is set beside nobody", async () => {
 });
 test("registered voters are the ones who signed up, not the ones who voted", async () => {
   const { summary } = await ask("how many registered voters are there in Orange County California");
-  assert.match(
-    summary,
-    /^Orange County had 2,190,802 registered voters in November 2024, and 1,902,064 of them/,
-  );
+  assert.match(summary, /^2,190,802 in November 2024\. 1,902,064 of them were listed as active\./);
 });
 test("a wrong key gets the closest ones, and a definition is said once", async () => {
   await call(
@@ -274,4 +284,20 @@ test("comparing shares the limit of rank, and a question over it still gets an a
   const plain = await busy.call("find_data", { query: "Is that a lot to spend on police in Bend, Oregon?" });
   assert.equal(plain.place.id, "or/bend");
   assert.ok(!("comparison" in plain) && plain.summary);
+  assert.notEqual(plain.meaning?.asks, "compared");
+});
+test("a list in find_data asks the same limit, once for each question", async () => {
+  process.env.TEST_ADDRESS = "10.7.0.3";
+  const busy = await connect();
+  const query = "which Texas cities spend the most on police";
+  let over = false;
+  for (let i = 0; i < 24 && !over; i++) {
+    const replies = await Promise.all(Array.from({ length: 4 }, () => busy.call("find_data", { query })));
+    assert.ok(replies.every((r) => r.summary));
+    over = replies.some((r) => r.meaning?.asks !== "list");
+    // 30 a minute. Asking twice for each question would stop it after 15.
+    assert.ok(i > 4 || !over, "over the limit after " + 4 * (i + 1));
+    if (over) assert.ok(replies.some((r) => !("ranking" in r)));
+  }
+  assert.ok(over);
 });

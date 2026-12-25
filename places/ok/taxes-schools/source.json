@@ -20,7 +20,7 @@
       "unit": "usd",
       "basis": "filed_actual",
       "topic": "schools",
-      "definition": "Collections the state counts when it sets a district's aid. The county tax is shown in full, though the aid formula counts 75% of it. A district's own property tax isn't here."
+      "definition": "Collections the state counts when it sets a district's aid. The county tax is shown in full, though the aid formula counts 75% of it. A district's own property tax isn't here. 90 districts, all of them elementary districts, show $0 of vehicle taxes. The state's sheet doesn't say why."
     },
     "state_aid": {
       "record": "budget",

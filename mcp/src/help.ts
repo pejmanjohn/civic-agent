@@ -1,9 +1,9 @@
-import { cardFor } from "./cards";
-import { publicBase } from "./config";
-import type { Databases } from "./data";
-import { ask, enough, asked, type Miss } from "./live";
-import { missing, open, spot, statewide, titled, type Spot } from "./next";
-import { askFor, listed, nameOf } from "./wanted";
+import { cardFor } from "./cards.ts";
+import { publicBase } from "./config.ts";
+import type { Databases } from "./data.ts";
+import { ask, enough, asked, type Miss } from "./live.ts";
+import { missing, open, spot, statewide, titled, type Spot } from "./next.ts";
+import { aboutLists, askFor, listed, nameOf } from "./wanted.ts";
 
 /** The request a tool is answering. The address only meets Cloudflare's limiter. */
 export type Visit = {
@@ -11,8 +11,11 @@ export type Visit = {
   address: string;
   /** Says if this address may still run something that reads many places. */
   analysis?: () => Promise<boolean>;
+  /** Counts an error that isn't the caller's, and lets the rest of the answer go on. */
+  failed?: (error: unknown) => void;
 };
 
+export const askLine = (id: string, name: string, record?: string) => help(id, name, record);
 function help(id: string, name: string, record?: string) {
   const ask = record ? askFor(record) : "";
   const line = id === "us" ? "add my town’s public records" : ask ? `add ${ask} for ${name}` : "add " + name;
@@ -77,22 +80,100 @@ async function holder(env: Databases, place: Spot, record: string, page: string,
     if (county.website) return `${county.name} certifies the results: ${county.website}.`;
   }
   const site = place.website && !/directo/i.test(place.website) ? place.website : "";
-  const does =
-    {
-      city: "The city",
-      town: "The town",
-      county: "The county",
-      school: "The district",
-      state: "The state",
-      tribe: "The nation",
-    }[place.kind] ?? "It";
-  if (page)
-    return `${does} may have it here, on a page a machine found: ${page}.${site ? ` Its own site is ${site}.` : ""}`;
+  const own = site ? `Its own site is ${site}.` : "";
   const board =
     about === "mayor" && place.kind === "county"
       ? " Most counties are led by an elected board, not a mayor."
       : "";
-  return (site ? `${does} does. Its own site is ${site}.` : `${does} does.`) + board;
+  // Many states keep one kind of record for every place in them. Audits are at the state auditor, not at city hall.
+  const [list, { covers }] = await Promise.all([listed(env.ASSETS, place.state), aboutLists(env.ASSETS)]);
+  const wide =
+    place.id !== place.state &&
+    list.find(
+      (i) => i.record === record && i.kind !== "check" && i.where && covers[i.id]?.includes(place.kind),
+    );
+  if (wide)
+    return `${place.stateName} has one address for the whole state: ${wide.where}.${own ? " " + own : ""}${board}`;
+  if (page) return `A machine found this page, and nobody has opened it yet: ${page}. ${own}`.trim();
+  if (record === "audits" && place.id !== place.state)
+    return `Places that spend a lot of federal money file their audit with the Federal Audit Clearinghouse: https://www.fac.gov. ${own}`.trim();
+  return (own || "We don’t know its official site either.") + board;
+}
+export type Keeper = { name: string; url: string; say: string };
+/** One record holds several things, and a state keeps each at its own address. Its crime counts don't have its test scores. */
+const schoolish = /school|student|test|graduat|score|report card|education/i;
+const crimes = /crime|offen[sc]e|police/i;
+const homeTax = /property|levy|levies|mill|assess/i;
+const only: Record<string, RegExp> = {
+  reading: schoolish,
+  math: schoolish,
+  graduation: schoolish,
+  crime: crimes,
+  "property-crime": crimes,
+  murder: crimes,
+  theft: crimes,
+  traffic: /crash|traffic/i,
+  drugs: /death|overdose|health/i,
+  water: /water/i,
+  "sales-tax": /sales/i,
+  "income-tax": /income/i,
+  "tax-bill": homeTax,
+  "tax-rate": homeTax,
+  "property-tax": homeTax,
+  "property-tax-why": homeTax,
+  "home-tax-rules": homeTax,
+};
+/** Who really has what we don't, with an official address when we know one. `about` is the subject somebody asked for. */
+export async function keeper(
+  env: Databases,
+  place: {
+    id: string;
+    name: string;
+    kind: string;
+    state: string;
+    stateName: string;
+    county: string;
+    website: string;
+  },
+  who: "place" | "county" | "state" | { name: string; url: string },
+  record?: string,
+  about = "",
+): Promise<Keeper | undefined> {
+  if (typeof who === "object") return { ...who, say: `${who.name}: ${who.url}.` };
+  if (record && place.id !== place.state) {
+    const [list, { covers }] = await Promise.all([listed(env.ASSETS, place.state), aboutLists(env.ASSETS)]);
+    const wide = list.find(
+      (i) =>
+        i.record === record &&
+        i.kind !== "check" &&
+        i.where &&
+        covers[i.id]?.includes(place.kind) &&
+        (!only[about] || only[about].test(i.title)),
+    );
+    if (wide)
+      return {
+        name: place.stateName,
+        url: wide.where,
+        say: `${place.stateName} has one address for the whole state: ${wide.where}.`,
+      };
+  }
+  if (who === "state") {
+    const state = await spot(env.DB_us, place.state);
+    return state?.website
+      ? { name: state.name, url: state.website, say: `Ask the state. Its site is ${state.website}.` }
+      : undefined;
+  }
+  if (who === "county" && place.kind !== "county" && place.county) {
+    const county = await biggest(env.DB_us, place.county);
+    if (county?.website)
+      return {
+        name: county.name,
+        url: county.website,
+        say: `${county.name} has it. Its site is ${county.website}.`,
+      };
+  }
+  if (place.website && !/directo/i.test(place.website))
+    return { name: place.name, url: place.website, say: `Its own site is ${place.website}.` };
 }
 /** A city in two counties is mostly in the one with more people. */
 const biggest = (db: D1Database, counties: string) =>

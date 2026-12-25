@@ -1,7 +1,7 @@
 """The owner's words on "Today". Anybody else's do nothing.
 merge A            merge B except 214, 215        what stands on that list, at the commit that stood there
 hold id/boise/budget     release id/boise/budget  keep one record off the site and out of the lists, and let it go again
-auto on            auto on B            auto off  let lists A and B, or one of them, go in by themselves each hour. hold alone is the same as auto off"""
+auto on            auto on B            auto off  let lists A and B, or one of them, go in by themselves. hold alone is the same as auto off"""
 import json
 import os
 import re
@@ -22,7 +22,7 @@ from engine import source
 from ledger import stamp, when
 from report import api
 
-# The issue is written again each hour, maybe while the owner is reading it. What joined a list just now wasn't seen yet.
+# The issue is written again when something happens, maybe while the owner is reading it. What joined a list just now wasn't seen yet.
 SEEN = timedelta(minutes=10)
 ASKED = re.compile(r"\s*merge\s+([abc])(?:\s+except\s+((?:#?\d+[\s,]*(?:and\s+)?)+))?\s*\.?\s*", re.I)
 DOWN = re.compile(r"\s*(hold|release)\s+(?:https://civic\.sh/|places/)?([a-z0-9-]+(?:/[a-z0-9-]+){1,4})/?\s*", re.I)

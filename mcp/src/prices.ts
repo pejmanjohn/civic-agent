@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { pages } from "./routes";
-import { UserError } from "./errors";
+import { pages } from "./routes.ts";
+import { UserError } from "./errors.ts";
 
 export const adjustments = {
   inflation: z

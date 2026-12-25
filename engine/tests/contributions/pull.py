@@ -151,7 +151,7 @@ class PullRequest(unittest.TestCase):
             failed = cli.main(list(args))
         self.said = out.getvalue()
         if failed:
-            raise contribution.Refusal("online" if "--online" in args else "invalid")
+            raise contribution.said_no(args, out.getvalue())
         return self.said
 
     # The result we want

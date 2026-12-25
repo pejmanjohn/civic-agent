@@ -22,7 +22,7 @@ The issue "Today" appears with the first record. To have it now, open **Actions 
 
 ## Ten minutes a day
 
-Open "Today". It is written again each hour. You answer in a comment.
+Open "Today". It is written again within an hour of anything that happens. You answer in a comment.
 
 1. **Published records in doubt** come first, when there are any.
 2. **A, B and C** are lists where nothing was flagged: `merge A`, or `merge B except 214`. It takes only what stood there at least ten minutes, still at the same commit, and says what was left and why.
@@ -32,7 +32,7 @@ All that you merge goes on the map with the next publish, and everybody hears ab
 
 ## The switch
 
-`auto on` lets lists A and B go in by themselves each hour, at most 100, and none sooner than an hour after its last push. `auto on B` leaves out the links, which no second agent reads. Everything that is yours to judge still waits, and so does anything with a script. `auto off`, or just `hold`, stops it at once.
+`auto on` lets lists A and B go in by themselves, at most 100 an hour, and none sooner than an hour after its last push. `auto on B` leaves out the links, which no second agent reads. Everything that is yours to judge still waits, and so does anything with a script. `auto off`, or just `hold`, stops it at once.
 
 It is off until you write it. When more than 1 in 50 of the records that went in by themselves is corrected, doubted or held later, it turns itself off and tells you.
 

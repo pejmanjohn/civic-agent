@@ -45,10 +45,13 @@ test("one call says where a place stands among places like it", async () => {
   );
   assert.equal(first.closest_in_size.length, 5);
   assert.ok(
-    first.closest_in_size.every((p) => /, /.test(p.name) && p.size > me.size / 2 && p.size < me.size * 2),
+    first.closest_in_size.every((p) => /, /.test(p.name) && p.people > me.size / 2 && p.people < me.size * 2),
   );
   assert.match(first.left_out, /mostly filled in/);
-  assert.match(first.left_out, /little or none of their own/);
+  assert.match(
+    first.left_out,
+    /with no police spending in the file|with very little police spending in the file/,
+  );
 });
 test("the state's own places come first when thirty of them have the number", async () => {
   // Under four hundred in all, so that none is cut off for being too far from its size.
@@ -78,14 +81,14 @@ test("what can't be compared is said, with the reason", async () => {
     (await call("compare", { place, question })).cannot.map((c) => c.what + " | " + c.why).join("\n");
   assert.match(
     await why("or/eugene", "How do we compare?"),
-    /Its whole budget \| Eugene runs a power company \(\d+ cents of every dollar\)/,
+    /Its whole budget \| Eugene pays for electricity or gas \(\d+ cents of every dollar\)/,
   );
   const none = us
     .prepare(
       "SELECT id FROM places WHERE kind='city' AND active=1 AND pk%10=0 AND pk%50<>1 AND population>5000 LIMIT 1",
     )
     .get().id;
-  assert.match(await why(none, "police"), /little or no spending of its own on police/);
+  assert.match(await why(none, "police"), /file says \$0 on police for Sitka in 2022, and we don’t know why/);
   const guessed = us
     .prepare(
       "SELECT id FROM places WHERE kind='city' AND active=1 AND pk%50=1 AND pk%10<>0 AND population>5000 LIMIT 1",
@@ -141,7 +144,7 @@ test("places somebody names stand side by side, in the state they said", async (
   );
   assert.match(
     pair.summary,
-    /^In a survey from 2020 to 2024, .* had a middle rent of \$[\d,]+ a month\. .* had \$[\d,]+\.$/,
+    /^(?:Lake|St\. Joseph) County\. \$[\d,]+, and \$[\d,]+ in (?:Lake|St\. Joseph) County\. In a survey from 2020 to 2024\.$/,
   );
   const far = await call("find_data", {
     query: "moving from Miami to Cleveland, Texas, is rent lower there",
@@ -161,7 +164,7 @@ test("which places have the most, in one state, over a size", async () => {
   );
   assert.match(
     r.summary,
-    new RegExp(`^Among ${best.length} Texas cities with at least 100,000 people: In 2022, `),
+    new RegExp(`, in 2022\\. Next come .* Among ${best.length} Texas cities with at least 100,000 people\\.`),
   );
   const least = await call("compare", {
     kind: "city",

@@ -17,6 +17,7 @@
     "video": "node scripts/story-video.mjs && astro build",
     "readme-map": "node scripts/readme-map.mjs",
     "check:text": "node scripts/check-text.mjs",
+    "check:openings": "node scripts/openings.mjs --check",
     "check:places": "node scripts/check-places.mjs",
     "check:layout": "scripts/check-layout.sh",
     "check:clash": "scripts/check-clash.sh",

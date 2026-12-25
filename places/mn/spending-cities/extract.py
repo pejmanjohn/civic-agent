@@ -15,7 +15,7 @@ NO_REVENUE = {"780", "930"}                          # Sargeant, Wilton
 NOT_VERIFIED = {"Belview", "Clearbrook", "Kasson"}   # starred in the report
 BONDS = ["GenObligation", "GenObTaxIncr", "RevenueTaxIncr", "SpecAssessment", "GenObRevenue", "Revenue", "Other"]
 
-request = urllib.request.Request(URL, headers={"User-Agent": "civic.sh"})
+request = urllib.request.Request(URL, headers={"User-Agent": "civic-data-client/1.0"})
 book = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(request, timeout=120).read()))
 strings = ["".join(t.text or "" for t in s.iter(NS + "t")) for s in ET.fromstring(book.read("xl/sharedStrings.xml"))]
 targets = {r.get("Id"): r.get("Target") for r in ET.fromstring(book.read("xl/_rels/workbook.xml.rels"))}

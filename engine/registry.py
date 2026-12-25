@@ -100,11 +100,26 @@ def nicknames() -> dict[str, tuple[str, ...]]:
     return {name: tuple(ids) for name, ids in found.items()}
 
 
+@lru_cache(maxsize=1)
+def zips() -> dict[str, tuple[tuple[str, ...], bool]]:
+    """The places each ZIP code area touches, the likeliest first and counties last, and whether nearly all of it is in one town.
+    A ZIP code is a set of mail routes. The Census Bureau draws areas that come close. See zips.py in registry/."""
+    path = FOLDER / "zips" / "areas.csv"
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8", newline="") as stream:
+        return {r["zip"]: (tuple(r["places"].split("|")), r["alone"] == "Y") for r in csv.DictReader(stream)}
+
+
 def find(text: str, limit: int = 8) -> list[Place]:
     """The governments a person might mean, best first."""
     exact = _by_id(text.strip().lower().strip("/"))
     if exact:
         return [exact]
+    code = re.fullmatch(r"\s*(\d{5})(?:-\d{4})?\s*", text)
+    if code:
+        touched, alone = zips().get(code[1], ((), False))
+        return [p for p in map(place, touched[:1] if alone else touched[:limit]) if p]
     said = slug(text)
     if said in nicknames():
         return [place(id) for id in nicknames()[said]][:limit]

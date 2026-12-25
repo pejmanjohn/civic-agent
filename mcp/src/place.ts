@@ -1,21 +1,32 @@
-import { cardFor } from "./cards";
-import { immediate, paired, stateRank } from "./questions";
-import { recordFor } from "./vocabulary";
+import { cardFor } from "./cards.ts";
+import { immediate, paired, stateRank } from "./questions.ts";
+import { recordFor } from "./vocabulary.ts";
 import { z } from "zod";
-import { locate, normalize, weak, type Place } from "./lookup";
-import { stateSearch, type Result } from "./search";
-import { untested, waterIn } from "./water";
-import { pages } from "./routes";
-import { UserError } from "./errors";
-import type { Databases } from "./data";
-import { answerFor, compares, countyName, forEach, justThis, manyOf, one, which, whichOnes } from "./compare";
-import { schooling, subjectsFor, type Kind } from "./subjects";
-import { countryAnswer } from "./country";
-import { fileOf } from "./files";
-import { localPeers } from "./local-peers";
-import { asksChange, overTime } from "./change";
-import { notHere, wantedHere, type Visit, type Gap } from "./help";
-import { aboutCongress, congress, represented } from "./congress";
+import { locate, normalize, weak, type Place } from "./lookup.ts";
+import { stateSearch, type Result } from "./search.ts";
+import { untested, waterIn } from "./water.ts";
+import { pages } from "./routes.ts";
+import { UserError } from "./errors.ts";
+import type { Databases } from "./data.ts";
+import {
+  answerFor,
+  compares,
+  countyName,
+  forEach,
+  justThis,
+  manyOf,
+  one,
+  which,
+  whichOnes,
+} from "./compare.ts";
+import { schooling, subjectsFor, type Kind } from "./subjects.ts";
+import { countryAnswer } from "./country.ts";
+import { fileOf } from "./files.ts";
+import { localPeers } from "./local-peers.ts";
+import { asksChange, overTime } from "./change.ts";
+import { notHere, wantedHere, type Visit, type Gap } from "./help.ts";
+import { aboutCongress, congress, represented } from "./congress.ts";
+import { both, inLegislature, legislature } from "./legislature.ts";
 
 const records = [
   "officials",
@@ -39,14 +50,24 @@ export const placeInput = z.strictObject({
     .trim()
     .min(1)
     .max(240)
+    .optional()
     .describe("Place id such as tx/marfa, or a city, county, school district or state by name."),
+  address: z
+    .string()
+    .trim()
+    .min(5)
+    .max(200)
+    .optional()
+    .describe(
+      "Street, city and state. Only when the person gave it for this and said yes to sending it to the Census Bureau. Never kept.",
+    ),
   record: z.enum(records).optional(),
   date: date.describe("First date, inclusive. Use the same until for one day."),
   until: date,
   text: z.string().trim().min(1).max(100).optional(),
   offset: z.number().int().min(0).max(10000).optional(),
 });
-type Input = z.infer<typeof placeInput>;
+type Input = Omit<z.infer<typeof placeInput>, "address" | "place"> & { place: string };
 type Square = {
   own?: "loaded" | "link" | "none";
   first_period?: string;
@@ -226,7 +247,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     /capital|spen[dt]|revenue|income|street|road|highway|hospital|construction|rent|average|avg|crime|shooting|murder|homicide|fees|jail|insurance|poverty|mortgage|rent burden|rent and|housing|broadband|birth|abroad|commute|transit|trip to work|instruction|margin|uninsured|homeowners/i.test(
       query,
     );
-  const facts = (JSON.parse(row.facts ?? "[]") as Fact[])
+  const facts = [...(JSON.parse(row.facts ?? "[]") as Fact[]), ...((card.facts ?? []) as Fact[])]
     .map(({ id, record, topic, question, say, through, source, by, url, label, beside, unknown, add }) => ({
       id,
       record,
@@ -521,7 +542,11 @@ function answers(report: Report, record: string | undefined, query = "") {
   const meant = meantBy(query, report.place.kind);
   const exact = report.facts.find((f) => f.id === meant);
   const fact = exact ?? facts.at(0);
-  return { exact, fact, number: national.at(0), any: !!fact || national.length > 0 };
+  // What the Census Bureau filled in describes places like this one, so it is never the answer about this one.
+  const counted = national.filter(
+    (f) => !(f.status === "estimated" && /^us\/(?:spending-governments|services-)/.test(f.measure_id)),
+  );
+  return { exact, fact, number: counted.at(0), any: !!fact || national.length > 0 };
 }
 
 export async function place(env: Databases, input: Input, visit: Visit) {
@@ -533,7 +558,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
   if (!chosen || found.missing)
     throw new UserError(found.missing ?? "No matching place. Try a shorter name and its state.");
   const local = env[`DB_${chosen.id.split("/")[0]}`];
-  const [report, items, available, needs, inCongress] = await Promise.all([
+  const [report, items, available, needs, inCongress, inState] = await Promise.all([
     readPlace(env, chosen.id, input.text, input.record, true),
     entries(env, chosen.id, input),
     input.record && local && chosen.id !== "us"
@@ -541,8 +566,12 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       : undefined,
     wantedHere(env, visit, chosen.id).catch(() => undefined),
     input.record === "officials" && !input.text ? represented(db, chosen) : undefined,
+    input.record === "officials" && !input.text
+      ? inLegislature(env, chosen).catch(() => undefined)
+      : undefined,
   ]);
   const missed =
+    !inState &&
     empty(report, input.record) &&
     !items.entries.length &&
     !available?.figures?.length &&
@@ -554,8 +583,8 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       ? missed.say
       : input.text && !items.entries.length
         ? "No matching entries for this text in " + chosen.name + "."
-        : inCongress && !items.entries.length
-          ? inCongress.summary
+        : inState || (inCongress && !items.entries.length)
+          ? [inCongress?.summary, inState?.summary].filter(Boolean).join(" In the state’s own legislature: ")
           : headline(
               report,
               input.record,
@@ -570,6 +599,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     alternatives,
     ...items,
     ...(inCongress && { congress: inCongress }),
+    ...(inState && { state_legislature: inState }),
   };
 }
 
@@ -663,7 +693,7 @@ function counted(f: Record<string, unknown>, place: string) {
   const label = String(f.label)
     .replace("this government bills", "billed")
     .replace("Tax rate this government charges", "Property tax rate");
-  return `${label}${f.category ? ", " + f.category : ""} in ${place}: ${shown} in ${String(f.period).replace("FY", "fiscal ")}.`;
+  return `${label}${f.category ? `, only ${f.category}` : ""} in ${place}: ${shown} in ${String(f.period).replace("FY", "fiscal ")}.`;
 }
 
 const within = (f: Record<string, unknown> | undefined, place: string) => f && counted(f, place);
@@ -779,7 +809,7 @@ const money = (v: number) =>
       : "$" + v.toLocaleString("en-US", { maximumFractionDigits: 0 });
 
 /** What a question finds. When it sets places beside each other, that comes first. */
-export async function findData(env: Databases, query: string, visit: Visit) {
+export async function searched(env: Databases, query: string, visit: Visit) {
   const found = await findAnswers(env, query, visit);
   if (!("alternatives" in found)) return found;
   const beside = await compared(env, query, found, visit).catch(() => undefined);
@@ -817,8 +847,20 @@ export async function findData(env: Databases, query: string, visit: Visit) {
 export async function findAnswers(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
+  const legislators = await legislature(env, query);
+  if (legislators && "not_held" in legislators) {
+    const state = legislators.place.id.split("/")[0];
+    const missed = await notHere(env, visit, { place: state, record: "officials" }).catch(() => undefined);
+    if (!missed) return legislators;
+    return {
+      ...legislators,
+      summary: legislators.summary + " Anyone can add them. The line to paste is in help.",
+      help: missed.help,
+    };
+  }
+  if (legislators) return legislators;
   const members = await congress(env.DB_us, query);
-  if (members) return members;
+  if (members) return both(env, query, members);
   const found = await findRecords(env, query, visit);
   const told = "told" in found ? found.told : undefined;
   if ("told" in found) delete found.told;
@@ -873,7 +915,9 @@ async function compared(
   if (pair) {
     const ones = (await Promise.all(pair.map((p) => one(env.DB_us, p.id)))).filter((p) => !!p);
     const comparison = await answerFor(env, ones, query);
-    return comparison.compared.length ? { ...found, summary: comparison.summary, comparison } : undefined;
+    return comparison.compared.length || comparison.cannot.length
+      ? { ...found, summary: comparison.summary, comparison }
+      : undefined;
   }
   if (!place || place.id === "us" || !compares(query)) return;
   // Nobody can rank tap water by its violations: a system that didn't test has none.

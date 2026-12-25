@@ -126,6 +126,7 @@ jobs:
           npm run check:pace
           npm run check:stories
           npm run check:text
+          npm run check:openings
 
   mcp:
     name: MCP with sample data

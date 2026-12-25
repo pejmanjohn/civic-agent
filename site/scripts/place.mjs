@@ -38,8 +38,17 @@ export async function page(id, template, near = NOWHERE) {
 
 const kinds = "CASE p.kind WHEN 'state' THEN 0 WHEN 'city' THEN 1 WHEN 'county' THEN 1 WHEN 'town' THEN 2 ELSE 3 END";
 const STATES = new Map(db.prepare("SELECT id, lower(name) AS name FROM places WHERE kind = 'state'").all().flatMap((s) => [[s.name, s.id], [s.id, s.id]]));
+/** What the Worker says beside a ZIP code, through the same code. */
+export async function zipCode(typed) {
+  const { zipAreas, zipIn } = await import('../../mcp/src/zips.ts'), code = /^\s*\d/.test(typed) ? zipIn(typed) : undefined;
+  if (!code) return {};
+  const { places, ...area } = await zipAreas({ prepare: (text) => ({ bind: (...values) => ({ all: async () => ({ results: db.prepare(text).all(...values) }) }) }) }, code);
+  return { zip: area };
+}
 /** Like the Worker's /find, only plainer: names that begin with what was typed, larger places first. The state can follow with or without a comma. */
 export function find(typed) {
+  const zip = /^\s*(\d{5})(?:-\d{4})?\s*$/.exec(typed)?.[1];
+  if (zip) return db.prepare('SELECT p.id, p.name, p.kind, p.county FROM zips z JOIN places p ON p.pk = z.place WHERE z.zip = ? AND (z.n = 0 OR NOT z.alone) ORDER BY z.n LIMIT 12').all(zip);
   const words = typed.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/);
   let st, name = words.join(' ');
   for (const n of [3, 2, 1]) { const end = words.slice(-n).join(' '); if (words.length > n && STATES.has(end)) { st = STATES.get(end); name = words.slice(0, -n).join(' '); break; } }

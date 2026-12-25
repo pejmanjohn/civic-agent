@@ -3,6 +3,7 @@ ABQ	nm/albuquerque
 AISD	tx/schools/austin
 Albuquerque NM	nm/albuquerque
 America	us
+Anaconda	mt/anaconda-deer-lodge
 Anchorage AK	ak/anchorage
 ATL	ga/atlanta
 Atlanta GA	ga/atlanta
@@ -17,6 +18,7 @@ Beantown	ma/boston
 Bellevue schools	wa/schools/bellevue
 Bellevue SD	wa/schools/bellevue
 Bham WA	wa/bellingham
+Bibb County GA	ga/macon-bibb
 Big D	tx/dallas
 Block Island	ri/new-shoreham-town
 Boise City	id/boise
@@ -25,6 +27,8 @@ Boston MA	ma/boston
 Bronx	ny/new-york
 Bronx County	ny/new-york
 Brooklyn	ny/new-york
+Butte	mt/butte-silver-bow
+Butte MT	mt/butte-silver-bow
 Cbus	oh/columbus
 Central Puget Sound Regional Transit Authority	wa/districts/sound-transit
 Charlotte NC	nc/charlotte
@@ -53,7 +57,9 @@ Cook County IL	il/cook-county
 County of LA	ca/los-angeles-county
 CPS Chicago	il/schools/chicago
 Crescent City	la/new-orleans
+Cusseta	ga/cusseta-chattahoochee-county
 D C	dc
+Dade County	fl/miami-dade-county
 Dade County FL	fl/miami-dade-county
 Dallas ISD	tx/schools/dallas
 Dallas schools	tx/schools/dallas
@@ -78,9 +84,12 @@ Ft Worth	tx/fort-worth
 gov Ferguson	wa
 governor Ferguson	wa
 H Town	tx/houston
+Haines	ak/haines-borough
 Harris County TX	tx/harris-county
+Helena AR	ar/helena-west-helena
 HISD	tx/schools/houston
 Honolulu HI	hi/honolulu
+Houma	la/terrebonne
 Houston ISD	tx/schools/houston
 Houston schools	tx/schools/houston
 Houston TX	tx/houston
@@ -90,6 +99,7 @@ Jackson Hole	wy/jackson
 Jacksonville FL	fl/jacksonville
 Jax	fl/jacksonville
 JCPS	ky/schools/jefferson-county
+Jersey	nj
 Kansas City KS	ks/kansas-city
 Kansas City MO	mo/kansas-city
 KC	ks/kansas-city
@@ -116,6 +126,7 @@ Louisiana State	la
 Louisville KY	ky/louisville
 Louisville Metro	ky/louisville
 LWSD	wa/schools/lake-washington
+Macon	ga/macon-bibb
 Madison WI	wi/madison
 Manhattan	ny/new-york
 Mat Su	ak/matanuska-susitna-borough
@@ -156,6 +167,7 @@ Orange County CA	ca/orange-county
 our country	us
 P G County	md/prince-georges-county
 PDX	or/portland
+Petersburg AK	ak/petersburg-borough
 PG County	md/prince-georges-county
 PGCPS	md/prince-georges-county
 PGH	pa/pittsburgh
@@ -223,8 +235,10 @@ Seattle WA	wa/seattle
 SF	ca/san-francisco
 SF Unified	ca/schools/san-francisco
 SFUSD	ca/schools/san-francisco
+Silver Bow County	mt/butte-silver-bow
 Sin City	nv/las-vegas
 SJ CA	ca/san-jose
+Skagway	ak/skagway-borough
 SLC	ut/salt-lake-city
 Sound Transit	wa/districts/sound-transit
 Space City	tx/houston
@@ -263,6 +277,7 @@ Tri Cities	wa/richland
 Tri Cities WA	wa/kennewick
 Tri Cities WA	wa/pasco
 Tri Cities WA	wa/richland
+Tribune KS	ks/greeley-county
 TriCities	wa/kennewick
 TriCities	wa/pasco
 TriCities	wa/richland
@@ -293,4 +308,5 @@ Windy City	il/chicago
 Winston Salem	nc/winston-salem
 Yakima schools	wa/schools/yakima
 Yakima SD	wa/schools/yakima
+Yakutat	ak/yakutat-borough
 Ybor City	fl/tampa

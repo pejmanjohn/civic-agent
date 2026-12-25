@@ -1,6 +1,6 @@
-import { UserError } from "./figures";
-import type { Read, Filter, plan } from "./plan";
-import { vendorSuggestions } from "./suggestions";
+import { UserError } from "./figures.ts";
+import type { Read, Filter, plan } from "./plan.ts";
+import { vendorSuggestions } from "./suggestions.ts";
 
 const paymentHelp =
   "Filter payments by vendor (=, IN or selective LIKE), or by agency_code and fiscal_year (16,000 rows maximum). Use payments_by_agency or payments_by_category for broader queries. For both together try SELECT period,category,value FROM figures WHERE measure_id='state_payments_agency_category' AND period IN ('FY2020','FY2026').";

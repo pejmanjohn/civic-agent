@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -15,6 +16,7 @@ from decimal import Decimal
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
+from threading import Lock
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
@@ -52,7 +54,7 @@ def check(result: Result) -> dict:
     with tempfile.TemporaryDirectory() as folder:
         with ThreadPoolExecutor(4) as pool:
             hosts = _hosts_of(registry.place(s.place))
-            opened = dict(zip(docs, pool.map(lambda d: _open(d, Path(folder), hosts), docs.values())))
+            opened = dict(zip(docs, pool.map(_gently(docs.values(), lambda d: _open(d, Path(folder), hosts)), docs.values())))
         paths = {}
         for name, (path, level, says, do) in opened.items():
             evidence["documents"][name] = says or "Opened. The fingerprint matches."
@@ -81,10 +83,10 @@ def check(result: Result) -> dict:
                 loose = NOT_FINAL.search(evidence["lines"][n])
                 if loose and finals.get((want.place, want.measure, want.category, want.period)) == "final":
                     say("look", "status", want.line, f"The document calls this row \"{loose[0]}\", and the figure says final.", "Use the status provisional, unless the publisher has since closed that year.")
-        tables, slack = {}, {}
+        tables, slack, missed = {}, {}, {}
         for spec in _replays(s.proof):
             if spec.get("doc") in paths:
-                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say)
+                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say, missed)
                 if held is not None:
                     # Each table is compared by itself and keeps its own rounding, so a second one can't replace or loosen the first.
                     name = str(spec["doc"]) if str(spec["doc"]) not in tables else f"{spec['doc']}, table {len(tables) + 1}"
@@ -93,10 +95,12 @@ def check(result: Result) -> dict:
                 say("fix", "replay", '"replay"', f'"replay" names the document "{spec.get("doc")}", which isn\'t in this file.', "Use the id of a document in this file.")
         if tables:
             _compare(tables, slack, result, say, evidence)
+            _say_missing(missed, tables, result, say)
             alone = result.figures - evidence["replayed"] - len(result.wants)
             if alone > result.figures / 20 and not s.id.startswith("us/"):
                 say("look", "replay-some", '"replay"', f"\"replay\" compared {evidence['replayed']:,} of {result.figures:,} figures. Only their totals and the printed ones listed here speak for the rest.",
                     "Add the rest to replay.")
+        _unproven(result, evidence, say)
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
             _entries(s, paths, say, evidence["entries"])
             _votes(s, paths, say, evidence["entries"])
@@ -124,6 +128,30 @@ class _Sayer:
         for said in self.count.values():
             if len(said) > 8:
                 said[0].says += f" ({len(said) - 8:,} more like this.)"
+
+
+MANY = 100
+
+
+def _gently(docs, open_one, pause=1.0):
+    """The House and the Senate turn everybody at an address away for a while after a few hundred quick requests. A folder
+    with that many documents on one website asks for them one at a time, and stops asking at the first refusal."""
+    gates = {host: Lock() for host, n in Counter(_host(d["url"]) for d in docs).items() if n > MANY}
+    refused = set()
+
+    def opened(doc):
+        host, kept = _host(doc["url"]), source.kept_document(doc)
+        if host not in gates or kept and kept.is_file():
+            return open_one(doc)
+        with gates[host]:
+            if host in refused:
+                return None, "look", f"{COULD_NOT}. {host} asked us to stop for now", "Run this again in an hour. What was opened is kept."
+            time.sleep(pause)
+            found = open_one(doc)
+            if found[0] is None and re.search(r"error (?:403|429)", found[2]):
+                refused.add(host)
+            return found
+    return opened
 
 
 def _open(doc, folder, hosts=()):
@@ -260,7 +288,7 @@ def _kind(want, words, s, say):
         passed = any(d.get("id") == want.doc and d.get("approved_by") for d in s.proof["documents"])
         words = {"proposed": "a proposal", "approved": "an approved budget", "happened": "what really happened"}
         say("look" if passed else "fix", "kind", want.line, f"{want.printed} is in a column for {words[kinds.pop()]}, and the figure is labeled as {words[meant]}.",
-            "Read the right column, or change the measure's basis. If lawmakers passed the proposal unchanged, add \"approved_by\" to the document.")
+            "Read the right column, or change the measure's basis. If the proposal was passed unchanged, add \"approved_by\" to the document.")
 
 
 def _loose(value):
@@ -636,11 +664,18 @@ def _say_misnamed(matched, by_hand, say):
                 + ", ".join(f'"{cell}" to {place}' + f", and that names {names}" * bool(names) for cell, place, names in rows[:3]) + ".", "Look at each of these.")
 
 
+def joined(row: dict, columns: str) -> str:
+    """What stands in a column, or in several: "County + Code" is both, with a bar between them."""
+    if columns in row or " + " not in columns:
+        return str(row.get(columns, "")).strip()
+    return "|".join(str(row.get(c, "")).strip() for c in columns.split(" + "))
+
+
 def _plain(name):
     return re.sub(r"^(city|town|village|county) of ", "", " ".join(re.sub(r"[^\w ]", " ", str(name).lower()).split()))
 
 
-def _replay(spec, path, folder, result, say):
+def _replay(spec, path, folder, result, say, missed):
     """What the official table says, by place, measure, category and period, or None when it can't be read."""
     s = result.source
     line = '"replay"'
@@ -656,32 +691,32 @@ def _replay(spec, path, folder, result, say):
             say("fix", "replay", line, '"times" in "replay" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
             return
         ids = _ids(spec, s)
-        theirs, unknown, rows = {}, set(), 0
+        theirs, rows = {}, 0
         labels, matched = {}, []
         sorts, named = spec.get("category_column"), spec.get("categories")
         for row in documents.table(path, spec):
             if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
                 continue
             if not rows:
-                missing = [c for c in [spec["id_column"], *([sorts] if sorts else []), *columns.values()] if c not in row]
+                missing = [c for c in [*([spec["id_column"]] if spec["id_column"] in row else spec["id_column"].split(" + ")), *([sorts] if sorts else []), *columns.values()] if c not in row]
                 if missing:
                     raise documents.NotThere(f"The official file has no column called {', '.join(missing)}. It has: {', '.join(sorted(k for k in row if k)[:12])}")
             rows += 1
             sort = str(row[sorts]).strip() if sorts else ""
             if named is not None and sort not in named:
                 continue
-            said = str(row.get(spec["id_column"], "")).strip()
-            if not said:
+            said = joined(row, spec["id_column"])
+            if not said.strip("|"):
                 continue
             place = ids.get(_plain(said) if spec.get("matches") == "name" else said) or ids.get(said)
             label = _squeeze(" ".join(v for k, v in row.items() if k and str(v).strip() != said and re.search("[A-Za-z]", str(v))))
             labels.setdefault(label, {})[said] = place
             if place not in (None, "us"):
                 matched.append((registry.place(place), row))
-            if not place:
-                unknown.add(said)
-                continue
             period = spec.get("period") or str(spec.get("period_as", "{}")).replace("{}", str(row.get(spec.get("period_column", ""), "")).strip())
+            if not place:
+                _missed(missed, period, said, row, {target.partition("/")[0]: _loose(row.get(column, "")) for target, column in columns.items() if "/" not in target and not sorts}, times)
+                continue
             for target, column in columns.items():
                 value = _loose(row.get(column, ""))
                 if value is None:
@@ -704,10 +739,69 @@ def _replay(spec, path, folder, result, say):
             + ", ".join(f"{label[:60]} ({', '.join(sorted(held)[:3])}{', …' * (len(held) > 3)})" for label, held in twice[:6]) + ".", "Make sure each is matched to the right government. If you can't tell, leave it out.")
     if not s.id.startswith("us/"):
         _say_misnamed(matched, bool(spec.get("places")), say)
-    if unknown:
-        say("look", "replay-unknown", line, f"{len(unknown):,} names in the official file match no government here, such as {sorted(unknown)[0][:60]!r}.",
-            'Match them in "places", or say in "leaves_out" that they are missing.')
     return theirs
+
+
+def _unproven(result, evidence, say):
+    """A record may leave out printed totals when replay reads every figure. When it turns out that it didn't, whatever the reason, the totals are needed after all."""
+    s, left = result.source, result.figures - evidence["replayed"]
+    totals = {(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in result.wants if w.kind == "total"}
+    if left <= 0 or result.older or not s.proof or len(totals) >= min(2, result.figures) or all(m.get("unit") in records.CANNOT_ADD for m in s.measures.values()):
+        return
+    say("fix", "totals", '"totals"', f"{left:,} figure{'s were' if left != 1 else ' was'}n't found in any table that \"replay\" reads, so nothing but totals speaks for them, and there {'is 1' if len(totals) == 1 else f'are {len(totals)}'}.",
+        "Add two totals the document prints, or make replay read these figures, too.")
+
+
+ADDED_UP = re.compile(r"\b(?:sub)?totals?\b|\bstate-?wide\b|\baverages?\b|\bgrand\b|\ball (?:counties|cities|districts|schools)\b", re.I)
+FIRST_IS = re.compile(r"\b(?:first|most|largest|biggest|highest|top|leads?|more than any|ahead of|second)\b", re.I)
+
+
+def shown_name(text, most=80) -> str:
+    """A name from somebody else's file, for an agent to read: only what names are written with, on one line, and never an order."""
+    plain = unicodedata.normalize("NFKC", HIDDEN.sub("", str(text)))
+    plain = " ".join("".join(c if c.isalnum() or c in " .,'&()-/#" else " " for c in plain).split())[:most]
+    return "(a name that reads like an order)" if gives_orders(plain) else plain
+
+
+def _missed(missed, period, said, row, values, times):
+    """Remember a name that no place here has, with its own numbers."""
+    names = [" ".join(str(v).split()) for k, v in row.items() if k and re.search("[A-Za-z]{3}", str(v))]
+    name = said if re.search("[A-Za-z]{3}", said) else max(names, key=len, default=said)
+    held = missed.setdefault(period, {}).setdefault(said, [shown_name(name), {}, any(map(ADDED_UP.search, [said, *names]))])
+    for measure, value in values.items():
+        if value is not None and value.is_finite():
+            held[1][measure] = held[1].get(measure, Decimal(0)) + value * times
+
+
+def _say_missing(missed, tables, result, say):
+    """How much isn't here, and the largest of it by name. "Such as some lighting districts" hides a fire department with a billion dollars."""
+    s, known = result.source, {k[3] for held in tables.values() for k in held}
+    if not any(missed.values()):
+        return
+    period = max((p for p, names in missed.items() if names), key=lambda p: (p in known, p))
+    names = {said: held for said, held in missed[period].items() if not held[2]}
+    if not names:
+        return
+    measure = next((m for m, about in s.measures.items() if about.get("unit") not in records.CANNOT_ADD and any(m in held[1] for held in names.values())), None)
+    says = f"{len(names):,} name{'s' * (len(names) != 1)} in the official file match{'es' * (len(names) == 1)} no place here" + f" for {shown_name(period, 20)}" * (len(missed) > 1)
+    if measure is None:
+        say("look", "replay-unknown", '"replay"', f"{says}, such as \"{sorted(held[0] for held in names.values())[0][:60]}\".", 'Match them in "places", or say in "leaves_out" what is missing.')
+        return
+    about = s.measures[measure]
+    show = lambda value: _big(float(value), about.get("unit", ""))
+    largest, held = max(names.items(), key=lambda item: item[1][1].get(measure, Decimal(0)))
+    most = held[1].get(measure, Decimal(0))
+    say("look", "replay-unknown", '"replay"', f"{says}. Together: {show(sum(h[1].get(measure, Decimal(0)) for h in names.values()))}, {str(about.get('label', measure)).rstrip('.')}. "
+        f"The largest: \"{held[0][:80]}\", {show(most)}.", 'Match it, or name it in "leaves_out" with its number. Small names hide a big one.')
+    answers = str((s.meta.get("headline") or {}).get("answers") or "")
+    ours = max((v for table in tables.values() for k, v in table.items() if k[1] == measure and not k[2] and k[3] == period), default=Decimal(0))
+    if most > ours > 0 and FIRST_IS.search(answers):
+        say("look", "headline-first", '"replay"', f"The headline says who comes first, and \"{held[0][:80]}\" has more, {show(most)}. It isn't in this record.", "Say in the headline what the order leaves out, or choose another headline.")
+
+
+def _big(value, unit):
+    from engine import show          # show reads the national files through this module's neighbors.
+    return show.big(value, unit)
 
 
 def _compare(tables, slack, result, say, evidence):
@@ -807,7 +901,7 @@ def _seat(row, text, say, seen):
     words, plain = entries.name_words(row["text"]), _whole(text).split()
     if words in (["vacant"], ["empty"]):
         about = "" if entries.page(row["where"]) else row["where"]
-        found = any(re.match("vacan|empty|unfilled", w) for w in plain) and (not about or _has(about, " ".join(plain)))
+        found = any(re.match("vacan|empty|unfilled|resign|deceased|former", w) for w in plain) and (not about or _has(about, " ".join(plain)))
     else:
         near = (plain[max(0, n - 8):n + 9] for n, w in enumerate(plain) if words and w == words[-1])
         found = any(set(words) <= set(around) for around in near)
@@ -862,14 +956,15 @@ def _item(row, text, path, say, seen):
 
 
 MEMBER = re.compile(r"[A-Z]\d{6}|S\d{3}")      # The numbers the House and the Senate use for people.
-CAST = {"yea": "yes", "aye": "yes", "yes": "yes", "nay": "no", "no": "no", "present": "present", "not voting": "absent"}
+CAST = {"yea": "yes", "aye": "yes", "yes": "yes", "nay": "no", "no": "no", "present": "present", "not voting": "absent", "guilty": "yes", "not guilty": "no",
+        "present, giving live pair": "present"}
 
 
 def _votes(s, paths, say, seen):
     """Read every member's vote again in the official list, by their number."""
     held = {}
     for row in source.votes(s.folder):
-        held.setdefault(row["entry"], {})[row["member"]] = row["vote"]
+        held.setdefault(row["entry"], {}).update(dict.fromkeys(row["members"].split(), row["vote"]))
     for entry in s.entries:
         ours, path = held.get(entry["id"]), paths.get(entry["doc"])
         if not ours or not path:

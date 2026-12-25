@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { UserError } from "./figures";
-import { pages, vendorPaths } from "./routes";
-import { dictionary, plan, tokenize } from "./plan";
-import { Budget, exact, unquote } from "./slices";
-import { suggestions } from "./suggestions";
-import { invalidPeriod, sqlConflict } from "./comparability";
-export { dictionary } from "./plan";
+import { UserError } from "./figures.ts";
+import { pages, vendorPaths } from "./routes.ts";
+import { dictionary, plan, tokenize } from "./plan.ts";
+import { Budget, exact, unquote } from "./slices.ts";
+import { suggestions } from "./suggestions.ts";
+import { invalidPeriod, sqlConflict } from "./comparability.ts";
+export { dictionary } from "./plan.ts";
 export const queryInput = z.strictObject({
   state: z
     .string()
