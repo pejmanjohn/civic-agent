@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, online, privacy, read, registry, send, source
+from engine import check, github, online, privacy, read, registry, send, source
 from extract import clean
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
@@ -102,6 +102,12 @@ def said_no(args, text):
     fixes = re.findall(r"(?m)^\d+\. (.+)\n   (.+)$", text.partition("\nTO FIX\n")[2].partition("\nWORTH A LOOK")[0])
     lines = [f"{where}: {says}" for where, says in fixes[:3]] or [line for line in text.splitlines() if line.strip()][-1:]
     return Refusal("online" if "--online" in args else "invalid", lines + [f"And {len(fixes) - 3} more."] * (len(fixes) > 3))
+
+
+def released(folder):
+    """A national record's large table is in this project's own GitHub release, and the check has already compared its fingerprint."""
+    files = source.read(folder, figures=False).meta.get("files") or {}
+    return folder.parts[1] == "us" and str(files.get("url", "")).startswith(f"https://github.com/{github.REPO}/releases/download/")
 
 
 def civic(*args):
@@ -208,7 +214,7 @@ def review(event, names, result):
                 raise Refusal("restricted")
     for folder in folders:
         result["sources"].append(card(folder))
-        if (folder / "extract.py").exists() and not any((folder / table).is_file() for table in TABLES):
+        if (folder / "extract.py").exists() and not any((folder / table).is_file() for table in TABLES) and not released(folder):
             raise Refusal("tables")
     if privacy.text_problem(event["pull_request"].get("title") or ""):
         for item in result["sources"]:
