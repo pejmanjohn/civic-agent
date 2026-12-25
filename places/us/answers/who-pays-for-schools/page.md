@@ -6,7 +6,7 @@ Local money is mostly property tax. New Hampshire's state government pays {nh_st
 
 [chart: main]
 
-But "the state pays" can fool you. Most of the money in Vermont's school fund is property tax too. It goes to the whole state's schools instead of staying in one town.
+But "the state pays" can fool you. In Vermont, more than half of that money is property tax too. It goes into one fund for the whole state's schools instead of staying in town.
 
 Across the country it's close to even. States pay {us_state}, local money pays {us_local} and the federal government pays {us_federal}.
 
@@ -19,16 +19,14 @@ Key: hartford
 
 [chart: towns]
 
-Lebanon's schools got $34 million from local property tax. Hartford's got none. Hartford's local money is mostly from other districts that send students there.
+Lebanon's schools got $34 million from local property tax. Hartford's got none. People in Hartford still pay a school property tax. It goes to the state first, so it counts as state money.
 
 ## So where does the property tax go?
 Contents: Follow the property tax
 
-People on both sides of the river pay property tax for schools.
-
 **In Vermont,** the state sets the tax and puts it in one fund, along with some sales tax and other money. That fund pays every district.
 
-**In New Hampshire,** most of the tax is set town by town, and pays for that town's own schools. The state sets a school property tax too, but each town collects it and spends it on its own schools.
+**In New Hampshire,** most of the tax is set town by town, and pays for that town's own schools. The state sets one part of that tax, but that money stays in town too.
 
 ## How did two neighbors end up so far apart?
 Contents: How it happened
@@ -46,12 +44,12 @@ Key: id_spent
 
 [chart: spending]
 
-New York's state government pays {ny_state}, and its schools spend the most, {ny_spent}. None of this tells you which schools are better.
+New York's state government pays {ny_state}, and its schools spend the most, {ny_spent}. None of this says whether schools are better when the state pays. We compared money, not results.
 
-## How much of my own tax bill goes to schools?
-Contents: Your tax bill
+## What can't you tell me yet?
+Contents: What we can't tell you
 
-We can't tell you yet. For most places nobody has added those numbers here. Your school district's budget says how much it collects in local tax, and [you can help add it](/build).
+How much of your own tax bill goes to schools, what renters pay through their rent, or whether you'd pay more across the river. Your school district's budget says how much it collects in local tax. [You can help add yours](/build).
 
 ---
 
@@ -64,8 +62,7 @@ We can't tell you yet. For most places nobody has added those numbers here. Your
 - The two courts gave different reasons in 1997. Vermont's said children weren't getting an equal chance. New Hampshire's said the tax fell unevenly on towns, though paying for schools was the state's duty.
 - The federal share, {us_federal}, was {federal_before} five years earlier. Part of the rise was one-time money for the pandemic, which was running out.
 - Local money also includes fees, and what other districts pay to send their students. That is most of Hartford's local share.
-- A typical district is the one in the middle. In half of the state's districts the state pays more, and in half it pays less.
-- Vermont's fund took in $2.06 billion in the year ending June 2024. $1.30 billion of that was property tax, after credits that lower some homeowners' bills.
+- Vermont's fund took in $2.06 billion in the year ending June 2024. $1.30 billion of that was property tax, after credits that lower some homeowners' bills. That is more than half of the $2.30 billion the Census Bureau says the state paid for schools that year.
 
 ## What we couldn't find
 
@@ -76,7 +73,7 @@ We can't tell you yet. For most places nobody has added those numbers here. Your
 
 - Charter schools that a district doesn't run, and private schools.
 - What Texas districts send back. Some have to give the state part of their local taxes, which it shares with other districts. We count that money as local where it was raised.
-- 18 Georgia districts whose local money the Census Bureau had to estimate. In Texas, Arkansas and South Carolina it estimated a small part of the state's money, for teachers' benefits. Your district's line says so.
+- 18 Georgia districts whose local money the Census Bureau had to estimate. In Texas, Arkansas and South Carolina it estimated a small part of the state's money, for teachers' benefits.
 - Who really bears a tax in the end, such as renters or customers of a shop that pays property tax.
 
 ## Sources
@@ -131,6 +128,7 @@ We can't tell you yet. For most places nobody has added those numbers here. Your
 - $363 million
 - $2.06 billion
 - $1.30 billion
+- $2.30 billion
 - 18 Georgia
 - 2022-23
 - nearly 90%

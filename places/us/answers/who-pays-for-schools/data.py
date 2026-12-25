@@ -5,28 +5,24 @@ from engine.answers import AnswerError, Chart, Database, PageData, Places, Point
 MONEY = "us/spending-schools"
 NOW, BEFORE = "2023-24", "2018-19"
 HARTFORD, LEBANON = "vt/schools/hartford", "nh/schools/lebanon"
-FEWEST = 10          # a state with fewer districts has no middle to speak of
-SMALLEST = 100_000   # dollars. Below this it is an office and not a school system
+SMALLEST = 100_000  # dollars. Below this it is an office and not a school system
 
 # A city, county or state that runs more than one school system holds each under a category, so add them up.
 SHARES = """
     WITH paid AS MATERIALIZED (
         SELECT l.pk, l.id, l.kind, l.state, l.period, SUM(l.value) AS l, SUM(s.value) AS s, SUM(d.value) AS d, SUM(l.value + s.value + d.value) AS total,
-               SUM(l.status = 'estimated' OR d.status = 'estimated') AS estimated, MAX(s.status = 'estimated') AS state_estimated
+               SUM(l.status = 'estimated' OR d.status = 'estimated') AS estimated
         FROM f l JOIN f s ON s.pk = l.pk AND s.measure = 'spending-schools/state' AND s.category = l.category AND s.period = l.period
         JOIN f d ON d.pk = l.pk AND d.measure = 'spending-schools/federal' AND d.category = l.category AND d.period = l.period
         WHERE l.measure = 'spending-schools/local' AND l.active = 1 AND (l.kind <> 'state' OR l.category = '' OR l.id = 'dc')
         GROUP BY l.pk, l.period
     ), share AS (SELECT *, 100.0 * l / total AS local, 100.0 * s / total AS from_state, 100.0 * d / total AS federal FROM paid WHERE total > 0)"""
 STATES = SHARES + ", st AS (SELECT * FROM share WHERE kind = 'state' AND id NOT IN ('dc', 'pr'))"
-DISTRICTS = SHARES + f""", ds AS (
-        SELECT * FROM share WHERE kind NOT IN ('state', 'country') AND period = '{NOW}' AND total >= {SMALLEST} AND estimated = 0
-          AND pk IN (SELECT pk FROM f WHERE measure = 'services-schools/students' AND value > 0)
-    ), o AS (
-        SELECT state, from_state, ROW_NUMBER() OVER (PARTITION BY state ORDER BY from_state) AS n, COUNT(*) OVER (PARTITION BY state) AS size FROM ds
-    ), m AS (
-        SELECT state, MAX(size) AS districts, AVG(CASE WHEN n IN ((size + 1) / 2, (size + 2) / 2) THEN from_state END) AS middle FROM o GROUP BY state
-    )"""
+# The state's money can hold a small estimate, 7% of a district's money at most, for teachers' benefits. The page says so.
+DISTRICTS = SHARES + f"""
+    SELECT id, state, local, from_state, federal FROM share
+    WHERE kind NOT IN ('state', 'country') AND period = '{NOW}' AND total >= {SMALLEST} AND estimated = 0
+      AND pk IN (SELECT pk FROM f WHERE measure = 'services-schools/students' AND value > 0) ORDER BY id"""
 SPENT = f"SELECT value FROM f WHERE id = ? AND measure = 'spending-schools/current' AND category = '' AND period = '{NOW}'"
 SPECIAL = {"dc": "Washington, D.C. isn't part of a state. The city pays **{local}** of its school money, and the federal government pays {federal}.",
            "pr": "In Puerto Rico, the federal government pays **{federal}** of the schools' money. Puerto Rico's own government pays {from_state}."}
@@ -45,11 +41,7 @@ def say(r) -> str:
     line = two_biggest(r)
     line = line[0].upper() + line[1:]
     if r["state"] == "tx" and r["local"] > 50:
-        line += " Some Texas districts have to send part of their local taxes to the state. That part still counts as local here."
-    if (r["districts"] or 0) >= FEWEST:
-        line += f" In a typical {r['state_name']} district, the state pays {{middle}}."
-    if r["state_estimated"]:
-        line += " A small part of the state's money is the Census Bureau's estimate."
+        line += " Some Texas districts have to pass part of that to the state, to share with other districts."
     return line
 
 
@@ -110,20 +102,15 @@ def build(db: Database) -> PageData:
                           x={"label": "Share of school money from the state", "unit": "percent"}, noun="State", measure="Spent on each student"),
     }
 
-    spec = {name: dict(unit="percent", period=NOW, source_id=MONEY) for name in ("local", "from_state", "federal", "middle", "nation")}
+    spec = {name: dict(unit="percent", period=NOW, source_id=MONEY) for name in ("local", "from_state", "federal")}
     nation = figures["us_state"].value
 
     def say_state(r):
         return SPECIAL.get(r["id"]) or f"In {r['name']}, {two_biggest(r)} Across the country, states pay {{nation}}."
 
     rows = [
-        *db.place_rows(DISTRICTS + " SELECT ds.id, ds.state, ds.local, ds.from_state, ds.federal, ds.state_estimated, m.middle, m.districts, p.name AS state_name FROM ds "
-                       "JOIN m ON m.state = ds.state JOIN places p ON p.id = ds.state ORDER BY ds.id", say=say, **spec_for(spec, "nation")),
+        *db.place_rows(DISTRICTS, say=say, **spec),
         *db.place_rows(SHARES + " SELECT share.id, p.name, share.local, share.from_state, share.federal, ? AS nation FROM share JOIN places p ON p.pk = share.pk "
-                       f"WHERE share.kind = 'state' AND share.period = '{NOW}' ORDER BY share.id", nation, say=say_state, **spec_for(spec, "middle")),
+                       f"WHERE share.kind = 'state' AND share.period = '{NOW}' ORDER BY share.id", nation, say=say_state, nation=spec["local"], **spec),
     ]
     return PageData("schools", figures, charts, {"school-payers": Places("Who pays for the schools in {place}?", "", "oh/schools/columbus-city", {}, rows)})
-
-
-def spec_for(spec, without):
-    return {name: what for name, what in spec.items() if name != without}
