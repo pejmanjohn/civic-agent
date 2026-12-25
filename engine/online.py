@@ -94,14 +94,11 @@ def check(result: Result) -> dict:
         if tables:
             _compare(tables, slack, result, say, evidence)
             _say_missing(missed, tables, result, say)
-            totals = {(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in result.wants if w.kind == "total"}
-            if evidence["uncovered"] and len(totals) < 2 and any(m.get("unit") not in records.CANNOT_ADD for m in s.measures.values()):
-                say("fix", "totals", '"totals"', f"{evidence['uncovered']:,} figure{'s are' if evidence['uncovered'] != 1 else ' is'}n't in any table that \"replay\" reads, so nothing but totals speaks for them, and there {'is 1' if len(totals) == 1 else f'are {len(totals)}'}.",
-                    "Add two totals the document prints, or make replay read these figures, too.")
             alone = result.figures - evidence["replayed"] - len(result.wants)
             if alone > result.figures / 20 and not s.id.startswith("us/"):
                 say("look", "replay-some", '"replay"', f"\"replay\" compared {evidence['replayed']:,} of {result.figures:,} figures. Only their totals and the printed ones listed here speak for the rest.",
                     "Add the rest to replay.")
+        _unproven(result, evidence, say)
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
             _entries(s, paths, say, evidence["entries"])
             _votes(s, paths, say, evidence["entries"])
@@ -712,14 +709,31 @@ def _replay(spec, path, folder, result, say, missed):
     return theirs
 
 
+def _unproven(result, evidence, say):
+    """A record may leave out printed totals when replay reads every figure. When it turns out that it didn't, whatever the reason, the totals are needed after all."""
+    s, left = result.source, result.figures - evidence["replayed"]
+    totals = {(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in result.wants if w.kind == "total"}
+    if left <= 0 or result.older or not s.proof or len(totals) >= min(2, result.figures) or all(m.get("unit") in records.CANNOT_ADD for m in s.measures.values()):
+        return
+    say("fix", "totals", '"totals"', f"{left:,} figure{'s were' if left != 1 else ' was'}n't found in any table that \"replay\" reads, so nothing but totals speaks for them, and there {'is 1' if len(totals) == 1 else f'are {len(totals)}'}.",
+        "Add two totals the document prints, or make replay read these figures, too.")
+
+
 ADDED_UP = re.compile(r"\b(?:sub)?totals?\b|\bstate-?wide\b|\baverages?\b|\bgrand\b|\ball (?:counties|cities|districts|schools)\b", re.I)
 FIRST_IS = re.compile(r"\b(?:first|most|largest|biggest|highest|top|leads?|more than any|ahead of|second)\b", re.I)
+
+
+def _shown_name(text) -> str:
+    """A name from somebody else's file, for an agent to read: one line, no sign that can't be seen, and never an order."""
+    plain = " ".join("".join(c if unicodedata.category(c)[0] != "C" else " " for c in HIDDEN.sub("", str(text))).split())[:80]
+    return "(a name that reads like an order)" if gives_orders(plain) else plain
 
 
 def _missed(missed, period, said, row, values, times):
     """Remember a name that no place here has, with its own numbers."""
     names = [" ".join(str(v).split()) for k, v in row.items() if k and re.search("[A-Za-z]{3}", str(v))]
-    held = missed.setdefault(period, {}).setdefault(said, [said if re.search("[A-Za-z]{3}", said) else max(names, key=len, default=said), {}, any(map(ADDED_UP.search, [said, *names]))])
+    name = said if re.search("[A-Za-z]{3}", said) else max(names, key=len, default=said)
+    held = missed.setdefault(period, {}).setdefault(said, [_shown_name(name), {}, any(map(ADDED_UP.search, [said, *names]))])
     for measure, value in values.items():
         if value is not None and value.is_finite():
             held[1][measure] = held[1].get(measure, Decimal(0)) + value * times

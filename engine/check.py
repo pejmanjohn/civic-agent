@@ -893,8 +893,9 @@ class _Checker:
         """Does "replay" say how to read every figure here? Then each one is compared with the official file, which proves more than two totals do."""
         given = self.source.proof.get("replay") or []
         tables = [t for t in (given if isinstance(given, list) else [given]) if isinstance(t, dict) and isinstance(t.get("columns"), dict)]
-        reads = {(str(column).partition("/")[0], None if t.get("period_column") else str(t.get("period"))) for t in tables for column in t["columns"]}
-        return bool(reads) and all((m, None) in reads or (m, period) in reads for _, m, _, _, period in self.result.values)
+        reads = {(target.partition("/")[0], None if t.get("category_column") else target.partition("/")[2], None if t.get("period_column") else str(t.get("period")))
+                 for t in tables for target in map(str, t["columns"])}
+        return bool(reads) and all(any((m, c, p) in reads for c in (None, category) for p in (None, period)) for _, m, category, _, period in self.result.values)
 
     def _wants(self):
         path, found = self.folder / "proof.json", []
