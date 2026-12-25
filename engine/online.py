@@ -919,17 +919,23 @@ def settle(result, evidence):
 
 # What the report shows later
 
-def _mark(folder, *more):
-    """Exactly these numbers and their proof. What a person read stays read when only a title or a name in source.json changes."""
-    digest = hashlib.sha256(b"3" + source.source_id(folder).encode())
-    for name in (*more, "proof.json", "figures.csv", "figures.csv.gz", "entries.csv"):
+def _mark(folder):
+    """Exactly this record: its words, numbers and proof. Only the name of who added it can change without a new read."""
+    digest = hashlib.sha256(b"4" + source.source_id(folder).encode())
+    try:
+        meta = json.loads((folder / "source.json").read_text(encoding="utf-8"))
+        words = json.dumps({k: v for k, v in meta.items() if k != "added_by"}, sort_keys=True)
+    except (OSError, ValueError, AttributeError):
+        words = ""
+    digest.update(words.encode())
+    for name in ("proof.json", "figures.csv", "figures.csv.gz", "entries.csv", "notes.json", "corrections.csv"):
         path = folder / name
         digest.update(name.encode() + (path.read_bytes() if path.is_file() else b""))
     return digest.hexdigest()
 
 
 def _keep(result, evidence):
-    path = source.CACHE / "evidence" / (_mark(result.source.folder, "source.json") + ".json")
+    path = source.CACHE / "evidence" / (_mark(result.source.folder) + ".json")
     found = [f.__dict__ for f in result.findings if f.rule.startswith("online-")]
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -940,7 +946,7 @@ def _keep(result, evidence):
 
 def kept(result: Result) -> dict | None:
     """What the last online check of exactly these files found, or None."""
-    path = source.CACHE / "evidence" / (_mark(result.source.folder, "source.json") + ".json")
+    path = source.CACHE / "evidence" / (_mark(result.source.folder) + ".json")
     if not path.is_file():
         return None
     seen = json.loads(path.read_text(encoding="utf-8"))
