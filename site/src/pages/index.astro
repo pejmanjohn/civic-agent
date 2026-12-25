@@ -1,6 +1,7 @@
 ---
-/* The home page. The first screen, the reader's own state, the comparisons, how a record gets here, two lines to paste,
-   who added what, a finished example and the address for an AI. The words are from strategy/home-story.md. */
+/* The home page. The first screen, the reader's own state, two lines to paste, how a record gets here, the comparisons,
+   who added what, a finished example and the address for an AI. The lines come early, because nobody in a test of ten
+   scrolled as far as they were before. The words began in strategy/home-story.md. */
 import { mcpUrl } from '../../site.config.ts';
 import Compare from '../components/home/Compare.astro';
 import Finished from '../components/home/Finished.astro';
@@ -18,10 +19,9 @@ import Page from '../layouts/Page.astro';
   <main id="main" tabindex="-1">
   <First />
   <YourState />
-  <Compare />
-  <Story />
   <Help />
-
+  <Story />
+  <Compare />
   <Who />
   <Finished />
 

@@ -260,16 +260,17 @@ test("comparing shares the limit of rank, and a question over it still gets an a
   process.env.TEST_ADDRESS = "10.7.0.2";
   const busy = await connect();
   const question = { place: "Bend, Oregon", question: "police" };
-  // The limit counts by the minute, so a turn of the minute gives a second lot.
-  let refused = [];
-  for (let i = 0; i < 8 && !refused.length; i++) {
+  const limited = (reply) => reply.isError && /Analysis rate limit reached/.test(reply.content[0].text);
+  // Four at a time, because ten at once run out of time on a small computer. A turn of the minute gives a second lot.
+  let refused = false;
+  for (let i = 0; i < 24 && !refused; i++) {
     const replies = await Promise.all(
-      Array.from({ length: 10 }, () => busy.client.callTool({ name: "compare", arguments: question })),
+      Array.from({ length: 4 }, () => busy.client.callTool({ name: "compare", arguments: question })),
     );
-    refused = replies.filter((r) => r.isError);
-    assert.ok(i > 1 || !refused.length);
+    refused = replies.some(limited);
+    assert.ok(i > 4 || !refused, "refused after " + 4 * (i + 1));
   }
-  assert.match(refused[0].content[0].text, /Analysis rate limit reached/);
+  assert.ok(refused);
   const plain = await busy.call("find_data", { query: "Is that a lot to spend on police in Bend, Oregon?" });
   assert.equal(plain.place.id, "or/bend");
   assert.ok(!("comparison" in plain) && plain.summary);

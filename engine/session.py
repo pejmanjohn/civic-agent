@@ -38,7 +38,8 @@ BOT = "github-actions[bot]"
 DRAWN = re.compile(r"\./civic read (\d{1,9}|[a-z0-9-]+(?:/[a-z0-9-]+)+) --draw ([a-z0-9]{8,64})\s")
 
 # Measured on our own test agents in December 2026: 90 that read a record, and 4 that added one from the pasted line.
-ASK = ("Each record goes out under your GitHub name as soon as it is ready, and so does each one I check. It costs you only your own agent's usage, "
+ASK = ("Each record goes out as soon as it is ready, and so does each one I check. All of it stands under your GitHub name, and when it stops you get the whole list, "
+       "with how to take one back. It costs you only your own agent's usage, "
        "in our tests about 60,000 tokens to check a record and 250,000 to add one, and nothing here. Shall I go on until you stop me, for an hour, or for five records?",
        "Do you work for a city, county, school district or state, for a campaign, or for a company that sells to one? Any answer is fine. The reviewer will see it.")
 
@@ -144,6 +145,8 @@ def load() -> Run:
             if do == "failed":
                 run.failed.append(event)
                 run.in_a_row += 1
+        elif do == "withdrawn":
+            run.done = [d for d in run.done if d["id"] != event["id"] or d["what"] in ("read", "second look")]
         elif do == "asked":
             run.asked = event
             run.let_go += [event["instead"]] * bool(event.get("instead"))
@@ -653,11 +656,33 @@ def stop(why: str = "") -> str:
     note("stop", why=why)
     _tidy(load())
     lines = _shared(run)
-    rest = [why] * bool(why)
+    rest = _sent(run) + [why] * bool(why)
     rest += [f"Didn't work out: {'; '.join(f_['id'] + ', ' + f_['why'] for f_ in run.failed[-5:])}."] * bool(run.failed)
     rest += [f"Not finished, and kept here: {', '.join(unfinished)}."] * bool(unfinished)
     last.write_text("\n".join([*lines, "", *rest, "To go on another day: ./civic next --keep-going"]), encoding="utf-8")
     return last.read_text(encoding="utf-8")
+
+
+def _sent(run) -> list[str]:
+    """Everything that stands under the person's name, each with its own page, and how to undo it."""
+    urls = {d["url"]: d for d in run.done if d["what"] != "here"}
+    if not urls:
+        return []
+    is_check = lambda d: d["what"] in ("read", "second look")
+    lines = ["All of this stands under your GitHub name:"] + [f"  {'check of ' * is_check(d)}{d['id']}  {url}" for url, d in urls.items()]
+    added = next((d["id"] for d in urls.values() if not is_check(d)), "")
+    lines += [f"To take one back before it goes in: ./civic send {added} --withdraw"] * bool(added)
+    lines += ["A check is a comment. You can delete it on its page, and what it found still counts."] * any(map(is_check, urls.values()))
+    return [*lines, ""]
+
+
+def withdrawn(id: str) -> None:
+    """The person took it back, so it is no longer something this session did."""
+    if any(d["id"] == id for d in load().done):
+        note("withdrawn", id=id)
+        last = hand.notebook() / "last.txt"
+        if not load().on and last.is_file():
+            last.write_text(last.read_text(encoding="utf-8") + f"\nTaken back since: {id}", encoding="utf-8")
 
 
 def _shared(run) -> list[str]:

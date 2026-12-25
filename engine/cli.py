@@ -67,7 +67,7 @@ def parser() -> argparse.ArgumentParser:
         job={"default": "", "metavar": "ANSWER", "help": "do they work for the place, for a campaign, or for a company that sells to it"},
         no_name={**yes, "help": "keep their GitHub name off civic.sh"}, agent={"default": "", "metavar": "NAME", "help": "which agent helped"},
         second_look={**yes, "help": "somebody sent this record first: post how the two compare"}, also={**yes, "help": "somebody sent it first: send yours too"},
-        replace={**yes, "help": "your pull request was changed elsewhere: send yours over it"})
+        replace={**yes, "help": "your pull request was changed elsewhere: send yours over it"}, withdraw={**yes, "help": "take back what you sent, as long as it hasn't gone in"})
     add("read", read, "read somebody else's record against the document, before you see their answer",
         ("name", {"nargs": "?", "default": "", "help": "a source, or a pull request number. With none, one by lot to practice on"}),
         answer={**yes, "help": "take what you wrote, and show what comes next"}, draw={"default": "", "help": "the letters and digits you were given with it"}, token=came,
@@ -339,6 +339,14 @@ def report(args):
 
 def send(args):
     from engine import check as rules, online, send as out, session, source
+    if args.withdraw:
+        name = args.name.replace("places/", "").strip("/")
+        try:
+            print(out.withdraw(name))
+        except out.Stop as why:
+            return _stop(str(why))
+        session.withdrawn(name)
+        return 0
     folders, missing = _folders([args.name])
     if missing or len(folders) != 1:
         return _stop(f"There is no source at places/{args.name}/. Start one with: ./civic new {args.name}" if missing else
@@ -404,7 +412,7 @@ def preview(args):
     path = page.write(place)
     print(f"Wrote {path}")
     mine = page.newest(place)
-    print(f"Next: ./civic send {mine}" if mine else f"Next: ./civic show {place.id}")
+    print(f"Next: ./civic send {mine}. If they asked to see it first, wait for their word." if mine else f"Next: ./civic show {place.id}")
     if not args.quiet:
         import webbrowser
         webbrowser.open(path.as_uri())

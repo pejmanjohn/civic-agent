@@ -7,6 +7,8 @@ const said = JSON.parse(document.querySelector('#yours-data')!.textContent!) as 
 document.addEventListener(STATE, (e) => {
   const state = (e as CustomEvent<string>).detail, [name, say] = said[state] ?? [];
   outline(state);
+  const link = document.querySelector<HTMLElement>(`#m-${CSS.escape(state)}`)?.parentElement;
+  document.querySelector('#dim-in')!.textContent = link && link.dataset.bright === undefined ? `, like ${link.dataset.name}` : '';
   if (!name || !say) return;
   document.querySelector('#yours-in')!.textContent = ` in ${name}`;
   /* Three states spend less than they did after inflation, and in two the reading scores went up. Eighth-grade math fell in every state. */

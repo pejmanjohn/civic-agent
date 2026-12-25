@@ -26,9 +26,9 @@ Sent here by `./civic next --keep-going`? They have said yes already. Do steps 3
 > 1. **Riverton's adopted budget.** It would answer "What will the city spend more on next year?" I'd start here.
 > 2. **Every Idaho city's yearly report.** One state file, with Riverton in it. More work, much more reach.
 >
-> Which one? It takes me about ten minutes, and you don't have to do anything. When it's ready I'll send it under your GitHub name. Is that all right? And do you work for the city, for a campaign, or for a company that sells to the city? Any answer is fine. The reviewer will see it.
+> Which one? It takes me about ten minutes, and you don't have to do anything. It goes out under your GitHub name. Shall I send it when it's ready, or show you first and wait? And do you work for the city, for a campaign, or for a company that sells to the city? Any answer is fine. The reviewer will see it.
 
-Wait for the answer. After it, don't ask again. If they'd rather not be named on civic.sh, remember `--no-name`. If they'd rather not go on, let go of it: `./civic next --drop`.
+Wait for the answer. After it, don't ask again. A plain yes means send it when it's ready. "Show me first" means nothing leaves this computer until they have seen it and said so. If they'd rather not be named on civic.sh, remember `--no-name`. If they'd rather not go on, let go of it: `./civic next --drop`.
 
 ## 3. Find
 
@@ -74,6 +74,8 @@ Fix what it finds in your folder. If totals don't match and the document doesn't
 
 ## 7. Send
 
+**Did they say "show me first"?** Run `./civic preview <place>`, which opens the page on their screen. Tell them in two sentences what is in it and what isn't, and wait for their word. If they don't answer, it stays saved here. Otherwise, go on.
+
 ```
 ./civic send <place>/<record> --job "no"
 ```
@@ -85,6 +87,8 @@ If this computer lacks something, it sends nothing and prints the fix. The first
 > Your record is ready, and every number was found in the document. To send it you need a free GitHub account. That is the website where this project keeps its work. The first time takes about three minutes. If not now, it stays saved here, and one line sends it later.
 
 Run the sign-in command it prints in the background, and give them the code. Never ask for their password.
+
+Until it goes in, they can take it back: `./civic send <place>/<record> --withdraw`. Tell them that when you say it is sent. GitHub keeps the closed page.
 
 If somebody sent the same record first, it compares the two and offers to post yours as a second look. Do that. If the checks on GitHub find something, fix your folder and run the same line again.
 
