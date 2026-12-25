@@ -23,6 +23,7 @@ if (said === "build") {
   writeFileSync(file, JSON.stringify({ name: "public-money", domains: ["civic.sh"], workersDev: false, env }));
 } else if (said.startsWith("workers deployments list"))
   result = { deployments: [{ versions: [{ version_id: state.live, percentage: 100 }] }] };
+else if (said.startsWith("workers deployments create")) state.live = JSON.parse(args.at(-1))[0].version_id;
 else if (said.startsWith("workers versions get")) result = { resources: { bindings: state.bindings } };
 else if (said === "d1 list") result = state.db;
 else if (said.startsWith("d1 create")) state.db.push((result = { uuid: randomUUID(), name: args[3] }));
@@ -39,7 +40,7 @@ else if (said.startsWith("d1 query")) {
 writeFileSync("state.json", JSON.stringify(state));
 console.log(JSON.stringify(result));
 `;
-const fetched = `globalThis.fetch = async (url) => new Response(url.endsWith("/mcp") ? '{"result":{"tools":[{"name":"place"}]}}' : "<html>Washington");`;
+const fetched = `const gone = process.env.STYLES_GONE; globalThis.fetch = async (url) => new Response(url.endsWith("/mcp") ? '{"result":{"tools":[{"name":"place"}]}}' : '<html>Washington<link rel="stylesheet" href="/_a/page.css">', { status: gone && url.endsWith(".css") ? 404 : 200 });`;
 
 test("the database people write to is made once, kept, and never touched when something looks wrong", async (t) => {
   const root = mkdtempSync(join(tmpdir(), "civic-publish-"));
@@ -94,4 +95,9 @@ test("the database people write to is made once, kept, and never touched when so
     assert.equal(read().live, good.live);
     assert.equal(read().db.length, state.db.length);
   }
+
+  write(good);
+  env.STYLES_GONE = "1";
+  await assert.rejects(run("--prepared"), (error) => /page\.css returned 404/.test(error.stderr));
+  assert.equal(read().live, good.live, "a release whose pages lost their styles is taken back");
 });
