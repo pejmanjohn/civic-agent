@@ -9,10 +9,10 @@ from pathlib import Path
 from engine import cli
 
 ROOT = Path(__file__).resolve().parents[2]
-START, ADD = "site/public/start.md", "skills/add-a-place/SKILL.md"
-GUIDES = (START, ADD, "AGENTS.md", "README.md", "CONTRIBUTING.md", "skills/check-a-source/SKILL.md")
+START, ADD, KEEP = "site/public/start.md", "skills/add-a-place/SKILL.md", "skills/keep-going/SKILL.md"
+GUIDES = (START, ADD, KEEP, "AGENTS.md", "README.md", "CONTRIBUTING.md", "skills/check-a-source/SKILL.md")
 STANDS_FOR = {
-    "<source or pull request>": "id/boise/budget", "<the letters you were given>": "a1b2c3","<place>/<record>": "id/boise/budget", "<place>": "id/boise", "<file>": "book.pdf", "<the token in take>": "k3v", "<pull request number>": "7", "…": ""}
+    "<source or pull request>": "id/boise/budget", "<the letters you were given>": "a1b2c3","<place>/<record>": "id/boise/budget", "<place>": "id/boise", "<record>": "id/boise/budget", "<file>": "book.pdf", "<the token in take>": "k3v", "<pull request number>": "7", "…": ""}
 
 
 def commands(text):
@@ -50,20 +50,31 @@ class Guides(unittest.TestCase):
 
     def test_the_first_page_is_short_and_takes_no_side(self):
         self.assertLessEqual(len((ROOT / START).read_text(encoding="utf-8").splitlines()), 35)
-        for guide in (START, ADD, "AGENTS.md"):
+        for guide in (START, ADD, KEEP, "AGENTS.md"):
             text = (ROOT / guide).read_text(encoding="utf-8")
             self.assertNotRegex(text, r"(?i)[\u2013\u2014]|accountab|transparen|watchdog|taxpayer|democra|turn on your town", guide)
 
+    def test_no_step_asks_a_person_to_check_anything(self):
+        for guide in (*GUIDES[:-1], "docs/vision.md"):
+            self.assertNotRegex((ROOT / guide).read_text(encoding="utf-8"), r"(?i)check (?:this|it) yourself|read three|three numbers|numbers? yourself|read by hand|civic verify|a person read", guide)
+
+    def test_the_start_page_leads_to_both(self):
+        text = (ROOT / START).read_text(encoding="utf-8")
+        for words in ("Help me add my town's public records", "keep going until I stop you", ADD, KEEP):
+            self.assertIn(words.lower(), text.lower())
+        self.assertIn("Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/start", (ROOT / "README.md").read_text(encoding="utf-8"))
+
     def test_nobody_calls_a_city_a_government(self):
-        for guide in (START, ADD, "AGENTS.md"):
+        for guide in (START, ADD, KEEP, "AGENTS.md"):
             text = (ROOT / guide).read_text(encoding="utf-8").replace("A tribal nation is a government of its own", "")
             self.assertNotRegex(text, r"(?i)\b(?:a|the|this|every|any|other|their) governments?\b", guide)
-        said = "".join((ROOT / "engine" / f"{name}.py").read_text(encoding="utf-8") for name in ("cli", "next", "send", "new", "links"))
+        said = "".join((ROOT / "engine" / f"{name}.py").read_text(encoding="utf-8") for name in ("cli", "next", "send", "session", "new", "links"))
         self.assertNotRegex(said, r"(?i)\b(?:a|this|no|any) governments?\b")
 
     def test_github_comes_last(self):
         text = (ROOT / ADD).read_text(encoding="utf-8")
-        steps = [text.index(words) for words in ("./civic next ", "./civic new ", "./civic check --online", "./civic preview", "./civic verify", "./civic send ", "./civic next --check")]
+        text = text[text.index("## 1. See"):]
+        steps = [text.index(words) for words in ("./civic next ", "./civic new ", "./civic check --online", "./civic preview", "./civic send ", "./civic next --keep-going")]
         self.assertEqual(steps, sorted(steps))
 
 

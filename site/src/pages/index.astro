@@ -1,79 +1,29 @@
 ---
-/* The country at night. The map leads, then what a light is for, then your own place. */
+/* The home page. The first screen, the reader's own state, the comparisons, how a record gets here, two lines to paste,
+   who added what, a finished example and the address for an AI. The words are from strategy/home-story.md. */
 import { mcpUrl } from '../../site.config.ts';
-import { grouped, quickParts } from '../answers.ts';
-import Masthead from '../components/Masthead.astro';
-import Prompt from '../components/country/Prompt.astro';
+import Compare from '../components/home/Compare.astro';
+import Finished from '../components/home/Finished.astro';
+import First from '../components/home/First.astro';
+import Help from '../components/home/Help.astro';
+import Story from '../components/home/Story.astro';
+import Top from '../components/home/Top.astro';
+import Who from '../components/home/Who.astro';
+import YourState from '../components/home/YourState.astro';
 import QA from '../components/QA.astro';
-import Usa from '../components/country/Usa.astro';
-import { states } from '../country/db.ts';
-import { LIGHT, litHeadline } from '../country/lit.ts';
-import { mark } from '../country/slots.ts';
-import { AGENT, inWords, list, num, TAKES } from '../country/words.ts';
-import { answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
-
-const all = states(), some = all.filter((s) => s.lit).toSorted((a, b) => b.card.lit - a.card.lit || b.lit - a.lit);
-const lead = answer('why-washington-has-a-deficit'), more = ['is-crime-going-up', 'taxes-and-paychecks', 'homelessness-spending', 'who-raised-my-property-tax'].map(answer), written = grouped().reduce((n, g) => n + g.answers.length, 0);
-const headline = litHeadline();
-/* Puerto Rico and the capital are not states. */
-const TERRITORY = new Set(['dc', 'pr', 'gu', 'vi', 'as', 'mp']), real = some.filter((s) => !TERRITORY.has(s.id)).length, where = list([`${inWords(real)} ${real === 1 ? 'state' : 'states'}`, ...some.filter((s) => TERRITORY.has(s.id)).map((s) => (s.id === 'dc' ? 'Washington, D.C.' : s.name))]);
 ---
-<Page bare path="/" description={`${LIGHT} ${headline} See what your city, county, school district and state decided, what it cost and what came of it, from the official record.`} image="/share/home.png" imageAlt={`A map of the United States at night, with a point for each state, county, city, town, school district and special district. ${headline}`} fix={false}>
-  <div class="night sky">
-    <Masthead path="/" />
-    <main id="main" tabindex="-1">
-      <div class="wrap sky-top">
-        <div>
-          <h1 class="qa"><span class="q">{LIGHT}</span> <span class="a">{headline}</span></h1>
-          <div class="combo find big-find"><label class="sr" for="your-place">Find your town</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Find your town</span></div>
-        </div>
-        <div class="pitch">
-          <p class="dek">Ask what your city hall, school board or state is doing and get a straight answer from the official record. People and their AI agents are building this, one place at a time.</p>
-          <p class="links"><a class="btn" href={`/${some[0].id}`}>See {some[0].name}</a><a class="more" href="/build">Light up your town</a> <span class="note">{TAKES}</span></p>
-        </div>
-      </div>
-      <Usa />
-      <div class="wrap mapkey">
-        <p><i class="k-on"></i><b>On.</b> At least one of its records is here.</p>
-        <p><i class="k-off"></i><b>Off.</b> We know it exists. Its records are missing.</p>
-        <p class="last">States, counties, cities, towns, school districts, special districts and tribes. A special district, such as a fire or water district, has no address on the Census Bureau’s list, so its point stands near a town in its county.</p>
-      </div>
-    </main>
-  </div>
+<Page bare path="/" description="Ask anything about your city, county, schools or state. The answer comes from their own official records, with the page it is on." image="/share/home.png" imageAlt="A map of the United States at night, with a point for each state, county, city, town, school district and special district." fix={false}>
+  <Top />
+  <main id="main" tabindex="-1">
+  <First />
+  <YourState />
+  <Compare />
+  <Story />
+  <Help />
 
-  <section class="wrap cut lead-q" aria-labelledby="lead-q">
-    <p class="from">What you can ask where the lights are on. These are about Washington State.</p>
-    <div>
-      <QA id="lead-q" size="l" stack question={lead.question} answer={quickParts(lead)} href={`/wa/answers/${lead.slug}`} />
-      <p class="dek">This is what a light is for. Somebody asked a plain question. An agent read the state’s own records, and the numbers were checked against the totals the state prints. Every answer links to where it came from.</p>
-      <p class="links"><a class="btn" href="/wa/answers">See all {written} answers</a></p>
-    </div>
-    <ul class="rows">{more.map((a) => <li><QA as="p" size="s" stack question={a.question} answer={quickParts(a)} href={`/wa/answers/${a.slug}`} /></li>)}</ul>
-  </section>
-
-  <section class="field" id="yours" aria-labelledby="yours-q">
-    <div class="wrap yours">
-      <div>
-        <QA id="yours-q" size="l" question="Are the lights on where you live?" answer="Every place has a page. Find yours." />
-        <p class="links"><a class="btn" href="#your-place">Find your town</a></p>
-        <p class="note">Nothing there yet? You’ll see what national surveys say, what is missing, and how to be the first to add it.</p>
-      </div>
-      <div>
-        <h3 class="qa m"><span class="q">Light up your town.</span> <span class="a">Paste this line into an AI agent.</span></h3>
-        <Prompt />
-        <p class="note">{TAKES} {AGENT} You don’t need to know how to code. <a href="/build">How it works</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap cut" aria-labelledby="all">
-    <QA id="all" size="l" question="Where are the lights on?" answer={`In ${where}, so far.`} />
-    <p class="dek">Every place can have twelve kinds of public record. The small marks show which ones the state government itself has here. The number is how many of the state’s places are on.</p>
-    <ul class="roll some">{all.map((s) => <li class={s.lit ? 'on' : undefined}><a href={`/${s.id}`}><Fragment set:html={mark(s.card)} /><b>{s.name}</b><span class="n2">{s.lit ? `${num(s.lit)} of ${num(s.all)} on` : 'None yet'}</span></a></li>)}</ul>
-    <button class="plain rest" type="button" aria-expanded="false">The other {all.length - some.length}</button>
-    <p class="note" style="margin-top:22px">From the Census Bureau’s list, with state records for a few it leaves out. The federally recognized tribes are on the map too, and <a href="/tribes">have a list of their own</a>.</p>
-  </section>
+  <Who />
+  <Finished />
 
   <section class="slab" id="ask"><div class="wrap slab-in">
     <div>
@@ -84,22 +34,6 @@ const TERRITORY = new Set(['dc', 'pr', 'gu', 'vi', 'as', 'mp']), real = some.fil
     </div>
     <div class="try" style="margin-top:0"><p><b>Then ask something like this</b></p><ul>{['What did Spokane spend on police last year, after inflation?', 'What is known about my town, and what is missing?', 'Which school districts with at least 5,000 students spend the most per student?'].map((q) => <li><span>{q}</span><button type="button" data-copy={q} aria-label={`Copy the question: ${q}`}><span data-words>Copy</span></button></li>)}</ul></div>
   </div></section>
+  </main>
 </Page>
-<script>
-  import '../scripts/find-place.ts';
-  const rest = document.querySelector<HTMLButtonElement>('.rest')!;
-  rest.addEventListener('click', () => { rest.setAttribute('aria-expanded', 'true'); document.querySelector('.roll.some')!.classList.remove('some'); rest.hidden = true; });
-</script>
-<style>
-  .lead-q { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px var(--col); }
-  .from { grid-column: 1 / -1; font-weight: 700; } .lead-q .dek { margin-top: 22px; }
-  .lead-q .rows { border-left: 1px solid var(--line); padding-left: var(--col); border-bottom: 0; }
-  .lead-q .rows li { padding-block: 16px; } .lead-q .rows li:first-child { border-top: 5px solid var(--ink); }
-  .yours { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 40px var(--col); align-items: start; }
-  .big-find { margin-top: 22px; max-width: 560px; } .rest { display: none; } @media (max-width: 620px) and (scripting: enabled) { .roll.some li:not(.on) { display: none; } .rest:not([hidden]) { display: block; margin-top: 14px; } }
-   .big-find input { height: 58px; font-size: 19px; } .big-find .hint { font-size: 18px; }
-  .yours .note { margin-top: 12px; } .yours :global(.handoff) { margin-top: 18px; }
-  .cut .dek { margin-top: 14px; }
-  @media (max-width: 960px) { .lead-q, .yours { grid-template-columns: minmax(0, 1fr); } .lead-q .rows { border-left: 0; padding-left: 0; } }
-  @media (max-width: 420px) { .big-find .hint { font-size: 15px; } }
-</style>
+<script>import '../scripts/home/first.ts';</script>

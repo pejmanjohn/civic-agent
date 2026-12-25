@@ -4,9 +4,8 @@ import io
 import json
 import re
 import zipfile
-from unittest import mock
 
-from engine import github, source, verify
+from engine import source
 from engine.tests import sample
 from engine.tests.contributions.pull import PullRequest, write
 
@@ -29,13 +28,6 @@ class AnotherFile(PullRequest):
             self.assertIn('"sha256" has to be the 64 letters and numbers', self.said, mark)
             self.assertNotIn("diary", self.said)
             self.assertIsNone(source.kept_document({"sha256": mark}))
-
-    def test_a_fingerprint_that_names_another_file_in_somebody_elses_pull_request(self):
-        self.proof["documents"][0]["sha256"] = "../../secret.txt"
-        sent = {"source.json": json.dumps(self.meta).encode(), "proof.json": json.dumps(self.proof).encode()}
-        with mock.patch.object(github, "pull_file", lambda number, name: sent.get(name)), mock.patch.object(github, "pulls", lambda: []):
-            with self.assertRaisesRegex(verify.Refused, "sha256.* has to be the 64 letters and numbers"):
-                verify.documents("7")
 
     def test_a_file_in_a_zip_and_a_document_id_that_are_paths(self):
         (self.home / "cities.csv").write_text("Library,20164159\n")

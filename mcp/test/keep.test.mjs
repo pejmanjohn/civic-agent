@@ -29,6 +29,10 @@ function world() {
   const files = new Map();
   const read = (path) => {
     if (!files.has(path)) files.set(path, JSON.parse(readFileSync(".local/assets" + path, "utf8")));
+    const { reads } = files.get(path);
+    // The made-up country has one published record. A reader needs more to go through.
+    if (reads?.length === 1)
+      for (let i = 0; i < 40; i++) reads.push({ ...reads[0], id: "id/boise/budget-" + i });
     return files.get(path);
   };
   const w = {
@@ -219,6 +223,34 @@ test("reading comes first when more than ten wait, and a due record on its day",
   w.pulls.clear();
   w.at += 7 * minute;
   assert.deepEqual([(await w.ask("&kind=check")).take.id], ["id/boise/budget"]);
+});
+
+test("asking many times at once, reading again and letting go don't make room", async (t) => {
+  t.after(back);
+  const w = world();
+  const { token } = (await w.ask("")).take;
+  const many = await Promise.all(Array.from({ length: 20 }, () => w.ask("&token=" + token)));
+  assert.equal(many.filter((g) => g.take).length, 4);
+  // A published record that somebody was given to read hasn't come back just because no pull request waits for it.
+  const reader = world();
+  const first = await reader.ask("&kind=check");
+  let got = 1;
+  while ((await reader.ask("&kind=check&token=" + first.take.token)).take) got++;
+  assert.equal(got, 5);
+  // Going through the list by letting everything go ends soon, too.
+  const w2 = world();
+  let last = await w2.ask("");
+  const loop = last.take.token;
+  let seen = 0;
+  for (; last.take && seen < 100; seen++) last = await w2.ask("&token=" + loop + "&drop=" + last.take.id);
+  assert.ok(seen <= 12, "let go " + seen + " in a row");
+  // With no word from GitHub, nothing has come back.
+  const dark = world();
+  dark.env.LIVE_FILE = "";
+  const one = await dark.ask("");
+  let taken = 1;
+  while ((await dark.ask("&token=" + one.take.token)).take) taken++;
+  assert.equal(taken, 5);
 });
 
 test("over the wire: one token all the way, and it says what it has again", async () => {
