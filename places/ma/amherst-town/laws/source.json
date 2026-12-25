@@ -1,0 +1,16 @@
+{
+  "title": "How Amherst Town Council members voted",
+  "headline": {
+    "asks": "What did Amherst's council do about data centers?",
+    "answers": "It voted 12 to 1 against starting review of a temporary pause. A separate proposal to ban them was still under review."
+  },
+  "publisher": "Town of Amherst, Massachusetts",
+  "url": "https://www.amherstma.gov/AgendaCenter/Town-Council-39",
+  "records": [
+    "laws"
+  ],
+  "covers": "The four votes that split the council in its minutes for September 14, September 28 and November 16, 2026. Each lists who voted yes, who voted no and who was absent.",
+  "leaves_out": "Every other meeting, votes where nobody voted no, and votes without a full list of names. Sending a proposal to a committee doesn't decide whether it becomes law.",
+  "updates": "As the council approves meeting minutes",
+  "retrieved": "2026-12-24"
+}
