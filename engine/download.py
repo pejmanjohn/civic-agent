@@ -8,6 +8,7 @@ import os
 import re
 import socket
 import ssl
+import subprocess
 import sys
 import tempfile
 import time
@@ -144,6 +145,21 @@ def keep(url: str, sha256: str, path: Path) -> None:
         os.replace(got.path, path)
 
 
+@lru_cache(maxsize=1)
+def _trusted() -> ssl.SSLContext:
+    """The certificates this computer trusts. A Python that didn't come with the Mac reads an old list and refuses sites that
+    every browser opens, such as Texas's and California's data, so the Mac's own list of roots is added."""
+    context = ssl.create_default_context()
+    if sys.platform == "darwin":
+        try:
+            roots = subprocess.run(["/usr/bin/security", "find-certificate", "-a", "-p", "/System/Library/Keychains/SystemRootCertificates.keychain"],
+                                   capture_output=True, timeout=10, text=True).stdout
+            context.load_verify_locations(cadata=roots)
+        except (OSError, subprocess.SubprocessError, ssl.SSLError, ValueError):
+            pass
+    return context
+
+
 def _connect(host, ends):
     try:
         found = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
@@ -158,7 +174,7 @@ def _connect(host, ends):
             connection = http.client.HTTPSConnection(host, timeout=_left(ends, 20))
             # Connect to the address that was just checked, so a second lookup can't give another one.
             raw = socket.create_connection((address, 443), timeout=_left(ends, 20))
-            connection.sock = ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+            connection.sock = _trusted().wrap_socket(raw, server_hostname=host)
             return connection
         except OSError as error:
             trouble = error

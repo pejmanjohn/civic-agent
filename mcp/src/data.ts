@@ -1,4 +1,4 @@
-import { UserError } from "./errors";
+import { UserError } from "./errors.ts";
 
 export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Database> & {
   ASSETS: Fetcher;

@@ -33,8 +33,8 @@ def parser() -> argparse.ArgumentParser:
                "check --online, report and send open the official documents. Only send makes anything public. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
     sub = parser.add_subparsers(dest="command", metavar="command")
 
-    def add(name, run, help, *places, **more):
-        p = sub.add_parser(name, help=help, description=help)
+    def add(command, run, help, *places, **more):
+        p = sub.add_parser(command, help=help, description=help)
         for place in places:
             p.add_argument(place[0], **place[1])
         for flag, options in more.items():
@@ -59,6 +59,13 @@ def parser() -> argparse.ArgumentParser:
     add("show", show, "what a place has, what is missing, who is working on it, what would help most. Add a record to see only that one, such as: show riverton payments", ("text", {"nargs": "+"}), json=yes)
     add("new", new, "start a folder with the questions to answer", one,
         numbers={**yes, "help": "also figures.csv and proof.json"}, entries={**yes, "help": "also entries.csv and proof.json"}, token=came)
+    add("match", match, "which place each row of an official table is about. Puts what is sure into proof.json, and says what isn't", one, ("file", {"nargs": "?", "default": "", "help": "the table on this computer. With none, the one in proof.json"}),
+        id={"default": "", "metavar": "COLUMN", "help": "the publisher's number for a place, or its name when there is no number. Two columns: \"County + Code\""}, name={"dest": "called", "default": "", "metavar": "COLUMN", "help": "the place's name"},
+        county={"default": "", "metavar": "COLUMN", "help": "the county it is in"}, type={"default": "", "metavar": "COLUMN", "help": "what kind of place it is"},
+        kind={"action": "append", "default": [], "choices": ("county", "city", "town", "school", "district"), "help": "what the whole table is about, when nothing in it says so. A village is a city, and a special district a district"},
+        sheet={"default": "", "help": "of a spreadsheet"}, header_row={"type": int, "default": 0, "metavar": "4", "help": "the row with the columns' names"},
+        where={"action": "append", "default": [], "metavar": "COLUMN=VALUE", "help": "only the rows that say this"}, inside={"default": "", "metavar": "NAME", "help": "the file inside a ZIP"},
+        doc={"default": "", "help": "the document's id in proof.json"})
     add("check", check, "everything a machine can check. With no name, every source", ("names", {"nargs": "*", "help": "such as id/boise/budget"}),
         online={**yes, "help": "also open the official documents and look for each number"},
         changed={**yes, "help": "only what this branch changes, and nothing outside one folder"}, json=yes)
@@ -239,6 +246,21 @@ def new(args):
         return 0
     except start.Refused as error:
         return _stop(str(error))
+
+
+def match(args):
+    from engine import match as matcher
+    if _open_elsewhere(args.name):
+        return 2
+    folders, missing = _folders([args.name])
+    if missing or len(folders) != 1:
+        return _stop(f"Give one source, such as id/boise/budget. Start one with: ./civic new {args.name} --numbers")
+    try:
+        said, code = matcher.run(folders[0], args.file, args.doc, args.id, args.called, args.county, args.type, args.kind, args.sheet, args.header_row, args.where, args.inside)
+    except matcher.Refused as error:
+        return _stop(str(error))
+    print(said)
+    return code
 
 
 def _folders(names):

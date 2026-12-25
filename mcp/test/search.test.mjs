@@ -31,9 +31,12 @@ for (const [query, government_id, measure_id, category, period] of [
   ["King County tax levy", "wa/king-county", "levy"],
 ])
   test("search " + query, async () => {
-    const data = await call("find_data", { query });
-    const hit = data.figures?.[0];
-    assert.equal(hit?.government_id, government_id, JSON.stringify(data));
+    // The meaning layer answers from the national numbers when it can, and these have none of their own under its names.
+    // The place's own figure is still found, right behind it.
+    const { results } = await call("search", { query });
+    const keys = results.filter((r) => r.id.startsWith("{")).map((r) => JSON.parse(r.id));
+    const hit = keys.find((k) => !k.measure_id.startsWith("us/"));
+    assert.equal(hit?.government_id, government_id, JSON.stringify(results));
     assert.equal(hit.measure_id, measure_id);
     if (category !== undefined) assert.equal(hit.category, category);
     if (period) assert.equal(hit.period, period);

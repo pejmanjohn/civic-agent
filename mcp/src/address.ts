@@ -3,7 +3,7 @@
    database. What people pass on is /who/<town>, which names places and never an address. */
 import { deflateSync } from "node:zlib";
 import { LOOK_UP, day, members, nth, seatId, vacant } from "./congress.ts";
-import type { Databases } from "./data";
+import type { Databases } from "./data.ts";
 import finders from "./finders.json";
 import { today } from "./live.ts";
 import { locate } from "./lookup.ts";

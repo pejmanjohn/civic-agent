@@ -1,0 +1,2223 @@
+import { inYear, type Book, type Figure } from "./book.ts";
+import { extras } from "./subjects.ts";
+
+/* What somebody can ask about a place, as a short list of questions in our words. Each has an address of its own, such as
+   /ok/tulsa/ask/crime. `tell` answers from one Book. Nothing a person typed is ever in here. */
+
+export type Draw = {
+  as: "years" | "places" | "parts";
+  what: string;
+  rows: { id?: string; name: string; value: number; says: string; here?: true; middle?: true }[];
+};
+export type Said = {
+  question: string;
+  /** The answer by itself. ** stands around the number that matters. */
+  say: string;
+  line?: string;
+  cannot?: string;
+  /** Nobody counted it. The Census Bureau filled it in. */
+  soft?: true;
+  draw?: Draw;
+  as_of?: string;
+  /** The number this answer stands on, as it is kept. */
+  f?: Figure;
+  /** What it was divided by, when the number shown is one for each. */
+  per?: "resident" | "student" | "1,000 people";
+  /** The number shown, when it isn't the one that is kept. */
+  shown?: number;
+  /** What the number covers, when that isn't exactly what was asked: "jails and courts together". */
+  covers?: string;
+  /** What the picture shows large, and what that is. */
+  big?: string;
+  tells?: string;
+  /** A record that would say it better, when this one can't. */
+  lacks?: string;
+};
+type Tell = (b: Book) => Said | undefined;
+export type Topic = {
+  id: string;
+  record: string;
+  /** How people ask for it, in the one set of words of wording.ts. The first topic that fits is taken, so a narrow one
+      stands before a wide one. */
+  words: RegExp;
+  not?: RegExp;
+  /** More words that a question about it can hold without asking for something narrower. */
+  with?: string;
+  /** Pages that answer it at length. */
+  read?: { us?: string; wa?: string };
+  tell: Tell;
+  /** Is it going up or down? */
+  over?: Tell;
+  /** What stands beside other places, in subjects.ts. */
+  subject?: string;
+  /** Who has the number when this place has none: its county, or the district that runs its schools. */
+  up?: "county" | "schools";
+  next?: string[];
+  /** The plain question is about up or down, and the size of it is asked for with "how much". */
+  overFirst?: true;
+  /** "Which city spends more on roads", "... spend the most on roads" and "... the least". */
+  which?: [string, string, string];
+  /** A question that the state's own file can answer in its own words, when no table here can. */
+  fromState?: string;
+};
+
+/* Words for numbers */
+
+/** Rounds the way engine/facts.py does, where a half goes to the even number. The page and the answer print the same. */
+export function fixed(n: number, digits = 0) {
+  // Only x.5, and x.25 or x.75 for tenths, are halves that a computer holds exactly.
+  const rest = Math.abs(n % 1);
+  const half = digits ? digits === 1 && (rest === 0.25 || rest === 0.75) : rest === 0.5;
+  const size = 10 ** digits;
+  const even = half ? (2 * Math.round((n * size) / 2)) / size : +n.toFixed(digits);
+  return even.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+export const count = (n: number) => fixed(n);
+export const number = (n: number, digits = 1) => fixed(n, digits).replace(/\.0+$/, "");
+/** Dollars for one: $387, and $4.20. */
+export const usd = (n: number) => "$" + (n >= 10 ? fixed(n) : fixed(n, 2));
+export function money(value: number) {
+  const n = Math.abs(value);
+  for (const [size, word] of [
+    [1e12, "trillion"],
+    [1e9, "billion"],
+    [1e6, "million"],
+  ] as const)
+    if (n >= size * 0.9995)
+      return `$${n / size >= 99.5 ? fixed(n / size) : fixed(n / size, 1).replace(/\.0$/, "")} ${word}`;
+  return "$" + (n < 10_000 ? fixed(n) : fixed(Math.round(n / 1000) * 1000));
+}
+export const percent = (n: number) => (n < 10 && +fixed(n, 1) % 1 ? fixed(n, 1) : fixed(n)) + "%";
+/** Unemployment moves by tenths, so it keeps them. */
+const tenth = (n: number) => fixed(n, 1) + "%";
+const many = (n: number, one: string, more = one + "s") => `${count(n)} ${n === 1 ? one : more}`;
+const months = "January February March April May June July August September October November December".split(
+  " ",
+);
+export const whose = (name: string) => name + (name.endsWith("s") ? "’" : "’s");
+/** "in 2023", "in the year ending June 2024", "in March 2025", "in the 2023-24 school year" */
+export function when({ period, through }: Pick<Figure, "period" | "through">) {
+  // A year ends in the year it is named for, or one beside it. Any other date belongs to the file.
+  if (period.startsWith("FY") && Math.abs(+through.slice(0, 4) - +period.slice(2)) > 1)
+    return "in " + period.slice(2);
+  if (period.startsWith("FY"))
+    return /-12-31$/.test(through)
+      ? "in " + through.slice(0, 4)
+      : /^\d{4}-\d\d/.test(through)
+        ? `in the year ending ${months[+through.slice(5, 7) - 1]} ${through.slice(0, 4)}`
+        : "in " + period.slice(2);
+  if (/^\d{4}-\d\d$/.test(period))
+    return +period.slice(5) === (+period.slice(2, 4) + 1) % 100
+      ? isMonth(period, through)
+        ? `in ${months[+period.slice(5) - 1]} ${period.slice(0, 4)}`
+        : `in the ${period} school year`
+      : `in ${months[+period.slice(5) - 1] ?? ""} ${period.slice(0, 4)}`;
+  return "in " + period;
+}
+/** 2011-12 can be a school year or a December. A month's number says so with the day it ends. */
+const isMonth = (period: string, through: string) => through.startsWith(period);
+const plainYear = (f: Pick<Figure, "period" | "through">) =>
+  f.period.startsWith("FY") ? f.through.slice(0, 4) || f.period.slice(2) : f.period;
+const bare = (text: string) => text.replace(/^in /, "");
+const noun = (b: Book) =>
+  ({ city: "city", town: "town", county: "county", school: "district", state: "state" })[b.kind as string] ??
+  "place";
+const survey = "a survey from 2020 to 2024";
+
+/* Reading a number the fair way */
+
+const money_ = "spending-governments/";
+type Got = ReturnType<Book["money"]>;
+/** A line that isn't in the file. It says nothing about the place. */
+const hole = (b: Book, question: string, what: string, period: string, record: string): Said => ({
+  question,
+  say: `We don’t know. The Census Bureau’s file has no ${what} for ${b.name} in ${period.replace("FY", "")}.`,
+  line: `We don’t know why.${b.guessed(period, "Spending") ? ` The Bureau filled in most of ${b.name}’s total itself.` : ""}`,
+  as_of: period.replace("FY", ""),
+  covers: what === "total spending" ? "in all" : `only ${what}`,
+  lacks: record,
+});
+/** The Census Bureau's own guess. It describes places like this one, so it is only context. */
+const unsure = (b: Book, question: string, what: string, f: Figure, record = "spending"): Said => ({
+  question,
+  say: `We don’t know. Nobody reported it for ${b.name}, as far as the file shows.`,
+  line: `The Census Bureau’s own estimate ${when(f)} is ${what}. It describes places like ${b.name}, not ${b.name}.`,
+  soft: true,
+  as_of: bare(when(f)),
+  f,
+  lacks: record,
+});
+const spends = (b: Book) => (b.kind === "state" ? whose(b.name) + " state government" : b.name);
+
+type Track = {
+  list: Figure[];
+  /** "violent crimes reported to police" */
+  what: string;
+  says: (v: number) => string;
+  /** Dollars, set in the last year's dollars before anybody calls it more. */
+  usd?: boolean;
+};
+/** The first and the last year that can stand beside each other. */
+function trend(b: Book, t: Track) {
+  if (t.list.length < 2) return;
+  const [first, last] = [t.list[0], t.list.at(-1)!];
+  if (!first.value) return;
+  const change = (100 * (last.value - first.value)) / Math.abs(first.value);
+  const worth = t.usd ? b.worth(first.period, last.period) : undefined;
+  const real = worth ? (100 * (last.value - first.value * worth)) / Math.abs(first.value * worth) : undefined;
+  return { list: t.list, first, last, change, real, draw: years(t.what, t.list, t.says) };
+}
+const years = (what: string, list: Figure[], says: (v: number) => string): Draw => ({
+  as: "years",
+  what: what[0].toUpperCase() + what.slice(1),
+  rows: list.slice(-12).map((f) => ({ name: plainYear(f), value: f.value, says: says(f.value) })),
+});
+const small = (a: number, b: number) =>
+  Math.max(a, b) < 50 && "These are small numbers, so a few more or fewer change them a lot.";
+const join = (...parts: (string | false | undefined | 0)[]) => parts.filter(Boolean).join(" ") || undefined;
+const upDown = (n: number) => (Math.abs(n) < 1 ? "About the same" : n > 0 ? "Up" : "Down");
+const moreLess = (n: number) => (Math.abs(n) < 1 ? "About the same" : n > 0 ? "More" : "Less");
+const after = (n: number | undefined) =>
+  n !== undefined &&
+  `With inflation taken out, that is ${Math.abs(n) < 1 ? "about the same" : `${percent(Math.abs(n))} ${n > 0 ? "more" : "less"}`}.`;
+const month = (period: string) => `${months[+period.slice(5) - 1]} ${period.slice(0, 4)}`;
+const cap = (text: string) => text[0].toUpperCase() + text.slice(1);
+
+/* Money */
+
+const spends_ = (on: string): [string, string, string] => [
+  `spends more${on} for each resident`,
+  `spend the most${on} for each resident`,
+  `spend the least${on} for each resident`,
+];
+/** Money spent on one kind of service. */
+function service(
+  id: string,
+  category: string,
+  name: string,
+  words: RegExp,
+  more: Partial<Topic> & { least?: number } = {},
+): Topic {
+  const { least = 5, ...rest } = more;
+  const question = (b: Book) => `How much does ${spends(b)} spend on ${name}?`;
+  return {
+    id,
+    record: "spending",
+    words,
+    with: "department service services protection",
+    subject: id === "water-spending" ? "water" : id,
+    next: ["spending", "biggest", "tax-bill"],
+    which: spends_(` on ${name}`),
+    ...rest,
+    tell(b) {
+      const got = b.money("spending", category);
+      if (!got) return;
+      if ("hole" in got) return hole(b, question(b), `${name} spending`, got.hole, "spending");
+      const { f } = got;
+      const people = b.residents(f);
+      const each = people ? f.value / people : undefined;
+      if (got.soft)
+        return unsure(b, question(b), each ? `${usd(each)} for each resident` : money(f.value), f);
+      const beside =
+        id === "police" &&
+        b.fact("police")?.say.includes(usd(each ?? 0)) &&
+        b.fact("police")!.say.match(/The middle among [^.]*?was \$[\d,]+\./)?.[0];
+      return {
+        question: question(b),
+        say: each
+          ? `**${usd(each)}** for each resident, or ${money(f.value)}, ${when(f)}.`
+          : `**${money(f.value)}**, ${when(f)}.`,
+        line: join(
+          beside,
+          b.parish(f) && `That is for all of ${b.parish(f)}, which it also governs.`,
+          b.skipped(f),
+          b.isLocal(money_ + "spending", category) &&
+            f.status === "provisional" &&
+            "It is what the place told the state auditor, and it can still change.",
+          each !== undefined && each < least && "That is very little, and we don’t know why.",
+        ),
+        as_of: bare(when(f)),
+        f,
+        ...(each && { per: "resident" as const, shown: each }),
+        big: each ? usd(each) : money(f.value),
+        tells: each ? `spent on ${name} for each resident` : `spent on ${name}`,
+      };
+    },
+    over: (b) =>
+      spentOver(b, category, `spending on ${name}`, `Is ${b.name} spending more or less on ${name}?`),
+  };
+}
+/** Spending in two years. From 2022 the Census Bureau counts pensions another way, so nothing earlier can stand beside it. */
+function spentOver(b: Book, category: string, what: string, question: string): Said | undefined {
+  const measure = money_ + "spending";
+  const local = b.isLocal(measure, category);
+  const list = b
+    .all(measure, category)
+    .filter((f) =>
+      local
+        ? !["partial", "provisional"].includes(f.status)
+        : f.status !== "estimated" && !b.guessed(f.period, "Spending"),
+    );
+  const cut = b.since(measure, category).from;
+  const t = trend(b, { list: list.filter((f) => f.period >= cut), what, says: money, usd: true });
+  const newest = list.at(-1);
+  if (!newest) return;
+  if (t) {
+    const real = t.real ?? t.change;
+    return {
+      question,
+      say: `${moreLess(real)}. **${money(t.last.value)}** ${when(t.last)}, and ${money(t.first.value)} ${when(t.first)}.`,
+      line: after(t.real) || undefined,
+      cannot:
+        !local && list.some((f) => f.period < cut)
+          ? "The count changed in 2022, so older years can’t stand beside these."
+          : undefined,
+      draw: t.draw,
+      as_of: bare(when(t.last)),
+      f: t.last,
+      big: percent(Math.abs(real)),
+      tells: `${real > 0 ? "more" : "less"} than ${when(t.first)}, after inflation`,
+    };
+  }
+  const old = list.findLast((f) => f.period < cut);
+  if (!old || newest.period < cut) return;
+  return {
+    question,
+    say: `These records can’t say. It was **${money(newest.value)}** ${when(newest)}.`,
+    line: `It was ${money(old.value)} ${when(old)}, and it was counted another way in between.`,
+    as_of: bare(when(newest)),
+    f: newest,
+    big: money(newest.value),
+    tells: what,
+  };
+}
+
+const spending: Topic = {
+  id: "spending",
+  which: [
+    "spends more for each resident",
+    "spend the most for each resident",
+    "spend the least for each resident",
+  ],
+  record: "spending",
+  words: /\b(?:spending|budgets?|money)\b/,
+  with: "total overall whole entire everything all",
+  subject: "spending",
+  next: ["biggest", "police", "debt"],
+  tell(b) {
+    const question = `How much does ${spends(b)} spend?`;
+    const got = b.money("spending");
+    if (!got) return;
+    if ("hole" in got) return hole(b, question, "total spending", got.hole, "spending");
+    const { f } = got;
+    const people = b.kind !== "school" && b.kind !== "district" ? b.residents(f) : undefined;
+    const each = people && f.value / people;
+    if (got.soft) return unsure(b, question, each ? `${usd(each)} for each resident` : money(f.value), f);
+    const m = money_ + "spending";
+    const runs =
+      b.isLocal(m) || b.kind === "state" || b.kind === "school"
+        ? []
+        : Object.entries(extras)
+            .filter(([c]) => (b.at(m, f.period, c)?.value ?? 0) >= f.value * 0.1)
+            .map(([, words]) => words);
+    return {
+      question,
+      say: `**${money(f.value)}** ${when(f)}.`,
+      line: join(
+        each && `That is ${usd(each)} for each resident.`,
+        b.parish(f) && `That is for all of ${b.parish(f)}, which it also governs.`,
+        b.skipped(f),
+        runs.length > 0 &&
+          `It includes ${runs.length > 1 ? runs.slice(0, -1).join(", ") + " and " + runs.at(-1) : runs[0]}, which many places don’t pay for.`,
+      ),
+      as_of: bare(when(f)),
+      f,
+      big: money(f.value),
+      tells: `spent ${when(f)}`,
+    };
+  },
+  over: (b) => spentOver(b, "", "total spending", `Is ${b.name} spending more or less than before?`),
+};
+
+/** What was bought to last: buildings, equipment and land. */
+const building: Topic = {
+  id: "building",
+  which: spends_(" on buildings, equipment and land"),
+  record: "spending",
+  words:
+    /\bconstruction\b|\bcapital (?:spending|projects?|improvements?|outlays?|investments?|costs?)\b|\binfrastructure\b|\bspending\b.*\b(?:new )?buildings\b/,
+  not: /\b(?:jobs?|schedule|permits?|noise|traffic|when|company|companies)\b/,
+  with: "construction capital projects project infrastructure improvements improvement outlay outlays investment new buildings building equipment land",
+  next: ["spending", "roads", "debt"],
+  tell(b) {
+    const m = money_ + "capital";
+    const list = b.all(m).filter((f) => !["partial", "provisional"].includes(f.status) || !!b.asked);
+    const f = b.pick(list.filter((x) => b.isLocal(m) || !b.guessed(x.period, "Spending")));
+    if (!f || f.value <= 0) return;
+    const people = b.kind === "district" || b.kind === "school" ? undefined : b.residents(f);
+    return {
+      question: `How much does ${spends(b)} spend on buildings, equipment and land?`,
+      say: `**${money(f.value)}** ${when(f)}.`,
+      line: join(
+        people && `That is ${usd(f.value / people)} for each resident.`,
+        "One big project can make a year much higher than the next.",
+      ),
+      as_of: bare(when(f)),
+      f,
+      covers: "only buildings, equipment and land",
+      big: money(f.value),
+      tells: `spent on buildings, equipment and land ${when(f)}`,
+    };
+  },
+};
+const parts: Record<string, string> = {
+  "Running the government": "running the offices",
+  "Water and sewer": "water and sewers",
+  "Public assistance": "help for people with low incomes",
+  "Payments to other governments": "payments to other places",
+  "Interest on debt": "interest on debt",
+};
+const biggest: Topic = {
+  id: "biggest",
+  record: "spending",
+  words:
+    /\bspending (?:the )?most\b|\bmost(?: of)?(?: its| the| our| my)? (?:money|spending|budget)\b|\b(?:biggest|largest|top) (?:bill|spending|part|share|item)s?\b|\bwhere (?:does|do|is|did)\b.*\b(?:money|taxes|dollars|spending|budget)\b.*\bgo(?:es|ing)?\b|\bwhat (?:does|do|are|is)\b.*\bspending (?:its |the |our |my )?(?:money )?on\b|\bmoney (?:goes?|spending on)\b/,
+  not: /\bstates?\b.*\bmost\b/,
+  with: "priorities money tax taxes dollars",
+  read: { us: "what-cities-spend-most-on" },
+  next: ["spending", "police", "debt"],
+  tell(b) {
+    const m = money_ + "spending";
+    const got = b.money("spending");
+    if (!got || "hole" in got || got.soft || b.kind === "school" || b.kind === "district") return;
+    // The parts come from one file, so the whole has to be from the same one.
+    const all = b.isLocal(m) ? b.all(m, "", b.rows).find((f) => f.period === b.edition()) : got.f;
+    if (!all || b.guessed(all.period, "Spending")) return;
+    const lines = [...b.rows.figures]
+      .filter(([k]) => k.startsWith(m + "|") && !k.endsWith("|"))
+      .flatMap(([k, list]) => {
+        const category = k.split("|")[1];
+        const f = list.find((x) => x.period === all.period);
+        return f && f.value > 0 && category !== "Other services"
+          ? [{ name: parts[category] ?? category.toLowerCase(), f }]
+          : [];
+      })
+      .sort((a, b) => b.f.value - a.f.value);
+    const [top, next] = lines;
+    if (!top) return;
+    const share = (100 * top.f.value) / all.value;
+    return {
+      question: `What does ${spends(b)} spend the most on?`,
+      say: `${cap(top.name)}: **${percent(share)}** of its money, ${when(all)}.`,
+      line: join(
+        `That is ${money(top.f.value)}.`,
+        next && `Next ${/s$/.test(next.name) ? "come" : "comes"} ${next.name}, with ${money(next.f.value)}.`,
+      ),
+      draw: {
+        as: "parts",
+        what: "What it spends the most on",
+        rows: lines.slice(0, 6).map((l) => ({ name: cap(l.name), value: l.f.value, says: money(l.f.value) })),
+      },
+      as_of: bare(when(all)),
+      f: top.f,
+      covers: `only ${top.name}, its largest part`,
+      big: percent(share),
+      tells: `of its money goes to ${top.name}`,
+    };
+  },
+};
+
+const debt: Topic = {
+  id: "debt",
+  which: ["owes more for its income", "owe the most for their income", "owe the least for their income"],
+  record: "audits",
+  words: /\b(?:debt|bonds?|broke|bankrupt\w*)\b/,
+  not: /\bdebt (?:ceiling|limit)\b/,
+  subject: "debt",
+  read: { us: "what-my-city-owes" },
+  next: ["spending", "property-tax", "biggest"],
+  tell(b) {
+    const question = `How much does ${spends(b)} owe?`;
+    const got = b.debt();
+    if (!got) return;
+    if ("hole" in got)
+      return {
+        ...hole(b, question, "debt", got.hole, "audits"),
+        line: "Some places that owe money leave that line out, so ask the place itself.",
+      };
+    const { f } = got;
+    if (got.soft) return unsure(b, question, money(f.value), f, "audits");
+    const people = b.kind !== "school" && b.kind !== "district" ? b.residents(f) : undefined;
+    const income = b.at(money_ + "revenue", f.period, "", b.rows);
+    const owed =
+      income && income.value > 1e6 && income.status !== "estimated" && !b.guessed(f.period, "Money in")
+        ? Math.round((12 * f.value) / income.value)
+        : undefined;
+    const end = /^\d{4}-\d\d/.test(f.through)
+      ? `${months[+f.through.slice(5, 7) - 1]} ${f.through.slice(0, 4)}`
+      : f.period.replace("FY", "");
+    return {
+      question,
+      say: `**${money(f.value)}** at the end of ${end}.`,
+      line: join(
+        people && `That is ${usd(f.value / people)} for each resident.`,
+        owed !== undefined &&
+          `It is ${owed < 1 ? "less than one month" : `about ${many(owed, "month")}`} of its income.`,
+        // Who pays it back is what a number of debt can't show.
+        b.beside(f) ??
+          (["city", "town", "county"].includes(b.kind) &&
+            owed !== undefined &&
+            owed > 24 &&
+            "Some of it may be for customers or property owners to repay. This count doesn’t say."),
+      ),
+      cannot: "What it still has to pay into pensions isn’t in it.",
+      as_of: end,
+      f,
+      big: money(f.value),
+      tells: `owed at the end of ${end}`,
+    };
+  },
+  over(b) {
+    const list = b
+      .all(money_ + "debt")
+      .filter((f) => f.status !== "estimated" && !b.guessed(f.period, "Debt"));
+    const t = trend(b, { list, what: "debt at the end of the year", says: money, usd: true });
+    if (!t) return;
+    const real = t.real ?? t.change;
+    return {
+      question: `Does ${spends(b)} owe more or less than before?`,
+      say: `${moreLess(real)}. **${money(t.last.value)}** in ${plainYear(t.last)}, and ${money(t.first.value)} in ${plainYear(t.first)}.`,
+      line: after(t.real) || undefined,
+      draw: t.draw,
+      as_of: bare(when(t.last)),
+      f: t.last,
+      big: percent(Math.abs(real)),
+      tells: `${real > 0 ? "more" : "less"} debt than in ${plainYear(t.first)}, after inflation`,
+    };
+  },
+};
+
+/* Taxes */
+
+const homes = "about-people-and-homes/";
+const taxBill: Topic = {
+  id: "tax-bill",
+  which: [
+    "has higher property tax bills",
+    "have the highest property tax bills",
+    "have the lowest property tax bills",
+  ],
+  record: "about",
+  words:
+    /\b(?:property|real estate|home|house|homeowners?) tax(?:es)?\b|\btax bills?\b|\btax(?:es)? on (?:my |a |the )?(?:home|house|property)\b|\bmy tax(?:es)?\b|\btaxes\b|\bpay(?:ing)? in tax\b/,
+  not: /\b(?:collect\w*|levy|levies|sales|income|state taxes|gas|take in|takes in|raise|raises|brings? in|bring|per resident|rate|rates|revenue)\b/,
+  with: "bill bills homeowner homeowners house houses home homes property owner owners own pay paying pays real estate a year middle median",
+  subject: "tax-bill",
+  read: { wa: "where-property-tax-goes" },
+  next: ["property-tax", "biggest", "home-value"],
+  tell(b) {
+    const m = homes + "property_tax";
+    const f = b.last(m);
+    const most = b.last(m + "_limit", "At least");
+    const limit = most ?? b.last(m + "_limit", "Less than");
+    const main = f ?? limit;
+    if (!main) return;
+    const all = b.forState(m, "2024");
+    const says = f ? usd(f.value) : most ? "$10,000 or more" : "less than $200";
+    return {
+      question: `What does a typical homeowner in ${b.name} pay in property tax?`,
+      say: `**${cap(says)}** a year, for the middle homeowner.`,
+      line: join(
+        all && `For all of ${b.home!.place.name} it is ${usd(all.value)}.`,
+        `That is the whole bill, for schools, county, city and others. Owners told ${survey}.`,
+        !f && "The survey gives no closer number.",
+      ),
+      cannot: "It can’t say what one home pays, or why a bill went up.",
+      as_of: "2020 to 2024",
+      f: main,
+      big: f ? says : most ? "$10,000+" : "Under $200",
+      tells: "a year in property tax, for the middle homeowner",
+    };
+  },
+};
+/** The place's own part of a bill. A bill has several, and nobody writes down why it went up. */
+function collected(b: Book) {
+  const m = money_ + "revenue";
+  const local = b.isLocal(m, "Property tax");
+  const list = b
+    .all(m, "Property tax")
+    .filter((f) => local || (f.status !== "estimated" && !b.guessed(f.period, "Money in")));
+  return trend(b, {
+    // Washington keeps 24 years of it. Ten say more about a bill that just came.
+    list: list.slice(-11),
+    what: local ? "property tax billed" : "property tax collected",
+    says: money,
+    usd: true,
+  });
+}
+const takes = (b: Book) => (b.isLocal(money_ + "revenue", "Property tax") ? "bill" : "collect");
+const propertyTax: Topic = {
+  id: "property-tax",
+  which: [
+    "collects more property tax for each resident",
+    "collect the most property tax for each resident",
+    "collect the least property tax for each resident",
+  ],
+  record: "taxes",
+  words: /\bproperty tax(?:es)?\b|\blev(?:y|ies)\b|\btax(?:es)?\b/,
+  not: /\b(?:sales|income|gas|rate|rates)\b/,
+  with: "collect collects collected collecting levy levies raise raises raised take takes bring brings revenue in",
+  subject: "property-tax",
+  read: { wa: "where-property-tax-goes" },
+  next: ["tax-bill", "spending", "biggest"],
+  tell(b) {
+    const local = takes(b) === "bill";
+    const question = `How much property tax does ${spends(b)} ${takes(b)}?`;
+    const got = b.money("revenue", "Property tax");
+    if (!got) return;
+    if ("hole" in got) return hole(b, question, "property tax", got.hole, "taxes");
+    const { f } = got;
+    const people = b.kind !== "school" && b.kind !== "district" ? b.residents(f) : undefined;
+    if (got.soft) return unsure(b, question, money(f.value), f, "taxes");
+    return {
+      question,
+      say: `**${money(f.value)}** ${when(f)}.`,
+      line: join(
+        people && `That is ${usd(f.value / people)} for each resident.`,
+        b.kind !== "state" &&
+          `It is only what the ${noun(b)} itself ${local ? "bills" : "collects"}. ${b.kind === "school" ? "The city and the county" : "Schools and others"} ${local ? "bill" : "collect"} their own part.`,
+      ),
+      as_of: bare(when(f)),
+      f,
+      covers: `only the ${noun(b)}’s own part`,
+      big: money(f.value),
+      tells: `in property tax, ${when(f)}`,
+    };
+  },
+  over(b) {
+    const t = collected(b);
+    if (!t) return;
+    const real = t.real ?? t.change;
+    return {
+      question: `Is ${b.name} ${takes(b)}ing more or less property tax?`,
+      say: `${moreLess(real)}. **${money(t.last.value)}** ${when(t.last)}, and ${money(t.first.value)} ${when(t.first)}.`,
+      line: join(after(t.real), `It is only what the ${noun(b)} itself ${takes(b)}s.`),
+      cannot: "The records don’t say why.",
+      draw: t.draw,
+      as_of: bare(when(t.last)),
+      f: t.last,
+      covers: `only the ${noun(b)}’s own part`,
+      big: percent(Math.abs(real)),
+      tells: `${real > 0 ? "more" : "less"} property tax than ${when(t.first)}, after inflation`,
+    };
+  },
+};
+/** "Why is my property tax going up?" has no answer here, and three numbers that help. */
+const taxWhy: Topic = {
+  id: "property-tax-why",
+  record: "taxes",
+  words:
+    /\bwhy\b.*\b(?:tax|taxes|bill)\b|\b(?:tax|taxes|tax bills?)\b.*\b(?:going up|go up|goes up|went up|gone up|ris\w+|rose|raised|increas\w*|jump\w*|so high|too high|higher|expensive|doubled?)\b|\bwho raised\b.*\btax/,
+  not: /\b(?:sales|income tax|gas)\b/,
+  with: "bill bills homeowner home house property tax taxes high higher expensive jump jumped so much raise raised increase paying pay double doubled",
+  read: { wa: "who-raised-my-property-tax" },
+  next: ["tax-bill", "property-tax", "biggest"],
+  tell(b) {
+    const bill = taxBill.tell(b);
+    const t = collected(b);
+    if (!bill && !t) return;
+    return {
+      question: `Why is property tax going up in ${b.name}?`,
+      say: `The records don’t say why.${bill ? ` A typical bill is ${bill.say.replace(", for the middle homeowner", "").replace(/^\*\*(.)/, (_, c: string) => "**" + c.toLowerCase())}` : ""}`,
+      line: join(
+        t &&
+          `The ${noun(b)} itself ${takes(b)}ed ${money(t.last.value)} ${when(t.last)}, and ${money(t.first.value)} ${when(t.first)}.`,
+        "A bill also has parts for schools, the county and others, and it follows what the home is worth.",
+      ),
+      cannot: "The county’s assessor can say what changed on one home.",
+      draw: t?.draw,
+      as_of: bill?.as_of ?? bare(when(t!.last)),
+      f: bill?.f ?? t!.last,
+      big: bill?.big ?? money(t!.last.value),
+      tells: bill?.tells ?? "in property tax",
+    };
+  },
+};
+/** What Washington writes for each $1,000 of a home. Other states keep theirs in a file of their own. */
+const taxRate: Topic = {
+  id: "tax-rate",
+  record: "taxes",
+  words: /\b(?:property )?(?:tax|levy|millage) rates?\b|\bmill(?:age|s| rate)\b/,
+  not: /\bsales|income\b/,
+  with: "rate rates property mill mills millage levy",
+  fromState: "property tax rate",
+  read: { wa: "where-property-tax-goes" },
+  next: ["tax-bill", "property-tax", "biggest"],
+  tell(b) {
+    // Texas writes $0.57 for each $100, and Washington $5.70 for each $1,000.
+    const texas = b.last("tx/taxes/rate");
+    const f = texas ?? b.last("wa/taxes-property/property_tax_own_rate");
+    if (!f) return;
+    const rate = "$" + (texas ? 10 * f.value : f.value).toFixed(2);
+    return {
+      question: `What is the property tax rate in ${b.name}?`,
+      say: `**${rate}** for every $1,000 of a home’s taxable value, ${when(f)}.`,
+      line: `It is only what the ${noun(b)} itself charges. ${b.kind === "school" ? "The city and the county" : b.kind === "county" ? "Cities and schools" : "Schools and the county"} have rates of their own on the same bill.`,
+      as_of: f.period,
+      f,
+      covers: `only the ${noun(b)}’s own rate`,
+      big: rate,
+      tells: `for every $1,000 of a home’s value, ${when(f)}`,
+    };
+  },
+};
+/* The state's own taxes */
+const stateTaxes: Topic = {
+  id: "taxes",
+  which: [
+    "collects more in taxes for each resident",
+    "collect the most in taxes for each resident",
+    "collect the least in taxes for each resident",
+  ],
+  record: "taxes",
+  words: /\b(?:state )?tax(?:es)?\b/,
+  subject: "taxes",
+  read: { wa: "are-taxes-high-in-washington" },
+  next: ["tax-bill", "spending", "debt"],
+  tell(b) {
+    if (b.kind !== "state") return;
+    const m = money_ + "revenue";
+    const last = b.last(m);
+    if (!last) return;
+    const kinds = ["Income tax", "Sales tax", "Property tax"].flatMap((c) => {
+      const f = b.at(m, last.period, c);
+      return f && f.value > 0 ? [{ c: c.toLowerCase(), f }] : [];
+    });
+    if (!kinds.length) return;
+    kinds.sort((a, b) => b.f.value - a.f.value);
+    return {
+      question: `Which taxes does ${whose(b.name)} state government live on?`,
+      say: `Mostly ${kinds[0].c}: **${money(kinds[0].f.value)}** ${when(last)}.`,
+      line:
+        kinds
+          .slice(1)
+          .map((k) => `${cap(k.c)} brought ${money(k.f.value)}.`)
+          .join(" ") || undefined,
+      cannot:
+        "It is only what the state government collects. Counties, cities and schools collect their own.",
+      draw: {
+        as: "parts",
+        what: "What the state collected",
+        rows: kinds.map((k) => ({ name: cap(k.c), value: k.f.value, says: money(k.f.value) })),
+      },
+      as_of: bare(when(last)),
+      f: kinds[0].f,
+      covers: `only ${kinds[0].c}, the largest`,
+      big: money(kinds[0].f.value),
+      tells: `in ${kinds[0].c} ${when(last)}`,
+    };
+  },
+};
+
+/* People and homes */
+
+/** A share or a middle value from the Census Bureau's survey of homes. */
+function home(
+  id: string,
+  measure: string,
+  words: RegExp,
+  question: (name: string) => string,
+  say: (v: string) => string,
+  form: (v: number) => string,
+  tells: string,
+  more: Partial<Topic> = {},
+  line: (b: Book) => string | undefined = () => undefined,
+): Topic {
+  const m = homes + measure;
+  return {
+    id,
+    record: "about",
+    words,
+    subject: measure.replaceAll("_", "-"),
+    tell(b) {
+      const f = b.last(m);
+      if (!f) return;
+      const all = b.forState(m, f.period);
+      return {
+        question: question(b.name),
+        say: say(`**${form(f.value)}**`),
+        line: join(
+          all && `For all of ${b.home!.place.name} it is ${form(all.value)}.`,
+          line(b),
+          `People told ${survey}.`,
+        ),
+        as_of: "2020 to 2024",
+        f,
+        big: form(f.value),
+        tells,
+      };
+    },
+    ...more,
+  };
+}
+
+const folk = "about-population/population";
+const border = "A change this big can also come from a border that moved or a corrected count.";
+const people: Topic = {
+  id: "people",
+  which: ["is growing faster", "are growing the fastest", "are losing the largest share of their people"],
+  record: "about",
+  words:
+    /\bpopulation\b|\b(?:just|only) (?:one|1|a single) (?:person|people)\b|\bhow (?:big|many people|large)\b|\bpeople (?:live|living|are there|in)\b|\b(?:grow|growing|growth|grown|grew|shrink\w*|shrank|losing people|gaining people|people leaving|dying|booming|boom)\b/,
+  not: /\b(?:schools?|students?|enrollment|work\w*|poverty|vote\w*|registered|jobs?|economy|debt|tax\w*|spending|moved?|moving|born|insurance|college|own|commute|unemployment|crime|incomes?|rent)\b/,
+  with: "live lives living population big large size grow growing growth grown grew shrink shrinking shrank losing gaining leaving dying booming just",
+  subject: "growth",
+  read: { us: "is-my-town-shrinking" },
+  next: ["income", "rent", "tax-bill"],
+  tell(b) {
+    const lived = b.lived();
+    if (!lived) return;
+    const { now: f, then, big } = lived;
+    const more = then ? f.value - then.value : 0;
+    const month = f.measure.startsWith("wa/") ? "April" : "July";
+    return {
+      question: `How many people live in ${b.name}?`,
+      say: `**${count(f.value)}** in ${month} ${f.period}.`,
+      line: !then
+        ? undefined
+        : big
+          ? `The estimate for ${then.period} was ${count(then.value)}. ${border}`
+          : more
+            ? `That is ${count(Math.abs(more))} ${more > 0 ? "more" : "fewer"} than in ${then.period}.`
+            : `That is as many as in ${then.period}.`,
+      as_of: `${month} ${f.period}`,
+      f,
+      big: count(f.value),
+      tells: `${f.value === 1 ? "person" : "people"} lived there in ${month} ${f.period}`,
+    };
+  },
+  over(b) {
+    const t = trend(b, { list: b.all(folk), what: "people", says: count });
+    const lived = b.lived();
+    const from = lived?.then;
+    if (!t || !from) return;
+    const more = t.last.value - from.value;
+    const share = from.value ? (100 * more) / from.value : 0;
+    const month = t.last.measure.startsWith("wa/") ? "April" : "July";
+    if (lived.far)
+      return {
+        question: `Is ${b.name} growing or shrinking?`,
+        say: `The counts can’t say. They have **${count(t.last.value)}** people in ${t.last.period} and ${count(from.value)} in ${from.period}.`,
+        line: lived.big
+          ? border
+          : "Most of the change came in one year, so it can also be a border that moved or a corrected count.",
+        draw: t.draw,
+        as_of: `${month} ${t.last.period}`,
+        f: t.last,
+        big: count(t.last.value),
+        tells: `people lived there in ${month} ${t.last.period}`,
+      };
+    return {
+      question: `Is ${b.name} growing or shrinking?`,
+      say: !more
+        ? `Neither. It had **${count(t.last.value)}** people in ${from.period} and in ${t.last.period}.`
+        : `${Math.abs(share) < 0.5 ? "Hardly either" : more > 0 ? "Growing" : "Shrinking"}. It had **${count(Math.abs(more))} ${more > 0 ? "more" : "fewer"}** people in ${t.last.period} than in ${from.period}.`,
+      line: join(
+        `${count(t.last.value)} people lived there in ${month} ${t.last.period}.`,
+        Math.abs(share) >= 0.05 &&
+          `That is ${percent(Math.abs(share))} ${more > 0 ? "more" : "fewer"} than in ${from.period}${t.first.period < "2020" ? `, and ${percent(Math.abs(t.change))} ${t.change >= 0 ? "more" : "fewer"} than in ${t.first.period}` : ""}.`,
+      ),
+      cannot: "The records say how many, and not why people moved.",
+      draw: t.draw,
+      as_of: `${month} ${t.last.period}`,
+      f: t.last,
+      big: count(Math.abs(more)),
+      tells: `${more >= 0 ? "more" : "fewer"} people in ${t.last.period} than in ${from.period}`,
+    };
+  },
+};
+
+/* Crime */
+
+const crime = "results-crime/";
+/** Whose count it is: the city's police, the county's, the sheriff's, or the FBI's estimate for a state. */
+const force = (b: Book): "estimated" | "county_police" | "sheriff" | "police" =>
+  b.kind === "state" || b.kind === "country"
+    ? "estimated"
+    : b.kind === "county"
+      ? b.last(crime + "county_police_violent")
+        ? "county_police"
+        : "sheriff"
+      : "police";
+const heard = "These are crimes that people reported and police wrote down. Many never are reported.";
+const counts = {
+  estimated: "The FBI counted",
+  sheriff: "The sheriff counted",
+  county_police: "The county’s police counted",
+  police: "Police counted",
+};
+function offense(
+  id: string,
+  what: "violent" | "property",
+  words: RegExp,
+  name: string,
+  plain: string,
+  more: Partial<Topic> = {},
+): Topic {
+  const measure = (b: Book) => `${crime}${force(b)}_${what}`;
+  const area = (b: Book) =>
+    ["sheriff", "county_police"].includes(force(b)) && "Cities with their own police aren’t in it.";
+  const list = (b: Book) => b.all(measure(b)).filter((f) => f.period >= "2022" && f.status !== "partial");
+  const rate = (b: Book, f: Figure) => {
+    if (area(b)) return;
+    const people =
+      force(b) === "estimated" ? b.at(crime + "crime_population", f.period)?.value : b.residents(f);
+    return people && people >= 1000 ? (1000 * f.value) / people : undefined;
+  };
+  return {
+    id,
+    record: "results",
+    words,
+    subject: what + "-crime",
+    which: [
+      `has more ${plain} for its size`,
+      `have the most ${plain} for their size`,
+      `have the least ${plain} for their size`,
+    ],
+    overFirst: true,
+    with: "rate rates reported report safe safer dangerous place live crime police levels",
+    next: ["police", what === "violent" ? "property-crime" : "crime", "police-staff"],
+    ...more,
+    tell(b) {
+      const f = b.last(measure(b));
+      if (!f) return;
+      const each = f.value >= 20 ? rate(b, f) : undefined;
+      const all = b.home && b.forState(`${crime}estimated_${what}`, f.period);
+      const allPeople = b.home && b.forState(crime + "crime_population", f.period);
+      return {
+        question: `How much ${plain} is there in ${b.name}?`,
+        say: each
+          ? `**${number(each)}** ${name} for every 1,000 people, reported in ${f.period}.`
+          : `**${many(f.value, name.replace(/s$/, ""), name)}** reported in ${f.period}.`,
+        line: join(
+          each !== undefined && `That is ${count(f.value)} in all.`,
+          each !== undefined &&
+            all &&
+            allPeople &&
+            `For all of ${b.home!.place.name} it is ${number((1000 * all.value) / allPeople.value)}.`,
+          area(b),
+        ),
+        cannot: heard + " So a count can’t say how safe a place is.",
+        as_of: f.period,
+        f,
+        ...(each && { per: "1,000 people" as const, shown: each }),
+        covers: `only ${name}`,
+        big: each ? number(each) : count(f.value),
+        tells: each ? `${name} reported for every 1,000 people` : `${name} reported in ${f.period}`,
+      };
+    },
+    over(b) {
+      const t = trend(b, { list: list(b), what: `${name} reported to police`, says: count });
+      if (!t) return;
+      const before = t.list.at(-2)!;
+      const last = before.value ? (100 * (t.last.value - before.value)) / before.value : 0;
+      const turned = t.list.length > 2 && Math.abs(last) >= 2 && Math.sign(last) !== Math.sign(t.change);
+      const same = Math.abs(t.change) < 1;
+      const which = t.change > 0 ? "more" : "fewer";
+      return {
+        question: `Is ${plain} going up or down in ${b.name}?`,
+        say: same
+          ? `About the same. ${counts[force(b)]} **${count(t.last.value)}** ${name} in ${t.last.period} and ${count(t.first.value)} in ${t.first.period}.`
+          : `${upDown(t.change)}. ${counts[force(b)]} **${percent(Math.abs(t.change))} ${which}** ${name} in ${t.last.period} than in ${t.first.period}.`,
+        line: join(
+          !same && `${count(t.last.value)}, from ${count(t.first.value)}.`,
+          turned &&
+            `From ${before.period} to ${t.last.period} it went ${last > 0 ? "up" : "down"} ${percent(Math.abs(last))}.`,
+          small(t.first.value, t.last.value),
+          area(b),
+        ),
+        cannot: heard,
+        draw: t.draw,
+        as_of: t.last.period,
+        f: t.last,
+        covers: `only ${name}`,
+        big: same ? "The same" : percent(Math.abs(t.change)),
+        tells: same
+          ? `${name} in ${t.last.period} as in ${t.first.period}`
+          : `${which} ${name} in ${t.last.period} than in ${t.first.period}`,
+      };
+    },
+  };
+}
+
+/* Work */
+
+const jobs = "services-government-jobs/";
+const works = (b: Book) =>
+  b.kind === "state"
+    ? `${whose(b.name)} state government`
+    : ["county", "school", "district"].includes(b.kind)
+      ? b.name
+      : `the ${noun(b)} of ${b.name}`;
+const staff: Topic = {
+  id: "staff",
+  which: [
+    "has more people working for it",
+    "have the most people working for them",
+    "have the fewest people working for them",
+  ],
+  record: "services",
+  words:
+    /\bstaff\b|\bhow many people\b.*\b(?:work|works|working|employ\w*)\b|\bemploy(?:s|ed|ing)?\b|\bworkforce\b|\bheadcount\b/,
+  not: /\b(?:police|officers?|fire|teachers?|unemployment|pay|paid|salar\w*|wages?)\b/,
+  with: "work works working employ employs employed workforce headcount full time part people city county",
+  subject: "staff",
+  next: ["pay", "spending", "biggest"],
+  tell(b) {
+    const list = b.all(jobs + "full_time").filter((x) => !b.guessed(x.period, "Employees", jobs));
+    const f = b.pick(list);
+    if (!f || f.value < 1) return;
+    const part = b.at(jobs + "part_time", f.period);
+    const schools =
+      !["school", "state", "district"].includes(b.kind) &&
+      (b.at(jobs + "payroll", f.period, "Schools")?.value ?? 0) > 0;
+    return {
+      question: `How many people work for ${works(b)}?`,
+      say: `**${count(f.value)}** full time, in ${month(f.period)}.`,
+      line: join(
+        part && part.value > 0 && `Another ${count(part.value)} worked part time.`,
+        schools && "That includes its schools.",
+      ),
+      as_of: month(f.period),
+      f,
+      covers: "only full-time jobs",
+      big: count(f.value),
+      tells: `people worked for it full time in ${month(f.period)}`,
+    };
+  },
+  over(b) {
+    const list = b.all(jobs + "full_time").filter((x) => !b.guessed(x.period, "Employees", jobs));
+    const [first, last] = [list[0], list.at(-1)!];
+    if (list.length < 2 || !first.value) return;
+    const change = (100 * (last.value - first.value)) / first.value;
+    return {
+      question: `Do more or fewer people work for ${works(b)} than before?`,
+      say: `${Math.abs(change) < 1 ? "About as many" : change > 0 ? "More" : "Fewer"}. **${count(last.value)}** full time in ${last.period.slice(0, 4)}, and ${count(first.value)} in ${first.period.slice(0, 4)}.`,
+      line: small(first.value, last.value) || undefined,
+      cannot: "A service that moved to another office, or came from one, changes this too.",
+      draw: years(
+        "people working full time",
+        list.map((f) => ({ ...f, period: f.period.slice(0, 4) })),
+        count,
+      ),
+      as_of: month(last.period),
+      f: last,
+      covers: "only full-time jobs",
+      big: percent(Math.abs(change)),
+      tells: `${change > 0 ? "more" : "fewer"} full-time workers than in ${first.period.slice(0, 4)}`,
+    };
+  },
+};
+/** Police and fire staff, from the newest year that counted them. */
+const crew = (
+  id: string,
+  category: string,
+  words: RegExp,
+  ask: string,
+  what: string,
+  more: Partial<Topic>,
+): Topic => ({
+  id,
+  record: "services",
+  words,
+  ...more,
+  tell(b) {
+    const officers = id === "police-staff" ? b.last("wa/results-crime/police_officers") : undefined;
+    const f = officers ?? b.pick(b.all(jobs + "employees", category).filter((x) => x.status !== "estimated"));
+    if (!f || !f.value) return;
+    const people = b.residents(f);
+    const at = officers ? f.period : month(f.period);
+    const each = people && people >= 1000 ? (1000 * f.value) / people : undefined;
+    return {
+      question: officers
+        ? `How many police officers does ${b.name} have?`
+        : `How many ${ask} does ${b.name} have?`,
+      say: officers
+        ? `**${count(f.value)}** full-time officers in ${at}.`
+        : `**${count(f.value)}** people worked in ${what} in ${at}.`,
+      line: join(
+        each && `That is ${number(each)} for every 1,000 residents.`,
+        !officers && "The record counts everybody there, also in the office.",
+      ),
+      as_of: at,
+      f,
+      covers: officers ? "only full-time officers" : `everybody in ${what}, not only officers`,
+      big: count(f.value),
+      tells: officers ? `full-time officers in ${at}` : `people worked in ${what} in ${at}`,
+    };
+  },
+});
+const pay: Topic = {
+  id: "pay",
+  record: "services",
+  words:
+    /\bpayroll\b|\b(?:pay|paid|salar\w*|wages?|earn|earns|make|makes)\b.*\b(?:teachers?|police|officers?|fire|nurses?|staff|principals?)\b|\b(?:teachers?|police(?: officers?)?|fire|nurses?|staff|principals?|city|county|school district|schools?)(?: s)?\b.*\b(?:pay|paid|salar\w*|wages?|earn|earning)\b/,
+  not: /\b(?:property|tax\w*|spending|water|house|home|rent)\b/,
+  with: "teacher teachers police officers fire nurses staff principals pay paid salary salaries wage wages earn earns earning make makes payroll starting average",
+  next: ["staff", "class-size", "per-student"],
+  tell(b) {
+    const f = b.last(jobs + "payroll");
+    const all = f && b.at(jobs + "employees", f.period);
+    if (!f || !all?.value) return;
+    return {
+      question: `What does ${b.name} pay the people who work for it?`,
+      say: `**${money(f.value)}** in one month, ${month(f.period)}, for ${many(all.value, "job")}.`,
+      line: `The record adds up full-time and part-time jobs of every kind, so it can’t say what one ${b.kind === "school" ? "teacher" : "job"} pays.`,
+      as_of: month(f.period),
+      f,
+      covers: "all jobs together, in one month",
+      big: money(f.value),
+      tells: `in pay in ${month(f.period)}, for ${many(all.value, "job")}`,
+      lacks: "services",
+    };
+  },
+};
+const work = "about-jobs/";
+const unemployment: Topic = {
+  id: "unemployment",
+  which: ["has more unemployment", "have the most unemployment", "have the least unemployment"],
+  record: "about",
+  words: /\bunemployment\b|\b(?:lose|losing|lost|find|finding|get|enough|new|any) jobs?\b|\beconomy\b/,
+  with: "rate jobs job lose losing lost find economy work looking",
+  subject: "unemployment",
+  up: "county",
+  next: ["income", "weekly-pay", "poverty"],
+  tell(b) {
+    const f = b.last(work + "unemployment_rate");
+    if (!f) return;
+    const all = b.forState(work + "unemployment_rate", f.period);
+    const now = !b.asked && b.last(work + "monthly_unemployment_rate");
+    return {
+      question: `How many people are out of work in ${b.name}?`,
+      say: `**${tenth(f.value)}** of people who want to work, on average, in ${f.period}.`,
+      line: join(
+        all && `For all of ${b.home!.place.name} it was ${tenth(all.value)}.`,
+        now && now.period > f.period && `In ${month(now.period)} it was ${tenth(now.value)}.`,
+      ),
+      as_of: f.period,
+      f,
+      big: tenth(f.value),
+      tells: `unemployment, on average, in ${f.period}`,
+    };
+  },
+  over(b) {
+    const list = b.all(work + "unemployment_rate");
+    const [before, last] = [list.at(-2), list.at(-1)];
+    if (!before || !last) return;
+    const d = last.value - before.value;
+    return {
+      question: `Is unemployment going up or down in ${b.name}?`,
+      say: `${Math.abs(d) < 0.15 ? "About the same" : d > 0 ? "Up" : "Down"}. **${tenth(last.value)}** in ${last.period}, and ${tenth(before.value)} in ${before.period}.`,
+      line: list[0] !== before ? `In ${list[0].period} it was ${tenth(list[0].value)}.` : undefined,
+      draw: years("people out of work", list, tenth),
+      as_of: last.period,
+      f: last,
+      big: tenth(last.value),
+      tells: `unemployment, on average, in ${last.period}`,
+    };
+  },
+};
+const weeklyPay: Topic = {
+  id: "weekly-pay",
+  record: "about",
+  words:
+    /\b(?:average|typical|weekly|what do|what does)\b.*\b(?:pay|wages?|salar\w*)\b|\bjobs? pay\b|\bwages?\b/,
+  not: /\b(?:teachers?|police|city|staff|minimum|tax\w*|homeowners?|mayor|council|superintendent)\b/,
+  with: "pay wage wages salary average weekly job jobs week",
+  up: "county",
+  read: { wa: "taxes-and-paychecks" },
+  next: ["income", "unemployment", "rent"],
+  tell(b) {
+    const f = b.last(work + "weekly_pay");
+    if (!f) return;
+    const first = b.all(work + "weekly_pay")[0];
+    const all = b.forState(work + "weekly_pay", f.period);
+    const worth = first !== f ? b.worth(first.period, f.period) : undefined;
+    const real = worth ? (100 * (f.value - first.value * worth)) / (first.value * worth) : undefined;
+    return {
+      question: `What does a job in ${b.name} pay?`,
+      say: `**${usd(f.value)}** a week, on average, in ${f.period}.`,
+      line: join(
+        all && `For all of ${b.home!.place.name} it was ${usd(all.value)}.`,
+        real !== undefined &&
+          `That is ${percent(Math.abs(real))} ${real > 0 ? "more" : "less"} than in ${first.period}, after inflation.`,
+      ),
+      cannot:
+        "It counts the jobs that are there, wherever people live. A few very high salaries pull an average up.",
+      as_of: f.period,
+      f,
+      big: usd(f.value),
+      tells: `a week, the average job in ${f.period}`,
+    };
+  },
+};
+
+/* Voting */
+
+const elections = "elections-run/";
+const voted: Topic = {
+  id: "voted",
+  which: ["has higher turnout", "have the highest turnout", "have the lowest turnout"],
+  record: "elections",
+  words: /\b(?:turnout|voted|voters?|voting|votes?)\b/,
+  not: /\b(?:registered|register|council|congress|senat\w*|bill|who|act|law|for|result|results|won|win)\b/,
+  with: "vote voted voters voting turnout election elections november presidential people",
+  subject: "turnout",
+  up: "county",
+  next: ["registered", "how-people-vote", "congress"],
+  tell(b) {
+    const f = b.last(elections + "voted");
+    if (!f) return;
+    const share = b.at(elections + "turnout", f.period);
+    const all = b.forState(elections + "turnout", f.period);
+    return {
+      question: `How many people vote in ${b.name}?`,
+      say: share
+        ? `**${percent(share.value)}** of adult citizens voted in November ${f.period}.`
+        : `**${count(f.value)}** people voted in November ${f.period}.`,
+      line: join(
+        share && `That is ${count(f.value)} people.`,
+        share && all && `For all of ${b.home!.place.name} it was ${percent(all.value)}.`,
+      ),
+      as_of: "November " + f.period,
+      f: share ?? f,
+      big: share ? percent(share.value) : count(f.value),
+      tells: share
+        ? `of adult citizens voted in November ${f.period}`
+        : `people voted in November ${f.period}`,
+    };
+  },
+  over(b) {
+    const list = b.all(elections + "voted");
+    const [first, last] = [list[0], list.at(-1)!];
+    if (list.length < 2 || !first.value) return;
+    const d = (100 * (last.value - first.value)) / first.value;
+    return {
+      question: `Are more or fewer people voting in ${b.name}?`,
+      say: `${Math.abs(d) < 1 ? "About as many" : d > 0 ? "More" : "Fewer"}. **${count(last.value)}** voted in ${last.period}, and ${count(first.value)} in ${first.period}.`,
+      line: "These are elections for president.",
+      cannot: "The number of people who live there changed too.",
+      draw: years("people who voted", list, count),
+      as_of: "November " + last.period,
+      f: last,
+      big: percent(Math.abs(d)),
+      tells: `${d > 0 ? "more" : "fewer"} people voted in ${last.period} than in ${first.period}`,
+    };
+  },
+};
+const registered: Topic = {
+  id: "registered",
+  record: "elections",
+  words: /\bregistered\b|\bvoter (?:rolls?|registration)\b/,
+  not: /\bhow (?:do|can) (?:i|you)\b|\bam i\b|\bdeadline\b/,
+  with: "registered voter voters vote registration roll rolls people",
+  up: "county",
+  next: ["voted", "how-people-vote", "congress"],
+  tell(b) {
+    const f = b.last(elections + "registered");
+    if (!f) return;
+    const active = b.at(elections + "registered_active", f.period);
+    return {
+      question: `How many people are registered to vote in ${b.name}?`,
+      say: `**${count(f.value)}** in November ${f.period}.`,
+      line: join(
+        active && active.value < f.value && `${count(active.value)} of them were listed as active.`,
+        "The local election office has today’s number.",
+      ),
+      as_of: "November " + f.period,
+      f,
+      big: count(f.value),
+      tells: `people were registered to vote in November ${f.period}`,
+    };
+  },
+};
+const byMail: Topic = {
+  id: "how-people-vote",
+  record: "elections",
+  words:
+    /\b(?:vot\w*|ballots?)\b.*\b(?:by mail|mail|early|in person|absentee)\b|\b(?:mail|absentee|early)\b.*\b(?:vot\w*|ballots?)\b|\bhow (?:do|did) people\b.*\bvote\b/,
+  not: /\b(?:drop|return|where|when|deadline|request|get my|track)\b/,
+  with: "vote voted voting voters mail ballot ballots early person absentee people",
+  up: "county",
+  next: ["voted", "registered", "congress"],
+  tell(b) {
+    const year = b.last(elections + "voted")?.period ?? "2024";
+    const ways = (
+      [
+        ["By mail", "by mail"],
+        ["In person before election day", "early, in person"],
+        ["In person on election day", "in person on election day"],
+      ] as const
+    )
+      .flatMap(([c, says]) => {
+        const f = b.at(elections + "voted_by_share", year, c);
+        return f ? [{ says, f }] : [];
+      })
+      .sort((a, b) => b.f.value - a.f.value);
+    if (!ways[0]) return;
+    return {
+      question: `How do people vote in ${b.name}?`,
+      say: `Mostly ${ways[0].says}: **${percent(ways[0].f.value)}** in November ${year}.`,
+      line:
+        ways.length > 1
+          ? ways
+              .slice(1)
+              .map((w) => `${percent(w.f.value)} voted ${w.says}`)
+              .join(", and ") + "."
+          : undefined,
+      draw: {
+        as: "parts",
+        what: "How people voted",
+        rows: ways.map((w) => ({ name: cap(w.says), value: w.f.value, says: percent(w.f.value) })),
+      },
+      as_of: "November " + year,
+      f: ways[0].f,
+      covers: `only voting ${ways[0].says}`,
+      big: percent(ways[0].f.value),
+      tells: `voted ${ways[0].says} in November ${year}`,
+    };
+  },
+};
+/** Who speaks for it in Congress, from the sentence on the place's page. */
+const congress: Topic = {
+  id: "congress",
+  record: "officials",
+  words: /\bcongress\w*\b|\brepresentatives?\b|\bsenators?\b|\bwho represents\b|\bhouse of representatives\b/,
+  with: "congress congressman congresswoman congressperson representative representatives senator senators represents represent member members district name",
+  next: ["voted", "federal-money", "people"],
+  tell(b) {
+    const f = b.fact("congress");
+    if (!f) return;
+    // The date stands in front, or with the senators when a place has several districts.
+    const date = f.say.match(/As of ([A-Z][a-z]+ \d+, \d{4}), /)?.[1];
+    const plain = f.say
+      .replace(/^As of [A-Z][a-z]+ \d+, \d{4}, /, "")
+      .replace(/\. As of [A-Z][a-z]+ \d+, \d{4}, /g, ". ");
+    const [first, ...more] = plain.split(/(?<=[a-z%\d]\.) (?=[A-Z])/);
+    const [, split, parts] = /^(.* is split between \d+ U\.S\. House districts): (.*)$/.exec(first) ?? [];
+    return {
+      question: `Who represents ${b.name} in Congress?`,
+      say: cap(split ? split.replace(/(\d+) U\.S\. House/, "**$1** House") + "." : first),
+      line: join(parts && cap(parts), ...more),
+      as_of: date,
+    };
+  },
+};
+
+/* Water */
+
+const drink = "results-drinking-water/";
+const water: Topic = {
+  id: "water",
+  record: "results",
+  words: /\bwater\b/,
+  not: /\b(?:spending|budget|bills?|rates?|waterfront|water park|flood\w*|shut ?off|department|sewer\w*)\b/,
+  with: "drinking tap water safe drink clean quality violation violations broke broken break health rules rule lead tested test tests testing contaminated bad pfas",
+  read: { us: "is-my-water-safe" },
+  next: ["water-spending", "crime", "people"],
+  tell(b) {
+    if (["state", "county", "country"].includes(b.kind)) {
+      const at = (m: string) => b.last(drink + m);
+      const [all, broke, still, unsure] = [
+        "systems",
+        "systems_violating",
+        "systems_open",
+        "systems_unsure",
+      ].map(at);
+      if (!all || !broke) return;
+      return {
+        question: `Has drinking water in ${b.name} broken health rules?`,
+        say: `The records can’t say if it is safe today. ${
+          broke.value
+            ? `**${count(broke.value)}** of its ${count(all.value)} water systems broke a health rule in five years.`
+            : `None of its **${count(all.value)}** water systems is listed with a broken health rule in five years.`
+        }`,
+        line: join(
+          !!still?.value && `At ${count(still.value)}, one is still open.`,
+          !!unsure?.value &&
+            `Another ${count(unsure.value)} missed a test, so nobody can be sure about those.`,
+          "Ask about a town for its own system.",
+        ),
+        as_of: "October 2021 to September 2026",
+        f: broke,
+        big: count(broke.value),
+        tells: `of ${count(all.value)} water systems broke a health rule in five years`,
+      };
+    }
+    const fact = b.fact("water");
+    const names = [...b.rows.figures.keys()]
+      .filter((k) => k.startsWith(drink + "health_violations|"))
+      .map((k) => k.split("|")[1]);
+    if (!names.length) return;
+    const sum = (m: string) => names.reduce((n, name) => n + (b.last(drink + m, name)?.value ?? 0), 0);
+    const [n, still, missed] = [sum("health_violations"), sum("still_open"), sum("missed_tests")];
+    const several = names.length > 1;
+    const wrong = !several && fact?.say.match(/What was wrong: .*?\.(?= [A-Z]|$)/)?.[0];
+    const tests = `${many(missed, "test")} ${missed === 1 ? "was" : "were"} missed or late`;
+    return {
+      question: `Has ${whose(b.name)} drinking water broken health rules?`,
+      // People ask if it is safe, and no record can say that. So that comes first.
+      say: `The records can’t say if it is safe today. ${
+        n
+          ? `They show **${many(n, "broken health rule")}** in five years${still ? `, and ${still === n ? (n === 1 ? "it is" : "all are") : count(still) + (still === 1 ? " is" : " are")} still open` : ""}.`
+          : missed
+            ? `They show no broken health rule, but **${tests}**, so nobody can be sure.`
+            : "They show **no broken health rule** and no missed test in five years."
+      }`,
+      line: join(
+        wrong,
+        n > 0 && missed > 0 && `Besides, ${tests}.`,
+        several
+          ? `That is all ${count(names.length)} systems that serve the ${noun(b)}. The name on a water bill says which one is whose.`
+          : `The EPA lists this for the system that serves ${b.name}.`,
+      ),
+      as_of: "October 2021 to September 2026",
+      f: b.last(drink + "health_violations", names[0]),
+      big: n ? count(n) : missed ? count(missed) : "None",
+      tells: n
+        ? `health ${n === 1 ? "rule" : "rules"} broken in five years`
+        : missed
+          ? "tests missed or late in five years"
+          : "health rules broken in five years",
+    };
+  },
+};
+
+/* Schools */
+
+const perStudent: Topic = {
+  id: "per-student",
+  which: ["spends more on each student", "spend the most on each student", "spend the least on each student"],
+  record: "spending",
+  words:
+    /\bper student\b|\b(?:schools?|school district|students?)\b.*\b(?:spending|budgets?|money|fund\w*)\b|\b(?:spending|fund\w*|budgets?|money)\b.*\b(?:schools?|school district|students?)\b/,
+  not: /\b(?:who|where)\b.*\b(?:spending|money|funding)\b.*\b(?:comes?|from|schools?)\b|\bteachers?\b|\bdebt\b/,
+  with: "student students school schools district spending funding funded fund money budget education educating operating",
+  subject: "per-student",
+  up: "schools",
+  read: { us: "who-pays-for-schools", wa: "school-spending-per-student" },
+  next: ["school-money", "class-size", "students"],
+  tell(b) {
+    const m = "spending-schools/current";
+    const local = b.isLocal(m);
+    const list = b.all(m).filter((f) => f.period >= "2018-19" || b.asked);
+    const question = `How much ${b.kind === "school" ? `does ${b.name} spend` : `do ${whose(b.name)} schools spend`} on each student?`;
+    const asked = b.asked && list.findLast((f) => inYear(f, b.asked!));
+    const f = asked ?? list.at(-1);
+    if (!f) return;
+    if (b.asked && !asked) b.missed = true;
+    const all = b.forState(m, f.period);
+    return {
+      question,
+      say: `**${usd(f.value)}** ${when(f)}, in all.`,
+      line: join(
+        all && !local && `For all of ${b.home!.place.name} it was ${usd(all.value)}.`,
+        "That is day-to-day spending. Buildings and debt are left out.",
+        // The mark in the file means any part, and for most districts that is under a tenth.
+        f.status === "estimated" && "The Census Bureau filled in part of this number itself.",
+      ),
+      as_of: bare(when(f)),
+      f,
+      per: "student",
+      shown: f.value,
+      big: usd(f.value),
+      tells: `spent on each student ${when(f)}`,
+    };
+  },
+  over(b) {
+    const list = b.all("spending-schools/current");
+    const t = trend(b, { list, what: "spending for each student", says: usd, usd: true });
+    if (!t) return;
+    const real = t.real ?? t.change;
+    return {
+      question: `${b.kind === "school" ? `Is ${b.name}` : `Are ${whose(b.name)} schools`} spending more or less on each student?`,
+      say:
+        Math.abs(real) < 1
+          ? `About the same as in ${t.first.period}, with inflation taken out.`
+          : `${moreLess(real)}. **${percent(Math.abs(real))} ${real > 0 ? "more" : "less"}** than in ${t.first.period}, with inflation taken out.`,
+      line: join(
+        `${usd(t.last.value)} ${when(t.last)}, and ${usd(t.first.value)} ${when(t.first)}.`,
+        [t.first, t.last].some((f) => f.status === "estimated") &&
+          "The Census Bureau filled in part of these numbers itself.",
+      ),
+      draw: t.draw,
+      as_of: bare(when(t.last)),
+      f: t.last,
+      per: "student",
+      shown: t.last.value,
+      big: percent(Math.abs(real)),
+      tells: `${real > 0 ? "more" : "less"} for each student than in ${t.first.period}, after inflation`,
+    };
+  },
+};
+const enrolled = "services-schools/students";
+const students: Topic = {
+  id: "students",
+  which: [
+    "gained more students",
+    "gained the largest share of students",
+    "lost the largest share of students",
+  ],
+  record: "services",
+  words:
+    /\benrollment\b|\benrolled\b|\bhow many students\b|\bnumber of students\b|\b(?:losing|lost|lose|fewer|gain\w*|more) students\b|\b(?:schools?|school district)\b.*\b(?:grow\w*|shrink\w*|losing)\b|\bstudents (?:are|go|attend)\b/,
+  not: /\b(?:teachers?|poverty|college|graduat\w*|spending|better|scores?|math|reading)\b/,
+  with: "student students enrollment enrolled attend attending go school schools district number losing lost gaining growing shrinking have",
+  subject: "students",
+  up: "schools",
+  read: { us: "fewer-students", wa: "fewer-students-more-spending" },
+  next: ["class-size", "per-student", "school-money"],
+  tell(b) {
+    const f = b.pick(b.all(enrolled).filter((x) => x.status !== "partial"));
+    if (!f) return;
+    return {
+      question: `How many students ${b.kind === "school" ? `does ${b.name} have` : `go to school in ${b.name}`}?`,
+      say: `**${count(f.value)}** in fall ${f.period.slice(0, 4)}.`,
+      line: students.over!(b)?.say.replaceAll("**", ""),
+      as_of: "fall " + f.period.slice(0, 4),
+      f,
+      big: count(f.value),
+      tells: `students in fall ${f.period.slice(0, 4)}`,
+    };
+  },
+  over(b) {
+    // California counted many charter schools with their districts in 2015 and apart from them by 2020.
+    const list = b
+      .all(enrolled)
+      .filter((f) => f.status !== "partial" && f.period >= (b.place.state === "ca" ? "2020-21" : "2015-16"));
+    const t = trend(b, { list, what: "students", says: count });
+    if (!t) return;
+    const [now, then] = [t.last.period.slice(0, 4), t.first.period.slice(0, 4)];
+    const same = Math.abs(t.change) < 1;
+    if (Math.abs(t.change) > 50)
+      return {
+        question: `${b.kind === "school" ? `Is ${b.name}` : `Are ${whose(b.name)} schools`} gaining or losing students?`,
+        say: `The counts can’t say. They have **${count(t.last.value)}** students in fall ${now} and ${count(t.first.value)} in ${then}.`,
+        line: "A change this big can also come from a merger, an online school or a new way of counting.",
+        draw: { ...t.draw, rows: t.draw.rows.map((r) => ({ ...r, name: r.name.slice(0, 4) })) },
+        as_of: "fall " + now,
+        f: t.last,
+        big: count(t.last.value),
+        tells: `students in fall ${now}`,
+      };
+    return {
+      question: `${b.kind === "school" ? `Is ${b.name}` : `Are ${whose(b.name)} schools`} gaining or losing students?`,
+      say: same
+        ? `Neither. There were **${count(t.last.value)}** in fall ${now}, about as many as in ${then}.`
+        : `${t.change > 0 ? "Gaining" : "Losing"}. There were **${percent(Math.abs(t.change))} ${t.change > 0 ? "more" : "fewer"}** in fall ${now} than in ${then}.`,
+      line: same ? undefined : `${count(t.last.value)} students, and ${count(t.first.value)} then.`,
+      draw: { ...t.draw, rows: t.draw.rows.map((r) => ({ ...r, name: r.name.slice(0, 4) })) },
+      as_of: "fall " + now,
+      f: t.last,
+      big: percent(Math.abs(t.change)),
+      tells: `${t.change > 0 ? "more" : "fewer"} students in fall ${now} than in ${then}`,
+    };
+  },
+};
+const classSize: Topic = {
+  id: "class-size",
+  which: [
+    "has more students for each teacher",
+    "have the most students for each teacher",
+    "have the fewest students for each teacher",
+  ],
+  record: "services",
+  words:
+    /\bclass(?:es|room|rooms)? ?sizes?\b|\bstudents\b.*\b(?:per|for each|for every|each|a|for|to a|to each) (?:teacher|class|classroom)\b|\bstudent teacher ratio\b|\bteachers?\b|\bcrowded\b/,
+  not: /\b(?:pay|paid|salar\w*|earn|make|makes|wages?|strike|union|quit\w*)\b/,
+  with: "student students teacher teachers class classes classroom classrooms size sizes ratio crowded each every for have",
+  subject: "class-size",
+  up: "schools",
+  next: ["students", "per-student", "pay"],
+  tell(b) {
+    const m = "services-schools/";
+    const f = b.last(m + "students_per_teacher");
+    if (!f) return;
+    const all = b.forState(m + "students_per_teacher", f.period);
+    const teachers = b.at(m + "teachers", f.period);
+    return {
+      question: `How many students are there for each teacher in ${b.name}?`,
+      say: `**${count(f.value)}** for each full-time teacher, in fall ${f.period.slice(0, 4)}.`,
+      line: join(
+        all && `For all of ${b.home!.place.name} it was ${count(all.value)}.`,
+        teachers && `There were ${count(teachers.value)} full-time teaching jobs.`,
+      ),
+      cannot:
+        "It isn’t the size of a class. Some teachers work with small groups or have no class of their own.",
+      as_of: "fall " + f.period.slice(0, 4),
+      f,
+      big: count(f.value),
+      tells: "students for each full-time teacher",
+    };
+  },
+};
+const teachers: Topic = {
+  id: "teachers",
+  record: "services",
+  words: /\b(?:how many|number of) (?:\w+ )?teachers\b|\bteacher count\b/,
+  not: /\b(?:students per|per teacher|for each teacher|ratio|pay|paid|credential\w*|certified)\b/,
+  with: "teachers teacher number count have has work works working school schools employ employs district",
+  up: "schools",
+  next: ["class-size", "students", "per-student"],
+  tell(b) {
+    const f = b.last("wa/spending-schools/school_staff", "Teachers") ?? b.last("services-schools/teachers");
+    if (!f || f.value < 1) return;
+    const local = f.measure.startsWith("wa/");
+    const when_ = local ? when(f) : `in fall ${f.period.slice(0, 4)}`;
+    return {
+      question: `How many teachers work in ${b.name}?`,
+      say: `**${count(f.value)}** full-time jobs, ${when_}.`,
+      line: "Two people who each work half time count as one.",
+      as_of: bare(when_),
+      f,
+      covers: "only teachers, counted as full-time jobs",
+      big: count(f.value),
+      tells: `full-time teaching jobs ${when_}`,
+    };
+  },
+};
+const schoolMoney: Topic = {
+  id: "school-money",
+  which: [
+    "gets more of its school money from the state",
+    "get the largest share of their school money from the state",
+    "get the smallest share of their school money from the state",
+  ],
+  record: "spending",
+  words:
+    /\bwho (?:pays|spending)\b.*\b(?:schools?|school district)\b|\b(?:schools?|school district|students)\b.*\bmoney\b.*\bcomes?\b|\bwhere\b.*\b(?:schools?|school district)\b.*\b(?:money|funding)\b|\bwhere\b.*\b(?:money|funding)\b.*\b(?:schools?|school district)\b.*\bcomes?\b|\bstate (?:aid|share|funding)\b|\bschool funding\b/,
+  with: "who pays pay school schools district money funding fund funded comes come from state aid share sources source",
+  subject: "state-share",
+  up: "schools",
+  read: { us: "who-pays-for-schools" },
+  next: ["per-student", "students", "class-size"],
+  tell(b) {
+    const m = "spending-schools/";
+    const y = b.last(m + "state")?.period;
+    const got = (["state", "local", "federal"] as const).flatMap((k) => {
+      const f = y && b.at(m + k, y);
+      return f ? [{ k, f }] : [];
+    });
+    const all = got.reduce((n, g) => n + g.f.value, 0);
+    if (!y || !all || got.length < 3) return;
+    const who = {
+      state: "the state",
+      local: "people here, mostly with property tax",
+      federal: "the federal government",
+    };
+    const label = { state: "The state", local: "Local taxes and fees", federal: "The federal government" };
+    const [top, ...rest] = got.sort((a, b) => b.f.value - a.f.value);
+    const share = (v: number) => Math.round((100 * v) / all) + "%";
+    return {
+      question: `Who pays for the schools in ${b.name}?`,
+      say: `Mostly ${who[top.k]}: **${share(top.f.value)}** in ${y}.`,
+      line:
+        rest.map((r) => `${share(r.f.value)} came from ${who[r.k]}`).join(", and ") +
+        `. That is ${money(all)} in all.`,
+      draw: {
+        as: "parts",
+        what: "Where the schools’ money came from",
+        rows: got.map((g) => ({ name: label[g.k], value: g.f.value, says: share(g.f.value) })),
+      },
+      as_of: y,
+      f: top.f,
+      covers: `only what came from ${top.k === "local" ? "local taxes and fees" : who[top.k]}, the largest part`,
+      big: share(top.f.value),
+      tells: `of the schools’ money came from ${top.k === "local" ? "local taxes and fees" : who[top.k]}`,
+    };
+  },
+};
+/** Reading and math. A state has a score on the national test. In Washington each district has the share that met the state's standard. */
+const test = (id: string, measure: string, local: string, subject: string, words: RegExp): Topic => ({
+  id,
+  record: "results",
+  words,
+  with: "test tests testing score scores student students school schools good well do doing better worse improving learn learning getting standard standardized results",
+  subject: measure,
+  up: "schools",
+  read: { us: "are-students-doing-better", wa: "are-students-doing-better" },
+  next: [id === "reading" ? "math" : "reading", "graduation", "per-student"],
+  tell(b) {
+    const own = b.all(local);
+    if (own.length) {
+      const from = own.filter((f) => f.period >= b.since(local).from);
+      const f = b.pick(own)!;
+      const [first, last] = [from[0], from.at(-1)!];
+      return {
+        question: `How many students in ${b.name} meet the state’s standard in ${subject}?`,
+        say: `**${percent(f.value)}** ${when(f)}.`,
+        line:
+          f === last && first !== last
+            ? `It was ${percent(first.value)} in ${first.period}. Tests before that can’t stand beside these.`
+            : undefined,
+        cannot: "Only students who took the test are counted.",
+        ...(f === last &&
+          from.length > 1 && { draw: years(`Students who met the standard in ${subject}`, from, percent) }),
+        as_of: f.period,
+        f,
+        big: percent(f.value),
+        tells: `of students met the state’s standard in ${subject}, ${when(f)}`,
+      };
+    }
+    const m = "results-schools/" + measure;
+    const list = b.all(m).filter((f) => f.period >= "2003");
+    const last = b.pick(list);
+    if (!last) return;
+    const us = b.at(m, last.period, "", b.country);
+    const then = list.find((f) => f.period >= "2015") ?? list[0];
+    const margin = b.at(m + "_margin", last.period)?.value ?? 2;
+    const d = last.value - then.value;
+    const grade = measure.endsWith("8") ? "Eighth" : "Fourth";
+    return {
+      question: `Are students in ${b.name} doing better in ${subject}?`,
+      say: `${Math.abs(d) <= margin * 1.4 ? "About the same" : d > 0 ? "Better" : "Worse"}. ${grade} graders scored **${count(last.value)}** in ${last.period}, and ${count(then.value)} in ${then.period}.`,
+      line: join(
+        us && b.kind === "state" && `The country’s average was ${count(us.value)}.`,
+        "The scale ends at 500.",
+      ),
+      cannot: "It is a test that a sample of students takes. No district or school gets a score from it.",
+      draw: years(`${grade}-grade ${subject} score`, list, count),
+      as_of: last.period,
+      f: last,
+      covers: `only ${grade.toLowerCase()} graders`,
+      big: count(last.value),
+      tells: `the ${grade.toLowerCase()}-grade ${subject} score in ${last.period}`,
+    };
+  },
+});
+const graduation: Topic = {
+  id: "graduation",
+  which: [
+    "has a higher graduation rate",
+    "have the highest graduation rates",
+    "have the lowest graduation rates",
+  ],
+  record: "results",
+  words: /\bgraduat\w*|\bfinish(?:ing)? high school\b|\bdrop ?outs?\b/,
+  with: "graduate graduates graduated graduating graduation rate student students high school schools finish finishing dropout dropouts drop senior seniors",
+  subject: "graduation",
+  up: "schools",
+  read: { wa: "are-students-doing-better" },
+  next: ["reading", "math", "per-student"],
+  tell(b) {
+    const wa = b.all("wa/results-schools/student_graduation");
+    const local = wa.length ? wa : b.all("tx/results/graduation");
+    const list = local.length ? local : b.kind === "state" ? b.all("results-schools/graduation") : [];
+    const f = b.pick(list);
+    if (!f) return;
+    const first = list[0];
+    const of = (x: Figure) => `the class of ${+x.period.slice(0, 4) + 1}`;
+    return {
+      question: `How many students in ${b.name} finish high school?`,
+      say: `**${percent(f.value)}** graduated in four years, in ${of(f)}.`,
+      line: join(first !== f && `It was ${percent(first.value)} in ${of(first)}.`),
+      cannot: wa.length
+        ? "The rules for a diploma changed for some of these classes."
+        : "Each state sets its own rules for a diploma.",
+      ...(list.length > 2 && { draw: years("Students who graduated in four years", list, percent) }),
+      as_of: of(f).replace("the ", ""),
+      f,
+      big: percent(f.value),
+      tells: "of high school students graduated in four years",
+    };
+  },
+};
+
+/* Everything else */
+
+const districts: Topic = {
+  id: "governments",
+  record: "about",
+  words:
+    /\bhow many (?:local )?(?:governments|taxing (?:districts|bodies)|special districts|districts|public bodies|cities|towns)\b|\bspecial districts?\b|\bwho taxes\b/,
+  with: "governments taxing districts bodies special public cities towns local tax serve",
+  up: "county",
+  read: { us: "special-districts-where-i-live" },
+  next: ["tax-bill", "property-tax", "spending"],
+  tell(b) {
+    const m = b.kind === "state" ? "about-governments/listed" : "about-governments/in_county";
+    const kinds = [...b.rows.figures]
+      .filter(([k]) => k.startsWith(m + "|") && !k.endsWith("|"))
+      .map(([k, l]) => ({ c: k.split("|")[1].toLowerCase(), value: l.at(-1)!.value }))
+      .filter((k) => k.value > 0);
+    const all = b.last(m);
+    if (!all) return;
+    return {
+      question: `How many public bodies tax or serve people in ${b.name}?`,
+      say: `**${count(all.value)}** on the Census Bureau’s list of June ${all.period.slice(0, 4)}.`,
+      line: kinds.length
+        ? `That is ${kinds
+            .map((k) => `${count(k.value)} ${k.c}`)
+            .join(", ")
+            .replace(/, ([^,]*)$/, " and $1")}.`
+        : undefined,
+      as_of: "June " + all.period.slice(0, 4),
+      f: all,
+      big: count(all.value),
+      tells: "public bodies tax or serve people there",
+    };
+  },
+};
+const federal: Topic = {
+  id: "federal-money",
+  record: "about",
+  words: /\bfederal (?:money|funding|grants?|aid|dollars|spending)\b|\b(?:social security|grants?)\b/,
+  not: /\b(?:schools?|students?)\b/,
+  with: "federal money funding grant grants aid dollars get receive receives social security spending",
+  up: "county",
+  next: ["spending", "income", "poverty"],
+  tell(b) {
+    const m = "about-federal-money/money";
+    const kinds = [...b.rows.figures]
+      .filter(([k]) => k.startsWith(m + "|"))
+      .flatMap(([, l]) => l.filter((x) => x.period === "FY2025" && x.value > 0))
+      .sort((a, b) => b.value - a.value);
+    const all = kinds.reduce((n, k) => n + k.value, 0);
+    if (!all) return;
+    const each = b.at(folk, "2025", "", b.rows)?.value;
+    const [top] = kinds;
+    return {
+      question: `How much federal money comes to ${b.name}?`,
+      say: `**${money(all)}** in the year ending September 2025.`,
+      line: join(
+        each && `That is ${usd(all / each)} for each resident.`,
+        `Most of it was ${/^Social/.test(top.category) ? top.category : top.category[0].toLowerCase() + top.category.slice(1)}: ${money(top.value)}.`,
+      ),
+      cannot:
+        "It is what the records place there. Some money is written down where an office is, and spent elsewhere.",
+      draw: {
+        as: "parts",
+        what: "Federal money recorded there",
+        rows: kinds.slice(0, 6).map((k) => ({ name: k.category, value: k.value, says: money(k.value) })),
+      },
+      as_of: "the year ending September 2025",
+      f: top,
+      covers: `only ${top.category}, the largest part`,
+      big: money(all),
+      tells: "in federal money recorded there in a year",
+    };
+  },
+};
+const homeless: Topic = {
+  id: "homeless",
+  record: "results",
+  words: /\b(?:homeless\w*|unsheltered|unhoused)\b/,
+  not: /\bspending\b/,
+  with: "homeless homelessness people unsheltered unhoused count counted street sleeping",
+  up: "county",
+  read: { wa: "homelessness-spending" },
+  next: ["rent", "poverty", "income"],
+  tell(b) {
+    const list = b.all("wa/results-homelessness/homeless_pit");
+    const f = b.pick(list);
+    if (!f) return;
+    const then = list.find((x) => x.period === "2019") ?? list[0];
+    return {
+      question: `How many people are homeless in ${b.name}?`,
+      say: `**${count(f.value)}** were counted on one night in January ${f.period}.`,
+      line: then !== f ? `In ${then.period} it was ${count(then.value)}.` : undefined,
+      cannot: "A count on one night misses people, and the way of counting changed over the years.",
+      as_of: "January " + f.period,
+      f,
+      big: count(f.value),
+      tells: `people counted as homeless on one night in ${f.period}`,
+    };
+  },
+};
+
+const share = (v: number) => percent(v);
+export const topics: Topic[] = [
+  taxWhy,
+  taxRate,
+  congress,
+  registered,
+  byMail,
+  crew(
+    "police-staff",
+    "Police",
+    /\bpolice officers\b|\bhow many (?:police|officers|sheriffs?|deputies)\b|\bnumber of (?:police|officers)\b|\bpolice staff\b/,
+    "people in its police",
+    "its police",
+    {
+      with: "police officers officer staff number have sheriff deputies force does",
+      not: /\b(?:pay|paid|salar\w*|earn|make|makes|wages?|spending|shot|killed|fired)\b/,
+      next: ["police", "crime", "staff"],
+    },
+  ),
+  crew(
+    "fire-staff",
+    "Fire",
+    /\bhow many fire\b|\bfire staff\b|\bnumber of fire\b/,
+    "people in its fire department",
+    "its fire department",
+    {
+      with: "fire staff number have department people",
+      not: /\b(?:fires|pay|paid|salar\w*|earn|make|makes|wages?|spending|stations?)\b/,
+      next: ["fire", "staff", "police"],
+    },
+  ),
+  pay,
+  service(
+    "water-spending",
+    "Water and sewer",
+    "water and sewers",
+    /\bwater\b.*\bspending\b|\bspending\b.*\bwater\b|\bsewers?\b/,
+    { with: "drinking water sewer sewers department services", next: ["water", "spending", "biggest"] },
+  ),
+  water,
+  building,
+  teachers,
+  classSize,
+  schoolMoney,
+  graduation,
+  test("math", "math8", "wa/results-schools/student_math", "math", /\bmath\b/),
+  test(
+    "reading",
+    "reading4",
+    "wa/results-schools/student_ela",
+    "reading",
+    /\b(?:reading|read|test(?:s|ed)?|scores?|naep|literacy|english)\b|\b(?:schools?|students)\b.*\b(?:better|worse|good|improving|learning)\b|\bhow (?:good|bad) (?:are|is)\b.*\bschools?\b/,
+  ),
+  homeless,
+  home(
+    "child-poverty",
+    "child_poverty",
+    /\bstudents\b.*\b(?:poor|poverty)\b|\bpoor students\b/,
+    (n) => `How many children in ${n} live in poverty?`,
+    (v) => `${v} of them.`,
+    share,
+    "of children live in poverty",
+    {
+      subject: undefined,
+      with: "student students poor poverty live living in",
+      next: ["poverty", "income", "students"],
+    },
+  ),
+  perStudent,
+  students,
+  offense("property-crime", "property", /\bproperty crime\b/, "property crimes", "property crime", {
+    with: "property crime rate reported",
+  }),
+  service("police", "Police", "police", /\bpolice\b|\bsheriffs?\b/, {
+    least: 25,
+    with: "police sheriff sheriffs department budget money public safety force service",
+    read: { wa: "police-spending" },
+  }),
+  offense(
+    "crime",
+    "violent",
+    /\b(?:crime|criminals?|violen\w*|safe(?:r|st|ty)?|dangerous|assaults?)\b/,
+    "violent crimes",
+    "violent crime",
+    {
+      with: "violent violence crime crimes criminals safe safer safest safety dangerous assault assaults rate rates reported live place neighborhood",
+      read: { us: "is-crime-going-up", wa: "is-crime-going-up" },
+    },
+  ),
+  service("fire", "Fire", "fire protection", /\bfire\b/, {
+    with: "fire protection department budget service services emergency medical ambulance",
+  }),
+  service("jails", "Jails and courts", "jails and courts", /\b(?:jails?|prisons?|courts?|corrections)\b/, {
+    with: "jail jails court courts prison corrections together budget running county",
+  }),
+  service("roads", "Roads", "roads", /\broads\b/, {
+    with: "roads road paving repair repairs maintenance maintaining fixing budget street",
+  }),
+  service("libraries", "Libraries", "libraries", /\blibraries\b/, {
+    with: "libraries library public budget",
+  }),
+  service("parks", "Parks and recreation", "parks and recreation", /\b(?:parks|recreation|playgrounds?)\b/, {
+    with: "parks recreation playground playgrounds budget department",
+  }),
+  service("transit", "Transit", "buses and trains", /\b(?:transit|bus|buses|trains?|subway|light rail)\b/, {
+    with: "transit bus buses train trains subway light rail public transportation",
+  }),
+  service(
+    "health",
+    "Health and hospitals",
+    "health and hospitals",
+    /\b(?:hospitals?|public health|health)\b/,
+    { with: "health hospital hospitals public care department" },
+  ),
+  biggest,
+  taxBill,
+  propertyTax,
+  stateTaxes,
+  debt,
+  districts,
+  federal,
+  staff,
+  home(
+    "home-value",
+    "home_value",
+    /\b(?:home|house|housing|homes|houses) (?:values?|prices?|spending|worth)\b|\bspending (?:a |of )?(?:home|house|houses|homes)\b|\b(?:how much|what) (?:is|are|does|do) (?:a |the )?(?:homes?|houses?)\b|\bbuy (?:a )?(?:home|house)\b|\bhouses? expensive\b/,
+    (n) => `What is a home worth in ${n}?`,
+    (v) => `${v}, for the middle home, by what owners think.`,
+    usd,
+    "for the middle home, by what owners think",
+    {
+      with: "home homes house houses housing value values price prices worth cost buy buying expensive spending median",
+      not: /\brent\b|\btax/,
+      next: ["rent", "tax-bill", "income"],
+    },
+  ),
+  home(
+    "rent",
+    "median_rent",
+    /\brent\b|\brenters?\b/,
+    (n) => `What does it cost to rent in ${n}?`,
+    (v) => `${v} a month, for the middle renter, with utilities.`,
+    usd,
+    "a month for the middle renter, with utilities",
+    {
+      with: "rent renter renters cost month monthly spending pay paying median expensive utilities place afford",
+      not: /\b(?:control|relief|help|assistance|raise|increase limit|vacan\w*)\b/,
+      next: ["income", "home-value", "people"],
+    },
+    (b) => {
+      const f = b.last(homes + "rent_burden");
+      return f && `${Math.round(f.value)}% of renters spent at least 30% of their income on it.`;
+    },
+  ),
+  home(
+    "poverty",
+    "poverty",
+    /\bpoverty\b|\bpoor\b/,
+    (n) => `How many people in ${n} live in poverty?`,
+    (v) => `${v} of them.`,
+    share,
+    "of people live in poverty",
+    { with: "poverty poor people live living line below rate", next: ["income", "rent", "child-poverty"] },
+  ),
+  weeklyPay,
+  home(
+    "income",
+    "median_income",
+    /\b(?:incomes?|earn\w*|rich\w*|wealth\w*|affluent|make|salar\w*)\b/,
+    (n) => `What do people earn in ${n}?`,
+    (v) => `${v} a year, for the middle household.`,
+    usd,
+    "a year for the middle household",
+    {
+      which: ["has more poverty", "have the most poverty", "have the least poverty"],
+      with: "income incomes earn earns earning people make household households median middle rich richer richest wealthy wealth affluent salary family families money",
+      not: /\b(?:mayor|council|superintendent|teachers?|police|tax\w*|minimum|chief)\b/,
+      next: ["rent", "poverty", "unemployment"],
+    },
+  ),
+  unemployment,
+  home(
+    "health-insurance",
+    "uninsured",
+    /\b(?:uninsured|health insurance|insurance|insured)\b/,
+    (n) => `How many people in ${n} have no health insurance?`,
+    (v) => `${v} of them.`,
+    share,
+    "of people have no health insurance",
+    {
+      which: [
+        "has more people without health insurance",
+        "have the most people without health insurance",
+        "have the fewest people without health insurance",
+      ],
+      subject: "uninsured",
+      with: "uninsured insured health insurance people without no have coverage",
+      next: ["income", "poverty"],
+    },
+  ),
+  home(
+    "own-home",
+    "homeownership",
+    /\bhome ?owners?(?:hip)?\b|\bown (?:their|a|the) homes?\b|\bown or rent\b|\bown their\b/,
+    (n) => `How many households in ${n} own their home?`,
+    (v) => `${v} of them.`,
+    share,
+    "of households own their home",
+    {
+      which: [
+        "has more people who own their home",
+        "have the most people who own their home",
+        "have the fewest people who own their home",
+      ],
+      subject: "homeownership",
+      with: "homeowners homeowner homeownership own owns home homes their households rent rate people",
+      next: ["home-value", "rent"],
+    },
+  ),
+  home(
+    "college",
+    "bachelors",
+    /\b(?:college|bachelors?|degrees?|educated|education level)\b/,
+    (n) => `How many adults in ${n} finished college?`,
+    (v) => `${v} have a bachelor’s degree or more.`,
+    share,
+    "of adults have a bachelor’s degree or more",
+    {
+      which: [
+        "has more people with a college degree",
+        "have the most people with a college degree",
+        "have the fewest people with a college degree",
+      ],
+      subject: "bachelors",
+      with: "college degree degrees bachelor bachelors educated education level people adults finished have",
+      next: ["income", "unemployment"],
+    },
+  ),
+  home(
+    "internet",
+    "broadband",
+    /\b(?:broadband|internet|wi ?fi)\b/,
+    (n) => `How many homes in ${n} have broadband?`,
+    (v) => `${v} of them.`,
+    share,
+    "of homes have broadband",
+    {
+      which: [
+        "has more homes with fast internet",
+        "have the most homes with fast internet",
+        "have the fewest homes with fast internet",
+      ],
+      subject: "broadband",
+      with: "broadband internet wifi homes home access have households",
+      next: ["income", "commute"],
+    },
+  ),
+  home(
+    "commute",
+    "commute",
+    /\bcommut\w*|\b(?:trip|drive|travel|get|getting|time|ride)\b.* to work\b/,
+    (n) => `How long is the trip to work in ${n}?`,
+    (v) => `${v} on average, one way.`,
+    (v) => `${count(v)} minutes`,
+    "to get to work, on average",
+    {
+      which: [
+        "has a longer trip to work",
+        "have the longest trips to work",
+        "have the shortest trips to work",
+      ],
+      subject: "commute",
+      with: "commute commuting commuters trip drive work time long minutes people take takes travel ride",
+      next: ["income", "rent", "roads"],
+    },
+  ),
+  home(
+    "born-abroad",
+    "foreign_born",
+    /\b(?:immigrants?|born abroad|foreign born|foreigners?|immigration)\b/,
+    (n) => `How many people in ${n} were born abroad?`,
+    (v) => `${v} of them.`,
+    share,
+    "of people were born abroad",
+    {
+      subject: undefined,
+      with: "immigrant immigrants born abroad foreign foreigners people immigration",
+      next: ["people", "income"],
+    },
+  ),
+  home(
+    "age",
+    "median_age",
+    /\b(?:median age|how old|average age|older people|seniors?|elderly|retirees?|young)\b/,
+    (n) => `How old are people in ${n}?`,
+    (v) => `Half are older than ${v}.`,
+    (v) => number(v, 1),
+    "is the middle age",
+    {
+      subject: undefined,
+      with: "age old older median people seniors senior elderly retirees retiree young population live",
+      next: ["people", "income"],
+    },
+    (b) => {
+      const [young, old] = ["under_18", "age_65_plus"].map((k) => b.last(homes + k));
+      return young && old
+        ? `${percent(young.value)} are under 18, and ${percent(old.value)} are 65 or older.`
+        : undefined;
+    },
+  ),
+  voted,
+  people,
+  spending,
+];
+export const topicOf = new Map(topics.map((t) => [t.id, t]));
+
+/** What is worth asking first about a place, by its kind. */
+export const first: Record<string, string[]> = {
+  city: [
+    "tax-bill",
+    "crime",
+    "water",
+    "police",
+    "rent",
+    "people",
+    "debt",
+    "biggest",
+    "income",
+    "staff",
+    "unemployment",
+    "congress",
+  ],
+  town: [
+    "tax-bill",
+    "crime",
+    "water",
+    "people",
+    "roads",
+    "debt",
+    "biggest",
+    "income",
+    "rent",
+    "staff",
+    "congress",
+  ],
+  county: [
+    "tax-bill",
+    "property-tax",
+    "biggest",
+    "people",
+    "debt",
+    "police",
+    "income",
+    "unemployment",
+    "voted",
+    "water",
+    "governments",
+    "staff",
+  ],
+  school: [
+    "students",
+    "per-student",
+    "class-size",
+    "school-money",
+    "math",
+    "graduation",
+    "pay",
+    "staff",
+    "debt",
+  ],
+  state: [
+    "reading",
+    "crime",
+    "graduation",
+    "tax-bill",
+    "taxes",
+    "people",
+    "per-student",
+    "unemployment",
+    "debt",
+    "biggest",
+    "water",
+  ],
+  district: ["spending", "debt", "staff", "property-tax"],
+  country: ["crime", "reading", "math", "people", "tax-bill", "income", "water"],
+};

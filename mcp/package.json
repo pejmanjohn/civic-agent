@@ -25,7 +25,9 @@
     "test:analysis": "node test/analysis.mjs",
     "test:largest": "node test/largest.mjs",
     "test:cost": "node test/cost.mjs",
-    "test:search": "node test/score.mjs"
+    "test:search": "node test/score.mjs",
+    "test:meaning": "node test/meaning.mjs",
+    "test:same": "node test/pages-same.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",

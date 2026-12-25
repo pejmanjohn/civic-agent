@@ -61,6 +61,7 @@ test("a missing line is never a zero", () => {
       income: { value: 9e8, status: "final" },
       filled: { value: 100, status: "estimated" },
       guessed: { value: 100, status: "estimated" },
+      total: { value: 9e8, status: "estimated" },
     };
     const value = s.value(got, place);
     assert.ok(isWhy(value) && value.value === undefined, id);
@@ -68,6 +69,8 @@ test("a missing line is never a zero", () => {
       value.why,
       id === "debt" || id === "property-tax" ? file : /filled in most of Toledo’s total itself/,
     );
+    // The Census Bureau asks only some places in 2024. One that it didn't ask has no hole there.
+    if (id !== "debt") assert.equal(s.value({ people: got.people }, place), undefined, id);
   }
 });
 test("no sentence in the code makes that leap", () => {

@@ -268,11 +268,17 @@ test("an empty seat, a delegate and a new city get plain answers", async () => {
   );
   assert.match(
     (await ask("did Ponce, Puerto Rico's representative vote for H.R. 1")).summary,
-    /isn't on the list\. Delegates and the Resident Commissioner can't vote/,
+    /^Puerto Rico has no vote when the House passes a bill, and it has no senators\. /,
   );
   const city = await ask("who represents Newtown, Utah in Congress");
   assert.equal(city.house[0].name, "Blake D. Moore");
   assert.match(city.summary, /goes by its county/);
+  // One word in common isn't the same bill, and a vote before these records isn't answered with newer ones.
+  const save = await ask("how did Tulsa, Oklahoma's representative vote on the SAVE Act");
+  assert.doesNotMatch(save.summary, /Save Our Seas/i);
+  const old = await ask("how did Tulsa, Oklahoma's representative vote on the 2023 debt ceiling");
+  assert.match(old.summary, /start in January 2025, so they don't have a vote from 2023/);
+  assert.equal(old.votes.length, 0);
 });
 test("a bill we don't hold is never guessed, and two towns with one name are not mixed up", async () => {
   const said = await ask("did Tulsa, Oklahoma's congressman vote for the Clean Rivers Act");

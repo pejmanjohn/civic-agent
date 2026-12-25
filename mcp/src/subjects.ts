@@ -3,7 +3,7 @@
 export type Kind = "state" | "county" | "city" | "town" | "school";
 /** measure without "us/", category, period */
 export type Series = [measure: string, category: string, period: string];
-export type Row = { value: number; status: string };
+export type Row = { value: number; status: string; through?: string; unit?: string; period_type?: string };
 export type Home = { size: number; state: string };
 /** Whose number is read, and of which year, so that a missing one can be called by its name. */
 export type Whose = { kind: Kind; people: number; state: string; name: string; year: string };
@@ -98,15 +98,17 @@ function service(
     kinds,
     asks,
     record: "budget",
-    years: ["FY2022", "FY2024"],
+    years: ["FY2024", "FY2022"],
     series: (y) => ({
       spent: [money + "spending", category, y],
       people: [people, "", year(y)],
       filled: [money + "estimated_share", "Spending", y],
+      total: [money + "spending", "", y],
     }),
-    value: ({ spent, people, filled: share }, whose, beside) => {
+    value: ({ spent, people, filled: share, total }, whose, beside) => {
       if (!people?.value) return;
-      if (!spent) return hole(name + " spending", whose, share);
+      // In most years the Census Bureau asks only some places. One that it didn't ask has no hole.
+      if (!spent) return total ? hole(name + " spending", whose, share) : undefined;
       const each = spent.value / people.value;
       // One line can be the place's own number when most of the total isn't.
       if (filled(share) && (beside !== undefined || spent.status === "estimated")) return guessed(each);
@@ -134,7 +136,7 @@ export const recounted = (state: string) => state === "ca";
 /** Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared. */
 export const extras: Record<string, string> = {
   Schools: "schools",
-  "Electricity and gas": "a power company",
+  "Electricity and gas": "electricity or gas",
   "Health and hospitals": "hospitals and health care",
   Transit: "transit",
   Colleges: "a college",
@@ -260,10 +262,10 @@ export const subjects: Subject[] = [
   {
     id: "debt",
     name: "debt",
-    kinds: local,
+    kinds: all,
     asks: /\b(?:debts?|owes?|owed|owing|borrow\w*|bonds?)\b/,
     record: "audits",
-    years: ["FY2022", "FY2024"],
+    years: ["FY2024", "FY2022"],
     series: (y) => ({
       owed: [money + "debt", "", y],
       income: [money + "revenue", "", y],
@@ -273,7 +275,7 @@ export const subjects: Subject[] = [
     }),
     value: ({ owed, income, filled: a, guessed: b, people }, whose, beside) => {
       if (tiny(people, beside)) return;
-      if (!income) return hole("income", whose, b);
+      if (!income) return owed ? hole("income", whose, b) : undefined;
       if (income.value < 1e6)
         return {
           why: "It takes in less than a million dollars a year, and one loan changes the picture.",
@@ -298,14 +300,15 @@ export const subjects: Subject[] = [
     // What a homeowner pays is another number. Nobody's bill is the county's total divided by its people.
     asks: /^(?!.*\b(?:bills?|homeowners?|house|my home|homes)\b).*(?:\bproperty tax\w*|\blev(?:y|ies)\b)/,
     record: "taxes",
-    years: ["FY2022", "FY2024"],
+    years: ["FY2024", "FY2022"],
     series: (y) => ({
       tax: [money + "revenue", "Property tax", y],
       people: [people, "", year(y)],
       filled: [money + "estimated_share", "Money in", y],
+      total: [money + "revenue", "", y],
     }),
-    value: ({ tax, people, filled: share }, whose) => {
-      if (!people?.value) return;
+    value: ({ tax, people, filled: share, total }, whose) => {
+      if (!people?.value || (!tax && !total)) return;
       if (filled(share) && tax?.status === "estimated") return guessed(tax.value / people.value);
       return tax?.value ? tax.value / people.value : hole("property tax", whose, share);
     },
@@ -351,9 +354,7 @@ export const subjects: Subject[] = [
     years: ["2023-24"],
     series: (y) => ({ each: ["spending-schools/current", "", y] }),
     value: ({ each }, { people }, beside) =>
-      beside && beside.size >= 300 && people < 300
-        ? undefined
-        : each?.value,
+      beside && beside.size >= 300 && people < 300 ? undefined : each?.value,
     did: (v) => `spent ${dollars(v)} on each student`,
     short: (v) => "spent " + dollars(v),
     when: (y) => "In " + y,
@@ -668,7 +669,7 @@ export const subjects: Subject[] = [
     kinds: all,
     asks: /\b(?:spen[dt]\w*|budgets?|costs?|expens\w*|money|big government)\b/,
     record: "budget",
-    years: ["FY2022", "FY2024"],
+    years: ["FY2024", "FY2022"],
     series: (y) => ({
       total: [money + "spending", "", y],
       people: [people, "", year(y)],

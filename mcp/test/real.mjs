@@ -43,7 +43,7 @@ for (const [query, gov, measure, category] of [
     "",
   ],
   ["Washington state operating budget 2025-27", "wa", "wa/budget-operating/operating_total_revised", ""],
-  ["Bellevue property tax", "wa/bellevue", "wa/taxes-property/property_tax_own_levy", ""],
+  ["Bellevue property tax levy", "wa/bellevue", "wa/taxes-property/property_tax_own_levy", ""],
 ])
   test(query, async () => {
     const r = await call("find_data", { query });

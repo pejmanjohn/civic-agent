@@ -1,6 +1,6 @@
 import { cardFor } from "./cards.ts";
 import { publicBase, repository } from "./config.ts";
-import type { Databases } from "./data";
+import type { Databases } from "./data.ts";
 import { ask, asked, early, file, held, minute, sent, stamp, today, type Now } from "./live.ts";
 import { locate, normalize } from "./lookup.ts";
 import { withNeighbors, wrongPage } from "./links.ts";
