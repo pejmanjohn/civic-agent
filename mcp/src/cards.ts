@@ -1,4 +1,4 @@
-import { UserError } from "./errors";
+import { UserError } from "./errors.ts";
 import type { Card } from "./place";
 
 export function cardFile(id: string) {

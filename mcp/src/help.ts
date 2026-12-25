@@ -13,6 +13,7 @@ function help(id: string, name: string, record?: string) {
   const line = id === "us" ? "add my town’s public records" : ask ? `add ${ask} for ${name}` : "add " + name;
   return {
     paste: `Help me ${line} to civic.sh. Start here: ${publicBase}/start`,
+    keep_going: `Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: ${publicBase}/start`,
     next: `${publicBase}/next/${id}${record && record !== "payments" ? "/" + record : ""}`,
     send: `${publicBase}/send?place=${id}&record=${record ?? "RECORD"}&link=OFFICIAL_ADDRESS`,
   };
@@ -72,7 +73,7 @@ export async function notHere(env: Databases, { ctx, address }: Visit, miss: Mis
       ? `Payment lists can hold private names, so only maintainers load them, but you can send the official page with ${how.send}`
       : `To add it, read ${publicBase}/start and open ${how.next}, which holds it for you while you work`;
   return {
-    say: `For ${titled(place)}, civic.sh doesn’t have ${askFor(miss.record) || (miss.record === "budget" ? "the budget" : nameOf(miss.record))} yet${page}. ${add}.`,
+    say: `For ${titled(place)}, civic.sh doesn’t have ${miss.record === "budget" ? "the budget" : askFor(miss.record) || nameOf(miss.record)} yet${page}. ${add}.`,
     help: how,
   };
 }
