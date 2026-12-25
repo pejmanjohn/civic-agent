@@ -11,7 +11,7 @@ export const month = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} 
 export const day = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}, ${date.slice(0, 4)}`;
 
 /** A correction in words. A number that was taken out has nothing in its place. */
-export const corrected = (c: { was: string; now: string; reason: string }) => {
+export const corrected = (c: Record<string, string>) => {
   const said = (n: string) => (/^-?\d{4,}(\.\d+)?$/.test(n) ? n.replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, ',') : n);
   const why = c.reason + (/[.?!]$/.test(c.reason) ? '' : '.');
   return c.now ? `we had ${said(c.was)}. It is ${said(c.now)}. ${why}` : `we had ${said(c.was)}, and took it out. ${why}`;
