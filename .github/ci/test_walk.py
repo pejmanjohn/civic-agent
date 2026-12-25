@@ -154,9 +154,20 @@ class Walk(World):
         self.keep()
         self.commented(hub.says(7, answer + "/read"))
         self.assertIn("Read by a second agent", hub.last(7))
-        self.assertEqual(len(self.reads()), 1)
+        self.assertEqual([r["pull"] for r in self.reads()], [None])              # Like any published record, so a doubt is seen.
         self.commented(hub.says(7, "/read", person("friend", 300)))              # On one that is closed we only answer who read it.
         self.assertIn("@reader", hub.last(7))
+
+    def test_a_record_that_was_closed_while_somebody_read_it(self):
+        hub = self.hub
+        hub.pull(7, self.folder())
+        hub.pull(8, {"README.md": "mine\n"}, READER)
+        self.checked(7)
+        answer = self.answer(self.drawn(8))
+        hub.pulls[7].update(state="closed", updated_at=hub.now)
+        self.commented(hub.says(7, answer))
+        self.assertIn("the record changed after you were given it", hub.last(7))
+        self.assertEqual(self.reads(), [])
 
     def test_a_small_model_reads_the_numbers_and_another_agent_the_words(self):
         hub = self.hub

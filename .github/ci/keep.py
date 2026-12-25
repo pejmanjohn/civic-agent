@@ -257,7 +257,10 @@ def readings(state, book, book_folder, at, lines, files):
             raise read.No("Something broke on our side while the document was being opened. Nothing is lost. Post the same answer again in a few minutes.")
         if asked[c["id"]]["print"] != read.print_of(c["body"]):
             raise read.No("You changed this comment after it was looked at. Post the answer again as a new one.")
-        if verdict.get("moved") or p and p.facts.get("tree") != draw["tree"]:              # One that went in as it was can still be read again.
+        if draw["pull"] and not p:
+            draw = {**draw, "pull": None}              # When it went in as it was, this is a read of a published record, and a doubt shows up on "Today".
+        same = p.facts.get("tree") == draw["tree"] if draw["pull"] else read.stands(draw, ())
+        if verdict.get("moved") or not same:
             raise read.No("The record changed after you were given it, so this read is about an older one. Write `/read` for a new one. You don't have to wait.")
         if not verdict.get("ok"):
             raise read.No("It can't count yet. Fix this and post it again:\n\n" + read.quoted("\n".join(map(str, verdict.get("problems", []))), draw))
@@ -282,7 +285,7 @@ def readings(state, book, book_folder, at, lines, files):
     for c in sorted(said.values(), key=lambda c: (c["at"], c["id"])):
         want, given = read.heard(c["body"])
         thread = state["pulls"].get(c["thread"])
-        # On a pull request that went in while somebody read it, their answer is still answered. Everywhere else we stay out of it.
+        # On a pull request that went in while an agent read it, the agent still gets an answer. Everywhere else we stay out of it.
         subject = thread.id if thread else state["room"].get("id") if c["thread"] == state["room"].get("number") else c["pull"] if given else None
         parts = []
         for do, wanted in ((answer, given), (hand_out, want)):
