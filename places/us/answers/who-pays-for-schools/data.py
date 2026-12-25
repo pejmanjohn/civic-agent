@@ -96,10 +96,6 @@ def build(db: Database) -> PageData:
         "towns": Chart("versus", "Who pays for schools on each side of the river, 2023-24", "percent",
                        [town("Hartford, Vermont", HARTFORD), town("Lebanon, New Hampshire", LEBANON)], [MONEY],
                        note="The rest is federal. Spending on each student is for running the schools, not for new buildings."),
-        "spending": Chart("scatter", "The state's share and what schools spend on each student, by state, 2023-24", "usd_per_student",
-                          [Series("Spent on each student", [Point(r["name"], r["spent"], x=r["from_state"], highlight=r["id"] == "vt", second=r["id"] == "nh",
-                                                                  named=r["id"] in ("id", "ny", "hi")) for r in now])], [MONEY],
-                          x={"label": "Share of school money from the state", "unit": "percent"}, noun="State", measure="Spent on each student"),
     }
 
     spec = {name: dict(unit="percent", period=NOW, source_id=MONEY) for name in ("local", "from_state", "federal")}

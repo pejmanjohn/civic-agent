@@ -1,55 +1,35 @@
 # Who pays for my schools?
 
-It depends on your state. Vermont's state government pays {vt_state}. Next door in New Hampshire, local money pays {nh_local}.
+It depends where you live: Vermont's state government pays {vt_state} of the school bill, and New Hampshire's pays {nh_state}.
 
-Local money is mostly property tax. New Hampshire's state government pays {nh_state}, the smallest share of any state. Vermont's pays the biggest. There's just a river between them.
+Those are the biggest and the smallest shares of any state, and there's just a river between them. In New Hampshire, local money pays {nh_local}. Local money is mostly property tax.
+
+But "the state pays" can fool you. In Vermont, more than half of the state's school money is property tax too. It goes into one fund for the whole state's schools instead of staying in town. So people on both sides of the river pay a school property tax. What differs is where it goes first.
 
 [chart: main]
 
-But "the state pays" can fool you. In Vermont, more than half of that money is property tax too. It goes into one fund for the whole state's schools instead of staying in town.
+[place: school-payers]
 
 Across the country it's close to even. States pay {us_state}, local money pays {us_local} and the federal government pays {us_federal}.
 
-[place: school-payers]
+A bigger state share doesn't mean more money for schools. Idaho's state government pays {id_state}, and its schools spend {id_spent} on each student, the least of any state. New York's pays {ny_state}, and its schools spend the most, {ny_spent}. We compared money, not results.
 
-## What changes when you cross the river?
-Contents: Across the river
-> Who pays. In Hartford, Vermont, the state pays {hartford}. Across the bridge in Lebanon, New Hampshire, local money pays {lebanon}.
+**What about your own tax bill?** We can't tell you yet how much of it goes to schools, or what renters pay through their rent. Your school district's budget says how much it collects in local tax. [You can help add yours](/build).
+
+## How can property tax be state money?
+Contents: Follow the property tax
+> It goes to the state first. In Hartford, Vermont, the state pays {hartford} of the school bill. Across the bridge in Lebanon, New Hampshire, local money pays {lebanon}.
 Key: hartford
 
 [chart: towns]
 
 Lebanon's schools got $34 million from local property tax. Hartford's got none. People in Hartford still pay a school property tax. It goes to the state first, so it counts as state money.
 
-## So where does the property tax go?
-Contents: Follow the property tax
-
 **In Vermont,** the state sets the tax and puts it in one fund, along with some sales tax and other money. That fund pays every district.
 
-**In New Hampshire,** most of the tax is set town by town, and pays for that town's own schools. The state sets one part of that tax, but that money stays in town too.
+**In New Hampshire,** most of the tax is set town by town, and pays for that town's own schools. The state sets one part of the tax, but even that part stays in the town that paid it.
 
-## How did two neighbors end up so far apart?
-Contents: How it happened
-
-They used to be more alike. In 1996-97, local money paid nearly 90% of the bill in New Hampshire and about two-thirds in Vermont.
-
-Then, in 1997, the top court in each state ruled that leaning so heavily on local property tax broke the state's constitution. Vermont's lawmakers moved school funding to the state that same year. New Hampshire's added the state property tax in 1999, but local money still pays most of the bill.
-
-The records we read don't say why one state went further than the other.
-
-## Do schools get more money when the state pays more?
-Contents: Is it more money?
-> Not by itself. Idaho's state government pays {id_state}, and its schools spend {id_spent} on each student, the least of any state.
-Key: id_spent
-
-[chart: spending]
-
-New York's state government pays {ny_state}, and its schools spend the most, {ny_spent}. None of this says whether schools are better when the state pays. We compared money, not results.
-
-## What can't you tell me yet?
-Contents: What we can't tell you
-
-How much of your own tax bill goes to schools, what renters pay through their rent, or whether you'd pay more across the river. Your school district's budget says how much it collects in local tax. [You can help add yours](/build).
+**They used to be more alike.** In 1996-97, local money paid nearly 90% of the bill in New Hampshire and about two-thirds in Vermont. In 1997, the top court in each state ruled that leaning so heavily on local property tax broke the state's constitution. Vermont's lawmakers moved school funding to the state that same year. New Hampshire's added the state property tax in 1999, but local money still pays most of the bill.
 
 ---
 
@@ -68,6 +48,8 @@ How much of your own tax bill goes to schools, what renters pay through their re
 
 - How much of each district's money comes from property tax, in a form we can show for every place.
 - Why one state went further than the other after 1997.
+- Whether a household pays more on one side of the river than the other.
+- Whether schools are better when the state pays.
 
 ## What this leaves out
 
@@ -84,20 +66,14 @@ How much of your own tax bill goes to schools, what renters pay through their re
 - [K-12 education report GAO-26-107970, Government Accountability Office](https://files.gao.gov/reports/GAO-26-107970/index.html) States and districts had to commit the last of the pandemic money by September 30, 2024.
 - [Texas Education Agency, excess local revenue](https://tea.texas.gov/finance-and-grants/state-funding/excess-local-revenue) State law makes certain districts share their local tax revenue with other districts.
 
-### Across the river
+### Follow the property tax
 
 - [National Center for Education Statistics, school district finance file, 2023-24](https://nces.ed.gov/ccd/files.asp) Property tax was $34,391,000 for Lebanon School District and $0 for Hartford School District. Payments from other school systems were $5,018,000 and $4,549,000.
 - [City of Lebanon, bridge construction meeting, October 2013](https://lebanonnh.gov/DocumentCenter/View/489/Pre-Construction-Conference-Minutes-October-2-2013-PDF) The Route 4 bridge crosses the Connecticut River between Lebanon, New Hampshire and Hartford, Vermont.
-
-### Follow the property tax
-
 - [Vermont Joint Fiscal Office, Education Fund Outlook, July 2024](https://legislature.vermont.gov/Documents/2024/WorkGroups/SchoolWG/Legal%20Documents/W~Julia%20Richter~Education%20Funding%20Outlook~9-27-2024.pdf) In the year ending June 2024 the fund took in $2,058.9 million. Homestead property tax after credits was $508.1 million, other property tax $792.3 million and sales tax $595.2 million.
 - [Vermont Joint Fiscal Office, education finance briefing, December 2024](https://ljfo.vermont.gov/assets/Publications/All-Legislative-Briefing-December-4-2024/Ed-Finance-Posting-v2.pdf) The legislature sets the property tax rates each year to fill the fund.
 - [New Hampshire law, section 76:3](https://gc.nh.gov/rsa/html/V/76/76-3.htm) The education tax rate is set to raise $363 million a year.
 - [New Hampshire law, section 76:8](https://gc.nh.gov/rsa/html/V/76/76-8.htm) Each town assesses its part and pays it over for the use of its own school district.
-
-### How it happened
-
 - [National Center for Education Statistics, New Hampshire school finance, 1998-99](https://nces.ed.gov/edfin/pdf/StFinance/NewHamp.pdf) The words of the December 1997 ruling, and the new statewide property tax of 1999.
 - [Digest of Education Statistics 1999, table 161](https://nces.ed.gov/programs/digest/d99/d99t161.asp) In 1996-97 local money was 86.6% of school revenue in New Hampshire and 64.9% in Vermont.
 - [Education Department, overview of state education reforms, 1990 to 2000](https://nces.ed.gov/pubs2003/2003020.pdf) What the Vermont Supreme Court ruled in February 1997 and the New Hampshire Supreme Court in December 1997, and the laws that followed.
