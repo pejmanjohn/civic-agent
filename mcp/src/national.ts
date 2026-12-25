@@ -1,12 +1,12 @@
 import { z } from "zod";
-import type { Databases } from "./data";
-import { database } from "./data";
-import { comparison, lookup, compare, getFigures, UserError } from "./figures";
-import { pages } from "./routes";
-import { nearest } from "./suggestions";
-import { invalidPeriod, prohibitedBreak, recounted } from "./comparability";
-import { nationalSQL, changeWarning } from "./place";
-import { untested } from "./water";
+import type { Databases } from "./data.ts";
+import { database } from "./data.ts";
+import { comparison, lookup, compare, getFigures, UserError } from "./figures.ts";
+import { pages } from "./routes.ts";
+import { nearest } from "./suggestions.ts";
+import { invalidPeriod, prohibitedBreak, recounted } from "./comparability.ts";
+import { nationalSQL, changeWarning } from "./place.ts";
+import { untested } from "./water.ts";
 
 /** A change in how the whole country is counted is noted once, on the United States. Its other notes are about its own total. */
 export const everywhere =
@@ -97,10 +97,12 @@ export async function figure(env: Databases, k: Lookup) {
     ]
       .filter(Boolean)
       .join(" ") || undefined;
+  const { category, unit } = rows.results[0] as { category: string; unit: string };
   return {
     ...rows.results[0],
     ...meta,
     ...perResident,
+    answers: inWords(category, k.per, unit),
     warning,
     source_notes: JSON.parse(meta?.source_notes ?? "[]"),
     government_id: k.government_id,
@@ -111,6 +113,12 @@ export async function figure(env: Databases, k: Lookup) {
     source_page: rows.results[0].url,
   };
 }
+
+/** What a figure is, in words, so that a part is never passed on as the whole. */
+export const inWords = (category: string, per?: string, unit = "") =>
+  [category ? `only ${category}` : "in all", per && unit === "usd" ? `for each ${per}` : ""]
+    .filter(Boolean)
+    .join(", ");
 
 export async function comparePlaces(env: Databases, input: z.infer<typeof comparison>) {
   const { items } = input;

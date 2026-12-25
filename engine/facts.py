@@ -207,13 +207,13 @@ class Facts:
         return next((r for r in self.rows[measure, category].get(place["pk"], ()) if r[1] == period), None)
 
     def people(self, place, through):
-        """Residents on the July 1 closest to the middle of the year that ended then."""
+        """Residents on the July 1 closest to the middle of the year that ended then. Without a count within two years of it,
+        nobody divides: the money of 2017 for each person of 2025 is no number."""
         year = int(through[:4]) - (int(through[5:7]) < 6)
         rows = self.rows[PEOPLE, ""].get(place["pk"])
         if rows:
             best = min(rows, key=lambda r: abs(int(r[1][:4]) - year))
-            if abs(int(best[1][:4]) - year) <= 2:
-                return best[2]
+            return best[2] if abs(int(best[1][:4]) - year) <= 2 else None
         return place["population"] if place["kind"] in ("city", "town", "county", "state") else None
 
     def guessed(self, place, measure, period, what):
@@ -231,6 +231,9 @@ class Facts:
             for new, old in zip(periods, [*periods[1:], None]):
                 if old is None or not any(self._jumps(place, m, c, new, old) for m, c in STEADY):
                     kept = new
+                    # A total the Census Bureau mostly filled in says little when the place reported the year before.
+                    if old and old >= "FY2022" and self.guessed(place, MONEY, new, "Spending") and not self.guessed(place, MONEY, old, "Spending"):
+                        kept = old
                     break
             self.editions[place["pk"]] = kept
         return self.editions[place["pk"]]
@@ -472,17 +475,21 @@ class Facts:
     def policed(self, p):
         category = "Police"
         found = self._money(p, MONEY + "spending", category, "Spending")
-        if not found or not found[1]:
+        if not found:
             return None
         row, per = found
         value = self._per_resident(MONEY + "spending", category, row[1])
         what = "its sheriff and police" if p["kind"] == "county" else "police"
+        asked = f"What did {NOUN[p['kind']]} spend on {'the sheriff and police' if p['kind'] == 'county' else 'police'}?"
+        if not per:
+            return self.fact("police", "spending", asked, f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}.", MONEY + "spending", row[0], money(row[2]),
+                             f"spent on police, {lower(when(row[0]))}", "safety")
         say = f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}, or {each(per)} for each resident."
         say += self.beside(per, self.similar(p, value))
         near = self.near(p, value)
         bars = [dict(id=q["id"], name=f"{q['name']}, {self.by_id[q['state']]['name']}", value=round(v), through=self.at(q, MONEY + "spending", category, row[1])[0])
                 for q, v in [(p, per), *near]] if near else None
-        return self.fact("police", "spending", f"What did {NOUN[p['kind']]} spend on {'the sheriff and police' if p['kind'] == 'county' else 'police'}?", say, MONEY + "spending", row[0], each(per),
+        return self.fact("police", "spending", asked, say, MONEY + "spending", row[0], each(per),
                          f"for each resident on police, {lower(when(row[0]))}", "safety", bars)
 
     def taxed(self, p):
@@ -722,7 +729,8 @@ class Facts:
 
     def per_student(self, p):
         row = self.newest(p, SCHOOL + "current")
-        if not row or row[3] == "estimated" and p["kind"] == "school" or row[2] <= 0:
+        # What a district spent in 2013-14 says nothing about today, and some of those have closed.
+        if not row or row[3] == "estimated" and p["kind"] == "school" or row[2] <= 0 or row[1] < "2018-19":
             return None
         year = f"the {row[1][:4]}-{row[1][-2:]} school year"
         who = p["name"] if p["kind"] == "school" else f"Public schools in {p['name']}"

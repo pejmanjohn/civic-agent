@@ -1,5 +1,5 @@
 import { UserError } from "./errors.ts";
-import type { Card } from "./place";
+import type { Card } from "./place.ts";
 
 export function cardFile(id: string) {
   let hash = 0x811c9dc5;

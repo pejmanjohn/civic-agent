@@ -3,6 +3,7 @@ ABQ	nm/albuquerque
 AISD	tx/schools/austin
 Albuquerque NM	nm/albuquerque
 America	us
+Anaconda	mt/anaconda-deer-lodge
 Anchorage AK	ak/anchorage
 ATL	ga/atlanta
 Atlanta GA	ga/atlanta
@@ -17,6 +18,7 @@ Beantown	ma/boston
 Bellevue schools	wa/schools/bellevue
 Bellevue SD	wa/schools/bellevue
 Bham WA	wa/bellingham
+Bibb County GA	ga/macon-bibb
 Big D	tx/dallas
 Block Island	ri/new-shoreham-town
 Boise City	id/boise
@@ -25,6 +27,8 @@ Boston MA	ma/boston
 Bronx	ny/new-york
 Bronx County	ny/new-york
 Brooklyn	ny/new-york
+Butte	mt/butte-silver-bow
+Butte MT	mt/butte-silver-bow
 Cbus	oh/columbus
 Central Puget Sound Regional Transit Authority	wa/districts/sound-transit
 Charlotte NC	nc/charlotte
@@ -53,7 +57,9 @@ Cook County IL	il/cook-county
 County of LA	ca/los-angeles-county
 CPS Chicago	il/schools/chicago
 Crescent City	la/new-orleans
+Cusseta	ga/cusseta-chattahoochee-county
 D C	dc
+Dade County	fl/miami-dade-county
 Dade County FL	fl/miami-dade-county
 Dallas ISD	tx/schools/dallas
 Dallas schools	tx/schools/dallas
@@ -79,6 +85,7 @@ gov Ferguson	wa
 governor Ferguson	wa
 H Town	tx/houston
 Harris County TX	tx/harris-county
+Helena AR	ar/helena-west-helena
 HISD	tx/schools/houston
 Honolulu HI	hi/honolulu
 Houston ISD	tx/schools/houston
@@ -90,6 +97,7 @@ Jackson Hole	wy/jackson
 Jacksonville FL	fl/jacksonville
 Jax	fl/jacksonville
 JCPS	ky/schools/jefferson-county
+Jersey	nj
 Kansas City KS	ks/kansas-city
 Kansas City MO	mo/kansas-city
 KC	ks/kansas-city
@@ -116,6 +124,7 @@ Louisiana State	la
 Louisville KY	ky/louisville
 Louisville Metro	ky/louisville
 LWSD	wa/schools/lake-washington
+Macon	ga/macon-bibb
 Madison WI	wi/madison
 Manhattan	ny/new-york
 Mat Su	ak/matanuska-susitna-borough
@@ -223,6 +232,7 @@ Seattle WA	wa/seattle
 SF	ca/san-francisco
 SF Unified	ca/schools/san-francisco
 SFUSD	ca/schools/san-francisco
+Silver Bow County	mt/butte-silver-bow
 Sin City	nv/las-vegas
 SJ CA	ca/san-jose
 SLC	ut/salt-lake-city

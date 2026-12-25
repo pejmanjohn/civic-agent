@@ -1,0 +1,457 @@
+import type { Databases } from "./data.ts";
+import type { Kind } from "./subjects.ts";
+import type { Period } from "./wording.ts";
+
+/* Everything the records say about one place, read once, so that an answer, the next questions and every tool get the same
+   numbers by the same rules. The rules for which year to trust are the ones of engine/facts.py, which writes the pages. */
+
+export type Figure = {
+  period: string;
+  value: number;
+  status: string;
+  through: string;
+  /** Where it is kept, so that anybody can look up the same number. */
+  measure: string;
+  category: string;
+  period_type: string;
+  unit: string;
+};
+export type Fact = {
+  id: string;
+  rule?: string;
+  record: string;
+  question: string;
+  say: string;
+  short?: string;
+  label?: string;
+  source: string;
+  by: string;
+  url: string;
+  through: string;
+  beside?: string;
+};
+export type Office = {
+  pk: number;
+  id: string;
+  name: string;
+  kind: Kind;
+  state: string;
+  stateName: string;
+  county: string;
+  website: string;
+  function: string;
+  population: number;
+};
+type Note = { measure: string; category: string; period: string; kind: string; note: string };
+type Rows = { place: Office; figures: Map<string, Figure[]>; notes: Note[]; facts: Fact[] };
+export type Source = { id: string; publisher: string; title: string; url: string };
+
+const key = (measure: string, category = "") => measure + "|" + category;
+const money = "spending-governments/";
+const people = "about-population/population";
+
+/** Washington's own files are newer than the national ones. Each stands for the national number that means the same. */
+const sao = "wa/spending-cities-and-counties/sao_spending";
+const washington: Record<string, [measure: string, category: string]> = {
+  [key(money + "spending")]: [sao, ""],
+  [key(money + "spending", "Police")]: [sao, "Police and sheriff"],
+  [key(money + "spending", "Fire")]: [sao, "Fire and emergency medical services"],
+  [key(money + "spending", "Roads")]: [sao, "Streets and roads"],
+  [key(money + "spending", "Libraries")]: [sao, "Libraries"],
+  [key(money + "spending", "Parks and recreation")]: [sao, "Parks"],
+  [key(money + "spending", "Jails and courts")]: [sao, "Courts and jail"],
+  [key(money + "capital")]: ["wa/spending-cities-and-counties/sao_capital", ""],
+  [key(money + "revenue", "Property tax")]: ["wa/taxes-property/property_tax_own_levy", ""],
+  [key("spending-schools/current")]: ["wa/spending-schools/school_spending_per_student", ""],
+  [key("services-schools/students")]: ["wa/spending-schools/school_enrollment_k12", ""],
+  [key("results-crime/police_violent")]: ["wa/results-crime/crime_nibrs", "Violent crime"],
+  [key("results-crime/police_property")]: ["wa/results-crime/crime_nibrs", "Property crime"],
+  [key("results-crime/sheriff_violent")]: ["wa/results-crime/crime_nibrs_sheriff", "Violent crime"],
+  [key("results-crime/sheriff_property")]: ["wa/results-crime/crime_nibrs_sheriff", "Property crime"],
+  [key(people)]: ["wa/about-population/population", ""],
+};
+/** What only Washington has for each place. */
+const own = [
+  "wa/results-crime/police_officers",
+  "wa/results-schools/student_graduation",
+  "wa/results-schools/student_math",
+  "wa/results-schools/student_ela",
+  "wa/results-schools/student_attendance",
+  "wa/taxes-property/property_tax_own_rate",
+  "wa/results-homelessness/homeless_pit",
+  "wa/results-traffic/traffic_deaths_fars",
+  "wa/spending-schools/school_spending_per_student",
+  "wa/spending-schools/school_spending",
+  "wa/spending-schools/school_staff",
+];
+/** What each state's own file adds: numbers that stand for a national one, and numbers that only it has. */
+const states: Record<string, { as: typeof washington; own: string[] }> = {
+  wa: { as: washington, own },
+  tx: { as: {}, own: ["tx/results/graduation", "tx/taxes/rate"] },
+};
+
+export class Book {
+  /** The year somebody asked for, and whether an answer had to do without it. */
+  asked?: Period;
+  missed = false;
+  readonly rows: Rows;
+  readonly home: Rows | undefined;
+  readonly country: Rows;
+  readonly sources: Map<string, Source>;
+  /** The state's own file, by the same keys as the national one. */
+  readonly local: Rows | undefined;
+  /** The name a county keeps its schools under, as in "Wake County Schools". */
+  readonly system: string;
+  constructor(
+    rows: Rows,
+    home: Rows | undefined,
+    country: Rows,
+    sources: Map<string, Source>,
+    local: Rows | undefined = undefined,
+    system = "",
+  ) {
+    this.rows = rows;
+    this.home = home;
+    this.country = country;
+    this.sources = sources;
+    this.local = local;
+    this.system = system;
+  }
+  get place() {
+    return this.rows.place;
+  }
+  get id() {
+    return this.rows.place.id;
+  }
+  get kind() {
+    return this.rows.place.kind as Kind | "country" | "district" | "tribe";
+  }
+  get name() {
+    return this.system || this.rows.place.name;
+  }
+  /** Says if a number comes from the state's own file. */
+  isLocal(measure: string, category = "") {
+    return !!this.local?.figures.has(key(measure, category));
+  }
+  /** Every year we have, the oldest first. A number its own source note doubts isn't in it. */
+  all(measure: string, category = "", of?: Rows): Figure[] {
+    const from = of ?? (this.isLocal(measure, category) ? this.local! : this.rows);
+    const kept =
+      (this.system && from === this.rows && !category && measure.includes("-schools/")
+        ? from.figures.get(key(measure, this.system))
+        : undefined) ??
+      from.figures.get(key(measure, category)) ??
+      [];
+    const bad = this.doubts(measure, category, from);
+    return bad.size ? kept.filter((f) => !bad.has(f.period)) : kept;
+  }
+  private doubts(measure: string, category: string, of: Rows) {
+    return new Set(
+      of.notes
+        .filter(
+          (n) =>
+            n.kind === "likely_error" && n.measure === measure && (n.category === category || !n.category),
+        )
+        .map((n) => n.period),
+    );
+  }
+  /** The newest, or the year that was asked for. */
+  last(measure: string, category = "", of?: Rows) {
+    return this.pick(this.all(measure, category, of));
+  }
+  pick(list: Figure[]) {
+    if (!this.asked || !list.length) return list.at(-1);
+    const found = list.findLast((f) => inYear(f, this.asked!));
+    if (!found) this.missed = true;
+    return found ?? list.at(-1);
+  }
+  at(measure: string, period: string, category = "", of?: Rows) {
+    return this.all(measure, category, of).find((f) => f.period === period);
+  }
+  /** The same number for the whole state. */
+  forState(measure: string, period: string, category = "") {
+    return this.home && this.kind !== "state" ? this.at(measure, period, category, this.home) : undefined;
+  }
+  /** The first year that can stand beside the newest, and the reason nothing earlier can. */
+  since(measure: string, category = "") {
+    const from = this.isLocal(measure, category)
+      ? this.local!.notes
+      : [...this.country.notes, ...this.rows.notes];
+    const last = from
+      .filter((n) => n.kind === "series_break" && n.measure === measure && n.category === category)
+      .sort((a, b) => a.period.localeCompare(b.period))
+      .at(-1);
+    return { from: last?.period ?? "", why: last?.note ?? "" };
+  }
+  fact(id: string) {
+    return this.rows.facts.find((f) => f.id === id);
+  }
+  /** What a dollar of one year was worth in another. */
+  worth(from: string, to: string) {
+    const at = (period: string) => this.at("about-inflation/cpi_us", period, "", this.country)?.value;
+    const [a, b] = [at(from), at(to)];
+    return a && b ? b / a : undefined;
+  }
+  /** The people who lived there on the July 1 nearest the middle of the year that ended then. The rule of `people` in
+      engine/facts.py and of populationSQL in national.ts. */
+  residents(f: Figure) {
+    const list = this.all(
+      people,
+      "",
+      this.isLocal(people) && f.measure.startsWith("wa/") ? this.local : this.rows,
+    );
+    const end = /^\d{4}-\d\d/.test(f.through) ? f.through : f.period.replace("FY", "").slice(0, 4) + "-12-31";
+    const year = +end.slice(0, 4) - Number(+end.slice(5, 7) < 6);
+    if (!list.length) return this.place.population >= 50 ? this.place.population : undefined;
+    const best = [...list].sort((a, b) => Math.abs(+a.period - year) - Math.abs(+b.period - year))[0];
+    return best && Math.abs(+best.period - year) <= 2 && best.value >= 50 ? best.value : undefined;
+  }
+  /** Did the Census Bureau fill in more than half of this total? */
+  guessed(period: string, what: string, file = money) {
+    return (
+      (this.rows.figures.get(key(file + "estimated_share", what))?.find((f) => f.period === period)?.value ??
+        0) > 50
+    );
+  }
+  private kept?: string;
+  /** The newest year of money that hangs together with the one before it. Some federal files miss whole lines: Cuyahoga
+      County's property tax falls from $386 million to $14 million. The rule of `edition` in engine/facts.py. */
+  edition(): string {
+    if (this.kept !== undefined) return this.kept;
+    const raw = (m: string, c: string, p: string) =>
+      this.rows.figures.get(key(m, c))?.find((f) => f.period === p)?.value;
+    const jumps = (m: string, c: string, now: string, then: string) => {
+      const [after, before] = [raw(m, c, now), raw(m, c, then)];
+      if (!before || before < 1e6)
+        return !!after && after > 4e6 && !!before && before > 0 && after > 20 * before;
+      return !after || !(before / 4 <= after && after <= before * 4);
+    };
+    const periods = [
+      ...new Set(
+        [...this.rows.figures]
+          .filter(([k]) => k.startsWith(money + "spending|"))
+          .flatMap(([, l]) => l.map((f) => f.period)),
+      ),
+    ]
+      .sort()
+      .reverse();
+    const steady = [
+      [money + "spending", ""],
+      [money + "spending", "Police"],
+      [money + "revenue", "Property tax"],
+    ];
+    const at = periods.findIndex(
+      (p, i) => i === periods.length - 1 || !steady.some(([m, c]) => jumps(m, c, p, periods[i + 1])),
+    );
+    // A total the Census Bureau mostly filled in says little when the place reported the year before.
+    const [now, then] = [periods[at], periods[at + 1]];
+    this.newest = now ?? "";
+    const reported = then >= "FY2022" && this.guessed(now, "Spending") && !this.guessed(then, "Spending");
+    return (this.kept = (reported ? then : now) ?? "");
+  }
+  /** Says that a newer total exists and that nobody reported it. */
+  skipped(f: Figure) {
+    if (this.asked || !f.measure.startsWith("us/") || !this.guessed(this.newest, "Spending")) return;
+    if (f.period >= this.newest) return;
+    return `A number for ${this.newest.replace("FY", "")} exists, but the Census Bureau filled in most of it.`;
+  }
+  private newest = "";
+  /** One line of what a place collected or spent: the number, the number the Census Bureau filled in, or a hole. */
+  money(
+    name: "spending" | "revenue",
+    category = "",
+  ): { f: Figure; soft?: true } | { hole: string } | undefined {
+    const measure = money + name;
+    if (this.isLocal(measure, category)) {
+      // The newest year can still change, and many places haven't sent it yet. Washington's own pages wait for it, too.
+      const list = this.all(measure, category).filter((x) => x.status !== "partial");
+      const done = list.filter((x) => x.status !== "provisional");
+      const f = this.asked ? this.pick(list) : (done.at(-1) ?? list.at(-1));
+      return f && { f };
+    }
+    const what = name === "revenue" ? "Money in" : "Spending";
+    const list = this.all(measure, category);
+    const asked = this.asked && list.findLast((f) => inYear(f, this.asked!));
+    if (this.asked && !asked) this.missed = true;
+    const year = asked?.period ?? this.edition();
+    if (!year) return;
+    const f = list.find((x) => x.period === year);
+    if (!f || f.value <= 0) return { hole: year };
+    // One line can be reported inside a total that mostly wasn't.
+    return f.status === "estimated" && this.guessed(year, what) ? { f, soft: true } : { f };
+  }
+  debt(): { f: Figure; soft?: true } | { hole: string } | undefined {
+    const measure = money + "debt";
+    const doubted = this.doubts(measure, "", this.rows).size > 0;
+    const rows = this.all(measure).filter((f) => !doubted || f.period > "FY2017");
+    let f = this.pick(rows);
+    const before = f && rows[rows.indexOf(f) - 1];
+    if (
+      f &&
+      !this.asked &&
+      before &&
+      before.value >= 1e6 &&
+      !(before.value / 4 <= f.value && f.value <= before.value * 4)
+    )
+      f = before;
+    const year = f?.period ?? this.edition();
+    if (!year) return;
+    if (!f || f.value < 1000) return { hole: year };
+    return this.guessed(f.period, "Debt") ? { f, soft: true } : { f };
+  }
+  source(measure: string): Source | undefined {
+    const id = measure.split("/").slice(0, 2).join("/");
+    return this.sources.get(id) ?? this.sources.get("us/" + measure.split("/")[0]);
+  }
+}
+/** "2024" is the year a fiscal year ended in, or a school year began or ended in. */
+export function inYear(f: Pick<Figure, "period" | "through">, asked: Period) {
+  if (asked.school) return f.period === asked.year;
+  if (/^\d{4}-\d\d$/.test(f.period) && !f.through.startsWith(f.period))
+    return f.period.startsWith(asked.year) || f.period.endsWith("-" + asked.year.slice(2));
+  return f.period.startsWith("FY") && /^\d{4}/.test(f.through)
+    ? f.through.startsWith(asked.year)
+    : f.period.replace("FY", "").startsWith(asked.year);
+}
+
+const placeSQL = `SELECT p.pk,p.id,p.name,p.kind,p.state,p.county,p.website,p.function,p.population,coalesce(s.name,'') stateName
+  FROM places p LEFT JOIN places s ON s.id=p.state WHERE p.id=? AND p.active=1`;
+const figuresSQL = `SELECT substr(m.id,4) k,m.id measure,m.unit,c.category,d.period,d.period_type,o.value,e.status,e.through FROM observations o
+  JOIN measures m ON m.pk=o.measure JOIN categories c ON c.pk=o.category JOIN periods d ON d.pk=o.period JOIN editions e ON e.pk=o.edition
+  WHERE o.place=(SELECT pk FROM places WHERE id=?) ORDER BY o.measure,c.category,d.period`;
+const notesSQL = `SELECT substr(m.id,4) measure,n.category,n.period,n.kind,n.note FROM notes n JOIN measures m ON m.pk=n.measure
+  WHERE n.place=(SELECT pk FROM places WHERE id=?) AND n.kind<>'context'`;
+const factsSQL = "SELECT json FROM facts WHERE place=(SELECT pk FROM places WHERE id=?)";
+
+function sorted(rows: (Figure & { k: string })[]) {
+  const held = new Map<string, Figure[]>();
+  for (const { k, ...f } of rows) {
+    const at = key(k, f.category);
+    (held.get(at) ?? held.set(at, []).get(at)!).push(f);
+  }
+  return held;
+}
+async function rows(db: D1Database, id: string): Promise<Rows | undefined> {
+  const [place, figures, notes, facts] = await db.batch<Office & Figure & Note & { k: string; json: string }>(
+    [placeSQL, figuresSQL, notesSQL, factsSQL].map((sql) => db.prepare(sql).bind(id)),
+  );
+  if (!place.results[0]) return;
+  return {
+    place: place.results[0],
+    figures: sorted(figures.results),
+    notes: notes.results,
+    facts: JSON.parse(facts.results[0]?.json ?? "[]"),
+  };
+}
+/** The state's own numbers under the national names, and what only it has under its own. */
+async function local(
+  db: D1Database,
+  place: Office,
+  { as, own }: (typeof states)[string],
+): Promise<Rows | undefined> {
+  const wanted = JSON.stringify([...new Set([...Object.values(as).map(([m]) => m), ...own])]);
+  const [figures, notes] = await db.batch<Figure & Note>([
+    db
+      .prepare(
+        `SELECT f.measure_id measure,m.unit,f.category,f.period,f.period_type,f.value,f.status,
+        CASE WHEN f.data_through<>'' THEN f.data_through WHEN f.period_type IN ('calendar_year','tax_year') THEN f.period||'-12-31' ELSE '' END through
+        FROM figures f JOIN measures m ON m.id=f.measure_id WHERE f.government_id=? AND f.measure_id IN (SELECT value FROM json_each(?))
+        ORDER BY f.measure_id,f.category,f.period`,
+      )
+      .bind(place.id, wanted),
+    db
+      .prepare(
+        "SELECT measure_id measure,category,period,kind,note FROM notes WHERE government_id=? AND kind<>'context' AND measure_id IN (SELECT value FROM json_each(?))",
+      )
+      .bind(place.id, wanted),
+  ]);
+  if (!figures.results.length) return;
+  const held = new Map<string, Figure[]>();
+  const said: Note[] = [];
+  const names = [
+    ...Object.entries(as).map(([k, [m, c]]) => ({ to: k, m, c })),
+    ...[...new Set(figures.results.map((f) => key(f.measure, f.category)))].map((k) => {
+      const at = k.indexOf("|");
+      return { to: k, m: k.slice(0, at), c: k.slice(at + 1) };
+    }),
+  ];
+  for (const { to, m, c } of names) {
+    const list = figures.results.filter((f) => f.measure === m && f.category === c);
+    if (!list.length) continue;
+    held.set(to, list);
+    const [measure, category] = [to.slice(0, to.indexOf("|")), to.slice(to.indexOf("|") + 1)];
+    said.push(
+      ...notes.results
+        .filter((n) => n.measure === m && n.category === c)
+        .map((n) => ({ ...n, measure, category })),
+    );
+  }
+  return { place, figures: held, notes: said, facts: [] };
+}
+
+// The states and the country are beside almost every answer. An isolate serves one release, so it can keep them.
+const kept = new Map<string, Promise<Rows | undefined>>();
+function keep(db: D1Database, id: string) {
+  const had = kept.get(id);
+  if (had) return had;
+  const made = rows(db, id);
+  kept.set(id, made);
+  made.catch(() => kept.delete(id));
+  return made;
+}
+const held = new Map<string, Promise<Map<string, Source>>>();
+function sourcesOf(db: D1Database, state: string) {
+  const had = held.get(state);
+  if (had) return had;
+  const made = db
+    .prepare("SELECT id,publisher,title,url FROM sources WHERE id>=? AND id<?")
+    .bind(state + "/", state + "0")
+    .all<Source>()
+    .then((r) => new Map(r.results.map((s) => [s.id, s])));
+  held.set(state, made);
+  made.catch(() => held.delete(state));
+  return made;
+}
+
+/** `city` is who somebody asked about, when the county runs its schools and keeps them under several names. */
+export async function open(env: Databases, id: string, city = "", asked?: Period): Promise<Book | undefined> {
+  const db = env.DB_us;
+  const state = id.split("/")[0];
+  const wide = id === state;
+  const [mine, home, country, sources] = await Promise.all([
+    wide ? keep(db, id) : rows(db, id),
+    wide || state === "tribes" ? undefined : keep(db, state),
+    keep(db, "us"),
+    sourcesOf(db, "us"),
+  ]);
+  if (!mine || !country) return;
+  const file =
+    states[state] && !wide
+      ? (env as unknown as Record<string, D1Database | undefined>)["DB_" + state]
+      : undefined;
+  const [theirs, its] = file
+    ? await Promise.all([
+        local(file, mine.place, states[state]).catch(() => undefined),
+        sourcesOf(file, state).catch(() => undefined),
+      ])
+    : [];
+  const systems = [...mine.figures]
+    .filter(([k]) => k.startsWith("services-schools/students|") && !k.endsWith("|"))
+    .map(([k, list]) => ({ name: k.split("|")[1], size: list.at(-1)!.value }))
+    .sort((a, b) => b.size - a.size);
+  const system =
+    mine.figures.has("services-schools/students|") || wide
+      ? undefined
+      : ((city ? systems.find((s) => s.name.toLowerCase().startsWith(city.toLowerCase())) : undefined) ??
+        systems[0]);
+  const book = new Book(
+    mine,
+    home,
+    country,
+    its ? new Map([...sources, ...its]) : sources,
+    theirs,
+    city && system && /schools$/i.test(system.name) ? system.name : "",
+  );
+  book.asked = asked;
+  return book;
+}

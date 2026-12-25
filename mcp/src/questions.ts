@@ -1,6 +1,6 @@
-import type { Databases } from "./data";
-import { fileOf } from "./files";
-import type { Place } from "./lookup";
+import type { Databases } from "./data.ts";
+import { fileOf } from "./files.ts";
+import type { Place } from "./lookup.ts";
 
 export function immediate(query: string) {
   if (

@@ -1,4 +1,4 @@
-import type { Databases } from "./data";
+import type { Databases } from "./data.ts";
 import { early, held, sent, today, type Written } from "./live.ts";
 import { neighborly, settled } from "./links.ts";
 import { published, type Item } from "./wanted.ts";

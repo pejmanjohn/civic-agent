@@ -100,7 +100,7 @@ class Openings:
         self.by_id = {p["id"]: p for p in self.places.values()}
         self.measures = dict(db.execute("SELECT id,pk FROM measures WHERE id LIKE 'us/%'"))
         self.sources = {i: (publisher, url) for i, publisher, url in db.execute("SELECT id,publisher,url FROM sources WHERE id LIKE 'us/%'")}
-        self.people = {year: self._column(PEOPLE, year) for year in ("2020", "2022", "2025")}
+        self.people = {year: self._column(PEOPLE, year) for year in ("2020", "2021", "2022", "2025")}
         self.spent, self.income, self.owed = (self._column(MONEY + m, "FY2022") for m in ("spending", "revenue", "debt"))
         self.police = self._column(MONEY + "spending", "FY2022", "Police")
         self.closed = {pk: through for m in ("debt", "revenue", "spending") for pk, through in db.execute(
@@ -157,15 +157,20 @@ class Openings:
         now, then = self.people["2025"].get(pk), self.people["2020"].get(pk, 0)
         return 100 * (now / then - 1) if now is not None and then >= 1000 else None
 
+    def residents(self, pk):
+        """Who lived there on the July 1 closest to the middle of the year that the money of FY2022 covers. The rule of `people` in facts.py."""
+        first = "2021" if (self.closed.get(pk) or "2022-06") < "2022-06" else "2022"
+        return self.people[first].get(pk) or self.people["2022"].get(pk, 0)
+
     def _police(self, pk):
-        people = self.people["2022"].get(pk, 0)
+        people = self.residents(pk)
         each = self.police.get(pk, 0) / people if people >= 2500 else 0
         return each if each >= 25 and self.sound(pk, "Spending") else None
 
     def _debt(self, pk):
         """Months of income it would take to pay back what the place owes."""
         income, owed = self.income.get(pk, 0), self.owed.get(pk, 0)
-        if income < 1e6 or owed <= 0 or self.people["2022"].get(pk, 0) < 2500 or not (self.sound(pk, "Debt") and self.sound(pk, "Money in")):
+        if income < 1e6 or owed <= 0 or self.residents(pk) < 2500 or not (self.sound(pk, "Debt") and self.sound(pk, "Money in")):
             return None
         return 12 * owed / income
 
@@ -190,7 +195,7 @@ class Openings:
     def _runs(self, pk):
         """The largest thing this place runs that many others don't, as a share of its spending."""
         total = self.spent.get(pk)
-        if not total or not self.sound(pk, "Spending") or self.people["2022"].get(pk, 0) < 2500:
+        if not total or not self.sound(pk, "Spending") or self.residents(pk) < 2500:
             return None
         share, what = max((self.run[c].get(pk, 0) / total, c) for c in RUNS)
         return (share, what) if share >= 0.10 and share * total >= 1e6 else (0, None)

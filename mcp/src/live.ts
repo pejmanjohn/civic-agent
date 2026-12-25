@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Databases } from "./data";
+import type { Databases } from "./data.ts";
 import { oldLinks, waitingFor } from "./links.ts";
 
 /** Something is held for 90 minutes from when work begins. Until then it is only held for 15, because anybody can open

@@ -18,6 +18,7 @@ const groups = [
     "test/protocol.test.mjs",
     "test/limits.test.mjs",
     "test/holes.test.mjs",
+    "test/meaning.test.mjs",
     "test/sql.test.mjs",
     "test/publish.test.mjs",
   ],

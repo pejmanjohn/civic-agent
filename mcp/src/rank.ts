@@ -1,12 +1,12 @@
-import { untestedAll } from "./water";
-import { populationSQL, checkResident } from "./national";
+import { untestedAll } from "./water.ts";
+import { populationSQL, checkResident } from "./national.ts";
 import { z } from "zod";
-import { changeWarning } from "./place";
-import { cityWarning, denominator, lookup, UserError } from "./figures";
-import { pages } from "./routes";
-import { nearest } from "./suggestions";
-import { prices } from "./prices";
-import { invalidPeriod, prohibitedBreak, recounted } from "./comparability";
+import { changeWarning } from "./place.ts";
+import { cityWarning, denominator, lookup, UserError } from "./figures.ts";
+import { pages } from "./routes.ts";
+import { nearest } from "./suggestions.ts";
+import { prices } from "./prices.ts";
+import { invalidPeriod, prohibitedBreak, recounted } from "./comparability.ts";
 
 export const ranking = lookup.omit({ government_id: true }).extend({
   kind: z.enum(["city", "county", "school", "special", "district", "state", "town", "tribe"]),
