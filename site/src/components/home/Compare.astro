@@ -11,7 +11,7 @@ import { block, everywhere, near } from './near.ts';
 
 const map = drawn(answer('us/is-my-town-shrinking'), 'main'), towns = block('us/is-my-town-shrinking'), all = everywhere().flatMap((s) => changes(near(s).districts));
 const lines = (slug: string) => Object.fromEntries(Object.entries(block(slug).states!).map(([id, s]) => [id, s.say]));
-const data = JSON.stringify({ towns: lines('us/is-my-town-shrinking'), districts: lines('us/fewer-students'), counties: lines('us/how-many-governments'), held: towns.held }).replaceAll('<', '\\u003c');
+const data = JSON.stringify({ towns: lines('us/is-my-town-shrinking'), districts: lines('us/fewer-students'), counties: lines('us/how-many-governments'), held: towns.held, near: everywhere() }).replaceAll('<', '\\u003c');
 const losing = quickParts(answer('us/fewer-students')), county = (state: string, id: string, name: string) => { const c = near(state).counties.find((x) => x[0] === id)!; return { n: c[2], name }; };
 const start = sayParts(towns.rows[0].say!);
 ---
@@ -19,7 +19,7 @@ const start = sayParts(towns.rows[0].say!);
   <div class="wrap">
     <div class="top5">
       <div><h2 class="qa l" id="compare-h"><span class="a">Compare your place with every place like it.</span></h2>
-      <p class="dek">Pick yours, and it lights up in all three.</p></div>
+      <p class="dek">Pick yours, and see it beside the others.</p></div>
       <div class="combo find"><label class="sr" for="like">Your city, county or school district</label><input id="like" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Your city, county or school district</span></div>
     </div>
 
@@ -55,6 +55,7 @@ const start = sayParts(towns.rows[0].say!);
   .crowd7 { margin-block: 26px 14px; } .crowd7 :global(svg) { display: block; width: 100%; height: auto; overflow: visible; } .crowd7 :global(text) { font: 400 15px/1 var(--text); fill: var(--ink-2); } .crowd7 :global(.fewer) { fill: var(--mid); } .crowd7 :global(.more1) { fill: var(--mid); opacity: .5; } .crowd7 :global(.floor) { stroke: var(--ink); stroke-width: 1.5; fill: none; } .crowd7 :global(.mid1) { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; } .crowd7 :global(.own1) { stroke: var(--blue); stroke-width: 3; } .crowd7 :global(.own2) { fill: var(--blue); } .crowd7 :global(text.own3) { font: 800 19px/1 var(--head); fill: var(--blue); }
   .dots7 { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px clamp(24px, 4vw, 60px); margin-block: 26px 14px; min-height: 190px; } .dots7 :global(svg) { display: block; width: calc(var(--across) * clamp(7px, .72vw, 11px)); height: auto; } .dots7 :global(.own4 circle) { fill: var(--blue); } .dots7 :global(.like4 circle) { fill: var(--mid); } .dots7 :global(p) { margin-top: 10px; font-size: 15px; line-height: 1.3; } .dots7 :global(b) { display: block; font: 800 30px/1.05 var(--head); letter-spacing: -.02em; }
   .others7 { margin-top: 12px; font-size: 15.5px; } .others7 :global(button) { border: 1.5px solid var(--ink); border-radius: 0; background: none; font-size: 15px; font-weight: 600; padding: 7px 11px; margin: 6px 6px 0 0; } .others7 :global(button:hover) { background: var(--ink); color: var(--bg); }
+  .crowd7:empty, .dots7:empty { display: none; } .crowd7:empty + p, .dots7:empty + p { margin-top: 14px; }
   @media (max-width: 960px) { .top5, .wide7, .two7 { grid-template-columns: minmax(0, 1fr); } .top5 .find { max-width: 560px; } }
   @media (max-width: 760px) { .crowd7 :global(text) { font-size: 23px; } .crowd7 :global(text.own3) { font-size: 27px; } .top5 .hint { font-size: 16px; } .dots7 { min-height: 0; } }
 </style>
