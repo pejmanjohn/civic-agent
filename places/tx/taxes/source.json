@@ -1,0 +1,28 @@
+{
+  "title": "Local property tax rates in Texas",
+  "headline": {
+    "asks": "In Texas, whose property tax rate is highest: the city's, the county's or the schools'?",
+    "answers": "Usually the schools'. Every school district here charged at least 0.6%. Most cities and counties charged less than 0.5%."
+  },
+  "publisher": "Texas Comptroller of Public Accounts",
+  "url": "https://comptroller.texas.gov/taxes/property-tax/rates/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The 2025 property tax rates of 1,082 cities, 247 of the 254 counties, 1,007 school districts and 1,465 special districts. Each rate belongs to one government, and most homes pay several.",
+  "leaves_out": "Your full bill, exemptions and what was collected. 1,060 of the state's 4,861 rows: 347 with no rate reported, 69 for community colleges, 619 we couldn't match for sure, and 25 that the state's own files contradict or repeat.",
+  "updates": "Yearly, with later revisions",
+  "retrieved": "2026-12-24",
+  "measures": {
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate",
+      "unit": "percent",
+      "basis": "levy",
+      "definition": "Tax for each $100 of taxable value, charged by this government alone. Some districts charge more in part of their area. The state calls these working figures, and it can still change them.",
+      "topic": "general",
+      "same_as": "taxes/rate"
+    }
+  },
+  "next": "2027-01-01"
+}
