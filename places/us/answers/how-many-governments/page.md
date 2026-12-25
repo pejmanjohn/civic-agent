@@ -52,8 +52,10 @@ Key: water
 
 ## Do special districts spend much?
 Contents: The money
-> Together, yes. They spent at least {spent} in 2022, about {spent_each} for each person in the country.
+> Together, yes. They spent at least {spent} in one budget year, about {spent_each} for each person in the country.
 Key: spent
+
+The Census Bureau last asked every district for the budget years that ended between July 2021 and June 2022.
 
 Is that a lot? For every dollar that cities spent that year, special districts spent {cents} cents.^
 
@@ -83,7 +85,7 @@ About half of North Dakota's are townships, {dakota_towns} of them. A township i
 
 ## How we know
 
-- The count is the Census Bureau's list of governments from June 2026. Our total matches the bureau's own. That total includes {dormant} the bureau calls dormant. Our county and state counts leave them out.
+- The counts for the country and each state are the Census Bureau's own totals from June 2026. They include {dormant} that the bureau calls dormant. Our county counts come from the same list and leave those out.
 - The Census Bureau counts one of the eight names on the Houston bill, the flood control district, as part of the county.
 - A city or school district that reaches into two counties counts in both. A special district is listed only in its main county, so your county may have a few more than we show.
 - For a typical county with about as many people, we take the counties with between half and twice as many people and use the one in the middle.
@@ -135,7 +137,7 @@ About half of North Dakota's are townships, {dakota_towns} of them. A township i
 ## Ask next
 
 - Which special districts are in my county, and what does each one do?
-- Which special districts in my state spent the most in 2022?
+- Which special districts in my state spent the most?
 - Which counties of similar size to mine have the most governments?
 
 ## Dates and other fixed labels
@@ -150,5 +152,6 @@ About half of North Dakota's are townships, {dakota_towns} of them. A township i
 - 8,299
 - 10,000
 - 1942
+- 2021
 - 2022
 - June 2026
