@@ -4,7 +4,7 @@
 import { card, db } from '../../country/db.ts';
 import { has, load } from '../../data.ts';
 import { brief, near, tells } from '../../country/near.ts';
-import { heading, twelve } from '../../country/twelve.ts';
+import { credit, heading, twelve } from '../../country/twelve.ts';
 import type { Held, RecordId } from '../../country/types.ts';
 import { view } from '../../country/view.ts';
 interface Props { id: string }
@@ -22,6 +22,6 @@ const held = v && Object.fromEntries(Object.entries(v.held).map(([r, h]): [strin
 {v && held && <section class="night twelve-band squares" id="twelve"><div class="wrap">
   <div class="asking" set:html={heading(v)} />
   <div class="twelve" set:html={twelve(v, held, about.files)} />
-  <p class="busy" id="busy" hidden></p>
+  <div class="credit" set:html={credit(v)} />
 </div></section>}
 <script>import '../../scripts/pick.ts';</script>

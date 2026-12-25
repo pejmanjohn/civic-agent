@@ -180,7 +180,7 @@ Spokane's was already short before its investments lost money in 2022. Tacoma's 
 ^ The cities and their workers pay into these plans. The state doesn't.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Five quick questions. Every answer is on this page.
 

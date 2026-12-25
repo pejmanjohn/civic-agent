@@ -16,7 +16,7 @@ UTILITIES = "'Water and sewer', 'Electricity and gas'"
 
 WORDS = {
     "Water and sewer": "water and sewers", "Police": "police", "Electricity and gas": "power and gas", "Roads": "roads",
-    "Schools": "schools", "Parks and libraries": "parks and libraries", "Fire": "fire protection",
+    "Schools": "schools", "Parks and recreation": "parks and recreation", "Libraries": "libraries", "Fire": "fire protection",
     "Health and hospitals": "health and hospitals", "Housing": "housing", "Jails and courts": "jails and courts",
     "Public assistance": "public assistance", "Transit": "transit", "Colleges": "colleges",
 }
@@ -212,7 +212,7 @@ def build(db):
         ), lined AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY size ORDER BY each) AS n, COUNT(*) OVER (PARTITION BY size) AS cities, MIN(residents) OVER (PARTITION BY size) AS smallest FROM sized)
         SELECT size, each FROM lined WHERE n = (cities + 1) / 2 ORDER BY smallest""")
     pays = {r["service"]: r["pct"] for r in db.rows(bills() + " SELECT service, 100.0 * COUNT(*) / (SELECT COUNT(*) FROM spent) AS pct FROM paid GROUP BY service")}
-    jobs = [HALL, "Police", "Roads", "Parks and libraries", "Water and sewer", "Fire", "Health and hospitals", "Electricity and gas", "Transit", "Schools"]
+    jobs = [HALL, "Police", "Roads", "Parks and recreation", "Libraries", "Water and sewer", "Fire", "Health and hospitals", "Electricity and gas", "Transit", "Schools"]
     # For each service, the state where it comes first in the largest share of cities, among states with 20 or more.
     leaders = db.rows(bills() + """, counted AS (
             SELECT state, service, 100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY state) AS pct, SUM(COUNT(*)) OVER (PARTITION BY state) AS cities

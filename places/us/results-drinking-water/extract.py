@@ -2,7 +2,10 @@
 
 A water system belongs to a city when EPA's map of its service area covers a quarter of the city or more, on the Census
 Bureau's map of the city. Names only settle which of two overlapping maps is right, and stand in where EPA has no map.
-Every system also counts toward the county EPA lists for it, by county code."""
+Every system also counts toward the county EPA lists for it, by county code.
+
+A violation counts when it was in effect at any time in the five years, whenever it began. Each health violation is also a
+dated item in entries.csv, together with the others of the same rule at the same system."""
 import csv
 import gzip
 import hashlib
@@ -17,7 +20,7 @@ import unicodedata
 import zipfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -31,11 +34,63 @@ CITIES = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_C
 PERIOD = "2026-09"
 START, END = date(2021, 10, 1), date(2026, 9, 30)
 FIELDS = "place measure category period_type period value status through doc".split()
+ENTRY = "id place record date until title text status url doc where".split()
+PAGE = "https://echo.epa.gov/detailed-facility-report?fid={}&sys=SDWIS"
 TYPE = r" (Charter Township|Township|Village|Borough|Town|City)$"
 # Endings that leave a system's name meaning only "this city's water".
 WATER = {"", *"water waterdepartment waterdept waterworks watersystem watersupply waterutility waterutilities waterandsewer watersewer utilities publicworks pwd pws "
          "publicwatersystem municipalwater municipalwatersystem municipalwatersupply cityof townof villageof city town village boro borough twp township citypws villagepws".split()}
 MILITARY = re.compile(r"\b(FT|FORT|AFB|BASE|BARRACKS|ARMY|NAVAL|NAVY|MARINE|USAF|CORRECTION\w*|PRISON)\b")
+# EPA's codes for "monitoring and reporting" that are about a test of the water, and the ones about another report, such as
+# a plan, or a notice to people whose tap was tested.
+TESTS = set("03 04 19 23 24 25 26 27 30 31 32 34 36 38 51 52 53 56 3A 3B 3C 3D 3E 3F 4B 4J 4K".split())
+REPORTS = set("10 29 33 35 39 66 4A 4C 4D 4E 4F 4G 4H".split())
+BYPRODUCT, CHEMICAL, DISINFECTANT = "a byproduct of disinfecting the water", "an industrial chemical", "used to kill germs"
+# Limits on a substance, by EPA's contaminant code: its name, and what it is where the name doesn't say. From EPA's list of limits.
+SUBSTANCES = {
+    "2950": ("trihalomethanes", BYPRODUCT), "2456": ("haloacetic acids", BYPRODUCT), "1009": ("chlorite", BYPRODUCT), "1011": ("bromate", BYPRODUCT),
+    "0999": ("chlorine", DISINFECTANT), "1006": ("chloramine", DISINFECTANT), "1008": ("chlorine dioxide", DISINFECTANT),
+    "1005": ("arsenic", ""), "1040": ("nitrate", ""), "1041": ("nitrite", ""), "1038": ("nitrate and nitrite", ""), "1025": ("fluoride", ""),
+    "1045": ("selenium", ""), "1094": ("asbestos", ""), "1075": ("beryllium", ""), "1074": ("antimony", ""), "1085": ("thallium", ""),
+    "1020": ("chromium", ""), "1010": ("barium", ""), "1024": ("cyanide", ""),
+    "4010": ("radium", "a radioactive metal"), "4006": ("uranium", "a radioactive metal"), "4000": ("alpha particles", "a kind of radiation"),
+    "2977": ("1,1-dichloroethylene", CHEMICAL), "2380": ("cis-1,2-dichloroethylene", CHEMICAL), "2982": ("carbon tetrachloride", CHEMICAL),
+    "2987": ("tetrachloroethylene", CHEMICAL), "2984": ("trichloroethylene", CHEMICAL), "2964": ("dichloromethane", CHEMICAL),
+    "2980": ("1,2-dichloroethane", CHEMICAL), "2946": ("ethylene dibromide", CHEMICAL), "2039": ("di(2-ethylhexyl) phthalate", CHEMICAL),
+    "2990": ("benzene", CHEMICAL), "2992": ("ethylbenzene", CHEMICAL), "2976": ("vinyl chloride", CHEMICAL),
+    "2050": ("atrazine", "a weed killer"), "2010": ("lindane", "an insecticide"),
+}
+DEFECT = "a defect that could let contamination in, not fixed by the deadline"
+UNFILTERED = "water served without the filter it needs"
+# The other health rules, by EPA's violation code and rule code. The words follow 40 CFR part 141.
+RULES = {
+    ("1A", "111"): "signs of E. coli in the water, or missed follow-up tests for it",
+    ("45", "140"): DEFECT, ("45", "122"): DEFECT, ("45", "123"): DEFECT,
+    ("48", "140"): "contamination at the source of the water, not dealt with by the deadline",
+    ("2E", "351"): "a list of lead pipes that was late, unfinished or not public",
+    ("12", "210"): "no qualified operator in charge",
+    ("41", "121"): "water from a river, lake or similar source, not filtered or disinfected well enough",
+    ("41", "123"): "not enough treatment against the parasite Cryptosporidium",
+    ("41", "140"): "not enough treatment against viruses in water from the ground",
+    ("42", "121"): UNFILTERED, ("42", "123"): UNFILTERED, ("42", "140"): UNFILTERED,
+    ("43", "122"): "water too cloudy after filtering, over the most that is ever allowed",
+    ("44", "122"): "water too cloudy after filtering, too often in a month",
+    ("46", "210"): "too little natural material taken out before disinfecting, which can leave more byproducts",
+    ("47", "122"): "treated water kept in an open reservoir", ("47", "123"): "treated water kept in an open reservoir",
+    ("37", "122"): "a change in treatment without the state's approval", ("37", "123"): "a change in treatment without the state's approval",
+    ("33", "123"): "a report on the treatment it needs, late or not sent",
+    ("2A", "111"): "a required search for the cause of bacteria, late or not done",
+    ("2B", "111"): "a required in-depth search for the cause of bacteria, late or not done",
+    ("2C", "111"): "a problem found in a search for the cause of bacteria, not fixed in time",
+    ("2D", "111"): "steps required before opening for the season, not done",
+    ("57", "350"): "a study or plan to control lead and copper, late or not done",
+    ("58", "350"): "treatment to control lead and copper, not in place on time",
+    ("59", "350"): "water not kept at the levels that stop pipes from releasing lead and copper",
+    ("63", "350"): "more lead or copper at the source than the state allows",
+    ("64", "350"): "too few lead pipes replaced on schedule",
+    ("65", "350"): "people not told in time about high lead and how to avoid it",
+    ("07", "320"): "a limit on a chemical used to treat the water, not met",
+}
 # San Francisco's boundary is mostly ocean, and Honolulu's three largest systems have no map.
 KNOWN = {"ca/san-francisco": ["CA3810011"], "hi/honolulu": ["HI0000331", "HI0000335"]}
 
@@ -266,27 +321,95 @@ def match(active, share, registry, omitted):
     return result, how
 
 
+def day(text):
+    month, date_, year = map(int, text.split("/"))
+    return date(year, month, date_)
+
+
 def violations(archive, active):
-    """Each system's health violations in the five years, with EPA's status for each."""
+    """Each system's violations of a health rule, a test or a report that were in effect in the five years, by EPA's own number."""
     events = defaultdict(dict)
     with archive.open("SDWA_VIOLATIONS_ENFORCEMENT.csv") as f:
         data = csv.reader(io.TextIOWrapper(f, encoding="latin1", newline=""))
         header = next(data)
-        pi, vi, bi, hi, si = [header.index(k) for k in ("PWSID", "VIOLATION_ID", "NON_COMPL_PER_BEGIN_DATE",
-                                                       "IS_HEALTH_BASED_IND", "VIOLATION_STATUS")]
+        pi, vi, bi, ei, ci, gi, hi, ti, ri, si = [header.index(k) for k in (
+            "PWSID", "VIOLATION_ID", "NON_COMPL_PER_BEGIN_DATE", "NON_COMPL_PER_END_DATE", "VIOLATION_CODE", "VIOLATION_CATEGORY_CODE",
+            "IS_HEALTH_BASED_IND", "CONTAMINANT_CODE", "RULE_CODE", "VIOLATION_STATUS")]
         for row in data:
             # Rows with no violation in them only record an enforcement action.
-            if row[hi] == "N" or row[pi] not in active or not row[hi] and not row[vi] and not row[bi]:
+            if row[pi] not in active or row[gi] == "Other" or not (row[hi] or row[vi] or row[bi]):
                 continue
-            month, day, year = map(int, row[bi].split("/"))
-            if not START <= date(year, month, day) <= END:
+            began, ended = day(row[bi]), None if row[ei] == "--->" else day(row[ei])
+            if began > END or ended and ended < START:
                 continue
-            key, status = row[vi], row[si]
-            if not key or row[hi] != "Y" or status not in {"Resolved", "Addressed", "Unaddressed", "Archived"}:
-                raise ValueError("Review a violation of " + row[pi])
-            if events[row[pi]].setdefault(key, status) != status:
-                raise ValueError("Two statuses for a violation of " + row[pi])
+            key, code, status = row[vi], row[ci], row[si]
+            health = row[hi] == "Y"
+            kind = "health" if health else "test" if code in TESTS else "report" if code in REPORTS else ""
+            if not key or not kind or health != (row[gi] in ("MCL", "MRDL", "TT")) or status not in {"Resolved", "Addressed", "Unaddressed", "Archived"}:
+                raise ValueError(f"Review violation {key} of {row[pi]}, code {code}")
+            found = [kind, code, row[ri], row[ti], began.isoformat(), ended and ended.isoformat(), status]
+            if events[row[pi]].setdefault(key, found) != found:
+                raise ValueError("Two versions of a violation of " + row[pi])
     return events
+
+
+def broke(code, rule, substance):
+    """What was wrong, in plain words."""
+    if (code, rule) in RULES:
+        return RULES[code, rule]
+    name, what = SUBSTANCES[substance]
+    return f"{name} above the limit" + f" ({what})" * bool(what)
+
+
+def spoken(iso):
+    d = date.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def spells(held):
+    """The dates of violations of one rule. Ones that follow each other without a gap are said together."""
+    runs = []
+    for _, _, _, _, began, ended, _ in sorted(held, key=lambda v: (v[4], v[5] or "9999")):
+        last = runs[-1] if runs else None
+        if last and (last[1] is None or date.fromisoformat(began) <= date.fromisoformat(last[1]) + timedelta(1)):
+            last[1] = None if ended is None or last[1] is None else max(last[1], ended)
+        else:
+            runs.append([began, ended])
+    return runs
+
+
+def dated(runs):
+    said = [f"since {spoken(a)}, with no end date" if b is None else f"on {spoken(a)}" if a == b else f"from {spoken(a)} to {spoken(b)}" for a, b in runs]
+    if len(said) > 4:
+        said = [*said[:2], f"{len(said) - 3} more times", said[-1]]
+    return said[0] if len(said) == 1 else ", ".join(said[:-1]) + " and " + said[-1]
+
+
+def fixed(held):
+    count = Counter("open" if v[6] in ("Addressed", "Unaddressed") else v[6] for v in held)
+    if len(count) == 1:
+        it, are = ("it", "is") if len(held) == 1 else ("all of them", "are")
+        return {"open": f"EPA still lists {it} as open.", "Resolved": f"EPA marks {it} resolved.",
+                "Archived": f"EPA has archived {it} and doesn't say if {'it was' if len(held) == 1 else 'they were'} fixed."}[next(iter(count))]
+    said = [f"{count[k]} {one if count[k] == 1 else more}" for k, one, more in (
+        ("open", "is still open", "are still open"), ("Resolved", "is resolved", "are resolved"),
+        ("Archived", "is archived, so EPA doesn't say if it was fixed", "are archived, so EPA doesn't say if they were fixed")) if count[k]]
+    return ", ".join(said[:-1]) + " and " + said[-1] + "."
+
+
+def items(place, pid, events, shared, several):
+    """A dated item for each health rule a system broke."""
+    kinds = defaultdict(list)
+    for v in events.values():
+        if v[0] == "health":
+            kinds[broke(*v[1:4])].append(v)
+    for words, held in kinds.items():
+        runs = spells(held)
+        _, code, rule, substance = held[0][:4]
+        text = f"{'One violation' if len(held) == 1 else f'{len(held)} violations'}, {dated(runs)}. {fixed(held)}" + (f" Water system {pid}." if several else "")
+        yield [f"{pid}-{code}-{substance}" + (f"-{place.split('/')[-1]}" if shared else ""), place, "results", min(v[4] for v in held),
+               "" if any(v[5] is None for v in held) else max(v[5] for v in held), words[0].upper() + words[1:], text, "done", PAGE.format(pid), "sdwis",
+               f"SDWA_VIOLATIONS_ENFORCEMENT.csv, system {pid}, code {code}"]
 
 
 def compare(cache, active):
@@ -321,7 +444,7 @@ def build(cache):
         omitted = csv.writer(f)
         omitted.writerow(["PWSID", "place", "reason"])
         active = systems(archive, omitted)
-        kept = cache / "water-events.json"
+        kept = cache / "water-violations.json"
         if kept.exists():
             events = json.loads(kept.read_text())
         else:
@@ -329,22 +452,29 @@ def build(cache):
             kept.write_text(json.dumps(events))
         matched, how = match(active, share, registry, omitted)
     search_digest = compare(cache, active)
-    figures, pairs, notes = [], {}, []
+    figures, pairs, notes, entries = [], {}, [], []
     def add(place, measure, category, value, status, doc):
         figures.append((place, measure, category, "month", PERIOD, value, status, END.isoformat(), doc))
     serves = Counter(pid for pids in matched.values() for pid in pids)
     for place, pids in sorted(matched.items()):
         for pid in pids:
             category = "Water system " + pid if len(pids) > 1 else ""
-            held = Counter(events.get(pid, {}).values())
+            held = Counter(v[6] for v in events.get(pid, {}).values() if v[0] == "health")
+            kinds = Counter(v[0] for v in events.get(pid, {}).values())
             # Both files print it. The checker reads "search" for a system that serves one place.
             add(place, "people_served", category, active[pid]["people"], "estimated", "search" if serves[pid] == 1 and not category else "sdwis")
             add(place, "health_violations", category, held.total(), "final", "sdwis")
+            add(place, "testing_violations", category, kinds["test"] + kinds["report"], "final", "sdwis")
+            add(place, "missed_tests", category, kinds["test"], "final", "sdwis")
             if not held["Archived"]:
                 add(place, "still_open", category, held["Addressed"] + held["Unaddressed"], "final", "sdwis")
             else:
                 notes.append(dict(place=place, measure="health_violations", category=category, period=PERIOD, kind="other",
                                   note=f"EPA has archived {held['Archived']:,} of these {held.total():,} and doesn't say whether {'it was' if held['Archived'] == 1 else 'they were'} fixed."))
+            if kinds["test"] and not held:
+                notes.append(dict(place=place, measure="health_violations", category=category, period=PERIOD, kind="other",
+                                  note=f"The system also has {kinds['test']:,} violation{'s' * (kinds['test'] != 1)} for missed or late tests in these years, so zero can't show that the water met every limit."))
+            entries += items(place, pid, events.get(pid, {}), serves[pid] > 1, len(pids) > 1)
             if not category and serves[pid] == 1:
                 pairs.setdefault(pid, []).append(place)
     # Every system, by the county EPA lists, then by state and for the country.
@@ -354,13 +484,15 @@ def build(cache):
     for pid, s in active.items():
         if pid[:2] not in states:
             continue
-        held = events.get(pid, {})
+        held = [v for v in events.get(pid, {}).values() if v[0] == "health"]
+        missed = any(v[0] == "test" for v in events.get(pid, {}).values())
         where = {by_code[states[pid[:2]] + c] for c in s["counties"] if states[pid[:2]] + c in by_code} | {pid[:2].lower(), "us"}
         placed += len(where) > 2
         for place in where:
-            counts[place].update(systems=1, systems_violating=int(bool(held)), systems_open=int(any("ddressed" in v for v in held.values())))
+            counts[place].update(systems=1, systems_violating=int(bool(held)), systems_open=int(any("ddressed" in v[6] for v in held)),
+                                 systems_unsure=int(missed and not held))
     for place, c in counts.items():
-        for measure in ("systems", "systems_violating", "systems_open"):
+        for measure in ("systems", "systems_violating", "systems_open", "systems_unsure"):
             add(place, measure, "", c[measure], "final", "sdwis")
     totals, checks, seen = [], [], set()
     only = {pid: places[0] for pid, places in pairs.items() if len(places) == 1}
@@ -395,10 +527,14 @@ def build(cache):
         writer.writerow(FIELDS)
         writer.writerows(lines)
         (HERE / "figures" / (st + ".csv.gz")).write_bytes(gzip.compress(output.getvalue().encode(), mtime=0))
-    (HERE / "notes.json").write_text(json.dumps(notes, indent=1) + "\n")
+    (HERE / "notes.json").write_text("[\n" + ",\n".join(json.dumps(n) for n in notes) + "\n]\n")
+    with (HERE / "entries.csv").open("w", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(ENTRY)
+        writer.writerows(sorted(entries, key=lambda e: (e[1], e[3], e[0])))
     (cache / "water-matched.json").write_text(json.dumps(matched))
     big = [r for r in registry.values() if r["kind"] == "city" and int(r["population"] or 0) >= 10000 and r["id"][:3] != "pr/"]
-    print(dict(how), len(active), "systems", placed, "in a county,", len(notes), "notes.",
+    print(dict(how), len(active), "systems", placed, "in a county,", len(notes), "notes,", len(entries), "dated items.",
           sum(r["id"] in matched for r in big), "of", len(big), "cities of 10,000 or more")
 
 

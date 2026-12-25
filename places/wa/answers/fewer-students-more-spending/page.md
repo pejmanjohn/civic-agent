@@ -121,7 +121,7 @@ The state's payment for each student in special education goes up when staff pay
 State and federal law say every child with a disability must be able to get an education that fits their needs. A state audit found that districts still spent at least 26% more on special education in 2022-23 than state and federal money covered. Many districts use local taxes to help cover the gap.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

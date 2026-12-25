@@ -42,7 +42,7 @@
       "name": "Adopted budget",
       "question": "What could each department spend?",
       "where_to_look": "Find the adopted book or spending law, the original department totals and later amendments.",
-      "misleads": "Many printed totals count money moved between funds twice. Use the total without it, if the book prints one. If not, leave same_as off and say so in leaves_out.",
+      "misleads": "Many printed totals count money moved between funds twice. Use the total without it, if the book prints one. If not, say that the total counts some money twice, and don't set it beside other places' totals.",
       "who_has_it": [
         "country",
         "state",

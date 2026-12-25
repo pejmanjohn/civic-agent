@@ -31,7 +31,7 @@
     "debt": {
       "record": "taxes",
       "label": "Debt at year end",
-      "definition": "Long-term and short-term borrowing still owed. Includes utility debt. Excludes future pension payments. A drop in 2022 can reflect a change in which debts Census counts.",
+      "definition": "Long-term and short-term borrowing still owed. Includes utility debt. Excludes future pension payments. A drop in 2022 can reflect a change in which debts Census counts. Too high for Wisconsin.",
       "unit": "usd",
       "basis": "filed_actual"
     },

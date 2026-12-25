@@ -2,9 +2,9 @@
 
 A typical city owes {months} months of its income. In {over_year} of cities, it's more than a year's worth.
 
-In other words, if the city put every dollar it takes in toward its debt, paying it off would take {months} months. That was in 2022, the newest year the Census Bureau asked every city.^
+In other words, if the city put every dollar it takes in toward its debt, paying it off would take {months} months. That comes from the 2022 count, the newest one that asked every city.^
 
-^ Typical means half of cities owe more and half owe less. We counted {cities} cities of at least 1,000 people that listed debt. The {months} months don't include interest still to come.
+^ Typical means half of cities owe more and half owe less. We counted {cities} cities of at least 1,000 people that listed debt. The {months} months don't include interest still to come. Each city reported its own budget year, and those years ended between July 2021 and June 2022.
 
 But a big debt isn't always the city's to repay. The Census Bureau lists {irvine} for Irvine, California, and the city itself doesn't have to pay back any of it.
 
@@ -58,8 +58,10 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 
 - Every five years the Census Bureau asks every local government what it borrowed, owes and takes in. We divided what each city owed at the end of its year by its income for that year. We left out cities where the bureau had to estimate most of either number itself.
 - We can't compare with the count for 2017. In 2022 the bureau changed how it counts pension funds, both as income and as spending, and stopped counting some debt. A change since 2017 could be only that.
-- We checked against two states that list each city's debt themselves. In Texas the typical city owes 11 months of income in the Census count and in the state's list. In California it owes 8 months in the Census count and about 6 in the state's list. We don't know what explains the gap.
-- We left out Wisconsin. In Appleton and Wausau, the two cities we checked, the count is about one and a half times what the city's own audit says. It seems to add water and sewer debt twice. Without Wisconsin the national answer hardly changes.
+- Two states list each city's debt themselves. In Texas the typical city owes 11 months of income in the Census count and in the state's list. In California it owes 8 months in the Census count and about 6 in the state's list. We don't know what explains the gap.
+- We left out Wisconsin. We set eight of its cities beside their own audits. In six, the count is 1.4 to 1.7 times as much, and in two it matches. It seems to add water and sewer debt twice. In Marshfield, doing that gives the Census number exactly. Without Wisconsin the national answer hardly changes.
+- We left out Kentucky too. In the three cities we set beside their own audits, Louisville, Covington and Danville, the 2022 count was 0.6 to 1.8 times what the audit says.
+- In five cities elsewhere, from Duluth to Las Vegas, the count is between 15% below the city's own audit and 4% above it.
 - We also left out a few cities whose interest doesn't fit their debt.
 
 ## What we couldn't find
@@ -81,6 +83,21 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 - [California State Controller, city data for 2021-22](https://bythenumbers.sco.ca.gov/d/vbm4-7c9z) Each city's debt, issue by issue. We added up bonds, loans and leases.
 - [City of Appleton, annual report for 2021](https://cms2.revize.com/revize/appletonwi/government/departments/Finance/ACFR/2021%20ACFR.pdf) The city owed $185.8 million. The Census count says $282 million. The audit also says that water and sewer bonds are repaid only from what those services bring in.
 - [City of Wausau, 2021 audit, in a 2022 bond document](https://www.ehlers-inc.com/ehlersresources/ehlersresources/bondsale/pos/pos340886.pdf) The city owed $191.9 million. The Census count says $305.9 million.
+- [City of Marshfield, annual report for 2022](https://cms4files1.revize.com/marshfieldwi/Finance/FIN_%20Final%20Report%20and%20Financial%20Statements%20City%20of%20Marshfield%202022.pdf) At the end of 2021 the city owed $89.273 million in bonds and notes, $43.205 million of it for utilities and other services that charge fees. The Census count says $132.478 million, which is the first number plus the second.
+- [City of Madison, annual report for 2022](https://www.cityofmadison.com/finance/documents/financials/2022/ACFR22.pdf) At the end of 2021 the city owed $807.4 million. The Census count says $1,148.1 million.
+- [City of Oshkosh, 2021 audit, in a 2023 bond document](https://www.ehlers-inc.com/ehlersresources/ehlersresources/bondsale/pos/pos341512.pdf) The city owed $336.4 million. The Census count says $565.5 million.
+- [City of Green Bay, annual report for 2021](https://www.greenbaywi.gov/Archive.aspx?ADID=641) The city owed $219.4 million. The Census count says $302.1 million.
+- [City of Racine, 2021 financial statements](https://media.cityofracinewi.gov/media/wp-content/uploads/2025/05/15050227/Racine-2021-Financial-Statements.pdf) The city owed $178.9 million, and the Census count says the same.
+- [City of Kaukauna, 2021 financial statements](https://kaukauna.gov/wp-content/uploads/2022/06/2021-Final-Reports-and-Financial-Statements.pdf) The city owed $135.5 million, and the Census count says the same.
+- [Louisville Metro Government, annual report for the year ending June 2024](https://louisvilleky.gov/sites/default/files/2025-01/fy24_acfr.pdf) The city owed $666.4 million in bonds and notes. Separate bodies owed $3,118.9 million, most of it the sewer district. The Census count says $4,439.3 million.
+- [Louisville Metro Government, annual report for the year ending June 2022](https://louisvilleky.gov/sites/default/files/2023-01/Annual%20Comp_0.pdf) The city owed $634 million in bonds and notes. The Census count says $539 million.
+- [City of Covington, annual report for the year ending June 2022](https://www.covingtonky.gov/Portals/covingtonky/ACFR%20FY22%20Final.pdf) The city owed $67.7 million in bonds and notes. The Census count lists that amount as short-term debt, and $52.3 million more as long-term debt.
+- [City of Danville, 2024 audit](https://www.danvilleky.org/ArchiveCenter/ViewFile/Item/80) The city owed $70.5 million in June 2024. The Census count says $107.7 million. Two years earlier the city's audit said $68.6 million, and the count $42.1 million.
+- [City of Las Vegas, annual report for the year ending June 2022](https://files.lasvegasnevada.gov/finance/2022-CLV_Annual_Comprehensive_Financial_Report-Final-Updated-Feb-9-2023.pdf) The city owed $532.1 million before premiums, and the Census count says the same.
+- [City of Spokane, annual report for 2021](https://static.spokanecity.org/documents/opendata/financial-reports/2021/fiscal-year-2021-final-cafr.pdf) The city owed $461.6 million. The Census count says $461.2 million.
+- [City of Des Moines, annual report for the year ending June 2022](https://cms2.revize.com/revize/desmoines/document_center/Finance/Comprehensive%20Annual%20Financial%20Report/2022/02%20Financial%20Section.pdf) The city owed $664.4 million. The Census count says $693.7 million.
+- [City of Raleigh, annual report for the year ending June 2022](https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR17/Comprehensive-Annual-Financial-ReportFY22.pdf) The city owed $1,371.5 million, and $265.5 million more in short notes that wait for bonds. The Census count says $1,393.8 million.
+- [City of Duluth, annual report for 2021](https://duluthmn.gov/media/14206/2021-city-of-duluth-acfr.pdf) The city owed $153.5 million. The Census count says $130.9 million.
 
 ### Who repays it?
 
@@ -119,3 +136,14 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 - about 6
 - $3.3 trillion
 - $3.5 trillion
+- 1.4 to 1.7 times
+- 15%
+- 4%
+- $634 million
+- $539 million
+- $4.4 billion
+- $67.7 million
+- $120 million
+- $68.6 million
+- $42.1 million
+- $107.7 million

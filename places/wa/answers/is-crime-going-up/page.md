@@ -186,7 +186,7 @@ Key: vandal_rise
 **Arson.** The statewide drop may not be real. Nearly all of it comes from the King County Sheriff, whose 2025 numbers were not complete. In Seattle, arson in 2025 was {seattle_arson} above 2019.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Five quick questions. Every answer is on this page.
 

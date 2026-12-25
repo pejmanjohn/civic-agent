@@ -96,12 +96,13 @@ def add(parts, metric, category, value, estimated):
 
 def export():
     ids = places()
-    proof = dict(documents=[], totals=[], checks=[], read_by_a_person=0)
+    proof = dict(documents=[], totals=[], checks=[])
     folder = CACHE / "figures"
     folder.mkdir(parents=True, exist_ok=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with ExitStack() as stack:
         writers = {}
+        owed = set()
         for year, records in editions(proof):
             counts = Counter()
             seen = set()
@@ -133,6 +134,8 @@ def export():
                     doc = document(metric, year)
                     writer.writerow([place, metric, cat, PERIOD, prefix(year), value, status, through, doc])
                     counts["rows"] += 1
+                    if metric == "debt" and not cat:
+                        owed.add((place, prefix(year)))
                     if flag and not cat and total and metric in SHARES:
                         writer.writerow(
                             [
@@ -155,7 +158,7 @@ def export():
         raise ValueError("Expected all states and DC")
     receipts(proof, ids)
     proof["replay"] = list(replay(proof))
-    verify_and_package(proof, folder, writers)
+    verify_and_package(proof, folder, writers, NOTES + list(doubtful(owed)))
 
 
 PERIOD = "fiscal_year"
@@ -208,7 +211,7 @@ SOURCE = dict(
         "debt": measure(
             "taxes",
             "Debt at year end",
-            "Long-term and short-term borrowing still owed. Includes utility debt. Excludes future pension payments. A drop in 2022 can reflect a change in which debts Census counts.",
+            "Long-term and short-term borrowing still owed. Includes utility debt. Excludes future pension payments. A drop in 2022 can reflect a change in which debts Census counts. Too high for Wisconsin.",
         ),
         "capital": measure(
             "spending",
@@ -270,6 +273,41 @@ NOTES = [
         note="The district spent $10,621,000 on fire protection and $458,000 on interest. Both are in this total.",
     ),
 ]
+
+
+# Debt set beside each city's own audit, in millions of dollars. Wisconsin, December 2021: Appleton 185.8 and here 282.0, Wausau
+# 191.9 and 305.9, Madison 807.4 and 1,148.1, Oshkosh 336.4 and 565.5, Green Bay 219.4 and 302.1, Marshfield 89.273 and 132.478,
+# which is the audit with its utility and other business debt of 43.205 a second time. Racine 178.889 and Kaukauna 135.505 match.
+# From 2017 to 2022 the middle city, town or county there grew 1.2 to 1.5 times, and 0.9 in the country. Its schools and special
+# districts did not. Kentucky, June 2024: Danville 70.5 and 107.7, Covington 79.5 and 190.5, Louisville 666.4 and 4,439.3.
+# Kentucky, June 2022: Danville 68.6 and 42.1, Covington 67.7 and 119.9, Louisville 634.0 and 539.0.
+# Elsewhere: Las Vegas 532.07 in both, Spokane 461.6 and 461.2, Des Moines 664.4 and 693.7, Raleigh 1,371.5 and 1,393.8 before
+# notes that wait for bonds, Duluth 153.5 and 130.9.
+WISCONSIN = "Probably too high. Beside the audits of 8 Wisconsin cities, this count was 1.4 to 1.7 times as much in 6, and matched in 2. It seems to add water and sewer debt twice."
+KENTUCKY = "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+KENTUCKY_2022 = "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+OWN_AUDITS = {
+    ("ky/louisville", "FY2022"): "The count says $539 million, and the city's audit says $634 million in bonds and notes. The next count jumps to $4.4 billion, so don't set the two side by side.",
+    ("ky/louisville", "FY2024"): "The count says $4.4 billion. The city's audit says $666 million in bonds and notes. The count may include separate bodies, such as the sewer district, which owed $2.7 billion.",
+    ("ky/covington", "FY2022"): "The count says $120 million, and the city's audit $67.7 million. The count lists all its bonds and notes as short-term debt, and most of them again as long-term debt.",
+    ("ky/danville", "FY2022"): "The count says $42.1 million, and the city's audit says $68.6 million in bonds and notes. The next count jumps to $107.7 million, so don't set the two side by side.",
+    ("ky/covington", "FY2024"): "The count says $190 million, and the city's audit $79.5 million. The count lists its bonds and notes as short-term debt and again as long-term debt.",
+}
+
+
+def doubtful(owed):
+    """A note on every debt total that audits show can't be trusted. `owed` holds (place, period) for each debt total."""
+    for place, period in sorted(owed):
+        note = OWN_AUDITS.get((place, period))
+        if not note and place.count("/") == 1 and period != "FY2017":  # a city, town or county
+            if place.startswith("wi/"):
+                note = WISCONSIN
+            elif place.startswith("ky/") and period == "FY2024" and not place.endswith("-county"):
+                note = KENTUCKY
+            elif place.startswith("ky/") and period == "FY2022":
+                note = KENTUCKY_2022
+        if note:
+            yield dict(place=place, measure="debt", category="", period=period, kind="as_filed", note=note)
 
 
 def classify(k, y):
@@ -460,7 +498,7 @@ def replay(proof):
                    columns=dict(spending="dollars"), adds=True, period=prefix(year), times=1000)
 
 
-def verify_and_package(proof, folder, writers):
+def verify_and_package(proof, folder, writers, notes):
     expect = {}
     for check in proof["checks"] + proof["totals"]:
         r = check.get("adds_up", check)
@@ -491,7 +529,7 @@ def verify_and_package(proof, folder, writers):
         name=path.name, size=path.stat().st_size, url="", sha256=hashlib.sha256(path.read_bytes()).hexdigest()
     )
     save("proof.json", proof)
-    save("notes.json", NOTES)
+    save("notes.json", notes)
     save("source.json", SOURCE)
     print(len(expect), "checks passed", SOURCE["files"])
 

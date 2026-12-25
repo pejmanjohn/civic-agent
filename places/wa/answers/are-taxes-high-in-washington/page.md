@@ -109,7 +109,7 @@ Why did it fall? Most of the drop came in the late 1990s, and the state's budget
 **Where does Washington stand now?** We found no official ranking after 2023. In 2025 lawmakers raised several taxes, including sales tax on more services and higher rates for some businesses. But 2023 was near the end of a boom in tax money, and incomes have grown faster than taxes since then. State taxes alone, leaving out local ones, went from {state_2023} of every $1,000 of income in 2023 to {state_2026} in the year ending June 2026.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 ? One person says Washington's taxes are number {rank_person}. Another says number {rank}. Who is right?
 - Only the first.
