@@ -38,10 +38,10 @@ function asks(r: RecordId, { card, does, facts }: Pick<View, 'card' | 'does' | '
   return [...new Set([...(first ? [first] : []), ...(own ?? record(r).opens.filter((q) => ![NOT_THEIRS[card.kind] ?? /^$/, ...known].some((k) => k.test(q))))])].slice(0, 3).map((q) => q.replaceAll('{place}', card.name));
 }
 /** What a national survey already says. The record is still missing, because nobody has opened the place's own. */
-const SAYS = ['police', 'per-student', 'property-tax', 'staff', 'graduation', 'spending', 'debt', 'voted', 'crime', 'students'];
+const SAYS = ['police', 'per-student', 'property-tax', 'staff', 'graduation', 'spending', 'debt', 'voted', 'crime', 'students', 'congress'];
 function today(r: RecordId, facts: Fact[]): string {
   const f = facts.filter((x) => x.record === r && SAYS.includes(x.id)).sort((a, b) => SAYS.indexOf(a.id) - SAYS.indexOf(b.id))[0];
-  return f ? `<h4>What we can say today</h4><p>${esc(/^.+?[.!?](?=\s+[A-Z0-9]|$)/.exec(f.say)?.[0] ?? f.say)} <a href="${web(f.url)}">${esc(f.by)}</a></p>` : '';
+  return f ? `<h4>What we can say today</h4><p>${esc(r === 'officials' ? f.say : (/^.+?[.!?](?=\s+[A-Z0-9]|$)/.exec(f.say)?.[0] ?? f.say))} <a href="${web(f.url)}">${esc(f.by)}</a></p>` : '';
 }
 /** One file from the state that holds a record for many places at once. From registry/wanted/, by way of near.ts. */
 export interface StateFile { title: string; where: string; lights: number; kinds: Kind[] }

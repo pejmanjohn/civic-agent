@@ -5,8 +5,8 @@
   "records": [
     "officials"
   ],
-  "covers": "The two senators of each state and everyone in the U.S. House, with party, year they started and when the seat is next on the ballot. To find your House district, enter your ZIP code at house.gov/representatives/find-your-representative.",
-  "leaves_out": "People elected in November 2026 who have not started. Every House term but Puerto Rico's, and a third of Senate terms, end on January 3, 2027. Special elections. Which towns are in each House district.",
+  "covers": "The two senators of each state and everyone in the U.S. House, with party, year they started and when the seat is next on the ballot. us/officials-house-districts says which House districts a town is in.",
+  "leaves_out": "People elected in November 2026 who have not started. Every House term but Puerto Rico's, and a third of Senate terms, end on January 3, 2027. Special elections. People who held a seat before.",
   "updates": "whenever a seat changes hands",
   "next": "2027-01-03",
   "retrieved": "2026-12-24",
