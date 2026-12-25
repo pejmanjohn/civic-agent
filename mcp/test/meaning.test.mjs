@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { guard } from "../src/guard.ts";
+import { keeping } from "../src/kept.ts";
 import { normalize } from "../src/lookup.ts";
 import { subjectOf } from "../src/straight.ts";
 import { periodOf, plainly } from "../src/wording.ts";
@@ -71,4 +72,17 @@ test("danger, secret ballots and private people never get to the records", () =>
     "did the house pass the farm bill",
   ])
     assert.equal(guard(said), undefined, said);
+});
+test("a read that never ends holds up nobody else", async () => {
+  const keep = keeping();
+  let reads = 0;
+  // The first visitor leaves, and what they began never finishes.
+  keep("us", () => new Promise(() => {}));
+  const second = keep("us", async () => ++reads);
+  assert.equal(await Promise.race([second, new Promise((r) => setTimeout(r, 500, "stuck").unref())]), 1);
+  assert.equal(await keep("us", async () => ++reads), 1);
+  // An error and an empty reply aren't kept.
+  await assert.rejects(keep("or", () => Promise.reject(new Error("no"))));
+  assert.equal(await keep("or", async () => undefined), undefined);
+  assert.equal(await keep("or", async () => "here"), "here");
 });

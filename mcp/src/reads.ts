@@ -1,29 +1,25 @@
 import type { Topic } from "./asks.ts";
 import type { Databases } from "./data";
+import { keeping } from "./kept.ts";
 import { pages } from "./routes.ts";
 import { published } from "./wanted.ts";
 
 /* The written answers that go with a subject, as the longer read. People checked every one of them. */
 
-let washington: Promise<Map<string, string>> | undefined;
+const lists = keeping<Map<string, string>>();
 const titles = (env: Databases) =>
-  (washington ??= env.DB_wa
-    ? env.DB_wa.prepare("SELECT slug,summary FROM answers")
-        .all<{ slug: string; summary: string }>()
-        .then(
-          (r) =>
-            new Map(r.results.map((a) => [a.slug, (JSON.parse(a.summary) as { question: string }).question])),
-        )
-        .catch(() => {
-          washington = undefined;
-          return new Map<string, string>();
-        })
-    : Promise.resolve(new Map()));
+  lists("wa", async () => {
+    const { results } = await env.DB_wa.prepare("SELECT slug,summary FROM answers").all<{
+      slug: string;
+      summary: string;
+    }>();
+    return new Map(results.map((a) => [a.slug, (JSON.parse(a.summary) as { question: string }).question]));
+  }).catch(() => new Map<string, string>());
 
 export async function reads(env: Databases, topic: Topic, place: string) {
   const state = place.split("/")[0];
   const wa = state === "wa" && topic.read?.wa;
-  if (wa) {
+  if (wa && env.DB_wa) {
     const question = (await titles(env)).get(wa);
     if (question) return { id: "answer:" + wa, question, page: pages.answer(wa) };
   }

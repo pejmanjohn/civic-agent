@@ -575,7 +575,11 @@ const kinds: [RegExp, string][] = [
 const house = "https://www.house.gov/representatives/find-your-representative";
 /** What we don't hold, when all we know about it is that it is narrower than something we do. */
 export const narrower = "that for";
-export type Asked = { id?: string; near?: string };
+export type Asked = {
+  id?: string;
+  /** The limit that rank and compare share. A list or a comparison reads thousands of rows, so it asks first. */
+  analysis?: () => Promise<boolean>;
+};
 export async function straight(
   env: Databases,
   query: string,
@@ -617,6 +621,8 @@ export async function straight(
             : "counties");
     const min = heard?.min;
     const tail = `${order}-${heard?.big && !min ? "big-" : ""}${of}${min && sizes.has(min) ? "-over-" + min : ""}`;
+    // Over the limit the older search still has its plain answer.
+    if (asked.analysis && !(await asked.analysis())) return;
     const told = await listOf(env, place, topic, tail, { min, limit: heard?.limit });
     if (told) return { kind: "answer", told, topic, aspect: "list", located: found, plain };
   }
@@ -685,9 +691,9 @@ export async function straight(
   const { b, runs } = await holding(env, sure.id, topic, found.runs?.city, plain.period);
   if (!b) return;
   const told =
-    aspect === "compared"
+    aspect === "compared" && (!asked.analysis || (await asked.analysis()))
       ? ((await beside(env, b, topic)) ?? tell(b, topic, "level", plain))
-      : tell(b, topic, aspect, plain);
+      : tell(b, topic, aspect === "compared" ? "level" : aspect, plain);
   const base = { book: b, topic, aspect, others, located: found, plain, runs: found.runs?.say ?? runs };
   if (!told) {
     return {

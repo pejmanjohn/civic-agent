@@ -1,4 +1,5 @@
 import type { Databases } from "./data.ts";
+import { keeping } from "./kept.ts";
 import type { Kind } from "./subjects.ts";
 import type { Period } from "./wording.ts";
 
@@ -390,28 +391,17 @@ async function local(
 }
 
 // The states and the country are beside almost every answer. An isolate serves one release, so it can keep them.
-const kept = new Map<string, Promise<Rows | undefined>>();
-function keep(db: D1Database, id: string) {
-  const had = kept.get(id);
-  if (had) return had;
-  const made = rows(db, id);
-  kept.set(id, made);
-  made.catch(() => kept.delete(id));
-  return made;
-}
-const held = new Map<string, Promise<Map<string, Source>>>();
-function sourcesOf(db: D1Database, state: string) {
-  const had = held.get(state);
-  if (had) return had;
-  const made = db
-    .prepare("SELECT id,publisher,title,url FROM sources WHERE id>=? AND id<?")
-    .bind(state + "/", state + "0")
-    .all<Source>()
-    .then((r) => new Map(r.results.map((s) => [s.id, s])));
-  held.set(state, made);
-  made.catch(() => held.delete(state));
-  return made;
-}
+const wideRows = keeping<Rows | undefined>();
+const keep = (db: D1Database, id: string) => wideRows(id, () => rows(db, id));
+const sourceLists = keeping<Map<string, Source>>();
+const sourcesOf = (db: D1Database, state: string) =>
+  sourceLists(state, async () => {
+    const { results } = await db
+      .prepare("SELECT id,publisher,title,url FROM sources WHERE id>=? AND id<?")
+      .bind(state + "/", state + "0")
+      .all<Source>();
+    return new Map(results.map((s) => [s.id, s]));
+  });
 
 /** `city` is who somebody asked about, when the county runs its schools and keeps them under several names. */
 export async function open(env: Databases, id: string, city = "", asked?: Period): Promise<Book | undefined> {

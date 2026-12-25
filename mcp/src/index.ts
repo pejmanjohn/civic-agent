@@ -85,8 +85,10 @@ const compareInput = z.strictObject({
 
 function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext) {
   // Setting places beside each other reads as much as a rank does, so they share a limit.
-  const analysis = async () =>
-    (await (connector ? env.CONNECTOR_QUERIES : env.QUERIES).limit({ key })).success;
+  // A question asks once, however many parts of the answer need it.
+  let allowed: Promise<boolean> | undefined;
+  const ask = async () => (await (connector ? env.CONNECTOR_QUERIES : env.QUERIES).limit({ key })).success;
+  const analysis = () => (allowed ??= ask());
   const visit = { ctx, address: key, analysis };
   const run = (tool: string, input: unknown, work: () => Promise<unknown>, structured = false) =>
     attempt(work, structured, (error) => ctx.waitUntil(trouble(data.LIVE, tool, error, input)));

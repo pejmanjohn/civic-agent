@@ -127,7 +127,9 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   const roll =
     /\bvot(?:e|ed|es|ing)\b/i.test(query) &&
     (aboutCongress(query) || /\b(?:act|bill|h\.? ?r\.?|law)\b/i.test(query));
-  const meant = roll ? undefined : straight(env, query).catch((error) => (visit.failed?.(error), undefined));
+  const meant = roll
+    ? undefined
+    : straight(env, query, { analysis: visit.analysis }).catch((error) => (visit.failed?.(error), undefined));
   const [s, had] = await Promise.all([
     meant,
     searched(env, query, visit).catch((error) => {

@@ -284,4 +284,20 @@ test("comparing shares the limit of rank, and a question over it still gets an a
   const plain = await busy.call("find_data", { query: "Is that a lot to spend on police in Bend, Oregon?" });
   assert.equal(plain.place.id, "or/bend");
   assert.ok(!("comparison" in plain) && plain.summary);
+  assert.notEqual(plain.meaning?.asks, "compared");
+});
+test("a list in find_data asks the same limit, once for each question", async () => {
+  process.env.TEST_ADDRESS = "10.7.0.3";
+  const busy = await connect();
+  const query = "which Texas cities spend the most on police";
+  let over = false;
+  for (let i = 0; i < 24 && !over; i++) {
+    const replies = await Promise.all(Array.from({ length: 4 }, () => busy.call("find_data", { query })));
+    assert.ok(replies.every((r) => r.summary));
+    over = replies.some((r) => r.meaning?.asks !== "list");
+    // 30 a minute. Asking twice for each question would stop it after 15.
+    assert.ok(i > 4 || !over, "over the limit after " + 4 * (i + 1));
+    if (over) assert.ok(replies.some((r) => !("ranking" in r)));
+  }
+  assert.ok(over);
 });
