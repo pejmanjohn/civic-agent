@@ -16,6 +16,11 @@ BOOK = ["FY 2027 Adopted Budget\nCity of Boise, Idaho\nCover", PAGE]
 
 @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
 class Pages(Case):
+    def test_a_count_that_looks_like_a_year(self):
+        self.assertEqual(online._headings(["Cohort", "312", "2015", "88"]), ["Cohort"])
+        self.assertEqual(online._headings(["Adopted", "2026", "312"]), ["Adopted", "2026"])
+        self.assertEqual(online._headings(["2026", "312"]), ["2026"])
+
     def test_every_printed_number_is_found_with_its_line(self):
         self.publish(pdf(BOOK))
         self.passes(self.online())

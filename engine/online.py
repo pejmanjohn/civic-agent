@@ -213,7 +213,7 @@ def _look(want, path, folder, s, say, evidence):
         if spot.get("cell"):
             value, row, above = documents.cell(path, str(spot.get("sheet") or ""), str(spot["cell"]))
             line = "  ".join(v for v in row if v)[:200]
-            header = [v for v in above if _loose(v) is None or re.fullmatch(r"(?:19|20)\d\d", v)][-3:]
+            header = _headings(above)[-3:]
         elif spot.get("row") and spot.get("column"):
             value, line = documents.row_value(path, spot)
             header = [str(spot["column"])]
@@ -235,6 +235,11 @@ def _look(want, path, folder, s, say, evidence):
         return line
     _heading(want, " ".join(header), s, say)
     return line[:200]
+
+
+def _headings(above):
+    """The words over a cell. A bare 2015 is a year when it stands at the top or under words, and a count when it stands among numbers."""
+    return [v for n, v in enumerate(above) if _loose(v) is None or re.fullmatch(r"(?:19|20)\d\d", v) and (n == 0 or _loose(above[n - 1]) is None)]
 
 
 def _heading(want, words, s, say):
