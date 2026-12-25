@@ -1,3 +1,4 @@
+import { untestedAll } from "./water";
 import { populationSQL, checkResident } from "./national";
 import { z } from "zod";
 import { changeWarning } from "./place";
@@ -488,6 +489,8 @@ async function nationalRank(db: D1Database, input: Input) {
     warnings.push(
       `The ranking leaves out ${excluded.likely_error} figures that are probably wrong. Their source notes say why.`,
     );
+  const missed = untestedAll(measure_id);
+  if (missed) warnings.push(missed);
   if (new Set(included.flatMap((r) => [r.first, r.last])).size > 1)
     warnings.push("Reporting years end on different dates.");
   if (!included.length) warnings.push("No eligible figures for this period, category and kind of place.");

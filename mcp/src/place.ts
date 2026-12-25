@@ -4,6 +4,7 @@ import { recordFor } from "./vocabulary";
 import { z } from "zod";
 import { locate, normalize, weak, type Place } from "./lookup";
 import { stateSearch, type Result } from "./search";
+import { untested, waterIn } from "./water";
 import { pages } from "./routes";
 import { UserError } from "./errors";
 import type { Databases } from "./data";
@@ -109,7 +110,7 @@ const topics: [(typeof records)[number], RegExp][] = [
   // "Has our water broken any rules?" is about water, not about laws.
   [
     "results",
-    /\b(?:drinking|tap|city|town) water\b|\bwater\b.*\b(?:safe\w*|quality|violat\w*|test\w*|rules?|drink\w*|lead|clean)\b|\b(?:safe|clean)\b.*\bwater\b/,
+    /\b(?:drinking|tap|city|town|our|my) water\b(?! (?:bills?|rates?|districts?|towers?|departments?|meters?))|\bwater\b.*\b(?:safe\w*|quality|violat\w*|test\w*|rules?|drink\w*|lead|clean)\b|\b(?:safe|clean)\b.*\bwater\b/,
   ],
   ["taxes", /assessed value|\bget a break\b.*\btax|homes? value.*\btaxed|\btaxed\b.*\bhomes? value/],
   ["budget", /police budget|approved budget/],
@@ -158,7 +159,7 @@ const stop = new Set(
   (
     "the for who what that how many from are this state where when does about city county school district united states " +
     "did have was has were their each our and with its much last year get they than most into all more any would can could " +
-    "here government federal new which after before public general other through share"
+    "here government federal new which after before public general other through share lately recently now"
   ).split(" "),
 );
 
@@ -307,6 +308,9 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 4)
     .map(({ previous, ...f }) => ({ ...f, government_id: id, warning: changeWarning(f.value, previous) }));
+  for (const f of national)
+    if (f.record === "results")
+      f.warning = (await untested(db, id, f.measure_id, f.category, f.period)) ?? f.warning;
   const surveys = [
     ...new Set(
       national.filter((f) => f.source_id === "us/about-people-and-homes").map((f) => f.source_title),
@@ -475,6 +479,7 @@ const factFor: Record<string, string> = {
   "violent-crime": "crime",
   "median-income": "income",
   "median-rent": "rent",
+  "tax-bill": "tax-bill",
   unemployment: "unemployment",
   growth: "people",
   graduation: "graduation",
@@ -743,10 +748,10 @@ function broken(error: unknown): Result {
   return { unmatched: [] };
 }
 
-/** What a homeowner pays, or the rules behind it. What the county collects in all doesn't answer that. */
+/** The rules behind a homeowner's bill. The bill itself is in the survey of homes. */
 const aboutHomeTax = (query: string) =>
   /\b(?:tax|taxed|taxes|assess\w*)\b/i.test(query) &&
-  /\b(?:bills?|homeowners?|my (?:home|house)\w*|own (?:a|my) (?:home|house)|(?:home|house)s? value|homestead|exempt\w*|assessed value|a (?:home|house))\b/i.test(
+  /\b(?:(?:home|house)s? value|homestead|exempt\w*|assess\w*|(?:tax )?breaks?|discounts?|freeze)\b/i.test(
     query,
   );
 
@@ -777,7 +782,7 @@ const money = (v: number) =>
 export async function findData(env: Databases, query: string, visit: Visit) {
   const found = await findAnswers(env, query, visit);
   if (!("alternatives" in found)) return found;
-  const beside = await compared(env, query, found).catch(() => undefined);
+  const beside = await compared(env, query, found, visit).catch(() => undefined);
   if (beside) return beside;
   if (!("place" in found) || !asksChange(query)) return found;
   const place = await one(env.DB_us, found.place.id);
@@ -819,7 +824,11 @@ export async function findAnswers(env: Databases, query: string, visit: Visit) {
   if (place && !unclear(found)) {
     const { not_here, help, ...rest } = found as typeof found & { not_here?: string; help?: unknown };
     const subject = (question: string) => subjectsFor(question, about(question, place.kind))[0]?.id;
-    const other = told && subject(query) && subject(query) !== subject(country.question);
+    // The sentence about its water says what the EPA found and what nobody tested.
+    const other =
+      told &&
+      (aboutWater.test(query.toLowerCase()) ||
+        (subject(query) && subject(query) !== subject(country.question)));
     return { ...rest, summary: other ? told : (country.here ?? found.summary), answer: country };
   }
   // "Is my town shrinking?" has an answer before anybody says which town.
@@ -827,7 +836,12 @@ export async function findAnswers(env: Databases, query: string, visit: Visit) {
 }
 
 /** The same find, when the question sets places beside each other: its answer first, and the rest cut down. */
-async function compared(env: Databases, query: string, found: Awaited<ReturnType<typeof findAnswers>>) {
+async function compared(
+  env: Databases,
+  query: string,
+  found: Awaited<ReturnType<typeof findAnswers>>,
+  visit: Visit,
+) {
   const answered = "answer" in found && found.answer;
   // Washington's own pages already set the state beside others.
   if (answered && !answered.id.startsWith("answer:us/")) return;
@@ -837,6 +851,8 @@ async function compared(env: Databases, query: string, found: Awaited<ReturnType
   if (list && aboutHomeTax(query)) return;
   if (list && !answered && (!place || place.kind === "state" || place.id === "us")) {
     const state = place?.kind === "state" ? place.id : undefined;
+    // Over the limit the plain answer still comes.
+    if (visit.analysis && !(await visit.analysis())) return;
     const ranking = await which(env, list.subject, { ...list, state }).catch((error) => {
       if (error instanceof UserError) return { say: error.message, places: [] };
       throw error;
@@ -852,6 +868,8 @@ async function compared(env: Databases, query: string, found: Awaited<ReturnType
     return comparison.compared.length ? { ...found, summary: comparison.summary, comparison } : undefined;
   }
   if (!place || place.id === "us" || !compares(query)) return;
+  // Nobody can rank tap water by its violations: a system that didn't test has none.
+  if (aboutWater.test(query.toLowerCase()) && !subjectsFor(query, place.kind as Kind).length) return;
   // "How does Ohio compare with other states?" says which Ohio.
   const kind = manyOf.find(([, words]) => words.test(query.toLowerCase()))?.[0];
   const said =
@@ -860,7 +878,7 @@ async function compared(env: Databases, query: string, found: Awaited<ReturnType
       : [place];
   if (said.length !== 1) return;
   const chosen = await one(env.DB_us, said[0].id);
-  if (!chosen) return;
+  if (!chosen || (visit.analysis && !(await visit.analysis()))) return;
   const { runs } = found as { runs?: { city: string; say: string } };
   if (runs) chosen.city = runs.city;
   const asked = runs ? query.replace(new RegExp(runs.city, "gi"), " ") : query;
@@ -985,6 +1003,13 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
     )
       result = candidate;
   }
+  // Another number about the place doesn't answer a question about its tap water or a homeowner's bill.
+  const only = meantBy(query, chosen.kind);
+  if (
+    (only === "water" && !/water/i.test(result.figures?.[0]?.label ?? "water")) ||
+    (only === "tax-bill" && !result.answer)
+  )
+    for (const key of ["figures", "next", "pages"] as const) delete result[key];
   if (other && !result.answer && result.figures?.length) {
     const first = result.figures[0];
     const fallback = /\/(operating_total_revised(_agency)?|sao_spending|school_spending)$/.test(
@@ -1048,11 +1073,17 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
     !aboutTax &&
     !result.answer &&
     !result.figures?.length &&
-    !items.entries.length
+    (!items.entries.length || aboutWater.test(query.toLowerCase()))
       ? (answers(report, record, query).exact?.say ??
-        (await one(db, id)
-          .then((p) => p && justThis(env, { ...p, city: runs?.city }, query))
-          .catch(() => undefined)) ??
+        (only === "water" ? await waterIn(db, id, report.place.name) : undefined) ??
+        (only === "water" && report.place.kind === "state"
+          ? `We have the EPA’s drinking water records for each town and county, not for all of ${report.place.name}. Which town?`
+          : undefined) ??
+        (only === "water"
+          ? undefined
+          : await one(db, id)
+              .then((p) => p && justThis(env, { ...p, city: runs?.city }, query))
+              .catch(() => undefined)) ??
         answers(report, record, query).fact?.say)
       : undefined;
   const missed =
@@ -1091,10 +1122,15 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
     ...items.entries.flatMap((e) => [e.source_note.title, e.source_note.text]),
   ];
   const explained = new Set(words(evidence.join(" ")));
+  // "Colorados" is Colorado, with the mark left out.
+  const whose = normalize(report.place.name + " " + (report.place.state_name ?? ""))
+    .split(" ")
+    .map((w) => w + "s");
   const unknown = normalize(query)
     .split(" ")
     .filter(
       (w) =>
+        !whose.includes(w) &&
         !weak.has(w) &&
         !stop.has(w) &&
         w.length > 2 &&
@@ -1166,7 +1202,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
   const borough = /\b(bronx|brooklyn|queens|manhattan|staten island)\b/i.exec(query)?.[0];
   // The sentence that answers it, when a national record does.
   const told =
-    !result.figures?.length && !items.entries.length && !alternatives.length
+    !result.figures?.length && (!items.entries.length || !!number) && !alternatives.length
       ? ((/\bregistered\b/i.test(query) ? await registered(db, id, report.place.name) : undefined) ??
         number ??
         within(answers(report, record, query).number, report.place.name))

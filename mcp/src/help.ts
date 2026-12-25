@@ -6,7 +6,12 @@ import { missing, open, spot, statewide, titled, type Spot } from "./next";
 import { askFor, listed, nameOf } from "./wanted";
 
 /** The request a tool is answering. The address only meets Cloudflare's limiter. */
-export type Visit = { ctx: ExecutionContext; address: string };
+export type Visit = {
+  ctx: ExecutionContext;
+  address: string;
+  /** Says if this address may still run something that reads many places. */
+  analysis?: () => Promise<boolean>;
+};
 
 function help(id: string, name: string, record?: string) {
   const ask = record ? askFor(record) : "";
@@ -113,7 +118,7 @@ export async function notHere(env: Databases, { ctx, address }: Visit, miss: Mis
   const page = item && item.known !== "none" ? item.where : "";
   const what =
     about === "home tax"
-      ? "We don’t have what homeowners pay, or the rules for taxing homes, in"
+      ? "We don’t have the rules for taxing homes in"
       : about === "sales tax"
         ? "We don’t have the sales tax rate of"
         : about === "congress"

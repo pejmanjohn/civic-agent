@@ -14,7 +14,8 @@ const tracks: Record<string, Track | ((p: One) => Track)> = {
   police: spent("Police", "Spending on police"),
   fire: spent("Fire", "Spending on fire protection"),
   roads: spent("Roads", "Spending on roads"),
-  parks: spent("Parks and libraries", "Spending on parks and libraries"),
+  parks: spent("Parks and recreation", "Spending on parks and recreation"),
+  libraries: spent("Libraries", "Spending on libraries"),
   jails: spent("Jails and courts", "Spending on jails and courts"),
   spending: spent("", "Total spending"),
   debt: {

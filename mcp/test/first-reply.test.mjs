@@ -62,24 +62,39 @@ test("a question about water gets water, even when it asks about rules", async (
   }
   assert.match((await ask("violent crime in Grangeville Idaho")).summary, /3 violent crimes/);
 });
-test("a bill, a rule or a sales tax isn't answered with what the county collects", async () => {
+test("a clean water record never stands alone when tests were missed", async () => {
+  const key = { measure_id: "us/results-drinking-water/health_violations", period: "2026-09" };
+  const { value, warning } = await call("get_figures", { government_id: "id/grangeville", ...key });
+  assert.equal(value, 0);
+  assert.match(warning, /27 violations for missed or late tests, so nobody can be sure/);
+  const county = await ask("is the drinking water safe in Ada County, Idaho?");
+  assert.match(
+    county.summary,
+    /^Ada County has 37 community water systems\. The EPA lists a health violation at 2 .* 5 systems with no health violation missed a test/,
+  );
+  const list = await call("rank", { ...key, kind: "city", order: "bottom" });
+  assert.match(list.warnings.join(" "), /a zero doesn't show clean water/);
+  // Nobody can rank tap water by its violations.
+  assert.ok(
+    !(
+      "comparison" in (await ask("is the drinking water in Grangeville Idaho worse than in similar cities?"))
+    ),
+  );
+});
+test("what homeowners pay has a number, and the rules behind it are the state's", async () => {
   const last = / Anyone can add it\. The line to paste is in help\.$/;
   for (const [query, first] of [
     [
-      "whats a typical property tax bill for a house in Lompoc CA",
-      /^We don’t have what homeowners pay, or the rules/,
-    ],
-    [
       "im 66 and own my home in Ravenswood WV. do I get a break on property tax",
-      /^We don’t have what homeowners pay/,
+      /^We don’t have the rules for taxing homes in Ravenswood, West Virginia\. State law/,
     ],
     [
       "I own a house in Firebaugh. how much can they raise my assessed value this year?",
-      /^We don’t have what homeowners pay/,
+      /^We don’t have the rules for taxing homes in/,
     ],
     [
-      "which michigan counties have the highest property tax bills for homeowners",
-      /^We don’t have what homeowners pay.* in Michigan\./,
+      "what part of my homes value actually gets taxed in Society Hill SC",
+      /^We don’t have the rules for taxing homes in/,
     ],
     [
       "what is the sales tax in Pasadena TX",
@@ -91,17 +106,22 @@ test("a bill, a rule or a sales tax isn't answered with what the county collects
     assert.match(r.summary, last);
     assert.equal(r.not_here, "taxes", query);
   }
+  const { summary, ranking } = await ask(
+    "which michigan counties have the highest property tax bills for homeowners",
+  );
+  assert.match(
+    summary,
+    /^In one Michigan county, it is \$10,000 or more, and the survey gives no closer number: Oakland County\. Among the other 82 Michigan counties/,
+  );
+  assert.ok(ranking.places.every((p, i, a) => !i || p.value <= a[i - 1].value));
+  const bill = await ask("whats a typical property tax bill for a house in Ingham County Michigan");
+  assert.match(bill.summary, /middle property tax bill of \$[\d,]+ a year/);
 });
 test("nobody's member of Congress, mayor or vote is guessed", async () => {
-  for (const query of [
-    "who is the congressman for Lebanon Kentucky",
-    "how did the two senators for Cambridge MA vote on the Laken Riley Act",
-  ]) {
-    const r = await ask(query);
-    assert.match(r.summary, /^We can’t say yet which member of Congress serves/);
-    assert.match(r.summary, /https:\/\/www\.house\.gov\/representatives\/find-your-representative/);
-  }
-  assert.match(instructions, /Never name a town’s member of Congress unless a record here links/);
+  const { summary, look_up } = await ask("who is the congressman for Lebanon Kentucky");
+  assert.match(summary, /don't say which U\.S\. House district Lebanon, Kentucky is in/);
+  assert.equal(look_up.house_member, "https://www.house.gov/representatives/find-your-representative");
+  assert.match(instructions, /Never name a place’s member of Congress, or say how one voted, from memory/);
   const mayor = await ask("who is the mayor of Yuma County?");
   assert.match(
     mayor.summary,
@@ -173,6 +193,11 @@ test("going up or down gets the first and the last year, and never across a chan
   );
   assert.match(police.over_time.why, /pension fund/);
 });
+test("a number that is probably a mistake is set beside nobody", async () => {
+  const r = await call("compare", { place: "ok/tulsa", question: "police spending" });
+  assert.equal(r.compared.length, 0);
+  assert.match(r.cannot[0].why, /probably a mistake/);
+});
 test("registered voters are the ones who signed up, not the ones who voted", async () => {
   const { summary } = await ask("how many registered voters are there in Orange County California");
   assert.match(
@@ -224,4 +249,18 @@ test("nothing an agent repeats calls a place a government", async () => {
   for (const { description } of (await client.listTools()).tools) texts.push(description);
   for (const text of texts)
     assert.doesNotMatch(text, /\b(?:a|this|the|your|their) (?:local )?governments?\b/i);
+});
+test("comparing shares the limit of rank, and a question over it still gets an answer", async () => {
+  process.env.TEST_ADDRESS = "10.7.0.2";
+  const busy = await connect();
+  const question = { place: "Bend, Oregon", question: "police" };
+  const replies = await Promise.all(
+    Array.from({ length: 36 }, () => busy.client.callTool({ name: "compare", arguments: question })),
+  );
+  const refused = replies.filter((r) => r.isError);
+  assert.ok(refused.length >= 1 && refused.length < 36);
+  assert.match(refused[0].content[0].text, /Analysis rate limit reached/);
+  const plain = await busy.call("find_data", { query: "Is that a lot to spend on police in Bend, Oregon?" });
+  assert.equal(plain.place.id, "or/bend");
+  assert.ok(!("comparison" in plain) && plain.summary);
 });

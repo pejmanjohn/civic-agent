@@ -43,8 +43,9 @@ export type Subject = {
   margin?: Series[0];
 };
 /** `few` says how to put the places left out: "that leave policing to somebody else". `value` is a number that exists and
-    isn't fair to compare. */
-export type Why = { why: string; few?: string; value?: number };
+    isn't fair to compare. `beyond` is a number past the end of the scale: nobody knows it, and it still stands above or
+    below all the others. */
+export type Why = { why: string; few?: string; value?: number; beyond?: { most: boolean; say: string } };
 export const isWhy = (v: unknown): v is Why => typeof v === "object" && v !== null && "why" in v;
 
 const local: Kind[] = ["city", "town", "county"];
@@ -247,13 +248,13 @@ export const subjects: Subject[] = [
   ),
   service(
     "parks",
-    "Parks and libraries",
-    "parks and libraries",
-    /\b(?:parks?|librar\w*|recreation)\b/,
+    "Parks and recreation",
+    "parks and recreation",
+    /\b(?:parks?|recreation)\b/,
     all,
-    "A park or library district may run them.",
-    "The survey behind this counts parks and libraries together.",
+    "A park district may run them.",
   ),
+  service("libraries", "Libraries", "libraries", /\blibrar\w*\b/, all, "A library district may run them."),
   service(
     "water",
     "Water and sewer",
@@ -528,6 +529,38 @@ export const subjects: Subject[] = [
     ["higher", "lower"],
     "margin_usd|Median monthly rent with utilities",
   ),
+  {
+    ...home(
+      "property_tax",
+      "homeowners' property tax bills",
+      /\b(?:property|real estate|home) tax\w*\b.*\b(?:bills?|homeowners?|houses?|homes?)\b|\b(?:bills?|homeowners?|houses?|homes?)\b.*\b(?:property|real estate) tax\w*\b|\btax bills?\b/,
+      (v) => `had a middle property tax bill of ${dollars(v)} a year`,
+      (v) => "had " + dollars(v),
+      ["higher", "lower"],
+      "margin_usd|Typical yearly property tax bill",
+    ),
+    id: "tax-bill",
+    series: () => ({
+      value: [homes + "property_tax", "", "2024"],
+      over: [homes + "property_tax_limit", "At least", "2024"],
+      under: [homes + "property_tax_limit", "Less than", "2024"],
+    }),
+    value: ({ value, over, under }) =>
+      value?.value ??
+      (over
+        ? {
+            why: "The survey says only that the middle bill is $10,000 or more.",
+            few: "whose middle bill is $10,000 or more",
+            beyond: { most: true, say: "$10,000 or more" },
+          }
+        : under
+          ? {
+              why: "The survey says only that the middle bill is less than $200.",
+              few: "whose middle bill is less than $200",
+              beyond: { most: false, say: "less than $200" },
+            }
+          : undefined),
+  },
   home(
     "home_value",
     "home values",

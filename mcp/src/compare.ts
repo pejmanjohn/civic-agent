@@ -85,10 +85,11 @@ async function load(
   const { results } = await db
     .prepare(
       `WITH chosen AS MATERIALIZED (${chosen}), want AS MATERIALIZED (
-        SELECT json_extract(w.value,'$.key') key,m.pk measure,c.pk category,d.pk period FROM json_each(?) w
+        SELECT json_extract(w.value,'$.key') key,m.pk measure,c.pk category,d.pk period,c.category name,d.period year FROM json_each(?) w
         JOIN measures m ON m.id=json_extract(w.value,'$.measure') JOIN categories c ON c.category=json_extract(w.value,'$.category')
         JOIN periods d ON d.period=json_extract(w.value,'$.period'))
-      SELECT chosen.pk,json_group_object(want.key,json_array(o.value,e.status)) got FROM chosen CROSS JOIN want
+      SELECT chosen.pk,json_group_object(want.key,json_array(o.value,CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure
+        AND n.category IN ('',want.name) AND n.period=want.year AND n.kind='likely_error') THEN 'likely_error' ELSE e.status END)) got FROM chosen CROSS JOIN want
       CROSS JOIN observations o ON o.place=chosen.pk AND o.measure=want.measure AND o.category=want.category AND o.period=want.period
       JOIN editions e ON e.pk=o.edition GROUP BY chosen.pk`,
     )
@@ -154,9 +155,14 @@ function series(list: Subject[], years = (s: Subject) => s.years) {
   return wanted;
 }
 /** One place's number for one subject in one year, or why it has none. */
+const doubted: Why = {
+  why: "The number its source printed is probably a mistake. The note beside it says why.",
+  few: "whose number is probably a mistake",
+};
 function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined, place: One, beside?: Home) {
   if (!got) return;
   const mine = Object.fromEntries(Object.entries(s.series(year)).map(([k, one]) => [k, got[slot(one)]]));
+  if (Object.values(mine).some((row) => row?.status === "likely_error")) return doubted;
   return s.value(mine, { kind: place.kind, people: place.size, state: place.state }, beside);
 }
 
@@ -208,6 +214,7 @@ type Beside = { who: string; list: Point[]; leftOut?: string };
 function fair(s: Subject, year: string, list: One[], values: Values, beside?: One) {
   const points: Point[] = [];
   const guesses: Point[] = [];
+  const past: (One & { most: boolean; say: string })[] = [];
   const left = new Map<string, number>();
   for (const p of list) {
     const value = valueOf(s, year, values.get(p.pk), p, beside);
@@ -215,10 +222,16 @@ function fair(s: Subject, year: string, list: One[], values: Values, beside?: On
     else if (isWhy(value) && value.few) {
       left.set(value.few, (left.get(value.few) ?? 0) + 1);
       if (value.value !== undefined) guesses.push({ ...p, value: value.value });
+      if (value.beyond) past.push({ ...p, ...value.beyond });
     }
   }
   const words = [...left].sort((a, b) => b[1] - a[1]).map(([few, n]) => `${count(n)} ${few}`);
-  return { points, guesses, leftOut: words.length ? "Left out: " + words.join(", and ") + "." : undefined };
+  return {
+    points,
+    guesses,
+    past,
+    leftOut: words.length ? "Left out: " + words.join(", and ") + "." : undefined,
+  };
 }
 
 /** Which of the groups to stand beside: the state's when 30 of them have the number, then the country's, then for one of
@@ -672,7 +685,10 @@ export async function which(env: Databases, s: Subject, { kind, state, order, mi
   const stateName =
     state && (await db.prepare("SELECT name FROM places WHERE id=?").bind(state).first<string>("name"));
   // Across the country a village of ten people would top every list.
-  const least = min ?? (state ? 0 : kind === "state" ? 0 : bySchool ? 1000 : 25_000);
+  const least =
+    state || kind === "state"
+      ? (min ?? 0)
+      : Math.max(min ?? (bySchool ? 1000 : 25_000), bySchool ? 500 : 2500);
   const { results } = await db
     .prepare(
       `SELECT x.*,s.name stateName FROM (SELECT * FROM (${sized(bySchool)}) WHERE ${bySchool ? "kind<>'state' AND ?<>''" : "kind=?"} AND (?='' OR state=?) AND size>=?) x LEFT JOIN places s ON s.id=x.state`,
@@ -743,8 +759,11 @@ export async function which(env: Databases, s: Subject, { kind, state, order, mi
         : p.value < points.at(Math.min(9, points.length - 1))!.value,
     )
     .sort((a, b) => b.size - a.size);
+  // The survey stops counting at $10,000, so Bergen County has no number and still comes before every county that has one.
+  const past = year.held.past.filter((p) => p.most === (order === "most")).sort((a, b) => b.size - a.size);
+  const names = past.slice(0, 8).map((p) => (state ? p.name : titled(p)));
   return {
-    say: `Among ${those}: ${line(s, first, first.value, year.y, short(first))} Nobody there has ${order === "most" ? s.more[0] : s.more[1]}. ${
+    say: `${past.length ? `In ${past.length === 1 ? "one" : count(past.length)} ${stateName ?? "U.S."} ${past.length === 1 ? noun[kind] : called({ kind }, state ?? "")}, it is ${past[0].say}, and the survey gives no closer number: ${names.join(", ")}${past.length > 8 ? " and others" : ""}. ` : ""}Among ${past.length ? "the other " : ""}${those}: ${line(s, first, first.value, year.y, short(first))}${past.length ? "" : ` ${s.more[0] === "higher" ? "None there is" : "Nobody there has"} ${order === "most" ? s.more[0] : s.more[1]}.`} ${
       rest.length
         ? `Next: ${rest
             .slice(0, 2)

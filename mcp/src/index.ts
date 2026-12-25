@@ -82,7 +82,10 @@ const compareInput = z.strictObject({
 });
 
 function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext) {
-  const visit = { ctx, address: key };
+  // Setting places beside each other reads as much as a rank does, so they share a limit.
+  const analysis = async () =>
+    (await (connector ? env.CONNECTOR_QUERIES : env.QUERIES).limit({ key })).success;
+  const visit = { ctx, address: key, analysis };
   const run = (tool: string, input: unknown, work: () => Promise<unknown>, structured = false) =>
     attempt(work, structured, (error) => ctx.waitUntil(trouble(data.LIVE, tool, error, input)));
   const data = env as unknown as Databases;
@@ -145,7 +148,10 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
       run("compare", { items, ...asked }, () =>
         items
           ? comparePlaces(data, { items, per, inflation, keep_up }).then(once)
-          : compareAnything(data, asked, (place, question) => localPeers(data, place, question)),
+          : analysis().then((ok) => {
+              if (!ok) throw new UserError("Analysis rate limit reached. Retry in one minute.");
+              return compareAnything(data, asked, (place, question) => localPeers(data, place, question));
+            }),
       ),
   );
   mcp.registerTool(

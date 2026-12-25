@@ -6,6 +6,7 @@ import { pages } from "./routes";
 import { nearest } from "./suggestions";
 import { invalidPeriod, prohibitedBreak, recounted } from "./comparability";
 import { nationalSQL, changeWarning } from "./place";
+import { untested } from "./water";
 
 /** A change in how the whole country is counted is noted once, on the United States. Its other notes are about its own total. */
 export const everywhere =
@@ -89,7 +90,13 @@ export async function figure(env: Databases, k: Lookup) {
       k.measure_id,
     )
     .first<{ previous: number | null; source_notes: string }>();
-  const warning = changeWarning(Number(rows.results[0].value), meta?.previous ?? null);
+  const warning =
+    [
+      changeWarning(Number(rows.results[0].value), meta?.previous ?? null),
+      await untested(env.DB_us, k.government_id, k.measure_id, k.category, k.period),
+    ]
+      .filter(Boolean)
+      .join(" ") || undefined;
   return {
     ...rows.results[0],
     ...meta,

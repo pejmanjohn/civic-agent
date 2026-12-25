@@ -139,15 +139,22 @@ measures = [(2, "us/about-population/population", 3, "about", "Estimated populat
             (8, "us/spending-governments/estimated_share", 4, "spending", "Share Census estimated", "context", "percent"),
             (9, "us/services-schools/students_per_teacher", 5, "services", "Students for each teacher", "context", "ratio"),
             (10, "us/elections-run/registered", 9, "elections", "Registered voters", "count", "people"),
-            (11, "us/elections-run/registered_active", 9, "elections", "Active registered voters", "count", "people")]
-for key, sid in [(9, "us/elections-run"), (3, "us/about-population"), (4, "us/spending-governments"), (5, "us/services-schools"), (6, "us/spending-schools"),
+            (11, "us/elections-run/registered_active", 9, "elections", "Active registered voters", "count", "people"),
+            (12, "us/results-drinking-water/health_violations", 13, "results", "Health violations in five years", "count", "count"),
+            (13, "us/results-drinking-water/missed_tests", 13, "results", "Violations for missed or late tests in five years", "count", "count"),
+            (14, "us/results-drinking-water/systems", 13, "results", "Community water systems", "count", "count"),
+            (15, "us/results-drinking-water/systems_violating", 13, "results", "Water systems with a health violation in five years", "count", "count"),
+            (16, "us/results-drinking-water/systems_unsure", 13, "results", "Water systems with no health violation that missed a test", "count", "count"),
+            (17, "us/about-people-and-homes/property_tax", 7, "about", "Typical yearly property tax bill", "context", "usd"),
+            (18, "us/about-people-and-homes/property_tax_limit", 7, "about", "Limit of the property tax bill", "context", "usd")]
+for key, sid in [(13, "us/results-drinking-water"), (9, "us/elections-run"), (3, "us/about-population"), (4, "us/spending-governments"), (5, "us/services-schools"), (6, "us/spending-schools"),
                  (7, "us/about-people-and-homes"), (8, "us/results-crime")]:
     db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(?,?,?,'Fixture','https://example.org','Census Bureau')", (key, sid, ids["us"]))
 db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(?,?,?,?,?,?,?)", measures)
-db.executemany("INSERT INTO categories VALUES(?,?)", [(2, "Police"), (3, "Electricity and gas"), (4, "Spending"), (5, "Parks and libraries"),
-               (6, "Wake County Schools"), (7, "Buncombe County Schools"), (8, "Asheville City Schools")])
+db.executemany("INSERT INTO categories VALUES(?,?)", [(2, "Police"), (3, "Electricity and gas"), (4, "Spending"), (5, "Parks and recreation"),
+               (6, "Wake County Schools"), (7, "Buncombe County Schools"), (8, "Asheville City Schools"), (9, "At least")])
 db.executemany("INSERT INTO periods VALUES(?,?,?)", [(3, "calendar_year", "2020"), (4, "calendar_year", "2022"), (5, "calendar_year", "2025"), (6, "fiscal_year", "FY2017"),
-               (7, "fiscal_year", "FY2022"), (8, "school_year", "2015-16"), (9, "school_year", "2025-26"), (10, "school_year", "2023-24"), (11, "calendar_year", "2024")])
+               (7, "fiscal_year", "FY2022"), (8, "school_year", "2015-16"), (9, "school_year", "2025-26"), (10, "school_year", "2023-24"), (11, "calendar_year", "2024"), (12, "month", "2026-09")])
 db.executemany("INSERT INTO editions VALUES(?,?,?,'report')", [(50, "final", ""), (51, "final", "2022-06-30"), (52, "estimated", "2022-06-30")])
 made = []
 for p in places:
@@ -174,12 +181,21 @@ for p in places:
 # North Carolina's counties keep their schools under the system's own name, and Buncombe County has two.
 for place, category, size in [("nc/wake-county", 6, 160000), ("nc/buncombe-county", 7, 21000), ("nc/buncombe-county", 8, 4000)]:
     made += [(ids[place], 4, category, 9, size, 50), (ids[place], 4, category, 8, size * 0.9, 50), (ids[place], 9, category, 9, 15.2, 50), (ids[place], 5, category, 10, 11000, 50)]
+# A clean health record at a system that missed 27 tests, and a county where two systems broke a rule and five missed a test.
+made += [(ids["id/grangeville"], 12, 1, 12, 0, 50), (ids["id/grangeville"], 13, 1, 12, 27, 50)]
+made += [(ids["id/ada-county"], key, 1, 12, n, 50) for key, n in [(14, 37), (15, 2), (16, 5)]]
+# Homeowners' bills. The survey stops counting at $10,000, so one county has no number and still comes first.
+for p in places:
+    if p.active and p.kind == "county" and p.state == "mi":
+        made += [(ids[p.id], 18, 9, 11, 10000, 50) if p.id == "mi/oakland-county" else (ids[p.id], 17, 1, 11, 1500 + ids[p.id] % 3000, 50)]
 made += [(ids["ca/orange-county"], 10, 1, 11, 2190802, 50), (ids["ca/orange-county"], 11, 1, 11, 1902064, 50)]
 db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", made)
 for category in ("", "Police"):
     db.execute("INSERT INTO notes VALUES(?,3,?,'FY2022','series_break','From 2022 the Census Bureau counts payments into its own pension fund as spending.')", (ids["us"], category))
 db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','partial','Only about the total for the country.')", (ids["us"],))
 db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','likely_error','Probably too high. The city''s own audit says less.')", (ids["wi/appleton"],))
+# Tulsa's number is a mistake in the source, so nobody is set beside it.
+db.execute("INSERT INTO notes VALUES(?,3,'Police','FY2022','likely_error','A misplaced decimal.')", (ids["ok/tulsa"],))
 db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
 for key, day, status in [("a", "2024-06-02", "done"), ("b", "2024-06-03", "cancelled")]:
     db.execute("INSERT INTO entries VALUES(1,?,?,'meetings',?,'','Budget hearing','<b>Notice</b>',?,'https://example.org','agenda','page 1')",
