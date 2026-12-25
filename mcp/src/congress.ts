@@ -41,7 +41,7 @@ const months = "January February March April May June July August September Octo
   " ",
 );
 export const day = (iso: string) => `${months[+iso.slice(5, 7) - 1]} ${+iso.slice(8)}, ${iso.slice(0, 4)}`;
-const list = (items: string[]) =>
+export const list = (items: string[]) =>
   items.length < 3 ? items.join(" and ") : items.slice(0, -1).join(", ") + " and " + items.at(-1);
 /** They send a delegate, who votes on amendments and not when the House passes a bill. They have no senators. */
 const DELEGATES = new Set(["dc", "pr", "gu", "vi", "as", "mp"]);
@@ -53,7 +53,7 @@ export function nth(category: string, state = "") {
 }
 const atLarge = (category: string) => !/\d+$/.test(category);
 const AT_LARGE = "at large";
-function share(part: number, whole: number) {
+export function share(part: number, whole: number) {
   const p = (100 * part) / whole;
   return p < 0.1 ? "under 0.1%" : p > 99.9 && p < 100 ? "over 99.9%" : `${Number(p.toFixed(1))}%`;
 }
@@ -373,7 +373,7 @@ const seat = (e: Entry & { until: string; location: string }): Seat => ({
   url: e.url,
   numbers: e.location.match(/\b(?:[A-Z]\d{6}|S\d{3})\b/g) ?? [],
 });
-export const vacant = (s: Seat) => s.name === "Vacant";
+export const vacant = (s: { name: string }) => s.name === "Vacant";
 export const seatId = (state: string, category: string) =>
   `house-${state}-${(/\d+$/.exec(category)?.[0] ?? "0").padStart(2, "0")}`;
 
@@ -1127,7 +1127,7 @@ function named(seats: Seat[], query: string) {
 }
 
 /** Charlotte is North Carolina's unless somebody says otherwise. Lebanon could be any of a dozen. */
-async function dwarfs(db: D1Database, place: Place, others: Place[]) {
+export async function dwarfs(db: D1Database, place: Place, others: Place[]) {
   const { results } = await db
     .prepare("SELECT id,population FROM places WHERE id IN (SELECT value FROM json_each(?))")
     .bind(JSON.stringify([place, ...others].map((p) => p.id)))

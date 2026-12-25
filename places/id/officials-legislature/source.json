@@ -1,0 +1,16 @@
+{
+  "title": "Who sits in Idaho's legislature",
+  "headline": {
+    "asks": "Who represents me in Idaho's legislature?",
+    "answers": "One senator and two representatives for each of 35 districts. Look up your address or your town to see yours."
+  },
+  "publisher": "Idaho Legislature",
+  "url": "https://legislature.idaho.gov/senate/senate-membership/",
+  "records": ["officials"],
+  "covers": "Everyone in the Idaho Senate and House, with party, district and term. These are the members elected in November 2026. They took office on December 1, 2026.",
+  "leaves_out": "People who sat before. Committees. How each member votes. Private addresses and phone numbers, which the state's directory prints.",
+  "updates": "when a seat changes hands",
+  "next": "2028-12-01",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

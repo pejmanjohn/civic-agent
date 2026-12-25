@@ -1,0 +1,106 @@
+id,place,record,date,until,title,text,status,url,doc,where
+lower-16001-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 1, Seat A. Republican. 1st term.",Jane L. Sauter,done,https://legislature.idaho.gov/legislators/3coshy/,house,3coshy
+lower-16001-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 1, Seat B. Republican. 3rd term.",Cornel S. Rasor,done,https://legislature.idaho.gov/legislators/c2nmb/,house,c2nmb
+lower-16002-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 2, Seat A. Republican. 7th term.",Heather Scott,done,https://legislature.idaho.gov/legislators/c2iup/,house,c2iup
+lower-16002-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 2, Seat B. Republican. 3rd term.",Dale R. Hawkins,done,https://legislature.idaho.gov/legislators/c2mhr/,house,c2mhr
+lower-16003-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 3, Seat A. Republican. 9th term.",Vito Barbieri,done,https://legislature.idaho.gov/legislators/c2hc3/,house,c2hc3
+lower-16003-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 3, Seat B. Republican. 3rd term.",Jordan Redman,done,https://legislature.idaho.gov/legislators/c2mg8/,house,c2mg8
+lower-16004-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 4, Seat A. Republican. 3rd term.",Joe Alfieri,done,https://legislature.idaho.gov/legislators/c2mht/,house,c2mht
+lower-16004-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 4, Seat B. Republican. 3rd term.",Elaine Price,done,https://legislature.idaho.gov/legislators/c2mhs/,house,c2mhs
+lower-16005-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 5, Seat A. Republican. 8th term.",Ron Mendive,done,https://legislature.idaho.gov/legislators/c2i2k/,house,c2i2k
+lower-16005-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 5, Seat B. Republican. 5th term.",Tony Wisniewski,done,https://legislature.idaho.gov/legislators/c2kl4/,house,c2kl4
+lower-16006-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 6, Seat A. Republican. 1st term.",Colton Bennett,done,https://legislature.idaho.gov/legislators/3coshz/,house,3coshz
+lower-16006-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 6, Seat B. Republican. 4th term.",Brandon Mitchell,done,https://legislature.idaho.gov/legislators/c2lls/,house,c2lls
+lower-16007-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 7, Seat A. Republican. 2nd term.",Kyle Harris,done,https://legislature.idaho.gov/legislators/c2np3/,house,c2np3
+lower-16007-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 7, Seat B. Republican. 4th term.",Charlie Shepherd,done,https://legislature.idaho.gov/legislators/c2llv/,house,c2llv
+lower-16008-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 8, Seat A. Republican. 2nd term.","Robert ""Rob"" Beiswenger",done,https://legislature.idaho.gov/legislators/c2np4/,house,c2np4
+lower-16008-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 8, Seat B. Republican. 1st term.",Brian Beckley,done,https://legislature.idaho.gov/legislators/3cosi0/,house,3cosi0
+lower-16009-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 9, Seat A. Republican. 2nd term.",Kimberly Royer,done,https://legislature.idaho.gov/legislators/3cosiz/,house,3cosiz
+lower-16009-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 9, Seat B. Republican. 10th term.",Judy Boyle,done,https://legislature.idaho.gov/legislators/17gm9/,house,17gm9
+lower-16010-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 10, Seat A. Republican. 15th term.",Mike Moyle,done,https://legislature.idaho.gov/legislators/4cfr/,house,4cfr
+lower-16010-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 10, Seat B. Republican. 4th term.",Bruce D. Skaug,done,https://legislature.idaho.gov/legislators/c2llw/,house,c2llw
+lower-16011-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 11, Seat A. Republican. 2nd term.",Kent A. Marmon,done,https://legislature.idaho.gov/legislators/c2np5/,house,c2np5
+lower-16011-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 11, Seat B. Republican. 1st term.","Debra ""Debbie"" K. Geyer",done,https://legislature.idaho.gov/legislators/3cosi1/,house,3cosi1
+lower-16012-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 12, Seat A. Republican. 3rd term.",Jeff J. Cornilles,done,https://legislature.idaho.gov/legislators/c2mga/,house,c2mga
+lower-16012-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 12, Seat B. Republican. 3rd term.",Jaron Crane,done,https://legislature.idaho.gov/legislators/c2mgb/,house,c2mgb
+lower-16013-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 13, Seat A. Republican. 11th term.",Brent Crane,done,https://legislature.idaho.gov/legislators/4cf5/,house,4cf5
+lower-16013-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 13, Seat B. Republican. 2nd term.","Steven ""Steve"" C. Tanner",done,https://legislature.idaho.gov/legislators/c2np7/,house,c2np7
+lower-16014-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 14, Seat A. Republican. 3rd term.",Ted Hill,done,https://legislature.idaho.gov/legislators/c2mhv/,house,c2mhv
+lower-16014-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 14, Seat B. Republican. 3rd term.",Josh Tanner,done,https://legislature.idaho.gov/legislators/c2mhw/,house,c2mhw
+lower-16015-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 15, Seat A. Democrat. 5th term.",Steve Berch,done,https://legislature.idaho.gov/legislators/c2kko/,house,c2kko
+lower-16015-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 15, Seat B. Democrat. 1st term.",Jae' M. Etchart,done,https://legislature.idaho.gov/legislators/3cosi2/,house,3cosi2
+lower-16016-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 16, Seat A. Democrat. 1st term.",Megan Woller,done,https://legislature.idaho.gov/legislators/3cosi3/,house,3cosi3
+lower-16016-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 16, Seat B. Democrat. 2nd term.",Anne Henderson Haws,done,https://legislature.idaho.gov/legislators/3cos2v/,house,3cos2v
+lower-16017-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 17, Seat A. Democrat. 8th term.",John Gannon,done,https://legislature.idaho.gov/legislators/c2i34/,house,c2i34
+lower-16017-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 17, Seat B. Democrat. 3rd term.",Megan Egbert,done,https://legislature.idaho.gov/legislators/c2niz/,house,c2niz
+lower-16018-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 18, Seat A. Democrat. 8th term.",Ilana Rubel,done,https://legislature.idaho.gov/legislators/c2ins/,house,c2ins
+lower-16018-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 18, Seat B. Democrat. 5th term.",Brooke J. Green,done,https://legislature.idaho.gov/legislators/c2kku/,house,c2kku
+lower-16019-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 19, Seat A. Democrat. 2nd term.",Monica C. Church,done,https://legislature.idaho.gov/legislators/c2npa/,house,c2npa
+lower-16019-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 19, Seat B. Democrat. 4th term.",Chris Mathias,done,https://legislature.idaho.gov/legislators/c2llr/,house,c2llr
+lower-16020-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 20, Seat A. Republican. 10th term.",Joe A. Palmer,done,https://legislature.idaho.gov/legislators/17gmd/,house,17gmd
+lower-16020-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 20, Seat B. Republican. 8th term.",James Holtzclaw,done,https://legislature.idaho.gov/legislators/c2i1i/,house,c2i1i
+lower-16021-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 21, Seat A. Republican. 3rd term.",James Petzke,done,https://legislature.idaho.gov/legislators/c2mhz/,house,c2mhz
+lower-16021-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 21, Seat B. Republican. 3rd term.",Jeff Ehlers,done,https://legislature.idaho.gov/legislators/c2mgd/,house,c2mgd
+lower-16022-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 22, Seat A. Republican. 1st term.",Kelly Walton,done,https://legislature.idaho.gov/legislators/3cosi4/,house,3cosi4
+lower-16022-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 22, Seat B. Republican. 8th term.",Jason A. Monks,done,https://legislature.idaho.gov/legislators/c2i1g/,house,c2i1g
+lower-16023-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 23, Seat A. Republican. 2nd term.",Chris Bruce,done,https://legislature.idaho.gov/legislators/c2npb/,house,c2npb
+lower-16023-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 23, Seat B. Republican. 2nd term.",Shawn Dygert,done,https://legislature.idaho.gov/legislators/c2npc/,house,c2npc
+lower-16024-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 24, Seat A. Republican. 2nd term.",Clint Hostetler,done,https://legislature.idaho.gov/legislators/c2npd/,house,c2npd
+lower-16024-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 24, Seat B. Republican. 1st term.",Chance B. Requa,done,https://legislature.idaho.gov/legislators/3coshh/,house,3coshh
+lower-16025-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 25, Seat A. Republican. 1st term.",Grayson Stone,done,https://legislature.idaho.gov/legislators/3coshi/,house,3coshi
+lower-16025-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 25, Seat B. Republican. 1st term.",Cherie Vollmer,done,https://legislature.idaho.gov/legislators/3cosi5/,house,3cosi5
+lower-16026-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 26, Seat A. Democrat. 1st term.",Anita G. Janis,done,https://legislature.idaho.gov/legislators/3cosi6/,house,3cosi6
+lower-16026-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 26, Seat B. Democrat. 1st term.",Kevin Marsh,done,https://legislature.idaho.gov/legislators/3cosi7/,house,3cosi7
+lower-16027-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 27, Seat A. Republican. 3rd term.",Douglas T. Pickett,done,https://legislature.idaho.gov/legislators/c2mgi/,house,c2mgi
+lower-16027-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 27, Seat B. Republican. 3rd term.",Clay Handy,done,https://legislature.idaho.gov/legislators/c2mgj/,house,c2mgj
+lower-16028-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 28, Seat A. Republican. 3rd term.","Richard ""Rick"" W. Cheatum",done,https://legislature.idaho.gov/legislators/c2mgk/,house,c2mgk
+lower-16028-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 28, Seat B. Republican. 3rd term.",Dan Garner,done,https://legislature.idaho.gov/legislators/c2mgl/,house,c2mgl
+lower-16029-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 29, Seat A. Democrat. 1st term.",Mary Elizabeth Shea,done,https://legislature.idaho.gov/legislators/3cosi8/,house,3cosi8
+lower-16029-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 29, Seat B. Democrat. 1st term.","Nathan ""Nate"" Roberts",done,https://legislature.idaho.gov/legislators/c2mi0/,house,c2mi0
+lower-16030-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 30, Seat A. Republican. 4th term.",David M. Cannon,done,https://legislature.idaho.gov/legislators/c2lln/,house,c2lln
+lower-16030-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 30, Seat B. Republican. 2nd term.",Ben G. Fuhriman,done,https://legislature.idaho.gov/legislators/c2nph/,house,c2nph
+lower-16031-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 31, Seat A. Republican. 3rd term.",Jerald Raymond,done,https://legislature.idaho.gov/legislators/c2kl2/,house,c2kl2
+lower-16031-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 31, Seat B. Republican. 5th term.","Rodney ""Rod"" G. Furniss",done,https://legislature.idaho.gov/legislators/c2kks/,house,c2kks
+lower-16032-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 32, Seat A. Republican. 3rd term.",Stephanie Jo Mickelsen,done,https://legislature.idaho.gov/legislators/c2mgm/,house,c2mgm
+lower-16032-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 32, Seat B. Republican. 2nd term.",Erin M. Bingham,done,https://legislature.idaho.gov/legislators/3coscv/,house,3coscv
+lower-16033-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 33, Seat A. Republican. 6th term.",Barbara Ehardt,done,https://legislature.idaho.gov/legislators/c2k8x/,house,c2k8x
+lower-16033-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 33, Seat B. Republican. 4th term.",Marco Adam Erickson,done,https://legislature.idaho.gov/legislators/c2llo/,house,c2llo
+lower-16034-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 34, Seat A. Republican. 4th term.",Jon O. Weber,done,https://legislature.idaho.gov/legislators/c2llx/,house,c2llx
+lower-16034-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 34, Seat B. Republican. 3rd term.",Britt Raybould,done,https://legislature.idaho.gov/legislators/c2kl1/,house,c2kl1
+lower-16035-a,id,officials,2026-12-01,2028-12-01,"State Representative, District 35, Seat A. Republican. 2nd term.","Michael ""Mike"" L. Veile",done,https://legislature.idaho.gov/legislators/3cos5n/,house,3cos5n
+lower-16035-b,id,officials,2026-12-01,2028-12-01,"State Representative, District 35, Seat B. Republican. 3rd term.",Josh D. Wheeler,done,https://legislature.idaho.gov/legislators/c2mhb/,house,c2mhb
+upper-16001,id,officials,2026-12-01,2028-12-01,"State Senator, District 1. Republican. 1st term.",Scott Herndon,done,https://legislature.idaho.gov/legislators/c2mfj/,senate,c2mfj
+upper-16002,id,officials,2026-12-01,2028-12-01,"State Senator, District 2. Republican. 3rd term.",Phil Hart,done,https://legislature.idaho.gov/legislators/4cfa/,senate,4cfa
+upper-16003,id,officials,2026-12-01,2028-12-01,"State Senator, District 3. Republican. 3rd term.",Doug Okuniewicz,done,https://legislature.idaho.gov/legislators/c2llu/,senate,c2llu
+upper-16004,id,officials,2026-12-01,2028-12-01,"State Senator, District 4. Republican. 3rd term.",Ben Toews,done,https://legislature.idaho.gov/legislators/c2mg3/,senate,c2mg3
+upper-16005,id,officials,2026-12-01,2028-12-01,"State Senator, District 5. Republican. 3rd term.",Carl J. Bjerke,done,https://legislature.idaho.gov/legislators/c2mg4/,senate,c2mg4
+upper-16006,id,officials,2026-12-01,2028-12-01,"State Senator, District 6. Republican. 3rd term.",Daniel D. Foreman,done,https://legislature.idaho.gov/legislators/c2jq5/,senate,c2jq5
+upper-16007,id,officials,2026-12-01,2028-12-01,"State Senator, District 7. Republican. 3rd term.",Cindy J. Carlson,done,https://legislature.idaho.gov/legislators/c2mfk/,senate,c2mfk
+upper-16008,id,officials,2026-12-01,2028-12-01,"State Senator, District 8. Republican. 2nd term.",Christy Zito,done,https://legislature.idaho.gov/legislators/c2jqh/,senate,c2jqh
+upper-16009,id,officials,2026-12-01,2028-12-01,"State Senator, District 9. Republican. 3rd term.",Brandon Shippy,done,https://legislature.idaho.gov/legislators/c2njj/,senate,c2njj
+upper-16010,id,officials,2026-12-01,2028-12-01,"State Senator, District 10. Republican. 3rd term.",Tammy Nichols,done,https://legislature.idaho.gov/legislators/c2kl0/,senate,c2kl0
+upper-16011,id,officials,2026-12-01,2028-12-01,"State Senator, District 11. Republican. 2nd term.",Camille Blaylock,done,https://legislature.idaho.gov/legislators/c2noo/,senate,c2noo
+upper-16012,id,officials,2026-12-01,2028-12-01,"State Senator, District 12. Republican. 3rd term.",Ben Adams,done,https://legislature.idaho.gov/legislators/c2ll9/,senate,c2ll9
+upper-16013,id,officials,2026-12-01,2028-12-01,"State Senator, District 13. Republican. 3rd term.",Brian Lenney,done,https://legislature.idaho.gov/legislators/c2mfm/,senate,c2mfm
+upper-16014,id,officials,2026-12-01,2028-12-01,"State Senator, District 14. Republican. 6th term.",C. Scott Grow,done,https://legislature.idaho.gov/legislators/c2kdy/,senate,c2kdy
+upper-16015,id,officials,2026-12-01,2028-12-01,"State Senator, District 15. Democrat. 1st term.",Nancy Gregory,done,https://legislature.idaho.gov/legislators/3coshv/,senate,3coshv
+upper-16016,id,officials,2026-12-01,2028-12-01,"State Senator, District 16. Democrat. 1st term.",Soñia R. Galaviz,done,https://legislature.idaho.gov/legislators/c2mhy/,senate,c2mhy
+upper-16017,id,officials,2026-12-01,2028-12-01,"State Senator, District 17. Democrat. 4th term.",Carrie Semmelroth,done,https://legislature.idaho.gov/legislators/c2lx7/,senate,c2lx7
+upper-16018,id,officials,2026-12-01,2028-12-01,"State Senator, District 18. Democrat. 8th term.",Janie Ward-Engelking,done,https://legislature.idaho.gov/legislators/c2i1n/,senate,c2i1n
+upper-16019,id,officials,2026-12-01,2028-12-01,"State Senator, District 19. Democrat. 4th term.",Melissa Wintrow,done,https://legislature.idaho.gov/legislators/c2iur/,senate,c2iur
+upper-16020,id,officials,2026-12-01,2028-12-01,"State Senator, District 20. Republican. 2nd term.",Josh Keyser,done,https://legislature.idaho.gov/legislators/c2noj/,senate,c2noj
+upper-16021,id,officials,2026-12-01,2028-12-01,"State Senator, District 21. Republican. 3rd term.",Treg A. Bernt,done,https://legislature.idaho.gov/legislators/c2mg5/,senate,c2mg5
+upper-16022,id,officials,2026-12-01,2028-12-01,"State Senator, District 22. Republican. 7th term.",Lori Den Hartog,done,https://legislature.idaho.gov/legislators/c2iuc/,senate,c2iuc
+upper-16023,id,officials,2026-12-01,2028-12-01,"State Senator, District 23. Republican. 8th term.",Todd M. Lakey,done,https://legislature.idaho.gov/legislators/c2i2s/,senate,c2i2s
+upper-16024,id,officials,2026-12-01,2028-12-01,"State Senator, District 24. Republican. 1st term.",Brent Reinke,done,https://legislature.idaho.gov/legislators/3coshw/,senate,3coshw
+upper-16025,id,officials,2026-12-01,2028-12-01,"State Senator, District 25. Republican. 1st term.",Casey Hunter Swensen,done,https://legislature.idaho.gov/legislators/3coshx/,senate,3coshx
+upper-16026,id,officials,2026-12-01,2028-12-01,"State Senator, District 26. Democrat. 3rd term.",Ron C. Taylor,done,https://legislature.idaho.gov/legislators/c2mh8/,senate,c2mh8
+upper-16027,id,officials,2026-12-01,2028-12-01,"State Senator, District 27. Republican. 7th term.",Kelly Arthur Anthon,done,https://legislature.idaho.gov/legislators/c2j5g/,senate,c2j5g
+upper-16028,id,officials,2026-12-01,2028-12-01,"State Senator, District 28. Republican. 8th term.",Jim Guthrie,done,https://legislature.idaho.gov/legislators/c2hcb/,senate,c2hcb
+upper-16029,id,officials,2026-12-01,2028-12-01,"State Senator, District 29. Democrat. 3rd term.",James D. Ruchti,done,https://legislature.idaho.gov/legislators/4cg0/,senate,4cg0
+upper-16030,id,officials,2026-12-01,2028-12-01,"State Senator, District 30. Republican. 4th term.",Julie VanOrden,done,https://legislature.idaho.gov/legislators/c2i2p/,senate,c2i2p
+upper-16031,id,officials,2026-12-01,2028-12-01,"State Senator, District 31. Republican. 5th term.",Van T. Burtenshaw,done,https://legislature.idaho.gov/legislators/c2ius/,senate,c2ius
+upper-16032,id,officials,2026-12-01,2028-12-01,"State Senator, District 32. Republican. 4th term.",Kevin J. Cook,done,https://legislature.idaho.gov/legislators/c2lla/,senate,c2lla
+upper-16033,id,officials,2026-12-01,2028-12-01,"State Senator, District 33. Republican. 5th term.",Dave Lent,done,https://legislature.idaho.gov/legislators/c2kk1/,senate,c2kk1
+upper-16034,id,officials,2026-12-01,2028-12-01,"State Senator, District 34. Republican. 4th term.",Doug Ricks,done,https://legislature.idaho.gov/legislators/c2kl3/,senate,c2kl3
+upper-16035,id,officials,2026-12-01,2028-12-01,"State Senator, District 35. Republican. 7th term.",Mark Harris,done,https://legislature.idaho.gov/legislators/c2j74/,senate,c2j74

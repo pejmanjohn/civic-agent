@@ -1,0 +1,29 @@
+---
+/* Everybody in a state's legislature, chamber by chamber, in the order of the districts. */
+import chambers from '../../../../registry/legislatures.json';
+import { web, type Source } from '../../country/sources.ts';
+import { day, inWords, list, num, partyCount } from '../../country/words.ts';
+interface Props { s: Source }
+const { s } = Astro.props, known = (chambers as Record<string, Record<string, { name: string; seats: number }>>)[s.place] ?? {};
+const halves = Object.entries(known).map(([half, chamber]) => {
+  const seats = s.entries.filter((e) => e.id.startsWith(`${half}-`) && e.status === 'done').map((e) => {
+    const [office = '', party = ''] = e.title.split('. ');
+    return { id: e.id, name: e.text, url: e.url, since: e.date, until: e.until, empty: e.text === 'Vacant', seat: office.split(', ').slice(1).join(', ').replace(/\.$/, ''), party: e.text === 'Vacant' ? '' : party.replace(/\.$/, '') };
+  }).toSorted((a, b) => a.id.localeCompare(b.id));
+  const times = [...Map.groupBy(seats.filter((e) => !e.empty), (e) => e.party)].map(([party, held]) => ({ party, n: held.length })).toSorted((a, b) => b.n - a.n), gaps = seats.filter((e) => e.empty).length;
+  const said = list([...times.map(({ party, n }) => partyCount(n, party)), ...(gaps ? [`${inWords(gaps)} empty`] : [])]), ends = [...new Set(seats.filter((e) => !e.empty).map((e) => e.until))].sort();
+  return { ...chamber, half, seats, ends, said: times.length + gaps > 1 ? `: ${said}` : '' };
+});
+---
+{halves.map(({ name, half, seats, ends, said }) => <section class="wrap cut" aria-labelledby={`${half}-h`}>
+  <h2 class="qa l" id={`${half}-h`}><span class="q">Who is in the {name}?</span> <span class="a"><span class="n">{num(seats.length)}</span> seats{said}.</span></h2>
+  <p class="dek">{ends.length === 1 ? `Every term ends on ${day(ends[0])}.` : `Terms end on ${list(ends.map(day))}.`} Which one is yours depends on your address. <a href="/address">Look it up</a></p>
+  <ol class="seats">{seats.map((e) => <li id={`e-${e.id}`}><span class="where">{e.seat}</span> {e.empty ? <b>Empty{e.since && ` since ${day(e.since)}`}</b> : <a href={web(e.url)}>{e.name}</a>} <span class="note">{[e.party, ends.length > 1 && !e.empty && `to ${e.until.slice(0, 4)}`].filter(Boolean).join(', ')}</span></li>)}</ol>
+</section>)}
+<style>
+  .cut { padding-block: clamp(36px, 4vw, 60px); }
+  .seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5em), 1fr)); gap: 0 28px; margin-top: 22px; padding: 0; list-style: none; border-top: 5px solid var(--ink); }
+  .seats li { display: grid; align-content: start; gap: 2px; padding-block: 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  @media (max-width: 620px) { .seats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } }
+  .seats a, .seats b { font-weight: 700; } .seats .where { font-size: 15px; } .seats .note { margin: 0; }
+</style>

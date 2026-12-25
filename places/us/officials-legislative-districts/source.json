@@ -1,0 +1,37 @@
+{
+  "title": "Which state legislative districts each place is in",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/programs-surveys/decennial-census/about/rdo/state-legislative-district.html",
+  "records": [
+    "officials"
+  ],
+  "covers": "The state senate and house districts of every city, town, county and school district, and how much of its land each has. 2024 is the lines of the 2024 elections. They still hold everywhere but in Michigan's Senate, Minnesota and Mississippi, where 2026 has the new ones.",
+  "leaves_out": "How many people live in each part. Land isn't people. Parts that are only water. New Hampshire's shared House districts, which lie over others. Places without a government of their own. Borders are from 2020, so cities formed or grown since then are missing or smaller here.",
+  "updates": "every two years, before the November election",
+  "next": "2028-10-01",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "us/officials-congress and us/officials-house-districts are about Congress. This is about each state's own legislature.",
+  "headline": {
+    "asks": "Can one town be in more than one state legislative district?",
+    "answers": "Yes. Many are split. Look at your own town to see each district and its share of the land."
+  },
+  "measures": {
+    "upper": {
+      "record": "officials",
+      "label": "Square meters of land in each state senate district",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Each district by its Census number, which the seats in a state's officials-legislature have too. Also Nebraska's one chamber. 2026 is only where new lines came.",
+      "topic": "general"
+    },
+    "lower": {
+      "record": "officials",
+      "label": "Square meters of land in each state house or assembly district",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Each district by its Census number, which the seats in a state's officials-legislature have too. Nebraska has no second chamber. 2026 is only where new lines came.",
+      "topic": "general"
+    }
+  }
+}
