@@ -137,6 +137,7 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 - $3.3 trillion
 - $3.5 trillion
 - 1.4 to 1.7 times
+- 0.6 to 1.8 times
 - 15%
 - 4%
 - $634 million
