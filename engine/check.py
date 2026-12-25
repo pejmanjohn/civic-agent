@@ -1056,7 +1056,7 @@ class _Checker:
         others = self.others if self.others is not None else survey()
         said = str(meta.get("beside") or "")
         mine = {"url": meta.get("url") if not (self.result.figures or self.source.entries) else None}
-        docs = _marks(_read_for_numbers(self.source.proof))
+        docs = _marks(_read_for_numbers(self.source))
         if self.trusted:
             return
         same_record = []
@@ -1293,12 +1293,15 @@ def _related(a, b):
     return bool(a and b) and (covers(a, b) or covers(b, a))
 
 
-def _read_for_numbers(given: dict) -> list[dict]:
-    """The documents the numbers come from. A directory that only matches names to places can stand behind any number of sources."""
+def _read_for_numbers(s: source.Source) -> list[dict]:
+    """The documents the numbers come from. A directory that nothing cites only matches names to places, and can stand behind any number of sources."""
+    given = s.proof or {}
     docs = [d for d in given.get("documents") or [] if isinstance(d, dict)] if isinstance(given.get("documents") or [], list) else []
     replays = given.get("replay") or []
     items = [i for part in (given.get("totals") or [], given.get("checks") or [], replays if isinstance(replays, list) else [replays]) for i in part if isinstance(i, dict)]
     named = {i.get("doc") for i in items} - {None}
+    if any(d.get("id") not in named for d in docs):
+        named |= {row["doc"] for row in s.entries} | {row["doc"] for row in source.rows(s.folder, s.meta)}
     return [d for d in docs if d.get("id") in named] or docs
 
 
@@ -1314,7 +1317,7 @@ def survey() -> dict[str, dict]:
             s = source.read(folder, figures=False)
         except source.SourceError:
             continue
-        docs = _read_for_numbers(s.proof)
+        docs = _read_for_numbers(s)
         found[s.id] = {
             "place": s.place, "record": s.record, "beside": str(s.meta.get("beside") or ""), "link": s.meta.get("url") if not docs else None,
             "documents": _marks(docs),
