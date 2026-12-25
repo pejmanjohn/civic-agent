@@ -74,3 +74,7 @@ export const AGENT = 'An AI agent is a program like Claude Code or Codex that ca
 export const HOW_LONG = 'It asks you once how long: until you stop it, an hour, or five records.';
 export const COSTS_ONE = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests one record took about 250,000.';
 export const COSTS = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests that was about 250,000 to add a record and 60,000 to check one.';
+
+const SEVERAL = new Set(['Republican', 'Democrat', 'Independent', 'Progressive']);
+/** "28 Republicans", "1 Democrat", "4 with no party". The party's name is the one the state uses. */
+export const partyCount = (n: number, party: string) => `${num(n)} ${party === 'Party not listed' ? 'with no party listed' : /^(?:Not affiliated|Unaffiliated|Unenrolled|No party)/.test(party) ? 'with no party' : SEVERAL.has(party) && n !== 1 ? `${party}s` : party}`;

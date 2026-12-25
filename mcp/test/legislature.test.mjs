@@ -74,7 +74,7 @@ test("a chamber that is only partly up to date doesn't count its parties", async
 
 test("until the new members start, people sit for the older lines", async () => {
   const r = await find("state senator for Bellevue, WA");
-  assert.match(r.summary, /^Ana Upper represents Bellevue in the Washington State Senate, for District 3\./);
+  assert.match(r.summary, /^Ana Upper represents Bellevue in the Washington State Senate, for District 3\. Washington drew new districts\. They start on January 1, 2099/);
 });
 
 test("a whole state, one district, and a member by name", async () => {

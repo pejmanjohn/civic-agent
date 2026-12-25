@@ -13,7 +13,8 @@ from engine.facts import listed, named, said_day, share
 
 NAME, LAND = "officials-legislature", "us/officials-legislative-districts"
 HALVES = ("upper", "lower")
-MANY = {"Republican": "Republicans", "Democrat": "Democrats", "Independent": "Independents", "Progressive": "Progressives", "Party not listed": "with no party listed"}
+SEVERAL = {"Republican", "Democrat", "Independent", "Progressive"}
+NO_PARTY = ("Not affiliated", "Unaffiliated", "Unenrolled", "No party")
 
 
 @lru_cache(maxsize=1)
@@ -31,6 +32,11 @@ def districts(state: str) -> dict[str, frozenset]:
         for row in csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode("utf-8"))):
             held[row["measure"]].add(row["category"])
     return {half: frozenset(held[half]) for half in HALVES}
+
+
+def counted(party: str, n: int) -> str:
+    """28 "Republicans", 1 "Democrat", 4 "with no party". The same words as partyCount in the site's words.ts."""
+    return ("with no party listed" if party == "Party not listed" else "with no party" if party.startswith(NO_PARTY) else party + "s" * (party in SEVERAL and n != 1))
 
 
 def parse(id: str) -> tuple[str, str]:
@@ -121,7 +127,7 @@ class Seats:
     @staticmethod
     def _parties(chamber, seats):
         times = Counter("empty" if s["name"] == "Vacant" else s["party"] for s in seats)
-        named = [f"{n} {party if n == 1 and not party.startswith('Party') else MANY.get(party, party)}" for party, n in sorted(times.items(), key=lambda t: (t[0] == "empty", -t[1]))]
+        named = [f"{n} {counted(party, n)}" for party, n in sorted(times.items(), key=lambda t: (t[0] == "empty", -t[1]))]
         return f"The {chamber['name']} has {chamber['seats']} seats" + (f": {listed(named)}." if len(times) > 1 else ".")
 
     @staticmethod

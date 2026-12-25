@@ -2,6 +2,7 @@
    database. Who holds each seat is an entry in the state's own. The Census number of the district joins them. */
 import chambers from "../../registry/legislatures.json" with { type: "json" };
 import { day, dwarfs, list, share, vacant } from "./congress.ts";
+import { partyCount } from "../../site/src/country/words.ts";
 import type { Databases } from "./data";
 import finders from "./finders.json" with { type: "json" };
 import { today as now } from "./live.ts";
@@ -80,24 +81,25 @@ export async function roster(env: Databases, state: string, today = now()): Prom
   };
 }
 
-export type Part = { district: string; share: string };
+/** `until` is the day new lines replace these. */
+export type Part = { district: string; share: string; until: string };
 type Parts = Record<Half, Part[]>;
 /** The districts of a place, the largest part of its land first. Where new lines came, people sit for the older ones until the
     day in `through`. */
 async function parts(db: D1Database, id: string, today: string): Promise<Parts> {
   const { results } = await db
     .prepare(
-      `SELECT m.id measure,f.category,f.value,f.period FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure
+      `SELECT m.id measure,f.category,f.value,f.period,f.through FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure
       WHERE p.id=? AND f.measure IN (SELECT pk FROM measures WHERE id IN (?,?)) AND (f.through='' OR f.through>?) ORDER BY f.period,f.value DESC`,
     )
     .bind(id, `${LAND}/upper`, `${LAND}/lower`, today)
-    .all<{ measure: string; category: string; value: number; period: string }>();
+    .all<{ measure: string; category: string; value: number; period: string; through: string }>();
   return Object.fromEntries(
     HALVES.map((half) => {
       const rows = results.filter((r) => r.measure.endsWith("/" + half)),
         held = rows.filter((r) => r.period === rows[0].period);
       const whole = held.reduce((n, r) => n + r.value, 0);
-      return [half, held.map((r) => ({ district: r.category, share: share(r.value, whole) }))];
+      return [half, held.map((r) => ({ district: r.category, share: share(r.value, whole), until: r.through }))];
     }),
   ) as Parts;
 }
@@ -177,7 +179,7 @@ function terms(r: Roster, seats: Seat[], today: string, asked: (s: Seat) => bool
     over = r.over.filter(asked).map((s) => s.until);
   const lines = [`That is as of ${day(r.asOf)}.`];
   const late = over.length
-    ? `New members started on ${day(over.sort().at(-1)!)}, and the records here don’t have ${ends.length ? "all of them" : "them"} yet. The state’s own list does: ${r.url}.`
+    ? `New members started on ${day(over.sort().at(-1)!)}, and the records here don’t have ${ends.length ? "all of them" : "them"} yet. The state’s own site does: ${finder(r.state) || r.url}.`
     : "";
   if (!ends.length) return late ? [late] : lines;
   lines.push(
@@ -204,6 +206,11 @@ function describe(place: Place, k: Known, today: string, halves: readonly Half[]
     );
   if (halves.some((half) => k.in[half].length > 1))
     lines.push("Land isn’t people, so go by the address to be sure.");
+  const redrawn = halves.flatMap((half) => k.in[half].map((p) => p.until)).find(Boolean);
+  if (redrawn)
+    lines.push(
+      `${k.stateName} drew new districts. They start on ${day(redrawn)}, and they divide ${place.name} differently.`,
+    );
   if (k.by) lines.push(`${place.name} has no row of its own, so this goes by its county.`);
   if (everybody.length)
     lines.push(
@@ -240,13 +247,6 @@ function describe(place: Place, k: Known, today: string, halves: readonly Half[]
   };
 }
 
-const MANY: Record<string, string> = {
-  "Party not listed": "with no party listed",
-  Republican: "Republicans",
-  Democrat: "Democrats",
-  Independent: "Independents",
-  Progressive: "Progressives",
-};
 /** The chambers of a state: how many sit there, and from which party. */
 function whole(k: Known, today: string, halves: readonly Half[]) {
   const lines: string[] = [];
@@ -260,7 +260,7 @@ function whole(k: Known, today: string, halves: readonly Half[]) {
       times.set(vacant(s) ? "empty" : s.party, (times.get(vacant(s) ? "empty" : s.party) ?? 0) + 1);
     const said = [...times]
       .sort((a, b) => Number(a[0] === "empty") - Number(b[0] === "empty") || b[1] - a[1])
-      .map(([party, n]) => `${n} ${n === 1 && !/^Party/.test(party) ? party : (MANY[party] ?? party)}`);
+      .map(([party, n]) => (party === "empty" ? `${n} empty` : partyCount(n, party)));
     lines.push(
       times.size === 1 && k.r.state === "ne"
         ? `The ${c.name} has ${c.seats} seats. It is the only chamber, and its members are elected without a party label.`

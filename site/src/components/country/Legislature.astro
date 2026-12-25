@@ -2,17 +2,16 @@
 /* Everybody in a state's legislature, chamber by chamber, in the order of the districts. */
 import chambers from '../../../../registry/legislatures.json';
 import { web, type Source } from '../../country/sources.ts';
-import { day, inWords, list, num } from '../../country/words.ts';
+import { day, inWords, list, num, partyCount } from '../../country/words.ts';
 interface Props { s: Source }
 const { s } = Astro.props, known = (chambers as Record<string, Record<string, { name: string; seats: number }>>)[s.place] ?? {};
-const MANY: Record<string, string> = { Republican: 'Republicans', Democrat: 'Democrats', Independent: 'Independents', Progressive: 'Progressives', 'Party not listed': 'with no party listed' };
 const halves = Object.entries(known).map(([half, chamber]) => {
   const seats = s.entries.filter((e) => e.id.startsWith(`${half}-`) && e.status === 'done').map((e) => {
     const [office = '', party = ''] = e.title.split('. ');
     return { ...e, empty: e.text === 'Vacant', seat: office.split(', ').slice(1).join(', ').replace(/\.$/, ''), party: e.text === 'Vacant' ? '' : party.replace(/\.$/, '') };
   }).toSorted((a, b) => a.id.localeCompare(b.id));
   const times = [...Map.groupBy(seats.filter((e) => !e.empty), (e) => e.party)].map(([party, held]) => ({ party, n: held.length })).toSorted((a, b) => b.n - a.n), gaps = seats.filter((e) => e.empty).length;
-  const said = list([...times.map(({ party, n }) => `${num(n)} ${n === 1 && !party.startsWith('Party') ? party : MANY[party] ?? party}`), ...(gaps ? [`${inWords(gaps)} empty`] : [])]), ends = [...new Set(seats.filter((e) => !e.empty).map((e) => e.until))].sort();
+  const said = list([...times.map(({ party, n }) => partyCount(n, party)), ...(gaps ? [`${inWords(gaps)} empty`] : [])]), ends = [...new Set(seats.filter((e) => !e.empty).map((e) => e.until))].sort();
   return { ...chamber, half, seats, ends, said: times.length + gaps > 1 ? `: ${said}` : '' };
 });
 ---

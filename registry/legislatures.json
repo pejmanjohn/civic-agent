@@ -95,6 +95,16 @@
    "seats": 120
   }
  },
+ "ia": {
+  "upper": {
+   "name": "Iowa Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "Iowa House of Representatives",
+   "seats": 100
+  }
+ },
  "id": {
   "upper": {
    "name": "Idaho Senate",
@@ -155,6 +165,26 @@
    "seats": 151
   }
  },
+ "mi": {
+  "upper": {
+   "name": "Michigan Senate",
+   "seats": 38
+  },
+  "lower": {
+   "name": "Michigan House of Representatives",
+   "seats": 110
+  }
+ },
+ "mn": {
+  "upper": {
+   "name": "Minnesota Senate",
+   "seats": 67
+  },
+  "lower": {
+   "name": "Minnesota House of Representatives",
+   "seats": 134
+  }
+ },
  "ms": {
   "upper": {
    "name": "Mississippi State Senate",
@@ -193,6 +223,12 @@
   "lower": {
    "name": "North Dakota House of Representatives",
    "seats": 94
+  }
+ },
+ "ne": {
+  "upper": {
+   "name": "Nebraska Legislature",
+   "seats": 49
   }
  },
  "nh": {
@@ -265,6 +301,26 @@
    "seats": 203
   }
  },
+ "pr": {
+  "upper": {
+   "name": "Senate of Puerto Rico",
+   "seats": 28
+  },
+  "lower": {
+   "name": "House of Representatives of Puerto Rico",
+   "seats": 53
+  }
+ },
+ "ri": {
+  "upper": {
+   "name": "Rhode Island Senate",
+   "seats": 38
+  },
+  "lower": {
+   "name": "Rhode Island House of Representatives",
+   "seats": 75
+  }
+ },
  "sc": {
   "upper": {
    "name": "South Carolina Senate",
@@ -283,6 +339,16 @@
   "lower": {
    "name": "South Dakota House of Representatives",
    "seats": 70
+  }
+ },
+ "tx": {
+  "upper": {
+   "name": "Texas Senate",
+   "seats": 31
+  },
+  "lower": {
+   "name": "Texas House of Representatives",
+   "seats": 150
   }
  },
  "ut": {
