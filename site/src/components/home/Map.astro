@@ -8,12 +8,12 @@ import { alone, cones, litCounties, names } from './map.ts';
 
 const all = states(), own = all.filter((s) => s.card.lit), counties = litCounties(), [, , wide, high] = FRAME;
 const stamp = createHash('sha256').update((await Promise.all([lights(dots(), false), lights(dots(), true)])).map((b) => b.toString('base64')).join('')).digest('hex').slice(0, 8);
-const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own records are here.' : `${s.lit === 1 ? 'One place' : 'Some places'} here ${s.lit === 1 ? 'is' : 'are'} bright.`) : 'Nobody has added anything here yet.');
+const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own records are here.' : `${s.lit === 1 ? 'One place' : 'Some places'} here ${s.lit === 1 ? 'is' : 'are'} bright.`) : 'National numbers and stories are in. An AI agent can add its own records.');
 ---
 <div class="usmap" id="usmap" data-cones={JSON.stringify(cones())}>
   <div class="flatmap">
     <svg viewBox={FRAME.join(' ')} role="group" aria-label="Map of the United States. Each state is a link.">
-      {all.map((s) => <a href={`/${s.id}`} data-name={s.name} data-says={says(s)} aria-label={`${s.name}. ${says(s)}`}><path id={`m-${s.id}`} d={statePath(s.id)} /></a>)}
+      {all.map((s) => <a href={`/${s.id}`} data-name={s.name} data-says={says(s)} data-bright={s.card.lit ? '' : undefined} aria-label={`${s.name}. ${says(s)}`}><path id={`m-${s.id}`} d={statePath(s.id)} /></a>)}
     </svg>
     <img class="dim" src={`/map/lights-off.webp?v=${stamp}`} width={wide} height={high} alt="" decoding="async" />
     <img class="bright" src={`/map/lights-on.webp?v=${stamp}`} width={wide} height={high} alt="" decoding="async" />

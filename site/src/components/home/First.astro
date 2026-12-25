@@ -1,6 +1,5 @@
 ---
 /* The first screen. The words were tested on readers: strategy/home-story.md, section 1. */
-import { TAKES } from '../../country/words.ts';
 import Map from './Map.astro';
 ---
 <section class="night opening" aria-labelledby="first">
@@ -12,11 +11,11 @@ import Map from './Map.astro';
     <div class="land"><Map /></div>
     <div class="foot1">
       <ul class="lights">
-        <li><i class="lamp1"></i><span><b>Bright.</b> Its own records are here. Ask about it.</span></li>
-        <li><i></i><span><b>Dim.</b> We have only national numbers for it. Its own records are waiting.</span></li>
+        <li><i class="lamp1"></i><span><b>Bright.</b> Its own records are in. Ask about it.</span></li>
+        <li><i></i><span><b>Dim<span id="dim-in"></span>.</b> Ask here too. Its national numbers and stories are in. Somebody’s AI agent can add its own records.</span></li>
         <li id="key-now" hidden><i class="now"></i><span><b>Blinking.</b> Someone is adding it right now.</span></li>
       </ul>
-      <p class="do"><a class="btn" href="#help">Light up your town</a><span>{TAKES}<br /><a href="#run">Have tokens to spare? Let it run.</a></span></p>
+      <p class="do"><a class="btn" href="#help">Light up your town</a><span>Paste one line into Claude Code or Codex. About ten minutes, free.<br /><a href="#run">Have an AI agent to spare? Let it run.</a></span></p>
     </div>
 </section>
 <style>
@@ -29,5 +28,6 @@ import Map from './Map.astro';
   .lights { display: grid; gap: 8px; font-size: 15.5px; line-height: 1.4; } .lights li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; } .lights li[hidden] { display: none; } .lights i { width: 7px; height: 7px; border-radius: 50%; background: var(--off); margin: .5em 0 0 3.5px; } .lights .lamp1, .lights .now { width: 12px; height: 12px; background: var(--lamp); margin: .32em 0 0 1px; } .lights .now { box-shadow: 0 0 0 4px rgb(255 226 154 / .35); }
   .do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 15.5px; line-height: 1.5; } .do .btn { background: var(--lamp); color: var(--lamp-ink); font-size: 17px; padding: 13px 22px; } .do .btn:hover { background: var(--ink); }
   @media (max-width: 960px) { .opening { display: block; padding: 0; } .lede { padding: 26px var(--gut) 0; gap: 14px; } .find { margin-right: 0; max-width: 560px; } h1 { font-size: clamp(31px, 8.2vw, 50px); } .land { justify-self: auto; width: auto; margin: 24px 0 0; } .foot1 { display: grid; padding: 20px var(--gut) 38px; gap: 24px; } }
-  @media (max-width: 760px) { .lede { padding-top: 20px; } .sub1 { font-size: 17px; } .find input { height: 56px; font-size: 16px; padding-inline: 14px; } .find .hint { font-size: clamp(13px, 4cqw, 16px); left: 15px; } .find button { padding: 0 16px; font-size: 16px; } }
+  /* Room for the name of the reader's state, which comes a moment later. */
+  @media (max-width: 760px) { .lights li:nth-child(2) { min-height: 4.2em; } .lede { padding-top: 20px; } .sub1 { font-size: 17px; } .find input { height: 56px; font-size: 16px; padding-inline: 14px; } .find .hint { font-size: clamp(13px, 4cqw, 16px); left: 15px; } .find button { padding: 0 16px; font-size: 16px; } }
 </style>
