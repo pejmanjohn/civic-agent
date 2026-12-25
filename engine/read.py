@@ -1495,8 +1495,8 @@ def find(words, only: str = "") -> str:
                 continue
             near, places, more = {p for _, _, p, _ in papers.spots[doc]}, defaultdict(list), 0
             table = [x for x in online._replays(s.proof) if str(x.get("doc")) == doc]
-            for want in wants:
-                hits = sorted(_hits(path, _plain(want), papers, table), key=lambda h: (h[0] not in near, not re.search(r"\d,\d{3}|\d\.\d", h[1])))
+            for hits in _hits(path, [_plain(w) for w in wants], papers, table):
+                hits = sorted(hits, key=lambda h: (h[0] not in near, not re.search(r"\d,\d{3}|\d\.\d", h[1])))
                 more += len(hits[most:])
                 for where, line, heads in hits[:most]:
                     if (line, heads) not in places[where]:
@@ -1527,31 +1527,40 @@ def _library(folder, only=""):
     return s, papers, docs
 
 
-def _hits(path, want, papers, table=()):
-    """(page or sheet, the line, the headings above it). In a table the columns that the record uses come first, because a wide row is cut."""
+def _hits(path, wants, papers, table=()) -> list[list]:
+    """For each of the words: (page or sheet, the line, the headings above it). In a table the columns that the record uses come first, because a wide row is cut."""
     asked = {" ".join(str(c).split()) for x in table for c in (x.get("id_column"), *(x.get("columns") or {}).values())}
     mine = lambda row: "".join(f"\"{_clean(c, 60)}\" {_cells({c: v})} | " for c, v in row if c in asked and v)
+    found = {want: [] for want in wants}
     if table and documents.kind(path) == "text":
-        return [("the table", mine(row.items()) + _cells({c: v for c, v in row.items() if c and c not in asked}), _clean(" | ".join(c for c, v in row.items() if c and v and c not in asked), 300))
-                for row in documents.table(path, table[0]) if want in _plain(row.get("") or " ".join(map(str, row.values())))]
-    if documents.kind(path) == "xlsx":
-        found = []
-        for name in documents.sheets(path):
+        for row in documents.table(path, table[0]):
+            text = _plain(row.get("") or " ".join(map(str, row.values())))
+            for want in [w for w in found if w in text]:
+                found[want].append(("the table", mine(row.items()) + _cells({c: v for c, v in row.items() if c and c not in asked}), _clean(" | ".join(c for c, v in row.items() if c and v and c not in asked), 300)))
+    elif documents.kind(path) == "xlsx":
+        used = {x.get("sheet") for x in table}
+        for name in sorted(documents.sheets(path), key=lambda n: n not in used):      # A workbook can hold a million rows. The sheets that the record uses come first, and are enough when they have it.
+            if name not in used and used and all(found.values()):
+                break
             heads = {}
             for n, cells in documents._sheet(path, name):
+                text = _plain(" ".join(cells.values()))
+                here = [w for w in found if w in text]
                 numbers = any(online._loose(v) is not None for v in cells.values())
-                if want in _plain(" ".join(cells.values())):
-                    found.append((f"sheet {name}", f"row {n}: {mine((' '.join(heads.get(c, '').split()), v) for c, v in cells.items())}{_cells(cells)}", _clean(" | ".join(heads.get(c, "") for c in cells), 300) if numbers else ""))
+                if here:
+                    hit = (f"sheet {name}", f"row {n}: {mine((' '.join(heads.get(c, '').split()), v) for c, v in cells.items())}{_cells(cells)}", _clean(" | ".join(heads.get(c, "") for c in cells), 300) if numbers else "")
+                    for want in here:
+                        found[want].append(hit)
                 if not numbers:
                     heads.update({c: v for c, v in cells.items() if v})
-        return found
-    found = []
-    for n, text in enumerate(papers.pages(path), 1):
-        lines = text.split("\n")
-        for at, line in enumerate(lines):
-            if want in _plain(line):
-                found.append((n, _tight(line, 200), _headings(lines, at) if re.search(r"\d[\d,.]{3,}", line) else ""))
-    return found
+    else:
+        for n, page in enumerate(papers.pages(path), 1):
+            lines = page.split("\n")
+            for at, line in enumerate(lines):
+                text = _plain(line)
+                for want in [w for w in found if w in text]:
+                    found[want].append((n, _tight(line, 200), _headings(lines, at) if re.search(r"\d[\d,.]{3,}", line) else ""))
+    return list(found.values())
 
 
 def _headings(lines, at) -> str:

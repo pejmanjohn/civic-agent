@@ -11,7 +11,17 @@ Give each reader only their `BRIEF.md`. Their copy of the project leaves out thi
 
 **The bar:** 8 of 10 finish in under 5 minutes, 9 of 10 rows are found where they said, half of the problems that had to be fixed are found.
 
-**December 24, 2026.** The first set was read again after each change, so by now the reader is built around it. RESULTS_LINE
+**December 24, 2026.** Cold agents, half Sonnet and half Opus, each with only a `BRIEF.md`. Every reason was read against the document before it counted.
+
+| | Serious problems found | False alarms a read | In under 5 minutes | Tokens a read, middle |
+| --- | --- | --- | --- | --- |
+| First reader, this set | 14 of 38 | | 8 of 10 | 46,000 |
+| First reader, the sealed set | 2 of 36 | | | |
+| This reader, this set | 25 of 48 | 0.2 | 16 of 16 | 60,000 |
+| This reader, planted mistakes in two practice sets | 24 of 30 | 0.1 | 18 of 20 | 60,000 |
+| This reader, corrected records | none left to find | 0.5 | 4 of 4 | 65,000 |
+
+About 35,000 of the tokens are the agent's own instructions, before it reads a word of ours. This set shaped the reader, so its number is the kindest one. Planted mistakes are plainer than real ones.
 
 **Practice sets.** `run.py` takes any folder with `places/` and `key.json`: corrected records, most with two or three mistakes planted in their words, a few left alone. Plant what real authors got wrong: "every" when some are missing, a total that isn't the whole, planned called spent, two lines that disagree, a year the publisher changed. Leave some correct, or false alarms mean nothing.
 
