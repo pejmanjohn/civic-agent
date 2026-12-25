@@ -45,7 +45,6 @@ export default defineConfig({
       LARGE: bindings.rateLimit({ namespace: "82605", simple: { limit: 6, period: 60 } }),
       CONNECTOR_LARGE: bindings.rateLimit({ namespace: "82606", simple: { limit: 8, period: 60 } }),
       HOLDS: bindings.rateLimit({ namespace: "82607", simple: { limit: 2, period: 60 } }),
-      READINGS: bindings.rateLimit({ namespace: "82608", simple: { limit: 10, period: 60 } }),
       ASKS: bindings.rateLimit({ namespace: "82609", simple: { limit: 1, period: 60 } }),
     },
     triggers: [{ type: "scheduled", schedule: "17 * * * *" }],

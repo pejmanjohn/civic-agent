@@ -42,7 +42,7 @@ class Wanted(unittest.TestCase):
         with mock.patch.object(registry, "states", lambda: ["id", "or", "us"]), \
              mock.patch.object(wanted, "rows", lambda state: rows if state == "id" else ()), mock.patch("builtins.print"):
             wanted.write(folder, ledger, saved)
-        return {f.stem: json.loads(f.read_text()) for f in (folder / "site/wanted").glob("*.json")}
+        return {str(f.relative_to(folder / "site/wanted"))[:-5]: json.loads(f.read_text()) for f in (folder / "site/wanted").rglob("*.json")}
 
     def test_an_item_has_the_shape_the_contract_names(self):
         first = self.build()["id"][0]
@@ -92,6 +92,26 @@ class Wanted(unittest.TestCase):
         self.assertEqual(found["load", "id/taxes"]["asked"], 0)      # Four people is too few to show
         self.assertEqual(found["check", "id/nampa/budget"]["pull"], 7)
         self.assertNotIn(("check", "id/nampa/laws"), found)
+
+    def test_an_agent_that_keeps_going_gets_the_files_then_the_biggest_places(self):
+        made = self.build(loaded=[("id/boise/budget", "id/boise", "budget")])
+        index, first = made["keep/index"], made["keep/0"]
+        self.assertEqual([i["id"] for i in index["files"]], ["id/taxes"])
+        self.assertEqual([i["id"] for i in index["reads"]], ["id/boise/budget"])
+        self.assertEqual(first[:3], ["or/budget", "or/taxes", "id/budget"])
+        self.assertNotIn("id/boise/budget", first)
+        self.assertLess(first.index("or/portland/budget"), first.index("or/eugene/budget"))
+        everything = [id for n in range(index["chunks"]) for id in made[f"keep/{n}"]]
+        self.assertEqual(len(everything), len(set(everything)))
+        self.assertFalse([id for id in everything if id.endswith("/payments")])
+
+    def test_a_record_is_due_on_the_day_its_source_says(self):
+        lit = mock.Mock(sources=[("id/boise/budget", "id/boise", "Boise's budget", "https://a.example", "id", 1, 238000), ("id/nampa/budget", "id/nampa", "Nampa's", "https://b.example", "id", 1, 100000)])
+        meta = {"id/boise/budget": "2027-08-31", "id/nampa/budget": "2027-01-31"}
+        with mock.patch.object(wanted.source, "read", lambda folder, figures: mock.Mock(meta={"next": meta[str(folder.relative_to(wanted.source.PLACES))]})), \
+             mock.patch.object(Path, "is_file", lambda self: True):
+            due = wanted.due(lit)
+        self.assertEqual([(i["id"], i["kind"], i["next"]) for i in due], [("id/nampa/budget", "update", "2027-01-31"), ("id/boise/budget", "update", "2027-08-31")])
 
 
 if __name__ == "__main__":

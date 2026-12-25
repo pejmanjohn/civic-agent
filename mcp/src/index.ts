@@ -15,7 +15,6 @@ import { clientLimit } from "./limits";
 import { rank, ranking } from "./rank";
 import { next } from "./next";
 import { liveJson, tidy } from "./live";
-import { read } from "./read";
 import { documentInput, documentOutput, listOutput, searchFigures, fetchFigure } from "./citations";
 
 type Env = InferEnv<typeof config.worker>;
@@ -233,13 +232,13 @@ async function handle(
   if (url.pathname === "/where") return where(request);
   if (url.pathname === "/live.json") return liveJson(data, ctx);
   const find = ["/find", "/find/"].includes(url.pathname);
-  const route = url.pathname === "/read" ? read : /^\/next(?:\/|$)/.test(url.pathname) ? next : undefined;
-  if (!find && !route && !["/mcp", "/mcp/"].includes(url.pathname))
+  const handsOut = /^\/next(?:\/|$)/.test(url.pathname);
+  if (!find && !handsOut && !["/mcp", "/mcp/"].includes(url.pathname))
     return site(request, env.ASSETS, (env as unknown as Databases).DB_us, ctx);
   const { key, connector } = clientLimit(request.headers);
   if (!(await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success)
     return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
-  if (route) return route(request, data, ctx, key);
+  if (handsOut) return next(request, data, ctx, key);
   if (find) {
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
     const parsed = search.safeParse({ query: url.searchParams.get("q") });

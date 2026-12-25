@@ -1,9 +1,10 @@
-import { cardFor } from "./cards";
-import { repository } from "./config";
+import { cardFor } from "./cards.ts";
+import { repository } from "./config.ts";
 import type { Databases } from "./data";
-import { ask, asked, file, held, minute, sent, stamp, today, type Now } from "./live";
-import { locate, normalize } from "./lookup";
-import { aboutLists, boost, listed, nameOf, own, whose, work, type Government, type Item } from "./wanted";
+import { ask, asked, file, held, minute, sent, stamp, today, type Now } from "./live.ts";
+import { locate, normalize } from "./lookup.ts";
+import { key, letGo, mineOf, nextInLine, room, type Hold } from "./keep.ts";
+import { aboutLists, boost, listed, nameOf, own, whose, work, type Government, type Item } from "./wanted.ts";
 
 type Spot = Government & { stateName: string | null; home: string | null; facts: string | null };
 type Waiting = Pick<Now, "id" | "place" | "name" | "record" | "since" | "pull"> & { step: string };
@@ -190,17 +191,14 @@ export async function rings(
   ];
 }
 
-const key = (i: Item) => (i.kind === "check" ? "check:" : "") + i.id;
-type Hold = { id: string; at: number };
-
 /** Hands the first free thing to one person. One statement picks and writes, so two people at once can't get the same. */
-async function claim(env: Databases, token: string, items: Item[]) {
+async function claim(env: Databases, token: string, keys: string[]) {
   const now = Date.now();
   const [taken, , others] = await env.LIVE.batch<Hold>([
     env.LIVE.prepare(
       `INSERT INTO holds(token,id,at) SELECT ?1,c.value,?2 FROM json_each(?3) c
       WHERE c.value NOT IN (SELECT id FROM holds WHERE at>?4) ORDER BY c.key LIMIT 1 RETURNING id,at`,
-    ).bind(token, now, JSON.stringify(items.map(key)), now - held),
+    ).bind(token, now, JSON.stringify(keys), now - held),
     env.LIVE.prepare(
       `INSERT INTO started SELECT ?1,1 WHERE EXISTS (SELECT 1 FROM holds WHERE token=?2 AND id NOT LIKE 'check:%')
       ON CONFLICT(day) DO UPDATE SET times=times+1`,
@@ -232,10 +230,13 @@ function sentence(place: Spot) {
 
 function then(item: Item) {
   if (item.kind === "check") return "Clone the project and run: ./civic read " + item.id;
-  const start = "Clone the project and run: ./civic new " + item.id;
-  return item.kind === "link"
-    ? "A person has to open the page and save the file. Then: " + start[0].toLowerCase() + start.slice(1)
-    : start;
+  if (item.kind === "update")
+    return `Clone the project and bring places/${item.id} up to date, as skills/add-a-place/SKILL.md says.`;
+  const start = "clone the project and run: ./civic new " + item.id;
+  if (item.kind !== "link") return start[0].toUpperCase() + start.slice(1);
+  return item.known === "none"
+    ? "Find the official page. Then: " + start
+    : "A person has to open the page and save the file. Then: " + start;
 }
 
 const answer = (data: unknown, status = 200, more: Record<string, string> = {}) =>
@@ -303,6 +304,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   const said = ID.test(from) && RECORD.test(folder) ? folder : from;
   const token = query.get("token")?.match(/^[a-z0-9]{8,40}$/)?.[0];
   const drop = query.get("drop");
+  if (query.has("keep")) return keepGoing(env, ctx, address, token, drop, query.get("kind") === "check");
   if (drop !== null) {
     if (!token) return answer({ error: "Send the token that came with it, too." }, 400);
     const { meta } = await env.LIVE.prepare("DELETE FROM holds WHERE token=? AND id IN (?,?)")
@@ -312,7 +314,9 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   }
 
   const before = token
-    ? await env.LIVE.prepare("SELECT id,at FROM holds WHERE token=?")
+    ? await env.LIVE.prepare(
+        "SELECT id,at FROM holds WHERE token=?1 OR (token>?1||'.' AND token<?1||'/') ORDER BY at DESC LIMIT 1",
+      )
         .bind(token)
         .first<Hold>()
         .catch(() => null)
@@ -372,7 +376,9 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     const fresh = random();
     const may = (await env.HOLDS.limit({ key: address })).success;
     const got = may
-      ? await claim(env, fresh, [...first, ...free.filter((i) => !first.includes(i))]).catch(() => undefined)
+      ? await claim(env, fresh, [...first, ...free.filter((i) => !first.includes(i))].map(key)).catch(
+          () => undefined,
+        )
       : undefined;
     others = got?.others ?? (await claimed(env, ""));
     if (got?.mine) {
@@ -408,6 +414,43 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
       })
       .slice(0, 5),
     then: then(take),
+  });
+}
+
+/** The next thing for an agent that keeps going. Its token stays the same all the way. */
+async function keepGoing(
+  env: Databases,
+  ctx: ExecutionContext,
+  address: string,
+  token: string | undefined,
+  drop: string | null,
+  reading: boolean,
+) {
+  const said = await file(env, ctx);
+  if (token && drop) await letGo(env, token, drop);
+  const mine = token ? await mineOf(env, token) : [];
+  if (!mine.length && !(await env.HOLDS.limit({ key: address })).success)
+    return answer({ take: null, wait: 60, say: "Two loops can start each minute from one address." });
+  const loop = mine.length ? token! : random();
+  if (room(mine, said) < 1)
+    return answer({
+      take: null,
+      wait: 300,
+      say: "What you took hasn't come back yet. Send one or let one go, and ask again.",
+    });
+  const waiting = said.now.filter((n) => n.step === "checked" && n.record !== "payments").map(toRead);
+  const found = await nextInLine(env, loop, said, mine, waiting, reading, async (id) => {
+    const place = await spot(env.DB_us, id.slice(0, id.lastIndexOf("/")));
+    return place ? (await missing(env, place, place.home)).find((i) => i.id === id) : undefined;
+  });
+  if (!found) return answer({ take: null, wait: 3600, say: "Nothing is left that nobody has right now." });
+  const place = await spot(env.DB_us, found.item.place);
+  return answer({
+    place: place && { id: place.id, name: place.name, state: place.stateName ?? "" },
+    say: place && sentence(place),
+    take: { ...found.item, held_until: stamp(found.got.at + held), token: loop },
+    busy: [],
+    then: then(found.item),
   });
 }
 
