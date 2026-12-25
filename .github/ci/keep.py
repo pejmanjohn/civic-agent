@@ -312,6 +312,16 @@ def comments(state):
     return sorted(due, key=lambda p: (p.result != report.LABELS[1], p.checked))
 
 
+def body(p):
+    """The whole comment for a pull request. GitHub keeps the report for three days, and extract.py may be let go on later than that."""
+    try:
+        return report.about(opened(p.doc, "report.json") if p.doc else None, p.result != report.LABELS[1] or p.ran == "failure", p.ran)[0]
+    except (ValueError, KeyError, zipfile.BadZipFile):
+        facts = "<!-- civic-facts " + json.dumps(p.facts) + " -->\n" if p.facts else ""
+        return (f"{report.MARK}\n{facts}The checks of commit {p.sha[:7]} came out as **{p.result}**. The full report isn't kept any more. Push again for a new one.\n\n"
+                + (report.script(p.ran) if p.facts.get("script") == 1 else ""))
+
+
 def speak(state, at):
     """Say as much as GitHub allows, in few requests. What stays unsaid is still in the notes, so the next run goes on with it."""
     hour = stamp(at - timedelta(hours=1))
@@ -328,7 +338,7 @@ def speak(state, at):
             state["replies"] = [r for r in state["replies"] if r not in some]
             state["wrote"] += [stamp(at)] * len(some)
         for some in _tens(due):
-            bodies = [report.about(opened(p.doc, "report.json") if p.doc else None, p.result != report.LABELS[1] or p.ran == "failure", p.ran)[0] for p in some]
+            bodies = [body(p) for p in some]
             said = graph.say([("edit", {"id": p.report, "body": b}) if p.report else ("comment", {"subjectId": p.id, "body": b}) for p, b in zip(some, bodies)])
             for p, answer in zip(some, said):
                 node = ((answer or {}).get("commentEdge") or {}).get("node") or (answer or {}).get("issueComment") or {}
