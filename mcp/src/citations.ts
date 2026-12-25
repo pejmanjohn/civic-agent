@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { key, UserError } from "./figures";
 import { findData, readPlace } from "./place";
+import { congress } from "./congress";
 import { figure } from "./national";
 import { countryDocument } from "./country";
 import type { Databases } from "./data";
@@ -46,6 +47,17 @@ const cite = (a: Cited) => ({
 
 export async function searchFigures(db: Databases, query: string, visit: Visit) {
   const data = await findData(db, query, visit);
+  if ("look_up" in data)
+    return {
+      results: [
+        {
+          id: "congress:" + query,
+          title: "Congress: " + query,
+          answer: data.summary,
+          url: ("votes" in data && data.votes?.[0]?.url) || data.look_up.house_member,
+        },
+      ],
+    };
   const answers = [
     ...("answer" in data && data.answer ? [data.answer] : []),
     ...("country_answer" in data ? [data.country_answer] : []),
@@ -100,6 +112,16 @@ const parts = ["body", "outside", "notes"] as const;
 type Part = (typeof parts)[number];
 
 export async function fetchFigure(db: Databases, id: string) {
+  if (id.startsWith("congress:")) {
+    const said = await congress(db.DB_us, id.slice(9));
+    if (!said) throw new UserError("Unknown answer. Use the exact id from search.");
+    return {
+      id,
+      title: "Congress: " + id.slice(9),
+      url: said.look_up.house_member,
+      text: JSON.stringify(said),
+    };
+  }
   if (id.startsWith("place:")) {
     const report = await readPlace(db, id.slice(6));
     return { id, title: report.place.name, url: report.place.page, text: JSON.stringify(report) };

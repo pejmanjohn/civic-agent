@@ -30,16 +30,6 @@ RANKED = TEN_YEARS + """, g AS (
         SELECT *, y2025 - y2015 AS gain, SUM(y2025 - y2015) OVER (ORDER BY y2025 - y2015 DESC, id, category) AS running,
                SUM(y2025 - y2015) OVER () AS total FROM d WHERE y2025 > y2015
     )"""
-# Whole states, which also count the public schools that no district runs.
-STATES = """
-    WITH s AS (
-        SELECT a.id, a.name, a.value AS y2015, b.value AS y2025, t.value AS t2015, u.value AS t2025
-        FROM f a JOIN f b ON b.pk = a.pk AND b.measure = a.measure AND b.category = '' AND b.period = '2025-26'
-        LEFT JOIN f t ON t.pk = a.pk AND t.measure = 'services-schools/teachers' AND t.category = '' AND t.period = '2015-16'
-        LEFT JOIN f u ON u.pk = a.pk AND u.measure = 'services-schools/teachers' AND u.category = '' AND u.period = '2025-26'
-        WHERE a.kind = 'state' AND a.id NOT IN ('pr', 'vi', 'gu', 'as', 'mp') AND a.measure = 'services-schools/students' AND a.category = '' AND a.period = '2015-16'
-    )"""
-BY_STATE = TEN_YEARS + f", b AS (SELECT state, SUM(y2025 < y2015) AS fewer, COUNT(*) AS districts FROM d GROUP BY state HAVING COUNT(*) >= {FEWEST})"
 SHRANK = "y2025 < y2015"
 
 CHANGES = [("Lost more than 30%", "y2025 < 0.7 * y2015"),
@@ -48,10 +38,6 @@ CHANGES = [("Lost more than 30%", "y2025 < 0.7 * y2015"),
            ("Same, or gained less than 10%", "y2025 >= y2015 AND y2025 < 1.1 * y2015"),
            ("Gained 10% to 30%", "y2025 >= 1.1 * y2015 AND y2025 < 1.3 * y2015"),
            ("Gained more than 30%", "y2025 >= 1.3 * y2015")]
-PATHS = [("Fell both times", "y2020 < y2015 AND y2025 < y2020"),
-         ("Fell once", "(y2020 < y2015) + (y2025 < y2020) = 1"),
-         ("Didn't fall either time", "y2020 >= y2015 AND y2025 >= y2020")]
-NAMED = {"West Virginia", "Mississippi", "Ohio", "Texas", "Washington", "North Dakota", "Delaware"}
 
 
 def share(where: str, among: str = "1 = 1", base: str = TEN_YEARS) -> str:
@@ -71,7 +57,6 @@ def figures(db: Database):
     middle = (TEN_YEARS + ", o AS (SELECT y2025 / y2015 AS v, ROW_NUMBER() OVER (ORDER BY y2025 / y2015) AS n, COUNT(*) OVER () AS size FROM d) "
               "SELECT {} FROM o WHERE n IN ((size + 1) / 2, (size + 2) / 2)")
     both = "t2015 > 0 AND t2025 > 0"
-    texas = STATES + " SELECT 1000 * ROUND((y2025 - y2015) / 1000) FROM s WHERE id = 'tx'"
     return {
         "fewer": percent(share(SHRANK)),
         "tenth": percent(share("y2025 < 0.9 * y2015")),
@@ -79,29 +64,11 @@ def figures(db: Database):
         "middle": percent(middle.format("100.0 * (1 - AVG(v))")),
         "school": count(middle.format("10 * ROUND(50 * AVG(v))")),
         "ca_since": percent(share("y2025 < y2020", "state = 'ca'", SINCE_2020), FIVE),
-        "la_looks": percent(SYSTEMS + " SELECT 100.0 * (1 - y2025 / y2015) FROM every WHERE id = 'ca/schools/los-angeles'"),
-        "la_since": percent(SYSTEMS + " SELECT 100.0 * (1 - y2025 / y2020) FROM every WHERE id = 'ca/schools/los-angeles'", FIVE),
-        "us_down": percent(STATES + " SELECT 100.0 * (1 - SUM(y2025) / SUM(y2015)) FROM s", exact=True),
-        "us_then": millions(STATES + " SELECT SUM(y2015) / 1e6 FROM s", "fall 2015"),
-        "us_now": millions(STATES + " SELECT SUM(y2025) / 1e6 FROM s", "fall 2025"),
-        "small": percent(share(SHRANK, "y2015 < 1000")),
-        "large": percent(share(SHRANK, "y2015 >= 10000")),
-        "states_most": count(BY_STATE + " SELECT SUM(fewer > 0.5 * districts) FROM b"),
-        "states_all": count(BY_STATE + " SELECT COUNT(*) FROM b"),
-        "wv": count(BY_STATE + " SELECT fewer FROM b WHERE state = 'wv'"),
-        "wv_all": count(BY_STATE + " SELECT districts FROM b WHERE state = 'wv'"),
-        "nd": count(BY_STATE + " SELECT fewer FROM b WHERE state = 'nd'"),
-        "nd_all": count(BY_STATE + " SELECT districts FROM b WHERE state = 'nd'"),
         "few": count(RANKED + " SELECT COUNT(*) FROM g WHERE running - gain < total / 2.0"),
-        "tx_up": count(texas),
-        "tx_down": count(SYSTEMS + " SELECT 1000 * ROUND(SUM(y2015 - y2025) / 1000) FROM every WHERE state = 'tx' AND y2015 IS NOT NULL AND y2025 IS NOT NULL"),
         "since_2020": percent(share("y2025 < y2020", base=SINCE_2020), FIVE),
-        "back": percent(share("y2025 >= y2015", "y2020 < y2015")),
         "students_down": percent(TEN_YEARS + f" SELECT 100.0 * (1 - SUM(y2025) / SUM(y2015)) FROM d WHERE {SHRANK} AND {both}"),
         "teachers_down": percent(TEN_YEARS + f" SELECT 100.0 * (1 - SUM(t2025) / SUM(t2015)) FROM d WHERE {SHRANK} AND {both}"),
         "as_many": percent(share("t2025 >= t2015", f"{SHRANK} AND {both}")),
-        "class_then": db.figure(STATES + " SELECT SUM(y2015) / SUM(t2015) FROM s WHERE t2015 > 0 AND t2025 > 0", unit="index", period="fall 2015", source_id=SOURCE),
-        "class_now": db.figure(STATES + " SELECT SUM(y2025) / SUM(t2025) FROM s WHERE t2015 > 0 AND t2025 > 0", unit="index", period="fall 2025", source_id=SOURCE),
         "teachers_without": percent(TEN_YEARS + f" SELECT 100.0 * (1 - SUM(t2025) / SUM(t2015)) FROM d WHERE {SHRANK} AND {both} AND state NOT IN ('fl', 'ak', 'la')", exact=True),
         "lost_all": millions(TEN_YEARS + " SELECT SUM(y2015 - y2025) / 1e6 FROM d", TEN),
         "at_300": percent(share(SHRANK, "y2015 >= 300")),
@@ -114,7 +81,6 @@ def charts(db: Database) -> dict[str, Chart]:
                       + f" FROM d WHERE {among}")[0]
         return [(name, row[f"p{i}"], row[f"s{i}"]) for i, (name, _) in enumerate(kinds)]
 
-    states = db.rows(BY_STATE + " SELECT s.name, b.fewer, b.districts, 100.0 * b.fewer / b.districts AS share FROM b JOIN places s ON s.id = b.state ORDER BY share")
     gainers = db.rows(RANKED + " SELECT g.name, g.y2015, g.y2025, g.gain, s.name AS state FROM g JOIN places s ON s.id = g.state ORDER BY gain DESC LIMIT 6")
     lost = db.rows(TEN_YEARS + " SELECT 100.0 * (1 - SUM(y2025) / SUM(y2015)) AS students, 100.0 * (1 - SUM(t2025) / SUM(t2015)) AS teachers "
                    f"FROM d WHERE {SHRANK} AND t2015 > 0 AND t2025 > 0")[0]
@@ -122,16 +88,9 @@ def charts(db: Database) -> dict[str, Chart]:
         "main": Chart("bars", "How many school districts lost or gained students from fall 2015 to fall 2025", "count",
                       [Series("Districts", [Point(name, n, highlight=i < 3) for i, (name, n, _) in enumerate(parts(CHANGES))])], [SOURCE],
                       noun="Change", note="Blue districts have fewer students. Each district counts once, whatever its size."),
-        "states": Chart("dots", "Share of each state's districts with fewer students than ten years ago", "percent",
-                        [Series("Have fewer students", [Point(r["name"], r["share"], named=r["name"] in NAMED, more=[f"{r['fewer']:,.0f} of {r['districts']:,} districts"])
-                                                        for r in states])], [SOURCE], noun="State", zero=True,
-                        note="California is left out because it changed how it counts. Hawaii and D.C. have one district each."),
         "gainers": Chart("bars", "The six districts that gained the most students, fall 2015 to fall 2025", "count",
                          [Series("Students gained", [Point(short(r["name"]) + ", " + r["state"], r["gain"], more=[f"From {r['y2015']:,.0f} to {r['y2025']:,.0f} students"])
                                                      for r in gainers])], [SOURCE], noun="District"),
-        "paths": Chart("shares", "Did the district's number of students fall from 2015 to 2020, and from 2020 to 2025?", "percent",
-                       [Series("Share of districts", [Point(name, s, highlight=i == 0) for i, (name, _, s) in enumerate(parts(PATHS, "y2020 IS NOT NULL"))])], [SOURCE],
-                       noun="Path"),
         "teachers": Chart("bars", "What districts with fewer students lost from fall 2015 to fall 2025", "percent",
                           [Series("Fell by", [Point("Students", lost["students"]), Point("Teaching jobs", lost["teachers"], highlight=True)])], [SOURCE], noun="What"),
     }

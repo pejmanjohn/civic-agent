@@ -9,6 +9,7 @@ import { UserError } from "./errors";
 import type { Databases } from "./data";
 import { countryAnswer } from "./country";
 import { notHere, wantedHere, type Visit } from "./help";
+import { aboutCongress, congress, represented } from "./congress";
 
 const records = [
   "officials",
@@ -220,6 +221,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
       add,
     }))
     .filter((f) => !filter || !record || f.record === record)
+    .filter((f) => f.id !== "congress" || !query || aboutCongress(query))
     .filter((f) => !year || f.say.includes(year.replace("FY", "")))
     .sort((a, b) => factScore(b) - factScore(a))
     .slice(0, 2);
@@ -233,7 +235,8 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
   const numbers = await db
     .prepare(
       `WITH series AS (SELECT f.*,lag(f.value) OVER (PARTITION BY f.measure,f.category,f.period_type ORDER BY f.period) previous
-          FROM figures f WHERE f.place=? AND ?),
+          FROM figures f WHERE f.place=? AND ?
+          AND f.measure IS NOT (SELECT pk FROM measures WHERE id='us/officials-house-districts/land')),
       recent AS (SELECT *,row_number() OVER (PARTITION BY measure,category,period_type ORDER BY period DESC) pos
           FROM series WHERE (? IS NULL OR period=? OR period=?))
       SELECT m.id measure_id,m.label,m.record,m.basis,m.unit,f.category,f.value,f.period_type,f.period,
@@ -451,13 +454,14 @@ export async function place(env: Databases, input: Input, visit: Visit) {
   if (!chosen || found.missing)
     throw new UserError(found.missing ?? "No matching place. Try a shorter name and its state.");
   const local = env[`DB_${chosen.id.split("/")[0]}`];
-  const [report, items, available, needs] = await Promise.all([
+  const [report, items, available, needs, inCongress] = await Promise.all([
     readPlace(env, chosen.id, input.text, input.record, true),
     entries(env, chosen.id, input),
     input.record && local && chosen.id !== "us"
       ? localRecords(local, chosen, input.text ?? "", input.record, input.date?.slice(0, 4))
       : undefined,
     wantedHere(env, visit, chosen.id).catch(() => undefined),
+    input.record === "officials" && !input.text ? represented(db, chosen) : undefined,
   ]);
   const missed =
     empty(report, input.record) &&
@@ -471,12 +475,14 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       ? missed.say
       : input.text && !items.entries.length
         ? "No matching entries for this text in " + chosen.name + "."
-        : headline(
-            report,
-            input.record,
-            !!(items.entries.length || available?.figures?.length),
-            input.text ?? "",
-          ),
+        : inCongress && !items.entries.length
+          ? inCongress.summary
+          : headline(
+              report,
+              input.record,
+              !!(items.entries.length || available?.figures?.length),
+              input.text ?? "",
+            ),
     ...needs,
     ...(missed && { help: missed.help }),
     reported: await reported(local, available),
@@ -484,6 +490,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     ...report,
     alternatives,
     ...items,
+    ...(inCongress && { congress: inCongress }),
   };
 }
 
@@ -608,6 +615,8 @@ function inferredRecord(query: string) {
 export async function findData(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
+  const members = await congress(env.DB_us, query);
+  if (members) return members;
   const found = await findRecords(env, query, visit);
   const place = "place" in found ? found.place : undefined;
   const country = await countryAnswer(env.ASSETS, query, place).catch(() => undefined);

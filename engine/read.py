@@ -98,7 +98,7 @@ def _pointed(s) -> set:
 
 def _compared(s):
     """Is this row one that the machine compares with the whole official file?"""
-    held = [(spec.get("doc"), set(spec["columns"])) for spec in online._replays(s.proof) if isinstance(spec.get("columns"), dict)]
+    held = [(spec.get("doc"), set(spec["columns"])) for spec in online._replays(s.proof) if isinstance(spec.get("columns"), dict) and not spec.get("category_column")]
     return lambda r: any(f"{r['measure']}/{r['category']}".rstrip("/") in columns and r["doc"] in ("", doc) for doc, columns in held)
 
 

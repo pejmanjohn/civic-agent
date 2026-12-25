@@ -16,7 +16,13 @@ const first = Number(process.env.MCP_TEST_PORT || 4641);
 const groups = [
   ["test/protocol.test.mjs", "test/limits.test.mjs", "test/sql.test.mjs", "test/publish.test.mjs"],
   ["test/figures.test.mjs", "test/search.test.mjs", "test/rank.test.mjs"],
-  ["test/grammar.test.mjs", "test/places.test.mjs", "test/missing.test.mjs", "test/country.test.mjs"],
+  [
+    "test/grammar.test.mjs",
+    "test/places.test.mjs",
+    "test/missing.test.mjs",
+    "test/country.test.mjs",
+    "test/congress.test.mjs",
+  ],
   ["test/next.test.mjs", "test/keep.test.mjs"],
   ["test/live.test.mjs"],
 ].map((files, i) => {

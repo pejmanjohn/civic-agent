@@ -44,7 +44,7 @@ THROUGH = {"water": "2026-09-30", "people": "2025-07-01", "count": "2025-07-01",
            "students": "2025-26", "enrolled": "2025-26", "per_student": "2023-24"}
 # What the national number leaves open, and the record of the place's own that would say.
 UNKNOWN = {
-    "water": ("What was wrong with the water, and what has been done about it.", "results"),
+    "water": ("What has been done about it.", "results"),
     "people": ("What the change means for its budget.", "budget"),
     "police": ("What the money paid for, such as officers, cars and overtime.", "budget"),
     "debt": ("What the money was borrowed for, and when it will be paid back.", "audits"),
@@ -111,6 +111,10 @@ class Openings:
         self.each_student = self._column(PER_STUDENT, "2023-24", reported=True)
         self.open_violations = self._by_category(WATER + "still_open")
         self.water_serves = self._by_category(WATER + "people_served")
+        self.wrong_with_water = defaultdict(list)
+        for pk, title in db.execute("""SELECT e.place,e.title FROM entries e JOIN sources s ON s.pk=e.source
+                WHERE s.id=? AND (e.text LIKE '%as open.%' OR e.text LIKE '% still open%') ORDER BY e.until='' DESC,e.date DESC,e.id""", (WATER.rstrip("/"),)):
+            self.wrong_with_water[pk].append(lower(title))
         # What each county holds, by kind. Only what the Census Bureau lists, so the count means the same in every state.
         self.held = defaultdict(Counter)
         for county, pk in db.execute("SELECT county,place FROM counties"):
@@ -264,7 +268,9 @@ class Openings:
         year = lower(when(self.closed[p["pk"]])) if SOURCE.get(key) == MONEY else ""
         if key == "water":
             short = f"{m:.0f} health violation{'s' * (m != 1)}"
-            return f"The water system that serves {name} has {short} that the EPA still lists as open.", short, "still open at the water system, September 2026"
+            kinds = self.wrong_with_water[p["pk"]]
+            what = f": {kinds[0]}" if len(kinds) == 1 else f". The newest is for {kinds[0]}" if kinds else ""
+            return f"The water system that serves {name} has {short} that the EPA still lists as open{what}.", short, "still open at the water system, September 2026"
         if key == "runs":
             short = f"{100 * m:.0f} cents"
             return (f"{name} runs {RUNS[s['what']]}, and it took {short} of every dollar the {p['kind']} spent {year}. Fewer than 1 in 5 {of} do.",

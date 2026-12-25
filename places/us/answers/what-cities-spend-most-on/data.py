@@ -16,7 +16,7 @@ UTILITIES = "'Water and sewer', 'Electricity and gas'"
 
 WORDS = {
     "Water and sewer": "water and sewers", "Police": "police", "Electricity and gas": "power and gas", "Roads": "roads",
-    "Schools": "schools", "Parks and libraries": "parks and libraries", "Fire": "fire protection",
+    "Schools": "schools", "Parks and recreation": "parks and recreation", "Libraries": "libraries", "Fire": "fire protection",
     "Health and hospitals": "health and hospitals", "Housing": "housing", "Jails and courts": "jails and courts",
     "Public assistance": "public assistance", "Transit": "transit", "Colleges": "colleges",
 }
@@ -156,7 +156,6 @@ def build(db):
     def pay_for(service):
         return bills() + f" SELECT 100.0 * COUNT(*) / (SELECT COUNT(*) FROM spent) FROM paid WHERE service = '{service}'"
 
-    everything = f"{LOOSE}, {UTILITIES}"
     # Police and fire as one bill, to test whether the way services are grouped decides the answer.
     together = bills() + """, grouped AS (
         SELECT pk, CASE WHEN service IN ('Police', 'Fire') THEN 'Safety' ELSE service END AS service, SUM(value) AS value FROM bills GROUP BY 1, 2
@@ -178,8 +177,6 @@ def build(db):
         "water_each": money(each("Water and sewer"), "usd_per_person"),
         "water_month": money("SELECT (" + each("Water and sewer") + ") / 12", "usd_per_person"),
         "water_total": money(bills() + " SELECT SUM(value) FROM paid WHERE service = 'Water and sewer'", "usd"),
-        "police_rest": first("Police", everything),
-        "roads_rest": first("Roads", everything),
         "police_each": money(each("Police"), "usd_per_person"),
         "police_low": money(each("Police", 0.1), "usd_per_person"),
         "police_high": money(each("Police", 0.9), "usd_per_person"),
@@ -187,7 +184,6 @@ def build(db):
         "vegas_full": money(vegas.format(f" / r.value + {SHARED_POLICE} / r.value"), "usd_per_person"),
         "no_police": money(bills() + " SELECT 100.0 - 100.0 * COUNT(*) / (SELECT COUNT(*) FROM spent) FROM paid WHERE service = 'Police'", "percent"),
         "schools": money(pay_for("Schools"), "percent"),
-        "massachusetts": money(bills() + " SELECT 100.0 * SUM(service = 'Schools') / COUNT(*) FROM bills WHERE place = 1 AND state = 'ma'", "percent"),
         "moved": money(later.format("100.0 * SUM(a.service <> b.service) / COUNT(*)"), "percent", "2022 to 2024"),
         "checked": money(later.format("COUNT(*)"), "count", "2022 to 2024"),
         "loose_first": money(bills() + """ SELECT 100.0 * SUM((SELECT value FROM paid WHERE pk = b.pk AND service = 'Other services') > b.value) / COUNT(*)
@@ -212,31 +208,17 @@ def build(db):
         ), lined AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY size ORDER BY each) AS n, COUNT(*) OVER (PARTITION BY size) AS cities, MIN(residents) OVER (PARTITION BY size) AS smallest FROM sized)
         SELECT size, each FROM lined WHERE n = (cities + 1) / 2 ORDER BY smallest""")
     pays = {r["service"]: r["pct"] for r in db.rows(bills() + " SELECT service, 100.0 * COUNT(*) / (SELECT COUNT(*) FROM spent) AS pct FROM paid GROUP BY service")}
-    jobs = [HALL, "Police", "Roads", "Parks and libraries", "Water and sewer", "Fire", "Health and hospitals", "Electricity and gas", "Transit", "Schools"]
-    # For each service, the state where it comes first in the largest share of cities, among states with 20 or more.
-    leaders = db.rows(bills() + """, counted AS (
-            SELECT state, service, 100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY state) AS pct, SUM(COUNT(*)) OVER (PARTITION BY state) AS cities
-            FROM bills WHERE place = 1 GROUP BY state, service
-        ), best AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY service ORDER BY pct DESC) AS place FROM counted WHERE cities >= 20)
-        SELECT p.name, b.service, b.pct FROM best b JOIN places p ON p.id = b.state
-        WHERE b.place = 1 AND b.service IN ('Schools', 'Water and sewer', 'Police', 'Electricity and gas') ORDER BY b.pct DESC""")
-
+    jobs = [HALL, "Police", "Roads", "Parks and recreation", "Libraries", "Water and sewer", "Fire", "Health and hospitals", "Electricity and gas", "Transit", "Schools"]
     charts = {
         "first": Chart("shares", "Share of cities where each bill is the biggest", "percent",
                        [Series("Share of cities", ranked(LOOSE, 5, "Water and sewer", "Something else"))], [MONEY, PEOPLE],
                        note="Cities of 1,000 people or more in the 2022 count."),
-        "rest": Chart("bars", "The biggest bill once water, sewers, power and gas are set aside", "percent",
-                      [Series("Share of cities", ranked(everything, 6, "Police", "Something else"))], [MONEY, PEOPLE],
-                      note="Cities of 1,000 people or more in the 2022 count."),
         "sizes": Chart("bars", "Police spending for each resident in a typical city, by size of city", "usd_per_person",
                        [Series("A typical city", [Point(r["size"], r["each"]) for r in sizes])], [MONEY, PEOPLE],
                        note="The 2022 count. Cities that reported no police bill are left out.", ref={"value": figures["police_each"].value, "label": "Typical, all sizes"}),
         "jobs": Chart("bars", "Share of cities that spend anything on each service", "percent",
                       [Series("Share of cities", [Point("City hall" if job == HALL else name(job).capitalize(), pays[job], highlight=job == "Schools")
                                                   for job in jobs])], [MONEY, PEOPLE], note="Cities of 1,000 people or more in the 2022 count."),
-        "states": Chart("bars", "Where each bill comes first most often", "percent",
-                        [Series("Share of the state's cities", [Point(r["name"], r["pct"], sub=name(r["service"]), highlight=r["service"] == "Schools") for r in leaders])], [MONEY, PEOPLE],
-                        note="For each service, the state where it is the biggest bill in the largest share of cities. Only states with at least twenty cities in this count."),
     }
 
     def spec(unit, *names):

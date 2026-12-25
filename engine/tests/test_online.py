@@ -416,6 +416,35 @@ class Tables(Case):
         self.assertEqual(self.evidence["replayed"], 3)
 
 
+    def test_a_long_table_with_a_code_for_each_kind_of_spending(self):
+        """One line for each city and service, and two codes that add up to one service."""
+        self.rows = [[p, "approved", c, "fiscal_year", "FY2027", str(v), "final", "", "book"] for p, *_ in self.CITIES for c, v in (("Libraries", 30), ("Parks", 5))]
+        self.proof["totals"], self.proof["checks"] = [], []
+        lines = [f"{self.ids[p]},{code},{v}" for p, *_ in self.CITIES for code, v in (("E52", 20), ("F52", 10), ("E61", 5), ("T01", 999))]
+        self.publish("\n".join(["GovID,ITEM,BUDGET", *lines]).encode(), "https://www.idaho.gov/cities.csv")
+        self.proof["replay"].update(category_column="ITEM", categories={"E52": "Libraries", "F52": "Libraries", "E61": "Parks"}, adds=True)
+        result = self.online()
+        self.assertEqual((self.evidence["replayed"], [f.says for f in result.findings if f.rule.startswith("online-replay")]), (6, []))
+        self.rows[0][5] = "20"
+        self.refused(self.online(), "id/boise, Libraries, FY2027: the official file says 30, and figures.csv says 20")
+        self.proof["replay"]["category_column"] = "KIND"
+        self.refused(self.online(), "The official file has no column called KIND")
+
+    def test_the_census_bureaus_longer_codes(self):
+        """A city and a county can share digits, so the first three say which kind of place it is."""
+        from engine import online as looks, registry
+        self.assertEqual([looks._geo_ids(registry.place(p)) for p in ("us", "id", "id/ada-county", "id/boise", "pr/ponce")],
+                         [["0100000US"], ["0400000US16"], ["0500000US16001"], ["1600000US1608830", "1700000US1608830"], ["0500000US72113"]])
+        long = {p: looks._geo_ids(registry.place(p))[0] for p, *_ in self.CITIES}
+        self.publish("\n".join(["GEO_ID|NAME|BUDGET"] + [f"{long[p]}|{n}|{v}" for p, _, n, v in self.CITIES] + ["1600000US9999999|Atlantis|5", "|All cities|771321431"]).encode(), "https://www.idaho.gov/cities.csv")
+        self.proof["replay"].update(id_column="GEO_ID", matches="geo_id")
+        self.passes(self.online())
+        self.assertEqual(self.evidence["replayed"], 3)
+        self.rows[0][5] = "347821432"
+        self.proof["totals"], self.proof["checks"] = [], []
+        self.refused(self.online(), "id/boise, total, FY2027: the official file says 347821431, and figures.csv says 347821432")
+
+
 class Hostile(unittest.TestCase):
     def test_a_persons_browser_is_never_sent_inside(self):
         for url, address, says in (("https://records.example.gov/x", "10.0.0.5", "private network"), ("https://records.example.gov/x", "93.184.216.34", None),

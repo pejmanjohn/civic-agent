@@ -2,8 +2,9 @@
 /* What backs up a source: its entries, its corrections, and where each checked number is printed. A source page puts this below its own words. */
 import { correctionUrl, site } from '../../../site.config.ts';
 import { docName, web, yearly, type Shown, type Source } from '../../country/sources.ts';
+import { rows } from '../../country/db.ts';
 import { sides, grid } from '../../country/votes.ts';
-import { day, HOW } from '../../country/words.ts';
+import { day, HOW, num } from '../../country/words.ts';
 interface Props { s: Source }
 const { s } = Astro.props, { documents = [], totals = [], checks = [] } = s.proof;
 const entries = s.entries.toSorted((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)), doc = (id: string) => documents.find((d) => d.id === id);
@@ -16,6 +17,9 @@ const file = (url: string) => { try { return `${new URL(url).hostname.replace(/^
 /* A vote with everyone's name is drawn. Everything else is a line of its own. */
 const voted = entries.filter((e) => sides(e.text)), told = entries.filter((e) => !voted.includes(e));
 const FIRST = 8;
+/* A national record can list thousands. Then only the newest are here, each with the name of its place. */
+const NEWEST = 40, listed = told.length > 1000 ? told.slice(0, NEWEST) : told;
+const whose = new Map(listed.length < told.length ? rows<{ id: string; name: string }>("SELECT p.id, p.name || ', ' || s.name AS name FROM places p JOIN places s ON s.id = p.state WHERE p.id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(listed.map((e) => e.place))])).map((p) => [p.id, p.name]) : []);
 ---
 {voted.length > 0 && <section class="wrap cut" aria-labelledby="votes-h">
   <h2 class="qa l" id="votes-h"><span class="q">Who voted for what?</span> <span class="a"><span class="n">{voted.length}</span> {voted.length === 1 ? 'vote' : 'votes'}, newest first.</span></h2>
@@ -23,10 +27,11 @@ const FIRST = 8;
 </section>}
 
 {told.length > 0 && <section class="wrap cut" aria-labelledby="entries-h">
-  <h2 class="qa l" id="entries-h"><span class="q">What does it say?</span> <span class="a"><span class="n">{told.length}</span> {told.length === 1 ? 'entry' : 'entries'}, newest first.</span></h2>
-  <ol class="entries">{told.map((e) => <li id={`e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`}>
+  <h2 class="qa l" id="entries-h"><span class="q">What does it say?</span> <span class="a"><span class="n">{num(told.length)}</span> {told.length === 1 ? 'entry' : 'entries'}, newest first.</span></h2>
+  {listed.length < told.length && <p class="dek">Here are the {NEWEST} newest. Search for any place to see what its record says.</p>}
+  <ol class="entries">{listed.map((e) => <li id={`e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`}>
     <p class="when">{day(e.date)}{STATUS[e.status] && <b> {STATUS[e.status]}</b>}</p>
-    <div><h3>{e.title}</h3><p>{e.text}</p><p class="note"><a href={web(e.url) ?? web(doc(e.doc)?.url)}>Open the record</a>{e.where && `. ${e.where}`}</p></div>
+    <div><h3>{whose.has(e.place) && <><a href={`/${e.place}`}>{whose.get(e.place)}</a>: </>}{e.title}</h3><p>{e.text}</p><p class="note"><a href={web(e.url) ?? web(doc(e.doc)?.url)}>Open the record</a>{e.where && `. ${e.where}`}</p></div>
   </li>)}</ol>
 </section>}
 
