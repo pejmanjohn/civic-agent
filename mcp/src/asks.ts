@@ -1997,7 +1997,11 @@ export const topics: Topic[] = [
     (v) => `${v} of them.`,
     share,
     "of people live in poverty",
-    { with: "poverty poor people live living line below rate", next: ["income", "rent", "child-poverty"] },
+    {
+      which: ["has more poverty", "have the most poverty", "have the least poverty"],
+      with: "poverty poor people live living line below rate",
+      next: ["income", "rent", "child-poverty"],
+    },
   ),
   weeklyPay,
   home(
@@ -2009,7 +2013,7 @@ export const topics: Topic[] = [
     usd,
     "a year for the middle household",
     {
-      which: ["has more poverty", "have the most poverty", "have the least poverty"],
+      which: ["has higher incomes", "have the highest incomes", "have the lowest incomes"],
       with: "income incomes earn earns earning people make household households median middle rich richer richest wealthy wealth affluent salary family families money",
       not: /\b(?:mayor|council|superintendent|teachers?|police|tax\w*|minimum|chief)\b/,
       next: ["rent", "poverty", "unemployment"],
