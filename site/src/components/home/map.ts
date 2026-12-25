@@ -16,7 +16,7 @@ export function litCounties(): string {
 
 /* ---------- a few names ---------- */
 
-export interface Name { text: string; left: string; top: string; flip: boolean }
+export interface Name { text: string; left: string; top: string; flip: boolean; /** The state this names, when it names one. */ state?: string }
 interface Box { x0: number; x1: number; y0: number; y1: number }
 const MOST = 7;
 const touch = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
@@ -28,7 +28,7 @@ export function names(px: number, letter: number, gap: number): Name[] {
   const one = wide / px, LETTER = letter * one, GAP = gap * one, TALL = 19 * one;
   const some = states().filter((s) => s.lit), whole = some.filter((s) => s.card.lit), alone = some.filter((s) => s.lit <= 3 && !s.card.lit);
   const points = dots().flatMap((d) => { const p = onMap(d); return p ? [{ x: p[0], y: p[1], lit: d.lit > 0 }] : []; }), taken: Box[] = [], out: Name[] = [];
-  const put = (text: string, spots: { x: number; y: number; flip: boolean }[]) => {
+  const put = (text: string, spots: { x: number; y: number; flip: boolean }[], state?: string) => {
     const best = spots.map((s) => {
       const long = text.length * LETTER + GAP, box: Box = { x0: s.flip ? s.x - long : s.x + GAP / 2, x1: s.flip ? s.x - GAP / 2 : s.x + long, y0: s.y - TALL / 2, y1: s.y + TALL / 2 };
       const off = box.x0 < left + GAP / 2 || box.x1 > left + wide - GAP / 2 || taken.some((t) => touch(t, box));
@@ -36,9 +36,9 @@ export function names(px: number, letter: number, gap: number): Name[] {
     }).toSorted((a, b) => a.cost - b.cost)[0];
     if (!best || best.cost === Infinity) return;
     taken.push(best.box);
-    out.push({ text, left: (((best.x - left) / wide) * 100).toFixed(2), top: (((best.y - top) / high) * 100).toFixed(2), flip: best.flip });
+    out.push({ text, left: (((best.x - left) / wide) * 100).toFixed(2), top: (((best.y - top) / high) * 100).toFixed(2), flip: best.flip, state });
   };
-  for (const s of whole) { const [a, b, c, d] = stateBox(s.id), h = d - b; put(s.name, [0.06, 0.5, 0.88].flatMap((f) => [{ x: c, y: b + h * f, flip: false }, { x: a, y: b + h * f, flip: true }])); }
+  for (const s of whole) { const [a, b, c, d] = stateBox(s.id), h = d - b; put(s.name, [0.06, 0.5, 0.88].flatMap((f) => [{ x: c, y: b + h * f, flip: false }, { x: a, y: b + h * f, flip: true }]), s.id); }
   for (const d of dots().filter((p) => p.lit && alone.some((s) => s.id === p.state) && p.name.length <= 18).slice(0, MOST)) { const p = onMap(d); if (p) put(d.name, [{ x: p[0], y: p[1], flip: false }, { x: p[0], y: p[1], flip: true }]); }
   return out;
 }

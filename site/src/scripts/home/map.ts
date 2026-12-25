@@ -24,15 +24,66 @@ svg.addEventListener('focusout', () => { tip.hidden = true; });
 let last: SVGAElement | null = null;
 svg.addEventListener('click', (e) => { const a = link(e); if (a && last !== a && matchMedia('(hover: none)').matches) { e.preventDefault(); last = a; show(a); } });
 
-/** Outlines the reader's own state. */
+/* ---------- the names ---------- */
+
+/* Every name on the map is placed here, one after another: the reader's own state, then what is being added, the newest
+   first, then the names the page came with. A name takes the first side where it touches no other name, no point that
+   isn't its own and no words beside the map. One that fits nowhere stays silent, and its point still shows. */
+type Side = 'right' | 'left' | 'below' | 'above';
+interface Label { node: HTMLElement; /** Where it can hang from, in the map's own units, best first. */ at: { x: number; y: number; side: Side }[]; name: string; /** Shown even over a point. */ sure?: boolean }
+interface Edges { left: number; right: number; top: number; bottom: number }
+const touch = (a: Edges, b: Edges) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+const MOVE: Record<Side, (gap: number) => string> = { right: (g) => `translate(${g}px, -50%)`, left: (g) => `translate(calc(-100% - ${g}px), -50%)`, below: (g) => `translate(-50%, ${g}px)`, above: (g) => `translate(-50%, calc(-100% - ${g}px))` };
+let own = '';
+const coming: Label[] = [], points = [...ground.querySelectorAll<SVGCircleElement>('.upper circle:not(.halo)')].map((c) => ({ x: c.cx.baseVal.value, y: c.cy.baseVal.value }));
+const yours = Object.assign(document.createElement('span'), { className: 'yours', textContent: 'Your state', hidden: true });
+tags.append(yours);
+
+function arrange() {
+  const b = box.getBoundingClientRect(), wide = document.documentElement.clientWidth, phone = wide <= 760, gap = phone ? 8 : 12, most = phone ? 4 : 6, X = (x: number) => ((x - view.x) / view.width) * b.width, Y = (y: number) => ((y - view.y) / view.height) * b.height;
+  if (!b.width) return;
+  const words = [...document.querySelectorAll('.opening h1, .opening .sub1, .opening .find, .head > *')].map((w) => w.getBoundingClientRect()).map((w) => ({ left: w.left - b.left, right: w.right - b.left, top: w.top - b.top, bottom: w.bottom - b.top }));
+  const taken: Edges[] = [], said = new Set<string>();
+  const place = ({ node, at, name, sure }: Label) => {
+    const w = node.offsetWidth, h = node.offsetHeight, spots = said.has(name) ? [] : at.map(({ x, y, side }) => {
+      const px = X(x), py = Y(y), left = side === 'right' ? px + gap : side === 'left' ? px - gap - w : px - w / 2, top = side === 'below' ? py + gap : side === 'above' ? py - gap - h : py - h / 2, edges = { left: left - 3, right: left + w + 3, top: top - 1, bottom: top + h + 1 };
+      const fits = edges.left + b.left >= 4 && edges.right + b.left <= wide - 4 && ![...taken, ...words].some((t) => touch(t, edges));
+      return { x, y, side, edges, fits, clear: !points.some((p) => { const qx = X(p.x), qy = Y(p.y); return Math.hypot(p.x - x, p.y - y) > 0.5 && touch({ left: qx - 6, right: qx + 6, top: qy - 6, bottom: qy + 6 }, edges); }) };
+    });
+    const spot = spots.find((s) => s.fits && s.clear) ?? (sure ? spots.find((s) => s.fits) : undefined);
+    node.classList.toggle('silent', !spot);
+    if (!spot) return false;
+    node.style.cssText = `${percent(spot.x, spot.y)};transform:${MOVE[spot.side](gap)}`;
+    taken.push(spot.edges);
+    said.add(name);
+    return true;
+  };
+  const drawn = [...tags.querySelectorAll<HTMLElement>('.spot')].filter((s) => s.offsetWidth), home = drawn.find((s) => own && s.dataset.state === own);
+  for (const s of tags.querySelectorAll<HTMLElement>('.spot')) { s.querySelector('small')?.remove(); s.dataset.at ??= [parseFloat(s.style.left), parseFloat(s.style.top), s.classList.contains('flip') ? 'left' : 'right'].join(' '); }
+  /* A name the page came with stands on one of two sides of a place. Beside a state it has only the one. */
+  const came = (s: HTMLElement): Label => { const [l, t, side] = s.dataset.at!.split(' '), x = view.x + (Number(l) / 100) * view.width, y = view.y + (Number(t) / 100) * view.height; return { node: s, name: s.firstChild!.textContent!, sure: s === home, at: [{ x, y, side: side as Side }, ...(s.dataset.state ? [] : [{ x, y, side: (side === 'left' ? 'right' : 'left') as Side }])] }; };
+  yours.hidden = true;
+  const shaped = own && shape(own);
+  if (home) { home.append(Object.assign(document.createElement('small'), { textContent: 'Your state' })); place(came(home)); }
+  if (shaped && (!home || home.classList.contains('silent'))) {
+    const { x, y, width, height } = shaped.getBBox();
+    yours.hidden = false;
+    place({ node: yours, name: 'Your state', sure: true, at: [{ x: x + width / 2, y: y + height, side: 'below' }, { x: x + width, y: y + height / 2, side: 'right' }, { x: x + width / 2, y, side: 'above' }, { x, y: y + height / 2, side: 'left' }] });
+  }
+  let named = 0;
+  for (const c of coming) if (named < most) named += Number(place(c)); else c.node.classList.add('silent');
+  for (const s of drawn) if (s !== home) place(came(s));
+}
+new ResizeObserver(arrange).observe(box);
+document.fonts.ready.then(arrange);
+
+/** Outlines the reader's own state, and says that it is theirs. */
 export function outline(state: string) {
-  const p = shape(state), mine = ground.querySelector('.rim2')!;
+  const p = shape(state);
   if (!p) return;
-  mine.setAttribute('d', p.getAttribute('d')!);
-  tags.querySelector('.yours')?.remove();
-  const { x, y, width, height } = p.getBBox(), name = Object.assign(document.createElement('span'), { className: 'yours', textContent: 'Your state' });
-  name.style.cssText = percent(x + width / 2, y + height + 5);
-  tags.append(name);
+  own = state;
+  ground.querySelector('.rim2')!.setAttribute('d', p.getAttribute('d')!);
+  arrange();
 }
 /** Moves the map to a state, then calls back. */
 export function fly(state: string, then: () => void) {
@@ -48,33 +99,23 @@ export function fly(state: string, then: () => void) {
 /* A page kept by the browser comes back as it was before the flight. */
 addEventListener('pageshow', () => { box.classList.remove('going'); ground.style.transform = ''; });
 
-const touch = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-/** Tries the other side when a name touches one that is there. If both sides are taken, the older name steps back. */
-function settle(name: HTMLElement) {
-  const hits = () => { const mine = name.getBoundingClientRect(), wide = document.documentElement.clientWidth; return mine.left < 4 || mine.right > wide - 4 ? undefined : [...tags.querySelectorAll<HTMLElement>('.spot, .live')].filter((t) => t !== name && t.offsetWidth && touch(mine, t.getBoundingClientRect())); };
-  const first = hits();
-  if (first && !first.length) return;
-  name.classList.toggle('flip');
-  const second = hits();
-  if (second && !second.length) return;
-  if (first && !(second && second.length < first.length)) name.classList.toggle('flip');
-  for (const t of hits() ?? []) t.hidden = true;
-}
-
 const RECORD: Record<string, string> = { officials: 'people in office', laws: 'votes and laws', payments: 'who gets paid', lawsuits: 'courts and claims' };
-/** Places being added right now, at most four. The place leads, and nobody's name is on the map. */
+/** Places being added right now. Each has a point that pulses, and the newest have their names, as far as there is room.
+    The place leads, and nobody's name is on the map. */
 export function adding(now: Now[]) {
   const seen = new Set<string>(), cones = JSON.parse(box.dataset.cones!) as Record<string, Cone>, SAME: Record<string, string> = { vi: 'pr', mp: 'gu' };
   const onMap = (n: Now) => { const st = n.place.split('/')[0]; return n.lat === null || n.lon === null || st === 'tribes' ? undefined : cone(cones[SAME[st] ?? st] ?? cones[''])(n.lon, n.lat); };
-  for (const n of now) {
-    const at = seen.size < 4 && !seen.has(n.place) && onMap(n);
+  for (const n of now.toSorted((a, b) => b.since.localeCompare(a.since))) {
+    const at = seen.size < 60 && !seen.has(n.place) && onMap(n);
     if (!at) continue;
     seen.add(n.place);
-    const dot = Object.assign(document.createElement('i'), { className: 'beat' }), name = Object.assign(document.createElement('span'), { className: at[0] > view.x + view.width * 0.5 ? 'live flip' : 'live', textContent: n.name.split(',')[0] });
-    name.append(Object.assign(document.createElement('small'), { textContent: RECORD[n.record] ?? n.record }));
-    dot.style.cssText = name.style.cssText = percent(...at);
-    tags.append(dot, name);
-    settle(name);
+    const [x, y] = at, dot = Object.assign(document.createElement('i'), { className: 'beat' }), text = n.name.split(',')[0], node = Object.assign(document.createElement('span'), { className: 'live', textContent: text }), sides: Side[] = x > view.x + view.width * 0.5 ? ['left', 'right', 'above', 'below'] : ['right', 'left', 'above', 'below'];
+    node.append(Object.assign(document.createElement('small'), { textContent: RECORD[n.record] ?? n.record }));
+    dot.style.cssText = percent(x, y);
+    tags.append(dot, node);
+    coming.push({ node, name: text, at: sides.map((side) => ({ x, y, side })) });
+    points.push({ x, y });
   }
   if (seen.size) document.querySelector<HTMLElement>('#key-now')!.hidden = false;
+  arrange();
 }
