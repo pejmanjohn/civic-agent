@@ -1,5 +1,5 @@
 ---
-import { site } from '../../site.config.ts';
+import { questionUrl, site } from '../../site.config.ts';
 import Correct from './Correct.astro';
 interface Props {
   /** The page this is under, to offer a correction. */
@@ -11,7 +11,7 @@ const { path } = Astro.props;
   {path && <div class="fix-row"><Correct path={path} /></div>}
   <div class="colophon">
     <p>{site.name} is independent. It is not a government website, and no agency reviews what it says.</p>
-    <nav aria-label="More"><ul>{site.more.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+    <nav aria-label="More"><ul>{[...site.more, { label: 'Suggest a question', href: questionUrl }].map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
     <button id="theme" type="button" hidden>Use dark page</button>
   </div>
 </footer>

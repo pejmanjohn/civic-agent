@@ -39,7 +39,7 @@ const scaled = (all: number[], unit: string) => {
 const wordy = (label: string, period: string) => (label.includes(yearOf(period, meta.year_ends)) ? '' : ` in ${yearOf(period, meta.year_ends)}`), best = headlineOf(s);
 const notes = s.notes.filter((n) => n.note).slice(0, 12);
 ---
-<Page title={`${meta.title} | ${home.name}`} path={`/${s.id}`} description={`${meta.covers} From ${meta.publisher}.`} fix={false} image={`/share/places/${s.place.split('/')[0]}.png`}>
+<Page title={`${meta.title} | ${home.name}`} path={`/${s.id}`} description={`${meta.covers} From ${meta.publisher}.`} fix={false} image={s.place.includes('/') ? `/share/${s.place}.png` : `/share/places/${s.place}.png`}>
   <div class="wrap top">
     <p class="note kinds">{kinds.join(', ')}</p>
     <h1 class="qa big">{meta.title}</h1>
