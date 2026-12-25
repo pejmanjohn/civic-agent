@@ -358,7 +358,7 @@ def _spots(text, printed):
 
 
 def _squeeze(text):
-    return re.sub(r"[\W_]+", " ", text).strip().lower()
+    return re.sub(r"[\W_]+", " ", documents.ordinary(text)).strip().lower()
 
 
 @lru_cache(maxsize=4)

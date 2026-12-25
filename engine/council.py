@@ -69,6 +69,7 @@ class Member:
     start: str
     until: str
     where: str = ""         # "District 3", when the city keeps it apart from the title.
+    own: bool = True        # From the list of the council itself, and not from one of its work sessions.
 
 
 @dataclass
@@ -447,13 +448,15 @@ def seat(member: Member, body: str) -> str:
 
 
 def in_office(members: list[Member], day: str) -> dict[int, Member]:
-    """One seat for each person on that day. Some are listed twice, once as mayor and once as a member."""
-    found = {}
+    """One seat for each person on that day. Some are listed twice, once as mayor and once as a member. The title can come from any of the council's bodies. The day the term ends comes from the council's own list where that has one."""
+    found, term = {}, {}
     for m in sorted(members, key=lambda m: (m.start, len(m.seat))):
         if m.start <= day <= (m.until or "9999") and not NOT_SEATED.search(m.seat):
             if m.id not in found or re.search(r"\d|mayor|president|chair|ward|district", m.seat, re.I):
                 found[m.id] = m
-    return found
+            if m.own:
+                term[m.id] = m
+    return {id: replace(m, until=term[id].until) if id in term else m for id, m in found.items()}
 
 
 def clock(printed: str) -> str:
@@ -809,7 +812,7 @@ def merge(old: list[dict], new: list[dict], council: Council, today: date, recor
         return new
     reread = {f"meeting {m.id}," for m in council.meetings if m.read and not m.held}
     kept, public = {}, public_names(m.name for m in council.members)
-    here = registry.place(new[0]["place"]).name if new else ""
+    here = registry.place((new or old)[0]["place"]).name if new or old else ""
     for id, row in before.items():
         if id in after:
             continue
@@ -937,6 +940,7 @@ def publisher_is_town(place) -> bool:
     return place.kind == "town" or place.name.startswith("Town of ")
 
 
+UNREAD = re.compile(r"left out here, because|because the city's own record of it doesn't add up")
 DAILY = ("covers", "headline", "updates", "retrieved")       # What about() writes that can be different tomorrow. The rest of source.json was settled when it went in.
 
 
@@ -977,7 +981,9 @@ def about(place, record: str, system: dict, body: str, kept: list[dict], today: 
         split, said_ = max(evening, key=lambda v: (bool(ITSELF.match(v[0]["text"])), _line(v[0]))) if votes else (None, None)
         if split:
             subject = plain.brief(COUNTED_AS.sub("", split["title"]))
-            headline = {"asks": f"What did {whose}'s {group} split on last?", "answers": f"{subject}. {said_[1]}, {said_[2]} to {said_[3]}."}
+            # A newer meeting with a vote that we left out may have had a split one. Then this isn't "the last".
+            unsure = any(r["date"] >= split["date"] and UNREAD.search(r["text"]) for r in load(source.PLACES / place.id / "meetings", "entries.csv", source.ENTRY_FIELDS))
+            headline = {"asks": f"What is the last split vote of {whose}'s {group} that we can read?" if unsure else f"What did {whose}'s {group} split on last?", "answers": f"{subject}. {said_[1]}, {said_[2]} to {said_[3]}."}
         elif any(r["status"] == "done" and re.search(r"\d+ to \d+", r["text"]) for r in kept):
             headline = {"asks": f"Did {whose}'s {group} split on anything lately?", "answers": "Not in the votes we hold. Everything here passed with nobody against."}
         elif last := next((r for r in kept if r["status"] == "done"), None):
@@ -1018,6 +1024,8 @@ def write(place, system: dict, body: str, council: Council, found: Rows, today: 
             meta["not_private"] = {n: "On the city's own list of council members" for n in away}
         if before:
             meta = {**meta, **{k: before[k] for k in ("title", "added_by", "beside", "publisher") if k in before}}
+            if before.get("leaves_out", "").startswith(meta["leaves_out"]):         # What somebody added to it stays.
+                meta["leaves_out"] = before["leaves_out"]
             meta |= {"not_private": {**before.get("not_private", {}), **meta.get("not_private", {})}} if before.get("not_private") or away else {}
         same = before and all((folder / n).is_file() and (folder / n).read_text(encoding="utf-8") == t for n, t in files.items()) and {**meta, "retrieved": ""} == {**before, "retrieved": ""}
         if same:

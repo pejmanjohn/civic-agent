@@ -33,6 +33,7 @@ After a crash, a closed window or a lost network, the same command gives back wh
 ## Spend tokens well
 
 - `pdftotext -layout -f 41 -l 43 book.pdf -` is 3 pages of a book that may have 300. A big table is a job for a short script, not for your eyes.
+- **Some PDFs print ff, fi and fl as one letter.** A search for Jefferson finds nothing, and the county is lost. In your script, turn them into ordinary letters first: `text.translate({0xFB00: "ff", 0xFB01: "fi", 0xFB02: "fl", 0xFB03: "ffi", 0xFB04: "ffl"})`. Then count: all 88 counties have to be there.
 - A smaller model can find and copy numbers. Use your best one for the names, the title and what is left out, because that is where mistakes hide.
 - Fifteen minutes on one record without an end in sight? Write it down as failed. That costs nothing. A wrong record costs everybody.
 - More at the same time: `./civic next --keep-going --at-once 3`, with a fresh agent for each.

@@ -417,7 +417,7 @@ class Papers:
             if path and documents.kind(path) == "pdf" and documents.can_read_pdf():
                 try:
                     done = subprocess.run(["pdftotext", "-enc", "UTF-8", str(path), "-"], capture_output=True, timeout=60)
-                    pages = done.stdout[:documents.BIGGEST_TEXT].decode("utf-8", "replace").split("\f")
+                    pages = documents.ordinary(done.stdout[:documents.BIGGEST_TEXT].decode("utf-8", "replace")).split("\f")
                 except subprocess.TimeoutExpired:
                     pass
             self.texts["prose", path] = [re.sub(r"\s*\n\s*\n\s*", " ¶ ", p) for p in pages]
