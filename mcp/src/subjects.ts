@@ -353,15 +353,14 @@ export const subjects: Subject[] = [
     value: ({ each }, { people }, beside) =>
       beside && beside.size >= 300 && people < 300
         ? undefined
-        : each?.status === "estimated"
-          ? guessed(each.value)
-          : each?.value,
+        : each?.value,
     did: (v) => `spent ${dollars(v)} on each student`,
     short: (v) => "spent " + dollars(v),
     when: (y) => "In " + y,
     more: ["more", "less"],
     careful:
-      "This is day-to-day spending. Buildings and debt are left out. Pay and living costs differ from one region to the next.",
+      // The mark in the file means any part, and for most districts that is under a tenth.
+      "This is day-to-day spending. Buildings and debt are left out. Pay and living costs differ from one region to the next. The Census Bureau fills in part of some districts’ numbers itself.",
     size: "students",
     strange: half,
   },

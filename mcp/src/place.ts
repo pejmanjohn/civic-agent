@@ -523,7 +523,7 @@ function answers(report: Report, record: string | undefined, query = "") {
   const fact = exact ?? facts.at(0);
   // What the Census Bureau filled in describes places like this one, so it is never the answer about this one.
   const counted = national.filter(
-    (f) => !(f.status === "estimated" && /^us\/(?:spending|services)-/.test(f.measure_id)),
+    (f) => !(f.status === "estimated" && /^us\/(?:spending-governments|services-)/.test(f.measure_id)),
   );
   return { exact, fact, number: counted.at(0), any: !!fact || national.length > 0 };
 }
