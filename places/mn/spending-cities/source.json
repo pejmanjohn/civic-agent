@@ -1,0 +1,68 @@
+{
+  "title": "What Minnesota cities took in, spent and owed",
+  "publisher": "Minnesota Office of the State Auditor",
+  "url": "https://www.osa.state.mn.us/reports-data-analysis/local-government/cities/",
+  "records": [
+    "spending"
+  ],
+  "covers": "2023 revenue, spending and year-end long-term debt for 851 Minnesota cities, as each reported to the State Auditor. Revenue and spending are kept apart by cash or accrual accounts.",
+  "leaves_out": "Revenue and spending of water, power, liquor and other city businesses. Pay and staff. 2022 and earlier. Boy River, Fertile, Gilbert and Trosky missed the deadline. Sargeant and Wilton revenue: the report and data file differ.",
+  "updates": "every year",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "12-31",
+  "measures": {
+    "revenue_cash": {
+      "record": "spending",
+      "label": "Revenue, cash accounts",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Taken in by the city's main funds: taxes, state aid, fees and more. Not borrowing, transfers or city businesses like water and power. Cash books; don't compare with accrual.",
+      "topic": "general"
+    },
+    "revenue_accrual": {
+      "record": "spending",
+      "label": "Revenue, accrual accounts",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Taken in by the city's main funds: taxes, state aid, fees and more. Not borrowing, transfers or city businesses like water and power. Accrual books; don't compare with cash.",
+      "topic": "general"
+    },
+    "spending_cash": {
+      "record": "spending",
+      "label": "Spending, cash accounts",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Spent by the city's main funds, with building and debt payments. Not transfers or city businesses like water and power. Cash books; don't compare with accrual.",
+      "topic": "general"
+    },
+    "spending_accrual": {
+      "record": "spending",
+      "label": "Spending, accrual accounts",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Spent by the city's main funds, with building and debt payments. Not transfers or city businesses like water and power. Accrual books; don't compare with cash.",
+      "topic": "general"
+    },
+    "bonds": {
+      "record": "spending",
+      "label": "Bonds owed at the end of the year",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "All bonds not yet paid off, including bonds for city businesses such as water and sewer.",
+      "topic": "general"
+    },
+    "other_debt": {
+      "record": "spending",
+      "label": "Other long-term debt at year end",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Long-term debt other than bonds, such as leases, installment purchases and notes.",
+      "topic": "general"
+    }
+  },
+  "headline": {
+    "asks": "What did Minneapolis spend and owe in 2023?",
+    "answers": "Its main funds spent $1.2 billion, and it owed $744 million in bonds. Spending by city utilities isn't counted."
+  }
+}
