@@ -1,0 +1,100 @@
+[
+ {
+  "place": "ok/schools/balko",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $861.21 deduction the state calls a 2025 excess cost penalty."
+ },
+ {
+  "place": "ok/schools/grove-public-schools",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $38,607.62 deduction the state calls an administrative cost penalty for the 2026 fiscal year."
+ },
+ {
+  "place": "ok/schools/ninnekah",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $51,298.21 deduction the state calls a 2025 maintenance of effort penalty."
+ },
+ {
+  "place": "ok/schools/alex",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "The formula gave $42,539.20. A $67,539.15 deduction, called a 2025 excess cost penalty, was larger, so the sheet prints zero."
+ },
+ {
+  "place": "ok/schools/olustee-eldorado",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $9,998.39 deduction the state calls an administrative cost penalty for the 2026 fiscal year."
+ },
+ {
+  "place": "ok/schools/dover",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $68,735.20 deduction the state calls a 150% penalty, for revenue per student above 150% of the state average."
+ },
+ {
+  "place": "ok/schools/kingfisher",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $28,011.40 deduction the state calls a 2025 excess cost penalty."
+ },
+ {
+  "place": "ok/schools/glover",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $13,923.06 deduction. The sheet does not say what it is for."
+ },
+ {
+  "place": "ok/schools/billings",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "The formula gave $5,945.20. The sheet shows $16,151.85 in penalties and a $10,737.00 adjustment for aid already paid."
+ },
+ {
+  "place": "ok/schools/western-heights",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $3,998.47 deduction the state calls a 2025 excess cost penalty."
+ },
+ {
+  "place": "ok/schools/shidler",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $3,234.47 deduction the state calls a 2025 maintenance of effort penalty."
+ },
+ {
+  "place": "ok/schools/foyil",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "After a $7,562.12 deduction the state calls a 2025 maintenance of effort penalty."
+ },
+ {
+  "place": "ok/schools/straight",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "Includes a $30,905.37 supplement. The formula alone gave $10,925.14."
+ },
+ {
+  "place": "ok",
+  "measure": "state_aid",
+  "period": "FY2027",
+  "kind": "other",
+  "note": "Includes 34 charter schools that have their own sheets, so the 505 districts here add up to less than this."
+ }
+]
