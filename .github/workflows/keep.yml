@@ -2,9 +2,11 @@ name: Keep everything up to date
 on:
   schedule:
     - cron: "3-59/10 * * * *"
+  # Once for each record, when its check is done. GitHub drops a run that waits when another one comes, shows it as cancelled, and may mail the person whose
+  # record started it. What nobody waits for, such as extract.py let go on by the owner, is seen by the clock.
   workflow_run:
-    workflows: [Check a contribution, Run what a change brings, Read a record by lot, Publish]
-    types: [requested, completed]
+    workflows: [Check a contribution, Read a record by lot, Publish]
+    types: [completed]
   workflow_dispatch:
 
 permissions: {}

@@ -281,6 +281,7 @@ class Day:
         return [mock.patch.multiple(branch, fetch=fetch, files=files, save=save, listed=lambda folder: list(self.files[self.where[str(folder)]]), tip=lambda name: str(len(self.files[name].get("orders.jsonl", "")))),
                 mock.patch.multiple(graph, ask=self.hub.ask), mock.patch.object(auto, "time", clock), mock.patch.object(ledger, "now", lambda: self.at),
                 mock.patch.object(source, "folders", lambda under="": folders), mock.patch.multiple(live, tally=lambda some: {"wa": 1}, fixed=lambda some, at: []),
+                mock.patch.object(keep.download, "fetch", side_effect=keep.download.CouldNotOpen("nobody asks the real website")),
                 mock.patch.object(published, "message", lambda sent, people: "On the map"), mock.patch.dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_ID="77"),
                 mock.patch("builtins.print"), *(mock.patch.object(m, "api", self.hub.api) for m in (report, keep, today, auto)), *(mock.patch("merge." + n, v) for n, v in (("api", self.hub.api), ("time", clock)))]
 

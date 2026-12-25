@@ -286,6 +286,42 @@ class Walk(World):
         held.SEEN.write_text("[]")
         self.assertFalse(held.still())
 
+    def test_the_owner_publishes_from_their_own_computer(self):
+        """No workflow published, so nobody wrote it down. The website itself shows what is on."""
+        hub = self.hub
+        hub.pull(7, self.folder())
+        hub.pull(9, {"places/id/nampa/budget/source.json": json.dumps(self.meta)}, person("other", 9))
+        self.checked(7)
+        self.assertEqual(hub.labels(7), {"ready", "waiting for a reader"})
+        for n in (7, 9):
+            hub.later(minutes=1)
+            hub.api(f"pulls/{n}/merge", "PUT", {"sha": hub.pulls[n]["head"]["sha"], "commit_title": "x"})
+        said = len(hub.comments[7])
+        made = self.keep()
+        # Merged before anybody read it. The labels that asked for something come off, and nobody is thanked too early.
+        self.assertEqual((hub.labels(7), len(hub.comments[7]), made["new"][0]["steps"]["on"]), (set(), said, None))
+        hub.later(minutes=10)
+        self.web[f"https://civic.sh/{BOISE}"] = b"<html>Boise</html>"
+        with mock.patch("builtins.print") as printed:
+            made = self.keep()
+        self.assertIn("0 open, 0 went in, 0 reports, 0 handed out to read, 0 read again, 1 comments written, 0 still to write, 1 not on the site yet", printed.call_args.args[0])
+        self.assertIn("**Boise, Idaho is on the map.**", hub.last(7))
+        self.assertEqual((hub.labels(7), {n["id"]: bool(n["steps"]["on"]) for n in made["new"]}), ({"on the map"}, {BOISE: True, "id/nampa/budget": False}))
+        # It asks the website at most every ten minutes, and a change to an old record counts once something newer is there.
+        hub.pull(10, {f"places/{BOISE}/notes.json": "[]"}, person("fixer", 10), update=True)
+        hub.later(minutes=1)
+        hub.api("pulls/10/merge", "PUT", {"sha": hub.pulls[10]["head"]["sha"], "commit_title": "x"})
+        with mock.patch.object(keep.download, "fetch", side_effect=AssertionError("too soon")):
+            self.keep()
+        hub.pull(11, {"places/id/moscow/budget/source.json": json.dumps(self.meta)}, person("late", 11))
+        hub.later(minutes=1)
+        hub.api("pulls/11/merge", "PUT", {"sha": hub.pulls[11]["head"]["sha"], "commit_title": "x"})
+        hub.later(minutes=10)
+        self.web["https://civic.sh/id/moscow/budget"] = b"<html>Moscow</html>"
+        self.keep()
+        self.assertIn("is up to date", hub.last(10))
+        self.assertNotIn(9, hub.comments)
+
     def test_everybody_who_went_on_together_hears_once(self):
         hub = self.hub
         towns = ("nampa", "caldwell", "lewiston", "moscow", "pocatello")
