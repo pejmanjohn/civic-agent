@@ -163,7 +163,12 @@ function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined,
   if (!got) return;
   const mine = Object.fromEntries(Object.entries(s.series(year)).map(([k, one]) => [k, got[slot(one)]]));
   if (Object.values(mine).some((row) => row?.status === "likely_error")) return doubted;
-  return s.value(mine, { kind: place.kind, people: place.size, state: place.state }, beside);
+  const shown = year.startsWith("FY") ? year.slice(2) : year;
+  return s.value(
+    mine,
+    { kind: place.kind, people: place.size, state: place.state, name: place.name, year: shown },
+    beside,
+  );
 }
 
 const fields = "p.pk,p.id,p.name,p.kind,p.state,p.lat,p.lon";
@@ -436,8 +441,8 @@ export async function beside(env: Databases, place: One, question: string, wants
       what: "Schools",
       why:
         place.kind === "school"
-          ? `Nobody has counted the students of ${place.name} this year, so we can't tell which districts are its size.`
-          : `${place.name} doesn't run schools itself. Its school district does. Ask about that by name.`,
+          ? `We have no count of the students of ${place.name} for this year, so we can’t tell which districts are its size.`
+          : `We have no count of students for ${place.name} itself. Ask about its school district by name.`,
     });
   const groups = await Promise.all([
     others.length ? standings(db, place, others, wants, asked.length > 0) : undefined,
@@ -597,6 +602,9 @@ export async function justThis(env: Databases, place: One, question: string, bri
     }
   for (const [y, value] of values)
     if (isWhy(value) && value.value) return `${line(s, home, value.value, y)} ${value.why}`;
+  // Better to say that the file has a hole than to give the next number that looks alike.
+  const gap = values.find(([, value]) => isWhy(value))?.[1];
+  if (isWhy(gap)) return gap.why;
 }
 
 /** Two or three places share the name somebody gave, and each has the number. Then the number for each says more than

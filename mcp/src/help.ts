@@ -3,7 +3,7 @@ import { publicBase } from "./config";
 import type { Databases } from "./data";
 import { ask, enough, asked, type Miss } from "./live";
 import { missing, open, spot, statewide, titled, type Spot } from "./next";
-import { askFor, listed, nameOf } from "./wanted";
+import { aboutLists, askFor, listed, nameOf } from "./wanted";
 
 /** The request a tool is answering. The address only meets Cloudflare's limiter. */
 export type Visit = {
@@ -77,22 +77,24 @@ async function holder(env: Databases, place: Spot, record: string, page: string,
     if (county.website) return `${county.name} certifies the results: ${county.website}.`;
   }
   const site = place.website && !/directo/i.test(place.website) ? place.website : "";
-  const does =
-    {
-      city: "The city",
-      town: "The town",
-      county: "The county",
-      school: "The district",
-      state: "The state",
-      tribe: "The nation",
-    }[place.kind] ?? "It";
-  if (page)
-    return `${does} may have it here, on a page a machine found: ${page}.${site ? ` Its own site is ${site}.` : ""}`;
+  const own = site ? `Its own site is ${site}.` : "";
   const board =
     about === "mayor" && place.kind === "county"
       ? " Most counties are led by an elected board, not a mayor."
       : "";
-  return (site ? `${does} does. Its own site is ${site}.` : `${does} does.`) + board;
+  // Many states keep one kind of record for every place in them. Audits are at the state auditor, not at city hall.
+  const [list, { covers }] = await Promise.all([listed(env.ASSETS, place.state), aboutLists(env.ASSETS)]);
+  const wide =
+    place.id !== place.state &&
+    list.find(
+      (i) => i.record === record && i.kind !== "check" && i.where && covers[i.id]?.includes(place.kind),
+    );
+  if (wide)
+    return `${place.stateName} has one address for the whole state: ${wide.where}.${own ? " " + own : ""}${board}`;
+  if (page) return `A machine found this page, and nobody has opened it yet: ${page}. ${own}`.trim();
+  if (record === "audits" && place.id !== place.state)
+    return `Places that spend a lot of federal money file their audit with the Federal Audit Clearinghouse: https://www.fac.gov. ${own}`.trim();
+  return (own || "We don’t know its official site either.") + board;
 }
 /** A city in two counties is mostly in the one with more people. */
 const biggest = (db: D1Database, counties: string) =>

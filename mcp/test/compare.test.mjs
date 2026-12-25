@@ -48,7 +48,10 @@ test("one call says where a place stands among places like it", async () => {
     first.closest_in_size.every((p) => /, /.test(p.name) && p.size > me.size / 2 && p.size < me.size * 2),
   );
   assert.match(first.left_out, /mostly filled in/);
-  assert.match(first.left_out, /little or none of their own/);
+  assert.match(
+    first.left_out,
+    /with no police spending in the file|with very little police spending in the file/,
+  );
 });
 test("the state's own places come first when thirty of them have the number", async () => {
   // Under four hundred in all, so that none is cut off for being too far from its size.
@@ -85,7 +88,7 @@ test("what can't be compared is said, with the reason", async () => {
       "SELECT id FROM places WHERE kind='city' AND active=1 AND pk%10=0 AND pk%50<>1 AND population>5000 LIMIT 1",
     )
     .get().id;
-  assert.match(await why(none, "police"), /little or no spending of its own on police/);
+  assert.match(await why(none, "police"), /file says \$0 on police for Sitka in 2022, and we don’t know why/);
   const guessed = us
     .prepare(
       "SELECT id FROM places WHERE kind='city' AND active=1 AND pk%50=1 AND pk%10<>0 AND population>5000 LIMIT 1",
