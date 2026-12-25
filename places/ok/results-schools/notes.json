@@ -1,0 +1,10 @@
+[
+ {"place": "ok", "measure": "graduation", "category": "", "period": "2022-23", "kind": "other", "note": "For the class of 2023, this file says 81.1%. The education department’s 2025 report card release says 81.3%."},
+ {"place": "ok/schools/boise-city", "measure": "graduation", "category": "", "period": "2022-23", "kind": "as_filed", "note": "The state’s file says 100.0% here and 69.6% for the class before. It does not say how many students were in either class."},
+ {"place": "ok/schools/braggs", "measure": "graduation", "category": "", "period": "2022-23", "kind": "as_filed", "note": "The state’s file says 37.5% here and 72.7% for the class before. It does not say how many students were in either class."},
+ {"place": "ok/schools/canute", "measure": "graduation", "category": "", "period": "2022-23", "kind": "as_filed", "note": "The state’s file says 54.8% here and 93.9% for the class before. It does not say how many students were in either class."},
+ {"place": "ok/schools/davis", "measure": "graduation", "category": "", "period": "2022-23", "kind": "as_filed", "note": "The state’s file says 6.5% here and 88.1% for the class before. It does not say how many students were in either class."},
+ {"place": "ok/schools/geary", "measure": "graduation", "category": "", "period": "2022-23", "kind": "as_filed", "note": "The state’s file says 100.0% here and 68.4% for the class before. It does not say how many students were in either class."},
+ {"place": "ok/schools/milburn", "measure": "graduation", "category": "", "period": "2022-23", "kind": "as_filed", "note": "The state’s file says 42.9% here and 93.3% for the class before. It does not say how many students were in either class."},
+ {"place": "ok/schools/talihina", "measure": "graduation", "category": "", "period": "2022-23", "kind": "as_filed", "note": "The state’s file says 55.0% here and 91.7% for the class before. It does not say how many students were in either class."}
+]

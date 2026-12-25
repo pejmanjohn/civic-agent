@@ -1,0 +1,52 @@
+{
+  "title": "Revenue and spending reported by Rhode Island cities, towns and school districts",
+  "headline": {
+    "asks": "What do Rhode Island's cities and towns spend the most on?",
+    "answers": "Schools, nearly everywhere. Warwick gave them $138 million of the $308 million it spent in 2024. Barrington gave $51 million of $80 million."
+  },
+  "publisher": "Rhode Island Division of Municipal Finance",
+  "url": "https://municipalfinance.ri.gov/municipal-transparency/mtp-docs-data/all-data",
+  "records": [
+    "spending"
+  ],
+  "covers": "What Rhode Island's cities, towns and school districts took in and spent on the services the state asks them to report. 12 cities and towns for 2016, 22 for 2017, and all 39 from 2018 to 2023, except Charlestown in 2019. 34 for 2024.",
+  "leaves_out": "Separate fire and water districts, some projects, and Central Falls schools. 2024 for East Providence, Little Compton, Tiverton and Woonsocket. Charlestown in 2019, which conflicts with its audit. South Kingstown in 2024, because the file lists every line twice.",
+  "updates": "The state adds audited reports in batches. Check the date on the combined file.",
+  "next": "2027-03-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "spent": {
+      "record": "spending",
+      "label": "Spending by the city or town",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Audited spending on the services the state asks every place to report. It includes money given to schools and debt payments, so don't add it to school spending.",
+      "topic": "general"
+    },
+    "received": {
+      "record": "spending",
+      "label": "City or town revenue",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Reported taxes, fees and aid. This excludes borrowing and transfers listed as financing.",
+      "topic": "general"
+    },
+    "school_spent": {
+      "record": "spending",
+      "label": "Spending by the public school district",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Spending reported for schools, excluding state teacher pension contributions. Local school figures appear with the municipality. Four regional districts have separate pages.",
+      "topic": "schools"
+    },
+    "school_received": {
+      "record": "spending",
+      "label": "School district revenue",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Reported school revenue includes aid, fees and local funding. Money from cities and towns also appears in their spending.",
+      "topic": "schools"
+    }
+  }
+}
