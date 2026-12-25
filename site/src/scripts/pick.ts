@@ -39,11 +39,12 @@ if (/^#[a-z]+$/.test(location.hash) && !document.getElementById(location.hash.sl
 addEventListener('hashchange', arrive);
 
 const place = location.pathname.slice(1).replace(/\/$/, ''), ago = (since: string) => { const m = Math.max(1, Math.round((Date.now() - Date.parse(since)) / 6e4)); return m < 60 ? `${m} ${m === 1 ? 'minute' : 'minutes'} ago` : m < 2880 ? `${Math.round(m / 60)} ${Math.round(m / 60) === 1 ? 'hour' : 'hours'} ago` : `${Math.round(m / 1440)} days ago`; };
-const STEP: Record<string, (since: string) => string> = { held: (t) => `Picked up ${ago(t)}`, sent: (t) => `Sent in ${ago(t)}`, checked: () => 'Waiting for a reader', ready: () => 'Coming on soon' };
+const STEP: Record<string, (who: string, since: string) => string> = { held: (w, t) => `${w} is adding it, ${ago(t)}`, sent: (w, t) => `${w} sent it in ${ago(t)}`, checked: () => 'Waiting for a reader', ready: () => 'Coming on soon' };
 if (all.length && place && !place.startsWith('_')) fetch('/live.json').then((r) => (r.ok ? (r.json() as Promise<Live>) : undefined)).then((live) => {
   for (const n of live?.now ?? []) {
-    const st = n.place === place && STEP[n.step] ? all.find((b) => b.dataset.rec === n.record)?.querySelector('.st') : undefined;
-    if (st) st.replaceChildren(Object.assign(document.createElement('u'), { textContent: STEP[n.step](n.since) }));
+    const b = n.place === place && STEP[n.step] ? all.find((x) => x.dataset.rec === n.record) : undefined;
+    b?.classList.add('busy');
+    b?.querySelector('.st')!.replaceChildren(Object.assign(document.createElement('span'), { textContent: STEP[n.step](n.by ? `@${n.by}` : 'Someone', n.since) }));
   }
   /* The name of who added a record, when its page was built before the name was known. */
   for (const n of live?.new ?? []) {

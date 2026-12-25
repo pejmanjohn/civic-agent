@@ -7,6 +7,7 @@ import { miles } from './geo.ts';
 import { home, stateMap, type StateMap } from './map.ts';
 import type { Card, Kind, RecordId, Said } from './types.ts';
 import { holds, NOWHERE, PLAIN, type Near } from './view.ts';
+import { handsOf } from './credits.ts';
 import { examples } from './examples.ts';
 import { elsewhere, source, web } from './sources.ts';
 import { num } from './words.ts';
@@ -136,5 +137,5 @@ function make(state: string): Near {
       places[tail] = n.id;
     }
   }
-  return { map: { width: map.width, height: map.height, cone: map.cone }, places, homes, said, peers: peersOf(state), files: filesOf(state), examples: examples() };
+  return { map: { width: map.width, height: map.height, cone: map.cone }, places, homes, said, peers: peersOf(state), files: filesOf(state), hands: handsOf(state), examples: examples() };
 }

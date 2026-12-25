@@ -3,7 +3,7 @@
 import { elsewhere, exact, github, reach, said, source, web, yearly } from '../country/sources.ts';
 import { rows } from '../country/db.ts';
 import Proof from '../components/country/Proof.astro';
-import { headlineOf, split, yearOf } from '../country/news.ts';
+import { headlineOf, printed, split, yearOf } from '../country/news.ts';
 import { record } from '../country/records.ts';
 import type { RecordId } from '../country/types.ts';
 import { called, day, inWords, num } from '../country/words.ts';
@@ -62,6 +62,7 @@ const notes = s.notes.filter((n) => n.note).slice(0, 12);
   {tables.map(({ m, key, periods, names, at }) => { const last = periods.at(-1)!, before = periods.at(-2), all = at('', last), value = (n: string, p: string) => { const f = at(n, p); return f && Number(f.value); }, u = scaled(names.flatMap((n) => value(n, last) ?? []), m.unit); return <section class="wrap cut">
     <h2 class="qa l"><span class="q">{m.label}{alone && all && ':'}</span> {alone && all && <span class="a"><span class="n">{said(Number(all.value), m.unit)}</span>{wordy(m.label, last)}.</span>}</h2>
     <p class="dek">{m.definition}</p>
+    {alone && all && printed(s, key, '', '') && <p class="known" set:html={printed(s, key, '', '')} />}
     {alone && before && names.length > 1 ? <>
       <table class="numbers brief-rows">
         <thead><tr><th scope="col">What for</th><th scope="col" class="sp"><span class="sr">All years</span></th><th scope="col">{yearOf(last, meta.year_ends)}{u.word && <span class="note">{u.word}</span>}</th><th scope="col">Since {yearOf(before, meta.year_ends)}{u.word && <span class="note">{u.word}</span>}</th></tr></thead>
