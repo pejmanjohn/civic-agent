@@ -1,0 +1,32 @@
+name: Let records go in by themselves
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  # Does nothing until the owner writes `auto on` on "Today". It stops between two records when the owner writes anything there.
+  auto:
+    name: Merge what is on lists A and B
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    concurrency:
+      group: merge
+      queue: max
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I .github/ci/auto.py
+        env:
+          CIVIC_OFFLINE: "1"
+          GH_TOKEN: ${{ github.token }}

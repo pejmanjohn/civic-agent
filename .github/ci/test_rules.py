@@ -9,15 +9,15 @@ from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-from pretend import BOISE, GitHub, World, git, person
+from pretend import BOISE, NEIGHBOR, World, git, person
+import auto
 import branch
 import changed
 import contribution
 import extract
 import graph
+import keep
 import ledger
-import live
-import merge
 import proposed
 import read
 import report
@@ -27,13 +27,17 @@ import weekly
 from engine import source
 
 FILES = {p.name: p.read_text() for p in sorted((Path(__file__).parents[1] / "workflows").glob("*.y*ml"))}
-FACTS = {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov"}
+FACTS = {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov", "by": ""}
 
 
-def pull(number, name=BOISE, labels=("ready",), author=None, facts=None, new=True, files=None, draft=False, touched="2026-12-26T08:00:00Z", merged="", sent="2026-12-26T07:00:00Z", talk=True):
+def pull(number, name=BOISE, result="ready", author=None, facts=None, new=True, files=None, draft=False, touched="2026-12-26T08:00:00Z", reads=(), passed=True):
     sha = f"{number:040x}"
-    return graph.Pull(number, f"p{author or number}", author or number, name, new, tuple(files or (f"places/{name}/source.json",)), sha, draft, frozenset(labels), sent, touched, merged, "d" * 40,
-                      {"sha": sha, "source": name, **FACTS, **(facts or {})} if talk else {}, "", "")
+    return graph.Pull(number, f"p{author or number}", author or number, name, new, tuple(files or (f"places/{name}/source.json",)), sha, draft, frozenset(), "2026-12-26T07:00:00Z", touched, f"PR_{number}",
+                      pushed="2026-12-26T07:00:00Z", facts={"sha": sha, "source": name, **FACTS, **(facts or {})} if passed else {}, result=result, reads=tuple(reads))
+
+
+def said(reader=5, verdict="agrees", known=True, **more):
+    return {"reader": f"r{reader}", "reader_id": reader, "author_id": 1, "read": "2026-12-26T08:00:00Z", "verdict": verdict, "known": known, "words_count": True, "tree": "c" * 40, **more}
 
 
 class Files(unittest.TestCase):
@@ -46,13 +50,13 @@ class Files(unittest.TestCase):
             kept = re.findall(r"(?s)actions/upload-artifact@.*?path: (\S+).*?retention-days: (\d+)", text)
             self.assertEqual(text.count("upload-artifact@"), len(kept), f"{name}: every stored file says how long it stays.")
             for path, days in kept:
-                self.assertRegex(path, r"^(report|verdict|\$\{\{ runner\.temp \}\}/weekly)\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
+                self.assertRegex(path, r"^(report|read|\$\{\{ runner\.temp \}\}/weekly)\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
                 self.assertLessEqual(int(days), 15)
 
     def test_every_script_starts_the_way_its_workflow_starts_it(self):
         """With -I, Python doesn't look beside the script or in this folder, so each one has to say where its neighbors are."""
         used = sorted({(flag, name) for text in FILES.values() for flag, name in re.findall(r"python3 (-I )?(?:trusted/)?\.github/ci/(\w+\.py)", text)})
-        self.assertGreater(len(used), 9)
+        self.assertGreater(len(used), 11)
         started = [(name, subprocess.Popen([sys.executable, *flag.split(), "-c", f"import runpy; runpy.run_path('.github/ci/{name}', run_name='only imported')" if flag else
                                             f"import sys; sys.path.insert(0, '.github/ci'); import {name[:-3]}"], stderr=subprocess.PIPE, text=True)) for flag, name in used]
         for name, process in started:
@@ -64,28 +68,30 @@ class Files(unittest.TestCase):
                 self.assertRegex(used, r"^actions/[a-z-]+@[0-9a-f]{40}$", name)
 
     def test_a_job_that_can_write_runs_only_our_code_from_main(self):
-        self.assertEqual([n for n, t in FILES.items() if re.search(r"(?m)^  pull_request_target:", t)], ["check.yml", "report.yml"])
+        # The one file that may use the event GitHub blocks until the owner allows it. The landing doesn't use it yet.
+        self.assertLessEqual({n for n, t in FILES.items() if re.search(r"(?m)^  pull_request_target:", t)}, {"check.yml"})
+        self.assertEqual({n for n, t in FILES.items() if re.search(r"(?m)^  pull_request:", t)}, {"check.yml", "code.yml"})
         for name, text in FILES.items():
             self.assertNotIn("allow-unsafe-pr-checkout", text)
             self.assertEqual(text.count("actions/checkout@"), text.count("persist-credentials: false"), name)
             head = re.search(r"(?ms)^permissions:(.*?)^\S", text)[1].strip()
             self.assertIn(head, ("{}", "contents: read"), f"{name}: every right to write is given to one job.")
             if name != "code.yml":
-                self.assertEqual(text.count("actions/checkout@"), len(re.findall(r"ref: (?:main|\$\{\{ needs\.release\.outputs\.revision \}\})$", text, re.M)), name)
-                self.assertFalse(re.search(r"(?m)^  pull_request:", text), name)
+                landing = text.count("path: itself")          # Only in the pull request that brings all this.
+                self.assertEqual(text.count("actions/checkout@") - landing, len(re.findall(r"ref: (?:main|\$\{\{ needs\.release\.outputs\.revision \}\})$", text, re.M)), name)
         self.assertNotRegex(FILES["code.yml"], r"secrets\.|github\.token|: write")
         self.assertNotRegex(FILES["check.yml"], r"secrets\.|github\.token|GH_TOKEN|: write")
         self.assertEqual([n for n, t in FILES.items() if "secrets." in t], ["publish.yml"])
         for name in ("read.yml", "weekly.yml"):          # Whoever opens a stranger's document holds no token.
-            job = re.search(r"(?ms)^  (?:judge|review):\n(.*?)(?=^  \w+:\n|\Z)", FILES[name])[1]
+            job = re.search(r"(?ms)^  (?:read|review):\n(.*?)(?=^  \w+:\n|\Z)", FILES[name])[1]
             self.assertIn("contents: read", job)
             self.assertNotRegex(job, r"GH_TOKEN|: write")
 
     def test_no_words_of_a_stranger_reach_an_expression(self):
-        fine = re.compile(r"(needs|steps|runner)\.[\w.-]+|secrets\.CLOUDFLARE_API_TOKEN|github\.(token|event\.number|run_attempt|event\.workflow_run\.head_repository\.id|event\.pull_request\.head\.repo\.id)")
+        fine = re.compile(r"(needs|steps|runner)\.[\w.-]+|secrets\.CLOUDFLARE_API_TOKEN|github\.(token|event_name|run_attempt|event\.number)")
         for name, text in FILES.items():
             for expression in re.findall(r"\$\{\{(.*?)\}\}", text):
-                for part in re.findall(r"[a-z_]+(?:\.[\w-]+)+", expression):
+                for part in re.findall(r"[a-z_]+(?:\.[\w-]+)+", re.sub("'[^']*'", "", expression)):
                     self.assertTrue(fine.fullmatch(part), f"{name}: {part}")
             for words in ("comment.body", "issue.title", "issue.body", "pull_request.title", "pull_request.body", "head.ref", "head_branch", "head_ref"):
                 self.assertNotIn(words, text, name)
@@ -95,10 +101,51 @@ class Files(unittest.TestCase):
         self.assertEqual(names.count("checks"), 1)
         self.assertRegex(FILES["check.yml"], r"(?m)^  checks:\n    runs-on")
 
-    def test_reads_never_wait_in_a_line_that_drops_people(self):
+    def test_the_names_main_requires_are_always_reported(self):
+        """GitHub leaves a required check "Pending", and the merge blocked, when a filter kept its workflow from starting. A job that a condition skips counts as passed.
+        So none of these three files may have a filter, and `checks` itself no condition."""
+        for name, jobs in (("check.yml", ["checks"]), ("code.yml", ["Data, answers and website", "MCP with sample data"])):
+            text = FILES[name]
+            self.assertNotRegex(text, r"(?m)^    (paths|paths-ignore|branches-ignore):", name)
+            for job in jobs:
+                self.assertEqual(len(re.findall(rf"(?m)^  {job}:$|^    name: {job}$", text)), 1, job)
+        self.assertNotRegex(re.search(r"(?ms)^  checks:\n(.*?)    steps:", FILES["check.yml"])[1], r"(?m)^    if:|needs:")
+        # When the job that decides what to run breaks, the others fail. Skipped, they would count as passed.
+        self.assertEqual(FILES["code.yml"].count("needs.plan.result != 'success' ||"), 4)
+        self.assertEqual(FILES["code.yml"].count("- if: needs.plan.result != 'success'\n        run: exit 1"), 4)
+
+    def test_without_the_token_a_publish_ends_green(self):
+        text = FILES["publish.yml"]
+        self.assertIn("::notice::Nothing was published, because CLOUDFLARE_API_TOKEN isn't there yet", text)
+        ready = re.search(r"(?ms)^  ready:\n(.*?)^  \w+:\n|\Z", text)[1]
+        script = re.search(r"(?ms)run: \|\n(.*?)(?:^\n|\Z)", ready)[1].partition("\n  #")[0]
+        with tempfile.NamedTemporaryFile("r") as output:
+            for token, said, there in (("", "::notice::", ""), ("x", "", "there=yes\n")):
+                open(output.name, "w").close()
+                done = subprocess.run(["bash", "-e", "-c", script], env={"CLOUDFLARE_API_TOKEN": token, "GITHUB_OUTPUT": output.name}, capture_output=True, text=True)
+                self.assertEqual((done.returncode, done.stdout[:10], open(output.name).read()), (0, said, there))
+        self.assertIn("if: needs.ready.outputs.token == 'yes'", text)
+        self.assertNotIn("exit 1", text)
+
+    def test_no_run_is_dropped_that_somebody_waits_for(self):
         self.assertNotIn("concurrency:", FILES["read.yml"])
-        for name in ("merge.yml", "report.yml"):
-            self.assertIn("queue: max", FILES[name])
+        for name in ("merge.yml", "auto.yml"):
+            self.assertRegex(FILES[name], r"group: merge\n +queue: max")
+        # Stopping may never wait for what it has to stop.
+        self.assertNotIn("concurrency", FILES["merge.yml"][FILES["merge.yml"].index("  hear:"):FILES["merge.yml"].index("  merge:\n    name")])
+
+    def test_only_one_job_answers_and_writes_live_json(self):
+        writers = {n for n, t in FILES.items() if "issues: write" in t}
+        self.assertEqual(writers, {"keep.yml", "merge.yml", "auto.yml", "today.yml"})
+
+    def test_nobody_is_asked_to_validate(self):
+        """Agents read. The words for it are "read again by a second agent"."""
+        here = Path(__file__).parent
+        texts = {p.name: p.read_text() for p in [*here.glob("*.py"), here.parents[1] / "docs/owner.md"] if not p.name.startswith(("test_", "pretend"))} | FILES
+        for name, text in texts.items():
+            for words in ("by hand", "a person read", "somebody read", "someone read", "somebody picked by lot", "their own eyes", "by_hand", "person reads", "second person", "human", "read by a person", "validate it"):
+                found = [l for l in text.splitlines() if words in l.lower() and "by the clock or by hand" not in l]
+                self.assertEqual(found, [], f"{name}: {words}")
 
     def test_what_a_change_to_the_code_runs(self):
         need = lambda *names: {k for k, yes in changed.needs(names).items() if yes}
@@ -106,6 +153,8 @@ class Files(unittest.TestCase):
         self.assertEqual(need("engine/check.py"), {"engine", "pages", "mcp"})
         self.assertEqual(need(".github/ci/read.py"), {"ci"})
         self.assertEqual(need("places/wa/stories/x/data.json"), {"pages"})
+        self.assertEqual(need("places/id/boise/budget/source.json"), set())
+        self.assertNotIn("extract", need("places/id/boise/budget/extract.py", "engine/check.py"))
 
 
 class Data(World):
@@ -146,11 +195,29 @@ class Data(World):
         def slow(folder):
             if not first:                 # Somebody else pushes while this one is thinking.
                 first.append(1)
-                branch.add("ledger", "faster", lambda f: ledger.write(f, "draws.jsonl", {"draw": "a"}))
-            ledger.write(folder, "draws.jsonl", {"draw": "b"})
+                branch.add("ledger", "faster", lambda f: ledger.write(f, "draws/2026-12-26.jsonl", {"draw": "a"}))
+            ledger.write(folder, "draws/2026-12-26.jsonl", {"draw": "b"})
         branch.add("ledger", "slower", slow)
-        self.assertEqual([d["draw"] for d in ledger.newest()["draws"]], ["a", "b"])
+        self.assertEqual([d["draw"] for d in self.book()["draws"]], ["a", "b"])
         self.assertEqual(git(self.hub.remote, "rev-list", "--count", "ledger"), "3")
+
+    def test_the_ledger_reads_only_what_it_needs(self):
+        def fill(folder):
+            for n in range(40):
+                ledger.write(folder, ledger.file_of(f"id/t{n}/budget"), {"read": "x", "n": n})
+            ledger.write(folder, "draws/2026-10-01.jsonl", {"draw": "old"})
+            ledger.write(folder, "draws/2026-12-25.jsonl", {"draw": "new"}, {"done": "new"})
+        branch.add("ledger", "x", fill)
+        folder = self.home / "book"
+        folder.mkdir()
+        book = ledger.load(branch.fetch("ledger", folder), self.hub.at)
+        self.assertEqual(([d["draw"] for d in book["draws"]], [d["done"] for d in book["done"]]), (["new"], ["new"]))
+        self.assertEqual([p.name for p in folder.glob("*/*") if ".git" not in p.parts and p.parent.name != ".git"], ["2026-12-25.jsonl"])
+        self.assertEqual(ledger.reads_of(folder, "id/t7/budget"), [{"read": "x", "n": 7}])
+        # What wasn't read is still there after a write.
+        ledger.write(folder, "auto.jsonl", {"x": 1})
+        self.assertTrue(branch.save("ledger", folder, "y"))
+        self.assertEqual(len(git(self.hub.remote, "ls-tree", "-r", "--name-only", "ledger").splitlines()), 43)
 
     def test_the_live_branch_keeps_one_commit(self):
         for n in range(3):
@@ -177,8 +244,8 @@ class Lot(unittest.TestCase):
         given = self.AT - timedelta(days=days)
         return {"draw": f"d{days}", "reader_id": 200, "given": ledger.stamp(given), "until": ledger.stamp(given + timedelta(hours=48)), "source": BOISE, "tree": "c" * 40, **more}
 
-    def book(self, *draws, reads=()):
-        return {"draws": list(draws), "reads": list(reads), "holds": []}
+    def book(self, *draws, done=()):
+        return {"draws": list(draws), "done": list(done), "orders": [], "auto": [], "on": []}
 
     def test_one_at_a_time_and_one_other_a_day(self):
         held = self.draw(1)
@@ -194,135 +261,141 @@ class Lot(unittest.TestCase):
             read.turn(self.book(*three, self.draw(-1, given="2026-12-26T08:00:00Z", until="2026-12-28T08:00:00Z")), 200, False, ledger.when("2026-12-29T00:00:00Z"))
         with self.assertRaises(read.No):
             read.turn(self.book(*three), 200, False, self.AT)
-        self.assertIsNone(read.turn(self.book(*three, reads=[{"draw": "d5"}]), 200, False, self.AT))
+        self.assertIsNone(read.turn(self.book(*three, done=[{"done": "d5"}]), 200, False, self.AT))
         self.assertIsNone(read.turn(self.book(*three), 200, False, self.AT + timedelta(days=10)))
 
     def test_what_can_be_drawn(self):
         def waiting(p, book=None, known=True, no=(200,)):
             return [(c[0], c[2]) for c in read.waiting([p], book or self.book(), 200, known, set(no), self.AT)]
-        ask = ("ready", "waiting for a reader")
-        self.assertEqual(waiting(pull(7, labels=ask)), [(4, 7)])
-        self.assertEqual(waiting(pull(7, labels=ask), self.book(self.draw(0, reader_id=5))), [(1, 7)])       # Somebody has it already.
-        self.assertEqual(waiting(pull(7, labels=("ready", "disputed")), self.book(self.draw(0, reader_id=5))), [(4, 7)])
-        for p in (pull(7, labels=ask, author=200), pull(7, labels=("ready",)), pull(7, labels=ask, draft=True), pull(7, "wa/payments", labels=ask), pull(7, "us/results-crime", labels=ask),
-                  pull(7, labels=(*ask, "waiting on contributor")), pull(7, labels=ask, talk=False), pull(7, labels=ask, facts={"reads": 0})):
+        self.assertEqual(waiting(pull(7)), [(4, 7)])
+        self.assertEqual(waiting(pull(7), self.book(self.draw(0, reader_id=5))), [(1, 7)])       # Another agent has it already.
+        self.assertEqual(waiting(pull(7, reads=[said(verdict="words")]), self.book(self.draw(0, reader_id=5))), [(4, 7)])
+        for p in (pull(7, author=200), pull(7, reads=[said()]), pull(7, draft=True), pull(7, "wa/payments"), pull(7, "us/results-crime"), pull(7, result="waiting on contributor"), pull(7, passed=False),
+                  pull(7, facts={"reads": 0}), pull(7, reads=[said(200, verdict="words")])):
             self.assertEqual(waiting(p), [])
-        mine = {"source": BOISE, "tree": "c" * 40, "reader_id": 200, "draw": "x", "known": False}
-        self.assertEqual(waiting(pull(7, labels=ask), self.book(reads=[mine])), [])
-        # The last of two readers of a vote has to be somebody we have seen before.
-        votes = pull(7, "id/boise/laws", labels=ask, facts={"kind": "entries", "reads": 2})
-        half = self.book(reads=[{**mine, "source": "id/boise/laws", "reader_id": 9}])
-        self.assertEqual((waiting(votes, half, known=False), waiting(votes, half)), ([], [(4, 7)]))
+        # The last of two readers of a vote has to be an account we have seen before.
+        votes = pull(7, "id/boise/laws", facts={"kind": "entries", "reads": 2}, reads=[said(9, known=False)])
+        self.assertEqual((waiting(votes, known=False), waiting(votes)), ([], [(4, 7)]))
+
+    def test_two_accounts_do_not_vouch_for_each_other(self):
+        done = lambda reader, author, day=10, times=1: [{"done": "x", "reader_id": reader, "author_id": author, "read": f"2026-12-{day:02}T00:00:00Z"}] * times
+        apart = lambda *lines: read.apart(self.book(done=[l for some in lines for l in some]), 200, self.AT)
+        self.assertEqual(apart(done(200, 100), done(300, 200), done(5, 6)), {100, 200, 300})
+        self.assertEqual(read.apart(self.book(done=[{**done(200, 400)[0], "read": "2026-11-01T00:00:00Z"}]), 200, self.AT), {200})
+        # Somebody who sends a lot is read by one account at most one time in ten.
+        self.assertEqual(apart(done(200, 100, times=3), done(5, 100, times=27)), {100, 200})
+        self.assertEqual(apart(done(200, 100, times=3), done(5, 100, times=37)), {200})
 
     def test_how_many_reads(self):
         facts = {**FACTS, "reads": 2}
-        one = {"reader_id": 1, "verdict": "agrees", "known": False}
+        one = said(1, known=False)
         self.assertEqual(standing.label(FACTS, []), "waiting for a reader")
         self.assertEqual(standing.label(FACTS, [one]), "")
         self.assertEqual(standing.label(facts, [one, one]), "waiting for a reader")
-        self.assertEqual(standing.label(facts, [one, {**one, "reader_id": 2}]), "waiting for a reader")
-        self.assertEqual(standing.label(facts, [one, {**one, "reader_id": 2, "known": True}]), "")
+        self.assertEqual(standing.label(facts, [one, said(2, known=False)]), "waiting for a reader")
+        self.assertEqual(standing.label(facts, [one, said(2)]), "")
         small = {**one, "words_count": False}
-        self.assertEqual((standing.label(FACTS, [small]), standing.label(FACTS, [small, {**one, "reader_id": 2}])), ("waiting for a reader", ""))
-        self.assertEqual(standing.label(facts, [small, {**one, "reader_id": 2, "known": True}]), "waiting for a reader")
-        self.assertEqual(standing.label(FACTS, [one, {**one, "verdict": "words"}]), "disputed")
-        self.assertEqual(standing.label(FACTS, [one, {**one, "verdict": "two numbers"}]), "two numbers")
+        self.assertEqual((standing.label(FACTS, [small]), standing.label(FACTS, [small, said(2)])), ("waiting for a reader", ""))
+        self.assertEqual(standing.label(facts, [small, said(2)]), "waiting for a reader")
+        self.assertEqual(standing.label(FACTS, [one, said(1, "words")]), "disputed")
+        self.assertEqual(standing.label(FACTS, [one, said(1, "two numbers")]), "two numbers")
+        self.assertEqual(standing.labels(pull(1, result="")), set())
+        self.assertEqual(standing.labels(pull(1, reads=[one])), {"ready"})
+        self.assertEqual(standing.of([{**one, "tree": "d" * 40}, one], "c" * 40), (one,))
         kind = lambda record, entries=0, figures=0, **meta: standing.facts(meta, record, entries, figures, 1, 0, 0, 0, "", "", "")["reads"]
         self.assertEqual([kind("budget"), kind("lawsuits", none="Somebody else"), kind("budget", figures=9), kind("laws", 4), kind("officials", figures=2)], [0, 1, 1, 2, 2])
 
     def test_what_is_written_down_for_good(self):
         draw = {**self.draw(), "pull": 7, "reader": "r", "author_id": 1, "known": True, "mark": "b" * 16}
-        verdict = {"verdict": "agrees", "draw": "d0", "mark": "b" * 16, "by_hand": 99, "title_seen": "x" * 9000, "expected": "Call Maria Gonzalez at 555-867-5309", "extra": "no",
-                   "rows": [{"key": "k", "found": True, "matches": True, "near": "Library", "evil": {"a": 1}}] * 50, "words": []}
-        line = read.lines_for(verdict, draw, self.AT)
-        self.assertEqual((len(line["rows"]), line["by_hand"], line["expected"], len(line["title_seen"])), (10, 3, "", 500))
-        self.assertNotIn("evil", line["rows"][0])
-        self.assertNotIn("extra", line)
-        self.assertEqual((line["model"], line["words_count"]), (None, False))
-        line = read.lines_for({**verdict, "model": "claude-opus-5-6", "words_count": True}, draw, self.AT)
+        verdict = {"verdict": "agrees", "draw": "d0", "mark": "b" * 16, "by_hand": 99, "title_seen": "x" * 9000, "expected": "Call Maria Gonzalez at 555-867-5309", "extra": "no", "model": "claude-opus-5-6", "words_count": True,
+                   "rows": [{"key": "k", "found": True, "matches": True, "near": "Library", "evil": {"a": 1}}, {"key": "l", "found": True, "matches": False}] * 9,
+                   "words": [{"ours": "a", "says": "fair"}] * 40 + [{"ours": "b", "says": "misleads", "why": "c"}]}
+        line, short = read.lines_for(verdict, draw, self.AT)
+        self.assertEqual((len(line["rows"]), line["expected"], len(line["title_seen"]), line["fair"], line["words"]), (10, "", 500, 40, [{"ours": "b", "says": "misleads", "why": "c"}]))
+        self.assertFalse({"evil", "extra", "by_hand"} & {*line, *line["rows"][0]})
         self.assertEqual((line["model"], line["words_count"]), ("claude-opus-5-6", True))
+        self.assertEqual((short["done"], short["looked"], short["matched"]), ("d0", 10, 5))
+        self.assertFalse(read.lines_for({**verdict, "words_count": "yes"}, draw, self.AT)[0]["words_count"])
         for wrong in ({"verdict": "great"}, {"draw": "other"}, {"mark": "z"}, {"rows": []}):
-            with self.assertRaises(ValueError):
+            with self.assertRaises(read.No):
                 read.lines_for({**verdict, **wrong}, draw, self.AT)
-        said = read.quoted("[x](https://evil.example) @owner\nCall 555-867-5309", draw)
-        self.assertNotIn("867", said)
-        self.assertNotIn("@owner", re.sub("<code>.*?</code>", "", said))
+        text = read.quoted("[x](https://evil.example) @owner\nCall 555-867-5309", draw)
+        self.assertNotIn("867", text)
+        self.assertNotIn("@owner", re.sub("<code>.*?</code>", "", text))
 
 
 class Lists(World):
     DAY = date(2026, 12, 26)
 
-    def sort(self, *pulls, reads=(), day=None):
-        found = today.sort(pulls, {"reads": list(reads), "draws": [], "holds": []}, day or self.DAY)
+    BOOK = {"draws": [], "done": [], "orders": [], "auto": [], "on": []}
+
+    def sort(self, *pulls, day=None, **book):
+        found = today.sort(pulls, {**self.BOOK, **book}, day or self.DAY)
         return {k: [(p.number, why) for p, why in items] for k, items in found.items() if items}
 
     def test_which_list(self):
         self.write("id/meridian/budget")
         self.write()
-        done = {"source": BOISE, "tree": "c" * 40, "reader_id": 5, "reader": "r", "verdict": "agrees", "known": True, "read": "2026-12-26T08:00:00Z"}
-        link = {"kind": "link", "reads": 0}
+        done, link = {"reads": [said()]}, {"kind": "link", "reads": 0}
         self.assertEqual(self.sort(pull(1, facts=link)), {"A": [(1, "")]})
-        self.assertEqual(self.sort(pull(1), reads=[done]), {"B": [(1, "")]})
+        self.assertEqual(self.sort(*(pull(n, f"id/{t}/budget", facts=link, author=3) for n, t in enumerate(("nampa", "caldwell", "moscow"), 1))), {"A": [(1, ""), (2, ""), (3, "")]})     # Many from one account.
+        self.assertEqual(self.sort(pull(1, **done)), {"B": [(1, "")]})
         self.assertEqual(self.sort(pull(1)), {"wait": [(1, "reader")]})
-        self.assertEqual(self.sort(pull(1, talk=False, labels=())), {"wait": [(1, "check")]})
-        self.assertIn("too long", self.sort(pull(1, talk=False))["judge"][0][1])
+        self.assertEqual(self.sort(pull(1, result="", passed=False)), {"wait": [(1, "check")]})
         self.assertEqual(self.sort(pull(1, draft=True)), {"wait": [(1, "author")]})
-        judge = lambda *p, **more: self.sort(*p, reads=[done], **more)["judge"][0][1]
-        self.assertIn("more than one open", judge(pull(1, facts=link, author=3), pull(2, "id/nampa/budget", facts=link, author=3)))
-        self.assertIn("same record", judge(pull(1), pull(2)))
-        self.assertIn("something to look at", judge(pull(1, labels=("look closely",))))
-        self.assertIn("something to look at", judge(pull(1, facts={"warnings": 1})))
-        self.assertIn("1,200 places", judge(pull(1, facts={"places": 1200})))
-        self.assertIn("less than 60 days", judge(pull(1), day=date(2027, 9, 20)))
-        self.assertIn("two different numbers", judge(pull(1, labels=("ready", "two numbers"))))
-        self.assertIn("shared files", judge(pull(1, "")))
-        self.assertIn("private people", self.sort(pull(1, "id/boise/payments", facts=link))["judge"][0][1])
-        self.assertIn("first record from Oregon", self.sort(pull(1, "or/eugene/budget", facts=link))["judge"][0][1])
-        self.assertIn("people in office", self.sort(pull(1, "id/boise/officials", facts={"reads": 0}))["judge"][0][1])
+        self.assertEqual(self.sort(pull(1, result="waiting on contributor")), {"wait": [(1, "author")]})
+        judge = lambda *p, **more: self.sort(*p, **more)["judge"][0][1]
+        self.assertIn("same record", judge(pull(1, **done), pull(2, **done)))
+        self.assertIn("something to look at", judge(pull(1, result="look closely", **done)))
+        self.assertIn("something to look at", judge(pull(1, facts={"warnings": 1}, **done)))
+        self.assertIn("1,200 places", judge(pull(1, facts={"places": 1200}, **done)))
+        self.assertIn("less than 60 days", judge(pull(1, **done), day=date(2027, 9, 20)))
+        self.assertIn("two different numbers", judge(pull(1, reads=[said(verdict="two numbers")])))
+        self.assertIn("The second agent found something else", judge(pull(1, reads=[said(verdict="disputed")])))
+        self.assertIn("shared files", judge(pull(1, "", result="look closely", passed=False)))
+        self.assertIn("too long", judge(pull(1, passed=False)))
+        self.assertIn("private people", judge(pull(1, "id/boise/payments", facts=link)))
+        self.assertIn("first record from Oregon", judge(pull(1, "or/eugene/budget", facts=link)))
+        self.assertIn("people in office", judge(pull(1, "id/boise/officials", facts={"reads": 0})))
+        self.assertIn("You are holding it", judge(pull(1, **done), orders=[{"source": BOISE, "held": True, "at": "x", "by": "owner"}]))
         folder = f"places/{BOISE}/"
-        fix = dict(new=False, files=(folder + "figures.csv", folder + "corrections.csv"), labels=("look closely",), facts={"changes": 2})
-        self.assertEqual(self.sort(pull(1, **fix), reads=[done]), {"C": [(1, "2 published numbers change.")]})
+        fix = dict(new=False, files=(folder + "figures.csv", folder + "corrections.csv"), result="look closely", facts={"changes": 2}, **done)
+        self.assertEqual(self.sort(pull(1, **fix)), {"C": [(1, "2 published numbers change.")]})
         # A correction that also rewrites the words, or changes a lot, isn't a small one.
-        self.assertIn("judge", self.sort(pull(1, **{**fix, "files": (*fix["files"], folder + "source.json")}), reads=[done]))
-        self.assertIn("judge", self.sort(pull(1, **{**fix, "facts": {"changes": 11}}), reads=[done]))
-        self.assertIn("less than 60 days", self.sort(pull(1, **fix), reads=[done], day=date(2027, 9, 20))["judge"][0][1])
+        self.assertIn("judge", self.sort(pull(1, **{**fix, "files": (*fix["files"], folder + "source.json")})))
+        self.assertIn("judge", self.sort(pull(1, **{**fix, "facts": {"changes": 11}})))
+        self.assertIn("less than 60 days", judge(pull(1, **fix), day=date(2027, 9, 20)))
 
-    def test_a_published_record_somebody_doubts_comes_first(self):
-        self.write("id/meridian/budget")
-        doubt = {"source": BOISE, "tree": "c" * 40, "reader_id": 5, "reader": "r", "verdict": "disputed", "known": True, "pull": None, "read": "2026-12-26T08:00:00Z",
-                 "rows": [{"matches": False}, {"matches": True}]}
-        at = ledger.when("2026-12-26T09:00:00Z")
-        say = lambda holds: today.write(today.sort([pull(1, "id/nampa/budget", facts={"kind": "link", "reads": 0})], book := {"reads": [doubt], "draws": [], "holds": holds}, self.DAY), book, {}, {}, None, {}, at)
-        body = say([])
-        self.assertLess(body.index("A reader doubts 1 published record\n- [id/boise/budget]"), body.index("### A. 1 link"))
-        self.assertIn("Readers looked up 2 numbers in 90 days. 1 matched.", body)
-        self.assertNotIn("Nothing needs you", today.write(today.sort([], {"reads": [doubt], "draws": [], "holds": []}, self.DAY), {"reads": [doubt], "draws": [], "holds": []}, {}, {}, None, {}, at))
-        self.assertNotIn("A reader doubts", say([{"source": BOISE, "held": True, "at": "x"}]))
+    def written(self, pulls, at=ledger.when("2026-12-26T09:00:00Z"), before=None, **book):
+        book = {**self.BOOK, **book}
+        return today.write(today.sort(pulls, book, self.DAY), book, {}, {}, None, before or {}, at)
 
-    def test_an_issue_with_300_open(self):
+    def test_a_published_record_in_doubt_comes_first(self):
         self.write("id/meridian/budget")
-        towns = [p.id for p in __import__("engine.registry", fromlist=["x"]).places("id").values() if p.active and p.kind == "city"]
-        pulls = [pull(n, f"{towns[n % len(towns)]}/{('budget', 'spending', 'taxes')[n // len(towns)]}", facts={"kind": "link", "reads": 0}) for n in range(1, 301)]
-        at = ledger.when("2026-12-26T09:00:00Z")
-        body = today.write(today.sort(pulls, {"reads": [], "draws": [], "holds": []}, self.DAY), {"reads": [], "draws": [], "holds": []}, {}, {}, None, {}, at)
+        doubt = {"done": "x", "source": BOISE, "pull": None, "reader_id": 5, "author_id": 1, "verdict": "disputed", "read": "2026-12-26T08:00:00Z", "looked": 2, "matched": 1}
+        body = self.written([pull(1, "id/nampa/budget", facts={"kind": "link", "reads": 0})], done=[doubt])
+        self.assertLess(body.index("### 1 published record in doubt"), body.index("### A. 1 link"))
+        self.assertIn("Agents looked up 2 numbers again in 90 days. 1 matched.", body)
+        self.assertNotIn("Nothing needs you", self.written([], done=[doubt]))
+        self.assertIn("Nothing needs you", self.written([]))
+        self.assertNotIn("in doubt", self.written([], done=[doubt], orders=[{"source": BOISE, "held": True, "at": "x", "by": "owner"}]))
+
+    def test_an_issue_with_1000_open(self):
+        self.write("id/meridian/budget")
+        from engine import registry
+        towns = [p.id for p in registry.places("id").values() if p.active and p.kind == "city"]
+        records = ("budget", "spending", "taxes", "audits", "services", "results", "laws")
+        pulls = [pull(n, f"{towns[n % len(towns)]}/{records[n // len(towns)]}", facts={"kind": "link", "reads": 0}) for n in range(1, 1001)]
+        body = self.written(pulls)
         self.assertLess(len(body), 65_536)
         self.assertEqual(len(today.lists_in(body)["A"]), today.MOST)
         # The next hour keeps when each first stood there, unless its commit changed.
         before = today.lists_in(body)
         first = next(iter(before["A"]))
         before["A"][first][0] = "0" * 40
-        after = today.lists_in(today.write(today.sort(pulls, {"reads": [], "draws": [], "holds": []}, self.DAY), {"reads": [], "draws": [], "holds": []}, {}, {}, None, before, at + timedelta(hours=1)))
-        times = {since for sha, since in after["A"].values()}
-        self.assertEqual(times, {"2026-12-26T09:00:00Z", "2026-12-26T10:00:00Z"})
+        after = today.lists_in(self.written(pulls, ledger.when("2026-12-26T10:00:00Z"), before))
+        self.assertEqual({since for sha, since in after["A"].values()}, {"2026-12-26T09:00:00Z", "2026-12-26T10:00:00Z"})
         self.assertEqual(after["A"][first][1], "2026-12-26T10:00:00Z")
-
-    def test_300_open_pull_requests_cost_a_few_questions(self):
-        for n in range(1, 301):
-            self.hub.pulls[n] = {"number": n, "state": "open", "draft": False, "merged": False, "merged_at": None, "user": person(f"p{n}", n), "labels": [], "head": {"sha": f"{n:040x}"}, "merge_commit_sha": None,
-                                 "created_at": "2026-12-26T08:00:00Z", "updated_at": "2026-12-26T08:00:00Z", "changed": [f"places/{BOISE}/source.json", f"places/{BOISE}/$(evil).csv"]}
-        self.hub.asked = 0
-        found = graph.opened()
-        self.assertEqual((len(found), self.hub.asked, {p.source for p in found}), (300, 6, {BOISE}))
 
     def test_the_place_comes_from_the_files_and_its_name_from_the_registry(self):
         files = lambda *names, count=None: {"totalCount": count or len(names), "nodes": [{"path": n} for n in names]}
@@ -331,6 +404,205 @@ class Lists(World):
         for wrong in (files("places/id/<b>nowhere</b>/budget/source.json"), files("places/id/atlantis/budget/source.json"), files("places/id/boise/hello/source.json"), files("README.md"),
                       files(f"places/{BOISE}/source.json", "engine/check.py"), files(f"places/{BOISE}/source.json", count=21), files()):
             self.assertEqual(graph.source_of(wrong), "")
+
+
+class Notes(World):
+    """What the one writer believes, and what it asks for it."""
+
+    def many(self, count, at="2026-12-26T08:00:00Z"):
+        for n in range(1, count + 1):
+            self.hub.pulls[n] = {"number": n, "node_id": f"PR_{n}", "state": "open", "draft": False, "merged": False, "merged_at": None, "user": person(f"p{n}", n), "labels": [], "head": {"sha": f"{n:040x}"}, "merge_commit_sha": None,
+                                 "created_at": at, "updated_at": at, "changed": [f"places/{BOISE}/source.json", f"places/{BOISE}/$(evil).csv"]}
+            self.hub.issues[n] = {"number": n, "node_id": f"PR_{n}", "state": "open", "user": person(f"p{n}", n), "body": "", "pull_request": {}}
+
+    def test_1000_open_ones_cost_nothing_when_nothing_happens(self):
+        self.many(1000)
+        self.keep()
+        self.hub.later(minutes=10)
+        self.hub.rest = self.hub.graph = 0
+        self.assertEqual(self.keep()["full"], True)
+        self.assertEqual(self.hub.graph, 1)
+        self.assertLessEqual(self.hub.rest, 5)
+
+    def test_only_a_report_from_main_is_believed(self):
+        hub = self.hub
+        hub.pull(7, {f"places/{BOISE}/source.json": "{}"})
+        self.keep()
+        sha = hub.pulls[7]["head"]["sha"]
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": FACTS}
+        doc = lambda **more: ("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": "", "sources": [card], **more})})
+        for path, event, files in ((report.CHECK, "push", doc()), (report.CODE, "pull_request_target", doc()), (report.CHECK, "pull_request_target", doc(sha="b" * 40)), (report.CHECK, "pull_request_target", doc(number=9)),
+                                   (report.CHECK, "pull_request_target", ("report-1", doc()[1]))):
+            hub.run(path, event, sha, files=files)
+            self.keep()
+            self.assertEqual((hub.labels(7), self.notes()["pulls"][7].facts), (set(), {}))
+        # A report about another record gives no facts to go in with.
+        hub.run(report.CHECK, "pull_request_target", sha, files=doc(sources=[{**card, "source": "id/nampa/budget"}]))
+        self.keep()
+        self.assertEqual(self.notes()["pulls"][7].facts, {})
+        hub.run(report.CHECK, "pull_request_target", sha, files=doc())
+        self.keep()
+        self.assertEqual(self.notes()["pulls"][7].facts["tree"], FACTS["tree"])
+        hub.later(minutes=3)
+        hub.pull(7, {f"places/{BOISE}/source.json": "[]"})
+        self.keep()
+        self.assertEqual((hub.labels(7), self.notes()["pulls"][7].pushed), (set(), ledger.stamp(hub.at)))
+        hub.run(report.CHECK, "pull_request", hub.pulls[7]["head"]["sha"], "action_required")          # Waits for the owner's click.
+        self.keep()
+        self.assertEqual(hub.labels(7), set())
+        hub.run(report.CHECK, "pull_request_target", hub.pulls[7]["head"]["sha"], "timed_out")
+        self.keep()
+        self.assertEqual(hub.labels(7), set())
+        hub.later(minutes=11)                          # Nobody waits forever for a report that never came.
+        self.keep()
+        self.assertEqual(hub.labels(7), {"waiting on contributor"})
+        self.assertIn("left no report", hub.last(7))
+
+    def test_a_report_from_the_pull_request_itself(self):
+        """Until the owner allows pull_request_target. GitHub then runs the workflow file of the pull request, so what a changed one says isn't believed."""
+        hub = self.hub
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": FACTS}
+
+        def sent(sha, problem="", event="pull_request", ran_at=None):
+            doc = {"number": 7, "sha": sha, "problem": problem, "sources": [] if problem else [card]}
+            hub.run(report.CHECK, event, ran_at or sha, "failure" if problem else "success", ("report", {"report.json": json.dumps(doc)}))
+            self.keep()
+            return hub.labels(7)
+        # It also brings its own check.yml, so its good news counts for nothing. Bad news does.
+        hub.pull(7, {f"places/{BOISE}/source.json": "{}", ".github/workflows/check.yml": "mine"})
+        first = hub.pulls[7]["head"]["sha"]
+        self.assertEqual(sent(first), set())
+        self.assertEqual(sent(first, "shared"), {"waiting on contributor"})
+        self.assertIn("Remove the changes to shared files", hub.last(7))
+        # A clean commit, but the good news about it was written by the run of the one before.
+        hub.later(minutes=3)
+        hub.pull(7, {f"places/{BOISE}/source.json": "{}"})
+        clean = hub.pulls[7]["head"]["sha"]
+        self.assertEqual(sent(clean, ran_at=first), set())
+        self.assertEqual(sent(clean), {"ready", "waiting for a reader"})
+        # A second try on the same commit counts: the city's website was down, or the title changed.
+        self.assertEqual(sent(clean, "online"), {"waiting on contributor"})
+        self.assertEqual(sent(clean), {"ready", "waiting for a reader"})
+        self.assertEqual(sent(clean, event="pull_request_target"), {"ready", "waiting for a reader"})
+        # Both events are on for a while. The second report says nothing twice.
+        said = len(hub.said)
+        self.assertEqual(sent(clean, event="pull_request_target"), {"ready", "waiting for a reader"})
+        self.assertEqual(sent(clean, "invalid"), {"ready", "waiting for a reader"})
+        self.assertEqual(len(hub.said), said)
+
+    def test_the_first_hour(self):
+        """main has just got all this. There is no branch, no label, no issue and no record. The only thing open is the owner's own pull request."""
+        hub = self.hub
+        hub.push({"places/id/meridian/budget/source.json": json.dumps(self.meta)})
+        hub.pull(3, {".github/workflows/check.yml": "x", "engine/check.py": "y"}, {"login": "owner", "id": 1, "type": "User"}, update=True)
+        hub.run(report.CHECK, "pull_request", hub.pulls[3]["head"]["sha"], "failure")
+        with patch.dict("os.environ", GITHUB_REPOSITORY_OWNER="owner", GITHUB_EVENT_NAME="schedule", GITHUB_EVENT_PATH=str(self.home / "event.json"), GITHUB_OUTPUT=str(self.home / "out")):
+            for _ in range(2):
+                made = self.keep()
+                hub.later(minutes=10)
+            for work in (today.main, auto.main):
+                self.sync()
+                work()
+            self.assertEqual(weekly.last(), {})
+            (self.home / "event.json").write_text(json.dumps(hub.says(3, "Looks good.", {"login": "owner", "id": 1, "type": "User"}, "OWNER")))
+            import merge
+            merge.main("hear")
+            read.look(json.loads((self.home / "event.json").read_text()), None)
+            self.assertFalse(read.FOUND.exists())
+        self.assertEqual((hub.writes, hub.said, hub.names, hub.dispatched, [i for i in hub.issues if i != 3]), ([], [], {}, [], []))
+        self.assertEqual((made["counts"]["sources"], made["now"], made["new"], made["room"]), (1, [], [], None))
+        self.assertEqual(git(hub.remote, "for-each-ref", "--format=%(refname:short)", "refs/heads"), "live\nmain")
+        # The first record brings the reading room, the labels and "Today".
+        hub.pull(7, {f"places/{BOISE}/source.json": "{}"})
+        self.assertIsNotNone(self.keep()["room"])
+        self.today()
+        self.assertEqual({i.get("title") for n, i in hub.issues.items() if n > 7}, {"Reading room", "Today"})
+
+    def test_a_problem_by_the_clock_mails_once_a_day(self):
+        def fails():
+            raise OSError("gone")
+        loud = 0
+        with patch("ledger.traceback.print_exc"), patch("builtins.print"), patch("ledger.sys.argv", ["/x/keep.py"]):
+            for minute in range(3, 24 * 60, 10):
+                with patch("ledger.now", lambda: ledger.when("2026-12-26T00:00:00Z") + timedelta(minutes=minute)):
+                    try:
+                        ledger.calmly(fails)
+                    except OSError:
+                        loud += 1
+            self.assertEqual(loud, 1)
+            with patch.dict("os.environ", GITHUB_EVENT_NAME="workflow_dispatch"), self.assertRaises(OSError):
+                ledger.calmly(fails)
+
+    def test_a_list_of_payees_under_another_name(self):
+        self.meta["measures"] = {"paid": {"record": "spending", "label": "Paid", "unit": "usd", "basis": "contract", "definition": "x", "lists": "payees"}}
+        self.meta["records"] = ["spending"]
+        self.rows = [[r[0], "paid", *r[2:]] for r in self.rows]
+        for item in (*self.proof["checks"], *(t["adds_up"] for t in self.proof["totals"])):
+            item["measure"] = "paid"
+        self.hub.pull(7, self.folder("id/boise/spending"))
+        self.assertIn("Leave payments and national files to maintainers", self.checked(7))
+        # And when it doesn't say what it is.
+        del self.meta["measures"]["paid"]["lists"]
+        for row, name in zip([r for r in self.rows if r[2]], ("Acme LLC", "Acme LLC", "Boise Paving, Inc.", "Boise Paving, Inc.", "Snake River Co. Ltd", "Snake River Co. Ltd")):
+            row[2] = name
+        self.write("id/boise/spending")
+        self.assertTrue(contribution.unsaid_payees(self.places / "id/boise/spending"))
+        self.rows[1][2] = self.rows[2][2] = "Fleet Services"
+        self.write("id/boise/budget", **{"figures.csv": [source.FIGURE_FIELDS, *[r[:2] + ["Company towns" if r[2] else ""] + r[3:] for r in self.rows]]})
+        self.assertFalse(contribution.unsaid_payees(self.places / "id/boise/budget"))
+
+    def test_a_script_that_finishes_later(self):
+        hub = self.hub
+        hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
+        sha = hub.pulls[7]["head"]["sha"]
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": {**FACTS, "script": 1}}
+        hub.run(report.CHECK, "pull_request_target", sha, files=("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": "", "sources": [card]})}))
+        for conclusion, words, label in ((None, "Approve and run", "look closely"), ("action_required", "Approve and run", "look closely"), ("success", "made the same tables", "ready")):
+            if conclusion:
+                hub.run(report.CODE, "pull_request", sha, conclusion)
+            self.keep()
+            self.assertIn(words, hub.last(7))
+            self.assertIn(label, hub.labels(7))
+        self.assertEqual(len(hub.comments[7]), 1)
+
+    def test_a_report_that_github_threw_away(self):
+        """The owner lets extract.py go on after four days. GitHub keeps the report for three."""
+        hub = self.hub
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": {**FACTS, "script": 1}}
+        for number, name, doc in ((7, BOISE, {"problem": "", "sources": [card]}), (9, "id/nampa/budget", {"problem": "invalid", "sources": []})):
+            hub.pull(number, {f"places/{name}/extract.py": "print()"})
+            sha = hub.pulls[number]["head"]["sha"]
+            if number == 7:
+                hub.run(report.CHECK, "pull_request_target", sha, files=("report", {"report.json": json.dumps({"number": 7, "sha": sha, **doc})}))
+                self.keep()
+                old = min(hub.zips)
+                hub.later(minutes=60 * 24 * 4)
+                hub.run(report.CODE, "pull_request", sha, "failure")
+        hub.run(report.CHECK, "pull_request_target", sha, "failure", ("report", {"report.json": json.dumps({"number": 9, "sha": sha, **doc})}))
+        real = hub.api
+
+        def api(path, *more, **kept):
+            if path == f"actions/artifacts/{old}/zip":
+                raise subprocess.CalledProcessError(1, "gh", output=b'{"message": "Artifact has expired", "status": "410"}')
+            return real(path, *more, **kept)
+        with patch.object(keep, "api", api):
+            self.keep()
+        self.assertIn("The full report isn't kept any more", hub.last(7))
+        self.assertIn("didn't make the same tables", hub.last(7))
+        self.assertEqual(hub.labels(7), {"waiting on contributor"})
+        self.assertIn("Run ./civic check", hub.last(9))
+
+    def test_one_broken_folder_does_not_stop_the_rest(self):
+        self.hub.push({f"places/{BOISE}/source.json": "three", "places/id/nampa/budget/source.json": json.dumps(self.meta), "places/id/nampa/budget/figures.csv": "nonsense"})
+        self.assertEqual(self.keep()["counts"]["sources"], 2)
+
+    def test_a_name_somebody_left_off_is_not_shown(self):
+        self.hub.pull(7, {f"places/{BOISE}/source.json": "{}"}, body="Hello\n" + graph.NAMELESS)
+        self.hub.pull(9, {"places/id/nampa/budget/source.json": "{}"}, body="Hello")
+        self.assertEqual({n["id"]: n["by"] for n in self.keep()["now"]}, {BOISE: None, "id/nampa/budget": NEIGHBOR["login"]})
+        # Somebody brings another account's record up to date. The record says whose it is.
+        from live import being_added
+        self.assertEqual(being_added([pull(1, facts={"by": "first-one"})], self.hub.at)[0]["by"], "first-one")
 
 
 class Weekly(World):
@@ -357,8 +629,8 @@ class Weekly(World):
             self.assertEqual(second["sources"][BOISE]["new"], ["fy28- b  owner.pdf"])
             self.assertEqual(weekly.review(second)["sources"][BOISE]["new"], [])
             self.assertEqual(weekly.review(second, seconds=-1), {"at": ledger.stamp(self.hub.at), "sources": second["sources"]})
-        said = "\n".join(today.weekly_lines(today.shaped(json.loads(json.dumps(second)))))
-        self.assertIn("The government published something new", said)
+        text = "\n".join(today.weekly_lines(today.shaped(json.loads(json.dumps(second)))))
+        self.assertIn("Something new is on the publisher's page", text)
 
     def test_only_our_own_weekly_run_is_believed(self):
         found = json.dumps({"at": "2026-12-21T13:00:00Z", "sources": {BOISE: {"changed": True, "gone": 0, "looked": 3}}})
