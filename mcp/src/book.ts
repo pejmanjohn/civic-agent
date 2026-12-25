@@ -130,7 +130,9 @@ export class Book {
     return this.rows.place.kind as Kind | "country" | "district" | "tribe";
   }
   get name() {
-    return this.system || called(this.rows.place.name);
+    // "Crime in United States" is nobody's sentence.
+    const the = ["us", "dc"].includes(this.id) ? "the " : "";
+    return this.system || the + called(this.rows.place.name);
   }
   /** Says if a number comes from the state's own file. */
   isLocal(measure: string, category = "") {
