@@ -98,6 +98,8 @@ def percent(v):
 
 
 def when(through):
+    """The year the books closed, as a reader would say it. The Census Bureau's 2022 covers years that closed from July 2021
+    on, and Columbus closed in December 2021, so its number is about 2021."""
     y, m = int(through[:4]), int(through[5:7])
     return f"In {y}" if m == 12 else f"In the year ending {MONTHS[m - 1]} {y}"
 

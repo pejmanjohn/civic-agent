@@ -10,18 +10,18 @@ from engine import answers, facts
 from engine.opening import UNUSUAL, Openings, standouts
 
 OPENS = {
-    "or/eugene": "Eugene runs its own power company, and it took 37 cents of every dollar the city spent in 2022. Fewer than 1 in 5 U.S. cities of similar size do.",
-    "oh/columbus": "Columbus owed 25 months of its income in 2022, more than 9 in 10 U.S. cities of similar size. The middle one owed 15 months.",
+    "or/eugene": "Eugene runs its own power company, and it took 37 cents of every dollar the city spent in the year ending June 2022. Fewer than 1 in 5 U.S. cities of similar size do.",
+    "oh/columbus": "Columbus owed 25 months of its income in 2021, more than 9 in 10 U.S. cities of similar size. The middle one owed 15 months.",
     "tx/marfa": "Marfa has 11.8% fewer people than in 2020. That is a bigger loss than in 9 of 10 Texas cities of similar size. The middle one grew 2.7%.",
     "ny/new-york": "8,584,629 people lived in New York City in 2025, 166,559 fewer than in 2020.",
-    "nv/las-vegas": "Las Vegas owed 5 months of its income in 2022, less than 9 in 10 U.S. cities of similar size. The middle one owed 14 months.",
+    "nv/las-vegas": "Las Vegas owed 5 months of its income in the year ending June 2022, less than 9 in 10 U.S. cities of similar size. The middle one owed 14 months.",
     "fl/medley": "1,075 people lived in Medley in 2025, 16 more than in 2020.",
     "tx/harris-county": "600 public bodies tax or serve people in Harris County: the county itself, 34 cities, 29 school districts and 536 special districts.",
-    "va/fairfax-county": "Fairfax County runs its own schools, and it took 49 cents of every dollar the county spent in 2022. Fewer than 1 in 5 U.S. counties of similar size do.",
+    "va/fairfax-county": "Fairfax County runs its own schools, and it took 49 cents of every dollar the county spent in the year ending June 2022. Fewer than 1 in 5 U.S. counties of similar size do.",
     "or/schools/eugene-school-district-4j": "15,675 students were enrolled in Eugene School District 4J in fall 2025, 9% fewer than ten years before.",
     "ny/schools/kiryas-joel-village-union-free": "122 students were enrolled in Kiryas Joel Village Union Free School District in fall 2025, 18% more than ten years before.",
-    "or/districts/lane-fire-authority": "Lane Fire Authority is one of 55 special districts in Lane County. It spent $9.2 million in 2022.",
-    "nd/adams-township": "Adams Township is one of 36 townships in Walsh County. It spent $18,000 in 2022.",
+    "or/districts/lane-fire-authority": "Lane Fire Authority is one of 55 special districts in Lane County. It spent $9.2 million in the year ending June 2022.",
+    "nd/adams-township": "Adams Township is one of 36 townships in Walsh County. It spent $18,000 in 2021.",
 }
 
 
@@ -79,6 +79,17 @@ class OpeningTest(unittest.TestCase):
             self.assertNotRegex(said, r"\b(highest|lowest|worst|best|governments?|rank|because|wasted?)\b|—|\bNone\b" if self.made.by_id[place]["name"].lower().find("govern") < 0 else "—", place)
             self.assertIn(f["short"], f["say"])
             self.assertIn(f["add"], ("budget", "audits", "results"))
+
+    def test_money_is_from_the_year_the_books_closed(self):
+        """The Census Bureau's 2022 holds years that closed from July 2021 to September 2022. More than half closed in 2021."""
+        years = Counter()
+        for place, f in self.all.items():
+            if f["rule"] in ("runs", "police", "debt") or "It spent $" in f["say"]:
+                closed = self.made.closed[self.made.by_id[place]["pk"]]
+                self.assertIn(facts.lower(facts.when(closed)), f["say"])
+                self.assertNotIn("in 2022", f["say"])
+                years[closed[:4]] += 1
+        self.assertGreater(years["2021"], years["2022"])
 
     def test_a_number_far_from_its_peers_is_held_back_and_shown_lower(self):
         self.assertTrue(self.made.standing(self.made.by_id["nv/las-vegas"], "police")["strange"])

@@ -23,6 +23,7 @@ class Fact:
     period: str
     value: float
     status: str
+    through: str = ""
 
 
 def rows_for(folder, place_id: str, meta: dict | None = None) -> list[dict]:
@@ -74,7 +75,7 @@ def facts(place_id: str) -> tuple[Fact, ...]:
                 newest[(s.id, row["measure"])] = (year, Fact(
                     s.id, s.meta.get("publisher", ""), row["measure"], m.get("label", row["measure"]), m.get("unit", ""),
                     m.get("basis", ""), m.get("same_as", ""), row["category"], row["period_type"], row["period"],
-                    float(row["value"]), row["status"]))
+                    float(row["value"]), row["status"], row.get("through", "")))
     return tuple(fact for _, fact in newest.values())
 
 
