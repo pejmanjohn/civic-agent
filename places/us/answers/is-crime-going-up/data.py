@@ -242,4 +242,4 @@ def state_rows(db: Database):
 
 def build(db: Database) -> PageData:
     db.conn.execute("PRAGMA cache_size = -200000")
-    return PageData("safety", figures(db), charts(db), {"mine": my_place(db)})
+    return PageData("safety", figures(db), charts(db), {"my-crime": my_place(db)})

@@ -105,4 +105,4 @@ def mine(db: Database) -> Places:
 
 
 def build(db: Database) -> PageData:
-    return PageData("places", figures(db), charts(db), {"mine": mine(db)})
+    return PageData("places", figures(db), charts(db), {"my-water": mine(db)})
