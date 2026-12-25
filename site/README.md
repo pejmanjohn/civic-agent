@@ -47,6 +47,8 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 | `/wa/…` | Built. Cities, counties, schools and districts have pages of their own, with the twelve in `Squares.astro` |
 | A place with its own folder in `places/` | `src/pages/[state]/[...place].astro`, built |
 | A source, at the address of its folder | `src/pages/[...source].astro`, and `src/pages/wa/[...source].astro` for Washington |
+| `/address` | Built, with a form that works without a script. The Worker takes what it posts and fills `/_who`, with `overSlots()` from `src/country/`. So `npm run serve` shows the form and can't answer it |
+| `/who/<town>` | The Worker fills `/_who` |
 | Every other place, about 90,000 | The Worker fills `/_place` when somebody opens it, with `view()` and `slots()` from `src/country/` |
 
 `npm run serve` does what the Worker does, through `scripts/place.mjs`.
@@ -69,6 +71,7 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 | `coming.ts` | What a page says while a record is on its way, for each step in `/live.json`. `npm run check:coming` opens a page at every step |
 | `state-lines.ts` | The questions a state's page opens with, from the national answers |
 | `sharepic.ts` `draw.ts` | The share picture of any place, painted without a browser. `/card/<id>.png` in the Worker, `npm run serve` and the build. `letters.json` holds the shapes of the letters, and `scripts/letters.mjs` makes it |
+| `over.ts` `typed.ts` | Everybody who decides something at an address: the shape and its HTML, and whether what somebody typed is an address. Run in both |
 | `lit.ts` | The second line over the map, worked out from what is on |
 | `where.ts` | The trail in the header, worked out from the address |
 | `sources.ts` | Reads the folders in `places/` for source pages |
@@ -81,6 +84,7 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 - A record that is here never shows the question of a missing one.
 - A place that isn't on the registry's map gets no pin. A special district's point sits somewhere in its county, and the home page says so.
 - Style names in `country.css` are global, and Washington's older pages use short names too. `npm run check:clash` asks a browser whether any of them lands on an older page.
+- A street address is never in a link, a page's address, `localStorage` or a request to anything but `/address`. The list shows it only behind a tap, because people send pictures of their screen.
 - Astro ignores `set:html` inside a spread. Write it out.
 
 `src/lib/pictures.ts` draws the pictures people see when an address is pasted into a message, and the map at the top of the repository's README. `npm run readme-map` puts that one in `docs/map.png` after a build.

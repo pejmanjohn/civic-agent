@@ -34,7 +34,8 @@ for (const file of files) {
   /* Data for the scripts on a page. One bad character stops every chart on it from working. */
   for (const [, json] of html.matchAll(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/g)) { try { JSON.parse(json); } catch (error) { say(`data a script cannot read: ${error.message}`); } }
   const h1 = (body.match(/<h1\b/g) ?? []).length;
-  if (h1 !== 1) say(`${h1} h1 headings`);
+  /* The Worker writes the heading of /_who. */
+  if (h1 !== 1 && page !== '/_who') say(`${h1} h1 headings`);
   /* Only the template may be blank. A page that lost its words still has its headings, so look inside them. */
   if (page !== '/_place') for (const [, level, words] of body.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/g)) if (!plain(words).trim()) say(`an ${level} with nothing in it`);
   const here = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]), twice = here.find((id, i) => here.indexOf(id) !== i);

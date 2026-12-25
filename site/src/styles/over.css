@@ -4,6 +4,7 @@
 .door > .wrap { padding-block: clamp(24px, 3.4vw, 56px) clamp(26px, 3.4vw, 54px); }
 .door h1 { font-size: clamp(33px, 4.6vw, 74px); line-height: 1.04; letter-spacing: -.028em; max-width: 17em; text-wrap: balance; } .door .n { color: var(--blue); }
 .door .dek { margin-top: 14px; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.4; max-width: 34em; color: var(--ink); }
+.door .read summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .door .read, .door .check { margin-top: 12px; font-size: 16px; line-height: 1.45; max-width: 40em; } .door .check { border-left: 5px solid var(--ink); padding: 4px 0 4px 14px; font-size: 18px; }
 .ask-address { margin-top: 24px; max-width: 760px; } .ask-address label { display: block; font-weight: 700; font-size: 17px; margin-bottom: 8px; }
 .ask-address div { display: flex; } .ask-address input { flex: 1; min-width: 0; height: 60px; padding: 0 16px; border: 2px solid var(--ink); border-right: 0; border-radius: 0; background: var(--lift); color: var(--ink); font: 400 19px/1 var(--text); }
@@ -13,6 +14,7 @@
 .busy button { opacity: .7; }
 .over-first { padding-block: var(--band) var(--gap); }
 
+.bill { padding-block: 16px; font-size: 16px; line-height: 1.45; } .bill { max-width: none; }
 .over > li { display: grid; grid-template-columns: minmax(44px, 88px) minmax(0, 5fr) minmax(0, 6fr); gap: 6px clamp(16px, 2.6vw, 44px); align-items: start; padding: clamp(20px, 2vw, 32px) var(--gut); border-top: 1px solid var(--line); background: var(--paper); }
 .over > li:nth-child(even) { background: var(--field); } .over > .some { background: var(--lift); }
 .over .no { font: 800 clamp(38px, 4vw, 66px)/.86 var(--head); letter-spacing: -.04em; } .over .kind { font-size: 15.5px; color: var(--ink-2); } .over h2 { font: 800 clamp(25px, 2.5vw, 41px)/1.08 var(--head); letter-spacing: -.024em; margin-top: 2px; overflow-wrap: anywhere; } .over h2 a { text-decoration: none; } .over h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }

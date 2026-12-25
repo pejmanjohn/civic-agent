@@ -1,9 +1,10 @@
 /* Everybody who decides something at one address, or in one town: the shape the Worker sends, and the same as finished
    HTML. The address itself is never in it, except once, as the Census Bureau read it, in the reply to whoever typed it.
    No Node, no Astro and no database here. */
-import { day, esc, inWords, list, marked, num, upper } from './words.ts';
+import { REPO } from './slots.ts';
+import { esc, inWords, list, marked, num } from './words.ts';
 
-type Kind = 'city' | 'town' | 'county' | 'school' | 'legislature' | 'state' | 'house' | 'senate';
+type Kind = 'tribe' | 'city' | 'town' | 'county' | 'school' | 'legislature' | 'state' | 'house' | 'senate';
 export interface Person { name: string; about: string; url: string }
 export interface Body {
   kind: Kind;
@@ -35,8 +36,10 @@ export interface Over {
   /** Which of the ones close to home spends the most for each resident. Only when all of them can be compared. */
   largest?: string;
   districts?: { county: string; name: string; n: number; kinds: string[] };
-  /** The reservation or tribal area it is on, in a sentence. */
+  /** Oklahoma's and Alaska's tribal areas, in a sentence. A reservation is one of the bodies. */
   tribal?: string;
+  /** Outside every city and town. Many people don't know that they are. */
+  outside?: string;
   notes: string[];
   /** The page to pass on. It names the places, and never the address. */
   link: string; link_names: string[];
@@ -53,31 +56,33 @@ export interface Refused {
 export type Reply = Over | Refused;
 
 /** The one sentence people read before they type. */
-export const PROMISE = 'We send it to the Census Bureau to look up its districts, then forget it. We never save it, log it or put it in a link.';
+export const PROMISE = 'Our server asks the Census Bureau’s public address lookup, and tells it nothing about you. The address is never saved, logged or put in a link.';
 export const count = (o: Over) => o.bodies.length;
-const plural = (n: number) => `${n === 1 ? 'public body decides' : 'public bodies decide'}`;
+const plural = (n: number) => `${n === 1 ? 'part of government decides' : 'parts of government decide'}`;
 /** `mine` is somebody's own address. Without it, the page is about a town. */
 export const headline = (o: Over, mine: boolean) => `At least **${inWords(count(o))}** ${plural(count(o))} things ${mine ? 'at your front door' : `at every front door in ${o.place.name}`}.`;
 export const second = (o: Over) => (o.largest ? `Of the ones close to home, ${o.largest} spends the most for each resident.` : '');
+/** People add the numbers up and take them for their own bill. */
+const NOT_A_BILL = 'The dollars are all the money each one spends, with state and federal aid in it, divided by everybody who lives there. They aren’t your tax bill.';
 
 const web = (url: string) => (/^https:\/\//.test(url) ? esc(url) : '#');
 const own = (id: string, name: string) => `<a href="/${esc(id)}">${esc(name)}</a>`;
 
 export const form = (again = false) => `<form class="ask-address" method="post" action="/address">
-<label for="address">${again ? 'Another address' : 'Your street address, with the city and state'}</label>
+<label for="address">${again ? 'Another address' : 'Type a street address. Yours, or a school or library near you.'}</label>
 <div><input id="address" name="address" type="text" required maxlength="200" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Number, street, city, state" aria-describedby="promise" /><button>Look it up</button></div>
-<p id="promise">${esc(PROMISE)}</p></form>`;
+<p id="promise">${esc(PROMISE)} <a href="${REPO}/blob/main/mcp/src/address.ts">Read the code</a></p></form>`;
 
 function row(b: Body, n: number): string {
   const far = ['legislature', 'state', 'house', 'senate'].includes(b.kind);
   const name = b.id && !b.one_of ? own(b.id, b.name) : esc(b.name);
   const which = b.one_of?.length ? `<details><summary>See all ${num(b.one_of.length)}</summary><ul>${b.one_of.map((p) => `<li>${own(p.id, p.name)}</li>`).join('')}</ul></details>` : '';
   const people = b.people?.length ? `<ul class="who">${b.people.map((p) => `<li><a href="${web(p.url)}">${esc(p.name)}</a> <span>${esc(p.about)}</span></li>`).join('')}</ul>` : '';
-  return `<li class="${far ? 'night ' : ''}by-${b.kind}"><b class="no" aria-hidden="true">${n}</b><div><p class="kind">${esc(b.what)}</p><h2>${name}</h2></div><div>${b.big ? `<p class="worth"><span class="n">${esc(b.big)}</span> ${esc(b.says ?? '')}</p>${b.bar ? `<i class="bar" style="width:${b.bar}%"></i>` : ''}` : ''}${people}${b.lines.map((l) => `<p>${marked(l)}</p>`).join('')}${which}${b.see ? `<p><a href="${web(b.see.url)}">${esc(b.see.says)}</a></p>` : ''}</div></li>`;
+  return `<li class="${far ? 'night ' : ''}by-${b.kind}"><b class="no" aria-hidden="true">${n}</b><div><p class="kind">${esc(b.what)}</p><h2>${name}</h2></div><div>${b.big ? `<p class="worth"><span class="n">${esc(b.big)}</span> ${esc(b.says ?? '')}</p>${b.bar ? `<i class="bar" style="width:${b.bar}%"></i>` : ''}` : ''}${people}${b.lines.map((l) => `<p>${marked(l)}</p>`).join('')}${which}${b.id && !b.one_of ? `<p><a href="/${esc(b.id)}">See its page</a></p>` : ''}${b.see ? `<p><a href="${web(b.see.url)}">${esc(b.see.says)}</a></p>` : ''}</div></li>`;
 }
 const extra = (kind: string, name: string, text: string) => `<li class="some"><b class="no" aria-hidden="true">+</b><div><p class="kind">${kind}</p><h2>${name}</h2></div><div><p>${text}</p></div></li>`;
-const some = (o: Over) => (o.tribal ? extra('Tribal land', 'A tribe too', `${esc(o.tribal)} <a href="/tribes">See the tribes</a>`) : '')
-  + (o.districts ? extra('Special districts', 'Maybe some of these', `${own(o.districts.county, o.districts.name)} has ${num(o.districts.n)} more public ${o.districts.n === 1 ? 'body' : 'bodies'}, for ${esc(list(o.districts.kinds))}. ${o.districts.n === 1 ? 'The records don’t say if it covers this address.' : 'Some may cover this address. The records don’t say which.'}`) : '');
+const some = (o: Over) => (o.tribal ? extra('Not counted here', 'Maybe a tribe', `${esc(o.tribal)} <a href="/tribes">See the tribes</a>`) : '')
+  + (o.districts ? extra('Not counted here', 'Special districts', `${own(o.districts.county, o.districts.name)} has ${num(o.districts.n)}, for ${esc(list(o.districts.kinds))}. ${o.districts.n === 1 ? 'It may' : 'Some may'} cover this address. No national list says where their borders are.`) : '');
 
 /** The parts of /_who, one for each data-place in it. An empty part goes away. */
 export type OverSlots = Record<'title' | 'description' | 'trail' | 'top' | 'list' | 'foot', string>;
@@ -90,9 +95,9 @@ export function overSlots(o: Over, mine: boolean): OverSlots {
     description: [plain, second(o)].filter(Boolean).join(' '),
     trail: o.place.id.includes('/') ? `<ol><li><a href="/"><span class="long">United States</span><span class="brief">U.S.</span></a></li><li>${own(o.place.id.split('/')[0], o.place.state)}</li><li class="here">${own(o.place.id, o.place.name)}</li></ol>` : `<ol><li class="here">${own(o.place.id, o.place.name)}</li></ol>`,
     top: `<h1 class="qa">${mine ? '' : `<span class="q">Who decides things in ${esc(full)}?</span> `}<span class="a">${marked(headline(o, mine))}</span></h1>
-${o.largest ? `<p class="dek">${esc(second(o))}</p>` : ''}${o.check ? `<p class="check"><b>Is this your address?</b> The closest the Census Bureau has is <b>${esc(o.read_as ?? '')}</b>. If that isn’t yours, this list may be wrong.</p>` : o.read_as ? `<p class="read">For ${esc(o.read_as)}, as the Census Bureau writes it.</p>` : ''}
+${o.outside ? `<p class="dek">${esc(o.outside)}</p>` : ''}${o.largest ? `<p class="dek">${esc(second(o))}</p>` : ''}${o.check ? `<p class="check"><b>Is this your address?</b> The closest the Census Bureau has is <b>${esc(o.read_as ?? '')}</b>. If that isn’t yours, this list may be wrong.</p>` : o.read_as ? /* People send a picture of the screen, so their address isn't on it. */ `<details class="read"><summary>Check the address we looked up</summary>${esc(o.read_as)}</details>` : ''}
 ${mine ? '' : form()}`,
-    list: `<ol class="over">${said.slice(0, near).join('')}${some(o)}${said.slice(near).join('')}</ol>`,
+    list: `${o.bodies.some((b) => b.big?.startsWith('$')) ? `<p class="wrap bill">${NOT_A_BILL}</p>` : ''}<ol class="over">${said.slice(0, near).join('')}${some(o)}${said.slice(near).join('')}</ol>`,
     foot: `<div>${mine ? `<h2 class="qa l"><span class="a">Send your neighbors this list.</span></h2><p>The link says ${esc(list(o.link_names))}, and nothing closer to you than that. Your address isn’t in it.</p>` : '<h2 class="qa l"><span class="a">Pass it on.</span></h2>'}
 <p class="pass"><button class="btn" type="button" data-pass="${esc(o.link)}" data-title="${esc(`Who decides things in ${full}?`)}"><span data-words>Send this</span></button> <a href="${esc(o.link)}">${esc(`civic.sh${o.link}`)}</a></p>${mine ? form(true) : ''}</div>
 <div class="how"><h3>How we know</h3>${[...o.notes, mine ? 'The Census Bureau says which places an address is in. It finds a house by its number along the street, so one right on a border can come out on the wrong side. Your county’s election office knows for sure.' : ''].filter(Boolean).map((x) => `<p>${marked(x)}</p>`).join('')}</div>`,
@@ -107,4 +112,3 @@ export function refusedSlots(r: Refused): OverSlots {
     top: `<h1 class="qa"><span class="a">${esc(r.say)}</span></h1>${again}${r.town ? `<p class="dek">Most of the list is the same for everybody in town. <a href="/who/${esc(r.town.id)}">See who decides things in ${esc(r.town.name)}</a></p>` : ''}${form()}`,
   };
 }
-export { day, upper };

@@ -329,7 +329,13 @@ async function handle(
     return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
   if (handsOut) return next(request, data, ctx, key);
   if (sending) return send(request, data, key, request.body ? await atMost(request.body, 4096) : undefined);
-  if (looking) return address(request, data, { key, connector }, request.body ? await atMost(request.body, 2048) : undefined);
+  if (looking)
+    return address(
+      request,
+      data,
+      { key, connector },
+      request.body ? await atMost(request.body, 2048) : undefined,
+    );
   if (find) {
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
     const parsed = search.safeParse({ query: url.searchParams.get("q") });
