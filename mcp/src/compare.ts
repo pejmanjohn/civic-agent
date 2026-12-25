@@ -577,7 +577,7 @@ export async function studentsOf(db: D1Database, place: One): Promise<One | unde
 }
 
 /** The number a question asks for, for one place, in its newest year. */
-export async function justThis(env: Databases, place: One, question: string) {
+export async function justThis(env: Databases, place: One, question: string, brief = false) {
   const [s] = subjectsFor(question, kindAsked(question, place));
   if (!s) return;
   const home = s.size === "students" && place.kind !== "state" ? await studentsOf(env.DB_us, place) : place;
@@ -592,12 +592,44 @@ export async function justThis(env: Databases, place: One, question: string) {
   for (const [y, value] of values)
     if (typeof value === "number") {
       const parts = Object.fromEntries(Object.entries(s.series(y)).map(([k, one]) => [k, got[slot(one)]]));
-      const careful = typeof s.careful === "function" ? s.careful(home.kind) : s.careful;
+      const careful = brief ? "" : typeof s.careful === "function" ? s.careful(home.kind) : s.careful;
       return [line(s, home, value, y), s.rest?.(parts), careful].filter(Boolean).join(" ");
     }
   for (const [y, value] of values)
     if (isWhy(value) && value.value) return `${line(s, home, value.value, y)} ${value.why}`;
 }
+
+/** Two or three places share the name somebody gave, and each has the number. Then the number for each says more than
+    asking which one, and it is still asked. */
+export async function forEach(env: Databases, ids: string[], question: string) {
+  const places = (await Promise.all(ids.map((id) => one(env.DB_us, id)))).filter((p) => !!p);
+  const counties = (
+    await env.DB_us.prepare("SELECT id,county FROM places WHERE id IN (SELECT value FROM json_each(?))")
+      .bind(JSON.stringify(ids))
+      .all<{ id: string; county: string }>()
+  ).results;
+  const label = (p: One) => {
+    const same = places.filter((o) => o.id !== p.id && o.name === p.name);
+    if (!same.some((o) => o.state === p.state))
+      return places.every((o) => o.state === p.state) ? p.name : titled(p);
+    const [first, ...more] = (counties.find((c) => c.id === p.id)?.county ?? "")
+      .split("|")
+      .filter(Boolean)
+      .map(countyName);
+    return first ? `${p.name} in ${[first, ...more.slice(0, 1)].join(" and ")}` : titled(p);
+  };
+  const said = await Promise.all(places.map((p) => justThis(env, { ...p, name: label(p) }, question, true)));
+  if (said.length < 2 || said.some((x) => !x)) return;
+  return `${said.join(" ")} Which one do you mean?`;
+}
+/** tx/polk-county: Polk County */
+export const countyName = (id: string) =>
+  id
+    .split("/")
+    .at(-1)!
+    .split("-")
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(" ");
 
 /** Up to eight places that somebody named, side by side. */
 export async function together(env: Databases, places: One[], question: string) {

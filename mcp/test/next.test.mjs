@@ -16,15 +16,15 @@ const item =
     .split(" ")
     .sort();
 
-test("one place gets one record, held for 90 minutes, and the same token gets it again", async () => {
+test("one place gets one record, held for 15 minutes, and the same token gets it again", async () => {
   const got = await next("/next?for=eugene,+oregon");
   assert.deepEqual(got.place, { id: "or/eugene", name: "Eugene", state: "Oregon" });
   assert.deepEqual(Object.keys(got.take).sort(), item);
   assert.match(got.say, /Eugene/);
   assert.equal(got.headers.get("cache-control"), "no-store");
   assert.equal(got.headers.get("x-robots-tag"), "noindex");
-  assert.ok(Math.abs(new Date(got.take.held_until) - Date.now() - 90 * 60000) < 5000);
-  assert.equal(got.then, "Clone the project and run: ./civic new " + got.take.id);
+  assert.ok(Math.abs(new Date(got.take.held_until) - Date.now() - 15 * 60000) < 5000);
+  assert.equal(got.then, `Clone the project and run: ./civic new ${got.take.id} --token ${got.take.token}`);
   assert.notEqual(got.or.id, got.take.id);
   assert.equal(got.or.token, undefined);
 
@@ -79,7 +79,10 @@ test("anywhere, a state, and something to read", async () => {
   assert.match(state.take.id, /^oh\//);
   const read = await next("/next?for=boise,+idaho&kind=check");
   assert.deepEqual([read.take.id, read.take.kind], ["id/boise/budget", "check"]);
-  assert.equal(read.then, "Clone the project and run: ./civic read id/boise/budget");
+  assert.equal(
+    read.then,
+    `Clone the project and run: ./civic read id/boise/budget --token ${read.take.token}`,
+  );
   assert.equal((await fetch(new URL("/next", base), { method: "POST" })).status, 405);
 });
 test("one address gets two new holds a minute, still gets an answer, and is not written down", async () => {
@@ -142,7 +145,7 @@ async function everybody(paths) {
   );
   return { got, seconds: (Date.now() - started) / 1000 };
 }
-test("500 people in ten states in one minute get different things, and a hold ends after 90 minutes", async (t) => {
+test("500 people in ten states in one minute get different things, and a hold ends when nobody begins", async (t) => {
   const db = liveDb();
   db.exec("DELETE FROM holds");
   const ids = people();
@@ -164,8 +167,8 @@ test("500 people in ten states in one minute get different things, and a hold en
   assert.equal(theirs.size, 60);
   assert.ok(![...theirs].some((id) => different.has(id)));
 
-  // Ninety-one minutes later the same first thing is free again.
-  db.exec("UPDATE holds SET at=at-91*60000");
+  // Sixteen minutes later the same first thing is free again.
+  db.exec("UPDATE holds SET at=at-16*60000");
   const token = got[0].take.token;
   const later = await everybody(ids.map((id) => "/next/" + id));
   const reused = later.got.filter((g) => different.has(g.take.id)).length;
@@ -176,6 +179,89 @@ test("500 people in ten states in one minute get different things, and a hold en
   const back = await next(`/next/${ids[0]}?token=${token}`);
   assert.notEqual(back.take.token, token);
   assert.ok(new Date(back.take.held_until) > Date.now());
+  db.close();
+});
+test("a hold shows as being added only once work began, and then lasts 90 minutes", async () => {
+  const db = liveDb();
+  db.exec("DELETE FROM holds; DELETE FROM begun; DELETE FROM started");
+  const shown = () =>
+    db
+      .prepare("SELECT h.id FROM holds h JOIN begun b ON b.token=h.token")
+      .all()
+      .map((r) => r.id);
+  // Two hundred bare requests, as a crawler or a joker sends them.
+  const { got } = await everybody(
+    Array.from({ length: 200 }, (_, i) => "/next" + ["", "/or", "/or/bend"][i % 3]),
+  );
+  assert.ok(got.every((g) => g.take));
+  assert.deepEqual(shown(), []);
+  assert.equal(db.prepare("SELECT count(*) n FROM started").get().n, 0);
+
+  const { id, token } = got[0].take;
+  const begin = (query) => next("/next?" + query);
+  assert.equal((await begin("begun=" + id)).status, 400);
+  // Somebody else's token begins nothing, and neither does a record that wasn't held.
+  assert.equal((await begin(`begun=${id}&token=${got[1].take.token}`)).begun, null);
+  assert.equal((await begin(`begun=or/bend/nothing&token=${token}`)).begun, null);
+  assert.deepEqual(shown(), []);
+  const begun = await begin(`begun=${id}-2027&token=${token}`);
+  assert.equal(begun.begun, id + "-2027");
+  assert.ok(Math.abs(new Date(begun.held_until) - Date.now() - 90 * 60000) < 5000);
+  assert.deepEqual(shown(), [id]);
+  // Saying it again doesn't make it last longer.
+  db.prepare("UPDATE holds SET at=at-60000 WHERE token=?").run(token);
+  const again = await begin(`begun=${id}&token=${token}`);
+  assert.ok(new Date(begun.held_until) - new Date(again.held_until) >= 59000);
+  assert.deepEqual(
+    db
+      .prepare("SELECT times FROM started")
+      .all()
+      .map((r) => r.times),
+    [1],
+  );
+
+  // It took twenty minutes to find the page. The hold goes on, unless somebody else has the same thing by now.
+  const [late, taken] = [got[3].take, got[4].take];
+  db.exec("UPDATE holds SET at=at-20*60000");
+  const other = db.prepare("INSERT INTO holds(token,id,at) VALUES('somebodyelse0',?,?)");
+  other.run(taken.id, Date.now());
+  assert.equal((await begin(`begun=${late.id}&token=${late.token}`)).begun, late.id);
+  assert.equal((await begin(`begun=${taken.id}&token=${taken.token}`)).begun, null);
+  db.close();
+});
+test("link previews, crawlers and pages read ahead get nothing and hold nothing", async () => {
+  const db = liveDb();
+  const holds = () => db.prepare("SELECT count(*) n FROM holds").get().n;
+  const before = holds();
+  const look = (headers, method = "GET") => fetch(new URL("/next/or/bend", base), { method, headers });
+  for (const agent of [
+    "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+    "WhatsApp/2.23.20.0",
+    "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+  ]) {
+    const said = await look({ "User-Agent": agent });
+    assert.equal(said.headers.get("cache-control"), "no-store");
+    assert.equal(said.headers.get("x-robots-tag"), "noindex");
+    assert.equal((await said.json()).take, undefined, agent);
+  }
+  assert.equal((await (await look({ "Sec-Purpose": "prefetch;prerender" })).json()).take, undefined);
+  const head = await look({}, "HEAD");
+  assert.deepEqual([head.status, head.headers.get("x-robots-tag")], [200, "noindex"]);
+  assert.equal(holds(), before);
+  // Somebody's own agent is no crawler, whatever address it gives.
+  const { onlyLooks } = await import("../src/next.ts");
+  for (const agent of [
+    "Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)",
+    "Claude-User (claude-code/2.1; +https://support.anthropic.com/)",
+    "civic-data-client/1.0",
+    "curl/8.7.1",
+    "python-requests/2.32",
+    "Mozilla/5.0 (Linux; Android 13; CUBOT X70) AppleWebKit/537.36",
+  ])
+    assert.equal(onlyLooks({ method: "GET", headers: new Headers({ "User-Agent": agent }) }), false, agent);
   db.close();
 });
 test("450 people with no place in mind get 450 things, more than the country's list holds", async () => {

@@ -1,5 +1,5 @@
 import type { Databases } from "./data";
-import { held, sent, today, type Written } from "./live.ts";
+import { early, held, sent, today, type Written } from "./live.ts";
 import { published, type Item } from "./wanted.ts";
 
 /** What engine/wanted.py writes for agents that keep going. The chunks hold only ids, the most useful first. */
@@ -12,7 +12,7 @@ type Index = {
   links_from: number;
   size: number;
 };
-export type Hold = { id: string; at: number };
+export type Hold = { id: string; at: number; begun?: number | null };
 const none: Index = { files: [], due: [], reads: [], chunks: 0, links_from: 0, size: 250 };
 
 /** When more than this many wait for a reader, reading comes before adding. */
@@ -47,7 +47,11 @@ export function room(mine: Hold[], said: Written, now = Date.now()) {
   const back = returned(said);
   const brought = mine.filter(back).length;
   const active = mine.filter((h) => h.at > now - held).length;
-  const out = mine.filter((h) => h.at > now - (h.id.startsWith("again:") ? reread : held) && !back(h)).length;
+  // What nobody began is free for others after 15 minutes. It still counts here, or a loop could empty the list.
+  const given = (h: Hold) => (h.begun || h.at < 0 ? h.at : h.at + early);
+  const out = mine.filter(
+    (h) => given(h) > now - (h.id.startsWith("again:") ? reread : held) && !back(h),
+  ).length;
   const dropped = mine.filter((h) => h.at < 0 && -h.at > now - held).length;
   const free = Math.min(atFirst + brought, atMost) - out - Math.max(0, dropped - atFirst);
   return { free, atMost: active + free };
@@ -55,7 +59,7 @@ export function room(mine: Hold[], said: Written, now = Date.now()) {
 
 export async function mineOf(env: Databases, loop: string) {
   const { results } = await env.LIVE.prepare(
-    "SELECT id,at FROM holds WHERE token>?1||'.' AND token<?1||'/' ORDER BY abs(at) DESC",
+    "SELECT h.id,h.at,b.at begun FROM holds h LEFT JOIN begun b ON b.token=h.token WHERE h.token>?1||'.' AND h.token<?1||'/' ORDER BY abs(h.at) DESC",
   )
     .bind(loop)
     .all<Hold>();
@@ -67,18 +71,14 @@ export async function mineOf(env: Databases, loop: string) {
 export async function claimForLoop(env: Databases, loop: string, keys: string[], most: number) {
   const now = Date.now();
   const token = loop + "." + crypto.randomUUID().slice(0, 13);
-  const [taken, , count] = await env.LIVE.batch<Hold & { n: number }>([
+  const [taken, count] = await env.LIVE.batch<Hold & { n: number }>([
     env.LIVE.prepare(
       `INSERT INTO holds(token,id,at) SELECT ?1,c.value,?2 FROM json_each(?3) c
       WHERE c.value NOT IN (SELECT id FROM holds WHERE at>?4)
         AND c.value NOT IN (SELECT id FROM holds WHERE token>?5||'.' AND token<?5||'/')
         AND (SELECT count(*) FROM holds WHERE token>?5||'.' AND token<?5||'/' AND at>?4)<?6
       ORDER BY c.key LIMIT 1 RETURNING id,at`,
-    ).bind(token, now, JSON.stringify(keys), now - held, loop, most),
-    env.LIVE.prepare(
-      `INSERT INTO started SELECT ?1,1 WHERE EXISTS (SELECT 1 FROM holds WHERE token=?2 AND instr(id,':')=0)
-      ON CONFLICT(day) DO UPDATE SET times=times+1`,
-    ).bind(today(now), token),
+    ).bind(token, now - early, JSON.stringify(keys), now - held, loop, most),
     env.LIVE.prepare("SELECT count(*) n FROM holds WHERE at>? AND instr(id,':')=0").bind(now - held),
   ]);
   return { got: taken.results.at(0), active: count.results[0].n };

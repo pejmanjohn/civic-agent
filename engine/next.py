@@ -27,7 +27,7 @@ def notebook() -> Path:
     return folder
 
 
-def ask(path: str, **query) -> dict | None:
+def ask(path: str, seconds: int = 10, **query) -> dict | None:
     """What civic.sh answers, or None when it can't be reached or CIVIC_OFFLINE is set."""
     if os.environ.get("CIVIC_OFFLINE"):
         return None
@@ -35,7 +35,7 @@ def ask(path: str, **query) -> dict | None:
     url = f"{site.HOME}/{path}" + ("?" + urlencode(given, quote_via=quote, safe="/") if given else "")
     try:
         with tempfile.TemporaryDirectory() as folder:
-            got = download.fetch(url, Path(folder), limit=2_000_000, seconds=10)
+            got = download.fetch(url, Path(folder), limit=2_000_000, seconds=seconds)
             found = json.loads(got.path.read_text(encoding="utf-8"))
     except (download.DownloadError, ValueError, OSError):
         return None
@@ -103,6 +103,18 @@ def done_with(id: str) -> None:
     hold = held()
     if hold.get("id") == id:
         _keep(**{"for": hold.get("for", "")})
+
+
+def begin(name: str, token: str = "") -> None:
+    """Tells civic.sh that work began on what it held for us, so that it stays held and shows on the map. When civic.sh is
+    silent, or never held this, the command goes on without a word."""
+    from engine import session
+    name, hold, run = re.sub(r"^places/|/$", "", name.strip()), held(), session.load()
+    ours = lambda id: bool(id) and (name == id or name.startswith(id + "-"))
+    doing = next((i for i in run.open.values() if ours(i.id) or name == str(i.pull)), None)
+    token = token or str(hold.get("token") or "") * ours(hold.get("id")) or run.loop * bool(doing)
+    if token:
+        ask("next", seconds=4, token=token, begun=doing.id if doing and name == str(doing.pull) else name)
 
 
 def drop() -> str:
@@ -180,7 +192,8 @@ def _count(value) -> int:
 
 
 def _hold(take) -> str | None:
-    return f"  Nobody else has it. It is held for you until{_until(take.get('held_until'))[3:]}." if _when(take.get("held_until")) else None
+    command = "read" if take.get("kind") == "check" else "new"
+    return f"  Nobody else has it. It is held for you until{_until(take.get('held_until'))[3:]}, and for 90 minutes once you run ./civic {command}." if _when(take.get("held_until")) else None
 
 
 def _about(item) -> list[str]:

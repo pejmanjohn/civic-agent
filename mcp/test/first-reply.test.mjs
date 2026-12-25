@@ -142,7 +142,13 @@ test("the place somebody means comes first, and two that fit are both offered", 
   assert.equal(await first("which Kansas cities spend the most on police"), "ks");
   assert.equal(await first("is Kansas growing"), "ks");
   const boonton = await ask("whats the population of Boonton NJ");
-  assert.match(boonton.summary, /^Which do you mean: Boonton \(.*Boonton Township/);
+  assert.match(
+    boonton.summary,
+    /^In July 2025, Boonton had .* That is [\d,]+ people\. In July 2025, Boonton Township had .* people\. Which one do you mean\?$/,
+  );
+  assert.ok(boonton.clarify);
+  const sandy = await ask("how much does Big Sandy ISD in Texas spend per student?");
+  assert.match(sandy.summary, /in Upshur County and Wood County spent .* in Polk County spent /);
   const york = await ask("New York spending");
   assert.match(york.summary, /Which do you mean: New York \(state.*New York City/);
 });
@@ -150,7 +156,7 @@ test("a city's schools are found under whatever name they have", async () => {
   const both = await ask("how much does Kansas City public schools spend per kid");
   assert.match(
     both.summary,
-    /Kansas City 33 School District \(school, MO.*Kansas City Unified School District 500 \(school, KS/,
+    /^In 2023-24, Kansas City 33 School District, Missouri spent \$[\d,]+ on each student\. In 2023-24, Kansas City Unified School District 500, Kansas spent \$[\d,]+ on each student\. Which one do you mean\?$/,
   );
   assert.match(
     (await ask("where does Davis school districts money come from?")).summary,
@@ -254,11 +260,15 @@ test("comparing shares the limit of rank, and a question over it still gets an a
   process.env.TEST_ADDRESS = "10.7.0.2";
   const busy = await connect();
   const question = { place: "Bend, Oregon", question: "police" };
-  const replies = await Promise.all(
-    Array.from({ length: 36 }, () => busy.client.callTool({ name: "compare", arguments: question })),
-  );
-  const refused = replies.filter((r) => r.isError);
-  assert.ok(refused.length >= 1 && refused.length < 36);
+  // The limit counts by the minute, so a turn of the minute gives a second lot.
+  let refused = [];
+  for (let i = 0; i < 8 && !refused.length; i++) {
+    const replies = await Promise.all(
+      Array.from({ length: 10 }, () => busy.client.callTool({ name: "compare", arguments: question })),
+    );
+    refused = replies.filter((r) => r.isError);
+    assert.ok(i > 1 || !refused.length);
+  }
   assert.match(refused[0].content[0].text, /Analysis rate limit reached/);
   const plain = await busy.call("find_data", { query: "Is that a lot to spend on police in Bend, Oregon?" });
   assert.equal(plain.place.id, "or/bend");

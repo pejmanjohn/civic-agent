@@ -28,15 +28,15 @@ Read a place card from `GET /<place>.json` (for example `/id/boise.json`) with i
 
 | Address | What it does |
 | --- | --- |
-| `GET /next?for=<place>` or `/next/<id>` | Gives one thing to add or read, holds it for 90 minutes and offers another. `&kind=check` gives a record to read. `&token=` returns the same thing. `&drop=<id>` with its token lets it go. A name that fits two places returns `which` and holds nothing. |
-| `GET /live.json` | The file a workflow writes to the `live` branch, joined with the holds. Kept for a minute. If GitHub is silent, it uses the last good copy. |
+| `GET /next?for=<place>` or `/next/<id>` | Gives one thing to add or read, holds it for 15 minutes and offers another. `&begun=<id>` with its token says that work began: then it is held for 90 minutes and shows on the map. `./civic new` and `./civic read` send it. `&kind=check` gives a record to read. `&token=` returns the same thing. `&drop=<id>` with its token lets it go. A name that fits two places returns `which` and holds nothing. |
+| `GET /live.json` | The file a workflow writes to the `live` branch, joined with the holds that somebody has begun. Kept for a minute. If GitHub is silent, it uses the last good copy. |
 | `GET /next?keep=1` | For an agent that takes one thing after another. `&token=` with the same token gives the next one, `&drop=<id>` lets one go first, and `&kind=check` gives only records to read. |
 
 [engine/wanted.py](../engine/wanted.py) writes the lists at the end of the build. [vite.config.ts](vite.config.ts) puts them beside the pages. [src/next.ts](src/next.ts) looks in this order: a checked statewide file, the place's own missing squares, the governments that serve it, something to read in the state, the rest of the state's list, and the country's list. One SQL statement picks and holds, so two people at once never get the same thing while another is free.
 
 **An agent that keeps going** gets, in this order: a record that waits for a reader, when more than ten wait; the statewide files that light the most places; a published record whose next one is due; the first missing records of the places most people live in; and pages nobody has found. It can have five things out at once. Each one that comes back as a pull request or a read lets it have one more, up to twenty. With no room left it gets `wait`, in seconds, and nothing to take. [test/keep.test.mjs](test/keep.test.mjs) runs 200 of them through 50 things each.
 
-One address gets two new holds a minute. After that it still gets an answer, with `token` and `held_until` empty. Without `LIVE`, `/next` still answers and holds nothing.
+Link previews, crawlers, pages read ahead and `HEAD` get nothing and hold nothing. One address gets two new holds a minute. After that it still gets an answer, with `token` and `held_until` empty. Without `LIVE`, `/next` still answers and holds nothing.
 
 **Answers about the country** are in `build/answers/us`. [national.mjs](scripts/national.mjs) works out every number in them again against `us.db` and writes them to `build/site/national`. They travel beside the pages, because in the national database one changed word would mean loading all of it again. `npm run load` and `--prepare` run it. The first run takes about a minute, and an answer that hasn't changed comes from `build/replayed`. Their ids start with `answer:us/`. `find_data` and `search` put the line about the place somebody named first.
 

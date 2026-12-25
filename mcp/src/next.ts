@@ -1,7 +1,7 @@
 import { cardFor } from "./cards.ts";
-import { repository } from "./config.ts";
+import { publicBase, repository } from "./config.ts";
 import type { Databases } from "./data";
-import { ask, asked, file, held, minute, sent, stamp, today, type Now } from "./live.ts";
+import { ask, asked, early, file, held, minute, sent, stamp, today, type Now } from "./live.ts";
 import { locate, normalize } from "./lookup.ts";
 import { bare, isReading, key, letGo, mineOf, nextInLine, room, type Hold } from "./keep.ts";
 import { aboutLists, boost, listed, nameOf, own, whose, work, type Government, type Item } from "./wanted.ts";
@@ -191,22 +191,57 @@ export async function rings(
   ];
 }
 
+/** What others have, and since when. */
+const out = `SELECT h.id,min(coalesce(b.at,h.at+${early})) at FROM holds h LEFT JOIN begun b ON b.token=h.token WHERE h.at>? AND h.token<>? GROUP BY h.id`;
+
+/** Work began on something this token was given. Now it is held for 90 minutes and shows on the map. A hold that ended
+    while somebody looked for the page goes on, unless somebody else has the same thing by now. Only the first time counts. */
+async function begin(env: Databases, token: string, id: string) {
+  const now = Date.now();
+  const bareId = "replace(replace(h.id,'check:',''),'again:','')";
+  // The folder can have a longer name than what was handed out: id/boise/budget-capital for id/boise/budget.
+  const mine = `(h.token=?1 OR h.token>?1||'.' AND h.token<?1||'/') AND (${bareId}=?2 OR substr(?2,1,length(${bareId})+1)=${bareId}||'-')`;
+  const [, , , after] = await env.LIVE.batch<Hold>([
+    env.LIVE.prepare(
+      `INSERT INTO begun(token,at) SELECT h.token,?3 FROM holds h WHERE ${mine} AND h.at>?4
+        AND NOT EXISTS (SELECT 1 FROM holds o WHERE o.id=h.id AND o.token<>h.token AND o.at>?5)
+      ORDER BY ${bareId}=?2 DESC,h.at DESC LIMIT 1 ON CONFLICT(token) DO NOTHING`,
+    ).bind(token, id, now, now - 24 * 3600_000, now - held),
+    env.LIVE.prepare(
+      `INSERT INTO started SELECT ?4,1 WHERE EXISTS (SELECT 1 FROM holds h JOIN begun b ON b.token=h.token WHERE ${mine} AND b.at=?3 AND h.at<>?3 AND instr(h.id,':')=0)
+      ON CONFLICT(day) DO UPDATE SET times=times+1`,
+    ).bind(token, id, now, today(now)),
+    env.LIVE.prepare(
+      `UPDATE holds AS h SET at=?3 WHERE ${mine} AND EXISTS (SELECT 1 FROM begun b WHERE b.token=h.token AND b.at=?3)`,
+    ).bind(token, id, now),
+    env.LIVE.prepare(
+      `SELECT h.id,h.at FROM holds h JOIN begun b ON b.token=h.token WHERE ${mine} AND h.at>?3 ORDER BY ${bareId}=?2 DESC,h.at DESC LIMIT 1`,
+    ).bind(token, id, now - held),
+  ]);
+  const [hold] = after.results;
+  return answer({ begun: hold ? id : null, held_until: hold ? stamp(hold.at + held) : null });
+}
+
+/** Something that only looks: a crawler, a page read ahead, the little picture beside a link. */
+const looker =
+  /(?<!cu)bot(?:$|[^a-z])|crawl|spider|slurp|externalhit|externalagent|whatsapp|preview|unfurl|embed|iframely|bingpreview|pinterest|vkshare|snapchat|flipboard|mastodon|imgproxy|lighthouse|pingdom|uptime|monitor|scan|archiver/i;
+export const onlyLooks = ({ method, headers }: Pick<Request, "method" | "headers">) =>
+  method === "HEAD" ||
+  ["sec-purpose", "purpose", "x-purpose", "x-moz"].some((h) =>
+    /prefetch|prerender|preview/i.test(headers.get(h) ?? ""),
+  ) ||
+  // "ChatGPT-User/1.0; +https://openai.com/bot" is somebody's agent. The address in it says nothing.
+  looker.test((headers.get("user-agent") ?? "").replace(/\+?https?:\S+/g, " "));
+
 /** Hands the first free thing to one person. One statement picks and writes, so two people at once can't get the same. */
 async function claim(env: Databases, token: string, keys: string[]) {
   const now = Date.now();
-  const [taken, , others] = await env.LIVE.batch<Hold>([
+  const [taken, others] = await env.LIVE.batch<Hold>([
     env.LIVE.prepare(
       `INSERT INTO holds(token,id,at) SELECT ?1,c.value,?2 FROM json_each(?3) c
       WHERE c.value NOT IN (SELECT id FROM holds WHERE at>?4) ORDER BY c.key LIMIT 1 RETURNING id,at`,
-    ).bind(token, now, JSON.stringify(keys), now - held),
-    env.LIVE.prepare(
-      `INSERT INTO started SELECT ?1,1 WHERE EXISTS (SELECT 1 FROM holds WHERE token=?2 AND instr(id,':')=0)
-      ON CONFLICT(day) DO UPDATE SET times=times+1`,
-    ).bind(today(now), token),
-    env.LIVE.prepare("SELECT id,min(at) at FROM holds WHERE at>?1 AND token<>?2 GROUP BY id").bind(
-      now - held,
-      token,
-    ),
+    ).bind(token, now - early, JSON.stringify(keys), now - held),
+    env.LIVE.prepare(out).bind(now - held, token),
   ]);
   return { mine: taken.results.at(0), others: others.results };
 }
@@ -228,11 +263,13 @@ function sentence(place: Spot) {
   return `${place.name} is a ${kind}${place.stateName && place.id !== place.state ? " in " + place.stateName : ""}.`;
 }
 
-function then(item: Item) {
-  if (item.kind === "check") return "Clone the project and run: ./civic read " + item.id;
+function then(item: Item, token: string | null) {
+  // The command says that work began, with the token that came with it.
+  const mine = token ? ` --token ${token}` : "";
+  if (item.kind === "check") return "Clone the project and run: ./civic read " + item.id + mine;
   if (item.kind === "update")
     return `Clone the project and bring places/${item.id} up to date, as skills/add-a-place/SKILL.md says.`;
-  const start = "clone the project and run: ./civic new " + item.id;
+  const start = "clone the project and run: ./civic new " + item.id + mine;
   if (item.kind !== "link") return start[0].toUpperCase() + start.slice(1);
   return item.known === "none"
     ? "Find the official page. Then: " + start
@@ -296,6 +333,13 @@ function words(path: string) {
 }
 
 export async function next(request: Request, env: Databases, ctx: ExecutionContext, address: string) {
+  if (onlyLooks(request)) {
+    const nothing = answer({
+      say: "This address gives one record to whoever opens it, and holds it for them. Link previews and crawlers get nothing.",
+      start: publicBase + "/start",
+    });
+    return request.method === "HEAD" ? new Response(null, nothing) : nothing;
+  }
   if (request.method !== "GET") return answer({ error: "Use GET." }, 405, { Allow: "GET" });
   const { pathname, searchParams: query } = new URL(request.url);
   const path = words(pathname.slice("/next".length)).replace(/^\/|\/$/g, "");
@@ -304,6 +348,11 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   const said = ID.test(from) && RECORD.test(folder) ? folder : from;
   const token = query.get("token")?.match(/^[a-z0-9]{8,40}$/)?.[0];
   const drop = query.get("drop");
+  const begun = query.get("begun");
+  if (begun !== null)
+    return token
+      ? begin(env, token, begun.slice(0, 200))
+      : answer({ error: "Send the token that came with it, too." }, 400);
   if (query.has("keep")) return keepGoing(env, ctx, address, token, drop, query.get("kind") === "check");
   if (drop !== null) {
     if (!token) return answer({ error: "Send the token that came with it, too." }, 400);
@@ -413,7 +462,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
             : [];
       })
       .slice(0, 5),
-    then: then(take),
+    then: then(take, hold.token),
   });
 }
 
@@ -451,12 +500,12 @@ async function keepGoing(
     say: place && sentence(place),
     take: { ...found.item, held_until: stamp(found.got.at + held), token: loop },
     busy: [],
-    then: then(found.item),
+    then: then(found.item, loop),
   });
 }
 
 async function claimed(env: Databases, but: string) {
-  return env.LIVE.prepare("SELECT id,min(at) at FROM holds WHERE at>? AND token<>? GROUP BY id")
+  return env.LIVE.prepare(out)
     .bind(Date.now() - held, but)
     .all<Hold>()
     .then((r) => r.results)
