@@ -12,7 +12,7 @@ But a big debt isn't always the city's to repay. The Census Bureau lists {irvine
 
 [place: city-debt]
 
-The Census Bureau's number isn't always the same as a city's own. In Wisconsin and in three Kentucky cities it disagrees with the cities' audits, so we left those out of every comparison here. Your city's yearly financial report has the last word.
+The Census Bureau's number isn't always the same as a city's own. In Wisconsin and Kentucky the audits we checked say something else, so we left both states out of every comparison here. Your city's yearly financial report has the last word.
 
 ## How can a city not owe its own debt?
 Contents: Who repays it?
