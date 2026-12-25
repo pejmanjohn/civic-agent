@@ -1,0 +1,52 @@
+{
+  "title": "What Texas school districts took in and spent",
+  "publisher": "Texas Education Agency",
+  "url": "https://tea.texas.gov/finance-and-grants/state-funding/state-funding-reports-and-data/peims-financial-data-downloads",
+  "records": [
+    "spending"
+  ],
+  "covers": "Audited yearly accounts of 1,017 Texas school districts, all funds together, for 17 school years. 2025 means the 2024-25 school year. Dollars are not adjusted for inflation. Districts are matched by the state's own district number.",
+  "leaves_out": "185 names in the state's file, with $5.9 billion or 8% of all income in 2025: 183 charter schools and their networks, the largest IDEA with $1.1 billion, Shepherd ISD and a university high school. In earlier years also twelve districts missing from the 2025-26 federal directory. Taxes and state aid for paying off debt. The state's estimated share of teacher pensions.",
+  "updates": "Yearly. The file here is dated April 2026",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "us/spending-schools has Census figures for three years, so states can be compared. This is the state's own file, with every year from 2009 to 2025 and payroll.",
+  "headline": {
+    "asks": "What does it cost to run Houston's public schools?",
+    "answers": "Houston ISD spent $2.49 billion on day-to-day costs in 2025, down from $2.63 billion the year before. Payroll was $1.96 billion of it."
+  },
+  "measures": {
+    "income": {
+      "record": "spending",
+      "label": "Income for running the schools",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "definition": "The state calls this total operating revenue. Local property taxes are counted after recapture, the money some districts send away. Leaves out taxes for paying off debt, and loans."
+    },
+    "running": {
+      "record": "spending",
+      "label": "Day-to-day spending",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "definition": "The state calls this total operating expenditures. Leaves out debt payments, building projects and recapture."
+    },
+    "recapture": {
+      "record": "spending",
+      "label": "Local money sent away under recapture",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "definition": "Listed by the state as equity transfers. It is not part of day-to-day spending. Zero means this file shows none."
+    },
+    "paid_out": {
+      "record": "spending",
+      "label": "Everything paid out",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "definition": "The state calls this total disbursements. Day-to-day spending plus building projects, debt payments, recapture and other payments. It can jump in a year with a building project."
+    }
+  }
+}
