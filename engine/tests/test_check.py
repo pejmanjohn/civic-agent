@@ -381,6 +381,22 @@ class Places(Case):
         self.meta["measures"]["approved"]["record"] = "spending"
         self.refused(self.check("id/boise/spending"), "id/boise/budget already uses the same document")
 
+    def test_a_directory_that_only_matches_names_can_be_shared(self):
+        directory = {"id": "directory", "url": "https://nces.ed.gov/ccd/directory.zip", "sha256": "2" * 64}
+        self.proof["documents"].append(directory)
+        for row in self.rows:
+            row[8] = "book"
+        self.write()
+        self.proof["documents"][0].update(url="https://www.cityofboise.org/media/9/other.pdf", sha256="1" * 64)
+        self.meta["records"] = ["spending"]
+        self.meta["measures"]["approved"]["record"] = "spending"
+        self.assertNotIn("same document", self.says(self.check("id/boise/spending")))
+
+    def test_a_place_named_like_a_person(self):
+        from engine import privacy
+        self.assertIsNone(privacy.text_problem("East Carroll Parish"))
+        self.assertIsNotNone(privacy.text_problem("Sued by Robert Johnson"))
+
     def test_the_same_number_for_a_place_from_two_folders(self):
         self.meta["measures"]["approved"]["same_as"] = "budget/total"
         self.write()

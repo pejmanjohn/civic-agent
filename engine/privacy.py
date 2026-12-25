@@ -200,8 +200,7 @@ def _place_names():
     """Governments named after people, such as Franklin Pierce schools. Read only when a name is in doubt."""
     from engine import registry
     names = (row["name"].upper() for state in registry.states() for row in registry._rows(state))
-    pair = re.compile(r"([A-Z]+) ([A-Z]+)")
-    return frozenset(m[0] for m in map(pair.match, names) if m and m[1] in GIVEN)
+    return frozenset(f"{first} {last}" for words in map(str.split, names) for first, last in zip(words, words[1:]) if first in GIVEN)
 
 
 def check_answer(db, page, organization):
