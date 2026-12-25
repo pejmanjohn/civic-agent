@@ -1,0 +1,285 @@
+[
+  {
+    "place": "ky/schools/cloverport",
+    "measure": "attendance",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "The count rose from 246 to 1,274 in a year. The state's own attendance report prints it too. The district started an online school, the Kentucky Virtual Academy, legislative minutes from 2023 say."
+  },
+  {
+    "place": "ky/schools/cloverport",
+    "measure": "per_student",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Spending per student can't be compared with earlier years. The district started an online school, and attendance in the file rose from 246 to 1,274."
+  },
+  {
+    "place": "ky/schools/cloverport",
+    "measure": "spent",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Spending can't be compared with earlier years. The district started an online school, and attendance in the file rose from 246 to 1,274."
+  },
+  {
+    "place": "ky/schools/cloverport",
+    "measure": "revenue",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Money taken in can't be compared with earlier years. The district started an online school, and attendance in the file rose from 246 to 1,274."
+  },
+  {
+    "place": "ky/schools/cloverport",
+    "measure": "attendance",
+    "period": "FY2025",
+    "kind": "other",
+    "note": "The count rose from 1,274 to 2,152 in a year. The state's own attendance report prints it too. The district runs an online school, the Kentucky Virtual Academy."
+  },
+  {
+    "place": "ky/schools/cloverport",
+    "measure": "per_student",
+    "period": "FY2025",
+    "kind": "other",
+    "note": "Spending per student is hard to compare with earlier years. The district runs an online school, and attendance in the file rose from 246 in 2023 to 2,152 in 2025."
+  },
+  {
+    "place": "ky/schools/cloverport",
+    "measure": "spent",
+    "period": "FY2025",
+    "kind": "other",
+    "note": "Spending is hard to compare with earlier years. The district runs an online school, and attendance in the file rose from 246 in 2023 to 2,152 in 2025."
+  },
+  {
+    "place": "ky/schools/cloverport",
+    "measure": "revenue",
+    "period": "FY2025",
+    "kind": "other",
+    "note": "Money taken in is hard to compare with earlier years. The district runs an online school, and attendance in the file rose from 246 in 2023 to 2,152 in 2025."
+  },
+  {
+    "place": "ky/schools/pulaski-county",
+    "measure": "spent",
+    "category": "School meals",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "This looks out of line with the years around it. It is what the state's file prints, and the file doesn't say why."
+  },
+  {
+    "place": "ky/schools/fayette-county",
+    "measure": "revenue",
+    "category": "Other local money",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "This looks out of line with the years around it. It is what the state's file prints, and the file doesn't say why."
+  },
+  {
+    "place": "ky/schools/todd-county",
+    "measure": "spent",
+    "category": "Training, libraries and testing (Instruction Staff)",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "This looks out of line with the years around it. It is what the state's file prints, and the file doesn't say why."
+  },
+  {
+    "place": "ky/schools/estill-county",
+    "measure": "revenue",
+    "category": "Other local money",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "This looks out of line with the years around it. It is what the state's file prints, and the file doesn't say why."
+  },
+  {
+    "place": "ky/schools/bowling-green",
+    "measure": "spent",
+    "category": "Student transportation",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "This looks out of line with the years around it. It is what the state's file prints, and the file doesn't say why."
+  },
+  {
+    "place": "ky/schools/carter-county",
+    "measure": "spent",
+    "category": "Student transportation",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "This looks out of line with the years around it. It is what the state's file prints, and the file doesn't say why."
+  },
+  {
+    "place": "ky/schools/bell-county",
+    "measure": "spent",
+    "category": "Student transportation",
+    "period": "FY2025",
+    "kind": "as_filed",
+    "note": "This is about four times the year before. It is what the state's file prints, and the file doesn't say why."
+  },
+  {
+    "place": "ky/schools/letcher-county",
+    "measure": "revenue",
+    "category": "New loans, sales and other money (Other)",
+    "period": "FY2025",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/mayfield",
+    "measure": "spent",
+    "category": "Other services outside teaching (Other Non-Instruction)",
+    "period": "FY2025",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/estill-county",
+    "measure": "revenue",
+    "category": "Other local money",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/mayfield",
+    "measure": "revenue",
+    "category": "New loans, sales and other money (Other)",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/bath-county",
+    "measure": "spent",
+    "category": "Day care, outside the day care fund",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/fulton",
+    "measure": "spent",
+    "category": "Improving buildings, outside the construction fund",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/jackson",
+    "measure": "spent",
+    "category": "Counseling, health and attendance (Student Support)",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/mayfield",
+    "measure": "spent",
+    "category": "Running and repairing buildings (Plant Operations)",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/owen-county",
+    "measure": "spent",
+    "category": "Improving buildings, outside the construction fund",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/trimble-county",
+    "measure": "spent",
+    "category": "Other services outside teaching (Other Non-Instruction)",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/scott-county",
+    "measure": "revenue",
+    "category": "New loans, sales and other money (Other)",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/bowling-green",
+    "measure": "revenue",
+    "category": "New loans, sales and other money (Other)",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/fort-thomas",
+    "measure": "spent",
+    "category": "Family resource centers and community services",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/franklin-county",
+    "measure": "spent",
+    "category": "School meals",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/elizabethtown",
+    "measure": "construction",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/fleming-county",
+    "measure": "construction",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/fort-thomas",
+    "measure": "spent",
+    "category": "Family resource centers and community services",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/carroll-county",
+    "measure": "construction",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/christian-county",
+    "measure": "construction",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/simpson-county",
+    "measure": "construction",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "The state's file prints a number below zero here. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/fayette-county",
+    "measure": "revenue",
+    "category": "Federal money",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "The state's file shows federal money going from $62,267,601 in 2021 to $110,196,518 in 2022. It doesn't say why."
+  },
+  {
+    "place": "ky/schools/jefferson-county",
+    "measure": "revenue",
+    "category": "Federal money",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "The state's file shows federal money going from $194,794,461 in 2021 to $442,443,817 in 2022. It doesn't say why."
+  }
+]
