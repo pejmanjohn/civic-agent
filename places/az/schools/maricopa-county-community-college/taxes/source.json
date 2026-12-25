@@ -1,0 +1,40 @@
+{
+  "title": "Maricopa County Community College District property tax, billed and paid",
+  "headline": {
+    "asks": "How much has property tax for Maricopa's community colleges grown?",
+    "answers": "It grew 43% in nine years, to $641 million in 2025-26, not adjusted for inflation. By the end of June, $622 million was paid."
+  },
+  "publisher": "Arizona Auditor General",
+  "url": "https://www.azauditor.gov/maricopa-county-community-college-district-june-30-2026-annual-financial-related-reports",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Property tax billed for the district, before and after adjustments, and how much was paid by June 30 of the same fiscal year, 2016-17 to 2025-26. The district has a main (primary) tax and a smaller one that repays bonds. The table doesn't say which it counts.",
+  "leaves_out": "The table doesn't say if the bond tax is in it. It shows $641.0 million for FY2026. The county's tax levy list for that year shows $643.7 million for the main tax and $13.9 million for the bond tax. Also later payments and debt. The amounts won't match the district's financial statements.",
+  "updates": "annually",
+  "retrieved": "2026-12-24",
+  "year_ends": "06-30",
+  "measures": {
+    "original": {
+      "record": "taxes",
+      "label": "Property tax first billed",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "The levy first set for the year. In FY2019 the district adopted a plan that moves part of its bond tax into its main tax (PDF page 22). The table doesn't say how that affects these amounts."
+    },
+    "adjusted": {
+      "record": "taxes",
+      "label": "Property tax billed after adjustments",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "The first bill with the changes made up to the 2026 report. The 2024, 2025 and 2026 reports each changed the amounts for past years."
+    },
+    "collected": {
+      "record": "taxes",
+      "label": "Property tax paid by June 30 of the same year",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Paid to the county by June 30 of the same fiscal year. FY2026 payments were due in October 2025 and March 2026 (PDF page 62). Leaves out later payments."
+    }
+  }
+}
