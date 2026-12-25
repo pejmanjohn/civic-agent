@@ -1,0 +1,10 @@
+{
+  "documents": [
+    {
+      "id": "districts",
+      "url": "https://data.colorado.gov/resource/7rar-v5z8.json?$select=lgid,name,lgtype_id,lgstatus_i,date_forme,date_disso,mail_city,mail_state,url&$order=lgid&$limit=5000",
+      "changes": "monthly",
+      "official": "Colorado's own open data site. The Department of Local Affairs publishes the list there."
+    }
+  ]
+}
