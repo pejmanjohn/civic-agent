@@ -161,7 +161,7 @@ def score(home: Path) -> None:
     print(f"Rows the machine found where they said: {sums['rows']} of {sums['rows_all']} (bar: 9 in 10).")
     print(f"Known problems found: {sums['big']} of {sums['big_all']} that had to be fixed (bar: half), {sums['all']} of {sums['all_all']} in all, of which {sums['seen']} were in view.")
     print("Read each reason above. A find with the wrong reason doesn't count: put \"r01 > its name\": \"false\" in rulings.json.")
-    print(f"False alarms: {sums['false']} of {sums['flags']} words flagged. {len(new)} more aren't in the key, and a person has to judge them.")
+    print(f"False alarms: {sums['false']} of {sums['flags']} words flagged. {len(new)} more aren't in the key. Open the document for each.")
     if new:
         print(f"\nNot in the key. Put each in {home / 'rulings.json'} as \"real\" or \"false\", by the line that starts with the reader:\n" + "\n".join(new))
 
