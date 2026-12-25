@@ -15,6 +15,7 @@ a difference in counting than news.
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 import sys
 from bisect import bisect_left
@@ -333,6 +334,27 @@ class Openings:
         if key in UNUSUAL:
             return f"What stands out about {p['name']}?"
         return {"count": f"How many people live in {p['name']}?", "enrolled": f"How many students are in {p['name']}?"}.get(key, f"What is {p['name']}?" if p["kind"] != "county" else f"Who taxes or serves people in {p['name']}?")
+
+
+GROUPS = (("people", "Growing and shrinking", {"people"}), ("schools", "Schools", {"students", "per_student"}), ("debt", "What they owe", {"debt"}),
+          ("police", "Police", {"police"}), ("runs", "What they run themselves", {"runs"}), ("water", "Drinking water", {"water"}),
+          ("bodies", "Counties with many districts, or few", {"governments"}))
+
+
+def standouts(db: sqlite3.Connection) -> dict[str, dict]:
+    """The places of each state that open with something unusual, in groups, the largest first. Reads the finished facts,
+    so a state's page and the place's own page say the same words."""
+    found = defaultdict(lambda: defaultdict(list))
+    students = f"(SELECT max(value) FROM figures f JOIN measures m ON m.pk=f.measure WHERE m.id='{STUDENTS}' AND f.place=p.pk AND f.category='' AND f.period='2025-26')"
+    for id, name, kind, state, size, held in db.execute(
+            f"""SELECT p.id, p.name, p.kind, p.state, coalesce(CASE p.kind WHEN 'school' THEN {students} ELSE p.population END, 0),
+                       json_extract(f.json, '$[0]') FROM facts f JOIN places p ON p.pk=f.place
+                WHERE json_extract(f.json, '$[0].id')='opening' AND json_extract(f.json, '$[0].rule') IN ({','.join('?' * len(UNUSUAL))})""", sorted(UNUSUAL)):
+        fact = json.loads(held)
+        found[state][fact["rule"]].append((-size, id, dict(id=id, name=name, kind=kind, **{k: fact[k] for k in ("say", "short", "label", "through")})))
+    return {state: dict(state=state, count=sum(map(len, rules.values())), groups=[
+        dict(id=key, title=title, places=[place for *_, place in sorted((row for rule in wanted for row in rules[rule]), key=lambda row: row[:2])])
+        for key, title, wanted in GROUPS if any(rules[rule] for rule in wanted)]) for state, rules in sorted(found.items())}
 
 
 def main(argv):

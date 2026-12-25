@@ -29,6 +29,7 @@ from engine.registry import slug
 from engine.source import PLACES
 from engine.privacy import check_answer
 from engine.older.payments import organization
+from engine.opening import standouts
 from engine.standouts import build_standouts
 
 SITE = Path(os.environ.get("SITE_DATA", DB.parent / "site"))  # the site reads the same variable
@@ -520,7 +521,7 @@ def answers(files, db):
 
 
 def country(files, db):
-    """Answers about the whole country, a small file of places for each state, and the sources behind them."""
+    """Answers about the whole country with their places, the sources behind them, and the places that stand out in each state."""
     summaries = []
     out = HOMES["us"].out
     for path in sorted(out.glob("*.json")):
@@ -538,6 +539,8 @@ def country(files, db):
         source["measures"] = rows(db, """SELECT m.id,m.label,m.definition,m.unit,m.basis FROM measures m
             JOIN sources s ON s.pk=m.source WHERE s.id=? ORDER BY m.id""", (source["id"],))
     files.write("answers/us-sources.json", listed)
+    for state, held in standouts(db).items():
+        files.write(f"standouts/{state}.json", held)
     return summaries
 
 
@@ -880,7 +883,8 @@ def export(root):
 def only_country():
     if not (SITE / "manifest.json").exists():
         raise SystemExit(f"There is nothing in {SITE} to add to. Run python3 -m engine.export first.")
-    shutil.rmtree(SITE / "answers/us", ignore_errors=True)
+    for folder in ("answers/us", "standouts"):
+        shutil.rmtree(SITE / folder, ignore_errors=True)
     with sqlite3.connect(f"file:{HOMES['us'].db}?mode=ro", uri=True) as db:
         found = country(Files(SITE), db)
     print(f"{len(found)} answers about the country in {SITE}")

@@ -1,12 +1,13 @@
 """The sentence a place opens with. The figures were worked out in strategy/editorial.md, part 3, before this code existed."""
 
 import re
+import json
 import sqlite3
 import unittest
 from collections import Counter
 
 from engine import answers, facts
-from engine.opening import UNUSUAL, Openings
+from engine.opening import UNUSUAL, Openings, standouts
 
 OPENS = {
     "or/eugene": "Eugene runs its own power company, and it took 37 cents of every dollar the city spent in 2022. Fewer than 1 in 5 U.S. cities of similar size do.",
@@ -24,6 +25,30 @@ OPENS = {
 }
 
 
+class CrimeTest(unittest.TestCase):
+    """Read from the finished table, as the site does."""
+
+    @classmethod
+    def setUpClass(cls):
+        db = sqlite3.connect(f"file:{answers.HOMES['us'].db}?mode=ro", uri=True)
+        cls.addClassCleanup(db.close)
+        cls.said = {place: next((f["say"] for f in json.loads(held) if f["id"] == "crime"), "") for place, held in db.execute(
+            "SELECT p.id, f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id IN ('mo/vinita-park','nc/charlotte','md/baltimore-county','oh','us','oh/columbus')")}
+
+    def test_a_rate_uses_the_people_the_police_serve(self):
+        self.assertIn("That is 10.1 violent crimes for every 1,000 people in the area they serve.", self.said["mo/vinita-park"])
+        self.assertNotIn("1,000", self.said["nc/charlotte"])
+        self.assertIn("also serves parts of Mecklenburg County", self.said["nc/charlotte"])
+        self.assertIn("for every 1,000 residents", self.said["oh/columbus"])
+
+    def test_a_county_police_department_is_not_the_whole_county(self):
+        self.assertIn("Cities with their own police aren't in it.", self.said["md/baltimore-county"])
+
+    def test_states_and_the_country_have_the_long_view(self):
+        self.assertIn("At its highest since 1979, in 1991, it was 7.6.", self.said["us"])
+        self.assertIn("The FBI estimates that police in Ohio heard about", self.said["oh"])
+
+
 class OpeningTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -38,7 +63,8 @@ class OpeningTest(unittest.TestCase):
 
     def test_one_place_in_ten_has_something_unusual(self):
         fired = Counter(f["rule"] in UNUSUAL for f in self.all.values())
-        self.assertAlmostEqual(fired[True], 9367, delta=0.02 * 9367)
+        # 9,367 when the rule was tried. Then drinking water was matched to 98% of larger cities, not 28%, and 285 more open with it.
+        self.assertAlmostEqual(fired[True], 9631, delta=0.02 * 9631)
         self.assertAlmostEqual(len(self.all), 92890 - 1996, delta=0.02 * 92890)
 
     def test_no_opening_uses_a_total_that_was_mostly_filled_in(self):
@@ -66,6 +92,17 @@ class OpeningTest(unittest.TestCase):
             if f["rule"] in ("students", "enrolled"):
                 self.assertEqual("2020" in f["say"].split("students", 1)[1], place.startswith("ca/"), f["say"])
                 self.assertTrue(not f.get("beside") or place.startswith("ca/") == ("California" in f["beside"]), f.get("beside"))
+
+    def test_the_places_that_stand_out_in_a_state(self):
+        db = sqlite3.connect(f"file:{answers.HOMES['us'].db}?mode=ro", uri=True)
+        self.addCleanup(db.close)
+        ohio = standouts(db)["oh"]
+        self.assertAlmostEqual(ohio["count"], 609, delta=40)
+        listed = [p for g in ohio["groups"] for p in g["places"]]
+        self.assertEqual(len({p["id"] for p in listed}), ohio["count"])
+        self.assertTrue(all(p["id"].startswith("oh/") and p["say"] == self.all[p["id"]]["say"] for p in listed))
+        schools = next(g for g in ohio["groups"] if g["id"] == "schools")["places"]
+        self.assertIn("oh/schools/olentangy", [p["id"] for p in schools[:5]])
 
     def test_plain_openings_say_how_places_like_it_did(self):
         self.assertEqual(self.all["oh/dayton"]["beside"], "Among 331 U.S. cities of similar size, the middle one grew 1.8%.")
