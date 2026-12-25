@@ -26,7 +26,7 @@ from ledger import stamp, when
 from report import api
 
 NOTES = "keeper.json"
-FRESH = {"at": "", "pulls": {}, "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "marks": [], "told": 0, "labels": {}, "days": {}}
+FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "marks": [], "told": 0, "labels": {}, "days": {}}
 FILES = 100                        # Small files opened in one run. The rest wait for the next.
 AN_HOUR, A_RUN = 380, 60           # GitHub allows 500 comments an hour and 80 a minute. The rest is for merges.
 FULL_ROOM = 2000                   # GitHub closes an issue to comments at 2,500.
@@ -86,24 +86,38 @@ def bring(state, book_folder, at):
 
 
 def stored(state, at):
-    """The small files we haven't opened yet: {"report": [(run, file number)], "read": [...]}. One list for both, because requests are what runs out first."""
-    found, seen = {"report": [], "read": []}, set(state["seen"])
+    """Look for new small files, and return all that wait: {"report": [(run, file number)], "read": [...]}. A file waits in the notes until it is dealt with, because
+    it is stored some seconds before its run counts as finished, and because a busy minute or a tired GitHub can leave some over."""
+    known = {f["id"] for f in state["files"]} | {int(n[1:]) for n in state["seen"]}
     # Without our notes nobody knows which of the older reads were answered, and answering twice is worse.
-    since = "" if state["at"] else stamp(at - timedelta(minutes=10))
-    for page in range(1, 6):
-        said = api(f"actions/artifacts?per_page=100&page={page}")["artifacts"]
-        for a in said:
-            if a["name"] in found and f"a{a['id']}" not in seen and not a["expired"] and a["size_in_bytes"] < 400_000 and (a["name"] == "report" or a["created_at"] >= since):
-                found[a["name"]].append((a["workflow_run"]["id"], a["id"]))
-        if len(said) < 100 or any(f"a{a['id']}" in seen for a in said):
-            break
-    return {name: sorted(files, key=lambda f: f[1])[:FILES] for name, files in found.items()}
+    since = stamp(when(state["at"]) - timedelta(minutes=20)) if state["at"] else ""
+    for name in ("report", "read"):
+        for page in range(1, 11):
+            said = api(f"actions/artifacts?name={name}&per_page=100&page={page}")["artifacts"]
+            for a in said:
+                if a["id"] not in known and not a["expired"] and a["size_in_bytes"] < 400_000 and a["created_at"] >= (since or (stamp(at - timedelta(minutes=10)) if name == "read" else "")):
+                    state["files"].append({"name": name, "run": a["workflow_run"]["id"], "id": a["id"], "at": a["created_at"]})
+            if len(said) < 100 or said[-1]["created_at"] < since:
+                break
+    state["files"] = sorted((f for f in state["files"] if when(f["at"]) > at - timedelta(days=1)), key=lambda f: f["id"])
+    return {name: [(f["run"], f["id"]) for f in state["files"] if f["name"] == name][:FILES] for name in ("report", "read")}
+
+
+def done_with(state, number):
+    state["files"] = [f for f in state["files"] if f["id"] != number]
+    state["seen"].append(f"a{number}")
+
+
+def strange(state, number, at):
+    """No finished run of ours left this file. Perhaps the run is still ending. After an hour it was somebody else's."""
+    if any(f["id"] == number and when(f["at"]) < at - timedelta(hours=1) for f in state["files"]):
+        done_with(state, number)
 
 
 def runs_of(workflow, events, wanted):
     """The finished runs of one workflow, back to the ones we want. Anybody can store a file under any name, so a file counts only when one of these runs left it."""
     runs = {}
-    for page in range(1, 6):
+    for page in range(1, 4):
         said = api(f"actions/workflows/{workflow}/runs?status=completed&per_page=100&page={page}")["workflow_runs"]
         runs.update({r["id"]: r for r in said if r["event"] in events})
         if len(said) < 100 or wanted <= runs.keys():
@@ -140,14 +154,14 @@ def reports(state, book_folder, at, files):
     for id, number in files:
         run = runs.get(id)
         if not run:
-            state["seen"].append(f"a{number}")                  # From somewhere else, or older than anything we ask about.
+            strange(state, number, at)
             continue
         try:
             doc = opened(number, "report.json")
         except (ValueError, KeyError, zipfile.BadZipFile):
             doc = None
             silent.append(run)
-        state["seen"].append(f"a{number}")
+        done_with(state, number)
         if not doc:
             continue
         p = state["pulls"].get(doc["number"])
@@ -190,17 +204,19 @@ def readings(state, book, book_folder, at, lines, files):
     runs, asked = runs_of("read.yml", ("issue_comment",), {run for run, _ in files}) if files else {}, {}
     for id, number in files:
         if id not in runs:
-            state["seen"].append(f"a{number}")
+            strange(state, number, at)
             continue
         try:
             left = opened(number, "read.json")
-            asked[str(left["comment"])] = {"verdict": left.get("verdict"), "print": left.get("print"), "file": f"a{number}"}
+            asked[str(left["comment"])] = {"verdict": left.get("verdict"), "print": left.get("print"), "file": number}
         except (ValueError, KeyError, TypeError, zipfile.BadZipFile):
-            state["seen"].append(f"a{number}")
+            done_with(state, number)
     if not asked:
         return
     said = graph.comments(sorted(asked))
-    state["seen"] += [a["file"] for id, a in asked.items() if id not in said]          # Deleted since.
+    for id, a in asked.items():
+        if id not in said:                                                             # Deleted since.
+            done_with(state, a["file"])
     knew = {int(k): v for k, v in state["since"].items()}
     new = {c["login"]: c["user"] for c in said.values() if c["user"] not in state["people"] and c["user"] not in knew}
     knew |= {new[login]: since for login, since in graph.since(sorted(new)).items()}
@@ -260,7 +276,7 @@ def readings(state, book, book_folder, at, lines, files):
         if parts:
             state["replies"].append({"subjectId": subject, "body": "\n\n".join(parts)})
             state["room"]["count"] = state["room"].get("count", 0) + 2 * (subject == state["room"].get("id"))
-        state["seen"].append(asked[c["id"]]["file"])
+        done_with(state, asked[c["id"]]["file"])
 
 
 def thanks(state, book):

@@ -505,6 +505,35 @@ class Trouble(World):
         self.keep()
         self.assertEqual([d["reader"] for d in self.book()["draws"]], ["reader"])
 
+    def test_a_file_that_is_there_before_its_run_is_done(self):
+        hub = self.hub
+        hub.pull(7, self.folder())
+        self.check(7)
+        run = list(hub.runs.values())[-1]
+        run.update(status="in_progress", conclusion=None)
+        self.keep()
+        self.assertEqual(hub.labels(7), set())
+        run.update(status="completed", conclusion="success")
+        hub.later(minutes=2)
+        self.keep()
+        self.assertEqual(hub.labels(7), {"ready", "waiting for a reader"})
+
+    def test_more_files_than_one_run_can_open(self):
+        hub = self.hub
+        for n, town in enumerate(("nampa", "caldwell", "moscow"), 20):
+            hub.pull(n, {f"places/id/{town}/budget/source.json": "{}"}, person(town, n))
+            hub.run(report.CHECK, "pull_request", hub.pulls[n]["head"]["sha"], "failure", ("report", {"report.json": json.dumps({"number": n, "sha": hub.pulls[n]["head"]["sha"], "problem": "invalid", "sources": []})}))
+        for name in ("report", "junk"):                                  # Somebody else's files, under our name and under another.
+            hub.run(".github/workflows/theirs.yml", "pull_request", "x", files=(name, {"report.json": "{}"}))
+        with mock.patch.object(keep, "FILES", 2):
+            for want in (2, 3, 3):
+                self.keep()
+                self.assertEqual(sum(hub.labels(n) == {"waiting on contributor"} for n in range(20, 23)), want)
+        self.assertEqual(len(self.notes()["files"]), 1)
+        hub.later(minutes=61)
+        self.keep()
+        self.assertEqual(self.notes()["files"], [])
+
     def test_when_the_notes_are_gone(self):
         hub = self.hub
         hub.pull(7, self.folder())

@@ -178,7 +178,7 @@ class GitHub:
             return {"artifacts": [{"id": int(parts[2]), "size_in_bytes": len(blob), "expired": False}] if name == query["name"] else []}
         if parts == ["actions", "artifacts"]:
             start = 100 * (int(query.get("page", 1)) - 1)
-            return {"artifacts": [{"id": n, "name": name, "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[n]["at"], "workflow_run": {"id": n}} for n, (name, blob) in [*reversed(self.zips.items())][start:start + 100]]}
+            return {"artifacts": [{"id": n, "name": name, "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[n]["at"], "workflow_run": {"id": n}} for n, (name, blob) in [z for z in reversed(self.zips.items()) if z[1][0] == query["name"]][start:start + 100]]}
         if parts[:2] == ["actions", "artifacts"]:
             return self.zips[int(parts[2])][1]
         raise AssertionError(f"Nobody expected {method} {path}")
