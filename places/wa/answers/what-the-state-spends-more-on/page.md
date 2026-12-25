@@ -174,7 +174,7 @@ This part counts all state spending, because the state doesn't sort the main acc
 **Was any of it wasted?** These records can't tell you. They show what the money paid for, not whether it was spent well. The State Auditor checks some programs each year and publishes what it finds.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

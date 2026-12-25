@@ -179,7 +179,7 @@ Adults in the immigrant program would get a smaller plan without hospital care, 
 **Could it leave Medicaid?** Yes, but it would lose the federal money, which pays most of the cost. If it stays, it has to cover many children, pregnant women, and older or disabled people with low incomes.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Five quick questions. Every answer is on this page.
 

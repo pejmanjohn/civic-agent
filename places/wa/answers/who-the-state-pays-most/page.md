@@ -174,7 +174,7 @@ Contents: Look up a company
 Type its name into [the payments search](/wa/payments). You'll see what the state paid it each year since 2014, and which agencies paid. You can also see [the largest recipients](/wa/payments/largest). We leave out names that could belong to a private person.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

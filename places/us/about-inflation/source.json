@@ -13,7 +13,7 @@
   "data_through": "2026-11-30",
   "license": "public domain",
   "beside": "Income, jobs and population say how much and how many. This compares dollars of different years.",
-  "how": "By hand, without a script. The Bureau's sites ask programs not to read them, so a person opens the pages in proof.json. The numbers came from places/wa/about-income-and-inflation.",
+  "how": "There is no script, because the Bureau's sites ask programs not to read them. The numbers came from places/wa/about-income-and-inflation. proof.json has the pages they can be compared with.",
   "measures": {
     "cpi_us": {
       "record": "about",
