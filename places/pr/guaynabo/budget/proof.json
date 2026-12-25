@@ -1,0 +1,56 @@
+{
+  "documents": [
+    {
+      "id": "book-2027",
+      "official": "Guaynabo links this book under Transparencia, Presupuestos Aprobados. The city lists its web address on page 45 of the FY2025 Guaynabo budget filed with Puerto Rico's budget office.",
+      "url": "https://www.guaynabocity.gov.pr/wp-content/uploads/2026/10/MAG-Presupuesto-Aprobado-2026-2027.pdf",
+      "sha256": "c097de2d8db2d2b2a7f24ec81221a5bb10f000289d1968d1d269ee3437395219",
+      "approved_by": "The Municipal Legislature passed Resolution 81, Series 2025-2026, on June 25, 2026. The mayor approved it on June 26 (PDF page 4)."
+    },
+    {
+      "id": "book-2026",
+      "official": "Guaynabo links this book under Transparencia, Presupuestos Aprobados. The city lists its web address on page 45 of the FY2025 Guaynabo budget filed with Puerto Rico's budget office.",
+      "url": "https://www.guaynabocity.gov.pr/wp-content/uploads/2026/10/MAG-Presupuesto-Aprobado-2025-2026.pdf",
+      "sha256": "25ba5857c7066d8c0896a1c0c60d08183122b89b66315bcbf2601e9cfd9d8c90",
+      "approved_by": "The Municipal Legislature passed Resolution 77, Series 2024-2025, on June 20, 2025. The mayor approved it on June 24 (PDF page 4)."
+    },
+    {
+      "id": "book-2025",
+      "official": "Guaynabo links this book under Transparencia, Presupuestos Aprobados. The city lists its web address on page 45 of the FY2025 Guaynabo budget filed with Puerto Rico's budget office.",
+      "url": "https://www.guaynabocity.gov.pr/wp-content/uploads/2026/10/MAG-Presupuesto-Aprobado-2024-2025-1.pdf",
+      "sha256": "9f3b12acb30c46fa434b0d3cbed2430449fad0f49483b73b6a8663bedd8a44ba",
+      "approved_by": "The Municipal Legislature passed Resolution 37, Series 2023-2024, on June 20, 2024. The mayor approved it on June 24 (PDF page 4)."
+    },
+    {
+      "id": "book-2024",
+      "official": "Guaynabo links this book under Transparencia, Presupuestos Aprobados. The city lists its web address on page 45 of the FY2025 Guaynabo budget filed with Puerto Rico's budget office.",
+      "url": "https://www.guaynabocity.gov.pr/wp-content/uploads/2026/10/MAG-Presupuesto-Aprobado-2023-2024.pdf",
+      "sha256": "141f9b1f4a1f2b288ec7b0e406ca622774868d521fdc925556087e6b45af7001",
+      "approved_by": "The Municipal Legislature passed Resolution 39, Series 2022-2023, on June 20, 2023. The mayor approved it on June 21 (PDF page 4)."
+    }
+  ],
+  "totals": [
+    {"says": "TOTAL GASTOS", "doc": "book-2027", "page": 11, "as_printed": "158,000,507.08",
+     "adds_up": {"measure": "ordinary", "period": "FY2027", "category": "*"}},
+    {"says": "TOTAL GASTOS", "doc": "book-2026", "page": 10, "as_printed": "145,684,840.93",
+     "adds_up": {"measure": "ordinary", "period": "FY2026", "category": "*"}},
+    {"says": "TOTAL GASTOS", "doc": "book-2025", "page": 10, "as_printed": "136,629,987.00",
+     "adds_up": {"measure": "ordinary", "period": "FY2025", "category": "*"}},
+    {"says": "TOTAL GASTOS", "doc": "book-2024", "page": 10, "as_printed": "131,563,269.00",
+     "adds_up": {"measure": "ordinary", "period": "FY2024", "category": "*"}}
+  ],
+  "checks": [
+    {"measure": "ordinary", "period": "FY2027", "category": "Municipal police (Policía Municipal)",
+     "doc": "book-2027", "page": 26, "near": "GRAN TOTAL, DEPARTAMENTO DE LA POLICÍA MUNICIPAL", "as_printed": "10,717,347.15"},
+    {"measure": "ordinary", "period": "FY2027", "category": "Management and budget (Gerencia y Presupuesto)",
+     "doc": "book-2027", "page": 46, "near": "GRAN TOTAL, OFICINA DE GERENCIA Y PRESUPUESTO", "as_printed": "6,536,029.46"},
+    {"measure": "ordinary", "period": "FY2026", "category": "Management and budget (Gerencia y Presupuesto)",
+     "doc": "book-2026", "page": 46, "near": "GRAN TOTAL, OFICINA DE GERENCIA Y PRESUPUESTO", "as_printed": "636,029.46"},
+    {"measure": "ordinary", "period": "FY2026", "category": "Public works (Obras Públicas)",
+     "doc": "book-2026", "page": 20, "near": "GRAN TOTAL, DEPARTAMENTO DE OBRAS PÚBLICAS", "as_printed": "12,442,789.85"},
+    {"measure": "ordinary", "period": "FY2025", "category": "Housing (Vivienda)",
+     "doc": "book-2025", "page": 41, "near": "GRAN TOTAL, DEPARTAMENTO DE LA VIVIENDA", "as_printed": "792,032.51"},
+    {"measure": "ordinary", "period": "FY2024", "category": "Recreation and sports (Recreación y Deportes)",
+     "doc": "book-2024", "page": 30, "near": "GRAN TOTAL, DEPARTAMENTO DE RECREACIÓN Y DEPORTES", "as_printed": "1,849,069.05"}
+  ]
+}
