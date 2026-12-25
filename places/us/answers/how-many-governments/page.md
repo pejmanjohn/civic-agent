@@ -10,7 +10,10 @@ Nobody lives under all {harris}. Most of them cover only part of the county. A h
 
 [place: governments]
 
-**Which of them cover your home?** Count the names on your property tax bill. Some county tax offices let you search any address online, and in Texas every county has to. Districts that live on fees won't be on the bill, so look at your water bill too. We can't list yours for you yet, because the national list has no map of their borders.
+## Which of them cover my home?
+Contents: Your home
+
+Count the names on your property tax bill. Some county tax offices let you search any address online, and in Texas every county has to. Districts that live on fees won't be on the bill, so look at your water bill too. We can't list yours for you yet, because the national list has no map of their borders.
 
 A high number isn't proof of waste, and a low one isn't proof of thrift. The count says how the work is split up. It doesn't say what the work costs. We couldn't find out whether places with more of them spend more.
 

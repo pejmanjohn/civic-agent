@@ -18,7 +18,7 @@ These numbers cover {cities} cities with at least 1,000 people. They come from t
 
 [place: biggest-bill]
 
-Read your city's line as one year, not a habit. A new fire station or water plant counts in the year it is built.
+Whatever your city's biggest bill is, read it as one year, not a habit. A new fire station or water plant counts in the year it is built.
 
 ## Do my taxes pay for the water and sewers?
 Contents: Who pays for water

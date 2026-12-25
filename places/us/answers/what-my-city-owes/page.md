@@ -12,6 +12,8 @@ But a big debt isn't always the city's to repay. The Census Bureau lists {irvine
 
 [place: city-debt]
 
+The Census Bureau's number isn't always the same as a city's own. In Wisconsin and Kentucky the audits we checked say something else, so we left both states out of every comparison here. Your city's yearly financial report has the last word.
+
 ## How can a city not owe its own debt?
 Contents: Who repays it?
 > Irvine borrowed for its property owners. The {irvine} went to public works in certain neighborhoods, and the owners there repay it.
@@ -21,9 +23,9 @@ The city collects the money and passes it on. Its audit says it is "in no way li
 
 Water and power can work in a similar way. A city borrows to build the plant, and customers pay it back in their bills.
 
-So a big number doesn't tell you a city is in trouble. A small one doesn't tell you it's doing well.
+So the number alone can't tell you whether a city is in trouble.
 
-## Why borrow, and what does it cost?
+## What does the debt cost each year?
 Contents: What it costs
 > Interest takes about {cents} cents of every dollar a typical city spends. Paying back the loan itself comes on top.
 Key: cents
@@ -32,12 +34,12 @@ Roads and water systems cost a lot at once and last for decades, so cities sprea
 
 ## Is that a lot?
 Contents: Is that a lot?
-> It's close to what families carry. Add up all these cities and they owe {pooled} months of income. Add up American households and they owe about 12.
+> It's close to what families carry. All these cities together owe {pooled} months of their income. All American households together owe about 12.
 Key: pooled
 
 The household number is for 2021, from the Federal Reserve. It sets mortgages, car loans, cards and student loans against income after taxes.
 
-The total for cities is higher than the typical {months} months because the biggest cities owe more months of income, and they pull it up. These records don't say why they owe more.
+The biggest cities owe the most for their size. These records don't say why.
 
 [chart: sizes]
 
@@ -56,13 +58,14 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 
 ## How we know
 
-- Every five years the Census Bureau asks every local government what it borrowed, owes and takes in. We divided what each city owed at the end of its year by its income for that year. We left out cities where the bureau had to estimate most of either number itself.
+- Every five years the Census Bureau asks every city, county and district what it borrowed, owes and takes in. We divided what each city owed at the end of its year by its income for that year. We left out cities where the bureau had to estimate most of either number itself.
 - We can't compare with the count for 2017. In 2022 the bureau changed how it counts pension funds, both as income and as spending, and stopped counting some debt. A change since 2017 could be only that.
 - Two states list each city's debt themselves. In Texas the typical city owes 11 months of income in the Census count and in the state's list. In California it owes 8 months in the Census count and about 6 in the state's list. We don't know what explains the gap.
 - We left out Wisconsin. We set eight of its cities beside their own audits. In six, the count is 1.4 to 1.7 times as much, and in two it matches. It seems to add water and sewer debt twice. In Marshfield, doing that gives the Census number exactly. Without Wisconsin the national answer hardly changes.
 - We left out Kentucky too. In the three cities we set beside their own audits, Louisville, Covington and Danville, the 2022 count was 0.6 to 1.8 times what the audit says.
 - In five cities elsewhere, from Duluth to Las Vegas, the count is between 15% below the city's own audit and 4% above it.
 - We also left out a few cities whose interest doesn't fit their debt.
+- All these cities together owe {pooled} months of income, more than the typical city's {months}. The biggest cities owe more months of income, and they pull the total up.
 
 ## What we couldn't find
 
@@ -72,7 +75,7 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 
 ## What this leaves out
 
-- School districts, water districts and other governments that borrow in the same city.
+- School districts, water districts and others that borrow in the same city.
 - Cities with fewer than 1,000 people.
 
 ## Sources
@@ -148,3 +151,17 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 - $68.6 million
 - $42.1 million
 - $107.7 million
+- $185.8 million
+- $282 million
+- $191.9 million
+- $305.9 million
+- $89.3 million
+- $132.5 million
+- $807.4 million
+- $1,148.1 million
+- $336.4 million
+- $565.5 million
+- $219.4 million
+- $302.1 million
+- $178.9 million
+- $135.5 million
