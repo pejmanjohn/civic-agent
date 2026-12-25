@@ -16,7 +16,7 @@ const lit = Object.fromEntries(query<{ record: string; n: number }>(`SELECT c.re
     <ul class="kinds">{r.records.map((id) => { const k = record(id); return <li>
       <h3 class="qa m"><a href={`/records/${id}`}><span class="a">{k.name}</span></a></h3>
       <p>{k.line}</p>
-      <p class="n2">{lit[id] ? <>Here for <b>{num(lit[id])}</b> {lit[id] === 1 ? 'place' : 'places'}</> : 'Nobody has added one yet'}</p>
+      <p class="n2">{lit[id] ? <>Here for <b>{num(lit[id])}</b> {lit[id] === 1 ? 'place' : 'places'}</> : 'None here yet'}</p>
     </li>; })}</ul>
   </section>)}
   <section class="field"><div class="wrap split"><QA size="l" question="What about people, incomes and rent?" answer="They are on every page already." /><p class="dek">Those numbers describe the people who live in a place, not what its city hall or school board does. National surveys collect them for every town, so a record can still be missing where they are shown.</p></div></section>

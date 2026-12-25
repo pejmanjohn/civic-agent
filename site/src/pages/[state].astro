@@ -12,6 +12,7 @@ import { mark, slots } from '../country/slots.ts';
 import { credit, heading, twelve } from '../country/twelve.ts';
 import type { Card, Held, RecordId } from '../country/types.ts';
 import { view } from '../country/view.ts';
+import { schools as kidsIn, stateLines } from '../country/state-lines.ts';
 import { stateFiles } from '../country/wanted.ts';
 import { stateTrail } from '../country/where.ts';
 import { inWords, its, lead, list, marked, noun, num, TAKES, upper } from '../country/words.ts';
@@ -20,8 +21,8 @@ import Page from '../layouts/Page.astro';
 
 export const getStaticPaths = () => states().map((s) => ({ params: { state: s.id } }));
 const id = Astro.params.state!, state = states().find((s) => s.id === id)!, about = near(id), seen = await view(db, id, about, cardOf(id)!), news = newsOf(id)[0];
-/* The count comes from this page's own list, so a survey's older count is not set beside it. */
-const v = { ...seen, news: news ? [news, ...seen.news] : seen.news, facts: seen.facts.filter((f) => f.id !== 'governments') }, parts = slots(v, about), { card } = v;
+/* How many places a state has is said once, by the Census Bureau's list: the same sentence as in the answers and on the home page. */
+const list0 = seen.facts.find((f) => f.id === 'governments'), v = { ...seen, news: news ? [news, ...seen.news] : seen.news, facts: seen.facts.filter((f) => f.id !== 'governments') }, parts = slots(v, about), { card } = v;
 const lit = card.lit > 0 || state.lit > 0, what = noun(card);
 
 /* The answer each record that is here shows. A choice made here. Every other one names what it holds. */
@@ -47,42 +48,38 @@ const applies = (r: RecordId, kind: string) => record(r).who_has_it.includes(kin
 const present = order.filter((r) => card.squares[r]?.own === 'loaded' || got.some((g) => g.record === r)), sparse = present.length <= 3, few = mine.filter((d) => d.lit).toSorted((a, b) => b.lit - a.lit || (b.population ?? 0) - (a.population ?? 0)), handful = few.length <= 5;
 const onlyHere = handful && !written ? list(few.map((d) => { const [c] = rows<{ json: string }>('SELECT json FROM cards WHERE id = ?', d.id); const has = JSON.parse(c.json) as Card; return `${d.id === id ? `the ${what} government’s` : its(d.name)} ${list(order.filter((r) => has.squares[r]?.own === 'loaded').map(thing))}`; })) : '';
 const said = lit && !written && v.news.length ? v.news[0] : undefined;
-const parts2 = KINDS.map(([kind, name]) => { const n = of(kind).length; return n ? `${num(n)} ${n === 1 ? { county: 'county', city: 'city or town', school: 'school district', district: 'special district' }[kind] : (kind === 'county' ? localName : name.toLowerCase())}` : ''; }).filter(Boolean);
 const litCounties = counties.filter((d) => d.lit), oneKind = present.find((r) => got.some((g) => g.record === r && g.kind === 'county' && g.n === litCounties.length)), crowd = local.length > 100;
-const files = stateFiles(id);
-const title = lit ? `${state.name}: what its cities, counties, schools and state decide, spend and get done` : `${state.name}: what is known and what is missing`;
+const files = stateFiles(id), lines = stateLines(id), kids = !said && !written ? kidsIn(id, state.name) : undefined, LINES = 6, more = parts.rest || parts.national;
+const line = (l: (typeof lines)[number]) => { const [first, rest] = lead(l.say, 20); return `<div><p class="qa s"><span class="q">${l.question}</span> <span class="a">${marked(first)}</span></p>${rest && `<p class="then">${marked(rest)}</p>`}<p class="note"><a href="/us/answers/${l.slug}">Read the whole answer</a></p></div>`; };
+const title = lit ? `${state.name}: what its cities, counties, schools and state decide, spend and get done` : `${state.name}: its schools, crime, towns and money, in numbers`;
 ---
-<Page title={title} path={`/${id}`} night={!lit} trail={stateTrail(id)} description={lit ? `${written ? `${written} plain answers about ${state.name}, from ${sources().length} official sources. ` : ''}Records for ${num(state.lit)} of the ${num(state.all)} places in ${state.name}.` : parts.description} image={news ? `/share/${id}.png` : `/share/places/${id}.png`} imageAlt={`A map of ${state.name}. ${num(state.lit)} of ${num(state.all)} places are on.`}>
+<Page title={title} path={`/${id}`} night={!lit} trail={stateTrail(id)} description={lit ? `${written ? `${written} plain answers about ${state.name}, from ${sources().length} official sources. ` : ''}${num(state.lit)} places in ${state.name} have records of their own here.` : parts.description} image={news ? `/share/${id}.png` : `/share/places/${id}.png`} imageAlt={`${state.name}. ${kids ? `${kids.answer.replaceAll('**', '')} ${kids.rest}` : 'Its numbers, beside the rest of the country.'}`}>
   <div class="wrap state-top">
     <div>
-      {!lit ? <h1 class="qa big longer" set:html={parts.headline} />
+      {kids ? <h1 class="qa big longer"><span class="q">{kids.question}</span> <span class="a" set:html={marked(kids.answer)} /></h1>
+        : !lit ? <h1 class="qa big longer" set:html={parts.headline} />
         : written ? <h1 class="qa big longer"><span class="q">What do you want to know about {state.name}?</span> <span class="a"><span class="n">{written} answers</span> so far, from {sources().length} official sources.</span></h1>
         : said ? <h1 class="qa big longer"><span class="q">{said.question}</span> <span class="a" set:html={marked(lead(said.answer)[0])} /></h1>
         : <h1 class="qa big longer"><span class="q">What can you look up in {state.name}?</span> <span class="a">{handful ? `${onlyHere}, so far.` : `${upper(list(present.map(thing)))}, so far.`}</span></h1>}
-      {!lit ? <><p class="dek" set:html={parts.lede} /><Fragment set:html={parts.acts} /></>
-        : <><p class="dek">{said && <><Fragment set:html={marked(lead(said.answer)[1])} /> From <a href={said.href}>{said.title}</a>. </>}{num(state.lit)} of the {num(state.all)} places here {state.lit === 1 ? 'is' : 'are'} on. Pick your {local === counties ? localName === 'counties' ? 'county' : localName === 'parishes' ? 'parish' : 'borough' : 'town'}, or find your city.</p><p class="links">{written > 0 && <a class="btn" href={`/${id}/answers`}>See the answers</a>}{handful && !written && few.map((d) => d.id !== id && <a class="btn" href={`/${d.id}`}>See {d.name}</a>)}<a class={written || handful ? 'more' : 'btn'} href="#places">Find where you live</a></p></>}
+      {kids && <p class="dek">{kids.rest} <a href="/us/answers/are-students-doing-better">Read the whole answer</a></p>}
+      {!lit ? <>{!kids && <p class="dek" set:html={parts.lede} />}<Fragment set:html={parts.acts} /></>
+        : <><p class="dek">{said && <><Fragment set:html={marked(lead(said.answer)[1])} /> From <a href={said.href}>{said.title}</a>. </>}{num(state.lit)} {state.lit === 1 ? 'place has' : 'places have'} records of {state.lit === 1 ? 'its' : 'their'} own here. Pick your {local === counties ? localName === 'counties' ? 'county' : localName === 'parishes' ? 'parish' : 'borough' : 'town'}, or find your city.</p><p class="links">{written > 0 && <a class="btn" href={`/${id}/answers`}>See the answers</a>}{handful && !written && few.map((d) => d.id !== id && <a class="btn" href={`/${d.id}`}>See {d.name}</a>)}<a class={written || handful ? 'more' : 'btn'} href="#places">Find where you live</a></p></>}
     </div>
     <StateMap id={id} name={state.name} />
   </div>
 
-  <section class="night twelve-band" id="twelve"><div class="wrap">
-    <div class="asking" set:html={heading(v, `${state.name}’s ${what} government`)} />
-    <div class="twelve" set:html={twelve(v, dressed(filled), about.files)} />
-    <div class="credit" set:html={credit(v)} />
-  </div></section>
+  {lines.length > 0 && <section class="field" id="lines" aria-labelledby="lines-h"><div class="wrap">
+    <QA id="lines-h" size="l" question={`What is true of ${state.name}?`} answer="Beside the rest of the country." />
+    <div class="basics" set:html={lines.filter((l) => !kids || l.slug !== 'are-students-doing-better').slice(0, LINES).map(line).join('')} />
+  </div></section>}
 
-  {files.length > 0 && <section class="wrap cut" id="files" aria-labelledby="files-h">
-    <QA id="files-h" size="l" question={`What would light most of ${state.name}?`} answer={files.length === 1 ? 'One file.' : `${upper(inWords(files.length))} files.`} />
-    <p class="dek" style="margin-top:14px">Each is one official file that covers many places at once. Paste its line into an AI agent. {TAKES}</p>
-    <ul class="rows files">{files.map((f) => <li><div><b>{f.title}</b>{f.where && <> <a class="note" href={f.where} rel="nofollow">{new URL(f.where).hostname.replace(/^www\./, '')}</a></>}</div><span>{num(f.lights)} places</span><button class="plain" type="button" data-copy={f.line} aria-label={`Copy the line for ${f.title}`}><span data-words>Copy the line</span></button></li>)}</ul>
-  </section>}
 
-  {!lit && parts.examples && <section class="wrap cut" set:html={parts.examples} />}
-  {!written && <section class="field"><div class="wrap" set:html={parts.national} /></section>}
+
+  {!written && more && <section class="field"><div class="wrap" set:html={more} /></section>}
 
   <section class="wrap cut" id="places" aria-labelledby="where">
     <QA id="where" size="l" question={`Where in ${state.name} do you live?`} answer={counties.length ? `Start with your ${localName === 'counties' ? 'county' : localName === 'parishes' ? 'parish' : 'borough'}.` : 'Start with your town.'} />
-    <p class="dek" style="margin-top:14px">{state.name} has {list(parts2)}{parts2.length > 0 && ', and '}{parts2.length > 0 ? `the ${what} government: ` : ''}{num(state.all)} in all.{lit && (crowd && litCounties.length ? ` ${litCounties.length === counties.length ? `All ${num(counties.length)} counties` : `${num(litCounties.length)} of the ${num(counties.length)} counties`} have ${oneKind ? `their ${thing(oneKind)}` : 'a record'} here.` : handful ? '' : ' The small marks show which of the twelve records are here.')}</p>
+    <p class="dek" style="margin-top:14px">{list0?.say}{lit && (crowd && litCounties.length ? ` ${litCounties.length === counties.length ? `All ${num(counties.length)} counties` : `${num(litCounties.length)} of the ${num(counties.length)} counties`} have ${oneKind ? `their ${thing(oneKind)}` : 'a record'} here.` : handful ? '' : ' The small marks show which of the twelve records are here.')}</p>
     <ul class:list={['roll', crowd && 'many']}>{local.map((d) => <li class={d.lit ? 'on' : undefined}><a href={`/${d.id}`}>{lit && !crowd && !handful && <Fragment set:html={mark(cards.get(d.id)!)} />}<b>{crowd ? d.name.replace(/ (County|Parish)$/, '') : d.name}</b></a></li>)}</ul>
     {counties.length > 0 && cities.length > 0 && <><h3 class="qa m" style="margin-top:44px">The largest cities, by how many people live there</h3><ul class="roll">{cities.slice(0, TOP).map((d) => <li class={d.lit ? 'on' : undefined}><a href={`/${d.id}`}>{lit && !handful && !sparse && <Fragment set:html={mark(cards.get(d.id)!)} />}<b>{d.name}</b><span class="n2">{num(d.population ?? 0)}</span></a></li>)}</ul></>}
     {counties.length > 0 && cities.length > TOP && <details class="every"><summary>All {num(cities.length)} cities and towns</summary><ul>{cities.toSorted((a, b) => a.name.localeCompare(b.name)).map((d) => <li><a href={`/${d.id}`}>{d.name}</a></li>)}</ul></details>}
@@ -90,18 +87,31 @@ const title = lit ? `${state.name}: what its cities, counties, schools and state
   </section>
 
   {lit && !handful && <section class="field" aria-labelledby="gaps"><div class="wrap">
-    {sparse ? <><QA id="gaps" size="l" question={`What is in, across ${state.name}?`} answer={`${upper(list(present.map(thing)))}. The other ${inWords(order.length - present.length)} are missing everywhere.`} />
+    {sparse ? <><QA id="gaps" size="l" question={`What is in, across ${state.name}?`} answer={`${upper(list(present.map(thing)))}. The other ${inWords(order.length - present.length)} are not here yet, anywhere.`} />
       <div class="basics">{present.map((r) => <div><h3><a href={`/records/${r}`}>{record(r).name}</a></h3><p class="note">{record(r).question}</p><ul class="barlist have">{KINDS.filter(([kind]) => applies(r, kind) && share(r, kind).n).map(([kind, name]) => { const s = share(r, kind); return <li><span class="who">{name}</span><span class="bar"><i style={`width:${Math.max(1, (s.n / s.all) * 100).toFixed(1)}%`}></i></span><span class="note">{num(s.n)} of {num(s.all)}</span></li>; })}{card.squares[r]?.own === 'loaded' && <li><span class="who">The {what} government</span><span class="note">Here</span></li>}</ul></div>)}</div></>
-    : <><QA id="gaps" size="l" question="Is every record in?" answer="No. Here is what is in and what is missing." />
+    : <><QA id="gaps" size="l" question="Is every record in?" answer="No. Here is what is in so far." />
     <p class="dek" style="margin:14px 0 26px">A filled dot is a tenth of the places. One file from the state can fill a whole row.</p>
     <div class="filled"><div class="fr fh"><span>Kind of record</span><span>The {what}</span>{KINDS.map(([, name]) => <span>{name}</span>)}</div>
       {order.map((r) => <div class="fr"><div><h3><a href={`/records/${r}`}>{record(r).name}</a></h3><p>{record(r).question}</p></div>
-        <div class:list={['c', card.squares[r]?.own !== 'loaded' && 'none']} data-l={`The ${what}`}><svg viewBox="0 0 128 14" aria-hidden="true"><circle class:list={['pip', card.squares[r]?.own !== 'loaded' && 'o']} cx="6" cy="7" r="4.4" /></svg>{card.squares[r]?.own === 'loaded' ? 'Here' : 'Missing'}</div>
-        {KINDS.map(([kind, name]) => { const s = share(r, kind); return !applies(r, kind) ? <div class="c na" data-l={name}><span class="sr">Does not apply</span></div> : <div class:list={['c', !s.n && 'none']} data-l={name.replace(' and towns', '')}><svg viewBox="0 0 128 14" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <circle class:list={['pip', i >= s.full && 'o']} cx={6 + i * 12.8} cy="7" r={i < s.full ? 4.6 : 3.9} />)}</svg>{s.n ? `${num(s.n)} of ${num(s.all)}` : 'Missing'}</div>; })}
+        <div class:list={['c', card.squares[r]?.own !== 'loaded' && 'none']} data-l={`The ${what}`}><svg viewBox="0 0 128 14" aria-hidden="true"><circle class:list={['pip', card.squares[r]?.own !== 'loaded' && 'o']} cx="6" cy="7" r="4.4" /></svg>{card.squares[r]?.own === 'loaded' ? 'Here' : 'Not yet'}</div>
+        {KINDS.map(([kind, name]) => { const s = share(r, kind); return !applies(r, kind) ? <div class="c na" data-l={name}><span class="sr">Does not apply</span></div> : <div class:list={['c', !s.n && 'none']} data-l={name.replace(' and towns', '')}><svg viewBox="0 0 128 14" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <circle class:list={['pip', i >= s.full && 'o']} cx={6 + i * 12.8} cy="7" r={i < s.full ? 4.6 : 3.9} />)}</svg>{s.n ? `${num(s.n)} of ${num(s.all)}` : 'Not yet'}</div>; })}
       </div>)}</div>
 </>}
     <div class="give fill"><p class="qa s"><span class="q">Want to add some?</span> <span class="a">Paste this line into an AI agent.</span></p><Prompt place={state.name} on id="fill" /></div>
   </div></section>}
+  {files.length > 0 && <section class="wrap cut" id="files" aria-labelledby="files-h">
+    <QA id="files-h" size="l" question={`What would light most of ${state.name}?`} answer={files.length === 1 ? 'One file.' : `${upper(inWords(files.length))} files.`} />
+    <p class="dek" style="margin-top:14px">Each is one official file that covers many places at once. Paste its line into an AI agent. {TAKES}</p>
+    <ul class="rows files">{files.map((f) => <li><div><b>{f.title}</b>{f.where && <> <a class="note" href={f.where} rel="nofollow">{new URL(f.where).hostname.replace(/^www\./, '')}</a></>}</div><span>{num(f.lights)} places</span><button class="plain" type="button" data-copy={f.line} aria-label={`Copy the line for ${f.title}`}><span data-words>Copy the line</span></button></li>)}</ul>
+  </section>}
+
+  <section class="night twelve-band" id="twelve"><div class="wrap">
+    <div class="asking" set:html={heading(v, id === 'dc' ? undefined : `${state.name}’s ${what} government`)} />
+    <div class="twelve" set:html={twelve(v, dressed(filled), about.files)} />
+    <div class="credit" set:html={credit(v)} />
+    {!lit && parts.examples && <div class="one-more" set:html={parts.examples} />}
+  </div></section>
+
   {parts.leads && <section class="wrap cut seek" set:html={parts.leads} />}
 </Page>
 <script>import '../scripts/pick.ts';</script>

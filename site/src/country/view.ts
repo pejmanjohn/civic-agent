@@ -4,7 +4,7 @@ import { cone, type Cone } from './geo.ts';
 import { order } from './records.ts';
 import type { Card, Fact, Hands, Held, Kind, Named, News, Other, RecordId, Sql, Square, View } from './types.ts';
 import type { StateFile } from './twelve.ts';
-import { blue, called, its } from './words.ts';
+import { blue, called, its, noun } from './words.ts';
 
 /** How many places there are, the middle one, and how many fall in each of the steps from `low` to `high`. */
 export interface Peers { n: number; middle: string; low: number; high: number; steps: number[] }
@@ -24,8 +24,8 @@ export interface Near {
   hands?: Record<string, Hands>;
   /** Files from the state that hold one record for many places at once. */
   files?: Partial<Record<RecordId, StateFile>>;
-  /** Three things people can already look up, as finished HTML. {place} stands for the name. */
-  examples?: string;
+  /** One thing people of a small town, and of a larger place, can already look up, as finished HTML. */
+  examples?: { small: string; large: string };
 }
 
 /** Counties where the state line runs down a river, so "the lights stop at the river" is true. */
@@ -47,12 +47,15 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
   return {
     card: { ...card, name }, held, hands: handsOn(card, near.hands ?? {}), elsewhere: Object.fromEntries(jobs.map((j) => [j, nameOf(j)])), news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
     counties: inCounty.map((c) => ({ id: c, name: nameOf(c) })),
-    facts: row?.facts ? (JSON.parse(row.facts.replaceAll(card.name, name)) as Fact[]) : [], others: others.map((o) => ({ ...o, name: called(o.name) })),
+    facts: row?.facts ? (JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[]) : [], others: others.map((o) => ({ ...o, name: called(o.name) })),
     neighbor: from && { id: from.id, name: called(from.name), stateName: nameOf(away), spends: from.spends },
     edge: from && (inCounty.some((c) => RIVER.has(c)) ? 'the river' : `the ${nameOf(away)} line`),
     crop: spot && crop(near.map, spot, from), spot,
   };
 }
+
+/** The national sentences call every place with a mayor a city. A village is a village. */
+const local = (json: string, what: string, kind: Kind) => (kind === 'city' || kind === 'town' ? json.replace(/\b(the|The) (?:city|town)\b(?! of)/g, `$1 ${what}`) : json);
 
 /** For a tribe. Tribes are not in any state's file, so there is no map to show. */
 export const NOWHERE: Near = { map: { width: 0, height: 0, cone: [0, 0, 0, 0, 1, 0, 0] }, places: {}, homes: {}, said: {} };

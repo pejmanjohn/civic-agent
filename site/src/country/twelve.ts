@@ -18,7 +18,8 @@ export function count(card: Pick<Card, 'squares'>, verb = true): string {
 /** Twelve small marks under the headline of a page, which lead to the records themselves. */
 export function marks(card: Pick<Card, 'squares'>): string {
   const on = new Set(lit(card)), all = kinds(card);
-  return `<a class="marks" href="#twelve"><span class="m" aria-hidden="true">${all.map((r) => `<i${on.has(r) ? ' class="on"' : ''}></i>`).join('')}</span><span><b>${count(card, false)}</b> ${on.size === all.length ? 'See them' : 'See what is still missing'}</span></a>`;
+  if (!on.size) return `<a class="more" href="#twelve">See what its own records would add</a>`;
+  return `<a class="marks" href="#twelve"><span class="m" aria-hidden="true">${all.map((r) => `<i${on.has(r) ? ' class="on"' : ''}></i>`).join('')}</span><span><b>${count(card, false)}</b> See what isn’t here yet</span></a>`;
 }
 
 /* ---------- what a missing one says ---------- */
@@ -54,12 +55,12 @@ function opened(r: RecordId, v: Place, file?: StateFile): string {
   if (theirs) return `<section class="opened short" id="open-${r}" hidden aria-label="${esc(t.name)}"><div class="o1"><h3 class="qa m"><span class="q">Who runs ${esc(its(card.name))} ${esc(name)}?</span> <span class="a">${esc(theirs)} does.</span></h3><p class="lead"><a href="/${esc(s.elsewhere!)}#${r}">See it there</a></p></div></section>`;
   const top = page
     ? `<h3 class="qa m"><span class="q">Here is <a href="${web(page)}" rel="nofollow">${esc(its(card.name))} official page</a> for its ${esc(name)}.</span> <span class="a">No agent has read it yet.</span></h3><p class="lead">Paste this line and yours will. Then anybody could ask:</p>`
-    : `<h3 class="qa m"><span class="q">${esc(its(card.name))} ${esc(name)} ${MANY.test(name) && r !== 'spending' ? 'are' : 'is'} missing.</span> <span class="a">You could light it.</span></h3><p class="lead">Then anybody could ask:</p>`;
+    : `<h3 class="qa m"><span class="q">${esc(its(card.name))} ${esc(name)} ${MANY.test(name) && r !== 'spending' ? 'aren’t' : 'isn’t'} here yet.</span> <span class="a">You could add ${MANY.test(name) && r !== 'spending' ? 'them' : 'it'}.</span></h3><p class="lead">Then anybody could ask:</p>`;
   const where = `${first?.look ?? t.usually}${site ? ` Start at <a href="${web(card.website)}" rel="nofollow" class="whole-line">${esc(site)}</a>.` : ''}`;
   return `<section class="opened" id="open-${r}" hidden aria-label="${esc(t.name)}"><div class="o1">${top}<ul class="could">${asks(r, v).map((q) => `<li>${esc(q)}</li>`).join('')}</ul></div>
 <div class="o2"><h4>Where it usually is</h4><p>${where}</p>${lead ? `<p class="look">A machine found this page, and nobody has checked it: <a href="${web(lead.url)}" rel="nofollow">${esc(lead.title)}</a></p>` : ''}${file && file.kinds.includes(card.kind) ? `<p class="look">Or light ${file.lights.toLocaleString('en-US')} places at once with one file from ${esc(v.stateName || card.name)}: <a href="${web(file.where)}" rel="nofollow">${esc(file.title)}</a></p>` : ''}<p class="look">Look for: ${esc(t.look_for.map((l) => l.name.toLowerCase()).join(', '))}.</p>${today(r, v.facts)}</div>
-<div class="o3"><h4>With Claude Code or Codex</h4><div class="handoff"><pre id="line-${r}" tabindex="0">${esc(promptFor(full(card, v.stateName), t.ask ?? (r === 'budget' ? 'the budget' : name)))}</pre><button type="button" data-copy="#line-${r}"><span data-words>Copy</span></button></div><p class="cost">${TAKES} Your GitHub name goes on it.</p>
-<h4>On your phone</h4><form class="post" action="/send"><input type="hidden" name="place" value="${esc(card.id)}"><input type="hidden" name="record" value="${r}"><input type="text" inputmode="url" name="link" required aria-label="${esc(`Link to the official page with ${its(card.name)} ${name}`)}" placeholder="Paste the link to the page"><button>Send</button></form></div></section>`;
+${r === 'payments' ? '<div class="o3"><h4>Who adds this one</h4><p>Lists of payments can hold the names of private people, so the people who run civic.sh add these themselves.</p></div>' : `<div class="o3"><h4>With Claude Code or Codex</h4><div class="handoff"><pre id="line-${r}" tabindex="0">${esc(promptFor(full(card, v.stateName), t.ask ?? (r === 'budget' ? 'the budget' : name)))}</pre><button type="button" data-copy="#line-${r}"><span data-words>Copy</span></button></div><p class="cost">${TAKES} Your GitHub name goes on it.</p>
+<h4>No AI agent?</h4><form class="post" action="/send"><input type="hidden" name="place" value="${esc(card.id)}"><input type="hidden" name="record" value="${r}"><input type="text" inputmode="url" name="link" required aria-label="${esc(`Link to the official page with ${its(card.name)} ${name}`)}" placeholder="Paste the link to the page"><button>Send</button></form><p class="cost" role="status">An agent reads the page and adds it. You need no account.</p></div>`}</section>`;
 }
 
 /* ---------- what a lit one says ---------- */
@@ -87,7 +88,7 @@ export function twelve(v: Place, held: Partial<Record<RecordId, Held>>, files: P
         const [em, small] = shown(r, h);
         return `<a class="leaf on" href="${esc(h.href)}" data-rec="${r}"><i class="paper"${h.cover ? ` style="background-image:url('${esc(h.cover)}')"` : ''}></i><span class="t"><b>${esc(t.name)}</b><em${em.length > 34 ? ' class="long"' : ''}>${esc(em)}</em><small>${esc(small)}${small.endsWith('.') ? span(s) : ''}${h.by ? ` Added by ${esc(h.by)}.` : ''}</small></span><span class="st">Here</span></a>`;
       }
-      return `<button type="button" class="leaf" data-rec="${r}" aria-expanded="false" aria-controls="open-${r}"><i class="paper"></i><span class="t"><b>${esc(t.name)}</b><small>${esc(t.line)}</small></span><span class="st">${s.elsewhere && v.elsewhere?.[s.elsewhere] ? 'Someone else’s job' : r === next ? '<u>Light this next</u>' : s.own === 'link' ? 'Only a link' : 'Missing'}</span></button>${opened(r, v, files[r])}`;
+      return `<button type="button" class="leaf" data-rec="${r}" aria-expanded="false" aria-controls="open-${r}"><i class="paper"></i><span class="t"><b>${esc(t.name)}</b><small>${esc(t.line)}</small></span><span class="st">${s.elsewhere && v.elsewhere?.[s.elsewhere] ? 'Someone else’s job' : r === next ? '<u>Light this next</u>' : s.own === 'link' ? 'Only a link' : 'Not here yet'}</span></button>${opened(r, v, files[r])}`;
     }).join('')}${rest}`;
   }).join('');
 }
@@ -98,11 +99,15 @@ export function nextOne({ card, does }: Pick<View, 'card' | 'does'>): RecordId |
   const gone = kinds(card).filter((r) => card.squares[r]!.own !== 'loaded' && !card.squares[r]!.elsewhere);
   return firstFor(card.kind, does).find((f) => gone.includes(f.record))?.record ?? gone.find((r) => r !== 'payments');
 }
-export function heading(v: Pick<View, 'card' | 'does'>, name = v.card.name): string {
-  const n = kinds(v.card).length, some = lit(v.card).length, what = noun(v.card, v.does);
-  return some
-    ? `<h2 class="qa l"><span class="q">What is here about ${esc(name)}?</span> <span class="a">${count(v.card)}</span></h2>${some === n ? '' : `<p class="dek">${v.card.kind === 'tribe' ? 'A tribe can publish' : `Every ${esc(what)} has`} these ${inWords(n)} kinds of record. Pick a dark one to see what it would answer, and how to light it.</p>`}`
-    : `<h2 class="qa l"><span class="q">What would light it up?</span> <span class="a">Any one of these ${inWords(n)}.</span></h2>`;
+export function heading(v: Pick<View, 'card' | 'does' | 'facts' | 'stateName'>, name = v.card.name): string {
+  const n = kinds(v.card).length, some = lit(v.card).length, what = noun(v.card, v.does), r = nextOne(v);
+  if (some) return `<h2 class="qa l"><span class="q">What is here about ${esc(name)}?</span> <span class="a">${count(v.card)}</span></h2>${some === n ? '' : `<p class="dek">${v.card.kind === 'tribe' ? 'A tribe can publish' : `Every ${esc(what)} has`} these ${inWords(n)} kinds of record. Pick a dark one to see what it would answer, and how to light it.</p>`}`;
+  const start = `<h2 class="qa l"><span class="q">What isn’t here yet?</span> <span class="a">${esc(its(name))} own records.</span></h2><p class="dek">They would say what was decided, what it cost and what came of it, this year and not in an old survey. ${v.card.kind === 'tribe' ? 'A tribe decides what to publish.' : 'They are public.'}</p>`;
+  if (!r) return start;
+  const t = thing(r), its1 = r === 'budget' ? 'its budget' : `its ${t}`;
+  return `${start}<div class="start"><div><h3>Start with ${esc(its1)}</h3><p>Paste this line into an AI agent, such as Claude Code or Codex. About ten minutes, free.</p><div class="handoff"><pre id="line-first" tabindex="0">${esc(promptFor(full(v.card, v.stateName), record(r).ask ?? t))}</pre><button type="button" data-copy="#line-first"><span data-words>Copy</span></button></div></div>
+<div><h3>No AI agent? Send the page</h3><p>Paste the address of the page with ${esc(its1)}, and we add what is in it. You need no account. ${v.card.website && host(v.card.website) ? `It is often on <a href="${web(v.card.website)}" rel="nofollow">${esc(host(v.card.website))}</a>.` : 'Its clerk can tell you where it is.'}</p><form class="post" action="/send"><input type="hidden" name="place" value="${esc(v.card.id)}"><input type="hidden" name="record" value="${r}"><input type="text" inputmode="url" name="link" required aria-label="${esc(`Address of the page with ${its(v.card.name)} ${t}`)}" placeholder="https://"><button>Send</button></form><p class="cost" role="status"></p></div></div>
+<h3 class="or">Or any of these</h3>`;
 }
 
 /* ---------- the people behind them ---------- */
@@ -117,8 +122,8 @@ function people(names: string[]): string {
 }
 /** Who added and who read each record. The record comes first and the person after it, in the order of the records. */
 export function credit(v: Pick<View, 'card' | 'hands'>): string {
-  const { hands, card } = v, adders = [...new Set(hands.flatMap((h) => h.added))], all = [...new Set([...adders, ...hands.flatMap((h) => h.read)])];
-  if (!all.length) return `<p>Whoever adds a record is named here, beside it. ${card.lit ? 'Nobody has put a name here yet.' : 'Nobody has added one yet.'} The first could be yours.</p>`;
+  const { hands } = v, adders = [...new Set(hands.flatMap((h) => h.added))], all = [...new Set([...adders, ...hands.flatMap((h) => h.read)])];
+  if (!all.length) return `<p>Whoever adds a record is named here, beside it. The first name could be yours.</p>`;
   const line = ({ record: r, added, read }: View['hands'][number]) => `<li><b>${esc(record(r).name)}</b> <span>${[added.length && `added by ${people(added)}`, read.length && `read again by ${people(read)}`].filter(Boolean).join(', ')}</span></li>`;
   const list = `<ul>${hands.map(line).join('')}</ul>`;
   if (hands.length === 1) return list;
