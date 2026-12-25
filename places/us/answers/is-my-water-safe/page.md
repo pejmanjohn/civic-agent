@@ -16,7 +16,7 @@ A missing list doesn't mean there is lead in the water. It doesn't mean there is
 
 @ Has one still open: Mostly missing lists. For 6 in 10, the list of pipes is the only thing still open.
 
-[place: mine]
+[place: my-water]
 
 ## Does a clean record mean the water is safe?
 Contents: A clean record

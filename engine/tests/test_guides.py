@@ -41,6 +41,13 @@ class Guides(unittest.TestCase):
                 seen += 1
         self.assertGreater(seen, 30)
 
+    def test_each_place_box_has_its_own_name(self):
+        owner = {}
+        for page in sorted(ROOT.glob("places/*/answers/*/page.md")):
+            for name in re.findall(r"(?m)^\[place: ([^\]]+)\]$", page.read_text(encoding="utf-8")):
+                self.assertEqual(owner.setdefault(name, page.parent.name), page.parent.name, f"[place: {name}] is in two stories. Give this one its own name.")
+        self.assertGreater(len(owner), 5)
+
     def test_the_first_page_is_short_and_takes_no_side(self):
         self.assertLessEqual(len((ROOT / START).read_text(encoding="utf-8").splitlines()), 35)
         for guide in (START, ADD, "AGENTS.md"):
