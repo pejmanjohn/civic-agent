@@ -15,7 +15,6 @@ const { parts: p, id = '_place', image = p ? `/share/places/${id.split('/')[0]}.
       {has('notice') && <p class="notice" data-place={mark('notice')} set:html={p?.notice ?? ''} />}
       {has('lede') && <p class="dek" data-place={mark('lede')} set:html={p?.lede ?? ''} />}
       {has('acts') && <div data-place={mark('acts')} set:html={p?.acts ?? ''} />}
-      <p class="busy" id="busy" hidden></p>
     </div>
     <div class="around">{has('around') && <div data-place={mark('around')} set:html={p?.around ?? ''} />}</div>
   </div></div>
@@ -23,6 +22,7 @@ const { parts: p, id = '_place', image = p ? `/share/places/${id.split('/')[0]}.
   {has('squares') && <section class="night twelve-band" id="twelve" data-place={p ? undefined : 'squares-section'}><div class="wrap">
     <div class="asking" data-place={mark('asking')} set:html={p?.asking ?? ''} />
     <div class="twelve" data-place={mark('squares')} set:html={p?.squares ?? ''} />
+    <div class="credit" data-place={mark('credit')} set:html={p?.credit ?? ''} />
   </div></section>}
 
   {has('examples') && <section class="wrap cut" data-place={mark('examples')} set:html={p?.examples ?? ''} />}

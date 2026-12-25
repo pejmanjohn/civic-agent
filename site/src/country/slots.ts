@@ -1,15 +1,15 @@
 /* The parts of a place's page, as finished HTML. The template in src/pages/_place.astro has one element for
    each, marked data-place="…". An empty part means the element goes away. No Node, no Astro and no database
    here, because the Worker runs this too. */
-import { order, record } from './records.ts';
-import { heading, marks, nextOne, twelve } from './twelve.ts';
+import { order, record, thing } from './records.ts';
+import { credit, heading, marks, twelve, wanted } from './twelve.ts';
 import type { Card, Fact, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
 import { called, esc, full, inWords, its, lead, list, marked, month, noun, num, TAKES } from './words.ts';
 import { within, type Near, type Peers } from './view.ts';
 
 export const REPO = 'https://github.com/pejmanjohn/civic-agent';
 /** `around` stands beside the headline: the map, or the picture of the news. `acts` is what to do there. */
-export type Slots = Record<'title' | 'description' | 'ground' | 'name' | 'trail' | 'headline' | 'lede' | 'notice' | 'around' | 'acts' | 'asking' | 'squares' | 'examples' | 'compare' | 'national' | 'leads' | 'other', string>;
+export type Slots = Record<'title' | 'description' | 'ground' | 'name' | 'trail' | 'headline' | 'lede' | 'notice' | 'around' | 'acts' | 'asking' | 'squares' | 'credit' | 'examples' | 'compare' | 'national' | 'leads' | 'other', string>;
 
 const qa = (q: string, a: string) => `<span class="q">${esc(q)}</span> <span class="a">${marked(a)}</span>`;
 const link = (id: string, name: string, cls = '') => `<a href="/${esc(id)}"${cls && ` class="${cls}"`}>${esc(name)}</a>`;
@@ -73,6 +73,9 @@ function bars(v: View): string {
 <p class="note">${ends.length > 1 ? `Each place’s own year, ending between ${month(ends[0])} and ${month(ends.at(-1)!)}.` : `The year ending ${month(ends[0])}.`} <a href="${web(fact.url)}">${esc(fact.by)}</a>.</p>`;
 }
 
+/** The number of a sentence, in blue. The 0 of "0 violations" is not the 0 in 2021. */
+const blueIn = (html: string, short: string) => { const at = html.search(new RegExp(`(?<![\\d.,$])${short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d%]|[.,]\\d)`)); return at < 0 ? html : `${html.slice(0, at)}<span class="n">${short}</span>${html.slice(at + short.length)}`; };
+
 /** "The middle among U.S. cities of similar size was $374." is drawn, so the place can be held against it. What is left is said. */
 const OTHER = /\s*(?:(The middle) among (.+?)|For all of (.+?) it) was (-?\$?[\d,.]*\d%?)\.(?=\s|$)/;
 function against(f: Fact, then: string, name: string): [then: string, other: string] {
@@ -86,12 +89,16 @@ function against(f: Fact, then: string, name: string): [then: string, other: str
 export function said(f: Fact, name = ''): string {
   const cut = /[.!?](?=\s+[A-Z0-9])/.exec(f.say), end = cut ? cut.index + 1 : f.say.length, first = f.say.slice(0, end);
   const [then, other] = against(f, f.say.slice(end).trim(), name);
-  return `<div><p class="qa s"><span class="q">${esc(f.question)}</span> <span class="a">${esc(first).replace(esc(f.short), (x) => `<span class="n">${x}</span>`)}</span></p>${other}${then ? `<p class="then">${esc(then)}</p>` : ''}<p class="note"><a href="${web(f.url)}">${esc(f.by)}</a></p></div>`;
+  return `<div><p class="qa s"><span class="q">${esc(f.question)}</span> <span class="a">${blueIn(esc(first), esc(f.short))}</span></p>${other}${then ? `<p class="then">${esc(then)}</p>` : ''}<p class="note"><a href="${web(f.url)}">${esc(f.by)}</a></p></div>`;
 }
 
+/* The sentence a page without records opens with, from engine/opening.py. When it is about a year, the year stands under it. */
+const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/;
+const opens = (v: View) => (v.news.length || v.edge ? undefined : v.facts.find((f) => f.id === 'opening'));
 function headline(v: View): string {
-  const { card, news: [news] } = v;
+  const { card, news: [news] } = v, first = opens(v);
   if (news) return qa(news.question, lead(news.answer)[0]);
+  if (first) return `<span class="q">${esc(first.question)}</span> <span class="a">${blueIn(esc(lead(first.say)[0].replace(YEAR, '')), esc(first.short))}</span>`;
   if (card.kind === 'tribe') return qa(`What can you look up about ${card.name}?`, 'Nothing here yet.');
   return qa(`Can you look up what ${card.name} does with your money?`, v.edge ? `Not yet. The lights stop at ${v.edge}.` : `Not yet. Nobody has added ${card.name.length > 16 ? 'it' : card.name}.`);
 }
@@ -108,7 +115,12 @@ function stand({ card, stateName }: View, news: News, { n, middle, low, high, st
 
 function lede(v: View): string {
   const n = v.neighbor, { card, news: [news] } = v;
-  if (news) return `${lead(news.answer)[1] && `${marked(lead(news.answer)[1])} `}From <a href="${esc(news.href)}">${esc(news.title)}</a>.${news.printed ? ` ${news.printed}` : ''}`;
+  if (news) return `${lead(news.answer)[1] && `${marked(lead(news.answer)[1])} `}From <a href="${esc(news.href)}">${esc(news.title)}</a>.${news.printed ? `</p><p class="known">${news.printed}` : ''}`;
+  const first = opens(v);
+  if (first) {
+    const year = YEAR.exec(lead(first.say)[0])?.[1], own = first.add && card.squares[first.add as RecordId] ? ` ${esc(its(card.name))} own ${thing(first.add as RecordId)} would say. <b>Nobody has added ${/s$|and/.test(thing(first.add as RecordId)) ? 'them' : 'it'} yet.</b>` : '';
+    return `${[year && `That was in the year ending ${year}.`, lead(first.say)[1], first.beside].filter(Boolean).map((x) => esc(x as string)).join(' ')} <a class="from-whom" href="${web(first.url)}">${esc(first.by)}</a>${first.unknown ? `</p><p class="dek">What we can’t tell you: ${esc(first.unknown.replace(/^./, (c) => c.toLowerCase()))}${own}` : ''}`;
+  }
   if (card.kind === 'tribe') return 'A tribe is a government of its own, and it decides what to publish. If its records are public, an AI agent can bring them here, with somebody who knows them.';
   const start = 'Its records are public. They are scattered, and hard to read.', what = esc(noun(card, v.does));
   return n && v.edge ? `${start} ${v.edge === 'the river' ? 'Across the river' : 'Just over the line'}, anyone in ${link(n.id, `${n.name}, ${n.stateName}`)} can look up ${n.spends ? `what their ${what} spends` : `some of what their ${what} does`}. Here, you could be the one who starts it.` : start;
@@ -129,26 +141,27 @@ const leads = (card: Card) => (card.leads.length ? `<h2 class="qa l"><span class
 const SHOWN = 6;
 const national = (v: View) => {
   const site = v.card.website ? `<p class="links"><a class="more" href="${web(v.card.website)}">${esc(its(v.card.name))} own website</a></p>` : '';
-  if (!v.facts.length) return `<h2 class="qa l"><span class="q">What do national records say?</span> <span class="a">Nothing about ${esc(v.card.name)}.</span></h2><p class="dek">Only its own records can tell you what it does.</p>${site}`;
-  return `<h2 class="qa l"><span class="q">What do national records say?</span> <span class="a">A few numbers, some of them old.</span></h2><div class="basics">${v.facts.slice(0, SHOWN).map((f) => said(f, v.card.name)).join('')}</div>${v.facts.length > SHOWN ? `<details class="more-basics"><summary>${v.facts.length - SHOWN} more</summary><div class="basics">${v.facts.slice(SHOWN).map((f) => said(f, v.card.name)).join('')}</div></details>` : ''}<p class="dek">These come from surveys that ask every place the same few questions. They can’t tell you how somebody voted, who got a contract or what changed last month. Only ${esc(its(v.card.name))} own records can.</p>${site}`;
+  const facts = v.facts.filter((f) => f.id !== 'opening');
+  if (!facts.length) return `<h2 class="qa l"><span class="q">What do national records say?</span> <span class="a">Nothing about ${esc(v.card.name)}.</span></h2><p class="dek">Only its own records can tell you what it does.</p>${site}`;
+  return `<h2 class="qa l"><span class="q">What do national records say?</span> <span class="a">A few numbers, some of them old.</span></h2><div class="basics">${facts.slice(0, SHOWN).map((f) => said(f, v.card.name)).join('')}</div>${facts.length > SHOWN ? `<details class="more-basics"><summary>${facts.length - SHOWN} more</summary><div class="basics">${facts.slice(SHOWN).map((f) => said(f, v.card.name)).join('')}</div></details>` : ''}<p class="dek">These come from surveys that ask every place the same few questions. They can’t tell you how somebody voted, who got a contract or what changed last month. Only ${esc(its(v.card.name))} own records can.</p>${site}`;
 };
 
 const PLURAL: Partial<Record<Kind, string>> = { city: 'Cities and towns', town: 'Towns', county: 'Counties', school: 'School districts', district: 'Districts' };
 /** What to do under the headline: light it up when nothing is here, and see which of the twelve are missing. */
-const acts = (v: Pick<View, 'card' | 'does'>) => `<div class="acts">${v.card.lit ? '' : `<a class="btn lamp" href="#twelve" data-open="${nextOne(v) ?? ''}">Light up ${esc(v.card.name.length > 22 ? `this ${noun(v.card, v.does)}` : v.card.name)}</a><span class="note">${TAKES}</span>`}${marks(v.card)}</div>`;
+const acts = (v: Pick<View, 'card' | 'does' | 'facts'>) => `<div class="acts">${v.card.lit ? '' : `<a class="btn lamp" href="#twelve" data-open="${wanted(v) ?? ''}">Light up ${esc(v.card.name.length > 22 ? `this ${noun(v.card, v.does)}` : v.card.name)}</a><span class="note">${TAKES}</span>`}${marks(v.card)}</div>`;
 
 export function slots(v: View, near: Near): Slots {
   const { card, news: [news] } = v, where = full(card, v.stateName), county = card.kind === 'county' ? card.name : v.counties[0]?.name ?? '';
   const shot = news?.picture ? `<div class="shot">${news.picture}</div>` : news?.peers ? `<div class="shot">${stand(v, news, news.peers)}</div>` : '';
   const beside = v.others.filter((o) => o.kind === card.kind), around = map(v, near), lit = card.lit > 0;
-  const fact = v.facts.find((f) => f.id === 'police' || f.id === 'per-student' || f.id === 'spending')?.say.split(/(?<=[.])\s/)[0];
+  const fact = v.facts.find((f) => ['opening', 'police', 'per-student', 'spending'].includes(f.id))?.say.split(/(?<=[.])\s/)[0];
   return {
     title: `${where}: what is known and what is missing`,
     description: news ? `${news.question} ${news.answer.replaceAll('**', '')} From the official record of ${where}.` : `${fact || `Nobody has opened ${its(card.name)} records yet.`} See what national records say about ${where}, what is missing, and how to add it.`,
     ground: lit ? '' : 'night', name: esc(card.name), notice: '',
     trail: trail(card, v.stateName, v.counties, beside, `${PLURAL[card.kind] ?? 'Others'} in ${county}`),
     headline: headline(v), lede: lede(v), around: shot || around, acts: acts(v),
-    compare: bars(v), asking: heading(v), squares: twelve(v, v.held, near.files),
+    compare: bars(v), asking: heading(v), squares: twelve(v, v.held, near.files), credit: credit(v),
     examples: lit ? '' : (near.examples ?? '').replaceAll('{place}', esc(card.name)),
     national: national(v), leads: leads(card), other: `${shot && around ? `<div class="spot-map">${around}</div>` : ''}${others(v.others, county, spans(v))}`,
   };
@@ -159,6 +172,6 @@ export function nameOnly(id: string, registered: string, stateName: string): Slo
   const name = called(registered), card = { id, name, kind: 'city', state: id.split('/')[0], county: '', population: null, website: '', squares: {}, leads: [], lit: 0 } as Card, where = stateName && stateName !== name ? `${name}, ${stateName}` : name;
   return {
     title: where, description: `Public records for ${where}: what is known and what is missing.`, name: esc(name), ground: 'night', asking: '', notice: 'The numbers for this place are not available right now. Please try again in a few minutes.',
-    trail: trail(card, stateName, [], [], ''), headline: qa(`What is known about ${where}?`, 'We can’t show it right now.'), lede: '', around: '', acts: '', compare: '', squares: '', examples: '', national: '', leads: '', other: '',
+    trail: trail(card, stateName, [], [], ''), headline: qa(`What is known about ${where}?`, 'We can’t show it right now.'), lede: '', around: '', acts: '', compare: '', squares: '', credit: '', examples: '', national: '', leads: '', other: '',
   };
 }

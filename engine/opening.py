@@ -8,7 +8,8 @@ places like it to compare with, `beside` says what the middle one did.
 Never opens a page: a total the Census Bureau mostly filled in. Crime, income, rent, turnout and
 federal money, which describe the residents or depend on who reports. A rank, or a word such as
 "worst". A number over four times its peers, or under a quarter, is held back: it is more likely
-a difference in counting than news.
+a difference in counting than news. A number that a note says is probably wrong, such as the debt
+of Wisconsin's cities, doesn't stand among the peers either.
 
     python3 -m engine.opening or/eugene     print the opening and what stands behind it
     python3 -m engine.opening --all         count which opening every place gets
@@ -128,8 +129,10 @@ class Openings:
         self.share = {pk: r for pk, p in self.places.items() if p["kind"] in ("city", "town", "county") for r in [self._runs(pk)] if r}
 
     def _column(self, measure, period, category="", reported=False):
-        rows = self.db.execute("SELECT place,value,status FROM figures WHERE measure=? AND category=? AND period=?", (self.measures.get(measure), category, period))
-        return {pk: value for pk, value, status in rows if not (reported and status == "estimated")}
+        key = (self.measures.get(measure), category, period)
+        wrong = {pk for pk, in self.db.execute("SELECT place FROM notes WHERE measure=? AND category=? AND period=? AND kind='likely_error'", key)}
+        rows = self.db.execute("SELECT place,value,status FROM figures WHERE measure=? AND category=? AND period=?", key)
+        return {pk: value for pk, value, status in rows if pk not in wrong and not (reported and status == "estimated")}
 
     def _by_category(self, measure):
         found = defaultdict(dict)

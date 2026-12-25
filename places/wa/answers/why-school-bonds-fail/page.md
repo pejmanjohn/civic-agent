@@ -143,7 +143,7 @@ For this main program, the district also has to raise its own part first. So whe
 **Building levies now bring in more than bonds.** They need only a majority but can last no more than six years. Over all the years in the chart, bonds brought in the most. But in 2024-25 bonds brought in {sales_now}, and local taxes for buildings, mostly from these levies, brought in {tax_now}. In 2011-12 it was {sales_then} from bonds and {tax_then} from those taxes.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

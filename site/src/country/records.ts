@@ -16,7 +16,7 @@ import taxes from '../../../records/taxes.json';
 import type { Kind, RecordId } from './types.ts';
 
 export interface Look { id: string; name: string; question: string; where_to_look: string; misleads: string }
-export interface Topic { id: RecordId; name: string; /** What is in it, in a few words. */ line: string; question: string; opens: string[]; where_to_look: string; usually: string; misleads: string; look_for: Look[]; who_has_it: string[] }
+export interface Topic { id: RecordId; name: string; /** What is in it, in a few words. */ line: string; /** What to ask an agent for, such as "council votes". */ ask?: string; question: string; opens: string[]; where_to_look: string; usually: string; misleads: string; look_for: Look[]; who_has_it: string[] }
 
 const all = { officials, meetings, laws, elections, budget, spending, taxes, payments, services, results, audits, lawsuits } as unknown as Record<RecordId, Topic>;
 export const rows = questions as { id: string; question: string; records: RecordId[] }[];
