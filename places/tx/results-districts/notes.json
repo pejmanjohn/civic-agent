@@ -1,0 +1,23 @@
+[
+  {
+    "place": "tx/schools/goodrich",
+    "measure": "score",
+    "period": "2024-25",
+    "kind": "other",
+    "note": "The state did not rate this district in 2024, so 2023-24 has no score. Not rated is not a low score."
+  },
+  {
+    "place": "tx/schools/san-vicente",
+    "measure": "score",
+    "period": "2024-25",
+    "kind": "other",
+    "note": "The state did not rate this district in 2024, so 2023-24 has no score. Not rated is not a low score."
+  },
+  {
+    "place": "tx/schools/monte-alto",
+    "measure": "score",
+    "period": "2023-24",
+    "kind": "other",
+    "note": "The state did not rate this district in 2023, citing data integrity issues, so 2022-23 has no score. Not rated is not a low score."
+  }
+]
