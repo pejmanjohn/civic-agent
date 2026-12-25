@@ -1,0 +1,6 @@
+{
+  "documents": [
+    {"id": "senate", "url": "https://legislature.idaho.gov/senate/senate-membership/", "changes": "when a seat changes hands"},
+    {"id": "house", "url": "https://legislature.idaho.gov/house/house-membership/", "changes": "when a seat changes hands"}
+  ]
+}
