@@ -198,6 +198,10 @@ const districtTypes = new Set(
   ),
 );
 
+/** Who does one job, by the last words of its name. */
+const UNIT =
+  /\b((?:hospital|health|fire|water|sewer|sanitary|library|park|transit|port|airport|utility|drainage|flood control|housing|irrigation|cemetery|ambulance|emergency services|improvement|toll road) (?:district|authority))\b/;
+
 async function districtNames(db: D1Database, text: string, state?: string): Promise<Resolution | undefined> {
   const words = text.trim().split(" ");
   if (!words.some((w) => districtTypes.has(w))) return;
@@ -532,6 +536,17 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
   ) {
     const district = await districtNames(db, text, state?.id);
     if (district) return district;
+  }
+  // "Harris County Hospital District" isn't Harris County. Somebody who asks for a place by its full name is told so.
+  const unit = browse && UNIT.exec(text)?.[1];
+  if (unit && !rows.some((p) => p.kind === "district" || UNIT.test(" " + p.term + " "))) {
+    const near = (local.length ? local : rows).find((p) => p.kind === "county");
+    return {
+      places: near ? [short(near)] : [],
+      missing:
+        `No ${unit} here has that name. ` +
+        (near ? `Ask for ${near.name} instead, which may run it or list it.` : "Give its official name and state."),
+    };
   }
   const incomplete = text.match(/\b((?:[a-z]+ ){1,4}(?:fire|high school|parish sheriff|island))\b/)?.[1];
   if (

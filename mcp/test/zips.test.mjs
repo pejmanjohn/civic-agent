@@ -51,3 +51,20 @@ test("what went in after somebody began isn't being added any more", () => {
   assert.equal(wentIn(added, { id: "tx/results", at }), false);
   assert.equal(wentIn([{ id: "tx/taxes", name: "Texas", steps: {} }], { id: "tx/taxes", at }), false);
 });
+test("places are found by the names people use for them", async () => {
+  for (const [said, id] of [
+    ["Macon, Georgia", "ga/macon-bibb"],
+    ["Butte, Montana", "mt/butte-silver-bow"],
+    ["Haines, Alaska", "ak/haines-borough"],
+    ["Edison, New Jersey", "nj/edison-township"],
+    ["Toms River, New Jersey", "nj/toms-river-township"],
+    ["Upper Darby, Pennsylvania", "pa/upper-darby-township"],
+    ["Princeton, New Jersey", "nj/princeton"],
+  ])
+    assert.equal((await find(said)).places[0]?.id, id, said);
+});
+test("a district we don't list isn't quietly its county", async () => {
+  await call("place", { place: "Harris County Hospital District, Texas" }, /No hospital district here has that name\. Ask for Harris County instead/);
+  assert.equal((await call("place", { place: "Harris County, Texas" })).place.id, "tx/harris-county");
+  assert.equal((await call("place", { place: "Lane Fire Authority, Oregon" })).place.id, "or/districts/lane-fire-authority");
+});
