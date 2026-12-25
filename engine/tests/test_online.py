@@ -134,8 +134,8 @@ class Trouble(Case):
             shutil.rmtree(self.home / "cache", ignore_errors=True)
             result = self.online()
             self.passes(result)
-            self.assertIn("GitHub can't check this file by itself", self.says(result, "look"))
-            self.assertIn("second look", self.says(result, "look"))
+            self.assertIn("The checker can't read this file by itself", self.says(result, "look"))
+            self.assertIn("The second agent", self.says(result, "look"))
 
     def test_an_address_with_a_new_answer_each_time(self):
         rows = [{"dept": a, "FY2026": c, "FY2027": d, "asked_at": 1} for a, _, _, c, d in TABLE]
@@ -158,14 +158,14 @@ class Trouble(Case):
         self.web["https://www.cityofboise.org/robots.txt"] = b"User-agent: *\nDisallow: /media/"
         result = self.online()
         self.passes(result)
-        self.assertIn("This site asks programs not to read it. A person has to open it and look.", self.says(result, "look"))
+        self.assertIn("This site asks programs not to read it. If the publisher has another copy that programs may open", self.says(result, "look"))
         self.assertEqual(self.evidence["opened"], 0)
 
     def test_a_site_that_refuses_computers_is_not_an_error(self):
         result = self.online()
         self.passes(result)
         self.assertIn("couldn't open this", self.says(result, "look"))
-        self.assertIn("A person has to open it", self.says(result, "look"))
+        self.assertNotIn("person", self.says(result, "look"))
 
     def test_without_the_pdf_tool_a_person_looks(self):
         self.publish(pdf(BOOK))
@@ -255,7 +255,7 @@ class Votes(Case):
         with mock.patch.object(download, "fetch", mock.Mock(side_effect=download.CouldNotOpen("api.usaspending.gov answered with error 405"))):
             result = self.online()
         self.passes(result)
-        self.assertIn("only answers a program that sends it a question. Ask somebody for a second look", self.says(result, "look"))
+        self.assertIn("only answers a program that sends it a question. Nothing to do. The second agent runs extract.py", self.says(result, "look"))
 
 
 class Tables(Case):

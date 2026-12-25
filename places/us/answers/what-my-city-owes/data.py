@@ -4,10 +4,12 @@ Only 2022 is on the page. In 2022 the Census Bureau stopped counting pension fun
 count what it pays into its own pension fund as spending, and dropped debt issued for others, so 2017 can't be set beside it.
 
 A city with no debt line is never called debt free. Of 76 such cities in Texas, at least 31 owe money in the state's own list.
-Wisconsin is out: for Appleton and Wausau the count is what their audits show plus their water and sewer bonds a second time.
+Out as well: every place whose debt total has a note saying it is probably wrong. That is Wisconsin, and three cities in Kentucky.
+The notes and the audits behind them are in places/us/spending-governments.
 """
 
 from engine.answers import Chart, PageData, Places, Point, Series
+from engine.facts import lower, when
 
 MONEY, PEOPLE = "us/spending-governments", "us/about-population"
 YEAR = "the 2022 count"
@@ -20,16 +22,22 @@ def amount(measure, category="", year="2022"):
     return f"(SELECT value FROM f x WHERE x.pk = t.pk AND x.measure = 'spending-governments/{measure}' AND x.category = '{category}' AND x.period = 'FY{year}')"
 
 
+def wrong(year="2022"):
+    """The places whose debt total in one count is probably wrong, from the notes of the source."""
+    return ("(SELECT n.place FROM notes n JOIN measures m ON m.pk = n.measure WHERE m.id = 'us/spending-governments/debt' "
+            f"AND n.category = '' AND n.period = 'FY{year}' AND n.kind = 'likely_error')")
+
+
 # Everyone the Census Bureau didn't mostly guess. `owes` also leaves out debt that its own interest contradicts:
 # more than three years of income with almost no interest, or interest above a fifth of the debt.
 BASE = f"""
     WITH RECURSIVE asked AS MATERIALIZED (
-        SELECT t.pk, t.id, t.kind, t.state, t.value AS income, r.value AS residents, {amount('debt')} AS debt,
+        SELECT t.pk, t.id, t.kind, t.state, t.through AS closed, t.value AS income, r.value AS residents, {amount('debt')} AS debt,
                COALESCE({amount('spending', 'Interest on debt')}, 0) AS interest, {amount('spending')} AS spent,
                COALESCE({amount('spending', 'Water and sewer')}, 0) AS water, COALESCE({amount('spending', 'Electricity and gas')}, 0) AS power
         FROM f t JOIN f r ON r.pk = t.pk AND r.measure = 'about-population/population' AND r.category = '' AND r.period = '2022'
         WHERE t.measure = 'spending-governments/revenue' AND t.category = '' AND t.period = 'FY2022' AND t.active = 1
-          AND t.kind IN ({KINDS}) AND t.value > 0 AND r.value >= {SMALLEST} AND t.state <> 'wi'
+          AND t.kind IN ({KINDS}) AND t.value > 0 AND r.value >= {SMALLEST} AND t.state <> 'wi' AND t.pk NOT IN {wrong()}
           AND NOT EXISTS (SELECT 1 FROM f e WHERE e.pk = t.pk AND e.measure = 'spending-governments/estimated_share'
                           AND e.category IN ('Debt', 'Money in') AND e.period = 'FY2022' AND e.value > 50)
     ), owes AS MATERIALIZED (
@@ -53,13 +61,13 @@ PLACES = BASE + f""",
     ), peer AS (SELECT pk, months FROM near WHERE n = (peers + 1) / 2 AND peers >= 30
     ), ranked AS (SELECT kind, cents, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY cents) AS n, COUNT(*) OVER (PARTITION BY kind) AS places FROM owes
     ), usual AS (SELECT kind, cents FROM ranked WHERE n = (places + 1) / 2)
-    SELECT o.id, o.kind, o.months, o.cents, u.cents AS usual, p.months AS peer, o.water / o.spent AS water, o.power / o.spent AS power, NULL AS interest
+    SELECT o.id, o.kind, o.months, o.cents, u.cents AS usual, p.months AS peer, o.water / o.spent AS water, o.power / o.spent AS power, NULL AS interest, o.closed
     FROM owes o JOIN usual u ON u.kind = o.kind LEFT JOIN peer p ON p.pk = o.pk
     UNION ALL
-    SELECT id, kind, NULL, NULL, NULL, NULL, 0, 0, NULLIF(interest, 0) FROM asked WHERE debt IS NULL
+    SELECT id, kind, NULL, NULL, NULL, NULL, 0, 0, NULLIF(interest, 0), closed FROM asked WHERE debt IS NULL
     UNION ALL
-    SELECT t.id, t.kind, NULL, NULL, NULL, NULL, 0, 0, NULL FROM f t JOIN f r ON r.pk = t.pk AND r.measure = 'about-population/population' AND r.category = '' AND r.period = '2022'
-    WHERE t.measure = 'spending-governments/revenue' AND t.category = '' AND t.period = 'FY2022' AND t.active = 1 AND t.state = 'wi' AND t.kind IN ({KINDS}) AND r.value >= {SMALLEST}"""
+    SELECT t.id, t.kind, NULL, NULL, NULL, NULL, 0, 0, NULL, t.through FROM f t JOIN f r ON r.pk = t.pk AND r.measure = 'about-population/population' AND r.category = '' AND r.period = '2022'
+    WHERE t.measure = 'spending-governments/revenue' AND t.category = '' AND t.period = 'FY2022' AND t.active = 1 AND (t.state = 'wi' OR t.pk IN {wrong()}) AND t.kind IN ({KINDS}) AND r.value >= {SMALLEST}"""
 
 STATES = BASE + """,
     lined AS (SELECT state, months, ROW_NUMBER() OVER (PARTITION BY state ORDER BY months) AS n, COUNT(*) OVER (PARTITION BY state) AS cities,
@@ -74,17 +82,28 @@ def months(value, name):
     return "about a month" if value < 1.5 else f"{{{name}}} months"
 
 
+# Cities whose audits say something else. The notes of the source hold the same numbers.
+AUDITED = {
+    "ky/louisville": "Its audit says $634 million in bonds and notes in June 2022. The Census count says $539 million that year, and then $4.4 billion two years later. "
+                     "The later number may include separate bodies, such as the sewer district.",
+    "ky/covington": "Its audit says $67.7 million in bonds and notes in June 2022. The Census count says $120 million, because it lists most of them twice, as short-term and as long-term debt.",
+    "ky/danville": "Its audit says $68.6 million in bonds and notes in June 2022. The Census count says $42.1 million that year, and then $107.7 million two years later.",
+}
+
+
 def say_place(row):
     kind = MANY[row["kind"]]
     if row["id"].startswith("wi/"):
-        return ("We can't tell you yet how much {place} owes. The 2022 count looks wrong for Wisconsin. In Appleton and Wausau, the two cities we checked, "
-                "it was about one and a half times what their own audits say. Its yearly financial report should say.")
+        return ("We can't tell you yet how much {place} owes. The 2022 count looks wrong for Wisconsin. For six of eight cities there, "
+                "it is about one and a half times what the city's own audit says. The yearly financial report of {place} should say.")
+    if row["id"] in AUDITED:
+        return "We can't tell you yet how many months of income {place} owes. " + AUDITED[row["id"]]
     if row["months"] is None:
         if row["interest"]:
             return "{place} listed no debt in the 2022 count. But it paid **{interest}** in interest that year, so it probably owed something. We can't tell you yet how much. Its yearly financial report should say."
         return "{place} listed **no debt** in the 2022 count. We can't tell you yet if it really owed nothing, because some places leave that line blank."
     owed = months(row["months"], "months")
-    words = [f"{{place}} owed **{owed}** of its income in the 2022 count."]
+    words = [f"{{place}} owed **{owed}** of its income {lower(when(row['closed']))}."]
     if row["id"] == "ca/irvine":
         return words[0] + " But the city's audit says it isn't liable for any of it. Property owners in certain neighborhoods repay it."
     if row["peer"] and row["months"] > 12 and row["months"] > 4 * row["peer"]:
@@ -109,7 +128,7 @@ def say_place(row):
 
 def say_state(row):
     if row["months"] is None:
-        return "We left {place} out, because its numbers in the 2022 count look wrong. In Appleton and Wausau, the two cities we checked, the debt was about one and a half times what their own audits say."
+        return "We left {place} out, because its numbers in the 2022 count look wrong. For six of eight cities there, the debt is about one and a half times what the city's own audit says."
     if row["cities"] == 1:
         return f"Only one {{place}} city is in this count. It owed **{months(row['months'], 'months')}** of its income."
     if row["cities"] < 20:
@@ -123,7 +142,7 @@ def build(db):
 
     later = BASE + f""", again AS (
         SELECT t.pk, t.months, 12.0 * {amount('debt', year='2024')} / {amount('revenue', year='2024')} AS later FROM cities t
-        WHERE NOT EXISTS (SELECT 1 FROM f e WHERE e.pk = t.pk AND e.measure = 'spending-governments/estimated_share'
+        WHERE t.pk NOT IN {wrong('2024')} AND NOT EXISTS (SELECT 1 FROM f e WHERE e.pk = t.pk AND e.measure = 'spending-governments/estimated_share'
                           AND e.category IN ('Debt', 'Money in') AND e.period = 'FY2024' AND e.value > 50)
     ), both AS (SELECT * FROM again WHERE later > 0)"""
 

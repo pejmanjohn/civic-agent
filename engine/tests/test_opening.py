@@ -11,10 +11,10 @@ from engine.opening import UNUSUAL, Openings, standouts
 
 OPENS = {
     "or/eugene": "Eugene runs its own power company, and it took 37 cents of every dollar the city spent in the year ending June 2022. Fewer than 1 in 5 U.S. cities of similar size do.",
-    "oh/columbus": "Columbus owed 25 months of its income in 2021, more than 9 in 10 U.S. cities of similar size. The middle one owed 15 months.",
+    "oh/columbus": "Columbus owed 25 months of its income in 2021, more than 9 in 10 U.S. cities of similar size. The middle one owed 16 months.",
     "tx/marfa": "Marfa has 11.8% fewer people than in 2020. That is a bigger loss than in 9 of 10 Texas cities of similar size. The middle one grew 2.7%.",
     "ny/new-york": "8,584,629 people lived in New York City in 2025, 166,559 fewer than in 2020.",
-    "nv/las-vegas": "Las Vegas owed 5 months of its income in the year ending June 2022, less than 9 in 10 U.S. cities of similar size. The middle one owed 14 months.",
+    "nv/las-vegas": "Las Vegas owed 5 months of its income in the year ending June 2022, less than 9 in 10 U.S. cities of similar size. The middle one owed 15 months.",
     "fl/medley": "1,075 people lived in Medley in 2025, 16 more than in 2020.",
     "tx/harris-county": "600 public bodies tax or serve people in Harris County: the county itself, 34 cities, 29 school districts and 536 special districts.",
     "va/fairfax-county": "Fairfax County runs its own schools, and it took 49 cents of every dollar the county spent in the year ending June 2022. Fewer than 1 in 5 U.S. counties of similar size do.",
@@ -72,6 +72,12 @@ class OpeningTest(unittest.TestCase):
             pk = self.made.by_id[place]["pk"]
             needs = {"runs": ["Spending"], "police": ["Spending"], "debt": ["Debt", "Money in"]}.get(f["rule"], ["Spending"] if "It spent $" in f["say"] else [])
             self.assertTrue(all(self.made.sound(pk, what) for what in needs), place)
+
+    def test_debt_that_audits_contradict_opens_nothing_and_stands_beside_nobody(self):
+        debt = {self.made.places[pk]["id"] for pk in self.made.values["debt"]}
+        self.assertFalse([place for place in debt if place.startswith("wi/")] + sorted(debt & {"ky/louisville", "ky/covington", "ky/danville"}))
+        self.assertIn("mn/duluth", debt)
+        self.assertFalse([place for place, f in self.all.items() if place.startswith("wi/") and f["rule"] == "debt"])
 
     def test_words(self):
         for place, f in self.all.items():
