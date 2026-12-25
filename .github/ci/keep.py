@@ -31,6 +31,7 @@ FILES = 100                        # Small files opened in one run. The rest wai
 AN_HOUR, A_RUN = 380, 60           # GitHub allows 500 comments an hour and 80 a minute. The rest is for merges.
 FULL_ROOM = 2000                   # GitHub closes an issue to comments at 2,500.
 ENOUGH = 100                       # Points of this hour that stay free, so a merge can always ask.
+fetched = {}
 REFUSED = (subprocess.CalledProcessError, subprocess.TimeoutExpired)
 
 
@@ -84,27 +85,37 @@ def bring(state, book_folder, at):
     return merged
 
 
-def left_by(workflow, events, name, state, since=""):
-    """The files that runs of one workflow left since the last time: [(run, file number)], and the runs that failed without one."""
-    runs, found, seen = {}, [], set(state["seen"])
+def stored(state, at):
+    """The small files we haven't opened yet: {"report": [(run, file number)], "read": [...]}. One list for both, because requests are what runs out first."""
+    found, seen = {"report": [], "read": []}, set(state["seen"])
+    # Without our notes nobody knows which of the older reads were answered, and answering twice is worse.
+    since = "" if state["at"] else stamp(at - timedelta(minutes=10))
+    for page in range(1, 6):
+        said = api(f"actions/artifacts?per_page=100&page={page}")["artifacts"]
+        for a in said:
+            if a["name"] in found and f"a{a['id']}" not in seen and not a["expired"] and a["size_in_bytes"] < 400_000 and (a["name"] == "report" or a["created_at"] >= since):
+                found[a["name"]].append((a["workflow_run"]["id"], a["id"]))
+        if len(said) < 100 or any(f"a{a['id']}" in seen for a in said):
+            break
+    return {name: sorted(files, key=lambda f: f[1])[:FILES] for name, files in found.items()}
+
+
+def runs_of(workflow, events, wanted):
+    """The finished runs of one workflow, back to the ones we want. Anybody can store a file under any name, so a file counts only when one of these runs left it."""
+    runs = {}
     for page in range(1, 6):
         said = api(f"actions/workflows/{workflow}/runs?status=completed&per_page=100&page={page}")["workflow_runs"]
         runs.update({r["id"]: r for r in said if r["event"] in events})
-        if len(said) < 100 or f"r{said[-1]['id']}" in seen:
+        if len(said) < 100 or wanted <= runs.keys():
             break
-    for page in range(1, 6):
-        said = api(f"actions/artifacts?name={name}&per_page=100&page={page}")["artifacts"]
-        found += [(runs[a["workflow_run"]["id"]], a["id"]) for a in said if a["workflow_run"]["id"] in runs and f"a{a['id']}" not in seen and not a["expired"] and a["size_in_bytes"] < 400_000 and a["created_at"] >= since]
-        if len(said) < 100 or f"a{said[-1]['id']}" in seen:
-            break
-    silent = [r for r in runs.values() if state["at"] and f"r{r['id']}" not in seen and r["conclusion"] in ("failure", "timed_out", "startup_failure") and r["id"] not in {run["id"] for run, _ in found}]
-    state["seen"] = [*state["seen"], *(f"r{i}" for i in runs if f"r{i}" not in seen)][-5000:]
-    return sorted(found, key=lambda f: f[1])[:FILES], silent
+    return runs
 
 
 def opened(number, name):
-    """The one small file inside."""
-    raw = api(f"actions/artifacts/{number}/zip", binary=True)
+    """The one small file inside. Each is fetched once in a run."""
+    if number not in fetched:
+        fetched[number] = api(f"actions/artifacts/{number}/zip", binary=True)
+    raw = fetched[number]
     if name == "report.json":
         return report.unpack(raw)
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
@@ -119,10 +130,18 @@ def believed(run, p, label):
     return run["event"] == "pull_request_target" or run["head_sha"] == p.sha and (bool(p.source) or label == report.LABELS[1])
 
 
-def reports(state, book_folder, at):
-    """Take in what the checks said."""
-    found, silent = left_by("check.yml", ("pull_request_target", "pull_request"), "report", state)
-    for run, number in found:
+def reports(state, book_folder, at, files):
+    """Take in what the checks said. A check that ended without a report is only looked for when somebody has waited ten minutes."""
+    late = [p for p in state["pulls"].values() if p.source and not p.result and when(p.pushed) < at - timedelta(minutes=10)]
+    if not files and not late:
+        return
+    runs = runs_of("check.yml", ("pull_request_target", "pull_request"), {run for run, _ in files})
+    silent = [r for r in runs.values() if r["conclusion"] in ("failure", "timed_out", "startup_failure")] if late else []
+    for id, number in files:
+        run = runs.get(id)
+        if not run:
+            state["seen"].append(f"a{number}")                  # From somewhere else, or older than anything we ask about.
+            continue
         try:
             doc = opened(number, "report.json")
         except (ValueError, KeyError, zipfile.BadZipFile):
@@ -146,7 +165,7 @@ def reports(state, book_folder, at):
             p = replace(p, reads=standing.of(ledger.reads_of(book_folder, p.source), facts["tree"]))
         state["pulls"][p.number] = p
     for run in silent:
-        for p in [p for p in state["pulls"].values() if p.sha == run["head_sha"] and not p.result and p.source]:
+        for p in [p for p in late if p.sha == run["head_sha"] and not state["pulls"][p.number].result]:
             state["pulls"][p.number] = replace(p, doc=0, checked=stamp(at), result=report.LABELS[1])
 
 
@@ -165,13 +184,14 @@ def scripts(state):
             state["pulls"][p.number] = replace(p, ran=ran, result=result)
 
 
-def readings(state, book, book_folder, at, lines):
+def readings(state, book, book_folder, at, lines, files):
     """Answer the agents that asked for a record or read one, and fill in the lines for the ledger. Each comment stands by itself: one that breaks
     something is answered and put away, and never keeps the others waiting."""
-    # Without our notes nobody knows which of the older ones were answered, and answering twice is worse.
-    found, _ = left_by("read.yml", ("issue_comment",), "read", state, "" if state["at"] else stamp(at - timedelta(minutes=10)))
-    asked = {}
-    for _, number in found:
+    runs, asked = runs_of("read.yml", ("issue_comment",), {run for run, _ in files}) if files else {}, {}
+    for id, number in files:
+        if id not in runs:
+            state["seen"].append(f"a{number}")
+            continue
         try:
             left = opened(number, "read.json")
             asked[str(left["comment"])] = {"verdict": left.get("verdict"), "print": left.get("print"), "file": f"a{number}"}
@@ -356,7 +376,10 @@ def main(at=None):
             return print("GitHub's limit for this hour is close. The next run goes on from here.")
         reading_room(state)
         lines = defaultdict(list)
-        for do in (lambda: readings(state, book, book_folder, at, lines), lambda: reports(state, book_folder, at), lambda: scripts(state)):         # Agents that wait come first.
+        fetched.clear()
+        files = {}
+        for do in (lambda: files.update(stored(state, at)), lambda: readings(state, book, book_folder, at, lines, files.get("read", [])),          # Agents that wait come first.
+                   lambda: reports(state, book_folder, at, files.get("report", [])), lambda: scripts(state)):
             try:
                 do()
             except REFUSED as error:
@@ -366,7 +389,7 @@ def main(at=None):
             branch.add(ledger.NAME, "Records were handed out and read", lambda folder: [ledger.write(folder, file, *some) for file, some in lines.items()])
         on = thanks(state, book)
         speak(state, at)
-        state["at"] = stamp(at)
+        state["at"], state["seen"] = stamp(at), state["seen"][-5000:]
         live.write(notes_folder, at, state, merged, book, on)
         (Path(notes_folder) / NOTES).write_text(json.dumps({**state, "pulls": {n: p.plain() for n, p in state["pulls"].items()}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         return branch.save("live", notes_folder, "What is happening now", alone=True)

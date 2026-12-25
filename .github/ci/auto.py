@@ -15,8 +15,8 @@ from ledger import stamp, when
 from report import api
 
 QUIET = timedelta(hours=1)         # Nothing goes in sooner after its last push.
-MOST = 100                         # In one hour. The owner's number.
-CALM, FAST = 60, 36                # Seconds between two. GitHub advises one merge a minute, and we go faster only when more are waiting than that allows.
+MOST = 100                         # In one hour. The owner's number, kept by waiting long enough between two.
+CALM, FAST = 60, 3600 // MOST      # Seconds between two. GitHub advises one merge a minute, and we go faster only when more are waiting than that allows.
 TIME = 55 * 60
 WRONG = 50                         # One in this many is too many.
 LATELY = 500
@@ -110,8 +110,7 @@ def main(at=None):
         turn_off(book, bad, at)
         return today.main(at)
     before = orders(book)
-    room = MOST - len([a for a in book["auto"] if when(a["at"]) > at - timedelta(hours=1)])
-    ready = candidates(list(keep.newest()["pulls"].values()), book, at)[:max(0, room)]
+    ready = candidates(list(keep.newest()["pulls"].values()), book, at)[:MOST]
     now, wait, done = merge.look([p for p, _ in ready]), FAST if len(ready) > TIME // CALM else CALM, []
     for p, letter in ready:
         if time.monotonic() - began > TIME:

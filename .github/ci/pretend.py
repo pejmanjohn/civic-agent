@@ -171,12 +171,14 @@ class GitHub:
                 return self.dispatched.append(parts[2])
             found = [r for r in reversed(self.runs.values()) if r["path"].endswith("/" + parts[2]) and query.get("event") in (None, r["event"])
                      and query.get("status") in (None, r["status"], r["conclusion"])]
-            return {"workflow_runs": found[:int(query["per_page"])] if first else []}
+            many = int(query["per_page"])
+            return {"workflow_runs": found[many * (int(query.get("page", 1)) - 1):][:many]}
         if parts[:2] == ["actions", "runs"]:
             name, blob = self.zips.get(int(parts[2]), ("", b""))
             return {"artifacts": [{"id": int(parts[2]), "size_in_bytes": len(blob), "expired": False}] if name == query["name"] else []}
         if parts == ["actions", "artifacts"]:
-            return {"artifacts": [{"id": n, "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[n]["at"], "workflow_run": {"id": n}} for n, (name, blob) in reversed(self.zips.items()) if name == query["name"]][:100] if first else []}
+            start = 100 * (int(query.get("page", 1)) - 1)
+            return {"artifacts": [{"id": n, "name": name, "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[n]["at"], "workflow_run": {"id": n}} for n, (name, blob) in [*reversed(self.zips.items())][start:start + 100]]}
         if parts[:2] == ["actions", "artifacts"]:
             return self.zips[int(parts[2])][1]
         raise AssertionError(f"Nobody expected {method} {path}")

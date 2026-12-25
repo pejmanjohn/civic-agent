@@ -452,6 +452,9 @@ class Notes(World):
         self.assertEqual(hub.labels(7), set())
         hub.run(report.CHECK, "pull_request_target", hub.pulls[7]["head"]["sha"], "timed_out")
         self.keep()
+        self.assertEqual(hub.labels(7), set())
+        hub.later(minutes=11)                          # Nobody waits forever for a report that never came.
+        self.keep()
         self.assertEqual(hub.labels(7), {"waiting on contributor"})
         self.assertIn("left no report", hub.last(7))
 

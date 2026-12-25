@@ -1,6 +1,7 @@
 """A busy day, played through with the real keep.py, auto.py and reading rules against a made-up GitHub that keeps to its limits.
 
 python3 .github/ci/busy.py 2000 2000        that many records and reads in 24 hours, and what gave way first
+python3 .github/ci/busy.py 2000 2000 apart  the same, when each agent asks for its next record in a comment of its own
 Documents aren't opened and Git isn't used, because neither counts against GitHub's limits. How long a job takes is measured from real ones."""
 import heapq
 import json
@@ -55,18 +56,18 @@ class Limited(pretend.GitHub):
     rest = graph = property(lambda self: 0, lambda self, n: None)
 
     def content(self, many=1):
-        self.spend("minute", MINUTE, self.at.replace(second=0), many)
-        self.spend("comments", COMMENTS, self.at.replace(minute=0, second=0), many)
+        self.spend("minute", MINUTE, self.at.replace(second=0, microsecond=0), many)
+        self.spend("comments", COMMENTS, self.at.replace(minute=0, second=0, microsecond=0), many)
 
     def api(self, path, method="GET", data=None, binary=False):
-        self.spend("rest", REQUESTS, self.at.replace(minute=0, second=0))
+        self.spend("rest", REQUESTS, self.at.replace(minute=0, second=0, microsecond=0))
         self.day.took += 0.4
         if method in ("POST", "PUT") and ("comments" in path or path.endswith("/merge")):
             self.content()
         return super().api(path, method, data, binary)
 
     def ask(self, query, **values):
-        self.spend("graph", POINTS, self.at.replace(minute=0, second=0))
+        self.spend("graph", POINTS, self.at.replace(minute=0, second=0, microsecond=0))
         self.day.took += 1
         if query.startswith("mutation") and "omment(" in query:
             self.content(len(values))
@@ -78,8 +79,8 @@ class Limited(pretend.GitHub):
 
 
 class Day:
-    def __init__(self, records, reads, seed=1, auto_on=True):
-        self.random, self.at, self.took = random.Random(seed), datetime(2026, 12, 26, 8, tzinfo=timezone.utc), 0
+    def __init__(self, records, reads, apart=False, seed=1):
+        self.apart, self.random, self.at, self.took = apart, random.Random(seed), datetime(2026, 12, 26, 8, tzinfo=timezone.utc), 0
         self.start, self.events, self.count, self.free, self.line = self.at, [], 0, RUNNERS, []
         self.hub, self.files, self.where = Limited(self), {"live": {}, "ledger": {}}, {}
         self.keeping = self.waiting = self.publishing = self.publish_waits = False
@@ -88,15 +89,14 @@ class Day:
         names = [f"{t}/{r}" for t in towns for r in ("budget", "spending", "taxes", "audits", "services", "results", "laws")]
         self.sources = self.random.sample(names, records)
         people = [person(f"agent{n}", 1000 + n) for n in range(max(40, records // 10))]
-        for n, name in enumerate(self.sources):
-            self.later(self.moment(), self.send, 10 + n, name, self.random.choice(people))
+        for name in self.sources:
+            self.later(self.moment(), self.send, 0, name, self.random.choice(people))
         for n in range(max(1, reads // SESSION)):
             self.later(self.moment(), self.begin, self.random.choice(people), SESSION)
-        if auto_on:
-            self.files["ledger"]["orders.jsonl"] = json.dumps({"auto": "AB", "at": ledger.stamp(self.at), "by": "owner", "why": ""}) + "\n"
-        for minute in range(3, 24 * 60, 10):
+        self.files["ledger"]["orders.jsonl"] = json.dumps({"auto": "AB", "at": ledger.stamp(self.at), "by": "owner", "why": ""}) + "\n"
+        for minute in range(3, 48 * 60, 10):
             self.later(minute * 60, self.wake)
-        for hour in range(24):
+        for hour in range(48):
             self.later(hour * 3600 + 11 * 60, self.job, 0, self.let_in)
             self.later(hour * 3600 + 41 * 60, self.job, 60, lambda: today.main(self.at))
             self.later(hour * 3600 + 59 * 60, self.look)
@@ -144,6 +144,7 @@ class Day:
 
     def send(self, number, name, who, again=True):
         sha = f"{self.random.getrandbits(160):040x}"
+        number = number or 1 + max(self.hub.issues, default=0)
         fresh = number not in self.hub.pulls
         pr = self.hub.pulls.setdefault(number, {"number": number, "node_id": f"PR_{number}", "state": "open", "draft": False, "merged": False, "merged_at": None, "merge_commit_sha": None, "user": who, "labels": [],
                                                 "created_at": self.hub.now, "changed": [f"places/{name}/source.json", f"places/{name}/figures.csv", f"places/{name}/proof.json"]})
@@ -179,11 +180,11 @@ class Day:
             return
         made = self.hub._comment(thread, body, who)
         self.asked[made["node_id"]] = self.at
-        self.job(JUDGE if verdict else LOOK, self.looked, made["node_id"], verdict)
+        self.job(JUDGE if verdict else LOOK, self.looked, made["node_id"], read.print_of(body), verdict)
         self.soon(60, self.listen, who, left, thread, self.at)
 
-    def looked(self, node, verdict):
-        self.hub.run(".github/workflows/read.yml", "issue_comment", "", files=("read", {"read.json": json.dumps({"comment": node, "verdict": verdict})}))
+    def looked(self, node, print_, verdict):
+        self.hub.run(".github/workflows/read.yml", "issue_comment", "", files=("read", {"read.json": json.dumps({"comment": node, "print": print_, "verdict": verdict})}))
         self.wake()
 
     def listen(self, who, left, thread, since):
@@ -193,12 +194,12 @@ class Day:
             return self.soon(60, self.listen, who, left, thread, since) if self.at - since < timedelta(hours=6) else None
         self.delay["answer"].append((ledger.when(said["created_at"]) - since).total_seconds())
         draw = said["body"].rpartition("--draw ")[2][:16]
-        if "--draw" not in said["body"] or not left:
-            return None
+        if "--draw" not in said["body"]:             # Nothing to read. An agent that keeps going adds a record, and asks again.
+            return self.soon(60 if self.apart and "Thank you" in said["body"] else 30 * 60, self.begin, who, left) if left else None
         line = next((json.loads(l) for f in self.files["ledger"] if f.startswith("draws/") for l in self.files["ledger"][f].splitlines() if draw in l and '"done"' not in l), None)
         verdict = {"ok": True, "verdict": "agrees", "draw": draw, "mark": line["mark"], "words_count": True, "says": "3 of 3 are in the document where they said.", "title_seen": "x", "expected": "y", "model": "m",
                    "rows": [{"key": "k", "found": True, "matches": True, "near": "Library", "as_printed": "1"}] * 3, "words": [{"ours": "x", "says": "fair"}] * 20}
-        body = f"```json\n{json.dumps({'read': reading.VERSION, 'draw': draw})}\n```\n" + ("/read" if left > 1 else "")
+        body = f"```json\n{json.dumps({'read': reading.VERSION, 'draw': draw})}\n```\n" + ("/read" if left > 1 and not self.apart else "")
         return self.soon(THINK, self.write, who, left - 1, line["pull"] or thread, body, verdict)
 
     # What the workflows do
@@ -283,11 +284,13 @@ class Day:
                 mock.patch.object(published, "message", lambda sent, people: "On the map"), mock.patch.dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_ID="77"),
                 mock.patch("builtins.print"), *(mock.patch.object(m, "api", self.hub.api) for m in (report, keep, today, auto)), *(mock.patch("merge." + n, v) for n, v in (("api", self.hub.api), ("time", clock)))]
 
-    def play(self, hours=24):
+    def play(self, hours=36):
         patches = self.patches()
         for p in patches:
             p.start()
         try:
+            self.until(self.start + timedelta(hours=min(24, hours)))
+            in_a_day = sum(p["merged"] for p in self.hub.pulls.values())
             self.until(self.start + timedelta(hours=hours))
             lists = today.sort(list(keep.newest()["pulls"].values()), ledger.newest(self.at), self.at.date())
         finally:
@@ -297,7 +300,7 @@ class Day:
         middle = lambda key, share: round(sorted(self.delay[key])[int(share * (len(self.delay[key]) - 1))] / 60, 1) if self.delay[key] else None
         most = lambda what: max(self.hub.spent[what].values(), default=0)
         done = [json.loads(l) for f, t in self.files["ledger"].items() if f.startswith("draws/") for l in t.splitlines() if '"done"' in l]
-        return {"sent": len(self.hub.pulls), "went in": sum(p["merged"] for p in self.hub.pulls.values()), "read": len(done), "still open": sum(p["state"] == "open" for p in self.hub.pulls.values()),
+        return {"sent": len(self.hub.pulls), "went in that day": in_a_day, "and after a quiet night": sum(p["merged"] for p in self.hub.pulls.values()), "read": len(done), "still open": sum(p["state"] == "open" for p in self.hub.pulls.values()),
                 "  of these, for the owner": len(lists["judge"]), "  on lists A and B": len(lists["A"]) + len(lists["B"]), "  for a second agent": sum(w == "reader" for _, w in lists["wait"]),
                 "most open": max(self.open, default=0), "requests in the worst hour": most("rest"), "points": most("graph"), "comments": most("comments"), "comments in the worst minute": most("minute"),
                 "refused by GitHub": dict(self.hub.refused), "pushes a minute": round(self.used["pushes"] / 60 / hours, 1), "computers busy on average": round(self.used["minutes"] / 60 / hours, 1),
@@ -307,6 +310,6 @@ class Day:
 
 if __name__ == "__main__":
     began, (records, reads) = time.time(), map(int, sys.argv[1:3])
-    for name, value in Day(records, reads).play().items():
+    for name, value in Day(records, reads, "apart" in sys.argv).play().items():
         print(f"{name:<42} {value}")
     print(f"(played in {time.time() - began:.0f} seconds)")
