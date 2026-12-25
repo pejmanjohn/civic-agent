@@ -58,6 +58,14 @@
   {
     "place": "us",
     "measure": "spending",
+    "category": "Libraries",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
     "category": "Other services",
     "period": "FY2022",
     "kind": "moved",
@@ -66,7 +74,7 @@
   {
     "place": "us",
     "measure": "spending",
-    "category": "Parks and libraries",
+    "category": "Parks and recreation",
     "period": "FY2022",
     "kind": "moved",
     "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
