@@ -1,5 +1,6 @@
 import type { Databases } from "./data";
 import { early, held, sent, today, type Written } from "./live.ts";
+import { neighborly, settled } from "./links.ts";
 import { published, type Item } from "./wanted.ts";
 
 /** What engine/wanted.py writes for agents that keep going. The chunks hold only ids, the most useful first. */
@@ -123,6 +124,14 @@ export async function nextInLine(
   if (reading) return from(index.reads);
   const ready = await from([...index.files, ...index.due.filter((i) => i.next <= today())]);
   if (ready) return ready;
+
+  // Somebody took the trouble to look these up, so they don't wait behind the long list.
+  const lookedUp = await from((await neighborly(env)).map((id) => ({ id, kind: "load" }) as Item));
+  if (lookedUp) {
+    const item = await make(lookedUp.got.id);
+    if (item) return { got: lookedUp.got, item };
+    await settled(env, lookedUp.got.id);
+  }
 
   // The first few thousand can be taken. How many are gives a good place to start looking.
   if (!active) ({ active } = await claimForLoop(env, loop, [], most));

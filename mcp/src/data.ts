@@ -6,6 +6,7 @@ export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Databas
   LIVE_FILE: string;
   HOLDS: RateLimit;
   ASKS: RateLimit;
+  LINKS: RateLimit;
 };
 
 export function database(env: Databases, id: string, analysis = false) {

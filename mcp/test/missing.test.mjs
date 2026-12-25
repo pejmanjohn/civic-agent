@@ -72,7 +72,10 @@ test("a question we can't answer counts the place, the record and the day, once 
 });
 test("live.json is valid when the workflow has never written anything", async () => {
   const live = await (await fetch(new URL("/live.json", url))).json();
-  assert.deepEqual(Object.keys(live).sort(), "asked at counts fixed new now readers_wanted".split(" "));
+  assert.deepEqual(
+    Object.keys(live).sort(),
+    "asked at counts fixed links_waiting new now readers_wanted".split(" "),
+  );
   assert.equal(live.counts.hours_to_merge, null);
   assert.equal(live.counts.lit, 0);
   assert.deepEqual([live.new, live.fixed], [[], []]);
