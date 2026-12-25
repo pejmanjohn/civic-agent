@@ -3,7 +3,7 @@
 import { cone, type Cone } from '../../country/geo.ts';
 import type { Now } from '../../country/live.ts';
 
-const box = document.querySelector<HTMLElement>('#usmap')!, ground = box.querySelector<HTMLElement>('.flatmap')!, tags = box.querySelector<HTMLElement>('.spots')!, tip = box.querySelector<HTMLElement>('.says')!, svg = box.querySelector('svg')!, view = svg.viewBox.baseVal;
+const box = document.querySelector<HTMLElement>('#usmap')!, ground = box.querySelector<HTMLElement>('.flatmap')!, tags = box.querySelector<HTMLElement>('.spots')!, tip = box.querySelector<HTMLElement>('.maptip')!, svg = box.querySelector('svg')!, view = svg.viewBox.baseVal;
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const shape = (state: string) => document.querySelector<SVGPathElement>(`#m-${CSS.escape(state)}`), link = (e: Event) => (e.target as Element).closest?.('a') as SVGAElement | null;
 const percent = (x: number, y: number) => `left:${(((x - view.x) / view.width) * 100).toFixed(2)}%;top:${(((y - view.y) / view.height) * 100).toFixed(2)}%`;

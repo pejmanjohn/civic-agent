@@ -27,7 +27,7 @@ const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own record
   <div class="spots" aria-hidden="true">
     {[...names(960, 8, 12).map((n) => ({ ...n, on: 'roomy' })), ...names(370, 7.1, 8).map((n) => ({ ...n, on: 'tight' }))].map((n) => <span class:list={['spot', n.on, n.flip && 'flip']} style={`left:${n.left}%;top:${n.top}%`}>{n.text}</span>)}
   </div>
-  <div class="says" hidden></div>
+  <div class="maptip" hidden></div>
 </div>
 <script>import '../../scripts/home/map.ts';</script>
 <style>
@@ -41,7 +41,6 @@ const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own record
   .spot, .usmap :global(.live) { position: absolute; font-size: 14.5px; line-height: 1.15; font-weight: 600; color: var(--slab-ink); white-space: nowrap; transform: translate(12px, -50%); text-shadow: 0 0 4px var(--slab), 0 0 4px var(--slab), 0 0 7px var(--slab); } .flip, .usmap :global(.live.flip) { transform: translate(calc(-100% - 12px), -50%); }
   .usmap :global(.live small) { display: block; font-size: 13px; font-weight: 400; color: var(--slab-ink-2); } .usmap :global(.beat) { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 5px rgb(255 226 154 / .35); }
   .usmap :global(.yours) { position: absolute; font-size: 13.5px; color: var(--slab-ink-2); transform: translate(-50%, 0); white-space: nowrap; text-shadow: 0 0 4px var(--slab), 0 0 6px var(--slab); }
-  .says { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); background: var(--slab-ink); color: var(--slab); padding: 8px 12px; font-size: 15px; line-height: 1.35; white-space: nowrap; } .says :global(b) { display: block; font: 800 18px/1.2 var(--head); letter-spacing: -.01em; }
   @media (prefers-reduced-motion: no-preference) {
     .flatmap { transition: transform .95s cubic-bezier(.5, 0, .2, 1); } .spots { transition: opacity .25s; }
     .bright, .upper, .counties, .rim1 { animation: up 1.6s ease-out backwards; } @keyframes up { from { opacity: .15; } }

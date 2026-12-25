@@ -15,7 +15,7 @@ const done = RUN.slice(0, 3), now = RUN[3], next = RUN[4];
       <article>
         <h3>Light up your town.</h3>
         <p class="takes">{TAKES}</p>
-        <Prompt id="line-town" />
+        <Prompt />
         <p>It asks which place. Then it finds the official document, copies the numbers and shows you your town’s page before anything is sent.</p>
         <div class="town12" role="img" aria-label="An example: the twelve kinds of record of one town. The budget is lit. Eleven are waiting."><p>Your town, after one line</p><ul>{order.map((r) => <li class={r === 'budget' ? 'here' : undefined}>{record(r).name}</li>)}</ul></div>
       </article>
@@ -55,4 +55,5 @@ const done = RUN.slice(0, 3), now = RUN[3], next = RUN[4];
   @media (prefers-reduced-motion: no-preference) { .running :global(.doing i) { animation: warm 1.4s infinite; } .running :global(.new) { animation: rise .45s ease-out; } @keyframes warm { 50% { box-shadow: inset 0 0 0 7px var(--lamp); } } @keyframes rise { from { opacity: 0; transform: translateY(16px); } } }
   @media (max-width: 960px) { .lines2, .link3 { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) { .town12 ul { gap: 6px; } .town12 li { min-height: 54px; padding: 7px 8px; font-size: 13.5px; } .town12, .running { margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); } .running ol { height: 262px; } }
+  @media (max-width: 420px) { .running :global(li:nth-last-child(n + 4)) { display: none; } }
 </style>

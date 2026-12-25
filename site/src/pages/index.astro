@@ -1,47 +1,29 @@
 ---
-/* The home page. Its first screen is from strategy/home-story.md. */
+/* The home page. The first screen, the reader's own state, the comparisons, how a record gets here, two lines to paste,
+   who added what, a finished example and the address for an AI. The words are from strategy/home-story.md. */
 import { mcpUrl } from '../../site.config.ts';
-import { grouped, quickParts } from '../answers.ts';
+import Compare from '../components/home/Compare.astro';
+import Finished from '../components/home/Finished.astro';
 import First from '../components/home/First.astro';
 import Help from '../components/home/Help.astro';
 import Story from '../components/home/Story.astro';
 import Top from '../components/home/Top.astro';
+import Who from '../components/home/Who.astro';
+import YourState from '../components/home/YourState.astro';
 import QA from '../components/QA.astro';
-import { states } from '../country/db.ts';
-import { mark } from '../country/slots.ts';
-import { inWords, list, num } from '../country/words.ts';
-import { answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
-
-const all = states(), some = all.filter((s) => s.lit).toSorted((a, b) => b.card.lit - a.card.lit || b.lit - a.lit);
-const lead = answer('why-washington-has-a-deficit'), more = ['is-crime-going-up', 'taxes-and-paychecks', 'homelessness-spending', 'who-raised-my-property-tax'].map(answer), written = grouped().reduce((n, g) => n + g.answers.length, 0);
-/* Puerto Rico and the capital are not states. */
-const TERRITORY = new Set(['dc', 'pr', 'gu', 'vi', 'as', 'mp']), real = some.filter((s) => !TERRITORY.has(s.id)).length, where = list([`${inWords(real)} ${real === 1 ? 'state' : 'states'}`, ...some.filter((s) => TERRITORY.has(s.id)).map((s) => (s.id === 'dc' ? 'Washington, D.C.' : s.name))]);
 ---
 <Page bare path="/" description="Ask anything about your city, county, schools or state. The answer comes from their own official records, with the page it is on." image="/share/home.png" imageAlt="A map of the United States at night, with a point for each state, county, city, town, school district and special district." fix={false}>
   <Top />
   <main id="main" tabindex="-1">
   <First />
+  <YourState />
+  <Compare />
   <Story />
   <Help />
 
-  <section class="wrap cut lead-q" aria-labelledby="lead-q">
-    <p class="from">What you can ask where the lights are on. These are about Washington State.</p>
-    <div>
-      <QA id="lead-q" size="l" stack question={lead.question} answer={quickParts(lead)} href={`/wa/answers/${lead.slug}`} />
-      <p class="dek">This is what a light is for. Somebody asked a plain question. An agent read the state’s own records, and the numbers were checked against the totals the state prints. Every answer links to where it came from.</p>
-      <p class="links"><a class="btn" href="/wa/answers">See all {written} answers</a></p>
-    </div>
-    <ul class="rows">{more.map((a) => <li><QA as="p" size="s" stack question={a.question} answer={quickParts(a)} href={`/wa/answers/${a.slug}`} /></li>)}</ul>
-  </section>
-
-  <section class="wrap cut" aria-labelledby="all">
-    <QA id="all" size="l" question="Where are the lights on?" answer={`In ${where}, so far.`} />
-    <p class="dek">Every place can have twelve kinds of public record. The small marks show which ones the state government itself has here. The number is how many of the state’s places are on.</p>
-    <ul class="roll some">{all.map((s) => <li class={s.lit ? 'on' : undefined}><a href={`/${s.id}`}><Fragment set:html={mark(s.card)} /><b>{s.name}</b><span class="n2">{s.lit ? `${num(s.lit)} of ${num(s.all)} on` : 'None yet'}</span></a></li>)}</ul>
-    <button class="plain rest" type="button" aria-expanded="false">The other {all.length - some.length}</button>
-    <p class="note" style="margin-top:22px">From the Census Bureau’s list, with state records for a few it leaves out. The federally recognized tribes are on the map too, and <a href="/tribes">have a list of their own</a>.</p>
-  </section>
+  <Who />
+  <Finished />
 
   <section class="slab" id="ask"><div class="wrap slab-in">
     <div>
@@ -54,17 +36,4 @@ const TERRITORY = new Set(['dc', 'pr', 'gu', 'vi', 'as', 'mp']), real = some.fil
   </div></section>
   </main>
 </Page>
-<script>
-  import '../scripts/home/first.ts';
-  const rest = document.querySelector<HTMLButtonElement>('.rest')!;
-  rest.addEventListener('click', () => { rest.setAttribute('aria-expanded', 'true'); document.querySelector('.roll.some')!.classList.remove('some'); rest.hidden = true; });
-</script>
-<style>
-  .lead-q { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px var(--col); }
-  .from { grid-column: 1 / -1; font-weight: 700; } .lead-q .dek { margin-top: 22px; }
-  .lead-q .rows { border-left: 1px solid var(--line); padding-left: var(--col); border-bottom: 0; }
-  .lead-q .rows li { padding-block: 16px; } .lead-q .rows li:first-child { border-top: 5px solid var(--ink); }
-  .rest { display: none; } @media (max-width: 620px) and (scripting: enabled) { .roll.some li:not(.on) { display: none; } .rest:not([hidden]) { display: block; margin-top: 14px; } }
-  .cut .dek { margin-top: 14px; }
-  @media (max-width: 960px) { .lead-q { grid-template-columns: minmax(0, 1fr); } .lead-q .rows { border-left: 0; padding-left: 0; } }
-</style>
+<script>import '../scripts/home/first.ts';</script>
