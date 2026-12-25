@@ -1,0 +1,36 @@
+{
+  "title": "Property tax billed across Illinois",
+  "publisher": "Illinois Department of Revenue",
+  "url": "https://tax.illinois.gov/research/taxstats/propertytaxstatistics.html",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Property tax billed for 2023 to 2025 by all 102 counties, nearly every city, township, school and college district, and most special districts. Rates are missing for some: 14 counties in 2025, and 26 before that. Township totals include road districts. Most tax for 2025 was due in 2026.",
+  "leaves_out": "$2.8 billion billed for tax increment districts in 2025. Governments we couldn't match, with about 1.5% of the tax, such as Cook County's forest preserve and Cicero Township. Some totals and rates where state records disagree or counties differ. What was collected.",
+  "updates": "every December",
+  "next": "2027-12-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "billed": {
+      "record": "taxes",
+      "label": "Property tax billed",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Tax billed to property owners for this one government, in every county it reaches. The state calls it the extension. It includes extra taxes that only special areas inside it pay."
+    },
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Dollars per $100 of taxable value, for this government alone, in its home county. Chicago homes in Cook County averaged $392,625 in value and $93,035 taxable in 2025. Don't compare with other states."
+    }
+  },
+  "headline": {
+    "asks": "Who bills more property tax in Chicago, the city or the school district?",
+    "answers": "The school district. It billed $4.16 billion for 2025. The city billed $1.98 billion."
+  }
+}

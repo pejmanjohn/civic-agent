@@ -1,0 +1,980 @@
+[
+  {
+    "place": "in/fort-wayne",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 10 tax areas it covers pays a lower rate. The lowest is 1.0588."
+  },
+  {
+    "place": "in/carroll-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 19 tax areas it covers pays a lower rate. The lowest is 0.2091."
+  },
+  {
+    "place": "in/auburn",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 6 tax areas it covers pays a lower rate. The lowest is 0.3505."
+  },
+  {
+    "place": "in/yorktown",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "2 of the 5 tax areas it covers pay a lower rate. The lowest is 0.1354."
+  },
+  {
+    "place": "in/chesterfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.0649."
+  },
+  {
+    "place": "in/floyd-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.2523."
+  },
+  {
+    "place": "in/hamilton-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "2 of the 24 tax areas it covers pay a lower rate. The lowest is 0.2611."
+  },
+  {
+    "place": "in/greenfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.3267."
+  },
+  {
+    "place": "in/brownsburg",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "3 of the 7 tax areas it covers pay a lower rate. The lowest is 0.4314."
+  },
+  {
+    "place": "in/plainfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.3570."
+  },
+  {
+    "place": "in/danville",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.4000."
+  },
+  {
+    "place": "in/pittsboro",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.0641."
+  },
+  {
+    "place": "in/greenwood",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.5398."
+  },
+  {
+    "place": "in/warsaw",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.3304."
+  },
+  {
+    "place": "in/lake-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "10 of the 50 tax areas it covers pay a lower rate. The lowest is 0.5444."
+  },
+  {
+    "place": "in/merrillville",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1349."
+  },
+  {
+    "place": "in/schools/john-glenn-school-corporation",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 7 tax areas it covers pays a lower rate. The lowest is 0.5376."
+  },
+  {
+    "place": "in/peru",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.8486."
+  },
+  {
+    "place": "in/montgomery-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "6 of the 30 tax areas it covers pay a lower rate. The lowest is 0.4045."
+  },
+  {
+    "place": "in/morgan-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "3 of the 23 tax areas it covers pay a lower rate. The lowest is 0.3794."
+  },
+  {
+    "place": "in/districts/poseyville-carnegie-public-library",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.0478."
+  },
+  {
+    "place": "in/schools/south-bend-community-school-corporation",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 14 tax areas it covers pays a lower rate. The lowest is 0.4300."
+  },
+  {
+    "place": "in/hamlet",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1549."
+  },
+  {
+    "place": "in/vanderburgh-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "4 of the 17 tax areas it covers pay a lower rate. The lowest is 0.7225."
+  },
+  {
+    "place": "in/williamsport",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1291."
+  },
+  {
+    "place": "in/warrick-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "7 of the 18 tax areas it covers pay a lower rate. The lowest is 0.4356."
+  },
+  {
+    "place": "in/bluffton",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "other",
+    "note": "2 of the 5 tax areas it covers pay a lower rate. The lowest is 0.2037."
+  },
+  {
+    "place": "in/fort-wayne",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 10 tax areas it covers pays a lower rate. The lowest is 1.1022."
+  },
+  {
+    "place": "in/carroll-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 19 tax areas it covers pays a lower rate. The lowest is 0.2197."
+  },
+  {
+    "place": "in/auburn",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 6 tax areas it covers pays a lower rate. The lowest is 0.3546."
+  },
+  {
+    "place": "in/yorktown",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "2 of the 5 tax areas it covers pay a lower rate. The lowest is 0.1128."
+  },
+  {
+    "place": "in/chesterfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.0705."
+  },
+  {
+    "place": "in/floyd-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.2506."
+  },
+  {
+    "place": "in/hamilton-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "3 of the 26 tax areas it covers pay a lower rate. The lowest is 0.2621."
+  },
+  {
+    "place": "in/greenfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.2965."
+  },
+  {
+    "place": "in/brownsburg",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "3 of the 7 tax areas it covers pay a lower rate. The lowest is 0.3954."
+  },
+  {
+    "place": "in/plainfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.3719."
+  },
+  {
+    "place": "in/pittsboro",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.0509."
+  },
+  {
+    "place": "in/greenwood",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.5261."
+  },
+  {
+    "place": "in/warsaw",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.3195."
+  },
+  {
+    "place": "in/lake-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "10 of the 50 tax areas it covers pay a lower rate. The lowest is 0.5582."
+  },
+  {
+    "place": "in/merrillville",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1350."
+  },
+  {
+    "place": "in/schools/john-glenn-school-corporation",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 7 tax areas it covers pays a lower rate. The lowest is 0.5285."
+  },
+  {
+    "place": "in/peru",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 1.0014."
+  },
+  {
+    "place": "in/montgomery-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "6 of the 30 tax areas it covers pay a lower rate. The lowest is 0.4063."
+  },
+  {
+    "place": "in/morgan-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "3 of the 23 tax areas it covers pay a lower rate. The lowest is 0.3683."
+  },
+  {
+    "place": "in/districts/poseyville-carnegie-public-library",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.0458."
+  },
+  {
+    "place": "in/schools/south-bend-community-school-corporation",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 14 tax areas it covers pays a lower rate. The lowest is 0.5255."
+  },
+  {
+    "place": "in/hamlet",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1487."
+  },
+  {
+    "place": "in/vanderburgh-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "4 of the 17 tax areas it covers pay a lower rate. The lowest is 0.7294."
+  },
+  {
+    "place": "in/williamsport",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1323."
+  },
+  {
+    "place": "in/warrick-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "7 of the 18 tax areas it covers pay a lower rate. The lowest is 0.4408."
+  },
+  {
+    "place": "in/bluffton",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "2 of the 5 tax areas it covers pay a lower rate. The lowest is 0.2034."
+  },
+  {
+    "place": "in/fort-wayne",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 10 tax areas it covers pays a lower rate. The lowest is 1.0941."
+  },
+  {
+    "place": "in/bartholomew-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 27 tax areas it covers pays a lower rate. The lowest is 0.0713."
+  },
+  {
+    "place": "in/columbus",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 6 tax areas it covers pays it nothing."
+  },
+  {
+    "place": "in/schools/bartholomew-county-school-corporation",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 20 tax areas it covers pays it nothing."
+  },
+  {
+    "place": "in/carroll-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 19 tax areas it covers pays a lower rate. The lowest is 0.2492."
+  },
+  {
+    "place": "in/auburn",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 6 tax areas it covers pays a lower rate. The lowest is 0.3717."
+  },
+  {
+    "place": "in/yorktown",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "2 of the 5 tax areas it covers pay a lower rate. The lowest is 0.1148."
+  },
+  {
+    "place": "in/chesterfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.0810."
+  },
+  {
+    "place": "in/floyd-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.2639."
+  },
+  {
+    "place": "in/hamilton-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "3 of the 25 tax areas it covers pay a lower rate. The lowest is 0.2616."
+  },
+  {
+    "place": "in/greenfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.2944."
+  },
+  {
+    "place": "in/brownsburg",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "3 of the 7 tax areas it covers pay a lower rate. The lowest is 0.4146."
+  },
+  {
+    "place": "in/plainfield",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.3423."
+  },
+  {
+    "place": "in/pittsboro",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.0480."
+  },
+  {
+    "place": "in/greenwood",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.5202."
+  },
+  {
+    "place": "in/warsaw",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 0.3003."
+  },
+  {
+    "place": "in/lake-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "10 of the 50 tax areas it covers pay a lower rate. The lowest is 0.5992."
+  },
+  {
+    "place": "in/merrillville",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1358."
+  },
+  {
+    "place": "in/peru",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 4 tax areas it covers pays a lower rate. The lowest is 1.0098."
+  },
+  {
+    "place": "in/montgomery-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "6 of the 30 tax areas it covers pay a lower rate. The lowest is 0.4161."
+  },
+  {
+    "place": "in/morgan-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "3 of the 23 tax areas it covers pay a lower rate. The lowest is 0.3064."
+  },
+  {
+    "place": "in/valparaiso",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "2 of the 5 tax areas it covers pay a lower rate. The lowest is 0.2701."
+  },
+  {
+    "place": "in/schools/north-posey-county-schools-metropolitan",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "2 of the 10 tax areas it covers pay a lower rate. The lowest is 0.7823."
+  },
+  {
+    "place": "in/districts/poseyville-carnegie-public-library",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 8 tax areas it covers pays a lower rate. The lowest is 0.0524."
+  },
+  {
+    "place": "in/hamlet",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1593."
+  },
+  {
+    "place": "in/vanderburgh-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "4 of the 17 tax areas it covers pay a lower rate. The lowest is 0.7569."
+  },
+  {
+    "place": "in/williamsport",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "1 of the 3 tax areas it covers pays a lower rate. The lowest is 0.1349."
+  },
+  {
+    "place": "in/warrick-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "7 of the 17 tax areas it covers pay a lower rate. The lowest is 0.4705."
+  },
+  {
+    "place": "in/bluffton",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "2 of the 5 tax areas it covers pay a lower rate. The lowest is 0.2231."
+  },
+  {
+    "place": "in/adams-township-madison-county",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "moved",
+    "note": "A fire territory's tax, a fire service that can also reach other places, went from $547,789 in 2025 to $0 in 2026. It counts here."
+  },
+  {
+    "place": "in/adams-township-morgan-county",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $38,630 in 2025 to $10,697 in 2026. Most of the change is in one fund, Township fire and ambulance: $28,263, then $0."
+  },
+  {
+    "place": "in/adams-township-morgan-county",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0313 in 2025 to 0.0091 in 2026. Most of the change is in one fund, Township fire and ambulance: $28,263, then $0."
+  },
+  {
+    "place": "in/ashland-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "moved",
+    "note": "A fire territory's tax, a fire service that can also reach other places, went from $0 in 2025 to $407,555 in 2026. It counts here."
+  },
+  {
+    "place": "in/baker-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $29,674 in 2025 to $9,111 in 2026. Most of the change is in one fund, General: $18,930, then $0."
+  },
+  {
+    "place": "in/baker-township",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0406 in 2025 to 0.0125 in 2026. Most of the change is in one fund, General: $18,930, then $0."
+  },
+  {
+    "place": "in/brookville-township",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $76,723 in 2024 to $18,749 in 2025. Most of the change is in one fund, General: $36,338, then $0."
+  },
+  {
+    "place": "in/cedar-creek-township-allen-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $11,368 in 2024 to $46,696 in 2025. Most of the change is in one fund, General: $0, then $23,348."
+  },
+  {
+    "place": "in/districts/monticello-union-twp-public-library",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $516,321 in 2024 to $1,493,117 in 2025. Most of the change is in one fund, Debt service: $0, then $955,478."
+  },
+  {
+    "place": "in/districts/monticello-union-twp-public-library",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0595 in 2024 to 0.1533 in 2025. Most of the change is in one fund, Debt service: $0, then $955,478."
+  },
+  {
+    "place": "in/districts/roachdale-franklin-township-library",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $70,813 in 2025 to $244,187 in 2026. Most of the change is in one fund, Debt service: $0, then $170,528."
+  },
+  {
+    "place": "in/districts/roachdale-franklin-township-library",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0671 in 2025 to 0.2304 in 2026. Most of the change is in one fund, Debt service: $0, then $170,528."
+  },
+  {
+    "place": "in/fairland",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "moved",
+    "note": "A fire territory's tax, a fire service that can also reach other places, went from $0 in 2024 to $689,091 in 2025. It counts here."
+  },
+  {
+    "place": "in/fall-creek-township-madison-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $66,903 in 2024 to $20,035 in 2025. Most of the change is in one fund, Fire equipment debt: $48,109, then $0."
+  },
+  {
+    "place": "in/galena-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $68,193 in 2025 to $27,179 in 2026. Most of the change is in one fund, Township fire and ambulance: $47,314, then $5,547."
+  },
+  {
+    "place": "in/german-township-vanderburgh-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $487,876 in 2024 to $83,973 in 2025. Most of the change is in one fund, Township fire and ambulance: $285,581, then $0."
+  },
+  {
+    "place": "in/gillam-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $14,907 in 2025 to $41,089 in 2026. It doesn't say why."
+  },
+  {
+    "place": "in/gillam-township",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0147 in 2025 to 0.0403 in 2026. It doesn't say why."
+  },
+  {
+    "place": "in/harrison-township-blackford-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $31,517 in 2024 to $102,075 in 2025. Most of the change is in one fund, General: $0, then $58,308."
+  },
+  {
+    "place": "in/harrison-township-delaware-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $44,615 in 2024 to $115,514 in 2025. Most of the change is in one fund, Cumulative fire: $0, then $70,288."
+  },
+  {
+    "place": "in/jackson-township-morgan-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "moved",
+    "note": "A fire territory's tax, a fire service that can also reach other places, went from $0 in 2024 to $993,625 in 2025. It counts here."
+  },
+  {
+    "place": "in/jackson-township-owen-county",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $9,101 in 2025 to $26,365 in 2026. Most of the change is in one fund, Township assistance: $0, then $12,345."
+  },
+  {
+    "place": "in/jackson-township-owen-county",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0112 in 2025 to 0.0299 in 2026. Most of the change is in one fund, Township assistance: $0, then $12,345."
+  },
+  {
+    "place": "in/jefferson-township-carroll-county",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $168,100 in 2025 to $51,229 in 2026. Most of the change is in one fund, Cumulative fire: $117,172, then $0."
+  },
+  {
+    "place": "in/kelso-township",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $26,115 in 2024 to $160,282 in 2025. Most of the change is in one fund, Township fire and ambulance: $14,837, then $148,649."
+  },
+  {
+    "place": "in/kelso-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $160,282 in 2025 to $62,006 in 2026. Most of the change is in one fund, Township fire and ambulance: $148,649, then $49,967."
+  },
+  {
+    "place": "in/knox-township",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $13,959 in 2024 to $43,495 in 2025. Most of the change is in one fund, General: $6,812, then $32,856."
+  },
+  {
+    "place": "in/knox-township",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0291 in 2024 to 0.0789 in 2025. Most of the change is in one fund, General: $6,812, then $32,856."
+  },
+  {
+    "place": "in/milroy-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $8,363 in 2025 to $921 in 2026. Most of the change is in one fund, Township fire and ambulance: $5,850, then $628."
+  },
+  {
+    "place": "in/milroy-township",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0203 in 2025 to 0.0022 in 2026. Most of the change is in one fund, Township fire and ambulance: $5,850, then $628."
+  },
+  {
+    "place": "in/nevins-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $80,031 in 2025 to $8,575 in 2026. It doesn't say why."
+  },
+  {
+    "place": "in/nevins-township",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0808 in 2025 to 0.0075 in 2026. It doesn't say why."
+  },
+  {
+    "place": "in/newville-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $24,141 in 2025 to $102,012 in 2026. Most of the change is in one fund, Township fire and ambulance: $7,802, then $85,001."
+  },
+  {
+    "place": "in/newville-township",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0492 in 2025 to 0.1991 in 2026. Most of the change is in one fund, Township fire and ambulance: $7,802, then $85,001."
+  },
+  {
+    "place": "in/niles-township",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $68,210 in 2025 to $21,089 in 2026. Most of the change is in one fund, General: $53,926, then $997."
+  },
+  {
+    "place": "in/noble-township-noble-county",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $214,869 in 2025 to $655,145 in 2026. Most of the change is in one fund, Fire equipment debt: $36,496, then $467,190."
+  },
+  {
+    "place": "in/noble-township-noble-county",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0889 in 2025 to 0.2426 in 2026. Most of the change is in one fund, Fire equipment debt: $36,496, then $467,190."
+  },
+  {
+    "place": "in/north-township-marshall-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "moved",
+    "note": "A fire territory's tax, a fire service that can also reach other places, went from $0 in 2024 to $1,160,777 in 2025. It counts here."
+  },
+  {
+    "place": "in/perry-township-allen-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $107,091 in 2024 to $42,697 in 2025. Most of the change is in one fund, General: $62,995, then $0."
+  },
+  {
+    "place": "in/portage-township-st-joseph-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "moved",
+    "note": "A fire territory's tax, a fire service that can also reach other places, went from $0 in 2024 to $5,180,591 in 2025. It counts here."
+  },
+  {
+    "place": "in/scott-township-kosciusko-county",
+    "measure": "levy",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $33,048 in 2025 to $91,998 in 2026. Most of the change is in one fund, Cumulative fire: $0, then $57,693."
+  },
+  {
+    "place": "in/scott-township-kosciusko-county",
+    "measure": "rate",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0203 in 2025 to 0.0531 in 2026. Most of the change is in one fund, Cumulative fire: $0, then $57,693."
+  },
+  {
+    "place": "in/sugar-creek-township-shelby-county",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $55,817 in 2024 to $15,372 in 2025. Most of the change is in one fund, Township fire and ambulance: $33,087, then $0."
+  },
+  {
+    "place": "in/sugar-creek-township-shelby-county",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.0582 in 2024 to 0.0146 in 2025. Most of the change is in one fund, Township fire and ambulance: $33,087, then $0."
+  },
+  {
+    "place": "in/wheatland",
+    "measure": "levy",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows the levy going from $62,970 in 2024 to $166,285 in 2025. Most of the change is in one fund, Debt service: $0, then $100,807."
+  },
+  {
+    "place": "in/wheatland",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file shows this rate going from 0.5798 in 2024 to 1.5151 in 2025. Most of the change is in one fund, Debt service: $0, then $100,807."
+  }
+]

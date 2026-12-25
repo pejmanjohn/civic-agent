@@ -1,0 +1,52 @@
+{
+  "title": "Louisiana school system scores, graduation rates and test results",
+  "publisher": "Louisiana Department of Education",
+  "url": "https://doe.louisiana.gov/data-and-reports/performance-scores",
+  "records": [
+    "results"
+  ],
+  "covers": "Louisiana and its 69 parish and city school systems: the state's 2026 performance score, graduation rates for the classes of 2017 to 2026, and state test results in English and math for 2025 and 2026.",
+  "leaves_out": "No separate results for state schools, independent charter systems or the Baton Rouge Recovery district. No student groups, earlier classes or scores under the old formula. The scorecard counts tests differently. In 2026 it shows 50.3% for English statewide. The test report shows 43%.",
+  "updates": "Scores every fall. Tests every summer.",
+  "next": "2027-08-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Are more Louisiana students finishing high school?",
+    "answers": "Yes. 86% of the class of 2026 graduated, up from 78.2% of the class of 2017."
+  },
+  "measures": {
+    "score": {
+      "record": "results",
+      "topic": "schools",
+      "label": "State performance score, out of 100",
+      "unit": "index",
+      "basis": "context",
+      "definition": "The average of up to 12 measures of growth, test results and readiness after high school. The 2026 scale: 48.9 or more is an A, 42.9 a B, 35.9 a C, 31.1 a D, and less is an F."
+    },
+    "graduation": {
+      "record": "results",
+      "topic": "schools",
+      "label": "Graduation rate for the class",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "The share earning a standard diploma. Most students have four years from ninth grade. Some with disabilities, who take the LEAP Connect test, can count later. The year 2025-26 means the class of 2026."
+    },
+    "english": {
+      "record": "results",
+      "topic": "schools",
+      "label": "English tests scored Mastery or higher",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of state tests in grades 3 to 8, English I and English II that scored Mastery or Advanced, the top two of five levels. The state calls Mastery proficient."
+    },
+    "math": {
+      "record": "results",
+      "topic": "schools",
+      "label": "Math tests scored Mastery or higher",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of state tests in grades 3 to 8, Algebra I and Geometry that scored Mastery or Advanced, the top two of five levels. The state calls Mastery proficient."
+    }
+  }
+}

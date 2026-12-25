@@ -1,0 +1,66 @@
+[
+  {
+    "place": "pr/guaynabo",
+    "measure": "ordinary",
+    "category": "Management and budget (Gerencia y Presupuesto)",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "Includes $5,900,000 set aside for a new pay plan (account 9475). The FY2024, FY2025 and FY2026 budgets have no such line. See PDF page 46."
+  },
+  {
+    "place": "pr/guaynabo",
+    "measure": "ordinary",
+    "category": "Emergency medical services and health administration (Emergencias Médicas y Administración de Salud)",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "$4,228,087 of this is a contract to run the clinic and emergency room (CDT) at the Guaynabo Medical Mall. The FY2026 list of contracts has none for that. PDF page 98, and page 105 in FY2026."
+  },
+  {
+    "place": "pr/guaynabo",
+    "measure": "ordinary",
+    "category": "Art, culture and tourism (Arte, Cultura y Turismo)",
+    "period": "FY2027",
+    "kind": "moved",
+    "note": "New: $1,150,000 to run a music museum, with no contractor named yet (PDF page 91). Cultural activities: $1,341,000, up from $500,000. Two festivals, $300,000, moved here from the Mayor's office."
+  },
+  {
+    "place": "pr/guaynabo",
+    "measure": "ordinary",
+    "category": "Mayor's office (Oficina del Alcalde)",
+    "period": "FY2027",
+    "kind": "moved",
+    "note": "$300,000 for the Carnaval Mabó and Festival de la Patita Guisá moved to Art, culture and tourism. Other festivals here fall from $350,000 to $68,000. PDF page 14 in FY2026, 15 and 36 in FY2027."
+  },
+  {
+    "place": "pr/guaynabo",
+    "measure": "ordinary",
+    "category": "Public works (Obras Públicas)",
+    "period": "FY2026",
+    "kind": "other",
+    "note": "Construction costs (account 9432) are $6,450,000, up from $3,020,000 in FY2025. See PDF page 20 in both books."
+  },
+  {
+    "place": "pr/guaynabo",
+    "measure": "ordinary",
+    "category": "Federal grants office (Asuntos Federales)",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Includes $270,000 for professional services and $305,447.76 to match federal grants. In FY2025 those lines are $30,000 and $100. See PDF page 35, and page 34 in FY2025."
+  },
+  {
+    "place": "pr/guaynabo",
+    "measure": "ordinary",
+    "category": "Legal affairs (Asuntos Legales)",
+    "period": "FY2026",
+    "kind": "other",
+    "note": "Includes $500,000 to buy land (account 9360). That line was $100 in FY2025. See PDF page 44 in both books."
+  },
+  {
+    "place": "pr/guaynabo",
+    "measure": "ordinary",
+    "category": "Public works (Obras Públicas)",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "Construction costs (account 9432) are $8,550,000, up from $6,450,000 in FY2026. See PDF page 21, and page 20 in the FY2026 book."
+  }
+]

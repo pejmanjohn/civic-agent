@@ -1,0 +1,44 @@
+{
+  "title": "State test scores and graduation rates in Oklahoma schools",
+  "publisher": "Oklahoma Office of Educational Quality and Accountability",
+  "url": "https://oklahoma.gov/oeqa/data-analysis/data-downloads.html",
+  "records": [
+    "results"
+  ],
+  "covers": "The share of students who were proficient or better in English and math on state tests in 2024-25. The share who graduated within four years, for the classes of 2022 and 2023. Oklahoma and 507 school districts, about 400 of them with graduation rates.",
+  "leaves_out": "Separate results for charter schools and the state schools for deaf and blind students. Tests from 2023-24, when the state used other passing marks. The files skip the graduating class of 2024. For the class of 2025 they say 74.5% statewide, and the education department says 77.6%.",
+  "headline": {
+    "asks": "What share of Oklahoma students are proficient in English and math?",
+    "answers": "About one in four of those tested: 26.08% in English and 25.03% in math, on state tests in 2024-25."
+  },
+  "updates": "yearly",
+  "next": "2027-12-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "english": {
+      "record": "results",
+      "label": "Proficient or better in English",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "schools",
+      "definition": "Share of students tested in English language arts who scored proficient or advanced. All tested grades count together: 3 to 8, and high school."
+    },
+    "math": {
+      "record": "results",
+      "label": "Proficient or better in math",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "schools",
+      "definition": "Share of students tested in math who scored proficient or advanced. All tested grades count together: 3 to 8, and high school."
+    },
+    "graduation": {
+      "record": "results",
+      "label": "Graduated within four years",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "schools",
+      "definition": "The share who graduated within four years, from the state’s dashboard files. The education department also publishes a four-year rate, used to grade schools. The two can differ."
+    }
+  }
+}

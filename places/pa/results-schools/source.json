@@ -1,0 +1,45 @@
+{
+  "title": "High school graduation rates in Pennsylvania",
+  "publisher": "Pennsylvania Department of Education",
+  "url": "https://www.pa.gov/agencies/education/data-and-reporting/high-school-graduation",
+  "records": [
+    "results"
+  ],
+  "covers": "The share of students who graduated within four years, how many graduated, and how many were in the class. Pennsylvania and 495 school districts, from the class of 2017 (school year 2016-17) to the class of 2025 (2024-25).",
+  "leaves_out": "Charter schools and ten career centers, which the state lists apart. Five districts the state gives no rates for. Rates for groups of students. Sharon City 2017 and Chester-Upland 2018: the state counted a very different class a year later.",
+  "headline": {
+    "asks": "How many Pennsylvania students don't graduate within four years?",
+    "answers": "15,252 in the class of 2025, about one in nine. In the class of 2017, it was 18,365."
+  },
+  "updates": "yearly, in March",
+  "next": "2027-03-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "graduation": {
+      "record": "results",
+      "label": "Graduated within four years",
+      "unit": "percent",
+      "basis": "context",
+      "same_as": "results/graduation",
+      "topic": "schools",
+      "definition": "Graduates with a regular diploma, as a share of the class. A GED does not count. A district’s rate leaves out charter schools. The Pennsylvania rate includes them."
+    },
+    "graduates": {
+      "record": "results",
+      "label": "Students who graduated within four years",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Students in the class who earned a regular diploma by the end of their fourth year. A GED does not count. The Pennsylvania total includes charter schools."
+    },
+    "class": {
+      "record": "results",
+      "label": "Students in the class",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Students who first started ninth grade in the same school year, four years earlier. In a small class, a few students can change the rate a lot."
+    }
+  }
+}
