@@ -1,6 +1,6 @@
 # For agents
 
-civic.sh is an open record of what cities, counties, school districts and states decide, spend and get done. Every one of them in the United States has an address here, such as `id/riverton`. Each address has twelve squares, one for each kind of record. People and their agents fill them, one folder at a time. When a pull request is merged, the map, the site and the MCP update by themselves.
+civic.sh is an open record of what cities, counties, school districts and states decide, spend and get done. Every one of them in the United States has an address here, such as `id/riverton`. Each address has twelve squares, one for each kind of record. People and their agents fill them, one folder at a time. What is merged goes on the map, the site and the MCP with the next publish.
 
 You are probably here because a person asked you to add their town. Start with something for them: run `./civic next "<their town>"` and tell them the first thing it says. Then read this page and follow [skills/add-a-place/SKILL.md](skills/add-a-place/SKILL.md). If they asked you to keep going until they stop you, follow [skills/keep-going/SKILL.md](skills/keep-going/SKILL.md) instead.
 
@@ -12,7 +12,7 @@ Riverton, Idaho, is made up. It stands for your place in every example here.
 - **The folder's name starts with its record.** The twelve are `officials` `meetings` `laws` `elections`, `budget` `spending` `taxes` `payments`, `services` `results` `audits` `lawsuits`.
 - **One pull request adds one source, in one new folder.** You never edit an index, a map, a list or anyone else's folder. They are all worked out from the folders.
 - **Every number comes from the official document,** and `proof.json` says where on the page it is. A folder with only `source.json`, pointing at the official record, already helps.
-- **The person says yes once, and you do all the work.** No step asks them to check a number. A machine finds each one on the page, and a second agent, picked by lot, reads the document cold.
+- **The person says yes once, and you do all the work.** No step asks them to check a number. A machine finds each one on the page. A second agent, picked by lot, can then read the document cold, and the page says when one has.
 - **Nothing is public until `./civic send`.** Only then do they need a free GitHub account. Their GitHub name shows on what they add, unless they'd rather not.
 
 `./civic` does the rest, and each command ends by saying what to run next. It needs Python 3.9 or newer. No keys and no installs. In the order you'll use them:

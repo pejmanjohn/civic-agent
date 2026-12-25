@@ -11,6 +11,7 @@ npm run check:data     # our number words match the engine's
 npm run check:pace     # the keep-up arithmetic, the rules every chart shares, and that every mark is drawn to scale
 npm run check:stories  # every slide of every story: words that fit, marks drawn to scale, blocks that carry over
 npm run check:text     # every built page: broken links, unfilled figures, long dashes, bad data, one h1, under 150 KB
+npm run check:openings # what the page of every place says first, its title and its description: each kind of mistake somebody once read there
 npm run check:places   # opens 1,500 places at random and the hard cases, the way a visitor would. Needs npm run serve.
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
 npm run check:clash    # whether a style of the country's pages lands on one of Washington's older pages. Needs agent-browser and npm run serve.

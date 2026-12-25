@@ -98,5 +98,5 @@ export function list(items: string[]): string {
 
 /** Whole sentences. "K-12" and "U.S." do not end one. */
 export function sentences(text: string): string[] {
-  return text.split(/(?<=[a-z0-9%}\])"][.?!]"?)\s+(?=[A-Z{"$])/);
+  return text.split(/(?<=[a-z0-9%}\])"][.?!]"?)(?<!\b(?:St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs)\.)\s+(?=[A-Z{"$])/);
 }

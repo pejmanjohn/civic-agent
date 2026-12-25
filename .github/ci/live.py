@@ -121,12 +121,14 @@ def fixed(folders, at):
 
 
 def tally(folders):
-    """The governments that are lit, by state. National files don't count, because they light everybody."""
+    """The governments that are lit, by state. National files don't count, because they light everybody. A place that has closed
+    has no light on the map, so it isn't counted here either."""
     lit = defaultdict(set)
     for folder in folders:
         if not source.source_id(folder).startswith("us/"):
             for place in lights(folder):
-                lit[place.split("/")[0]].add(place)
+                if getattr(registry.place(place), "active", False):
+                    lit[place.split("/")[0]].add(place)
     return {state: len(places) for state, places in lit.items()}
 
 

@@ -3,6 +3,7 @@ ABQ	nm/albuquerque
 AISD	tx/schools/austin
 Albuquerque NM	nm/albuquerque
 America	us
+Anaconda	mt/anaconda-deer-lodge
 Anchorage AK	ak/anchorage
 ATL	ga/atlanta
 Atlanta GA	ga/atlanta
@@ -25,6 +26,7 @@ Boston MA	ma/boston
 Bronx	ny/new-york
 Bronx County	ny/new-york
 Brooklyn	ny/new-york
+Butte	mt/butte-silver-bow
 Cbus	oh/columbus
 Central Puget Sound Regional Transit Authority	wa/districts/sound-transit
 Charlotte NC	nc/charlotte
@@ -53,6 +55,7 @@ Cook County IL	il/cook-county
 County of LA	ca/los-angeles-county
 CPS Chicago	il/schools/chicago
 Crescent City	la/new-orleans
+Cusseta	ga/cusseta-chattahoochee-county
 D C	dc
 Dade County FL	fl/miami-dade-county
 Dallas ISD	tx/schools/dallas
@@ -78,9 +81,11 @@ Ft Worth	tx/fort-worth
 gov Ferguson	wa
 governor Ferguson	wa
 H Town	tx/houston
+Haines	ak/haines-borough
 Harris County TX	tx/harris-county
 HISD	tx/schools/houston
 Honolulu HI	hi/honolulu
+Houma	la/terrebonne
 Houston ISD	tx/schools/houston
 Houston schools	tx/schools/houston
 Houston TX	tx/houston
@@ -116,6 +121,7 @@ Louisiana State	la
 Louisville KY	ky/louisville
 Louisville Metro	ky/louisville
 LWSD	wa/schools/lake-washington
+Macon	ga/macon-bibb
 Madison WI	wi/madison
 Manhattan	ny/new-york
 Mat Su	ak/matanuska-susitna-borough
@@ -156,6 +162,7 @@ Orange County CA	ca/orange-county
 our country	us
 P G County	md/prince-georges-county
 PDX	or/portland
+Petersburg AK	ak/petersburg-borough
 PG County	md/prince-georges-county
 PGCPS	md/prince-georges-county
 PGH	pa/pittsburgh
@@ -225,6 +232,7 @@ SF Unified	ca/schools/san-francisco
 SFUSD	ca/schools/san-francisco
 Sin City	nv/las-vegas
 SJ CA	ca/san-jose
+Skagway	ak/skagway-borough
 SLC	ut/salt-lake-city
 Sound Transit	wa/districts/sound-transit
 Space City	tx/houston
@@ -263,6 +271,7 @@ Tri Cities	wa/richland
 Tri Cities WA	wa/kennewick
 Tri Cities WA	wa/pasco
 Tri Cities WA	wa/richland
+Tribune KS	ks/greeley-county
 TriCities	wa/kennewick
 TriCities	wa/pasco
 TriCities	wa/richland
@@ -293,4 +302,5 @@ Windy City	il/chicago
 Winston Salem	nc/winston-salem
 Yakima schools	wa/schools/yakima
 Yakima SD	wa/schools/yakima
+Yakutat	ak/yakutat-borough
 Ybor City	fl/tampa

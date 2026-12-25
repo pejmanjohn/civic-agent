@@ -25,6 +25,7 @@ const groups = [
   [
     "test/grammar.test.mjs",
     "test/places.test.mjs",
+    "test/zips.test.mjs",
     "test/missing.test.mjs",
     "test/country.test.mjs",
     "test/compare.test.mjs",

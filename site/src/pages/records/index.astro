@@ -2,15 +2,17 @@
 /* The twelve records: what each one is, and how many places have it. */
 import QA from '../../components/QA.astro';
 import { rows as query } from '../../country/db.ts';
-import { record, rows } from '../../country/records.ts';
+import { order, record, rows, thing } from '../../country/records.ts';
 import { num } from '../../country/words.ts';
 import Page from '../../layouts/Page.astro';
 
 const lit = Object.fromEntries(query<{ record: string; n: number }>(`SELECT c.record, count(DISTINCT c.place) AS n FROM coverage c JOIN places p ON p.pk = c.place WHERE c.own = 'loaded' AND p.active = 1 GROUP BY 1`).map((r) => [r.record, r.n]));
+/* The kinds that are here for no place at all. */
+const dark = order.filter((r) => !lit[r]).map(thing), either = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} or ${names.at(-1)}`);
 ---
 <Page title="The twelve records" path="/records" description="Who decided? What did it cost? What came of it? Twelve kinds of public record answer those three questions, for every city, county, school district and state." fix={false}>
   <div class="wrap top"><QA as="h1" size="big" question="What can you find out about your city hall or school board?" answer="Twelve things, if somebody opens the records." />
-    <p class="dek">Every city, county, school district and state keeps the same kinds of public record. Together they answer three questions.</p></div>
+    <p class="dek">Every city, county, school district and state keeps the same kinds of public record. Together they answer three questions.{dark.length > 0 && ` Nobody has added ${either(dark)} yet, for any place. The first could be your town’s.`}</p></div>
   {rows.map((r) => <section class="wrap cut" aria-labelledby={r.id}>
     <h2 class="qa l" id={r.id}><span class="a">{r.question}</span></h2>
     <ul class="kinds">{r.records.map((id) => { const k = record(id); return <li>

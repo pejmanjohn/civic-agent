@@ -8,6 +8,7 @@ import { UserError, comparison, lookup } from "./figures";
 import { search } from "./search";
 import { place, placeInput, findData } from "./place";
 import { resolve } from "./lookup";
+import { zipAreas, zipIn } from "./zips";
 import { site } from "./place-page";
 import { comparePlaces, figure, once } from "./national";
 import { trouble } from "./trouble";
@@ -324,9 +325,12 @@ async function handle(
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
     const parsed = search.safeParse({ query: url.searchParams.get("q") });
     if (!parsed.success) return Response.json({ error: "Give q with 1 to 400 characters." }, { status: 400 });
-    return Response.json({
-      places: await resolve((env as unknown as Databases).DB_us, parsed.data.query, true),
-    });
+    const zip = zipIn(parsed.data.query);
+    if (zip === parsed.data.query.trim().slice(0, 5)) {
+      const { places, ...area } = await zipAreas(data.DB_us, zip);
+      return Response.json({ places: places.slice(0, 12), zip: area });
+    }
+    return Response.json({ places: await resolve(data.DB_us, parsed.data.query, true) });
   }
   const browser = request.headers.get("origin");
   if (

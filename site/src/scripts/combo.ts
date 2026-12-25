@@ -8,6 +8,8 @@ interface Options {
   pick(item: Item): void;
   /** Words shown when nothing matches. */
   none: string | ((typed: string) => string);
+  /** Words under the matches, for what a person should know before picking one. */
+  hint?: (typed: string) => string;
   /** Words shown when the list cannot be fetched. */
   failed?: string;
   /** Also ask the server, once typing pauses. Its matches come first, and the list still works without them. */
@@ -23,7 +25,7 @@ const make = (tag: string, props: Record<string, string> = {}, ...kids: (Node | 
   return node;
 };
 
-export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, ask }: Options) {
+export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, ask, hint }: Options) {
   const box = input.closest<HTMLElement>('.combo')!, id = `${input.id}-list`, ghost = box.querySelector('.ghost');
   const list = make('ul', { class: 'list', role: 'listbox', id, 'aria-label': input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent ?? 'Matches', hidden: '' });
   const status = make('span', { class: 'sr', role: 'status' });
@@ -98,6 +100,8 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
           li.addEventListener('click', () => choose(i));
           return li;
         }));
+        const more = hint?.(typed);
+        if (more) list.append(make('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }, more));
         status.textContent = `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}`;
       } else say(waiting ? 'Looking' : typeof none === 'string' ? none : none(typed));
     }

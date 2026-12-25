@@ -7,6 +7,7 @@ import Head from '../components/Head.astro';
 import Masthead from '../components/Masthead.astro';
 import MoneyBar from '../components/MoneyBar.astro';
 import { dots } from '../country/db.ts';
+import { clip } from '../lib/text.ts';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/charts.css';
@@ -41,7 +42,7 @@ const { title, description, path, image = placeImage(Astro.props.path), imageAlt
 ---
 <!doctype html>
 <html lang="en">
-  <head><Head title={title} description={description} path={path} image={image} imageAlt={imageAlt} listed={listed} night={night} /></head>
+  <head><Head title={title} description={clip(description, 200)} path={path} image={image} imageAlt={imageAlt} listed={listed} night={night} /></head>
   <body class={night ? 'night' : undefined}>
     <a class="sr skip" href="#main">Skip to the page</a>
     {!bare && <Masthead path={path} trail={trail} title={title} />}
