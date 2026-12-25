@@ -17,7 +17,7 @@ export type Item = {
   id: string;
   place: string;
   record: string;
-  kind: "load" | "link" | "check";
+  kind: "load" | "link" | "check" | "update";
   title: string;
   why: string;
   lights: number;

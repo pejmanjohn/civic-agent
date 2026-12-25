@@ -182,4 +182,4 @@ def build(db):
 
     rows = [*db.place_rows(PLACES, say=say_place, **spec("count", "months", "peer", "cents", "usual"), **spec("usd", "interest")),
             *db.place_rows(STATES, say=say_state, **spec("count", "months", "cities", "n"), **spec("percent", "share"))]
-    return PageData("places", figures, charts, {"mine": Places("How much does {place} owe?", "", "oh/columbus", {}, rows)})
+    return PageData("places", figures, charts, {"city-debt": Places("How much does {place} owe?", "", "oh/columbus", {}, rows)})

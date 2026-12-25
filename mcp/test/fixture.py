@@ -198,14 +198,6 @@ db.close()
 from engine import wanted
 
 wanted.write(path.parent)
-proof = path.parent / "places/id/boise/budget/proof.json"
-proof.parent.mkdir(parents=True, exist_ok=True)
-proof.write_text(json.dumps(dict(checks=[
-    dict(measure="approved", category="Police", period="FY2027", page=44, as_printed="$41,210", times=1000),
-    dict(measure="approved", category="Charged to other funds", period="FY2027", page=44, as_printed="(27,077,168)"),
-    dict(measure="approved", category="Parks", period="FY2027", sheet="A", cell="B2", as_printed="5"),
-])))
-
 # One answer about the country, replayed like the real ones, with its line about each place.
 country = path.parent / "answers/us/is-my-town-shrinking.json"
 country.parent.mkdir(parents=True, exist_ok=True)

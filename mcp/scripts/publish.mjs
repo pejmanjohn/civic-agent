@@ -113,6 +113,12 @@ async function smoke() {
   }
   const page = await get("https://civic.sh/");
   if (!/<html\b/i.test(page) || !/Washington/i.test(page)) throw Error("The map is missing.");
+  // The Worker fills in a town's page, so it can be wrong when the home page is right.
+  for (const html of [page, await get("https://civic.sh/id/boise")]) {
+    const styles = [...html.matchAll(/<link rel="stylesheet" href="(\/_a\/[^"]+)"/g)];
+    if (!styles.length) throw Error("A page has no styles.");
+    for (const [, path] of styles) await get("https://civic.sh" + path);
+  }
   const reply = await get("https://civic.sh/mcp", {
     method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),

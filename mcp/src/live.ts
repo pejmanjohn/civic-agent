@@ -234,19 +234,13 @@ export async function ask(env: Databases, address: string, { place, record }: Mi
   }
 }
 
-/** Old rows go. A reading keeps its count and loses its day. */
+/** Old rows go. A loop's holds stay for a month, so that it never gets the same thing twice. */
 export async function tidy(db: D1Database) {
-  const old = ago(90);
+  const now = Date.now();
   await db.batch([
-    db.prepare("DELETE FROM holds WHERE at<?").bind(Date.now() - day),
+    db.prepare("DELETE FROM holds WHERE at<? AND instr(token,'.')=0").bind(now - day),
+    db.prepare("DELETE FROM holds WHERE at<?").bind(now - 30 * day),
     db.prepare("DELETE FROM started WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM asked WHERE day<?").bind(ago(31)),
-    db
-      .prepare(
-        `INSERT INTO readings SELECT source,figure,'',answer,sum(times) FROM readings WHERE day<>'' AND day<?
-        GROUP BY source,figure,answer ON CONFLICT(source,figure,day,answer) DO UPDATE SET times=times+excluded.times`,
-      )
-      .bind(old),
-    db.prepare("DELETE FROM readings WHERE day<>'' AND day<?").bind(old),
   ]);
 }
