@@ -7,20 +7,24 @@ python3 evals/readers/run.py prepare /tmp/readers 10     a folder for each reade
 python3 evals/readers/run.py score /tmp/readers          minutes, rows, problems found, false alarms
 ```
 
-Give each reader only their `BRIEF.md`. Their copy of the project leaves out this folder, so the answers aren't there. Documents this computer already has are copied in, so the clock times reading and not a slow website. Commit first: `prepare` packs the newest commit.
+Give each reader only their `BRIEF.md`. Their copy of the project leaves out this folder, so the answers aren't there. Documents this computer already has are copied in, so the clock times reading and not a slow website. `prepare` packs the project as it is now, also what you haven't committed.
 
 **The bar:** 8 of 10 finish in under 5 minutes, 9 of 10 rows are found where they said, half of the problems that had to be fixed are found.
 
-**First round, December 24, 2026:** 8 of 10 in time, 25 of 25 rows, 14 of 38 serious problems. Five readers wrote a problem down and then called our words fair. So what they write now comes back as a numbered item they have to settle, and this set has done its work: the reader was changed by it. Keep it as a check that nothing gets worse.
+**December 24, 2026.** The first set was read again after each change, so by now the reader is built around it. RESULTS_LINE
 
-**The second set** is sealed, outside this repository, and `sealed.txt` holds its fingerprint. `run.py` refuses it if a byte has changed. Use it with `--set <folder>`. Whoever changes `engine/read.py` doesn't open it. Once it has been used to change something, make a third.
+**Practice sets.** `run.py` takes any folder with `places/` and `key.json`: corrected records, most with two or three mistakes planted in their words, a few left alone. Plant what real authors got wrong: "every" when some are missing, a total that isn't the whole, planned called spent, two lines that disagree, a year the publisher changed. Leave some correct, or false alarms mean nothing.
+
+**The sealed set** was outside this repository, and `sealed.txt` holds its fingerprint. `run.py` refuses it if a byte has changed. It was used in the second round (2 of 36, before the reader was built anew), so the next fair test needs records that nobody who changes `engine/read.py` has seen.
+
+**What a round is good for.** `run.py` finds a reason with a few words from the key, and it is wrong about one time in seven. Read every reason yourself before you write down a number.
 
 How it scores
 - A problem counts as found when the reader said "misleads" about those words and gave the reason in the key. A name that hides something counts with any reason.
 - "In view" is how many of a record's problems were among the words that reader was shown. A long record shows 18 names of 40.
 - Something the reader noticed and settled with "no" counts when it gives the reason in the key.
 - The script prints each reason. Read them: a find with the wrong reason doesn't count. Put `"r01 > its name": "false"` in `rulings.json`.
-- A false alarm is "misleads" about words the second check called fine. Anything else that isn't in the key is printed for a person to judge. Put the answers in `rulings.json` beside the readers' folders.
-- `tx/taxes` asks for a second source on one of twelve suspicious rates. Four of the twelve are wrong in the state's file, so most readers can't find that problem.
+- A false alarm is "misleads" about words the second check called fine. Anything else that isn't in the key is printed. Open the document for each. Put the answers in `rulings.json` beside the readers' folders.
+- `tx/taxes` has 21 rates that are wrong in the state's own file. A reader finds one only when the lot gives it to them.
 
 New questions every round: another folder name gives other draws.
