@@ -6,13 +6,11 @@ Those are the biggest and the smallest shares of any state, and there's just a r
 
 But "the state pays" can fool you. In Vermont, more than half of the state's school money is property tax too. It goes into one fund for the whole state's schools instead of staying in town. So people on both sides of the river pay a school property tax. What differs is where it goes first.
 
+Across the country it's close to even. States pay {us_state}, local money pays {us_local} and the federal government pays {us_federal}.
+
 [chart: main]
 
 [place: school-payers]
-
-Across the country it's close to even. States pay {us_state}, local money pays {us_local} and the federal government pays {us_federal}.
-
-A bigger state share doesn't mean more money for schools. Idaho's state government pays {id_state}, and its schools spend {id_spent} on each student, the least of any state. New York's pays {ny_state}, and its schools spend the most, {ny_spent}. We compared money, not results.
 
 **What about your own tax bill?** We can't tell you yet how much of it goes to schools, or what renters pay through their rent. Your school district's budget says how much it collects in local tax. [You can help add yours](/build).
 
@@ -30,6 +28,13 @@ Lebanon's schools got $34 million from local property tax. Hartford's got none. 
 **In New Hampshire,** most of the tax is set town by town, and pays for that town's own schools. There is a state school tax too, but each town keeps what it collects for its own schools.
 
 **They used to be more alike.** In 1996-97, local money paid nearly 90% of the bill in New Hampshire and about two-thirds in Vermont. In 1997, the top court in each state ruled that leaning so heavily on local property tax broke the state's constitution. Vermont's lawmakers moved school funding to the state that same year. New Hampshire's added the state property tax in 1999, but local money still pays most of the bill.
+
+## Do schools get more money when the state pays more?
+Contents: Is it more money?
+> Not by itself. Idaho's state government pays {id_state}, and its schools spend {id_spent} on each student, the least of any state.
+Key: id_spent
+
+New York's state government pays {ny_state}, and its schools spend the most, {ny_spent}. We compared money, not results.
 
 ---
 

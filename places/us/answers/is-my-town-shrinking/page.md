@@ -4,17 +4,20 @@ From 2020 to 2025, {fewer} of cities and towns got smaller, while the country ad
 
 Both are true because the growth went to some places and not others. Texas and Florida had {two_people} of the country's people and got {two_growth} of its growth.
 
+These are estimates, not counts. The last full count was in 2020. In a small town, a change of a few people means very little.
+
 [chart: main]
 
 [place: my-town]
 
-These are estimates, not counts. The last full count was in 2020. In a small town, a change of a few people means very little.
-
-Most of the losses were small. Half of the places that shrank lost less than {middle_loss} of their people in five years. One in ten lost more than 5%.^
-
-^ Each place counts once, so a village of 50 people counts as much as Chicago. There are {all_towns}: every city, village, borough, town and township.
+## How much smaller?
+Contents: How much
+> Mostly a little. Half of the places that shrank lost less than {middle_loss} of their people in five years. One in ten lost more than 5%.
+Key: middle_loss
 
 [chart: amounts]
+
+Each place counts once, so a village of 50 people counts as much as Chicago. There are {all_towns}: every city, village, borough, town and township.
 
 ## Does it depend on the state?
 Contents: Your state
