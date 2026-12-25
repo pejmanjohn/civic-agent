@@ -67,7 +67,7 @@ class Walk(World):
         said = len(hub.comments[7])
         self.commented(hub.says(7, self.answer(draw) + "\n/read\n"))
         self.assertEqual(len(hub.comments[7]), said + 2)                 # Theirs, and one answer with both the result and what comes next.
-        self.assertIn("**Read again by a second agent, picked by lot** (@reader).", hub.last(7))
+        self.assertIn("**Read by a second agent, picked by lot:** @reader.", hub.last(7))
         self.assertIn("nothing here for you to read right now", hub.last(7))
         self.assertIn("3 of 3 are in the document where they said. 3 match ours.", hub.last(7))
         line = self.reads()[0]
@@ -476,16 +476,18 @@ class Trouble(World):
         self.assertEqual(self.reads()[0]["expected"], "half a character")
         self.assertEqual(sum(c["user"] is BOT for c in hub.comments[8]), 3)              # The first draw, and an answer for each of the others.
         # Judged as one thing and changed into another before anybody looked.
-        hub.pull(9, self.folder("id/nampa/budget"), person("other", 11))
-        self.checked(9)
-        draw = self.drawn(8)
-        event = hub.says(9, self.answer(draw))
+        self.meta["covers"] += " And one more sentence."
+        hub.later(minutes=1)
+        hub.pull(7, self.folder())
+        self.checked(7)
+        third = person("third", 12)
+        event = hub.says(7, self.answer(self.drawn(8, third)), third)
         self.sync()
         read.judge(event)
         hub.run(".github/workflows/read.yml", "issue_comment", "", files=("read", {"read.json": read.FOUND.read_text()}))
         hub.comment(event["comment"]["node_id"])["body"] = event["comment"]["body"].replace("What was spent", "Something else")
         self.keep()
-        self.assertIn("you changed this comment after it was looked at", hub.last(9))
+        self.assertIn("you changed this comment after it was looked at", hub.last(7))
         with mock.patch.object(keep.read, "lot", side_effect=ZeroDivisionError), mock.patch.object(keep, "print", create=True):
             self.commented(hub.says(8, "/read", person("late", 9)))
         self.assertIn("broke our reader", hub.last(8))
@@ -518,8 +520,9 @@ class Trouble(World):
 
     def test_a_full_reading_room(self):
         hub = self.hub
+        hub.pull(8, self.folder(), READER)
         self.keep()
-        old = next(n for n, i in hub.issues.items() if i["title"] == "Reading room")
+        old = next(n for n, i in hub.issues.items() if i.get("title") == "Reading room")
         with mock.patch.object(keep, "FULL_ROOM", 2):
             self.commented(hub.says(old, "/read", READER))
             made = self.keep()

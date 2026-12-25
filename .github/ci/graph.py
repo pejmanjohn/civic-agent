@@ -55,6 +55,7 @@ class Pull:
     result: str = ""         # the label its report earned
     ran: str = "none"        # what became of extract.py
     doc: int = 0             # the file with its report, as long as GitHub keeps it
+    sure: bool = False       # that report came from the workflow on main
     report: str = ""         # our comment on it
     told: str = ""           # what that comment is about
     reads: tuple = ()        # the reads that still hold, in short

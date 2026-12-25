@@ -477,6 +477,10 @@ class Notes(World):
         clean = hub.pulls[7]["head"]["sha"]
         self.assertEqual(sent(clean, ran_at=first), set())
         self.assertEqual(sent(clean), {"ready", "waiting for a reader"})
+        # A second try on the same commit counts: the city's website was down, or the title changed.
+        self.assertEqual(sent(clean, "online"), {"waiting on contributor"})
+        self.assertEqual(sent(clean), {"ready", "waiting for a reader"})
+        self.assertEqual(sent(clean, event="pull_request_target"), {"ready", "waiting for a reader"})
         # Both events are on for a while. The second report says nothing twice.
         said = len(hub.said)
         self.assertEqual(sent(clean, event="pull_request_target"), {"ready", "waiting for a reader"})
@@ -534,6 +538,15 @@ class Notes(World):
             item["measure"] = "paid"
         self.hub.pull(7, self.folder("id/boise/spending"))
         self.assertIn("Leave payments and national files to maintainers", self.checked(7))
+        # And when it doesn't say what it is.
+        del self.meta["measures"]["paid"]["lists"]
+        for row, name in zip([r for r in self.rows if r[2]], ("Acme LLC", "Acme LLC", "Boise Paving, Inc.", "Boise Paving, Inc.", "Snake River Co. Ltd", "Snake River Co. Ltd")):
+            row[2] = name
+        self.write("id/boise/spending")
+        self.assertTrue(contribution.unsaid_payees(self.places / "id/boise/spending"))
+        self.rows[1][2] = self.rows[2][2] = "Fleet Services"
+        self.write("id/boise/budget", **{"figures.csv": [source.FIGURE_FIELDS, *[r[:2] + ["Company towns" if r[2] else ""] + r[3:] for r in self.rows]]})
+        self.assertFalse(contribution.unsaid_payees(self.places / "id/boise/budget"))
 
     def test_a_script_that_finishes_later(self):
         hub = self.hub

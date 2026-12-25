@@ -366,7 +366,8 @@ class World(sample.Case):
     def today(self):
         """The owner's issue, freshly written."""
         self.sync()
-        today.main(self.hub.at)
+        with mock.patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_dispatch"):          # Asked for by hand, so it is made even when nothing is on it.
+            today.main(self.hub.at)
         return next(i for i in self.hub.issues.values() if i["body"].startswith(today.MARK))
 
     def order(self, words, user=OWNER, association="OWNER"):
@@ -398,7 +399,7 @@ class World(sample.Case):
 
     def answer(self, draw, rows=None, words=None, **more):
         """An honest answer to a draw for the Boise budget, unless the test changes it."""
-        self.write()
+        self.write(draw["source"])
         s = reading.load(draw["source"])
         given = []
         for q in reading.questions(s, draw["draw"]):

@@ -136,11 +136,12 @@ def reports(state, book_folder, at):
             continue
         success = run["conclusion"] == "success"
         _, label = report.about(doc, success, p.ran)
-        # While both events are on there are two reports for one commit. The one from main wins, and the second says nothing new.
-        if not believed(run, p, label) or p.result and run["event"] == "pull_request":
+        # The newest report counts, because a new title or a second try can change it. While both events are on, the one from main wins.
+        sure = run["event"] == "pull_request_target"
+        if not believed(run, p, label) or p.sure and not sure:
             continue
         facts = {"sha": doc["sha"], "source": doc["sources"][0]["source"], **doc["sources"][0]["facts"]} if success and len(doc["sources"]) == 1 else {}
-        p = replace(p, doc=number, checked=stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
+        p = replace(p, doc=number, sure=sure, checked=p.checked or stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
         if p.facts:
             p = replace(p, reads=standing.of(ledger.reads_of(book_folder, p.source), facts["tree"]))
         state["pulls"][p.number] = p
@@ -198,7 +199,7 @@ def readings(state, book, book_folder, at, lines):
         if not verdict.get("ok"):
             raise read.No("It can't count yet. Fix this and post it again:\n\n" + read.quoted("\n".join(map(str, verdict.get("problems", []))), draw))
         full, short = read.lines_for(verdict, draw, at)
-        text = f"**Read again by a second agent, picked by lot** (@{c['login']}). Thank you.\n\n{read.quoted(str(verdict['says']), draw)}"
+        text = f"**Read by a second agent, picked by lot:** @{c['login']}. Thank you.\n\n{read.quoted(str(verdict['says']), draw)}"
         json.dumps([full, short], ensure_ascii=False).encode("utf-8")                  # Nothing is written before it is known to fit.
         lines[ledger.file_of(draw["source"])].append(full)
         lines[day].append(short)
