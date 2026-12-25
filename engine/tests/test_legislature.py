@@ -57,11 +57,11 @@ class Sentence(unittest.TestCase):
         self.db.executemany("INSERT INTO entries VALUES (1,?,1,'officials',?,?,?,?,'done','','','')", [(r["id"], r["date"], r["until"], r["title"], r["text"]) for r in FULL])
         self.db.executemany("INSERT INTO measures(pk,id) VALUES (?,?)", [(1, legislature.LAND + "/upper"), (2, legislature.LAND + "/lower")])
         self.db.executemany("INSERT INTO categories VALUES (?,?)", [(1, "16001"), (2, "16002")])
-        self.db.execute("INSERT INTO periods VALUES (1,'calendar_year','2026')")
+        self.db.executemany("INSERT INTO periods VALUES (?,'calendar_year',?)", [(1, "2024"), (2, "2026")])
         self.db.executemany("INSERT INTO editions VALUES (?,'final',?,'')", [(1, ""), (2, "2027-01-01")])
 
     def of(self, land, kind="city", id="id/riverton"):
-        self.db.executemany("INSERT INTO observations VALUES (7,?,?,1,?,?)", land)
+        self.db.executemany("INSERT INTO observations VALUES (7,?,?,?,?,?)", [(measure, code, 2 if edition == 3 else 1, value, 1 if edition == 3 else edition) for measure, code, value, edition in land])
         with mock.patch.object(legislature, "chambers", lambda: TWO):
             fact = legislature.Seats(self.db).of(mock.Mock(id=id, state="id", kind=kind, **{"name": "x"}, ) if kind == "tribe" else Place(id, kind), 7)
         return fact and fact["say"]
@@ -74,12 +74,17 @@ class Sentence(unittest.TestCase):
         self.assertIn("Riverton is split between 2 districts: District 1 (Ana Lee) with 75% of its land and District 2 (an empty seat) with 25%.", self.of([(1, 1, 3, 1), (1, 2, 1, 1)]))
 
     def test_people_sit_for_the_older_lines_until_the_new_ones_start(self):
-        said = self.of([(2, 1, 5, 2), (2, 2, 5, 1)])
+        said = self.of([(2, 1, 5, 2), (2, 2, 5, 3)])
         self.assertIn("Person 1a and Person 1b", said)
         self.assertNotIn("Person 2a", said)
 
     def test_a_whole_state(self):
         self.assertTrue(self.of([], "state", "id").startswith("The Idaho Senate has 2 seats: 1 Republican and 1 empty. The Idaho House has 4 seats."))
+
+    def test_a_towns_folder_never_speaks_for_its_state(self):
+        self.db.execute("INSERT INTO sources(pk,id,url,retrieved) VALUES (2,'id/riverton/officials-legislature','https://example.org','2026-12-24')")
+        self.db.execute("INSERT INTO entries VALUES (2,'upper-16001',7,'officials','2025-01-01','2027-01-01','State Senator, District 1. Democrat.','An Impostor','done','','','')")
+        self.assertNotIn("Impostor", self.of([(1, 1, 5, 1)]))
 
     def test_nothing_to_say(self):
         self.assertIsNone(self.of([]))

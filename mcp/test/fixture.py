@@ -227,10 +227,10 @@ db.execute("INSERT INTO sources(pk,id,place,title,url,publisher,retrieved) VALUE
 db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(?,?,23,'officials','Square meters of land','count','count')",
                [(23, "us/officials-legislative-districts/upper"), (24, "us/officials-legislative-districts/lower")])
 db.executemany("INSERT INTO categories VALUES(?,?)", [(23, "53003"), (24, "53006"), (25, "53016")])
-db.execute("INSERT INTO periods VALUES(23,'calendar_year','2026')")
+db.executemany("INSERT INTO periods VALUES(?,'calendar_year',?)", [(23, "2024"), (24, "2026")])
 db.executemany("INSERT INTO editions VALUES(?,'final',?,'places')", [(63, ""), (64, "2099-01-01")])
-for place, category, land, edition in [("wa/spokane", 23, 900, 63), ("wa/spokane", 24, 100, 63), ("wa/walla-walla", 25, 10, 63), ("wa/bellevue", 24, 7, 63), ("wa/bellevue", 23, 7, 64)]:
-    db.executemany("INSERT INTO observations VALUES(?,?,?,23,?,?)", [(ids[place], measure, category, land, edition) for measure in (23, 24)])
+for place, category, period, land, edition in [("wa/spokane", 23, 23, 900, 63), ("wa/spokane", 24, 23, 100, 63), ("wa/walla-walla", 25, 23, 10, 63), ("wa/bellevue", 23, 23, 7, 64), ("wa/bellevue", 24, 24, 7, 63)]:
+    db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", [(ids[place], measure, category, period, land, edition) for measure in (23, 24)])
 members = [("house-il-13", "Nikki Budzinski", "B001315", 13, "no"), ("house-il-15", "Mary E. Miller", "M001211", 15, "yes")]
 for seat, name, number, district, vote in members:
     db.execute("INSERT INTO entries VALUES(20,?,?,'officials','2025-01-03','2099-01-03','U.S. Representative',?,'done','https://example.org','house',?)", (seat, ids["il"], name, number))

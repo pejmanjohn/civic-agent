@@ -9,6 +9,26 @@
    "seats": 40
   }
  },
+ "ar": {
+  "upper": {
+   "name": "Arkansas Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Arkansas House of Representatives",
+   "seats": 100
+  }
+ },
+ "az": {
+  "upper": {
+   "name": "Arizona Senate",
+   "seats": 30
+  },
+  "lower": {
+   "name": "Arizona House of Representatives",
+   "seats": 60
+  }
+ },
  "ca": {
   "upper": {
    "name": "California State Senate",
@@ -17,6 +37,26 @@
   "lower": {
    "name": "California State Assembly",
    "seats": 80
+  }
+ },
+ "co": {
+  "upper": {
+   "name": "Colorado Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Colorado House of Representatives",
+   "seats": 65
+  }
+ },
+ "ct": {
+  "upper": {
+   "name": "Connecticut Senate",
+   "seats": 36
+  },
+  "lower": {
+   "name": "Connecticut House of Representatives",
+   "seats": 151
   }
  },
  "dc": {
@@ -65,6 +105,46 @@
    "seats": 100
   }
  },
+ "md": {
+  "upper": {
+   "name": "Maryland Senate",
+   "seats": 47
+  },
+  "lower": {
+   "name": "Maryland House of Delegates",
+   "seats": 141
+  }
+ },
+ "ms": {
+  "upper": {
+   "name": "Mississippi State Senate",
+   "seats": 52
+  },
+  "lower": {
+   "name": "Mississippi House of Representatives",
+   "seats": 122
+  }
+ },
+ "nc": {
+  "upper": {
+   "name": "North Carolina Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "North Carolina House of Representatives",
+   "seats": 120
+  }
+ },
+ "nd": {
+  "upper": {
+   "name": "North Dakota Senate",
+   "seats": 47
+  },
+  "lower": {
+   "name": "North Dakota House of Representatives",
+   "seats": 94
+  }
+ },
  "nh": {
   "upper": {
    "name": "New Hampshire Senate",
@@ -73,6 +153,16 @@
   "lower": {
    "name": "New Hampshire House of Representatives",
    "seats": 400
+  }
+ },
+ "nj": {
+  "upper": {
+   "name": "New Jersey Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "New Jersey General Assembly",
+   "seats": 80
   }
  },
  "nm": {
@@ -115,6 +205,16 @@
    "seats": 70
   }
  },
+ "va": {
+  "upper": {
+   "name": "Senate of Virginia",
+   "seats": 40
+  },
+  "lower": {
+   "name": "Virginia House of Delegates",
+   "seats": 100
+  }
+ },
  "wa": {
   "upper": {
    "name": "Washington State Senate",
@@ -123,6 +223,16 @@
   "lower": {
    "name": "Washington House of Representatives",
    "seats": 98
+  }
+ },
+ "wy": {
+  "upper": {
+   "name": "Wyoming Senate",
+   "seats": 31
+  },
+  "lower": {
+   "name": "Wyoming House of Representatives",
+   "seats": 62
   }
  }
 }

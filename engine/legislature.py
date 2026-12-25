@@ -13,7 +13,7 @@ from engine.facts import listed, named, said_day, share
 
 NAME, LAND = "officials-legislature", "us/officials-legislative-districts"
 HALVES = ("upper", "lower")
-MANY = {"Republican": "Republicans", "Democrat": "Democrats", "Independent": "Independents", "Progressive": "Progressives"}
+MANY = {"Republican": "Republicans", "Democrat": "Democrats", "Independent": "Independents", "Progressive": "Progressives", "Party not listed": "with no party listed"}
 
 
 @lru_cache(maxsize=1)
@@ -77,20 +77,21 @@ class Seats:
                 """SELECT s.id,s.retrieved,s.url,e.id,e.date,e.until,e.title,e.text FROM entries e JOIN sources s ON s.pk=e.source
                    WHERE s.id LIKE ? AND e.status='done' ORDER BY e.id""", ("%/" + NAME,)):
             state = sid.split("/")[0]
+            if sid != f"{state}/{NAME}":      # Only a state's own folder says who sits in its legislature.
+                continue
             self.asked[state] = (retrieved, url, sid)
             if since <= retrieved < until:
                 office, _, rest = title.partition(". ")
                 self.held[state, *parse(id)].append(dict(name=name, seat=office.partition(", ")[2].rstrip("."), party=rest.partition(". ")[0].rstrip("."), until=until))
-        for place, measure, category, value, through in db.execute(
-                """SELECT f.place,m.id,f.category,f.value,f.through FROM figures f JOIN measures m ON m.pk=f.measure
-                   WHERE m.id IN (?,?) ORDER BY f.place,f.value DESC""", tuple(f"{LAND}/{half}" for half in HALVES)):
-            self.where[place][measure.rsplit("/", 1)[1]].append((category, value, through))
+        for place, measure, category, value, through, period in db.execute(
+                """SELECT f.place,m.id,f.category,f.value,f.through,f.period FROM figures f JOIN measures m ON m.pk=f.measure
+                   WHERE m.id IN (?,?) ORDER BY f.place,f.period,f.value DESC""", tuple(f"{LAND}/{half}" for half in HALVES)):
+            self.where[place][measure.rsplit("/", 1)[1]].append((category, value, through, period))
 
     def _now(self, pk, half, today):
-        """Until the day in `through`, people sit for the older lines."""
-        rows = self.where[pk][half] if pk in self.where else []
-        older = [r for r in rows if r[2] > today]
-        return older or [r for r in rows if not r[2]]
+        """Where new lines came, people sit for the older ones until the day in `through`."""
+        rows = [r for r in (self.where[pk][half] if pk in self.where else []) if not r[2] or r[2] > today]
+        return [r for r in rows if r[3] == rows[0][3]]
 
     def of(self, place, pk) -> dict | None:
         """The fact for one place, or None when its state has no roster here."""
@@ -105,9 +106,9 @@ class Seats:
                 said.append(self._parties(chamber, seats))
             else:
                 rows = self._now(pk, half, today)
-                seats = [s for code, _, _ in rows for s in self.held.get((state, half, code), ())]
+                seats = [s for code, *_ in rows for s in self.held.get((state, half, code), ())]
                 if seats:
-                    said.append(self._sits(named(place.name), chamber, [(self.held.get((state, half, code), []), value) for code, value, _ in rows]))
+                    said.append(self._sits(named(place.name), chamber, [(self.held.get((state, half, code), []), value) for code, value, *_ in rows]))
             ends |= {s["until"] for s in seats if s["name"] != "Vacant"}
         if not said or not ends:
             return None
@@ -120,7 +121,7 @@ class Seats:
     @staticmethod
     def _parties(chamber, seats):
         times = Counter("empty" if s["name"] == "Vacant" else s["party"] for s in seats)
-        named = [f"{n} {party if n == 1 else MANY.get(party, party)}" for party, n in sorted(times.items(), key=lambda t: (t[0] == "empty", -t[1]))]
+        named = [f"{n} {party if n == 1 and not party.startswith('Party') else MANY.get(party, party)}" for party, n in sorted(times.items(), key=lambda t: (t[0] == "empty", -t[1]))]
         return f"The {chamber['name']} has {chamber['seats']} seats" + (f": {listed(named)}." if len(times) > 1 else ".")
 
     @staticmethod

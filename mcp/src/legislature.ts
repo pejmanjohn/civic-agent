@@ -74,20 +74,20 @@ export async function roster(env: Databases, state: string, today = now()): Prom
 
 export type Part = { district: string; share: string };
 type Parts = Record<Half, Part[]>;
-/** The districts of a place, the largest part of its land first. Until the day in `through`, people sit for the older lines. */
+/** The districts of a place, the largest part of its land first. Where new lines came, people sit for the older ones until the
+    day in `through`. */
 async function parts(db: D1Database, id: string, today: string): Promise<Parts> {
   const { results } = await db
     .prepare(
-      `SELECT m.id measure,f.category,f.value,f.through FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure
-      WHERE p.id=? AND f.measure IN (SELECT pk FROM measures WHERE id IN (?,?)) ORDER BY f.value DESC`,
+      `SELECT m.id measure,f.category,f.value,f.period FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure
+      WHERE p.id=? AND f.measure IN (SELECT pk FROM measures WHERE id IN (?,?)) AND (f.through='' OR f.through>?) ORDER BY f.period,f.value DESC`,
     )
-    .bind(id, `${LAND}/upper`, `${LAND}/lower`)
-    .all<{ measure: string; category: string; value: number; through: string }>();
+    .bind(id, `${LAND}/upper`, `${LAND}/lower`, today)
+    .all<{ measure: string; category: string; value: number; period: string }>();
   return Object.fromEntries(
     HALVES.map((half) => {
       const rows = results.filter((r) => r.measure.endsWith("/" + half)),
-        older = rows.filter((r) => r.through > today),
-        held = older.length ? older : rows.filter((r) => !r.through);
+        held = rows.filter((r) => r.period === rows[0].period);
       const whole = held.reduce((n, r) => n + r.value, 0);
       return [half, held.map((r) => ({ district: r.category, share: share(r.value, whole) }))];
     }),
@@ -152,11 +152,13 @@ function sentence(place: Place, k: Known, half: Half) {
       return `Nobody represents ${place.name} in the ${c.name} now. Its seat, ${where}, is empty${seats[0].since ? ` since ${day(seats[0].since)}` : ""}.`;
     return `${list(people.map((s) => s.name))} ${people.length > 1 ? "represent" : "represents"} ${place.name} in the ${c.name}, for ${where}.${people.length < seats.length ? " Another seat there is empty." : ""}`;
   }
-  const shown = held.slice(0, 8).map((p, i) => {
+  // Nobody reads thirty of them. All are in chambers.
+  const most = held.length > 9 ? 8 : 9;
+  const shown = held.slice(0, most).map((p, i) => {
     const seats = p.seats.length ? `: ${who(p.seats)}` : "";
     return `${whereIs(p.seats, p.district)}, with ${p.share}${i ? "" : " of its land"}${seats}`;
   });
-  return `${place.name} is split between ${held.length} districts of the ${c.name}. ${shown.join(". ")}.${held.length > 8 ? ` The other ${held.length - 8} have less of its land.` : ""}`;
+  return `${place.name} is split between ${held.length} districts of the ${c.name}. ${shown.join(". ")}.${held.length > most ? ` The other ${held.length - most} have less of its land.` : ""}`;
 }
 
 /** Terms that end soon, or that ended with nobody here to follow. */
@@ -226,6 +228,7 @@ function describe(place: Place, k: Known, today: string, halves: readonly Half[]
 }
 
 const MANY: Record<string, string> = {
+  "Party not listed": "with no party listed",
   Republican: "Republicans",
   Democrat: "Democrats",
   Independent: "Independents",
@@ -243,15 +246,18 @@ function whole(k: Known, today: string, halves: readonly Half[]) {
       times.set(vacant(s) ? "empty" : s.party, (times.get(vacant(s) ? "empty" : s.party) ?? 0) + 1);
     const said = [...times]
       .sort((a, b) => Number(a[0] === "empty") - Number(b[0] === "empty") || b[1] - a[1])
-      .map(([party, n]) => `${n} ${n === 1 ? party : (MANY[party] ?? party)}`);
+      .map(([party, n]) => `${n} ${n === 1 && !/^Party/.test(party) ? party : (MANY[party] ?? party)}`);
     lines.push(
       times.size === 1 && k.r.state === "ne"
         ? `The ${c.name} has ${c.seats} seats. It is the only chamber, and its members are elected without a party label.`
         : `The ${c.name} has ${c.seats} seats${seats.length ? `: ${list(said)}` : ""}.`,
+      c.seats <= 15 && seats.length
+        ? `They are ${list(seats.filter((s) => !vacant(s)).map((s) => `${s.name} (${s.seat})`))}.`
+        : "",
     );
   }
   return {
-    summary: [...lines, ...terms(k.r, k.r.serving, today)].join(" "),
+    summary: [...lines.filter(Boolean), ...terms(k.r, k.r.serving, today)].join(" "),
     chambers: halves.flatMap((half) => {
       const c = chamber(k.r.state, half),
         seats = k.r.serving.filter((s) => s.half === half);
@@ -293,8 +299,9 @@ const VOTED = /\b(?:vote[ds]?|voting|roll call)\b/i;
 const MEMBER =
   /\b(?:my|our|who|state senators?|state rep(?:s|resentatives?)?|legislators?|delegates?|assembly ?(?:m[ae]n|wom[ae]n|members?))\b/i;
 export const aboutLegislature = (query: string) =>
-  (OURS.test(query) || COUNCIL.test(query)) &&
-  (VOTED.test(query) ? MEMBER.test(query) : PEOPLE.test(query) && !OTHER.test(query));
+  VOTED.test(query)
+    ? (OURS.test(query) || COUNCIL.test(query)) && MEMBER.test(query)
+    : !OTHER.test(query) && (COUNCIL.test(query) || (OURS.test(query) && PEOPLE.test(query)));
 /** The words for a legislature itself. What is left names the place. */
 const ITSELF =
   /\b(?:(?:in|to|of|for|by|on) )?(?:the |my |our )?(?:state['’]?s? )?(?:house of (?:representatives|delegates)|general (?:assembly|court)|state ?house|legislat(?:ure|ors?|ive)|unicameral|senat(?:e|ors?)|house|reps?|representatives?|assembly ?(?:m[ae]n|wom[ae]n|members?|person)?|delegates?|lawmakers?|council ?(?:members?)?|districts? \d+[a-z]?|wards? \d|districts?|seats?|members?|majority|republicans?|democrats?|part(?:y|ies))\b/gi;

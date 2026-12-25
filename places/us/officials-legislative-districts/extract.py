@@ -24,8 +24,8 @@ CENSUS, REL, RDO, FIELDS, fetch, lines = (HOUSE[k] for k in ("CENSUS", "REL", "R
 TABLES = {doc.split("-")[0]: (doc, *rest) for doc, rest in HOUSE["TABLES"].items()}
 CHAMBERS = {"upper": "sldu", "lower": "sldl"}
 CHANGED = {("26", "upper"), ("27", "upper"), ("27", "lower"), ("28", "upper"), ("28", "lower")}
-# Until this day the people elected on the 2024 lines sit. Mississippi voted on its new lines in 2025.
-OLD_UNTIL = {"26": "2027-01-01", "27": "2027-01-05"}
+# Until this day the people elected on the 2024 lines sit. Mississippi voted on its new lines in November 2025.
+OLD_UNTIL = {"26": "2027-01-01", "27": "2027-01-05", "28": "2026-01-06"}
 DOCS = {f"{chamber}-{places}": f"{REL}cd-sld/tab20_{file}202420_{table}_natl.txt" for chamber, file in CHAMBERS.items() for places, (_, table, _, _) in TABLES.items()}
 BLOCKS = {(chamber, year): f"{RDO}{folder}/{file}{year % 100}.zip" for chamber, file in CHAMBERS.items()
           for year, folder in ((2024, "2025/2024-state-legislative-bef"), (2026, "2027/2026-state-legislative-bef"))}
@@ -99,15 +99,14 @@ def main():
             if not land:
                 missing[places, chamber].add(place)
                 continue
-            editions = [("2026", "", land, doc)]
+            editions = [("2024", "", land, doc)]
             if (code, chamber) in CHANGED:
                 old, new = (held.get((places, number), {}) for held in summed[code, chamber])
                 if old != land:
                     raise SystemExit(f"{doc} {number}: blocks give {old}, the Bureau prints {land}")
                 tried += 1
-                editions = [("2026", "", new, chamber + "-blocks-2026")]
-                if new != old and code in OLD_UNTIL:
-                    editions.insert(0, ("2024", OLD_UNTIL[code], old, doc))
+                if new != old:
+                    editions = [("2024", OLD_UNTIL[code], land, doc), ("2026", "", new, chamber + "-blocks-2026")]
             rows[place[:2]] += [(place, chamber, d, "calendar_year", period, v, "final", through, said)
                                 for period, through, held, said in editions for d, v in sorted(held.items(), key=lambda x: (-x[1], x[0]))]
     print(f"In the changed states, blocks give the Bureau's own 2024 numbers all {tried:,} times.")
@@ -127,7 +126,7 @@ def main():
             printed = tables[f"{chamber}-{places}"][1]
             names = {printed[n]: p for n, p in sorted(other[their_doc].items()) if n in printed}
             proof["replay"].append({"doc": f"{chamber}-{places}", "id_column": "GEOID_" + end, "matches": "geoid", **({} if len(kinds) > 1 else {"kind": min(kinds)}),
-                                    "period": "2026", "category_column": f"GEOID_{file.upper()}2024_20", "columns": {chamber: "AREALAND_PART"}, **({"places": names} if names else {})})
+                                    "period": "2024", "category_column": f"GEOID_{file.upper()}2024_20", "columns": {chamber: "AREALAND_PART"}, **({"places": names} if names else {})})
     path.write_text(json.dumps(proof, indent=1) + "\n", encoding="utf-8")
     print(f"{sum(map(len, rows.values())):,} rows for {len({r[0] for held in rows.values() for r in held}):,} places.")
     for (places, chamber), held in missing.items():

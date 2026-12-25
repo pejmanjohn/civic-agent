@@ -786,9 +786,13 @@ class _Checker:
 
     def _legislature(self):
         """Every seat of a state's legislature is there once, in a district the Census Bureau has."""
-        if self.folder.name == legislature.NAME and self.place and self.place.kind == "state" and self.source.entries:
-            for line, says, do in legislature.problems(self.place.id, self.source.entries):
-                self.fix("seats", source.shown(self.folder / "entries.csv"), line, says, do)
+        if self.folder.name != legislature.NAME or not self.place:
+            return
+        if self.place.kind != "state":
+            self.fix("seats", source.shown(self.folder), None, f"Only a state has a legislature, and {self.place.name} isn't one.", "Use another name, such as officials-council.")
+            return
+        for line, says, do in legislature.problems(self.place.id, self.source.entries) if self.source.entries else ():
+            self.fix("seats", source.shown(self.folder / "entries.csv"), line, says, do)
 
     def _votes(self):
         """votes.csv has one line for each member, and the lines add up to the count in the entry."""

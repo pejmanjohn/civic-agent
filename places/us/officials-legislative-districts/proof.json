@@ -71,7 +71,7 @@
    "adds_up": {
     "place": "id/boise",
     "measure": "upper",
-    "period": "2026",
+    "period": "2024",
     "category": "*"
    }
   },
@@ -84,7 +84,7 @@
    "adds_up": {
     "place": "tx/harris-county",
     "measure": "upper",
-    "period": "2026",
+    "period": "2024",
     "category": "*"
    }
   },
@@ -97,7 +97,7 @@
    "adds_up": {
     "place": "il/chicago",
     "measure": "lower",
-    "period": "2026",
+    "period": "2024",
     "category": "*"
    }
   }
@@ -107,7 +107,7 @@
    "place": "id/boise",
    "measure": "upper",
    "category": "16018",
-   "period": "2026",
+   "period": "2024",
    "doc": "upper-places",
    "row": "2129035951821262 | 16018 | State Senate District 18 | 361259271 | 9476992 | G5210 | N | 27890339384412 | 1608830",
    "column": "AREALAND_PART",
@@ -117,7 +117,7 @@
    "place": "tx/marfa",
    "measure": "lower",
    "category": "48074",
-   "period": "2026",
+   "period": "2024",
    "doc": "lower-places",
    "row": "2139035951823513 | 48074 | State House District 74 | 82099886158 | 317091933 | G5220 | N | 27890363336899 | 4846620",
    "column": "AREALAND_PART",
@@ -127,7 +127,7 @@
    "place": "tx/harris-county",
    "measure": "upper",
    "category": "48007",
-   "period": "2026",
+   "period": "2024",
    "doc": "upper-counties",
    "row": "2129035951823360 | 48007 | State Senate District 7 | 1098959357 | 8563333 | G5210 | N | 27590325947046 | 48201",
    "column": "AREALAND_PART",
@@ -137,7 +137,7 @@
    "place": "il/chicago",
    "measure": "lower",
    "category": "17001",
-   "period": "2026",
+   "period": "2024",
    "doc": "lower-places",
    "row": "2139035951832203 | 17001 | State House District 1 | 28962540 | 455427 | G5220 | N | 27890197911298 | 1714000",
    "column": "AREALAND_PART",
@@ -147,7 +147,7 @@
    "place": "ne/omaha",
    "measure": "upper",
    "category": "31013",
-   "period": "2026",
+   "period": "2024",
    "doc": "upper-places",
    "row": "2129035951822162 | 31013 | State Senate District 13 | 128917836 | 6465735 | G5210 | N | 27890317101319 | 3137000",
    "column": "AREALAND_PART",
@@ -160,7 +160,7 @@
    "id_column": "GEOID_PLACE_20",
    "matches": "geoid",
    "kind": "city",
-   "period": "2026",
+   "period": "2024",
    "category_column": "GEOID_SLDU2024_20",
    "columns": {
     "upper": "AREALAND_PART"
@@ -184,7 +184,7 @@
    "id_column": "GEOID_COUSUB_20",
    "matches": "geoid",
    "kind": "town",
-   "period": "2026",
+   "period": "2024",
    "category_column": "GEOID_SLDU2024_20",
    "columns": {
     "upper": "AREALAND_PART"
@@ -344,7 +344,7 @@
    "doc": "upper-counties",
    "id_column": "GEOID_COUNTY_20",
    "matches": "geoid",
-   "period": "2026",
+   "period": "2024",
    "category_column": "GEOID_SLDU2024_20",
    "columns": {
     "upper": "AREALAND_PART"
@@ -363,7 +363,7 @@
    "id_column": "GEOID_SDCOMBO_20",
    "matches": "geoid",
    "kind": "school",
-   "period": "2026",
+   "period": "2024",
    "category_column": "GEOID_SLDU2024_20",
    "columns": {
     "upper": "AREALAND_PART"
@@ -374,7 +374,7 @@
    "id_column": "GEOID_PLACE_20",
    "matches": "geoid",
    "kind": "city",
-   "period": "2026",
+   "period": "2024",
    "category_column": "GEOID_SLDL2024_20",
    "columns": {
     "lower": "AREALAND_PART"
@@ -398,7 +398,7 @@
    "id_column": "GEOID_COUSUB_20",
    "matches": "geoid",
    "kind": "town",
-   "period": "2026",
+   "period": "2024",
    "category_column": "GEOID_SLDL2024_20",
    "columns": {
     "lower": "AREALAND_PART"
@@ -558,7 +558,7 @@
    "doc": "lower-counties",
    "id_column": "GEOID_COUNTY_20",
    "matches": "geoid",
-   "period": "2026",
+   "period": "2024",
    "category_column": "GEOID_SLDL2024_20",
    "columns": {
     "lower": "AREALAND_PART"
@@ -577,7 +577,7 @@
    "id_column": "GEOID_SDCOMBO_20",
    "matches": "geoid",
    "kind": "school",
-   "period": "2026",
+   "period": "2024",
    "category_column": "GEOID_SLDL2024_20",
    "columns": {
     "lower": "AREALAND_PART"
