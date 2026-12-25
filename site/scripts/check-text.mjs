@@ -1,5 +1,5 @@
-/* Reads every built page and stops on words that should never reach a reader: "undefined", an unfilled
-   {figure}, a long dash, data a script cannot read, a link to a page or a heading that is not there, a page with no h1 or with two,
+/* Reads every built page and stops on words that should never reach a reader, or a search engine: "undefined", an unfilled
+   {figure}, a description that is cut or doesn't say what its money is for, a long dash, data a script cannot read, a link to a page or a heading that is not there, a page with no h1 or with two,
    and a page heavier than the limit. A link to a place with no page of its own is fine when the registry has that
    place, because the Worker draws it. Run after a build. DIST reads another folder, and US_DB another database.
    node scripts/check-text.mjs */
@@ -17,7 +17,7 @@ const BAD = [
   [/(?<![\w/.])(?:wa|us)\/[a-z-]+\/[a-z_]+/, 'a name from our own files'],
   [/(?<![\w/@.:?=&-])[a-z]+_[a-z_]+\b(?![\w/=.])/, 'a word only a programmer uses'],
   [/\b(with|beat|behind|beyond|than|against|for) prices\b|\bprices (and (population|enrollment)|together|alone|explain|rose|grew|fell)\b/i, 'prices where the site says inflation'],
-  [/\*\*|\]\(/, 'raw markup'], [/(?<![\d.,+\u2212])1 (cities|counties|years|districts|students|residents|days|months|sources)\b/, 'one of many'], [/\$-|--\d|\+\$0\b(?!\.\d)/, 'a badly signed amount'], [/[a-z] {2,}[a-z]|[a-z\d] +[.,;](?=\s)/, 'a stray space'],
+  [/\*\*|\]\(/, 'raw markup'], [/(?<![\d.,+\u2212])1 (cities|counties|places|years|districts|students|residents|days|months|sources)\b/, 'one of many'], [/\$-|--\d|\+\$0\b(?!\.\d)/, 'a badly signed amount'], [/[a-z] {2,}[a-z]|[a-z\d] +[.,;](?=\s)/, 'a stray space'],
 ];
 const drawn = new Set(new DatabaseSync(resolve(import.meta.dirname, '..', process.env.US_DB ?? '../build/us.db'), { readOnly: true }).prepare('SELECT id FROM places WHERE active = 1').all().map((p) => `/${p.id}`));
 const problems = [], ids = new Map(), sizes = new Map(), links = [];
@@ -30,6 +30,13 @@ let heaviest = [0, ''];
 for (const file of files) {
   const html = readFileSync(file, 'utf8'), page = '/' + relative(root, file).replace(/^index\.html$|\.html$/, ''), body = read(html), text = plain(body.slice(body.indexOf('<body')));
   const say = (what) => problems.push(`${page}: ${what}`);
+  const about = /<meta name="description" content="([^"]*)"/.exec(html)?.[1].replaceAll('&#39;', "'").replaceAll('&#38;', '&').replaceAll('&amp;', '&') ?? '';
+  if (page !== '/_place') {
+    if (!/[.?!…]$/.test(about) || /\b(?:St|Mt|Ft|U\.S)\.$/.test(about)) say(`a description that is cut: "${about.slice(-60)}"`);
+    if (about.length > 200) say(`a description of ${about.length} characters`);
+    if (/^\/wa\/(?:schools\/)?[a-z0-9-]+$/.test(page) && /\bspent \$[\d.,]+ in \d{4}/.test(about)) say(`money for each person that reads like the whole: "${about.slice(0, 80)}"`);
+    for (const [test, name] of BAD) if (test.test(about)) say(`${name}, in the description: "${about.slice(0, 100)}"`);
+  }
   for (const [test, name] of BAD) { const m = text.match(test); if (m) say(`${name}: "${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ').trim()}"`); }
   /* Data for the scripts on a page. One bad character stops every chart on it from working. */
   for (const [, json] of html.matchAll(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/g)) { try { JSON.parse(json); } catch (error) { say(`data a script cannot read: ${error.message}`); } }

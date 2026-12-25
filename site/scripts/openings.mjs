@@ -56,6 +56,7 @@ function check(all) {
     ['a description longer than a search engine shows', (r) => r.description.length > 200],
     ['money without its year', (r) => r.description.includes('$') && !/\b20\d\d\b/.test(r.description)],
     ['a number for each person that reads like the whole', (r) => /\bspent \$[\d.,]+ in \d{4}/.test(r.description)],
+    ['a state in the middle of a possessive', (r) => /, [A-Z][a-z]+(?: [A-Z][a-z]+)?[’']s? (?!Office)/.test(r.description) && !/^[^,]+, [^.]+\. /.test(r.description)],
     ['an answer that starts with a small letter', (r) => /\? [a-z]/.test(r.headline)],
     ['“In the end of June”', (r) => /\bIn the end of\b/.test(every(r))],
     ['“less than 9 in 10”', (r) => /\b(?:more|less|fewer) than 9 in 10\b/i.test(every(r))],

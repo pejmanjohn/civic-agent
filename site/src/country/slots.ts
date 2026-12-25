@@ -222,7 +222,7 @@ function titled(v: View): string {
   return all.length && fits ? fits : where;
 }
 function described(v: View, news: News | undefined, n: Num | undefined): string {
-  const { card } = v, fact = v.facts.find((f) => f.id === 'opening'), where = placed(v), withState = (text: string) => (text.includes(` in ${v.stateName}`) ? text : text.replace(card.name, () => where)).replace(/(?<=[a-z] )(?<![Tt]he )(?=(?:Town|Village|City) of )/, 'the ');
+  const { card } = v, fact = v.facts.find((f) => f.id === 'opening'), where = placed(v), withState = (text: string) => (text.includes(` in ${v.stateName}`) ? text : /^['’]/.test(text.split(card.name)[1] ?? '') ? `${where}. ${text.replace(`${card.name}’s`, 'its').replace(`${card.name}'s`, 'its').replace(`${card.name}’`, 'its')}` : text.replace(card.name, () => where)).replace(/(?<=[a-z] )(?<![Tt]he )(?=(?:Town|Village|City) of )/, 'the ');
   /* "Boise. Approved spending, fiscal year 2027: $1.2 billion" goes the other way around, because the number is the news. */
   const [answer, about] = news ? [whole(news.answer.replaceAll('**', '')), news.question.startsWith(`${card.name}. `) ? news.question.slice(card.name.length + 2) : ''] : ['', ''];
   const says = news ? (!about ? withState(`${news.question} ${answer}`) : /^(?:\$|[\d.,]+%)/.test(answer) ? `${where}: ${answer} ${whole(about.replace(/:$/, ''))}` : `${where}: ${about} ${answer}`)

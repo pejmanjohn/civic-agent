@@ -86,7 +86,7 @@ const notes = s.notes.filter((n) => n.note).slice(0, 12);
     {names.length > SHOWN && <p class="note">The {SHOWN} largest of {num(names.length)}. {alone ? 'The rest are in the files behind this page.' : 'Search for any place to see its own.'}</p>}
   </section>; })}
 
-  {s.big && measures.length > 0 && <section class="wrap cut"><h2 class="qa l"><span class="q">What is in it?</span> <span class="a">Numbers for <span class="n">{num(covers)}</span> places.</span></h2>
+  {s.big && measures.length > 0 && <section class="wrap cut"><h2 class="qa l"><span class="q">What is in it?</span> <span class="a">Numbers for <span class="n">{num(covers)}</span> {covers === 1 ? "place" : "places"}.</span></h2>
     <dl class="rows facts means">{measures.filter(([, m]) => !/margin/i.test(m.label)).map(([, m]) => <div><dt>{m.label}</dt><dd>{m.definition}</dd></div>)}</dl></section>}
 
   {notes.length > 0 && <section class="wrap cut"><h2 class="qa m"><span class="q">Anything to watch for?</span> <span class="a">Yes.</span></h2><ul class="rows notes">{notes.map((n) => <li><b>{[n.category, n.period && yearly(n.period)].filter(Boolean).join(', ')}.</b> {n.note}</li>)}</ul></section>}
