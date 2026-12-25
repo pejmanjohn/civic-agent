@@ -201,13 +201,16 @@ def scripts(state):
     open_ones = {p.sha: p for p in state["pulls"].values() if p.facts.get("script") == 1 and p.ran != "success"}
     if not open_ones:
         return
-    left = {a["workflow_run"]["id"]: a for a in reversed(api("actions/artifacts?name=script&per_page=100")["artifacts"]) if not a["expired"] and a["size_in_bytes"] < 10_000}
+    files = api("actions/artifacts?name=script&per_page=100")["artifacts"]
+    left = {a["workflow_run"]["id"]: a for a in reversed(files)}
     newest = {run["head_sha"]: run for run in reversed(api("actions/workflows/code.yml/runs?event=pull_request&per_page=100")["workflow_runs"])}
     for sha, p in open_ones.items():
         run = newest.get(sha)
         if not run:
             continue
         ran, lines, file = "success" if run["conclusion"] == "success" else "failure", (), left.get(run["id"])
+        if not file and len(files) == 100 and files[-1]["created_at"] > run["run_started_at"]:              # Anybody can store a hundred files with this name.
+            file = next(iter(api(f"actions/runs/{run['id']}/artifacts?name=script")["artifacts"]), None)
         if run["status"] != "completed":
             ran = "running"
         elif run["conclusion"] in ("action_required", "cancelled", "skipped"):
@@ -216,9 +219,9 @@ def scripts(state):
             if file["id"] == p.tried:
                 continue
             try:
-                ran, lines = report.outcome(opened(file["id"], "script.json"))
+                ran, lines = report.outcome(opened(file["id"], "script.json") if file["size_in_bytes"] < 10_000 else None)
             except (ValueError, KeyError, zipfile.BadZipFile):
-                pass
+                ran = "failure"
             p = replace(p, tried=file["id"])
         clear = not p.facts["warnings"] and not p.facts["changes"]
         result = report.LABELS[1] if ran in report.TO_FIX else report.LABELS[0] if ran in ("success", "site") and clear else report.LABELS[2]
@@ -471,6 +474,8 @@ def main(at=None):
         print(f"{len(state['pulls'])} open, {len(merged)} went in, {checked} reports, {len(day) - read_again} handed out to read, {read_again} read again, "
               f"{sum(w == stamp(at) for w in state['wrote'])} comments written, {len(state['replies']) + len(comments(state))} still to write, {len(state['owed'])} not on the site yet, "
               f"{graph.left['points']} points left this hour.")
+        if "BUSY" in os.environ and (merged or lines or checked or stamp(at) in state["wrote"] or any(p.pushed == stamp(at) for p in state["pulls"].values())):
+            Path(os.environ["BUSY"]).touch()             # stay.py looks again soon.
         return branch.save("live", notes_folder, "What is happening now", alone=True)
 
 

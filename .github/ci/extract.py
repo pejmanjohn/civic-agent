@@ -16,7 +16,6 @@ from collections import Counter
 from pathlib import Path
 
 IMAGE = "python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76"
-TABLES = ("figures.csv", "entries.csv", "figures.csv.gz")
 GIVEN = ("source.json", "proof.json", "notes.json", "corrections.csv", "extract.py")
 SECONDS, PAUSE, BIGGEST = 160, 20, 200_000_000
 SAID = Path("script.json")          # For the job that answers. Only there when something came out differently.
@@ -74,36 +73,45 @@ def alone(folder, copy):
             shutil.copyfile(folder / name, copy / name)
 
 
-def table(path):
-    """The rows of a table, whatever order they are in and however the file is packed. None when there is none."""
-    if path.is_symlink():
+def rows(folder, kind):
+    """All rows of one kind, from every file the engine takes them from, whatever their order. Empty when there is none."""
+    found, left = Counter(), BIGGEST
+    if (folder / kind).is_symlink():
         raise ValueError("A table cannot be a link.")
-    if not path.is_file():
-        return None
-    with (gzip.open(path) if path.suffix == ".gz" else path.open("rb")) as stream:
-        data = stream.read(BIGGEST + 1)
-    if len(data) > BIGGEST:
-        raise ValueError("A table is too large.")
-    return Counter(map(tuple, csv.reader(io.StringIO(data.decode("utf-8-sig", "replace")))))
+    for path in (folder / f"{kind}.csv", folder / f"{kind}.csv.gz", *sorted((folder / kind).glob("*.csv*"))):
+        if path.is_symlink():
+            raise ValueError("A table cannot be a link.")
+        if not path.is_file():
+            continue
+        with (gzip.open(path) if path.suffix == ".gz" else path.open("rb")) as stream:
+            data = stream.read(left + 1)
+        left -= len(data)
+        if left < 0:
+            raise ValueError("The tables are too large.")
+        lines = csv.reader(io.StringIO(data.decode("utf-8-sig", "replace")))
+        head = tuple(next(lines, ()))
+        found.update(map(tuple, lines))
+        found[head] = 1
+    return found
 
 
 def other(made, sent):
     """The first three things that differ between what the script made and what was sent. Nothing when the tables are the same."""
     said = []
-    for names in (("figures.csv", "figures.csv.gz"), ("entries.csv",)):
-        ours, theirs = (next((t for t in (table(folder / n) for n in names) if t is not None), None) for folder in (made, sent))
+    for kind in ("figures", "entries", "votes"):
+        ours, theirs = rows(made, kind), rows(sent, kind)
         if ours == theirs:
             continue
-        if ours is None or theirs is None:
-            said.append(f"{names[0]} is in the folder, and the script doesn't make it." if ours is None else f"The script makes {names[0]}, and it isn't in the folder.")
+        if not ours or not theirs:
+            said.append(f"The script doesn't make {kind}.csv, and it is in the folder." if theirs else f"The script makes {kind}.csv, and it isn't in the folder.")
             continue
-        extra, missing = sorted((ours - theirs).elements()), sorted((theirs - ours).elements())
-        key = lambda row: row[:5]
-        made_by_key = {key(r): r for r in extra}
-        for row in missing[:3]:
-            twin = made_by_key.pop(key(row), None)
+        key, extra = lambda row: row[:5], {}
+        for row in sorted((ours - theirs).elements(), reverse=True):
+            extra[key(row)] = row
+        for row in sorted((theirs - ours).elements())[:3]:
+            twin = extra.pop(key(row), None)
             said.append(f"{', '.join(filter(None, key(row)))}: " + (f"{', '.join(row[5:7])} in the folder, {', '.join(twin[5:7])} from the script." if twin else "in the folder, and not from the script."))
-        said += [f"{', '.join(filter(None, k))}: from the script, and not in the folder." for k in list(made_by_key)[:3]]
+        said += [f"{', '.join(filter(None, k))}: from the script, and not in the folder." for k in sorted(extra)[:3]]
     return [clean(line) for line in said[:3]]
 
 

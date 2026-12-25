@@ -16,9 +16,9 @@ class Busy(unittest.TestCase):
         self.assertEqual(said["and after a quiet night"] + said["  of these, for the owner"] + said["  for a second agent"] + said["  on lists A and B"], 40)
         self.assertGreater(said["and after a quiet night"], 25)
 
-    def test_when_github_lets_us_say_a_tenth(self):
+    def test_when_github_lets_us_say_a_hundredth(self):
         """It refuses, we go quiet, and later everything is said. Nobody is answered twice."""
-        with patch.object(busy, "COMMENTS", 12), patch.object(busy, "MINUTE", 8):
+        with patch.object(busy, "COMMENTS", 5), patch.object(busy, "MINUTE", 3):
             day = busy.Day(25, 30)
             said = day.play(36)
         self.assertGreater(said["refused by GitHub"].get("comments", 0) + said["refused by GitHub"].get("minute", 0), 0)

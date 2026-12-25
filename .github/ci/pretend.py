@@ -24,6 +24,7 @@ import merge
 import proposed
 import read
 import report
+import stay
 import today
 
 OWNER = {"login": "owner", "id": 1, "type": "User"}
@@ -175,7 +176,7 @@ class GitHub:
             return {"workflow_runs": found[many * (int(query.get("page", 1)) - 1):][:many]}
         if parts[:2] == ["actions", "runs"]:
             name, blob = self.zips.get(int(parts[2]), ("", b""))
-            return {"artifacts": [{"id": int(parts[2]), "size_in_bytes": len(blob), "expired": False}] if name == query["name"] else []}
+            return {"artifacts": [{"id": int(parts[2]), "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[int(parts[2])]["at"]}] if name == query["name"] else []}
         if parts == ["actions", "artifacts"]:
             start = 100 * (int(query.get("page", 1)) - 1)
             return {"artifacts": [{"id": n, "name": name, "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[n]["at"], "workflow_run": {"id": n}} for n, (name, blob) in [z for z in reversed(self.zips.items()) if z[1][0] == query["name"]][start:start + 100]]}
@@ -274,7 +275,7 @@ class World(sample.Case):
         patch.start()
         self.addCleanup(patch.stop)
         for target, values in [(m, {"api": self.hub.api}) for m in (report, keep, merge, today, auto)] + [
-                (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
+                (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (stay, {"remote": lambda: str(self.hub.remote)}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
                 (ledger, {"now": lambda: self.hub.at})]:
             patch = mock.patch.multiple(target, **values)
             patch.start()

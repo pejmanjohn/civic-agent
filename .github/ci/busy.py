@@ -9,6 +9,7 @@ import os
 import random
 import statistics
 import sys
+import tempfile
 import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -27,12 +28,13 @@ import live
 import published
 import read
 import report
+import stay
 import today
 from engine import read as reading, registry, source
 
 RUNNERS = 20                                             # At once, on the free plan, for everything the account does.
 REQUESTS, POINTS, COMMENTS, MINUTE = 1000, 1000, 500, 80       # An hour, and comments a minute.
-CHECK, LOOK, JUDGE, KEEP, PUBLISH, THINK = 80, 25, 100, 35, 50 * 60, 6 * 60          # Seconds.
+CHECK, LOOK, JUDGE, ASK, KEEP, PUBLISH, THINK = 80, 25, 100, 10, 15, 50 * 60, 6 * 60          # Seconds.
 AGAIN = 0.3                                              # This share of records is pushed twice.
 SESSION = 10                                             # Records one agent reads in a row.
 DAY = [2, 1.5, 1, 1, 1, 1.5, 2, 3, 4, 5, 5.5, 6, 6, 6, 5.5, 5.5, 5.5, 5.5, 6, 7, 7.5, 6, 4, 3]          # How people in the United States spread over a day.
@@ -84,6 +86,7 @@ class Day:
         self.start, self.events, self.count, self.free, self.line = self.at, [], 0, RUNNERS, []
         self.hub, self.files, self.where = Limited(self), {"live": {}, "ledger": {}}, {}
         self.keeping = self.waiting = self.publishing = self.publish_waits = False
+        self.promise, self.folder = self.at, tempfile.TemporaryDirectory()
         self.asked, self.delay, self.open, self.queue, self.used = {}, {"answer": [], "report": [], "queue": []}, [], [], Counter()
         towns = [p.id for p in registry.places("wa").values() if p.kind in ("city", "county", "school", "district") and p.active]
         names = [f"{t}/{r}" for t in towns for r in ("budget", "spending", "taxes", "audits", "services", "results", "laws")]
@@ -95,7 +98,7 @@ class Day:
             self.later(self.moment(), self.begin, self.random.choice(people), SESSION)
         self.files["ledger"]["orders.jsonl"] = json.dumps({"auto": "AB", "at": ledger.stamp(self.at), "by": "owner", "why": ""}) + "\n"
         for minute in range(3, 48 * 60, 10):
-            self.later(minute * 60, self.wake)
+            self.later(minute * 60, self.wake, True)
         for hour in range(48):
             self.later(hour * 3600 + 11 * 60, self.job, 0, self.let_in)
             self.later(hour * 3600 + 41 * 60, self.job, 60, lambda: today.main(self.at))
@@ -203,15 +206,31 @@ class Day:
 
     # What the workflows do
 
-    def wake(self):
+    def wake(self, clock=False):
+        self.used["started"] += 1
+        self.job(ASK, self.ask, clock)
+
+    def ask(self, clock):
+        if self.promise >= self.at + timedelta(seconds=5):
+            return
+        self.used["cancelled"] += self.waiting
         if self.keeping:
             self.waiting = True
         else:
             self.keeping = True
-            self.job(KEEP, self.keep)
+            self.job(KEEP, self.come, clock)
+
+    def come(self, clock):
+        self.began = self.promise = self.at
+        if not clock:
+            self.promise += stay.CALM
+        self.keep()
 
     def keep(self):
-        self.took, before = 0, {n for n, p in keep.newest()["pulls"].items() if p.result}
+        self.used["looks"] += 1
+        busy = Path(self.folder.name) / "busy"
+        busy.unlink(missing_ok=True)
+        started, self.took, before = self.at, 0, {n for n, p in keep.newest()["pulls"].items() if p.result}
         try:
             keep.main(self.at)
         except keep.REFUSED:
@@ -219,9 +238,13 @@ class Day:
         for n, p in keep.newest()["pulls"].items():
             if p.result and n not in before:
                 self.delay["report"].append((self.at - self.asked[p.id]).total_seconds())
-        self.soon(self.took, self.rest)
+        self.soon(self.took + 5, self.rest, started, busy.exists())
 
-    def rest(self):
+    def rest(self, started, busy):
+        promise = stay.longer(self.began, self.promise, started, self.at, busy)
+        if promise:
+            self.promise = promise
+            return self.later((min(self.at + stay.LOOK, promise) - self.start).total_seconds(), self.keep)
         self.keeping = False
         if self.waiting:
             self.waiting = False
@@ -281,7 +304,7 @@ class Day:
                 mock.patch.multiple(graph, ask=self.hub.ask), mock.patch.object(auto, "time", clock), mock.patch.object(ledger, "now", lambda: self.at),
                 mock.patch.object(source, "folders", lambda under="": folders), mock.patch.multiple(live, tally=lambda some: {"wa": 1}, fixed=lambda some, at: []),
                 mock.patch.object(keep.download, "fetch", side_effect=keep.download.CouldNotOpen("nobody asks the real website")),
-                mock.patch.object(published, "message", lambda sent, people: "On the map"), mock.patch.dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_ID="77"),
+                mock.patch.object(published, "message", lambda sent, people: "On the map"), mock.patch.dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_ID="77", BUSY=self.folder.name + "/busy"),
                 mock.patch("builtins.print"), *(mock.patch.object(m, "api", self.hub.api) for m in (report, keep, today, auto)), *(mock.patch("merge." + n, v) for n, v in (("api", self.hub.api), ("time", clock)))]
 
     def play(self, hours=36):
@@ -305,7 +328,7 @@ class Day:
                 "most open": max(self.open, default=0), "requests in the worst hour": most("rest"), "points": most("graph"), "comments": most("comments"), "comments in the worst minute": most("minute"),
                 "refused by GitHub": dict(self.hub.refused), "pushes a minute": round(self.used["pushes"] / 60 / hours, 1), "computers busy on average": round(self.used["minutes"] / 60 / hours, 1),
                 "minutes to a report, middle and 95%": (middle("report", .5), middle("report", .95)), "minutes to an answer": (middle("answer", .5), middle("answer", .95)),
-                "minutes for a computer, 95%": middle("queue", .95), "unsaid at the end": len(state["replies"])}
+                "minutes for a computer, 95%": middle("queue", .95), "unsaid at the end": len(state["replies"]), "runs of the writer": self.used["started"], "  looks": self.used["looks"], "  cancelled by GitHub": self.used["cancelled"]}
 
 
 if __name__ == "__main__":
