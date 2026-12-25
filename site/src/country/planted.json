@@ -1,0 +1,13 @@
+{
+  "about": "What engine/tests/mutations.py says. Run it again after the checks change, and copy its numbers here.",
+  "on": "2026-12-24",
+  "planted": 554,
+  "refused": 381,
+  "warned": 164,
+  "missed": 9,
+  "through": [
+    "Four changed digits, on rows that no proof pointed to or inside what rounding allows.",
+    "Three amounts taken from another column of the right row.",
+    "Two numbers printed beside the same words on the next page."
+  ]
+}

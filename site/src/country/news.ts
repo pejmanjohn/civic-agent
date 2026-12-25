@@ -70,7 +70,7 @@ export function picture(s: Source, small = false): string {
   const h = headlineOf(s), e = h?.entry ? s.entries.find((x) => x.id === h.entry) : undefined;
   if (e) return grid([{ ...e, id: e.id, date: e.date, title: e.title, text: e.text }], { small: true });
   const c = chartOf(s);
-  return c ? `<figure class="fig${small ? ' small' : ''}"><figcaption>${esc(c.title)}</figcaption>${drawn({ ...c, compact: small })}${c.note && !small ? `<div class="src"><p>${esc(c.note)}</p></div>` : ''}</figure>` : '';
+  return c ? `<figure class="fig${small ? ' small' : ''}"><figcaption>${esc(c.title)}</figcaption>${drawn({ ...c, compact: small })}${small ? '' : `<div class="src"><p>${esc([c.note, s.meta.measures?.[h!.measure!]?.definition].filter(Boolean).join(' '))}</p></div>`}</figure>` : '';
 }
 
 /** "Page 53 of Boise's 2027 budget book. Found there by a machine, and read again by a second agent." The first half opens the page. */

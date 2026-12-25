@@ -253,5 +253,7 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
   .ends .rows { margin-top: 16px; }
   .used { margin-top: 18px; }
   @media (max-width: 960px) { .pair, .ends { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 760px) { .in { padding: 9px 8px; font-size: 14px; } .in.rest { display: none; } }
+  @media (max-width: 760px) { .in { padding: 9px 8px; font-size: 14px; } }
+  /* Below this its words are wider than its part of the bar. */
+  @media (max-width: 840px) { .in.rest { display: none; } }
 </style>

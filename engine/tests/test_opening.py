@@ -41,6 +41,11 @@ class CrimeTest(unittest.TestCase):
         self.assertIn("also serves parts of Mecklenburg County", self.said["nc/charlotte"])
         self.assertIn("for every 1,000 residents", self.said["oh/columbus"])
 
+    def test_every_sentence_about_a_place_is_whole(self):
+        with sqlite3.connect(f"file:{answers.HOMES['us'].db}?mode=ro", uri=True) as db:
+            cut = [f["say"] for held, in db.execute("SELECT json FROM facts") for f in json.loads(held) if not f["say"].endswith(".")]
+        self.assertEqual((len(cut), cut[:3]), (0, []))
+
     def test_a_county_police_department_is_not_the_whole_county(self):
         self.assertIn("Cities with their own police aren't in it.", self.said["md/baltimore-county"])
 

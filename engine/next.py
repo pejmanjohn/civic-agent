@@ -15,11 +15,13 @@ from engine import download, records, registry, show, site, source, wanted
 EASE = {"csv": 1, "xlsx": 1, "xls": 1, "api": 1, "pdf": .5, "html": .5}      # Anything else has to be clicked through.
 BEST = 5
 ENOUGH_ASKED = 5
+COPIES = "work"          # .civic/work/ has a copy of the project for each record that is open.
 
 
 def notebook() -> Path:
-    """Where this clone keeps what only it needs. The folder tells Git to ignore it."""
-    folder = source.PLACES.parent / ".civic"
+    """Where this clone keeps what only it needs, shared with the copies that --keep-going makes inside it. The folder tells Git to ignore it."""
+    root = source.PLACES.parent
+    folder = root.parents[1] if root.parent.name == COPIES and root.parents[1].name == ".civic" else root / ".civic"
     folder.mkdir(exist_ok=True)
     (folder / ".gitignore").write_text("*\n", encoding="utf-8")
     return folder
@@ -84,7 +86,7 @@ def ago(text) -> str:
 # What this clone was given
 
 def held() -> dict:
-    """{"for", "kind", "id", "token", "until"}. Only "for" is left once the record is sent or let go."""
+    """{"for", "kind", "record", "id", "token", "until"}. Only "for" is left once the record is sent or let go."""
     try:
         found = json.loads((notebook() / "hold.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -120,25 +122,25 @@ def _until(text) -> str:
 
 # What to say
 
-def hand_out(place: str | None = None, kind: str = "", token: str = "") -> tuple[str, bool]:
-    """What to print, and whether something was handed over. `place` is an id, "" for anywhere, None for the same as before."""
+def hand_out(place: str | None = None, kind: str = "", token: str = "", record: str = "") -> tuple[str, bool]:
+    """What to print, and whether something was handed over. `place` is an id, "" for anywhere, None for the same as before. `record` is the one they named."""
     before = held()
-    place = before.get("for", "") if place is None else place
-    same = (place, kind) == (before.get("for", ""), before.get("kind", ""))
+    place, record = (before.get("for", ""), before.get("record", "")) if place is None else (place, record)
+    same = (place, kind, record) == (before.get("for", ""), before.get("kind", ""), before.get("record", ""))
     if before.get("id") and not same:
         ask("next", drop=before["id"], token=before.get("token"))
-    given = ask("next", **{"for": place, "kind": kind, "token": token or (before.get("token") if same else "")})
+    given = ask("next", **{"for": place, "record": record, "kind": kind, "token": token or (before.get("token") if same else "")})
     choices = _places((given or {}).get("which"))
     if choices:
         return "\n".join(["More than one place has that name. Ask which one, then run the line beside it.", ""]
                          + [f"  ./civic next {p.id}    {p.name}, {registry.place(p.state).name}" for p in choices]), False
     take = _item((given or {}).get("take"))
     if take:
-        _keep(**{"for": place, "kind": kind, "id": take["id"], "token": take.get("token"), "until": take.get("held_until")})
+        _keep(**{"for": place, "kind": kind, "record": record, "id": take["id"], "token": take.get("token"), "until": take.get("held_until")})
         return "\n".join(_lines(given)), True
     if kind == "check":
         return ("Nothing is waiting for a second reader right now." if given else f"{_silent()} so there is no list of what is waiting.") + " Try: ./civic open", False
-    given_here = _from_here(registry.place(place) if place else None)
+    given_here = _from_here(registry.place(place) if place else None, record)
     _keep(**{"for": place})
     if not given_here:
         return f"Every square we would suggest here is taken. To see them all: ./civic show {place}".strip(), False
@@ -166,7 +168,8 @@ def _lines(given) -> list[str]:
     busy = [f"{b.get('id')}, {'sent' if b.get('state') == 'sent' else 'picked up'} {ago(b.get('since'))}" for b in (given.get("busy") or [])[:3] if _item(b)]
     if busy:
         lines.append("Taken by others near here: " + ". ".join(busy) + ".")
-    lines += ["", f"Next: open the official page, then ./civic new {take['id']}"]
+    first = "find" if take.get("kind") == "link" and take.get("known") == "none" else "open"
+    lines += ["", f"Next: {first} the official page, then ./civic new {take['id']}"]
     if take.get("token"):
         lines.append("Changed your mind? ./civic next --drop")
     return [line for line in lines if line is not None]
@@ -190,7 +193,7 @@ def _about(item) -> list[str]:
     if _count(item.get("asked")) >= ENOUGH_ASKED:
         more.append(f"{_count(item['asked']):,} people looked for this in the last 30 days.")
     if item.get("kind") == "link":
-        more.append("Its site turns programs away, so a person has to open the page.")
+        more += ["Nobody has found the official page yet."] * (not why) if item.get("known") == "none" else ["Its site turns programs away."]
     elif item.get("known") == "found":
         more.append("A machine found this page, and nobody has opened it yet.")
     lines += ["  " + " ".join(more)] * bool(more)
@@ -199,17 +202,17 @@ def _about(item) -> list[str]:
 
 # Without civic.sh
 
-def _from_here(place) -> dict | None:
+def _from_here(place, record: str = "", avoid=frozenset()) -> dict | None:
     """Two offers from this copy, each drawn from the best few, so people who ask at the same moment don't all get the same one."""
     whole_state = place is not None and place.id == place.state
-    own = _own(place) if place else []
+    own = [o for o in _own(place, record) if o["id"] not in avoid] if place else []
     if place is None:
         rows = [r for path in sorted(wanted.FOLDER.glob("*.csv")) for r in wanted.left(path.stem)]
     elif whole_state:
         rows = wanted.left(place.id)
     else:
         rows = wanted.covering(place, _missing(place))
-    files = _draw([_file(r, None if whole_state else place) for r in rows if r["access"] != "sign-in"])
+    files = _draw([_file(r, None if whole_state else place) for r in rows if r["access"] != "sign-in" and record in ("", r["record"]) and r["source"] not in avoid])
     own = [o for o in own if o["id"] not in {f["id"] for f in files}]
     offers = [*files[:1], *own[:1], *files[1:], *own[1:]] if whole_state or place is None else [*own[:1], *files[:1], *own[1:]]
     if not offers:
@@ -228,9 +231,11 @@ def _missing(place) -> list[str]:
     return [r for r, s in show.squares(place).items() if s.own != "loaded" and not s.inside and not s.elsewhere]
 
 
-def _own(place) -> list[dict]:
+def _own(place, record="") -> list[dict]:
     missing = _missing(place)
-    starts = [s for s in records.first(place.kind, show.does(place)) if s["record"] in missing][:3]
+    starts = [s for s in records.first(place.kind, show.does(place)) if s["record"] in missing and record in ("", s["record"])][:3]
+    if record in missing and not starts:
+        starts = [{"record": record, "asks": records.questions(record, place.name)[0], "look": records.load(record).get("where_to_look", "")}]
     return _draw([{"id": f"{place.id}/{s['record']}", "kind": "load", "why": s["asks"].format(place=place.name), "notes": s["look"], "score": 1 / n} for n, s in enumerate(starts, 1)])
 
 
