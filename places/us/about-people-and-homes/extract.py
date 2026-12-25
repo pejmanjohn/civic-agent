@@ -39,6 +39,8 @@ MEASURES = {
                     ("B25070", 7, 8, 9, 10), ("B25070", *range(2, 11))),
     "home_value": ("usd", "Median value of owner-occupied homes",
                    "What owners thought their homes would sell for, in 2024 dollars. Half the estimates were higher and half lower.", ("B25077", 1)),
+    "property_tax": ("usd", "Typical yearly property tax bill",
+                     "The middle bill on homes owners live in, as they told the survey. It is the whole bill, for schools, city, county and others, not one city's rate. No number at $10,000 or more: see property_tax_limit.", ("B25103", 1)),
     "homeownership": ("percent", "Households that own their home",
                       "Share of occupied homes where the owner lives, including homes with a mortgage.", ("B25003", 2), ("B25003", 1)),
     "uninsured": ("percent", "People without health insurance",
@@ -62,18 +64,24 @@ MEASURES = {
                   "Share of households with a broadband internet plan. Includes households with only a cellular data plan.",
                   ("B28002", 4), ("B28002", 1)),
 }
+# The Census Bureau prints 10,001 for "$10,000 or more" and 199 for "less than $200", with this in place of a margin.
+CODED = "-333333333"
+LIMITS = {("10001", CODED): ("At least", 10000), ("199", CODED): ("Less than", 200)}
 TABLES = sorted({term[0] for spec in MEASURES.values() for term in spec[3:]} | {"B05012PR"})
 
 
 def source():
     measures = {}
     topics = {"median_income": "jobs", "commute": "jobs", "uninsured": "health", "bachelors": "schools",
-              "median_rent": "housing", "rent_burden": "housing", "home_value": "housing", "homeownership": "housing"}
+              "median_rent": "housing", "rent_burden": "housing", "home_value": "housing", "property_tax": "housing", "homeownership": "housing"}
     for name, (unit, label, definition, *_) in MEASURES.items():
         measures[name] = dict(record="about", label=label, unit=unit, basis="context", definition=definition,
                               topic=topics.get(name, "general"))
     measures["median_income"]["same_as"] = "about/income"
     measures["median_rent"]["same_as"] = "about/rent"
+    measures["property_tax_limit"] = dict(
+        record="about", label="Typical yearly property tax bill, beyond what the survey prints", unit="usd", basis="context", topic="housing",
+        definition="The survey prints no exact bill of $10,000 or more, or below $200. The category says which side of this amount the middle bill is on.")
     for unit, scale in [("people", "people"), ("usd", "dollars"), ("percent", "percentage points"),
                         ("count", "years"), ("minutes", "minutes")]:
         measures["margin_" + unit] = dict(record="about", label=f"Margin of error in {scale}",
@@ -140,8 +148,9 @@ def combine(fields, lines):
 
 
 def read_terms(cache):
+    """The numbers of each place by term, and the places whose tax bill the survey only gives a limit for."""
     lookup = places()
-    data = defaultdict(dict)
+    data, limits = defaultdict(dict), {}
     for table in TABLES:
         common = table.removesuffix("PR")
         terms = {term for spec in MEASURES.values() for term in spec[3:] if term[0] == common}
@@ -160,7 +169,9 @@ def read_terms(cache):
                     if term in data[place]:
                         raise ValueError(f"Two rows for {place} in {table}")
                     data[place][term] = combine(fields, term[1:])
-    return data
+                if table == "B25103" and fields[2] == CODED:
+                    limits[place] = LIMITS[fields[1], fields[2]]
+    return data, limits
 
 
 def estimate(values, unit, numerator, denominator=None):
@@ -203,7 +214,7 @@ def display(value, unit):
     return f"{value:.{precision}f}"
 
 
-def write_figures(data, target):
+def write_figures(data, limits, target):
     target.mkdir(parents=True, exist_ok=True)
     path = target / "figures.csv.gz"
     counts = defaultdict(int)
@@ -227,6 +238,10 @@ def write_figures(data, target):
                 if margin is not None:
                     writer.writerow([place, "margin_" + unit, label, "calendar_year", 2024,
                                      display(margin, unit), "estimated", "2024-12-31", doc])
+            if place in limits:
+                side, amount = limits[place]
+                writer.writerow([place, "property_tax_limit", side, "calendar_year", 2024, amount, "estimated", "2024-12-31", "B25103"])
+                counts["property_tax_limit"] += 1
     path.with_suffix(".part").replace(path)
     print(dict(counts))
     return dict(name=path.name, size=path.stat().st_size, url="", sha256=hashlib.sha256(path.read_bytes()).hexdigest())
@@ -243,6 +258,8 @@ CHECKS = [
     ("dc", "0400000US11", "home_value", 737100),
     ("wa/king-county", "0500000US53033", "home_value", 859900),
     ("wa/seattle", "1600000US5363000", "median_rent", 2030),
+    ("ca/lompoc", "1600000US0642524", "property_tax", 2737),
+    ("mi/washtenaw-county", "0500000US26161", "property_tax", 5678),
     ("wa/index", "1600000US5333175", "home_value", 580400),
     ("wa/schools/seattle", "9700000US5307710", "population", 754696),
     ("ak/adak", "1600000US0200065", "home_value", 139100),
@@ -253,6 +270,7 @@ CHECKS = [
     ("pr/san-juan", "0500000US72127", "median_income", 27992),
 ]
 MARGINS = [
+    ("ca/lompoc", "1600000US0642524", "property_tax", 207),
     ("wa/king-county", "0500000US53033", "median_rent", 13),
     ("in/indianapolis", "1700000US1836000", "median_income", 967),
     ("ma/concord-town", "0600000US2501715060", "population", 21),
@@ -277,16 +295,22 @@ def proof_item(item, data, total=False, margin=False):
     return dict(**location, **figure)
 
 
+# A table of one printed number each. The others hold parts that this script adds up or divides.
+REPLAY = [dict(doc=spec[3][0], id_column="GEO_ID", matches="geo_id", period="2024",
+               columns={name: f"{spec[3][0]}_E001", f"margin_{spec[0]}/{spec[1]}": f"{spec[3][0]}_M001"})
+          for name, spec in MEASURES.items() if spec[3:] == ((spec[3][0], 1),)]
+
+
 def main(cache, target):
     cache.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(3) as pool:
         docs = list(pool.map(lambda table: download(cache, table), TABLES))
-    data = read_terms(cache)
+    data, limits = read_terms(cache)
     checks = [proof_item(x, data) for x in CHECKS]
     checks.extend(proof_item(x, data, margin=True) for x in MARGINS)
-    proof = dict(documents=docs, totals=[proof_item(x, data, total=True) for x in TOTALS], checks=checks)
+    proof = dict(documents=docs, totals=[proof_item(x, data, total=True) for x in TOTALS], checks=checks, replay=REPLAY)
     meta = source()
-    meta["files"] = write_figures(data, target)
+    meta["files"] = write_figures(data, limits, target)
     for name, obj in (("source", meta), ("proof", proof)):
         (HERE / (name + ".json")).write_text(json.dumps(obj, indent=2) + "\n")
 

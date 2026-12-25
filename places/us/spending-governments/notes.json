@@ -58,6 +58,14 @@
   {
     "place": "us",
     "measure": "spending",
+    "category": "Libraries",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
     "category": "Other services",
     "period": "FY2022",
     "kind": "moved",
@@ -66,7 +74,7 @@
   {
     "place": "us",
     "measure": "spending",
-    "category": "Parks and libraries",
+    "category": "Parks and recreation",
     "period": "FY2022",
     "kind": "moved",
     "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
@@ -144,6 +152,22 @@
     "note": "The district spent $10,621,000 on fire protection and $458,000 on interest. Both are in this total."
   },
   {
+    "place": "ky/adairville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/albany",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/albany",
     "measure": "debt",
     "category": "",
@@ -160,6 +184,22 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/anderson-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/arlington",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/ashland",
     "measure": "debt",
     "category": "",
@@ -168,12 +208,44 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/auburn",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/audubon-park",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/audubon-park",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/augusta",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/barbourville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/barbourville",
@@ -195,9 +267,41 @@
     "place": "ky/barlow",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/barlow",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/barren-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/beattyville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/beaver-dam",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/beaver-dam",
@@ -206,6 +310,38 @@
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/bedford",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/bellevue",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/benham",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/benton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/benton",
@@ -219,9 +355,49 @@
     "place": "ky/berea",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/berea",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/berry",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/bloomfield",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/boone-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/booneville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/booneville",
@@ -232,12 +408,140 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/bourbon-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/bowling-green",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/boyd-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/bradfordsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/brandenburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/breathitt-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/brodhead",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/brooksville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/brownsboro-farm",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/brownsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/bullitt-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/burgin",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/burkesville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/burnside",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/burnside",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/butler",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/cadiz",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/calvert",
@@ -248,12 +552,52 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/campbell-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/campbellsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/campbellsville",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/campton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/caneyville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/carlisle",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/carlisle",
@@ -264,12 +608,60 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/carlisle-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/carroll-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/carrollton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/carrollton",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/cave-city",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/centertown",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/central",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/central",
@@ -280,6 +672,70 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/christian-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/clark-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/clarkson",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/clay-city",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/cloverport",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/coal-run-village",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/coldstream",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/columbia",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/columbia",
     "measure": "debt",
     "category": "",
@@ -288,12 +744,44 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/concord",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/corbin",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/corbin",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/corinth",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/corydon",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/covington",
@@ -312,6 +800,30 @@
     "note": "The count says $190 million, and the city's audit $79.5 million. The count lists its bonds and notes as short-term debt and again as long-term debt."
   },
   {
+    "place": "ky/crab-orchard",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/crestview-hills",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/crestwood",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/crestwood",
     "measure": "debt",
     "category": "",
@@ -323,9 +835,25 @@
     "place": "ky/cumberland",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/cumberland",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/cynthiana",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/cynthiana",
@@ -352,12 +880,52 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/daviess-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/dawson-springs",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/dawson-springs",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/dayton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/dixon",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/dry-ridge",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/dry-ridge",
@@ -371,9 +939,25 @@
     "place": "ky/eddyville",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/eddyville",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/edgewood",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/edgewood",
@@ -384,12 +968,44 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/edmonton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/elizabethtown",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/elizabethtown",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/elkhorn-city",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/elkton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/elkton",
@@ -403,9 +1019,57 @@
     "place": "ky/elsmere",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/elsmere",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/eminence",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/erlanger",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/estill-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/eubank",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/evarts",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/evarts",
@@ -416,12 +1080,44 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/ewing",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/falmouth",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/falmouth",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/ferguson",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/flatwoods",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/flatwoods",
@@ -432,12 +1128,52 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/fleming-neon",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/flemingsburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/florence",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/florence",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/fordsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/fort-mitchell",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/fort-mitchell",
@@ -451,9 +1187,25 @@
     "place": "ky/fort-thomas",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/fort-thomas",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/frankfort",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/frankfort",
@@ -467,9 +1219,33 @@
     "place": "ky/franklin",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/franklin",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/franklin-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/frenchburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/frenchburg",
@@ -483,9 +1259,41 @@
     "place": "ky/fulton",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/fulton",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/fulton-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/gallatin-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/georgetown",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/georgetown",
@@ -499,9 +1307,25 @@
     "place": "ky/glasgow",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/glasgow",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/grand-rivers",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/grand-rivers",
@@ -512,12 +1336,60 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/graves-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/graymoor-devondale",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/grayson",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/grayson",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/green-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/greensburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/greenup",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/greenup",
@@ -531,9 +1403,65 @@
     "place": "ky/greenville",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/greenville",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/guthrie",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hancock-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hanson",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hardin",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hardin-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hardinsburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/hardinsburg",
@@ -547,9 +1475,33 @@
     "place": "ky/harlan",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/harlan",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/harrison-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/harrodsburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/harrodsburg",
@@ -563,9 +1515,33 @@
     "place": "ky/hartford",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hartford",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/hawesville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hazard",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/hazard",
@@ -579,9 +1555,49 @@
     "place": "ky/henderson",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/henderson",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/henderson-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/henry-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hickman",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/highland-heights",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/highland-heights",
@@ -595,9 +1611,33 @@
     "place": "ky/hillview",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hillview",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/hindman",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hodgenville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/hodgenville",
@@ -608,12 +1648,68 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/hollyvilla",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hopkins-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hopkinsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/hopkinsville",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/horse-cave",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hustonville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/hyden",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/independence",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/independence",
@@ -624,12 +1720,60 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/irvine",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/irvington",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/irvington",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/island",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/jackson",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/jamestown",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/jeffersontown",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/jeffersontown",
@@ -640,12 +1784,84 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/jeffersonville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/jenkins",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/jenkins",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/jessamine-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/junction-city",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/kenton-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/kevil",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/kuttawa",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/la-center",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/la-grange",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/la-grange",
@@ -656,12 +1872,68 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/lancaster",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/laurel-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/lawrence-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/lawrenceburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/lawrenceburg",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/lebanon",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/lebanon-junction",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/leitchfield",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/leitchfield",
@@ -672,12 +1944,60 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/letcher-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/lewisburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/lewisport",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/lexington",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/lexington",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/lincoln-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/livermore",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/livermore",
@@ -688,12 +2008,60 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/livingston",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/livingston-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/logan-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/london",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/london",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/loretto",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/louisa",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/louisa",
@@ -720,12 +2088,68 @@
     "note": "The count says $4.4 billion. The city's audit says $666 million in bonds and notes. The count may include separate bodies, such as the sewer district, which owed $2.7 billion."
   },
   {
+    "place": "ky/loyall",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/ludlow",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/lynch",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/lyndon",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/lyndon",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/lynnview",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/madison-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/madisonville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/madisonville",
@@ -739,6 +2163,14 @@
     "place": "ky/manchester",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/manchester",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
@@ -747,9 +2179,49 @@
     "place": "ky/marion",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/marion",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/marion-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/marshall-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/martin",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/mayfield",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/mayfield",
@@ -763,9 +2235,65 @@
     "place": "ky/maysville",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/maysville",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/mccracken-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/mccreary-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/mckee",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/meade-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/mercer-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/middlesborough",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/middlesborough",
@@ -774,6 +2302,38 @@
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/midway",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/milton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/montgomery-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/monticello",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/monticello",
@@ -787,9 +2347,25 @@
     "place": "ky/morehead",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/morehead",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/morganfield",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/morganfield",
@@ -803,9 +2379,41 @@
     "place": "ky/morgantown",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/morgantown",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/mortons-gap",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/mount-olivet",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/mount-sterling",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/mount-sterling",
@@ -819,9 +2427,33 @@
     "place": "ky/mount-washington",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/mount-washington",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/muldraugh",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/munfordville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/munfordville",
@@ -835,9 +2467,57 @@
     "place": "ky/murray",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/murray",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/nebo",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/nelson-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/new-castle",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/new-haven",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/newport",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/newport",
@@ -851,9 +2531,41 @@
     "place": "ky/nicholasville",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/nicholasville",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/north-middletown",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/nortonville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/oak-grove",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/oak-grove",
@@ -864,12 +2576,60 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/oldham-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/olive-hill",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/owensboro",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/owensboro",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/owenton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/owingsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/paducah",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/paducah",
@@ -883,9 +2643,25 @@
     "place": "ky/paintsville",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/paintsville",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/paris",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/paris",
@@ -896,6 +2672,46 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/park-hills",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/perry-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/perryville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/pike-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/pikeville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/pikeville",
     "measure": "debt",
     "category": "",
@@ -904,12 +2720,92 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/pioneer-village",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/pleasureville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/powderly",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/prestonsburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/prestonsburg",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/prestonville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/princeton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/providence",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/pulaski-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/raceland",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/radcliff",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/radcliff",
@@ -923,9 +2819,49 @@
     "place": "ky/richmond",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/richmond",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/rockcastle-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/rolling-fields",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/rolling-hills",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/rowan-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/russell",
@@ -934,6 +2870,22 @@
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/russell-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/russell-springs",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/russell-springs",
@@ -947,9 +2899,49 @@
     "place": "ky/russellville",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/russellville",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/sacramento",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/science-hill",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/scott-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/scottsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/scottsville",
@@ -958,6 +2950,30 @@
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/sharpsburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/shelby-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/shelbyville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/shelbyville",
@@ -971,9 +2987,25 @@
     "place": "ky/shepherdsville",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/shepherdsville",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/shively",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/shively",
@@ -984,12 +3016,76 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/simpsonville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/smithland",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/somerset",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/somerset",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/south-shore",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/southgate",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/spring-mill",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/spring-valley",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/springfield",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/springfield",
@@ -1003,9 +3099,113 @@
     "place": "ky/st-matthews",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/st-matthews",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/stamping-ground",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/stanford",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/stanton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/sturgis",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/taylor-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/taylor-mill",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/taylorsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/tompkinsville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/trimble-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/union",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/upton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/vanceburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/vanceburg",
@@ -1019,9 +3219,25 @@
     "place": "ky/versailles",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/versailles",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/villa-hills",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/villa-hills",
@@ -1032,12 +3248,124 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/vine-grove",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/walton",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/walton",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/warfield",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/warren-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/warsaw",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/west-liberty",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/west-point",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/wheatcroft",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/white-plains",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/whitesburg",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/whitesville",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/whitley-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/wickliffe",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/wilder",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/wilder",
@@ -1051,9 +3379,25 @@
     "place": "ky/williamsburg",
     "measure": "debt",
     "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/williamsburg",
+    "measure": "debt",
+    "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/williamstown",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "ky/williamstown",
@@ -1064,12 +3408,44 @@
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
   },
   {
+    "place": "ky/wilmore",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/winchester",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
     "place": "ky/winchester",
     "measure": "debt",
     "category": "",
     "period": "FY2024",
     "kind": "as_filed",
     "note": "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+  },
+  {
+    "place": "ky/wingo",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
+  },
+  {
+    "place": "ky/woodford-county",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
   },
   {
     "place": "wi/abbotsford",

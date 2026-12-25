@@ -13,7 +13,7 @@ OPENS = {
     "or/eugene": "Eugene runs its own power company, and it took 37 cents of every dollar the city spent in the year ending June 2022. Fewer than 1 in 5 U.S. cities of similar size do.",
     "oh/columbus": "Columbus owed 25 months of its income in 2021, more than 9 in 10 U.S. cities of similar size. The middle one owed 16 months.",
     "tx/marfa": "Marfa has 11.8% fewer people than in 2020. That is a bigger loss than in 9 of 10 Texas cities of similar size. The middle one grew 2.7%.",
-    "ny/new-york": "8,584,629 people lived in New York City in 2025, 166,559 fewer than in 2020.",
+    "ny/new-york": "The water system that serves New York City has 1 health violation that the EPA still lists as open: treated water kept in an open reservoir.",
     "nv/las-vegas": "Las Vegas owed 5 months of its income in the year ending June 2022, less than 9 in 10 U.S. cities of similar size. The middle one owed 15 months.",
     "fl/medley": "1,075 people lived in Medley in 2025, 16 more than in 2020.",
     "tx/harris-county": "600 public bodies tax or serve people in Harris County: the county itself, 34 cities, 29 school districts and 536 special districts.",
@@ -83,6 +83,33 @@ class OpeningTest(unittest.TestCase):
         self.assertFalse([place for place in debt if place.startswith("wi/")] + sorted(debt & {"ky/louisville", "ky/covington", "ky/danville"}))
         self.assertIn("mn/duluth", debt)
         self.assertFalse([place for place, f in self.all.items() if place.startswith("wi/") and f["rule"] == "debt"])
+
+    def test_debt_in_kentucky_opens_nothing_in_the_2022_count(self):
+        self.assertFalse([place for place, f in self.all.items() if place.startswith("ky/") and f["rule"] == "debt"])
+
+    def test_a_clean_water_record_never_hides_a_missed_test(self):
+        """Grangeville has no broken health rule and 27 violations for missed tests. New York City's case began before the five years, and is open."""
+        said = {place: next(f for f in json.loads(held) if f["id"] == "water") for place, held in self.made.db.execute(
+            "SELECT p.id, f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id IN ('id/grangeville','ny/new-york','co/eaton','ca/lompoc')")}
+        self.assertIn("no health violations but 27 violations for missed or late tests", said["id/grangeville"]["say"])
+        self.assertIn("nobody can be sure", said["id/grangeville"]["say"])
+        self.assertEqual(said["id/grangeville"]["short"], "27")
+        self.assertIn("treated water kept in an open reservoir, since February 1, 2017. It is still open.", said["ny/new-york"]["say"])
+        self.assertIn("no qualified operator in charge, from March 1, 2022 to July 7, 2022.", said["co/eaton"]["say"])
+        self.assertIn("no missed tests", said["ca/lompoc"]["say"])
+        alone = self.made.db.execute("""SELECT count(*) FROM figures z JOIN measures h ON h.pk=z.measure AND h.id='us/results-drinking-water/health_violations'
+            JOIN measures t ON t.id='us/results-drinking-water/missed_tests' JOIN figures m ON m.place=z.place AND m.measure=t.pk AND m.category=z.category AND m.value>0
+            WHERE z.value=0 AND NOT EXISTS (SELECT 1 FROM notes n WHERE n.place=z.place AND n.measure=z.measure AND n.category=z.category)""").fetchone()[0]
+        self.assertEqual(alone, 0)
+
+    def test_a_property_tax_bill_past_the_surveys_limit_is_never_a_number(self):
+        found = {place: next((f for f in json.loads(held) if f["id"] == "tax-bill"), {}) for place, held in self.made.db.execute(
+            "SELECT p.id, f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id IN ('ny/nassau-county','pr/lares','ca/lompoc')")}
+        self.assertIn("At least half of the homeowners in Nassau County paid $10,000 or more a year", found["ny/nassau-county"]["say"])
+        self.assertIn("paid less than $200 a year", found["pr/lares"]["say"])
+        self.assertIn("paid $2,737 a year in property tax, owners told a survey from 2020 to 2024. That is the whole bill", found["ca/lompoc"]["say"])
+        printed = self.made.db.execute("SELECT min(value), max(value) FROM figures f JOIN measures m ON m.pk=f.measure WHERE m.id='us/about-people-and-homes/property_tax'").fetchone()
+        self.assertTrue(200 <= printed[0] and printed[1] <= 10000, printed)
 
     def test_words(self):
         for place, f in self.all.items():

@@ -35,8 +35,8 @@ PURPOSE = {
     "36": "Health and hospitals",
     "40": "Health and hospitals",
     "50": "Housing",
-    "52": "Parks and libraries",
-    "61": "Parks and libraries",
+    "52": "Libraries",
+    "61": "Parks and recreation",
     "80": "Water and sewer",
     "91": "Water and sewer",
     "92": "Electricity and gas",
@@ -157,6 +157,7 @@ def export():
     if len(writers) != 51:
         raise ValueError("Expected all states and DC")
     receipts(proof, ids)
+    proof["replay"] = list(replay(proof))
     verify_and_package(proof, folder, writers, NOTES + list(doubtful(owed)))
 
 
@@ -200,7 +201,7 @@ SOURCE = dict(
         "spending": measure(
             "spending",
             "Spending",
-            "Includes buildings and interest. A separate district may run schools, fire or water. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
+            "Includes buildings and interest. A separate district may run schools, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
         ),
         "revenue": measure(
             "taxes",
@@ -234,8 +235,8 @@ SOURCE = dict(
 # Technical documentation for 2022: "There will be a one-time series break for most expenditure categories. All direct expenditures
 # save for assistance and subsidies and interest on general debt will now include any government contributions to its own social
 # insurance trust system." A note on `us` is about every place in the file.
-OWN_PENSION_FUND = ["", "Colleges", "Electricity and gas", "Fire", "Health and hospitals", "Housing", "Jails and courts", "Other services",
-                    "Parks and libraries", "Police", "Roads", "Running the government", "Schools", "Transit", "Water and sewer"]
+OWN_PENSION_FUND = ["", "Colleges", "Electricity and gas", "Fire", "Health and hospitals", "Housing", "Jails and courts", "Libraries",
+                    "Other services", "Parks and recreation", "Police", "Roads", "Running the government", "Schools", "Transit", "Water and sewer"]
 NOTES = [
     dict(
         place="us",
@@ -284,6 +285,7 @@ NOTES = [
 # notes that wait for bonds, Duluth 153.5 and 130.9.
 WISCONSIN = "Probably too high. Beside the audits of 8 Wisconsin cities, this count was 1.4 to 1.7 times as much in 6, and matched in 2. It seems to add water and sewer debt twice."
 KENTUCKY = "Probably too high. In Danville, Covington and Louisville the 2024 count is 1.5 to 6.7 times what the city's own audit says."
+KENTUCKY_2022 = "In the 3 Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
 OWN_AUDITS = {
     ("ky/louisville", "FY2022"): "The count says $539 million, and the city's audit says $634 million in bonds and notes. The next count jumps to $4.4 billion, so don't set the two side by side.",
     ("ky/louisville", "FY2024"): "The count says $4.4 billion. The city's audit says $666 million in bonds and notes. The count may include separate bodies, such as the sewer district, which owed $2.7 billion.",
@@ -302,6 +304,8 @@ def doubtful(owed):
                 note = WISCONSIN
             elif place.startswith("ky/") and period == "FY2024" and not place.endswith("-county"):
                 note = KENTUCKY
+            elif place.startswith("ky/") and period == "FY2022":
+                note = KENTUCKY_2022
         if note:
             yield dict(place=place, measure="debt", category="", period=period, kind="as_filed", note=note)
 
@@ -447,6 +451,7 @@ def receipts(proof, ids):
         (2017, "194463", "T01", 528814),
         (2017, "105885", "T01", 1449),
         (2017, "184255", "T01", 543943),
+        (2017, "105885", "E61", 39),
         (2022, "208351", "T01", 202),
         (2022, "194647", "T01", 539872),
         (2022, "166534", "T01", 285220),
@@ -455,6 +460,8 @@ def receipts(proof, ids):
         (2022, "176394", "T01", 937352),
         (2022, "183396", "C89", 808006),
         (2022, "190499", "E62", 86),
+        (2022, "164569", "E52", 4826),
+        (2024, "162236", "E52", 120931),
         (2024, "209716", "64V", 168600),
         (2024, "226349", "49U", 163730277),
         (2024, "184255", "T01", 906343),
@@ -478,6 +485,17 @@ def receipts(proof, ids):
                 times=1000,
             )
         )
+
+
+def replay(proof):
+    """Every service that is only sums of the codes in one file. "Other services" also holds codes that move between years."""
+    documents = {d["id"]: d["url"].split("/")[-1] for d in proof["documents"]}
+    for year in (2017, 2022, 2024):
+        with zipfile.ZipFile(CACHE / documents[f"units{year}"]) as z:
+            member = next(n for n in z.namelist() if "modp" in n)
+        yield dict(doc=f"units{year}", file=member, fixed=dict(id=[7, 12], item=[13, 15], dollars=[16, 27]), id_column="id", matches="census_id",
+                   category_column="item", categories={a + code: name for code, name in PURPOSE.items() for a in "EFGJ"},
+                   columns=dict(spending="dollars"), adds=True, period=prefix(year), times=1000)
 
 
 def verify_and_package(proof, folder, writers, notes):

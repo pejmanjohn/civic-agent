@@ -34,6 +34,7 @@ CRIME, WORK, WATER = "us/results-crime/", "us/about-jobs/", "us/results-drinking
 HOUSE, CONGRESS = "us/officials-house-districts/land", "us/officials-congress"
 WANTED = {
     PEOPLE: [""], HOMES + "median_income": [""], HOMES + "median_rent": [""], HOMES + "rent_burden": [""],
+    HOMES + "property_tax": [""], HOMES + "property_tax_limit": None,
     MONEY + "spending": None, MONEY + "revenue": ["", "Property tax", "From the state"], MONEY + "debt": [""],
     MONEY + "estimated_share": None, JOBS + "full_time": [""], JOBS + "estimated_share": None,
     SCHOOL + "current": [""], STUDENTS + "students": [""], STUDENTS + "students_per_teacher": [""],
@@ -43,7 +44,7 @@ WANTED = {
     CRIME + "county_police_violent": [""], CRIME + "county_police_property": [""],
     WORK + "unemployment_rate": [""], WORK + "weekly_pay": [""],
     VOTES + "voted": [""], VOTES + "turnout": [""],
-    WATER + "people_served": None, WATER + "health_violations": None, WATER + "still_open": None,
+    WATER + "people_served": None, WATER + "health_violations": None, WATER + "still_open": None, WATER + "missed_tests": None,
 }
 STEADY = [(MONEY + "spending", ""), (MONEY + "spending", "Police"), (MONEY + "revenue", "Property tax")]
 # Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared.
@@ -63,7 +64,7 @@ KINDS = [("county", "county", "counties"), ("city", "city", "cities"), ("town", 
          ("school", "school district", "school districts"), ("district", "special district", "special districts, for things like fire and water")]
 LOCAL = {k for k, _, _ in KINDS}
 NOT_A_PURPOSE = {"", "Interest on debt", "Payments to other governments", "Other services"}
-BIG = {"Police": "police", "Fire": "fire protection", "Roads": "roads", "Parks and libraries": "parks and libraries",
+BIG = {"Police": "police", "Fire": "fire protection", "Roads": "roads", "Parks and recreation": "parks and recreation", "Libraries": "libraries",
        "Water and sewer": "water and sewers", "Jails and courts": "jails and courts", "Health and hospitals": "health and hospitals",
        "Schools": "schools", "Housing": "housing", "Public assistance": "help for people with low incomes",
        "Electricity and gas": "electricity and gas", "Transit": "transit", "Colleges": "colleges",
@@ -173,6 +174,11 @@ class Facts:
         # Debt totals that the cities' own audits contradict. See the notes in places/us/spending-governments.
         self.doubted = set(db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.category='' AND n.kind='likely_error'", (MONEY + "debt",)))
         self._seats()
+        # What each health rule a water system broke was, and when. See entries.csv in places/us/results-drinking-water.
+        self.broken = defaultdict(list)
+        for pk, title, began, ended in db.execute("""SELECT e.place,e.title,e.date,e.until FROM entries e JOIN sources s ON s.pk=e.source
+                WHERE s.id=? ORDER BY e.until='' DESC,e.until DESC,e.id""", (WATER.rstrip("/"),)):
+            self.broken[pk].append((lower(title), began, ended))
         self.editions = {}
         self.purposes = sorted({c for m, c in self.rows if m == MONEY + "spending"} - NOT_A_PURPOSE)
         self._neighborhood()
@@ -321,12 +327,12 @@ class Facts:
         elif kind == "district":
             order = (self.spent, self.taxed, self.debt, self.staffed)
         elif kind == "country":
-            order = (self.residents, self.governments, self.income, self.crime, self.unemployment, self.scores)
+            order = (self.residents, self.governments, self.income, self.tax_bill, self.crime, self.unemployment, self.scores)
         elif kind == "state":
             order = (self.governments, self.residents, self.spent, self.biggest, self.per_student, self.scores, self.graduated,
-                     self.voted, self.crime, self.income, self.unemployment, self.taxed, self.debt, self.congress)
+                     self.voted, self.crime, self.income, self.unemployment, self.tax_bill, self.taxed, self.debt, self.congress)
         else:
-            order = (self.policed, self.spent, self.biggest, self.residents, self.taxed, self.debt, self.staffed,
+            order = (self.policed, self.spent, self.biggest, self.residents, self.tax_bill, self.taxed, self.debt, self.staffed,
                      self.voted, self.crime, self.income, self.rent, self.unemployment, self.water, self.congress)
         return [f for f in (make(place) for make in order) if f]
 
@@ -379,6 +385,25 @@ class Facts:
             say += f" {percent(burden[2])} of renters spent at least 30% of their income on housing."
         return self.fact("rent", "about", "What does it cost to rent?", say, HOMES + "median_rent", row[0], each(row[2]),
                          "a month for rent and utilities, 2020 to 2024", "housing")
+
+    def tax_bill(self, p):
+        """What homeowners told the survey they pay. It prints no closer number at $10,000 or more, or below $200."""
+        row, state = self.newest(p, HOMES + "property_tax"), self.by_id.get(p["state"])
+        survey, whole_bill = "a year in property tax, owners told a survey from 2020 to 2024.", " That is the whole bill, for schools, city, county and others."
+        if row:
+            short = each(row[2])
+            say = f"The middle homeowner in {p['name']} paid {short} {survey}{whole_bill}"
+            there = state and state is not p and self.newest(state, HOMES + "property_tax")
+            if there:
+                say += f" For all of {whole(state)} it was {each(there[2])}."
+        else:
+            row, short = next(((r, words) for side, words in (("At least", "$10,000 or more"), ("Less than", "less than $200"))
+                               for r in [self.newest(p, HOMES + "property_tax_limit", side)] if r), (None, ""))
+            if not row:
+                return None
+            say = f"At least half of the homeowners in {p['name']} paid {short} {survey}{whole_bill} The survey gives no closer number."
+        return self.fact("tax-bill", "about", "What is a typical property tax bill?", say, HOMES + "property_tax", row[0], short,
+                         "a year in property tax for the middle homeowner, 2020 to 2024", "housing")
 
     def extras(self, p, period, total):
         """The unusual services that make up a tenth or more of spending."""
@@ -647,14 +672,33 @@ class Facts:
         systems = [c for m, c in self.rows if m == WATER + "health_violations" and p["pk"] in self.rows[m, c]]
         if len(systems) != 1:
             return None
-        bad, still = self.newest(p, WATER + "health_violations", systems[0]), self.newest(p, WATER + "still_open", systems[0])
-        n = bad[2]
-        say = (f"The EPA lists no health violations at the water system {p['name']} is served by, from October 2021 to September 2026." if not n else
-               f"The EPA lists {count(n)} health violation{'s' * (n != 1)} at the water system {p['name']} is served by, from October 2021 to September 2026.")
-        if n and still:
-            say += " None is still open." if not still[2] else f" {count(still[2])} {'is' if still[2] == 1 else 'are'} still open."
-        return self.fact("water", "results", "Did the drinking water meet health rules?", say, WATER + "health_violations", bad[0],
-                         count(n), "health violations in five years", "water")
+        bad, still, missed = (self.newest(p, WATER + m, systems[0]) for m in ("health_violations", "still_open", "missed_tests"))
+        n, late = bad[2], missed[2] if missed else 0
+        tests = f"{count(late)} violation{'s' * (late != 1)} for missed or late tests"
+        found = f"{count(n)} health violation{'s' * (n != 1)}" if n else f"no health violations but {tests}" if late else "no health violations and no missed tests"
+        say = f"The EPA lists {found} at the water system {p['name']} is served by, from October 2021 to September 2026."
+        if n:
+            say += self._rules(p)
+            it = "it" if n == 1 else "all of them"
+            say += (f" The EPA has archived {'it' if n == 1 else 'some of them'} and doesn't say if {'it was' if n == 1 else 'they were'} fixed." if not still else f" The EPA marks {it} resolved." if not still[2] else
+                    " It is still open." if n == 1 else f" {count(still[2])} {'is' if still[2] == 1 else 'are'} still open.")
+            if late:
+                say += f" The EPA also lists {tests}."
+        elif late:
+            say += f" So nobody can be sure that the water met every limit when {'that test was' if late == 1 else 'those tests were'} due."
+        short, label = (count(n), "health violations in five years") if n else (count(late), "violations for missed or late tests in five years, and no health violations") if late else ("no", "health violations or missed tests in five years")
+        return self.fact("water", "results", "Did the drinking water meet health rules?", say, WATER + "health_violations", bad[0], short, label, "water")
+
+    def _rules(self, p):
+        """What was wrong, and when. The newest first."""
+        kinds = self.broken[p["pk"]]
+        if not kinds:
+            return ""
+        began, ended = said_day(min(k[1] for k in kinds)), "" if any(not k[2] for k in kinds) else said_day(max(k[2] for k in kinds))
+        if len(kinds) == 1:
+            return f" What was wrong: {kinds[0][0]}, " + (f"from {began} to {ended}." if ended else f"since {began}.")
+        names = [k[0] for k in kinds[:3]] + [f"{len(kinds) - 3} other kind{'s' * (len(kinds) != 4)}"] * (len(kinds) > 3)
+        return f" What was wrong: {'; '.join(names[:-1])}; and {names[-1]}. The first began {began}" + (f", and the last ended {ended}." if ended else ".")
 
     def enrolled(self, p):
         rows = self.rows[STUDENTS + "students", ""].get(p["pk"])
