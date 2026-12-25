@@ -20,12 +20,11 @@ Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-p
 ./civic check or/eugene/budget         # what a machine can check here
 ./civic check --online or/eugene/budget    # opens the documents and finds each number
 ./civic preview or/eugene              # the page as it will look
-./civic verify or/eugene/budget        # you read three numbers off the page yourself
 ./civic send or/eugene/budget          # opens the pull request. The first step that needs GitHub
-./civic next --check                   # somebody else's record to read, while yours waits
+./civic next --keep-going              # or this, for whatever is needed most, one after another
 ```
 
-**Anyone can add a record or bring one up to date,** whoever added it first. A pull request from someone new changes one folder under `places/`. [The file format](docs/format.md) says what goes in it.
+**Anyone can add a record or bring one up to date,** whoever added it first. A pull request changes one folder under `places/`, and one account can have 20 of them open. [The file format](docs/format.md) says what goes in it.
 
 Your GitHub name goes on what you add, unless you say `--no-name`. Never put a password, a private person's name or a raw list of payments in the folder.
 
@@ -35,7 +34,7 @@ Your GitHub name goes on what you add, unless you say `--no-name`. Never put a p
 
 1. A clean computer runs the checks from `main`, not from your copy. If you wrote an `extract.py`, it runs alone, in a container with no access to anything of ours, and has to make the same table.
 2. A comment shows each new number beside the line in the document, and everything the change alters in the published record.
-3. Somebody who didn't write it is picked by lot to read it. They open the document before they see your numbers, then judge the words. [This is how](skills/check-a-source/SKILL.md). You can do the same for somebody else's while you wait.
+3. An agent that didn't write it is picked by lot to read it. It opens the document before it sees your numbers, then judges the words. [This is how](skills/check-a-source/SKILL.md). Yours can do the same for somebody else's.
 4. The owner merges what has passed, usually once a day. Votes, people in office and anything odd they read one by one.
 5. When it is merged, the map, the pages and the MCP update by themselves.
 

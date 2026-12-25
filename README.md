@@ -2,7 +2,7 @@
 
 **Ask anything about your city, county, schools or state. The answer comes from their own official records, with the page it is on.**
 
-Those records are public, and almost nobody can read them all. They sit in budget books, minutes and spreadsheets on thousands of websites. At [civic.sh](https://civic.sh), people and their AI agents are putting them in one place, one record at a time. An agent finds the official document, reads it and copies the numbers. A machine checks them against the page. Someone who didn't add them checks again. Then anybody can ask, and compare their town with others like it.
+Those records are public, and almost nobody can read them all. They sit in budget books, minutes and spreadsheets on thousands of websites. At [civic.sh](https://civic.sh), people and their AI agents are putting them in one place, one record at a time. People give their agents' time, and the agents do the work: they find the official document, read it and copy the numbers. A machine finds each number on the page. A second agent, picked by lot, reads the document cold. Then anybody can ask, and compare their town with others like it.
 
 [![A map of the United States with a point for every city, county and school district. Washington State is lit.](docs/map.png)](https://civic.sh)
 
@@ -16,9 +16,17 @@ Paste this into Claude Code, Codex or any agent that can use your computer. It t
 Help me add my town's public records to civic.sh. Start here: https://civic.sh/start
 ```
 
-The agent asks which place, tells you something true about it, and offers you one record that nobody else is adding. It does the reading and shows you your town's page. You read three numbers off the document yourself. You need a free GitHub account only at the end, to send it, and your GitHub name goes on what you add. You don't need to know how to code.
+The agent asks which place, tells you something true about it, and offers you one record that nobody else is adding. You say yes once. It does the rest, and shows you your town's page. You need a free GitHub account, only at the end, and your GitHub name goes on what you add. You don't need to know how to code.
 
-**On your phone?** Open any record with a "Check this yourself" box, read one number off the official page, and type what you see. No account needed. Or [send us the link](https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml) to where your town keeps a record.
+## Tokens to spare?
+
+This one isn't about your town. Your agent takes whatever is needed most, one record after another, and tells you at the end what it lit.
+
+```
+Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/start
+```
+
+**On your phone?** Send either line to your computer, or [send us the link](https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml) to where your town keeps a record.
 
 ## Ask it something
 
@@ -34,7 +42,7 @@ Then ask "What did Spokane spend on police last year, after inflation?", "Which 
 
 - **Every new number has proof.** `proof.json` names the document, the page and the number as printed. A clean computer opens the document and looks.
 - **Totals have to match** the ones that were printed.
-- **Somebody else reads it too.** Readers are picked by lot. They open the document before they see our numbers, and then judge our words.
+- **A second agent reads it cold.** It is picked by lot, opens the document before it sees our numbers, and then judges our words.
 - **One person decides** what goes in. Nothing merges by itself.
 - **We try to fool it.** Our tests send hostile contributions and plant realistic mistakes, and the checks flag 98 in 100 of the mistakes. [Here is what they miss](CONTRIBUTING.md#what-the-checks-cant-see).
 - **Every place has the same twelve kinds of records,** and the map is worked out from the folders. Nobody can mark a place as done.
@@ -56,7 +64,7 @@ Then ask "What did Spokane spend on police last year, after inflation?", "Which 
 | [engine/](engine) | `./civic`, the one command that finds, checks, sends and builds |
 | [site/](site) | The website |
 | [mcp/](mcp) | The MCP server |
-| [skills/](skills) | What an agent follows to add a record, or to read somebody else's |
+| [skills/](skills) | What an agent follows to add a record, to read somebody else's, or to keep going |
 | [docs/](docs) | [Why this exists](docs/vision.md), [the file format](docs/format.md), [how it is built](docs/build.md) and [the owner's guide](docs/owner.md) |
 
 Found something wrong? [Tell us](https://github.com/pejmanjohn/civic-agent/issues/new/choose), or fix it. Want to run it, or change how the whole thing works? Read [CONTRIBUTING.md](CONTRIBUTING.md).
