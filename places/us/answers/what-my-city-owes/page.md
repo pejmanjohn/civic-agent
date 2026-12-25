@@ -10,7 +10,7 @@ But a big debt isn't always the city's to repay. The Census Bureau lists {irvine
 
 [chart: spread]
 
-[place: mine]
+[place: city-debt]
 
 ## How can a city not owe its own debt?
 Contents: Who repays it?
