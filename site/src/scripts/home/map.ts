@@ -99,7 +99,8 @@ export function fly(state: string, then: () => void) {
 /* A page kept by the browser comes back as it was before the flight. */
 addEventListener('pageshow', () => { box.classList.remove('going'); ground.style.transform = ''; });
 
-const RECORD: Record<string, string> = { officials: 'people in office', laws: 'votes and laws', payments: 'who gets paid', lawsuits: 'courts and claims' };
+/* After "adding". "Oregon, taxes" was read as a new tax. */
+const RECORD: Record<string, string> = { officials: 'people in office', laws: 'votes and laws', taxes: 'tax records', lawsuits: 'courts and claims' };
 /** Places being added right now. Each has a point that pulses, and the newest have their names, as far as there is room.
     The place leads, and nobody's name is on the map. */
 export function adding(now: Now[]) {
@@ -110,7 +111,7 @@ export function adding(now: Now[]) {
     if (!at) continue;
     seen.add(n.place);
     const [x, y] = at, dot = Object.assign(document.createElement('i'), { className: 'beat' }), text = n.name.split(',')[0], node = Object.assign(document.createElement('span'), { className: 'live', textContent: text }), sides: Side[] = x > view.x + view.width * 0.5 ? ['left', 'right', 'above', 'below'] : ['right', 'left', 'above', 'below'];
-    node.append(Object.assign(document.createElement('small'), { textContent: RECORD[n.record] ?? n.record }));
+    node.append(Object.assign(document.createElement('small'), { textContent: `adding ${RECORD[n.record] ?? n.record}` }));
     dot.style.cssText = percent(x, y);
     tags.append(dot, node);
     coming.push({ node, name: text, at: sides.map((side) => ({ x, y, side })) });
