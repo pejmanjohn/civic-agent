@@ -59,7 +59,9 @@ export const promptFor = (place: string, what = '') => `Help me add ${what && `$
 /** The line everywhere but on a place's own page. The agent asks which town. */
 export const ANY = 'Help me add my town\'s public records to civic.sh. Start here: https://civic.sh/start';
 /** How a number gets here, said the same way everywhere. */
-export const HOW = "A machine opens each document and finds our numbers in it. One person decides every merge. Readers picked by lot read records again, before and after.";
+export const HOW = "An agent finds the official document and copies it. A machine opens the document and finds each number in it. Then a second agent, picked by lot, reads the document without seeing our copy.";
+/** The line for anybody with tokens to spare. Their agent takes one thing after another. */
+export const KEEP = 'Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/start';
 /** What it takes, beside every "Light up your town". */
 export const TAKES = 'One pasted line, about ten minutes, free.';
 export const AGENT = 'An AI agent is a program like Claude Code or Codex that can read websites and work with files for you.';

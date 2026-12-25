@@ -39,11 +39,23 @@ if (/^#[a-z]+$/.test(location.hash) && !document.getElementById(location.hash.sl
 addEventListener('hashchange', arrive);
 
 const place = location.pathname.slice(1).replace(/\/$/, ''), ago = (since: string) => { const m = Math.max(1, Math.round((Date.now() - Date.parse(since)) / 6e4)); return m < 60 ? `${m} ${m === 1 ? 'minute' : 'minutes'} ago` : m < 2880 ? `${Math.round(m / 60)} ${Math.round(m / 60) === 1 ? 'hour' : 'hours'} ago` : `${Math.round(m / 1440)} days ago`; };
-const STEP: Record<string, (since: string) => string> = { held: (t) => `Picked up ${ago(t)}`, sent: (t) => `Sent in ${ago(t)}`, checked: () => 'Waiting for a reader', ready: () => 'Coming on soon' };
+const NEXT: Record<string, (since: string) => string> = { held: (t) => `It started ${ago(t)}.`, sent: () => 'A machine is looking for its numbers on the page.', checked: () => 'A second agent reads it next.', ready: () => 'It comes on soon.' };
+const STEP: Record<string, (who: string, since: string) => string> = { held: (w, t) => `${w} is adding it, ${ago(t)}`, sent: (w, t) => `${w} sent it in ${ago(t)}`, checked: () => 'Waiting for a reader', ready: () => 'Coming on soon' };
 if (all.length && place && !place.startsWith('_')) fetch('/live.json').then((r) => (r.ok ? (r.json() as Promise<Live>) : undefined)).then((live) => {
+  const name = document.querySelector('.trail [aria-current="page"]')?.textContent?.trim() ?? 'this place';
   for (const n of live?.now ?? []) {
-    const st = n.place === place && STEP[n.step] ? all.find((b) => b.dataset.rec === n.record)?.querySelector('.st') : undefined;
-    if (st) st.replaceChildren(Object.assign(document.createElement('u'), { textContent: STEP[n.step](n.since) }));
+    const b = n.place === place && STEP[n.step] ? all.find((x) => x.dataset.rec === n.record) : undefined;
+    if (!b) continue;
+    const who = n.by ? `@${n.by}` : 'Someone';
+    b.classList.add('busy');
+    b.querySelector('.st')!.replaceChildren(Object.assign(document.createElement('span'), { textContent: STEP[n.step](who, n.since) }));
+    /* What opens then is who has it and what else is missing, not how to do the same work twice. */
+    const p = panel(b), says = NEXT[n.step], other = Object.assign(document.createElement('button'), { type: 'button', className: 'btn lamp', textContent: 'Light another one' }), ask = Object.assign(document.createElement('p'), { className: 'lead', textContent: `Want to help ${name} in the meantime?` });
+    p.classList.add('taken');
+    p.querySelector('.qa .q')!.textContent = `${who === 'Someone' ? 'Someone’s' : `${who}’s`} agent ${n.step === 'held' ? 'is adding' : 'has sent in'} this.`;
+    p.querySelector('.qa .a')!.textContent = says(n.since);
+    p.querySelector('.lead')!.replaceWith(ask, other);
+    other.addEventListener('click', () => { const free = all.filter((x) => !x.classList.contains('busy')), to = free.find((x) => x.querySelector('.st u')) ?? free[0]; if (to) { toggle(to); to.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); to.focus({ preventScroll: true }); } });
   }
   /* The name of who added a record, when its page was built before the name was known. */
   for (const n of live?.new ?? []) {

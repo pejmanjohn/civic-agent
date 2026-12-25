@@ -406,9 +406,11 @@ async function nationalRank(db: D1Database, input: Input) {
     ? populationSQL("coalesce(nullif(e.through,''),replace(d.period,'FY','')||'-12-31')")
     : "NULL";
   const select = `WITH points AS MATERIALIZED (
-    SELECT p.id government_id,p.name,o.value,e.status,e.through,d.period_type,p.pk,o.measure,
+    SELECT p.id government_id,p.name,o.value,e.through,d.period_type,p.pk,o.measure,
+      CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.period=d.period
+        AND n.category IN ('',c.category) AND n.kind='likely_error') THEN 'likely_error' ELSE e.status END status,
       ${population} population
-    FROM observations o INDEXED BY ranking JOIN places p ON p.pk=o.place
+    FROM observations o INDEXED BY ranking JOIN places p ON p.pk=o.place JOIN categories c ON c.pk=o.category
     JOIN periods d ON d.pk=o.period JOIN editions e ON e.pk=o.edition
     WHERE o.measure=? AND o.period IN (SELECT pk FROM periods WHERE period=?) AND o.category=(SELECT pk FROM categories WHERE category=?) AND p.kind=? AND (? IS NULL OR d.period_type=?)
   ), scored AS (SELECT *, ${per ? "value/json_extract(population,'$.value')" : "value"} score FROM points)`;
@@ -454,6 +456,10 @@ async function nationalRank(db: D1Database, input: Input) {
   if (included.some((r) => r.status !== "final"))
     warnings.push("State results include estimates or provisional figures. Check each row's status.");
   if (excluded.estimated) warnings.push("The ranking leaves out estimated figures.");
+  if (excluded.likely_error)
+    warnings.push(
+      `The ranking leaves out ${excluded.likely_error} figures that are probably wrong. Their source notes say why.`,
+    );
   if (new Set(included.flatMap((r) => [r.first, r.last])).size > 1)
     warnings.push("Reporting years end on different dates.");
   if (!included.length) warnings.push("No eligible figures for this period, category and kind of place.");

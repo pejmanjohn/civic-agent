@@ -172,7 +172,7 @@ Key: local
 This is on top of what the state owes. Only four states have more local debt for each resident. The City of Seattle owed the most, {seattle}, which includes its power and water utilities. Next come Energy Northwest, a public power agency, King County and the Port of Seattle. Sound Transit, the Seattle area's bus and train agency, is fifth at {sound}.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

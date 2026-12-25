@@ -9,11 +9,12 @@ import { near } from '../country/near.ts';
 import { dressed, newsOf } from '../country/news.ts';
 import { order, record, thing } from '../country/records.ts';
 import { mark, slots } from '../country/slots.ts';
-import { heading, twelve } from '../country/twelve.ts';
+import { credit, heading, twelve } from '../country/twelve.ts';
 import type { Card, Held, RecordId } from '../country/types.ts';
 import { view } from '../country/view.ts';
+import { stateFiles } from '../country/wanted.ts';
 import { stateTrail } from '../country/where.ts';
-import { inWords, its, lead, list, marked, noun, num, upper } from '../country/words.ts';
+import { inWords, its, lead, list, marked, noun, num, TAKES, upper } from '../country/words.ts';
 import { answer, sources } from '../data.ts';
 import Page from '../layouts/Page.astro';
 
@@ -48,9 +49,10 @@ const onlyHere = handful && !written ? list(few.map((d) => { const [c] = rows<{ 
 const said = lit && !written && v.news.length ? v.news[0] : undefined;
 const parts2 = KINDS.map(([kind, name]) => { const n = of(kind).length; return n ? `${num(n)} ${n === 1 ? { county: 'county', city: 'city or town', school: 'school district', district: 'special district' }[kind] : (kind === 'county' ? localName : name.toLowerCase())}` : ''; }).filter(Boolean);
 const litCounties = counties.filter((d) => d.lit), oneKind = present.find((r) => got.some((g) => g.record === r && g.kind === 'county' && g.n === litCounties.length)), crowd = local.length > 100;
+const files = stateFiles(id);
 const title = lit ? `${state.name}: what its cities, counties, schools and state decide, spend and get done` : `${state.name}: what is known and what is missing`;
 ---
-<Page title={title} path={`/${id}`} night={!lit} trail={stateTrail(id)} description={lit ? `${written ? `${written} plain answers about ${state.name}, from ${sources().length} official sources. ` : ''}Records for ${num(state.lit)} of the ${num(state.all)} places in ${state.name}.` : parts.description} image={`/share/places/${id}.png`} imageAlt={`A map of ${state.name}. ${num(state.lit)} of ${num(state.all)} places are on.`}>
+<Page title={title} path={`/${id}`} night={!lit} trail={stateTrail(id)} description={lit ? `${written ? `${written} plain answers about ${state.name}, from ${sources().length} official sources. ` : ''}Records for ${num(state.lit)} of the ${num(state.all)} places in ${state.name}.` : parts.description} image={news ? `/share/${id}.png` : `/share/places/${id}.png`} imageAlt={`A map of ${state.name}. ${num(state.lit)} of ${num(state.all)} places are on.`}>
   <div class="wrap state-top">
     <div>
       {!lit ? <h1 class="qa big longer" set:html={parts.headline} />
@@ -66,7 +68,14 @@ const title = lit ? `${state.name}: what its cities, counties, schools and state
   <section class="night twelve-band" id="twelve"><div class="wrap">
     <div class="asking" set:html={heading(v, `${state.name}’s ${what} government`)} />
     <div class="twelve" set:html={twelve(v, dressed(filled), about.files)} />
+    <div class="credit" set:html={credit(v)} />
   </div></section>
+
+  {files.length > 0 && <section class="wrap cut" id="files" aria-labelledby="files-h">
+    <QA id="files-h" size="l" question={`What would light most of ${state.name}?`} answer={files.length === 1 ? 'One file.' : `${upper(inWords(files.length))} files.`} />
+    <p class="dek" style="margin-top:14px">Each is one official file that covers many places at once. Paste its line into an AI agent. {TAKES}</p>
+    <ul class="rows files">{files.map((f) => <li><div><b>{f.title}</b>{f.where && <> <a class="note" href={f.where} rel="nofollow">{new URL(f.where).hostname.replace(/^www\./, '')}</a></>}</div><span>{num(f.lights)} places</span><button class="plain" type="button" data-copy={f.line} aria-label={`Copy the line for ${f.title}`}><span data-words>Copy the line</span></button></li>)}</ul>
+  </section>}
 
   {!lit && parts.examples && <section class="wrap cut" set:html={parts.examples} />}
   {!written && <section class="field"><div class="wrap" set:html={parts.national} /></section>}
@@ -97,6 +106,7 @@ const title = lit ? `${state.name}: what its cities, counties, schools and state
 </Page>
 <script>import '../scripts/pick.ts';</script>
 <style is:global>
+  .files { margin-top: 22px; } .files li { display: grid; grid-template-columns: minmax(0, 1fr) 8em auto; gap: 4px 24px; align-items: baseline; padding-block: 13px; } .files span { font-variant-numeric: tabular-nums; } @media (max-width: 620px) { .files li { grid-template-columns: minmax(0, 1fr) auto; } .files li > div { grid-column: 1 / -1; } }
   .every { margin-top: 20px; } .every summary { cursor: pointer; font-weight: 700; padding: 8px 0; text-decoration: underline; text-underline-offset: .2em; } .every ul { columns: 6 150px; column-gap: 22px; margin-top: 10px; } .every a { display: block; padding: 5px 0; font-size: 15px; text-decoration: none; } .every a:hover { text-decoration: underline; }
   .filled .fr { display: grid; grid-template-columns: minmax(230px, 1.55fr) repeat(5, minmax(0, 1fr)); gap: 0 20px; border-top: 1px solid var(--line); padding-block: 13px; align-items: start; }
   .filled .fh { font-weight: 700; font-size: 15px; border-top: 5px solid var(--ink); } .filled .fr h3 { font-size: 17px; } .filled .fr h3 a { text-decoration: none; } .filled .fr h3 a:hover { text-decoration: underline; } .filled .fr h3 + p { font-size: 15px; color: var(--ink-2); line-height: 1.35; }

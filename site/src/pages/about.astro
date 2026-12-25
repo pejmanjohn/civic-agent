@@ -54,7 +54,7 @@ const rules: [string, string][] = [
     <section class="story s12 split">
       <h2 class="qa m"><span class="q">Did AI make this?</span> <span class="a">Mostly, yes. It can be wrong.</span></h2>
       <div>
-        <p class="dek">AI models did most of the work of collecting the records, writing the code, designing the pages and drafting the answers. A person directs the project and decides what goes in. Different AI models then checked Washington’s {words(answers().length, 'count')} written answers against the official records. They found mistakes, and we fixed the ones they found.</p>
+        <p class="dek">AI models did most of the work of collecting the records, writing the code, designing the pages and drafting the answers. A person directs the project. Different AI models then checked Washington’s {words(answers().length, 'count')} written answers against the official records. They found mistakes, and we fixed the ones they found.</p>
         <p class="dek">No accountant or outside auditor has reviewed the site. If you plan to rely on a number, open its source first.</p>
         <p class="dek">The site itself runs no AI. Nothing is made up while you read, and everyone sees the same page. You can also <a href="/ask">connect the records to your own AI</a>.</p>
       </div>
@@ -73,7 +73,7 @@ const rules: [string, string][] = [
           <li><b>Suggest a correction.</b> Use the link near the bottom of any page. It opens a short form that already points to the page you were on. Say which number or sentence is wrong, and what the document says. <a href={correctionUrl('/about')}>Open the form</a></li>
           <li><b>Suggest a question.</b> Tell us what you wanted to know and could not find. <a href={questionUrl}>Open the form</a></li>
           <li><b>Point to a record.</b> Know where your town keeps its budget? Send the link. <a href={linkUrl()}>Open the form</a></li>
-          <li><b>Make the change yourself.</b> Everything behind the site is in one public place. One person decides every merge. <a href={site.repo}>See the code</a></li>
+          <li><b>Make the change yourself.</b> Everything behind the site is in one public place. <a href={site.repo}>See the code</a></li>
         </ol>
         <p class="dek">You need a GitHub account for these. It is free. What you send there is public, and so is the name on your account.</p>
         <p class="dek">When we fix a number, the page of its source says what it was, what it is now, and when we changed it. If the official record itself is wrong, only the agency that published it can correct it.</p>

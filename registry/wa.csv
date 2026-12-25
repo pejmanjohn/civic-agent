@@ -58,7 +58,7 @@ wa/concrete,Concrete,city,wa/skagit-county,795,2024,48.532832,-121.754063,http:/
 wa/connell,Connell,city,wa/franklin-county,5071,2024,46.660492,-118.840553,http://WWW.CITYOFCONNELL.COM,136106,5314485,,City,Y,city:connell
 wa/cosmopolis,Cosmopolis,city,wa/grays-harbor-county,1663,2024,46.954119,-123.773242,,205588,5314870,,City,Y,city:cosmopolis
 wa/coulee-city,Coulee City,city,wa/grant-county,554,2024,47.611733,-119.289529,,176822,5315080,,Town,Y,city:coulee-city
-wa/coulee-dam,Coulee Dam,city,wa/douglas-county|wa/grant-county|wa/okanogan-county,1242,2024,47.968511,-118.97628,,136123,5315115,,Town,Y,city:coulee-dam
+wa/coulee-dam,Coulee Dam,city,wa/okanogan-county|wa/douglas-county|wa/grant-county,1242,2024,47.968511,-118.97628,,136123,5315115,,Town,Y,city:coulee-dam
 wa/coupeville,Coupeville,city,wa/island-county,1935,2024,48.218883,-122.679374,http://www.townofcoupeville.org,176830,5315185,,Town,Y,city:coupeville
 wa/covington,Covington,city,wa/king-county,21567,2024,47.364793,-122.104561,http://www.covingtonwa.gov,211887,5315290,,City,Y,city:covington
 wa/cowlitz-county,Cowlitz County,county,,113982,2024,46.196785,-122.67846,http://www.co.cowlitz.wa.us,176794,53015,,County,Y,county:cowlitz
@@ -2334,7 +2334,7 @@ wa/metaline,Metaline,city,wa/pend-oreille-county,164,2024,48.852336,-117.387064,
 wa/metaline-falls,Metaline Falls,city,wa/pend-oreille-county,281,2024,48.861295,-117.371892,,176862,5345320,,Town,Y,city:metaline-falls
 wa/mill-creek,Mill Creek,city,wa/snohomish-county,20993,2024,47.863897,-122.207369,http://www.cityofmillcreek.com,136132,5345865,,City,Y,city:mill-creek
 wa/millwood,Millwood,city,wa/spokane-county,1841,2024,47.684701,-117.276769,http://www.cityofmillwood.org,205598,5345985,,City,Y,city:millwood
-wa/milton,Milton,city,wa/king-county|wa/pierce-county,8833,2024,47.251994,-122.317289,http://www.cityofmilton.net/,114640,5346020,,City,Y,city:milton
+wa/milton,Milton,city,wa/pierce-county|wa/king-county,8833,2024,47.251994,-122.317289,http://www.cityofmilton.net/,114640,5346020,,City,Y,city:milton
 wa/monroe,Monroe,city,wa/snohomish-county,19927,2024,47.859793,-121.984006,http://www.ci.monroe.wa.us/,205597,5346685,,City,Y,city:monroe
 wa/montesano,Montesano,city,wa/grays-harbor-county,4194,2024,47.014726,-123.585711,http://www.montesano.us,114621,5346895,,City,Y,city:montesano
 wa/morton,Morton,city,wa/lewis-county,1089,2024,46.557382,-122.281449,http://www.visitmorton.com,194188,5347175,,City,Y,city:morton
@@ -2405,7 +2405,7 @@ wa/sammamish,Sammamish,city,wa/king-county,66474,2024,47.594268,-122.038081,http
 wa/san-juan-county,San Juan County,county,,18668,2024,48.50719,-123.103769,http://www.co.san-juan.wa.us/,176802,53055,,County,Y,county:san-juan
 wa/schools/aberdeen,Aberdeen School District,school,wa/grays-harbor-county,21285,2025,46.964015,-123.795148,http://WWW.ASD5.ORG,203837,5300030,5300030,Elementary and Secondary,Y,school:14005
 wa/schools/adna,Adna School District,school,wa/lewis-county,4264,2025,46.660623,-123.088946,http://www.adna.k12.wa.us/,202800,5300060,5300060,Elementary and Secondary,Y,school:21226
-wa/schools/almira,Almira School District,school,wa/grant-county|wa/lincoln-county,528,2025,47.756005,-118.927608,http://WWW.ACHSD.ORG,203844,5300090,5300090,Elementary Only,Y,school:22017
+wa/schools/almira,Almira School District,school,wa/lincoln-county|wa/grant-county,528,2025,47.756005,-118.927608,http://WWW.ACHSD.ORG,203844,5300090,5300090,Elementary Only,Y,school:22017
 wa/schools/anacortes,Anacortes School District,school,wa/skagit-county,23341,2025,48.508987,-122.652483,http://ASD103.ORG,183423,5300150,5300150,Elementary and Secondary,Y,school:29103
 wa/schools/arlington,Arlington School District,school,wa/snohomish-county,35321,2025,48.223765,-122.056992,http://www.asd.wednet.edu/,183426,5300240,5300240,Elementary and Secondary,Y,school:31016
 wa/schools/ashe-prep-charter,Ashe Prep Charter School,school,wa/king-county,,,,,,,,,Charter school,,school:17915
@@ -2421,7 +2421,7 @@ wa/schools/bickleton,Bickleton School District,school,wa/klickitat-county|wa/yak
 wa/schools/blaine,Blaine School District,school,wa/whatcom-county,19532,2025,48.980788,-123.029704,http://www.blaine.wednet.edu/,114872,5300570,5300570,Elementary and Secondary,Y,school:37503
 wa/schools/boistfort,Boistfort School District,school,wa/lewis-county,1171,2025,46.515562,-123.150751,http://boistfortschool.org,119032,5300630,5300630,Elementary Only,Y,school:21234
 wa/schools/bremerton,Bremerton School District,school,wa/kitsap-county,51366,2025,47.57652,-122.651141,http://WWW.BREMERTONSCHOOLS.ORG,211107,5300660,5300660,Elementary and Secondary,Y,school:18100
-wa/schools/brewster,Brewster School District,school,wa/douglas-county|wa/okanogan-county,4787,2025,48.144746,-119.777659,http://www.brewster.wednet.edu/,183416,5300690,5300690,Elementary and Secondary,Y,school:24111
+wa/schools/brewster,Brewster School District,school,wa/okanogan-county|wa/douglas-county,4787,2025,48.144746,-119.777659,http://www.brewster.wednet.edu/,183416,5300690,5300690,Elementary and Secondary,Y,school:24111
 wa/schools/bridgeport,Bridgeport School District,school,wa/douglas-county|wa/okanogan-county,3699,2025,47.97388,-119.528384,http://WWW.BRIDGEPORT.WEDNET.EDU,114849,5300720,5300720,Elementary and Secondary,Y,school:09075
 wa/schools/brinnon,Brinnon School District,school,wa/jefferson-county,1381,2025,47.65886,-123.252253,https://WWW.BSD46.ORG/,183392,5300750,5300750,Elementary Only,Y,school:16046
 wa/schools/burlington-edison,Burlington-Edison School District,school,wa/skagit-county,23274,2025,48.559836,-122.429705,http://www.be.wednet.edu/,119045,5300780,5300780,Elementary and Secondary,Y,school:29100
@@ -2451,7 +2451,7 @@ wa/schools/colton,Colton School District,school,wa/whitman-county,1196,2025,46.5
 wa/schools/columbia-stevens,Columbia (Stevens) School District,school,wa/stevens-county,1387,2025,48.046632,-118.176971,http://www.columbia206.k12.wa.us/,183437,5301560,5301560,Elementary and Secondary,Y,school:33206
 wa/schools/columbia-walla-walla,Columbia (Walla Walla) School District,school,wa/walla-walla-county,4016,2025,46.184861,-118.875378,http://WWW.CSD400.ORG,211127,5301590,5301590,Elementary and Secondary,Y,school:36400
 wa/schools/colville,Colville School District,school,wa/stevens-county,13051,2025,48.566262,-117.771928,http://COLSD.ORG,119051,5301630,5301630,Elementary and Secondary,Y,school:33115
-wa/schools/concrete,Concrete School District,school,wa/skagit-county|wa/whatcom-county,5334,2025,48.645928,-121.291777,http://www.concrete.k12.wa.us/,202803,5301660,5301660,Elementary and Secondary,Y,school:29011
+wa/schools/concrete,Concrete School District,school,wa/whatcom-county|wa/skagit-county,5334,2025,48.645928,-121.291777,http://www.concrete.k12.wa.us/,202803,5301660,5301660,Elementary and Secondary,Y,school:29011
 wa/schools/conway,Conway School District,school,wa/skagit-county,3328,2025,48.330799,-122.349199,http://www.conway.k12.wa.us/,211118,5301680,5301680,Elementary Only,Y,school:29317
 wa/schools/cosmopolis,Cosmopolis School District,school,wa/grays-harbor-county,2046,2025,46.858552,-123.724383,http://www.cosmopolisschool.com,119016,5301710,5301710,Elementary Only,Y,school:14099
 wa/schools/coulee-hartline,Coulee-Hartline School District,school,wa/douglas-county|wa/grant-county,1622,2025,47.655174,-119.319461,http://WWW.ACHSD.ORG,212180,5303440,5303440,Elementary and Secondary,Y,school:13151
@@ -2461,31 +2461,31 @@ wa/schools/creston,Creston School District,school,wa/lincoln-county,1410,2025,47
 wa/schools/curlew,Curlew School District,school,wa/ferry-county|wa/okanogan-county,1413,2025,48.894767,-118.630363,,203833,5301890,5301890,Elementary and Secondary,Y,school:10050
 wa/schools/cusick,Cusick School District,school,wa/pend-oreille-county,2081,2025,48.429375,-117.307892,,119040,5301920,5301920,Elementary and Secondary,Y,school:26059
 wa/schools/damman,Damman School District,school,wa/kittitas-county,813,2025,46.902798,-120.58547,,183401,5301950,5301950,Elementary Only,Y,school:19007
-wa/schools/darrington,Darrington School District,school,wa/skagit-county|wa/snohomish-county,3586,2025,48.247851,-121.41817,http://www.dsd.k12.wa.us/,114863,5301980,5301980,Elementary and Secondary,Y,school:31330
+wa/schools/darrington,Darrington School District,school,wa/snohomish-county|wa/skagit-county,3586,2025,48.247851,-121.41817,http://www.dsd.k12.wa.us/,114863,5301980,5301980,Elementary and Secondary,Y,school:31330
 wa/schools/davenport,Davenport School District,school,wa/lincoln-county,3307,2025,47.711708,-118.168472,http://www.davenport.wednet.edu/,211108,5302010,5302010,Elementary and Secondary,Y,school:22207
 wa/schools/dayton,Dayton School District,school,wa/columbia-county,3849,2025,46.251095,-117.853071,http://WWW.DAYTON.WEDNET.EDU,119010,5302040,5302040,Elementary and Secondary,Y,school:07002
-wa/schools/deer-park,Deer Park School District,school,wa/pend-oreille-county|wa/spokane-county|wa/stevens-county,12939,2025,47.987453,-117.516256,http://WWW.DPSD.ORG,203854,5302070,5302070,Elementary and Secondary,Y,school:32414
+wa/schools/deer-park,Deer Park School District,school,wa/spokane-county|wa/pend-oreille-county|wa/stevens-county,12939,2025,47.987453,-117.516256,http://WWW.DPSD.ORG,203854,5302070,5302070,Elementary and Secondary,Y,school:32414
 wa/schools/dieringer,Dieringer School District,school,wa/pierce-county,10949,2025,47.235755,-122.156446,http://www.dieringer.wednet.edu/,119041,5302130,5302130,Elementary Only,Y,school:27343
 wa/schools/dixie,Dixie School District,school,wa/walla-walla-county,544,2025,46.124289,-118.121567,,119059,5302160,5302160,Elementary Only,Y,school:36101
 wa/schools/east-valley-school-district-spokane,East Valley School District (Spokane),school,wa/spokane-county,29980,2025,47.757211,-117.129338,http://www.evsd.org/,211122,5302280,5302280,Elementary and Secondary,Y,school:32361
 wa/schools/east-valley-school-district-yakima,East Valley School District (Yakima),school,wa/yakima-county,18641,2025,46.553366,-120.221068,https://WWW.EVSD90.ORG/,203859,5305370,5305370,Elementary and Secondary,Y,school:39090
 wa/schools/eastmont,Eastmont School District,school,wa/douglas-county,36876,2025,47.447506,-120.174459,http://WWW.EASTMONT206.COM,203832,5302310,5302310,Elementary and Secondary,Y,school:09206
 wa/schools/easton,Easton School District,school,wa/kittitas-county,1273,2025,47.439061,-121.275047,https://www.easton.wednet.edu/,119027,5302340,5302340,Elementary and Secondary,Y,school:19028
-wa/schools/eatonville,Eatonville School District,school,wa/lewis-county|wa/pierce-county,13199,2025,46.911351,-122.143413,http://CRUISER.EATONVILLE.WEDNET.EDU,211114,5302370,5302370,Elementary and Secondary,Y,school:27404
+wa/schools/eatonville,Eatonville School District,school,wa/pierce-county|wa/lewis-county,13199,2025,46.911351,-122.143413,http://CRUISER.EATONVILLE.WEDNET.EDU,211114,5302370,5302370,Elementary and Secondary,Y,school:27404
 wa/schools/edmonds,Edmonds School District,school,wa/snohomish-county,186618,2025,47.815427,-122.331309,http://WWW.EDMONDS.WEDNET.EDU,183427,5302400,5302400,Elementary and Secondary,Y,school:31015
 wa/schools/ellensburg,Ellensburg School District,school,wa/kittitas-county,30772,2025,47.0376,-120.587501,http://wonders.eburg.wednet.edu/,119028,5302460,5302460,Elementary and Secondary,Y,school:19401
 wa/schools/elma,Elma School District,school,wa/grays-harbor-county|wa/mason-county,9497,2025,46.983184,-123.354947,http://www.elma.wednet.edu/,211099,5302490,5302490,Elementary and Secondary,Y,school:14068
-wa/schools/endicott,Endicott School District,school,wa/adams-county|wa/whitman-county,522,2025,46.964959,-117.752698,http://WWW.SJE.WEDNET.EDU,119062,5302520,5302520,Elementary and Secondary,Y,school:38308
+wa/schools/endicott,Endicott School District,school,wa/whitman-county|wa/adams-county,522,2025,46.964959,-117.752698,http://WWW.SJE.WEDNET.EDU,119062,5302520,5302520,Elementary and Secondary,Y,school:38308
 wa/schools/entiat,Entiat School District,school,wa/chelan-county,2606,2025,47.993652,-120.612495,http://www.entiatschools.org,183368,5302550,5302550,Elementary and Secondary,Y,school:04127
 wa/schools/enumclaw,Enumclaw School District,school,wa/king-county,28587,2025,47.23985,-121.683586,http://WWW.ENUMCLAW.WEDNET.EDU,203841,5300001,5300001,Elementary and Secondary,Y,school:17216
-wa/schools/ephrata,Ephrata School District,school,wa/douglas-county|wa/grant-county,13905,2025,47.309815,-119.555801,http://www.esd165.org,211098,5302610,5302610,Elementary and Secondary,Y,school:13165
+wa/schools/ephrata,Ephrata School District,school,wa/grant-county|wa/douglas-county,13905,2025,47.309815,-119.555801,http://www.esd165.org,211098,5302610,5302610,Elementary and Secondary,Y,school:13165
 wa/schools/evaline,Evaline School District,school,wa/lewis-county,931,2025,46.540075,-122.944843,https://WWW.EVALINESD.K12.WA.US/,119033,5302640,5302640,Elementary Only,Y,school:21036
 wa/schools/everett,Everett School District,school,wa/snohomish-county,155837,2025,47.944741,-122.211509,http://WWW.EVERETT.K12.WA.US,114864,5302670,5302670,Elementary and Secondary,Y,school:31002
 wa/schools/evergreen-school-district-clark,Evergreen School District (Clark),school,wa/clark-county,166226,2025,45.64749,-122.50801,http://WWW.EGREEN.WEDNET.EDU,187929,5302700,5302700,Elementary and Secondary,Y,school:06114
 wa/schools/evergreen-school-district-stevens,Evergreen School District (Stevens),school,wa/stevens-county,493,2025,48.336692,-118.124669,,211123,5302730,5302730,Elementary Only,Y,school:33205
 wa/schools/federal-way,Federal Way School District,school,wa/king-county,152133,2025,47.323579,-122.331885,http://WWW.FWSD.WEDNET.EDU,114853,5302820,5302820,Elementary and Secondary,Y,school:17210
 wa/schools/ferndale,Ferndale School District,school,wa/whatcom-county,37152,2025,48.813134,-122.670315,http://WWW.FERNDALE.WEDNET.EDU,203855,5302850,5302850,Elementary and Secondary,Y,school:37502
-wa/schools/fife,Fife Public Schools,school,wa/king-county|wa/pierce-county,24329,2025,47.248678,-122.335688,http://WWW.FIFESCHOOLS.COM,211115,5302880,5302880,Elementary and Secondary,Y,school:27417
+wa/schools/fife,Fife Public Schools,school,wa/pierce-county|wa/king-county,24329,2025,47.248678,-122.335688,http://WWW.FIFESCHOOLS.COM,211115,5302880,5302880,Elementary and Secondary,Y,school:27417
 wa/schools/finley,Finley School District,school,wa/benton-county,5336,2025,45.987914,-119.151544,http://www.finleysd.org/,114846,5302910,5302910,Elementary and Secondary,Y,school:03053
 wa/schools/first-place-charter,First Place Charter School,school,wa/king-county,,,,,,,,,Charter school,,school:17901
 wa/schools/franklin-pierce,Franklin Pierce School District,school,wa/pierce-county,58208,2025,47.152393,-122.399428,http://www.fp.k12.wa.us/,119042,5302940,5302940,Elementary and Secondary,Y,school:27402
@@ -2494,7 +2494,7 @@ wa/schools/garfield,Garfield School District,school,wa/whitman-county,799,2025,4
 wa/schools/glenwood,Glenwood School District,school,wa/klickitat-county,498,2025,45.975881,-121.274747,https://WWW.GLENWOODSD.ORG/,183404,5303030,5303030,Elementary and Secondary,Y,school:20401
 wa/schools/goldendale,Goldendale School District,school,wa/klickitat-county,8188,2025,45.884045,-120.765644,http://WWW.GOLDEN.WEDNET.EDU,188613,5303090,5303090,Elementary and Secondary,Y,school:20404
 wa/schools/grand-coulee-dam,Grand Coulee Dam School District,school,wa/douglas-county|wa/grant-county|wa/lincoln-county|wa/okanogan-county,4602,2025,48.01013,-119.136483,http://www.gcdsd.wednet.edu/,203835,5303130,5303130,Elementary and Secondary,Y,school:13301
-wa/schools/grandview,Grandview School District,school,wa/benton-county|wa/yakima-county,15409,2025,46.26135,-119.918768,http://WWW.GSD200.ORG,202805,5303150,5303150,Elementary and Secondary,Y,school:39200
+wa/schools/grandview,Grandview School District,school,wa/yakima-county|wa/benton-county,15409,2025,46.26135,-119.918768,http://WWW.GSD200.ORG,202805,5303150,5303150,Elementary and Secondary,Y,school:39200
 wa/schools/granger,Granger School District,school,wa/yakima-county,6293,2025,46.199995,-120.227413,https://WWW.GSD.WEDNET.EDU/,188618,5303180,5303180,Elementary and Secondary,Y,school:39204
 wa/schools/granite-falls,Granite Falls School District,school,wa/snohomish-county,16830,2025,48.054958,-121.565614,http://WWW.GFALLS.WEDNET.EDU,213095,5303210,5303210,Elementary and Secondary,Y,school:31332
 wa/schools/grapeview,Grapeview School District,school,wa/mason-county,3053,2025,47.329217,-122.892591,https://WWW.GSD54.ORG/,183415,5303240,5303240,Elementary Only,Y,school:23054
@@ -2528,17 +2528,17 @@ wa/schools/kittitas,Kittitas School District,school,wa/kittitas-county,4573,2025
 wa/schools/klickitat,Klickitat School District,school,wa/klickitat-county,608,2025,45.846746,-121.135385,http://WWW.KLICKITAT.WEDNET.EDU,114855,5304080,5304080,Elementary and Secondary,Y,school:20402
 wa/schools/la-center,La Center School District,school,wa/clark-county,10159,2025,45.878809,-122.640402,http://WWW.LCSD.K12.WA.US,136361,5304170,5304170,Elementary and Secondary,Y,school:06101
 wa/schools/la-conner,La Conner School District,school,wa/skagit-county,5272,2025,48.406025,-122.512147,http://lcsd.wednet.edu/index.htm,114861,5304110,5304110,Elementary and Secondary,Y,school:29311
-wa/schools/lacrosse,LaCrosse School District,school,wa/adams-county|wa/whitman-county,636,2025,46.732637,-117.94832,http://www.lax.wednet.edu/,114874,5304150,5304150,Elementary and Secondary,Y,school:38126
+wa/schools/lacrosse,LaCrosse School District,school,wa/whitman-county|wa/adams-county,636,2025,46.732637,-117.94832,http://www.lax.wednet.edu/,114874,5304150,5304150,Elementary and Secondary,Y,school:38126
 wa/schools/lake-chelan,Lake Chelan School District,school,wa/chelan-county|wa/douglas-county|wa/okanogan-county,8298,2025,47.975641,-120.311076,http://www.chelanschools.org/,114847,5301200,5301200,Elementary and Secondary,Y,school:04129
 wa/schools/lake-quinault,Lake Quinault School District,school,wa/grays-harbor-county,1062,2025,47.393725,-123.83236,http://www.quinault.k12.wa.us/,194416,5307050,5307050,Elementary and Secondary,Y,school:14097
 wa/schools/lake-stevens,Lake Stevens School District,school,wa/snohomish-county,53063,2025,48.020184,-122.080456,http://WWW.LKSTEVENS.WEDNET.EDU,213223,5304200,5304200,Elementary and Secondary,Y,school:31004
 wa/schools/lake-washington,Lake Washington School District,school,wa/king-county,221935,2025,47.677924,-122.115336,http://www.lwsd.org/,119020,5304230,5304230,Elementary and Secondary,Y,school:17414
 wa/schools/lakewood,Lakewood School District,school,wa/snohomish-county,17645,2025,48.148784,-122.245887,http://www.lwsd.wednet.edu/,183428,5304260,5304260,Elementary and Secondary,Y,school:31306
-wa/schools/lamont,Lamont School District,school,wa/adams-county|wa/whitman-county,173,2025,47.129332,-117.908722,,119063,5304290,5304290,Elementary Only,Y,school:38264
+wa/schools/lamont,Lamont School District,school,wa/whitman-county|wa/adams-county,173,2025,47.129332,-117.908722,,119063,5304290,5304290,Elementary Only,Y,school:38264
 wa/schools/liberty,Liberty School District,school,wa/spokane-county,5166,2025,47.378249,-117.286652,,114866,5304380,5304380,Elementary and Secondary,Y,school:32362
 wa/schools/lind,Lind School District,school,wa/adams-county,1320,2025,46.924573,-118.67802,http://WWW.LIND.K12.WA.US,183361,5304410,5304410,Elementary and Secondary,Y,school:01158
 wa/schools/longview,Longview Public Schools,school,wa/cowlitz-county,48472,2025,46.235637,-123.091395,http://WWW.LONGVIEW.K12.WA.US,202794,5304470,5304470,Elementary and Secondary,Y,school:08122
-wa/schools/loon-lake,Loon Lake School District,school,wa/pend-oreille-county|wa/stevens-county,2070,2025,48.070402,-117.625702,https://WWW.LOONLAKESCHOOL.ORG/,114869,5304500,5304500,Elementary Only,Y,school:33183
+wa/schools/loon-lake,Loon Lake School District,school,wa/stevens-county|wa/pend-oreille-county,2070,2025,48.070402,-117.625702,https://WWW.LOONLAKESCHOOL.ORG/,114869,5304500,5304500,Elementary Only,Y,school:33183
 wa/schools/lopez,Lopez School District,school,wa/san-juan-county,2989,2025,48.457892,-122.851161,http://WWW.LOPEZISLANDSCHOOL.ORG,183422,5304530,5304530,Elementary and Secondary,Y,school:28144
 wa/schools/lumen,Lumen High School,school,wa/spokane-county,,,,,http://www.lumenhighschool.org/,,,5300350,Charter school,Y,school:32903
 wa/schools/lummi-nation,Lummi Nation School,school,wa/whatcom-county,,,,,,,,,Tribal compact school,,school:37903
@@ -2547,7 +2547,7 @@ wa/schools/lynden,Lynden School District,school,wa/whatcom-county,23309,2025,48.
 wa/schools/mabton,Mabton School District,school,wa/yakima-county,3139,2025,46.143195,-120.000169,http://WWW.MABTON.WEDNET.EDU,211132,5304650,5304650,Elementary and Secondary,Y,school:39120
 wa/schools/mansfield,Mansfield School District,school,wa/douglas-county,593,2025,47.82378,-119.653412,,183381,5304710,5304710,Elementary and Secondary,Y,school:09207
 wa/schools/manson,Manson School District,school,wa/chelan-county,3904,2025,48.075804,-120.289897,http://WWW.MANSON.ORG,202793,5304740,5304740,Elementary and Secondary,Y,school:04019
-wa/schools/mary-m-knight,Mary M. Knight School District,school,wa/grays-harbor-county|wa/mason-county,1675,2025,47.212027,-123.444496,http://mary.wa.schoolwebpages.com/,119037,5304800,5304800,Elementary and Secondary,Y,school:23311
+wa/schools/mary-m-knight,Mary M. Knight School District,school,wa/mason-county|wa/grays-harbor-county,1675,2025,47.212027,-123.444496,http://mary.wa.schoolwebpages.com/,119037,5304800,5304800,Elementary and Secondary,Y,school:23311
 wa/schools/mary-walker,Mary Walker School District,school,wa/stevens-county,3886,2025,48.016738,-117.816079,http://www.marywalker.org,211124,5304830,5304830,Elementary and Secondary,Y,school:33207
 wa/schools/marysville,Marysville School District,school,wa/snohomish-county,79872,2025,48.075453,-122.215929,http://www.msvl.k12.wa.us/,183429,5304860,5304860,Elementary and Secondary,Y,school:31025
 wa/schools/mccleary,McCleary School District,school,wa/grays-harbor-county|wa/mason-county,3629,2025,47.05278,-123.254801,http://www.mccleary.wednet.edu/,188610,5304890,5304890,Elementary Only,Y,school:14065
@@ -2564,22 +2564,22 @@ wa/schools/moses-lake,Moses Lake School District,school,wa/grant-county,49315,20
 wa/schools/mossyrock,Mossyrock School District,school,wa/lewis-county,4693,2025,46.478197,-122.408342,http://www.mossyrock.k12.wa.us/,203843,5305250,5305250,Elementary and Secondary,Y,school:21206
 wa/schools/mount-adams,Mount Adams School District,school,wa/yakima-county,4400,2025,46.249901,-121.005394,http://WWW.MASD209.ORG,211619,5305280,5305280,Elementary and Secondary,Y,school:39209
 wa/schools/mount-baker,Mount Baker School District,school,wa/whatcom-county,15984,2025,48.846258,-121.983881,http://WWW.MTBAKER.WEDNET.EDU,211129,5305310,5305310,Elementary and Secondary,Y,school:37507
-wa/schools/mount-pleasant,Mount Pleasant School District,school,wa/clark-county|wa/skamania-county,350,2025,45.569663,-122.233999,http://WWW.MTPLEASANTSCHOOL.ORG,202804,5305340,5305340,Elementary Only,Y,school:30029
+wa/schools/mount-pleasant,Mount Pleasant School District,school,wa/skamania-county|wa/clark-county,350,2025,45.569663,-122.233999,http://WWW.MTPLEASANTSCHOOL.ORG,202804,5305340,5305340,Elementary Only,Y,school:30029
 wa/schools/mount-vernon,Mount Vernon School District,school,wa/skagit-county,41131,2025,48.418023,-122.359106,http://WWW.MOUNTVERNONSCHOOLS.ORG,183424,5305400,5305400,Elementary and Secondary,Y,school:29320
 wa/schools/muckleshoot-tribal,Muckleshoot Tribal School,school,wa/king-county,,,,,,,,,Tribal compact school,,school:17903
 wa/schools/mukilteo,Mukilteo School District,school,wa/snohomish-county,113973,2025,47.933536,-122.301775,http://WWW.MUKILTEO.WEDNET.EDU,136366,5305430,5305430,Elementary and Secondary,Y,school:31006
-wa/schools/naches-valley,Naches Valley School District,school,wa/kittitas-county|wa/yakima-county,8851,2025,46.792772,-121.226151,http://WWW.NACHES.WEDNET.EDU,119065,5305460,5305460,Elementary and Secondary,Y,school:39003
+wa/schools/naches-valley,Naches Valley School District,school,wa/yakima-county|wa/kittitas-county,8851,2025,46.792772,-121.226151,http://WWW.NACHES.WEDNET.EDU,119065,5305460,5305460,Elementary and Secondary,Y,school:39003
 wa/schools/napavine,Napavine School District,school,wa/lewis-county,4895,2025,46.561381,-122.878588,http://www.napa.k12.wa.us/,183410,5305490,5305490,Elementary and Secondary,Y,school:21014
 wa/schools/naselle-grays-river-valley,Naselle-Grays River Valley School District,school,wa/pacific-county|wa/wahkiakum-county,2423,2025,46.385629,-123.685961,http://www.naselle.wednet.edu/,114859,5305520,5305520,Elementary and Secondary,Y,school:25155
 wa/schools/nespelem,Nespelem School District,school,wa/okanogan-county,1370,2025,48.277186,-118.998544,https://NSDEAGLES.ORG/,211111,5305550,5305550,Elementary Only,Y,school:24014
 wa/schools/newport,Newport School District,school,wa/pend-oreille-county|wa/spokane-county,9214,2025,48.217591,-117.154816,,202802,5305610,5305610,Elementary and Secondary,Y,school:26056
-wa/schools/nine-mile-falls,Nine Mile Falls School District,school,wa/spokane-county|wa/stevens-county,9715,2025,47.840583,-117.626799,http://www.9mile.org/,211121,5305640,5305640,Elementary and Secondary,Y,school:32325
+wa/schools/nine-mile-falls,Nine Mile Falls School District,school,wa/stevens-county|wa/spokane-county,9715,2025,47.840583,-117.626799,http://www.9mile.org/,211121,5305640,5305640,Elementary and Secondary,Y,school:32325
 wa/schools/nooksack-valley,Nooksack Valley School District,school,wa/whatcom-county,11682,2025,48.92052,-121.55629,http://WWW.NOOKSACKSCHOOLS.ORG,203856,5305670,5305670,Elementary and Secondary,Y,school:37506
 wa/schools/north-beach,North Beach School District,school,wa/grays-harbor-county,8805,2025,47.105431,-124.164498,http://users.techline.com/nbeachhs/,114852,5305700,5305700,Elementary and Secondary,Y,school:14064
-wa/schools/north-franklin,North Franklin School District,school,wa/adams-county|wa/franklin-county,11405,2025,46.615386,-118.965812,http://WWW.NFSD.K12.WA.US,183386,5305730,5305730,Elementary and Secondary,Y,school:11051
+wa/schools/north-franklin,North Franklin School District,school,wa/franklin-county|wa/adams-county,11405,2025,46.615386,-118.965812,http://WWW.NFSD.K12.WA.US,183386,5305730,5305730,Elementary and Secondary,Y,school:11051
 wa/schools/north-kitsap,North Kitsap School District,school,wa/kitsap-county,52171,2025,47.807082,-122.570439,http://WWW.NKSD.WEDNET.EDU,119025,5305760,5305760,Elementary and Secondary,Y,school:18400
-wa/schools/north-mason,North Mason School District,school,wa/kitsap-county|wa/mason-county,17572,2025,47.432683,-122.942091,http://WWW.NMSD.WEDNET.EDU,211109,5305790,5305790,Elementary and Secondary,Y,school:23403
-wa/schools/north-river,North River School District,school,wa/grays-harbor-county|wa/pacific-county,301,2025,46.783016,-123.520035,,119039,5305820,5305820,Elementary and Secondary,Y,school:25200
+wa/schools/north-mason,North Mason School District,school,wa/mason-county|wa/kitsap-county,17572,2025,47.432683,-122.942091,http://WWW.NMSD.WEDNET.EDU,211109,5305790,5305790,Elementary and Secondary,Y,school:23403
+wa/schools/north-river,North River School District,school,wa/pacific-county|wa/grays-harbor-county,301,2025,46.783016,-123.520035,,119039,5305820,5305820,Elementary and Secondary,Y,school:25200
 wa/schools/north-thurston,North Thurston Public Schools,school,wa/thurston-county,115457,2025,47.069182,-122.776012,http://WWW.NTHURSTON.K12.WA.US,211125,5305850,5305850,Elementary and Secondary,Y,school:34003
 wa/schools/northport,Northport School District,school,wa/stevens-county,1674,2025,48.872816,-117.756617,http://WWW.NORTHPORTSCHOOLS.ORG,183438,5305880,5305880,Elementary and Secondary,Y,school:33211
 wa/schools/northshore,Northshore School District,school,wa/king-county|wa/snohomish-county,157151,2025,47.772564,-122.157217,http://WWW.NSD.ORG,211103,5305910,5305910,Elementary and Secondary,Y,school:17417
@@ -2588,7 +2588,7 @@ wa/schools/oakesdale,Oakesdale School District,school,wa/whitman-county,820,2025
 wa/schools/oakville,Oakville School District,school,wa/grays-harbor-county|wa/lewis-county,2687,2025,46.840645,-123.334205,https://WWW.OAKVILLESCHOOLS.ORG/,114851,5306000,5306000,Elementary and Secondary,Y,school:14400
 wa/schools/ocean-beach,Ocean Beach School District,school,wa/pacific-county,12441,2025,46.438527,-124.023266,http://WWW.OCEAN.K12.WA.US,183418,5306060,5306060,Elementary and Secondary,Y,school:25101
 wa/schools/ocosta,Ocosta School District,school,wa/grays-harbor-county|wa/pacific-county,7901,2025,46.82524,-123.998691,http://www.ocosta.k12.wa.us/,203838,5306090,5306090,Elementary and Secondary,Y,school:14172
-wa/schools/odessa,Odessa School District,school,wa/adams-county|wa/grant-county|wa/lincoln-county,1787,2025,47.351736,-118.719078,,203845,5306120,5306120,Elementary and Secondary,Y,school:22105
+wa/schools/odessa,Odessa School District,school,wa/lincoln-county|wa/adams-county|wa/grant-county,1787,2025,47.351736,-118.719078,,203845,5306120,5306120,Elementary and Secondary,Y,school:22105
 wa/schools/okanogan,Okanogan School District,school,wa/okanogan-county,5797,2025,48.280752,-119.547007,http://WWW.OKSD.WEDNET.EDU,203847,5306150,5306150,Elementary and Secondary,Y,school:24105
 wa/schools/olympia,Olympia School District,school,wa/thurston-county,73341,2025,47.067656,-122.982505,http://kids.osd.wednet.edu/,119056,5306180,5306180,Elementary and Secondary,Y,school:34111
 wa/schools/omak,Omak School District,school,wa/okanogan-county,11271,2025,48.482998,-119.516055,http://www.omaksd.wednet.edu/,114858,5306220,5306220,Elementary and Secondary,Y,school:24019
@@ -2605,16 +2605,16 @@ wa/schools/palisades,Palisades School District,school,wa/douglas-county,280,2025
 wa/schools/palouse,Palouse School District,school,wa/whitman-county,1412,2025,46.892214,-117.1156,http://WWW.GARPAL.WEDNET.EDU,136367,5306540,5306540,Elementary and Secondary,Y,school:38301
 wa/schools/paschal-sherman-tribal,Paschal Sherman Tribal School,school,wa/okanogan-county,,,,,,,,,Tribal compact school,,school:24915
 wa/schools/pasco,Pasco School District,school,wa/franklin-county,90377,2025,46.33338,-119.071768,http://www.pasco.wednet.edu/psd/,213276,5306570,5306570,Elementary and Secondary,Y,school:11001
-wa/schools/pateros,Pateros School District,school,wa/chelan-county|wa/okanogan-county,1600,2025,48.120316,-120.066309,,211112,5306600,5306600,Elementary and Secondary,Y,school:24122
+wa/schools/pateros,Pateros School District,school,wa/okanogan-county|wa/chelan-county,1600,2025,48.120316,-120.066309,,211112,5306600,5306600,Elementary and Secondary,Y,school:24122
 wa/schools/paterson,Paterson School District,school,wa/benton-county,406,2025,45.971849,-119.622848,,114844,5306630,5306630,Elementary Only,Y,school:03050
 wa/schools/pe-ell,Pe Ell School District,school,wa/lewis-county|wa/pacific-county,1855,2025,46.556595,-123.293853,http://WWW.PEELL.WEDNET.EDU,119034,5306660,5306660,Elementary and Secondary,Y,school:21301
 wa/schools/peninsula,Peninsula School District,school,wa/pierce-county,72169,2025,47.291496,-122.689396,http://www.peninsula.wednet.edu/,114860,5306690,5306690,Elementary and Secondary,Y,school:27401
 wa/schools/pinnacles-prep-charter,Pinnacles Prep Charter School,school,wa/chelan-county,,,,,http://www.pinnaclesprep.org,,,5300352,Charter school,Y,school:04901
 wa/schools/pioneer,Pioneer School District,school,wa/mason-county,12099,2025,47.250939,-122.948824,http://www.psd402.org/,114857,5306750,5306750,Elementary Only,Y,school:23402
-wa/schools/pomeroy,Pomeroy School District,school,wa/columbia-county|wa/garfield-county,2375,2025,46.4408,-117.550342,http://WWW.PSD.WEDNET.EDU,203834,5306780,5306780,Elementary and Secondary,Y,school:12110
+wa/schools/pomeroy,Pomeroy School District,school,wa/garfield-county|wa/columbia-county,2375,2025,46.4408,-117.550342,http://WWW.PSD.WEDNET.EDU,203834,5306780,5306780,Elementary and Secondary,Y,school:12110
 wa/schools/port-angeles,Port Angeles School District,school,wa/clallam-county,32305,2025,48.048472,-123.486134,http://www.pasd.wednet.edu/,183371,5306820,5306820,Elementary and Secondary,Y,school:05121
 wa/schools/port-townsend,Port Townsend School District,school,wa/jefferson-county,16465,2025,48.124303,-122.84764,http://WWW.PTSD.WEDNET.EDU,202797,5306840,5306840,Elementary and Secondary,Y,school:16050
-wa/schools/prescott,Prescott School District,school,wa/columbia-county|wa/walla-walla-county,1662,2025,46.402889,-118.435437,,187934,5306870,5306870,Elementary and Secondary,Y,school:36402
+wa/schools/prescott,Prescott School District,school,wa/walla-walla-county|wa/columbia-county,1662,2025,46.402889,-118.435437,,187934,5306870,5306870,Elementary and Secondary,Y,school:36402
 wa/schools/pride-prep,PRIDE Prep School,school,wa/spokane-county,,,,,http://innovationspokane.org,,,5300339,Charter school,Y,school:32907
 wa/schools/prosser,Prosser School District,school,wa/benton-county|wa/klickitat-county,14254,2025,46.214851,-119.739024,http://WWW.PROSSERSCHOOLS.ORG,183365,5306900,5306900,Elementary and Secondary,Y,school:03116
 wa/schools/pullman,Pullman School District,school,wa/whitman-county,35376,2025,46.715876,-117.20788,http://WWW.PSD267.WEDNET.EDU,183446,5306930,5306930,Elementary and Secondary,Y,school:38267
@@ -2624,7 +2624,7 @@ wa/schools/queets-clearwater,Queets-Clearwater School District,school,wa/jeffers
 wa/schools/quilcene,Quilcene School District,school,wa/jefferson-county,1965,2025,47.79152,-123.313395,http://WWW.QUILCENE.WEDNET.EDU,211102,5306990,5306990,Elementary and Secondary,Y,school:16048
 wa/schools/quileute-tribal,Quileute Tribal School,school,wa/clallam-county,,,,,,,,,Tribal compact school,,school:05903
 wa/schools/quillayute-valley,Quillayute Valley School District,school,wa/clallam-county|wa/jefferson-county,6695,2025,47.941603,-124.343864,https://www.qvschools.org/,183372,5307020,5307020,Elementary and Secondary,Y,school:05402
-wa/schools/quincy,Quincy School District,school,wa/douglas-county|wa/grant-county,14450,2025,47.183284,-119.842725,https://WWW.QSD.WEDNET.EDU/,203836,5307080,5307080,Elementary and Secondary,Y,school:13144
+wa/schools/quincy,Quincy School District,school,wa/grant-county|wa/douglas-county,14450,2025,47.183284,-119.842725,https://WWW.QSD.WEDNET.EDU/,203836,5307080,5307080,Elementary and Secondary,Y,school:13144
 wa/schools/rainier,Rainier School District,school,wa/thurston-county,5986,2025,46.863423,-122.69964,http://WWW.RAINIER.WEDNET.EDU,114870,5307110,5307110,Elementary and Secondary,Y,school:34307
 wa/schools/rainier-prep-charter,Rainier Prep Charter School,school,wa/king-county,,,,,http://www.rainierprep.org,,,5300335,Charter school,Y,school:17908
 wa/schools/rainier-valley-leadership-academy,Rainier Valley Leadership Academy,school,wa/king-county,,,,,http://myrvla.org,,,5300342,Charter school,Y,school:17910
@@ -2635,18 +2635,18 @@ wa/schools/republic,Republic School District,school,wa/ferry-county|wa/okanogan-
 wa/schools/richland,Richland School District,school,wa/benton-county,83953,2025,46.509652,-119.490866,http://WWW.RSD.EDU,114845,5307320,5307320,Elementary and Secondary,Y,school:03400
 wa/schools/ridgefield,Ridgefield School District,school,wa/clark-county,22592,2025,45.799015,-122.714605,http://WWW.RIDGE.K12.WA.US/RHS,119009,5307350,5307350,Elementary and Secondary,Y,school:06122
 wa/schools/ritzville,Ritzville School District,school,wa/adams-county|wa/lincoln-county,2476,2025,47.121085,-118.373469,http://LRSCHOOLS.ORG,114842,5307380,5307380,Elementary and Secondary,Y,school:01160
-wa/schools/riverside,Riverside School District,school,wa/pend-oreille-county|wa/spokane-county,12509,2025,47.97107,-117.271901,http://WWW.RIVERSIDESD.ORG,119049,5307440,5307440,Elementary and Secondary,Y,school:32416
+wa/schools/riverside,Riverside School District,school,wa/spokane-county|wa/pend-oreille-county,12509,2025,47.97107,-117.271901,http://WWW.RIVERSIDESD.ORG,119049,5307440,5307440,Elementary and Secondary,Y,school:32416
 wa/schools/riverview,Riverview School District,school,wa/king-county,22395,2025,47.713513,-121.832081,http://www.riverview.wednet.edu/,183395,5304560,5304560,Elementary and Secondary,Y,school:17407
-wa/schools/rochester,Rochester School District,school,wa/grays-harbor-county|wa/lewis-county|wa/thurston-county,15653,2025,46.818658,-123.101926,http://www.rochester.wednet.edu/,211126,5307470,5307470,Elementary and Secondary,Y,school:34401
+wa/schools/rochester,Rochester School District,school,wa/thurston-county|wa/grays-harbor-county|wa/lewis-county,15653,2025,46.818658,-123.101926,http://www.rochester.wednet.edu/,211126,5307470,5307470,Elementary and Secondary,Y,school:34401
 wa/schools/roosevelt,Roosevelt School District,school,wa/klickitat-county,217,2025,45.766501,-120.304718,https://WWW.ROOSEVELTSCHOOLDISTRICT.NET/,119030,5307530,5307530,Elementary Only,Y,school:20403
 wa/schools/rooted-school-washington,Rooted School Washington,school,wa/clark-county,,,,,http://www.rootedschoolvancouver.org/,,,5310171,Charter school,Y,school:06901
-wa/schools/rosalia,Rosalia School District,school,wa/spokane-county|wa/whitman-county,1160,2025,47.190337,-117.386235,http://WWW.ROSALIA.WEDNET.EDU,119064,5307560,5307560,Elementary and Secondary,Y,school:38320
+wa/schools/rosalia,Rosalia School District,school,wa/whitman-county|wa/spokane-county,1160,2025,47.190337,-117.386235,http://WWW.ROSALIA.WEDNET.EDU,119064,5307560,5307560,Elementary and Secondary,Y,school:38320
 wa/schools/royal,Royal School District,school,wa/grant-county,7390,2025,46.898126,-119.636155,http://www.royal.wednet.edu/,183387,5307620,5307620,Elementary and Secondary,Y,school:13160
 wa/schools/san-juan-island,San Juan Island School District,school,wa/san-juan-county,9015,2025,48.50719,-123.103769,http://www.sjisd.wednet.edu/,211117,5307650,5307650,Elementary and Secondary,Y,school:28149
 wa/schools/satsop,Satsop School District,school,wa/grays-harbor-county,634,2025,47.022858,-123.483009,http://WWW.SATSOPSCHOOL.ORG/,211100,5307680,5307680,Elementary Only,Y,school:14104
 wa/schools/seattle,Seattle Public Schools,school,wa/king-county,762234,2025,47.619335,-122.351538,http://www.seattleschools.org/,183396,5307710,5307710,Elementary and Secondary,Y,school:17001
 wa/schools/sedro-woolley,Sedro-Woolley School District,school,wa/skagit-county|wa/whatcom-county,31029,2025,48.497677,-122.083987,http://WWW.SWSD.K12.WA.US,211480,5307740,5307740,Elementary and Secondary,Y,school:29101
-wa/schools/selah,Selah School District,school,wa/kittitas-county|wa/yakima-county,20419,2025,46.68478,-120.275331,http://WWW.SELAH.K12.WA.US,183448,5307770,5307770,Elementary and Secondary,Y,school:39119
+wa/schools/selah,Selah School District,school,wa/yakima-county|wa/kittitas-county,20419,2025,46.68478,-120.275331,http://WWW.SELAH.K12.WA.US,183448,5307770,5307770,Elementary and Secondary,Y,school:39119
 wa/schools/selkirk,Selkirk School District,school,wa/pend-oreille-county,2385,2025,48.77587,-117.346457,http://www.selkirk.k12.wa.us/,183419,5307800,5307800,Elementary and Secondary,Y,school:26070
 wa/schools/sequim,Sequim School District,school,wa/clallam-county|wa/jefferson-county,33718,2025,48.09236,-123.11042,http://SEQUIMSCHOOLS.WEDNET.EDU,188608,5307830,5307830,Elementary and Secondary,Y,school:05323
 wa/schools/shaw-island,Shaw Island School District,school,wa/san-juan-county,264,2025,48.568814,-122.957539,https://WWW.SHAWISLANDSCHOOL.ORG/,203852,5307860,5307860,Elementary Only,Y,school:28010
@@ -2664,8 +2664,8 @@ wa/schools/south-whidbey,South Whidbey School District,school,wa/island-county,1
 wa/schools/southside,Southside School District,school,wa/mason-county,2494,2025,47.191382,-123.043932,http://www.southside.k12.wa.us/,188615,5308220,5308220,Elementary Only,Y,school:23042
 wa/schools/spokane,Spokane Public Schools,school,wa/spokane-county,248898,2025,47.66299,-117.399655,http://WWW.SPOKANESCHOOLS.ORG,114867,5308250,5308250,Elementary and Secondary,Y,school:32081
 wa/schools/spokane-international-academy,Spokane International Academy,school,wa/spokane-county,,,,,http://www.spokaneintlacademy.org,,,5300337,Charter school,Y,school:32901
-wa/schools/sprague,Sprague School District,school,wa/adams-county|wa/lincoln-county,782,2025,47.327317,-118.033606,http://www.spraguelamont.org,183414,5308280,5308280,Elementary and Secondary,Y,school:22008
-wa/schools/st-john,St. John School District,school,wa/spokane-county|wa/whitman-county,1139,2025,47.121244,-117.609115,http://WWW.SJE.WEDNET.EDU,211131,5308310,5308310,Elementary and Secondary,Y,school:38322
+wa/schools/sprague,Sprague School District,school,wa/lincoln-county|wa/adams-county,782,2025,47.327317,-118.033606,http://www.spraguelamont.org,183414,5308280,5308280,Elementary and Secondary,Y,school:22008
+wa/schools/st-john,St. John School District,school,wa/whitman-county|wa/spokane-county,1139,2025,47.121244,-117.609115,http://WWW.SJE.WEDNET.EDU,211131,5308310,5308310,Elementary and Secondary,Y,school:38322
 wa/schools/stanwood-camano,Stanwood-Camano School District,school,wa/island-county|wa/snohomish-county,38311,2025,48.200165,-122.37492,http://WWW.STANWOOD.WEDNET.EDU,119046,5308340,5308340,Elementary and Secondary,Y,school:31401
 wa/schools/star,Star School District,school,wa/franklin-county,109,2025,46.411116,-118.737595,http://www.starsd.wednet.edu/,114850,5308370,5308370,Elementary Only,Y,school:11054
 wa/schools/starbuck,Starbuck School District,school,wa/columbia-county,188,2025,46.483914,-118.098589,http://STARBUCK.K12.WA.US/WORDPRESS,203831,5308400,5308400,Elementary Only,Y,school:07035
@@ -2683,7 +2683,7 @@ wa/schools/sunnyside,Sunnyside School District,school,wa/yakima-county,24932,202
 wa/schools/tacoma,Tacoma Public Schools,school,wa/pierce-county,237558,2025,47.256364,-122.462007,http://WWW.TACOMA.K12.WA.US,203851,5308700,5308700,Elementary and Secondary,Y,school:27010
 wa/schools/taholah,Taholah School District,school,wa/grays-harbor-county,1239,2025,47.394033,-124.214561,http://www.taholah.k12.wa.us/,119017,5308730,5308730,Elementary and Secondary,Y,school:14077
 wa/schools/tahoma,Tahoma School District,school,wa/king-county,44927,2025,47.39378,-121.924897,http://WWW.TAHOMA.WEDNET.EDU,119023,5308760,5308760,Elementary and Secondary,Y,school:17409
-wa/schools/tekoa,Tekoa School District,school,wa/spokane-county|wa/whitman-county,997,2025,47.206314,-117.103198,http://www.tekoa.wednet.edu/,203858,5308790,5308790,Elementary and Secondary,Y,school:38265
+wa/schools/tekoa,Tekoa School District,school,wa/whitman-county|wa/spokane-county,997,2025,47.206314,-117.103198,http://www.tekoa.wednet.edu/,203858,5308790,5308790,Elementary and Secondary,Y,school:38265
 wa/schools/tenino,Tenino School District,school,wa/thurston-county,10600,2025,46.833446,-122.79533,http://www.teninoschools.org/,188617,5308820,5308820,Elementary and Secondary,Y,school:34402
 wa/schools/thorp,Thorp School District,school,wa/kittitas-county,1553,2025,47.075651,-121.00664,,183402,5308850,5308850,Elementary and Secondary,Y,school:19400
 wa/schools/toledo,Toledo School District,school,wa/lewis-county,5270,2025,46.442319,-122.747383,http://www.toledo.k12.wa.us/,191803,5308910,5308910,Elementary and Secondary,Y,school:21237
@@ -2703,11 +2703,11 @@ wa/schools/vashon-island,Vashon Island School District,school,wa/king-county,114
 wa/schools/wa-he-lut-indian,Wa He Lut Indian School,school,wa/thurston-county,,,,,,,,,Tribal compact school,,school:34901
 wa/schools/wahkiakum,Wahkiakum School District,school,wa/wahkiakum-county,3919,2025,46.268684,-123.349839,http://wahksd.k12.wa.us,119058,5309330,5309330,Elementary and Secondary,Y,school:35200
 wa/schools/wahluke,Wahluke School District,school,wa/grant-county|wa/yakima-county,8506,2025,46.729837,-119.716028,http://www.wsd73.wednet.edu/,183389,5309360,5309360,Elementary and Secondary,Y,school:13073
-wa/schools/waitsburg,Waitsburg School District,school,wa/columbia-county|wa/walla-walla-county,1550,2025,46.273079,-118.146947,http://www.waitsburgsd.org/,211128,5309390,5309390,Elementary and Secondary,Y,school:36401
+wa/schools/waitsburg,Waitsburg School District,school,wa/walla-walla-county|wa/columbia-county,1550,2025,46.273079,-118.146947,http://www.waitsburgsd.org/,211128,5309390,5309390,Elementary and Secondary,Y,school:36401
 wa/schools/walla-walla,Walla Walla Public Schools,school,wa/walla-walla-county,39610,2025,46.098643,-118.338891,http://www.wwps.org/,119061,5309450,5309450,Elementary and Secondary,Y,school:36140
 wa/schools/wapato,Wapato School District,school,wa/yakima-county,14178,2025,46.455805,-120.539144,https://WWW.WAPATOSD.ORG/,183449,5309480,5309480,Elementary and Secondary,Y,school:39207
-wa/schools/warden,Warden School District,school,wa/adams-county|wa/grant-county,4004,2025,47.013207,-119.062868,http://WWW.WARDEN.WEDNET.EDU,119015,5309510,5309510,Elementary and Secondary,Y,school:13146
-wa/schools/washougal,Washougal School District,school,wa/clark-county|wa/skamania-county,23495,2025,45.981019,-122.178481,http://WWW.WASHOUGAL.K12.WA.US,183375,5309540,5309540,Elementary and Secondary,Y,school:06112
+wa/schools/warden,Warden School District,school,wa/grant-county|wa/adams-county,4004,2025,47.013207,-119.062868,http://WWW.WARDEN.WEDNET.EDU,119015,5309510,5309510,Elementary and Secondary,Y,school:13146
+wa/schools/washougal,Washougal School District,school,wa/skamania-county|wa/clark-county,23495,2025,45.981019,-122.178481,http://WWW.WASHOUGAL.K12.WA.US,183375,5309540,5309540,Elementary and Secondary,Y,school:06112
 wa/schools/washtucna,Washtucna School District,school,wa/adams-county|wa/franklin-county|wa/whitman-county,350,2025,46.841199,-118.293423,https://WWW.TUCNA.WEDNET.EDU/,183362,5309570,5309570,Elementary and Secondary,Y,school:01109
 wa/schools/waterville,Waterville School District,school,wa/douglas-county,1895,2025,47.605519,-119.931019,,183383,5309600,5309600,Elementary and Secondary,Y,school:09209
 wa/schools/wellpinit,Wellpinit School District,school,wa/stevens-county,1465,2025,47.901584,-117.978846,http://WWW.WELLPINIT.WEDNET.EDU,119055,5309630,5309630,Elementary and Secondary,Y,school:33049
@@ -2726,10 +2726,10 @@ wa/schools/wilson-creek,Wilson Creek School District,school,wa/grant-county|wa/l
 wa/schools/winlock,Winlock School District,school,wa/lewis-county,5165,2025,46.492089,-122.955892,https://WWW.WINLOCKSCHOOLS.ORG/,202801,5309930,5309930,Elementary and Secondary,Y,school:21232
 wa/schools/wishkah-valley,Wishkah Valley School District,school,wa/grays-harbor-county,917,2025,47.201185,-123.765183,http://www.wishkah.org/,203839,5309990,5309990,Elementary and Secondary,Y,school:14117
 wa/schools/wishram,Wishram School District,school,wa/klickitat-county,402,2025,45.680823,-120.95157,,183407,5310020,5310020,Elementary and Secondary,Y,school:20094
-wa/schools/woodland,Woodland School District,school,wa/clark-county|wa/cowlitz-county,14751,2025,46.025462,-122.514508,http://www.woodland.wednet.edu/,188609,5310050,5310050,Elementary and Secondary,Y,school:08404
+wa/schools/woodland,Woodland School District,school,wa/cowlitz-county|wa/clark-county,14751,2025,46.025462,-122.514508,http://www.woodland.wednet.edu/,188609,5310050,5310050,Elementary and Secondary,Y,school:08404
 wa/schools/yakama-nation,Yakama Nation School,school,wa/yakima-county,,,,,,,,,Tribal compact school,,school:39901
 wa/schools/yakima,Yakima School District,school,wa/yakima-county,80941,2025,46.589309,-120.527058,http://WWW.YSD.WEDNET.EDU,183450,5310110,5310110,Elementary and Secondary,Y,school:39007
-wa/schools/yelm,Yelm Community Schools,school,wa/pierce-county|wa/thurston-county,36818,2025,46.869479,-122.514634,http://WWW.YCS.WEDNET.EDU,119057,5310140,5310140,Elementary and Secondary,Y,school:34002
+wa/schools/yelm,Yelm Community Schools,school,wa/thurston-county|wa/pierce-county,36818,2025,46.869479,-122.514634,http://WWW.YCS.WEDNET.EDU,119057,5310140,5310140,Elementary and Secondary,Y,school:34002
 wa/schools/zillah,Zillah School District,school,wa/yakima-county,5279,2025,46.449763,-120.234275,http://www.esd105.wednet.edu/Zillah/,211481,5310170,5310170,Elementary and Secondary,Y,school:39205
 wa/seatac,SeaTac,city,wa/king-county,34024,2024,47.443688,-122.298516,http://www.cityofseatac.com,176842,5362288,,City,Y,city:seatac
 wa/seattle,Seattle,city,wa/king-county,780995,2024,47.619335,-122.351538,http://www.ci.seattle.wa.us/,184255,5363000,,City,Y,city:seattle
@@ -2802,7 +2802,7 @@ wa/wilson-creek,Wilson Creek,city,wa/grant-county,204,2024,47.423013,-119.117651
 wa/winlock,Winlock,city,wa/lewis-county,2515,2024,46.490681,-122.918391,http://www.winlockwa.govoffice2.com,136118,5379275,,City,Y,city:winlock
 wa/winthrop,Winthrop,city,wa/okanogan-county,603,2024,48.471581,-120.178987,http://www.townofwinthrop.com,176858,5379380,,Town,Y,city:winthrop
 wa/woodinville,Woodinville,city,wa/king-county,13942,2024,47.757695,-122.146791,http://www.ci.woodinville.wa.us/,205591,5379590,,City,Y,city:woodinville
-wa/woodland,Woodland,city,wa/clark-county|wa/cowlitz-county,6496,2024,45.918183,-122.753502,http://WWW.CI.WOODLAND.WA.US,205585,5379625,,City,Y,city:woodland
+wa/woodland,Woodland,city,wa/cowlitz-county|wa/clark-county,6496,2024,45.918183,-122.753502,http://WWW.CI.WOODLAND.WA.US,205585,5379625,,City,Y,city:woodland
 wa/woodway,Woodway,city,wa/snohomish-county,1323,2024,47.783518,-122.388337,http://www.townofwoodway.com,209744,5379835,,City,Y,city:woodway
 wa/yacolt,Yacolt,city,wa/clark-county,1644,2024,45.865248,-122.406322,http://www.townofyacolt.com,136104,5379975,,Town,Y,city:yacolt
 wa/yakima,Yakima,city,wa/yakima-county,97390,2024,46.590938,-120.5494,http://www.ci.yakima.wa.us/,176902,5380010,,City,Y,city:yakima

@@ -14,8 +14,9 @@ import { dictionary, query, queryInput } from "./sql";
 import { clientLimit } from "./limits";
 import { rank, ranking } from "./rank";
 import { next } from "./next";
-import { liveJson, tidy } from "./live";
-import { read } from "./read";
+import { file, liveJson, tidy } from "./live";
+import { person } from "./people";
+import { published } from "./wanted";
 import { documentInput, documentOutput, listOutput, searchFigures, fetchFigure } from "./citations";
 
 type Env = InferEnv<typeof config.worker>;
@@ -219,6 +220,12 @@ function where({ cf }: Request<unknown, IncomingRequestCfProperties>) {
   );
 }
 
+/** Everybody who is named beside a record: in its folder, in a reading of it, or in what is going on now. */
+async function named(data: Databases, ctx: ExecutionContext) {
+  const [kept, now] = await Promise.all([published<string[]>(data.ASSETS, "/data/people.json", []), file(data, ctx)]);
+  return [...kept, ...[...now.now, ...now.new].flatMap((n) => (n as { by?: string | null }).by ?? [])];
+}
+
 async function handle(
   request: Request<unknown, IncomingRequestCfProperties>,
   env: Env,
@@ -232,14 +239,16 @@ async function handle(
   const data = env as unknown as Databases;
   if (url.pathname === "/where") return where(request);
   if (url.pathname === "/live.json") return liveJson(data, ctx);
+  if (url.pathname.startsWith("/people/"))
+    return person(url.pathname.slice(8), request.method, () => named(data, ctx), ctx);
   const find = ["/find", "/find/"].includes(url.pathname);
-  const route = url.pathname === "/read" ? read : /^\/next(?:\/|$)/.test(url.pathname) ? next : undefined;
-  if (!find && !route && !["/mcp", "/mcp/"].includes(url.pathname))
+  const handsOut = /^\/next(?:\/|$)/.test(url.pathname);
+  if (!find && !handsOut && !["/mcp", "/mcp/"].includes(url.pathname))
     return site(request, env.ASSETS, (env as unknown as Databases).DB_us, ctx);
   const { key, connector } = clientLimit(request.headers);
   if (!(await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success)
     return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
-  if (route) return route(request, data, ctx, key);
+  if (handsOut) return next(request, data, ctx, key);
   if (find) {
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
     const parsed = search.safeParse({ query: url.searchParams.get("q") });

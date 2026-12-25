@@ -1,0 +1,93 @@
+/* Three charts made for answers about the whole country: strands, dotmap and tally. They are the first thing on
+   their pages, so they are taller than the rest. Widths are those in charts.css. */
+
+/* ---------- every state as a line ---------- */
+.strands { --h: var(--hs); --room: var(--rs); font-size: 13px; line-height: 1; color: var(--ink-2); }
+/* Wider than this and every line looks flat. */
+.strands { max-width: 1040px; }
+.strands .area { height: var(--h); margin: 12px calc(var(--room) + 26px) 30px var(--gutter); }
+.strands .gl { left: calc(-1 * var(--gutter)); }
+.strands .yr { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--grid); }
+.strands .yr em { position: absolute; top: calc(100% + 11px); left: 0; transform: translateX(-50%); font-style: normal; font-weight: 500; white-space: nowrap; }
+/* A year with no room for its name keeps its line. */
+@container plot (max-width: 519px) { .strands .yr.s-x em { display: none; } } @container plot (min-width: 520px) and (max-width: 859px) { .strands .yr.m-x em { display: none; } } @container plot (min-width: 860px) { .strands .yr.w-x em { display: none; } }
+.strands .yr.first em { transform: none; } .strands .yr.last em { transform: translateX(-70%); }
+.strands svg { display: block; overflow: visible; }
+.strands svg.all { position: absolute; inset: 0; width: 100%; height: 100%; }
+.strands path { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.strands .ln { stroke: var(--mid); stroke-width: 1.4; stroke-opacity: .5; }
+.strands .halo { stroke: var(--bg); stroke-width: 8; stroke-opacity: .85; }
+.strands .hit { stroke: transparent; stroke-width: 13; pointer-events: stroke; cursor: pointer; }
+.strands .pick .ln { stroke: var(--blue); stroke-width: 3.5; stroke-opacity: 1; }
+.strands .own .ln { stroke: var(--ink); stroke-width: 3.5; stroke-opacity: 1; }
+.strands .on .ln { stroke: var(--ink); stroke-width: 2.5; stroke-opacity: 1; } .strands .pick.on .ln { stroke: var(--blue); stroke-width: 5; } .strands .own.on .ln { stroke-width: 5; }
+.strands .d { position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: var(--mid); cursor: pointer; }
+.strands .d.pick, .strands .d.own { z-index: 1; width: 13px; height: 13px; margin: -6.5px; background: var(--blue); box-shadow: 0 0 0 2px var(--bg); }
+/* The reader's own ends in a square, so it can be told from the others without its color. */
+.strands .d.own { background: var(--ink); } .strands .d.mine { z-index: 2; border-radius: 0; }
+.strands .d.on { outline: 2.5px solid var(--ink); outline-offset: 2px; z-index: 2; }
+.strands .ends { display: none; position: absolute; left: 100%; top: 0; width: calc(26px + var(--room)); color: var(--ink); pointer-events: none; }
+.strands .ends path { stroke: var(--ink-2); stroke-width: 1; }
+.strands .ends p { position: absolute; left: 26px; white-space: nowrap; font-size: 13px; line-height: 17px; }
+.strands .ends b { font-size: 14px; font-weight: 700; }
+.strands .ends .mine b { font-weight: 800; } .strands .ends small { font-size: 13px; color: var(--ink-2); }
+.strands .t-s { display: block; }
+@container plot (min-width: 520px) { .strands { --h: var(--hm); --room: var(--rm); } .strands .t-s { display: none; } .strands .t-m { display: block; } .strands .ends p { font-size: 14px; line-height: 19px; } .strands .ends b { font-size: 15px; } }
+@container plot (min-width: 860px) { .strands { --h: var(--hw); --room: var(--rw); font-size: 14px; } .strands .t-m { display: none; } .strands .t-w { display: block; } .strands .ends p { font-size: 16px; line-height: 21px; } .strands .ends b { font-size: 17px; } }
+
+/* ---------- two counts in dots ---------- */
+/* One dot is the same size in both. The larger square takes three fifths of the width, and the other what it needs. */
+.tally { --dot: calc(min(60cqi, 470px) / var(--most)); display: grid; grid-template-columns: calc(var(--dot) * var(--most)) minmax(0, 1fr); gap: 0 clamp(22px, 6cqi, 72px); align-items: start; }
+/* The two share their rows, so the dots start level however long a name is. */
+.tally .count { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
+.tally .sum { font: 900 clamp(52px, 15cqi, 132px)/.86 var(--head); letter-spacing: -.04em; font-variant-numeric: normal; color: var(--ink); }
+.tally .who { font: 400 clamp(17px, 3.2cqi, 27px)/1.15 var(--head); letter-spacing: -.012em; margin: 12px 0 18px; text-wrap: balance; }
+.tally .field-of { display: block; width: calc(var(--dot) * var(--across)); height: auto; overflow: visible; }
+.tally path { stroke: none; } .tally .disc path { fill: var(--blue); } .tally .block path { fill: var(--ink); } .tally .gem path { fill: var(--mid); } .tally .ring path { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.tally g { pointer-events: bounding-box; } .tally g.on { opacity: 1; } .tally .field-of:has(g.on) g:not(.on) { opacity: .28; }
+.tally ul { margin-top: 18px; font-size: 15px; line-height: 1.3; }
+.tally li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 9px; align-items: start; padding-block: 4px; }
+.tally li svg { margin-top: 3px; } .tally li b { font-weight: 800; } .tally li.on { background: var(--lift); box-shadow: 0 0 0 4px var(--lift); }
+@container plot (min-width: 860px) { .tally ul { font-size: 17px; } }
+
+/* ---------- a map of dots ---------- */
+/* The dots are one picture, and the page loads the one for its theme and its width. */
+.plot { --other: #8fb09a; --plate: #ebf2e6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plot { --other: #3c6552; --plate: #193428; } }
+:root[data-theme="dark"] .plot { --other: #3c6552; --plate: #193428; }
+.dotmap { position: relative; }
+@container plot (max-width: 519px) { .dotmap { margin-inline: -10px; } }
+.dotmap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dotmap .land { fill: var(--plate); }
+.dotmap .ink { position: absolute; inset: 0; background: var(--sl) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+@container plot (min-width: 520px) { .dotmap .ink { background-image: var(--wl); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dotmap .ink { background-image: var(--sd); } @container plot (min-width: 520px) { :root:not([data-theme="light"]) .dotmap .ink { background-image: var(--wd); } } }
+:root[data-theme="dark"] .dotmap .ink { background-image: var(--sd); } @container plot (min-width: 520px) { :root[data-theme="dark"] .dotmap .ink { background-image: var(--wd); } }
+.dotmap .st { fill: transparent; stroke: var(--bg); stroke-width: 1.6; stroke-linejoin: round; pointer-events: all; }
+.dotmap .land .st { stroke: none; }
+.dotmap .lines .st.on, .dotmap .lines .st.own { stroke: var(--ink); stroke-width: 2.4; }
+.key.sides i { width: 11px; height: 11px; border-radius: 50%; } .key.sides i.one { background: var(--blue); } .key.sides i.two { background: var(--other); }
+/* The town somebody picked: a ring around its dot, and its name on the side with room. */
+.dotmap .dm-town { position: absolute; z-index: 1; width: 0; height: 0; pointer-events: none; }
+.dotmap .dm-town::before { content: ""; position: absolute; width: 17px; height: 17px; margin: -8.5px; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 0 0 0 2px var(--bg), inset 0 0 0 1.5px var(--bg); }
+.dotmap .dm-town span { position: absolute; bottom: 14px; left: -12px; background: var(--ink); color: var(--paper); padding: 5px 9px; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+.dotmap .dm-town.left span { left: auto; right: -12px; } .dotmap .dm-town.under span { bottom: auto; top: 14px; }
+
+/* ---------- the reader's own state, on strands and on a dotmap ---------- */
+.own-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 12px; font-size: 17px; line-height: 1.3; }
+.own-line .own-pick { position: relative; display: inline-block; }
+.own-line select { appearance: none; font: inherit; font-weight: 700; color: inherit; background: var(--lift); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 9px 34px 8px 10px; cursor: pointer; max-width: 100%; }
+.own-line .own-pick::after { content: ""; position: absolute; right: 13px; top: 50%; width: 8px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-75%) rotate(45deg); pointer-events: none; }
+.own-line option { color: #111; background: #fff; font: 16px/1.4 sans-serif; }
+@media (prefers-reduced-motion: no-preference) {
+  .strands .mine.fresh { animation: strand-in .8s cubic-bezier(.2, .7, .1, 1) both; }
+  @keyframes strand-in { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+}
+
+/* On paper the map keeps the picture it had, and both themes' colors can be read on white. */
+@media print {
+  :root .plot, :root:not([data-theme="light"]) .plot, :root[data-theme] .plot { --other: #8fb09a; --plate: #f0f3ee; }
+  .own-line { display: none; }
+  .dotmap, .strands, .tally { break-inside: avoid; }
+}
+@media (forced-colors: active) { .dotmap .st, .strands path, .strands .d, .tally path, .key.sides i { forced-color-adjust: none; } }

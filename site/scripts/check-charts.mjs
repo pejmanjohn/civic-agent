@@ -1,9 +1,14 @@
 /* Tests the rules every chart shares: gaps for missing years, decimals, forecasts, dates and links in text.
    node scripts/check-charts.mjs */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { digits, label } from '../src/charts/base.ts';
 import { chartHtml, chartTable } from '../src/charts/index.ts';
+import { BOX, PAINT, pin } from '../src/charts/dotmap.ts';
+import { pack, statesOn, unpack } from '../src/charts/own.ts';
 import { pace } from '../src/charts/pace-math.ts';
+import { apart, strands } from '../src/charts/strands.ts';
+import { counts } from '../src/charts/tally.ts';
 import { periodsOf, runs } from '../src/charts/timeline.ts';
 import { dateWords, short, tick, words } from '../src/lib/format.ts';
 import { rich, unlinked } from '../src/lib/text.ts';
@@ -67,6 +72,43 @@ assert.deepEqual(chartTable(parts).rows[0], ['Care, all together', '22.0%']);
 const held = chartHtml({ ...chart('columns', 'usd', series('Savings', { 2019: 1.6e9, 2020: 1.7e9, 2021: 0.02e9, 2022: 0.3e9, 2023: 0.7e9, 2024: 1e9, 2025: 1.2e9, 2026: 1.4e9 })), ref: { value: 1.9e9, label: 'Needed' } });
 assert.ok(/class="level[^"]*"/.test(held) && held.includes('$1.9B') && held.includes('Needed'));
 
+/* Every state as a line. The reader's own is picked out too, and it stays blue when the page is about it. */
+const scores = { ...chart('strands', 'index', ...[['oh', 'Ohio', 225, 216], ['ms', 'Mississippi', 214, 218.5], ['hi', 'Hawaii', 215.1, 215.8], ['vt', 'Vermont', 230, 212.7]].map(([place, name, a, b]) => ({ ...series(name, { 2015: a, 2024: b }), place }))), picked: ['Mississippi', 'Hawaii'] };
+scores.series[2].points[1].note = 'could be chance';
+const mine = chartHtml({ ...scores, own: 'oh' }), looks = (own) => Object.fromEntries(strands({ ...scores, own }).map((s) => [s.series.name, `${s.look}${s.mine ? ' mine' : ''}`]));
+assert.deepEqual(looks('oh'), { Vermont: 'quiet', Mississippi: 'pick', Hawaii: 'pick', Ohio: 'own mine' });
+assert.equal(looks('ms').Mississippi, 'pick mine');
+assert.ok(mine.includes('<b>Ohio</b><br>down 9 points') && mine.includes('up 1 point<br><small>could be chance</small>') && !mine.includes('<b>Vermont</b>'));
+assert.equal(strands({ ...scores, own: 'oh' }).at(-1).series.name, 'Ohio', 'the reader\'s own is drawn on top');
+assert.deepEqual(chartTable(scores).rows.map((r) => [r[0], r.at(-1)]), [['Hawaii', '+0.7'], ['Mississippi', '+4.5'], ['Ohio', '\u22129.0'], ['Vermont', '\u221217.3']]);
+/* What is sent to a browser draws the same chart as the one that was built. */
+assert.equal(chartHtml({ ...unpack(JSON.parse(JSON.stringify(pack(scores)))), own: 'oh' }), mine);
+/* Names at the ends never touch and never leave the chart, wherever the lines end. */
+for (const ys of [[100, 101, 102], [0, 1, 2], [338, 339, 340], [50, 200, 201]]) {
+  const at = apart(ys.map((y) => ({ y, high: 51 })), 340).toSorted((a, b) => a - b);
+  assert.ok(at[0] >= 25 && at[2] <= 315 && at[1] - at[0] > 50.5 && at[2] - at[1] > 50.5, `${ys} went to ${at}`);
+}
+
+/* Two counts in dots: one mark for each thing, on the same grid. A part that isn't there is not named. */
+const two7 = { ...chart('tally', 'count', series('Harris', { Districts: 536, Cities: 34, Schools: 29, County: 1 }), series('Fairfax', { Districts: 3, Cities: 3, Schools: 0, County: 1 })) };
+assert.deepEqual(counts(two7).map((c) => [c.total, c.across, c.down, c.parts.length]), [[600, 25, 24, 4], [7, 3, 3, 3]]);
+assert.equal((chartHtml(two7).match(/<svg class="field-of"[\s\S]*?<\/svg>/g) ?? []).map((svg) => (svg.match(/M/g) ?? []).length).join(), '600,7');
+assert.deepEqual(chartTable(two7).rows.at(-1), ['All together', '600', '7']);
+
+/* A map of dots. Its table has every state, and a place lands where its state is. */
+const cones = { '': [29.5, 45.5, -96.6, 38.7, 1300, 487.5, 305] }, dotty = { ...chart('dotmap', 'percent', { name: 'Got smaller', points: [{ label: 'Ohio', value: 54.1, link: '/oh', more: ['1 of 2 towns'] }] }), sides: ['Got smaller', 'Grew'] };
+const map = chartHtml(dotty, { states: [{ id: 'oh', d: 'M0 0h9v9z' }], ink: { s: { light: '/a', dark: '/b' }, w: { light: '/c', dark: '/d' } }, cones });
+assert.ok(map.includes('data-tip="54% got smaller|Ohio|1 of 2 towns"') && map.includes('url(/a)') && map.includes('url(/d)'));
+assert.throws(() => chartHtml(dotty), /needs the states/);
+assert.deepEqual(chartTable(dotty).rows, [['Ohio', '54.1%', '1 of 2 towns']]);
+const near = pin(cones, 'oh', 40, -83), far = pin(cones, 'ca', 37, -120);
+assert.ok(near.left > 0.7 && near.left < 0.85 && far.left < 0.2 && near.top > 0.2 && near.top < 0.6 && BOX.length === 4);
+assert.deepEqual(statesOn(dotty), [{ id: 'oh', name: 'Ohio', says: '54% got smaller' }]);
+assert.equal(statesOn(two7), undefined);
+/* The dots are painted while building, so their colors have to be the page's. */
+const css = ['../src/styles/tokens.css', '../src/charts/national.css'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')), said = (sheet, name) => [...sheet.matchAll(new RegExp(`--${name}: (#[0-9a-f]{6})`, 'g'))].map((m) => m[1]);
+assert.deepEqual([said(css[0], 'blue').slice(0, 2), said(css[1], 'other').slice(0, 2)], [[PAINT.light[0], PAINT.dark[0]], [PAINT.light[1], PAINT.dark[1]]]);
+
 /* Decimals are chosen once for a chart. */
 const income = { ...chart('columns', 'count', series('Share', { 2014: 11.6, 2015: 11.7, 2026: 11.9 })), suffix: '%' };
 assert.equal(digits(income), 1); assert.equal(label(income, 11.6), '11.6%');
@@ -85,4 +127,4 @@ assert.equal(dateWords('2025-26'), '2025-26'); assert.equal(dateWords('FY2027'),
 assert.equal(rich('See [police](/wa/answers/police-spending#officers).'), 'See <a href="/wa/answers/police-spending#officers">police</a>.');
 for (const bad of ['[x](https://example.org)', '[x](javascript:alert(1))', '[x](//example.org)', '[x](/a" onclick="b)', '<a href="/x">x</a>']) assert.ok(!rich(bad).includes('<a'), bad);
 assert.equal(unlinked('See [police](/wa/answers/police-spending).'), 'See police.');
-console.log('Gaps, forecasts, decimals, dates and links follow the rules.');
+console.log('Lines for every state, dots, gaps, forecasts, decimals, dates and links follow the rules.');
