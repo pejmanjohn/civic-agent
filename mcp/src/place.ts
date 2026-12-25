@@ -7,6 +7,7 @@ import { stateSearch, type Result } from "./search";
 import { pages } from "./routes";
 import { UserError } from "./errors";
 import type { Databases } from "./data";
+import { countryAnswer } from "./country";
 import { notHere, wantedHere, type Visit } from "./help";
 
 const records = [
@@ -603,9 +604,24 @@ function inferredRecord(query: string) {
   return records.find((r) => r === record);
 }
 
+/** What a question finds: the records of the place it names, and the page about the country that answers it. */
 export async function findData(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
+  const found = await findRecords(env, query, visit);
+  const place = "place" in found ? found.place : undefined;
+  const country = await countryAnswer(env.ASSETS, query, place).catch(() => undefined);
+  if (!country) return found;
+  if ("answer" in found && found.answer) return { ...found, country_answer: country };
+  if (place && !("clarify" in found)) {
+    const { not_here, help, ...rest } = found as typeof found & { not_here?: string; help?: unknown };
+    return { ...rest, summary: country.here ?? found.summary, answer: country };
+  }
+  // "Is my town shrinking?" has an answer before anybody says which town.
+  return { ...found, summary: country.answer + " " + found.summary, answer: country };
+}
+
+async function findRecords(env: Databases, query: string, visit: Visit) {
   const db = env.DB_us;
   const farm = /\bfarm bill\b/i.test(query);
   const { places: matches, missing, correction, terms = [], pair } = await locate(db, query);

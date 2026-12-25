@@ -204,3 +204,20 @@ proof.write_text(json.dumps(dict(checks=[
     dict(measure="approved", category="Charged to other funds", period="FY2027", page=44, as_printed="(27,077,168)"),
     dict(measure="approved", category="Parks", period="FY2027", sheet="A", cell="B2", as_printed="5"),
 ])))
+
+# One answer about the country, replayed like the real ones, with its line about each place.
+country = path.parent / "answers/us/is-my-town-shrinking.json"
+country.parent.mkdir(parents=True, exist_ok=True)
+lines = {"or/bend": "Bend had **9%** more people in July 2025 than in 2020."}
+country.write_text(json.dumps(dict(
+    slug="us/is-my-town-shrinking", question="Is my town growing or shrinking?", answer="{all} people lived in Bend.",
+    figures=dict(all=dict(value=dict((p.id, p.population) for p in places)["or/bend"], display="Many", unit="count", period="July 2025", source_id="us/about-population",
+        sql="SELECT value FROM f WHERE id = ? AND measure = 'about-population/population' AND period = '2025'", params=["or/bend"])),
+    body=[dict(text="Made up. " * 60) for _ in range(60)], charts={}, leaves_out=["Why people moved."], outside=[], not_found=["Who left."],
+    places=dict(town=dict(id="us/is-my-town-shrinking", kinds=["city"], held=dict([("or", ["or/adair-village", "or/coos-county"])]), states=dict([("or", dict(name="Oregon", say="In Oregon, **40%** got smaller."))]))))))
+for part, rows in enumerate([[dict(id=k, say=v) for k, v in lines.items()], []]):
+    line = path.parent / f"assets/data/your-place/us/is-my-town-shrinking/or-{part}.json"
+    line.parent.mkdir(parents=True, exist_ok=True)
+    line.write_text(json.dumps(dict(rows=rows)))
+import os, subprocess
+subprocess.run(["node", "scripts/national.mjs"], check=True, env=dict(os.environ, MCP_BUILD=".local"))
