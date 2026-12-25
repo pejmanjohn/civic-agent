@@ -1,7 +1,12 @@
 import { z } from "zod";
 import type { Databases } from "./data";
 
+/** Something is held for 90 minutes from when work begins. Until then it is only held for 15, because anybody can open
+    /next, and a crawler or a joker shouldn't keep a record from the person who would add it. */
 export const held = 90 * 60_000;
+export const waits = 15 * 60_000;
+/** `holds.at` is when a hold ends, less 90 minutes. One that nobody has begun is written this much back. */
+export const early = held - waits;
 const day = 24 * 60 * 60_000;
 /** Fewer than this many people asking is never shown. */
 export const enough = 5;
@@ -172,7 +177,8 @@ async function join(env: Databases, ctx: ExecutionContext) {
     asked(env, ctx),
     env.LIVE.batch<{ id: string; at: number; times: number }>([
       env.LIVE.prepare(
-        "SELECT id,min(at) at FROM holds WHERE at>? GROUP BY id ORDER BY at DESC LIMIT 200",
+        // Opening an address isn't work. Only what somebody has begun shows on the map.
+        "SELECT h.id,min(b.at) at FROM holds h JOIN begun b ON b.token=h.token WHERE h.at>? GROUP BY h.id ORDER BY at DESC LIMIT 200",
       ).bind(Date.now() - held),
       env.LIVE.prepare("SELECT coalesce(sum(times),0) times FROM started WHERE day>?").bind(ago(7)),
     ]).catch(() => undefined),
@@ -240,6 +246,7 @@ export async function tidy(db: D1Database) {
   await db.batch([
     db.prepare("DELETE FROM holds WHERE at<? AND instr(token,'.')=0").bind(now - day),
     db.prepare("DELETE FROM holds WHERE abs(at)<?").bind(now - 30 * day),
+    db.prepare("DELETE FROM begun WHERE token NOT IN (SELECT token FROM holds)"),
     db.prepare("DELETE FROM started WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM asked WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM trouble WHERE day<?").bind(ago(31)),

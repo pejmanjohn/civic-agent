@@ -371,7 +371,7 @@ export const subjects: Subject[] = [
     id: "per-student",
     name: "spending for each student",
     kinds: ["school", "city", "town", "county", "state"],
-    asks: /\b(?:per|each|every|a) (?:student|pupil|kid|child)\b|\bschools?\b.*\b(?:spen\w*|cost\w*|budget|money|fund\w*)\b|\b(?:spen\w*|fund\w*)\b.*\bschools?\b/,
+    asks: /^(?!.*\bwhere\b.*\bcomes?\b).*(?:\b(?:per|each|every|a) (?:student|pupil|kid|child)\b|\bschools?\b.*\b(?:spen\w*|cost\w*|budget|money|fund\w*)\b|\b(?:spen\w*|fund\w*)\b.*\bschools?\b)/,
     record: "budget",
     years: ["2023-24"],
     series: (y) => ({ each: ["spending-schools/current", "", y] }),

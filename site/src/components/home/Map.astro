@@ -25,7 +25,7 @@ const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own record
       {alone().map(([x, y]) => <g><circle class="halo" cx={x.toFixed(1)} cy={y.toFixed(1)} r="8" /><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="3" /></g>)}</svg>
   </div>
   <div class="spots" aria-hidden="true">
-    {[...names(690, 8.2, 12).map((n) => ({ ...n, on: 'roomy' })), ...names(320, 7.1, 8).map((n) => ({ ...n, on: 'tight' }))].map((n) => <span class:list={['spot', n.on, n.flip && 'flip']} style={`left:${n.left}%;top:${n.top}%`}>{n.text}</span>)}
+    {[...names(690, 8.2, 12).map((n) => ({ ...n, on: 'roomy' })), ...names(320, 7.1, 8).map((n) => ({ ...n, on: 'tight' }))].map((n) => <span class:list={['spot', n.on, n.flip && 'flip']} data-state={n.state} style={`left:${n.left}%;top:${n.top}%`}>{n.text}</span>)}
   </div>
   <div class="maptip" hidden></div>
 </div>
@@ -40,7 +40,9 @@ const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own record
   .dim { opacity: .8; } .upper circle { fill: var(--lamp); } .upper .halo { opacity: .22; }
   .spot, .usmap :global(.live) { position: absolute; font-size: 14.5px; line-height: 1.15; font-weight: 600; color: var(--slab-ink); white-space: nowrap; transform: translate(12px, -50%); text-shadow: 0 0 4px var(--slab), 0 0 4px var(--slab), 0 0 7px var(--slab); } .flip, .usmap :global(.live.flip) { transform: translate(calc(-100% - 12px), -50%); }
   .usmap :global(.live small) { display: block; font-size: 13px; font-weight: 400; color: var(--slab-ink-2); } .usmap :global(.beat) { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 5px rgb(255 226 154 / .35); }
-  .usmap :global(.yours) { position: absolute; font-size: 13.5px; color: var(--slab-ink-2); transform: translate(-50%, 0); white-space: nowrap; text-shadow: 0 0 4px var(--slab), 0 0 6px var(--slab); }
+  .usmap :global(.yours) { position: absolute; font-size: 13.5px; line-height: 1.15; color: var(--slab-ink-2); white-space: nowrap; text-shadow: 0 0 4px var(--slab), 0 0 6px var(--slab); } .spot :global(small) { display: block; font-size: 13px; font-weight: 400; color: var(--slab-ink-2); }
+  /* A name with no room for it keeps its size, so it can be tried again when the window changes. */
+  .spots :global(.silent) { visibility: hidden; }
   @media (prefers-reduced-motion: no-preference) {
     .flatmap { transition: transform .95s cubic-bezier(.5, 0, .2, 1); } .spots { transition: opacity .25s; }
     .bright, .upper, .counties, .rim1 { animation: up 1.6s ease-out backwards; } @keyframes up { from { opacity: .15; } }
@@ -48,5 +50,5 @@ const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own record
   }
   .usmap:global(.going) .spots { opacity: 0; }
   @media (min-width: 761px) { .tight { display: none; } }
-  @media (max-width: 760px) { .spot, .usmap :global(.live) { font-size: 12.5px; transform: translate(8px, -50%); } .flip, .usmap :global(.live.flip) { transform: translate(calc(-100% - 8px), -50%); } .roomy { display: none; } .usmap :global(.live small) { font-size: 12px; } .upper circle:not(.halo) { r: 5; } .upper .halo { r: 13; } }
+  @media (max-width: 760px) { .usmap :global(.beat) { width: 5px; height: 5px; margin: -2.5px; box-shadow: 0 0 0 3px rgb(255 226 154 / .35); } .spot, .usmap :global(.live) { font-size: 12.5px; transform: translate(8px, -50%); } .flip, .usmap :global(.live.flip) { transform: translate(calc(-100% - 8px), -50%); } .roomy { display: none; } .usmap :global(.live small) { font-size: 12px; } .upper circle:not(.halo) { r: 5; } .upper .halo { r: 13; } }
 </style>

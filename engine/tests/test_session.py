@@ -26,9 +26,13 @@ class Worker:
 
     def __init__(self, github):
         self.github, self.list, self.loops, self.asked, self.silent, self.waiting = github, [], {}, [], False, 0
+        self.begun = []
 
     def answer(self, query):
         self.asked.append(query)
+        if "begun" in query:
+            self.begun.append(query["begun"])
+            return {"begun": query["begun"]}
         if "keep" not in query:
             return {"error": "This one is only for loops."}
         token = query.get("token") if query.get("token") in self.loops else f"loop{len(self.loops):05}"
@@ -124,6 +128,16 @@ class Work(SignedIn):
 
 
 class KeepGoing(Work):
+    def test_civic_sh_hears_when_work_began(self):
+        """The map shows what somebody is adding, so being handed something isn't enough."""
+        self.hand(self.item("id/boise/audits"), self.item("id/eagle/budget", "update"))
+        said = self.go("--yes", "--job", "no")
+        self.assertEqual(self.worker.begun, [])
+        self.civic("new", "id/boise/audits", inside=self.copy(said))
+        self.assertEqual(self.worker.begun, ["id/boise/audits"])
+        self.assertIn("BRING UP TO DATE id/eagle/budget", self.give_up("--failed", "id/boise/audits", "no page"))
+        self.assertEqual(self.worker.begun[1:], ["id/eagle/budget"])
+
     def test_it_asks_once_and_then_never_again(self):
         self.hand(self.item("id/boise/audits"), self.item("id/nampa/audits"))
         said = self.go(expect=2)

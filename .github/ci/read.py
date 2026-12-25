@@ -18,15 +18,15 @@ import ledger
 import live
 import proposed
 import standing
-from engine import privacy, read as reading, registry, source
+from engine import read as reading, registry, source
 from ledger import stamp, when
 from report import literal, table
 
-ROOM = "<!-- civic-reading-room -->"
+ROOM = reading.ROOM
 FOUND = Path("../read.json")
 HOURS, APART, WAIT = 48, 30, 7
 SHARE = 10                 # An agent may read one in this many of somebody's records.
-TEXT = ("title_seen", "expected", "model")
+TEXT = ("expected", "model")
 ROW = ("key", "kind", "doc", "page", "near", "as_printed", "found", "matches", "ours_there", "slipped", "url", "what", "why")
 WORD = ("what", "ours", "theirs", "says", "why", "page", "quote", "found")
 
@@ -199,8 +199,7 @@ def judge(event):
 # What is written down, and what is answered
 
 def private(text, draw):
-    """In a vote or a list of officials the names are the content. Anywhere else they have no reason to be there."""
-    return privacy.text_problem(text, officials=draw["source"].rpartition("/")[2].split("-")[0] in ("officials", "meetings", "laws", "elections"))
+    return reading.private(text, draw["source"])
 
 
 def kept(value, draw, most=500):

@@ -15,7 +15,7 @@
 Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-place/SKILL.md) yourself. This is what it looks like for Eugene, Oregon. Nothing is public until `send`.
 
 ```sh
-./civic next "eugene, oregon"          # one record nobody else is adding, held for you for 90 minutes
+./civic next "eugene, oregon"          # one record nobody else is adding, held for you while you work
 ./civic new or/eugene/budget           # starts places/or/eugene/budget/
 ./civic check or/eugene/budget         # what a machine can check here
 ./civic check --online or/eugene/budget    # opens the documents and finds each number

@@ -28,6 +28,7 @@ def parser() -> argparse.ArgumentParser:
     yes = {"action": "store_true"}
     one = ("name", {"help": "such as id/boise/budget"})
     add("ready", ready, "is this computer set up, and how to fix it if not", send={**yes, "help": "also what you need to send your work to GitHub"})
+    came = {"default": "", "help": "from https://civic.sh/next, so that it stays held for you while you work"}
     add("next", next_, "one record for you to add, held while you work. With no place, what is needed most anywhere",
         ("text", {"nargs": "*", "help": "a place, or anywhere"}), check={**yes, "help": "somebody else's record to read instead"},
         drop={**yes, "help": "let go of what is held for you"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"},
@@ -39,7 +40,7 @@ def parser() -> argparse.ArgumentParser:
     add("find", find, "which place is meant", ("text", {"nargs": "+"}), json=yes)
     add("show", show, "what a place has, what is missing, who is working on it, what would help most. Add a record to see only that one, such as: show riverton payments", ("text", {"nargs": "+"}), json=yes)
     add("new", new, "start a folder with the questions to answer", one,
-        numbers={**yes, "help": "also figures.csv and proof.json"}, entries={**yes, "help": "also entries.csv and proof.json"})
+        numbers={**yes, "help": "also figures.csv and proof.json"}, entries={**yes, "help": "also entries.csv and proof.json"}, token=came)
     add("check", check, "everything a machine can check. With no name, every source", ("names", {"nargs": "*", "help": "such as id/boise/budget"}),
         online={**yes, "help": "also open the official documents and look for each number"},
         changed={**yes, "help": "only what this branch changes, and nothing outside one folder"}, json=yes)
@@ -51,8 +52,10 @@ def parser() -> argparse.ArgumentParser:
         replace={**yes, "help": "your pull request was changed elsewhere: send yours over it"})
     add("read", read, "read somebody else's record against the document, before you see their answer",
         ("name", {"nargs": "?", "default": "", "help": "a source, or a pull request number. With none, one by lot to practice on"}),
-        answer={**yes, "help": "take what you wrote, and show what comes next"}, draw={"default": "", "help": "the letters and digits you were given with it"},
-        find={"default": "", "metavar": "WORDS", "help": "search the documents of the record you are reading"})
+        answer={**yes, "help": "take what you wrote, and show what comes next"}, draw={"default": "", "help": "the letters and digits you were given with it"}, token=came,
+        find={"nargs": "+", "default": [], "metavar": "WORDS", "help": "lines of the documents that say this, with their columns' headings. Several at once: \"a; b\""},
+        page={"default": "", "help": "one or a few pages of the document, such as 48 or 48,50-52, or a sheet's name"}, doc={"default": "", "help": "which document, for --find and --page"},
+        send={**yes, "help": "post the finished read, under your person's GitHub name"})
     add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
     add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
@@ -198,9 +201,10 @@ def next_(args):
 
 
 def new(args):
-    from engine import new as start
+    from engine import new as start, next as hand
     try:
         print("\n".join(start.make(args.name, args.numbers, args.entries)))
+        hand.begin(args.name, args.token)
         return 0
     except start.Refused as error:
         return _stop(str(error))
@@ -341,9 +345,12 @@ def send(args):
 
 
 def read(args):
-    from engine import read as reading, source
+    from engine import next as hand, read as reading, source
     try:
-        print(reading.find(args.find) if args.find else reading.answer() if args.answer else reading.begin(args.name, args.draw))
+        print(reading.find(args.find, args.doc) if args.find else reading.page(args.page, args.doc) if args.page else reading.answer() if args.answer else
+              reading.send() if args.send else reading.begin(args.name, args.draw))
+        if args.name and not (args.find or args.page or args.answer or args.send):
+            hand.begin(args.name, args.token)
         return 0
     except (reading.Refused, source.SourceError) as error:
         return _stop(str(error))
@@ -366,7 +373,7 @@ def fingerprint(args):
         old = False
     if old:
         print("This is an old Office file, such as .xls, and the checker can't read those. Look for the same table as .xlsx, CSV or PDF first. "
-              "If there is none, a person has to check every number.", file=sys.stderr)
+              "If there is none, a second agent has to read every number from the file itself, so keep the table small.", file=sys.stderr)
     print('Next: put this in proof.json, as the document\'s "sha256".', file=sys.stderr)
     return 0
 

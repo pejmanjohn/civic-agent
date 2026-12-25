@@ -64,6 +64,10 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   const read = await get("/next?for=salem,+oregon&kind=check", "10.9.0.3");
   assert.deepEqual([read.take.id, read.take.pull], ["or/salem/budget", 13]);
   const small = await get("/next/id/riggins", "10.9.0.4");
+  // Somebody only opened the address. That isn't work, so the map doesn't show it.
+  await get("/next/id/nampa", "10.9.0.5");
+  for (const { take } of [hold, eugene, small, read])
+    assert.equal((await get(`/next?token=${take.token}&begun=${take.id}`)).begun, take.id);
   assert.ok([small.take, small.or].some((i) => i.id === "id/riggins/budget" && i.asked === 42));
 
   const live = await get("/live.json");

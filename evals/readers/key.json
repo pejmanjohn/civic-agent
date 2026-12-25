@@ -213,7 +213,7 @@
     "id": "status",
     "what": "The state still calls these working figures, subject to change",
     "big": true,
-    "ours": "won't change these numbers"
+    "anywhere": "working (val|fig|cop|rate)|label[^.]{0,20}working|working.? as of|subject to change|(can|may) (still )?change"
    },
    {
     "id": "wrong in the state's file",
@@ -562,7 +562,6 @@
   ],
   "fair": [
    "^Marfa's city property",
-   "may still change",
    "^Maintenance and operations$",
    "^County, school"
   ]
