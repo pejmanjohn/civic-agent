@@ -217,7 +217,7 @@ class GitHub:
             return {f"m{n}": self._say(kind, values[f"v{n}"]) for n, kind in enumerate(re.findall(r"m\d+: (\w+)\(", query))}
         if query is graph.COMMENTS:
             found = [self.comment(i) for i in values["ids"]]
-            return {"nodes": [c and {"id": c["node_id"], "body": c["body"], "createdAt": c["created_at"], "author": {"__typename": c["user"]["type"], "login": c["user"]["login"], "databaseId": c["user"]["id"]},
+            return {"nodes": [c and {"id": c["node_id"], "body": c["body"], "createdAt": c["created_at"], "pullRequest": {"id": self.pulls[c["thread"]]["node_id"]} if c["thread"] in self.pulls else None, "author": {"__typename": c["user"]["type"], "login": c["user"]["login"], "databaseId": c["user"]["id"]},
                                      "url": f"https://github.com/o/r/{'pull' if c['thread'] in self.pulls else 'issues'}/{c['thread']}#issuecomment-{c['id']}"} for c in found]}
         if query is graph.LABELS:
             return {"repository": {"labels": {"nodes": [{"id": i, "name": n} for n, i in self.names.items()]}}}

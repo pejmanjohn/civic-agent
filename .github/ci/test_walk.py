@@ -137,6 +137,26 @@ class Walk(World):
         self.commented(hub.says(7, good))
         self.assertIn("the record changed after you were given it", hub.last(7))
         self.assertEqual(self.reads(), [])
+        # They ask again and are given the newer one, and not the old one forever.
+        self.checked(7)
+        again = self.drawn(7)
+        self.assertNotEqual((again["draw"], again["sha"]), (draw["draw"], draw["sha"]))
+        self.assertIn(again["draw"], hub.last(7))
+
+    def test_a_record_that_goes_in_while_somebody_reads_it(self):
+        hub = self.hub
+        hub.push({"places/id/meridian/budget/source.json": json.dumps(self.meta)})
+        hub.pull(7, self.folder())
+        hub.pull(8, {"README.md": "mine\n"}, READER)
+        self.checked(7)
+        answer = self.answer(self.drawn(8))
+        hub._merge(hub.pulls[7], {"sha": hub.pulls[7]["head"]["sha"], "commit_title": "x"})
+        self.keep()
+        self.commented(hub.says(7, answer + "/read"))
+        self.assertIn("Read by a second agent", hub.last(7))
+        self.assertEqual(len(self.reads()), 1)
+        self.commented(hub.says(7, "/read", person("friend", 300)))              # On one that is closed we only answer who read it.
+        self.assertIn("@reader", hub.last(7))
 
     def test_a_small_model_reads_the_numbers_and_another_agent_the_words(self):
         hub = self.hub

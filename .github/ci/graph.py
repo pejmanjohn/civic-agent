@@ -22,7 +22,7 @@ PULLS = """query($owner: String!, $name: String!, $after: String, $talk: Boolean
         labels(first: 20) { nodes { name } }
         files(first: 20) { totalCount nodes { path changeType } }
         comments(first: 20) @include(if: $talk) { nodes { id author { __typename login } body createdAt } } } } } }"""
-COMMENTS = """query($ids: [ID!]!) { rateLimit { remaining } nodes(ids: $ids) { ... on IssueComment { id url body createdAt
+COMMENTS = """query($ids: [ID!]!) { rateLimit { remaining } nodes(ids: $ids) { ... on IssueComment { id url body createdAt pullRequest { id }
   author { __typename login ... on User { databaseId } } } } }"""
 LABELS = """query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { labels(first: 100) { nodes { id name } } } }"""
 AUTHORS = """query($owner: String!, $name: String!, $path: String!) {
@@ -153,7 +153,8 @@ def comments(ids):
         for c in ask(COMMENTS, ids=ids[n:n + 100])["nodes"]:
             thread = re.search(r"/(pull|issues)/(\d+)#", c["url"]) if c and c.get("url") else None
             if thread and c["author"] and c["author"]["__typename"] == "User":
-                found[c["id"]] = {"id": c["id"], "thread": int(thread[2]), "body": c["body"], "at": c["createdAt"], "login": c["author"]["login"], "user": c["author"]["databaseId"]}
+                found[c["id"]] = {"id": c["id"], "thread": int(thread[2]), "body": c["body"], "at": c["createdAt"], "login": c["author"]["login"], "user": c["author"]["databaseId"],
+                                  "pull": (c["pullRequest"] or {}).get("id")}
     return found
 
 

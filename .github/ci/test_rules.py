@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
@@ -258,27 +259,37 @@ class Lot(unittest.TestCase):
 
     def draw(self, days=0, **more):
         given = self.AT - timedelta(days=days)
-        return {"draw": f"d{days}", "reader_id": 200, "given": ledger.stamp(given), "until": ledger.stamp(given + timedelta(hours=48)), "source": BOISE, "tree": "c" * 40, **more}
+        return {"draw": f"d{days}", "reader_id": 200, "given": ledger.stamp(given), "until": ledger.stamp(given + timedelta(hours=48)), "source": BOISE, "tree": "c" * 40, "pull": 7, "sha": pull(7).sha, **more}
 
     def book(self, *draws, done=()):
         return {"draws": list(draws), "done": list(done), "orders": [], "auto": [], "on": []}
 
     def test_one_at_a_time_and_one_other_a_day(self):
         held = self.draw(1)
-        self.assertEqual(read.turn(self.book(held), 200, False, self.AT), held)
-        self.assertIsNone(read.turn(self.book(held), 200, True, self.AT))
+        self.assertEqual(read.turn(self.book(held), 200, False, self.AT, [pull(7)]), held)
+        self.assertIsNone(read.turn(self.book(held), 200, True, self.AT, [pull(7)]))
         with self.assertRaisesRegex(read.No, "once a day"):
-            read.turn(self.book(held, self.draw(0, instead="d1")), 200, True, self.AT)
-        self.assertIsNone(read.turn(self.book(held), 300, False, self.AT))
+            read.turn(self.book(held, self.draw(0, instead="d1")), 200, True, self.AT, [pull(7)])
+        self.assertIsNone(read.turn(self.book(held), 300, False, self.AT, [pull(7)]))
+
+    def test_a_record_that_changed_or_went_in_is_let_go(self):
+        """Or an agent would be given the old one again and again, and told each time that it is an older one."""
+        for pulls in ([], [replace(pull(7), sha="e" * 40)]):
+            self.assertIsNone(read.turn(self.book(self.draw(1)), 200, False, self.AT, pulls))
+            self.assertIsNone(read.turn(self.book(self.draw(3), self.draw(2), self.draw(1)), 200, False, self.AT, pulls))              # It isn't their fault.
+        there = self.draw(1, pull=None)
+        for tree, held in (("c" * 40, there), ("d" * 40, None)):
+            with patch.object(read.proposed, "tree", lambda where, name: tree):
+                self.assertEqual(read.turn(self.book(there), 200, False, self.AT), held)
 
     def test_three_unread_ones_and_the_account_waits_a_week(self):
         three = [self.draw(9), self.draw(7), self.draw(5)]
         with self.assertRaisesRegex(read.No, "January 4"):
-            read.turn(self.book(*three, self.draw(-1, given="2026-12-26T08:00:00Z", until="2026-12-28T08:00:00Z")), 200, False, ledger.when("2026-12-29T00:00:00Z"))
+            read.turn(self.book(*three, self.draw(-1, given="2026-12-26T08:00:00Z", until="2026-12-28T08:00:00Z")), 200, False, ledger.when("2026-12-29T00:00:00Z"), [pull(7)])
         with self.assertRaises(read.No):
-            read.turn(self.book(*three), 200, False, self.AT)
-        self.assertIsNone(read.turn(self.book(*three, done=[{"done": "d5"}]), 200, False, self.AT))
-        self.assertIsNone(read.turn(self.book(*three), 200, False, self.AT + timedelta(days=10)))
+            read.turn(self.book(*three), 200, False, self.AT, [pull(7)])
+        self.assertIsNone(read.turn(self.book(*three, done=[{"done": "d5"}]), 200, False, self.AT, [pull(7)]))
+        self.assertIsNone(read.turn(self.book(*three), 200, False, self.AT + timedelta(days=10), [pull(7)]))
 
     def test_what_can_be_drawn(self):
         def waiting(p, book=None, known=True, no=(200,)):
@@ -307,8 +318,13 @@ class Lot(unittest.TestCase):
         there = [(8, f"wa/{n}/budget", None, "", "", "", 0) for n in range(1000)]
         with patch.object(read, "published", lambda folder, down: there), patch.object(read.reading, "mark", lambda folder: ""), patch.object(read.proposed, "tree", lambda where, name: ""), \
                 patch.object(graph, "authors", lambda name: set()), patch.object(ledger, "reads_of", lambda folder, name: []):
-            drawn = [read.lot(".", self.book(), [pull(7)], 200, "reader", True, False, self.AT)[0]["pull"] for _ in range(400)]
-        self.assertTrue(320 < drawn.count(7) < 395, drawn.count(7))              # 360, give or take. Six times the usual spread is left on both sides.
+            drawn = lambda pulls, known: sum(bool(read.lot(".", self.book(), pulls, 200, "reader", known, False, self.AT)[0]["pull"]) for _ in range(400))
+            crowd = [pull(n, f"id/town{n}/budget", author=1000 + n) for n in range(7, 12)]
+            # 360, give or take. Six times the usual spread is left on both sides.
+            for pulls, known in (([pull(7)], True), (crowd, False)):
+                self.assertTrue(320 < drawn(pulls, known) < 395)
+            # A new account isn't steered to the one record that waits.
+            self.assertLess(drawn([pull(7)], False), 20)
 
     def test_an_agent_can_go_on_reading_what_is_in(self):
         """One account may have sent every record there is, or nobody knows who did. Either way the second read is as good as the first."""
