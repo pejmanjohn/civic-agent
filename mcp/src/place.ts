@@ -521,7 +521,11 @@ function answers(report: Report, record: string | undefined, query = "") {
   const meant = meantBy(query, report.place.kind);
   const exact = report.facts.find((f) => f.id === meant);
   const fact = exact ?? facts.at(0);
-  return { exact, fact, number: national.at(0), any: !!fact || national.length > 0 };
+  // What the Census Bureau filled in describes places like this one, so it is never the answer about this one.
+  const counted = national.filter(
+    (f) => !(f.status === "estimated" && /^us\/(?:spending|services)-/.test(f.measure_id)),
+  );
+  return { exact, fact, number: counted.at(0), any: !!fact || national.length > 0 };
 }
 
 export async function place(env: Databases, input: Input, visit: Visit) {
@@ -873,7 +877,9 @@ async function compared(
   if (pair) {
     const ones = (await Promise.all(pair.map((p) => one(env.DB_us, p.id)))).filter((p) => !!p);
     const comparison = await answerFor(env, ones, query);
-    return comparison.compared.length ? { ...found, summary: comparison.summary, comparison } : undefined;
+    return comparison.compared.length || comparison.cannot.length
+      ? { ...found, summary: comparison.summary, comparison }
+      : undefined;
   }
   if (!place || place.id === "us" || !compares(query)) return;
   // Nobody can rank tap water by its violations: a system that didn't test has none.
