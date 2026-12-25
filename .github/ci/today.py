@@ -182,10 +182,13 @@ def weekly_lines(found):
     return lines + ["</details>"]
 
 
-def write(found, book, live_file, history, weekly, before, at, wrong=None):
+def write(found, book, live_file, history, weekly, before, at, wrong=None, old=""):
     """The whole issue. The lists carry the commit of each pull request, and the time it first stood there."""
     since = {str(n): held for letter in before.values() for n, held in letter.items()}
-    lists, lines = {}, doubted(book, at) + auto.says(book, wrong or [], at)
+    lists, lines = {}, []
+    if old and when(old) < at - timedelta(hours=1):
+        lines += [f"**This list may be old.** Our own notes stopped on {when(old):%B} {when(old).day}, {when(old):%H:%M} UTC. Under **Actions > Keep everything up to date**, the newest run says why.", ""]
+    lines += doubted(book, at) + auto.says(book, wrong or [], at)
     calm = len(lines)
     titles = {"A": ("link", "Each opens, and each is on the publisher's own official website."),
               "B": ("record", "Found on the page by a machine. Read again by a second agent, picked by lot. Nothing was flagged."),
@@ -218,9 +221,11 @@ def write(found, book, live_file, history, weekly, before, at, wrong=None):
 
 # GitHub
 
-def own_issue(mark, title, body=None):
-    """The one open issue of ours with this mark. Made when it isn't there."""
+def own_issue(mark, title, body=None, make=True):
+    """The one open issue of ours with this mark. Made when it isn't there, unless make=False."""
     held = next((i for i in pages("issues?state=open&creator=github-actions%5Bbot%5D") if (i["body"] or "").startswith(mark) and "pull_request" not in i), None)
+    if held is None and not make:
+        return None
     if held is None:
         return api("issues", "POST", {"title": title, "body": body or mark})
     if body and body != held["body"]:
@@ -263,21 +268,26 @@ def shaped(found):
 def main(at=None, gone=()):
     """`gone` are the ones that were merged a moment ago, which the notes don't know yet."""
     at = at or ledger.now()
-    issue = own_issue(MARK, "Today")
     with tempfile.TemporaryDirectory() as folder:
         branch.files(branch.fetch("live", folder), [keep.NOTES, "live.json", "history.csv"])
         file, rows = Path(folder) / "live.json", Path(folder) / "history.csv"
         live_file = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
         history = live.days(rows.read_text(encoding="utf-8")) if rows.is_file() else {}
-        pulls = [p for p in keep.notes(folder)["pulls"].values() if p.number not in gone]
+        notes = keep.notes(folder)
+    pulls = [p for p in notes["pulls"].values() if p.number not in gone]
     book = ledger.newest(at, days=91)
+    # GitHub mails the owner about a new issue, so the first one is made when it has something on it, or when the owner asks for it under Actions.
+    asked = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    issue = own_issue(MARK, "Today", make=asked or any(p.source for p in pulls) or bool(doubted(book, at)))
+    if issue is None:
+        return
     try:
         weekly = last_week()
     except (subprocess.CalledProcessError, ValueError, KeyError, zipfile.BadZipFile):
         weekly = None
-    body = write(sort(pulls, book, at.date()), book, live_file, history, weekly_lines(weekly), lists_in(issue["body"]), at, auto.wrong(book, weekly))
+    body = write(sort(pulls, book, at.date()), book, live_file, history, weekly_lines(weekly), lists_in(issue["body"]), at, auto.wrong(book, weekly), notes["at"])
     api(f"issues/{issue['number']}", "PATCH", {"body": body})
 
 
 if __name__ == "__main__":
-    main()
+    ledger.calmly(main)

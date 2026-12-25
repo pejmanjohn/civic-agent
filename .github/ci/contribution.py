@@ -8,7 +8,7 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, online, privacy, read, registry, source
+from engine import check, online, privacy, read, registry, send, source
 from extract import TABLES
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
@@ -174,6 +174,9 @@ def review(event, names, result):
     if not trusted(pr):
         for folder in folders:
             credit(pr["user"]["login"], folder, held.get(folder))
+            # Whatever the folder is called. Lists of who got paid can hold private people's names.
+            if send.lists_payees(source.read(folder, figures=False)):
+                raise Refusal("restricted")
     for folder in folders:
         result["sources"].append(card(folder))
         if (folder / "extract.py").exists() and not any((folder / table).is_file() for table in TABLES):

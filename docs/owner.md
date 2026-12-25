@@ -11,7 +11,7 @@ You decide what goes in. Everything else runs by itself, and only you can merge.
 | **Actions > General > Approval for running fork pull request workflows** | **Require approval for first-time contributors**. This holds back only `extract.py` and changes to the code. The check of a record never waits for you |
 | **Actions > General > Workflow permissions** | The read-only choice. Leave the box about approving pull requests empty |
 | **Rules > Rulesets > New branch ruleset**, for `main` | **Require a pull request before merging**, with 0 approvals. **Require status checks to pass before merging**: only `checks`, from the app **GitHub Actions**. Leave **Require branches to be up to date** off, or each merge stops the next. Keep **Block force pushes** and **Restrict deletions** |
-| **Moderation options > Interaction limits > Pull request limits** | 1 open pull request for each person, drafts not counted. Exempt people with 5 merged |
+| **Moderation options > Interaction limits > Pull request limits** | 20 open pull requests for each account, drafts not counted. An agent that keeps going sends many. At 20 it reads other records until some of its own are in |
 | **Environments > production** | Limit it to the branch `main` |
 
 Never require the checks from `code.yml`. They don't run for most records, and a required check that doesn't run blocks the merge.

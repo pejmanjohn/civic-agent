@@ -1,8 +1,8 @@
 name: Check a contribution
 on:
-  # Runs our code from main for everybody, new people too, and waits for nobody's approval. The pull request is read as data and nothing it brings is run,
-  # so this needs no secret, no cache and no right to write. Code that a pull request does bring runs in code.yml.
-  pull_request_target:
+  # GitHub takes this file from the pull request, so a stranger could bring another one. keep.py therefore believes a report from here only when the pull request
+  # changes one source folder and nothing else. For somebody new, the owner presses "Approve and run" once.
+  pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
 
@@ -10,14 +10,15 @@ permissions:
   contents: read
 
 concurrency:
-  group: check-${{ github.event.number }}
+  group: check-${{ github.event_name }}-${{ github.event.number }}
   cancel-in-progress: true
 
 jobs:
-  # The one check that main requires. No other job in this repository may have this name.
+  # main requires this check, so it may never have a condition: GitHub counts a job that is skipped by one as passed.
+  # Our code from main reads the pull request as data. Nothing the pull request brings is run, and there is no secret, no cache and no right to write.
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: trusted
@@ -28,15 +29,46 @@ jobs:
           ref: main
           persist-credentials: false
       - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      # LANDING. Only the pull request that brings proposed.py to main needs these six steps. The next commit takes them out.
+      - id: landing
+        run: test -e .github/ci/proposed.py || echo "first=yes" >> "$GITHUB_OUTPUT"
+      - if: steps.landing.outputs.first == 'yes'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: itself
+          persist-credentials: false
+      - if: steps.landing.outputs.first == 'yes'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Check the whole project with its own code
+        if: steps.landing.outputs.first == 'yes'
+        working-directory: itself
+        env:
+          CIVIC_OFFLINE: "1"
+        run: |
+          python3 -m unittest discover -s .github/ci
+          ./civic check
+          python3 -c 'import json, os; e = json.load(open(os.environ["GITHUB_EVENT_PATH"])); json.dump({"number": e["number"], "sha": e["pull_request"]["head"]["sha"], "problem": "", "sources": []}, open("../report.json", "w"))'
+      # The report job that is still on main looks for this name.
+      - if: steps.landing.outputs.first == 'yes'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: report-${{ github.run_attempt }}
+          path: report.json
+          if-no-files-found: error
+          retention-days: 1
       - name: Fetch what it changes, as data
+        if: steps.landing.outputs.first != 'yes'
         run: python3 -I .github/ci/proposed.py
       - name: Check it with the code from main
+        if: steps.landing.outputs.first != 'yes'
         env:
           CIVIC_BASE: HEAD
-        run: |
-          python3 -I .github/ci/contribution.py
+        run: python3 -I .github/ci/contribution.py
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        if: always()
+        if: ${{ !cancelled() && steps.landing.outputs.first != 'yes' }}
         with:
           name: report
           path: report.json

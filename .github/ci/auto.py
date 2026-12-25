@@ -100,7 +100,7 @@ def main(at=None):
     at = at or ledger.now()
     tip, book, began = branch.tip(ledger.NAME), ledger.newest(at), time.monotonic()
     if not ledger.switch(book)["auto"]:
-        return today.main(at)
+        return None
     try:
         weekly = today.last_week()
     except Exception:                    # Without the weekly file the other three signs still count.
@@ -139,4 +139,4 @@ def main(at=None):
 
 
 if __name__ == "__main__":
-    main()
+    ledger.calmly(main)

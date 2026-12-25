@@ -9,7 +9,7 @@ def needs(names):
     parts = [n.split("/") for n in names]
     shared = {p[0] for p in parts if p[0] != "places" or {"answers", "stories"}.intersection(p[2:-1])}
     engine = bool(shared & ENGINE)
-    return {"extract": any(p[0] == "places" and p[-1] == "extract.py" for p in parts), "ci": ".github" in shared or "mcp/scripts/publish.mjs" in names,
+    return {"extract": not shared and any(p[-1] == "extract.py" for p in parts), "ci": ".github" in shared or "mcp/scripts/publish.mjs" in names,
             "engine": engine, "pages": engine or bool(shared & {"site", "places"}), "mcp": engine or bool(shared & {"mcp", "evals"})}
 
 

@@ -6,19 +6,36 @@ orders.jsonl           the owner's `hold`, `release`, `auto on` and `auto off`, 
 auto.jsonl             what went in by itself
 on.jsonl               each time the site was published"""
 import json
+import os
+import sys
 import tempfile
+import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import branch
 
 NAME = "ledger"
+LOUD = 16                  # The hour of the day, by the clock in Greenwich, when a problem may send a mail.
 WINDOW = 31                # Days. Nobody's turn depends on anything older.
 BOOKS = ("orders", "auto", "on")
 
 
 def now():
     return datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def calmly(work):
+    """Run something that comes back by the clock. GitHub mails the owner about each run by the clock that fails, and one that comes every ten minutes would send
+    144 a day about one problem. So a problem is written into the run each time, and fails it, with its mail, once a day."""
+    try:
+        work()
+    except Exception as error:
+        traceback.print_exc()
+        print(f"::warning::{type(error).__name__}. This run did nothing. The next one tries again.")
+        by_the_clock = os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
+        if not by_the_clock or now().hour == LOUD and (now().minute < 13 or Path(sys.argv[0]).name != "keep.py"):
+            raise
 
 
 def stamp(moment):

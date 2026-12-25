@@ -84,13 +84,12 @@ def bring(state, book_folder, at):
     return merged
 
 
-def left_by(workflow, event, name, state, since=""):
-    """The files that runs of one workflow left since the last time: [(run, file number)]. Only a workflow on main can run by these events, so a file with
-    the same name from anywhere else is passed over."""
+def left_by(workflow, events, name, state, since=""):
+    """The files that runs of one workflow left since the last time: [(run, file number)], and the runs that failed without one."""
     runs, found, seen = {}, [], set(state["seen"])
     for page in range(1, 6):
-        said = api(f"actions/workflows/{workflow}/runs?event={event}&status=completed&per_page=100&page={page}")["workflow_runs"]
-        runs.update({r["id"]: r for r in said})
+        said = api(f"actions/workflows/{workflow}/runs?status=completed&per_page=100&page={page}")["workflow_runs"]
+        runs.update({r["id"]: r for r in said if r["event"] in events})
         if len(said) < 100 or f"r{said[-1]['id']}" in seen:
             break
     for page in range(1, 6):
@@ -98,7 +97,7 @@ def left_by(workflow, event, name, state, since=""):
         found += [(runs[a["workflow_run"]["id"]], a["id"]) for a in said if a["workflow_run"]["id"] in runs and f"a{a['id']}" not in seen and not a["expired"] and a["size_in_bytes"] < 400_000 and a["created_at"] >= since]
         if len(said) < 100 or f"a{said[-1]['id']}" in seen:
             break
-    silent = [r for r in runs.values() if f"r{r['id']}" not in seen and r["conclusion"] in ("failure", "timed_out", "startup_failure") and r["id"] not in {run["id"] for run, _ in found}]
+    silent = [r for r in runs.values() if state["at"] and f"r{r['id']}" not in seen and r["conclusion"] in ("failure", "timed_out", "startup_failure") and r["id"] not in {run["id"] for run, _ in found}]
     state["seen"] = [*state["seen"], *(f"r{i}" for i in runs if f"r{i}" not in seen)][-5000:]
     return sorted(found, key=lambda f: f[1])[:FILES], silent
 
@@ -114,9 +113,15 @@ def opened(number, name):
         return json.loads(archive.read(name))
 
 
+def believed(run, p, label):
+    """Is a report our own? GitHub takes a pull_request_target run from main, so nobody else can have written its report. A pull_request run uses the workflow in the
+    pull request, so its report counts only when that commit changes one source folder and nothing else. A report that says no is believed from anybody."""
+    return run["event"] == "pull_request_target" or run["head_sha"] == p.sha and (bool(p.source) or label == report.LABELS[1])
+
+
 def reports(state, book_folder, at):
     """Take in what the checks said."""
-    found, silent = left_by("check.yml", "pull_request_target", "report", state)
+    found, silent = left_by("check.yml", ("pull_request_target", "pull_request"), "report", state)
     for run, number in found:
         try:
             doc = opened(number, "report.json")
@@ -131,13 +136,16 @@ def reports(state, book_folder, at):
             continue
         success = run["conclusion"] == "success"
         _, label = report.about(doc, success, p.ran)
+        # While both events are on there are two reports for one commit. The one from main wins, and the second says nothing new.
+        if not believed(run, p, label) or p.result and run["event"] == "pull_request":
+            continue
         facts = {"sha": doc["sha"], "source": doc["sources"][0]["source"], **doc["sources"][0]["facts"]} if success and len(doc["sources"]) == 1 else {}
         p = replace(p, doc=number, checked=stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
         if p.facts:
             p = replace(p, reads=standing.of(ledger.reads_of(book_folder, p.source), facts["tree"]))
         state["pulls"][p.number] = p
     for run in silent:
-        for p in [p for p in state["pulls"].values() if p.sha == run["head_sha"] and not p.result]:
+        for p in [p for p in state["pulls"].values() if p.sha == run["head_sha"] and not p.result and p.source]:
             state["pulls"][p.number] = replace(p, doc=0, checked=stamp(at), result=report.LABELS[1])
 
 
@@ -160,7 +168,7 @@ def readings(state, book, book_folder, at, lines):
     """Answer the agents that asked for a record or read one, and fill in the lines for the ledger. Each comment stands by itself: one that breaks
     something is answered and put away, and never keeps the others waiting."""
     # Without our notes nobody knows which of the older ones were answered, and answering twice is worse.
-    found, _ = left_by("read.yml", "issue_comment", "read", state, "" if state["at"] else stamp(at - timedelta(minutes=10)))
+    found, _ = left_by("read.yml", ("issue_comment",), "read", state, "" if state["at"] else stamp(at - timedelta(minutes=10)))
     asked = {}
     for _, number in found:
         try:
@@ -251,9 +259,14 @@ def thanks(state, book):
     return on
 
 
+def ours(p):
+    """Do we speak on it? The owner's own changes to the code need no comment and no label from us. Somebody else's do, because they have to hear what to change."""
+    return bool(p.source) or p.author != os.environ.get("GITHUB_REPOSITORY_OWNER") and p.result == report.LABELS[1]
+
+
 def comments(state):
     """The reports that nobody has seen yet: those with something to fix first."""
-    due = [p for p in state["pulls"].values() if p.result and p.told != f"{p.sha}:{p.result}:{p.ran}"]
+    due = [p for p in state["pulls"].values() if ours(p) and p.result and p.told != f"{p.sha}:{p.result}:{p.ran}"]
     return sorted(due, key=lambda p: (p.result != report.LABELS[1], p.checked))
 
 
@@ -294,12 +307,15 @@ def _tens(items):
 def mark(state):
     """Make the labels say what we know. They are for whoever looks at the page. No decision here reads them."""
     names, things, after = {*report.LABELS, *standing.READER, published.TOLD}, [], []
+    pulls = [p for p in state["pulls"].values() if ours(p)]
+    if not state["marks"] and all(standing.labels(p) == p.labels & names for p in pulls):
+        return
     if not names <= state["labels"].keys():
         there = graph.labels()
         for name in sorted(names - there.keys()):
             api("labels", "POST", {"name": name, "color": "ededed"})
         state["labels"] = {n: i for n, i in graph.labels().items() if n in names}
-    for p in state["pulls"].values():
+    for p in pulls:
         want, have = standing.labels(p), p.labels & names
         if want != have:
             things += [("label", {"labelableId": p.id, "labelIds": [state["labels"][n] for n in sorted(want - have)]})] * bool(want - have)
@@ -316,7 +332,9 @@ def mark(state):
 
 
 def reading_room(state):
-    """The issue where an agent without a pull request asks for a record. A full one is closed for a new one."""
+    """The issue where an agent without a pull request asks for a record. It is made when the first record is on its way, and a full one is closed for a new one."""
+    if not state["room"] and not any(p.source for p in state["pulls"].values()) and not state["people"]:
+        return
     if not state["room"] or state["room"]["count"] >= FULL_ROOM:
         old = state["room"]
         held = None if old else next((i for i in report.pages("issues?state=open&creator=github-actions%5Bbot%5D") if (i["body"] or "").startswith(read.ROOM)), None)
@@ -354,4 +372,4 @@ def main(at=None):
 
 
 if __name__ == "__main__":
-    main()
+    ledger.calmly(main)

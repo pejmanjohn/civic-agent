@@ -68,15 +68,17 @@ class Files(unittest.TestCase):
                 self.assertRegex(used, r"^actions/[a-z-]+@[0-9a-f]{40}$", name)
 
     def test_a_job_that_can_write_runs_only_our_code_from_main(self):
-        self.assertEqual([n for n, t in FILES.items() if re.search(r"(?m)^  pull_request_target:", t)], ["check.yml"])
+        # The one file that may use the event GitHub blocks until the owner allows it. The landing doesn't use it yet.
+        self.assertLessEqual({n for n, t in FILES.items() if re.search(r"(?m)^  pull_request_target:", t)}, {"check.yml"})
+        self.assertEqual({n for n, t in FILES.items() if re.search(r"(?m)^  pull_request:", t)}, {"check.yml", "code.yml"})
         for name, text in FILES.items():
             self.assertNotIn("allow-unsafe-pr-checkout", text)
             self.assertEqual(text.count("actions/checkout@"), text.count("persist-credentials: false"), name)
             head = re.search(r"(?ms)^permissions:(.*?)^\S", text)[1].strip()
             self.assertIn(head, ("{}", "contents: read"), f"{name}: every right to write is given to one job.")
             if name != "code.yml":
-                self.assertEqual(text.count("actions/checkout@"), len(re.findall(r"ref: (?:main|\$\{\{ needs\.release\.outputs\.revision \}\})$", text, re.M)), name)
-                self.assertFalse(re.search(r"(?m)^  pull_request:", text), name)
+                landing = text.count("path: itself")          # Only in the pull request that brings all this.
+                self.assertEqual(text.count("actions/checkout@") - landing, len(re.findall(r"ref: (?:main|\$\{\{ needs\.release\.outputs\.revision \}\})$", text, re.M)), name)
         self.assertNotRegex(FILES["code.yml"], r"secrets\.|github\.token|: write")
         self.assertNotRegex(FILES["check.yml"], r"secrets\.|github\.token|GH_TOKEN|: write")
         self.assertEqual([n for n, t in FILES.items() if "secrets." in t], ["publish.yml"])
@@ -86,7 +88,7 @@ class Files(unittest.TestCase):
             self.assertNotRegex(job, r"GH_TOKEN|: write")
 
     def test_no_words_of_a_stranger_reach_an_expression(self):
-        fine = re.compile(r"(needs|steps|runner)\.[\w.-]+|secrets\.CLOUDFLARE_API_TOKEN|github\.(token|event\.number)")
+        fine = re.compile(r"(needs|steps|runner)\.[\w.-]+|secrets\.CLOUDFLARE_API_TOKEN|github\.(token|event_name|run_attempt|event\.number)")
         for name, text in FILES.items():
             for expression in re.findall(r"\$\{\{(.*?)\}\}", text):
                 for part in re.findall(r"[a-z_]+(?:\.[\w-]+)+", re.sub("'[^']*'", "", expression)):
@@ -98,6 +100,32 @@ class Files(unittest.TestCase):
         names = [n for text in FILES.values() for n in re.findall(r"(?m)^  ([\w-]+):\n    (?:name|needs|if|runs-on)", text)] + [n for t in FILES.values() for n in re.findall(r"(?m)^    name: (.+)$", t)]
         self.assertEqual(names.count("checks"), 1)
         self.assertRegex(FILES["check.yml"], r"(?m)^  checks:\n    runs-on")
+
+    def test_the_names_main_requires_are_always_reported(self):
+        """GitHub leaves a required check "Pending", and the merge blocked, when a filter kept its workflow from starting. A job that a condition skips counts as passed.
+        So none of these three files may have a filter, and `checks` itself no condition."""
+        for name, jobs in (("check.yml", ["checks"]), ("code.yml", ["Data, answers and website", "MCP with sample data"])):
+            text = FILES[name]
+            self.assertNotRegex(text, r"(?m)^    (paths|paths-ignore|branches-ignore):", name)
+            for job in jobs:
+                self.assertEqual(len(re.findall(rf"(?m)^  {job}:$|^    name: {job}$", text)), 1, job)
+        self.assertNotRegex(re.search(r"(?ms)^  checks:\n(.*?)    steps:", FILES["check.yml"])[1], r"(?m)^    if:|needs:")
+        # When the job that decides what to run breaks, the others fail. Skipped, they would count as passed.
+        self.assertEqual(FILES["code.yml"].count("needs.plan.result != 'success' ||"), 4)
+        self.assertEqual(FILES["code.yml"].count("- if: needs.plan.result != 'success'\n        run: exit 1"), 4)
+
+    def test_without_the_token_a_publish_ends_green(self):
+        text = FILES["publish.yml"]
+        self.assertIn("::notice::Nothing was published, because CLOUDFLARE_API_TOKEN isn't there yet", text)
+        ready = re.search(r"(?ms)^  ready:\n(.*?)^  \w+:\n|\Z", text)[1]
+        script = re.search(r"(?ms)run: \|\n(.*?)(?:^\n|\Z)", ready)[1].partition("\n  #")[0]
+        with tempfile.NamedTemporaryFile("r") as output:
+            for token, said, there in (("", "::notice::", ""), ("x", "", "there=yes\n")):
+                open(output.name, "w").close()
+                done = subprocess.run(["bash", "-e", "-c", script], env={"CLOUDFLARE_API_TOKEN": token, "GITHUB_OUTPUT": output.name}, capture_output=True, text=True)
+                self.assertEqual((done.returncode, done.stdout[:10], open(output.name).read()), (0, said, there))
+        self.assertIn("if: needs.ready.outputs.token == 'yes'", text)
+        self.assertNotIn("exit 1", text)
 
     def test_no_run_is_dropped_that_somebody_waits_for(self):
         self.assertNotIn("concurrency:", FILES["read.yml"])
@@ -125,6 +153,8 @@ class Files(unittest.TestCase):
         self.assertEqual(need("engine/check.py"), {"engine", "pages", "mcp"})
         self.assertEqual(need(".github/ci/read.py"), {"ci"})
         self.assertEqual(need("places/wa/stories/x/data.json"), {"pages"})
+        self.assertEqual(need("places/id/boise/budget/source.json"), set())
+        self.assertNotIn("extract", need("places/id/boise/budget/extract.py", "engine/check.py"))
 
 
 class Data(World):
@@ -401,7 +431,7 @@ class Notes(World):
         sha = hub.pulls[7]["head"]["sha"]
         card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": FACTS}
         doc = lambda **more: ("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": "", "sources": [card], **more})})
-        for path, event, files in ((report.CHECK, "pull_request", doc()), (report.CODE, "pull_request_target", doc()), (report.CHECK, "pull_request_target", doc(sha="b" * 40)), (report.CHECK, "pull_request_target", doc(number=9)),
+        for path, event, files in ((report.CHECK, "push", doc()), (report.CODE, "pull_request_target", doc()), (report.CHECK, "pull_request_target", doc(sha="b" * 40)), (report.CHECK, "pull_request_target", doc(number=9)),
                                    (report.CHECK, "pull_request_target", ("report-1", doc()[1]))):
             hub.run(path, event, sha, files=files)
             self.keep()
@@ -417,10 +447,93 @@ class Notes(World):
         hub.pull(7, {f"places/{BOISE}/source.json": "[]"})
         self.keep()
         self.assertEqual((hub.labels(7), self.notes()["pulls"][7].pushed), (set(), ledger.stamp(hub.at)))
+        hub.run(report.CHECK, "pull_request", hub.pulls[7]["head"]["sha"], "action_required")          # Waits for the owner's click.
+        self.keep()
+        self.assertEqual(hub.labels(7), set())
         hub.run(report.CHECK, "pull_request_target", hub.pulls[7]["head"]["sha"], "timed_out")
         self.keep()
         self.assertEqual(hub.labels(7), {"waiting on contributor"})
         self.assertIn("left no report", hub.last(7))
+
+    def test_a_report_from_the_pull_request_itself(self):
+        """Until the owner allows pull_request_target. GitHub then runs the workflow file of the pull request, so what a changed one says isn't believed."""
+        hub = self.hub
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": FACTS}
+
+        def sent(sha, problem="", event="pull_request", ran_at=None):
+            doc = {"number": 7, "sha": sha, "problem": problem, "sources": [] if problem else [card]}
+            hub.run(report.CHECK, event, ran_at or sha, "failure" if problem else "success", ("report", {"report.json": json.dumps(doc)}))
+            self.keep()
+            return hub.labels(7)
+        # It also brings its own check.yml, so its good news counts for nothing. Bad news does.
+        hub.pull(7, {f"places/{BOISE}/source.json": "{}", ".github/workflows/check.yml": "mine"})
+        first = hub.pulls[7]["head"]["sha"]
+        self.assertEqual(sent(first), set())
+        self.assertEqual(sent(first, "shared"), {"waiting on contributor"})
+        self.assertIn("Remove the changes to shared files", hub.last(7))
+        # A clean commit, but the good news about it was written by the run of the one before.
+        hub.later(minutes=3)
+        hub.pull(7, {f"places/{BOISE}/source.json": "{}"})
+        clean = hub.pulls[7]["head"]["sha"]
+        self.assertEqual(sent(clean, ran_at=first), set())
+        self.assertEqual(sent(clean), {"ready", "waiting for a reader"})
+        # Both events are on for a while. The second report says nothing twice.
+        said = len(hub.said)
+        self.assertEqual(sent(clean, event="pull_request_target"), {"ready", "waiting for a reader"})
+        self.assertEqual(sent(clean, "invalid"), {"ready", "waiting for a reader"})
+        self.assertEqual(len(hub.said), said)
+
+    def test_the_first_hour(self):
+        """main has just got all this. There is no branch, no label, no issue and no record. The only thing open is the owner's own pull request."""
+        hub = self.hub
+        hub.push({"places/id/meridian/budget/source.json": json.dumps(self.meta)})
+        hub.pull(3, {".github/workflows/check.yml": "x", "engine/check.py": "y"}, {"login": "owner", "id": 1, "type": "User"}, update=True)
+        hub.run(report.CHECK, "pull_request", hub.pulls[3]["head"]["sha"], "failure")
+        with patch.dict("os.environ", GITHUB_REPOSITORY_OWNER="owner", GITHUB_EVENT_NAME="schedule", GITHUB_EVENT_PATH=str(self.home / "event.json"), GITHUB_OUTPUT=str(self.home / "out")):
+            for _ in range(2):
+                made = self.keep()
+                hub.later(minutes=10)
+            for work in (today.main, auto.main):
+                self.sync()
+                work()
+            self.assertEqual(weekly.last(), {})
+            (self.home / "event.json").write_text(json.dumps(hub.says(3, "Looks good.", {"login": "owner", "id": 1, "type": "User"}, "OWNER")))
+            import merge
+            merge.main("hear")
+            read.look(json.loads((self.home / "event.json").read_text()), None)
+            self.assertFalse(read.FOUND.exists())
+        self.assertEqual((hub.writes, hub.said, hub.names, hub.dispatched, [i for i in hub.issues if i != 3]), ([], [], {}, [], []))
+        self.assertEqual((made["counts"]["sources"], made["now"], made["new"], made["room"]), (1, [], [], None))
+        self.assertEqual(git(hub.remote, "for-each-ref", "--format=%(refname:short)", "refs/heads"), "live\nmain")
+        # The first record brings the reading room, the labels and "Today".
+        hub.pull(7, {f"places/{BOISE}/source.json": "{}"})
+        self.assertIsNotNone(self.keep()["room"])
+        self.today()
+        self.assertEqual({i.get("title") for n, i in hub.issues.items() if n > 7}, {"Reading room", "Today"})
+
+    def test_a_problem_by_the_clock_mails_once_a_day(self):
+        def fails():
+            raise OSError("gone")
+        loud = 0
+        with patch("ledger.traceback.print_exc"), patch("builtins.print"), patch("ledger.sys.argv", ["/x/keep.py"]):
+            for minute in range(3, 24 * 60, 10):
+                with patch("ledger.now", lambda: ledger.when("2026-12-26T00:00:00Z") + timedelta(minutes=minute)):
+                    try:
+                        ledger.calmly(fails)
+                    except OSError:
+                        loud += 1
+            self.assertEqual(loud, 1)
+            with patch.dict("os.environ", GITHUB_EVENT_NAME="workflow_dispatch"), self.assertRaises(OSError):
+                ledger.calmly(fails)
+
+    def test_a_list_of_payees_under_another_name(self):
+        self.meta["measures"] = {"paid": {"record": "spending", "label": "Paid", "unit": "usd", "basis": "contract", "definition": "x", "lists": "payees"}}
+        self.meta["records"] = ["spending"]
+        self.rows = [[r[0], "paid", *r[2:]] for r in self.rows]
+        for item in (*self.proof["checks"], *(t["adds_up"] for t in self.proof["totals"])):
+            item["measure"] = "paid"
+        self.hub.pull(7, self.folder("id/boise/spending"))
+        self.assertIn("Leave payments and national files to maintainers", self.checked(7))
 
     def test_a_script_that_finishes_later(self):
         hub = self.hub
