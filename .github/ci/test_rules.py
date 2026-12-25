@@ -27,7 +27,7 @@ import weekly
 from engine import source
 
 FILES = {p.name: p.read_text() for p in sorted((Path(__file__).parents[1] / "workflows").glob("*.y*ml"))}
-FACTS = {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov"}
+FACTS = {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov", "by": ""}
 
 
 def pull(number, name=BOISE, result="ready", author=None, facts=None, new=True, files=None, draft=False, touched="2026-12-26T08:00:00Z", reads=(), passed=True):
@@ -287,7 +287,7 @@ class Lot(unittest.TestCase):
         self.assertEqual((short["done"], short["looked"], short["matched"]), ("d0", 10, 5))
         self.assertFalse(read.lines_for({**verdict, "words_count": "yes"}, draw, self.AT)[0]["words_count"])
         for wrong in ({"verdict": "great"}, {"draw": "other"}, {"mark": "z"}, {"rows": []}):
-            with self.assertRaises(ValueError):
+            with self.assertRaises(read.No):
                 read.lines_for({**verdict, **wrong}, draw, self.AT)
         text = read.quoted("[x](https://evil.example) @owner\nCall 555-867-5309", draw)
         self.assertNotIn("867", text)
@@ -444,6 +444,9 @@ class Notes(World):
         self.hub.pull(7, {f"places/{BOISE}/source.json": "{}"}, body="Hello\n" + graph.NAMELESS)
         self.hub.pull(9, {"places/id/nampa/budget/source.json": "{}"}, body="Hello")
         self.assertEqual({n["id"]: n["by"] for n in self.keep()["now"]}, {BOISE: None, "id/nampa/budget": NEIGHBOR["login"]})
+        # Somebody brings another account's record up to date. The record says whose it is.
+        from live import being_added
+        self.assertEqual(being_added([pull(1, facts={"by": "first-one"})], self.hub.at)[0]["by"], "first-one")
 
 
 class Weekly(World):

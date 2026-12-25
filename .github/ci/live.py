@@ -50,7 +50,7 @@ def being_added(pulls, at):
         if not pull.source or quiet and (pull.draft or pull.result == "waiting on contributor"):
             continue
         said, point = where(pull.source)
-        new = {**said, "step": step(pull), "since": pull.sent, "by": pull.author if pull.named else None, **point, "pull": pull.number}
+        new = {**said, "step": step(pull), "since": pull.sent, "by": (pull.facts.get("by") or pull.author or None) if pull.named else None, **point, "pull": pull.number}
         held = found.get(pull.source)
         if held is None or STEPS.index(new["step"]) > STEPS.index(held["step"]):
             found[pull.source] = new

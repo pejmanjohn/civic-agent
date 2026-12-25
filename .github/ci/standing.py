@@ -6,12 +6,12 @@ NUMBERS = ("figures", "places", "reads", "warnings", "changes", "script")
 SHORT = ("reader", "reader_id", "author_id", "read", "verdict", "known", "words_count", "tree")
 
 
-def facts(meta, record, entries, figures, places, warnings, changes, script, mark, tree, host):
+def facts(meta, record, entries, figures, places, warnings, changes, script, mark, tree, host, by=""):
     """What the report knows about a folder and the other workflows need. Nothing in it is a stranger's sentence."""
     kind = "entries" if entries else "figures" if figures else "none" if meta.get("none") else "link"
     named = kind == "entries" or record in ("officials", "meetings") and kind == "figures"
     return {"kind": kind, "figures": figures, "places": places, "reads": 0 if kind == "link" else 2 if named else 1,
-            "warnings": warnings, "changes": changes, "script": script, "mark": mark, "tree": tree, "host": host}
+            "warnings": warnings, "changes": changes, "script": script, "mark": mark, "tree": tree, "host": host, "by": by}
 
 
 def of(reads, tree):

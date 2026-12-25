@@ -190,7 +190,7 @@ class Walk(World):
         def change(state):
             for n in numbers:
                 p = state["pulls"][n]
-                known = {"sha": p.sha, "source": p.source, "kind": "figures", "figures": 9, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": f"{n:040x}", "host": "city.gov"}
+                known = {"sha": p.sha, "source": p.source, "kind": "figures", "figures": 9, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": f"{n:040x}", "host": "city.gov", "by": ""}
                 state["pulls"][n] = keep.replace(p, result="ready", facts={**known, **(facts or {})}, told=f"{p.sha}:ready:none")
         self.rewrite(change)
 
@@ -274,8 +274,14 @@ class Walk(World):
         self.assertFalse(held.still())
         self.sync()
         held.out()
+        self.assertEqual(sorted(p.name for p in held.LEDGER.iterdir() if p.name != ".git"), [])       # No ledger yet, and that is fine.
         self.today()
         self.order(f"hold {BOISE}")
+        branch.add(ledger.NAME, "x", lambda folder: ledger.write(folder, ledger.file_of(BOISE), {"reader": "reader"}))
+        self.sync()
+        held.out()
+        self.assertEqual((held.LEDGER / "reads/id__boise__budget.jsonl").read_text(), '{"reader":"reader"}\n')
+        self.assertFalse((self.places / BOISE).exists())
         subprocess.run(["mkdir", "-p", "build"], check=True)
         held.SEEN.write_text("[]")
         self.assertFalse(held.still())
@@ -465,25 +471,22 @@ class Trouble(World):
         draw = self.drawn(8)
         half = self.answer(draw).replace('"expected": "What was spent"', '"expected": "\\ud800 half a character"')
         real, edited, gone = read.lines_for, hub.says(8, "/read", person("late", 9)), hub.says(8, "/read", person("deleted", 10))
-        with mock.patch.object(read, "lines_for", lambda verdict, d, at: real(verdict, d, at) if d["reader"] == "reader" else 1 / 0), mock.patch("builtins.print"):
+        with mock.patch.object(read, "lines_for", lambda verdict, d, at: real(verdict, d, at) if d["reader"] == "reader" else 1 / 0), mock.patch.object(keep, "print", create=True):
             self.commented(gone, hub.says(7, half), edited)
         self.assertEqual(self.reads()[0]["expected"], "half a character")
-        self.assertIn("nothing here for you to read right now", hub.last(8))
+        self.assertEqual(sum(c["user"] is BOT for c in hub.comments[8]), 3)              # The first draw, and an answer for each of the others.
         # Judged as one thing and changed into another before anybody looked.
         hub.pull(9, self.folder("id/nampa/budget"), person("other", 11))
         self.checked(9)
         draw = self.drawn(8)
-        event = hub.says(9, self.answer(draw).replace("Boise", "Boise"))
-        with mock.patch.object(hub, "ask", hub.ask):
-            self.sync()
-            out = __import__("io").StringIO()
-            read.look(event, out)
-            read.judge(event)
-            hub.run(".github/workflows/read.yml", "issue_comment", "", files=("read", {"read.json": read.FOUND.read_text()}))
-            hub.comment(event["comment"]["node_id"])["body"] = event["comment"]["body"].replace("What was spent", "Something else")
-            self.keep()
+        event = hub.says(9, self.answer(draw))
+        self.sync()
+        read.judge(event)
+        hub.run(".github/workflows/read.yml", "issue_comment", "", files=("read", {"read.json": read.FOUND.read_text()}))
+        hub.comment(event["comment"]["node_id"])["body"] = event["comment"]["body"].replace("What was spent", "Something else")
+        self.keep()
         self.assertIn("you changed this comment after it was looked at", hub.last(9))
-        with mock.patch.object(keep.read, "lot", side_effect=ZeroDivisionError), mock.patch("builtins.print"):
+        with mock.patch.object(keep.read, "lot", side_effect=ZeroDivisionError), mock.patch.object(keep, "print", create=True):
             self.commented(hub.says(8, "/read", person("late", 9)))
         self.assertIn("broke our reader", hub.last(8))
 

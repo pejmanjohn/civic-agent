@@ -46,9 +46,11 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - name: Leave out what the owner is holding back
+      - name: Put the ledger beside the code, and leave out what the owner is holding back
         run: python3 -I .github/ci/held.py out
       - name: Build the data
+        env:
+          CIVIC_LEDGER: ledger
         run: ./civic build --release
       - name: Build the website
         run: .github/ci/site.sh

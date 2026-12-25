@@ -78,9 +78,10 @@ def validate(doc):
         require(all(type(s) is str and len(s) <= 500 for s in strings))
         require(re.fullmatch(r"(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", item["source"]))
         facts = item["facts"]
-        require(type(facts) is dict and set(facts) == {"kind", "mark", "tree", "host", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
+        require(type(facts) is dict and set(facts) == {"kind", "mark", "tree", "host", "by", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
         require(all(type(facts[k]) is int and facts[k] >= 0 for k in standing.NUMBERS))
         require(type(facts["mark"]) is str and re.fullmatch("[0-9a-f]{16}", facts["mark"]) and type(facts["tree"]) is str and re.fullmatch("[0-9a-f]{40}", facts["tree"]))
+        require(type(facts["by"]) is str and re.fullmatch("[A-Za-z0-9-]{0,39}", facts["by"]))
         require(type(facts["host"]) is str and re.fullmatch(r"[a-z0-9.-]{0,200}", facts["host"]))
     return doc
 

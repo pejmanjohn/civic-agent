@@ -159,7 +159,7 @@ class Day:
     def check(self, number, name, sha, bad):
         votes = name.endswith("/laws")
         facts = {"kind": "entries" if votes else "figures", "figures": 0 if votes else 20, "places": 1, "reads": 2 if votes else 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16,
-                 "tree": sha, "host": "city.gov"}
+                 "tree": sha, "host": "city.gov", "by": ""}
         card = {"source": name, "adds": "x", "publisher": "x", "url": "https://city.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [["title", "x" * 60]] * 20, "official": [], "totals": [],
                 "samples": [["x" * 40, "1", "y" * 90]] * 12, "facts": facts}
         doc = {"number": number, "sha": sha, "problem": "invalid" if bad else "", "sources": [] if bad else [card]}

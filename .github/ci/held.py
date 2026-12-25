@@ -1,4 +1,5 @@
-"""Around a publish. `out` takes the records the owner is holding back out of this copy before anything is built. `still` asks, just before it goes live, whether
+"""Around a publish. `out` puts the ledger beside the code, so the pages can say who read a record again, and takes the records the owner is holding back out of
+this copy before anything is built. `still` asks, just before it goes live, whether
 anything was taken away since. Something new in main is no reason to stop, because on a busy day there always is."""
 import json
 import os
@@ -12,10 +13,15 @@ import ledger
 from engine import source
 
 SEEN = Path("build/held.json")
+LEDGER = Path("ledger")             # What CIVIC_LEDGER points to. Empty until the first record was read.
 
 
 def out():
-    names = ledger.held(ledger.newest())
+    shutil.rmtree(LEDGER, ignore_errors=True)
+    LEDGER.mkdir()
+    branch.fetch(ledger.NAME, LEDGER)
+    branch.files(LEDGER, branch.listed(LEDGER))
+    names = ledger.held(ledger.load(LEDGER))
     for name in names:
         folder = source.PLACES / name
         if source.SOURCE_NAME.fullmatch(folder.name) and (folder / "source.json").is_file() and folder.resolve().is_relative_to(source.PLACES):

@@ -163,7 +163,7 @@ def facts(card, names):
     tree = proposed.tree(PROPOSED, name)
     host = check._host(held.meta["url"]) or ""
     return standing.facts(held.meta, held.record, held.entries, counted["figures"], counted["places"], len(card["warnings"]), len(card["changes"]),
-                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")
+                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "", held.meta.get("added_by") or "")
 
 
 def review(event, names, result):

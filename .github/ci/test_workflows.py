@@ -18,7 +18,7 @@ def card():
             "adds": "One record", "checked": "One document opened",
             "changes": [], "official": [], "words": [["covers", "What the city approved."]], "totals": [],
             "samples": [["approved", "10", "Total 10"]], "warnings": [], "noted": [], "questions": ["What did it cost?"],
-            "facts": {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "example.gov"}}
+            "facts": {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "example.gov", "by": ""}}
 
 
 def document():
