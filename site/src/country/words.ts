@@ -54,8 +54,8 @@ export function noun({ id, kind, name }: Who, does = ''): string {
 /** "Portland, Oregon". A state is only its own name. */
 export const full = ({ kind, name }: Who, stateName: string) => (['state', 'country', 'tribe'].includes(kind) || !stateName ? name : `${name}, ${stateName}`);
 
-/** The words to give an agent, exactly as the README has them. A place that has records already needs another one. */
-export const promptFor = (place: string, on = false) => `Help me add ${on ? `a record for ${place}` : place} to civic.sh. Start here: https://civic.sh/start`;
+/** The line to give an agent, exactly as the README has it. With `what`, it asks for one record. */
+export const promptFor = (place: string, what = '') => `Help me add ${what && `${what} for `}${place} to civic.sh. Start here: https://civic.sh/start`;
 /** The line everywhere but on a place's own page. The agent asks which town. */
 export const ANY = 'Help me add my town\'s public records to civic.sh. Start here: https://civic.sh/start';
 /** How a number gets here, said the same way everywhere. */

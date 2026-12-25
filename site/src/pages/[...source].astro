@@ -36,7 +36,7 @@ const scaled = (all: number[], unit: string) => {
   const say = (v: number) => (by === 1 ? said(v, unit) : (Math.abs(v) / by).toLocaleString('en-US', { minimumFractionDigits: by === 1e6 ? 1 : 0, maximumFractionDigits: by === 1e6 ? 1 : 0 }));
   return { word, now: (v: number) => (v < 0 ? DOWN : '') + say(Math.abs(v)), since: (d: number) => (d === 0 ? 'No change' : by === 1e6 && Math.abs(d) < 5e4 ? 'Little change' : (d > 0 ? '+' : DOWN) + say(Math.abs(d))) };
 };
-const wordy = (label: string, period: string) => (label.includes(yearOf(period, meta.year_ends)) ? '' : ` in ${yearOf(period, meta.year_ends)}`), best = headlineOf(meta);
+const wordy = (label: string, period: string) => (label.includes(yearOf(period, meta.year_ends)) ? '' : ` in ${yearOf(period, meta.year_ends)}`), best = headlineOf(s);
 const notes = s.notes.filter((n) => n.note).slice(0, 12);
 ---
 <Page title={`${meta.title} | ${home.name}`} path={`/${s.id}`} description={`${meta.covers} From ${meta.publisher}.`} fix={false} image={`/share/places/${s.place.split('/')[0]}.png`}>

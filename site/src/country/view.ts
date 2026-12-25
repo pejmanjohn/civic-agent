@@ -2,7 +2,8 @@
    The site runs this while it is built. The Worker runs the same code when somebody opens a place that has no page of its own. */
 import { cone, type Cone } from './geo.ts';
 import { order } from './records.ts';
-import type { Card, Fact, Held, Kind, Named, News, Other, Sql, Square, View } from './types.ts';
+import type { Card, Fact, Held, Kind, Named, News, Other, RecordId, Sql, Square, View } from './types.ts';
+import type { StateFile } from './twelve.ts';
 import { blue, called, its } from './words.ts';
 
 /** How many places there are, the middle one, and how many fall in each of the steps from `low` to `high`. */
@@ -19,6 +20,8 @@ export interface Near {
   said: Record<string, Named & { lat: number; lon: number; spends?: boolean }>;
   /** By the question on a card and the kind of place: how every place in the state answers it, so one can be held against the rest. */
   peers?: Record<string, Partial<Record<Kind, Peers>>>;
+  /** Files from the state that hold one record for many places at once. */
+  files?: Partial<Record<RecordId, StateFile>>;
   /** Three things people can already look up, as finished HTML. {place} stands for the name. */
   examples?: string;
 }

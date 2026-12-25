@@ -15,8 +15,7 @@ const lit = Object.fromEntries(query<{ record: string; n: number }>(`SELECT c.re
     <h2 class="qa l" id={r.id}><span class="a">{r.question}</span></h2>
     <ul class="kinds">{r.records.map((id) => { const k = record(id); return <li>
       <h3 class="qa m"><a href={`/records/${id}`}><span class="a">{k.name}</span></a></h3>
-      <p class="qa s"><span class="q">{k.opens[1].replaceAll('{place}', 'your town')}</span></p>
-      <p class="note">{k.look_for.map((l) => l.name).join(', ')}</p>
+      <p>{k.line}</p>
       <p class="n2">{lit[id] ? <>Here for <b>{num(lit[id])}</b> {lit[id] === 1 ? 'place' : 'places'}</> : 'Nobody has added one yet'}</p>
     </li>; })}</ul>
   </section>)}

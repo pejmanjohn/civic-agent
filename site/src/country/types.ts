@@ -34,7 +34,7 @@ export interface Fact {
 export interface Neighbor extends Named { stateName: string; /** People there can look up what it spends. */ spends?: boolean }
 
 /** What is in a record that is here, and where it leads. */
-export interface Held extends Said { href: string; /** The source it comes from. */ title: string }
+export interface Held extends Said { href: string; /** The source it comes from. */ title: string; /** The GitHub name of who added it. */ by?: string; /** A picture of the first page of its document. */ cover?: string }
 /** What opens the page of a place with records. `printed` and `picture` are finished HTML, worked out when the site is built. */
 export interface News extends Held { /** The question as the card has it. */ asked?: string; peers?: Peers; printed?: string; picture?: string }
 

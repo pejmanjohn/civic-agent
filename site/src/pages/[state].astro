@@ -6,13 +6,14 @@ import QA from '../components/QA.astro';
 import StateMap from '../components/country/StateMap.astro';
 import { card as cardOf, db, dots, rows, states, type Dot } from '../country/db.ts';
 import { near } from '../country/near.ts';
-import { newsOf } from '../country/news.ts';
+import { dressed, newsOf } from '../country/news.ts';
 import { order, record, thing } from '../country/records.ts';
-import { firsts, hereIs, mark, slots, wall } from '../country/slots.ts';
+import { mark, slots } from '../country/slots.ts';
+import { heading, twelve } from '../country/twelve.ts';
 import type { Card, Held, RecordId } from '../country/types.ts';
 import { view } from '../country/view.ts';
 import { stateTrail } from '../country/where.ts';
-import { inWords, lead, list, marked, noun, num, upper } from '../country/words.ts';
+import { inWords, its, lead, list, marked, noun, num, upper } from '../country/words.ts';
 import { answer, sources } from '../data.ts';
 import Page from '../layouts/Page.astro';
 
@@ -43,7 +44,7 @@ const share = (r: string, kind: string) => { const all = of(kind as Dot['kind'])
 const applies = (r: RecordId, kind: string) => record(r).who_has_it.includes(kind);
 /* While only a few kinds of record are in, a sentence and some bars say it better than a table of nothing. */
 const present = order.filter((r) => card.squares[r]?.own === 'loaded' || got.some((g) => g.record === r)), sparse = present.length <= 3, few = mine.filter((d) => d.lit).toSorted((a, b) => b.lit - a.lit || (b.population ?? 0) - (a.population ?? 0)), handful = few.length <= 5;
-const onlyHere = handful && !written ? list(few.map((d) => { const [c] = rows<{ json: string }>('SELECT json FROM cards WHERE id = ?', d.id); return hereIs({ ...(JSON.parse(c.json) as Card), name: d.id === id ? `the ${what} government` : d.name }).split('. ')[0]; })) : '';
+const onlyHere = handful && !written ? list(few.map((d) => { const [c] = rows<{ json: string }>('SELECT json FROM cards WHERE id = ?', d.id); const has = JSON.parse(c.json) as Card; return `${d.id === id ? `the ${what} government’s` : its(d.name)} ${list(order.filter((r) => has.squares[r]?.own === 'loaded').map(thing))}`; })) : '';
 const said = lit && !written && v.news.length ? v.news[0] : undefined;
 const parts2 = KINDS.map(([kind, name]) => { const n = of(kind).length; return n ? `${num(n)} ${n === 1 ? { county: 'county', city: 'city or town', school: 'school district', district: 'special district' }[kind] : (kind === 'county' ? localName : name.toLowerCase())}` : ''; }).filter(Boolean);
 const litCounties = counties.filter((d) => d.lit), oneKind = present.find((r) => got.some((g) => g.record === r && g.kind === 'county' && g.n === litCounties.length)), crowd = local.length > 100;
@@ -56,18 +57,15 @@ const title = lit ? `${state.name}: what its cities, counties, schools and state
         : written ? <h1 class="qa big longer"><span class="q">What do you want to know about {state.name}?</span> <span class="a"><span class="n">{written} answers</span> so far, from {sources().length} official sources.</span></h1>
         : said ? <h1 class="qa big longer"><span class="q">{said.question}</span> <span class="a" set:html={marked(lead(said.answer)[0])} /></h1>
         : <h1 class="qa big longer"><span class="q">What can you look up in {state.name}?</span> <span class="a">{handful ? `${onlyHere}, so far.` : `${upper(list(present.map(thing)))}, so far.`}</span></h1>}
-      {!lit ? <><p class="dek" set:html={parts.lede} /><div class="ask" set:html={parts.ask} /></>
+      {!lit ? <><p class="dek" set:html={parts.lede} /><Fragment set:html={parts.acts} /></>
         : <><p class="dek">{said && <><Fragment set:html={marked(lead(said.answer)[1])} /> From <a href={said.href}>{said.title}</a>. </>}{num(state.lit)} of the {num(state.all)} places here {state.lit === 1 ? 'is' : 'are'} on. Pick your {local === counties ? localName === 'counties' ? 'county' : localName === 'parishes' ? 'parish' : 'borough' : 'town'}, or find your city.</p><p class="links">{written > 0 && <a class="btn" href={`/${id}/answers`}>See the answers</a>}{handful && !written && few.map((d) => d.id !== id && <a class="btn" href={`/${d.id}`}>See {d.name}</a>)}<a class={written || handful ? 'more' : 'btn'} href="#places">Find where you live</a></p></>}
     </div>
     <StateMap id={id} name={state.name} />
   </div>
 
-  <section class="field" aria-labelledby="wall-q"><div class="wrap">
-    <QA id="wall-q" size="l" question={`What is the ${what} government doing?`} answer={card.lit ? hereIs(card, `The ${what}’s`) : 'Twelve questions, and no answers yet.'} />
-    <p class="dek" style="margin-top:14px">{written ? 'Each of these is one kind of public record.' : 'Pick the question you would ask, and the line below asks for it.'}</p>
-    {!written && <div class="asking" set:html={firsts(v)} />}
-    <div class="wall" set:html={wall(card, state.name, filled, !written, v.facts)} />
-    {!written && <div class="pick-line"><div class="pick-in"><p class="qa s"><span class="q">Add one.</span> <span class="a">Paste this line into an AI agent.</span></p><Prompt place={state.name} on={card.lit > 0} id="picked" /></div></div>}
+  <section class="night twelve-band" id="twelve"><div class="wrap">
+    <div class="asking" set:html={heading(v, `${state.name}’s ${what} government`)} />
+    <div class="twelve" set:html={twelve(v, dressed(filled), about.files)} />
   </div></section>
 
   {!lit && parts.examples && <section class="wrap cut" set:html={parts.examples} />}

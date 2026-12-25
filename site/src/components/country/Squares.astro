@@ -4,14 +4,12 @@
 import { card, db } from '../../country/db.ts';
 import { has, load } from '../../data.ts';
 import { brief, near, tells } from '../../country/near.ts';
-import { hereIs, wall } from '../../country/slots.ts';
+import { heading, twelve } from '../../country/twelve.ts';
 import type { Held, RecordId } from '../../country/types.ts';
 import { view } from '../../country/view.ts';
-import { full } from '../../country/words.ts';
-import Prompt from './Prompt.astro';
 interface Props { id: string }
 const { id } = Astro.props;
-const mine = card(id), v = mine && (await view(db, id, near(id.split('/')[0]), mine));
+const mine = card(id), about = near(id.split('/')[0]), v = mine && (await view(db, id, about, mine));
 const told = Object.fromEntries(tells(id).toReversed().map((t): [string, Held] => [t.record, { question: t.question, answer: brief(t.answer, 110), href: t.href, title: '' }]));
 /* No answer covers a city's or a district's own property tax, so it comes from the page's own data. */
 const [, kind, tail] = /^wa\/(?:(schools)\/)?([a-z0-9-]+)$/.exec(id) ?? [], file = tail && `${kind ?? 'places'}/${tail}.json`;
@@ -21,11 +19,9 @@ const recent = tax && Number(tax[0]) >= 2020;
 if (recent) told.taxes ??= { question: `What property tax does ${v!.card.name} set?`, answer: `**${tax[1].display!.rate}** for every $1,000 of property value in ${tax[0]}.`, href: '#property-tax', title: '' };
 const held = v && Object.fromEntries(Object.entries(v.held).map(([r, h]): [string, Held] => [r, told[r] ?? h!])) as Partial<Record<RecordId, Held>>;
 ---
-{v && held && <section class="field squares" id="squares" aria-labelledby="squares-h"><div class="wrap">
-  <h2 class="qa l" id="squares-h"><span class="q">What is here?</span> <span class="a">{hereIs(v.card)}</span></h2>
-  <p class="dek">Know where one of the others is? Pick it, and the line below asks for it.</p>
-  <div class="wall" set:html={wall(v.card, v.card.name, held, true, v.facts)} />
-  <div class="pick-line"><div class="pick-in"><p class="qa s"><span class="q">Add one.</span> <span class="a">Paste this line into an AI agent.</span></p><Prompt place={full(v.card, v.stateName)} on={v.card.lit > 0} id="picked" /></div></div>
+{v && held && <section class="night twelve-band squares" id="twelve"><div class="wrap">
+  <div class="asking" set:html={heading(v)} />
+  <div class="twelve" set:html={twelve(v, held, about.files)} />
   <p class="busy" id="busy" hidden></p>
 </div></section>}
 <script>import '../../scripts/pick.ts';</script>

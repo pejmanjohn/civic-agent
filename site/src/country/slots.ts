@@ -1,14 +1,15 @@
 /* The parts of a place's page, as finished HTML. The template in src/pages/_place.astro has one element for
    each, marked data-place="…". An empty part means the element goes away. No Node, no Astro and no database
    here, because the Worker runs this too. */
-import { firstFor, order, record, rows, thing } from './records.ts';
-import type { Card, Fact, Held, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
-import { AGENT, called, esc, full, inWords, its, lead, list, marked, month, noun, num, promptFor, TAKES, upper } from './words.ts';
+import { order, record } from './records.ts';
+import { heading, marks, nextOne, twelve } from './twelve.ts';
+import type { Card, Fact, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
+import { called, esc, full, its, lead, marked, month, noun, num, TAKES } from './words.ts';
 import { within, type Near, type Peers } from './view.ts';
 
 export const REPO = 'https://github.com/pejmanjohn/civic-agent';
-/** `around` stands beside the headline: the map, or the picture of the news. `ask` is how to add the first record. */
-export type Slots = Record<'title' | 'description' | 'ground' | 'name' | 'trail' | 'headline' | 'lede' | 'notice' | 'around' | 'ask' | 'compare' | 'asking' | 'squares' | 'prompt' | 'examples' | 'national' | 'leads' | 'other', string>;
+/** `around` stands beside the headline: the map, or the picture of the news. `acts` is what to do there. */
+export type Slots = Record<'title' | 'description' | 'ground' | 'name' | 'trail' | 'headline' | 'lede' | 'notice' | 'around' | 'acts' | 'asking' | 'squares' | 'examples' | 'compare' | 'national' | 'leads' | 'other', string>;
 
 const qa = (q: string, a: string) => `<span class="q">${esc(q)}</span> <span class="a">${marked(a)}</span>`;
 const link = (id: string, name: string, cls = '') => `<a href="/${esc(id)}"${cls && ` class="${cls}"`}>${esc(name)}</a>`;
@@ -26,65 +27,6 @@ export function trail(card: Card, stateName: string, counties: Named[], beside: 
 }
 
 /* ---------- the twelve records ---------- */
-
-/** What a record says about itself, in words. */
-export function status(s: Square, name: string): string {
-  if (s.own === 'loaded') return `From ${its(name)} own records${s.first_period ? `, ${span(year(s.first_period), year(s.last_period!))}` : ''}`;
-  if (s.own === 'link') return 'We have the link. Nobody has added what is in it';
-  return s.elsewhere ? 'Somebody else does this' : 'Missing';
-}
-const span = (a: string, b: string) => (a === b ? a : `${a} to ${b}`);
-/** "2024" from FY2024, 2023-24 or 2026-03. */
-const year = (period: string) => { const [, a, b] = /(\d{4})(?:-(\d{2})$)?/.exec(period) ?? []; return b && Number(b) === (Number(a) + 1) % 100 ? a.slice(0, 2) + b : a ?? period; };
-
-/** The question a missing record asks, when the first one in records/ does not suit this kind of government. */
-const ASKS: Partial<Record<Kind, Partial<Record<RecordId, number>>>> = {
-  state: { spending: 2, services: 1, results: 1 }, county: { services: 1 }, city: { services: 1 }, town: { spending: 2, services: 1 },
-  school: { spending: 1, results: 1 }, district: { spending: 2, services: 1 }, tribe: { services: 1 },
-};
-/** Questions of their own, for governments that none of the ones in records/ suit. Not every state has a property tax. */
-const OWN: Partial<Record<Kind, Partial<Record<RecordId, string>>>> = {
-  state: { taxes: 'Which taxes bring in the most in {place}?', spending: 'What does {place} spend the most on?', services: 'Which roads did {place} repair?' },
-};
-/** What national records already say on the page. A record must not ask for it again. */
-const ANSWERED: Record<string, RegExp> = { police: /police/, 'per-student': /per student/, 'property-tax': /property tax/, debt: /owe/, students: /students attend/, graduation: /graduated/, water: /drinking water/ };
-/** What a kind of government doesn't do, so nobody asks a school district about its roads. */
-const NOT_THEIRS: Partial<Record<Kind, RegExp>> = { state: /emergency|police/, county: /student/, city: /student/, town: /student/, school: /police|roads|buses|emergency|drinking/, district: /police|student|emergency/ };
-const answered = (facts: Fact[]) => facts.flatMap((f) => ANSWERED[f.id] ?? []);
-function asks(r: RecordId, kind: Kind, name: string, facts: Fact[]): string {
-  const mine = OWN[kind]?.[r];
-  if (mine) return mine.replaceAll('{place}', name);
-  const all = record(r).opens, first = ASKS[kind]?.[r] ?? 0, order = [all[first], ...all.filter((_, i) => i !== first)], known = [...answered(facts), NOT_THEIRS[kind] ?? /^$/];
-  return (order.find((q) => !known.some((k) => k.test(q))) ?? record(r).question).replaceAll('{place}', name);
-}
-
-/** What a national survey says about a record that is missing. It stands there in quiet type, because the record itself is still missing. */
-const QUIET = ['police', 'per-student', 'property-tax', 'staff', 'graduation', 'spending', 'debt', 'voted', 'crime', 'students'];
-function nationally(r: RecordId, facts: Fact[]): string {
-  const f = facts.filter((x) => x.record === r && QUIET.includes(x.id)).sort((a, b) => QUIET.indexOf(a.id) - QUIET.indexOf(b.id))[0];
-  return f ? `<span class="nat"><b>Known already:</b> ${esc(f.short)} ${esc(f.label)}, says the ${esc(f.by)}.</span>` : '';
-}
-
-/** The twelve kinds of record. A missing one is a question. One that is here holds its answer. With `pick`, a missing one is a button that writes the prompt. */
-export function wall(card: Card, name: string, filled: Partial<Record<RecordId, Held>>, pick: boolean, facts: Fact[] = []): string {
-  return rows.map((row) => {
-    const mine = row.records.filter((r) => card.squares[r]);
-    if (!mine.length) return '';
-    return `<div class="wall-row"><h3>${esc(row.question)}</h3><ul>${mine.map((id) => {
-      const r = record(id), s = card.squares[id]!, got = filled[id], loaded = s.own === 'loaded', top = `<span class="top"><b>${esc(r.name)}</b><span>${loaded ? 'Here' : 'Missing'}</span></span>`;
-      if (loaded) return `<li class="sq in" data-record="${id}"><a href="${esc(got!.href)}">${top}<span class="say">${qa(got!.question, got!.answer)}</span><span class="foot">${esc(status(s, name))}</span></a></li>`;
-      const inside = `${top}<span class="say"><span class="q">${esc(asks(id, card.kind, name, facts))}</span></span>${nationally(id, facts)}<span class="foot">${s.own === 'link' || s.elsewhere ? `${esc(status(s, name))}.` : `Look for ${esc(list(r.look_for.slice(0, 2).map((l) => l.name.toLowerCase())))}.`}</span>`;
-      return pick ? `<li class="sq" data-record="${id}"><button type="button" aria-pressed="false" data-pick="${esc(r.name)}">${inside}</button></li>` : `<li class="sq" data-record="${id}"><a href="/records/${id}">${inside}</a></li>`;
-    }).join('')}</ul></div>`;
-  }).join('');
-}
-
-/** "Boise’s budget. Eleven records are missing." */
-export function hereIs(card: Pick<Card, 'name' | 'squares'>, whose = its(card.name)): string {
-  const all = order.filter((r) => card.squares[r]), here = all.filter((r) => card.squares[r]!.own === 'loaded'), gone = all.length - here.length;
-  const has = here.length > 4 ? `${upper(inWords(here.length))} of ${its(card.name)} ${inWords(all.length)} records` : `${whose} ${list(here.map(thing))}`;
-  return `${has}. ${!gone ? 'Nothing is missing.' : gone === 1 ? 'One record is missing.' : `${upper(inWords(gone))} records are missing.`}`;
-}
 
 /** The same twelve as a small mark, for lists. */
 export function mark(card: Pick<Card, 'squares'>): string {
@@ -149,7 +91,7 @@ function headline(v: View): string {
   const { card, news: [news] } = v;
   if (news) return qa(news.question, lead(news.answer)[0]);
   if (card.kind === 'tribe') return qa(`What can you look up about ${card.name}?`, 'Nothing here yet.');
-  return qa(`Can you look up what ${card.name} does with your money?`, v.edge ? `Not yet. The lights stop at ${v.edge}.` : `Not yet. Nobody has added ${card.name}.`);
+  return qa(`Can you look up what ${card.name} does with your money?`, v.edge ? `Not yet. The lights stop at ${v.edge}.` : `Not yet. Nobody has added ${card.name.length > 16 ? 'it' : card.name}.`);
 }
 const MANY: Partial<Record<Kind, string>> = { city: 'cities', town: 'towns', county: 'counties', school: 'school districts' };
 /** Where a place stands among all the others of its kind in the state: how many are at each step, and which step is its own. */
@@ -169,16 +111,6 @@ function lede(v: View): string {
   const start = 'Its records are public. They are scattered, and hard to read.', what = esc(noun(card, v.does));
   return n && v.edge ? `${start} ${v.edge === 'the river' ? 'Across the river' : 'Just over the line'}, anyone in ${link(n.id, `${n.name}, ${n.stateName}`)} can look up ${n.spends ? `what their ${what} spends` : `some of what their ${what} does`}. Here, you could be the one who starts it.` : start;
 }
-/** Three good ones to begin with, for this kind of government. They say where to look, and pick their record. */
-export function firsts({ card, does, facts }: Pick<View, 'card' | 'does' | 'facts'>): string {
-  const known = answered(facts), seen = new Set<string>();
-  const three = firstFor(card.kind, does).filter((f) => card.squares[f.record] && card.squares[f.record]!.own !== 'loaded' && !known.some((k) => k.test(f.asks)) && !seen.has(f.record) && seen.add(f.record)).slice(0, 3);
-  return three.length ? `<ol class="firsts">${three.map((f) => `<li><button type="button" aria-pressed="false" data-pick="${esc(record(f.record).name)}"><b>${esc(record(f.record).name)}</b><span class="qa s"><span class="q">${esc(f.asks.replaceAll('{place}', card.name))}</span></span><span class="look">${esc(f.look)}</span></button></li>`).join('')}</ol>` : '';
-}
-const asking = (v: View) => (v.card.lit
-  ? `<h2 class="qa l"><span class="q">What is here?</span> <span class="a">${esc(hereIs(v.card))}</span></h2><p class="dek">Know where one of the others is? Pick it, and the line below asks for it.</p>${firsts(v) && `<p class="give">Good ones to add next</p>${firsts(v)}`}`
-  : `<h2 class="qa l"><span class="q">Which question would you ask first?</span> <span class="a">Good places to start:</span></h2><p class="dek">Pick one, and the line below asks for it. One is enough to begin.</p>${firsts(v)}<p class="give">Or any of these. All ${inWords(Object.keys(v.card.squares).length)} records are missing.</p>`);
-
 function map(v: View, near: Near): string {
   if (!v.crop) return '';
   const spot = (lat: number, lon: number) => within(v.crop!, near.map, lon, lat);
@@ -200,11 +132,8 @@ const national = (v: View) => {
 };
 
 const PLURAL: Partial<Record<Kind, string>> = { city: 'Cities and towns', town: 'Towns', county: 'Counties', school: 'School districts', district: 'Districts' };
-/** A line to copy. On a phone, where no agent runs, it is sent to a computer instead. */
-export const line = (text: string, id: string) => `<div class="handoff"><pre id="${id}" tabindex="0">${esc(text)}</pre><button type="button" data-copy="#${id}"><span data-words>Copy</span></button><button type="button" class="far" data-send="#${id}"><span data-words>Send this line to my computer</span></button></div>`;
-/** The easy way first, for somebody who knows where the record is and has no agent. */
-export const ask = (card: Pick<Card, 'id' | 'name'>, where: string) => `<div class="easy"><p class="give">Know where ${esc(card.name)} posts its budget?</p><p><a class="btn" href="${REPO}/issues/new?template=link.yml&amp;place=${esc(encodeURIComponent(card.id))}">Send the link</a> <span class="note">Opens a form on GitHub, which needs a free account.</span></p></div>
-<p class="give">Or light up ${esc(card.name)}. Paste this line into an AI agent.</p>${line(promptFor(where), 'prompt')}<p class="note">${TAKES} ${AGENT} <a href="/build">What happens next?</a></p>`;
+/** What to do under the headline: light it up when nothing is here, and see which of the twelve are missing. */
+const acts = (v: Pick<View, 'card' | 'does'>) => `<div class="acts">${v.card.lit ? '' : `<a class="btn lamp" href="#twelve" data-open="${nextOne(v) ?? ''}">Light up ${esc(v.card.name.length > 22 ? `this ${noun(v.card, v.does)}` : v.card.name)}</a><span class="note">${TAKES}</span>`}${marks(v.card)}</div>`;
 
 export function slots(v: View, near: Near): Slots {
   const { card, news: [news] } = v, where = full(card, v.stateName), county = card.kind === 'county' ? card.name : v.counties[0]?.name ?? '';
@@ -216,8 +145,8 @@ export function slots(v: View, near: Near): Slots {
     description: news ? `${news.question} ${news.answer.replaceAll('**', '')} From the official record of ${where}.` : `${fact || `Nobody has opened ${its(card.name)} records yet.`} See what national records say about ${where}, what is missing, and how to add it.`,
     ground: lit ? '' : 'night', name: esc(card.name), notice: '',
     trail: trail(card, v.stateName, v.counties, beside, `${PLURAL[card.kind] ?? 'Others'} in ${county}`),
-    headline: headline(v), lede: lede(v), around: shot || around, ask: lit ? '' : ask(card, where), prompt: esc(promptFor(where, lit)),
-    compare: bars(v), asking: asking(v), squares: wall(card, card.name, v.held, true, v.facts),
+    headline: headline(v), lede: lede(v), around: shot || around, acts: acts(v),
+    compare: bars(v), asking: heading(v), squares: twelve(v, v.held, near.files),
     examples: lit ? '' : (near.examples ?? '').replaceAll('{place}', esc(card.name)),
     national: national(v), leads: leads(card), other: `${shot && around ? `<div class="spot-map">${around}</div>` : ''}${others(v.others, county)}`,
   };
@@ -228,6 +157,6 @@ export function nameOnly(id: string, registered: string, stateName: string): Slo
   const name = called(registered), card = { id, name, kind: 'city', state: id.split('/')[0], county: '', population: null, website: '', squares: {}, leads: [], lit: 0 } as Card, where = stateName && stateName !== name ? `${name}, ${stateName}` : name;
   return {
     title: where, description: `Public records for ${where}: what is known and what is missing.`, name: esc(name), ground: 'night', asking: '', notice: 'The numbers for this place are not available right now. Please try again in a few minutes.',
-    trail: trail(card, stateName, [], [], ''), headline: qa(`What is known about ${where}?`, 'We can’t show it right now.'), lede: '', around: '', ask: ask(card, where), prompt: esc(promptFor(where)), compare: '', squares: '', examples: '', national: '', leads: '', other: '',
+    trail: trail(card, stateName, [], [], ''), headline: qa(`What is known about ${where}?`, 'We can’t show it right now.'), lede: '', around: '', acts: '', compare: '', squares: '', examples: '', national: '', leads: '', other: '',
   };
 }

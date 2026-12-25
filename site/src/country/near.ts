@@ -1,14 +1,14 @@
 /* Works out, once per build, where the lights stop at a state line and which county each place is in. The result is
    one small file per state, so that neither the Worker nor the database has to measure any distance. */
 import { quickParts } from '../answers.ts';
-import { answer, answers } from '../data.ts';
+import { answer, answers, has, load } from '../data.ts';
 import { dots, rows, type Dot } from './db.ts';
 import { miles } from './geo.ts';
 import { home, stateMap, type StateMap } from './map.ts';
-import type { Card, Said } from './types.ts';
+import type { Card, Kind, RecordId, Said } from './types.ts';
 import { holds, NOWHERE, PLAIN, type Near } from './view.ts';
 import { examples } from './examples.ts';
-import { elsewhere, source } from './sources.ts';
+import { elsewhere, source, web } from './sources.ts';
 import { num } from './words.ts';
 
 const KINDS = new Set(['state', 'county', 'city', 'town', 'school']);
@@ -108,6 +108,15 @@ function peersOf(state: string): Near['peers'] {
   return out;
 }
 
+/** The best checked file of the state for each record, from the list ./civic build writes. Nothing when there is no list. */
+function filesOf(state: string): Near['files'] {
+  if (!has(`wanted/${state}.json`)) return undefined;
+  const covers = load<{ covers: Record<string, Kind[]> }>('wanted/about.json').covers, out: NonNullable<Near['files']> = {};
+  for (const i of load<{ id: string; place: string; record: RecordId; kind: string; title: string; where: string; lights: number }[]>(`wanted/${state}.json`))
+    if (i.kind === 'load' && i.place === state && i.lights >= 10 && web(i.where) && covers[i.id]) out[i.record] ??= { title: i.title, where: i.where, lights: i.lights, kinds: covers[i.id] };
+  return out;
+}
+
 const made = new Map<string, Near>();
 export const near = (state: string) => made.get(state) ?? made.set(state, state === 'tribes' ? { ...NOWHERE, examples: examples() } : make(state)).get(state)!;
 function make(state: string): Near {
@@ -127,5 +136,5 @@ function make(state: string): Near {
       places[tail] = n.id;
     }
   }
-  return { map: { width: map.width, height: map.height, cone: map.cone }, places, homes, said, peers: peersOf(state), examples: examples() };
+  return { map: { width: map.width, height: map.height, cone: map.cone }, places, homes, said, peers: peersOf(state), files: filesOf(state), examples: examples() };
 }

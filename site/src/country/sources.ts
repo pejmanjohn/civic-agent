@@ -9,8 +9,8 @@ import { day, num } from './words.ts';
 const ROOT = resolve(process.env.CIVIC_PLACES ?? '../places');
 type Row = Record<string, string>;
 export interface Measure { record: RecordId | 'about'; label: string; unit: string; definition: string; topic?: string }
-/** The one thing to know: a question, its answer in at most 25 words, and the figure or entry it uses. */
-export interface Headline { question: string; answer: string; measure?: string; category?: string; entry?: string }
+/** The one thing to know: a question, and its answer in at most 25 words. ./civic check finds its numbers in the folder. */
+export interface Headline { asks: string; answers: string }
 export interface Meta { title: string; headline?: Headline; publisher: string; url: string; records: string[]; covers: string; leaves_out: string; retrieved: string; updates?: string; measures?: Record<string, Measure>; year_ends?: string; beside?: string; added_by?: string; none?: string; see?: string }
 export interface Shown { says?: string; measure?: string; category?: string; period?: string; doc: string; page?: number; sheet?: string; cell?: string; near?: string; as_printed: string; times?: number; adds_up?: { measure: string; period: string; category?: string } }
 export interface Source { id: string; place: string; name: string; meta: Meta; figures: Row[]; entries: Row[]; notes: Row[]; corrections: Row[]; proof: { documents?: { id: string; url: string; official?: string; archived?: string }[]; totals?: Shown[]; checks?: Shown[] }; big: boolean }

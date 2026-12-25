@@ -1,4 +1,4 @@
-/* The twelve squares, straight from records/. Three questions, four squares each. */
+/* The twelve kinds of record, straight from records/. Three questions, four records each. */
 import audits from '../../../records/audits.json';
 import budget from '../../../records/budget.json';
 import elections from '../../../records/elections.json';
@@ -16,14 +16,14 @@ import taxes from '../../../records/taxes.json';
 import type { Kind, RecordId } from './types.ts';
 
 export interface Look { id: string; name: string; question: string; where_to_look: string; misleads: string }
-export interface Topic { id: RecordId; name: string; question: string; opens: string[]; where_to_look: string; usually: string; misleads: string; look_for: Look[]; who_has_it: string[] }
+export interface Topic { id: RecordId; name: string; /** What is in it, in a few words. */ line: string; question: string; opens: string[]; where_to_look: string; usually: string; misleads: string; look_for: Look[]; who_has_it: string[] }
 
 const all = { officials, meetings, laws, elections, budget, spending, taxes, payments, services, results, audits, lawsuits } as unknown as Record<RecordId, Topic>;
 export const rows = questions as { id: string; question: string; records: RecordId[] }[];
 export const order = rows.flatMap((r) => r.records);
 export const record = (id: RecordId) => all[id];
 /** What it is called inside a sentence: "Cuyahoga County’s payments". */
-export const thing = (id: RecordId) => ({ officials: 'officials', payments: 'payments' } as Partial<Record<RecordId, string>>)[id] ?? all[id].name.toLowerCase();
+export const thing = (id: RecordId) => ({ laws: 'votes and laws', spending: 'spending', payments: 'payments' } as Partial<Record<RecordId, string>>)[id] ?? all[id].name.toLowerCase();
 
 /** A good record to look for first, as a question a resident would ask. */
 export interface First { record: RecordId; asks: string; look: string }
