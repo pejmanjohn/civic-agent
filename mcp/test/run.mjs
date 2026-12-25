@@ -118,10 +118,10 @@ async function check(group) {
   // What the Worker itself said when something broke, so that a test that fails once can be explained afterward.
   const said = group.log.split("\n").filter((line) => /error/i.test(line));
   if (run.child.exitCode) throw new Error("Failed: " + files.join(" ") + "\nThe Worker said:\n" + said.slice(-30).join("\n"));
-  // Side by side, because on a busy computer 125 in a row can take longer than the minute they are counted in.
+  // One address gets 120 a minute. The minute can end halfway, and a slow computer needs long for 120, so it goes on until one is turned away.
   let statuses = [];
-  for (let i = 0; i < 13 && !statuses.includes(429); i++)
-    statuses = await Promise.all(Array.from({ length: 10 }, () => fetch(env.TEST_URL).then((r) => r.status)));
+  for (let i = 0; i < 60 && !statuses.includes(429); i++)
+    statuses = await Promise.all(Array.from({ length: 25 }, () => fetch(env.TEST_URL).then((r) => r.status)));
   assert.ok(statuses.includes(429));
 }
 
