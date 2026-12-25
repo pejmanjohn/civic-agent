@@ -1,6 +1,7 @@
 import { spawn, execFile, execFileSync } from "node:child_process";
 import { constants, cpSync, readdirSync, rmSync } from "node:fs";
 import { once } from "node:events";
+import { availableParallelism } from "node:os";
 import { promisify } from "node:util";
 
 import { setTimeout as delay } from "node:timers/promises";
@@ -69,6 +70,9 @@ const groups = [
   const state = ".local/test-state-" + i;
   const env = {
     ...process.env,
+    // Without this the local server asks Cloudflare where this computer stands, and that state decides which Springfield
+    // somebody means. GitHub's computers stand in several. Now every visitor of the tests is in Texas.
+    CLOUDFLARE_CF_FETCH_ENABLED: "false",
     MCP_LOCAL_STATE: state,
     TEST_URL: `http://127.0.0.1:${port}/mcp`,
     // This stands in for GitHub. The test that needs it answers there.
@@ -125,23 +129,41 @@ async function check(group) {
   assert.ok(statuses.includes(429));
 }
 
-try {
-  await Promise.all(groups.map(start));
-  const done = await Promise.allSettled(groups.map(check));
-  const failed = done.flatMap((d) => (d.status === "rejected" ? [d.reason.message] : []));
-  if (failed.length) throw new Error(failed.join("\n"));
-  console.log("Verified per-client rate limit");
-} finally {
-  for (const { server, state } of groups) {
-    if (server && server.exitCode === null) {
-      const gone = once(server, "exit");
-      try {
-        process.kill(-server.pid, "SIGTERM");
-        await gone;
-      } catch {
-        // It stopped by itself.
-      }
+async function stop(group) {
+  const { server, state } = group;
+  group.server = undefined;
+  if (server && server.exitCode === null) {
+    const gone = once(server, "exit");
+    try {
+      process.kill(-server.pid, "SIGTERM");
+      await gone;
+    } catch {
+      // It stopped by itself.
     }
-    rmSync(state, { recursive: true, force: true });
   }
+  rmSync(state, { recursive: true, force: true });
 }
+
+// A question gets four seconds. On GitHub's four processors, all groups at once made one take longer, so there it's two groups at a time.
+const atOnce = Math.max(2, Math.floor(Number(process.env.MCP_TEST_CPUS || availableParallelism()) / 2));
+const failed = [];
+const waiting = groups.values();
+try {
+  await Promise.all(
+    Array.from({ length: atOnce }, async () => {
+      for (const group of waiting) {
+        try {
+          await start(group);
+          await check(group);
+        } catch (error) {
+          failed.push(error.message);
+        }
+        await stop(group);
+      }
+    }),
+  );
+} finally {
+  await Promise.all(groups.map(stop));
+}
+if (failed.length) throw new Error(failed.join("\n"));
+console.log(`Verified per-client rate limit, ${groups.length} groups, ${atOnce} at a time`);
