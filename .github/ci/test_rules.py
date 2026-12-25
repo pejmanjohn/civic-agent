@@ -294,13 +294,32 @@ class Lot(unittest.TestCase):
         self.assertEqual((waiting(votes, known=False), waiting(votes)), ([], [(4, 7)]))
 
     def test_two_accounts_do_not_vouch_for_each_other(self):
-        done = lambda reader, author, day=10, times=1: [{"done": "x", "reader_id": reader, "author_id": author, "read": f"2026-12-{day:02}T00:00:00Z"}] * times
+        done = lambda reader, author, day=10, times=1, pull=7: [{"done": "x", "pull": pull, "reader_id": reader, "author_id": author, "read": f"2026-12-{day:02}T00:00:00Z"}] * times
         apart = lambda *lines: read.apart(self.book(done=[l for some in lines for l in some]), 200, self.AT)
         self.assertEqual(apart(done(200, 100), done(300, 200), done(5, 6)), {100, 200, 300})
         self.assertEqual(read.apart(self.book(done=[{**done(200, 400)[0], "read": "2026-11-01T00:00:00Z"}]), 200, self.AT), {200})
         # Somebody who sends a lot is read by one account at most one time in ten.
         self.assertEqual(apart(done(200, 100, times=3), done(5, 100, times=27)), {100, 200})
         self.assertEqual(apart(done(200, 100, times=3), done(5, 100, times=37)), {200})
+        self.assertEqual(apart(done(200, 100, pull=None), done(300, 200, pull=None)), {200})
+
+    def test_a_record_that_waits_comes_before_a_thousand_that_are_in(self):
+        there = [(8, f"wa/{n}/budget", None, "", "", "", 0) for n in range(1000)]
+        with patch.object(read, "published", lambda folder, down: there), patch.object(read.reading, "mark", lambda folder: ""), patch.object(read.proposed, "tree", lambda where, name: ""), \
+                patch.object(graph, "authors", lambda name: set()), patch.object(ledger, "reads_of", lambda folder, name: []):
+            drawn = [read.lot(".", self.book(), [pull(7)], 200, "reader", True, False, self.AT)[0]["pull"] for _ in range(400)]
+        self.assertTrue(320 < drawn.count(7) < 395, drawn.count(7))              # 360, give or take. Six times the usual spread is left on both sides.
+
+    def test_an_agent_can_go_on_reading_what_is_in(self):
+        """One account may have sent every record there is, or nobody knows who did. Either way the second read is as good as the first."""
+        for author in (100, 0):
+            book = self.book()
+            for n in range(20):
+                book["draws"].append(self.draw(0, draw=f"n{n}", author_id=author, pull=None))
+                self.assertEqual(read.meant(book, 200, {"draw": f"n{n}"})["draw"], f"n{n}")
+                book["done"].append({"done": f"n{n}", "pull": None, "reader_id": 200, "author_id": author, "read": ledger.stamp(self.AT)})
+        with self.assertRaisesRegex(read.No, "your own record"):
+            read.meant(self.book(self.draw(0, author_id=200, pull=None)), 200, {"draw": "d0"})
 
     def test_how_many_reads(self):
         facts = {**FACTS, "reads": 2}

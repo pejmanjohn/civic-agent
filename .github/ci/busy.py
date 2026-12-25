@@ -150,7 +150,7 @@ class Day:
         number = number or 1 + max(self.hub.issues, default=0)
         fresh = number not in self.hub.pulls
         pr = self.hub.pulls.setdefault(number, {"number": number, "node_id": f"PR_{number}", "state": "open", "draft": False, "merged": False, "merged_at": None, "merge_commit_sha": None, "user": who, "labels": [],
-                                                "created_at": self.hub.now, "changed": [f"places/{name}/source.json", f"places/{name}/figures.csv", f"places/{name}/proof.json"]})
+                                                "created_at": self.hub.now, "source": name, "changed": [f"places/{name}/source.json", f"places/{name}/figures.csv", f"places/{name}/proof.json"]})
         pr.update(head={"sha": sha}, updated_at=self.hub.now)
         self.hub.issues[number] = {"number": number, "node_id": f"PR_{number}", "state": "open", "user": who, "body": "", "pull_request": {}}
         first_bad = fresh and self.random.random() < AGAIN
@@ -298,11 +298,18 @@ class Day:
             self.used["pushes"] += 1
             self.files[name].update({p.relative_to(folder).as_posix(): p.read_text() for p in Path(folder).rglob("*") if p.is_file()})
             return True
-        folders = source.folders()                 # They don't change during the day, and nobody counts them again.
+        def went_in(folder, down):
+            """What went in during this day. The real records in places/ change many times a day, and none of them may change what comes out here."""
+            return [(2, p["source"], None, "", "", "", 0) for p in self.hub.pulls.values() if p["merged"]]
+        # The same day comes out the same way every time.
+        lot = mock.Mock(token_hex=lambda size: f"{self.random.getrandbits(8 * size):0{2 * size}x}", randbelow=self.random.randrange, SystemRandom=lambda: self.random)
+        places = Path(self.folder.name).resolve() / "places"                    # Empty.
+        trees = lambda where, name: next(p["head"]["sha"] for p in self.hub.pulls.values() if p["source"] == name and p["merged"])
         clock = mock.Mock(monotonic=lambda: (self.at - self.start).total_seconds(), sleep=lambda s: self.until(self.at + timedelta(seconds=s)))
         return [mock.patch.multiple(branch, fetch=fetch, files=files, save=save, listed=lambda folder: list(self.files[self.where[str(folder)]]), tip=lambda name: str(len(self.files[name].get("orders.jsonl", "")))),
                 mock.patch.multiple(graph, ask=self.hub.ask), mock.patch.object(auto, "time", clock), mock.patch.object(ledger, "now", lambda: self.at),
-                mock.patch.object(source, "folders", lambda under="": folders), mock.patch.multiple(live, tally=lambda some: {"wa": 1}, fixed=lambda some, at: []),
+                mock.patch.multiple(source, PLACES=places, folders=lambda under="": [places / "wa/nowhere/budget"]), mock.patch.multiple(read, published=went_in, secrets=lot),
+                mock.patch.object(read.proposed, "tree", trees), mock.patch.object(read.reading, "mark", lambda folder: "b" * 16), mock.patch.multiple(live, tally=lambda some: {"wa": 1}, fixed=lambda some, at: []),
                 mock.patch.object(keep.download, "fetch", side_effect=keep.download.CouldNotOpen("nobody asks the real website")),
                 mock.patch.object(published, "message", lambda sent, people: "On the map"), mock.patch.dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_ID="77", BUSY=self.folder.name + "/busy"),
                 mock.patch("builtins.print"), *(mock.patch.object(m, "api", self.hub.api) for m in (report, keep, today, auto)), *(mock.patch("merge." + n, v) for n, v in (("api", self.hub.api), ("time", clock)))]
