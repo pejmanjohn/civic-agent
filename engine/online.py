@@ -531,6 +531,20 @@ def _replays(given):
     return [r for r in (spec if isinstance(spec, list) else [spec]) if isinstance(r, dict)]
 
 
+# How the Census Bureau starts the code of each kind of place. 1600000US1608830 is a city, and 0500000US16001 a county.
+LEVELS = {"country": ("010",), "state": ("040",), "county": ("050",), "town": ("060",), "city": ("160", "170"), "school": ("950", "960", "970")}
+
+
+def _geo_ids(place):
+    code = place.geoid
+    if place.kind == "school" and not code:
+        state = registry.place(place.state)
+        code = place.nces_id if state and state.geoid and place.nces_id.startswith(state.geoid) else ""
+    if not code and place.kind != "country":
+        return []
+    return [f"{level}0000US{code}" for level in (("050",) if place.kind == "city" and len(code) == 5 else LEVELS.get(place.kind, ()))]
+
+
 def _ids(spec, s):
     """The publisher's own id for each government, matched to our address."""
     how = spec.get("matches", "id")
@@ -544,6 +558,8 @@ def _ids(spec, s):
                 keys = [_plain(p.name)]
             elif how == "aka":
                 keys = [a.split(":")[-1] for a in p.aka]
+            elif how == "geo_id":
+                keys = _geo_ids(p)
             else:
                 keys = [getattr(p, how)] if how in ("id", "census_id", "geoid", "nces_id") else []
             for key in filter(None, keys):
@@ -639,14 +655,18 @@ def _replay(spec, path, folder, result, say):
         ids = _ids(spec, s)
         theirs, unknown, rows = {}, set(), 0
         labels, matched = {}, []
+        sorts, named = spec.get("category_column"), spec.get("categories")
         for row in documents.table(path, spec):
             if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
                 continue
             if not rows:
-                missing = [c for c in [spec["id_column"], *columns.values()] if c not in row]
+                missing = [c for c in [spec["id_column"], *([sorts] if sorts else []), *columns.values()] if c not in row]
                 if missing:
                     raise documents.NotThere(f"The official file has no column called {', '.join(missing)}. It has: {', '.join(sorted(k for k in row if k)[:12])}")
             rows += 1
+            sort = str(row[sorts]).strip() if sorts else ""
+            if named is not None and sort not in named:
+                continue
             said = str(row.get(spec["id_column"], "")).strip()
             if not said:
                 continue
@@ -664,7 +684,7 @@ def _replay(spec, path, folder, result, say):
                 if value is None:
                     continue
                 measure, _, category = target.partition("/")
-                key = (place, measure, category, period)
+                key = (place, measure, named[sort] if named is not None else sort if sorts else category, period)
                 if key in theirs and not spec.get("adds"):
                     raise documents.NotThere(f"The official file has two rows for {place}, {period}. Say which with \"where\", or \"adds\": true to add them up")
                 theirs[key] = theirs.get(key, Decimal(0)) + value * times
