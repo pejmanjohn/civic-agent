@@ -20,7 +20,7 @@ The agent asks which place, tells you something true about it, and offers you on
 
 ## Tokens to spare?
 
-This one isn't about your town. Your agent takes whatever is needed most, one record after another, and tells you at the end what it lit.
+This one isn't about your town. Your agent takes whatever is needed most, one record after another, and tells you at the end what it lit. It asks first how long: until you stop it, for an hour, or for five records. It costs only your own agent's usage, in our tests about 60,000 tokens to check a record and 250,000 to add one.
 
 ```
 Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/start

@@ -141,7 +141,7 @@ class KeepGoing(Work):
     def test_it_asks_once_and_then_never_again(self):
         self.hand(self.item("id/boise/audits"), self.item("id/nampa/audits"))
         said = self.go(expect=2)
-        for words in ("Ask the person, once", "Shall I send them as I go?", "for a campaign, or for a company that sells to one", './civic next --keep-going --yes --job "no"', "--no-name"):
+        for words in ("Ask the person, once", "Shall I go on until you stop me", "for a campaign, or for a company that sells to one", './civic next --keep-going --yes --job "no"', "--no-name"):
             self.assertIn(words, said)
         self.nothing_public()
         said = self.go("--yes", "--job", "I sit on a library board")
@@ -155,6 +155,78 @@ class KeepGoing(Work):
         self.assertIn("ADD id/nampa/audits", said)
         self.assertEqual(self.hub.files_in(1), ["places/id/boise/audits/source.json"])
 
+    def test_the_question_says_what_it_costs_and_how_long(self):
+        said = self.go(expect=2)
+        for words in ("only your own agent's usage", "60,000 tokens to check a record and 250,000 to add one", "Shall I go on until you stop me, for an hour, or for five records?",
+                      "add --for 1h", "add --records 5", "If they only say yes, it goes on until they stop it."):
+            self.assertIn(words, said)
+
+    def test_five_records_and_then_it_stops_by_itself(self):
+        self.hand(*[self.item(f"id/{c}/audits") for c in CITIES[:9]])
+        said = self.go(*YES, "--records", "5")
+        self.assertIn("This is the first one. 5 of 5 to go.", said)
+        for n in range(1, 6):
+            id = re.search(r"ADD (\S+)", said)[1]
+            if n == 3:                                       # It used tokens, too.
+                said = self.give_up("--failed", id, "a login")
+            else:
+                self.link(id, self.copy(said))
+                self.send(id, self.copy(said))
+                said = self.go("--records", "5")             # An agent that says it every time doesn't get more.
+            self.assertEqual(f"{5 - n} of 5 to go" in said, n < 5)
+        self.assertIn("You found 4 official pages. Here they are.", said)
+        self.assertIn("That was 5 records, as you said, so this stopped.", said)
+        self.assertFalse(session.load().on)
+        self.assertEqual(len(self.pulls()), 4)
+
+    def test_several_open_at_once_dont_go_over_the_number(self):
+        self.hand(*[self.item(f"id/{c}/audits") for c in CITIES[:5]])
+        self.go(*YES, "--records", "2", "--at-once", "3")
+        self.go()
+        said = self.go()
+        self.assertIn("Nothing new comes after this. Still open:", said)
+        self.assertEqual((said.count("ADD "), len(self.worker.loops["loop00000"])), (2, 2))
+
+    def later(self, **time):
+        """Everything so far happened this much earlier."""
+        back = lambda m: (datetime.strptime(m[1], "%Y-%m-%dT%H:%M:%SZ") - timedelta(**time)).strftime('"at": "%Y-%m-%dT%H:%M:%SZ", "do"')
+        session._journal().write_text(re.sub(r'"at": "([^"]+)", "do"', back, session._journal().read_text()))
+
+    def test_an_hour_finishes_what_is_open_and_stops(self):
+        self.hand(*[self.item(f"id/{c}/audits") for c in CITIES[:5]])
+        said = self.go(*YES, "--for", "1h")
+        self.assertIn("This is the first one. 60 minutes left.", said)
+        self.later(minutes=61)
+        self.assertIn("Nothing new comes after this. Still open:", self.go("--for", "1h"))
+        folder = self.copy(said)
+        self.link("id/boise/audits", folder)
+        self.send("id/boise/audits", folder)
+        said = self.go()
+        self.assertIn("The time you gave is up, so this stopped.", said)
+        self.assertIn("You found 1 official page.", said)
+        self.assertEqual(len(self.worker.loops["loop00000"]), 1)
+
+    def test_it_doesnt_wait_past_the_end(self):
+        self.hand(self.item("id/boise/audits"))
+        self.go(*YES, "--for", "30m")
+        self.civic("next", "--skip", "id/boise/audits", "nothing there")
+        self.worker.answer = lambda query: {"take": None, "wait": 300, "say": "Not yet."}
+        self.later(minutes=10)
+        self.assertIn("20 minutes left. Not yet. Wait 5 minutes", self.go(expect=3))
+        self.later(minutes=16)
+        self.assertIn("there is nothing to do before then", self.go())
+        self.assertFalse(session.load().on)
+
+    def test_only_yes_goes_on_and_a_wrong_limit_starts_nothing(self):
+        self.hand(self.item("id/boise/audits"))
+        for wrong in (("--for", "soon"), ("--for", "0h"), ("--records", "0"), ("--records", "many")):
+            with self.assertRaises(SystemExit), redirect_stderr(io.StringIO()):
+                cli.main(["next", "--keep-going", *YES, *wrong])
+        self.assertFalse(session.load().on)
+        self.assertEqual([cli._length(t) for t in ("1h", "90m", "1h30m", "2 hours", "45 min")], [3600, 5400, 5400, 7200, 2700])
+        self.assertIn("This is the first one.\n", self.go(*YES))
+        self.assertEqual((session.load().lasts, session.load().records), (0, 0))
+
     def test_no_name_holds_for_all_of_them(self):
         self.hand(self.item("id/boise/audits"))
         folder = self.copy(self.go(*YES, "--no-name"))
@@ -166,7 +238,7 @@ class KeepGoing(Work):
         self.hub.set(me=None)
         said = self.go(expect=2)
         self.assertIn("gh auth login --hostname github.com --web", said)
-        self.assertIn("Shall I send them as I go?", said)
+        self.assertIn("Shall I go on until you stop me", said)
         self.go(*YES, expect=2)
         self.assertFalse(session.load().on)
 
@@ -429,7 +501,7 @@ class KeepGoing(Work):
         self.assertIn("Nothing went out this time.", said)
         self.assertFalse(session.load().on)
         self.assertEqual(self.civic("next", "--stop"), said)                 # The last words can be asked for again.
-        self.assertIn("Shall I send them", self.go(expect=2))
+        self.assertIn("Shall I go on until you stop me", self.go(expect=2))
         self.assertIn(f"ADD id/{CITIES[3]}/audits", self.go(*YES))         # What failed isn't tried again this week.
 
     def test_a_record_that_isnt_open(self):
@@ -499,7 +571,7 @@ class KeepGoing(Work):
         self.go(*YES)
         old = (datetime.now(timezone.utc) - timedelta(hours=13)).strftime("%Y-%m-%dT%H:%M:%SZ")
         session._journal().write_text(re.sub(r'"at": "[^"]+", "do"', f'"at": "{old}", "do"', session._journal().read_text()))
-        self.assertIn("Shall I send them as I go?", self.go(expect=2))
+        self.assertIn("Shall I go on until you stop me", self.go(expect=2))
 
     def test_a_full_disk_stops_it(self):
         self.hand(self.item("id/boise/audits"))
