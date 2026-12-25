@@ -534,7 +534,7 @@ class WalkThrough(Reading):
         ours = count - 1
         flag = {"n": 1, "believe": "This is all the money.", "document": "It is one fund.", "misleads": "Yes", "page": "book, page 1", "quote": "brings the legal total to 400,000,000"}
         self.fill(lambda data: data.update(closest=[flag, *self.close(2, 3)], cant_tell=[ours], settle={str(count): "no: they'd miss the larger total", str(count + 1): "no", str(count + 2): "The other departments"}, inside=self.looked(data)))
-        self.fill(lambda data: data["inside"].update({str(min(map(int, data["inside"]))): {"lines": "Pensions 90, page 3", "expected": "no"}}))
+        self.fill(lambda data: data["inside"].update({str(min(map(int, data["inside"]))): {"lines": "Pensions 400,000,000, page 3", "expected": "no"}}))
         again = self.civic("read", "--answer")
         self.assertIn("1. The machine can't find that quote on page 1. It is on page 3 of book.", again)
         self.assertIn(f"{count + 1}. No, and what would a neighbor get wrong?", again)
@@ -546,7 +546,7 @@ class WalkThrough(Reading):
         self.assertIn("Our words don't tell a neighbor this: This presentation excludes the budget contingency.", done)
         self.assertIn("They'd think this is all the money. Page 2.", done)
         self.assertIn("A neighbor would believe: This is all the money. The document: It is one fund. Page 3.", done)
-        self.assertIn("A neighbor wouldn't expect its biggest lines: Pensions 90, page 3.", done)
+        self.assertIn("A neighbor wouldn't expect its biggest lines: Pensions 400,000,000, page 3. Page 3.", done)
         self.assertIn("2 mislead, 1 they couldn't tell", done)
         self.assertIn("Read by claude-opus-5-6.", done)
         self.assertIn("3 of 3 are in the document where they said. 3 match ours.", done)
@@ -556,6 +556,20 @@ class WalkThrough(Reading):
         self.assertEqual((seen["verdict"], len(seen["words"]), seen["words_count"]), ("words", count + 2, True))
         self.assertEqual([(w["says"], w["found"], w["ours"][:12]) for w in seen["words"] if w["what"] == "noticed"], [("misleads", True, ""), ("fair", None, self.meta["leaves_out"][:12])])
         self.assertEqual((read.DESK / ".gitignore").read_text(), "*\n")
+
+    def test_a_note_is_compared_with_the_passage_it_names(self):
+        self.publish(pdf([*BOOK[:2], ABOUT + "\nParks still runs both golf courses for the city after the money moved to its own fund."]))
+        self.source = self.load(**{"notes.json": [{"category": "Parks", "period": "FY2027", "kind": "moved", "note": "Golf courses left Parks (2027 book, page 3)."}]})
+        self.shown = self.civic("read", "id/boise/budget", "--draw", DRAW)
+        self.fill(self.numbers)
+        shown = self.shown = self.civic("read", "--answer")
+        n = re.search(r"COMPARE (\d+) with the document's words", shown)[1]
+        settle = {k: "small: nobody would mind that" for k in json.loads(shown[shown.rindex('\n{"') + 1:])["settle"]}
+        self.fill(lambda data: data.update(closest=self.close(1, 2, 3), settle=settle, inside=self.looked(data)))
+        self.assertIn(f'"compare" {n}: "nothing"', self.civic("read", "--answer"))
+        self.fill(lambda data: data["compare"].update({n: "no: they'd think Parks no longer runs the courses"}))
+        self.assertIn("They'd think Parks no longer runs the courses. Page 3.", self.civic("read", "--answer"))
+        self.assertEqual(read.judge((read.DESK / "read.md").read_text(), self.source, DRAW)["verdict"], "words")
 
     def test_a_number_that_is_not_ours_gets_a_second_look_first(self):
         self.shown = self.civic("read", "id/boise/budget", "--draw", DRAW)

@@ -45,6 +45,7 @@ CAREFUL = re.compile(
     r"(?:was|were|been|has|have) (?:corrected|revised|restated|suppressed|masked|withheld|removed|excluded)|suppress(?:ed|ion)|masked|corrected (?:in|on|for|to)|"
     r"two (?:taxes|rates|totals)|separate(?:ly)? (?:fund|tax|budget|levy|vote|proposal)", re.I)
 CHANGED = re.compile(r"\b(?:correct(?:ed|ion)|restated|revised|error)\b", re.I)
+UNSETTLED = re.compile(r"\bsubject to (?:change|revision)|\b(?:may|can|will|could) (?:still |later |also )?(?:change\b|update|revise|be (?:updated|revised|corrected|changed))|\bsubsequent updates|\bworking (?:values?|figures?|copy|copies)|\bnot (?:yet )?final|\bunaudited|\bpreliminary (?:figures|data|numbers|values|estimates)", re.I)
 EXPLAINS = re.compile(r"\b(?:guide|manual|faqs?|definitions?|methodology|technical (?:manual|guide|notes?|report)|glossary|corrections?|corrected|revis\w+|how (?:to read|we)|frequently asked)\b", re.I)
 SENTENCE = re.compile(r"\b(?:is|are|was|were|be|been|has|have|had|does|do|did|may|will|can|must|should|excludes?|includes?|shows?|covers?|counts?|differs?)\b")
 MOTION = re.compile(r"(?i)\bmotion:|\bmoved? (?:to|that)\b|\bto (?:amend|approve|adopt|refer|move|strike|add|replace)\b")
@@ -246,8 +247,10 @@ def statements(s: source.Source) -> list[dict]:
         if r["category"] and r["period"] >= newest.get((r["measure"], r["category"]), r)["period"]:
             newest[r["measure"], r["category"]] = r
     said += [{"what": "name", "ours": r["category"], "row": r, "size": size(r)} for r in sorted(newest.values(), key=size, reverse=True)]
+    told = set()
     for n in s.notes:
-        if n.get("note"):
+        if n.get("note") and (n.get("place"), n["note"]) not in told:
+            told.add((n.get("place"), n["note"]))
             about = n.get("place") or s.place, n.get("category") or "", n.get("period")
             row = next((r for (place, measure, *rest), r in rows.items() if (place, *rest) == about and n.get("measure") in (None, "", measure)), None)
             about = " ".join(filter(None, (registry.place(n["place"]).name if n.get("place", s.place) != s.place and registry.place(n["place"]) else "", n.get("category") or "", n.get("period") or "")))
@@ -435,6 +438,8 @@ class Papers:
 
     def beside(self, item):
         """The document's own passage for a note that names its page, or for a vote: (page, words), or None."""
+        if item["what"] not in ("note", "item"):
+            return None
         e, note = item.get("item"), item.get("note") or ""
         if e:
             said, n, before = entries.vote(e["text"]), entries.page(e["where"]) or 0, []
@@ -464,15 +469,18 @@ class Papers:
                         best = score, (n, _clean(text.replace("¶", "·"), 560))
         return best[1]
 
-    def headed(self, doc, words) -> list[int]:
-        """The pages that carry these words as a heading: where a department's own lines are."""
-        want = _plain(words)
-        found = []
+    def headed(self, row, spot) -> list[int]:
+        """The other pages where this total or this heading stands: where a department's own lines are."""
+        doc, want, number = row["doc"], _plain(spot[1]), abs(Decimal(row["value"]) / self.scale(row))
+        total = re.compile(rf"(?<![\d.,])(?:{'|'.join(map(re.escape, sorted(_printed(number), key=len, reverse=True)))})(?![\d]|[.,]\d)") if number > 99_999 else None
+        same, found = [], []
         for n, text in enumerate(self.pages(self.path(doc)[0]) if self.kind(doc) == "pdf" and len(want) > 4 else (), 1):
             top = [_plain(line) for line in text.split("\n") if line.strip()][:7]
-            if any(line.endswith(want) and len(line) < len(want) + 30 for line in top):
+            if n != spot[0] and total and total.search(text):
+                same.append(n)
+            elif any(line.endswith(want) and len(line) < len(want) + 30 for line in top):
                 found.append(n)
-        return found[:3]
+        return [*same, *found][:3]
 
     def heading(self, spot) -> str:
         """The heading over a number that the author's proof points to."""
@@ -559,7 +567,7 @@ class Papers:
     def publisher(self):
         """The same from the page that lists the documents. A workbook has no room to say its numbers may change."""
         whole = [w for w in dict.fromkeys(_warnings(self.front())) if w[:1].isupper()]      # A menu runs on without a beginning.
-        return [("", "", w) for w in sorted(filter(SENTENCE.search, whole), key=lambda w: not LOOSE.search(w))]
+        return [("", "", w) for w in sorted(filter(SENTENCE.search, whole), key=lambda w: (not UNSETTLED.search(w), not LOOSE.search(w)))]
 
 
 def _years(text):
@@ -1068,7 +1076,7 @@ def begin(name: str = "", draw: str = "") -> str:
             front = pool.submit(papers.shelf)
             papers.open(used)
             shelf, columns = front.result(), tally.beside(s, papers)
-        counted = [{"says": _clean(f.says, 700), "ask": f.ask, "kind": f.kind} for f in tally.facts(s, papers)]
+        counted = [{"says": _clean(f.says, 700), "ask": f.ask, "kind": f.kind} for f in tally.facts(s, papers) if not private(f.says, s.id)]
         warnings = papers.warnings()
         for doc in used:
             path, says = papers.path(doc)
@@ -1222,30 +1230,35 @@ def _numbers(held, given, s):
         settle += [{"what": "noticed", **x, "by": "You wrote" + (f", from page {_page(x['page'])}" if x["page"] else "")} for x in [*beside, *news]]
         largest = sorted((n for n, x in enumerate(listed, 1) if x["what"] == "name" and x.get("spot") and x["row"]["unit"] == "usd" and papers.kind(x["row"]["doc"]) == "pdf"), key=lambda n: -listed[n - 1]["size"])[:INSIDE]
         inside = {} if any(m.get("lists") for m in s.measures.values()) else {str(n): "" for n in sorted(largest)}
-        held.update(stage="words", numbers=time.time(), model=model, rows=[{k: v for k, v in r.items() if k != "seen"} for r in rows], inside=list(inside), asked=[item["ours"] for item in listed], settle=settle)
         lines += ["", "OUR WORDS. \"We say\" and \"We call it\" are ours. \"The document says\" is theirs, copied by a program that sometimes picks the wrong sentence."]
         wrote = {q.key: r["seen"]["what"] for q, r in zip(asked, rows) if r["seen"].get("what")}
+        compare = {}
         for n, item in enumerate(listed, 1):
             lines += _show(n, item, papers)
+            told = papers.beside(item)
+            if told:
+                compare[str(n)] = {"page": told[0], "quote": " ".join(told[1].split()[:12])}
             if "item" in item and item["item"]["id"] in wrote:
                 lines.append(f"     You wrote: {wrote[item['item']['id']]}")
+        held.update(stage="words", numbers=time.time(), model=model, rows=[{k: v for k, v in r.items() if k != "seen"} for r in rows], inside=list(inside), compare=compare, asked=[item["ours"] for item in listed], settle=settle)
         first = len(listed) + 1
         for head, what in (("COUNTED FOR YOU in the publisher's file and in the record. Each of these is true.", "counted"), ("SAID BY THE PUBLISHER, OR BY YOU.", "noticed")):
             some = [(n, x) for n, x in enumerate(settle, first) if x["what"] == what]
-            lines += ["", head] * bool(some) + [f"{n}. {x['says']} {x['ask']}" if what == "counted" else f"{n}. {x['by']}: \"{_clean(x['says'], 360)}\"" + " Which of our years does it touch?" * bool(CHANGED.search(x["says"])) for n, x in some]
+            lines += ["", head] * bool(some) + [f"{n}. {x['says']} {x['ask']}" if what == "counted" else f"{n}. {x['by']}: \"{_clean(x['says'], 360)}\"" + _then(x["says"]) for n, x in some]
         if inside:
-            headed = {n: papers.headed(listed[int(n) - 1]["row"]["doc"], listed[int(n) - 1]["spot"][1]) for n in inside}
+            headed = {n: papers.headed(listed[int(n) - 1]["row"], listed[int(n) - 1]["spot"]) for n in inside}
             lines += ["", f"LOOK INSIDE {', '.join(inside)}. In \"inside\": the two or three biggest \"lines\" each name holds, with the page, and whether a neighbor who read only the name would have \"expected\" them, yes or no. Not in the document? \"not there\"."
-                      + " Pages with that heading: " * any(headed.values()) + "; ".join(f"{n} on {', '.join(map(str, p))}" for n, p in headed.items() if p) + "." * any(headed.values())]
+                      + " Pages with that total or heading: " * any(headed.values()) + "; ".join(f"{n} on {', '.join(map(str, p))}" for n, p in headed.items() if p) + "." * any(headed.values())]
+        if compare:
+            lines += ["", f"COMPARE {', '.join(compare)} with the document's words under them. In \"compare\": what do those words say that ours leave out or turn around? \"nothing\", \"small: what\", or \"no: what a neighbor would get wrong\"."]
         lines += ["", f"NOW JUDGE. First {first} to {first + len(settle) - 1}, in \"settle\". Would a neighbor who read only our words know this?" if settle else "NOW JUDGE.",
-                  *(["- They would: copy the words of ours that say it. The same subject isn't enough. Words that give another number or another year don't say it.",
+                  *(["- They would: copy the words of ours that say it, one unbroken piece. The same subject isn't enough. If the words give no number or year from a count and still tell them, write \"yes: \" first.",
                      "- They wouldn't, and they'd get something wrong: \"no: what they'd get wrong\". It goes to the author. Most real mistakes are found here.",
                      "- They'd lose nothing by not knowing it: \"small: why\"."] if settle else []),
-                  f"Then 1 to {len(listed)}. The first ten records that were read had 38 mistakes a neighbor would have believed. Which three here come closest? More if you see more."
-                  + " Where the document's words stand beside ours, look for what ours leave out or turn around." * any("not us:" in x for x in lines),
+                  f"Then 1 to {len(listed)}. The first ten records that were read had 38 mistakes a neighbor would have believed. Which three here come closest? More if you see more.",
                   "For each: \"believe\", what a neighbor who read only that would believe. \"document\", what the document says. \"misleads\", yes or no. Say yes only if you would tell that neighbor so.",
-                  "For a yes: \"page\" (only the number, like 153) and \"quote\" (the document's words, copied, not ours). If the proof is that something isn't there, leave both blank. What \"settle\" or \"inside\" already says needs no second flag.",
-                  *_form({**({"inside": {n: {"lines": "", "expected": ""} for n in inside}} if inside else {}), "settle": {str(n): "" for n in range(first, first + len(settle))},
+                  "For a yes: \"page\" (its number, or a sheet's name) and \"quote\" (the document's words, copied, not ours). If the proof is that something isn't there, leave both blank. What you said above needs no second flag.",
+                  *_form({**({"inside": {n: {"lines": "", "expected": ""} for n in inside}} if inside else {}), **({"compare": dict.fromkeys(compare, "")} if compare else {}), "settle": {str(n): "" for n in range(first, first + len(settle))},
                           "closest": [{"n": 0, "believe": "", "document": "", "misleads": "", "page": "", "quote": ""} for _ in range(3)], "cant_tell": []})]
     _put("read.json", held)
     return "\n".join(lines)
@@ -1256,6 +1269,13 @@ def _noticed(given):
     given = [b for b in (given if isinstance(given, list) else [given]) if isinstance(b, dict) and str(b.get("what") or "").strip()]
     found = [{"says": _clean(b["what"], 400), "page": str(b.get("page") or "")[:80], "near": _clean(b.get("near") or "", 200)} for b in given[:2]]
     return [f for f in found if _plain(f["says"]) not in ("none", "nothing", "n a")] if given else None
+
+
+def _then(said):
+    """What follows for our words from a warning. Readers called these small until they were told what to look for."""
+    if CHANGED.search(said):
+        return " If this touches one of our years and our words don't say so, that is a \"no\"."
+    return " If our words let a neighbor think these numbers are settled, that is a \"no\"." if UNSETTLED.search(said) else ""
 
 
 def _differs(q, seen, papers):
@@ -1313,7 +1333,7 @@ def _show(n, item, papers):
     head = {"headline": "The first thing people see. We say", "title": "The title. We say", "covers": "What is here. We say", "leaves_out": "What is not here. We tell readers it is missing",
             "none": "Who does it. We say", "measure": "What a number means. We say", "same as": "What it is compared with. We say",
             "jump": "A big change. We show", "note": "A note beside the number it starts with. We say", "item": "We say"}[what]
-    told = papers.beside(item) if what in ("note", "item") else None
+    told = papers.beside(item)
     return [f"{n}. {head}: {ours}"] + ([f"     {ask}"] if ask else []) + ([f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])
 
 
@@ -1327,7 +1347,15 @@ def _words(held, given, s):
         if not listed or _plain(listed) != NOT_THERE and expected[:2] not in ("ye", "no"):
             wrong.append(f"\"inside\" {n}: what are the biggest \"lines\" under that name, and would a neighbor have \"expected\" them, yes or no?")
         elif expected.startswith("no") and _plain(listed) != NOT_THERE:
-            judged[int(n)] = {"says": "misleads", "why": f"A neighbor wouldn't expect its biggest lines: {listed}", "page": "", "quote": ""}
+            judged[int(n)] = {"says": "misleads", "why": f"A neighbor wouldn't expect its biggest lines: {listed}", "page": "", "quote": "", "lines": listed}
+    compared = given["compare"] if isinstance(given.get("compare"), dict) else {}
+    for n, proven in (held.get("compare") or {}).items():
+        a = str(compared.get(n) or "").strip()
+        no = re.match(r"(?i)no\b[\s:,.-]*", a)
+        if not re.match(r"(?i)(?:no|nothing|small)\b", a) or no and len(a[no.end():].split()) < 3:
+            wrong.append(f"\"compare\" {n}: \"nothing\", \"small: what\", or \"no: what a neighbor would get wrong\".")
+        elif no:
+            judged[int(n)] = {"says": "misleads", "why": a[no.end():], **proven}
     closest = [c for c in (given["closest"] if isinstance(given.get("closest"), list) else ()) if isinstance(c, dict) and 0 < _number_of(c.get("n")) <= len(ours)]
     if len({_number_of(c["n"]) for c in closest}) < min(3, len(ours)):
         wrong.append(f"\"closest\" needs three different numbers from 1 to {len(ours)}, even if all of them are a no.")
@@ -1338,10 +1366,9 @@ def _words(held, given, s):
             wrong.append(f"{n}. What would a neighbor \"believe\", what does the \"document\" say, and is that misleading, yes or no?")
         elif str(c["misleads"]).strip().lower().startswith("y"):
             why = f"A neighbor would believe: {believe.rstrip('.')}. The document: {document}"
-            judged[n] = {"says": "misleads", "why": f"{judged[n]['why'].rstrip('.')}. {why}" if judged.get(n, {}).get("why") else why, **{k: str(c.get(k) or "").strip() for k in ("page", "quote")}}
+            judged[n] = {"says": "misleads", "why": f"{judged[n]['why'].rstrip('.')}. {why}" if judged.get(n, {}).get("why") else why, "lines": judged.get(n, {}).get("lines", ""), **{k: str(c.get(k) or judged.get(n, {}).get(k) or "").strip() for k in ("page", "quote")}}
             flagged.append(n)
-    words = [{"ours": text, **judged.get(n, {"says": "fair"})} for n, text in enumerate(ours, 1)]
-    answers = given.get("settle") if isinstance(given.get("settle"), dict) else {}
+    answers, words = given.get("settle") if isinstance(given.get("settle"), dict) else {}, []
     for n, x in enumerate(settle, len(ours) + 1):
         a = str(answers.get(str(n)) or "").strip()
         word = {"what": x["what"], "theirs": x["says"], "ours": "", "page": x.get("page", ""), "quote": x.get("near", "")}
@@ -1370,6 +1397,10 @@ def _words(held, given, s):
     wrong += [f"{n}. {NAMELESS}" for n, text in [*((n, f"{j.get('why', '')} {j.get('quote', '')}") for n, j in judged.items()), *answers.items()] if private(str(text), s.id)]
     with tempfile.TemporaryDirectory() as folder:
         papers = Papers(s, folder)
+        for word in judged.values():
+            amount, page = (re.search(x, word.get("lines", "")) for x in (r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", r"\bp(?:ages?|p?\.)? ?(\d{1,4})\b"))
+            if amount and page and not word["quote"] and _quoted_in(amount[0], page[1], papers) is not None:
+                word.update(page=page[1], quote=amount[0])
         for m in flagged:
             word = judged[m]
             if word["quote"] and _quoted_in(word["quote"], word["page"], papers) is None:
@@ -1378,6 +1409,7 @@ def _words(held, given, s):
                 wrong.append(f"{m}. The machine can't find that quote on page {_page(word['page']) or '(blank)'}.{near} Copy the document's words, not ours, a few in a row. No quote? Leave \"page\" and \"quote\" blank.")
     if wrong:
         return "\n".join([*wrong, "", f"Change {_shown(DESK / 'answer.json')}. Next: ./civic read --answer"])
+    words = [{"ours": text, **{k: v for k, v in judged.get(n, {"says": "fair"}).items() if k != "lines"}} for n, text in enumerate(ours, 1)] + words
     said = {"read": VERSION, "source": s.id, "draw": held["draw"], "practice": held["practice"], "mark": held["mark"], "model": held["model"], "rows": held["rows"],
             "words": words}
     block = json.dumps(said, indent=1, ensure_ascii=False).replace("`", "\\u0060").replace("<", "\\u003c").replace("@", "\\u0040")
@@ -1456,8 +1488,9 @@ def find(words, only: str = "") -> str:
             if not path:
                 continue
             near, places, more = {p for _, _, p, _ in papers.spots[doc]}, defaultdict(list), 0
+            table = [x for x in online._replays(s.proof) if str(x.get("doc")) == doc]
             for want in wants:
-                hits = sorted(_hits(path, _plain(want), papers), key=lambda h: (h[0] not in near, not re.search(r"\d,\d{3}|\d\.\d", h[1])))
+                hits = sorted(_hits(path, _plain(want), papers, table), key=lambda h: (h[0] not in near, not re.search(r"\d,\d{3}|\d\.\d", h[1])))
                 more += len(hits[most:])
                 for where, line, heads in hits[:most]:
                     if (line, heads) not in places[where]:
@@ -1488,8 +1521,13 @@ def _library(folder, only=""):
     return s, papers, docs
 
 
-def _hits(path, want, papers):
-    """(page or sheet, the line, the headings above it)"""
+def _hits(path, want, papers, table=()):
+    """(page or sheet, the line, the headings above it). In a table the columns that the record uses come first, because a wide row is cut."""
+    asked = {" ".join(str(c).split()) for x in table for c in (x.get("id_column"), *(x.get("columns") or {}).values())}
+    mine = lambda row: "".join(f"\"{_clean(c, 60)}\" {_cells({c: v})} | " for c, v in row if c in asked and v)
+    if table and documents.kind(path) == "text":
+        return [("the table", mine(row.items()) + _cells({c: v for c, v in row.items() if c and c not in asked}), _clean(" | ".join(c for c, v in row.items() if c and v and c not in asked), 300))
+                for row in documents.table(path, table[0]) if want in _plain(row.get("") or " ".join(map(str, row.values())))]
     if documents.kind(path) == "xlsx":
         found = []
         for name in documents.sheets(path):
@@ -1497,7 +1535,7 @@ def _hits(path, want, papers):
             for n, cells in documents._sheet(path, name):
                 numbers = any(online._loose(v) is not None for v in cells.values())
                 if want in _plain(" ".join(cells.values())):
-                    found.append((f"sheet {name}", f"row {n}: {_cells(cells)}", _clean(" | ".join(heads.get(c, "") for c in cells), 300) if numbers else ""))
+                    found.append((f"sheet {name}", f"row {n}: {mine((' '.join(heads.get(c, '').split()), v) for c, v in cells.items())}{_cells(cells)}", _clean(" | ".join(heads.get(c, "") for c in cells), 300) if numbers else ""))
                 if not numbers:
                     heads.update({c: v for c, v in cells.items() if v})
         return found

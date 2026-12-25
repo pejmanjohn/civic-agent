@@ -64,6 +64,8 @@ class Counting(Case):
         said = self.facts("missing")
         self.assertIn("Cottonwood Charter", said)
         self.assertNotIn("Johnson", said)
+        self.assertEqual(tally._nobody("Mary\u200b  Johnson", 40), "")
+        self.assertEqual(tally._nobody("Paid to Mary Johnson for work", 14), "")
 
     def test_marks_that_hide_a_number(self):
         self.sheets["2025"] += [[str(n), f"Small {n}", "No", "*", ">95%", "1"] for n in range(4, 8)] + [["8", "Tiny", "No", "-1", "-1", "1"]]

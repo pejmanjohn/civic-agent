@@ -276,7 +276,7 @@ def _flips(record):
         (place, period), more, less = max(over, key=lambda x: x[1] - x[2])
         where = f"{registry.place(place).name}, {period}" if record.many and registry.place(place) else period
         unit = s.measures[a]["unit"]
-        yield Fact("flips", f"\"{record.label(a)}\" is less than \"{record.label(b)}\" {count - len(over):,} times of {count:,}. Not in {where}: {_say(more, unit)} and {_say(less, unit)}.", "Can that be right? Do our words say why?", 4.4)
+        yield Fact("flips", f"\"{record.label(a)}\" is less than \"{record.label(b)}\" {count - len(over):,} times of {count:,}. Not in {where}: {_say(more, unit)} and {_say(less, unit)}.", "Can that be right? If our words don't say why, a neighbor can't tell a mistake from a fact, and that is a \"no\".", 4.4)
 
 
 def _votes(s, papers):
@@ -292,7 +292,8 @@ def _votes(s, papers):
                     continue
                 before = text[max(0, hit.start() - 900):hit.start()]
                 motion = (re.findall(r"(?is)\b(?:motion:|moved)\s+(.{20,160})", before) or [before[-120:]])[-1]
-                others.append(f"{count[0]} to {count[1]} on page {n}" + f", \"{_short(motion, 110)}\"" * (not privacy.text_problem(motion)))
+                shown = _nobody(motion, 110)
+                others.append(f"{count[0]} to {count[1]} on page {n}" + f", \"{shown}\"" * bool(shown))
         if others:
             yield Fact("votes", f"{_short(doc)} prints other votes beside these, and the record hasn't got them: {'; '.join(list(dict.fromkeys(others))[:3])}.", "Is one of them the final vote on something here? Do our words say how it ended?", 4)
 
@@ -301,7 +302,7 @@ def _larger(s, papers):
     """A bigger total that the same book prints, such as one with other funds in it."""
     parts, whole = defaultdict(Decimal), {}
     for r in s.figures:
-        if s.measures.get(r["measure"], {}).get("unit") == "usd" and not s.measures[r["measure"]].get("lists"):
+        if s.measures.get(r["measure"], {}).get("unit") == "usd" and s.measures[r["measure"]].get("record") in ("budget", "spending") and not s.measures[r["measure"]].get("lists"):
             key = r["period"], r["measure"], r["doc"], r["place"]
             if r["category"]:
                 parts[key] += abs(Decimal(r["value"]))
@@ -323,7 +324,7 @@ def _larger(s, papers):
                     label = " ".join(re.split(r"\s{3,}", AMOUNT.split(line.strip())[0].strip())[0].split())
                     if WHOLE.search(label):
                         where.setdefault(amount, (label, n))
-    best = sorted(where, key=lambda a: (-times[a], -a))[:2]
+    best = [a for a in sorted(where, key=lambda a: (-times[a], -a))[:2] if times[a] > max(times[b] for b in where) / 2]      # Last year's total is printed less often than this year's.
     shown = [f"{_say(a, 'usd')}, \"{_short(where[a][0], 60)}\" on page {where[a][1]}" for a in best]
     if shown:
         yield Fact("larger", f"Our largest total for {period} is {_say(most, 'usd')}. The same book prints bigger ones: {' and '.join(shown)}.",
@@ -454,7 +455,7 @@ def _files(s, papers) -> list[File]:
             others = defaultdict(set)
             for row in table(papers, spec):
                 id = row.get(spec.get("id_column"), "")
-                if not id:
+                if not id or len(id) > 90:      # A footnote isn't somebody.
                     continue
                 off = [k for k, v in where.items() if row.get(k) != str(v)]
                 if len(off) == 1:
@@ -513,7 +514,7 @@ def _missing(record, file):
         return
     newest = max(out)
     share = out[newest] / max(1, everybody[newest])
-    some = [_short(n.split(" | ")[0]) for n, _ in names.most_common(40) if re.search(r"[^\W\d_]{3}", n) and not privacy.text_problem(n)]
+    some = [shown for n, _ in names.most_common(40) if re.search(r"[^\W\d_]{3}", n) and (shown := _nobody(n.split(" | ")[0], 48))]
     if any(m.get("record") == "payments" for m in record.s.measures.values()):      # Whoever a government pays may be a person.
         some = []
     kind = next(iter(Counter(k for (m, k) in record.held if m == file.measures[0] and k != "state")), "")
@@ -524,6 +525,12 @@ def _missing(record, file):
 def _short(name, most=48):
     text = " ".join(check.HIDDEN.sub("", str(name)).split())
     return "(words meant for a program)" if check.TO_A_MACHINE.search(text) else text if len(text) <= most else text[:most - 1] + "…"
+
+
+def _nobody(text, most):
+    """The words as they will be shown, or "" when they may name a private person. Checked after cleaning, whole and cut."""
+    whole = _short(text, 10_000)
+    return "" if privacy.text_problem(whole) or privacy.text_problem(_short(whole, most)) else _short(whole, most)
 
 
 def _second(record, file):
