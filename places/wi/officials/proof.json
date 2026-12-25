@@ -1,0 +1,10 @@
+{
+  "documents": [
+    {
+      "id": "clerks",
+      "url": "https://mds.wi.gov/View/Clerks",
+      "sha256": "a961132157408eba4f4c1f5e50d940a89ef00dfbb5e1390f9a4930b53b3878d6",
+      "official": "The fingerprint is of the file the page's Export To CSV button gives. The address alone shows only the first 15 rows. extract.py presses the button."
+    }
+  ]
+}
