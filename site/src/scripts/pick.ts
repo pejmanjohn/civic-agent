@@ -28,6 +28,16 @@ document.querySelectorAll<HTMLElement>('[data-open]').forEach((a) => a.addEventL
   b.focus({ preventScroll: true });
 }));
 
+/* An address such as /or/eugene#budget goes to that record: it opens when it is missing, and is pointed at when it is here. */
+function arrive() {
+  const id = location.hash.slice(1), b = all.find((x) => x.dataset.rec === id), on = document.querySelector<HTMLElement>(`a.leaf[data-rec="${CSS.escape(id)}"]`);
+  if (b && !isOpen(b)) toggle(b);
+  (b ?? on)?.scrollIntoView({ block: b ? 'start' : 'center' });
+  on?.focus({ preventScroll: true });
+}
+if (/^#[a-z]+$/.test(location.hash) && !document.getElementById(location.hash.slice(1))) arrive();
+addEventListener('hashchange', arrive);
+
 const place = location.pathname.slice(1).replace(/\/$/, ''), ago = (since: string) => { const m = Math.max(1, Math.round((Date.now() - Date.parse(since)) / 6e4)); return m < 60 ? `${m} ${m === 1 ? 'minute' : 'minutes'} ago` : m < 2880 ? `${Math.round(m / 60)} ${Math.round(m / 60) === 1 ? 'hour' : 'hours'} ago` : `${Math.round(m / 1440)} days ago`; };
 const STEP: Record<string, (since: string) => string> = { held: (t) => `Picked up ${ago(t)}`, sent: (t) => `Sent in ${ago(t)}`, checked: () => 'Waiting for a reader', ready: () => 'Coming on soon' };
 if (all.length && place && !place.startsWith('_')) fetch('/live.json').then((r) => (r.ok ? (r.json() as Promise<Live>) : undefined)).then((live) => {
