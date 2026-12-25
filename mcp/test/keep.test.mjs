@@ -104,6 +104,11 @@ function world() {
     const r = await next(new Request("https://civic.sh/next?keep=1" + query), w.env, w.ctx, "10.0.0.1");
     return r.json();
   };
+  /** What ./civic new and ./civic read tell civic.sh. */
+  w.begin = async ({ id, token }) =>
+    (
+      await next(new Request(`https://civic.sh/next?token=${token}&begun=${id}`), w.env, w.ctx, "10.0.0.1")
+    ).json();
   return w;
 }
 
@@ -157,6 +162,7 @@ test("200 agents that keep going, 50 things each", async (t) => {
       continue;
     }
     loop.token = got.take.token;
+    await w.begin(got.take);
     const key = (got.take.kind === "check" ? "check:" : "") + got.take.id;
     assert.ok(!loop.had.includes(key), "the same thing twice for one agent: " + key);
     assert.ok(
@@ -206,6 +212,24 @@ test("an agent that brings nothing back runs out of room, and bringing things ba
   let more = 0;
   while ((await w.ask(token)).take) more++;
   assert.equal(more, 6);
+});
+
+test("what nobody begins is free for others after 15 minutes, and still counts for the loop that had it", async (t) => {
+  t.after(back);
+  const w = world();
+  const first = (await w.ask("")).take;
+  const token = "&token=" + first.token;
+  const had = [first.id];
+  for (let i = 0; i < 4; i++) had.push((await w.ask(token)).take.id);
+  assert.equal((await w.begin({ id: had[1], token: first.token })).begun, had[1]);
+  w.at += 16 * minute;
+  assert.equal((await w.ask(token)).take, null);
+  assert.equal((await w.ask("")).take.id, had[0]);
+  // The one that was begun stays theirs for 90 minutes.
+  const next = (await w.ask("")).take.id;
+  assert.equal(next, had[2]);
+  w.at += 75 * minute;
+  assert.ok((await w.ask(token)).take);
 });
 
 test("reading comes first when more than ten wait, and a due record on its day", async (t) => {

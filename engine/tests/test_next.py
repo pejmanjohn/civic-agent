@@ -2,12 +2,13 @@
 import io
 import json
 import os
+import shutil
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
-from engine import cli, download, next as hand, wanted
+from engine import cli, download, next as hand, source, wanted
 from engine.tests.sample import Case
 
 def minutes(n):
@@ -56,7 +57,7 @@ class Next(Case):
     def test_it_says_something_true_and_offers_two(self):
         said = self.next("eugene, oregon")
         order = ["Eugene spent $1,100", "Yours to take: or/eugene/budget", 'It would answer "How much did Eugene approve for next year?"', "42 people looked for this", "A machine found this page",
-                 "https://www.eugene-or.gov/budget", "Nobody else has it. It is held for you until ", "Or, bigger: or/taxes", "One file, 276 places.",
+                 "https://www.eugene-or.gov/budget", "Nobody else has it. It is held for you until ", "and for 90 minutes once you run ./civic new.", "Or, bigger: or/taxes", "One file, 276 places.",
                  "or/audits, picked up 12 minutes ago", "./civic new or/eugene/budget", "./civic next --drop"]
         spots = [said.index(words) for words in order]
         self.assertEqual(spots, sorted(spots))
@@ -78,6 +79,39 @@ class Next(Case):
         self.next("or/eugene")
         self.next("anywhere")
         self.assertEqual(self.asked[1:], ["drop=or/eugene/budget&token=k3v", ""])
+
+    def begin(self, *args, expect=0):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = cli.main(list(args))
+        self.assertEqual(code, expect, out.getvalue() + err.getvalue())
+        return out.getvalue() + err.getvalue()
+
+    def test_starting_on_it_says_that_work_began(self):
+        self.next("or/eugene")
+        self.begin("new", "or/eugene/budget")
+        self.assertEqual(self.asked[1:], ["token=k3v&begun=or/eugene/budget"])
+        self.begin("new", "or/eugene/laws")          # Nobody held this one.
+        self.assertEqual(len(self.asked), 2)
+        self.begin("new", "or/eugene/taxes", "--token", "from-the-web")
+        self.assertEqual(self.asked[2:], ["token=from-the-web&begun=or/eugene/taxes"])
+
+    def test_starting_goes_on_without_a_word_when_civic_sh_is_silent(self):
+        self.next("or/eugene")
+        said = self.begin("new", "or/eugene/budget")
+        shutil.rmtree(source.PLACES / "or/eugene/budget")
+        self.silent()
+        self.assertEqual(self.begin("new", "or/eugene/budget"), said)
+        shutil.rmtree(source.PLACES / "or/eugene/budget")
+        os.environ["CIVIC_OFFLINE"], before = "1", len(self.asked)
+        self.assertEqual(self.begin("new", "or/eugene/budget"), said)
+        self.assertEqual(len(self.asked), before)
+
+    def test_reading_says_that_it_began(self):
+        self.answer = json.dumps({"take": {"id": "id/boise/budget", "kind": "check", "title": "Boise's adopted budget", "token": "r", "held_until": SOON}}).encode()
+        self.assertIn("for 90 minutes once you run ./civic read.", self.next("--check"))
+        hand.begin("id/boise/budget")
+        self.assertEqual(self.asked[-1], "token=r&begun=id/boise/budget")
 
     def test_letting_go(self):
         self.next("or/eugene")

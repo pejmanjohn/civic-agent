@@ -444,6 +444,8 @@ def _take(item) -> None:
     elif item.kind != "read" and before.is_dir():
         shutil.copytree(before, here, dirs_exist_ok=True)
     note("take", **{**{k: v for k, v in item.__dict__.items() if k != "at"}, "folder": str(folder)})
+    if item.kind == "update":          # Its folder is there already, so nobody runs ./civic new for it.
+        hand.begin(item.id)
 
 
 def _bring_back(item, here):
