@@ -31,11 +31,16 @@ class PromiseTest(unittest.TestCase):
             for promise, why in NEVER.items():
                 self.assertNotRegex(text, promise, f"{page}: {why}")
 
-    def test_the_readme_counts_the_statewide_files_as_they_are(self):
+    def test_what_the_readme_says_of_the_statewide_files_holds(self):
+        """Round words, because an exact count would stop everybody who adds a file to the list."""
         access = Counter(r["access"] for f in (ROOT / "registry" / "wanted").glob("*.csv") for r in csv.DictReader(f.open(encoding="utf-8")))
-        said = re.search(r"(\d+) statewide files\]\(registry/wanted\).+?(\d+) of them are open to anyone\. (\d+) refused our program, (\d+) ask programs to stay out and (\d+) want a sign-in",
-                         (ROOT / "README.md").read_text(encoding="utf-8"))
-        self.assertEqual([int(n) for n in said.groups()], [sum(access.values()), access["open"], access["refused"], access["asks not to"], access["sign-in"]])
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        for said in ("[more than 500 statewide files]", "Most are open to anyone.", "A few dozen refuse programs or want a sign-in"):
+            self.assertIn(said, text)
+        total, closed = sum(access.values()), access["refused"] + access["asks not to"] + access["sign-in"]
+        self.assertGreater(total, 500)
+        self.assertGreater(access["open"], total / 2)
+        self.assertTrue(24 <= closed < 100, closed)
 
     def test_the_readme_counts_washington_as_it_is(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")

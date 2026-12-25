@@ -875,7 +875,7 @@ def _seat(row, text, say, seen):
     words, plain = entries.name_words(row["text"]), _whole(text).split()
     if words in (["vacant"], ["empty"]):
         about = "" if entries.page(row["where"]) else row["where"]
-        found = any(re.match("vacan|empty|unfilled", w) for w in plain) and (not about or _has(about, " ".join(plain)))
+        found = any(re.match("vacan|empty|unfilled|resign|deceased|former", w) for w in plain) and (not about or _has(about, " ".join(plain)))
     else:
         near = (plain[max(0, n - 8):n + 9] for n, w in enumerate(plain) if words and w == words[-1])
         found = any(set(words) <= set(around) for around in near)

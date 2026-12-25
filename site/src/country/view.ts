@@ -47,7 +47,7 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
   return {
     card: { ...card, name }, held, hands: handsOn(card, near.hands ?? {}), elsewhere: Object.fromEntries(jobs.map((j) => [j, nameOf(j)])), news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
     counties: inCounty.map((c) => ({ id: c, name: nameOf(c) })),
-    facts: row?.facts ? (JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[]) : [], others: others.map((o) => ({ ...o, name: called(o.name) })),
+    facts: [...(row?.facts ? (JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[]) : []), ...(card.facts ?? [])], others: others.map((o) => ({ ...o, name: called(o.name) })),
     neighbor: from && { id: from.id, name: called(from.name), stateName: nameOf(away), spends: from.spends },
     edge: from && (inCounty.some((c) => RIVER.has(c)) ? 'the river' : `the ${nameOf(away)} line`),
     crop: spot && crop(near.map, spot, from), spot,

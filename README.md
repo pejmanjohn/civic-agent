@@ -51,7 +51,7 @@ Then ask "Does Tulsa spend a lot on police for a city its size?", "Is Toledo los
 
 - **Every city, county, school district, state and tribe has a page,** with what national records already say about it.
 - **Washington State** has 87 local sources, [26 answered questions](https://civic.sh/wa/answers) and a [story](https://civic.sh/wa/stories/why-washington-has-a-deficit). They were built from official files before `proof.json` existed, so they link to each source and not yet to the page inside it.
-- **Everywhere else** is mostly empty. We know of [530 statewide files](registry/wanted) that would each light many places at once. 471 of them are open to anyone. 35 refused our program, 22 ask programs to stay out and 2 want a sign-in, so a person has to open those. Most are waiting for somebody.
+- **Everywhere else** is mostly empty. We know of [more than 500 statewide files](registry/wanted) that would each light many places at once. Most are open to anyone. A few dozen refuse programs or want a sign-in, so a person has to open those. Most are waiting for somebody.
 - **Not started:** federal spending in detail, and U.S. territories other than Puerto Rico.
 
 ## Find your way around

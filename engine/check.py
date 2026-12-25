@@ -17,7 +17,7 @@ from operator import itemgetter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import download, entries, headline, privacy, proof, records, registry, source
+from engine import download, entries, headline, legislature, privacy, proof, records, registry, source
 
 OLDER = Path(__file__).resolve().parent / "older.txt"
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
@@ -773,6 +773,7 @@ class _Checker:
             for part, most in (("title", 200), ("text", 300), ("where", 80)):
                 self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
         self._council()
+        self._legislature()
         self._votes()
         self.result.figures or self.source.entries or self._link_only()
 
@@ -782,6 +783,16 @@ class _Checker:
         if download.address_problem(row["url"]) or download.address_problem(doc):
             return bool(download.address_problem(row["url"]))      # Already refused.
         return _host(row["url"]) == _host(doc) and not _is_shared(_host(doc))
+
+    def _legislature(self):
+        """Every seat of a state's legislature is there once, in a district the Census Bureau has."""
+        if self.folder.name != legislature.NAME or not self.place:
+            return
+        if self.place.kind != "state":
+            self.fix("seats", source.shown(self.folder), None, f"Only a state has a legislature, and {self.place.name} isn't one.", "Use another name, such as officials-council.")
+            return
+        for line, says, do in legislature.problems(self.place.id, self.source.entries) if self.source.entries else ():
+            self.fix("seats", source.shown(self.folder / "entries.csv"), line, says, do)
 
     def _votes(self):
         """votes.csv has one line for each member, and the lines add up to the count in the entry."""
