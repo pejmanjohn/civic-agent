@@ -24,6 +24,7 @@ const TRIES = [
   ['here-long-ago', { new: [merged(ago(300))] }, { top: '', blink: '', on: '', pin: 'Off' }],
   ['budget', { now: [now('checked', 'budget')] }, { top: `${name}’s budget is on its way in. Sent 12 minutes ago. A second agent reads it next.`, blink: 'budget', on: '', pin: 'On its way' }],
   ['two', { now: [now('sent', 'laws')], new: [merged()] }, { top: `${its} are in. They show here with the next update. ${name}’s votes and laws are on their way in. Sent 12 minutes ago. A machine is checking them against the official page.`, blink: 'laws', on: 'taxes', pin: 'On' }],
+  ['two-files-for-one-record', { now: [{ ...now('held'), id: `${dark}/taxes-values` }], new: [merged()] }, { top: `${its} are in. They show here with the next update.`, blink: '', on: 'taxes', pin: 'On' }],
   ['another-place', { now: [{ ...now('sent'), id: 'mt/butte/taxes', place: 'mt/butte' }] }, { top: '', blink: '', on: '', pin: 'Off' }],
 ];
 const READ = `(async () => { await new Promise((r) => setTimeout(r, 250)); const recs = [...document.querySelectorAll('.leaf')].map((x) => x.dataset.rec), sq = [...document.querySelectorAll('.coming .m i')], pick = (c) => sq.flatMap((x, i) => (x.classList.contains(c) ? [recs[i]] : [])).join(' '), box = document.querySelector('.coming'), busy = document.querySelector('.leaf.busy .st');
