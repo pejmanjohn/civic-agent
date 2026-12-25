@@ -1,8 +1,10 @@
 # Is crime going up?
 
-No. For each person in the country, crime reported to police is at its lowest in at least {years} years.
+The counts say no. Crime reported to police, for each person, is the lowest in at least {years} years.
 
-That's true of violent crime, which means murder, rape, robbery and serious assault. It's true of theft too. Break-ins fell the most. In 1980, police counted one break-in for every {breakin_then} people. In 2025, it was one for every {breakin_now}. The FBI's numbers here go back to 1979.
+Police don't hear about every crime. In 2024 they heard about roughly half of violent crimes, and three in ten thefts and break-ins. So a yearly federal survey asks people what happened to them, whether they called the police or not. It shows the same long drop: violent crime fell about 70% from 1993 to 2024.
+
+In the police counts, break-ins fell the most. In 1980, police counted one break-in for every {breakin_then} people. In 2025, it was one for every {breakin_now}. Violent crime, which means murder, rape, robbery and serious assault, fell too. The FBI's numbers here go back to 1979.
 
 [chart: main]
 
@@ -11,6 +13,10 @@ That's true of violent crime, which means murder, rape, robbery and serious assa
 @ 2025: One for every {violent_now}. That's {violent_fall} less than in 1991.
 
 [place: my-crime]
+
+The last few years are less sure than the long drop. From 2022 to 2024 police counted fewer violent crimes, but the survey found about as many as before. In 2025 both showed less serious violence and less theft.^
+
+^ Serious means rape, robbery and serious assault. Up to 2024 the survey numbers here also include minor assaults. It can't count murder, or crimes against businesses.
 
 ## Didn't crime just shoot up?
 Contents: The jump in 2020
@@ -23,20 +29,11 @@ Key: murder_rise
 
 @ 2025: The fewest since at least 1979.
 
-Then it fell in 2023, 2024 and 2025. The last drop, {murder_drop}, was the biggest in one year. In 2025 police counted {murders_now} murders, fewer than in any year since at least 1979, when the country had {more_people} million fewer people.^
+Then it fell in 2023, 2024 and 2025. The last drop, {murder_drop}, was the biggest in one year. In 2025 police counted {murders_now} murders, the fewest since at least 1979, though the country now has {more_people} million more people.^
 
 ^ It's close. Police counted {murders_2014} murders in 2014, and the 2025 number can still change.
 
-## Or do people just not report it?
-Contents: Unreported crime
-
-Many don't. In 2024 police heard about roughly half of violent crimes, and three in ten thefts and break-ins. That comes from a yearly federal survey, which asks people what happened to them whether they called the police or not.
-
-**The survey** shows the same long drop. Violent crime fell about 70% from 1993 to 2024. It doesn't match every year. From 2022 to 2024 police counts fell, and the survey barely moved. In 2025 both showed less serious violence and less theft.^
-
-^ Serious means rape, robbery and serious assault. Up to 2024 the survey numbers here also include minor assaults. It can't count murder, or crimes against businesses.
-
-**Death certificates** don't come from police either. They show killings going up and coming back down too: about 19,100 in 2019, 24,800 in 2022 and 20,200 in 2024.^
+Death certificates don't come from police, and they show killings going up and coming back down too: about 19,100 in 2019, 24,800 in 2022 and 20,200 in 2024.^
 
 ^ That's more than police count as murder. Death certificates include killings nobody meant to happen.
 
@@ -45,7 +42,7 @@ Contents: Where it isn't
 > Almost. From 2022 to 2025, violent crime fell in D.C. and every state but Kansas, where it rose {kansas}.
 Key: kansas
 
-Look further back, and at least four states stand out. For their size, they have more violent crime than in 1991, the country's worst year.
+Look further back, and at least four states stand out. They have more violent crime for each person than they did in 1991, the country's worst year.
 
 [chart: states]
 
@@ -88,8 +85,6 @@ They do show how wide the changes were. From 1991 to 2000, violent crime fell in
 - Anything after 2025.
 
 ## Sources
-
-### Unreported crime
 
 - [Criminal Victimization, 2024, Bureau of Justice Statistics](https://bjs.ojp.gov/document/cv24.pdf) Police heard about 47.9% of violent crimes and 30.5% of property crimes in 2024. There were 79.8 violent crimes for every 1,000 people age 12 or older in 1993, 23.5 in 2022, 22.5 in 2023 and 23.3 in 2024.
 - [Preliminary Victimization Estimates, 2025, Bureau of Justice Statistics](https://bjs.ojp.gov/document/pvencvs25.pdf) From 2024 to 2025, violent crime other than simple assault fell 25% and property crime fell 19%. The change in all violent crime was too small to be sure of. The survey's new version can't be compared with the old one.
