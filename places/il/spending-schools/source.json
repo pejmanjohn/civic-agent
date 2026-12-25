@@ -1,0 +1,33 @@
+{
+  "title": "Illinois school districts' surpluses and shortfalls",
+  "publisher": "Illinois State Board of Education",
+  "url": "https://www.isbe.net/Pages/School-District-Financial-Profile.aspx",
+  "records": [
+    "spending"
+  ],
+  "covers": "Money each district took in minus what it spent, in the year ending June 30, 2025. Covers the four funds that run schools day to day, from the districts' yearly reports to the state. A minus sign means it spent more than it took in.",
+  "leaves_out": "Seven districts with blank rows: Peoria 150, Country Club Hills 160, Pembroke 259, Cobden 17, County of Union 43, Dongola 66 and Shawnee 84. Money borrowed or moved between funds. Debt payments, pensions and building funds. Savings, and total spending.",
+  "updates": "every September",
+  "next": "2027-09-30",
+  "retrieved": "2026-12-24",
+  "year_ends": "06-30",
+  "measures": {
+    "left_over": {
+      "record": "spending",
+      "label": "Surplus or shortfall in day-to-day school funds",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Money taken in minus money spent, in four funds. Below zero is a shortfall. Loans and transfers don't count. The Illinois figure adds up the 841 districts with figures.",
+      "topic": "schools"
+    }
+  },
+  "not_private": {
+    "Lena Winslow CUSD 202": "A public school district, listed in the state's file and the federal school directory",
+    "St Joseph Ogden CHSD 305": "A public high school district, listed in the state's file and the federal school directory",
+    "Gen George Patton SD 133": "A public school district, listed in the state's file and the federal school directory"
+  },
+  "headline": {
+    "asks": "Did Illinois school districts take in more than they spent?",
+    "answers": "Together, those with figures did, by $761 million in the 2025 fiscal year. Their bus and travel funds fell $152 million short."
+  }
+}
