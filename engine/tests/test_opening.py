@@ -92,7 +92,7 @@ class OpeningTest(unittest.TestCase):
         said = {place: next(f for f in json.loads(held) if f["id"] == "water") for place, held in self.made.db.execute(
             "SELECT p.id, f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id IN ('id/grangeville','ny/new-york','co/eaton','ca/lompoc')")}
         self.assertIn("no health violations but 27 violations for missed or late tests", said["id/grangeville"]["say"])
-        self.assertIn("nobody can be sure", said["id/grangeville"]["say"])
+        self.assertIn("Where a test was missed, the record can't say if the water met the limit.", said["id/grangeville"]["say"])
         self.assertEqual(said["id/grangeville"]["short"], "27")
         self.assertIn("treated water kept in an open reservoir, since February 1, 2017. It is still open.", said["ny/new-york"]["say"])
         self.assertIn("no qualified operator in charge, from March 1, 2022 to July 7, 2022.", said["co/eaton"]["say"])
