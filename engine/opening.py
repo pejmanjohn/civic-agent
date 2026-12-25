@@ -21,7 +21,7 @@ from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from engine.facts import BY, MONTHS, NOUN, PLURAL, count, money
+from engine.facts import BY, MONTHS, NOUN, PLURAL, RECOUNTED, count, first_count, money
 
 TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
 MONEY = "us/spending-governments/"
@@ -67,9 +67,9 @@ def lived(name, now, then):
     return f"{count(now)} people lived in {name} in 2025, {count(abs(now - then))} {more(now - then)} than in 2020."
 
 
-def enrolled(name, now, then):
+def enrolled(name, now, then, first="2015-16"):
     change = 100 * (now / then - 1)
-    return f"{count(now)} students were enrolled in {name} in fall 2025, {abs(change):.0f}% {more(change)} than ten years before."
+    return f"{count(now)} students were enrolled in {name} in fall 2025, {abs(change):.0f}% {more(change)} than {'ten years before' if first == '2015-16' else 'in fall ' + first[:4]}."
 
 
 def called(kind, state="", number=2):
@@ -104,7 +104,7 @@ class Openings:
         self.closed = dict(db.execute("SELECT place,through FROM figures WHERE measure=? AND category='' AND period='FY2022'", (self.measures.get(MONEY + "spending"),)))
         self.filled_in = {what: self._column(MONEY + "estimated_share", "FY2022", what) for what in ("Spending", "Money in", "Debt")}
         self.run = {c: self._column(MONEY + "spending", "FY2022", c) for c in RUNS}
-        self.students = {year: self._column(STUDENTS, year) for year in ("2015-16", "2025-26")}
+        self.students = {year: self._column(STUDENTS, year) for year in ("2015-16", "2020-21", "2025-26")}
         self.each_student = self._column(PER_STUDENT, "2023-24", reported=True)
         self.open_violations = self._by_category(WATER + "still_open")
         self.water_serves = self._by_category(WATER + "people_served")
@@ -168,8 +168,12 @@ class Openings:
         return 1 + sum(self.held[pk].values())
 
     def _students(self, pk):
-        now, then = self.students["2025-26"].get(pk), self.students["2015-16"].get(pk, 0)
+        now, then = self.enrollment(pk)
         return 100 * (now / then - 1) if now is not None and then >= 300 else None
+
+    def enrollment(self, pk):
+        """Students now, and in the first year that was counted the same way."""
+        return self.students["2025-26"].get(pk), self.students[first_count(self.places[pk]["state"])].get(pk, 0)
 
     def _per_student(self, pk):
         return self.each_student.get(pk) if self.students["2025-26"].get(pk, 0) >= 300 else None
@@ -184,20 +188,23 @@ class Openings:
 
     # The places to compare with
 
-    def peers(self, p, have):
+    def peers(self, p, have, recounted=False):
         """The values of places like this one, and what to call them. Same kind and half to twice the size, at most 200
         on each side: the state's when 30 of them have the number, otherwise the country's. For one of the 60 largest,
-        the 30 closest in size, if none is under a quarter of it. Otherwise nothing: New York City has no peers."""
+        the 30 closest in size, if none is under a quarter of it. Otherwise nothing: New York City has no peers.
+        A change that starts in another year in some states (`recounted`) is compared only where it starts in the same one."""
         if not self.size(p):
             return None, None
-        for state in (p["state"], ""):
+        if recounted:
+            have = {pk: v for pk, v in have.items() if first_count(self.places[pk]["state"]) == first_count(p["state"])}
+        for state in (p["state"],) if recounted and p["state"] in RECOUNTED else (p["state"], ""):
             held = self.ranked[p["kind"], state]
             low, high, middle = (bisect_left(held, (self.size(p) * x, 0)) for x in (0.5, 2, 1))
             found = [have[pk] for _, pk in held[max(low, middle - 200):min(high, middle + 200)] if pk != p["pk"] and pk in have]
             if len(found) >= 30:
                 return found, f"{self.by_id[p['state']]['name'] if state else 'U.S.'} {called(p['kind'], state)} of similar size"
         held = self.ranked[p["kind"], ""]
-        if bisect_left(held, (self.size(p), 0)) < len(held) - 60:
+        if recounted and p["state"] in RECOUNTED or bisect_left(held, (self.size(p), 0)) < len(held) - 60:
             return None, None
         held = [(size, pk) for size, pk in held[-90:] if pk in have and pk != p["pk"]]
         start = max(0, min(bisect_left(held, (self.size(p), 0)) - 15, len(held) - 30))
@@ -208,7 +215,7 @@ class Openings:
 
     def standing(self, p, key):
         mine = self.values[key].get(p["pk"])
-        found, said = self.peers(p, self.values[key]) if mine is not None else (None, None)
+        found, said = self.peers(p, self.values[key], key == "students") if mine is not None else (None, None)
         if not found:
             return None
         middle = sorted(found)[len(found) // 2]
@@ -238,7 +245,7 @@ class Openings:
         now, then = self.people["2025"].get(pk), self.people["2020"].get(pk)
         if kind in ("city", "town") and now is not None and then and (then >= 1000 or abs(now - then) >= 50):
             return "count", dict(now=now, then=then)
-        now, then = self.students["2025-26"].get(pk), self.students["2015-16"].get(pk, 0)
+        now, then = self.enrollment(pk)
         if kind == "school" and now is not None and then >= 100:
             return "enrolled", dict(now=now, then=then)
         county = p if kind == "county" else self.by_id.get((p["county"] or "").split("|")[0])
@@ -259,7 +266,7 @@ class Openings:
         if key == "count":
             return lived(name, s["now"], s["then"]), count(s["now"]), "people, 2025"
         if key == "enrolled":
-            return enrolled(name, s["now"], s["then"]), count(s["now"]), "students, fall 2025"
+            return enrolled(name, s["now"], s["then"], first_count(p["state"])), count(s["now"]), "students, fall 2025"
         if key == "where":
             return self._where(p, s["county"])
         if key == "name":
@@ -275,9 +282,9 @@ class Openings:
             short = f"{max(m, 1):.0f} month{'s' * (m >= 1.5)}"
             return f"{name} owed {short} of its income in 2022, {tenth} {of}. The middle one owed {middle:.0f} months.", short, "of its income is what it owed, 2022"
         if key == "students":
-            short = f"{abs(m):.0f}% {more(m)}"
-            return (f"{name} has {short} students than ten years ago, a bigger {'gain' if m > 0 else 'loss'} than in 9 of 10 {of}. "
-                    f"The middle one {'gained' if middle >= 0 else 'lost'} {abs(middle):.0f}%."), short, "students than ten years ago"
+            short, then = f"{abs(m):.0f}% {more(m)}", "in 2020" if p["state"] in RECOUNTED else "ten years ago"
+            return (f"{name} has {short} students than {then}, a bigger {'gain' if m > 0 else 'loss'} than in 9 of 10 {of}. "
+                    f"The middle one {'gained' if middle >= 0 else 'lost'} {abs(middle):.0f}%."), short, f"students than {then}"
         if key == "governments":
             return f"{count(m)} public bodies tax or serve people in {name}, {tenth} {of}. The middle one has {count(middle)}.", count(m), "public bodies tax or serve people here"
         what, when = ("for each resident on police", "2022") if key == "police" else ("on each student", "2023-24")

@@ -342,9 +342,10 @@ def plain(place) -> list[str]:
             return [words.lived(place.name, now, then), "(Census Bureau, July 2025)"]
     if place.kind == "school":
         held = column("services-schools", "students")
-        now, then = held.get("2025-26"), held.get("2015-16", 0)
+        first = words.first_count(place.state)
+        now, then = held.get("2025-26"), held.get(first, 0)
         if now is not None and then >= 100:
-            return [words.enrolled(place.name, now, then), "(National Center for Education Statistics, 2025-26)"]
+            return [words.enrolled(place.name, now, then, first), "(National Center for Education Statistics, 2025-26)"]
     county = registry.place(place.counties[0]) if place.counties else None
     if county and place.kind in ("city", "town", "school", "district"):
         same = sum(p.kind == place.kind and p.active and bool(p.census_id) and county.id in p.counties for p in registry.places(place.state).values())

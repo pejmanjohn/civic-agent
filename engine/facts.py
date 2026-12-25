@@ -46,6 +46,16 @@ STEADY = [(MONEY + "spending", ""), (MONEY + "spending", "Police"), (MONEY + "re
 # Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared.
 EXTRA = {"Schools": "schools", "Electricity and gas": "its own power company", "Health and hospitals": "hospitals and health care",
          "Transit": "transit", "Colleges": "a college"}
+# In 2015 California counted about 555,000 charter school students with their districts, and by 2020 most of them apart.
+# So a district's change there starts in 2020. Los Angeles would seem to have lost 39% of its students. It lost 15% since 2020.
+RECOUNTED = {"ca": "2020-21"}
+
+
+def first_count(state):
+    """The school year a district's change in students can start from."""
+    return RECOUNTED.get(state, "2015-16")
+
+
 KINDS = [("county", "county", "counties"), ("city", "city", "cities"), ("town", "town or township", "towns and townships"),
          ("school", "school district", "school districts"), ("district", "special district", "special districts, for things like fire and water")]
 LOCAL = {k for k, _, _ in KINDS}
@@ -504,7 +514,7 @@ class Facts:
         rows = self.rows[STUDENTS + "students", ""].get(p["pk"])
         if not rows or rows[-1][2] < 1:
             return None
-        now, then = rows[-1], rows[0]
+        now, then = rows[-1], next((r for r in rows if p["kind"] == "state" or r[1] >= first_count(p["state"])), rows[-1])
         say = f"{count(now[2])} students were enrolled in {p['name']} in the fall of {now[1][:4]}."
         if then[1] != now[1] and then[2] >= 20:
             change = 100 * (now[2] / then[2] - 1)

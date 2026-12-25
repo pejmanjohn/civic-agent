@@ -59,6 +59,14 @@ class OpeningTest(unittest.TestCase):
         self.assertIn("We don't know why yet.", facts.Facts.beside(8211, (400, "Florida cities of similar size", 30)))
         self.assertNotIn("why", facts.Facts.beside(391, (415, "U.S. cities of similar size", 34)))
 
+    def test_california_is_counted_from_2020(self):
+        """Its districts lost their charter schools to another line of the file, not to anything a reader would call a loss."""
+        self.assertEqual(self.all["ca/schools/los-angeles"]["say"], "390,235 students were enrolled in Los Angeles Unified School District in fall 2025, 15% fewer than in fall 2020.")
+        for place, f in self.all.items():
+            if f["rule"] in ("students", "enrolled"):
+                self.assertEqual("2020" in f["say"].split("students", 1)[1], place.startswith("ca/"), f["say"])
+                self.assertTrue(not f.get("beside") or place.startswith("ca/") == ("California" in f["beside"]), f.get("beside"))
+
     def test_plain_openings_say_how_places_like_it_did(self):
         self.assertEqual(self.all["oh/dayton"]["beside"], "Among 331 U.S. cities of similar size, the middle one grew 1.8%.")
         self.assertNotIn("beside", self.all["ny/new-york"])

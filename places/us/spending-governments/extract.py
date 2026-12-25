@@ -197,7 +197,7 @@ SOURCE = dict(
         "spending": measure(
             "spending",
             "Spending",
-            "Includes buildings and interest. Count aid to other governments once. A separate district may run schools, fire or water. Local figures for 2017 omit pension funds.",
+            "Includes buildings and interest. A separate district may run schools, fire or water. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
         ),
         "revenue": measure(
             "taxes",
@@ -228,7 +228,22 @@ SOURCE = dict(
     },
 )
 
+# Technical documentation for 2022: "There will be a one-time series break for most expenditure categories. All direct expenditures
+# save for assistance and subsidies and interest on general debt will now include any government contributions to its own social
+# insurance trust system." A note on `us` is about every place in the file.
+OWN_PENSION_FUND = ["", "Colleges", "Electricity and gas", "Fire", "Health and hospitals", "Housing", "Jails and courts", "Other services",
+                    "Parks and libraries", "Police", "Roads", "Running the government", "Schools", "Transit", "Water and sewer"]
 NOTES = [
+    dict(
+        place="us",
+        measure="spending",
+        category=category,
+        period="FY2022",
+        kind="moved",
+        note="From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that.",
+    )
+    for category in OWN_PENSION_FUND
+] + [
     dict(
         place="mi/soo-township",
         measure="spending",

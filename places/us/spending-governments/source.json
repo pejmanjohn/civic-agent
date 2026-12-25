@@ -17,7 +17,7 @@
     "spending": {
       "record": "spending",
       "label": "Spending",
-      "definition": "Includes buildings and interest. Count aid to other governments once. A separate district may run schools, fire or water. Local figures for 2017 omit pension funds.",
+      "definition": "Includes buildings and interest. A separate district may run schools, fire or water. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
       "unit": "usd",
       "basis": "filed_actual"
     },
