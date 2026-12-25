@@ -17,7 +17,7 @@ const main = (block.kinds ?? []).filter((k) => !block.few?.[k]), what = list([..
 const states = Object.entries(block.states ?? {}).toSorted(([, a], [, b]) => a.name.localeCompare(b.name));
 const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (chart?.source_ids ?? []).map(source);
 ---
-<div class="country-place" data-country-place={block.id} data-id={row.id} data-kinds={(block.kinds ?? []).join(' ')} data-held={JSON.stringify(block.held ?? {})} data-few={block.few && Object.keys(block.few).length ? JSON.stringify(block.few) : undefined} data-name={row.name} data-kind={row.kind} data-chart-of={chart && JSON.stringify(block.chart)}>
+<div class="country-place" data-country-place={block.id} data-id={row.id} data-kinds={(block.kinds ?? []).join(' ')} data-held={JSON.stringify(block.held ?? {})} data-few={block.few && Object.keys(block.few).length ? JSON.stringify(block.few) : undefined} data-name={row.name} data-kind={row.kind} data-chart-of={chart && JSON.stringify(block.chart)} data-examples={block.examples && JSON.stringify(block.examples)}>
   {states.length > 0 && <div class="state" data-state-line>
     <script type="application/json" data-states set:html={JSON.stringify(Object.fromEntries(states.map(([id, s]) => [id, s.say]))).replaceAll('<', '\\u003c')} />
     <div class="qa m">
@@ -26,6 +26,7 @@ const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (
     </div>
   </div>}
   <h2 class="sr">{fillPlace(block.question, 'your place')}</h2>
+  {block.examples && <p class="note eg" data-example>An example. Tap its name to pick your own {what}.</p>}
   <div class="qa l fill">
     <p class="q">{before}<Blank id="cp-place" value={named} label={what[0].toUpperCase() + what.slice(1)} />{after}</p>
     <p class="a" data-say aria-live="polite">{marked(answer).map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</p>
@@ -56,6 +57,7 @@ const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (
   .pick select:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
   .pick option { color: #111; background: #fff; font: 16px/1.4 sans-serif; }
   .more-say { margin-top: 14px; max-width: 38em; }
+  .eg { margin-bottom: 8px; }
   /* A school district's whole name has to fit while somebody types it on a phone. */
   @media (max-width: 760px) { .country-place :global(.blank.open) { font-size: .6em; } }
 </style>
