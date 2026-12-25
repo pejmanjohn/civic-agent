@@ -6,7 +6,7 @@
     "results"
   ],
   "covers": "FBI estimates for the country and every state, 1979 to 2025. Counts from city, county and sheriff departments that sent a full year, 2022 to 2025. Each department is matched to its government by the FBI's agency number. Los Angeles starts in 2024, when it changed how it reports.",
-  "leaves_out": "Crimes police never heard about. Departments that sent less than a full year, or that several governments share. Counts a later FBI file changed by more than a fifth. The FBI's older count of rape for 2013 to 2016. Few Florida departments sent full years.",
+  "leaves_out": "Crimes police never heard about. Departments that sent less than a full year, or that several governments share. Counts far too low for the city, or that a later FBI file changed by more than a fifth. The FBI's older count of rape for 2013 to 2016. Few Florida departments sent full years.",
   "updates": "yearly",
   "next": "2027-09-30",
   "retrieved": "2026-12-24",

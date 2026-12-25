@@ -212,6 +212,13 @@ def match(active, share, registry, omitted):
         r["in"] = {county[c] for c in r["county"].split("|") if c in county} or ({r["geoid"][2:5]} if len(r["geoid"]) == 10 else set())
         for name in r["called"]:
             named[r["id"][:2], name].append(r)
+    # Every place whose name a system carries, so that a township never gets the village's system on its name alone.
+    own_name, carried = {}, defaultdict(set)
+    for r in towns:
+        own_name[r["id"]] = {p for name in r["called"] for p in first[r["id"][:2].upper(), name[:4]] if government(r["called"], active[p]["name"])
+                             and (not r["in"] or not active[p]["counties"] or r["in"] & active[p]["counties"])}
+        for pid in own_name[r["id"]]:
+            carried[pid].add(r["id"])
     result, how = {}, Counter()
     for r in towns:
         place, called, lived = r["id"], r["called"], int(r["population"] or 0)
@@ -223,7 +230,7 @@ def match(active, share, registry, omitted):
         size = lambda pid: 0.3 * lived <= active[pid]["people"] <= 4 * lived
         fits = {}
         # The city's own system, by name, county and size. EPA's map of it can be missing or far too small.
-        candidates = {p for name in called for p in first[place[:2].upper(), name[:4]] if government(called, active[p]["name"]) and near(p) and lived and size(p)}
+        candidates = {p for p in own_name[place] if lived and size(p)}
         rivals = [q for name in called for q in named[place[:2], name] if q is not r and (not q["in"] or not r["in"] or q["in"] & r["in"])]
         if len(candidates) == 1:
             own, = candidates
@@ -239,8 +246,9 @@ def match(active, share, registry, omitted):
             if not level and (MILITARY.search(s["name"]) or s["people"] < 10000 and not near(pid)):
                 continue
             fits[pid] = level, part
-        if not fits:
-            partly = [p for p in maps if p in active and lived and size(p) and (called & active[p]["cities"] or any(len(n) > 3 and n in norm(active[p]["name"]) for n in called))]
+        if not fits and not (r["kind"] == "town" and any(q["kind"] == "city" for q in rivals)):
+            whole = re.compile(r"\b" + re.escape(re.sub(TYPE, "", re.sub(r"^(Town|City|Village) of | \(.*\)$", "", r["name"]))) + r"\b", re.I)
+            partly = [p for p in maps if p in active and lived and size(p) and not carried[p] and (r["kind"] == "city" and called & active[p]["cities"] or whole.search(active[p]["name"]))]
             if len(partly) == 1:
                 fits[partly[0]] = 1, maps[partly[0]]
         chosen, total = [], 0
@@ -324,18 +332,20 @@ def build(cache):
     figures, pairs, notes = [], {}, []
     def add(place, measure, category, value, status, doc):
         figures.append((place, measure, category, "month", PERIOD, value, status, END.isoformat(), doc))
+    serves = Counter(pid for pids in matched.values() for pid in pids)
     for place, pids in sorted(matched.items()):
         for pid in pids:
             category = "Water system " + pid if len(pids) > 1 else ""
             held = Counter(events.get(pid, {}).values())
-            add(place, "people_served", category, active[pid]["people"], "estimated", "search")
+            # Both files print it. The checker reads "search" for a system that serves one place.
+            add(place, "people_served", category, active[pid]["people"], "estimated", "search" if serves[pid] == 1 and not category else "sdwis")
             add(place, "health_violations", category, held.total(), "final", "sdwis")
             if not held["Archived"]:
                 add(place, "still_open", category, held["Addressed"] + held["Unaddressed"], "final", "sdwis")
             else:
                 notes.append(dict(place=place, measure="health_violations", category=category, period=PERIOD, kind="other",
                                   note=f"EPA has archived {held['Archived']:,} of these {held.total():,} and doesn't say whether {'it was' if held['Archived'] == 1 else 'they were'} fixed."))
-            if not category:
+            if not category and serves[pid] == 1:
                 pairs.setdefault(pid, []).append(place)
     # Every system, by the county EPA lists, then by state and for the country.
     counts = defaultdict(Counter)

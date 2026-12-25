@@ -1536,30 +1536,6 @@
   "note": "The FBI puts 3,714 people in this department's area. Ocilla has 2,917."
  },
  {
-  "place": "ga/savannah",
-  "measure": "police_property",
-  "category": "",
-  "period": "2025",
-  "kind": "other",
-  "note": "The FBI puts 242,372 people in this department's area. Savannah has 148,808."
- },
- {
-  "place": "ga/savannah",
-  "measure": "police_property",
-  "category": "",
-  "period": "2025",
-  "kind": "as_filed",
-  "note": "This is far below other cities of this size. It is what the FBI printed."
- },
- {
-  "place": "ga/savannah",
-  "measure": "police_violent",
-  "category": "",
-  "period": "2025",
-  "kind": "other",
-  "note": "The FBI puts 242,372 people in this department's area. Savannah has 148,808."
- },
- {
   "place": "ga/webster-county",
   "measure": "police_property",
   "category": "",
@@ -2038,22 +2014,6 @@
   "period": "2013",
   "kind": "moved",
   "note": "The FBI widened its definition of rape in 2013. The same reports held 1,623 rapes by the old rule and 2,241 by the new one."
- },
- {
-  "place": "in/columbus",
-  "measure": "police_property",
-  "category": "",
-  "period": "2023",
-  "kind": "as_filed",
-  "note": "This is far from the years beside it. It is what the FBI printed."
- },
- {
-  "place": "in/columbus",
-  "measure": "police_property",
-  "category": "",
-  "period": "2025",
-  "kind": "as_filed",
-  "note": "This is far from the years beside it. It is what the FBI printed."
  },
  {
   "place": "in/frankfort",
@@ -9729,14 +9689,6 @@
  },
  {
   "place": "tx/fulshear",
-  "measure": "police_property",
-  "category": "",
-  "period": "2025",
-  "kind": "as_filed",
-  "note": "This is far below other cities of this size. It is what the FBI printed."
- },
- {
-  "place": "tx/fulshear",
   "measure": "police_violent",
   "category": "",
   "period": "2022",
@@ -10475,6 +10427,14 @@
   "place": "us",
   "measure": "estimated_property",
   "category": "",
+  "period": "2006",
+  "kind": "restated",
+  "note": "From 2006 on, these are the FBI's newest estimates. For 2006 the older file, used up to 2005, says 10,019,601. This one says 9,984,005."
+ },
+ {
+  "place": "us",
+  "measure": "estimated_property",
+  "category": "",
   "period": "2021",
   "kind": "partial",
   "note": "In 2021 the FBI changed how police send it reports, and too few did. It says not to compare 2021 with any other year."
@@ -10494,6 +10454,14 @@
   "period": "2001",
   "kind": "other",
   "note": "The FBI left out the people killed on September 11, 2001."
+ },
+ {
+  "place": "us",
+  "measure": "estimated_violent",
+  "category": "",
+  "period": "2006",
+  "kind": "restated",
+  "note": "From 2006 on, these are the FBI's newest estimates. For 2006 the older file, used up to 2005, says 1,435,123. This one says 1,429,035."
  },
  {
   "place": "us",

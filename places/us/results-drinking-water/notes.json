@@ -1088,14 +1088,6 @@
   "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
  },
  {
-  "place": "il/genoa-township",
-  "measure": "health_violations",
-  "category": "",
-  "period": "2026-09",
-  "kind": "other",
-  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
- },
- {
   "place": "il/golconda",
   "measure": "health_violations",
   "category": "",
@@ -3168,23 +3160,7 @@
   "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
  },
  {
-  "place": "ny/lloyd-town",
-  "measure": "health_violations",
-  "category": "",
-  "period": "2026-09",
-  "kind": "other",
-  "note": "EPA has archived 1 of these 1 and doesn't say whether it was fixed."
- },
- {
   "place": "ny/lowville",
-  "measure": "health_violations",
-  "category": "",
-  "period": "2026-09",
-  "kind": "other",
-  "note": "EPA has archived 2 of these 2 and doesn't say whether they were fixed."
- },
- {
-  "place": "ny/lowville-town",
   "measure": "health_violations",
   "category": "",
   "period": "2026-09",
@@ -3240,14 +3216,6 @@
   "note": "EPA has archived 1 of these 7 and doesn't say whether it was fixed."
  },
  {
-  "place": "oh/cadiz-township",
-  "measure": "health_violations",
-  "category": "",
-  "period": "2026-09",
-  "kind": "other",
-  "note": "EPA has archived 1 of these 7 and doesn't say whether it was fixed."
- },
- {
   "place": "oh/fultonham",
   "measure": "health_violations",
   "category": "",
@@ -3273,14 +3241,6 @@
  },
  {
   "place": "oh/ottawa",
-  "measure": "health_violations",
-  "category": "",
-  "period": "2026-09",
-  "kind": "other",
-  "note": "EPA has archived 3 of these 4 and doesn't say whether they were fixed."
- },
- {
-  "place": "oh/ottawa-township",
   "measure": "health_violations",
   "category": "",
   "period": "2026-09",

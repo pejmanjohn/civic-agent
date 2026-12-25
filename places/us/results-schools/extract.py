@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "spending-schools")
 from schools import DOCS, STATES, file, registry, save, sheet
 
 registry()
-tests = "AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP"
+tests = "AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,PR,NP"
 figures, checks, totals = [], [], []
 measures = {}
 replay = []
@@ -34,7 +34,7 @@ for subject, scale in (("mathematics", "MRPCM"), ("reading", "RRPCM")):
         response = json.loads(file(doc, url).read_bytes())
         del DOCS[-1]["sha256"]
         DOCS[-1]["changes"] = "Every answer says how long it took. The scores change only when NCES corrects them."
-        assert response["status"] == 200 and len(response["result"]) == 52 * url.split("Year=")[1].split("&")[0].count("R")
+        assert response["status"] == 200 and len(response["result"]) == 53 * url.split("Year=")[1].split("&")[0].count("R")
         for sample, flag, category in (("R3", 0, ""), ("R2", 8, "/" + LEFT_OUT)):
             replay.append(dict(doc=doc, id_column="jurisdiction", matches="id", period_column="year",
                                places={k: "us" if k == "NP" else k.lower() for k in tests.split(",")},
@@ -80,5 +80,5 @@ save(dict(title="Public school graduation and national test scores",
           url="https://www.nationsreportcard.gov/api_documentation.aspx",
           updates="Graduation rates yearly. Tests usually every two years.", next="2027-03-31",
           covers="State graduation rates for 2017-18 and 2021-22 from the Digest of Education Statistics, table 219.46. National and state reading and math scores for every year a state could take the test, 1990 to 2024. Not every state took part before 2003.",
-          leaves_out="No district rates, hidden ranges or missing reports. Earlier diplomas counted differently. Puerto Rico has graduation rates only. Tests sample students. Small score gaps may be due to chance.",
+          leaves_out="No district rates, hidden ranges or missing reports. Earlier diplomas counted differently. Puerto Rico takes only the math test. Tests sample students. Small score gaps may be due to chance.",
           measures=measures), figures, totals, checks, replay)

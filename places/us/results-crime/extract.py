@@ -288,7 +288,7 @@ def explorer(cache, docs, numbers, year):
         months = next((list(v.values()) for k, v in series.items() if k.endswith("Offenses")), [])
         return ori, kind, sum(months) if len(months) == 12 and None not in months else None
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(2) as pool:    # The FBI turns away a computer that asks too fast.
         for ori, kind, count in pool.map(ask, [(o, k) for o in numbers if o not in held for k in "VP"]):
             held.setdefault(ori, {})[kind] = count
     path.write_text(json.dumps(held))
@@ -363,6 +363,8 @@ def build(cache):
 def series(cache, docs, states, add, prove, note, totals):
     """Every state from 1979, and the country: the same file to 2005, then the FBI's newer trend table."""
     lines = {r: c for r, c in sheet(fetch(cache, docs, STATE_FILE, "states")) if c.get("A", "").isdigit()}
+    # The country's own rows have no name in this file, so the checker can't look them up as it does the states'.
+    docs.append(dict(docs[-1], id="states-total"))
     member, trend = table(fetch(cache, docs, "cius/2025/cius-estimations-2025.zip", "trend"), 1)
     part = {}
     with fetch(cache, docs, PARTICIPATION, "participation").open(newline="") as stream:
@@ -398,10 +400,10 @@ def series(cache, docs, states, add, prove, note, totals):
         if place == "us" and year > 2005:
             continue
         kinds = {k: value(col) for k, col in VIOLENT.items() if k != (OLD_RAPE if year > 2012 else NEW_RAPE)}
-        put(place, year, "states", value("D"), [("estimated_violent", value("E"), kinds), ("estimated_property", value("K"), {k: value(col) for k, col in PROPERTY.items()})], True)
+        put(place, year, "states" if st else "states-total", value("D"), [("estimated_violent", value("E"), kinds), ("estimated_property", value("K"), {k: value(col) for k, col in PROPERTY.items()})], True)
         if (place, year) in {("us", 1979), ("us", 1991), ("ak", 1979), ("ny", 1990), ("tx", 1993), ("ca", 2005), ("fl", 2020), ("il", 2021), ("ks", 1996), ("ms", 2013), ("wy", 2025)}:
-            prove(place, "estimated_violent", "", year, "states", "estimated_crimes_1979_2025", f"E{row}", c["E"])
-            prove(place, "estimated_property", "", year, "states", "estimated_crimes_1979_2025", f"K{row}", c["K"])
+            prove(place, "estimated_violent", "", year, "states" if st else "states-total", "estimated_crimes_1979_2025", f"E{row}", c["E"])
+            prove(place, "estimated_property", "", year, "states" if st else "states-total", "estimated_crimes_1979_2025", f"K{row}", c["K"])
         if place == "nd" and year == 2022:
             prove(place, "estimated_violent", "", year, "estimates-2023", "23tbl04", "D85", other["D"], other_member)
         if place == "wa" and year == 2025:
@@ -433,8 +435,13 @@ def series(cache, docs, states, add, prove, note, totals):
             ("estimated_violent", value("C"), {"Murder": value("E"), OLD_RAPE if year < 2013 else NEW_RAPE: value("G"), "Robbery": value("I"), "Aggravated assault": value("K")}),
             ("estimated_property", value("M"), {"Burglary": value("O"), "Theft": value("Q"), "Vehicle theft": value("S")})], True)
         if year in (2006, 2013, 2021, 2025):
-            prove("us", "estimated_violent", "", year, "trend", "Table 1", f"C{row}", c["C"], member)
-            prove("us", "estimated_property", "", year, "trend", "Table 1", f"M{row}", c["M"], member)
+            prove("us", "estimated_violent", "", year, "trend", "25tbl01", f"C{row}", c["C"], member)
+            prove("us", "estimated_property", "", year, "trend", "25tbl01", f"M{row}", c["M"], member)
+    # The country's years to 2005 and from 2006 come from two FBI files. Both print 2006.
+    older = next(c for c in lines.values() if c["A"] == "2006" and not c.get("B"))
+    newer = dict(trend)[5]
+    for measure, was, now in (("estimated_violent", older["E"], newer["C"]), ("estimated_property", older["K"], newer["M"])):
+        note("us", measure, "", 2006, "restated", f"From 2006 on, these are the FBI's newest estimates. For 2006 the older file, used up to 2005, says {int(was):,}. This one says {int(now):,}.")
     note("us", "estimated_violent", "Murder", 2001, "other", "The FBI left out the people killed on September 11, 2001.")
     note("us", "estimated_violent", "", 2001, "other", "The FBI left out the people killed on September 11, 2001.")
     for place in ["us"] + sorted(s.lower() for s in states.values()):
@@ -499,7 +506,11 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
                 if place == "ca/los-angeles" and year < 2024:
                     skip("Table 8 for 2024 says not to compare it with earlier years", ori)
                     continue
-                kind = governments.all[place]["kind"]
+                kind, lived = governments.all[place]["kind"], int(governments.all[place]["population"] or 0)
+                size = min(lived, int(people or 0) or lived)
+                if kind != "county" and size >= 50000 and v[5] < size * 0.0015:
+                    skip("far too few for a full year in a city of this size", ori)
+                    continue
                 scope = "police" if kind != "county" else "county_police" if typ == "City" or re.search("Police|Public Safety", label + agencies.called.get(ori, "")) else "sheriff"
                 if (scope, year) in held[place]:
                     skip("a second department in the same place", ori)
@@ -541,8 +552,6 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
                 far = len(beside) == 2 and (value < 0.6 * min(beside) or value > 1.67 * max(beside)) or beside and (value < min(beside) / 3 or value > max(beside) * 3)
                 if far and max(beside + [value]) >= 200:
                     note(place, measure, "", year, "as_filed", "This is far from the years beside it. It is what the FBI printed.")
-                elif scope == "police" and which and lived >= 50000 and value < lived * 0.0015:
-                    note(place, measure, "", year, "as_filed", "This is far below other cities of this size. It is what the FBI printed.")
 
 
 if __name__ == "__main__":

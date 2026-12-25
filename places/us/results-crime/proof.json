@@ -276,6 +276,11 @@
    "sha256": "e7bf3de96b21d00fc10e9d60fee4d8257cba0a095ce5c5fc992047d46fb76486"
   },
   {
+   "id": "states-total",
+   "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=additional-datasets/srs/estimated_crimes_1979_2025.csv",
+   "sha256": "e7bf3de96b21d00fc10e9d60fee4d8257cba0a095ce5c5fc992047d46fb76486"
+  },
+  {
    "id": "trend",
    "url": "https://cde.ucr.cjis.gov/LATEST/s3/signedurl?key=cius/2025/cius-estimations-2025.zip",
    "sha256": "71c8eae23fa13842d7cab2aecb1683c07ca8079cdd87d381d95909c4e1545c8d"
@@ -370,7 +375,7 @@
    "measure": "estimated_violent",
    "category": "",
    "period": "1979",
-   "doc": "states",
+   "doc": "states-total",
    "sheet": "estimated_crimes_1979_2025",
    "cell": "E2",
    "as_printed": "1208030"
@@ -380,7 +385,7 @@
    "measure": "estimated_property",
    "category": "",
    "period": "1979",
-   "doc": "states",
+   "doc": "states-total",
    "sheet": "estimated_crimes_1979_2025",
    "cell": "K2",
    "as_printed": "11041500"
@@ -430,7 +435,7 @@
    "measure": "estimated_violent",
    "category": "",
    "period": "1991",
-   "doc": "states",
+   "doc": "states-total",
    "sheet": "estimated_crimes_1979_2025",
    "cell": "E626",
    "as_printed": "1911767"
@@ -440,7 +445,7 @@
    "measure": "estimated_property",
    "category": "",
    "period": "1991",
-   "doc": "states",
+   "doc": "states-total",
    "sheet": "estimated_crimes_1979_2025",
    "cell": "K626",
    "as_printed": "12961116"
@@ -602,7 +607,7 @@
    "category": "",
    "period": "2006",
    "doc": "trend",
-   "sheet": "Table 1",
+   "sheet": "25tbl01",
    "cell": "C5",
    "as_printed": "1429035",
    "file": "CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
@@ -613,7 +618,7 @@
    "category": "",
    "period": "2006",
    "doc": "trend",
-   "sheet": "Table 1",
+   "sheet": "25tbl01",
    "cell": "M5",
    "as_printed": "9984005",
    "file": "CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
@@ -624,7 +629,7 @@
    "category": "",
    "period": "2013",
    "doc": "trend",
-   "sheet": "Table 1",
+   "sheet": "25tbl01",
    "cell": "C12",
    "as_printed": "1198066",
    "file": "CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
@@ -635,7 +640,7 @@
    "category": "",
    "period": "2013",
    "doc": "trend",
-   "sheet": "Table 1",
+   "sheet": "25tbl01",
    "cell": "M12",
    "as_printed": "8618753",
    "file": "CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
@@ -646,7 +651,7 @@
    "category": "",
    "period": "2021",
    "doc": "trend",
-   "sheet": "Table 1",
+   "sheet": "25tbl01",
    "cell": "C20",
    "as_printed": "1229790",
    "file": "CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
@@ -657,7 +662,7 @@
    "category": "",
    "period": "2021",
    "doc": "trend",
-   "sheet": "Table 1",
+   "sheet": "25tbl01",
    "cell": "M20",
    "as_printed": "5912658",
    "file": "CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
@@ -668,7 +673,7 @@
    "category": "",
    "period": "2025",
    "doc": "trend",
-   "sheet": "Table 1",
+   "sheet": "25tbl01",
    "cell": "C24",
    "as_printed": "1119768",
    "file": "CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
@@ -679,7 +684,7 @@
    "category": "",
    "period": "2025",
    "doc": "trend",
-   "sheet": "Table 1",
+   "sheet": "25tbl01",
    "cell": "M24",
    "as_printed": "5245768",
    "file": "CIUS_Table_1_Crime_in_the_United_States_by_Volume_and_Rate_per_100000_Inhabitants_2006-2025.xlsx"
@@ -3549,7 +3554,6 @@
   "GA0230200": "ga/ringgold",
   "GA0240100": "ga/folkston",
   "GA0250200": "ga/garden-city",
-  "GA0250300": "ga/savannah",
   "GA0250400": "ga/pooler",
   "GA0250500": "ga/port-wentworth",
   "GA0250600": "ga/tybee-island",

@@ -8,7 +8,7 @@
   "updates": "Graduation rates yearly. Tests usually every two years.",
   "next": "2027-03-31",
   "covers": "State graduation rates for 2017-18 and 2021-22 from the Digest of Education Statistics, table 219.46. National and state reading and math scores for every year a state could take the test, 1990 to 2024. Not every state took part before 2003.",
-  "leaves_out": "No district rates, hidden ranges or missing reports. Earlier diplomas counted differently. Puerto Rico has graduation rates only. Tests sample students. Small score gaps may be due to chance.",
+  "leaves_out": "No district rates, hidden ranges or missing reports. Earlier diplomas counted differently. Puerto Rico takes only the math test. Tests sample students. Small score gaps may be due to chance.",
   "measures": {
     "math4": {
       "record": "results",

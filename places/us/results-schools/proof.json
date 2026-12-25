@@ -2,22 +2,22 @@
   "documents": [
     {
       "id": "math4se",
-      "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=mathematics&grade=4&subscale=MRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP&stattype=MN:MN&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3&ShowDetails=true&QCData=true",
+      "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=mathematics&grade=4&subscale=MRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,PR,NP&stattype=MN:MN&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3&ShowDetails=true&QCData=true",
       "changes": "Every answer says how long it took. The scores change only when NCES corrects them."
     },
     {
       "id": "math8se",
-      "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=mathematics&grade=8&subscale=MRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP&stattype=MN:MN&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3&ShowDetails=true&QCData=true",
+      "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=mathematics&grade=8&subscale=MRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,PR,NP&stattype=MN:MN&Year=1990R2,1992R2,1996R2,1996R3,2000R2,2000R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3&ShowDetails=true&QCData=true",
       "changes": "Every answer says how long it took. The scores change only when NCES corrects them."
     },
     {
       "id": "reading4se",
-      "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=reading&grade=4&subscale=RRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP&stattype=MN:MN&Year=1992R2,1994R2,1998R2,1998R3,2000R2,2000R3,2002R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3&ShowDetails=true&QCData=true",
+      "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=reading&grade=4&subscale=RRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,PR,NP&stattype=MN:MN&Year=1992R2,1994R2,1998R2,1998R3,2000R2,2000R3,2002R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3&ShowDetails=true&QCData=true",
       "changes": "Every answer says how long it took. The scores change only when NCES corrects them."
     },
     {
       "id": "reading8se",
-      "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=reading&grade=8&subscale=RRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,NP&stattype=MN:MN&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3&ShowDetails=true&QCData=true",
+      "url": "https://www.nationsreportcard.gov/Dataservice/GetAdhocData.aspx?type=data&subject=reading&grade=8&subscale=RRPCM&variable=TOTAL&jurisdiction=AL,AK,AZ,AR,CA,CO,CT,DE,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MA,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NY,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WA,WV,WI,WY,DC,PR,NP&stattype=MN:MN&Year=1992R2,1994R2,1998R2,1998R3,2002R3,2003R3,2005R3,2007R3,2009R3,2011R3,2013R3,2015R3,2017R3,2019R3,2022R3,2024R3&ShowDetails=true&QCData=true",
       "changes": "Every answer says how long it took. The scores change only when NCES corrects them."
     },
     {
@@ -622,6 +622,7 @@
         "WI": "wi",
         "WY": "wy",
         "DC": "dc",
+        "PR": "pr",
         "NP": "us"
       },
       "where": {
@@ -690,6 +691,7 @@
         "WI": "wi",
         "WY": "wy",
         "DC": "dc",
+        "PR": "pr",
         "NP": "us"
       },
       "where": {
@@ -758,6 +760,7 @@
         "WI": "wi",
         "WY": "wy",
         "DC": "dc",
+        "PR": "pr",
         "NP": "us"
       },
       "where": {
@@ -826,6 +829,7 @@
         "WI": "wi",
         "WY": "wy",
         "DC": "dc",
+        "PR": "pr",
         "NP": "us"
       },
       "where": {
@@ -894,6 +898,7 @@
         "WI": "wi",
         "WY": "wy",
         "DC": "dc",
+        "PR": "pr",
         "NP": "us"
       },
       "where": {
@@ -962,6 +967,7 @@
         "WI": "wi",
         "WY": "wy",
         "DC": "dc",
+        "PR": "pr",
         "NP": "us"
       },
       "where": {
@@ -1030,6 +1036,7 @@
         "WI": "wi",
         "WY": "wy",
         "DC": "dc",
+        "PR": "pr",
         "NP": "us"
       },
       "where": {
@@ -1098,6 +1105,7 @@
         "WI": "wi",
         "WY": "wy",
         "DC": "dc",
+        "PR": "pr",
         "NP": "us"
       },
       "where": {
