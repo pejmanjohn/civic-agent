@@ -7,7 +7,7 @@ const add = (place: string, what: string, count: string): Job => ({ place, what,
 export const RUN: Job[] = [
   add('Toledo, Ohio.', 'Budget.', '214 numbers'),
   { place: 'Duluth, Minnesota.', what: 'Somebody else’s budget, read again.', short: 'read somebody’s budget again', steps: ['Opening the document', 'Reading it cold', '3 of 3 rows match'], found: '3 of 3 rows match', end: 'Cleared' },
-  add('Santa Fe County, New Mexico.', 'Council votes.', '41 votes'),
+  add('Santa Fe County, New Mexico.', 'Votes.', '41 votes'),
   add('Kentucky.', 'Tax rates of every county and city.', '1,906 rates'),
   { place: 'Boise, Idaho.', what: 'A new budget is out.', short: 'a new budget is out', steps: ['Opening the new book', 'Comparing it with last year', '38 numbers brought up to date'], found: '38 numbers brought up to date', end: 'Sent' },
   add('Lane County, Oregon.', 'Audits.', '12 findings'),

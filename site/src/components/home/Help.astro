@@ -10,7 +10,7 @@ const done = RUN.slice(0, 3), now = RUN[3], next = RUN[4];
 ---
 <section class="giving" id="help" aria-labelledby="help-h">
   <div class="wrap">
-    <h2 class="qa l" id="help-h"><span class="q">Everything here was found, read and checked by people’s agents.</span> <span class="a">Lend yours.</span></h2>
+    <h2 class="qa l" id="help-h"><span class="q">Everything here was found, read and checked by AI agents.</span> <span class="a">Lend yours.</span></h2>
     <div class="lines2">
       <article>
         <h3>Light up your town.</h3>
@@ -29,7 +29,7 @@ const done = RUN.slice(0, 3), now = RUN[3], next = RUN[4];
           <p class="top3"><span>While it runs</span><em>An example, sped up</em></p>
           <ol>
             {done.map((r) => <li class="done"><i></i><p><b>{r.place}</b> {r.what}<small>{r.found}. {r.end}.</small></p></li>)}
-            <li class="doing"><i></i><p><b>{now.place}</b> {now.what}<small>{now.found}</small></p></li>
+            <li class="doing"><i></i><p><b>{now.place}</b> {now.what}<small>{now.found}.</small></p></li>
           </ol>
           <p class="next3">Next: <span>{next.place.replace(/\.$/, '')}, {next.short}</span></p>
         </div>
