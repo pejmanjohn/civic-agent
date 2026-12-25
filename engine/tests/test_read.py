@@ -53,9 +53,9 @@ class Reading(Case):
                 given.append({"key": q.key, "page": "2", "near": near, "as_printed": values[q.row["period"] == "FY2027"]})
         for n, change in (rows or {}).items():
             given[n].update(change)
-        words = words if words is not None else [{"ours": item["ours"], "says": "fair"} for item in read.statements(s, draw)]
-        data = {"read": 1, "source": s.id, "draw": draw, "practice": False, "mark": read.mark(s.folder), "title_seen": "FY 2027 Adopted Budget", "rows": given,
-                "nearby": None, "expected": "What was spent", "words": words, "by_hand": 1, **more}
+        words = words if words is not None else [{"ours": item["ours"], "says": "fair"} for item in read.statements(s)]
+        data = {"read": read.VERSION, "source": s.id, "draw": draw, "practice": False, "model": "claude-opus-5-6", "mark": read.mark(s.folder), "title_seen": "FY 2027 Adopted Budget", "rows": given,
+                "expected": "What was spent", "words": words, "by_hand": 1, **more}
         return f"Hello\n\n```json\n{json.dumps(data)}\n```\n"
 
     def civic(self, *args, expect=0):
@@ -71,8 +71,6 @@ class Questions(Reading):
         keys = lambda draw: [q.key for q in read.questions(self.load(), draw)]
         self.assertEqual(keys(DRAW), keys(DRAW))
         self.assertGreater(len({tuple(keys(f"{n:016x}")) for n in range(12)}), 6)
-        words = lambda draw: [i["ours"] for i in read.statements(self.load(), draw)]
-        self.assertEqual(words(DRAW), words(DRAW))
 
     def test_a_big_change_that_no_note_explains_is_one_of_the_words(self):
         self.row("Clerk", "FY2026")[5] = "9999999"
@@ -156,7 +154,7 @@ class Judging(Reading):
         self.assertFalse(read.judge(self.said(rows={0: gone, 1: gone, 2: gone}), self.source, DRAW)["ok"])
 
     def test_the_wrong_draw_record_version_and_a_changed_folder(self):
-        for more, says in (({"source": "id/boise/taxes"}, "another record"), ({"read": 2}, "another version"), ({"mark": "0" * 16}, "changed after")):
+        for more, says in (({"source": "id/boise/taxes"}, "another record"), ({"read": 1}, "another version"), ({"mark": "0" * 16}, "changed after")):
             seen = read.judge(self.said(**more), self.source, DRAW)
             self.assertFalse(seen["ok"])
             self.assertIn(says, seen["says"])
@@ -172,7 +170,7 @@ class Judging(Reading):
         self.assertIn("aren't the rows that were drawn", read.judge(self.said(rows={n: {"key": f"x{n}"} for n in range(3)}), self.source, DRAW)["says"])
 
     def test_words_that_mislead_need_a_page_that_shows_it(self):
-        words = [{"ours": i["ours"], "says": "fair"} for i in read.statements(self.source, DRAW)]
+        words = [{"ours": i["ours"], "says": "fair"} for i in read.statements(self.source)]
         label = next(w for w in words if w["ours"] == "City vehicle repair")
         label.update(says="misleads", why="It pays for fuel and new vehicles too.", page="3", quote="provides fuel, repairs and new vehicles")
         seen = read.judge(self.said(words=words), self.source, DRAW)
@@ -183,6 +181,15 @@ class Judging(Reading):
         self.assertEqual(seen["verdict"], "agrees")
         self.assertIn("didn't find their quote", seen["says"])
 
+    def test_a_small_model_counts_for_the_numbers_only(self):
+        words = [{"ours": i["ours"], "says": "fair"} for i in read.statements(self.source)]
+        words[0].update(says="misleads", why="Wrong.", page="3", quote="provides fuel, repairs and new vehicles")
+        for model, counts, verdict in (("claude-opus-5-6", True, "words"), ("a person", True, "words"), ("claude-haiku-5-5", False, "agrees"), ("gpt-5.5-mini", False, "agrees"),
+                                       ("Gemini 3 Flash", False, "agrees"), ("gemini-3-pro", True, "words"), ("", False, "agrees"), (["x"], True, "words")):
+            seen = read.judge(self.said(words=words, model=model), self.source, DRAW)
+            self.assertEqual((seen["ok"], seen["words_count"], seen["verdict"]), (True, counts, verdict), model)
+            self.assertEqual("somebody else is asked about the words" in seen["says"].lower(), not counts)
+
     def test_words_we_never_wrote_are_dropped(self):
         words = [{"ours": "The mayor is a thief", "says": "misleads", "why": "x"}, {"ours": ["a"], "says": "fair"}, 7, None]
         seen = read.judge(self.said(words=words), self.source, DRAW)
@@ -191,7 +198,7 @@ class Judging(Reading):
 
     def test_a_strangers_text_stays_text(self):
         words = [{"ours": i["ours"], "says": "misleads", "page": "2", "quote": "x" * 9,
-                  "why": "@owner see [this](https://evil.example) <img src=x> `rm` #12 \u202egnp.exe"} for i in read.statements(self.source, DRAW)[:4]]
+                  "why": "@owner see [this](https://evil.example) <img src=x> `rm` #12 \u202egnp.exe"} for i in read.statements(self.source)[:4]]
         seen = read.judge(self.said(words=words), self.source, DRAW)
         for bad in ("@", "](", "https://", "<", "`", "#12", "\u202e"):
             self.assertNotIn(bad, seen["says"])
@@ -214,15 +221,20 @@ class Judging(Reading):
                 json.dumps(seen)
 
     def test_a_fingerprint_can_not_point_at_another_file(self):
+        """Loading the folder refuses it already. This is the second lock, for a folder that was loaded another way."""
         secret = self.home / "secret"
         secret.write_text("Library 20,164,159")
         (self.home / "cache/documents").mkdir(parents=True, exist_ok=True)
+        s = self.source
         for sha in ("../../secret", str(secret), "a" * 63, "g" * 64):
             self.proof["documents"][0]["sha256"] = sha
-            s = self.load()
+            self.write()
+            self.assertIn('"sha256" has to be', self.civic("read", "id/boise/budget", "--draw", DRAW, expect=2))
+            s.proof["documents"][0]["sha256"] = sha
             self.assertEqual(read._documents(s), {})
-            self.assertIn("nobody should open", self.civic("read", "id/boise/budget", "--draw", DRAW, expect=2))
-            seen = read.judge(f"```json\n{json.dumps({'read': 1, 'source': s.id, 'draw': DRAW, 'mark': read.mark(s.folder)})}\n```", s, DRAW)
+            with self.assertRaisesRegex(read.Refused, "nobody should open"):
+                read.questions(s, DRAW)
+            seen = read.judge(f"```json\n{json.dumps({'read': read.VERSION, 'source': s.id, 'draw': DRAW, 'mark': read.mark(s.folder)})}\n```", s, DRAW)
             self.assertFalse(seen["ok"])
 
     def test_a_read_the_machine_could_not_follow_does_not_count(self):
@@ -253,25 +265,61 @@ class Judging(Reading):
             papers = read.Papers(self.source, folder)
             for n, (head, printed, matches) in enumerate((("Amounts in thousands.", "1,998", True), ("", "1,998", False), ("Amounts in millions.", "0", False), ("Amounts in millions.", "2", False),
                                                           ("Amounts in thousands.", "2,100", False), ("", "1,998,204", True))):
-                url = f"https://www.cityofboise.org/{n}"
+                url = f"https://www.adacounty.id.gov/{n}"
                 self.web[url] = page.format(head, printed).encode()
                 seen = read._judge_row(read.Question("elsewhere", "book", row), {"url": url, "near": "City Clerk", "as_printed": printed}, self.source, papers)
                 self.assertEqual((seen["found"], seen["matches"]), (True, matches), (head, printed))
 
     def test_a_page_elsewhere_has_to_be_official_and_another_document(self):
-        self.web["https://www.cityofboise.org/news"] = b"<html><body><p>The library will get 20,164,159 dollars next year from the city of Boise.</p></body></html>"
-        self.web["https://blog.example.com/"] = self.web["https://www.cityofboise.org/news"]
+        self.web["https://www.adacounty.id.gov/news"] = b"<html><body><p>The library will get 20,164,159 dollars next year from the city of Boise.</p></body></html>"
+        self.web["https://blog.example.com/"] = self.web["https://www.cityofboise.org/other"] = self.web["https://www.adacounty.id.gov/news"]
         row = {**next(r for r in self.source.figures if r["category"] == "Library" and r["period"] == "FY2027")}
         q = read.Question("elsewhere", "book", row)
         with read.tempfile.TemporaryDirectory() as folder:
             papers = read.Papers(self.source, folder)
             judge = lambda url, **more: read._judge_row(q, {"url": url, "near": "The library will get", "as_printed": "20,164,159", **more}, self.source, papers)
-            seen = judge("https://www.cityofboise.org/news")
+            seen = judge("https://www.adacounty.id.gov/news")
             self.assertEqual((seen["found"], seen["matches"]), (True, True))
             self.assertIn("isn't an official one", judge("https://blog.example.com/")["says"])
-            self.assertIn("this record came from", judge(PDF)["says"])
+            for same_office in (PDF, "https://www.cityofboise.org/other"):
+                self.assertIn("the office this record came from", judge(same_office)["says"])
             self.assertIn("The address", judge("https://127.0.0.1/")["says"])
-            self.assertIsNone(judge("https://www.cityofboise.org/gone")["found"])
+            self.assertIsNone(judge("https://www.adacounty.id.gov/gone")["found"])
+
+
+class Phrases(Reading):
+    def picked(self, s):
+        with read.tempfile.TemporaryDirectory() as folder:
+            return [(i["what"], i["ours"]) for i in read.pick(s, read.Papers(s, folder))]
+
+    def test_a_dozen_at_most_with_the_most_money_first(self):
+        notes = [{"category": c, "period": "FY2027", "kind": "other", "note": f"About {c}."} for c in ("Clerk", "Police", "Legal", "Fire")]
+        asked = self.picked(self.load(**{"notes.json": notes}))
+        self.assertEqual(len(asked), read.MOST)
+        self.assertEqual([w for w, _ in asked[:4]], ["headline", "title", "covers", "leaves_out"])
+        self.assertEqual({ours for what, ours in asked if what == "note"} & {"Police FY2027: About Police.", "Clerk FY2027: About Clerk."}, {"Police FY2027: About Police."})
+        # The document says Solid Waste where we say Trash. Police is Police, so there is less to judge.
+        names = [ours for what, ours in asked if what == "name"]
+        self.assertIn("Trash", names)
+        self.assertNotIn("Police", names)
+
+    def test_a_sentence_about_something_else_is_not_shown_as_an_explanation(self):
+        self.publish(pdf([*BOOK[:2], "The plan that the City Clerk approved provides water for every neighborhood in the valley.\n\nLegal Department provides advice to the council and the mayor."]))
+        s = self.load()
+        with read.tempfile.TemporaryDirectory() as folder:
+            papers = read.Papers(s, folder)
+            self.assertIsNone(papers.tells("book", "City Clerk"))
+            self.assertEqual(papers.tells("book", "Legal")[0], 3)
+
+    def test_table_lines_are_no_warnings(self):
+        self.assertEqual(list(read._warnings("Not included 12,345 23,456 34,567 45,678 in this table of the city's funds for the year.")), [])
+        self.assertEqual(len(list(read._warnings("These figures are subject to change until the audit is done in the spring."))), 1)
+
+    def test_the_final_word_fits_the_record(self):
+        said = lambda s: next(i["ours"] for i in read.statements(s) if i["what"] == "status")
+        self.assertEqual(said(self.source), "These are the amounts as adopted.")
+        self.meta["measures"]["approved"]["basis"] = "filed_actual"
+        self.assertEqual(said(self.load()), "The publisher won't change these numbers again.")
 
 
 class Tables(Reading):
@@ -331,7 +379,7 @@ class Votes(Reading):
         self.source = self.load("ma/amherst-town/laws", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, entry]})
 
     def answers(self, count="7 to 5", listed="2: 7 to 5\n2: 12 to 0"):
-        words = [{"ours": i["ours"], "says": "fair"} for i in read.statements(self.source, DRAW)]
+        words = [{"ours": i["ours"], "says": "fair"} for i in read.statements(self.source)]
         return self.said(words=words, rows=None) .replace('"rows": []', '"rows": ' + json.dumps([
             {"key": "8a", "page": 2, "near": "replace the 100 foot buffer around private wells", "as_printed": count, "what": "From 100 to 200."}, {"key": "one missing", "all": listed}]))
 
@@ -359,7 +407,9 @@ class WalkThrough(Reading):
         for n, q in enumerate(read.questions(self.source, DRAW), 2):
             near, *values = next(r[1:] for r in ROWS if r[0] == q.row["category"])
             data[str(n)] = {"page": 2, "near": near, "as_printed": values[q.row["period"] == "FY2027"]}
-        data["1"]["title"], data["5"], data["6"]["expected"] = "FY 2027 Adopted Budget", {"what": "none"}, "What was spent"
+        data["1"]["title"], data["model"] = "FY 2027 Adopted Budget", "claude-opus-5-6"
+        data["5"][0] = {"page": "3", "near": "The contingency brings the legal total to", "what": "A bigger total, 400 million, with the contingency"}
+        data["6"]["expected"] = ["What was spent", "", "Next year's plan"]
 
     def test_from_the_first_question_to_the_comment(self):
         self.assertIn("by lot", self.civic("read", "id/boise/budget", "--draw", DRAW))
@@ -369,18 +419,32 @@ class WalkThrough(Reading):
         self.fill(self.numbers)
         shown = self.civic("read", "--answer")
         self.assertIn("The same as ours", shown)
-        self.assertIn('"Fleet Services"  ->  "City vehicle repair"', shown)
-        self.assertIn("Fleet Services Fund provides fuel, repairs and new vehicles", shown)
-        self.assertIn("excludes the budget contingency", shown)
-        self.assertIn("Not in any list yet", self.civic("read", "--answer"))
-        count = len(read.statements(self.source, DRAW))
-        self.fill(lambda data: data.update(fair=list(range(2, count + 1)), misleads=[{"n": 1, "why": "It is one fund.", "page": 3, "quote": "brings the legal total to 400,000,000"}], by_hand=2))
+        self.assertIn('The document\'s row is "Fleet Services" (book, page 2). We call it "City vehicle repair". $5,273,584', shown)
+        self.assertIn('The document says (page 3), not us: "Fleet Services Fund provides fuel, repairs and new vehicles', shown)
+        count = len(json.loads((read.DESK / "read.json").read_text())["asked"])
+        self.assertEqual(count, 12)
+        for n, said in enumerate(('You found (page 3): "A bigger total, 400 million', 'You expected: "What was spent"', 'You expected: "Next year\'s plan"',
+                                  'The document says (book, page 2): "This presentation excludes the budget contingency'), count + 1):
+            self.assertIn(f"{n}. {said}", shown)
+        again = self.civic("read", "--answer")
+        self.assertIn("Not in any list yet", again)
+        self.assertIn(f'{count + 1}. In "settle"', again)
+        flag = {"n": 1, "why": "It is one fund.", "page": "book, page 1", "quote": "brings the legal total to 400,000,000"}
+        self.fill(lambda data: data.update(fair=list(range(2, count + 1)), misleads=[flag], by_hand=2, settle={"13": "no", "14": "4", "15": "small", "16": "no"}))
+        again = self.civic("read", "--answer")
+        self.assertIn("1. The machine can't find that quote on page book, page 1. It is on page 3 of book.", again)
+        self.assertNotIn("14.", again)
+        self.fill(lambda data: data["misleads"][0].update(page="page 3"))
         done = self.civic("read", "--answer")
+        self.assertIn('Nothing in the record tells a neighbor this: "A bigger total, 400 million, with the contingency". Page 3.', done)
+        self.assertIn("Read by claude-opus-5-6.", done)
         self.assertIn("3 of 3 are in the document where they said. 3 match ours.", done)
         comment = (read.DESK / "read.md").read_text()
         seen = read.judge(comment, self.source, DRAW)
         self.assertTrue(seen["ok"], seen["problems"])
-        self.assertEqual((seen["verdict"], seen["by_hand"], len(seen["words"])), ("words", 2, count))
+        self.assertEqual((seen["verdict"], seen["by_hand"], len(seen["words"]), seen["words_count"]), ("words", 2, count + 4, True))
+        noticed = [(w["says"], w["found"], w["ours"][:12]) for w in seen["words"] if w["what"] == "noticed"]
+        self.assertEqual(noticed, [("misleads", True, ""), ("fair", None, self.meta["leaves_out"][:12]), ("fair", None, ""), ("misleads", True, "")])
         self.assertEqual((read.DESK / ".gitignore").read_text(), "*\n")
 
     def test_without_a_draw_it_is_practice(self):
@@ -425,6 +489,7 @@ class RealRecords(unittest.TestCase):
             for name in names:
                 s = read.load(name)
                 known = read._pointed(s)
+                self.assertTrue(any(q.kind != "elsewhere" for q in read.questions(s, DRAW)), "one thing has to come from the document itself")
                 for n in range(5):
                     asked = read.questions(s, f"{n:016x}")
                     self.assertTrue(1 <= len(asked) <= 3)
