@@ -15,7 +15,7 @@ const inside = site.inside[path.split('/')[1]];
   <div class="combo find" role="search" aria-label="This site">
     <label class="sr" for="find">Find a city, county, school district, state or answer</label>
     <input id="find" type="text" placeholder=" " readonly />
-    <span class="hint" aria-hidden="true"><span class="long">City, county or school</span><span class="brief">Find a place</span></span>
+    <span class="hint" aria-hidden="true"><span class="long">Town, school or ZIP code</span><span class="brief">Find a place</span></span>
   </div>
 </header>
 {inside && <nav class="wrap instate" aria-label={`In ${inside.name}`}><ul><li><span>In {inside.name}</span></li>{inside.links.map((n) => <li><a href={n.href} aria-current={n.href.split('/').length === 2 ? (path === n.href ? 'page' : undefined) : here(n.href)}>{n.label}</a></li>)}</ul></nav>}

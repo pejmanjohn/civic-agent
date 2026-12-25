@@ -182,6 +182,7 @@ CREATE TABLE places (pk INTEGER PRIMARY KEY, id TEXT UNIQUE, name TEXT, kind TEX
 CREATE INDEX by_state ON places(state,kind,name);
 CREATE TABLE aliases (name TEXT, place INTEGER, PRIMARY KEY(name,place)) WITHOUT ROWID;
 CREATE TABLE counties (county INTEGER, place INTEGER, PRIMARY KEY(county,place)) WITHOUT ROWID;
+CREATE TABLE zips (zip TEXT, n INTEGER, place INTEGER, alone INTEGER, PRIMARY KEY(zip,n)) WITHOUT ROWID;
 CREATE TABLE records (id TEXT PRIMARY KEY, json TEXT);
 CREATE TABLE leads (place INTEGER, record TEXT, topic TEXT, title TEXT, url TEXT, updated TEXT);
 CREATE INDEX leads_by_place ON leads(place,updated DESC,title);
@@ -226,6 +227,8 @@ def directory(db):
          p.lat, p.lon, p.website, p.census_id, p.geoid, p.nces_id, p.function, int(p.active)) for p in places))
     db.executemany("INSERT INTO counties VALUES (?,?)", (
         (ids[c], ids[p.id]) for p in places for c in p.counties if c in ids))
+    db.executemany("INSERT INTO zips VALUES (?,?,?,?)", (
+        (code, n, ids[p], int(alone)) for code, (touched, alone) in registry.zips().items() for n, p in enumerate(touched) if p in ids))
     db.executemany("INSERT OR IGNORE INTO aliases VALUES (?,?)", (
         (registry.slug(name).replace("-", " "), ids[p.id]) for p in places
         for name in {p.name, p.id.rsplit("/", 1)[-1], p.id, p.name + " " + p.state}))
@@ -279,7 +282,7 @@ def catalog(db, item, ids, heads):
         held = heads.get((pk, record))
         key = (own, rank)
         if held is None or key < held[0] or key == held[0] and period_key(period) > period_key(held[1]):
-            heads[pk, record] = (key, period, question, answer)
+            heads[pk, record] = (key, period, question, answer, item.id)
 
     if national:
         categories = dict(db.execute("SELECT category,pk FROM categories"))
@@ -319,7 +322,7 @@ def catalog(db, item, ids, heads):
         pk = ids[row["place"]]
         cover(pk, row["record"], row["date"])
         if not national:
-            head(pk, row["record"], (False, -1), row["date"], row["title"], row["text"].split(". ")[0].rstrip(".") + ".")
+            head(pk, row["record"], (False, -1), row["date"], row["title"], facts.first_sentence(row["text"]))
         db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (key, row["id"], pk, *(row[k] for k in source.ENTRY_FIELDS[2:])))
     if national:
@@ -386,9 +389,9 @@ def cards(db, places, heads):
             current, group = next(groups, (None, ()))
             for record, square in squares.items():
                 if square.get("own") == "loaded" and (i, record) in heads:
-                    _, period, question, answer = heads[i, record]
-                    square["say"] = (dict(question=question, answer=answer) if isinstance(answer, str) else
-                                     dict(question=f"{question}, {spoken(period)}", answer=printed(*answer)))
+                    _, period, question, answer, sid = heads[i, record]
+                    square["say"] = dict((dict(question=question, answer=answer) if isinstance(answer, str) else
+                                          dict(question=f"{question}, {spoken(period)}", answer=printed(*answer))), source=sid)
         lit = sum(s.get("own") == "loaded" for s in squares.values())
         yield p.id, encode(dict(id=p.id, name=p.name, kind=p.kind, state=p.state, county="|".join(p.counties),
                                 population=p.population, website=p.website, squares=squares, about=facts_square, sources=list(used.values()),

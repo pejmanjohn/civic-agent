@@ -1,5 +1,6 @@
 import { starting } from "./like.ts";
 import { vocabulary } from "./vocabulary.ts";
+import { zipAreas, zipIn } from "./zips.ts";
 export type Place = { id: string; name: string; kind: string; county?: string };
 type Match = Place & { term: string; population: number };
 
@@ -354,6 +355,20 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
       .bind(id ?? input)
       .first<Place>();
     if (p || id) return { places: p ? [p] : [], terms: [normalize(id ?? input)] };
+  }
+  const zip = zipIn(query);
+  if (zip) {
+    // "Columbus, OH 43215" names its place. Only without a name does the ZIP code have to find one.
+    const rest = query.replace(new RegExp(`\\b(?:zip ?(?:code)?\\s*)?${zip}(?:-\\d{4})?`, "i"), " ");
+    const named = /[a-z]{2}/i.test(rest) ? await locate(db, rest, browse) : undefined;
+    if (named?.places.length && !named.correction && named.places.some((p) => p.kind !== "state" && p.kind !== "country"))
+      return named;
+    const area = await zipAreas(db, zip);
+    return {
+      places: area.places.slice(0, 8),
+      terms: [zip],
+      ...(area.alone ? { sure: true } : { missing: area.say }),
+    };
   }
   const prefix = query.split(":")[0];
   if (query.includes(":") && prefix.trim()) {
