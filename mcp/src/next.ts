@@ -299,8 +299,8 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   const { pathname, searchParams: query } = new URL(request.url);
   const path = words(pathname.slice("/next".length)).replace(/^\/|\/$/g, "");
   const from = (path || query.get("for") || "").trim().slice(0, 200);
-  const record = query.get("record");
-  const said = record && ID.test(from) ? from + "/" + record : from;
+  const folder = from + "/" + (query.get("record") ?? "").slice(0, 80);
+  const said = ID.test(from) && RECORD.test(folder) ? folder : from;
   const token = query.get("token")?.match(/^[a-z0-9]{8,40}$/)?.[0];
   const drop = query.get("drop");
   if (drop !== null) {
