@@ -463,8 +463,11 @@ test("a year before the first vote here gets no newer vote", async () => {
     assert.equal(said.not_held, true, query);
     assert.deepEqual(said.votes, [], query);
   }
-  // A bill's number isn't a year.
-  assert.doesNotMatch((await ask("how did Tulsa, Oklahoma's rep vote on H.R. 1944")).summary, /from 1944/);
+  // A bill's number isn't a year, and a bill we don't hold never brings back the newest votes.
+  const numbered = await ask("how did Tulsa, Oklahoma's rep vote on H.R. 1944");
+  assert.match(numbered.summary, /No vote here is on something called “H\.R\. 1944”/);
+  assert.equal(numbered.not_held, true);
+  assert.deepEqual(numbered.votes, []);
   raw.exec(
     "UPDATE entries SET source=3 WHERE source=9; UPDATE sources SET id='us/laws-congress-before' WHERE pk=3",
   );

@@ -165,6 +165,7 @@ const names = (m: Matter) => [
 ];
 const NUMBERED =
   /\b(h\.? ?j\.? ?res|s\.? ?j\.? ?res|h\.? ?con\.? ?res|s\.? ?con\.? ?res|h\.? ?res|s\.? ?res|h\.? ?r|s)\b\.? ?(\d{1,5})\b/i;
+const WRITTEN = ["H.R.", "S.", "H.J.Res.", "S.J.Res.", "H.Con.Res.", "S.Con.Res.", "H.Res.", "S.Res."];
 const squeeze = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const LATELY =
   /\b(?:lately|recently|these days|this (?:week|month|year)|(?:last|past|latest|newest|recent) (?:\w+ )?(?:votes?|weeks?|months?|days?)|miss(?:ed|es|ing)?|attendance)\b/i;
@@ -235,7 +236,8 @@ export async function find(
   const [, kind, number] = NUMBERED.exec(query) ?? [];
   if (number) {
     const same = inYear(all.filter((m) => m.kind === "bill" && squeeze(m.bill) === squeeze(kind + number)));
-    return { hits: same.slice(0, 1), words: [], how: "exact", asked: kind + " " + number, before };
+    const bill = `${WRITTEN.find((k) => squeeze(k) === squeeze(kind)) ?? kind} ${number}`;
+    return { hits: same.slice(0, 1), words: [bill], how: "exact", asked: bill, before };
   }
   const law = /\b1\d\d-\d{1,3}\b/.exec(query)?.[0];
   if (law) return { hits: all.filter((m) => m.law?.id === law), words: [law], how: "exact", asked: law };
