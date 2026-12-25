@@ -13,7 +13,7 @@ ASKS = {
     "publisher": "? Who published it?",
     "url": "? The official page, starting with https://",
     "covers": "? What is in it, and for which years? One or two short sentences.",
-    "leaves_out": "? What might a neighbor expect and not find here?",
+    "leaves_out": "? What might a neighbor expect and not find here? ./civic words counts who is missing",
 }
 
 
@@ -62,7 +62,7 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
     kind = records.load(record)
     if not path.is_file():
         meta = {k: v.format(name=place.name, record=records.NAMES[record].lower()) for k, v in ASKS.items()}
-        site = f" {place.name}'s own site is {place.website}" if registry.own_site(place) else ""
+        site = f" {place.name}'s website is {place.website}" + (", and no program could tell that it is theirs. Look first" if place.id in registry.unsure() else "") if registry.own_site(place) else ""
         meta["url"] += site
         meta = {**{k: meta[k] for k in ("title", "publisher", "url")}, "records": [record], "covers": meta["covers"],
                 "leaves_out": meta["leaves_out"], "updates": "? How often does a new one come out? Such as every September",
@@ -119,6 +119,8 @@ def _by_program(place, record):
     if record == "laws":
         return said + ["", f"If you changed a title, put it in the headline too: ./civic councils {place.id}", f"Next: ./civic check --online {name}", f"Then: {_send(name)}"]
     result = check.check(source.PLACES / name)
+    if check.blind():
+        return said + ["", *check.blind()]
     if result.fixes:
         return said + ["", *(f"  {f.says} {f.do}" for f in result.fixes[:5]), "", "A program made this, so the mistake is ours. Tell your person, and take another record."]
     more = next((r for r in councils.EASIEST if r != record and councils.fills(place.id, r) and not (source.PLACES / place.id / r).exists()), None)

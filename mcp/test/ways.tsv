@@ -1,0 +1,916 @@
+police	cops cost how much in {place}
+police	is the sheriff budget too big for {place} imo
+police	what does {place} pay the people with badges, is it up from 2022
+police	why is law enforcement eating so much of {place}
+police	how much does our town put into policing
+police	dollars for the sheriffs office {place} per yer
+fire	firefighter pay and trucks in {place}, is it enough
+fire	how much money goes to the firehouse in {place}
+fire	hows {place} doing on fire protection money
+fire	the engines never come to my block, what does {place} put in for them
+fire	we just moved here, how much does the town pay the crews who come when the alarm goes off
+fire	emergency response dollars {place} vs neighboring towns
+roads	how much does {place} spend on potholes and snow plowing
+roads	{place} streets are a joke, where does that money even go
+roads	snow plowing costs {place} how much a year
+roads	paving budget for our town 2024 vs now
+roads	my car is dying from the bumps in {place}, how much do they put into fixing them
+roads	dollars on streets {place} per year
+parks	how much does {place} put into green space and playgrounds
+parks	are the rec centers in {place} getting funded or nah
+parks	whats the trail and pool money look like for {place}
+parks	{place} spends what on playgrounds per yeer
+parks	why is {place} letting the swings rust, what does it spend on outdoors stuff
+parks	how much money for parks and recreation in {place}
+libraries	how much does {place} spend on the library
+libraries	book budget {place} cut or not
+libraries	dollars a year for public libraries in {place}
+libraries	is {place} funding its books or cutting them
+libraries	my kid loves story time, how much does {place} give to that
+libraries	reading rooms {place} speding
+jails	how much does {place} spend on the jail
+jails	what does the county pay to run its lockup and courts
+jails	jail costs {place} rising?
+jails	why is the detention budget so high in {place}
+jails	{place} court and corrections spending per year
+jails	how much money goes to locking people up in {place}
+transit	what is the metro and rail money in {place}
+transit	is {place} putting money into the bus and train system or not
+transit	buses and trains budget {place} 2025 vs 2023
+transit	how much does the town spend on the bus system ugh
+transit	getting to work without a car here, what's the city paying for that
+transit	public rides for everybody, what's {place} putting in per year
+health	is the county hospital getting money from {place}
+health	{place} health department budget
+health	why does {place} spend so little on the clinic
+health	how much dollars does the local government put into medical care
+health	health spending {place} compared to other counties
+interest	how much interest does {place} pay on its loans
+interest	{place} is paying a lot on loans right? how much a year
+interest	what is the interest cost on city debt in {place}
+interest	how much of the budget goes to paying back loans in {place}
+interest	whats the bill for borrowing around here each year
+interest	bonds payments {place} why so high
+water-spending	sewer budget {place}
+water-spending	dollars for water pipes in {place} per year
+water-spending	is {place} keeping up with the old underground lines, what does it spend
+water-spending	what does the city spend on water infrastructure
+water-spending	why are my water bills going up, how much does the city put into pipes
+spending	total budget {place}
+spending	whats the total government outlay this year
+spending	{place} spends how much money a year. curious
+spending	how big is the {place} budget compared to last year
+spending	how much do they spend overall in {place}
+biggest	whats the biggest expense in {place} budget
+biggest	top spending categories {place}
+biggest	what eats the most of the {place} budget
+biggest	what does the town spend the most on, and what's second
+money-in	how much revenue does {place} bring in a year and from what
+money-in	{place} income sources
+money-in	how is {place} funded, taxes or what
+money-in	whats the total the town takes in each year
+money-in	money coming in {place} vs money going out
+debt	how much does {place} owe
+debt	how deep in the red is {place} money wise
+debt	{place} debt is it getting worse
+debt	is {place} in trouble with its loans? how much owed
+debt	how much money does the town borrow and still owe
+debt	whats the total for {place} govt, the IOUs
+tax-bill	what would I pay the county each year for a house in {place}
+tax-bill	we're thinking of buying here, what would the yearly tax be
+tax-bill	what does a typical homeowner pay in property taxes in {place}
+tax-bill	{place} tax bill average
+tax-bill	how much do you pay a year on a house there in {place} lol
+tax-bill	typical property tax {place} per year
+tax-rate	mill rate {place}
+tax-rate	how fast is the levy going up in {place}
+tax-rate	whats the millage for our county
+tax-rate	property tax percent {place} 2026
+tax-rate	how high are property taxes in {place} compared to neighbors
+sales-tax	how much tax on stuff i buy around here
+sales-tax	combined rate at the register in {place} why is it so high
+sales-tax	is the cash register tax higher in {place} than the state
+sales-tax	what do i pay in tax at the store in {place}
+staff	how many people work for {place} government
+staff	how many city employees does {place} have
+staff	how many folks on the county books in {place}
+staff	{place} payroll headcount
+staff	how many public workers here, is it going up
+staff	how big is the {place} government workforce
+pay	how much does {place} pay its workers in total
+pay	total salaries for {place} government
+pay	what do city workers get paid around here
+pay	{place} payroll total per year
+pay	are {place} employees overpaid, what's the total wage bill
+pay	how much money goes to employee wages in {place}
+police-staff	how many cops does {place} have
+police-staff	how many badges are working here right now
+police-staff	how many people in blue do they have in {place}
+police-staff	is {place} short on police, how many do they have
+police-staff	how many deputies does the county have in {place}
+police-staff	officers per person {place} 2025 vs now
+teachers	how many teachers does our school district have
+teachers	how many teachers in the {place} schools
+teachers	{place} school district teacher count
+teachers	how many educators are on payroll for {place} schools, are they hiring
+teachers	number of classroom teachers {place} public schools
+teachers	how many adults teach kids in {place}
+class-size	how packed are {place} rooms, too many kids?
+class-size	how crowded are the classrooms in {place}
+class-size	whats the pupil to teacher ratio in {place} district
+class-size	my son's class is huge is that normal around here
+per-student	per pupil cash in {place}
+per-student	dollars per kid {place} schools
+per-student	is {place} spending more on each student than the state
+per-student	how much money per child does the district get in {place}
+per-student	how much is each kid worth to the {place} district
+students	how many students are in {place} schools
+students	enrollment {place} going up or down
+students	are kids leaving {place} schools, enrollment numbers
+students	how many kids go to school here
+students	{place} school enrollment trend
+students	number of students {place} district dropping?
+graduation	what percent of {place} kids make it to the diploma
+graduation	do most kids finish high school in {place}
+graduation	{place} grad rate compared to state
+graduation	how many seniors actually get the diploma on time here
+graduation	high school grad percentage {place} why so low
+reading	how do {place} kids score on the english tests
+reading	are {place} kids reading at grade level
+reading	how are {place} kids doing with books vs other towns
+reading	is literacy getting better here
+reading	how good are the readers in {place} compared to other places
+math	{place} numbers scores on the state exam
+math	are students in {place} good at math
+math	how many {place} kids can do algebra
+math	why are {place} kids struggling with numbers, test results
+math	are {place} students good with arithmetic on tests
+child-poverty	how many kids are poor in {place}
+child-poverty	child poverty rate {place}
+child-poverty	what share of {place} kids are living on not enough money
+child-poverty	{place} kids growing up broke, how many
+child-poverty	is child poverty going up here
+child-poverty	how many children in {place} are below the poverty line
+people	how many people live in {place}
+people	{place} population 2026
+people	how many residents does {place} have now
+people	population of {place} going up?
+people	how many folks in {place}, moving in or out
+age	whats the average age in {place}
+age	young families in {place} what share
+age	are people in {place} getting older
+born-abroad	share foreign born {place}
+born-abroad	what percent of {place} came from somewhere else in the world
+born-abroad	how diverse is our area by birthplace
+born-abroad	how many people in {place} came from overseas
+income	what does a typical household make around here
+income	how much do families in {place} earn a year
+income	is {place} rich or poor by paycheck
+income	avg salary {place} household
+income	typical family income {place} vs state
+weekly-pay	what do jobs pay a week around here
+weekly-pay	does a cashier make a living wage in {place}
+weekly-pay	is {place} paying workers well? what's a week's check
+weekly-pay	weekly earnings {place} jobs
+weekly-pay	what does a shift worker bring home in {place}
+unemployment	how many people out of work in {place}
+unemployment	is it hard to find a job around here right now
+unemployment	jobless rate {place} 2026
+unemployment	what percent of people looking for work can't find it in {place}
+unemployment	is {place} unemployment up or down
+poverty	how many people are poor in {place}
+poverty	what share of {place} lives below the poverty line
+poverty	is our area poorer than it was
+poverty	how poor is {place}
+poverty	poverty {place} 2025
+rent	what does renting cost around here
+rent	whats a 2br going for in {place} monthly
+rent	median rent {place}
+rent	moving to {place} what are the apartments running per month
+rent	how much is an apartment in {place} per month lol
+rent	rent prices {place} compared to last year
+home-value	how much is a house worth in {place}
+home-value	median home price {place}
+home-value	whats a typical home cost in {place}
+home-value	is buying around here out of reach for a normal person
+home-value	{place} home values going up or down
+home-value	what would a decent little house in {place} sell for
+own-home	how many people in {place} have their name on a deed
+own-home	is it mostly renters or owners around here
+own-home	how many households in {place} rent instead of buy
+own-home	percent homeowners {place}
+own-home	is it normal in {place} to pay a mortgage or pay rent
+own-home	how many houses in {place} are lived in by the people who own them
+health-insurance	{place} people without insurance
+health-insurance	what percent of {place} has no coverage
+health-insurance	is it common to be uninsured around here
+health-insurance	how many folks in {place} lack health coverage
+college	how many adults in {place} have a degree
+college	share of {place} with a college degree
+college	college educated people {place} percent
+college	how educated is our area
+college	bachelors degree rate {place}
+college	what percent of {place} went to college
+internet	does {place} have fast internet
+internet	how many homes in {place} have good wifi
+internet	is internet around here any good
+internet	percent households fast internet {place}
+internet	{place} broadband coverage
+commute	how long is the commute in {place}
+commute	average travel time to work for our town
+commute	how many minutes does it take to get to work in {place}
+commute	is {place} a nightmare to get to work from
+commute	how far do people drive to work in {place}
+commute	how long do people sit in traffic getting to their job in {place}
+crime	how much violent crime is in {place}
+crime	is {place} getting more dangerous
+crime	violent crime rate {place} vs last year
+crime	is it safe around here
+crime	how many assaults and robberies in {place}
+crime	crime going up in {place}?
+murder	how many people get killed in {place} each year
+murder	homicides here
+murder	how many homicides in {place} this year
+murder	is {place} killing rate going up
+murder	how deadly is {place} compared to other cities
+burglary	how often do people get broken into in {place}
+burglary	burglaries in our town last year
+burglary	how many houses get hit by thieves in {place}
+burglary	home break in rate {place}
+burglary	is theft from houses rising in {place}
+burglary	how many burglaries happen in {place} a year
+vehicle-theft	how often do people lose their ride in {place}
+vehicle-theft	car theft {place}
+vehicle-theft	are joyriders and car thieves winning in {place}
+vehicle-theft	how often is a truck or sedan swiped in {place} per year
+vehicle-theft	how many vehicles get taken around here
+vehicle-theft	stolen cars {place} numbers
+robbery	{place} robbery numbers
+robbery	armed robbery rate {place}
+robbery	how often are people robbed around here
+robbery	are people getting held up more in {place}
+water	is the faucet stuff in {place} safe to drink
+water	has the {place} utility broken any health rules
+water	{place} utility violations lately?
+water	did {place} skip required testing
+water	is what comes out of the taps here ok to drink
+water	any lead or contamination problems {place} system
+voted	how many people voted in {place} last election
+voted	did a lot of people vote in {place}
+voted	{place} turnout 2024
+voted	how many ballots cast in {place}
+voted	are people in {place} voting or nah
+homeless	homelessness count {place}
+homeless	how many people are living on the street in {place}
+homeless	{place} unhoused people number
+homeless	how many people have no place to live around here
+congress	who is my congressperson for {place}
+congress	who represents {place} in congress and how do they vote
+congress	{place} house rep votes
+congress	how did our rep vote on the last big bill from {place}
+congress	who goes to dc for our area
+congress	which congressman is {place} and what do they vote for
+nurse	my mom is an rn and moved here from ohio, how does she get her papers moved over to {place}
+nurse	cant tell if the person in scrubs taking care of my dad is actually cleared to work, how do i check {place}
+nurse	does {place} make old rns retake a test if their papers lapsed 2 yrs
+trade-license	i want to cut hair out of my apt in {place}, do i need a state thing for that
+trade-license	need to do wiring for houses in {place}, i have 4 yrs helping my uncle, what papers
+trade-license	is the guy who fixed my pipes actually certified to do that, how do i check {place}
+wildlife	can i shoot a buck on my uncles land in {place} next month, what do i need to buy first
+wildlife	how many bass can i keep in {place}, going out with my 10 yo this weekend
+wildlife	do i need a permit to shoot ducks {place}
+licenses	moved here last week and need a new id that says i live here, how long does that take {place}
+licenses	my car title got lost in the move, what do i do {place}
+licenses	where do i renew plates {place} online or do i gotta go in
+social-security	when do i get my ss check if i retired at 62
+social-security	my ssn card got wet, how do i get a new one in {place}
+social-security	disability claim denied after 2 yrs in {place}, what do i do now
+veterans	i just got out of the army, what health care am i owed in {place}
+veterans	vet benefits {place}
+veterans	my dad was in vietnam, can he get a free hearing aid through the va from {place}
+immigration	my interview for the papers that let me stay is next month {place}, what do i bring
+immigration	how long till i can take the test to be an american in {place}, been here 5 yrs
+immigration	work permit for my husband, he is waiting, where does he go in {place}
+border	can i bring back a bottle of tequila from mexico, how much
+border	i'm driving across to see family, what do they check at the crossing in {place}
+border	can i bring my dog back over the canadian line from {place}
+work-safety	my boss makes us work on a roof with no harness, who do i tell in {place}
+work-safety	the warehouse floor is covered in oil and nobody cares, what do i do
+work-safety	chemical smell in my shop every day and i'm getting headaches, who checks that {place}
+unpaid-wages	my employer hasnt paid me in 3 weeks {place} what do i do
+unpaid-wages	they keep saying the tips are coming. they never come.
+unpaid-wages	owed overtime from last summer, how do i file a complaint in {place}
+phone-company	my internet keeps dropping and comcast wont give me a credit, what can i do in {place}
+phone-company	robocalls about my car warranty every day in {place}, how do i stop them
+phone-company	cell company charged me for a plan i never signed up for, where do i complain {place}
+plane-noise	jets over my roof at 5am every day, who do i call {place}
+plane-noise	some guy's flying a quadcopter over the yard all day, is that legal
+plane-noise	the jets from the airport shake my windows, is there a complaint line {place}
+river-level	how high is the river right now in {place}, we got rain
+river-level	is the creek up over the road in {place} this morning, im trying to get to work
+river-level	lake level {place} for boating this weekend
+beach	is the water at the beach safe today {place}, kids want to swim
+beach	can i swim in the lake at {place}? heard about a bad algae thing
+beach	beach closed sign up {place} why
+recalls	my baby formula was recalled in {place}, what do i do
+recalls	was the cough syrup my dad uses recalled in {place}
+recalls	which frozen foods got pulled off shelves {place}
+state-refund	when do i get my money back from the state in {place}, filed in march
+state-refund	still no check from the state {place}, what gives
+state-refund	got a letter from the state about my return but no money yet, whats going on in {place}
+food-help	lost my job, how do i get groceries paid for {place}
+food-help	my card for groceries wont swipe at the store
+food-help	need a new snap card, lost mine {place}
+medicaid	can i get the state health plan for poor people if i make 1400 a month {place}
+medicaid	my kid needs braces, does the state health plan pay for that {place}
+medicaid	i got kicked off the government health plan for paperwork, how do i get back on
+child-support	my ex hasnt sent a dime for the kids in 5 months, what do i do {place}
+child-support	how much would i pay in {place} on 60k with 2 kids
+child-support	they lowered my order in {place}, how do i ask to change it
+foster	im 34 and single and want to take in kids who need a home, possible in {place}?
+foster	how long do the classes take before you can take in a kid {place}
+foster	adopting my stepdaughter in {place}, what forms
+elder-abuse	my grandma's neighbor is taking her money, who do i call {place}
+elder-abuse	nursing home staff hitting my mom in {place}, im scared, help
+elder-abuse	my dad's wife keeps his bank card and he is confused. report?
+eviction	got a 3 day notice to leave, what are my rights in {place}
+eviction	landlord changed the locks while i was at work
+eviction	the papers say i have to be in front of a judge in 2 wks or they win, do i have to go {place}
+tenant	my landlord wont fix the heat, its 30 degrees in here {place}
+tenant	how much can they keep from my deposit in {place}
+tenant	does my lease need to be in writing in {place} or is verbal ok
+court	what time do i have to show up to the judge tomorrow {place}, i have to get there by 8
+court	got called for jury duty in {place}, can i get out of it
+court	how much can i sue my contractor for in {place}, he took my money and disappeared
+jail	my brother got locked up last nite how do i find out where hes at in {place}
+jail	how much money to get my cousin out for a dui {place}
+jail	can i put money on my son's account from out of state
+food-safety	the restaurant on main st had roaches, who inspects that in {place}
+food-safety	i got sick after eating at a taco place in {place}, who do i report to
+food-safety	is there an inspection report for the diner near me
+consumer	car dealer sold me a lemon and wont refund, what do i do {place}
+consumer	tow company took my car and wants 400 bucks, is that legal
+consumer	some company in {place} scammed my mom out of 2k, where do i report it
+day-care	need someone to watch my 2 kids while i work, who's licensed {place}
+day-care	the lady watching my kid is mean, who do i complain to
+day-care	is my nanny required to be licensed {place}
+marriage	how much to get hitched at the courthouse {place}
+marriage	do we need a blood test to get married here {place}
+marriage	can a judge marry us {place}, short notice
+vital-records	need a copy of my birth certificate for real id, how do i get it {place}
+vital-records	my dad died in florida, how do i get his death cert
+vital-records	how many days to get a certified copy of my kid's birth paper {place}
+highway	i-95 is closed at exit 12 in {place}, how long
+highway	crash on route 9 by me, when will the lanes open again {place}
+highway	road work on route 9 every night for a month, how long
+state-parks	can i reserve a spot to camp by the lake for next weekend {place}
+state-parks	how much is a day pass at the national forest {place}
+state-parks	do they allow dogs at the lake campground {place}
+library	what time does the branch on elm close on sundays {place}
+library	can i get a card to borrow books if i live in the next town
+library	can i rent a room for a bday party here {place}
+animals	neighbor's dog barks all night, who do i call {place}
+animals	found a stray cat in my yard, what do i do
+animals	dead deer on the side of the road, who picks it up {place}
+park-hours	what time does the city pool open this summer {place}
+park-hours	can i reserve the pavilion by the pond for a bday party {place}
+park-hours	is it ok to bring a grill to the pond area {place}
+bus	what bus gets me downtown from 4th and elm {place}
+bus	how much for a monthly pass if i'm 70 {place}
+bus	the 42 never shows up in {place}, who do i complain to
+sewer	no water in my house since this morning, who do i call {place}
+sewer	the toilet keeps gurgling and the basement smells like poop, what do i do {place}
+sewer	water is brown coming out the tap, is it safe to drink
+power-bill	power's out on our block since 2am, when will it come back {place}
+power-bill	wire down in the street sparking in {place}, who do i call
+power-bill	why is my gas bill 300 bucks this month, what can i do
+police-report	got my car broken into, how do i get paperwork the insurance company wants {place}
+police-report	where do i report a stolen bike {place}
+police-report	need a copy of the report from the accident last week
+jobs	is {place} hiring for parks and rec
+jobs	city job openings {place}, im a plumber
+jobs	they laid off half the city crew, is that gonna happen again
+projects	whats going up on the empty lot at 5th and oak {place}
+projects	big new building going up behind the walmart in {place}, what is it
+projects	they bulldozed the old school, what are they building there
+state-law	can i carry a knife in my car {place}
+state-law	is it legal to record a phone call without telling the other person {place}
+state-law	do i need a helmet on my motorcycle {place}
+ballot-return	where do i drop off my mail ballot {place}
+ballot-return	when is early voting starting in {place}
+ballot-return	my polling place changed, where do i vote now
+register	moved across town, do i need to sign up again to vote {place}
+register	how do i sign up to vote in {place}, im 18 next month
+register	got married and changed my last name, do i update my info for voting
+tax-help	i got a w-2 from 3 jobs in {place}, how do i file
+tax-help	irs says i owe 3k, what are my options {place}
+tax-help	can i file my taxes for free
+cost-of-living	is {place} an expensive place to live compared to others
+cost-of-living	is it cheaper to live in {place} or austin
+cost-of-living	moving from ny with a family of four, is {place} affordable overall
+minimum-wage	what is the min wage in {place} for waitresses
+minimum-wage	is it 15 an hour now {place}
+minimum-wage	how much do i have to be paid for a 16 yr old cashier {place}
+city-income-tax	does the city take a cut of my paycheck {place}
+city-income-tax	i work in {place} but live in the next town, do i have to pay the city
+city-income-tax	how much does the town take out of my paycheck {place}
+income-tax	what's the state take on a paycheck like mine in {place}, i make 52k
+income-tax	im retired on savings, does {place} take a cut of my withdrawals
+income-tax	what's the cut on my paycheck from the state {place}, i just got a new job
+school-desk	how do i enroll my son in kindergarten {place}, we just moved
+school-desk	my kid is getting picked on at school in {place}, who do i talk to
+school-desk	does my kid's iep need to be renewed every year {place}
+school-score	we're moving to {place} with 2 kids, which neighborhood has the better education
+school-score	what kind of kids come out of the high school near 3rd st in {place}
+school-score	parents in {place} say the high school is a joke, is it?
+school-bus	what time does the morning pickup for 2nd grade happen {place}
+school-bus	my kid waited at the corner and nobody came for him today in {place}, who do i call
+school-bus	can my kid get a ride to school if we live 1 mile from it {place}
+teacher-pay	my wife wants to switch careers to teaching, is the pay ok {place}
+teacher-pay	are educators paid more in {place} than in the next county
+official-pay	how much does the mayor make in {place}
+official-pay	how much do the people running the city get paid {place}
+official-pay	we're looking at the budget and wonder what the school head gets paid {place}
+debt-for	what did {place} borrow the money for last year
+debt-for	what was the bond for the new bridge {place} paying for
+debt-for	what are they using the loan for at the high school {place}
+cash	does {place} have any money saved up
+cash	is there a stash of money {place} for a bad year
+cash	is the city broke right now
+safest	which neighborhood in {place} is the safest
+safest	where should we move with 2 kids, top spots in ohio
+crime	is it a dangerous place to walk at night {place}
+pfas	is there stuff from the factory in our tap water {place}
+pfas	my well test came back with a weird chemical in {place}, what do i do
+pfas	what chemicals are in the water in {place}, my son has a rash
+air	why does it smell like rotten eggs outside {place}
+air	smoke from the fires, is it bad to breathe today {place}
+air	can i open my windows or is it too bad to breathe {place}
+president	did {place} go red or blue last time
+president	is {place} a democrat or republican place
+president	my family says {place} is all one side, is that true
+home-tax-rules	im 67, do seniors get a break on property tax {place}
+home-tax-rules	how do i appeal my house value in {place}, its too high
+home-tax-rules	i served in the army, do i pay less on my house {place}
+tax-dates	when's the house bill due {place}
+tax-dates	where do i send the money for my house, i moved in june
+tax-dates	late on my house tax, whats the penalty {place}
+passports	how do i get my 2 yr old a travel doc for the trip to mexico
+passports	lost my travel book on vacation in {place}, how do i replace it fast
+passports	need a new us travel doc by june {place}, appointments?
+housing-help	is the list for the housing voucher open in {place}
+housing-help	i need help with rent in {place}, lost my hours
+housing-help	where can i sleep tonight, got kicked out {place}
+lost-work	got laid off, how do i get the weekly check {place}
+lost-work	my weekly money from the state hasnt come, what's up {place}
+lost-work	can i get checks if i quit my job
+benefits	where's the food bank near me {place}
+benefits	can i get help paying my heating bill this winter
+benefits	wic for my baby, how do i apply in {place}
+rent-rules	can my landlord jack up what i pay every month {place}
+rent-rules	is there a cap on how much the apartments here can go up {place}
+rent-rules	they want 300 more a month starting in march, is that allowed
+laws	can my neighbor keep chickens in the backyard {place}
+laws	are fireworks legal on the 4th {place}
+laws	can i park a rv on the street overnight {place}
+repairs	pothole on my street is huge, when will the city fix it {place}
+repairs	streetlight out on oak ave in {place} for a month
+repairs	tree fell across the road, who clears it {place}
+permits	do i need to ask anybody to put up a shed {place}
+permits	can i run a food truck out of my driveway
+permits	can i turn my garage into an apartment {place}
+trash	when does the truck come for garbage on my street {place}
+trash	can i get rid of an old couch in {place}
+trash	where do i dump a can of leftover stain {place}
+utility-bill	why is the water part of my bill so high {place}
+utility-bill	they're about to cut off my water, what do i do
+utility-bill	how do i pay the garbage charge on the website {place}
+moved	how many people came to {place} last year
+people	are people leaving {place} or coming in
+moved	where are the newcomers from {place}
+business	how do i start an llc in {place}
+business	is there paperwork i need to open a taco cart {place}
+business	how do i look up a company to see if it's real
+shootings	how many people got shot in {place} this year
+shootings	gunfire last night by my house, how bad has it been {place}
+shootings	is gun violence going up in {place}
+crimes-solved	do the cops ever figure out who breaks into cars {place}
+crimes-solved	how often do they catch a killer in {place}
+crimes-solved	why is nobody caught for my stolen bike {place}
+one-crime	how many porch packages got stolen in {place} last year
+one-crime	how many sexual assaults get reported in {place}
+one-crime	people walking out of the store with carts, how common is that {place}
+police-conduct	how long does it take for cops to show up after a 911 call {place}
+police-conduct	the officer was rude to me in {place}, where do i report him
+police-conduct	do the cops in {place} have the video thing on their shirts
+arrests	is my cousin wanted by the cops {place}
+arrests	saw my neighbor's face on the news, where's the booking info
+arrests	how many people got locked up last month {place}
+traffic	why did the light flash when i went through the intersection, it cost me 100 dollars
+traffic	speed bumps on my street in {place}, can we get some
+traffic	crash at 4th and main this morning, what happened
+drugs	how many people are dying from pills in {place} this year
+drugs	i heard the weed here is laced with something, is it true {place}
+drugs	where can i get narcan near me {place}
+minutes	when is the city council meeting this week {place}
+minutes	can i say something at the next town get-together {place}
+minutes	what's on the list for the zoning hearing tuesday {place}
+decisions	what did they decide last night at city hall {place}
+decisions	did they approve the new park in {place}
+decisions	did the school board decide to cut the bus route
+council	who sits on the town board in {place}
+council	who runs {place}
+council	who do i call about the school's policies {place}
+governor	who's in charge of the state right now {place}
+governor	what did the state do about the storm damage {place}
+governor	who's the top state guy {place}
+bond-vote	is there a tax for the new schools coming up {place}
+bond-vote	should i say yes to the new school money thing {place}
+bond-vote	what's the november proposal about {place}
+results	how did the school board vote come out {place}
+results	who is running for sheriff in {place}
+budget	what is {place} going to spend next year
+budget	is the library cutting hours? heard that {place}
+money-in	how much money does {place} get to work with in a year
+audit	is somebody stealing from {place}
+audit	did anyone check the city's books {place}
+audit	tons of city trucks sitting idle, whats up with that {place}
+lawsuits	why is the city in the paper for the cops {place}
+lawsuits	my neighbor took the cops to court, what happened
+lawsuits	how many times did people go after {place} in court
+vendors	who does the city of {place} pay the most
+vendors	who painted the bridge, was it a company from out of town
+vendors	which companies is the county paying
+pensions	how much does a retired cop get every month {place}
+pensions	what does a retired firefighter get paid {place}
+pensions	is the fund for retired workers gonna run out {place}
+school-closings	is my kid's school shutting its doors next year {place}
+school-closings	they said two of the buildings are getting combined, which ones
+school-closings	why are they shutting down the elementary school {place}
+one-school	lincoln elementary, how is it doing
+one-school	oak hill high school, what grade is it
+one-school	roosevelt middle school, how many kids go there {place}
+school-days	when does school start {place} this fall
+school-days	snow day tomorrow? {place}
+school-days	what time do the bells ring at the high school {place}
+flood-zone	does my house sit in the low spot that floods {place}, 1020 elm st
+flood-zone	the creek is right behind my house in {place}, do i need the extra insurance
+flood-zone	where can i check whether the water comes up to my place {place}
+weather	is a tornado coming to {place} tonight
+weather	when is the sun going down today {place}
+weather	is it gonna snow this weekend {place}
+post-office	when does the mail counter shut on sat {place}
+post-office	can i have my mail held while im on vacation {place}
+post-office	where can i get a forever stamp {place}
+-	my son got pulled over 4 times this month, is it the cops picking on us {place}
+-	how do i become a cop in {place}, im 21
+-	my neighbor's dad is the sheriff, can he make my tickets go away
+-	my house caught fire last night, who do i call for help {place}
+-	how do i get a burn permit for leaves in my yard in {place}
+-	can i join the volunteer fire dept at 17 {place}
+-	which road in {place} has the worst potholes, the one by my work
+-	how do i get a driveway cut onto the county road in {place}
+-	is the bridge on my road safe for a big truck {place}
+-	can i get a spot for my trailer at the trailer park by the lake {place}
+-	what's the rule about dogs at the dog park {place}
+-	can i rent a bounce house for my kid's bday {place}
+-	how do i get a job at the library {place}, im good with computers
+-	which library branch in {place} has the best wifi
+-	is the library on 3rd open on sunday {place}
+-	my cousin got sent to county jail for 3 days, can i visit him {place}
+-	how do i become a jailer in {place}
+-	what's the food like in the jail in {place}, my dad's going in next month
+-	how do i transfer from the blue line to the red line in {place}
+-	my bus driver was rude to me, who do i complain to {place}
+-	can i bring my bike on the train {place}
+-	my kid has a fever, which clinic is open late {place}
+-	how do i get a flu shot for free in {place}
+-	the hospital near me in {place} is closing, is that true
+-	what's the interest on my savings at the credit union {place}
+-	my kid has no interest in school, what do i do
+-	what's a good rate on a car loan right now in {place}
+-	my water pipe burst under the house, who fixes that {place}
+-	how do i get my sewer line replaced, the roots are in it
+-	can i get the water meter moved to the other side of my lot in {place}
+-	how do i get a refund for a scam i paid for last week in {place}
+-	what do i spend on a wedding in {place}, cheap ideas
+-	spending 800 a month on groceries, how do i cut it
+-	what's the biggest employer in {place}
+-	who's the biggest landlord in {place}
+-	which is the biggest high school in {place}, we're thinking of moving
+-	how do i make money from my garden in {place}
+-	how do i get a grant for my small business {place}
+-	can i sell my old couch to the city of {place}
+-	my credit card debt is 14k, how do i get out from under it
+-	how do i get my cousin to pay back the 500 he owes me {place}
+-	is the debt collector calling me 10 times a day legal {place}
+-	how do i pay my property tax bill online {place}
+-	my tax bill has a mistake, who do i call {place}
+-	can i split my tax bill into two payments in {place}
+-	can i get a break on my new roof for taxes {place}
+-	my tax went up on my house in {place}, why did it jump so much
+-	do i pay tax on the car i bought from my brother
+-	do i pay tax on food at the grocery store {place}
+-	sales tax holiday when is it {place}
+-	my store in {place} charged me tax on a baby stroller, is that right
+-	how do i apply to work for the county {place}
+-	my boss at the city yard keeps yelling, how do i report him
+-	how do i get hired as a dispatcher {place}
+-	how do i ask for a raise from the city of {place}
+-	how do i get my last paycheck after getting fired from the county
+-	what's my paycheck gonna be after taxes, i just got hired {place}
+-	how do i get a cop to come to my house for a noise complaint {place}
+-	how old do you have to be to join the police {place}
+-	my neighbor is an officer, can he tell me where my ex lives
+-	my kid's teacher hates him, what do i do
+-	how do i become a substitute teacher {place}
+-	my teacher is out sick all the time in {place}, who covers the class
+-	my kid's class has 34 kids, is that legal {place}
+-	can i move my kid to a smaller class
+-	my kid's class feels like a zoo, who do i talk to about it {place}
+-	how much do i pay per kid for school supplies in {place}
+-	how much is the field trip fee for my daughter {place}
+-	how do i get the school to waive the lunch fee for my kids {place}
+-	my kid is the only one from his grade in his class, is that normal
+-	how do i enroll my kid if we're homeless {place}
+-	my son got suspended 3 times in {place}, what do i do
+-	my son in {place} is 2 credits short of graduating, what do i do
+-	how do i get a diploma if i dropped out at 16
+-	can my kid graduate early {place}
+-	my 2nd grader cant read, what help does the school give in {place}
+-	best books for my 4 yr old to start reading {place}
+-	is my kid reading at grade level, how do i check
+-	my daughter hates math, how do i help her with fractions
+-	do i need calculus for a nursing degree {place}
+-	can i get a tutor paid for by the school in {place}
+-	my kids are on free lunch, is that the same as being poor
+-	how do i get help for my kids if we're broke {place}
+-	my 3 kids need winter coats, where do i get them {place}
+-	how do i get a census job in {place}
+-	my neighbor is loud at all hours, who do i call
+-	how many people live on my street {place}
+-	how old is the mayor of {place}
+-	what age do i need to be to vote {place}
+-	the old folks home in my town is terrible, what do i do
+-	how do i sponsor my brother from mexico to {place}
+-	my wife is from india and we just got married in {place}, what paperwork do we need
+-	people keep asking me where i'm really from, how do i handle that at work {place}
+-	how do i get my income taxed less in {place}
+-	my income went down after the layoff, do i qualify for help {place}
+-	what income do i need to qualify for an apartment {place}
+-	my employer in {place} pays weekly, is that legal
+-	what do i do if my paycheck is late every week
+-	should i take the hourly job or the salaried one in {place}
+-	how do i get on the list for a job fair {place}
+-	i was out of work 6 months, what should i do next
+-	my husband is looking for work, any job fairs this week {place}
+-	how do i qualify for programs for people who are broke {place}
+-	i'm poor and need help, where do i start
+-	my parents are struggling in {place}, how do i help them without losing my house
+-	who can i call when my rent is due and i'm short
+-	can i rent a boat for the weekend on the lake {place}
+-	i just bought a house in {place}, how do i make it worth more
+-	my house is worth nothing, the bank won't loan me money
+-	how do i get my house appraised for a loan {place}
+-	how do i buy a house with bad credit {place}
+-	i'm 60 and still renting, is that bad
+-	i want to become a homeowner in {place}, where do i start
+-	my job dropped my health plan, what can i do {place}
+-	how do i sign up for the marketplace plan
+-	i got a bill for surgery in {place}, can i get it reduced
+-	do i need a degree to be a manager at the store {place}
+-	how do i get my kid into college for free {place}
+-	how do i finish my degree while working nights
+-	my wifi is so slow i cant do homework in {place}, what do i do
+-	can i get free internet for my kids {place}
+-	the cable company says there's no line on my street in {place}, why
+-	how do i get to work without a car {place}
+-	the bus to the plant in {place} doesn't run after 6, what are my options
+-	should i move closer to my job in {place}, it's 40 min each way
+-	my car got broken into, who do i report to {place}
+-	the new crime show they filmed here, is it on tv yet {place}
+-	my neighbor is a creep, can i get a restraining order
+-	my cousin was murdered last year, how do i get the case file
+-	where do i buy a murder mystery dinner kit {place}
+-	my ex threatened to kill me in {place}, what do i do
+-	someone broke into my shed in {place}, what do i do first
+-	how do i get a home security system for free {place}
+-	insurance says my break-in claim is denied in {place}, what now
+-	my car was stolen last night in {place}, how do i file
+-	how do i make my car harder to steal in {place}
+-	my insurance rate went up after my car got taken
+-	my store got robbed, do i need to close for the day {place}
+-	8 dollars for a burger, that's a robbery, who do i complain to {place}
+-	my neighbor was held up at gunpoint, how do i help him press charges
+-	is the water in my basement safe to touch
+-	when will the water come back on after the pipe break {place}
+-	how do i get my water bill cut in half {place}
+-	how do i vote for someone in {place} when i dont know anybody running
+-	my mom says she voted in {place} but she didnt, how do i check
+-	how do i find out who i voted for {place}
+-	my son is 19 and sleeping in his car, where can he go {place}
+-	there's a guy sleeping by the bus stop every night, what do i do
+-	how do i get my name on the list for a place to stay {place}
+-	how do i write my congressman about the potholes in {place}
+-	my congresswoman never answers emails in {place}, who do i call
+-	how do i get a meeting with my senator {place}
+-	i need a copy of my birth cert and the office says mail only is that true in {place}
+-	my neighbor keeps chickens in a tiny yard is that allowed here
+-	why is my water brown after they flushed the lines this morning
+-	can i enroll my kid mid year if we just moved to the area
+-	landlord kept my deposit 800 bucks, small claims how do i file pls
+-	my neighbors tree is leaning on my fence who fixes that
+-	do i need to tell social security if i move out of state
+-	my car got hailed what does the comp part cover
+-	renewing my plates online but it says my registration is held up
+-	found a baby raccoon in my shed what do i do with it
+-	can i reserve the basketball court sunday for a bday party {place}
+-	saw a guy keep a deer that was hit on the road is that legal to keep
+-	bus didnt show up again three days in a row who do i yell at
+-	my kid got lice from school do they have to stay home in {place}
+-	power went out for 6 hours and nobody called me back what can i ask for
+-	my concert ticket got charged twice and the box office wont answer
+-	got a ticket for a turn signal i didnt use, can i just pay it
+-	my package says delivered but i never got it, who do i call
+-	can i put a fence along the creek thats on my land
+-	why did my property tax go up 40 percent this year when my house didnt change
+-	they wont pick up my mattress who do i call in {place}
+-	i got a letter about unpaid sales tax from my old online shop what is this
+-	do i qualify for free lunch if i lost my job last month
+-	i got charged for a plan i never signed up for how do i fight it
+-	can i get a library card without a permanent address in {place}
+-	i smell gas near the curb is it my problem or theirs
+-	my dad died with no will is there a process to split his stuff in {place}
+-	i got a letter from irs saying i owe money, is it real
+-	the bar down the street plays music until 2am every night who do i tell
+-	my tomato plants have black spots on the leaves what do i do
+-	my mom's nurse was on the phone and acted weird is there a place to report it
+-	my teen wants to switch schools bc of bullying how do we even start
+-	theres a loan on my credit report i never took out how do i get it off
+-	my hoa wants me to paint my door a specific color, who decides this
+-	got served papers at my door what do i do with them
+-	how do i register to vote if i turn 18 next month in {place}
+-	my water bill is 300 bucks, i think the meter is broken
+-	there's a weird ingredient in my dog food and i want to know who to tell
+-	the internet goes out every night around 8 pm is that my provider or the city
+-	i need to change custody paperwork, do i go to family court or the clerk
+-	my boss hasnt paid me in three weeks, is that even legal
+-	my kid has a fever of 102 can they still go to school
+-	the mechanic says i need new brakes but i want a second opinion
+-	how do i look up who owns the empty lot down the street
+-	someone parked in front of my hydrant for three days can i call
+-	my cousin wants to borrow my truck forever whats the rule
+-	can the post office hold my mail if im traveling for a month
+-	a contractor took my deposit and vanished who do i report him to
+-	my contractor did a deck without a permit what happens now in {place}
+-	can i get solar hooked up to the grid, the power company says no
+-	i got a parking ticket i think the sign was hidden, can i contest it
+-	how do i speak at the school board meeting about the new bell schedule
+-	movers broke my couch and now they arent answering, who can i call
+-	need my dad's death certificate, the funeral home says the state has it
+-	the taco place next door had a rat, how do i report it
+-	i want to turn my garage into an apartment can i do that here
+-	i cant afford a tax guy, who does free tax prep
+-	my brother got arrested last night how do i find out where he is in {place}
+-	my dog barks all day, the neighbor complains. who makes it stop
+-	theres a leak in the sidewalk by the meter, is it mine or the citys
+-	my kid keeps getting marked absent but was at school, how do i fix it
+-	my roommate ran off owing me rent, is there a way to make him pay
+-	my flight got canceled, can i get a refund or just a voucher
+-	i think my lawyer stole from me, where do i file a complaint
+-	the city tree in front of my house is dying, who takes it down
+-	how do i find out where my polling place is in {place}
+-	my passport expires in 3 weeks and i leave for italy next week
+-	my landline says it cant find my address when i call 911 what do i do
+-	my insurance company denied my claim and i think its wrong
+-	can my kid try out for the team if we just moved here mid year
+-	my prescription costs 400 and i have insurance why
+-	do i need a license for my dog in {place} or is that just a tag
+-	the tree branch from my neighbors yard fell in my yard whos paying for it
+-	my 16 year old got caught with weed at school, whats the process
+-	theres a car on blocks in the driveway across the street for months
+-	our basement flooded after the storm, is there help from the government
+-	the streetlight outside my house has been out a month who fixes that
+-	i make 1200 a month can i get help paying for doctors
+-	i want to be a school bus driver how do i apply
+-	someone cashed a check i wrote to a different name what do i do
+-	how do i post bail for my cousin in {place} hes at the county lockup
+-	i want to sell tacos from a truck on the weekend, what permits
+-	i got laid off and the website keeps timing out, is there a phone number
+-	my ex wont give me back our kids clothes, is that a court thing
+-	my neighbor's wifi is interfering with mine how do i report it
+-	my kid got bit by a neighbors dog, who is responsible
+-	my basement drain backs up when it rains is that the city or me
+-	i got a 6000 dollar bill for a 20 minute visit how do i get it lower
+-	the school is closed and no one told us why, who decides that
+-	i want to carry a gun for my job, who issues the permit here
+-	can i fish in the park lake without a license in {place}
+-	i cant pay my credit cards anymore what are my options
+-	my hairdresser friend wants to do nails from home, is that allowed
+-	how do i register my lawn care business in {place}
+-	the guy who lives behind me plays loud music at 3am who do i even call
+-	they sold my stuff at auction because i was late on rent, can they do that
+-	i got hurt at work and cant walk, how do i apply for disability
+-	i got a shutoff notice for my gas, how much time do i have
+-	why are they asking for more money for schools this year
+-	i'm a vet and need help with rent, who do i talk to in {place}
+-	my landlord hasnt fixed the heat in january, who do i report him to
+-	someone is scamming old people on my street and i want to report it
+-	is that handyman really licensed or is he just claiming it
+-	where do i drop off old paint and batteries in {place}
+-	i want to change my name after my divorce, where do i file
+-	my internet has been dead for a day and the app says everything is fine
+-	the car i bought has a title problem, who sorts that
+-	my kid can't pay the lunch account and the school says they will hold food
+-	my grandma died at home and the hospice nurse said i should call someone
+-	the sidewalk in front of my shop wasnt shoveled, can i make the city do it
+-	someone set off fireworks in my backyard and my fence caught fire
+-	i think my employer is paying me under minimum wage, who do i call
+-	can the cops take my car if i just forgot to renew the insurance
+-	theres a power line down in the road and sparks, who do i call now
+-	my lease is up and they want to raise rent by 300 a month
+-	i think theres a warrant out for me for a missed court date what do i do
+-	i never got my property tax bill, how do i find out what i owe
+-	can i return books at a different branch than where i got them in {place}
+-	my kid has to bring 4 proof of address docs, what counts
+-	do i need a permit to shoot squirrels on my own land in {place}
+-	my dad was a vet, can his family get help paying for the burial
+-	can i get a break on my property taxes if im over 65 in {place}
+-	the field across the road keeps getting sprayed and i think its making my kids sick
+-	they want 80 dollars to come out and fix the cable line, is that normal
+-	they shut off my water for a late bill, how fast can i get it back on
+-	my car got towed from a spot that had no sign, can i get my money back
+-	we're living in a motel, can my kids still go to the school in {place}
+-	got a notice to vacate from my landlord, do i have to leave
+-	my financial adviser wants me to put money in a crypto thing, is it legit
+-	my dentist wants 3000 for a crown, what are cheaper options
+-	someone filed taxes in my name, what do i do
+-	how do i enter my pig in the county fair in {place}
+-	can i bring up a stop sign problem at the city council meeting
+-	my sister took my mom's ring and wont give it back, is there a law
+-	my water tastes weird, can i get my water tested for lead
+-	the school sent my kid home for a hoodie, is that allowed
+-	i got a dui 10 years ago, can i get it sealed in {place}
+-	can i have a wedding at the lake park, who do i reserve it with
+-	my school district is refusing to test my kid for services, what do i do
+-	got a robocall saying my social was suspended, who do i report it to
+-	the gym wont let me cancel my membership i moved away
+-	a huge tree on my street sounds like it's about to fall, who do i call
+-	how do i register a dba for my side business
+-	my neighbor gets snap, can i get it too if i just lost my job
+-	my electric bill doubled and i didnt change anything, is there a cheaper plan
+-	my friends are showing up at my place every weekend and i want them to stop, legally
+-	my well water has a smell, who tests it in {place}
+-	our bus stop is across a 4 lane road and no one will change it
+-	i got rear ended and the other guy wont pay, can i sue him in small claims
+-	the funeral home wants 9k for a service, is that normal, can i shop around
+-	my neighbor's water meter is leaking, who does i call for that
+-	i need something notarized tonight in {place} who can do it
+-	my vet uncle needs a hearing aid, is there a way to get one free
+-	the water guy says i need a backflow test, what is that
+-	my realtor took my earnest money and wont explain, who do i report her to
+-	my kids backpack was left on the bus, who do i call
+-	my septic tank is backing up, who inspects those in {place}
+-	the sewer smells in front of my house, is that the city or me
+-	my dog needs surgery and the insurance says pre existing, is that fair
+-	i owe child support and im broke, how do i get it lowered
+-	someone keeps leaving trash in my alley, who makes them stop
+-	my drone flew over the stadium by accident, do i have to tell someone
+-	can i get old pills picked up somewhere instead of throwing them out
+-	where do i take old pills so they dont get in the water in {place}
+-	i think there's a gas leak in my kitchen, do i call the gas co or 911
+-	how do i pull my kid out of school and homeschool in {place}
+-	my grandma needs someone to handle her money, what do i file
+-	my debit card got eaten by the atm at the bank, how do i get it back
+-	do i need a permit for a yard sale in {place} or is that just a thing people do
+-	can i adopt a cat from the shelter if i rent
+-	my bank closed what happens to my money
+-	my kid wants to start a lemonade stand in front of our house, do i need anything
+-	the meter reader says my meter is in the wrong spot, what does that mean
+-	there's a huge pothole on the state road in front of my farm, who fixes that
+-	do i have to pay for the band instrument or is there a loaner
+-	my aunt died and left a house with no will, who takes the house
+-	a tow company towed my car from my own driveway, is that legal
+-	i left my wallet in the back of a cab, who do i call
+-	my dog bit someone at the park, what do i need to do in {place}
+-	my check got stolen out of the mailbox, who handles that
+-	i moved from another state and want to vote, do i need to re register
+-	can i open a fire hydrant to cool off my kids on a hot day
+-	my kid got hurt on the school bus, who do i report it to
+-	i got a letter saying my premium is going up 60 percent, can i push back
+-	i got a camera ticket, can i ask for a hearing or do i just pay
+-	my neighbors kid keeps throwing rocks at my car, who do i talk to
+-	i want to find out who sold the house next door last year
+-	the city says my weeds are too tall, how tall is too tall
+-	my state tax refund is taking forever, where do i check
+-	someone came to my door saying they were from the census, is that real
+-	a guy called saying he's from the power company and wants gift cards, is this real
+-	how do i get rid of a couch in {place} without paying 200 bucks
+-	my bike got stolen from the porch, who do i tell
+-	is there after school care in {place} for under 10 year olds
+-	the bank charged me 35 bucks because i was 2 dollars short, can i get it back
+-	how do i look up a court case in {place} someone told me its public
+-	how high can my fence be in the front yard
+-	i hurt my back at work and my boss wont file the paperwork
+-	do i need a permit to burn leaves in my backyard in {place}
+-	the power company trimmed my tree and left it a mess, who makes them clean it up

@@ -131,7 +131,8 @@ class Rise:
         self.moved = {p for p, in db.execute("SELECT p.id FROM notes n JOIN places p ON p.pk=n.place JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.kind='series_break'", (HOMES + "property_tax",))}
         self.schools = defaultdict(dict)
         for place, year, value, status in db.execute("SELECT p.id,f.period,f.value,f.status FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure "
-                                                     "WHERE m.id=? AND f.category='Property tax' AND p.kind='school'", (MONEY,)):
+                                                     "WHERE m.id=? AND f.category='Property tax' AND p.kind='school' "
+                                                     "AND NOT EXISTS (SELECT 1 FROM notes n WHERE n.place=f.place AND n.measure=f.measure AND n.category=f.category AND n.period=f.period AND n.kind='contradicts')", (MONEY,)):
             if status == "final":
                 self.schools[place][receipts.number(year)] = value
 
@@ -269,8 +270,8 @@ class Rise:
         if id in self.moved:
             return None
         was, now, top = self.bills.get((id, "2019")), self.bills.get((id, "2024")), [(id, y) in self.most for y in ("2019", "2024")]
-        if any(top):
-            return dict(way="limit", was=was, now=now) if all(t or v for t, v in zip(top, (was, now))) else None
+        if any(top):          # The survey cuts the upper end off, so a step to it or from it may not be one. Only what is so today is said.
+            return dict(way="limit", now=now, **({"both": True} if all(top) else {})) if top[1] or now else None
         if not was or not now:
             return None
         a, b = (self.margins.get((id, y), 0) for y in ("2019", "2024"))
@@ -407,9 +408,8 @@ def told_bill(b, name, own=True) -> tuple[str, str]:
     who = f"The typical bill in {name if own else b['of']}"
     five, way, note = "in the five years to 2024", b["way"], ""
     if way == "limit":
-        was, now = (usd(b[k]) if b[k] else "$10,000 or more" for k in ("was", "now"))
-        said = f"{who} was $10,000 or more in 2024, and five years before." if was == now else f"{who} went from {was} to {now} {five}."
-        note = "The survey prints no exact bill above that."
+        said = f"{who} was {usd(b['now']) if b['now'] else '$10,000 or more'} in 2024{', and five years before' if b.get('both') else ''}."
+        note = "The survey has no exact bill from five years before." if b["now"] else "The survey prints no exact bill above that." if b.get("both") else "The survey prints no exact bill above that, so it doesn’t say how much it changed."
     elif way == "same":
         said = f"{who} stayed about the same {five}, at {usd(b['now'])}."
     else:

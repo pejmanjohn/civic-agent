@@ -5,8 +5,8 @@
   "records": [
     "taxes"
   ],
-  "covers": "The total sales tax in 917 Missouri cities and 110 counties, for the last three months of 2026 and from January 2027. A county's rate is for places outside its cities.",
-  "leaves_out": "Extra tax inside special districts, which can add 1 point or more. Camden, Morgan, Scott and Shelby counties and Grain Valley, which have several rates. Bellerive Acres. 16 small places that aren't on the list. Groceries, where the state's part is lower. Things bought from other states.",
+  "covers": "The total sales tax in 918 Missouri cities and 110 counties, for the last three months of 2026 and from January 2027. A county's rate is for places outside its cities.",
+  "leaves_out": "Extra tax inside special districts, which can add 1 point or more. Camden, Morgan, Scott and Shelby counties, Grain Valley and, from January, Lawrence County, which have several rates. Bellerive Acres. 15 small places that aren't on the list. Groceries, where the state's part is lower. Things bought from other states.",
   "headline": {
     "asks": "What is the sales tax in Springfield?",
     "answers": "8.1%, state and local together, in the last three months of 2026."

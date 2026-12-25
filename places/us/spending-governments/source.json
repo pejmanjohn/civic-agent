@@ -7,7 +7,7 @@
     "taxes"
   ],
   "covers": "Finances for 2017, 2022 and the 2024 survey, before adjusting for inflation. FY2022 covers Seattle through December 2021 and its schools through August 2022. Census checks statewide figures. It has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
-  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. Missing figures or closing dates stay out. Estimated means Census filled in more than half. No local error range. In 2022 Census removed insurance funds from income and spending and excluded some debt issued for others.",
+  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. Missing figures or closing dates stay out. A year that holds only part of a place's money is under a name of its own. Estimated means Census filled in more than half. In 2022 Census removed insurance funds from income and spending and excluded some debt issued for others.",
   "beside": "This covers the whole government. See spending-schools for school accounts and services-government-jobs for March payroll.",
   "retrieved": "2026-12-24",
   "updates": "Yearly, about two years after the year shown.",
@@ -17,21 +17,21 @@
     "spending": {
       "record": "spending",
       "label": "Spending",
-      "definition": "Includes buildings and interest. A separate district may run schools, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
+      "definition": "Includes buildings and interest. A separate district may run schools, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years. Beside the states' own lists, fire protection is off by a quarter or more for 1 city in 10.",
       "unit": "usd",
       "basis": "filed_actual"
     },
     "revenue": {
       "record": "taxes",
       "label": "Money in",
-      "definition": "Excludes borrowing. Sales tax covers specific goods and gross receipts too. Fees include utility bills. Everything else includes other taxes, investments and money from local governments.",
+      "definition": "Excludes borrowing. Beside the states' own lists, the property tax of 1 city in 3 is off by a quarter or more. Sales tax covers specific goods and gross receipts too. Fees include utility bills. Everything else includes other taxes, investments and money from local governments.",
       "unit": "usd",
       "basis": "filed_actual"
     },
     "debt": {
       "record": "taxes",
       "label": "Debt at year end",
-      "definition": "Long-term and short-term borrowing still owed. Includes utility debt. Excludes future pension payments. A drop in 2022 can reflect a change in which debts Census counts. Too high for Wisconsin.",
+      "definition": "Long-term and short-term borrowing still owed, also for utilities, without future pension payments. A drop in 2022 can reflect a change in which debts Census counts. Beside the states' own lists in Texas and Minnesota, 1 city in 6 is off by two times or more. Too high for Wisconsin.",
       "unit": "usd",
       "basis": "filed_actual"
     },
@@ -55,12 +55,19 @@
       "definition": "Percent of the named total that Census filled in. Above 50% means most was estimated. Count negative items at their size before subtracting. Shown for totals with flagged items and a measurable base.",
       "unit": "percent",
       "basis": "context"
+    },
+    "not_whole": {
+      "record": "spending",
+      "label": "Spending in a year that doesn't look whole",
+      "definition": "What the file has for a year that doesn't look like all a place spent, so it isn't in Spending or Money in. Either many services of another year are missing, or it spent far less or far more than came in.",
+      "unit": "usd",
+      "basis": "filed_actual"
     }
   },
   "files": {
     "name": "figures.zip",
-    "size": 16147526,
-    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/spending-governments-4.zip",
-    "sha256": "e572fd8f72c29b45cc67654149b769d1614689f5960593f36b5b2ed1bc6bbd04"
+    "size": 15979133,
+    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/spending-governments-5.zip",
+    "sha256": "74c138ac05eb8f07fdbb2da2034aba52704438e2b18b0f0ce5b388583c467ebc"
   }
 }

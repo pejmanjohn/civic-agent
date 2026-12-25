@@ -1,10 +1,13 @@
 """What a receipt promises: it adds up, it names the right body, and a county never says it is somebody's own bill."""
 import json
+import re
 import sqlite3
 import unittest
 import unittest.mock
+from collections import Counter
 
-from engine import receipts, source
+from engine import answers, receipts, source
+from engine.tests import built
 
 TABLES = [f for f in source.folders() if source.source_id(f).endswith("/" + receipts.RECORD) or source.source_id(f) == "wa/taxes-property"]
 
@@ -30,6 +33,7 @@ class EveryReceipt(unittest.TestCase):
     def setUpClass(cls):
         cls.splits = receipts.splits(TABLES)
         r = receipts.Receipts.of_registry(cls.splits)
+        cls.places = r.places
         cls.facts = {id: f for id in cls.splits if id in r.places for f in [r.fact(r.places[id])] if f}
 
     def test_there_are_receipts_for_thousands_of_places(self):
@@ -46,7 +50,7 @@ class EveryReceipt(unittest.TestCase):
         for id, f in self.facts.items():
             hall = next((l for l in f["receipt"]["lines"] if l.get("hall")), None)
             if hall and hall["cents"] > 1 and len(f["receipt"]["lines"]) > 1:
-                self.assertRegex(f["receipt"]["foot"], rf"^{hall['name']} (got|gets? about) {hall['cents']} cents of every dollar\.$", id)
+                self.assertRegex(f["receipt"]["foot"], rf"^{hall['name']} (?:(got|gets? about) {hall['cents']} cents of every dollar|(got|gets?) nearly every cent)(, and (ran|runs|run) the schools with it)?\.$", id)
 
     def test_the_first_sentence_ends_where_the_fact_says(self):
         for id, f in self.facts.items():
@@ -81,7 +85,9 @@ class EveryReceipt(unittest.TestCase):
         self.assertEqual({pair for pair, same in rows.items() if same > 1}, set())
 
     def test_the_average_home_of_a_township_isnt_called_the_citys(self):
-        f = self.facts["il/elmhurst"]["receipt"]
+        r = receipts.Receipts.of_registry(self.splits)
+        r.bills = {"il/elmhurst": self.splits["il/elmhurst"]["bill"]}          # Its own homeowners say the same.
+        f = r.fact(r.places["il/elmhurst"])["receipt"]
         self.assertNotIn("home here", f["small"] + f["each"])
         self.assertIn("not only of Elmhurst", f["how"])
         self.assertEqual(self.facts["nj/ventnor-city"]["receipt"]["small"], "The average home here. Yours can differ.")
@@ -102,6 +108,7 @@ class EveryReceipt(unittest.TestCase):
     def test_a_county_never_says_your_bill(self):
         for id, f in self.facts.items():
             if f["receipt"]["of"] == "county":
+                self.assertEqual([l["name"] for l in f["receipt"]["lines"] if l.get("hall")], [self.places[id]["name"]], id)
                 self.assertEqual(f["receipt"]["total"], 100, id)
                 self.assertNotRegex(json.dumps(f), r"\b[Yy]ours?\b", id)
 
@@ -186,8 +193,78 @@ class OneReceipt(unittest.TestCase):
         self.assertEqual((near["total"], near["foot"]), (5000, "City hall got 25 cents of every dollar."))
         self.assertEqual((far["total"], far["foot"], far["estimate"]), (4600, "City hall gets about 25 cents of every dollar.", True))
         r = made({"il/riverton": dict(parts={"Schools": 3, "City or town": 1}, bill=5371.0)}, **{"il/riverton": ("Riverton", "city", "il/river-county", "City"), "il/river-county": ("River County", "county", "", "County")})
-        r.at_least = {"il/riverton": 10000}          # The bureau only says "$10,000 or more" there.
-        self.assertEqual(r.fact(r.places["il/riverton"])["receipt"]["total"], 100)
+        for limit in ({"il/riverton": 10000}, {}):          # Hinsdale's slip said $8,821, and half of its homeowners pay $10,000 or more. In 120 cities the survey has no number at all.
+            r.at_least = limit
+            for bill in (5371.0, 8821.0, 10400.0):
+                r.splits["il/riverton"]["bill"] = bill
+                slip = r.fact(r.places["il/riverton"])["receipt"]
+                self.assertEqual((slip["total"], slip["small"]), (100, "Out of every $100 of property tax here. Yours can differ."), bill)
+
+    def test_an_average_stands_beside_what_half_the_homeowners_pay(self):
+        """In Long Branch the slip says $12,633, and the question box $8,226. Both are right."""
+        how = lambda bill, bills=None: town({"Schools": 3, "City or town": 1}, state="nj", bill=bill, bills=bills)["receipt"]["how"]
+        half = "Half the homeowners here told the Census Bureau, in answers from 2020 to 2024, that they pay $8,226 or less."
+        self.assertIn(f"{half} A few expensive homes can pull an average up.", how(12633.0, 8226))
+        self.assertIn(half, how(6000.0, 8226))
+        self.assertNotIn("expensive", how(6000.0, 8226))
+        self.assertNotIn("Half", how(12633.0))
+        self.assertNotIn("Half", town({"Schools": 3, "City or town": 1}, bill=5000.0, bills=4600)["receipt"]["how"])          # Illinois's slip says whose home it is.
+
+    def test_a_bill_of_five_years_before_is_no_bill_of_today(self):
+        """Fairfield, Connecticut, is at "$10,000 or more" now, and its slip said $9,737, "in answers from 2020 to 2024". 488 slips did that."""
+        db = sqlite3.connect(":memory:")
+        db.executescript("CREATE TABLE places (pk,id,name,kind,state,county,function,active,population); CREATE TABLE measures (pk,id); CREATE TABLE figures (place,measure,category,period,value);")
+        db.executemany("INSERT INTO places VALUES (?,?,?,'town','ct','','Town',1,5000)", [(n, f"ct/{p}-town", p.title()) for n, p in enumerate(("fairfield", "small", "today"))])
+        db.executemany("INSERT INTO measures VALUES (?,?)", [(1, receipts.SURVEY), (2, receipts.SURVEY + "_limit")])
+        db.executemany("INSERT INTO figures VALUES (?,?,?,?,?)", [(0, 1, "", "2019", 9737), (0, 2, "At least", "2024", 10000), (1, 1, "", "2019", 844), (2, 1, "", "2019", 5000), (2, 1, "", "2024", 6000), (2, 2, "At least", "2019", 10000)])
+        r = receipts.Receipts(db, [])
+        self.assertEqual((r.bills, r.at_least), ({"ct/today-town": 6000}, {"ct/fairfield-town": 10000}))
+        rows = [dict(place="ct/fairfield-town", measure="property_tax", category="", period="2019", value="9737"), dict(place="ct/fairfield-town", measure="property_tax_limit", category="At least", period="2024", value="10000")]
+        r.bills, r.at_least = {}, {}
+        with unittest.mock.patch.object(receipts.national, "rows_for", lambda *a: rows):          # The same for a check before anything is built.
+            self.assertTrue(r.ask("ct/fairfield-town"))
+        self.assertEqual((r.bills, r.at_least), ({}, {"ct/fairfield-town": 10000}))
+
+    def test_the_years_beside_a_bill_are_those_of_its_row(self):
+        """The words said "from 2020 to 2024" whatever row the bill came from. Now both come from one place."""
+        rows = [dict(place="il/riverton", measure="property_tax", category="", period=p, value=v) for p, v in (("2019", "4000"), ("2024", "5000"))]
+        for year, total, words in (("2024", 5000, "in answers from 2020 to 2024"), ("2019", 4000, "in answers from 2015 to 2019")):
+            r = made({"il/riverton": dict(parts={"Schools": 3, "City or town": 1})}, **{"il/riverton": ("Riverton", "city", "il/river-county", "City"), "il/river-county": ("River County", "county", "", "County")})
+            with unittest.mock.patch.object(receipts, "SURVEYED", year), unittest.mock.patch.object(receipts.national, "rows_for", lambda *a: rows):
+                r.ask("il/riverton")
+                slip = r.fact(r.places["il/riverton"])["receipt"]
+            self.assertEqual((slip["total"], words in slip["how"]), (total, True))
+
+    @built.whole("us")
+    def test_every_bill_on_a_page_has_the_years_of_its_own_row(self):
+        """Read from the build, as a visitor gets it: 488 slips said $9,737 "from 2020 to 2024", and that was the survey of 2015 to 2019."""
+        dollars = lambda text: int(text.replace(",", ""))
+        with sqlite3.connect(f"file:{answers.DB.with_name('us.db')}?mode=ro", uri=True) as db:
+            survey = {(p, y): round(v) for p, y, v in db.execute("SELECT f.place,f.period,f.value FROM figures f JOIN measures m ON m.pk=f.measure WHERE m.id=? AND f.category=''", (receipts.SURVEY,))}
+            wrong, looked = [], Counter()
+
+            def held(place, kind, amount, last, first=None):
+                looked[kind] += 1
+                if survey.get((place, last)) != amount or first and int(last) - int(first) != 4:
+                    wrong.append((place, kind, amount, last))
+            for place, text in db.execute("SELECT place,json FROM facts"):
+                for f in json.loads(text):
+                    slip, say = f.get("receipt") or {}, f.get("say", "")
+                    if f.get("id") == "receipt" and (years := re.search(r"in answers from (\d{4}) to (\d{4})", slip["how"])):
+                        half = re.search(r"that they pay \$([\d,]+) or less", slip["how"])
+                        held(place, "receipt", dollars(half[1]) if half else slip["total"], years[2], years[1])
+                    elif f.get("id") == "receipt" and slip.get("estimate"):
+                        wrong.append((place, "no years", slip["total"], ""))
+                    elif f.get("id") == "tax-bill" and (bill := re.search(r" paid \$([\d,]+) a year in property tax, owners told a survey from (\d{4}) to (\d{4})", say)):
+                        held(place, "tax-bill", dollars(bill[1]), bill[3], bill[2])
+                    elif f.get("id") == "tax-up" and "of" not in (f.get("rise") or {}).get("bill", {"of": 1}):
+                        for bill in re.finditer(r"The typical bill in .+? (?:was \$(?P<at>[\d,]+) in (?P<then>\d{4})|went (?:down )?from \$(?P<was>[\d,]+) to \$(?P<now>[\d,]+) in the five years to (?P<last>\d{4})|stayed about the same in the five years to (?P<same>\d{4}), at \$(?P<still>[\d,]+))", say):
+                            last = bill["then"] or bill["last"] or bill["same"]
+                            held(place, "tax-up", dollars(bill["at"] or bill["now"] or bill["still"]), last)
+                            if bill["was"]:
+                                held(place, "tax-up before", dollars(bill["was"]), str(int(last) - 5))
+        self.assertGreater(min(looked[k] for k in ("receipt", "tax-bill", "tax-up", "tax-up before")), 1000, looked)
+        self.assertEqual(wrong[:5], [], f"{len(wrong)} bills aren't those of the years beside them")
 
     def test_the_survey_is_called_an_estimate(self):
         slip = town({"Schools": 3, "City or town": 1}, bills=2000)["receipt"]
@@ -198,7 +275,7 @@ class OneReceipt(unittest.TestCase):
         self.assertEqual(slip["foot"], "City hall gets about 25 cents of every dollar.")
 
     def test_a_printed_bill_was_paid(self):
-        slip = town({"Schools": 3, "City or town": 1}, bill=4000.0)["receipt"]
+        slip = town({"Schools": 3, "City or town": 1}, bill=4000.0, bills=4100)["receipt"]
         self.assertEqual(slip["foot"], "City hall got 25 cents of every dollar.")
         # Illinois's average bill has the homeowner's break in it already. New Jersey's says "not including credits and deductions".
         self.assertIn("after the break for living in your own home", slip["how"])
@@ -223,9 +300,14 @@ class OneReceipt(unittest.TestCase):
             self.assertEqual(foot, f"{hall} got 25 cents of every dollar.")
 
     def test_a_town_that_runs_its_schools_gets_every_cent(self):
-        f = town({"City or town, which runs the schools": 100}, bill=6000.0)
-        self.assertEqual(f["receipt"]["foot"], "City hall got every cent.")
-        self.assertIn("runs the schools too", f["say"])
+        """A search result shows only the last sentence of the slip, and "every cent" alone would hide that it pays for the schools."""
+        for parts, foot in (({"City or town, which runs the schools": 100}, "City hall got every cent, and ran the schools with it."),
+                            ({"City or town, which runs the schools": 990, "Special districts": 10}, "City hall got 99 cents of every dollar, and ran the schools with it."),
+                            ({"City or town, which runs the schools": 9990, "Special districts": 10}, "City hall got nearly every cent, and ran the schools with it.")):
+            f = town(parts, bill=6000.0)
+            self.assertEqual(f["receipt"]["foot"], foot)
+            self.assertIn("of the property tax in" if len(parts) == 1 else "of property tax in", f["say"])
+            self.assertRegex(f["say"], ", and it runs the schools too\\.")
 
     def test_where_the_state_pays_for_the_schools_the_one_that_charges_gets_every_cent(self):
         f = town({"City or town, which charges the whole tax": 100}, bill=2000.0)
@@ -251,6 +333,35 @@ class OneReceipt(unittest.TestCase):
         hall = next(l for l in f["receipt"]["lines"] if l.get("hall"))
         self.assertEqual((f["receipt"]["foot"], hall["amount"], hall["cents"], hall["who"]), ("Village hall got nothing.", 0, 0, "It charges no property tax"))
         self.assertIn("Village hall got nothing of the property tax in Gurnee in 2021.", f["say"])
+
+    def test_a_countys_slip_is_about_the_county(self):
+        """Its blue line and the sentence at the foot were about the city halls, on the county's own page."""
+        parts = {"Schools": 60, "City or town": 25, "County, with fire and water districts": 15}
+        r = made({"il/river-county": dict(parts=parts)}, **{"il/river-county": ("River County", "county", "", "County")})
+        f = r.fact(r.places["il/river-county"])
+        self.assertEqual([l["name"] for l in f["receipt"]["lines"] if l.get("hall")], ["River County"])
+        self.assertEqual(f["receipt"]["foot"], "River County got 15 cents of every dollar.")
+        self.assertEqual(f["say"], "River County got 15 cents of every dollar of property tax charged there in 2021. Schools got 60 and city halls got 25.")
+        self.assertEqual((f["short"], f["label"]), ("15 cents", "of every property tax dollar went to River County, 2021"))
+
+    def test_a_county_is_held_against_the_counties_of_its_state(self):
+        ids = [f"id/{n}-county" for n in "abc"]
+        r = made({i: dict(parts={"Schools": 50, "City or town": 30, "County": n}, dollars=True) for i, n in zip(ids, (20, 20, 80))}, **{"id": ("Idaho", "state", "", "")}, **{i: (i, "county", "", "County") for i in ids})
+        facts = {i: r.fact(r.places[i]) for i in ids}
+        receipts.beside(r, facts)
+        self.assertEqual(facts[ids[0]]["receipt"]["beside"], {"who": "Idaho’s counties together", "whole": 33})
+
+    def test_who_spends_is_about_the_county_too_unless_it_spends_next_to_nothing(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript("CREATE TABLE places(pk,id,name,kind,active); CREATE TABLE measures(pk,id); CREATE TABLE figures(place,measure,category,period,value); CREATE TABLE notes(place,measure,kind,period);")
+        db.execute("INSERT INTO measures VALUES (1,?)", ("us/" + receipts.PEOPLE,))
+        for n, (id, name) in enumerate((("ak/denali-borough", "Denali Borough"), ("al/fayette-county", "Fayette County"))):
+            db.execute("INSERT INTO places VALUES (?,?,?,'county',1)", (n, id, name))
+            db.execute("INSERT INTO figures VALUES (?,1,'','2022',16000)", (n,))
+        for id, who in (("ak/denali-borough", "Denali Borough"), ("al/fayette-county", "City halls")):
+            f = receipts.spending(db, source.folders())[id]
+            self.assertEqual([l["name"] for l in f["receipt"]["lines"] if l.get("hall")], [who])
+            self.assertTrue(f["receipt"]["foot"].startswith(who + " spent ") and f["say"].startswith(who + " spent "), f["say"])
 
     def test_less_than_half_a_cent_is_not_rounded_to_nothing(self):
         self.assertIn("less than a cent", town({"Schools": 999, "City or town": 1})["receipt"]["foot"])

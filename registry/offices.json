@@ -1,0 +1,1522 @@
+{
+ "passports": [
+  {
+   "level": "federal",
+   "who": "USA.gov",
+   "url": "https://www.usa.gov/passport",
+   "page": "Passports",
+   "say": "Passports come from the federal government.",
+   "proof": "https://www.usa.gov/passport",
+   "words": "Find out how to apply for or renew a passport"
+  }
+ ],
+ "social-security": [
+  {
+   "level": "federal",
+   "who": "The Social Security Administration",
+   "url": "https://www.usa.gov/social-security",
+   "page": "Social Security",
+   "say": "Social Security and disability checks come from the federal government.",
+   "proof": "https://www.usa.gov/social-security-disability",
+   "words": "the Social Security Administration (SSA) will tell you if you qualify"
+  }
+ ],
+ "veterans": [
+  {
+   "level": "federal",
+   "who": "The Department of Veterans Affairs",
+   "url": "https://www.va.gov/get-help-from-accredited-representative/",
+   "page": "Get help from an accredited representative",
+   "say": "Veterans’ benefits come from the federal government.",
+   "proof": "https://www.va.gov/get-help-from-accredited-representative/",
+   "words": "can help you file a claim or request a decision review"
+  }
+ ],
+ "immigration": [
+  {
+   "level": "federal",
+   "who": "USA.gov",
+   "url": "https://www.usa.gov/immigration-and-citizenship",
+   "page": "Immigration and U.S. citizenship",
+   "say": "Immigration is the federal government’s.",
+   "proof": "https://www.usa.gov/immigration-and-citizenship",
+   "words": "Learn about U.S. residency, Green Cards, citizenship requirements, and related issues."
+  }
+ ],
+ "post-office": [
+  {
+   "level": "federal",
+   "who": "The Postal Service",
+   "url": "https://www.usa.gov/postal-service-complaints",
+   "page": "Complaints about the mail",
+   "say": "The mail is the federal Postal Service’s. A package can also come from a private company, and its name is on the tracking number.",
+   "proof": "https://www.usa.gov/postal-service-complaints",
+   "words": "You can make a complaint about problems with your mail service"
+  }
+ ],
+ "work-safety": [
+  {
+   "level": "federal",
+   "who": "OSHA",
+   "url": "https://www.usa.gov/report-safety-violations",
+   "page": "Where to report an unsafe workplace",
+   "say": "Safety at work is a job of the federal government and of the state.",
+   "proof": "https://www.usa.gov/report-safety-violations",
+   "words": "If your workplace is unsafe, report the violation to OSHA"
+  }
+ ],
+ "unpaid-wages": [
+  {
+   "level": "federal",
+   "who": "The U.S. Department of Labor",
+   "url": "https://www.usa.gov/wage-laws",
+   "page": "Wage laws",
+   "say": "Federal law says that work has to be paid, and the Department of Labor’s Wage and Hour Division enforces it.",
+   "proof": "https://www.usa.gov/wage-laws",
+   "words": "The Department of Labor's Wage and Hour Division enforces these rights"
+  }
+ ],
+ "phone-company": [
+  {
+   "level": "federal",
+   "who": "The FCC",
+   "url": "https://www.usa.gov/phone-company-complaints",
+   "page": "Complaints about a phone or internet company",
+   "say": "Start with the company. The federal FCC takes complaints about it.",
+   "proof": "https://www.usa.gov/phone-company-complaints",
+   "words": "contact your state government or the Federal Communications Commission (FCC)"
+  }
+ ],
+ "plane-noise": [
+  {
+   "level": "federal",
+   "who": "The FAA",
+   "url": "https://www.faa.gov/noise/inquiries",
+   "page": "Noise complaints and inquiries",
+   "say": "The FAA’s page finds whoever answers for noise at each airport.",
+   "proof": "https://www.faa.gov/noise/inquiries",
+   "words": "to find contact information for airports in the area"
+  }
+ ],
+ "flood-zone": [
+  {
+   "level": "federal",
+   "who": "FEMA",
+   "url": "https://msc.fema.gov/portal/home",
+   "page": "Flood Map Service Center",
+   "say": "FEMA has a flood map for each address.",
+   "proof": "https://msc.fema.gov/portal/home",
+   "words": "FEMA Flood Map Service Center"
+  }
+ ],
+ "weather": [
+  {
+   "level": "federal",
+   "who": "The National Weather Service",
+   "url": "https://www.weather.gov",
+   "page": "The forecast",
+   "say": "The National Weather Service has the forecast.",
+   "proof": "https://www.weather.gov",
+   "words": "Severe Weather"
+  }
+ ],
+ "river-level": [
+  {
+   "level": "federal",
+   "who": "The National Weather Service",
+   "url": "https://water.noaa.gov/",
+   "page": "National Water Prediction Service",
+   "say": "The National Weather Service measures rivers and says how high they will get.",
+   "proof": "https://water.noaa.gov/",
+   "words": "National Water Prediction Service"
+  }
+ ],
+ "air": [
+  {
+   "level": "federal",
+   "who": "AirNow",
+   "url": "https://www.airnow.gov",
+   "page": "AirNow",
+   "say": "AirNow is the federal government’s site for the air today.",
+   "proof": "https://www.airnow.gov/about-airnow/",
+   "words": "air quality"
+  }
+ ],
+ "beach": [
+  {
+   "level": "federal",
+   "who": "The EPA",
+   "url": "https://www.epa.gov/beaches/find-information-about-particular-us-beach",
+   "page": "Find information about a beach",
+   "say": "The EPA lists which beaches are tested and closed.",
+   "proof": "https://www.epa.gov/beaches/find-information-about-particular-us-beach",
+   "words": "Find out which Beaches are Closed Now"
+  }
+ ],
+ "recalls": [
+  {
+   "level": "federal",
+   "who": "The FDA",
+   "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+   "page": "Recalls",
+   "say": "The FDA lists food that was called back.",
+   "proof": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+   "words": "about certain recalls of FDA-regulated products"
+  }
+ ],
+ "border": [
+  {
+   "level": "federal",
+   "who": "U.S. Customs and Border Protection",
+   "url": "https://www.cbp.gov/travel/us-citizens/western-hemisphere-travel-initiative",
+   "page": "Papers to come back into the country",
+   "say": "What to show at the border is the federal government’s rule.",
+   "proof": "https://www.cbp.gov/travel/us-citizens/western-hemisphere-travel-initiative",
+   "words": "to present a passport or other acceptable document that denotes identity and citizenship when entering the United States"
+  }
+ ],
+ "tax-help": [
+  {
+   "level": "federal",
+   "who": "The IRS",
+   "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers",
+   "page": "Free tax return preparation",
+   "say": "The IRS helps for free when a household earns little or somebody is 60 or older.",
+   "proof": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers",
+   "words": "offer free basic tax return preparation to qualified individuals"
+  }
+ ],
+ "cost-of-living": [
+  {
+   "level": "federal",
+   "who": "The Bureau of Economic Analysis",
+   "url": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+   "page": "Prices by state and metro area",
+   "say": "The Bureau of Economic Analysis compares prices between states and large metro areas.",
+   "proof": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area",
+   "words": "measure the differences in price levels across states"
+  }
+ ],
+ "safest": [
+  {
+   "level": "federal",
+   "who": "The FBI",
+   "url": "https://cde.ucr.cjis.gov",
+   "page": "Crime Data Explorer",
+   "say": "The FBI warns against a ranking. Places count and report crime in their own way, and visitors aren’t in the count of residents.",
+   "proof": "https://www.usa.gov/crime-statistics",
+   "words": "using the FBI's Crime Data Explorer"
+  }
+ ],
+ "pfas": [
+  {
+   "level": "federal",
+   "who": "The EPA",
+   "url": "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule",
+   "page": "Tests for PFAS",
+   "say": "The EPA publishes them.",
+   "proof": "https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule",
+   "words": "required sample collection for 30 chemical contaminants (29 per- and polyfluoroalkyl substances [PFAS]"
+  }
+ ],
+ "moved": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://www.census.gov/topics/population/migration.html",
+   "page": "Who moves where",
+   "say": "The Census Bureau counts moves between counties and states.",
+   "proof": "https://www.census.gov/topics/population/migration.html",
+   "words": "Migration/Geographic Mobility"
+  }
+ ],
+ "drugs": [
+  {
+   "level": "federal",
+   "who": "The CDC",
+   "url": "https://www.cdc.gov/nchs/nvss/vsrr/prov-county-drug-overdose.htm",
+   "page": "Overdose deaths by county",
+   "say": "The CDC keeps counts by county.",
+   "proof": "https://data.cdc.gov/api/views/gb4e-yj24.json",
+   "words": "Drug Overdose Death Counts"
+  }
+ ],
+ "one-school": [
+  {
+   "level": "federal",
+   "who": "The U.S. Department of Education",
+   "url": "https://nces.ed.gov/ccd/schoolsearch/",
+   "page": "Look up any public school",
+   "say": "The federal government has a page for each public school.",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "eviction": [
+  {
+   "level": "federal",
+   "who": "USA.gov",
+   "url": "https://www.usa.gov/avoid-eviction",
+   "page": "Avoid eviction",
+   "say": "USA.gov says what your rights are and who helps. Days count.",
+   "proof": "https://www.usa.gov/avoid-eviction",
+   "words": "understand your rights and how to get help"
+  }
+ ],
+ "benefits": [
+  {
+   "level": "federal",
+   "who": "USA.gov",
+   "url": "https://www.usa.gov/benefits",
+   "page": "Government benefits",
+   "say": "USA.gov says who helps in every state.",
+   "proof": "https://www.usa.gov/benefits",
+   "words": "programs that may help you pay for food, housing, health care, and other basic living expenses"
+  }
+ ],
+ "child-poverty": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "tax-bill": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "home-value": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "rent": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "poverty": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "income": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "own-home": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "college": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "internet": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "commute": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "born-abroad": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "age": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "people": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "health-insurance": [
+  {
+   "level": "federal",
+   "who": "The Census Bureau",
+   "url": "https://data.census.gov",
+   "page": "Its tables",
+   "say": "The Census Bureau asks people about this. In a small place too few answer for a number that holds.",
+   "proof": "https://www.census.gov/programs-surveys/acs.html",
+   "words": "American Community Survey"
+  }
+ ],
+ "water": [
+  {
+   "level": "federal",
+   "who": "The EPA",
+   "url": "https://www.epa.gov/ccr",
+   "page": "The yearly report on your water",
+   "say": "Every water system tells its customers once a year what it found.",
+   "proof": "https://www.epa.gov/ccr",
+   "words": "Learn more about the quality of drinking water in your area by reading your Consumer Confidence Report"
+  }
+ ],
+ "housing-help": [
+  {
+   "level": "federal",
+   "who": "USA.gov",
+   "url": "https://www.usa.gov/housing-help",
+   "page": "Housing help",
+   "say": "USA.gov says who helps in every state.",
+   "proof": "https://www.usa.gov/housing-help",
+   "words": "Get information about rental, home buying, and home repair assistance programs"
+  }
+ ],
+ "congress": [
+  {
+   "level": "federal",
+   "who": "The U.S. House",
+   "url": "https://www.house.gov/representatives/find-your-representative",
+   "page": "Find your representative",
+   "say": "The U.S. House finds the member for an address.",
+   "proof": "https://www.house.gov/representatives/find-your-representative",
+   "words": "The Find Your Representative feature provides Congressional District information"
+  }
+ ],
+ "licenses": [
+  {
+   "level": "state",
+   "office": "vehicles",
+   "who": "{state}’s motor vehicle office",
+   "say": "Each state gives its own driver’s licenses, titles and plates.",
+   "proof": "https://www.usa.gov/state-motor-vehicle-services",
+   "words": "Learn how to get or renew your driver's license, register your car"
+  }
+ ],
+ "vital-records": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s health department",
+   "say": "Birth and death certificates come from the state where it happened.",
+   "proof": "https://www.usa.gov/birth-certificate",
+   "words": "Contact your birth state or territory's vital records office",
+   "url": "https://www.cdc.gov/nchs/w2w/index.htm",
+   "page": "Where to write for vital records"
+  }
+ ],
+ "ballot-return": [
+  {
+   "level": "state",
+   "office": "elections",
+   "who": "{state}’s election office",
+   "say": "The state’s election office can say, or name the local one.",
+   "proof": "https://www.usa.gov/state-election-office",
+   "words": "Find and contact your state or local election office for help with registering, voting, and getting election results",
+   "url": "https://www.usa.gov/state-election-office",
+   "page": "State and local election offices"
+  }
+ ],
+ "register": [
+  {
+   "level": "state",
+   "office": "elections",
+   "who": "{state}’s election office",
+   "say": "The state’s election office can say, or name the local one.",
+   "proof": "https://www.usa.gov/state-election-office",
+   "words": "Find and contact your state or local election office for help with registering, voting, and getting election results",
+   "url": "https://www.usa.gov/state-election-office",
+   "page": "State and local election offices"
+  }
+ ],
+ "results": [
+  {
+   "level": "state",
+   "office": "elections",
+   "who": "{state}’s election office",
+   "say": "The state’s election office can say, or name the local one.",
+   "proof": "https://www.usa.gov/state-election-office",
+   "words": "Find and contact your state or local election office for help with registering, voting, and getting election results",
+   "url": "https://www.usa.gov/state-election-office",
+   "page": "State and local election offices"
+  }
+ ],
+ "president": [
+  {
+   "level": "state",
+   "office": "elections",
+   "who": "{state}’s election office",
+   "say": "The state’s election office can say, or name the local one.",
+   "proof": "https://www.usa.gov/state-election-office",
+   "words": "Find and contact your state or local election office for help with registering, voting, and getting election results",
+   "url": "https://www.usa.gov/state-election-office",
+   "page": "State and local election offices"
+  }
+ ],
+ "bond-vote": [
+  {
+   "level": "state",
+   "office": "elections",
+   "who": "{state}’s election office",
+   "say": "The state’s election office can say, or name the local one.",
+   "proof": "https://www.usa.gov/state-election-office",
+   "words": "Find and contact your state or local election office for help with registering, voting, and getting election results",
+   "url": "https://www.usa.gov/state-election-office",
+   "page": "State and local election offices"
+  }
+ ],
+ "registered": [
+  {
+   "level": "state",
+   "office": "elections",
+   "who": "{state}’s election office",
+   "say": "The state’s election office can say, or name the local one.",
+   "proof": "https://www.usa.gov/state-election-office",
+   "words": "Find and contact your state or local election office for help with registering, voting, and getting election results",
+   "url": "https://www.usa.gov/state-election-office",
+   "page": "State and local election offices"
+  }
+ ],
+ "how-people-vote": [
+  {
+   "level": "state",
+   "office": "elections",
+   "who": "{state}’s election office",
+   "say": "The state’s election office can say, or name the local one.",
+   "proof": "https://www.usa.gov/state-election-office",
+   "words": "Find and contact your state or local election office for help with registering, voting, and getting election results",
+   "url": "https://www.usa.gov/state-election-office",
+   "page": "State and local election offices"
+  }
+ ],
+ "voted": [
+  {
+   "level": "state",
+   "office": "elections",
+   "who": "{state}’s election office",
+   "say": "The state’s election office can say, or name the local one.",
+   "proof": "https://www.usa.gov/state-election-office",
+   "words": "Find and contact your state or local election office for help with registering, voting, and getting election results",
+   "url": "https://www.usa.gov/state-election-office",
+   "page": "State and local election offices"
+  }
+ ],
+ "lost-work": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s unemployment office",
+   "say": "Each state pays its own unemployment benefits.",
+   "proof": "https://www.usa.gov/unemployment-benefits",
+   "words": "Each state manages its own unemployment insurance program and pays benefits",
+   "url": "https://www.usa.gov/unemployment-benefits",
+   "page": "Unemployment benefits in every state"
+  }
+ ],
+ "food-help": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s SNAP office",
+   "say": "Each state gives out food stamps and the EBT card itself.",
+   "proof": "https://www.usa.gov/food-stamps",
+   "words": "Every state issues SNAP benefits on an EBT card",
+   "url": "https://www.fns.usda.gov/snap/state-directory",
+   "page": "SNAP offices in every state"
+  }
+ ],
+ "medicaid": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s Medicaid office",
+   "say": "Each state has its own rules for Medicaid.",
+   "proof": "https://www.usa.gov/medicaid-chip-insurance",
+   "words": "Find and check with your state's Medicaid agency",
+   "url": "https://www.usa.gov/medicaid-chip-insurance",
+   "page": "Medicaid in every state"
+  }
+ ],
+ "child-support": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s child support office",
+   "say": "The state helps to get child support that somebody owes.",
+   "proof": "https://www.usa.gov/child-support",
+   "words": "Find your state or tribal child support agency and contact them for help collecting child support payments",
+   "url": "https://www.usa.gov/child-support",
+   "page": "Child support offices in every state"
+  }
+ ],
+ "foster": [
+  {
+   "level": "state",
+   "office": "social",
+   "who": "{state}’s child welfare office",
+   "say": "Each state has an office for foster homes.",
+   "proof": "https://www.childwelfare.gov/resources/states-territories-tribes/",
+   "words": "foster care and adoption agencies",
+   "url": "https://www.childwelfare.gov/resources/states-territories-tribes/",
+   "page": "Foster care offices in every state"
+  }
+ ],
+ "state-refund": [
+  {
+   "level": "state",
+   "office": "taxes",
+   "who": "{state}’s tax office",
+   "say": "The state’s tax office can say.",
+   "proof": "https://www.usa.gov/state-taxes",
+   "words": "Find your state's tax agency web page for information about state taxes",
+   "url": "https://taxadmin.org/fta-members/",
+   "page": "Tax offices of every state"
+  }
+ ],
+ "income-tax": [
+  {
+   "level": "state",
+   "office": "taxes",
+   "who": "{state}’s tax office",
+   "say": "The state’s tax office can say.",
+   "proof": "https://www.usa.gov/state-taxes",
+   "words": "Find your state's tax agency web page for information about state taxes",
+   "url": "https://taxadmin.org/fta-members/",
+   "page": "Tax offices of every state"
+  }
+ ],
+ "sales-tax": [
+  {
+   "level": "state",
+   "office": "taxes",
+   "who": "{state}’s tax office",
+   "say": "The state’s tax office can say.",
+   "proof": "https://www.usa.gov/state-taxes",
+   "words": "Find your state's tax agency web page for information about state taxes",
+   "url": "https://taxadmin.org/fta-members/",
+   "page": "Tax offices of every state"
+  }
+ ],
+ "one-tax": [
+  {
+   "level": "state",
+   "office": "taxes",
+   "who": "{state}’s tax office",
+   "say": "The state’s tax office can say.",
+   "proof": "https://www.usa.gov/state-taxes",
+   "words": "Find your state's tax agency web page for information about state taxes",
+   "url": "https://taxadmin.org/fta-members/",
+   "page": "Tax offices of every state"
+  }
+ ],
+ "tax-rate": [
+  {
+   "level": "state",
+   "office": "taxes",
+   "who": "{state}’s tax office",
+   "say": "The state’s tax office can say.",
+   "proof": "https://www.usa.gov/state-taxes",
+   "words": "Find your state's tax agency web page for information about state taxes",
+   "url": "https://taxadmin.org/fta-members/",
+   "page": "Tax offices of every state"
+  }
+ ],
+ "business": [
+  {
+   "level": "state",
+   "office": "consumer",
+   "who": "{state}’s consumer protection office",
+   "say": "Each state has an office for complaints about a business.",
+   "proof": "https://www.usa.gov/state-consumer",
+   "words": "They can help with complaints against businesses",
+   "url": "https://www.usa.gov/state-consumer",
+   "page": "Consumer protection offices of every state",
+   "instead": "attorney"
+  }
+ ],
+ "consumer": [
+  {
+   "level": "state",
+   "office": "consumer",
+   "who": "{state}’s consumer protection office",
+   "say": "Each state has an office for complaints about a business.",
+   "proof": "https://www.usa.gov/state-consumer",
+   "words": "They can help with complaints against businesses",
+   "url": "https://www.usa.gov/state-consumer",
+   "page": "Consumer protection offices of every state",
+   "instead": "attorney"
+  }
+ ],
+ "nurse": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s board of nursing",
+   "say": "Each state has a board that licenses its nurses.",
+   "proof": "https://www.ncsbn.org/membership/us-members/contact-bon.page",
+   "words": "Contact a Board of Nursing",
+   "url": "https://www.ncsbn.org/membership/us-members/contact-bon.page",
+   "page": "Every state’s board of nursing"
+  }
+ ],
+ "wildlife": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s fish and game department",
+   "say": "Each state sells its own hunting and fishing licenses.",
+   "proof": "https://www.law.cornell.edu/uscode/text/16/669",
+   "words": "license fees paid by hunters for any other purpose than the administration of said State fish and game department",
+   "seek": "hunting and fishing licenses"
+  }
+ ],
+ "highway": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s transportation department",
+   "say": "Interstates and other highways built with federal money are the state’s to look after. A few stretches inside a city are the city’s.",
+   "proof": "https://www.law.cornell.edu/uscode/text/23/116",
+   "words": "It shall be the duty of the State transportation department",
+   "seek": "department of transportation"
+  }
+ ],
+ "court": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s courts",
+   "say": "Courts are the state’s, and the one for each county or city is on their list. If there is a letter or a ticket, it names the court.",
+   "proof": "https://www.uscourts.gov/about-federal-courts/court-role-and-structure/comparing-federal-state-courts",
+   "words": "The Constitution and laws of each state establish the state courts",
+   "url": "https://www.justice.gov/jmd/ls/state",
+   "page": "Courts in every state"
+  }
+ ],
+ "food-safety": [
+  {
+   "level": "state",
+   "office": "health",
+   "who": "{state}’s health department",
+   "say": "State and local health departments inspect restaurants. The state’s can say which one it is.",
+   "proof": "https://www.fda.gov/food/guidance-regulation-food-and-dietary-supplements/retail-food-protection",
+   "words": "state, local and tribal agencies have primary responsibility to regulate the retail food and foodservice industries",
+   "url": "https://www.usa.gov/state-health",
+   "page": "Health departments of every state"
+  }
+ ],
+ "elder-abuse": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s Adult Protective Services",
+   "say": "Every state has an office that looks after older people who are hurt or not cared for. If somebody is in danger now, call 911.",
+   "proof": "https://www.justice.gov/elderjustice/find-help-or-report-abuse",
+   "words": "Report Abuse to Adult Protective Services (APS)",
+   "url": "https://www.napsa-now.org/help-in-your-area/",
+   "page": "Where to report it in every state"
+  }
+ ],
+ "tenant": [
+  {
+   "level": "federal",
+   "who": "USA.gov",
+   "url": "https://www.usa.gov/tenant-rights",
+   "page": "Help with a landlord",
+   "say": "Each state has an office for the rights of tenants.",
+   "proof": "https://www.usa.gov/tenant-rights",
+   "words": "Find help from your state agency that addresses tenant rights"
+  }
+ ],
+ "day-care": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "{state}’s child care office",
+   "say": "Each state has its own list of child care and of help to pay for it.",
+   "proof": "https://childcare.gov/state-resources",
+   "words": "Find local resources on child care",
+   "url": "https://childcare.gov/state-resources",
+   "page": "Child care in every state"
+  }
+ ],
+ "minimum-wage": [
+  {
+   "level": "federal",
+   "who": "The U.S. Department of Labor",
+   "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+   "page": "The minimum wage in every state",
+   "say": "Some states and cities set their own minimum wage.",
+   "proof": "https://www.usa.gov/minimum-wage",
+   "words": "Some states and cities set their own minimum wage rates"
+  }
+ ],
+ "governor": [
+  {
+   "level": "state",
+   "office": "",
+   "who": "The state of {state}",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "school-score": [
+  {
+   "level": "state",
+   "office": "education",
+   "who": "{state}’s education department",
+   "say": "The state’s education department keeps the results of its schools.",
+   "proof": "https://www.usa.gov/state-local-governments",
+   "words": "Find out how to contact your state or territory, its governor, and major state agencies"
+  }
+ ],
+ "graduation": [
+  {
+   "level": "state",
+   "office": "education",
+   "who": "{state}’s education department",
+   "say": "The state’s education department keeps the results of its schools.",
+   "proof": "https://www.usa.gov/state-local-governments",
+   "words": "Find out how to contact your state or territory, its governor, and major state agencies"
+  }
+ ],
+ "math": [
+  {
+   "level": "state",
+   "office": "education",
+   "who": "{state}’s education department",
+   "say": "The state’s education department keeps the results of its schools.",
+   "proof": "https://www.usa.gov/state-local-governments",
+   "words": "Find out how to contact your state or territory, its governor, and major state agencies"
+  }
+ ],
+ "reading": [
+  {
+   "level": "state",
+   "office": "education",
+   "who": "{state}’s education department",
+   "say": "The state’s education department keeps the results of its schools.",
+   "proof": "https://www.usa.gov/state-local-governments",
+   "words": "Find out how to contact your state or territory, its governor, and major state agencies"
+  }
+ ],
+ "repairs": [
+  {
+   "level": "budget",
+   "budget": "Roads",
+   "of": [
+    "place"
+   ],
+   "say": "{place} pays for roads out of its own budget. A numbered highway can be the state’s."
+  }
+ ],
+ "utility-bill": [
+  {
+   "level": "budget",
+   "budget": "Water and sewer",
+   "of": [
+    "place"
+   ],
+   "say": "{place} pays for water or sewers out of its own budget. If the bill has another name on it, call that one."
+  }
+ ],
+ "sewer": [
+  {
+   "level": "budget",
+   "budget": "Water and sewer",
+   "of": [
+    "place"
+   ],
+   "say": "{place} pays for water or sewers out of its own budget. If the bill has another name on it, call that one."
+  }
+ ],
+ "power-bill": [
+  {
+   "level": "budget",
+   "budget": "Electricity and gas",
+   "of": [
+    "place"
+   ],
+   "say": "{place} runs electricity or gas itself."
+  }
+ ],
+ "parks": [
+  {
+   "level": "budget",
+   "budget": "Parks and recreation",
+   "of": [
+    "place"
+   ],
+   "say": "{place} pays for parks out of its own budget."
+  },
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "park-hours": [
+  {
+   "level": "budget",
+   "budget": "Parks and recreation",
+   "of": [
+    "place"
+   ],
+   "say": "{place} pays for parks out of its own budget."
+  }
+ ],
+ "library": [
+  {
+   "level": "budget",
+   "budget": "Libraries",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for libraries out of its own budget."
+  }
+ ],
+ "bus": [
+  {
+   "level": "budget",
+   "budget": "Transit",
+   "of": [
+    "place"
+   ],
+   "say": "{place} pays for buses or trains out of its own budget."
+  }
+ ],
+ "jail": [
+  {
+   "level": "budget",
+   "budget": "Jails and courts",
+   "of": [
+    "county"
+   ],
+   "say": "{place} pays for jails or courts out of its own budget."
+  }
+ ],
+ "jails": [
+  {
+   "level": "budget",
+   "budget": "Jails and courts",
+   "of": [
+    "county"
+   ],
+   "say": "{place} pays for jails or courts out of its own budget."
+  }
+ ],
+ "police-report": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "police-conduct": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "crimes-solved": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "shootings": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "one-crime": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "traffic": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "arrests": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "crime": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "murder": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "robbery": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "assault": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "burglary": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "vehicle-theft": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "property-crime": [
+  {
+   "level": "budget",
+   "budget": "Police",
+   "of": [
+    "place",
+    "county"
+   ],
+   "say": "{place} pays for police out of its own budget."
+  }
+ ],
+ "budget": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "cash": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "debt-for": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "official-pay": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "audit": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "pensions": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "lawsuits": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "vendors": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "minutes": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "decisions": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "council": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "laws": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "rent-rules": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "jobs": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "money-in": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "property-tax": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "debt": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "spending": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "biggest": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "interest": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "building": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "water-spending": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "police": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "fire": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "roads": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "libraries": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "transit": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "health": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "staff": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "pay": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "police-staff": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "fire-staff": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "police-pay": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "fire-pay": [
+  {
+   "level": "own",
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "state-law": [
+  {
+   "level": "own",
+   "of": [
+    "state"
+   ],
+   "say": "",
+   "proof": "https://reporterscommittee.org/open-government-guide",
+   "words": "every state's open records and open meetings laws"
+  }
+ ],
+ "school-days": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "school-closings": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "school-bus": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "school-deficit": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "teacher-pay": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "school-desk": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "school-money": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "per-student": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "class-size": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "students": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "teachers": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ],
+ "schools": [
+  {
+   "level": "schools",
+   "say": "",
+   "proof": "https://nces.ed.gov/ccd/schoolsearch/",
+   "words": "Search for Public Schools"
+  }
+ ]
+}

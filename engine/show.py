@@ -307,7 +307,7 @@ def about(place) -> str:
     if place.population:
         said += f" {place.population:,} people{f' in {place.population_year}' if place.population_year else ''}."
     if place.website:
-        said += (" " if registry.own_site(place) else " Listed at ") + re.sub(r"^https?://(www\.)?|/$", "", place.website.lower()) + "."
+        said += (" " if registry.own_site(place) and place.id not in registry.unsure() else " Listed at ") + re.sub(r"^https?://(www\.)?|/$", "", place.website.lower()) + "."
     return said
 
 
@@ -358,7 +358,7 @@ def plain(place) -> list[str]:
     county = registry.place(place.counties[0]) if place.counties else None
     if county and place.kind in ("city", "town", "school", "district"):
         same = sum(p.kind == place.kind and p.active and bool(p.census_id) and county.id in p.counties for p in registry.places(place.state).values())
-        return [words.one_of(place.name, place.kind, place.state, same if place.census_id else 0, county.name)]
+        return [words.one_of(place.name, place.kind, place.state, same if place.census_id else 0, county.name, place.function)]
     return []
 
 

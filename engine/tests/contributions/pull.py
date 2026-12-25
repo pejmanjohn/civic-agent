@@ -128,7 +128,7 @@ class PullRequest(unittest.TestCase):
         self.sha = git(self.proposed, "rev-parse", "HEAD").strip()
         event = {"number": 7, "pull_request": {**self.who, "title": self.title, "body": "", "head": {"sha": self.sha, "ref": self.branch}}}
         (self.home / "event.json").write_text(json.dumps(event))
-        for cached in (download._robots, check.base, check._published_folders, documents.page, documents._shown_words, documents._drawn, documents.text, documents._records, documents._strings, documents.sheets):
+        for cached in (download._robots, check.base, check.blind, check._published_files, check._published_folders, documents.page, documents._shown_words, documents._drawn, documents.text, documents._records, documents._strings, documents.sheets):
             cached.cache_clear()
         self.said = ""
         places = {"CIVIC_BASE": "HEAD", "GITHUB_EVENT_PATH": str(self.home / "event.json"), "GITHUB_OUTPUT": str(self.home / "output")}

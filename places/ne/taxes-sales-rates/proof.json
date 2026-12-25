@@ -4844,6 +4844,42 @@
    "page": 2,
    "near": "Scribner",
    "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/greeley-center",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Greeley",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/humphrey",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Humphrey",
+   "as_printed": "7.5 %"
+  },
+  {
+   "place": "ne/greeley-center",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Greeley",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/humphrey",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Humphrey",
+   "as_printed": "7.5 %"
   }
  ]
 }

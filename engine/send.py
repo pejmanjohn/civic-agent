@@ -207,10 +207,12 @@ def by_itself(folder: Path) -> list[str]:
     theirs = check._git("ls-tree", main, "--", f"{name}/extract.py") if main else None
     if not ours or theirs is None or ours.strip() in theirs or not check.unsent(folder):          # When Git can't say what main has, nothing runs.
         return []
+    if theirs.strip() and not _wrote(folder, theirs.split()[2]):            # Main has one that this person never wrote. With one line changed it is still a stranger's.
+        return []
     there = f"refs/civic/there/{source.source_id(folder)}"
     if check._git("rev-parse", "--verify", "--quiet", there):            # Something came back from GitHub. If its script was never this person's, nothing made from it runs here.
         back = check._git("ls-tree", "--object-only", there, "--", f"{name}/extract.py")
-        if back is None or back.strip() and not check._git("rev-parse", "--verify", "--quiet", f"{_theirs(folder)}/{back.strip()}"):
+        if back is None or back.strip() and not _wrote(folder, back.strip()):
             return []
     return ["-I", ".github/ci/extract.py", "here", name]
 
@@ -218,6 +220,10 @@ def by_itself(folder: Path) -> list[str]:
 def _theirs(folder: Path) -> str:
     """Where Git remembers every script of this record that this person wrote and tried, one name for each. Nothing else writes here."""
     return f"refs/civic/script/{source.source_id(folder)}"
+
+
+def _wrote(folder: Path, blob: str) -> bool:
+    return bool(check._git("rev-parse", "--verify", "--quiet", f"{_theirs(folder)}/{blob}"))
 
 
 def try_script(folder: Path) -> None:

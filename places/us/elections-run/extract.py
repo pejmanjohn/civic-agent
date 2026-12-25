@@ -113,7 +113,7 @@ def bare(name):
 
 def registry():
     rows = []
-    for path in sorted(glob.glob(str(REGISTRY / "*.csv"))):
+    for path in sorted(glob.glob(str(REGISTRY / "??.csv"))):
         with open(path, encoding="utf-8", newline="") as f:
             rows += [r for r in csv.DictReader(f) if r["kind"] in ("state", "county", "city", "town")]
     return rows
@@ -283,6 +283,38 @@ def misplaced(answers, people):
     return {k for k, count in high.items() if count > 1}, odd
 
 
+def impossible(answers, mixed, odd):
+    """(year, place, measure) of numbers that can't be right by the place's own other numbers, with why.
+
+    East Hartford, Connecticut has 36,318 voters in 2024, more than its 33,609 registered, after 20,803 four years before. In
+    Appomattox County, Virginia the voters halved to 37% of the registered, and the voter list hardly changed. Where the voters are
+    like those of other years, the number of registered people is the wrong one, as in Illinois in 2020.
+    """
+    found, number = {}, lambda v: v if isinstance(v, int) else None
+    apart = lambda a, b: max(a, b) / max(1, min(a, b))
+    for (year, place), v in answers.items():
+        voters, listed = number(v.get("voted")), number(v.get("registered"))
+        if "/" not in place or not voters or not listed:
+            continue
+        others = [(number(o.get("voted")), number(o.get("registered"))) for y in DAY if y != year and (y, place[:2], "voted") not in mixed and (y, place, "voted") not in odd
+                  for o in [answers.get((y, place), {})]]
+        others = [(a, b) for a, b in others if a]
+        if voters >= listed and others and all(apart(voters, a) >= 1.35 for a, _ in others):
+            found[year, place, "voted"] = f"{listed} registered, and {others[0][0]} voters in another year"
+        if voters == listed and voters >= 300:
+            found[year, place, "registered"] = "the same number as the voters"
+        for a, b in others:
+            if b and apart(listed, b) <= 1.3 and apart(voters, a) >= 1.6 and max(voters, a) >= 200:
+                here, there = voters / listed, a / b
+                if here < 0.45 and here < there or here > 0.85 and voters >= 1000 and there > 0.45:
+                    found.setdefault((year, place, "voted"), f"{here:.0%} of those registered, and {there:.0%} in another year")
+    return found
+
+
+# Early voters who came in person are counted among the mail ballots here, 1.4 million of Indiana's 1.6 million.
+NOT_BY_MAIL = {("2024", "in"), ("2020", "ri")}
+
+
 def reach(offices, measure):
     """Share of the state's registered voters whose office answered this question."""
     size = lambda o: next((o["v"][m] for m in ("registered", "voted") if isinstance(o["v"].get(m), int)), 0)
@@ -357,13 +389,16 @@ def main():
                                   "note": f"{silent} of {len(offices):,} election offices gave no usable number. The total is what the others reported."})
 
     mixed, odd = misplaced(answers, places.people)
+    wrong = impossible(answers, mixed, odd)
     for (year, place), v in sorted(answers.items()):
-        lost = {m for m in ("voted", "registered") if "/" in place and ((year, place[:2], m) in mixed or (year, place, m) in odd)}
+        lost = {m for m in ("voted", "registered") if "/" in place and ((year, place[:2], m) in mixed or (year, place, m) in odd or (year, place, m) in wrong)}
         untested = {m for y, state, m in mixed if y == year and state == place[:2] and "/" in place}
         for m in lost:
-            dropped.append((year, place[:2].upper(), place, m, v.get(m), "rows mixed up" if (year, place[:2], m) in mixed else "does not fit this place"))
+            dropped.append((year, place[:2].upper(), place, m, v.get(m), "rows mixed up" if (year, place[:2], m) in mixed else wrong.get((year, place, m)) or "does not fit this place"))
         for m in COUNTS if year != "2016" else ["voted"]:
             part = "voted" if m == "voted" else "registered" if m.startswith("registered") else ""
+            if m == "mail_returned" and (year, place[:2]) in NOT_BY_MAIL:
+                continue
             if isinstance(v[m], int) and part not in lost and (part or not untested):
                 put(place, m, "", year, v[m])
         if year == "2016" or "voted" in lost:

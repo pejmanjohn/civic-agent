@@ -47,10 +47,8 @@ mo/annapolis,total,,quarter,2026-Q4,9.225,final,,rates-2026-q4
 mo/annapolis,total,,quarter,2027-Q1,9.225,final,,rates-2027-q1
 mo/anniston,total,,quarter,2026-Q4,6.975,final,,rates-2026-q4
 mo/anniston,total,,quarter,2027-Q1,6.975,final,,rates-2027-q1
-mo/appleton-city,total,In Cape Girardeau County,quarter,2026-Q4,5.725,final,,rates-2026-q4
-mo/appleton-city,total,In Cape Girardeau County,quarter,2027-Q1,5.725,final,,rates-2027-q1
-mo/appleton-city,total,In St. Clair County,quarter,2026-Q4,8.1,final,,rates-2026-q4
-mo/appleton-city,total,In St. Clair County,quarter,2027-Q1,8.1,final,,rates-2027-q1
+mo/appleton-city,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
+mo/appleton-city,total,,quarter,2027-Q1,8.1,final,,rates-2027-q1
 mo/arbela,total,,quarter,2026-Q4,5.975,final,,rates-2026-q4
 mo/arbela,total,,quarter,2027-Q1,5.975,final,,rates-2027-q1
 mo/arbyrd,total,,quarter,2026-Q4,7.9125,final,,rates-2026-q4
@@ -767,10 +765,8 @@ mo/glendale,total,,quarter,2026-Q4,9.238,final,,rates-2026-q4
 mo/glendale,total,,quarter,2027-Q1,9.238,final,,rates-2027-q1
 mo/glenwood,total,,quarter,2026-Q4,6.225,final,,rates-2026-q4
 mo/glenwood,total,,quarter,2027-Q1,6.225,final,,rates-2027-q1
-mo/golden-city,total,In Barry County,quarter,2026-Q4,6.725,final,,rates-2026-q4
-mo/golden-city,total,In Barry County,quarter,2027-Q1,6.725,final,,rates-2027-q1
-mo/golden-city,total,In Barton County,quarter,2026-Q4,8.35,final,,rates-2026-q4
-mo/golden-city,total,In Barton County,quarter,2027-Q1,8.35,final,,rates-2027-q1
+mo/golden-city,total,,quarter,2026-Q4,8.35,final,,rates-2026-q4
+mo/golden-city,total,,quarter,2027-Q1,8.35,final,,rates-2027-q1
 mo/goodman,total,,quarter,2026-Q4,8.725,final,,rates-2026-q4
 mo/goodman,total,,quarter,2027-Q1,8.725,final,,rates-2027-q1
 mo/gordonville,total,,quarter,2026-Q4,6.225,final,,rates-2026-q4
@@ -1001,6 +997,7 @@ mo/jefferson-city,total,In Cole County,quarter,2026-Q4,7.85,final,,rates-2026-q4
 mo/jefferson-city,total,In Cole County,quarter,2027-Q1,7.85,final,,rates-2027-q1
 mo/jefferson-county,total,,quarter,2026-Q4,6.35,final,,rates-2026-q4
 mo/jefferson-county,total,,quarter,2027-Q1,6.35,final,,rates-2027-q1
+mo/jennings,total,,quarter,2026-Q4,10.488,final,,rates-2026-q4
 mo/jennings,total,,quarter,2027-Q1,10.488,final,,rates-2027-q1
 mo/jerico-springs,total,,quarter,2026-Q4,6.475,final,,rates-2026-q4
 mo/jerico-springs,total,,quarter,2027-Q1,6.475,final,,rates-2027-q1
@@ -1517,6 +1514,8 @@ mo/ozark-county,total,,quarter,2026-Q4,7.225,final,,rates-2026-q4
 mo/ozark-county,total,,quarter,2027-Q1,7.225,final,,rates-2027-q1
 mo/pacific,total,In Franklin County,quarter,2026-Q4,9.475,final,,rates-2026-q4
 mo/pacific,total,In Franklin County,quarter,2027-Q1,9.475,final,,rates-2027-q1
+mo/pacific,total,In St. Louis County,quarter,2026-Q4,9.738,final,,rates-2026-q4
+mo/pacific,total,In St. Louis County,quarter,2027-Q1,9.738,final,,rates-2027-q1
 mo/pagedale,total,,quarter,2026-Q4,10.988,final,,rates-2026-q4
 mo/pagedale,total,,quarter,2027-Q1,10.988,final,,rates-2027-q1
 mo/palmyra,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
@@ -1625,8 +1624,8 @@ mo/powersville,total,,quarter,2026-Q4,7.725,final,,rates-2026-q4
 mo/powersville,total,,quarter,2027-Q1,7.725,final,,rates-2027-q1
 mo/prairie-home,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
 mo/prairie-home,total,,quarter,2027-Q1,8.1,final,,rates-2027-q1
-mo/prathersville,total,,quarter,2026-Q4,5.975,final,,rates-2026-q4
-mo/prathersville,total,,quarter,2027-Q1,5.975,final,,rates-2027-q1
+mo/prathersville,total,,quarter,2026-Q4,5.475,final,,rates-2026-q4
+mo/prathersville,total,,quarter,2027-Q1,5.475,final,,rates-2027-q1
 mo/preston,total,,quarter,2026-Q4,7.225,final,,rates-2026-q4
 mo/preston,total,,quarter,2027-Q1,7.225,final,,rates-2027-q1
 mo/princeton,total,,quarter,2026-Q4,9.475,final,,rates-2026-q4
@@ -2139,6 +2138,8 @@ mo/winona,total,,quarter,2026-Q4,8.725,final,,rates-2026-q4
 mo/winona,total,,quarter,2027-Q1,8.725,final,,rates-2027-q1
 mo/winston,total,,quarter,2026-Q4,6.225,final,,rates-2026-q4
 mo/winston,total,,quarter,2027-Q1,6.225,final,,rates-2027-q1
+mo/wood-heights,total,,quarter,2026-Q4,8.725,final,,rates-2026-q4
+mo/wood-heights,total,,quarter,2027-Q1,8.725,final,,rates-2027-q1
 mo/woodson-terrace,total,,quarter,2026-Q4,10.488,final,,rates-2026-q4
 mo/woodson-terrace,total,,quarter,2027-Q1,10.488,final,,rates-2027-q1
 mo/wooldridge,total,,quarter,2026-Q4,7.1,final,,rates-2026-q4

@@ -26,7 +26,7 @@
       "unit": "percent",
       "basis": "levy",
       "topic": "general",
-      "definition": "Dollars for each $100 of taxable value, for this government alone, all funds added. Homeowners' deductions come off first, and tax caps can cut the bill. Don't compare with other states."
+      "definition": "Dollars for each $100 of taxable value, for this government alone, all funds added. Homeowners' deductions come off first, and tax caps can cut the bill. Don't compare with other states. A 0 means that the state certified no tax for the year."
     }
   },
   "headline": {

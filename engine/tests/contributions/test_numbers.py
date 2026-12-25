@@ -169,7 +169,7 @@ class Proposal(PullRequest):
             self.row(category)[5] = last
             item = self.proof["checks"][0] if category else self.proof["totals"][1]
             item["as_printed"] = printed
-        self.stopped(self.send(), "FY 2026")
+        self.stopped(self.send(), "They differ in the year")
 
     def test_last_years_column_named_as_the_right_one(self):
         for r in self.rows:
@@ -180,7 +180,7 @@ class Proposal(PullRequest):
             if about["period"] == "FY2027":
                 name = next(t for t in sample.TABLE if t[0].lower() == (item.get("near") or item["says"]).lower())
                 item.update(as_printed=name[3], column="FY 2026")
-        self.stopped(self.send(), "FY 2026", "FY2027")
+        self.stopped(self.send(), "They differ in the year")
 
     def test_the_managers_proposal_that_only_says_so_on_its_cover(self):
         self.publish(sample.pdf(["CITY OF BOISE\nFY 2027 Mayor's Recommended Budget", sample.PAGE.replace("Adopted", "       ")]))

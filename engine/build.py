@@ -1,4 +1,8 @@
-"""Assemble public records from the checked source folders."""
+"""Assemble public records from the checked source folders.
+
+What only national records go into is made once and kept, in build/kept: see kept.py. So a town's new budget
+means its folder is checked, us.db is put together again around the national tables, and its state's database is made.
+Work that doesn't wait for other work runs side by side, in four processes."""
 from __future__ import annotations
 
 import argparse
@@ -13,16 +17,20 @@ import shutil
 import sqlite3
 import sys
 import tempfile
+import time
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing, contextmanager
 from itertools import groupby
+from multiprocessing import get_context
 from pathlib import Path
 
-from engine import check, contradict, council, councils, facts, legislature, receipts, records, registry, rise, source, wanted
+from engine import check, contradict, council, councils, facts, kept, legislature, receipts, records, registry, rise, source, wanted
 from engine.older.payments import PUBLIC, payment_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
+PROCESSES = 4      # GitHub's free computer has four processors.
 SCHEMA = """
 CREATE TABLE sources (
   id TEXT PRIMARY KEY, title TEXT NOT NULL, publisher TEXT NOT NULL, url TEXT NOT NULL,
@@ -155,10 +163,10 @@ def insert_source(db, item, state):
 
 
 @contextmanager
-def database(name, schema):
-    BUILD.mkdir(exist_ok=True)
-    path = BUILD / f"{name}.db"
-    with tempfile.TemporaryDirectory(dir=BUILD) as folder:
+def database(path, schema=""):
+    """A new database, which takes its place only when it is whole."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
         temp = Path(folder) / path.name
         with closing(sqlite3.connect(temp)) as db:
             db.executescript("PRAGMA synchronous=OFF; PRAGMA cache_size=-98304; PRAGMA foreign_keys=ON;" + schema)
@@ -170,7 +178,7 @@ def database(name, schema):
 
 
 def state_db(state, folders):
-    with database(state, SCHEMA) as db:
+    with database(BUILD / f"{state}.db", SCHEMA) as db:
         db.executemany("INSERT INTO governments VALUES (?,?,?,?,?)", governments(state))
         for folder in folders:
             insert_source(db, source.read(folder, figures=False), state)
@@ -287,7 +295,8 @@ def catalog(db, item, ids, heads):
 
     def head(pk, record, rank, period, question, answer):
         """The one line a lit square shows: the first measure's newest total, from the most local source."""
-        own = -len(item.place)
+        # A state has many records, and one of them is about the state as a whole: "wa/spending-state", and not what an hour of home care costs.
+        own = (-len(item.place), item.id.rsplit("/", 1)[-1] not in (record, record + "-state") if "/" not in item.place and pk == ids[item.place] else False)
         held = heads.get((pk, record))
         key = (own, rank)
         if held is None or key < held[0] or key == held[0] and period_key(period) > period_key(held[1]):
@@ -310,9 +319,9 @@ def catalog(db, item, ids, heads):
             whose = item.measures[measure].get("whose")
             if not whose or whose == r["place"]:
                 cover(pk, item.measures[measure]["record"], r["period"])
-                if not national and not r["category"]:
+                if not national and not r["category"] and tells(value, item.measures[measure]):
                     says = item.measures[measure]
-                    head(pk, says["record"], order[measure], r["period"], says["label"], (value, says["unit"], says["basis"] == "levy"))
+                    head(pk, says["record"], order[measure], r["period"], says["label"], (value, says["unit"], says["label"]))
             if national:
                 category = categories.setdefault(r["category"], len(categories) + 1)
                 period = periods.setdefault((r["period_type"], r["period"]), len(periods) + 1)
@@ -327,11 +336,15 @@ def catalog(db, item, ids, heads):
         db.executemany("INSERT INTO notes VALUES (?,?,?,?,?,?)", (
             (ids[n["place"]], measures[n["measure"]], n.get("category", ""), n["period"], NOTE_KIND.get(n["kind"], n["kind"]), n["note"])
             for n in item.notes))
+    # A program copies all a council does. The page of the place shows the newest thing that it decided, and not its paperwork or what is only planned.
+    made = m.get("adapter") and {"laws", "meetings"} & set(m["records"])
+    first = None if not made else council.newest(item.entries) if "laws" in made else council.comes_next(item.entries, m.get("body", ""), m["retrieved"])
     for row in item.entries:
         pk = ids[row["place"]]
         cover(pk, row["record"], row["date"])
-        if not national:
-            head(pk, row["record"], (False, -1), row["date"], row["title"], facts.first_sentence(row["text"]))
+        if not national and (not made or row is first):
+            head(pk, row["record"], (False, -1), row["date"], council.COUNTED_AS.sub("", row["title"]),
+                 (f"{council.told(row['date'])}, {row['date'][:4]}, " if made and row["record"] == "meetings" else "") + facts.first_sentence(row["text"]))
         db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (key, row["id"], pk, *(row[k] for k in source.ENTRY_FIELDS[2:])))
     if national:
@@ -410,28 +423,45 @@ def cards(db, places, heads):
         lit = sum(s.get("own") == "loaded" for s in squares.values())
         sits = seats.of(p, i) if p.active else None
         yield p.id, encode(dict(id=p.id, name=p.name, kind=p.kind, state=p.state, county="|".join(p.counties),
-                                population=p.population, website=p.website, squares=squares, about=facts_square, sources=list(used.values()),
+                                population=p.population, website=p.website, **({"website_unsure": True} if p.website and p.id in registry.unsure() else {}), squares=squares, about=facts_square, sources=list(used.values()),
                                 leads=leads.get(i, []), notes=notes.get(i, []), lit=lit, **({"easy": easy} if (easy := councils.easy(p.id, squares)) else {}),
                                 **({"facts": [sits]} if sits else {})))
 
 
 def spoken(period):
+    quarter = re.fullmatch(r"(\d{4})-Q([1-4])", period)
+    if quarter:
+        return ("January to March", "April to June", "July to September", "October to December")[int(quarter[2]) - 1] + " " + quarter[1]
     return f"fiscal year {period[2:]}" if re.fullmatch(r"FY\d{4}", period) else period
 
 
-def printed(value, unit, rate=False):
+def printed(value, unit, label=""):
+    # Missouri taxes 19% of what a home is worth. A rate for each $100 "of property value" would make the bill five times too high there.
+    base = "full market value" if re.search("full value", label) else "taxable value"      # New York's rates are worked out on the full value.
     if unit == "usd":
-        return ("-" if value < 0 else "") + facts.money(value, exact=True)
-    if unit == "percent" and rate:    # What a tax bill says. Nobody thinks of a tax rate as 0.57402%.
-        dollars, _, cents = f"{value:.4f}".rstrip("0").partition(".")
-        return f"${dollars}.{cents:0<2} for each $100 of property value"
+        said = f"${abs(value):,.2f}" if abs(value) < 100 and round(value, 2) % 1 else facts.money(value, exact=True)    # A tax of 55 cents on each gallon isn't $1.
+        if label.startswith("Surplus or shortfall"):
+            return f"A {'shortfall' if value < 0 else 'surplus'} of {said}"
+        return ("-" if value < 0 else "") + said
+    if unit == "percent" and re.search("property tax rate", label, re.I):    # Nobody thinks of a tax rate as 0.57402%, and nobody says four decimals.
+        cents = 100 * value
+        said = f"${value:,.2f}" if round(cents) >= 100 else f"{cents:.{0 if cents >= 10 else 1}f}".removesuffix(".0")
+        return f"{said}{'' if said[0] == '$' else ' cent' if said == '1' else ' cents'} for each $100 of {base}"
+    if unit == "percent" and re.search("sales tax", label, re.I):    # 7.75% isn't 7.8%.
+        return f"{value:.4f}".rstrip("0").rstrip(".") + "%"
     if unit == "percent":
         return f"{value:.{1 if abs(value) >= 1 else 2}f}".rstrip("0").rstrip(".") + "%"
     if unit == "usd_per_1000_av":
-        return f"${value:,.2f} for each $1,000 of property value"
-    text = f"{value:,.0f}" if float(value).is_integer() or value >= 100 else f"{value:,.1f}"
-    words = dict(people="people", students="students", fte="full-time jobs", households="households", offenses="offenses", claims="claims", minutes="minutes")
-    return f"{text} {words[unit]}" if unit in words else text
+        return f"${value:,.2f} for each $1,000 of {base}"
+    text = f"{value:,.0f}" if float(value).is_integer() or value >= 100 or unit in ("people", "students") else f"{value:,.1f}"
+    one, more = dict(people=("person", "people"), students=("student", "students"), fte=("full-time job", "full-time jobs"), households=("household", "households"),
+                     offenses=("offense", "offenses"), claims=("claim", "claims"), minutes=("minute", "minutes")).get(unit, ("", ""))
+    return f"{text} {one if text == '1' else more}".strip()
+
+
+def tells(value, measure):
+    """Whether a number can stand alone on a page. A yes or no is kept as 1 and 0, and nobody spends less than nothing, though some lists say so."""
+    return not (measure["definition"].startswith("1 when ") or value < 0 and measure["unit"] == "usd" and not re.search("shortfall|loss|balance|change", measure["label"], re.I))
 
 
 def bucket(place_id):
@@ -454,32 +484,92 @@ def write_cards(db):
     print(f"Wrote {len(files):,} card files", flush=True)
 
 
-def us_db(folders, release):
-    with database("us", US_SCHEMA) as db:
-        places, ids = directory(db)
-        heads = {}
+def national_db(folders, key, left_out, release):
+    """build/kept/national.db: the directory of places and every national publication, with nothing of any state or town.
+    The sentences about each place and the pages about the country are made from it alone, so they stay as they are
+    until a national record, the registry or the engine changes. Returns what it was made from."""
+    left_out = list(left_out)
+    kept.forget(kept.NATIONAL)
+    with database(kept.NATIONAL, US_SCHEMA) as db:
+        _, ids = directory(db)
         for folder in folders:
             db.execute("SAVEPOINT publication")
             try:
-                item = source.read(folder, figures=False)
-                catalog(db, item, ids, heads)
+                catalog(db, source.read(folder, figures=False), ids, {})
             except (ValueError, KeyError, OSError, sqlite3.IntegrityError) as error:
                 db.execute("ROLLBACK TO publication")
-                if release or not source.source_id(folder).startswith("us/"):
+                if release:
                     raise
+                left_out.append(source.source_id(folder))
                 print(f"Skipped {source.source_id(folder)}: {error}", file=sys.stderr)
             db.execute("RELEASE publication")
         db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
         contradict.write(db)
+        facts.note_jumps(db, facts.Facts(db))
+    made = kept.without(key, left_out)
+    kept.keep(kept.NATIONAL, made)
+    return made
+
+
+def copy_national(db):
+    """Every national publication, from the database that holds only those. Its sources and measures are numbered
+    after the ones already here, as if each folder had been read in its turn. The notes on jumps are left for later,
+    because the place cards are made before them. Returns what was added to the numbers of the measures."""
+    s, m = (db.execute(f"SELECT coalesce(max(pk),0) FROM {table}").fetchone()[0] for table in ("sources", "measures"))
+    db.execute("INSERT INTO sources SELECT pk+?,id,place,title,publisher,url,retrieved,covers,leaves_out,updates FROM national.sources ORDER BY pk", (s,))
+    db.execute("INSERT INTO measures SELECT pk+?,id,source+?,record,label,unit,basis,definition,same_as,topic FROM national.measures ORDER BY pk", (m, s))
+    for table in ("categories", "periods", "editions"):
+        db.execute(f"INSERT INTO {table} SELECT * FROM national.{table} ORDER BY pk")
+    db.execute("INSERT INTO observations SELECT place,measure+?,category,period,value,edition FROM national.observations", (m,))
+    db.execute("INSERT INTO notes SELECT place,measure+?,category,period,kind,note FROM national.notes WHERE kind<>'jumps'", (m,))
+    db.execute("INSERT INTO entries SELECT source+?,id,place,record,date,until,title,text,status,url,doc,location FROM national.entries", (s,))
+    db.execute("INSERT INTO votes SELECT source+?,entry,vote,members FROM national.votes", (s,))
+    db.execute("INSERT INTO members SELECT source+?,member,period,name,place,seat FROM national.members", (s,))
+    db.execute("INSERT INTO words SELECT source+?,bill,period,parts,words FROM national.words", (s,))
+    db.execute("INSERT INTO links SELECT place,record,source+?,none,see FROM national.links", (s,))
+    db.execute("INSERT INTO coverage SELECT place,record,source+?,own,first_period,last_period,national,elsewhere FROM national.coverage", (s,))
+    return m
+
+
+def us_db(folders, made):
+    """build/us.db: the national tables as they are kept, and around them what each state's and town's folder says."""
+    if kept.made_from(kept.NATIONAL) != made:
+        raise ValueError("The national tables in build/kept aren't the ones this build made or found. Run the build again.")
+    if kept.made_from(kept.FACTS) != made:
+        kept.forget(kept.FACTS)
+        with database(kept.FACTS) as db, closing(sqlite3.connect(f"file:{kept.NATIONAL}?mode=ro", uri=True)) as numbers:
+            facts.write(numbers, db)
+        kept.keep(kept.FACTS, made)
+    with database(BUILD / "us.db", US_SCHEMA) as db:
+        db.execute("ATTACH DATABASE ? AS national", (str(kept.NATIONAL),))
+        places, ids = directory(db)
+        heads, added = {}, None
+        for is_national, group in groupby(folders, lambda f: source.source_id(f).startswith("us/")):
+            if is_national:
+                added = copy_national(db)
+            else:
+                for folder in group:
+                    catalog(db, source.read(folder, figures=False), ids, heads)
+        db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
         db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, heads))
         write_cards(db)
-        facts.write(db)
+        if added is not None:
+            db.execute("INSERT INTO notes SELECT place,measure+?,category,period,kind,note FROM national.notes WHERE kind='jumps'", (added,))
+        db.commit()
+        db.execute("DETACH DATABASE national")
+        db.execute("ATTACH DATABASE ? AS sentences", (str(kept.FACTS),))
+        db.execute(facts.TABLE)
+        db.execute("INSERT INTO facts SELECT place,json FROM sentences.facts ORDER BY place")
+        db.commit()
+        db.execute("DETACH DATABASE sentences")
+        # A receipt, and why a tax bill rose, are made from a state's own tables too. So they are added here each time and never kept.
         receipts.write(db, folders)
         rise.write(db, folders)
 
 
 def add_national(db, state):
-    db.execute("ATTACH DATABASE ? AS us", (str(BUILD / "us.db"),))
+    db.commit()
+    db.execute("ATTACH DATABASE ? AS us", (str(kept.NATIONAL),))
     db.execute("""INSERT INTO sources SELECT id,title,publisher,url,retrieved,'',covers,leaves_out,updates
                   FROM us.sources WHERE id LIKE 'us/%'""")
     db.execute("""INSERT INTO measures SELECT m.id,m.label,m.basis,m.unit,m.definition,s.id
@@ -490,46 +580,168 @@ def add_national(db, state):
     db.execute("""INSERT INTO notes SELECT p.id,m.id,n.category,n.period,n.kind,n.note
                   FROM us.notes n JOIN us.places p ON p.pk=n.place JOIN us.measures m ON m.pk=n.measure
                   WHERE p.state=?""", (state,))
+    db.commit()
+    db.execute("DETACH DATABASE us")
 
 
-def checked(folders, release):
+def loaded(folders):
+    """{record: the places whose own record of that kind is loaded}, as us.db will say it, from the states' and towns' folders alone."""
+    ids, found = defaultdict(lambda: len(ids) + 1), defaultdict(list)
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.executescript(US_SCHEMA)
+        for folder in folders:
+            catalog(db, source.read(folder, figures=False), ids, {})
+        names = {pk: name for name, pk in ids.items()}
+        for record, pk in db.execute("SELECT DISTINCT record,place FROM coverage WHERE own='loaded'"):
+            found[record].append(names[pk])
+    return {record: sorted(held) for record, held in sorted(found.items())}
+
+
+def ask(pool, folders, keys, known):
+    """Start the check of every folder that hasn't passed exactly as it is, the largest first."""
+    size = lambda f: sum(p.stat().st_size for p in source.figure_files(f))
+    return {f: pool.submit(check._one, f) for f in sorted(folders, key=size, reverse=True) if keys[f] not in known}
+
+
+def checked(folders, asked, release):
+    """The folders that pass. One that fails stops the build, unless it is national and nobody is releasing."""
     accepted = []
-    for folder, result in zip(folders, check.many(folders)):
-        if not result.fixes:
+    for folder in folders:
+        fixes = asked[folder].result().fixes if folder in asked else []
+        if not fixes:
             accepted.append(folder)
             continue
-        first = result.fixes[0]
-        reason = f"{result.id} failed {first.rule} at {first.where}. Run ./civic check {result.id} for details."
-        if release or not result.id.startswith("us/"):
+        name = source.source_id(folder)
+        reason = f"{name} failed {fixes[0].rule} at {fixes[0].where}. Run ./civic check {name} for details."
+        if release or not name.startswith("us/"):
             raise ValueError(reason)
         print("Skipped " + reason, file=sys.stderr)
     return accepted
 
 
+def in_order(pool, first=lambda item: 0):
+    """A `map` that runs in the pool, starts with what `first` gives the largest number, and answers in the order asked."""
+    def run(job, items):
+        items = list(items)
+        started = {item: pool.submit(job, item) for item in sorted(items, key=first, reverse=True)}
+        return (started[item].result() for item in items)
+    return run
+
+
+def pages_from(made, held):
+    """What the pages about the country are made from: national.db, the places where a record that one of them asks about
+    is loaded, and the names of the other pages, because a page links only to pages that are there."""
+    from engine import answers
+    us = answers.HOMES["us"]
+    others = [name for home in answers.HOMES.values() if home is not us for folder in answers.folders(home.pages)
+              for name in [f"{home.id}/{folder.name}"] if answers.exists(name, us)]
+    return kept.mark(made, *(encode(held.get(record, [])) for record in answers.asks(us)), *others)
+
+
+def country_pages(pool, made, held):
+    """The pages about the whole country, from where they are kept. Made again only when what they are made from changed."""
+    from engine import answers
+    kept.LOADED.write_text(encode(held), encoding="utf-8")
+    made = pages_from(made, held)
+    if kept.made_from(kept.US_ANSWERS) != made:
+        home, new = answers.HOMES["us"], kept.US_ANSWERS.with_name("us-answers.new")
+        shutil.rmtree(new, ignore_errors=True)
+        longest = lambda folder: (folder / "data.py").stat().st_size if (folder / "data.py").is_file() else 0     # A guess at the slowest, so it starts first.
+        national = [f for f in answers.folders(home.pages) if not answers.all_records(f)]
+        failed = answers.build_home(answers.Home("us", home.pages, home.db, new), set(), in_order(pool, longest), national)
+        if failed:
+            sys.exit(f"{failed} answers failed")
+        kept.forget(kept.US_ANSWERS)
+        shutil.rmtree(kept.US_ANSWERS, ignore_errors=True)
+        new.replace(kept.US_ANSWERS)
+        kept.keep(kept.US_ANSWERS, made)
+    else:
+        print("Kept the pages about the country", flush=True)
+    shutil.rmtree(answers.HOMES["us"].out, ignore_errors=True)
+    shutil.copytree(kept.US_ANSWERS, answers.HOMES["us"].out)
+
+
 def build(state=None, release=False):
-    folders = checked(source.folders(), release)
-    us_db(folders, release)
-    states = defaultdict(list)
-    for f in folders:
-        owner = source.source_id(f).partition("/")[0]
-        if owner != "us" and (not state or owner == state):
-            states[owner].append(f)
-    for st, items in states.items():
-        state_db(st, items)
-        if st == "wa":
+    if release and check.blind():              # Before anything that passed earlier counts.
+        raise ValueError(" ".join(check.blind()))
+    started = time.perf_counter()
+    said = lambda step: print(f"{step}, at {time.perf_counter() - started:.0f} seconds", flush=True)
+    folders = source.folders()
+    us = [f for f in folders if source.source_id(f).startswith("us/")]
+    common = kept.shared()
+    keys, known = kept.verdicts(folders, common), kept.passed()
+    # "spawn" on every computer, as in check.many: from Python 3.14 on, Linux would talk to its helpers through a socket, and the fence lets none open.
+    pool = ProcessPoolExecutor(PROCESSES, get_context("spawn"), check._share, (check.survey(),))
+    try:
+        # The national folders are checked first, because everything about the country waits for them and for nothing else.
+        national = checked(us, ask(pool, us, keys, known), release)
+        left_out = [source.source_id(f) for f in us if f not in national]
+        made = kept.national_kept(common, left_out)
+        making = None if made else pool.submit(national_db, national, kept.national(common), left_out, release)
+        local = [f for f in folders if f not in us]
+        accepted = sorted(national + checked(local, ask(pool, local, keys, known), release))
+        kept.remember_passed(keys[f] for f in accepted)
+        said(f"Checked {sum(keys[f] not in known for f in folders):,} of {len(folders):,} folders. The others passed before, exactly as they are")
+        made = making.result() if making else made
+        said("The national tables are " + ("made" if making else "kept"))
+        states = defaultdict(list)
+        for f in accepted:
+            owner = source.source_id(f).partition("/")[0]
+            if owner != "us" and (not state or owner == state):
+                states[owner].append(f)
+        jobs = [pool.submit(us_db, accepted, made), *(pool.submit(state_db, st, states[st]) for st in sorted(states, key=lambda st: st != "wa"))]
+        if "wa" in states:
             from engine import answers, export
-            answers.main()
+            country_pages(pool, made, pool.submit(loaded, [f for f in accepted if f not in us]).result())
+            jobs[1].result()
+            failed = answers.build_home(answers.HOMES["wa"], set(), in_order(pool))
+            if failed:
+                sys.exit(f"{failed} answers failed")
+        for job in jobs:
+            job.result()
+        if "wa" in states:      # The pages about the country that read what states and towns added are made last, from us.db, and never kept.
+            us = answers.HOMES["us"]
+            failed = answers.build_home(us, set(), in_order(pool), [f for f in answers.folders(us.pages) if answers.all_records(f)])
+            if failed:
+                sys.exit(f"{failed} answers failed")
+        if release and not state:
+            with closing(sqlite3.connect(f"file:{BUILD / 'us.db'}?mode=ro", uri=True)) as db:
+                few = facts.lost(db)
+            if few:
+                sys.exit("Sentences are missing on the pages. " + "; ".join(few))
+        said("The databases and the answers are made")
+        if "wa" in states:
             export.main()
+    finally:
+        pool.shutdown(cancel_futures=True)
     # The export removes files it didn't write, so these come last.
     wanted.write(BUILD, os.environ.get("CIVIC_LEDGER"), os.environ.get("CIVIC_LIVE_JSON"))
+    said("Done")
+
+
+def names():
+    """What build/kept would be made from today, for whoever stores that folder between builds: see docs/build.md.
+    It never fails: a folder that can't be read gives a name that nothing was stored under, and the build says what is wrong."""
+    try:
+        folders, common = source.folders(), kept.shared()
+        made = kept.national(common)
+        pages = pages_from(made, loaded([f for f in folders if not source.source_id(f).startswith("us/")]))
+    except Exception as error:      # Whatever a stranger's folder can do to the reading of it.
+        made = pages = "unreadable"
+        print(error, file=sys.stderr)
+    print("national=" + made)
+    print("answers=" + pages)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="./civic build")
     parser.add_argument("state", nargs="?", choices=registry.states())
     parser.add_argument("--release", action="store_true", help="stop on any source that fails its check")
+    parser.add_argument("--kept", action="store_true", help="build nothing. Print what build/kept would be made from")
     args = parser.parse_args(argv)
     try:
+        if args.kept:
+            return names()
         build(args.state, args.release)
     except (ValueError, OSError, sqlite3.Error) as error:
         print(error, file=sys.stderr)

@@ -5,8 +5,8 @@
   "records": [
     "taxes"
   ],
-  "covers": "Bonds and similar long-term debt still unpaid each August 31, 2016 to 2025, for 3,390 cities, counties, school, college and special districts. Each government's bonds are added up. Matched to our list by name and county.",
-  "leaves_out": "193 governments with no sure match here, which owed $17.6 billion in 2025. The largest are DFW Airport ($7.7 billion) and hospital districts in Bexar, Harris, El Paso and Dallas counties. A place with no figures for a year has none on the state's list. Short-term notes, bank loans the state doesn't review, and debt for private companies. Debt of \"defined areas\" listed as separate governments. In 11 districts, such as Porter MUD, it is counted in.",
+  "covers": "Bonds and similar long-term debt still unpaid each August 31, 2016 to 2025, for 3,394 cities, counties, school, college and special districts. Each government's bonds are added up. Matched to our list by name and county. Six districts in Sienna are listed under their names from before 2021.",
+  "leaves_out": "187 governments with no sure match here, which owed $17.2 billion in 2025. The largest are DFW Airport ($7.7 billion) and hospital districts in Bexar, Harris, El Paso and Dallas counties. A place with no figures for a year has none on the state's list, or is one of those. Short-term notes, bank loans the state doesn't review, and debt for private companies. Debt of \"defined areas\" listed as separate governments. In 11 districts, such as Porter MUD, it is counted in.",
   "updates": "Every winter, within four months after August 31",
   "next": "2026-12-31",
   "retrieved": "2026-12-24",

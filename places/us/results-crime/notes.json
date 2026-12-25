@@ -2024,6 +2024,14 @@
   "note": "The FBI's yearly tables leave this department out, because it reported late or didn't pass their review. This is the count in the FBI's file of monthly reports."
  },
  {
+  "place": "ca/los-angeles",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "California's own file has 29,089 for this year. We don't know why the two differ."
+ },
+ {
   "place": "ca/montebello",
   "measure": "police_property",
   "category": "",
@@ -2038,14 +2046,6 @@
   "period": "2023",
   "kind": "partial",
   "note": "The FBI's yearly tables leave this department out, because it reported late or didn't pass their review. This is the count in the FBI's file of monthly reports."
- },
- {
-  "place": "ca/oakland",
-  "measure": "police_violent",
-  "category": "",
-  "period": "2023",
-  "kind": "as_filed",
-  "note": "This is far from the years beside it. It is what the FBI printed."
  },
  {
   "place": "ca/oxnard",
@@ -4434,22 +4434,6 @@
  {
   "place": "fl/martin-county",
   "measure": "sheriff_violent",
-  "category": "",
-  "period": "2022",
-  "kind": "partial",
-  "note": "The FBI's yearly tables leave this department out, because it reported late or didn't pass their review. This is the count in the FBI's file of monthly reports."
- },
- {
-  "place": "fl/miami-dade-county",
-  "measure": "county_police_property",
-  "category": "",
-  "period": "2022",
-  "kind": "partial",
-  "note": "The FBI's yearly tables leave this department out, because it reported late or didn't pass their review. This is the count in the FBI's file of monthly reports."
- },
- {
-  "place": "fl/miami-dade-county",
-  "measure": "county_police_violent",
   "category": "",
   "period": "2022",
   "kind": "partial",

@@ -1,11 +1,16 @@
+import contextlib
+import io
+import json
+import os
 import shutil
 import subprocess
+import time
 import unittest
 from datetime import date
 from decimal import Decimal
 from unittest import mock
 
-from engine import check, download, online, privacy, proof, registry, sets, source
+from engine import check, cli, download, online, privacy, proof, registry, report, sets, source
 from engine.tests.sample import PDF, Case, single, total
 
 
@@ -17,6 +22,27 @@ class Numbers(Case):
         result = self.check()
         self.passes(result)
         self.assertEqual({f.rule for f in result.looks}, {"coverage", "budget-label", "unit"})
+
+    def test_a_rate_of_zero_needs_a_word(self):
+        """Washington, Illinois charges 9%, and its row had a flag and a 0. Indiana prints a 0 where there is no tax, and says so."""
+        self.meta["measures"]["approved"].update(record="taxes", basis="levy", unit="percent", label="Sales tax in total", definition="State and city together, up to 10%.")
+        self.row("")[5] = "0"
+        self.assertIn("The rate of id/boise is 0 in FY2027, and nothing says why.", self.says(self.check()))
+        note = {"place": "id/boise", "measure": "approved", "category": "", "period": "FY2027", "kind": "as_filed", "note": "The state's file prints 0."}
+        self.assertNotIn("nothing says why", self.says(self.check(**{"notes.json": [note]})))
+        self.meta["measures"]["approved"]["definition"] = "State and city together. A 0 means that the city has no tax."
+        self.assertNotIn("nothing says why", self.says(self.check()))
+        self.row("")[2] = "Library"        # A part can be nothing.
+
+    def test_the_parts_of_a_city_have_its_name(self):
+        """Missouri's record had Appleton, near the Mississippi, as a part of Appleton City, 400 kilometers away."""
+        part = lambda county, near: {**single(f"In {county} County", near, "FY2027", "5"), "place": "id/boise"}
+        self.proof["checks"] += [part("Ada", "BOISE CITY\nADA COUNTY"), part("Canyon", "BOISE\nCANYON COUNTY")]
+        self.assertIn("id/boise has parts under two names, boise and boise city.", self.says(self.check(), "look"))
+        self.proof["checks"][-2:] = [part("Ada", "Boise"), part("Bonner", "Boise")]
+        self.assertIn("id/boise has a part in Bonner County, which isn't near it.", self.says(self.check(), "look"))
+        self.proof["checks"][-2:] = [part("Ada", "Boise"), part("Canyon", "Boise")]
+        self.assertNotIn("id/boise has ", self.says(self.check(), "look"))
 
     def test_a_true_source_passes_with_nothing_to_say(self):
         result = self.check()
@@ -221,12 +247,65 @@ class Words(Case):
         self.proof["checks"] = [{"place": p, "measure": "rate", "period": y, "doc": "book", "page": 2, "near": p, "as_printed": v} for p, y, v in rows]
         return self.check(name)
 
+    def shares(self, rows, unit="percent", **files):
+        """A record of one share, such as how much of a class graduated, with (place, year, value) or (place, year, value, measure)."""
+        self.meta["measures"] = {"graduation": {"record": "results", "label": "Graduated in four years", "unit": unit, "basis": "count", "definition": "Everybody who started grade nine four years before."},
+                                 "class": {"record": "results", "label": "Students in the class", "unit": "students", "basis": "count", "definition": "Everybody who started grade nine four years before."}}
+        self.rows = [[p, m[0] if m else "graduation", "", "school_year", y, v, "final", "", "book"] for p, y, v, *m in rows]
+        self.proof["totals"] = []
+        return [f for f in self.check(**files).findings if f.rule in ("odd-year", "zero-of-none")]
+
+    def test_a_year_that_stands_alone(self):
+        """Central Valley's schools in Washington: 88.2% graduated, then 5.8%, then 89.9%. The state's file had counted nearly everybody as still in school."""
+        found = self.shares([("id/boise", "2020-21", "88.2"), ("id/boise", "2021-22", "5.8"), ("id/boise", "2022-23", "89.9"),
+                             ("id/meridian", "2020-21", "88.2"), ("id/meridian", "2021-22", "60"), ("id/meridian", "2022-23", "89.9"),
+                             ("id/nampa", "2020-21", "88.2"), ("id/nampa", "2021-22", "80"), ("id/nampa", "2022-23", "89.9")])
+        self.assertEqual([(f.level, f.says) for f in found], [
+            ("fix", "id/boise, total: 5.8% in 2021-22 stands alone. Beside it are 88.2% in 2020-21 and 89.9% in 2022-23."),
+            ("look", "id/meridian, total: 60% in 2021-22 stands alone. Beside it are 88.2% in 2020-21 and 89.9% in 2022-23.")])
+
+    def test_a_first_year_that_stands_alone_until_a_note_says_why(self):
+        """Naches Valley: 4.3% of 2014-15's class, and 89.5% of the next."""
+        rows = [("id/boise", "2014-15", "4.3"), ("id/boise", "2015-16", "89.5"), ("id/boise", "2016-17", "90")]
+        self.assertEqual([(f.level, "4.3% in 2014-15" in f.says) for f in self.shares(rows)], [("fix", True)])
+        note = {"place": "id/boise", "measure": "graduation", "category": "", "period": "2014-15", "kind": "as_filed", "note": "5 of 117 students graduated. The file doesn't say why."}
+        self.assertEqual(self.shares(rows, **{"notes.json": [note]}), [])
+
+    def test_a_zero_of_nobody(self):
+        """Summit Olympus had no class in 2025-26, and the state's file prints 0."""
+        rows = [("id/boise", "2025-26", "0"), ("id/boise", "2025-26", "0", "class"), ("id/meridian", "2025-26", "0"), ("id/meridian", "2025-26", "12", "class")]
+        self.assertEqual([f.says for f in self.shares(rows)], ["id/boise, total: 0% in 2025-26, and the record says that there was nobody to count."])
+
+    def test_a_count_that_stands_alone_is_only_a_question(self):
+        """Okanogan's sheriff in Washington sent six months of 2023."""
+        found = self.shares([("id/boise", "2021-22", "449"), ("id/boise", "2022-23", "184"), ("id/boise", "2023-24", "406"),
+                             ("id/nampa", "2021-22", "44"), ("id/nampa", "2022-23", "18"), ("id/nampa", "2023-24", "40")], unit="students")
+        self.assertEqual([(f.level, f.says) for f in found], [("look", "id/boise, total: 184 in 2022-23 stands alone. Beside it are 449 in 2021-22 and 406 in 2023-24.")])
+
     def test_a_tax_rate_that_jumps(self):
         rows = [("id/boise", "2023", "0.5"), ("id/boise", "2024", "0.9"), ("id/meridian", "2023", "0.5"), ("id/meridian", "2024", "0.6"), ("id/nampa", "2023", "0.05"), ("id/nampa", "2024", "0.02")]
         said = self.says(self.rates(rows), "look")
         self.assertIn("id/boise, total: 0.9% in 2024 is 1.8 times the year before (0.5% in 2023)", said)
         self.assertIn("id/nampa, total: 0.02% in 2024 is 2.5 times smaller than the year before", said)
         self.assertNotIn("id/meridian", said)
+
+    def test_a_proof_is_found_by_its_line(self):
+        """Also one with a fraction in it, and the second of two that print the same number."""
+        self.proof["checks"][0]["as_printed"], self.proof["checks"][1]["as_printed"], self.proof["checks"][2]["as_printed"] = "8\u00bc", "4,711", "4,711"
+        folder = self.write()
+        lines = (folder / "proof.json").read_text(encoding="utf-8").splitlines()
+        found = {w.printed: [] for w in check.check(folder).wants}
+        for w in check.check(folder).wants:
+            found[w.printed].append(lines[w.line - 1].strip().rstrip(","))
+        self.assertEqual(found["8\u00bc"], ['"as_printed": "8\u00bc"'])
+        self.assertEqual(len({w.line for w in check.check(folder).wants if w.printed == "4,711"}), 2)
+
+    def test_the_message_that_stands_alone_goes_first(self):
+        """In the fair test seven of eight messages were about line numbers, and "6 more like this" hid the only one that mattered."""
+        say = lambda n, says: check.Finding("look", "changed", "entries.csv", n, says, "")
+        many = [say(n, f"Line {n} was line {n + 3} before.") for n in range(1, 8)] + [say(9, "2 titles are in somebody's own words.")]
+        self.assertEqual([f.line for f in check.apart(many, 3)], [9, 1, 2])
+        self.assertEqual(len(check.apart(many, 20)), 8)
 
     def test_another_records_missing_file_stops_nobody(self):
         """Florida's check ended because the Census Bureau's large file couldn't be downloaded that minute."""
@@ -263,7 +342,7 @@ class Words(Case):
         for y in range(2021, 2025):
             for part, rate in (("", "0.50"), ("Debt", "0.30"), ("Operations", "0.20")):
                 self.rows.append(["id/boise", "rate", part, "tax_year", str(y), rate, "final", "", "book"])
-                self.proof["checks"].append(single(part, "Boise", str(y), rate, place="id/boise", measure="rate"))
+                self.proof["checks"].append(single(part, f"Boise {part or 'total'} {y}", str(y), rate, place="id/boise", measure="rate"))
         self.rows[-1][5] = self.proof["checks"][-1]["as_printed"] = "0.1999"
         self.assertNotIn("parts add up", self.says(self.check("id/boise/taxes"), "look"))
         self.rows.pop()
@@ -636,6 +715,182 @@ class Published(Case):
         self.assertEqual([c["reason"] for c in result.changes if "key" in c], ["A digit was wrong."] * 2)
         lines[0][5] = "7"
         self.refused(self.change(**{"corrections.csv": [source.CORRECTION_FIELDS, *lines]}), "The published one is 20164159")
+
+    def test_a_number_that_may_be_one_persons_pay_is_not_repeated(self):
+        self.rows.remove(self.row("Police"))
+        line = lambda now: ["id/boise", "approved", "Police", "fiscal_year", "FY2027", "hidden", now, "book", "page 2", "The report counts one employee.", "2026-12-24"]
+        self.refused(self.check(**{"corrections.csv": [source.CORRECTION_FIELDS, line("")]}), "This correction says the number was hidden")       # Only pay is hidden.
+        self.meta["measures"]["approved"]["paid_to"] = "Page 2 counts them."
+        result = self.check(**{"corrections.csv": [source.CORRECTION_FIELDS, line("")]})
+        self.assertIn("A published number was taken out, and the correction doesn't show it", " ".join(f.says for f in result.findings if f.level == "look"))
+        self.assertFalse([f for f in result.fixes if f.rule == "correction" or "without a correction" in f.says])
+        self.assertEqual([c["was"] for c in result.changes if "key" in c], ["hidden"])
+        self.assertIn("hidden -> gone", report._change(result.changes[0], lambda measure: "usd"))
+        self.refused(self.check(**{"corrections.csv": [source.CORRECTION_FIELDS, line("5")]}), "This correction says the number is now 5")
+
+    def test_a_corrected_number_in_a_national_record(self):
+        """EPA's count for Alaska went from 407 water systems to 408. The check keeps no national numbers, and it has to find this one."""
+        says = lambda now: self.says(self.check("us/services", **{"corrections.csv": [source.CORRECTION_FIELDS, ["id/boise", "approved", "Library", "fiscal_year", "FY2027", "1", now, "book", "page 2", "One was missing.", "2026-12-24"]]}), "fix")
+        self.assertNotIn("This correction says", says("20164159"))
+        self.assertIn("This correction says the number is now 7, and figures.csv says 20164159.", says("7"))
+    def kind(self, count, *lines, **row):
+        """One line for a whole kind of mistake: the Library's number is the example, and the total changed for the same reason."""
+        line = {**dict(zip(source.CORRECTION_FIELDS, ("id/boise", "approved", "Library", "fiscal_year", "FY2027", "20164159", "20164150", "book", "page 2", "A digit was wrong.", "2026-12-24"))), "count": count, **row}
+        return {"corrections.csv": [source.CORRECTIONS, [line[f] for f in source.CORRECTIONS], *([*one, ""] for one in lines)]}
+
+    def test_one_line_can_stand_for_a_whole_kind(self):
+        result = self.change(**self.kind("2"))
+        self.passes(result)
+        self.assertEqual(sorted(c["reason"] for c in result.changes if "key" in c), ["A digit was wrong."] * 2)
+        self.assertIn("One line stands for 2 published numbers that change", " ".join(f.says for f in result.findings if f.level == "look"))
+
+    def test_its_count_and_its_example_have_to_be_right(self):
+        self.refused(self.change(**self.kind("5")), "This line stands for 5 numbers, and 2 change here that no other line names")
+        self.refused(self.change(**self.kind("2", now="7")), "This correction says the number is now 7")
+        self.refused(self.change(**self.kind("1")), "it has to be 2 or more")
+        self.refused(self.change(**self.kind("2", period="", category="")), "has to name one of them")
+        self.refused(self.change(**self.kind("2", measure="other")), "A published number changed without a correction")
+
+    def test_a_line_that_is_on_main_already_speaks_only_for_what_it_came_with(self):
+        self.write(**self.kind("2"))
+        for args in (["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "y"]):
+            subprocess.run(["git", "-C", str(self.home), *args], check=True, capture_output=True)
+        self.forget()
+        self.refused(self.change(**self.kind("2")), "A published number changed without a correction")
+
+    def test_a_line_about_other_numbers_covers_none(self):
+        """One for numbers that are gone doesn't hide a changed one, and one for changed numbers doesn't hide a gone one."""
+        gone = dict(place="id", category="", period="", was="", now="", reason="They were missing.")
+        self.refused(self.change(**self.kind("2", **gone)), "A published number changed without a correction")
+        self.rows.remove(self.row("Police"))
+        self.refused(self.change(**self.kind("2")), "is now gone")
+        self.assertIn("Only pay is hidden", " ".join(f.says for f in self.change(**self.kind("2", **{**gone, "was": "hidden"})).fixes))
+
+    def test_a_line_for_nothing_is_refused_and_one_that_replaces_others_is_not(self):
+        self.refused(self.check(**self.kind("2")), "This line stands for 2 numbers, and 0 change here")
+        lines = [["id/boise", "approved", c, "fiscal_year", "FY2027", was, now, "book", "page 2", "A digit was wrong.", "2026-12-24"]
+                 for c, was, now in (("Library", "20164158", "20164159"), ("", "98204970", "98204971"))]
+        self.write(**{"corrections.csv": [source.CORRECTION_FIELDS, *lines]})
+        for args in (["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "y"]):
+            subprocess.run(["git", "-C", str(self.home), *args], check=True, capture_output=True)
+        self.forget()
+        one = self.check(**self.kind("2", was="20164158", now="20164159"))
+        self.assertFalse([f.says for f in one.fixes if f.rule in ("correction", "changed")])
+
+    def test_numbers_that_are_gone_need_no_example_and_pay_has_none(self):
+        self.rows.remove(self.row("Police"))
+        none = dict(place="id", category="", period="", was="", now="", reason="They were missing, and not zero.")
+        self.refused(self.check(**self.kind("2", **none)), "This line stands for 2 numbers, and 1 change here")
+        self.rows.remove(self.row("Library"))
+        self.assertFalse([f for f in self.check(**self.kind("2", **none)).fixes if f.rule in ("correction", "changed")])
+        self.meta["measures"]["approved"]["paid_to"] = "Page 2 counts them."
+        self.assertFalse([f for f in self.check(**self.kind("2", **{**none, "place": "id/boise", "was": "hidden"})).fixes if f.rule in ("correction", "changed")])
+        self.refused(self.check(**self.kind("2", **{**none, "place": "id/boise", "was": "hidden", "period": "FY2027"})), "This line would say whose pay it was")
+
+    def git(self, *args, **env):
+        return subprocess.run(["git", "-C", str(self.home), "-c", "user.name=t", "-c", "user.email=t@example.com", *args], check=True, capture_output=True, text=True, env={**os.environ, **env}).stdout.strip()
+
+    def civic(self, *args):
+        """./civic check, as a person runs it: (its exit code, what it says)."""
+        out = io.StringIO()
+        self.forget()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["check", *args])
+        return code, out.getvalue()
+
+    def test_a_check_that_cannot_see_main_says_so(self):
+        """Without main a changed number looks like a first one. It said "Nothing to fix" then."""
+        self.change()
+        self.assertEqual(self.civic("id/boise/budget")[0], 1)
+        away = lambda name: (self.home / ".git" / name).rename(self.home / f"away-{name.replace('/', '-')}")
+        back = lambda name: (self.home / f"away-{name.replace('/', '-')}").rename(self.home / ".git" / name)
+
+        def borrowed():
+            away("objects")
+            (self.home / ".git/objects/info").mkdir(parents=True)
+            (self.home / ".git/objects/info/alternates").write_text(str(self.home / "a folder that is gone"))
+
+        def returned():
+            shutil.rmtree(self.home / ".git/objects")
+            back("objects")
+        for before, after, why, do in ((lambda: self.git("branch", "-m", "work"), lambda: self.git("branch", "-m", "main"), "This copy has no main to compare with.", "git fetch origin"),
+                                       (borrowed, returned, "This copy borrows Git's files from another folder", "git clone"),
+                                       (lambda: away("HEAD"), lambda: back("HEAD"), "There is no Git history here that it can read.", "git clone")):
+            before()
+            for args in (["id/boise/budget"], [], ["--json", "id/boise/budget"]):
+                code, said = self.civic(*args)
+                self.assertEqual(code, 1, (why, args))
+                self.assertIn("This check can't see what is published", said)
+                self.assertIn(why, said)
+                self.assertIn(do, said)
+                self.assertNotIn("othing to fix", said)
+                self.assertNotIn("Next:", said)
+            self.assertFalse(json.loads(said)["ok"])
+            if before is borrowed:              # The same words when it was told what to compare with. That isn't the mistake here.
+                with mock.patch.dict(os.environ, CIVIC_BASE="refs/heads/main"):
+                    self.assertIn("Git can't read refs/heads/main. This copy borrows", self.civic("id/boise/budget")[1])
+            after()
+        with mock.patch.dict(os.environ, CIVIC_BASE="refs/nothing"):              # It never takes something else in its place.
+            self.assertIn("CIVIC_BASE is set to 'refs/nothing'", self.civic("id/boise/budget")[1])
+        self.assertIn("A published number changed without a correction", self.civic("id/boise/budget")[1])
+
+    def test_a_published_file_that_cannot_be_read_is_not_a_missing_one(self):
+        (self.folder / "corrections.csv").write_text(",".join(source.CORRECTION_FIELDS) + "\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "y")
+        for name in ("figures.csv", "corrections.csv", "proof.json"):
+            with self.subTest(name=name):
+                blob = self.git("rev-parse", f"HEAD:places/id/boise/budget/{name}")
+                file = self.home / ".git/objects" / blob[:2] / blob[2:]
+                file.rename(self.home / "away")
+                self.forget()
+                self.refused(self.change(), "Git can't read what is published here")              # One that is exactly as main has it isn't compared, so nothing is missing.
+                file.parent.mkdir(exist_ok=True)
+                (self.home / "away").rename(file)
+
+    def test_on_github_nothing_stands_in_for_main(self):
+        """A copy one commit deep would be compared with itself. At home that is how https://civic.sh/start begins, and only what was committed since then is new."""
+        self.change()
+        first = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", "--detach")
+        self.git("branch", "-D", "main")
+        self.git("update-ref", "refs/remotes/origin/main", self.git("commit-tree", "-m", "Another main", "HEAD^{tree}"))
+        self.git("add", ".")
+        self.git("commit", "-qm", "My work")
+        self.forget()
+        self.assertEqual(check.base(), first)
+        self.refused(self.change(), "A published number changed without a correction")
+        with mock.patch.dict(os.environ, GITHUB_ACTIONS="true"):
+            code, said = self.civic("id/boise/budget")
+        self.assertEqual(code, 1)
+        self.assertIn("Git can't compare this work with origin/main", said)
+
+    def test_an_old_main_is_a_hint_and_no_error(self):
+        day = 86400
+        dated = lambda days: {f"GIT_{who}_DATE": f"{int(time.time() - days * day)} +0000" for who in ("AUTHOR", "COMMITTER")}
+        old = self.git("commit-tree", "-m", "Old", "HEAD^{tree}", **dated(5))
+        self.git("update-ref", "refs/heads/main", old)
+        self.git("update-ref", "refs/remotes/origin/main", old)
+
+        def asked(days):
+            for file in (self.home / ".git").rglob("*"):
+                if file.name in ("FETCH_HEAD", "packed-refs", "main"):
+                    os.utime(file, (time.time() - days * day,) * 2)
+        asked(5)
+        code, said = self.civic("id/boise/budget")
+        when = time.gmtime(time.time() - 5 * day)
+        self.assertEqual(code, 0)
+        self.assertIn("Nothing to fix.", said)
+        self.assertIn(f"Your copy of main is from {time.strftime('%B', when)} {when.tm_mday}.", said)
+        self.assertIn("Run: git fetch origin", said)
+        self.assertIn("Your copy of main is from", json.loads(self.civic("--json", "id/boise/budget")[1])["main"])
+        self.assertNotIn("Your copy of main", self.civic()[1])              # Only who works on one record hears it.
+        # Git asked an hour ago, and nothing newer came. So this is the newest one.
+        asked(0)
+        self.assertNotIn("Your copy of main", self.civic("id/boise/budget")[1])
+        # This computer knows a newer one, from a record that was taken with ./civic next.
+        self.git("update-ref", "refs/civic/main", self.git("commit-tree", "-m", "New", "-p", old, "HEAD^{tree}", **dated(1)))
+        self.assertIn("Your copy of main is from", self.civic("id/boise/budget")[1])
 
     def test_a_published_item_that_changes_or_goes(self):
         row = ["vote-1", "id/boise", "laws", "2026-12-15", "", "The council approved a bus contract", "", "done", "https://www.cityofboise.org/a", "book", "row 3"]

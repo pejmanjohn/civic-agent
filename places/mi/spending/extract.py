@@ -15,6 +15,8 @@ from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# How many people the pay is for: police, fire, both in one department, and everybody else.
+STAFF = ("T5R28C1", "T5R29C1", "T5R30C1", "T5R31C1")
 FIELDS = ["place", "measure", "category", "period_type", "period", "value", "status", "through", "doc"]
 
 
@@ -44,7 +46,7 @@ def download(url, path):
 
 def main():
     proof = json.loads((HERE / "proof.json").read_text(encoding="utf-8"))
-    rows = {}
+    rows, staff, codes = {}, {}, {}
     with tempfile.TemporaryDirectory() as folder:
         for n, doc in enumerate(proof["documents"]):
             if n:
@@ -59,6 +61,9 @@ def main():
                         wanted[code] = (measure, category, spec["places"])
             with open(path, encoding="utf-8-sig", newline="") as stream:
                 for row in csv.DictReader(stream):
+                    if row["FIELD_NAME"] in STAFF:
+                        who = (row["MUNICODE"], f"FY{row['FY']}")
+                        staff[who] = staff.get(who, 0) + (number(row["FIELD_DATA"]) or 0)
                     if row["FIELD_NAME"] not in wanted:
                         continue
                     measure, category, places = wanted[row["FIELD_NAME"]]
@@ -71,8 +76,10 @@ def main():
                     if key in rows:
                         raise SystemExit(f"Two rows for {key}")
                     rows[key] = (value, through, doc["id"])
+                    codes[key[0]] = row["MUNICODE"]
 
     drop_stand_ins(rows)
+    drop_the_pay_of_one(rows, {(place, period): staff.get((code, period), 0) for place, code in codes.items() for period in {k[3] for k in rows}})
     text = io.StringIO()
     out = csv.writer(text, lineterminator="\n")
     out.writerow(FIELDS)
@@ -97,6 +104,14 @@ def drop_stand_ins(rows):
             del rows[place, measure, category, period]
 
 
+def drop_the_pay_of_one(rows, staff):
+    """A pay total for one employee is what that person earns. We don't show a private person's pay, and can't tell whether the count is wrong."""
+    for place, measure, category, period in sorted(rows):
+        if measure == "wages" and rows[place, measure, category, period][0] and 0 < staff.get((place, period), 0) <= 1:
+            print("left out, one employee:", place, period)
+            del rows[place, measure, category, period]
+
+
 def write_notes(rows):
     """Numbers that look wrong or odd, and are what was filed."""
     notes = []
@@ -104,6 +119,11 @@ def write_notes(rows):
     def note(place, measure, period, says):
         notes.append({"place": place, "measure": measure, "category": "", "period": period, "kind": "as_filed", "note": says})
 
+    # The Census Bureau's count for the same year is more than twice these, or less than half. See registry/pairs.json.
+    detroit = "Police $175 million and fire $389 million in 2024, as filed. In 2025: police $418 million, fire $162 million. For 2024 the Census Bureau counts $374 million for police and $154 million for fire."
+    note("mi/detroit", "fire", "FY2024", detroit)
+    note("mi/detroit", "police", "FY2024", detroit)
+    note("mi/flint", "police", "FY2024", "The Census Bureau's own estimate for the same year is $41.8 million. This report has $34.3 million of pay for everybody who works for the city.")
     names = {"spending": "Spending", "revenue": "Money taken in", "wages": "Wages"}
     for (place, measure, category, period), (value, _, _) in sorted(rows.items()):
         joint = rows.get((place, "police_fire_joint", "", period))

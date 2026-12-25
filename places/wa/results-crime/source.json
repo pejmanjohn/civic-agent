@@ -6,7 +6,7 @@
     "https://www.waspc.org/assets/CJIS/1982ciw.pdf",
     "https://www.waspc.org/assets/CJIS/1983ciw.pdf"
   ],
-  "leaves_out": "Unreported crime and absent returns. No apportionment to contract cities. A partial agency return covers fewer or unknown months within the stated calendar year. December marks the annual cutoff, not the last month reported. County and state totals can include these. Never splice systems.",
+  "leaves_out": "Unreported crime and absent returns. No apportionment to contract cities. Partial means fewer or unknown months of the year. A county's total is partial when what a department didn't send would add 2% or more to it, by its other years, and the note names the department. State totals can include partial returns. Never splice systems.",
   "publisher": "Washington Association of Sheriffs and Police Chiefs and Washington Office of Financial Management",
   "reports": {
     "2012": {

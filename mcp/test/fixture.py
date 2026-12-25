@@ -71,7 +71,9 @@ for key, date, until, title, text, status in (
 for key in ("total", "total_all_county"):
     db.execute("INSERT INTO measures VALUES (?,?,'levy','percent','Test rate.','wa/taxes-sales-rates')", ("wa/taxes-sales-rates/" + key, "Sales tax in total"))
 for gov, measure, category, period, rate in (("wa/spokane", "total", "", "2020-Q1", 9.1), ("wa/spokane", "total", "", "2099-Q1", 9.3), ("wa/king-county", "total_all_county", "", "2020-Q1", 10.2),
-                                             ("wa/tacoma", "total", "In Pierce County", "2020-Q1", 10.3), ("wa/tacoma", "total", "In King County", "2020-Q1", 10.1)):
+                                             ("wa/tacoma", "total", "In Pierce County", "2020-Q1", 10.3), ("wa/tacoma", "total", "In King County", "2020-Q1", 10.1),
+                                             ("wa/spokane-county", "total", "In the transit area", "2020-Q1", 8.9), ("wa/spokane-county", "total", "In the transit area", "2099-Q1", 9.0),
+                                             ("wa/spokane-county", "total", "Outside the transit area", "2020-Q1", 8.1)):
     db.execute("INSERT INTO figures VALUES (?,?,?,'quarter',?,?,'final','')", (gov, "wa/taxes-sales-rates/" + measure, category, period, rate))
 
 
@@ -237,6 +239,20 @@ for place, category, size in [("nc/wake-county", 6, 160000), ("nc/buncombe-count
 # A clean health record at a system that missed 27 tests, and a county where two systems broke a rule and five missed a test.
 made += [(ids["id/grangeville"], 12, 1, 12, 0, 50), (ids["id/grangeville"], 13, 1, 12, 27, 50)]
 made += [(ids["id/ada-county"], key, 1, 12, n, 50) for key, n in [(14, 37), (15, 2), (16, 5)]]
+# Only the EPA's map gives these two a system. Post Falls is large and mostly in its area, so the record says what the system did.
+# Orofino's system has another name, and the EPA's list of cities served names it. The Navajo Nation has two systems.
+db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(?,?,13,'results',?,'count',?)", [
+    (60, "us/results-drinking-water/may_serve", "People served by a system that may serve this place", "people"),
+    (61, "us/results-drinking-water/may_serve_violations", "Health violations at a system that may serve this place", "count"),
+    (62, "us/results-drinking-water/may_serve_open", "Health violations still open at a system that may serve this place", "count"),
+    (63, "us/results-drinking-water/may_serve_missed", "Missed or late tests at a system that may serve this place", "count"),
+    (64, "us/results-drinking-water/people_served", "People served by the water system", "people")])
+db.executemany("INSERT INTO categories VALUES(?,?)", [(60, "Upper Valley Water District (ID9000001)"), (61, "Lower Valley Water (ID9000002)")])
+made += [(ids["id/post-falls"], key, 60, 12, n, 50) for key, n in [(60, 61000), (61, 3), (62, 1), (63, 2)]]
+made += [(ids["id/kellogg"], 60, 61, 12, 4100, 50)]
+made += [(ids["id/orofino"], 12, 1, 12, 1, 50), (ids["id/orofino"], 13, 1, 12, 0, 50), (ids["id/orofino"], 64, 1, 12, 3300, 50)]
+made += [(ids["tribes/navajo-nation"], key, 1, 12, n, 50) for key, n in [(14, 2), (15, 1), (16, 1)]]
+db.execute("INSERT INTO notes VALUES(?,64,'','2026-09','context','Its name doesn''t say so, but EPA lists this place among those the system serves.')", (ids["id/orofino"],))
 # Homeowners' bills. The survey stops counting at $10,000, so one county has no number and still comes first.
 for p in places:
     if p.active and p.kind == "county" and p.state == "mi":
@@ -258,13 +274,28 @@ db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUE
                [(30, "us/services-government-jobs/payroll", "March payroll", "usd"), (31, "us/services-government-jobs/employees", "Employees", "people"),
                 (32, "us/services-government-jobs/full_time", "Full-time", "people"), (33, "us/services-government-jobs/fte", "Full-time jobs", "fte")])
 db.execute("INSERT INTO periods VALUES(30,'month','2022-03')")
+db.execute("INSERT INTO periods VALUES(31,'month','2025-03')")
 spent = {row[0]: row[4] for row in made if row[1:4] == (3, 2, 7)}
 made += [(ids[place], 30, 2, 30, round(spent[ids[place]] / months), 50) for place, months in (("ky/louisville", 8), ("ky/lexington", 20))]
+# One person is Marfa's police, so the database has no pay for it, and none for its parks, because the rest would tell. Anna's is
+# from before the rule (src/alone.ts).
+db.execute("INSERT INTO categories VALUES(31,'Parks and libraries')")
+made += [(ids["tx/marfa"], 31, 1, 30, 14, 50), (ids["tx/marfa"], 30, 1, 30, 41300, 50), (ids["tx/marfa"], 31, 2, 30, 1, 50), (ids["tx/marfa"], 31, 31, 30, 3, 50),
+         (ids["tx/anna"], 31, 1, 30, 1, 50), (ids["tx/anna"], 30, 1, 30, 4321, 50), (ids["tx/anna"], 31, 2, 30, 1, 50), (ids["tx/anna"], 30, 2, 30, 4321, 50),
+         (ids["tx/anna"], 31, 2, 31, 3, 50), (ids["tx/anna"], 30, 2, 31, 12700, 50)]
 # Owensboro paid more in interest than it still owed. Portland's schools in Oregon did, in the real file. In Bowling Green it fits.
 db.execute("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(40,'us/spending-governments/debt',4,'taxes','Debt at year end','filed_actual','usd')")
 db.execute("INSERT INTO categories VALUES(40,'Interest on debt')")
 made += [(ids["ky/owensboro"], 40, 1, 7, 2_000_000, 51), (ids["ky/owensboro"], 3, 40, 7, 3_000_000, 51),
          (ids["ky/bowling-green"], 40, 1, 7, 90_000_000, 51), (ids["ky/bowling-green"], 3, 40, 7, 3_000_000, 51)]
+# The file of 2022 has only part of what Boone, North Carolina spent, and Hereford, Texas has its debt from the state's own list.
+db.execute("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(41,'us/spending-governments/not_whole',4,'spending','Spending in a year that doesn''t look whole','filed_actual','usd')")
+db.execute("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(42,'us/spending-governments/revenue',4,'taxes','Money in','filed_actual','usd')")
+db.executemany("INSERT INTO categories VALUES(?,?)", [(41, "Spent, probably only a part"), (42, "Taken in"), (43, "Property tax"), (44, "Fire")])
+made = [row for row in made if not (row[0] == ids["nc/boone"] and row[1] in (3, 8) and row[3] == 7)]
+db.execute("INSERT INTO editions VALUES(53,'final','2017-06-30','report')")
+made += [(ids["nc/boone"], 41, 41, 7, 5_832_000, 51), (ids["nc/boone"], 41, 42, 7, 7_888_000, 51), (ids["nc/boone"], 3, 1, 6, 24_552_000, 53)]
+made += [(ids["tx/hereford"], 40, 1, 7, 923_000_000, 51), (ids["tx/hereford"], 42, 1, 7, 30_000_000, 51), (ids["tx/hereford"], 42, 43, 7, 2_600_000, 51), (ids["tx/hereford"], 3, 44, 7, 1_400_000, 51)]
 # Brunswick, Maine has more people on its voter list than residents, and Topsham doesn't.
 made += [(ids["me/brunswick-town"], 10, 1, 11, 23376, 50), (ids["me/brunswick-town"], 11, 1, 11, 18807, 50), (ids["me/topsham-town"], 10, 1, 11, 7000, 50)]
 db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", made)
@@ -272,6 +303,13 @@ for category in ("", "Police"):
     db.execute("INSERT INTO notes VALUES(?,3,?,'FY2022','series_break','From 2022 the Census Bureau counts payments into its own pension fund as spending.')", (ids["us"], category))
 db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','partial','Only about the total for the country.')", (ids["us"],))
 db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','likely_error','Probably too high. The city''s own audit says less.')", (ids["wi/appleton"],))
+# This country is made up and small. Saying so here lets the loader take one row where a real build needs
+# thousands (src/needs.ts), and keeps the publisher from ever publishing it.
+db.execute("CREATE TABLE test_country(why TEXT)")
+db.execute("INSERT INTO test_country VALUES('Made by mcp/test/fixture.py. Never published.')")
+# The server needs notes of these two kinds to be there at all (src/needs.ts). A year that no test asks about.
+db.execute("INSERT INTO notes VALUES(?,3,'','FY1999','jumps','The total of this year is far from the years beside it.')", (ids["nd/fargo"],))
+db.execute("INSERT INTO notes VALUES(?,3,'Police','FY1999','contradicts','The city''s own report has another number.')", (ids["nd/fargo"],))
 # Tulsa's number is a mistake in the source, so nobody is set beside it.
 db.execute("INSERT INTO notes VALUES(?,3,'Police','FY2022','likely_error','A misplaced decimal.')", (ids["ok/tulsa"],))
 contradict.write(db)
@@ -321,6 +359,9 @@ db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/marfa"], json.dumps([dict(
     id="visits", record="services", question="How many visits were reported?", say="The test office estimated 100 visits in 2024.",
     through="2024-12-31", short="100", label="visits in 2024", source="us/services", by="Test office", url="https://example.org"
 )])))
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/hereford"], json.dumps([dict(id="debt", record="taxes", question="What does the city owe?",
+    say="Hereford owed $2.8 million in bonds and similar long-term debt at the end of August 2025, or $188 for each resident, by the state's own count.", short="$2.8 million",
+    label="owed at the end of August 2025", source="tx/taxes-debt", by="Texas Bond Review Board", url="https://example.org", through="2025-08-31")])))
 db.execute("INSERT INTO facts VALUES(?,?)", (ids["ny/kings-county"], json.dumps([dict(
     id="run-by", record="about", question="Who runs things here?", say="New York City does, for all five of its counties.", through="2024-06-30", short="New York City",
     label="runs the government here", source="us/spending-governments", by="Census Bureau", url="https://example.org")])))

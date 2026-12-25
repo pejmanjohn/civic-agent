@@ -84,7 +84,8 @@ export const reach = (id: string) => rows<{ n: number }>('SELECT count(DISTINCT 
 /** A value as a reader says it. */
 export function said(value: number, unit: string): string {
   const v = Math.abs(value), sign = value < 0 ? '-' : '';
-  if (unit === 'percent') return `${sign}${v < 10 ? Number(v.toPrecision(3)) : v.toFixed(1)}%`;
+  /* A sales tax of 7.975% is that, and not 7.97%. */
+  if (unit === 'percent') return `${sign}${v < 10 ? Number(v.toFixed(3)) : Number(v.toFixed(3)) === Number(v.toFixed(1)) ? v.toFixed(1) : Number(v.toFixed(v < 25 ? 3 : 1))}%`;
   if (!unit.startsWith('usd')) return sign + num(v);
   if (unit !== 'usd') return `${sign}$${v.toFixed(2)}`;
   if (v >= 999_500_000) return `${sign}$${(v / 1e9).toFixed(1)} billion`;

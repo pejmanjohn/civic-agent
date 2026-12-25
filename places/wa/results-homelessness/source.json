@@ -24,7 +24,7 @@
     "homeless_pit": {
       "basis": "context",
       "definition": "January point-in-time count. Sheltered includes emergency shelter, transitional housing and safe havens. Unsheltered means a place not meant for habitation. Outreach misses people.",
-      "label": "People counted on one night",
+      "label": "People without a home, counted on one night",
       "unit": "people",
       "record": "results",
       "topic": "homelessness",

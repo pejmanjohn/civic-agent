@@ -53,6 +53,12 @@ class Links(World):
     def sent(self, number, user=OCTO, place="id/boise", record="budget", link=OWN, box=YES, **more):
         return self.hub.filled(number, user, Place=place, Record=record, Link=link, Your_name=box, **more)
 
+    def front(self, url, hosts, words="City Council. Agendas and minutes. City Clerk. Utility billing. Public works. Permits."):
+        """The front page of a town, as registry/websites.py reads it. `words` are what else stands on it."""
+        name = next((n for n in ("Marfa, Texas", "Nampa, Idaho") if n[:5].lower() in url), "Boise, Idaho")
+        page = f"<title>City of {name}</title><h1>{name}</h1><p>{words}</p>".encode()
+        return {**websites.reads(dict(url=url, body=page)), "state": websites.OPENS, "safe": True, "url": url, "links": hosts}
+
     def look(self, times=1):
         """The writer comes by, as often as it does while something is going on."""
         for _ in range(times):
@@ -70,7 +76,7 @@ class Links(World):
         """One run of addresses.yml, both jobs. `homes` is what each place's own front page links to, or the state that a visit ends in."""
         def look(site):
             said = homes[check._host(site)]
-            return {"state": said, "url": site} if type(said) is str else {"state": websites.OPENS, "safe": True, "url": "https://" + check._host(site) + "/", "links": [check._host(u) for u in said]}
+            return {"state": said, "url": site} if type(said) is str else self.front("https://" + check._host(site) + "/", [check._host(u) for u in said])
         pages, out, opened = self.home / "pages.json", self.home / "addresses.json", []
         for old in (pages, out):
             old.unlink(missing_ok=True)
@@ -188,7 +194,7 @@ class Links(World):
 
     def test_whose_word_counts(self):
         boise = registry.place("id/boise")
-        page = lambda **more: {"state": websites.OPENS, "safe": True, "url": "https://www.cityofboise.org/", "links": ["boise.example", "news.example", "facebook.com"], **more}
+        page = lambda words=None, **more: {**self.front("https://www.cityofboise.org/", ["boise.example", "news.example", "facebook.com"], *filter(None, [words])), **more}
         def speaks(link, site="http://www.cityofboise.org/", exact=(), **more):
             with mock.patch.object(websites, "look", lambda url: page(**more)), mock.patch.object(renew, "links", lambda url, into: [(u, "") for u in exact]):
                 return linked.speaks(site, link, boise)
@@ -197,6 +203,7 @@ class Links(World):
         self.assertEqual(speaks("https://news.example/a/", exact=["https://www.news.example/a"]), "linked")
         self.assertEqual(speaks("https://facebook.com/boise", exact=["https://facebook.com/boise"]), "not-linked")              # Anybody can have a page there.
         self.assertEqual(speaks("https://boise.example/x", url="https://buy-this-name.example/"), "not-linked")              # The town's name was sold.
+        self.assertEqual(speaks("https://boise.example/x", words="Fashion and lifestyle. " * 80), "not-linked")              # Sold, and the new owner kept the name.
         moved = dict(site="http://www.boise.k12.id.us/", url="https://www.busdk12.example/")              # Its old name is a school district's for sure, so its word counts, and so does the new website.
         self.assertEqual([speaks(link, **moved) for link in ("https://busdk12.example/budget", "https://docs.busdk12.example/x", "https://boise.example/x", "https://other.example/x")], ["linked", "linked", "linked", "not-linked"])
         self.assertEqual(speaks("https://boise.example/x", url="https://www.boise.gov/"), "linked")

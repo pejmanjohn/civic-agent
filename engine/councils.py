@@ -59,6 +59,16 @@ def fills(place_id: str, record: str) -> bool:
     return record in ADAPTERS.get((adapter(place_id) or {}).get("system"), ())
 
 
+ROLL = ("members.csv", "votes.csv")
+
+
+def has_a_roll(source_id: str) -> bool:
+    """May this record have a list of members and their votes? Only a council's own votes, where the city's system can be asked for the same names. Anywhere else such a list
+    would only say that somebody holds an office, and the check for private names would believe it."""
+    place_id, _, record = source_id.rpartition("/")
+    return record == "laws" and fills(place_id, "laws")
+
+
 EASIEST = ("meetings", "officials", "laws")      # A calendar asks nothing of its reader. Votes need somebody to read their titles.
 
 
@@ -135,7 +145,7 @@ def update(place_id: str, today: date, records=(), whole: bool = False, pause: f
         first = whole or not set(records) <= set(lit(place_id))
         since = today - timedelta(council.BACK if first else council.AGAIN)
         read = legistar.read(system["client"], ids, today, since, (lambda *_: False) if first else council.fresh(place), council.AHEAD, pause, seats=set(records) == {"officials"})
-        found = council.rows(place, read, body, system["page"], today, int(system["seats"] or 0))
+        found = council.rows(place, read, body, system["page"], today, int(system["seats"] or 0), ours="laws" not in records or "laws" in lit(place_id))
         changed = council.write(place, system, body, read, found, today, records)
         return Day(place_id, changed, "", read.asked, dict(found.left_out), {r: len(getattr(found, r)) for r in (*council.RECORDS, "votes")})
     except council.Stopped as error:
@@ -240,7 +250,7 @@ def reread(folder, today: date, was: dict[str, dict], was_votes: set[tuple], mos
     # Who votes there, by our own record. A split vote is always asked for by itself, and so is anything that differs.
     people = {int(m) for f in (folder.parent / "laws", folder) for v in council.load(f, "members.csv", ("member",)) if (m := v["member"]).isdigit()}
     read = legistar.read(system["client"], ids, today, since, lambda m, _: str(m) not in chosen, council.AHEAD, pause, only, seats=record == "officials", people=people, sure={_item(v[0]) for v in votes})
-    look = lambda: council.rows(place, read, body, system["page"], today, int(system["seats"] or 0))
+    look = lambda: council.rows(place, read, body, system["page"], today, int(system["seats"] or 0), ours=bool(was))
     differ = lambda: _differ(ask, {r["id"]: r for r in getattr(found, record)}, today, record != "laws", {f"meeting-{m.id}" for m in read.meetings if m.held})
     found = look()
     if read.by_member and (doubt := {n for w in differ() if (n := _item(id := w.partition(":")[0]) or id)} | {_item(v["entry"]) for v in found.votes} & read.by_member):

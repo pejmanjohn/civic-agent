@@ -7,6 +7,7 @@ from pathlib import Path
 
 from engine import answers as A
 from engine.story import read_story
+from engine.tests import built
 
 
 def money(value):
@@ -151,6 +152,7 @@ class StoryTest(unittest.TestCase):
         self.rejects("Picture: is the number", "Picture: 2", "Picture: 12")
         self.rejects("Start with one line each", "Teaser: From {high} to {short} short.\n", "Teasing: x\n")
 
+    @built.small("wa", *(f"wa/{name}" for name in ("about-income-and-inflation", "budget-outlook", "spending-agencies", "spending-care", "spending-schools", "spending-state", "spending-state-history")))
     def test_the_rules_of_the_page_reach_its_story(self):
         """A real page is built with one line of its story changed."""
         real, db = A.ANSWERS / "why-washington-has-a-deficit", A.Database()

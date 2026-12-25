@@ -9,6 +9,7 @@ import { answerParts } from "./answers.mjs";
 import { indexNames } from "./names.mjs";
 import { assign, numbered, numbersOf, pointing, unknown } from "./numbers.mjs";
 import { apply, literal, local, plan, seal } from "./sync.mjs";
+import { needs } from "../src/needs.ts";
 
 const mode = process.argv[2];
 const target = process.argv[3];
@@ -45,7 +46,9 @@ const snapshot =
       );
 if (code === "wa" && snapshot.label !== "Name withheld (may be a person)")
   throw new Error("Privacy label changed. Check the Worker before loading.");
-const excluded = national ? ["cards", "coverage", "links"] : [];
+// `test_country` is how the made-up country of the tests says that it is one. It is read here and goes nowhere.
+const excluded = national ? ["cards", "coverage", "links", "test_country"] : [];
+const madeUp = national && !!db.prepare("SELECT 1 FROM sqlite_schema WHERE name='test_country'").get();
 const filters = national
   ? {
       sources: " WHERE id LIKE 'us/%'",
@@ -308,7 +311,17 @@ function verify(out) {
   };
   for (const [table, count] of Object.entries(counts))
     same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
-  if (national) return same("SELECT count(*) n FROM figures", counts.observations, "National figures view is incomplete.");
+  if (national) {
+    for (const [what, rows, atLeast] of needs) {
+      const has = value(`SELECT count(*) n FROM ${rows}`),
+        floor = madeUp ? 1 : atLeast;
+      if (has < floor)
+        throw new Error(
+          `Nothing was written, because the national data has ${has.toLocaleString("en-US")} ${what} and the server needs at least ${floor.toLocaleString("en-US")}, or it would go on without them and say nothing: mcp/src/needs.ts says what it needs.`,
+        );
+    }
+    return same("SELECT count(*) n FROM figures", counts.observations, "National figures view is incomplete.");
+  }
   same("SELECT count(*) n FROM payments", counts.payment_rows, "Payments view is incomplete.");
   same("SELECT count(*) n FROM answers", snapshot.pages.length, "Incomplete answer catalogue.");
   const cents = "SELECT sum(cast(round(amount*100) AS INTEGER)) n FROM payment_rows";

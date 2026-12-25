@@ -7,7 +7,7 @@ import { linkTo } from './send.ts';
 import type { Fact, Kind, View } from './types.ts';
 import { inWords, list, sentences, upper } from './words.ts';
 
-export interface Row { id: string; question: string; /** The number is between ** marks. */ answer: string; /** "2025", small, after the answer. */ when: string; href: string }
+export interface Row { id: string; question: string; /** The number is between ** marks. */ answer: string; /** "2025", small, after the answer. */ when: string; href: string; /** Two official numbers for it contradict each other. */ doubt?: true }
 
 const year = (through: string) => through.slice(0, 4);
 const whole = (say: string) => { const m = /For all of (.+?) it was (\$?[\d,.]*\d%?)/.exec(say); return m ? ` For all of ${m[1]} it was ${m[2]}.` : ''; };
@@ -28,12 +28,21 @@ type Make = (f: Fact, name: string) => [question: string, answer: string | undef
 /** What numbers.ts doesn't tell, because none of it opens a page. */
 const MAKE: Record<string, Make> = {
   crime: ({ say }, n) => {
-    const now = /(?:reported|heard about) ([\d,]+|no) violent crimes?/.exec(say)?.[1], at = / in (\d{4})\./.exec(say)?.[1], before = /In (\d{4}) there were ([\d,]+)/.exec(say);
-    return [`How much violent crime is there in ${n}?`, now && at && `${now === 'no' ? '**None** reported' : `${/estimates/.test(say) ? 'About ' : ''}**${now}** ${now === '1' ? 'crime' : 'crimes'} reported`} in ${at}.${before ? ` In ${before[1]} there ${before[2] === '1' ? 'was 1' : `were ${before[2]}`}.` : ''}${/Cities with their own police/.test(say) ? ' Cities with their own police aren’t in it.' : ''}`];
+    const now = /(?:reported|heard about) ([\d,]+|no) violent crimes?/.exec(say)?.[1], at = / in (\d{4})\./.exec(say)?.[1], before = /In (\d{4}) there (?:was|were) ([\d,]+|no) violent/.exec(say) ?? /as many violent crimes in (\d{4}): ([\d,]+)/.exec(say) ?? /from (\d{4}), when there were ([\d,]+)/.exec(say), shape = /violent crimes was the (lowest|highest) in (\w+ years)/.exec(say), turns = /violent crimes goes up and down/.test(say), guess = /estimates/.test(say);
+    return [`How much violent crime is there in ${n}?`, now && at && `${now === 'no' ? '**None** reported' : guess ? `The FBI estimates **${now}** crimes` : `**${now}** ${now === '1' ? 'crime' : 'crimes'} reported`} in ${at}.${shape ? ` The ${shape[1]} in ${shape[2]}.` : turns ? ' It goes up and down.' : before ? ` In ${before[1]} there ${before[2] === '1' ? 'was 1' : `were ${before[2] === 'no' ? 'none' : before[2]}`}.` : ''}${/Cities with their own police/.test(say) ? ' Cities with their own police aren’t in it.' : ''}`];
   },
   water: ({ say }, n) => {
     const broke = / (\d+|no) health violations?/.exec(say)?.[1], late = / (\d+) (?:violations? for )?missed or late tests?/.exec(say)?.[1] ?? / (\d+) violations? for missed or late tests?/.exec(say)?.[1];
-    return [`Has the drinking water in ${n} broken health rules?`, broke === 'no' ? `**No**, none in five years.${late ? ` But ${late} ${late === '1' ? 'test was' : 'tests were'} missed or late.` : ''}` : broke && `**${broke === '1' ? 'Once' : broke === '2' ? 'Twice' : `${upper(inWords(Number(broke)))} times`}** in five years${/still (?:open|lists as open)/.test(say) ? ', and not all of them are settled' : ''}.`];
+    return [`Has the drinking water in ${n} broken health rules?`, broke === 'no' ? `**No**, none in five years.${late ? ` But ${late} ${late === '1' ? 'test was' : 'tests were'} missed or late.` : ''}` : broke && `**${broke === '1' ? 'Once' : broke === '2' ? 'Twice' : `${upper(inWords(Number(broke)))} times`}** in five years${/still (?:open|lists as open)/.test(say) ? (broke === '1' ? ', and it isn’t settled yet' : ', and not all of them are settled') : ''}.`];
+  },
+  /* Only the EPA's map gives this place a system. */
+  'water-system': ({ say }, n) => {
+    const [, many, called] = /water system(s?) called (.+?)\. (?:The EPA lists|Nothing else|Its map)/.exec(say.replace(` for ${n}.`, '.')) ?? [];
+    return [`Which water system serves ${n}?`, called && `The record doesn’t say for sure. The EPA’s ${/files point/.test(say) ? 'files point to' : 'map has'} ${many ? called : `**${called}**`}.`];
+  },
+  'water-systems': ({ say }, n) => {
+    const all = / has ([\d,]+) water systems?/.exec(say)?.[1], broke = /\. (None of them|It has not|All of them|It|[\d,]+ of them) broken? a health rule/.exec(say)?.[1];
+    return [`Have the water systems of ${n} broken health rules?`, all && broke && (all === '1' ? `**${broke === 'It' ? 'Yes' : 'No'}**. It has one, and it ${broke === 'It' ? 'did' : 'didn’t'} in five years.` : /^None/.test(broke) ? `**No**, none of ${all} in five years.` : `**${/^\d/.test(broke) ? broke.replace(' of them', '') : all}** of ${all} did in five years.`)];
   },
   legislature: ({ say }, n) => { const all = [...say.matchAll(/In the ([^,]+), (.+?) represents? /g)].map((m) => `**${m[2]}** in the ${m[1]}`); return [`Who speaks for ${n} in the legislature?`, all.length && all.join(', and ').length < 150 ? `${all.join(', and ')}.` : undefined]; },
   congress: ({ say }, n) => [`Who speaks for ${n} in Congress?`, speaks(say)],
@@ -60,11 +69,13 @@ const FIRST: Partial<Record<Kind, string[]>> = {
   state: ['crime', 'tax-bill', 'spending', 'per-student', 'graduation', 'people', 'voted', 'income', 'unemployment', 'debt'],
 };
 /** What has an answer page of its own, by the names in mcp/src/asks.ts. Anything else leads to the official page. npm run check:asks opens them. */
-const ANSWERED = new Set(['crime', 'water', 'congress', 'income', 'rent', 'unemployment', 'graduation', 'reading', 'police', 'spending', 'biggest', 'tax-bill', 'property-tax', 'per-student', 'students', 'teachers', 'people', 'debt', 'staff', 'voted']);
+const ANSWERED = new Set(['crime', 'water', 'water-system', 'water-systems', 'congress', 'income', 'rent', 'unemployment', 'graduation', 'reading', 'police', 'spending', 'biggest', 'tax-bill', 'property-tax', 'per-student', 'students', 'teachers', 'people', 'debt', 'staff', 'voted']);
 /** The row says how many students there are for each teacher, and the answer called "teachers" says how many teachers. */
-const CALLED: Record<string, string> = { teachers: 'class-size' };
+const CALLED: Record<string, string> = { teachers: 'class-size', 'water-system': 'water', 'water-systems': 'water' };
 /** The Census Bureau counts these every few years. One from before its last full count is too old to say what is spent now. */
 const DATES = new Set(['police', 'spending', 'biggest', 'property-tax']), LAST = '2020';
+/** The file for a newer year holds only part of the money, so an older year stands here, and the row says why. The words are from engine/facts.py. */
+const older = (f: Fact) => (f.id === 'spending' ? /^The Census Bureau's file for \d{4} .*?\.(?= In )/.exec(f.say)?.[0].replaceAll("'", '’') : undefined);
 /** Without a year in the answer itself. */
 const undated = (when: string) => upper(when.replace(/^the (?=year|end)/, ''));
 
@@ -72,21 +83,28 @@ const undated = (when: string) => upper(when.replace(/^the (?=year|end)/, ''));
 export function rows(v: Pick<View, 'card' | 'facts' | 'does'>, but?: string): Row[] {
   const { card, facts, does } = v, nums = numbers(card, facts, does), first = FIRST[card.kind === 'town' ? 'city' : card.kind] ?? [], at = (id: string) => (first.indexOf(id) + 1 || 90) + ((facts.find((f) => f.id === id)?.through ?? '') < '2020' ? 50 : 0);
   return facts.flatMap((f): Row[] => {
-    if (f.id === 'opening' || f.id === 'receipt' || f.id === 'who-spends' || f.id === 'tax-up' || f.id === 'governments' || f.id === but || (DATES.has(f.id) && f.through < LAST)) return [];
+    if (f.id === 'opening' || f.id === 'receipt' || f.id === 'who-spends' || f.id === 'tax-up' || f.id === 'governments' || f.id === but || (DATES.has(f.id) && f.through < LAST && !older(f))) return [];
     const n = nums.find((x) => x.id === f.id), href = ANSWERED.has(f.id) ? linkTo(card.id, CALLED[f.id] ?? f.id) : /^https:/.test(f.url) ? f.url : `/${f.source}`;
+    const why = older(f);
+    if (n && why) return [{ id: f.id, question: n.question, answer: `**${/spent (\$[\d,.]*\d(?: (?:million|billion))?)/.exec(f.say)?.[1] ?? f.short}** in ${n.when}. ${why.replace(/, so this is an older year/, '')}`, when: '', href }];
     if (n && f.id !== 'water') return [{ id: f.id, question: n.question, answer: told(n).replace('** or ', '**, or '), when: undated(n.when), href }];
     /* Two numbers that don't fit together: the row says so before the number. */
     if (f.apart) {
       const [question, why] = f.id === 'debt' ? [`What does ${card.kind === 'state' ? itself(card.name) : card.name} owe?`, 'The interest it paid doesn’t fit the count of its debt, which says']
-        : [f.id === 'police' ? `What does ${card.name} spend on ${card.kind === 'county' ? 'its sheriff and police' : 'police'}?` : `What does ${card.name} spend in a year?`, 'Two counts don’t fit together, and one says'];
-      return [{ id: f.id, question, answer: `We can’t say. ${why} **${f.short}**.`, when: year(f.through), href }];
+        : [f.id === 'police' ? `What does ${card.name} spend on ${card.kind === 'county' ? 'its sheriff and police' : 'police'}?` : f.id === 'property-tax' ? `How much property tax does ${card.name} collect?` : `What does ${card.name} spend in a year?`, 'Two counts don’t fit together, and one says'];
+      return [{ id: f.id, question, answer: `We can’t say. ${why} **${f.short}**.`, when: year(f.through), href, doubt: true }];
     }
     /* numbers.ts leaves out what is too small to mean anything. */
     if (f.id === 'police') return [];
     const [question, answer] = MAKE[f.id]?.(f, card.id === 'dc' ? `the ${card.name}` : card.name) ?? [f.question, undefined];
     /* A sentence nobody planned for is told as it is. */
-    return [{ id: f.id, question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : f.id === 'water' ? 'To September 2026' : year(f.through), href }];
+    return [{ id: f.id, question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href }];
   }).sort((a, b) => at(a.id) - at(b.id));
+}
+/** What people see before they open the rest. A number that another one contradicts is no first answer, and a broken rule for healthy water is always there. */
+export function firstOf(all: Row[], many: number): Row[] {
+  const sure = all.filter((r) => !r.doubt), broke = sure.find((r) => r.id === 'water' && !r.answer.startsWith('**No**')), first = sure.slice(0, many);
+  return broke && !first.includes(broke) ? [...first.slice(0, many - 1), broke] : first;
 }
 /** The documents a place has here, each as what its number is, and the way to it. */
 export const documents = ({ held }: Pick<View, 'held'>): Row[] => order.flatMap((r): Row[] => {

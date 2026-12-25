@@ -1,5 +1,13 @@
 [
  {
+  "place": "nj/avon-by-the-sea",
+  "measure": "levy",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state treasury's tax table has $3,793,174 for the town's part in 2025. This is what the town's budget says in the state's file."
+ },
+ {
   "place": "nj/boonton-township",
   "measure": "debt",
   "category": "",
@@ -168,6 +176,22 @@
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
  },
  {
+  "place": "nj/hawthorne",
+  "measure": "levy",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state treasury's tax table has $18,722,493 for the town's part in 2025. This is what the town's budget says in the state's file."
+ },
+ {
+  "place": "nj/jamesburg",
+  "measure": "levy",
+  "category": "",
+  "period": "FY2026",
+  "kind": "as_filed",
+  "note": "The state treasury's tax table has $6,273,576 for the town's part in 2026. This is what the town's budget says in the state's file."
+ },
+ {
   "place": "nj/lebanon-township",
   "measure": "debt",
   "category": "",
@@ -224,6 +248,14 @@
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
  },
  {
+  "place": "nj/seaside-heights",
+  "measure": "levy",
+  "category": "",
+  "period": "FY2026",
+  "kind": "as_filed",
+  "note": "The state treasury's tax table has $8,642,909 for the town's part in 2026. This is what the town's budget says in the state's file."
+ },
+ {
   "place": "nj/upper-pittsgrove-township",
   "measure": "debt",
   "category": "",
@@ -278,5 +310,13 @@
   "period": "FY2026",
   "kind": "as_filed",
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
+ },
+ {
+  "place": "nj/wharton",
+  "measure": "levy",
+  "category": "",
+  "period": "FY2026",
+  "kind": "as_filed",
+  "note": "The state treasury's tax table has $5,731,376 for the town's part in 2026. This is what the town's budget says in the state's file."
  }
 ]

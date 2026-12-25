@@ -347,7 +347,7 @@ def due(lit: Lit, newer=None) -> list[dict]:
                       "why": f"New members of {whose(place.name)} legislature start on {when}." if seats and when else
                       f"A newer one may be out. {place.name}’s next was due on {when}" + (", and our program didn’t find it." if ours else ".") if after else "A newer one is out, and our program couldn’t bring it in alone.",
                       "lights": lights, "people": people or 0, "where": url, "file": stuck.get(sid, ""), "format": "", "known": "opened",
-                      "notes": f"Run {source.shown(folder)}/extract.py again, as docs/legislatures.md says. If the state’s list still has the old members, say so and let it go." if seats else LAWS.format(sid) if held and held.proof.get("words") else
+                      "notes": "Open the state’s own list, as docs/legislatures.md says. If it still has the old members, say so and let it go. Don’t run the script that lies there: GitHub does that, in a closed container." if seats else LAWS.format(sid) if held and held.proof.get("words") else
                       "Add the new period to the folder that is there. If there is no newer one yet, say so and let it go.", "asked": 0, "score": 0, "minutes": sets.MINUTES["update"], "next": after})
     return sorted(found, key=lambda i: (-i["lights"], i["next"], i["id"]))
 

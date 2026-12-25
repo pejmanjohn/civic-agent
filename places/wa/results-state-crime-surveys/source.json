@@ -10,7 +10,7 @@
   "measures": {
     "ncvs_state_property_rate": {
       "basis": "context",
-      "definition": "Burglary or trespassing, car theft and other household theft. Includes crimes nobody reported. The category is the state.",
+      "definition": "Burglary or trespassing, car theft and other theft, also those nobody reported, by state. Each is an average of three years: 2019 is 2017 to 2019, and 2022 is 2020 to 2022.",
       "label": "Property crimes for every 1,000 households, reported or not",
       "unit": "offenses",
       "record": "results",
@@ -19,7 +19,7 @@
     },
     "ncvs_state_violent_reported": {
       "basis": "context",
-      "definition": "Rape or sexual assault, robbery, aggravated assault and simple assault, so it is mostly simple assault. Leaves out murder. The category is the state.",
+      "definition": "Rape or sexual assault, robbery and assault, so mostly simple assault, by state. Each is an average of three years: 2019 is 2017 to 2019, and 2022 is 2020 to 2022.",
       "label": "Share of violent crimes that police heard about",
       "unit": "percent",
       "record": "results",
@@ -28,7 +28,7 @@
     },
     "ncvs_state_property_reported": {
       "basis": "context",
-      "definition": "Burglary or trespassing, car theft and other household theft, according to the people surveyed. The category is the state.",
+      "definition": "Burglary or trespassing, car theft and other theft, by state. Each is an average of three years: 2019 is 2017 to 2019, and 2022 is 2020 to 2022.",
       "label": "Share of property crimes that police heard about",
       "unit": "percent",
       "record": "results",

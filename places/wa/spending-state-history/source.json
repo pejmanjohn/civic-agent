@@ -224,7 +224,7 @@
       "basis": "count",
       "definition": "Caseload Forecast Council, November 2026, page 2. Annual average. Includes Running Start, Open Doors, summer school and part-time public services for private and home-schooled students.",
       "label": "Public school enrollment",
-      "unit": "fte",
+      "unit": "students",
       "record": "services",
       "topic": "general"
     },

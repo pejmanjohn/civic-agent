@@ -29,7 +29,7 @@
       "basis": "count",
       "definition": "Notices of traffic infraction filed in district and municipal courts. Written by officers. Excludes parking, camera tickets and crimes such as drunk driving.",
       "label": "Traffic tickets filed in court",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "courts",
       "full_definition": "Notices of traffic infraction filed in district and municipal courts. Written by officers. Excludes parking, camera tickets and crimes such as drunk driving. 2023 and 2024 leave out King County District Court. The two categories add up to the total."
@@ -38,15 +38,15 @@
       "basis": "count",
       "definition": "City police cases are filed under a city's name. The rest are filed by the State Patrol, sheriffs and other state and county officers. King County is left out because its district court mixes the two.",
       "label": "Traffic tickets filed outside King County, by who wrote them",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "courts"
     },
     "city_tickets_filed": {
       "basis": "count",
       "definition": "Traffic infractions a court filed for one city, 2015 and 2025. Leaves out tickets that troopers and deputies wrote there, and cities whose cases went to King County District Court in 2025.",
-      "label": "Traffic tickets filed under a city's name",
-      "unit": "offenses",
+      "label": "Traffic tickets filed under the city's name",
+      "unit": "count",
       "record": "services",
       "topic": "courts"
     }

@@ -59,11 +59,13 @@ class Pull:
     ran: str = "none"        # what became of extract.py, one of report.RAN
     lines: tuple = ()        # and what it said, or the numbers that differ
     tried: int = 0           # the small file that says so
+    made: str = ""           # the commit whose script the closed container ran to the end, with the same tables coming out
     doc: int = 0             # the file with its report, as long as GitHub keeps it
     sure: bool = False       # that report came from the workflow on main
     report: str = ""         # our comment on it
     told: str = ""           # what that comment is about
     reads: tuple = ()        # the reads that still hold, in short
+    flows: bool = False      # it changes a workflow, or so many files that GitHub doesn't show us all of them
 
     @property
     def line(self):
@@ -121,7 +123,8 @@ def _pull(node):
                 any(f["path"].endswith("/source.json") and f.get("changeType") == "ADDED" for f in node["files"]["nodes"]), tuple(f["path"] for f in node["files"]["nodes"]),
                 node["headRefOid"], node["isDraft"], frozenset(l["name"] for l in node["labels"]["nodes"]), node["createdAt"], node["updatedAt"], node["id"], node["state"] == "OPEN",
                 node["mergedAt"] or "", (node["mergeCommit"] or {}).get("oid") or "", NAMELESS not in (node["body"] or ""), "",
-                found if found.get("sha") == node["headRefOid"] and found.get("source") == name and not found.get("kind") == "row" else {}, said["createdAt"] if said else "", report=said["id"] if said else "")
+                found if found.get("sha") == node["headRefOid"] and found.get("source") == name and not found.get("kind") == "row" else {}, said["createdAt"] if said else "", report=said["id"] if said else "",
+                flows=node["files"]["totalCount"] > len(node["files"]["nodes"]) or any(f["path"].startswith(".github/") for f in node["files"]["nodes"]))
 
 
 def _pages(states, order, talk):

@@ -49,7 +49,7 @@ body.night #theme { display: none; }
 .known { font-size: 15px; line-height: 1.45; color: var(--ink-2); margin-top: 10px; max-width: 40em; }
 /* The Worker takes the words out of a band that has none, and the band goes with them. */
 .field:not(:has(*)) { display: none; }
-/* What "Send this" copied, so that people see what they are about to paste. */
+/* What "Share this" copied, so that people see what they are about to paste. */
 .send-this .btn { font-size: 17px; font-weight: 700; padding: 13px 22px; } .copied-words { margin-top: 10px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
 /* The one box for helping. The tab that is chosen is lit, and its line and its one sentence show. */
 .onebox { --on: var(--ink); --on-ink: var(--bg); text-align: left; min-width: 0; } .night .onebox { --on: var(--lamp); --on-ink: var(--lamp-ink); } .lamplit .onebox { --on: var(--ink); --on-ink: var(--bg); }

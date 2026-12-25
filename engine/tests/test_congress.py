@@ -123,7 +123,7 @@ class Replay(unittest.TestCase):
             spec = dict(doc="t", id_column="CODE", matches="geoid", kind="city", period="2025-27", category_column="DISTRICT", columns={"land": "LAND"})
             result = mock.Mock()
             result.source.place, result.source.id = "us", "us/officials-house-districts"
-            held = online._replay(spec, path, Path(folder), result, lambda *a, **k: self.fail(a), [{}], set())
+            held = online._replay(spec, path, Path(folder), result, lambda *a, **k: self.fail(a))
         self.assertEqual({k: int(v) for k, v in held.items()}, {("il/medora", "land", "Congressional District 13", "2025-27"): 980516,
                                                                 ("il/medora", "land", "Congressional District 15", "2025-27"): 3953})
 

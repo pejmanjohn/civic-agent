@@ -81,17 +81,23 @@ A folder writes about its own place and the places inside it. A state's folder c
              "answers": "The airport. Its budget doubles to $46 million in 2027."}
 ```
 
-`asks` ends with a question mark. `answers` has at most 25 words. Every number in it has to be a figure in this folder, rounded fairly, or a plain comparison of two: two years, a part and its total, or how many times one is the other. Don't say why.
+`asks` ends with a question mark. `answers` has at most 25 words, and people keep one or two numbers. Every number in it has to be a figure in this folder, rounded fairly, a plain comparison of two (two years, a part and its total, or how many times one is the other), or one that `./civic words` counted. Don't say why.
 
-`leaves_out` has up to 600 characters, because naming the largest thing that is missing takes room. `covers` and a `definition` have up to 300, and other sentences up to 200. Say what the record says. Don't say why something happened or who is to blame.
+**Before you write `answers` and `leaves_out`, run `./civic words <source>`.** It changes nothing. It counts in the figures and in the official file: who comes first and next, who had more and isn't here, a year that ends on another day, how many names match no place and with how much money, years that are thin, and the publisher's own total beside yours. A "!" stands before what a neighbor gets wrong when your words don't say it. Write both the way you'd tell a neighbor, and run it again: it looks at each number.
+
+In a new record that was compared with an official file, the checker refuses three things here: an amount of money or a count of places that nobody counted, words like "some districts" where the program has the number, and a `leaves_out` that doesn't say how much is missing when that is a twentieth of the money or a tenth of the names. A number out of the document may stand beside the count's own, and then somebody looks at it. How you put it is never a reason to refuse. `leaves_out` has up to 600 characters, because naming the largest thing that is missing takes room.
+
+`covers` and a `definition` have up to 300, and other sentences up to 200. Say what the record says. Don't say why something happened or who is to blame.
 
 A measure about payments also says what its categories are: `"lists": "payees"` or `"lists": "departments"`. Payees must be organizations.
 
 `"whose": "id"` on a measure says the numbers belong to that government, even though each row names another place. A state's building projects in a county are the state's budget, so they don't fill the county's square.
 
+`"paid_to": "employees"` belongs on every measure of what people earn. It names the measure in this folder that counts them, or two: `"full_time + part_time"`. If only the document counts them, say where in a few words. **We don't show the pay of one person.** Where the count is one or less, leave out the pay and keep the count. Where the total stands there, too, leave out other parts, the smallest that is large enough, because the rest would give it away. `./civic check` says which. The large national tables do this by themselves. An average or a typical amount over fewer than three homes or people isn't shown either.
+
 **unit**: `usd` `usd_per_1000_av` `people` `students` `fte` `households` `offenses` `claims` `percent` `index` `count` `minutes`
 
-A property tax rate is a `percent`: $0.55 for each $100 of value is 0.55. Use `taxes/rate`. `usd_per_1000_av` is for states that print dollars for each $1,000, such as Washington. Divide by 10 to compare the two.
+A property tax rate is a `percent`: $0.55 for each $100 of taxable value is 0.55. If a state taxes only a part of what a home is worth, say so in the definition. Use `taxes/rate`. `usd_per_1000_av` is for states that print dollars for each $1,000, such as Washington. Divide by 10 to compare the two.
 
 **basis**, so that a plan is never compared with a payment:
 
@@ -184,7 +190,7 @@ H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm c
   "words": [{"entry": "over-65", "doc": "11-6b-3", "as_printed": "the first $20,000 of assessed value of a homestead"}]
   ```
 
-  Add `page` for a PDF. Every number in the entry's `text` has to stand on the page or in these words. A sum such as "A $200,000 home is taxed on $120,000" is an example, and isn't looked for. A state's tax rules have a page of their own: [tax-rules.md](tax-rules.md).
+  Add `page` for a PDF. Every amount, percent, age and day in the entry's `title` and `text` has to stand in these words, in digits or as the law spells it: "seven and one-half per cent" is 7.5%. A number of three digits or more may also stand on the page that `where` names. A short one, such as 65 or 10%, is on nearly every page and proves nothing there. They come from the document in `doc`. A sum such as "A $200,000 home is taxed on $120,000" is worked out again, and isn't looked for. The check names every number that nobody has compared, with the sentence of the page that has it. A state's tax rules have a page of their own: [tax-rules.md](tax-rules.md).
 - `page` counts from the first page of the file, whatever is printed on it.
 - `./civic fingerprint <file>` gives the `sha256`.
 - `place` can be left out when it is the folder's own place. `"place": "*"` adds up every place, and `"kind": "city"` narrows it.
@@ -201,6 +207,8 @@ H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm c
 - An address that gives a new answer each time, such as an API, uses `changes` instead of `sha256`: say how often.
 
 **A big table** (over 200 figures) says in `replay` how to read the whole official file, and the checker compares every number. Then two printed totals aren't needed, and `checks` needs ten single figures instead of five. [table.md](table.md) has every key of `replay`.
+
+**Every number is compared, or the record says that nobody has.** Without `replay`, `./civic check --online` reads the printed tables on the pages that your proof points to. It finds each line by its name and each column by the numbers in it, and compares where the two meet. The report begins with the result: "All 151 numbers compared with the document", or "148 of 151". That shows the copying is right. Whether a number was copied from the right line is another question, so the report also says how many stand in a line with the name we give them. It names what is left. Give each of those its page and the words of its line in `checks`, and the record can say "all". The dates of people are compared by their number in the publisher's list.
 
 ## Two years of rates
 
@@ -227,7 +235,7 @@ Two years in a state's `taxes-who-gets-it` do the same, with everybody's part. [
 
 A folder with this name prints receipts. Every town and county in it opens with a slip that says who gets its property tax, with no change to any code. It also lights the taxes square of each of them, so leave out `whose`.
 
-- **Measures:** `levied` (dollars charged in that place), `rate` (dollars for each $100 of value, for homes when they have their own), `part` (percent), and `average_bill` (the state's own average for a home there).
+- **Measures:** `levied` (dollars charged in that place), `rate` (dollars for each $100 of taxable value, for homes when they have their own), `part` (percent), and `average_bill` (the state's own average for a home there).
 - **Categories**, in these words: `Schools`, `Community college`, `County`, `City or town`, `Townships`, `Special districts`, `State`. Where one body charges the whole tax and runs the schools: `City or town, which runs the schools` or `County, which runs the schools`. Where nobody else charges it and the state pays for the schools with other money: the same with `which charges the whole tax`. [engine/receipts.py](../engine/receipts.py) has the few others. When the table says what a special district does, add it in a plain word: `Special districts: parks`. The slip adds them up and names the two largest, because "who are they?" is what people ask first.
 - **A village inside a town** pays both. The village is `City or town`, and the town is `Town around the village`.
 - **A district that every home pays isn't a detail.** A state may list a town's own road, police or fire tax on a row of its own. Divide its dollars by its rate: if that is nearly the whole town, it belongs on the slip. Leave out one that only some homes pay, and say so in `leaves_out`.
@@ -243,9 +251,9 @@ A folder with this name prints receipts. Every town and county in it opens with 
 
 ## extract.py
 
-`python3 -I extract.py`, run inside its folder, has to make the same tables again. It gets no arguments, no registry and no engine: only the files beside it, Python's standard library and the official addresses. If it needs to know which id is which place, it can read `places` from `proof.json`.
+`python3 -I extract.py`, run inside its folder, has to make the same tables again. You run your own that way. One that somebody else wrote runs only on GitHub, in a closed container. It gets no arguments, no registry and no engine: only the files beside it, Python's standard library and the official addresses. If it needs to know which id is which place, it can read `places` from `proof.json`.
 
-**Write it so that next year comes in by itself.** Each week a program looks for the publisher's next file, moves `replay` one period on, and runs your script as it is. That works when the script takes the addresses, sheets, columns, periods and places from `proof.json`, goes through every document and every block there, and has no year written in it. The program adds `renewed` to `proof.json`, with the day and what it couldn't settle. Leave that key to it.
+**Write it so that next year comes in by itself.** Name the year beside a number or an order: "Boise had the largest budget in 2026" stays true, and "Boise has the largest budget" has to be read again each year. Each week a program looks for the publisher's next file, moves `replay` one period on, and runs your script as it is. That works when the script takes the addresses, sheets, columns, periods and places from `proof.json`, goes through every document and every block there, and has no year written in it. The program adds `renewed` to `proof.json`, with the day and what it couldn't settle. Leave that key to it.
 
 The national sources in `places/us/` are the exception. Their scripts read the registry, and [national.md](national.md) says how to run them.
 
@@ -258,7 +266,22 @@ place,measure,category,period_type,period,was,now,doc,where,reason,date
 id/riverton,approved,Fire,fiscal_year,FY2026,7123000,71230000,book-2026,page 46,A zero was dropped,2026-12-24
 ```
 
-Fix the row in `figures.csv` too, so it equals `now`. The page shows the correction and its date. A number can't change without a line here, whoever added it first.
+Fix the row in `figures.csv` too, so it equals `now`. The page shows the correction and its date. A number can't change without a line here, whoever added it first. When pay goes because it may be what one person earns, write `hidden` in `was` and leave `now` empty, so that the page doesn't repeat it. It is only for a measure with `paid_to`, and a reviewer looks at each.
+
+**One line for a whole kind of mistake.** When the same mistake is in many numbers, add the column `count`, and write one line that says for how many it stands. The page shows it as one correction with its number beside it.
+
+```
+place,measure,category,period_type,period,was,now,doc,where,reason,date,count
+ny/schools/greenport-union-free,debt,,school_year,2023-24,4210000,21150000,book-2024,column 66V,Short-term loans were left out.,2026-12-25,4948
+us,,,,,,,,the marks beside each number,These zeros meant that the number is missing.,2026-12-25,310
+us,payroll,,month,,hidden,,,the count of employees,The pay of one person could be read from them.,2026-12-25,88732
+```
+
+- **Numbers that changed** need an example, as in the first line: one of them, with the old and the new number. It counts, too.
+- **Numbers that are gone** can do without. Write the place of the record, and leave the period empty. Leave `measure` empty when several have the same mistake.
+- **Pay** never has an example, because it would say whose pay it was.
+
+`./civic check` counts the published numbers that change without a line of their own, and stops when it isn't your `count`. In the national tables nobody counts them for you. A number that changed for another reason needs its own line. In the next pull request the line doesn't speak for new changes.
 
 ## notes.json
 
@@ -288,14 +311,22 @@ It also refuses:
 - A `sha256` that isn't 64 letters and numbers.
 - A `times` other than 1, 1000, 1000000 or 1000000000 for money and counts.
 - A column whose own heading names another year, or a proposal, when the figure says otherwise.
+- A share that stands 60 points away from the years beside it, such as 5.8% between 88% and 90%, when no note says why. And 0% of nobody.
 - An `archived` address that isn't web.archive.org's copy of the same website.
 - A folder the site can't load, such as one that lists a record twice.
 
-It warns, and shows the reviewer: a number four times the year before, a tax rate 1.7 times, two neighbors with the same rate to the last digit, a name the file lists twice, spending per person far from similar places, a website that isn't a government's, places that nothing checks, a number nobody can see on the page, a description that doesn't fit the figures, and a number that can't stand beside an official one for the same place, such as less spending on police than the Census Bureau's count of police pay. [registry/pairs.json](../registry/pairs.json) lists those pairs.
+It warns, and shows the reviewer: a number four times the year before, one year that is half or twice both years beside it, a tax rate 1.7 times, two neighbors with the same rate to the last digit, a name the file lists twice, spending per person far from similar places, a website that isn't a government's, places that nothing checks, a number nobody can see on the page, a description that doesn't fit the figures, and a number that can't stand beside an official one for the same place, such as less spending on police than the Census Bureau's count of police pay. [registry/pairs.json](../registry/pairs.json) lists those pairs.
 
 ## What earns "look closely"
 
-A pull request gets that label when a machine has a doubt it can't settle, or when it changes something already published. Everything else is `ready`, and small remarks are listed under "Also noted".
+A pull request gets that label when a machine has a doubt it can't settle, or when it changes something already published. Everything else is `ready`, and small remarks are listed under "Also noted". What the program counted in the official file is such a remark, except for what makes a number or a sentence wrong:
+
+- a number that seems to sit on the wrong place, or a row that the file calls a total taken for one of its group
+- a count, a second count and their share that don't fit each other, or a part of a total in another unit
+- another year's rows for a few of the places
+- a headline whose first isn't the first in the file
+- a name that is said to be missing and isn't, and a number in `leaves_out` that the count doesn't have
+- rows that the file itself calls incomplete, when our words don't say so
 
 You can settle most doubts yourself:
 

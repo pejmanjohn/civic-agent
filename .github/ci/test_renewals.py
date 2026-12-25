@@ -19,7 +19,7 @@ import keep
 import renew as job
 import today
 import weekly
-from engine import check, cli, download, report as sheet, rowread, source, wanted
+from engine import check, cli, download, renew, report as sheet, rowread, source, wanted
 
 NAME = "id/taxes-sales-rates"
 CITIES = ("boise", "meridian", "nampa", "caldwell", "idaho-falls", "pocatello", "coeur-d-alene", "twin-falls", "post-falls", "rexburg", "lewiston", "eagle", "kuna", "moscow")
@@ -45,7 +45,9 @@ def proof(years):
             "replay": [{"doc": f"rates-{y}", "id_column": "City ID", "period": str(y), "columns": {"total": "Rate"}, "places": {f"{n:03}": f"id/{c}" for n, c in enumerate(CITIES)}} for y in years]}
 
 
-class Renewal(World):
+class Weekly(World):
+    SAYS = {}          # What this record says in other words.
+
     def setUp(self):
         super().setUp()
         self.web = {PAGE: b"<html><body><h1>Rates</h1></body></html>"}
@@ -53,13 +55,14 @@ class Renewal(World):
         self.enterContext(mock.patch.object(job, "civic", self.civic_here))
         self.enterContext(mock.patch.object(extract, "run", self.run_script))
         self.enterContext(mock.patch.object(weekly, "lines_left", lambda: None))
+        self.enterContext(mock.patch("secrets.randbelow", lambda n: 1))              # One read in ten goes to a record that is in already. Not in these tests.
         self.enterContext(mock.patch.dict("os.environ", GITHUB_REPOSITORY_OWNER="owner"))
         given = proof((2025, 2026))
         for doc in given["documents"]:
             self.web[doc["url"]] = table(lambda n: was(int(doc["id"][-4:]), n))
             doc["sha256"] = hashlib.sha256(self.web[doc["url"]]).hexdigest()
         rows = [[f"id/{c}", "total", "", "calendar_year", str(y), f"{was(y, n):g}", "final", "", f"rates-{y}"] for y in (2025, 2026) for n, c in enumerate(CITIES)]
-        self.record = self.folder(NAME, **{"source.json": META, "proof.json": given, "figures.csv": [source.FIGURE_FIELDS, *sorted(rows)], "extract.py": SCRIPT})
+        self.record = self.folder(NAME, **{"source.json": {**META, **self.SAYS}, "proof.json": given, "figures.csv": [source.FIGURE_FIELDS, *sorted(rows)], "extract.py": SCRIPT})
         self.hub.pull(7, self.record)
         self.hub.pull(8, {"README.md": "mine\n"}, READER)
         self.keep()
@@ -99,6 +102,20 @@ class Renewal(World):
         self.found = json.loads(out.read_text())
         return said.getvalue()
 
+    @property
+    def ours(self):
+        """The number of the pull request our weekly job opened."""
+        return max((n for n, p in self.hub.pulls.items() if p["user"] is BOT), default=0)
+
+    def order_auto(self):
+        self.today()
+        self.order("auto on")
+        self.hub.later(days=2)
+        self.sync()
+        auto.main(self.hub.at)
+
+
+class Renewal(Weekly):
     def test_a_year_that_brings_itself_in(self):
         hub = self.hub
         self.assertIn(f"{NAME}: nothing", self.week())
@@ -136,10 +153,10 @@ class Renewal(World):
 
     def test_one_it_cannot_settle_goes_to_one_agent(self):
         hub = self.hub
-        # Boise's rate falls to 0. The publisher may mean "it depends on the street".
-        self.comes_out(table(lambda n: 0 if n == 0 else 6 + n / 10 + (n % 3 == 0) / 4))
+        # Three rates double at once. The publisher may have added two columns, or the cities did raise them.
+        self.comes_out(table(lambda n: (6 + n / 10) * (2 if n < 3 else 1) + (n % 3 == 0) / 4))
         self.assertIn(f"{NAME}: look  2027", self.week())
-        self.assertIn("no place had a 0", hub.pulls[self.ours]["body"])
+        self.assertIn("3 places moved further than usual", hub.pulls[self.ours]["body"])
         self.assertEqual(self.checked(self.ours), "")
         self.assertEqual(hub.labels(self.ours), {"ready", "waiting for a reader"})
         self.assertIn("A program couldn't settle", hub.last(self.ours).replace("&#x27;", "'"))
@@ -162,17 +179,12 @@ class Renewal(World):
         self.assertEqual(hub.labels(self.ours), {"ready"})
         self.assertIn(f"#{self.ours} **Idaho, taxes** · brought up to date by a program", self.today()["body"].partition("### B.")[2].partition("###")[0])
 
-    @property
-    def ours(self):
-        """The number of the pull request our weekly job opened."""
-        return max((n for n, p in self.hub.pulls.items() if p["user"] is BOT), default=0)
-
-    def order_auto(self):
-        self.today()
-        self.order("auto on")
-        self.hub.later(days=2)
-        self.sync()
-        auto.main(self.hub.at)
+    def test_a_rate_that_falls_to_0_waits_for_somebody_who_can_say_why(self):
+        """The publisher may mean "it depends on the street". A program can't write the note that a 0 needs, so it proposes nothing, and the job says that there is a newer file."""
+        self.comes_out(table(lambda n: 0 if n == 0 else 6 + n / 10))
+        self.assertIn(f"{NAME}: stopped check", self.week())
+        self.assertEqual(self.ours, 0)
+        self.assertEqual(json.loads((self.home / "newer.json").read_text()), [{"id": NAME, "file": FILE.format(2027)}])
 
     def test_what_stays_the_owners(self):
         self.comes_out(table(lambda n: 6.5 + n / 10))
@@ -370,3 +382,44 @@ class Renewal(World):
         self.assertEqual(sum("were used in answers" in c["body"] for some in hub.comments.values() for c in some), 1)
         self.assertEqual([b["month"] for b in self.book()["months"]], ["2026-12"])
         self.assertEqual(keep.answered({"id/boise/budget": 1033}, "2027-01"), "**Your record was used in 1,033 answers in January 2027.** https://civic.sh/id/boise/budget")
+
+
+class Order(Weekly):
+    """"Moscow has the highest tax" was read for last year's table."""
+    SAYS = {"headline": {"asks": "Which of these cities has the highest sales tax?", "answers": "Moscow, near the border with Washington."}}
+    HIGHER, SAID = staticmethod(lambda n: 6.1 + n / 10), "Which of these cities has the highest sales tax? Moscow"
+
+    def test_it_goes_in_while_the_same_city_is_first(self):
+        self.comes_out(table(self.HIGHER))
+        self.assertIn(f"{NAME}: ready  2027", self.week())
+        self.assertEqual(self.checked(self.ours), "")
+        self.assertEqual(self.hub.labels(self.ours), {"ready"}, self.hub.last(self.ours))
+        self.order_auto()
+        self.assertTrue(self.hub.pulls[self.ours]["merged"])
+
+    def test_it_needs_a_reader_when_another_city_is_first(self):
+        hub = self.hub
+        self.comes_out(table(lambda n: 7.6 if CITIES[n] == "kuna" else self.HIGHER(n)))
+        self.assertIn(f"{NAME}: look  2027", self.week())
+        self.assertIn(self.SAID, hub.pulls[self.ours]["body"])
+        self.assertEqual(self.checked(self.ours), "")
+        self.assertEqual(hub.labels(self.ours), {"ready", "waiting for a reader"})
+        self.order_auto()
+        self.assertFalse(hub.pulls[self.ours]["merged"])
+        # One agent is asked about that sentence, and says that it is wrong now.
+        draw = self.drawn(8)
+        given, meta = (json.loads(git(hub.remote, "show", f"{hub.pulls[self.ours]['head']['sha']}:places/{NAME}/{f}")) for f in ("proof.json", "source.json"))
+        rows = lambda ref: list(csv.DictReader(io.StringIO(git(hub.remote, "show", f"{ref}:places/{NAME}/figures.csv"))))
+        told = renew.told(renew.Record(rows("main"), {**META, **self.SAYS}, proof((2025, 2026)), []), renew.Record(rows(hub.pulls[self.ours]["head"]["sha"]), meta, given, []))
+        text, blanks = rowread.renewal(NAME, told, given, "2027", draw["draw"], self.ours)
+        self.assertIn(f'3. The headline says "{self.SAID}, near the border with Washington.", and the numbers under it are new. Is that still true? yes or no', text)
+        with tempfile.TemporaryDirectory() as folder:
+            cells = rowread.renewed(draw["draw"], NAME, given, "2027", Path(folder))[2]
+        said = {"model": "claude-opus-5-6", "cell 1": cells[0]["holds"], "cell 2": cells[1]["holds"], "open 1": "no", "open 1 why": "Kuna has 7.6 percent now, and Moscow 7.4."}
+        self.assertEqual({k for k in blanks if k.startswith("open")}, {"open 1", "open 1 why"})
+        self.commented(hub.says(self.ours, rowread.comment(NAME, draw["mark"], draw["draw"], said, "renewal")))
+        hub.later(days=2)
+        self.sync()
+        auto.main(hub.at)
+        self.assertFalse(hub.pulls[self.ours]["merged"])
+        self.assertIn("Kuna has 7.6", hub.last(self.ours))

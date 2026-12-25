@@ -50,6 +50,16 @@ function cf(...args) {
 function states() {
   const codes = readdirSync("../build").filter(f => /^[a-z]{2}\.db$/.test(f)).map(f => f.slice(0, 2)).sort();
   if (!codes.includes("us") || !codes.includes("wa")) throw Error("Build both us.db and wa.db first.");
+  // The made-up country of the tests may be small where a real one may not (src/needs.ts). So it is never published.
+  let madeUp = false;
+  try {
+    const db = new DatabaseSync("../build/us.db", { readOnly: true });
+    madeUp = !!db.prepare("SELECT 1 FROM sqlite_schema WHERE name='test_country'").get();
+    db.close();
+  } catch {
+    // Not a database yet. The loader says so.
+  }
+  if (madeUp) throw Error("Not published. This build says that it is the made-up country of the tests (the table test_country in build/us.db).");
   return codes;
 }
 

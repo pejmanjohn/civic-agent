@@ -14,6 +14,7 @@ const PAPER = /\/(?:officials|meetings|laws|elections|budget|spending|taxes|paym
 const here = /^\/((?:[a-z]{2}|tribes)(?:\/(?!(?:ask|answers|stories)(?:\/|$))[a-z0-9-]+){0,2})(?:\/ask\/.+)?$/.exec(location.pathname.replace(PAPER, ''))?.[1];
 if (search) askbox(search, {
   place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
+  last: () => (/\/ask\//.test(location.pathname) ? location.pathname : undefined),
   more: async () => {
     const reply = await fetch('/data/search.json');
     if (!reply.ok) throw new Error(String(reply.status));
@@ -23,7 +24,7 @@ if (search) askbox(search, {
   },
   open: (link) => { location.href = link; },
   /* An answer has a page. What has none, such as a question back, is said on the home page. It is in our words, not theirs. */
-  show: (reply) => { if (reply.link?.includes('/ask/')) { location.href = reply.link; return; } try { sessionStorage.setItem('reply', JSON.stringify(reply)); location.href = '/#reply'; } catch { location.href = reply.link ?? '/'; } },
+  show: (reply) => { if (reply.link?.includes('/ask/') && !reply.first) { location.href = reply.link; return; } try { sessionStorage.setItem('reply', JSON.stringify(reply)); location.href = '/#reply'; } catch { location.href = reply.link ?? '/'; } },
   go: (hit) => { location.href = hit.href!; },
 });
 

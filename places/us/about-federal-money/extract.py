@@ -39,7 +39,12 @@ KINDS = {
     "grants": ("Grants", "grants"),
     "contracts": ("Contracts", "contracts"),
 }
-LOANS = {"59.012": "Small businesses", "59.041": "Small businesses", "64.114": "Veterans' homes", "10.410": "Rural homes"}
+# The VA reports only the part of each loan that it guarantees: $51.0 billion here for fiscal 2025. Its Annual Benefits Report has a "total
+# guaranty amount" of $51,062,754,543 that year, on loans of $206,106,170,595. The other programs report whole loans.
+# Program 64.118 stays out. It is named for direct loans to disabled veterans, but nearly all of it is the VASP program: guaranteed loans
+# that the VA bought from lenders when veterans fell behind. They aren't new. And the file has $5.0 billion of them in fiscal 2025, half
+# of the $10.0 billion in the VA's Agency Financial Report, and $3.9 billion in fiscal 2026, after the program took nobody new.
+LOANS = {"59.012": "Small businesses", "59.041": "Small businesses", "64.114": "Veterans' homes, guaranteed part", "10.410": "Rural homes", "10.417": "Rural homes"}
 # The county with each state's capital, where the county has a government.
 CAPITALS = """01101 02110 04013 05119 06067 08031 10001 12073 13121 15003 16001 17167 18097 19153 20177 21073 22033 23011 24003
 26065 27123 28049 29051 30049 31109 32510 33013 34021 35049 36001 37183 38015 39049 40109 41047 42043 45079 46065 47037 48453
@@ -130,7 +135,7 @@ def place_of_code():
     for path in sorted(glob.glob(str(REGISTRY / "*.csv"))):
         with open(path, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
-                if r["kind"] in ("state", "county", "city") and r["geoid"]:
+                if r.get("kind") in ("state", "county", "city") and r["geoid"]:
                     by_geoid[r["geoid"]] = r["id"]
                     people[r["id"]] = int(r["population"] or 0)
     found = {code: i for code, i in by_geoid.items() if len(code) in (2, 5)}

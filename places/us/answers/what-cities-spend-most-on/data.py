@@ -6,7 +6,7 @@ Census Bureau began to count payments into a government's own pension funds, so 
 """
 
 from engine.answers import Chart, PageData, Places, Point, Series
-from engine.facts import lower, when
+from engine.facts import lower, unsaid, when
 
 MONEY, PEOPLE = "us/spending-governments", "us/about-population"
 YEAR = "the 2022 count"
@@ -123,6 +123,9 @@ def say_place(row, charted):
     if row["shared"]:
         return (f"{{place}} spent the most on **police** {lower(when(row['closed']))}: {{shared_each}} for each resident, or {{shared}} in all. "
                 "Most of that went to a department it shares with the county, so the count doesn't list it as police. Roads came next, at {top_each}.")
+    if row["service"] in unsaid(kind):      # From engine/ruler.py, which holds this file against the states' own lists.
+        return (f"We can't say what {{place}} spends the most on. The largest number in the 2022 count is for {name(row['service'], kind)}, {{top}}, and that one is wrong too often. "
+                f"Where a state counts the same money, it was off by a quarter or more for 1 {kind} in {4 if kind == 'town' else 10}.")
     words = [f"{when(row['closed'])}, {{place}} spent the most on **{name(row['service'], kind)}**: {{top_each}} for each resident, or {{top}} in all."]
     if row["apart"]:
         words.append("The Census Bureau's own count of pay doesn't fit that number, so we don't compare it.")

@@ -147,7 +147,7 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
       <div class="split">
         <div>
           <QA id="from-h" size="l" question="Where does the money come from?" answer={[{ text: 'State taxes bring in ' }, { text: percent(taxShare), n: true }, { text: `. The federal government sends ${percent(federal)}.` }]} />
-          <p class="dek gap">Most of the federal money in the state's main account comes from the U.S. Department of Health and Human Services. It shares the cost of Medicaid with the state.</p>
+          <p class="dek gap">Most of the federal money in the General Fund comes from the U.S. Department of Health and Human Services. It shares the cost of Medicaid with the state.</p>
           <p class="links"><a class="more" href="/wa/answers/state-budget-what-it-pays-for">Where each dollar comes from</a></p>
         </div>
         <Chart chart={income1} />
@@ -208,7 +208,7 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
         <div><dt>Capital</dt><dd><b set:html={rich(f.building.display)} /> in new money. Buildings, including money for schools.</dd></div>
         <div><dt>The years</dt><dd>These three run from {startsOn} through {endsOn}. Lawmakers often change them partway through. These totals include the changes from {dateWords('2026-04')}.</dd></div>
         <div><dt>What is next</dt><dd>The governor proposed a budget for {next} on {proposed}. It is <span set:html={rich(plan[next].display!)} /> for day-to-day services. Lawmakers have not voted on it.</dd></div>
-        <div><dt>“General Fund”</dt><dd>The state's main account. When people say the budget is <span set:html={rich(f.general.display)} />, they mean this account's state money and a few related accounts. It leaves out federal money.</dd></div>
+        <div><dt>“General Fund”</dt><dd>The state's largest account, with federal money in it. When people say the budget is <span set:html={rich(f.general.display)} />, they mean only its state money and a few related accounts. That is what we call the state's main account.</dd></div>
       </dl>
     </div>
   </section>

@@ -26,7 +26,7 @@ const CATALOGUE = `CREATE TEMP VIEW catalogue AS SELECT government_id, measure_i
   FROM (SELECT government_id, measure_id, category, period_type, max(period) period, status FROM figures GROUP BY government_id, measure_id, category, period_type) GROUP BY government_id, measure_id`;
 let env;
 async function make() {
-  const all = { ASSETS };
+  const all = { ASSETS, lost: async () => new Set() };
   for (const f of readdirSync(build).filter((x) => /^[a-z]{2}\.db$/.test(x))) { const db = new DatabaseSync(join(build, f), { readOnly: true }); if (f === 'us.db') await withNames(db); else db.exec(CATALOGUE); all[`DB_${f.slice(0, 2)}`] = d1(db); }
   return all;
 }

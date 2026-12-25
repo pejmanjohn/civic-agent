@@ -14,6 +14,7 @@ from statistics import median
 
 from engine.answers import CHARTS, DB, UNITS
 from engine.standouts import OUT, build_standouts
+from engine.tests import built
 
 
 def export(seed):
@@ -22,6 +23,7 @@ def export(seed):
     return {p: hashlib.sha256(p.read_bytes()).digest() for p in OUT.rglob("*.json")}
 
 
+@built.whole("wa")
 class StandoutTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

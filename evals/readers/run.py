@@ -40,6 +40,8 @@ def use(folder: Path) -> None:
         if name == SET.name and seal != fingerprint(SET):
             sys.exit(f"{SET} was changed after it was sealed. Its results wouldn't mean anything.")
     KEY = json.loads((SET / "key.json").read_text(encoding="utf-8"))
+    if any(not read.SOURCE.fullmatch(name) for name in KEY):
+        sys.exit("A name in key.json isn't the address of a record, such as id/boise/budget.")
     if SET != HERE:
         ORDER = list(KEY)
 
@@ -66,6 +68,7 @@ def prepare(home: Path, readers: int = 10) -> None:
         clone.mkdir(parents=True)
         with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
             archive.extractall(clone, **({"filter": "data"} if sys.version_info >= (3, 12) else {}))
+        shutil.rmtree(clone / "places" / name, ignore_errors=True)      # The project can have the record by now, without its mistakes.
         shutil.copytree(SET / "places" / name, clone / "places" / name)
         _lend(name, folder / "cache" / "documents")
         (folder / "BRIEF.md").write_text(brief.replace("FOLDER", str(folder)).replace("SOURCE", name).replace("DRAW", draw), encoding="utf-8")
@@ -88,7 +91,7 @@ def _lend(name: str, cache: Path) -> None:
     cache.mkdir(parents=True)
     for doc in json.loads((SET / "places" / name / "proof.json").read_text(encoding="utf-8"))["documents"]:
         kept = source.CACHE / "documents" / str(doc.get("sha256") or "none").lower()
-        if kept.is_file():
+        if kept.is_file() and not (cache / kept.name).exists():      # Two documents of a record can be the same file.
             try:
                 os.link(kept, cache / kept.name)
             except OSError:
@@ -106,7 +109,7 @@ def _found(problem, seen):
     """The reader's own reason for the flag that shows this problem, or ""."""
     if problem.get("places"):
         return next((f"read {r['as_printed']}" for r in seen["rows"] if r["matches"] is False and r["key"].split("/rate/")[0] in problem["places"]), "")
-    flagged = [w for w in seen["words"] if w["says"] == "misleads"]
+    flagged = sorted((w for w in seen["words"] if w["says"] in read.FLAGS.values()), key=lambda w: w["says"] != "misleads")
     if problem.get("anywhere"):
         said = [f"{w['theirs']} {w['why']}" for w in flagged] + [r.get("what", "") for r in seen["rows"]] + ["; ".join(r.get("missing", [])) for r in seen["rows"]]
         hit = next((text for text in said if re.search(problem["anywhere"], text, re.I)), "")
@@ -120,13 +123,18 @@ def _found(problem, seen):
     return ""
 
 
+def _serious(problem, seen) -> bool:
+    """Did they say that a neighbor would believe something false?"""
+    return bool(_found(problem, {**seen, "words": [w for w in seen["words"] if w["says"] == "misleads"]}))
+
+
 def _about(word, problems):
     """Is this word one that the key says has a problem?"""
     return any(_found(p, {"rows": [], "words": [word]}) for p in problems)
 
 
 def score(home: Path) -> None:
-    lines, new, sums = [], [], dict.fromkeys(("big", "big_all", "all", "all_all", "seen", "rows", "rows_all", "false", "flags", "quick", "done"), 0)
+    lines, new, sums = [], [], dict.fromkeys(("big", "big_all", "all", "all_all", "seen", "rows", "rows_all", "false", "flags", "quick", "done", "serious", "clean", "clean_held"), 0)
     rulings = json.loads((home / "rulings.json").read_text(encoding="utf-8")) if (home / "rulings.json").is_file() else {}
     readers = sorted(p for p in home.iterdir() if (p / "given.json").is_file())
     for folder in readers:
@@ -143,23 +151,25 @@ def score(home: Path) -> None:
         why = {p["id"]: _found(p, seen) for p in problems}
         found = [p for p in problems if why[p["id"]] and rulings.get(f"{folder.name} > {p['id']}") != "false"]
         big, big_found = [p for p in problems if p["big"]], [p for p in found if p["big"]]
-        flags = [w for w in seen["words"] if w["says"] == "misleads"]
+        flags = [w for w in seen["words"] if w["says"] in read.FLAGS.values()]
+        held_back = any(w["says"] == "misleads" for w in flags)
         about = lambda w: f"{folder.name}: {(w['ours'] or w['theirs'])[:60]}"
         extra = [w for w in flags if not _about(w, found) and rulings.get(about(w)) != "real"]
         wrong = [w for w in extra if w["ours"] and any(re.search(f, w["ours"]) for f in fair) or rulings.get(about(w)) == "false"]
         open_ones = [w for w in extra if w not in wrong]
         numbers = [r for r in seen["rows"] if r["kind"] != "elsewhere"]
         lines.append(f"{folder.name}\t{name}\t{minutes:.1f} min\trows {sum(bool(r['found']) for r in numbers)}/{len(numbers)}\tbig {len(big_found)}/{len(big)}\t"
-                     f"all {len(found)}/{len(problems)} ({sum(_reach(p, seen) for p in problems)} in view)\tfalse {len(wrong)}\topen {len(open_ones)}\t{'counts' if seen['ok'] else seen['problems'][0]}")
-        lines += [f"\tfound{'!' * p['big']} {p['id']}: {' '.join(why[p['id']].split())[:150]}" for p in found] + [f"\tmissed: {', '.join(p['id'] for p in problems if p not in found) or 'none'}"]
-        new += [f"{about(w)}\n    why: {w['why'] or w['theirs']} (page {w['page']}, {'quote found' if w['found'] else 'quote not found'})" for w in open_ones]
+                     f"all {len(found)}/{len(problems)} ({sum(_reach(p, seen) for p in problems)} in view)\tfalse {len(wrong)}\topen {len(open_ones)}\t{seen['verdict']}\t{'counts' if seen['ok'] else seen['problems'][0]}")
+        lines += [f"\tfound{'!' * p['big']} {p['id']}, as {'false' if _serious(p, seen) else 'something missing'}: {' '.join(why[p['id']].split())[:150]}" for p in found] + [f"\tmissed: {', '.join(p['id'] for p in problems if p not in found) or 'none'}"]
+        new += [f"{about(w)}\n    {'FALSE' if w['says'] == 'misleads' else 'misses'}, why: {w['why'] or w['theirs']} (page {w['page']}, {'quote found' if w['found'] else 'quote not found'})" for w in open_ones]
         for k, v in (("big", len(big_found)), ("big_all", len(big)), ("all", len(found)), ("all_all", len(problems)), ("seen", sum(_reach(p, seen) for p in problems)),
-                     ("rows", sum(bool(r["found"]) for r in numbers)), ("rows_all", len(numbers)), ("false", len(wrong)), ("flags", len(flags)), ("quick", minutes < 5), ("done", 1)):
+                     ("rows", sum(bool(r["found"]) for r in numbers)), ("rows_all", len(numbers)), ("false", len(wrong)), ("flags", len(flags)), ("quick", minutes < 5), ("done", 1), ("serious", sum(_serious(p, seen) for p in big_found)), ("clean", not problems), ("clean_held", not problems and held_back)):
             sums[k] += v
     print("\n".join(lines))
     print(f"\n{sums['done']} of {len(readers)} finished, {sums['quick']} in under 5 minutes (bar: 8 of 10).")
     print(f"Rows the machine found where they said: {sums['rows']} of {sums['rows_all']} (bar: 9 in 10).")
     print(f"Known problems found: {sums['big']} of {sums['big_all']} that had to be fixed (bar: half), {sums['all']} of {sums['all_all']} in all, of which {sums['seen']} were in view.")
+    print(f"Of those that had to be fixed, {sums['serious']} were called false, so the record is held. Records with nothing wrong: {sums['clean']}, and {sums['clean_held']} of them would be held too.")
     print("Read each reason above. A find with the wrong reason doesn't count: put \"r01 > its name\": \"false\" in rulings.json.")
     print(f"False alarms: {sums['false']} of {sums['flags']} words flagged. {len(new)} more aren't in the key. Open the document for each.")
     if new:

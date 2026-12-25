@@ -703,12 +703,13 @@ def _settle(run, me, pulls) -> None:
 
 
 def _post_read(item, root, me) -> None:
+    from engine import read
     desk = root / ".civic" / "desk"
     try:
         held, body = json.loads(hand.read(desk / "read.json")), hand.read(desk / "read.md")            # It is posted, so never the file that a link leads to.
     except (OSError, ValueError):
         return
-    if held.get("stage") != "done" or held.get("draw") != item.draw:
+    if held.get("stage") != "done" or held.get("draw") != item.draw or read._changed(held, desk):      # What was changed since isn't in read.md yet.
         return
     thread = item.pull or item.thread
     comments = f"repos/{github.REPO}/issues/{thread}/comments"

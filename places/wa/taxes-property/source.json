@@ -21,6 +21,7 @@
     "The 2016 and 2017 files end with six Yakima County rows left over from 2015, worth $5,856,850. They are removed, which matches the Department's own totals.",
     "Rows whose code contradicts their name were moved to the right place: Asotin County in 2004, Sultan in 2005 and 2006, Castle Rock in 2010 and 2011, Port of Orcas in 2002, and bonds coded as operating levies for Wahkiakum (2002 to 2006) and White Pass (2002 and 2003).",
     "The Department's county table differs from its levy detail in King 2006 ($494,228), Clallam 2014 ($240,553), Clark 2019 ($470) and Klickitat 2020 ($537,093). Figures here follow the levy detail.",
+    "One levy can have two codes in the two counties of a school district, such as a building levy in Spokane County that Pend Oreille County calls a bond. It is counted once, under the code of the county with more of the property.",
     "Before 2025 most of Seattle's voter-approved levy increases were coded as regular levies. From 2025 more are billed separately, so Seattle's regular levy falls and its separate levy rises without the total doing the same."
   ],
   "leaves_out": "Individual homes, parcels and addresses. Charges that are not based on property value, such as fire benefit charges, stormwater fees and special assessments. Amounts are billed, not collected. Tax increment and timber tax details are not shown.",
@@ -197,8 +198,8 @@
     },
     "property_tax_own_levy": {
       "basis": "levy",
-      "definition": "Property tax set by this one city, county, school district or the state, added across county lines.",
-      "label": "Property tax this government bills",
+      "definition": "Property tax set by this one city, county, school district or the state, added across county lines. A county's has the road tax in it, which only property outside cities pays. Its rate doesn't.",
+      "label": "Its own property tax, as billed",
       "unit": "usd",
       "record": "taxes",
       "topic": "general",
@@ -206,12 +207,12 @@
     },
     "property_tax_own_rate": {
       "basis": "levy",
-      "definition": "Dollars per $1,000 of assessed value for this government's own levies. A home assessed at $500,000 pays 500 times the rate.",
-      "label": "Tax rate this government charges",
+      "definition": "Dollars per $1,000 of assessed value, all of this government's own levies that most property here pays, added up. A county's total leaves out the road tax. A home assessed at $500,000 pays 500 times the rate.",
+      "label": "Its own property tax rate",
       "unit": "usd_per_1000_av",
       "record": "taxes",
       "topic": "general",
-      "full_definition": "Dollars per $1,000 of assessed value for this government's own levies. A home assessed at $500,000 pays 500 times the rate. A district in more than one county shows an average weighted by assessed value. For counties the total leaves out the road levy, because only people outside cities pay it. The state figure is an average of county rates, which differ because the state adjusts for how close each county's assessments are to market value."
+      "full_definition": "Dollars per $1,000 of assessed value, all of this government's own levies that most property here pays, added up. A home assessed at $500,000 pays 500 times the rate. A district in more than one county shows an average weighted by assessed value. For counties the total leaves out the road levy, because only people outside cities pay it. The state figure is an average of county rates, which differ because the state adjusts for how close each county's assessments are to market value."
     },
     "property_tax_average_rate": {
       "basis": "levy",

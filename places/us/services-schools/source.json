@@ -17,7 +17,7 @@
       "unit": "students",
       "basis": "count",
       "same_as": "services/students",
-      "definition": "Students enrolled in the fall, including part-time students and preschool. Excludes adult education. This is a head count.",
+      "definition": "Students enrolled in the fall, including part-time students and preschool. California and Oregon don't report preschool. Excludes adult education. This is a head count.",
       "topic": "schools"
     },
     "schools": {

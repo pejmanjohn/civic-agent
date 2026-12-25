@@ -1,0 +1,26 @@
+[
+ {
+  "place": "mo/jennings",
+  "measure": "total",
+  "category": "",
+  "period": "2026-Q4",
+  "kind": "other",
+  "note": "The part of the city outside the North County fire district pays 9.488% until the end of December."
+ },
+ {
+  "place": "mo/pacific",
+  "measure": "total",
+  "category": "In St. Louis County",
+  "period": "2026-Q4",
+  "kind": "other",
+  "note": "Two parts of the city in this county are outside the ambulance district and pay 9.238%."
+ },
+ {
+  "place": "mo/pacific",
+  "measure": "total",
+  "category": "In St. Louis County",
+  "period": "2027-Q1",
+  "kind": "other",
+  "note": "Two parts of the city in this county are outside the ambulance district and pay 9.238%."
+ }
+]

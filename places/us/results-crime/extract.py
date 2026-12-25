@@ -61,6 +61,10 @@ RUNS = {
     "KS0360000": "ks/greeley-county", "MT0470000": "mt/butte-silver-bow", "MT0120000": "mt/anaconda-deer-lodge", "NV0130000": "nv/carson-city",
     "TN0850000": "tn/hartsville", "TN0640000": "tn/lynchburg",
 }
+# What the state's own file corrects. California has 102,289 property crimes for Los Angeles in 2024, and both files have about
+# 86,600 for 2025. Oakland found mistakes in its 2023 and sent the state new numbers: 10,190 violent and 39,069 property crimes.
+# San Jose's 2023 is the other way round: the state's file has only ten months of it.
+CORRECTED = {("ca/los-angeles", 2024, "property"), ("ca/oakland", 2023, "violent"), ("ca/oakland", 2023, "property")}
 SHERIFFS = {k for k in RUNS if k.endswith("0000") and k[:2] in ("FL", "GA", "KS", "MT", "NV", "TN")}
 SAYS = {
     "NV0020100": "This is the Las Vegas Metropolitan Police Department. It serves the city of Las Vegas and the parts of the county outside other cities.",
@@ -221,6 +225,8 @@ class Agencies:
         found = self.printed[year, st, typ, norm(label), people if typ == "City" else ""]
         if len(found) == 1:
             return next(iter(found)), "employee file"
+        if (year, st, typ, label) == (2022, "FL", "County", "Miami-Dade"):     # That year's table leaves out "Police Department".
+            return "FL0130000", "looked up"
         if typ == "City":
             found = {o for o in monthly.get((norm(label), people), ()) if o in self.info and o[:2] == ("NB" if st == "NE" else st)}
             if len(found) == 1:
@@ -546,6 +552,8 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
         """Its counts for one year, in all and by kind. Or why not."""
         kind, lived = governments.all[place]["kind"], int(governments.all[place]["population"] or 0)
         size = min(lived, people or lived)
+        if {(place, year, "violent"), (place, year, "property")} <= CORRECTED:
+            return "the state's file has newer numbers"
         if kind != "county" and size >= 50000 and v[5] < size * 0.0015:
             return "far too few for a full year in a city of this size"
         scope = "police" if kind != "county" else "county_police" if typ == "City" or re.search("Police|Public Safety", label + agencies.called.get(ori, "")) else "sheriff"
@@ -554,6 +562,8 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
         matched[ori] = place
         held[place][scope, year] = v[0], v[5], people, ori, status
         for which, at in (("violent", 0), ("property", 5)):
+            if (place, year, which) in CORRECTED:
+                continue
             add(place, f"{scope}_{which}", "", year, v[at], status, doc)
             for name, i in KINDS[which].items():
                 add(place, f"{scope}_{which}", name, year, v[i], status, doc)
@@ -598,7 +608,7 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
                     continue
                 scope = next(k for k, y in held[place] if y == year and held[place][k, y][3] == ori)
                 for which, at, col in (("violent", 0, 2), ("property", 5, 3)):
-                    if place in show and year in (2022, 2025) or place == "ca/los-angeles" and year == 2024:
+                    if (place, year, which) not in CORRECTED and (place in show and year in (2022, 2025) or place == "ca/los-angeles" and year == 2024):
                         prove(place, f"{scope}_{which}", "", year, doc, loc[0], f"{loc[col]}{loc[1]}", str(v[at]), loc[4], ori)
                 for which, name, i in (("violent", "Murder", 1), ("property", "Vehicle theft", 8)):
                     if place in ("ar/north-little-rock", "wa/seattle") and year in (2024, 2025):
@@ -635,6 +645,8 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
                 beside = [years[k][which] for k in (next(((scope, y) for y in range(year + step, 2022 - 1 if step < 0 else 2026, step) if (scope, y) in years), None) for step in (-1, 1)) if k]
                 if years[scope, year][4] == "provisional":
                     note(place, measure, "", year, "partial", LEFT_OUT)
+                if (place, year, which) == ("ca/los-angeles", 2024, 0):
+                    note(place, measure, "", year, "as_filed", "California's own file has 29,089 for this year. We don't know why the two differ.")
                 far = len(beside) == 2 and (value < 0.6 * min(beside) or value > 1.67 * max(beside)) or beside and (value < min(beside) / 3 or value > max(beside) * 3)
                 if far and max(beside + [value]) >= 200:
                     note(place, measure, "", year, "as_filed", "This is far from the years beside it. It is what the FBI printed.")

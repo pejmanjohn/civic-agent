@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -44,6 +45,21 @@ def own_site(place: Place) -> str:
     return "" if listed else place.website
 
 
+@lru_cache(maxsize=1)
+def unsure() -> frozenset[str]:
+    """The places whose address no program can vouch for: the website refuses programs, or says too little. Pages say "website" there, and not "own website"."""
+    path = FOLDER / "websites" / "unsure.csv"
+    return frozenset(line.partition(",")[0] for line in path.read_text(encoding="utf-8").splitlines()[1:]) if path.is_file() else frozenset()
+
+
+def distance(a, b) -> float:
+    """Kilometers between the middles of two places. Far away when nobody knows where one of them is."""
+    if not a or not b or not a.lat or not b.lat:
+        return 9e9
+    y, x = float(a.lat) - float(b.lat), (float(a.lon) - float(b.lon)) * math.cos(math.radians(float(a.lat)))
+    return math.hypot(x, y) * 111
+
+
 def slug(text: str) -> str:
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", plain.replace("'", "").replace("&", " and ")).strip("-")
@@ -51,7 +67,13 @@ def slug(text: str) -> str:
 
 def states() -> list[str]:
     """Every file in the registry: 50 states, dc, the territories, tribes and us."""
-    return sorted(p.stem for p in FOLDER.glob("*.csv") if p.stem != "changes")
+    return list(_states(FOLDER, FOLDER.stat().st_mtime_ns if FOLDER.is_dir() else 0))
+
+
+@lru_cache(maxsize=4)
+def _states(folder, changed):
+    """Read again when a file came or went. One check asks for this for every row."""
+    return sorted(p.stem for p in folder.glob("*.csv") if p.stem != "changes")
 
 
 def place(id: str) -> Place | None:

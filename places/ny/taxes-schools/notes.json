@@ -22,5 +22,277 @@
   "period": "2025-26",
   "kind": "as_filed",
   "note": "This rate is very different from the year before. It is as the comptroller's table prints it."
+ },
+ {
+  "place": "ny/schools/bellmore-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/bellmore-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/bellmore-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/elmont-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/elmont-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/elmont-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/floral-park-bellerose-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/floral-park-bellerose-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/floral-park-bellerose-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/franklin-square-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/franklin-square-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/franklin-square-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/merrick-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/merrick-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/merrick-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/new-hyde-park-garden-city-park-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/new-hyde-park-garden-city-park-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/new-hyde-park-garden-city-park-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Sewanhaka Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/north-bellmore-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/north-bellmore-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/north-bellmore-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/north-merrick-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/north-merrick-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/north-merrick-union-free",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Bellmore-Merrick Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-13",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-13",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-13",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-24",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-24",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-24",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-30",
+  "measure": "rate",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-30",
+  "measure": "rate",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/valley-stream-union-free-school-district-30",
+  "measure": "rate",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "This is the rate of two school districts together. It adds the tax of the Valley Stream Central High School District to the tax of this one."
+ },
+ {
+  "place": "ny/schools/island-park-union-free",
+  "measure": "levy",
+  "category": "",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "The district's own budget for this year has a levy of $34,330,347, says the State Education Department. This is what the comptroller's table prints."
  }
 ]

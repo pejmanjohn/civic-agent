@@ -37,7 +37,7 @@ class Addresses(unittest.TestCase):
             return (pages or {}).get(url, {"websites": sent, "after": None})
 
         def visit(path, out):
-            todo = json.loads(Path(path).read_text())["websites"]
+            todo, self.lost, self.names = (json.loads(Path(path).read_text())[key] for key in ("websites", "lost", "names"))
             opened.extend(o["host"] for o in todo)
             return [dict(place=o["place"], host=o["host"], on=o.get("on", ""), website="", proof="", why_not="x", state="not-proven") | (says or {}).get(o["host"], {}) for o in todo]
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(addresses, "ask", ask), mock.patch.object(websites, "sent", visit), \
@@ -61,6 +61,11 @@ class Addresses(unittest.TestCase):
         source = (HERE.parents[1] / "mcp/src/links.ts").read_text(encoding="utf-8")
         self.assertRegex(source, r'digest\("SHA-256", new TextEncoder\(\)\.encode\(`\$\{place\} \$\{host\} \$\{on\}`\.trim\(\)\)\)')
         self.assertEqual(addresses.fingerprint("tx/marfa", "www.cityofmarfa.example"), "%s" % __import__("hashlib").sha256(b"tx/marfa www.cityofmarfa.example").hexdigest()[:16])
+
+    def test_the_places_that_lost_their_address_are_passed_on(self):
+        for said, right in ((["ri/bristol-town", 3], ["ri/bristol-town"]), (None, []), ("x", [])):
+            self.run_it([MARFA], live={"websites_lost": said, "names_lost": said})
+            self.assertEqual((self.lost, self.names), (right, right))
 
     def test_nothing_is_opened_twice(self):
         print_ = addresses.fingerprint(**MARFA)

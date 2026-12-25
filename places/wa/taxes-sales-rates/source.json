@@ -5,8 +5,8 @@
   "records": [
     "taxes"
   ],
-  "covers": "The total sales tax in 277 cities and all 39 counties, for the last three months of 2026 and from January 2027. A county's rate is for places outside its cities.",
-  "leaves_out": "Auburn, Bothell, Milton and Pacific, which lie in two counties with two rates. Tribal land and parts outside the transit area, which can have a lower rate. Cars and restaurant meals in King County can cost more.",
+  "covers": "The total sales tax in all 281 cities and 39 counties, for the last three months of 2026 and from January 2027. A county's rates are for places outside its cities. In 13 counties they depend on the transit area.",
+  "leaves_out": "The edges of 11 cities, such as Bellevue and Everett, that lie outside Sound Transit's area and have a lower rate. Tribal land. Cars and restaurant meals in King County can cost more.",
   "headline": {
     "asks": "What is the sales tax in Seattle?",
     "answers": "10.55%, state and local together, in the last three months of 2026."
@@ -23,7 +23,7 @@
       "unit": "percent",
       "basis": "levy",
       "topic": "general",
-      "definition": "State, county, city and special districts added up, on most things you buy in a shop. Groceries, meals, cars and hotel rooms can have other rates. For a county, it is the rate outside its cities."
+      "definition": "State, county, city and special districts added up, on most things you buy in a shop. Groceries, meals, cars and hotel rooms can have other rates. For a county, it is the rate outside its cities. In a transit area, part of the tax pays for buses or trains."
     }
   }
 }

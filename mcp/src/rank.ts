@@ -1,3 +1,4 @@
+import { notOfOne, PAY, STAFF } from "./alone.ts";
 import { untestedAll } from "./water.ts";
 import { populationSQL, checkResident } from "./national.ts";
 import { z } from "zod";
@@ -7,6 +8,7 @@ import { pages } from "./routes.ts";
 import { nearest } from "./suggestions.ts";
 import { prices } from "./prices.ts";
 import { invalidPeriod, prohibitedBreak, recounted } from "./comparability.ts";
+import { ownList, unsureLine } from "./unsure.ts";
 
 export const ranking = lookup.omit({ government_id: true }).extend({
   kind: z.enum(["city", "county", "school", "special", "district", "state", "town", "tribe"]),
@@ -420,6 +422,13 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
     .bind(measure_id)
     .first<{ pk: number; unit: string; basis: string }>();
   if (!source) throw new UserError("Unknown national measure. Use find_data to check the measure_id.");
+  const off = unsureLine(measure_id, category, kind);
+  if (off) {
+    const own = measure_id.endsWith("/debt") && state ? ownList.debt[state] : undefined;
+    throw new UserError(
+      `We don't rank this. ${off} The places at the top would mostly be mistakes.${own ? ` The state's own list is ${own}.` : ""}`,
+    );
+  }
   if (per) checkResident(source.unit, measure_id);
   const people = (through: string) => (per ? populationSQL(through, measure_id) : "NULL");
   const now = per ? "value/json_extract(population,'$.value')" : "value";
@@ -435,7 +444,10 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
   const unfit = measure_id.startsWith("us/spending-governments/")
     ? `WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=(SELECT pk FROM measures WHERE id='us/spending-governments/spending')
         AND n.category='' AND n.period${since ? " IN (d.period,?6)" : "=d.period"} AND n.kind='jumps') THEN 'jumps'`
-    : "";
+    : measure_id === PAY
+      ? `WHEN EXISTS (SELECT 1 FROM observations o4 JOIN periods d4 ON d4.pk=o4.period WHERE o4.place=o.place AND o4.measure=(SELECT pk FROM measures WHERE id='${STAFF}')
+        AND o4.category=o.category AND d4.period${since ? " IN (d.period,?6)" : "=d.period"} AND o4.value<=1) THEN 'one_person'`
+      : "";
   const select = `WITH points AS MATERIALIZED (
     SELECT p.id government_id,p.name,p.state,o.value,e.through,d.period_type,p.pk,o.measure,
       CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.period${since ? " IN (d.period,?6)" : "=d.period"}
@@ -481,7 +493,7 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
       ORDER BY score ${direction},government_id LIMIT ?10)
       SELECT government_id,name,value,status,through,period_type,population,score,base,
         (SELECT x.value FROM figures x WHERE x.place=top.pk AND x.measure=top.measure AND x.category=?3
-          AND x.period_type=top.period_type AND x.period<?2 ORDER BY x.period DESC LIMIT 1) previous
+          AND x.period_type=top.period_type AND x.period<?2${notOfOne(measure_id, "x")} ORDER BY x.period DESC LIMIT 1) previous
         FROM top ORDER BY score ${direction},government_id`,
       )
       .bind(...args, limit),
@@ -498,7 +510,8 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
   if (new Set(counts.map((r) => r.period_type)).size > 1)
     throw new UserError("Specify period_type to separate year types.");
   const included = counts.filter((c) => c.kept);
-  const warnings: string[] = [];
+  const warnings: string[] =
+    measure_id === PAY ? ["Places where one person does this work aren’t in it, because we don’t show what one person earns."] : [];
   const excluded = Object.fromEntries(counts.filter((c) => !c.kept).map((c) => [c.status, c.n]));
   const missing = included.reduce((n, r) => n + r.n - r.counted, 0);
   if (missing) excluded[since ? "no_earlier_figure" : "no_population"] = missing;

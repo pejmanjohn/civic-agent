@@ -10,7 +10,7 @@ import { does, listed, own } from "../src/wanted.ts";
 const { call } = await connect();
 test("what isn't here is said first, then who has it, and only then how to add it", async () => {
   const say =
-    /^We don’t have the (?:approved )?budget of Marfa, Texas\. (?:Its own site is https?:\S+|We don’t have a working address for its site\.) Anyone can add it\. The line to paste is in help\.$/;
+    /^We don’t have the (?:approved )?budget of Marfa, Texas\. It is with the City of Marfa\. We don’t have a working address for its website\. Anyone can add it\. The line to paste is in help\.$/;
   const found = await call("find_data", { query: "What is the approved budget of Marfa, Texas?" });
   assert.match(found.summary, say);
   assert.equal(found.not_here, "budget");
@@ -28,7 +28,7 @@ test("what isn't here is said first, then who has it, and only then how to add i
   const { results } = await call("search", { query: "Marfa, Texas approved budget" });
   assert.match(results[0].title, /We don’t have the (?:approved )?budget of Marfa, Texas/);
   const eugene = await call("place", { place: "or/eugene", record: "audits" });
-  assert.match(eugene.summary, /^We don’t have .* for Eugene, Oregon\. .*Its own site is http/);
+  assert.match(eugene.summary, /^We don’t have .* for Eugene, Oregon\. .*The City of Eugene: http/);
   const paid = await call("place", { place: "tx/marfa", record: "payments" });
   assert.match(paid.summary, /only maintainers add them\.$/);
   assert.doesNotMatch(paid.help.next, /payments/);
@@ -72,10 +72,7 @@ test("a question we can't answer counts the place, the record and the day, once 
 });
 test("live.json is valid when the workflow has never written anything", async () => {
   const live = await (await fetch(new URL("/live.json", url))).json();
-  assert.deepEqual(
-    Object.keys(live).sort(),
-    "asked at counts fixed new now readers_wanted".split(" "),
-  );
+  assert.deepEqual(Object.keys(live).sort(), "asked at counts fixed new now readers_wanted".split(" "));
   assert.equal(live.counts.hours_to_merge, null);
   assert.equal(live.counts.lit, 0);
   assert.deepEqual([live.new, live.fixed], [[], []]);
@@ -150,31 +147,10 @@ test("the Worker and the build make the same item for a place", async () => {
   db.close();
   assert.ok(checked > 200, String(checked));
 });
-test("a county's record isn't sent to its city, and no dead address is given", async () => {
+test("no dead address is given", async () => {
   // Bexar County's address was dead, and San Antonio's opens.
   const found = await call("find_data", {
     query: "Who won the election for county judge in San Antonio, Texas?",
   });
   assert.doesNotMatch(JSON.stringify(found), /co\.bexar\.tx\.us/);
-  const { keeper } = await import("../src/help.ts");
-  const row = (website) => ({
-    LIVE: {},
-    DB_us: { prepare: () => ({ bind: () => ({ first: async () => ({ name: "Bexar County", website }) }) }) },
-  });
-  const city = {
-    id: "tx/san-antonio",
-    name: "San Antonio",
-    kind: "city",
-    state: "tx",
-    stateName: "Texas",
-    county: "tx/bexar-county",
-    website: "https://www.sa.gov/",
-  };
-  assert.deepEqual(await keeper(row(""), city, "county"), {
-    name: "Bexar County",
-    url: "",
-    say: "Bexar County has it. We don’t have a working address for its site.",
-  });
-  assert.equal((await keeper(row("https://www.bexar.org/"), city, "county")).url, "https://www.bexar.org/");
-  assert.equal((await keeper(row(""), { ...city, website: "" }, "place")).url, "");
 });

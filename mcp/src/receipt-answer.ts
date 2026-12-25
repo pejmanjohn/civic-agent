@@ -1,4 +1,5 @@
 import type { Topic } from "./asks.ts";
+import type { Fact } from "./book.ts";
 import type { Slip } from "../../site/src/country/receipt.ts";
 
 /* "Where does my property tax go?" The receipt that opens a place's page, from engine/receipts.py, as an answer. The page prints
@@ -13,24 +14,21 @@ export const receiptTopic: Topic = {
   not: /\b(?:sales|income|gas|federal)\b/,
   with: "where who what much property real estate house home tax taxes go goes going end up spent gets get receives takes pay pays paying spending for used fund funds bill dollar dollars cents break down breakdown school schools city county town money of my the",
   read: { wa: "where-property-tax-goes" },
-  up: "county",
   next: ["property-tax-why", "home-tax-own", "tax-bill"],
   async load(env, b) {
     if (b.fact("receipt") || !["city", "town"].includes(b.kind)) return;
-    // Its county comes before its state, and holding() goes to the county when there is nothing here.
-    b.county = !!(await env.DB_us.prepare(
-      "SELECT 1 FROM places p JOIN facts f ON f.place=p.pk, json_each(f.json) j WHERE p.id IN (SELECT value FROM json_each(?)) AND json_extract(j.value,'$.id')='receipt' LIMIT 1",
+    // Its county comes before its state.
+    const county = await env.DB_us.prepare(
+      "SELECT p.name,j.value fact FROM places p JOIN facts f ON f.place=p.pk, json_each(f.json) j WHERE p.id IN (SELECT value FROM json_each(?)) AND json_extract(j.value,'$.id')='receipt' ORDER BY p.population DESC LIMIT 1",
     )
       .bind(JSON.stringify(b.place.county.split("|")))
-      .first());
+      .first<{ name: string; fact: string }>();
+    if (county) b.county = { name: county.name, fact: JSON.parse(county.fact) as Fact };
   },
   tell(b) {
     const own = b.fact("receipt");
-    const f =
-      own ??
-      (["city", "town", "county"].includes(b.kind) && !b.county
-        ? b.home?.facts.find((x) => x.id === "receipt")
-        : undefined);
+    const wider = ["city", "town", "county"].includes(b.kind);
+    const f = own ?? b.county?.fact ?? (wider ? b.home?.facts.find((x) => x.id === "receipt") : undefined);
     const r = f?.receipt;
     if (!f || !r) return;
     const state = b.place.stateName || b.name;
@@ -42,7 +40,13 @@ export const receiptTopic: Topic = {
           question:
             b.kind === "county" ? "Where does property tax go here?" : "Where does my property tax go?",
         }
-      : { name: state, state: "", receipt: r, question: "Where does property tax go?", asked: b.name };
+      : {
+          name: b.county?.name ?? state,
+          state: b.county ? state : "",
+          receipt: r,
+          question: "Where does property tax go?",
+          asked: b.name,
+        };
     const lead = f.lead ?? f.say.length;
     const [say, rest] = [f.say.slice(0, lead), f.say.slice(lead).trim()];
     return {

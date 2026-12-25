@@ -51,13 +51,40 @@ test("a part that is inside a number gets the number, and hears that first", asy
   assert.equal(home.link, "/mi/saginaw/ask/property-tax-why");
   assert.match(home.instead, /^This is for homes that their owners live in\./);
 });
-test("raised or not, when there is one year", async () => {
-  for (const q of [
-    "did cookeville raise property taxes this year and what is the money going to",
-    "how much has the city of salina raised property taxes in the last 5 years",
+test("what a place's own file has is never denied, and a part never gets the number for all of it", async () => {
+  // A budget that was approved for next year is known. What Chicago will spend isn't.
+  const boise = await ask("boise police budget 2027");
+  assert.deepEqual([boise.kind, boise.place.id], ["answer", "id/boise"]);
+  assert.match(boise.say, /\*\*\$105 million\*\* in 2027/);
+  assert.match((await ask("chicago police budget 2027")).say, /nobody can say yet/);
+  assert.match((await ask("washington state revenue forecast")).question, /revenue forecast in Washington/);
+  assert.match((await ask("assessed value in Seattle")).question, /^Assessed value/);
+  for (const [q, near] of [
+    ["Tacoma utility revenue", /Where does Tacoma get its money/],
+    ["Seattle homeless spending", /How many people are homeless/],
+    ["mosquito control spending Monroe County, Florida", /health and hospitals/],
   ]) {
     const a = await ask(q);
-    assert.equal(a.kind, "answer", q);
+    assert.equal(a.kind, "missing", q);
+    assert.match(a.say, /^We don’t have exactly that\.$/);
+    assert.match(a.near.question, near);
+  }
+  // Hawaii's island is no hamlet in Virginia, and not the whole country either.
+  const island = await ask("Big Island population");
+  assert.deepEqual([island.kind, island.place], ["choose", undefined]);
+  assert.match(island.say, /could not match the full name/);
+});
+test("raised or not, when there is one year", async () => {
+  // Whether they raised it was decided by somebody, and no number says it.
+  const did = await ask("did cookeville raise property taxes this year and what is the money going to");
+  assert.deepEqual([did.kind, did.say, did.word], ["missing", "We don’t have what was decided.", undefined]);
+  // Wisconsin counts this tax itself. In Kansas only the Census Bureau does, and that count is wrong too often to be the answer.
+  for (const [q, kind] of [
+    ["how much has Eau Claire Wisconsin raised property taxes in the last 5 years", "answer"],
+    ["how much has the city of salina raised property taxes in the last 5 years", "missing"],
+  ]) {
+    const a = await ask(q);
+    assert.equal(a.kind, kind, q);
     assert.match(a.link, /\/ask\/property-tax$/);
     assert.match(a.instead, /^We can’t say if it went up or down/);
   }
@@ -74,7 +101,8 @@ test("who has it when we don't", async () => {
   );
   assert.deepEqual([break_.kind, break_.place.id], ["answer", "fl/polk-county"]);
   assert.equal((await ask("who is the mayor of alsip il")).missing.who, "The Village of Alsip");
-  assert.equal((await ask("trash day in cherry hill nj")).missing.who, "Cherry Hill Township");
+  // In many towns a company picks it up, so nobody is named.
+  assert.equal((await ask("trash day in cherry hill nj")).missing.who, "");
   // A page only when somebody opened it.
   const vote = await ask("did texas vote for trump");
   assert.match(vote.missing.url, /sos\.texas\.gov/);

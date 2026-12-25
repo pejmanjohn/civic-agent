@@ -3,7 +3,7 @@
 python3 -I .github/ci/extract.py <repository>                        the scripts its newest commit brings, on GitHub
 python3 -I .github/ci/extract.py here places/id/boise/budget         your own script, on your own computer, before you send it
 
-The second one uses NO container: the script can do whatever you can. So only `./civic send` calls it. The checks must not, because they also open strangers' folders.
+The second one uses NO container: the script can do whatever you can. So it asks Git first, and runs only what you wrote yourself and haven't sent yet.
 It ends with 0 when there is nothing to fix, also when the publisher's website is slow or away, or when there is no script. It ends with 1 when there is.
 
 Its workflow has no secret and can't write anything. A stranger can change that workflow in their own copy, so what it says is believed only for a pull request
@@ -73,6 +73,17 @@ def run_here(folder):
     except subprocess.TimeoutExpired:
         return ended(124, b"")
     ended(done.returncode, done.stderr)
+
+
+NOT_YOURS = "This runs only a script that you wrote yourself and haven't sent yet, and Git doesn't say that of this one. One that somebody else wrote runs in our closed container on GitHub, and nowhere else."
+
+
+def yours(folder):
+    """Whose is it? `./civic send` asks the same, and when Git can't say, the answer is no."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from engine import send, source
+    folder = folder.resolve()
+    return folder.is_relative_to(source.PLACES) and bool(send.by_itself(folder))
 
 
 def ended(code, wrote):
@@ -175,18 +186,26 @@ def main(found, run):
         if why != "same":
             break
     print("\n".join([WORDS[why], *("  | " + line for line in lines)]))
-    if why != "same" and run is not run_here:
+    if found and run is not run_here:              # Also when it made the same tables. A job that never started ends well, too, and leaves nothing.
         SAID.write_text(json.dumps({"why": why, "lines": lines}))
     if why in ("numbers", "own", "error"):
         raise SystemExit(1)
 
 
+def here(folder):
+    """The only way a script runs without the container."""
+    mine = folder / "extract.py"
+    if not mine.is_file():
+        print("There is no extract.py here, so there is nothing to run.")
+    elif yours(folder):
+        main([mine], run_here)
+    else:
+        print(NOT_YOURS)
+        raise SystemExit(2)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "here":
-        mine = Path(sys.argv[2]) / "extract.py"
-        if mine.is_file():
-            main([mine], run_here)
-        else:
-            print("There is no extract.py here, so there is nothing to run.")
+        here(Path(sys.argv[2]))
     else:
         main(scripts(Path(sys.argv[1])), run)

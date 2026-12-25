@@ -79,6 +79,12 @@ test("a city's sales tax is its own, its county's, or one for each part of it", 
     split.summary,
     /^The sales tax in Tacoma, Washington, state and local together, depends on the county: 10\.3% in Pierce County, 10\.1% in King County\./,
   );
+  // Outside its cities a county can have two. We once told everybody in 12 counties the lower one.
+  const outside = await ask("what is the sales tax in Spokane County, Washington");
+  assert.match(
+    outside.summary,
+    /^Outside its cities, the sales tax in Spokane County, Washington, state and local together, depends on the transit area: 8\.9% in the transit area \(9% from January 1, 2099\), 8\.1% outside the transit area\. In a transit area, part of the tax pays for buses or trains\./,
+  );
   // No rate of its own: the state's rule, and nothing made up.
   const none = await ask("what is the sales tax in Walla Walla, Washington");
   assert.match(none.summary, /The state charges 6\.5%, and cities add more\./);

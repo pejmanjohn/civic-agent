@@ -1206,18 +1206,6 @@
    "ori": "CA0194200"
   },
   {
-   "place": "ca/los-angeles",
-   "measure": "police_property",
-   "category": "",
-   "period": "2024",
-   "doc": "tables-2024",
-   "sheet": "24tbl08",
-   "cell": "I792",
-   "as_printed": "56335",
-   "file": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2024.xlsx",
-   "ori": "CA0194200"
-  },
-  {
    "place": "wa/seattle",
    "measure": "police_violent",
    "category": "Murder",

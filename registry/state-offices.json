@@ -1,0 +1,2227 @@
+{
+ "read_on": "2026-12-25",
+ "states": {
+  "ak": {
+   "page": "https://www.usa.gov/states/alaska",
+   "offices": {
+    "vehicles": {
+     "name": "Division of Motor Vehicles",
+     "url": "https://dmv.alaska.gov/home/"
+    },
+    "elections": {
+     "name": "Division of Elections",
+     "url": "https://www.elections.alaska.gov/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://health.alaska.gov/Pages/default.aspx"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.alaska.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Unit",
+     "url": "https://www.law.alaska.gov/department/civil/consumer/cpindex.html"
+    },
+    "education": {
+     "name": "Department of Education and Early Development",
+     "url": "https://education.alaska.gov/"
+    },
+    "social": {
+     "name": "Department of Family and Community Services",
+     "url": "https://dfcs.alaska.gov/Pages/default.aspx"
+    },
+    "taxes": {
+     "name": "State of Alaska Department of Revenue",
+     "url": "https://dor.alaska.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "al": {
+   "page": "https://www.usa.gov/states/alabama",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.revenue.alabama.gov/division/motor-vehicle/"
+    },
+    "elections": {
+     "name": "Official Election Center",
+     "url": "https://www.sos.alabama.gov/alabama-votes"
+    },
+    "health": {
+     "name": "Department of Public Health",
+     "url": "https://www.alabamapublichealth.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.alabama.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Complaint",
+     "url": "https://www.alabamaag.gov/consumer-complaint/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.alabamaachieves.org/"
+    },
+    "social": {
+     "name": "Family Services",
+     "url": "https://dhr.alabama.gov/family-services/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.alabamaag.gov/"
+    },
+    "taxes": {
+     "name": "Alabama Department of Revenue",
+     "url": "https://revenue.alabama.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ar": {
+   "page": "https://www.usa.gov/states/arkansas",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicle",
+     "url": "https://www.dfa.arkansas.gov/motor-vehicle"
+    },
+    "elections": {
+     "name": "Elections, Secretary of State",
+     "url": "https://www.sos.arkansas.gov/elections"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.healthy.arkansas.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.arkansas.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://arkansasag.gov/divisions/public-protection/consumer-protection/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://ade.arkansas.gov/"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://humanservices.arkansas.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://arkansasag.gov/"
+    },
+    "taxes": {
+     "name": "Arkansas Department of Finance and Administration",
+     "url": "https://www.dfa.arkansas.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "as": {
+   "page": "https://www.usa.gov/states/american-samoa",
+   "offices": {
+    "elections": {
+     "name": "Election Office",
+     "url": "https://aselectionoffice.gov/"
+    },
+    "consumer": {
+     "name": "American Samoa Bureau of Consumer Protection",
+     "url": "https://legalaffairs.as.gov/consumers"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "http://www.doe.as/"
+    },
+    "social": {
+     "name": "American Samoa Department of Human and Social Services",
+     "url": "http://dhss.as/"
+    }
+   }
+  },
+  "az": {
+   "page": "https://www.usa.gov/states/arizona",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://azdot.gov/mvd"
+    },
+    "elections": {
+     "name": "Elections",
+     "url": "https://azsos.gov/elections"
+    },
+    "health": {
+     "name": "Department of Health Services",
+     "url": "https://www.azdhs.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://corrections.az.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.azag.gov/consumer"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.azed.gov/"
+    },
+    "social": {
+     "name": "Arizona Department of Economic Security",
+     "url": "https://des.az.gov/"
+    },
+    "attorney": {
+     "name": "Attorney General",
+     "url": "https://www.azag.gov/"
+    },
+    "taxes": {
+     "name": "Arizona Department of Revenue",
+     "url": "https://www.azdor.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ca": {
+   "page": "https://www.usa.gov/states/california",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.dmv.ca.gov/portal/"
+    },
+    "elections": {
+     "name": "Elections and Voter Information",
+     "url": "https://www.sos.ca.gov/elections"
+    },
+    "health": {
+     "name": "Department of Public Health",
+     "url": "https://www.cdph.ca.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections and Rehabilitation",
+     "url": "https://www.cdcr.ca.gov/"
+    },
+    "consumer": {
+     "name": "Department of Consumer Affairs",
+     "url": "https://www.dca.ca.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.cde.ca.gov/"
+    },
+    "social": {
+     "name": "Department of Social Services",
+     "url": "https://www.cdss.ca.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.oag.ca.gov/"
+    },
+    "taxes": {
+     "name": "California Department of Tax And Fee Administration (CDTFA)",
+     "url": "https://cdtfa.ca.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "co": {
+   "page": "https://www.usa.gov/states/colorado",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dmv.colorado.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sos.state.co.us/pubs/elections/main.html"
+    },
+    "health": {
+     "name": "Department of Public Health and Environment",
+     "url": "https://cdphe.colorado.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://cdoc.colorado.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://coag.gov/office-sections/consumer-protection/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.cde.state.co.us/"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://cdhs.colorado.gov/"
+    },
+    "attorney": {
+     "name": "State Attorney General",
+     "url": "https://coag.gov/"
+    },
+    "taxes": {
+     "name": "Colorado Department of Revenue",
+     "url": "https://www.colorado.gov/tax",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ct": {
+   "page": "https://www.usa.gov/states/connecticut",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://portal.ct.gov/DMV?language=en_US"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://portal.ct.gov/sots/common-elements/v5-template---redesign/elections--voting--home-page"
+    },
+    "health": {
+     "name": "Department of Public Health",
+     "url": "https://portal.ct.gov/dph"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://portal.ct.gov/doc"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://portal.ct.gov/dcp"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://portal.ct.gov/sde"
+    },
+    "social": {
+     "name": "Department of Social Services",
+     "url": "https://portal.ct.gov/dsshome"
+    },
+    "attorney": {
+     "name": "Attorney General's Office",
+     "url": "https://portal.ct.gov/ag"
+    },
+    "taxes": {
+     "name": "Connecticut Department of Revenue Services",
+     "url": "https://portal.ct.gov/DRS",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "dc": {
+   "page": "https://www.usa.gov/states/district-of-columbia",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dmv.dc.gov/"
+    },
+    "elections": {
+     "name": "Board of Elections",
+     "url": "https://dcboe.org/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://dchealth.dc.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.dc.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://oag.dc.gov/consumer-protection"
+    },
+    "education": {
+     "name": "Office of the State Superintendent for Education",
+     "url": "https://osse.dc.gov/"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://dhs.dc.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://oag.dc.gov/"
+    }
+   }
+  },
+  "de": {
+   "page": "https://www.usa.gov/states/delaware",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.dmv.de.gov/"
+    },
+    "elections": {
+     "name": "Department of Elections",
+     "url": "https://elections.delaware.gov/index.shtml"
+    },
+    "health": {
+     "name": "Health and Social Services",
+     "url": "https://www.dhss.delaware.gov/dhss/"
+    },
+    "corrections": {
+     "name": "Department of Correction",
+     "url": "https://doc.delaware.gov/"
+    },
+    "consumer": {
+     "name": "Fraud and Consumer Protection Division",
+     "url": "https://attorneygeneral.delaware.gov/fraud/cpu/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://education.delaware.gov/"
+    },
+    "social": {
+     "name": "Division of Social Services",
+     "url": "https://www.dhss.delaware.gov/dhss/dss/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://attorneygeneral.delaware.gov/"
+    },
+    "taxes": {
+     "name": "Delaware Division of Revenue",
+     "url": "https://revenue.delaware.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "fl": {
+   "page": "https://www.usa.gov/states/florida",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.flhsmv.gov/"
+    },
+    "elections": {
+     "name": "Division of Elections",
+     "url": "https://www.dos.myflorida.com/elections/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.floridahealth.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://fdc.myflorida.com/index.html"
+    },
+    "consumer": {
+     "name": "Department of Agriculture and Consumer Services",
+     "url": "https://www.fdacs.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.fldoe.org/"
+    },
+    "social": {
+     "name": "Department of Children and Families",
+     "url": "https://www.myflfamilies.com/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.myfloridalegal.com/"
+    },
+    "taxes": {
+     "name": "Florida Department of Revenue",
+     "url": "https://floridarevenue.com/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ga": {
+   "page": "https://www.usa.gov/states/georgia",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dds.georgia.gov/"
+    },
+    "elections": {
+     "name": "Elections Division of the Secretary of State Office",
+     "url": "https://sos.ga.gov/elections-division-georgia-secretary-states-office"
+    },
+    "health": {
+     "name": "Department of Public Health",
+     "url": "https://dph.georgia.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://gdc.georgia.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://consumer.georgia.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.gadoe.org/Pages/Home.aspx"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://dhs.georgia.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://law.georgia.gov/"
+    },
+    "taxes": {
+     "name": "Georgia Department of Revenue",
+     "url": "https://dor.georgia.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "gu": {
+   "page": "https://www.usa.gov/states/guam",
+   "offices": {
+    "elections": {
+     "name": "Election Commission",
+     "url": "https://gec.guam.gov/"
+    },
+    "health": {
+     "name": "Division of Public Health",
+     "url": "https://dphss.guam.gov/dph/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.guam.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://gdoe.net/"
+    },
+    "social": {
+     "name": "Division of Public Welfare",
+     "url": "https://dphss.guam.gov/division-of-public-welfare/"
+    }
+   }
+  },
+  "hi": {
+   "page": "https://www.usa.gov/states/hawaii",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://hidot.hawaii.gov/driverslicense/"
+    },
+    "elections": {
+     "name": "Office of Elections",
+     "url": "https://elections.hawaii.gov/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://health.hawaii.gov/"
+    },
+    "corrections": {
+     "name": "Corrections Division",
+     "url": "https://dcr.hawaii.gov/"
+    },
+    "consumer": {
+     "name": "Office of Consumer Protection",
+     "url": "https://cca.hawaii.gov/ocp/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.hawaiipublicschools.org/Pages/Home.aspx"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://humanservices.hawaii.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://ag.hawaii.gov/contact-us/"
+    },
+    "taxes": {
+     "name": "Hawaii Department of Taxation",
+     "url": "https://tax.hawaii.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ia": {
+   "page": "https://www.usa.gov/states/iowa",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://iowadot.gov/driversvehicles"
+    },
+    "elections": {
+     "name": "Election and voting information",
+     "url": "https://sos.iowa.gov/elections/voterinformation/index.html"
+    },
+    "health": {
+     "name": "Department of Health and Human Services",
+     "url": "https://hhs.iowa.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.iowa.gov"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://www.iowaattorneygeneral.gov/about-us/divisions/consumer-protection"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://educateiowa.gov/"
+    },
+    "social": {
+     "name": "Social services",
+     "url": "https://hhs.iowa.gov/programs-and-services"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.iowaattorneygeneral.gov/"
+    },
+    "taxes": {
+     "name": "Iowa Department of Revenue",
+     "url": "https://tax.iowa.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "id": {
+   "page": "https://www.usa.gov/states/idaho",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://itd.idaho.gov/itddmv/"
+    },
+    "elections": {
+     "name": "Election and voting information",
+     "url": "https://voteidaho.gov/"
+    },
+    "health": {
+     "name": "Department of Health and Welfare",
+     "url": "https://healthandwelfare.idaho.gov/"
+    },
+    "corrections": {
+     "name": "Department of Correction",
+     "url": "https://www.idoc.idaho.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://www.ag.idaho.gov/consumer-protection/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.sde.idaho.gov/"
+    },
+    "social": {
+     "name": "Children & Family Services",
+     "url": "https://healthandwelfare.idaho.gov/services-programs/children-families"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.ag.idaho.gov/"
+    },
+    "taxes": {
+     "name": "Idaho State Tax Commission",
+     "url": "https://tax.idaho.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "il": {
+   "page": "https://www.usa.gov/states/illinois",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.ilsos.gov/departments/vehicles/home.html"
+    },
+    "elections": {
+     "name": "Board of Elections",
+     "url": "https://www.elections.il.gov/"
+    },
+    "health": {
+     "name": "Department of Public Health",
+     "url": "https://dph.illinois.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://idoc.illinois.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://illinoisattorneygeneral.gov/consumer-protection/"
+    },
+    "education": {
+     "name": "Board of Education",
+     "url": "https://www.isbe.net/"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://www.dhs.state.il.us/page.aspx"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.illinoisattorneygeneral.gov/"
+    },
+    "taxes": {
+     "name": "Illinois Department of Revenue",
+     "url": "https://www2.illinois.gov/rev/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "in": {
+   "page": "https://www.usa.gov/states/indiana",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.in.gov/bmv/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.in.gov/health/"
+    },
+    "corrections": {
+     "name": "Department of Correction",
+     "url": "https://www.in.gov/idoc/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://www.in.gov/attorneygeneral/consumer-protection-division/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.in.gov/doe/"
+    },
+    "social": {
+     "name": "Family and Social Services Administration",
+     "url": "https://www.in.gov/fssa/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.in.gov/attorneygeneral/"
+    },
+    "taxes": {
+     "name": "Indiana Department of Revenue",
+     "url": "https://www.in.gov/dor/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ks": {
+   "page": "https://www.usa.gov/states/kansas",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.ksrevenue.gov/dovindex.html"
+    },
+    "elections": {
+     "name": "Elections",
+     "url": "https://sos.ks.gov/elections/elections.html"
+    },
+    "health": {
+     "name": "Department of Health and Environment",
+     "url": "https://www.kdhe.ks.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.doc.ks.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.ag.ks.gov/divisions/public-protection/consumer-protection"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.ksde.org/"
+    },
+    "social": {
+     "name": "Department for Children and Families",
+     "url": "https://www.dcf.ks.gov/Pages/default.aspx"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.ag.ks.gov/"
+    },
+    "taxes": {
+     "name": "Kansas Department of Revenue",
+     "url": "https://www.ksrevenue.org/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ky": {
+   "page": "https://www.usa.gov/states/kentucky",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://drive.ky.gov/Pages/index.aspx"
+    },
+    "elections": {
+     "name": "State Board of Elections",
+     "url": "https://elect.ky.gov/Pages/default.aspx"
+    },
+    "health": {
+     "name": "Department of Public Health",
+     "url": "https://www.chfs.ky.gov/agencies/dph/Pages/default.aspx"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://corrections.ky.gov/Pages/index.aspx"
+    },
+    "consumer": {
+     "name": "Office of Consumer Protection",
+     "url": "https://www.ag.ky.gov/about/Office-Divisions/OCP/Pages/default.aspx"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://education.ky.gov/Pages/default.aspx"
+    },
+    "social": {
+     "name": "Social Services",
+     "url": "https://www.chfs.ky.gov/Pages/Social-Services.aspx"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.ag.ky.gov/Pages/default.aspx"
+    },
+    "taxes": {
+     "name": "Kentucky Department of Revenue",
+     "url": "https://revenue.ky.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "la": {
+   "page": "https://www.usa.gov/states/louisiana",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.expresslane.org/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sos.la.gov/ElectionsAndVoting/Pages/default.aspx"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://ldh.la.gov/"
+    },
+    "corrections": {
+     "name": "Department of Public Safety and Corrections",
+     "url": "https://doc.louisiana.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.ag.state.la.us/Division/PublicProtection#consumer-protection"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.louisianabelieves.com/"
+    },
+    "social": {
+     "name": "Department of Children and Family Services",
+     "url": "https://www.dcfs.louisiana.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.ag.state.la.us/"
+    },
+    "taxes": {
+     "name": "Louisiana Department of Revenue",
+     "url": "https://revenue.louisiana.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ma": {
+   "page": "https://www.usa.gov/states/massachusetts",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.mass.gov/orgs/massachusetts-registry-of-motor-vehicles"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sec.state.ma.us/divisions/elections/elections-and-voting.htm"
+    },
+    "health": {
+     "name": "Health and Social Services",
+     "url": "https://www.mass.gov/topics/health-social-services"
+    },
+    "corrections": {
+     "name": "Department of Correction",
+     "url": "https://www.mass.gov/orgs/massachusetts-department-of-correction"
+    },
+    "consumer": {
+     "name": "Office of Consumer Affairs and Business Regulation",
+     "url": "https://www.mass.gov/orgs/office-of-consumer-affairs-and-business-regulation"
+    },
+    "education": {
+     "name": "Department of Elementary & Secondary Education",
+     "url": "https://www.doe.mass.edu/"
+    },
+    "social": {
+     "name": "Health and Social Services",
+     "url": "https://www.mass.gov/topics/health-social-services"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.mass.gov/orgs/office-of-the-attorney-general"
+    },
+    "taxes": {
+     "name": "Massachusetts Department of Revenue",
+     "url": "https://www.mass.gov/orgs/massachusetts-department-of-revenue",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "md": {
+   "page": "https://www.usa.gov/states/maryland",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://mva.maryland.gov/Pages/default.aspx"
+    },
+    "elections": {
+     "name": "Election Information",
+     "url": "https://elections.maryland.gov/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://health.maryland.gov/pages/home.aspx"
+    },
+    "corrections": {
+     "name": "Department of Public Safety and Correctional Services",
+     "url": "https://dpscs.maryland.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://www.marylandattorneygeneral.gov/Pages/CPD/default.aspx"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.marylandpublicschools.org/Pages/Default.aspx"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://dhs.maryland.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.marylandattorneygeneral.gov/"
+    },
+    "taxes": {
+     "name": "Office of the Comptroller of Maryland",
+     "url": "https://www.marylandtaxes.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "me": {
+   "page": "https://www.usa.gov/states/maine",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.maine.gov/sos/bmv/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.maine.gov/sos/cec/elec/index.html"
+    },
+    "health": {
+     "name": "Health and Prevention Services",
+     "url": "https://www.maine.gov/dhhs/programs-services/health-prevention-services"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.maine.gov/corrections/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.maine.gov/ag/consumer/index.shtml"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.maine.gov/doe/home"
+    },
+    "social": {
+     "name": "Child and Family Services",
+     "url": "https://www.maine.gov/dhhs/programs-services/human-services"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.maine.gov/ag/index.shtml"
+    },
+    "taxes": {
+     "name": "Maine Revenue Services",
+     "url": "https://www.maine.gov/revenue/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "mi": {
+   "page": "https://www.usa.gov/states/michigan",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.michigan.gov/sos"
+    },
+    "elections": {
+     "name": "Elections",
+     "url": "https://www.michigan.gov/sos/elections"
+    },
+    "health": {
+     "name": "Health Services",
+     "url": "https://www.michigan.gov/mdhhs/keep-mi-healthy"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.michigan.gov/corrections/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.michigan.gov/consumerprotection"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.michigan.gov/mde"
+    },
+    "social": {
+     "name": "Adult and Children's Services",
+     "url": "https://www.michigan.gov/mdhhs/adult-child-serv"
+    },
+    "attorney": {
+     "name": "Department of Attorney General",
+     "url": "https://www.michigan.gov/ag/"
+    },
+    "taxes": {
+     "name": "Michigan Department of Treasury",
+     "url": "https://www.michigan.gov/treasury",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "mn": {
+   "page": "https://www.usa.gov/states/minnesota",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://onlineservices.dps.mn.gov/EServices/_/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sos.state.mn.us/elections-voting/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.health.state.mn.us/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://mn.gov/doc/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://education.mn.gov/MDE/index.htm"
+    },
+    "social": {
+     "name": "Social Services",
+     "url": "https://mn.gov/portal/residents/social-services.jsp"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.ag.state.mn.us/default.asp"
+    },
+    "taxes": {
+     "name": "Minnesota Department of Revenue",
+     "url": "https://www.revenue.state.mn.us/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "mo": {
+   "page": "https://www.usa.gov/states/missouri",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dor.mo.gov/motor-vehicle/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sos.mo.gov/elections/"
+    },
+    "health": {
+     "name": "Department of Health & Senior Services",
+     "url": "https://health.mo.gov/index.php"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.mo.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Section",
+     "url": "https://ago.mo.gov/civil-division/consumer"
+    },
+    "education": {
+     "name": "Department of Elementary & Secondary Education",
+     "url": "https://dese.mo.gov/"
+    },
+    "social": {
+     "name": "Department of Social Services",
+     "url": "https://dss.mo.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://ago.mo.gov/"
+    },
+    "taxes": {
+     "name": "Missouri Department of Revenue",
+     "url": "https://dor.mo.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "mp": {
+   "page": "https://www.usa.gov/states/northern-mariana-islands",
+   "offices": {
+    "elections": {
+     "name": "Election Commission",
+     "url": "https://www.votecnmi.gov.mp/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.cnmioag.org/divisions/consumer-protection/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.cnmioag.org/"
+    }
+   }
+  },
+  "ms": {
+   "page": "https://www.usa.gov/states/mississippi",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.mmvc.ms.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sos.ms.gov/elections-voting"
+    },
+    "health": {
+     "name": "State Department of Health",
+     "url": "https://msdh.ms.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.mdoc.ms.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://attorneygenerallynnfitch.com/divisions/consumer-protection/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.mdek12.org/"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://www.mdhs.ms.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://attorneygenerallynnfitch.com/"
+    },
+    "taxes": {
+     "name": "Mississippi Department of Revenue",
+     "url": "https://dor.ms.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "mt": {
+   "page": "https://www.usa.gov/states/montana",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://mvdmt.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voter Services",
+     "url": "https://sosmt.gov/elections/"
+    },
+    "health": {
+     "name": "Public Health",
+     "url": "https://dphhs.mt.gov/publichealthinthe406"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://cor.mt.gov/"
+    },
+    "consumer": {
+     "name": "Office of Consumer Protection",
+     "url": "https://dojmt.gov/office-of-consumer-protection/"
+    },
+    "education": {
+     "name": "Office of Public Instruction",
+     "url": "https://opi.mt.gov/"
+    },
+    "social": {
+     "name": "Child and Family Services",
+     "url": "https://dphhs.mt.gov/familysupports"
+    },
+    "attorney": {
+     "name": "Attorney General",
+     "url": "https://dojmt.gov/attorney-generals-office/"
+    },
+    "taxes": {
+     "name": "Montana Department of Revenue",
+     "url": "https://mtrevenue.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "nc": {
+   "page": "https://www.usa.gov/states/north-carolina",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.ncdot.gov/dmv/Pages/default.aspx"
+    },
+    "elections": {
+     "name": "State Board of Elections",
+     "url": "https://www.ncsbe.gov/"
+    },
+    "health": {
+     "name": "Department of Health and Human Services",
+     "url": "https://www.ncdhhs.gov/"
+    },
+    "corrections": {
+     "name": "Department of Adult Correction",
+     "url": "https://www.dac.nc.gov/"
+    },
+    "education": {
+     "name": "Department of Public Instruction",
+     "url": "https://www.dpi.nc.gov/"
+    },
+    "social": {
+     "name": "Division of Social Services",
+     "url": "https://www.ncdhhs.gov/divisions/social-services"
+    },
+    "attorney": {
+     "name": "Attorney General",
+     "url": "https://ncdoj.gov/"
+    },
+    "taxes": {
+     "name": "North Carolina Department of Revenue",
+     "url": "https://www.ncdor.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "nd": {
+   "page": "https://www.usa.gov/states/north-dakota",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.dot.nd.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://vip.sos.nd.gov/PortalList.aspx"
+    },
+    "health": {
+     "name": "Health and Human Services",
+     "url": "https://www.hhs.nd.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections and Rehabilitation",
+     "url": "https://www.docr.nd.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://attorneygeneral.nd.gov/consumer-resources/"
+    },
+    "education": {
+     "name": "Department of Public Instruction",
+     "url": "https://www.nd.gov/dpi/"
+    },
+    "social": {
+     "name": "Health and Human Services",
+     "url": "https://www.hhs.nd.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://attorneygeneral.nd.gov/"
+    },
+    "taxes": {
+     "name": "North Dakota Office of the State Tax Commissioner",
+     "url": "https://www.nd.gov/tax/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ne": {
+   "page": "https://www.usa.gov/states/nebraska",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dmv.nebraska.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.nebraska.gov/featured/elections-voting/"
+    },
+    "health": {
+     "name": "Public Health",
+     "url": "https://dhhs.ne.gov/Pages/public-health.aspx"
+    },
+    "corrections": {
+     "name": "Department of Correctional Services",
+     "url": "https://www.corrections.nebraska.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection Division",
+     "url": "https://protectthegoodlife.nebraska.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.education.ne.gov/"
+    },
+    "social": {
+     "name": "Children and Family Services",
+     "url": "https://dhhs.ne.gov/Pages/Children-and-Family-Services.aspx"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://ago.nebraska.gov/"
+    },
+    "taxes": {
+     "name": "Nebraska Department of Revenue",
+     "url": "https://revenue.nebraska.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "nh": {
+   "page": "https://www.usa.gov/states/new-hampshire",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.dmv.nh.gov/"
+    },
+    "elections": {
+     "name": "Voters and Elections",
+     "url": "https://www.sos.nh.gov/elections/voters"
+    },
+    "health": {
+     "name": "Department of Health and Human Services",
+     "url": "https://www.dhhs.nh.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.corrections.nh.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection and Antitrust Bureau",
+     "url": "https://www.doj.nh.gov/citizens/consumer-protection-antitrust-bureau"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.education.nh.gov/"
+    },
+    "social": {
+     "name": "Department of Health and Human Services",
+     "url": "https://www.dhhs.nh.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.doj.nh.gov/"
+    },
+    "taxes": {
+     "name": "New Hampshire Department of Revenue Administration",
+     "url": "https://revenue.nh.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "nj": {
+   "page": "https://www.usa.gov/states/new-jersey",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.nj.gov/mvc/index.html"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.nj.gov/state/elections/vote.shtml"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.nj.gov/health/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.nj.gov/corrections/pages/index.shtml"
+    },
+    "consumer": {
+     "name": "Division of Consumer Affairs",
+     "url": "https://www.njconsumeraffairs.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.nj.gov/education/"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://www.nj.gov/humanservices/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.njoag.gov/"
+    },
+    "taxes": {
+     "name": "New Jersey Division of Taxation",
+     "url": "https://www.state.nj.us/treasury/taxation/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "nm": {
+   "page": "https://www.usa.gov/states/new-mexico",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.mvd.newmexico.gov/"
+    },
+    "elections": {
+     "name": "Voting and Elections",
+     "url": "https://www.sos.nm.gov/voting-and-elections/voter-information-portal-nmvote-org/"
+    },
+    "corrections": {
+     "name": "Corrections Department",
+     "url": "https://www.cd.nm.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://nmdoj.gov/about-the-office/consumer-affairs/#consumer-protection"
+    },
+    "education": {
+     "name": "Public Education Department",
+     "url": "https://webnew.ped.state.nm.us/"
+    },
+    "social": {
+     "name": "Human Services Department",
+     "url": "https://www.hca.nm.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://nmdoj.gov/"
+    },
+    "taxes": {
+     "name": "New Mexico Taxation and Revenue Department",
+     "url": "https://tax.newmexico.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "nv": {
+   "page": "https://www.usa.gov/states/nevada",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dmv.nv.gov/"
+    },
+    "elections": {
+     "name": "Elections",
+     "url": "https://www.nvsos.gov/sos/elections"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.nv.gov/"
+    },
+    "consumer": {
+     "name": "Bureau of Consumer Protection",
+     "url": "https://ag.nv.gov/About/Consumer_Protection/Bureau_of_Consumer_Protection/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://doe.nv.gov/"
+    },
+    "social": {
+     "name": "Welfare and Supportive Services",
+     "url": "https://dwss.nv.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://ag.nv.gov/"
+    },
+    "taxes": {
+     "name": "State of Nevada Department of Taxation",
+     "url": "https://tax.nv.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ny": {
+   "page": "https://www.usa.gov/states/new-york",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dmv.ny.gov/"
+    },
+    "elections": {
+     "name": "Board of Elections",
+     "url": "https://www.elections.ny.gov/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.health.ny.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections and Community Supervision",
+     "url": "https://doccs.ny.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://dos.ny.gov/consumer-protection"
+    },
+    "education": {
+     "name": "Education Department",
+     "url": "https://www.nysed.gov/"
+    },
+    "social": {
+     "name": "Social Services",
+     "url": "https://www.ny.gov/services/social-programs"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://ag.ny.gov/"
+    },
+    "taxes": {
+     "name": "New York Department of Taxation and Finance",
+     "url": "https://tax.ny.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "oh": {
+   "page": "https://www.usa.gov/states/ohio",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.bmv.ohio.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sos.state.oh.us/elections/voters/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://odh.ohio.gov/home"
+    },
+    "corrections": {
+     "name": "Department of Rehabilitation and Correction",
+     "url": "https://drc.ohio.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.ohioattorneygeneral.gov/about-ag/service-divisions/consumer-protection"
+    },
+    "education": {
+     "name": "Department of Education and Workforce",
+     "url": "https://education.ohio.gov/"
+    },
+    "social": {
+     "name": "Jobs and Family Services",
+     "url": "https://jfs.ohio.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.ohioattorneygeneral.gov/"
+    },
+    "taxes": {
+     "name": "Ohio Department of Taxation",
+     "url": "https://tax.ohio.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ok": {
+   "page": "https://www.usa.gov/states/oklahoma",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://oklahoma.gov/dps.html"
+    },
+    "elections": {
+     "name": "Election Board",
+     "url": "https://oklahoma.gov/elections.html"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://oklahoma.gov/health.html"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://oklahoma.gov/doc.html"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://oklahoma.gov/oag/about/divisions/cpu.html"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://sde.ok.gov/"
+    },
+    "social": {
+     "name": "Human Services",
+     "url": "https://oklahoma.gov/okdhs.html"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://oklahoma.gov/oag.html"
+    },
+    "taxes": {
+     "name": "Oklahoma Tax Commission",
+     "url": "https://www.ok.gov/tax",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "or": {
+   "page": "https://www.usa.gov/states/oregon",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.oregon.gov/odot/DMV/Pages/index.aspx"
+    },
+    "elections": {
+     "name": "Voting and Elections",
+     "url": "https://sos.oregon.gov/voting-elections/Pages/default.aspx"
+    },
+    "health": {
+     "name": "Public Health Division",
+     "url": "https://www.oregon.gov/OHA/PH/Pages/index.aspx"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.oregon.gov/doc/pages/default.aspx"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.doj.state.or.us/consumer-protection/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.oregon.gov/ode/Pages/default.aspx"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://www.oregon.gov/odhs/pages/default.aspx"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.doj.state.or.us/"
+    },
+    "taxes": {
+     "name": "Oregon Department of Revenue",
+     "url": "https://www.oregon.gov/DOR/Pages/index.aspx",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "pa": {
+   "page": "https://www.usa.gov/states/pennsylvania",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.dmv.pa.gov/Pages/default.aspx"
+    },
+    "elections": {
+     "name": "Voting & Elections",
+     "url": "https://www.dos.pa.gov/VotingElections/Pages/default.aspx"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.health.pa.gov/Pages/default.aspx"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.cor.pa.gov/Pages/default.aspx"
+    },
+    "consumer": {
+     "name": "Consumer Advisories",
+     "url": "https://www.attorneygeneral.gov/protect-yourself/consumer-advisories/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.education.pa.gov/Pages/default.aspx"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://www.pa.gov/en/agencies/dhs.html"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.attorneygeneral.gov/"
+    },
+    "taxes": {
+     "name": "Pennsylvania Department of Revenue",
+     "url": "https://www.revenue.pa.gov/Pages/default.aspx",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "pr": {
+   "page": "https://www.usa.gov/states/puerto-rico",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles (in Spanish)",
+     "url": "https://www.cesco.pr.gov/"
+    },
+    "elections": {
+     "name": "Election Commission (in Spanish)",
+     "url": "https://ww2.ceepur.org/"
+    },
+    "health": {
+     "name": "Department of Health (in Spanish)",
+     "url": "https://www.salud.pr.gov/"
+    },
+    "corrections": {
+     "name": "Department of Correction and Rehabilitation (in Spanish)",
+     "url": "https://dcr.pr.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Affairs (in Spanish)",
+     "url": "https://www.daco.pr.gov/"
+    },
+    "education": {
+     "name": "Department of Education (in Spanish)",
+     "url": "https://de.pr.gov/"
+    }
+   }
+  },
+  "ri": {
+   "page": "https://www.usa.gov/states/rhode-island",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dmv.ri.gov/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://health.ri.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.ri.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://riag.ri.gov/consumerprotection"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://ride.ri.gov/"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://dhs.ri.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://riag.ri.gov/"
+    },
+    "taxes": {
+     "name": "State of Rhode Island Department of Taxation",
+     "url": "http://www.tax.ri.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "sc": {
+   "page": "https://www.usa.gov/states/south-carolina",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://scdmvonline.com/"
+    },
+    "elections": {
+     "name": "Election Commission",
+     "url": "https://www.scvotes.org/"
+    },
+    "health": {
+     "name": "Department of Public Health",
+     "url": "https://dph.sc.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.doc.sc.gov/"
+    },
+    "consumer": {
+     "name": "Department of Consumer Affairs",
+     "url": "https://consumer.sc.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://ed.sc.gov/"
+    },
+    "social": {
+     "name": "Department of Social Services",
+     "url": "https://dss.sc.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.scag.gov/"
+    },
+    "taxes": {
+     "name": "South Carolina Department of Revenue",
+     "url": "https://dor.sc.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "sd": {
+   "page": "https://www.usa.gov/states/south-dakota",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dor.sd.gov/individuals/motor-vehicle/"
+    },
+    "elections": {
+     "name": "Division of Elections",
+     "url": "https://sdsos.gov/elections-voting/default.aspx"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://doh.sd.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.sd.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://consumer.sd.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://doe.sd.gov/"
+    },
+    "social": {
+     "name": "Department of Social Services",
+     "url": "https://dss.sd.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://atg.sd.gov/"
+    },
+    "taxes": {
+     "name": "South Dakota Department of Revenue",
+     "url": "https://dor.sd.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "tn": {
+   "page": "https://www.usa.gov/states/tennessee",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.tn.gov/content/tn/driver-services.html"
+    },
+    "elections": {
+     "name": "Elections",
+     "url": "https://sos.tn.gov/elections"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.tn.gov/health.html"
+    },
+    "corrections": {
+     "name": "Department of Correction",
+     "url": "https://www.tn.gov/correction.html"
+    },
+    "consumer": {
+     "name": "Division of Consumer Affairs",
+     "url": "https://www.tn.gov/attorneygeneral/working-for-tennessee/consumer-affairs.html"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.tn.gov/education.html"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://www.tn.gov/humanservices"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.tn.gov/attorneygeneral.html"
+    },
+    "taxes": {
+     "name": "Tennessee Department of Revenue",
+     "url": "https://www.tn.gov/revenue/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "tx": {
+   "page": "https://www.usa.gov/states/texas",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.txdmv.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sos.state.tx.us/elections/index.shtml"
+    },
+    "health": {
+     "name": "Health and Human Services",
+     "url": "https://www.hhs.texas.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.texasattorneygeneral.gov/consumer-protection"
+    },
+    "education": {
+     "name": "Education Agency",
+     "url": "https://tea.texas.gov/"
+    },
+    "social": {
+     "name": "Health and Human Services",
+     "url": "https://www.hhs.texas.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.texasattorneygeneral.gov/"
+    },
+    "taxes": {
+     "name": "Office of the Comptroller of Texas",
+     "url": "https://comptroller.texas.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "ut": {
+   "page": "https://www.usa.gov/states/utah",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dmv.utah.gov/"
+    },
+    "elections": {
+     "name": "Elections",
+     "url": "https://vote.utah.gov/"
+    },
+    "health": {
+     "name": "Department of Health and Human Services",
+     "url": "https://dhhs.utah.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://corrections.utah.gov/"
+    },
+    "consumer": {
+     "name": "Division of Consumer Protection",
+     "url": "https://dcp.utah.gov/"
+    },
+    "education": {
+     "name": "Education",
+     "url": "https://www.utah.gov/education/"
+    },
+    "social": {
+     "name": "Social Services",
+     "url": "https://dhhs.utah.gov/services/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://attorneygeneral.utah.gov/"
+    },
+    "taxes": {
+     "name": "Utah State Tax Commission",
+     "url": "https://tax.utah.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "va": {
+   "page": "https://www.usa.gov/states/virginia",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.dmv.virginia.gov/#/"
+    },
+    "elections": {
+     "name": "Department of Elections",
+     "url": "https://www.elections.virginia.gov/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.vdh.virginia.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://vadoc.virginia.gov/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://www.doe.virginia.gov/"
+    },
+    "social": {
+     "name": "Department of Social Services",
+     "url": "https://www.dss.virginia.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.oag.state.va.us/"
+    },
+    "taxes": {
+     "name": "Virginia Department of Taxation",
+     "url": "https://tax.virginia.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "vi": {
+   "page": "https://www.usa.gov/states/u-s-virgin-islands",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://bmv.vi.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://vivote.gov/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://doh.vi.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Affairs",
+     "url": "https://www.dlca.vi.gov/consumeraffairs/"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://vide.vi/"
+    },
+    "social": {
+     "name": "Department of Human Services",
+     "url": "https://dhs.vi.gov/"
+    },
+    "attorney": {
+     "name": "Attorney General - Department of Justice",
+     "url": "https://usvidoj.com/"
+    }
+   }
+  },
+  "vt": {
+   "page": "https://www.usa.gov/states/vermont",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://dmv.vermont.gov/"
+    },
+    "elections": {
+     "name": "Elections Division",
+     "url": "https://sos.vermont.gov/elections/"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://www.healthvermont.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.vermont.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Assistance Program",
+     "url": "https://ago.vermont.gov/cap"
+    },
+    "education": {
+     "name": "Agency of Education",
+     "url": "https://education.vermont.gov/"
+    },
+    "social": {
+     "name": "Agency of Human Services",
+     "url": "https://humanservices.vermont.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://ago.vermont.gov/"
+    },
+    "taxes": {
+     "name": "Vermont Department of Taxes",
+     "url": "https://tax.vermont.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "wa": {
+   "page": "https://www.usa.gov/states/washington",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.dol.wa.gov/"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://www.sos.wa.gov/elections"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://doh.wa.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://www.doc.wa.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://www.atg.wa.gov/consumer-protection"
+    },
+    "education": {
+     "name": "Board of Education",
+     "url": "https://www.sbe.wa.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.atg.wa.gov/"
+    },
+    "taxes": {
+     "name": "Washington Department of Revenue",
+     "url": "https://dor.wa.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "wi": {
+   "page": "https://www.usa.gov/states/wisconsin",
+   "offices": {
+    "vehicles": {
+     "name": "Department of Motor Vehicles",
+     "url": "https://wisconsindot.gov/Pages/online-srvcs/external/dmv.aspx"
+    },
+    "elections": {
+     "name": "Elections and Voting",
+     "url": "https://myvote.wi.gov/en-us/"
+    },
+    "health": {
+     "name": "Department of Health Services",
+     "url": "https://www.dhs.wisconsin.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://doc.wi.gov/Pages/Home.aspx"
+    },
+    "consumer": {
+     "name": "Department of Agriculture, Trade and Consumer Protection",
+     "url": "https://datcp.wi.gov/Pages/Homepage.aspx"
+    },
+    "education": {
+     "name": "Department of Public Instruction",
+     "url": "https://dpi.wi.gov/"
+    },
+    "social": {
+     "name": "Department of Children and Families",
+     "url": "https://dcf.wisconsin.gov/"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://www.doj.state.wi.us/"
+    },
+    "taxes": {
+     "name": "State of Wisconsin Department of Revenue",
+     "url": "https://www.revenue.wi.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "wv": {
+   "page": "https://www.usa.gov/states/west-virginia",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://transportation.wv.gov/dmv/Pages/default.aspx"
+    },
+    "elections": {
+     "name": "Elections Division",
+     "url": "https://sos.wv.gov/elections/pages/default.aspx"
+    },
+    "health": {
+     "name": "Department of Health and Human Resources",
+     "url": "https://dhhr.wv.gov/Pages/default.aspx"
+    },
+    "corrections": {
+     "name": "Division of Corrections and Rehabilitation",
+     "url": "https://dcr.wv.gov/Pages/default.aspx"
+    },
+    "consumer": {
+     "name": "Consumer Protection",
+     "url": "https://ago.wv.gov/consumerprotection/pages/default.aspx"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://wvde.us/"
+    },
+    "social": {
+     "name": "Social Services",
+     "url": "https://dhhr.wv.gov/POS/Pages/AllProgams.aspx"
+    },
+    "attorney": {
+     "name": "Office of the Attorney General",
+     "url": "https://ago.wv.gov/Pages/default.aspx"
+    },
+    "taxes": {
+     "name": "West Virginia Tax Division",
+     "url": "https://tax.wv.gov/Pages/default.aspx",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  },
+  "wy": {
+   "page": "https://www.usa.gov/states/wyoming",
+   "offices": {
+    "vehicles": {
+     "name": "Motor Vehicles",
+     "url": "https://www.dot.state.wy.us/driverservices"
+    },
+    "elections": {
+     "name": "Election Center",
+     "url": "https://sos.wyo.gov/Elections/Default.aspx"
+    },
+    "health": {
+     "name": "Department of Health",
+     "url": "https://health.wyo.gov/"
+    },
+    "corrections": {
+     "name": "Department of Corrections",
+     "url": "https://corrections.wyo.gov/"
+    },
+    "consumer": {
+     "name": "Consumer Protection and Antitrust Unit",
+     "url": "https://ag.wyo.gov/law-office-division/consumer-protection-and-antitrust-unit"
+    },
+    "education": {
+     "name": "Department of Education",
+     "url": "https://edu.wyoming.gov/"
+    },
+    "social": {
+     "name": "Department of Family Services",
+     "url": "https://dfs.wyo.gov/"
+    },
+    "attorney": {
+     "name": "Attorney General",
+     "url": "https://ag.wyo.gov/"
+    },
+    "taxes": {
+     "name": "Wyoming Department of Revenue",
+     "url": "http://revenue.wyo.gov/",
+     "proof": "https://taxadmin.org/fta-members/"
+    }
+   }
+  }
+ }
+}

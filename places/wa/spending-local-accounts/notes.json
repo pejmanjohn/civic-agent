@@ -22,5 +22,893 @@
     "period": "2021",
     "place": "wa/sumner",
     "measure": "local_shared_state"
+  },
+  {
+    "place": "wa/asotin",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/asotin",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/asotin",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/asotin",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/asotin",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/asotin",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/garfield",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/garfield",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/garfield",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/garfield",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/garfield",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/kittitas",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/kittitas",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/la-conner",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/la-conner",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/la-conner",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/la-conner",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/la-conner",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/la-conner",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/la-conner",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/la-conner",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/mabton",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/mabton",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/mabton",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/maple-valley",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/metaline",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/metaline",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/metaline",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/metaline",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/metaline",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/oakesdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/odessa",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/odessa",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/odessa",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/odessa",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/odessa",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/palouse",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/palouse",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/palouse",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/palouse",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/palouse",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/pe-ell",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/pe-ell",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/pe-ell",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/pe-ell",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/pe-ell",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/reardan",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/reardan",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/reardan",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/reardan",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/reardan",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/reardan",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/reardan",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/roy",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/sammamish",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/seatac",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/springdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/springdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/springdale",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/toledo",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/toledo",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2022",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/toledo",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2023",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/twisp",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/uniontown",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/uniontown",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/uniontown",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2017",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/uniontown",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2018",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/uniontown",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/uniontown",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2020",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/uniontown",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2021",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/uniontown",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2024",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/wilbur",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/winlock",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2019",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/winthrop",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2015",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
+  },
+  {
+    "place": "wa/winthrop",
+    "measure": "local_police_spending",
+    "category": "",
+    "period": "2016",
+    "kind": "other",
+    "note": "The police here had one officer or one employee, so we don’t show the pay and the benefits. One more part is left out, because the rest would give them away."
   }
 ]

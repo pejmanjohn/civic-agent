@@ -3,7 +3,7 @@
 Only 2022 is on the page. In 2022 the Census Bureau stopped counting pension fund money as a government's income, began to
 count what it pays into its own pension fund as spending, and dropped debt issued for others, so 2017 can't be set beside it.
 
-A city with no debt line is never called debt free. Of 76 such cities in Texas, at least 31 owe money in the state's own list.
+A city with no debt line is never called debt free. Of 67 such cities in Texas, at least 28 owe money in the state's own list.
 Out as well: every place whose debt total has a note saying it is probably wrong. That is Wisconsin and Kentucky.
 The notes and the audits behind them are in places/us/spending-governments.
 """
@@ -15,7 +15,6 @@ MONEY, PEOPLE = "us/spending-governments", "us/about-population"
 YEAR = "the 2022 count"
 SMALLEST = 1000
 KINDS = "'city', 'town', 'county'"
-MANY = {"city": "cities", "town": "towns", "county": "counties"}
 
 
 def amount(measure, category="", year="2022"):
@@ -32,8 +31,7 @@ def wrong(year="2022", kind="likely_error"):
 BASE = f"""
     WITH RECURSIVE asked AS MATERIALIZED (
         SELECT t.pk, t.id, t.kind, t.state, t.through AS closed, t.value AS income, r.value AS residents, {amount('debt')} AS debt,
-               COALESCE({amount('spending', 'Interest on debt')}, 0) AS interest, {amount('spending')} AS spent,
-               COALESCE({amount('spending', 'Water and sewer')}, 0) AS water, COALESCE({amount('spending', 'Electricity and gas')}, 0) AS power
+               COALESCE({amount('spending', 'Interest on debt')}, 0) AS interest, {amount('spending')} AS spent
         FROM f t JOIN f r ON r.pk = t.pk AND r.measure = 'about-population/population' AND r.category = '' AND r.period = '2022'
         WHERE t.measure = 'spending-governments/revenue' AND t.category = '' AND t.period = 'FY2022' AND t.active = 1
           AND t.kind IN ({KINDS}) AND t.value > 0 AND r.value >= {SMALLEST} AND t.state <> 'wi' AND t.pk NOT IN {wrong()}
@@ -49,23 +47,12 @@ def middle(column, rows="cities"):
     return f"{BASE} SELECT {column} FROM {rows} ORDER BY {column} LIMIT 1 OFFSET (SELECT (COUNT(*) - 1) / 2 FROM {rows})"
 
 
-# Each place beside the 100 just larger and the 100 just smaller of its kind, all within half to twice its size.
-PLACES = BASE + f""",
-    steps(step) AS (SELECT -100 UNION ALL SELECT step + 1 FROM steps WHERE step < 100),
-    line AS MATERIALIZED (SELECT *, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY residents, pk) AS n FROM owes),
-    near AS (
-        SELECT a.pk, b.months, ROW_NUMBER() OVER (PARTITION BY a.pk ORDER BY b.months) AS n, COUNT(*) OVER (PARTITION BY a.pk) AS peers
-        FROM line a JOIN steps JOIN line b ON b.kind = a.kind AND b.n = a.n + steps.step
-        WHERE steps.step <> 0 AND b.residents BETWEEN a.residents / 2 AND a.residents * 2
-    ), peer AS (SELECT pk, months FROM near WHERE n = (peers + 1) / 2 AND peers >= 30
-    ), ranked AS (SELECT kind, cents, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY cents) AS n, COUNT(*) OVER (PARTITION BY kind) AS places FROM owes
-    ), usual AS (SELECT kind, cents FROM ranked WHERE n = (places + 1) / 2)
-    SELECT o.id, o.kind, o.months, o.cents, u.cents AS usual, p.months AS peer, o.water / o.spent AS water, o.power / o.spent AS power, NULL AS interest, o.closed, 0 AS doubted
-    FROM owes o JOIN usual u ON u.kind = o.kind LEFT JOIN peer p ON p.pk = o.pk
+PLACES = BASE + f"""
+    SELECT id, kind, months, NULL AS interest, closed, 0 AS doubted FROM owes
     UNION ALL
-    SELECT id, kind, NULL, NULL, NULL, NULL, 0, 0, NULLIF(interest, 0), closed, 0 FROM asked WHERE debt IS NULL
+    SELECT id, kind, NULL, NULLIF(interest, 0), closed, 0 FROM asked WHERE debt IS NULL
     UNION ALL
-    SELECT t.id, t.kind, NULL, NULL, NULL, NULL, 0, 0, NULL, t.through, 1 FROM f t JOIN f r ON r.pk = t.pk AND r.measure = 'about-population/population' AND r.category = '' AND r.period = '2022'
+    SELECT t.id, t.kind, NULL, NULL, t.through, 1 FROM f t JOIN f r ON r.pk = t.pk AND r.measure = 'about-population/population' AND r.category = '' AND r.period = '2022'
     WHERE t.measure = 'spending-governments/revenue' AND t.category = '' AND t.period = 'FY2022' AND t.active = 1 AND (t.state = 'wi' OR t.pk IN {wrong()}) AND t.kind IN ({KINDS}) AND r.value >= {SMALLEST}"""
 
 STATES = BASE + """,
@@ -101,8 +88,11 @@ AUDITED_WI = {
 }
 
 
+# From engine/ruler.py, which holds the count against the two states' own lists.
+OFTEN = "In Texas and Minnesota, where the state counts the same debt, the Census number was off by two times or more for 1 city in 6."
+
+
 def say_place(row):
-    kind = MANY[row["kind"]]
     if row["id"] in AUDITED_WI:
         audit, count = AUDITED_WI[row["id"]]
         if audit == count:
@@ -121,27 +111,11 @@ def say_place(row):
             return "{place} listed no debt in the 2022 count. But it paid **{interest}** in interest that year, so it probably owed something. We can't tell you yet how much. Its yearly financial report should say."
         return "{place} listed **no debt** in the 2022 count. We can't tell you yet if it really owed nothing, because some places leave that line blank."
     owed = months(row["months"], "months")
-    words = [f"{{place}} owed **{owed}** of its income {lower(when(row['closed']))}."]
+    said = f"The Census Bureau's 2022 count says {{place}} owed **{owed}** of its income {lower(when(row['closed']))}. "
     if row["id"] == "ca/irvine":
-        return words[0] + " But the city's audit says it isn't liable for any of it. Property owners in certain neighborhoods repay it."
-    if row["peer"] and row["months"] > 12 and row["months"] > 4 * row["peer"]:
-        return (f"We can't tell you yet how much {{place}} really owes. The 2022 count says **{owed}** of its income, next to {{peer}} in a typical {row['kind']} its size. "
-                "That may include money that others repay. Its yearly financial report should say.")
-    if row["peer"]:
-        words.append(f"Half of {kind} its size owed more than {months(row['peer'], 'peer').removeprefix('about ')}.")
-    if row["cents"] >= 0.5:
-        usual = "one cent" if row["usual"] < 1.5 else "{usual} cents"
-        beside = f", next to {usual} in a typical {row['kind']}" if round(row["cents"]) != round(row["usual"]) else f", the same as in a typical {row['kind']}"
-        words.append("Interest took about " + ("a cent" if row["cents"] < 1.5 else "{cents} cents") + f" of every dollar it spent{beside}.")
-    if row["peer"] and row["months"] >= 24 and row["months"] > 2 * row["peer"]:
-        words.append("We can't tell you yet why its debt is so large for its size, or how much of it others repay, such as property owners or water customers. Its yearly financial report should say.")
-    elif row["power"] >= 0.1:
-        words.append("We can't tell you yet how much of it power customers repay in their bills. Its yearly financial report should say.")
-    elif row["water"] >= 0.1:
-        words.append("We can't tell you yet how much of it water and sewer customers repay in their bills. Its yearly financial report should say.")
-    else:
-        words.append("We can't tell you yet what it was borrowed for.")
-    return " ".join(words)
+        return said + "But the city's audit says it isn't liable for any of it. Property owners in certain neighborhoods repay it."
+    own = "The page of {place} has the state's own number." if row["id"].startswith(("tx/", "mn/")) else "The yearly financial report of {place} has the real one."
+    return said + f"That can be far off. {OFTEN} {own}"
 
 
 def say_state(row):
@@ -200,6 +174,6 @@ def build(db):
     def spec(unit, *names):
         return {n: dict(unit=unit, period=YEAR, source_id=MONEY) for n in names}
 
-    rows = [*db.place_rows(PLACES, say=say_place, **spec("count", "months", "peer", "cents", "usual"), **spec("usd", "interest")),
+    rows = [*db.place_rows(PLACES, say=say_place, **spec("count", "months"), **spec("usd", "interest")),
             *db.place_rows(STATES, say=say_state, **spec("count", "months", "cities", "n"), **spec("percent", "share"))]
     return PageData("places", figures, charts, {"city-debt": Places("How much does {place} owe?", "", "oh/columbus", {}, rows)})

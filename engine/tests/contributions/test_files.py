@@ -164,8 +164,8 @@ class Sizes(PullRequest):
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("cities.csv", b"Library,1\n" * 2_000_000)
         data = out.getvalue().replace((20_000_000).to_bytes(4, "little"), (10).to_bytes(4, "little"))
-        for item in self.proof["totals"] + self.proof["checks"]:
-            item.update(file="cities.csv", row="Library", column="1")
+        for n, item in enumerate(self.proof["totals"] + self.proof["checks"]):
+            item.update(file="cities.csv", row=f"Library {n}", column="1")
         self.publish(data, "https://www.cityofboise.org/cities.zip")
         self.shown(self.send(), "The file is damaged")
 

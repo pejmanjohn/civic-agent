@@ -63,6 +63,8 @@ def speaks(site, link, place):
     moved = was != is_now
     if found["state"] != websites.OPENS or not found.get("safe") or moved and not (websites._official(was, place.state) or websites._official(is_now, place.state)):
         return "not-linked"
+    if not moved and not websites._official(is_now, place.state) and websites.verdict(websites.marks(place, found))[0] != websites.OWN:              # Or sold, with a new page under the old name.
+        return "not-linked"
     if moved and (host == is_now or host.endswith("." + is_now)) and not check._is_shared(is_now):              # It is the town's own website, and our list has the old one.
         return "linked"
     if host in found["links"] and named(host, place):

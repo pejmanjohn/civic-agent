@@ -22,6 +22,7 @@ export function databases(
 ) {
   const folder = `${state}/v3/d1/miniflare-D1DatabaseObject/`;
   const env = {
+    lost: async () => new Set((process.env.LOST ?? "").split(",").filter(Boolean)),
     ASSETS: {
       fetch: async (url) => {
         const path = site + new URL(url.url ?? url).pathname;

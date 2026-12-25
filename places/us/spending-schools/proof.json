@@ -436,6 +436,17 @@
       "times": 1000
     },
     {
+      "place": "ne",
+      "measure": "local",
+      "category": "",
+      "period": "2023-24",
+      "doc": "sum24",
+      "sheet": "4",
+      "cell": "C44",
+      "as_printed": "3415577",
+      "times": 1000
+    },
+    {
       "place": "wa",
       "measure": "current",
       "period": "2023-24",

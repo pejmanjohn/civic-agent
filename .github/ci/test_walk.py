@@ -1,4 +1,5 @@
 """One record from the pull request to the map, and everything that has to be refused on the way."""
+import copy
 import csv
 import io
 import json
@@ -22,7 +23,7 @@ import published
 import read
 import report
 import today
-from engine import rowread, wanted
+from engine import read as reading, rowread, wanted
 from engine.tests.sample import HAS_PDF
 
 
@@ -194,13 +195,40 @@ class Walk(World):
         self.checked(7)
         draw = self.drawn(8)
         n = next(i for i, w in enumerate(json.loads(self.answer(draw).split("```json")[1].split("```")[0])["words"]) if w["ours"] == "City vehicle repair")
-        self.commented(hub.says(7, self.answer(draw, words={n: {"says": "misleads", "why": "It also buys fuel and new vehicles.", "page": "3",
+        self.commented(hub.says(7, self.answer(draw, words={n: {"says": "misleads", "wrong": "City vehicle repair", "why": "It also buys fuel and new vehicles.", "page": "3",
                                                                "quote": "Fleet Services Fund provides fuel, repairs and new vehicles"}})))
         self.assertEqual((self.reads()[0]["verdict"], len(self.reads()[0]["words"])), ("words", 1))
         self.assertEqual(hub.labels(7), {"ready", "disputed"})
         body = self.today()["body"]
         self.assertIn("### Yours to judge: 1", body)
         self.assertNotIn("### B.", body)
+
+    def test_a_corrected_record_gets_the_same_rows_again_and_new_ones(self):
+        """The first reader found something small. Its author fixed that, the next reader drew other rows, and nobody looked again at what the first one had seen."""
+        self.enterContext(mock.patch("secrets.randbelow", lambda n: 1))              # One read in ten goes to a record that is in already.
+        rows = lambda draw, meta: (self.write(BOISE, **{"source.json": meta}), [q.key for q in reading.questions(reading.load(BOISE), draw["draw"])])[1]
+        meta = copy.deepcopy(self.meta)
+        self.hub.push({"places/id/meridian/budget/source.json": json.dumps(self.meta)})
+        self.hub.pull(7, self.folder())
+        self.hub.pull(8, {"README.md": "mine\n"}, READER, draft=True)
+        self.checked(7)
+        first = self.drawn(8)
+        asked = rows(first, meta)
+        self.commented(self.hub.says(7, self.answer(first, words={0: {"says": "misleads", "wrong": "$105 million", "why": "false: it leaves out what the voters approved.", "quote": "excludes the budget contingency", "page": "3"}})))
+        self.hub.later(hours=2)
+        self.meta["covers"] += " Without the contingency."
+        self.hub.pull(7, self.folder())
+        self.checked(7)
+        self.hub.pull(9, {"README.md": "mine\n"}, person("other", 300), draft=True)
+        self.keep()
+        second = self.drawn(9, person("other", 300))
+        self.assertEqual((second["pull"], len(first["draw"]), len(second["draw"])), (7, 16, 16 + 8 * len(asked)))
+        again = rows(second, self.meta)
+        self.assertEqual(again[:len(asked)], asked)
+        self.assertEqual(len(again), len(asked) + 2)
+        self.assertEqual(len(set(again)), len(again))
+        self.commented(self.hub.says(7, self.answer(second), person("other", 300)))
+        self.assertIn(f"{len(again)} of {len(again)}", self.hub.last(7))
 
     def test_an_order_takes_only_what_is_still_as_it_was(self):
         hub = self.hub
@@ -227,7 +255,7 @@ class Walk(World):
         def change(state):
             for n in numbers:
                 p = state["pulls"][n]
-                known = {"sha": p.sha, "source": p.source, "kind": "figures", "figures": 9, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": f"{n:040x}", "host": "city.gov", "by": ""}
+                known = {"sha": p.sha, "source": p.source, "kind": "figures", "figures": 9, "places": 1, "reads": 1, "whole": 9, "compared": 9, "differ": 0, "cleared": 0, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": f"{n:040x}", "host": "city.gov", "by": ""}
                 state["pulls"][n] = keep.replace(p, result="ready", facts={**known, **(facts or {})}, told=f"{p.sha}:ready:none")
         self.rewrite(change)
 
@@ -653,6 +681,37 @@ class Alone(World):
                   change(p, source="id/boise/payments"), change(p, source="id/boise/officials"), change(p, source="or/eugene/budget"), change(p, reads=({**p.reads[0], "verdict": "words"},))):
             self.assertEqual(may(q), [], q)
         self.assertEqual(may(p, orders=[*self.book()["orders"], {"source": BOISE, "held": True, "at": "x", "by": "owner"}]), [])
+        # A new script: the container made the same tables from this commit, and a program found nothing odd in it. Each part alone keeps it out, and so does not knowing.
+        script = change(facts(script=1, odd=0), ran="success", made=p.sha)
+        self.assertEqual(may(script), [7])
+        unknown = change(script, facts={k: v for k, v in script.facts.items() if k != "odd"})
+        for q in (unknown, change(script, new=False), change(script, facts={**script.facts, "odd": 1}), change(script, made=""), change(script, made="0" * 40), change(script, ran="site"), change(script, ran="slow"), change(script, ran="none"),
+                  change(script, facts={**script.facts, "script": 2}), change(script, facts={**script.facts, "compared": 1}), change(script, facts={**script.facts, "named": 1}), change(script, reads=())):
+            self.assertEqual(may(q), [], q)
+
+    def test_a_record_with_a_script_goes_in_when_the_container_says_so(self):
+        """From the pull request to the merge. Until December 25 a person had to take every record with a script."""
+        write = Alone.folder
+        for script, left, goes in (("import csv\n", '{"why": "same", "lines": []}', True), ("import csv\n", None, False), ("import os\n", '{"why": "same", "lines": []}', False)):
+            with self.subTest(script=script, left=left):
+                self.doCleanups()              # A new world, and the pretend GitHub of the last one is gone first.
+                self.setUp()
+                hub = self.hub
+                with mock.patch.object(Alone, "folder", lambda me, name=BOISE, **files: write(me, name, **{"extract.py": script, **files})):
+                    hub.push({"places/id/meridian/budget/source.json": json.dumps(self.meta)})
+                    hub.pull(7, self.folder())
+                hub.pull(8, {"README.md": "mine\n"}, READER, draft=True)
+                hub.run(report.CODE, "pull_request", hub.pulls[7]["head"]["sha"], "success", ("script", {"script.json": left}) if left else None)
+                self.checked(7)
+                self.keep()
+                if "os" not in script:
+                    draw = self.drawn(8)
+                    self.commented(hub.says(7, self.answer(draw)))
+                hub.later(minutes=70)
+                self.today()
+                self.order("auto on")
+                self.assertEqual(self.notes()["pulls"][7].facts["odd"], int("os" in script))
+                self.assertEqual(self.auto(), [7] if goes else [])
 
     def test_a_word_from_the_owner_stops_it_between_two(self):
         hub = self.hub

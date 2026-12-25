@@ -132,7 +132,7 @@ test("without a page it says in one sentence what is missing, and where to start
   const school = await w.next("for=oh/schools/columbus-city&look=1");
   assert.equal(
     school.note,
-    "Nobody has added Columbus City School District’s budget, graduation rates or election results yet, and we know no page for them, so start at its own website: https://www.ccsoh.us/",
+    "Nobody has added Columbus City School District’s budget, graduation rates or election results yet, and we know no page for them, so start at its website: https://www.ccsoh.us/",
   );
   assert.equal(school.take.known, "none");
   const words = (kind) => ["laws", "results", "taxes"].map((record) => calls(record, kind)).join(", ");
@@ -255,7 +255,7 @@ test("an address that somebody else has by now is nobody's website: not to start
   let more = {};
   globalThis.fetch = async () => ({ ok: true, json: async () => ({ ...(await (await fetch()).json()), ...more }) });
   const row = (id) => w.env.DB_us.prepare("SELECT website,county FROM places WHERE id=?").bind(id).first();
-  const town = "id/ammon", { website, county } = await row(town), above = (await row(county)).website;
+  const town = "id/blackfoot", { website, county } = await row(town), above = (await row(county)).website;
   const host = (site) => new URL(site).hostname.replace(/^www\./, "");
   const post = async (record, link, on) => {
     w.at += 2 * minute;
@@ -290,14 +290,14 @@ test("an address that somebody else has by now is nobody's website: not to start
   for (const link of [`https://www.${host(website)}/budget`, `https://pay.${host(website)}/bill`, `https://www.${host(above)}/audits`]) assert.equal((await post("spending", link)).why, "official", link);
   // Old links to it still stand, so nobody proves another address with a page there.
   for (const on of [`https://www.${host(above)}/cities`, ` https://www.${host(above)}/cities`, `HTTPS://${host(above).toUpperCase()}/cities`]) {
-    const { why, say } = await post("website", "https://www.ammon-is-here.org/", on);
+    const { why, say } = await post("website", "https://www.blackfoot-is-here.org/", on);
     assert.deepEqual([why, /^The page that links to it is on an address that somebody else has now\./.test(say)], ["official", true], on);
   }
   // The right one can come, and then it counts, though our own list still has the lost one.
-  assert.equal((await post("website", "https://www.ammon-is-here.org/")).ok, true);
-  more = { ...more, websites: [{ place: town, print: "0".repeat(16), website: "https://www.ammon-is-here.org/", at: "2026-12-25T00:00:00Z" }] };
-  assert.equal((await post("audits", "https://www.ammon-is-here.org/audits")).ok, true);
-  assert.equal(await starts(), "https://www.ammon-is-here.org/audits");
+  assert.equal((await post("website", "https://www.blackfoot-is-here.org/")).ok, true);
+  more = { ...more, websites: [{ place: town, print: "0".repeat(16), website: "https://www.blackfoot-is-here.org/", at: "2026-12-25T00:00:00Z" }] };
+  assert.equal((await post("audits", "https://www.blackfoot-is-here.org/audits")).ok, true);
+  assert.equal(await starts(), "https://www.blackfoot-is-here.org/audits");
   // Our program can't be made to bring the lost one back.
   more = { ...more, websites: [{ ...more.websites[0], website: website.replace(/^http:/, "https:").replace(/\/?$/, "/") }] };
   assert.equal((await post("audits", `https://www.${host(website)}/audits`)).why, "official");

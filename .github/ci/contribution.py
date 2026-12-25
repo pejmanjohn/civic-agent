@@ -1,3 +1,5 @@
+import csv
+import gzip
 import json
 import os
 import re
@@ -6,10 +8,11 @@ import subprocess
 import sys
 import time
 import zlib
+from collections import defaultdict
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, github, online, privacy, read, registry, renew, rowread, rows, send, source, wanted
+from engine import check, councils, github, online, privacy, read, registry, renew, rowread, rows, send, source, wanted
 from extract import clean
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
@@ -53,7 +56,7 @@ def scope(pr, names):
         if (not re.fullmatch(r"places/(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", str(folder))
                 or not source.SOURCE_NAME.fullmatch(folder.name)):
             raise Refusal("folder")
-        if not known and parts[-1] not in FILES:
+        if not known and parts[-1] not in FILES and not (parts[-1] in councils.ROLL and councils.has_a_roll("/".join(folder.parts[1:]))):
             raise Refusal("files")
         folders.add(folder)
     if not known:
@@ -74,7 +77,7 @@ def credit(login, folder, before):
         raise Refusal("credit")
 
 
-def stage(names, folders):
+def stage(names, folders, whole=True):
     for name in names:
         path = Path(name)
         if not any(folder in path.parents for folder in folders):
@@ -89,11 +92,11 @@ def stage(names, folders):
             shutil.copyfile(incoming, path)
         elif path.is_file():
             path.unlink()
-    for folder in folders:
+    for folder in folders if whole else ():
         if not (folder / "source.json").is_file():
             raise Refusal("missing")
         if folder.parts[1] != "us" and sum(len(zlib.compress(f.read_bytes(), 1)) for f in folder.iterdir()
-                                           if f.is_file() and f.name in FILES) > 5_000_000:
+                                           if f.is_file() and f.name in {*FILES, *councils.ROLL}) > 5_000_000:
             raise Refusal("size")
 
 
@@ -190,7 +193,7 @@ def card(folder):
         "changes": [r[:500] for r in data["changes"][:SHOWN["changes"]]],
         "words": [[key[:80], text[:600]] for key, text in data["words"][:SHOWN["words"]]], "totals": totals[:SHOWN["totals"]],
         "samples": samples[:SHOWN["samples"]], "warnings": [w[:500] for w in shorten(found, SHOWN["warnings"])], "noted": [w[:300] for w in shorten(notes, SHOWN["noted"])],
-        "questions": data["questions"], "checked": data["checked"][:500],
+        "questions": data["questions"], "checked": data["checked"][:500], "counted": {"numbers": data["numbers"], "cleared": data["cleared_names"]},
         # Not in the report: what would still be a warning if a program had only added a year. See renewed(), which looks that extract.py is the one in main.
         "odd": [w[:500] for w in shorten([w for w in found if w != SHORTENED and w not in {*data["yearly"], *script}], SHOWN["warnings"])],
     }
@@ -198,14 +201,15 @@ def card(folder):
 
 def facts(card, names):
     """What the later workflows need to know, worked out here because only this job has the folder."""
-    name = card["source"]
+    name, seen = card["source"], card.pop("counted")
     folder = Path("places") / name
     held, counted = source.read(folder, figures=False), json.loads(civic("check", "--json", name))["sources"][0]
     script = 0 if not (folder / "extract.py").exists() else 1 if f"{folder}/extract.py" in names else 2
     tree = proposed.tree(PROPOSED, name)
     host = check._host(held.meta["url"]) or ""
-    return standing.facts(held.meta, held.record, held.entries, counted["figures"], counted["places"], len(card["warnings"]), len(card["changes"]),
-                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "", held.meta.get("added_by") or "")
+    odd = len(about_script(folder, [card["url"], *(address for _, address, *_ in card["official"])])[0]) if script == 1 else 0
+    return {"odd": odd, **standing.facts(held.meta, held.record, held.entries, counted["figures"], counted["places"], len(card["warnings"]), len(card["changes"]),
+                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "", held.meta.get("added_by") or "", seen["numbers"], seen["cleared"])}
 
 
 def line(name):
@@ -240,7 +244,49 @@ def line(name):
             "facts": standing.line(len(warnings), rowread.tree(row)[:16], rowread.tree(row), host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")}
 
 
+def by_the_table(folder, before):
+    """What changed among the published numbers, for a record that the code in main can't read yet. Its table is compared as it stands there. One that can't be, is refused.
+    A correction counts as in check.py: it names the published number, the new one and a reason. "hidden", and a line that stands for many numbers, don't: those depend on what the code can't read."""
+    now, fixed = defaultdict(set), {}
+    try:
+        for file in [*source.figure_files(folder), *(f for f in [folder / "corrections.csv"] if f.is_file())]:
+            with (gzip.open if file.suffix == ".gz" else open)(file, "rt", encoding="utf-8", newline="") as stream:
+                for row in csv.DictReader(stream):
+                    key = tuple(row[k] for k in source.KEY)
+                    if file.name == "corrections.csv":
+                        fixed[key] = [str(row[k] or "").strip() for k in ("was", "now", "reason")]
+                    else:
+                        now[key].add(str(row["value"] or "").strip())
+    except (KeyError, OSError, EOFError, ValueError, csv.Error, zlib.error) as error:
+        return [f"{folder}: its table can't be compared with what is published ({type(error).__name__})."]
+    same = lambda a, b: a == b or check._number(a) is not None and check._number(a) == check._number(b)
+
+    def stands(key, published):
+        values = now.get(key) or {""}
+        if len(values) > 1:
+            return False
+        ours, (was, is_now, reason) = *values, fixed.get(key, ("", "", ""))
+        return bool(ours) and same(ours, published) or bool(reason) and same(was, published) and same(is_now, ours)
+    odd = [key for key, was in before.items() if not stands(key, was[0])]
+    return [f"{folder}: a published number changed without a correction, or is gone: {', '.join(p or 'total' for p in odd[0])}. That is one of {len(odd):,}."] if odd else []
+
+
+def numbers(names, folders):
+    """The published numbers that a maintainer's pull request changes or takes out, when it changes shared files, too. Compared with the real main, by the code in main.
+    Everything else about these records may need the code that comes with them, so the build in code.yml checks that."""
+    folders = [f for f in folders if f.parts[1] != "us" and check.is_published(f)]
+    before = {f: check.published(f) for f in folders}
+    stage(names, folders, whole=False)
+    there = [f for f in folders if (f / "source.json").is_file()]
+    found = []
+    for folder, result in zip(there, check.many(there)):
+        found += [f"{f.where}: {f.says}" for f in result.fixes if f.rule in ("changed", "correction")] or (by_the_table(folder, before[folder]) if any(f.rule == "read" for f in result.fixes) else [])
+    return found + [f"{f}: the whole record is gone, with {len(before[f]):,} published numbers." for f in folders if f not in there and before[f]]
+
+
 def review(event, names, result):
+    if check.blind():
+        raise Refusal("blind", list(check.blind())[:1])
     pr = event["pull_request"]
     if len(names) == 1 and proposed.LINE.fullmatch(names[0]) and Path(names[0]).is_file():
         try:
@@ -253,6 +299,9 @@ def review(event, names, result):
     # Only a maintainer gets this far with shared files. Their records may need the new code, and this job runs the old one.
     # "Data, answers and website" in code.yml builds every record with the code the pull request brings, and main requires it too.
     if shared:
+        found = numbers(names, folders)
+        if found:
+            raise Refusal("numbers", shorten(found, 4))
         return
     held = {f: json.loads((f / "source.json").read_text(encoding="utf-8")).get("added_by") for f in folders if (f / "source.json").is_file()}
     robot, mark = pr["user"].get("id") == github.ROBOT, lambda f: (json.loads((f / "proof.json").read_text(encoding="utf-8")) if (f / "proof.json").is_file() else {}).get("renewed")
@@ -291,7 +340,7 @@ def renewed(item, odd, before, folder, names):
     if any(Path(n).name not in ("source.json", "proof.json", "figures.csv", "figures.csv.gz") for n in names) or any(there.get(key(r)) != (r["value"], r["status"], r["through"]) for r in before.figures) \
             or any(now.meta.get(k) != before.meta.get(k) for k in {*now.meta, *before.meta} - set(renew.MOVES)):
         return              # Then it goes the way of everybody's.
-    told = renew.told([dict(r) for r in before.figures], [dict(r) for r in now.figures], now.measures, now.proof)
+    told = renew.told(renew.record(before), renew.record(now))
     said = [*(f"A program couldn't settle: {t}" for t in told.trips), *told.lines, *item["changes"], *item["warnings"], *item["noted"]]
     item["noted"], item["warnings"], item["changes"] = [s[:300] for s in said[:SHOWN["noted"]]], odd, []
     item["facts"].update(warnings=len(item["warnings"]), changes=0, reads=1 if told.trips else 0, renewal=2 if told.trips else 1)

@@ -25,7 +25,7 @@
   },
   "covers": "FIT snapshot 34. Schedule 1 revenue and police spending (sections 20 and 30), excluding internal service and agency funds. Each total repeats one local filing category. Do not add the two.",
   "data_through": "2025-12-31",
-  "leaves_out": "No special districts or missing accounts. 2025 filings are provisional. Camera tickets and electricity alone cannot be isolated.",
+  "leaves_out": "No special districts or missing accounts. 2025 filings are provisional. Camera tickets and electricity alone cannot be isolated. Pay and benefits where the police had one officer or one employee.",
   "publisher": "Washington State Auditor's Office",
   "reconciliation": {
     "difference_usd": 0,
@@ -77,7 +77,8 @@
       "unit": "usd",
       "record": "spending",
       "topic": "general",
-      "full_definition": "BARS 521, 2015 to 2024. Salaries include wages (10), benefits are personnel benefits (20), supplies are object 30 and services are 40/50. Other covers any remaining objects. Only filed amounts appear. Contract payments can also appear in another government's spending."
+      "full_definition": "BARS 521, 2015 to 2024. Salaries include wages (10), benefits are personnel benefits (20), supplies are object 30 and services are 40/50. Other covers any remaining objects. Only filed amounts appear. Contract payments can also appear in another government's spending.",
+      "paid_to": "The state and the Census Bureau count them. Where that is one, pay and benefits are left out, with a part that would give them away."
     }
   },
   "records": [

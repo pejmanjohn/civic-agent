@@ -10,10 +10,14 @@ export const month = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} 
 /** "September 28, 2026" from 2026-09-28. */
 export const day = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}, ${date.slice(0, 4)}`;
 
-/** A correction in words. A number that was taken out has nothing in its place. */
-export const corrected = (c: Record<string, string>) => {
-  const said = (n: string) => (/^-?\d{4,}(\.\d+)?$/.test(n) ? n.replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, ',') : n);
+/** "4,948 numbers like this", when one line of corrections.csv stands for a whole kind of mistake. */
+export const howMany = (c: Record<string, string>) => (Number(c.count) > 1 ? `${num(Number(c.count))} numbers${c.period ? ' like this' : ''}` : '');
+/** A correction in words. A number that was taken out has nothing in its place. One that may be a person's pay isn't said again. */
+export const corrected = (c: Record<string, string>, unit = '') => {
+  const said = (n: string) => n.replace(/^(-?)(\d+)(\.\d+)?$/, (_, minus, whole: string, rest = '') => `${minus}${unit === 'usd' ? '$' : ''}${whole.replace(/\B(?=(\d{3})+$)/g, ',')}${rest}`);
   const why = c.reason + (/[.?!]$/.test(c.reason) ? '' : '.');
+  if (howMany(c) && !c.period) return `we took them out. ${why}`;
+  if (c.was === 'hidden') return `we took it out. ${why}`;
   return c.now ? `we had ${said(c.was)}. It is ${said(c.now)}. ${why}` : `we had ${said(c.was)}, and took it out. ${why}`;
 };
 
@@ -34,14 +38,20 @@ export const plainName = (name: string) => name.replace(/\s*[\u2013\u2014]\s*/g,
 const TOWN = /(?<!^(?:Charles|New|Boys|Old)) Town$/;
 export const called = (name: string) => name.replace(TOWN, '');
 
-/** The first number of an answer that isn't a year goes between ** marks, which draws it in blue. */
-const NUMBER = /(?<![\w.,$-])(?:\d+ to \d+(?! (?:years|days|months))|-?\$\d[\d,.]*\d(?: (?:thousand|million|billion|trillion))?|-?\$\d(?: (?:thousand|million|billion|trillion))?|\d[\d,.]*%|(?!(?:19|20)\d\d\b)\d[\d,.]*\d(?: (?:thousand|million|billion|trillion))?|\d(?=\s))/;
-export const blue = (answer: string) => (answer.includes('**') ? answer : answer.replace(NUMBER, '**$&**'));
+/** What an answer is goes between ** marks, which draws it in blue: how a vote went, or else the first amount, share, day of a meeting or other number.
+    An age, a day inside a sentence and the number of a law answer nothing. */
+const BIG = '(?: (?:thousand|million|billion|trillion))?', MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
+const VOTE = /(?<![\w.,$-])\d{1,3} to \d{1,3}(?! (?:years|days|months))\b/, NUMBER = new RegExp([
+  `(?<![\\w.,$-])-?\\$\\d(?:[\\d,.]*\\d)?${BIG}`, `(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, ${MONTH} \\d{1,2}\\b`, '^\\d{1,2}(?::\\d\\d)? [ap]m\\b',
+  `(?<![\\w.,$:-])(?<!\\b(?:${MONTH}|at|under|over|age|be|Question|Sections?|District|Room|Chapter|Item|No\\.) )(?!(?:19|20)\\d\\d\\b)\\d(?:[\\d,.]*\\d)?(?:%|${BIG})(?![\\w:-]|[.,]\\d| (?:years|or older|[ap]m)\\b)`,
+  '(?<![\\w.,$:-])\\d(?:[\\d,.]*\\d)?%',
+].join('|'));
+export const blue = (answer: string) => (answer.includes('**') ? answer : answer.replace(VOTE.test(answer) ? VOTE : NUMBER, '**$&**'));
 
 /** A title that was cut inside a quote, without the mark that nothing closes. */
 export const closed = (title: string) => (title.split('"').length % 2 ? title : title.replace('"', ''));
 /** A text as its sentences. The full stop in St. Paul, Mt. Vernon, U.S. or No. 5 ends none of them. */
-export const sentences = (text: string) => text.trim().split(/(?<=(?<!\b(?:[A-Z]|St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs)\.)(?<=[.!?]))\s+(?=["“(]?[A-Z0-9*$])/);
+export const sentences = (text: string) => text.trim().split(/(?<=(?<!\b(?:[A-Z]|St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs|Ave|Assn|Cen|Co|Comp|Coord|Ctr|Dist|Fac|Haz|Improv|Ins|Metro|Mun|Mut|Oper|Own|Prop|Purp|Reg|San|Svc|Vly)\.)(?<=[.!?]))\s+(?=["“(]?[A-Z0-9*$])/);
 /** A text that can stand in front of another sentence. */
 export const whole = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 

@@ -29,7 +29,7 @@
       "label": "Property tax for town purposes",
       "unit": "usd",
       "basis": "enacted_budget",
-      "definition": "The budgeted local tax for municipal purposes. Not a household's bill. Leaves out school, county, library and open space taxes.",
+      "definition": "The budgeted local tax for municipal purposes, in the general budget. Not a household's bill. Leaves out school, county, library and open space taxes.",
       "topic": "general"
     },
     "staff": {

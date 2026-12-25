@@ -93,7 +93,7 @@
       "basis": "count",
       "definition": "Lynnwood's cameras on 44th Avenue West, from a table by the City of Shoreline.",
       "label": "Tickets at one city's school zone cameras",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -109,7 +109,7 @@
       "basis": "count",
       "definition": "Four intersections that got cameras in 2006, and four similar ones that did not. Before is the yearly average for the four years before. After is the 12 months to July 2007.",
       "label": "Seattle's first year of red-light cameras, compared with the four years before",
-      "unit": "offenses",
+      "unit": "count",
       "record": "results",
       "topic": "safety",
       "full_definition": "Four intersections that got cameras in 2006, and four similar ones that did not. Before is the yearly average for the four years before. After is the 12 months to July 2007. The city said the match was not close enough for a true scientific test."
@@ -118,7 +118,7 @@
       "basis": "count",
       "definition": "Edgewood's first year. A state survey for 2019 leaves the city out.",
       "label": "Tickets from one city's cameras, by its own count",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -134,7 +134,7 @@
       "basis": "count",
       "definition": "Mailed from January through October 2026, by the size of the fine.",
       "label": "Tickets from the state's highway work zone cameras",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     }

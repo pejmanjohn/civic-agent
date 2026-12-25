@@ -13,7 +13,7 @@ import { docName, github, said, web, yearly, type Shown } from '../../country/so
 import { person } from '../../country/twelve.ts';
 import type { RecordId } from '../../country/types.ts';
 import { grid, sides } from '../../country/votes.ts';
-import { blue, corrected, day, marked, num, sentences } from '../../country/words.ts';
+import { blue, corrected, day, howMany, marked, num, sentences } from '../../country/words.ts';
 import { answerPath } from '../../data.ts';
 import Page from '../../layouts/Page.astro';
 import { fit, type Doc } from '../../lib/document.ts';
@@ -74,7 +74,7 @@ const figures = s && !washington ? s.figures.length : 0, [leaves, rest] = fit(do
 <Page title={doc.title} path={doc.path} description={clip(`From ${doc.publisher}. ${[doc.what, ...doc.more].join(' ')}`, 200)} image={image}>
   <div class="four"><div class="wrap doc">
     <p class="kind small1">{[council ? `Copied from the ${council.whose}’s own website` : 'Copied from an official document', ...doc.kinds].map((k) => `${k}.`).join(' ')}</p>
-    <h1 class="qa l"><span class="a">{doc.title.replace(/(\w)'/g, '$1’')}</span></h1>
+    <h1 class={`qa ${council ? 'm' : 'l'}`}><span class={council ? 'q' : 'a'}>{doc.title.replace(/(\w)'/g, '$1’')}</span></h1>
     {!council && <><p class="by small1">Published by {THE.test(doc.publisher) && 'the '}{doc.publisher}.</p>
     <p class="dek">{doc.what}</p>
     <p class="links">{doc.url && <a class="btn" href={doc.url}>Open the original{doc.file && ` (${doc.file})`}</a>}{doc.see && <a class="more" href={doc.see.href}>{doc.see.label}</a>}</p></>}
@@ -97,7 +97,7 @@ const figures = s && !washington ? s.figures.length : 0, [leaves, rest] = fit(do
   <section class="wrap part" aria-labelledby="leaves-h">
     <h2 class="qa m" id="leaves-h"><span class="a">{council ? 'What this is, and what it leaves out' : 'What it leaves out'}</span></h2>
     {council && <p class="dek">{doc.what}</p>}
-    <p class="dek" set:html={rich(leaves)} />
+    <p class="dek">{council && <><b>Not in it:</b>{' '}</>}<Fragment set:html={rich(leaves)} /></p>
     {doc.places > 1 && !(many && lines.length > 10) && <div class="combo find place1"><label for="your-place">Find a place in it</label><input id="your-place" type="text" placeholder="Your town or county" readonly /></div>}
     {(news || lines.length > 0) && doc.uses.length > 0 && <p class="also">It answers {doc.uses.slice(0, 3).map((a, i) => <>{i > 0 && ' '}<a href={answerPath(a.slug)}>{asked(a)}</a></>)}</p>}
     {council && doc.url && <p class="links"><a class="btn" href={doc.url}>Open the original</a></p>}
@@ -120,7 +120,7 @@ const figures = s && !washington ? s.figures.length : 0, [leaves, rest] = fit(do
           {totals.length > 0 && <ul class="rows">{totals.slice(0, 8).map((t) => <li><b>{t.as_printed}</b>{t.times && t.times > 1 ? ` (in ${t.times === 1000 ? 'thousands' : `units of ${num(t.times)}`})` : ''} as “{t.says}”{where(t) && `, ${where(t)}`} of <a href={open(t)}>{docName(s!, t.doc)}</a></li>)}</ul>}
           {checks.length > 0 && <ul class="rows">{checks.slice(0, 8).map((c) => <li><b>{c.as_printed}</b> for {label(c.measure).toLowerCase()}{c.category && `, ${c.category}`}, {yearly(c.period ?? '')}{where(c) && `: ${where(c)}`} of <a href={open(c)}>{docName(s!, c.doc)}</a></li>)}</ul>}</div></section>
         {documents.length > 0 && <section><h3>{documents.length === 1 ? 'The original' : 'The originals'}</h3><ul class="rows outside">{documents.slice(0, 12).map((d) => <li><a href={web(d.url)}>{docName(s!, d.id)}</a> <span class="note">{host(d.url)}{d.official && `. ${d.official}`}{web(d.archived) && <>. <a href={web(d.archived)}>Saved copy</a></>}</span></li>)}</ul></section>}
-        {s && s.corrections.length > 0 && <section><h3>What we corrected</h3><ul class="rows">{s.corrections.map((c) => <li><b>{day(c.date)}.</b> {label(c.measure)}{c.category && `, ${c.category}`}, {yearly(c.period)}: {corrected({ was: c.was, now: c.now, reason: c.reason })}</li>)}</ul></section>}
+        {s && s.corrections.length > 0 && <section><h3>What we corrected</h3><ul class="rows">{s.corrections.map((c) => <li><b>{day(c.date)}.</b> {howMany(c) && <b>{howMany(c)}. </b>}{[c.measure && label(c.measure), c.category, c.period && yearly(c.period)].filter(Boolean).join(', ') || s.meta.title}: {corrected(c, s.meta.measures?.[c.measure]?.unit)}</li>)}</ul></section>}
         {s && <section data-story={s.id} hidden><h3>The day it came in</h3><div><p data-took /><ol class="rows" /></div></section>}
         <p class="note"><a href={correctionUrl(doc.path)}>This looks wrong</a>. <a href={`${site.repo}/tree/main/places/${doc.id}`}>The files behind this page</a>. <a href="/about">How we check</a>.</p>
       </div>

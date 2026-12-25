@@ -1,21 +1,23 @@
 {
-  "about": "How often we miss a mistake, for /about and /accuracy. A new hard test is one more line at the top of `hard`. Give only counts: never name a record or describe a mistake from it, because the set is used again. `simple` is what engine/tests/mutations.py says. Run it again after the checks change, and copy its numbers here.",
+  "about": "How often we miss a mistake, for /about and /accuracy. A new hard test is one more line at the top of `hard`. Give only counts: never name a record or describe a mistake from it, because the set is used again. `simple` is what engine/tests/mutations.py says. Run it again after the checks change, and copy its numbers here. `again` is about our own published tables, so docs/made-twice.md names what was wrong in them. `corrected` says how many of its mistakes are put right, and engine/tests/test_promises.py holds it against the records.",
+  "again": { "on": "2026-12-25", "tables": 107, "numbers": 8868265, "wrong": 20, "mistakes": 31, "shown": 14, "corrected": 31 },
   "hard": [
+    { "on": "2026-12-25", "of": "big tables", "records": 20, "serious": 15, "found": 10, "let_in": 1, "let_in_wrong": 1, "by": "our check and a second AI reader" },
+    { "on": "2026-12-25", "records": 24, "serious": 23, "found": 18, "let_in": 4, "let_in_wrong": 0, "by": "our check and a second AI reader" },
     { "on": "2026-12-25", "records": 20, "serious": 21, "planted": 16, "found": 15, "by": "our check and a second AI reader" },
     { "on": "2026-12-24", "serious": 32, "found": 10, "by": "a second AI reader" },
     { "on": "2026-12-24", "serious": 36, "found": 2, "by": "a second AI reader" },
     { "on": "2026-12-24", "serious": 38, "found": 14, "by": "a second AI reader" }
   ],
   "simple": {
-    "on": "2026-12-24",
-    "planted": 554,
-    "refused": 381,
-    "warned": 164,
-    "missed": 9,
+    "on": "2026-12-25",
+    "planted": 572,
+    "refused": 407,
+    "warned": 162,
+    "missed": 3,
     "through": [
-      "Four changed digits, on rows that no proof pointed to or inside what rounding allows.",
-      "Three amounts taken from another column of the right row.",
-      "Two numbers printed beside the same words on the next page."
+      "Two proofs that name the page beside the right one, where the same number stands beside the same words.",
+      "One changed digit, inside what rounding allows in a table printed in thousands."
     ]
   }
 }

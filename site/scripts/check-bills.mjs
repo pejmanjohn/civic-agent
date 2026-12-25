@@ -1,6 +1,6 @@
 /* What somebody types from their tax bill stays on their screen. A real Chrome opens three answers, types two bills into each with
    ordinary key presses and lets the page work them out. Then this looks everywhere a number could have gone: every request, every
-   socket, every kind of storage, the address, the title, each link, and what "Send this" passes on. From the first key on, the
+   socket, every kind of storage, the address, the title, each link, and what "Share this" passes on. From the first key on, the
    page may not send anything at all.
    First it plants leaks of its own, and stops when one of them isn't found.
    Needs a build. npm run check:bills. BASE=https://civic.sh looks at a site that is up. */
@@ -38,7 +38,7 @@ async function look(browser, { path, typed }, leak) {
     if (method === 'Network.webSocketFrameSent') sent.push({ typing: false, says: `socket ${params.response.payloadData}` });
   });
   await tab.ask('Network.enable');
-  /* "Send this" hands its words to the phone or to the clipboard. Both are caught here. */
+  /* "Share this" hands its words to the phone or to the clipboard. Both are caught here. */
   await tab.ask('Page.addScriptToEvaluateOnNewDocument', { source: `window.passed = []; navigator.share = async (x) => { passed.push(JSON.stringify(x)); }; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (x) => { passed.push(x); } } });${leak ? `addEventListener('input', (e) => { const v = e.target.value; ${leak}; });` : ''}` });
   await tab.open(base + path);
   await wait(400);

@@ -1,6 +1,7 @@
 """What the EPA's record of broken health rules says about the country's water systems, and about the ones that serve a place."""
 
 import re
+from dataclasses import replace
 
 from engine.answers import Chart, Database, PageData, Places, Point, Series
 from engine.facts import lower
@@ -38,6 +39,17 @@ SERVED = """
     SELECT id, name, reg_pop, COUNT(*) AS systems, MAX(served) AS served, SUM(broken) AS broken, SUM(broken > 0) AS broke,
            SUM(COALESCE(still, 0)) AS still, SUM(still IS NULL) AS unsaid, SUM(missed) AS missed, SUM(other) AS other
     FROM w GROUP BY id ORDER BY id"""
+
+# The places whose system only the EPA's map gives. What the system did is there where the map has most of a large place in its area.
+UNSURE = """
+    SELECT id, name, COUNT(DISTINCT CASE WHEN measure = 'results-drinking-water/may_serve' THEN category END) AS systems,
+           GROUP_CONCAT(CASE WHEN measure = 'results-drinking-water/may_serve' THEN category END, '; ') AS called,
+           MAX(CASE WHEN measure = 'results-drinking-water/may_serve_violations' THEN value END) AS broken,
+           MAX(CASE WHEN measure = 'results-drinking-water/may_serve_open' THEN value END) AS still,
+           MAX(CASE WHEN measure = 'results-drinking-water/may_serve_missed' THEN value END) AS missed
+    FROM (SELECT * FROM f WHERE active = 1 AND kind IN ('city', 'town') AND measure IN ('results-drinking-water/may_serve', 'results-drinking-water/may_serve_violations',
+          'results-drinking-water/may_serve_open', 'results-drinking-water/may_serve_missed') ORDER BY id, value DESC)
+    WHERE id NOT IN (SELECT id FROM f WHERE measure = 'results-drinking-water/people_served') GROUP BY id ORDER BY id"""
 
 
 def figures(db: Database):
@@ -111,6 +123,30 @@ def size(r):
     return "It serves {served} people" + beyond + "."
 
 
+BILL = " Your water bill says which system you have."
+
+
+def called(text):
+    """'East Bay MUD (CA0110005); Bay (CA0000001)' is East Bay MUD and Bay."""
+    names = [re.sub(r" \(\w+\)$", "", c) for c in text.split("; ")]
+    return " and ".join(filter(None, (", ".join(names[:-1]), names[-1])))
+
+
+def say_unsure(r):
+    """What a system did is said about the system, and never about the city, where only a map links the two."""
+    if r["broken"] is None:
+        return "On the EPA's map, {place} is in the area of " + ("a water system" if r["systems"] == 1 else "water systems") + " called {called}. Nothing else in its record says that, so we list no broken rules here." + BILL
+    line = "On the EPA's map, most of {place} is in the area of a water system called {called}. The EPA lists "
+    if r["broken"]:
+        line += ("**one** broken health rule" if r["broken"] == 1 else "**{broken}** entries for broken health rules") + " there in five years"
+        line += "." if r["still"] is None else ", and " + ("it is" if r["broken"] == 1 else "one is" if r["still"] == 1 else "{still} are") + " still open." if r["still"] else ", and " + ("it isn't open anymore." if r["broken"] == 1 else "none is still open.")
+    else:
+        line += "**no** broken health rule there in five years."
+    if r["missed"]:
+        line += (" But it lists " if not r["broken"] else " It also lists ") + ("a violation" if r["missed"] == 1 else "{missed} violations") + " for missed or late tests" + (", so nobody can be sure." if not r["broken"] else ".")
+    return line + BILL
+
+
 def say_area(r):
     where = "{place}" if r["kind"] == "county" else {"dc": "Washington, D.C.", "vi": "the U.S. Virgin Islands", "mp": "the Northern Mariana Islands"}.get(r["id"], "{place}")
     if r["systems"] == 1:
@@ -138,7 +174,10 @@ def mine(db: Database) -> Places:
                           broken=dict(period=FIVE, **count), broke=dict(period=FIVE, **count), still=dict(period=NOW, **count))
     areas = db.place_rows(COUNTS + " SELECT c.* FROM c JOIN places p ON p.id = c.id WHERE p.active = 1 AND c.kind IN ('county', 'state') AND systems > 0 ORDER BY c.id",
                           say=say_area, systems=dict(period=NOW, **count), unsure=dict(period=FIVE, **count), broke=dict(period=FIVE, **count), still=dict(period=NOW, **count))
-    return Places("What does the record say about water in {place}?", "", "tx/houston", {}, [*towns, *areas])
+    unsure = db.place_rows(UNSURE, say=say_unsure, systems=dict(period=NOW, **count), broken=dict(period=FIVE, **count), still=dict(period=NOW, **count), missed=dict(period=FIVE, **count))
+    names = {r["id"]: called(r["called"]) for r in db.rows(UNSURE)}
+    unsure = [replace(row, names=dict(called=names[row.id])) for row in unsure]
+    return Places("What does the record say about water in {place}?", "", "tx/houston", {}, [*towns, *unsure, *areas])
 
 
 def build(db: Database) -> PageData:

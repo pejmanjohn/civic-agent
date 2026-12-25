@@ -12,7 +12,7 @@ But a big debt isn't always the city's to repay. The Census Bureau lists {irvine
 
 [place: city-debt]
 
-The Census Bureau's number isn't always the same as a city's own. In Wisconsin and Kentucky the audits we checked say something else, so we left both states out of every comparison here. Your city's yearly financial report has the last word.
+The Census Bureau's number for a single city can be far off. In Texas and Minnesota, where the state counts the same debt, it was off by two times or more for 1 city in 6. In Wisconsin and Kentucky the audits we checked say something else, so we left both states out of every comparison here. Your city's yearly financial report has the last word.
 
 ## How can a city not owe its own debt?
 Contents: Who repays it?
@@ -69,7 +69,7 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 
 ## What we couldn't find
 
-- Which cities owe nothing. Another {blank} cities listed no debt, but {blank_interest} of them paid interest that year. In Texas 76 cities listed none, and the state's own list shows debt for at least 31 of them.
+- Which cities owe nothing. Another {blank} cities listed no debt, but {blank_interest} of them paid interest that year. In Texas 67 cities listed none, and the state's own list shows debt for at least 28 of them.
 - How much of each city's debt is repaid by taxpayers, by customers or by property owners.
 - What each city still owes for pensions.
 
@@ -131,10 +131,11 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 - 2022
 - 2024
 - 1,000
+- 1 city in 6
 - 12
 - 11 months
-- 76
-- 31
+- 67
+- 28
 - 8 months
 - about 6
 - $3.3 trillion

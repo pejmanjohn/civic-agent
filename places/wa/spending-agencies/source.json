@@ -35,12 +35,12 @@
     },
     "professional_contracts_by_agency": {
       "basis": "filed_actual",
-      "definition": "Fiscal WA Expenditure History by Object, Professional Service Contracts, operating money for two years. Consultants and other experts hired for a set task.",
+      "definition": "Fiscal WA Expenditure History by Object, Professional Service Contracts, operating money for two years, without building projects. Consultants and other experts hired for a set task.",
       "label": "Professional contracts by agency",
       "unit": "usd",
       "record": "spending",
       "topic": "general",
-      "full_definition": "Fiscal WA Expenditure History by Object, Professional Service Contracts, operating money for two years. Consultants and other experts hired for a set task. Adds up to professional contracts in state_spending_by_type. The University of Washington changed accounting systems in mid-2023, so its 2023-25 amount may not be comparable."
+      "full_definition": "Fiscal WA Expenditure History by Object, Professional Service Contracts, operating money for two years, without building projects. Consultants and other experts hired for a set task. Adds up to professional contracts in state_spending_by_type. The University of Washington changed accounting systems in mid-2023, so its 2023-25 amount may not be comparable."
     },
     "main_account_programs": {
       "basis": "filed_actual",

@@ -126,6 +126,31 @@ def order(away, name, at):
             "One from the registry stays. It is corrected in `registry/websites/checked.csv`.")
 
 
+def from_the_month(state, at):
+    """The websites that the monthly round found dead, for sale or in somebody else's hands. It is asked for at most every six hours. One that somebody sent, and that was
+    proven before the round began, is proven no more."""
+    from today import last_month
+    if state["month"].get("looked", "") > stamp(at - timedelta(hours=6)):
+        return
+    found = last_month()
+    names = set(state["month"].get("names", []))
+    state["month"] = {"looked": stamp(at), "lost": {place: said["site"] for place, said in found["dead"].items()} if found else state["month"].get("lost", {})}
+    host = lambda one: HOME.fullmatch(one["website"])[1].removeprefix("www.")
+    held = [one for one in state.get("sites", {}).get("held", {}).values() if found and one["state"] == "proven" and one["at"] < found["at"]]
+    names |= {host(one) for one in held if one["website"] == found.get("sent", {}).get(one["place"])}
+    for one in held:
+        parts = host(one).split(".")
+        if any(".".join(parts[i:]) in names for i in range(len(parts) - 1)):              # Also a name under it.
+            one.update(state="not-proven", website="", at=stamp(at))
+    state["month"]["names"] = sorted(names)              # For good: an old link to one still stands, and whoever has it now can write the town's name on a page.
+
+
+def lost(state):
+    """The places whose address in the registry leads nowhere, or to a stranger. No page shows it from this minute on, and it speaks for nobody. When somebody has put the
+    registry right, the address there is another one, and the place is gone from here."""
+    return sorted(place for place, site in state.get("month", {}).get("lost", {}).items() if (there := registry.place(place)) and there.website == site)
+
+
 def proven(live_file):
     return {one["place"]: one["website"] for one in reversed(live_file.get("websites") or []) if one["website"]}
 

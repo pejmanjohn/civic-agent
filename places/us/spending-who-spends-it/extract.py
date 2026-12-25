@@ -2,10 +2,11 @@
 
     python3 extract.py [folder with the downloads] [folder to write to]
 
-Money that one body passes on to another is left out, so it is counted once, where it is spent. A city or a school district
-that crosses a county line is divided by registry/county-shares.tsv. What no county government has in its area, such as all
-of Connecticut and Baltimore, is on the state's own row. So is the 0.003% that the Bureau's state sums have and its file of
-single bodies doesn't. Then everything adds up to its totals.
+Money that one body passes on to another is left out, so it is counted once, where it is spent. So are the 190 lines below
+zero. The Bureau's own totals leave them out too: without them every body adds up to its state's totals, line by line. A city
+or a school district that crosses a county line is divided by registry/county-shares.tsv. A body that has closed or changed
+since 2022 isn't in our registry, and then the county comes from the Bureau's own number, whose digits 4 to 6 are its code.
+What no county government has in its area, such as all of Connecticut and Baltimore, is on the state's own row.
 """
 import csv
 import gzip
@@ -27,7 +28,6 @@ KIND = {"1": "Counties", "2": "Cities", "3": "Towns and townships", "4": "Specia
 # Running costs, building, interest and aid to people. L, M, Q and S are passed on to somebody else, and from 2022 the
 # Bureau keeps insurance funds (27) apart.
 SPENT, APART = "EFGIJ", {"E27", "F27"}
-SUMS = {"5": "1", "6": "2", "7": "3", "8": "4", "9": "5"}   # the kind of body, as the state sums number them
 
 
 def fetch():
@@ -41,7 +41,7 @@ def fetch():
 
 
 def register():
-    places, states, shares = {}, {}, defaultdict(dict)
+    places, states, shares, counties = {}, {}, defaultdict(dict), {}
     for path in sorted(REGISTRY.glob("??.csv")):
         with path.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
@@ -49,43 +49,37 @@ def register():
                     places[r["census_id"]] = r
                 if r["kind"] == "state":
                     states[r["geoid"]] = r["id"]
+                if r["kind"] == "county" and r["active"] == "Y":
+                    counties[r["geoid"]] = r["id"]
     with (REGISTRY / "county-shares.tsv").open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f, delimiter="\t"):
             shares[r["place"]][r["county"]] = float(r["share"])
-    return places, states, shares
+    return places, states, shares, counties
 
 
 def main():
-    places, states, shares = register()
-    spent, rest = defaultdict(lambda: [0, 0]), Counter()
-    counts = lambda code: code[0] in SPENT and code not in APART
+    places, states, shares, counties = register()
+    spent = defaultdict(lambda: [0, 0])
     with zipfile.ZipFile(fetch()) as z:
         with z.open(next(n for n in z.namelist() if "modp" in n)) as f:
             for line in f:
-                if line[:2] != b"00" and line[2:3] != b"0" and counts(line[12:15].decode()):
-                    unit, amount = spent[line[:12]], int(line[15:27]) * 1000
+                code, amount = line[12:15].decode(), int(line[15:27]) * 1000
+                if line[:2] != b"00" and line[2:3] != b"0" and code[0] in SPENT and code not in APART and amount > 0:
+                    unit = spent[line[:12]]
                     unit[0] += amount
                     unit[1] += amount if line[31:32] == b"I" else 0
-                    rest[line[:3].decode()] -= amount
-        with z.open(next(n for n in z.namelist() if "statetypepu" in n)) as f:
-            for line in f:
-                state, level, code, amount = line[:2].decode(), line[2:3].decode(), line[4:7].decode(), int(line[8:20]) * 1000
-                if state != "00" and level in SUMS and counts(code):
-                    rest[state + SUMS[level]] += amount
     totals, filled, bodies = defaultdict(Counter), Counter(), Counter()
     for unit, (amount, imputed) in spent.items():
         place = places.get(unit[6:].decode())
-        home = place["id"] if place and place["kind"] == "county" else place["county"].split("|")[0] if place else ""
+        home = place["id"] if place and place["kind"] == "county" else place["county"].split("|")[0] if place else counties.get((unit[:2] + unit[3:6]).decode(), "")
         parts = shares.get(place["id"]) if place else None
         # Whole dollars. What rounding leaves goes to the first county.
         divided = {c: round(amount * s / sum(parts.values())) for c, s in parts.items()} if parts else {home or states[unit[:2].decode()]: amount}
         divided[next(iter(divided))] += amount - sum(divided.values())
         for where, part in divided.items():
             totals[where][KIND[unit[2:3].decode()]] += part
-            filled[where] += imputed * part / amount if amount else 0
-            bodies[where] += bool(amount)
-    for unit, amount in rest.items():
-        totals[states[unit[:2]]][KIND[unit[2]]] += amount
+            filled[where] += imputed * part / amount
+            bodies[where] += 1
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "figures.csv.gz").open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0, compresslevel=9) as gz:
         with io.TextIOWrapper(gz, encoding="utf-8", newline="") as text:
@@ -93,10 +87,10 @@ def main():
             writer.writerow("place,measure,category,period_type,period,value,status,through,doc".split(","))
             for where in sorted(totals):
                 whole = sum(totals[where].values())
-                rows = [("bodies", "", bodies[where])] + ([("filled_in", "", f"{100 * filled[where] / whole:.1f}")] if whole else [])
+                rows = [("bodies", "", bodies[where]), ("filled_in", "", f"{100 * filled[where] / whole:.1f}")]
                 rows += [("spent", kind, value) for kind, value in sorted(totals[where].items()) if value]
                 writer.writerows([where, measure, category, "fiscal_year", "FY2022", value, "estimated", "2022-06-30", "units"] for measure, category, value in rows)
-    print(sum("/" in w for w in totals), "counties and", sum("/" not in w for w in totals), "states with a rest,", f"${sum(sum(t.values()) for t in totals.values()):,}")
+    print(sum("/" in w for w in totals), "counties and", sum("/" not in w for w in totals), "states with a row of their own,", f"${sum(sum(t.values()) for t in totals.values()):,}")
 
 
 if __name__ == "__main__":

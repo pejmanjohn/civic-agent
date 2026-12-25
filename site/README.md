@@ -16,6 +16,7 @@ npm run check:text     # every built page: broken links, unfilled figures, long 
 npm run check:bills    # types two tax bills into three pages and stops when a number leaves the browser. Needs a build and Chrome.
 npm run check:receipts # who gets the property tax, in ten towns of every state: the box, the page and an agent have to say the same. Needs a build, no browser.
 npm run check:openings # what the page of every place says first, its title and its description: each kind of mistake somebody once read there
+npm run check:kinds    # every kind of sentence on the pages and in the answers, about 3,800. Stops when there is one that nobody has read yet
 npm run check:places   # opens 1,500 places at random and the hard cases, the way a visitor would. Needs npm run serve.
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
 npm run check:clash    # whether a style of the country's pages lands on one of Washington's older pages. Needs agent-browser and npm run serve.
@@ -119,6 +120,7 @@ The same drawing stands on a state's page (`<StateMap id name />`) and on a coun
 **Things that must stay true**
 
 - A page stays calm. `npm run check:calm` opens every kind of page on a phone in a real Chrome, about 50 in 20 seconds, and stops when one goes over its limits in `scripts/calm.json`. What is over today stands there under `still`, and may only go down: `npm run check:calm -- --lower`. A story carries `data-telling` on its telling, and only what stands before and after it is measured.
+- Somebody has read every kind of sentence. `npm run kinds` writes them to `build/kinds.txt`, once each with a real example, the new ones first: a number is #, a name is X. A word that is right for one kind of number can be false for another, and no other check sees that. Read each new one as somebody who lives there, fix what is false or odd, and then store the list with `npm run kinds -- --read`. It takes about a minute.
 - A part of a place's page is there when a neighbor would want to know it. How we work, where numbers come from and what is missing is one line, or closed.
 - Readers never see "record", "source", "lit" or "dim". They see what they can find out.
 - **The slip comes first,** above the news, and its picture is the place's share picture. Blue on it is only what city hall got. A county's or a state's slip has its own name, divides $100, says whose number it is in the sentence people quote, and never says "your bill". **Never lead with a blank one:** none of five simulated readers would send it, and most would send one with their own town's or county's numbers. Who spends the money is folded away, because next to the first slip most took it for another bill.
@@ -247,7 +249,7 @@ The arithmetic is in `src/charts/pace-math.ts`. Made-up numbers for the gallery 
 
 ## Long answers
 
-**An answer page tells its story, and little else.** The question, the answer with one number in blue, "Send this", then the first chart. The words come after the chart, and a paragraph that says "this chart" stays right under it (`pictureFirst` in `lib/layout.ts`). The telling is as long as it has to be, and is marked `data-telling`. After its last sentence there is at most one phone screen, `AnswerEnd`: send it, one closed line "How we know", and three questions to read next, each on one line. A question too long for a line gets a shorter one in `BRIEF` in `answers.ts`, and the build stops until it has one.
+**An answer page tells its story, and little else.** The question, the answer with one number in blue, "Share this", then the first chart. The words come after the chart, and a paragraph that says "this chart" stays right under it (`pictureFirst` in `lib/layout.ts`). The telling is as long as it has to be, and is marked `data-telling`. After its last sentence there is at most one phone screen, `AnswerEnd`: send it, one closed line "How we know", and three questions to read next, each on one line. A question too long for a line gets a shorter one in `BRIEF` in `answers.ts`, and the build stops until it has one.
 
 **Every number leads to where it came from in one tap.** Under each part, "Where this comes from" lists its documents, and the official numbers its text uses when no chart there names them. A link into a closed part opens it, and paper shows them all (`scripts/folds.ts`).
 

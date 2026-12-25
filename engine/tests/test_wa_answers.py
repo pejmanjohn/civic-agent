@@ -4,6 +4,7 @@ import copy
 import unittest
 
 from engine import answers as A
+from engine.tests import built
 
 LOCAL = """SELECT REPLACE(f.period, 'FY', '') AS year, SUM(f.value) FROM figures f
 JOIN governments g ON g.id = f.government_id WHERE f.measure_id = 'wa/spending-cities-and-counties/sao_spending'
@@ -13,6 +14,7 @@ PEOPLE = """SELECT period, value FROM figures WHERE government_id = 'wa' AND mea
 AND category = '' AND period BETWEEN '2015' AND '2024' ORDER BY period"""
 
 
+@built.small("wa", "wa/spending-cities-and-counties", "wa/about-population", "wa/about-income-and-inflation")
 class CheckerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

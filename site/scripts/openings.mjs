@@ -68,6 +68,10 @@ function check(all) {
     ['a count said to be a share', (r) => /(?<!%) of adult citizens/.test(r.cards)],
     ['a word that isn’t there', (r) => /\bundefined\b|\bNaN\b|\*\*/.test(every(r))],
     ['a word twice', (r) => /\b(the|a|an|in|of|is) \1\b/i.test(every(r))],
+    ['a sales tax charged on property', (r) => /sales tax[^?]{0,80}(?:property|taxable|market) value/i.test(r.cards)],
+    ['a tax rate that nobody would say like that', (r) => /\$0\.\d+ for each \$100|\$\d+\.\d{3,} for each|\d-Q[1-4]\b/.test(every(r))],
+    ['a water record at the top', (r) => /\bwater in\b.*\?/.test(r.headline)],
+    ['“We can’t say” among the first three questions', (r) => /We can’t say\./.test(r.cards.split(/\bMore about /)[0])],
     ['places compared with others at under 1,000 people', (r) => ['city', 'town', 'county'].includes(r.kind) && r.people < 1000 && /for each resident\. .*its size(?: in [A-Z][\w. ]+)? spend/.test(r.headline)],
   ];
   const found = RULES.map(([name, bad]) => ({ name, bad: all.filter(bad) })).filter((f) => f.bad.length);

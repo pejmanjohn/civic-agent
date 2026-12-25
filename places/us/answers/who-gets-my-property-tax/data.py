@@ -4,6 +4,8 @@ import json
 
 from engine.answers import AnswerError, Chart, PageData, Places, Point, Series
 
+ALL_RECORDS = True  # the receipts are made from the states' own tables too
+
 TAX, SPENT = "us/taxes-who-gets-it", "us/spending-who-spends-it"
 BILLS, YEAR = "bills for 2023 to 2026", "budget years that ended from July 2021 to June 2022"
 

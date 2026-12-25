@@ -7,7 +7,7 @@
     "spending"
   ],
   "covers": "Employees and pay for March 2015, 2017, 2022 and 2025. The pay period includes March 12. Two jobs can count twice. Census checks statewide figures. It gives no local error range and has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
-  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated means Census filled in more than half. Contractors and unpaid volunteers stay out.",
+  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated means Census filled in more than half. Contractors and unpaid volunteers stay out. So does pay where one person works, and the pay beside it that would give it away.",
   "beside": "See spending-governments for a year's spending and services-schools for school staffing. These March counts cover the whole government.",
   "retrieved": "2026-12-24",
   "updates": "Every year, usually the following year.",
@@ -47,7 +47,8 @@
       "label": "March payroll",
       "definition": "Gross pay for 31 days, before deductions. Excludes employer benefits. Hours and pay vary by month. Do not multiply by 12 to get annual pay. Parts can differ from the total by rounding.",
       "unit": "usd",
-      "basis": "filed_actual"
+      "basis": "filed_actual",
+      "paid_to": "employees"
     },
     "estimated_share": {
       "record": "services",
@@ -59,8 +60,8 @@
   },
   "files": {
     "name": "figures.zip",
-    "size": 13071189,
-    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/services-government-jobs-3.zip",
-    "sha256": "6b450deb166ea2dd2611fd6cebcd9d0f0a2683c5c294b411233c87ba19ee3e5c"
+    "size": 12494351,
+    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/services-government-jobs-4.zip",
+    "sha256": "9b3c0dfc264d5844658e6964719a12ec362db8c68d644280be37dd8dda9a4788"
   }
 }

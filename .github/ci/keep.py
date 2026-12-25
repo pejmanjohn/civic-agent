@@ -33,7 +33,7 @@ from ledger import stamp, when
 from report import api
 
 NOTES = "keeper.json"
-FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "rows": [], "renewed": [], "used": {}, "weekly": {}, "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
+FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "rows": [], "renewed": [], "used": {}, "month": {}, "weekly": {}, "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
 LINE_IS_IN = "**`{0}` in the list is better now.** The next agent that takes it starts from what you found out. Thank you."
 USED = "https://civic.sh/served.json"
 FILES = 100                        # Small files opened in one run. The rest wait for the next.
@@ -228,7 +228,7 @@ def scripts(state):
         run = newest.get(sha)
         if not run:
             continue
-        ran, lines, file = "success" if run["conclusion"] == "success" else "failure", (), left.get(run["id"])
+        ran, lines, file, made = "success" if run["conclusion"] == "success" else "failure", (), left.get(run["id"]), ""
         if not file and len(files) == 100 and files[-1]["created_at"] > run["run_started_at"]:              # Anybody can store a hundred files with this name.
             file = next(iter(api(f"actions/runs/{run['id']}/artifacts?name=script")["artifacts"]), None)
         if run["status"] != "completed":
@@ -240,12 +240,13 @@ def scripts(state):
                 continue
             try:
                 ran, lines = report.outcome(opened(file["id"], "script.json") if file["size_in_bytes"] < 10_000 else None)
+                made = p.sha if ran == "success" and run["conclusion"] == "success" else ""
             except (ValueError, KeyError, zipfile.BadZipFile):
                 ran = "failure"
             p = replace(p, tried=file["id"])
         clear = not p.facts["warnings"] and not p.facts["changes"]
         result = report.LABELS[1] if ran in report.TO_FIX else report.LABELS[0] if ran in ("success", "site") and clear else report.LABELS[2]
-        state["pulls"][p.number] = replace(p, ran=ran, lines=lines, result=result)
+        state["pulls"][p.number] = replace(p, ran=ran, lines=lines, result=result, made=made)
 
 
 def readings(state, book, book_folder, at, lines, files):
@@ -547,7 +548,7 @@ def main(at=None):
                 do()
             except REFUSED as error:
                 print("GitHub's limit for this hour is used up. The rest waits.", str(getattr(error, "output", b"") or b"")[:200])
-        for do in (lambda: used(state, book, at, lines), lambda: tell_authors(state), lambda: from_the_weekly_job(state, at)):
+        for do in (lambda: used(state, book, at, lines), lambda: tell_authors(state), lambda: from_the_weekly_job(state, at), lambda: sites.from_the_month(state, at)):
             try:
                 do()
             except (*REFUSED, ValueError, KeyError, TypeError, AttributeError, zipfile.BadZipFile, download.DownloadError) as error:

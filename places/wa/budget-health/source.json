@@ -28,7 +28,7 @@
     },
     "health_added": {
       "basis": "enacted_budget",
-      "definition": "Our rough estimate, for one year. State money from the main accounts.",
+      "definition": "Our rough estimate, for one year. State money from the main account, the four funds that lawmakers budget for together (NGF-O), without federal money.",
       "label": "Raises and new services in one year's budget, added since 2019",
       "unit": "usd",
       "record": "budget",

@@ -23,6 +23,7 @@ from engine import national, registry, source
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD, SURVEY = "taxes-who-gets-it", "us/about-people-and-homes/property_tax"
+SURVEYED = "2024"           # The last year of the survey that a slip takes its bill from, and its words. The one of five years before is in the same table.
 SPENDS, PEOPLE, CENSUS = "us/spending-who-spends-it", "about-population/population", "us/spending-governments"
 # A county where the Census Bureau worked out more than this percent of the money itself gets no second receipt.
 MOST_FILLED = 10
@@ -58,6 +59,13 @@ RUNS_SCHOOLS = {"City or town, which runs the schools": "City or town", "County,
 # Where nobody else charges property tax, and the schools are paid with other money, as in Hawaii.
 ALONE = {"City or town, which charges the whole tax": "City or town", "County, which charges the whole tax": "County"}
 WHOLE = {**RUNS_SCHOOLS, **ALONE}
+
+
+def whose(category):
+    """Whose line a category is: "County, with fire and water districts" is the county's."""
+    return WHOLE.get(category) or SPECIAL.get(category, (category,))[0]
+
+
 # For the national table: who publishes each state's part, the page for people, and what a homeowner there should know. A
 # state's own folder says the first two in its source.json.
 STATES = {
@@ -221,10 +229,15 @@ def dollars(amounts, total, step):
     return [round(o * step, 2) for o in out]
 
 
+def answered():
+    """The years of the survey that the bill beside these words is from."""
+    return f"in answers from {int(SURVEYED) - 4} to {SURVEYED}"
+
+
 def spoken(name):
     """A line's name inside a sentence. A county keeps its capital."""
     lower = name[0].lower() + name[1:]
-    return "the community college" if name == "Community college" else "the state school tax" if name == "State school tax" else lower if name in ("Schools", "Special districts", "State school tax", "The state", "The township", "Townships") else name
+    return "the community college" if name == "Community college" else "the state school tax" if name == "State school tax" else lower if name in ("Schools", "City halls", "Special districts", "State school tax", "The state", "The township", "Townships") else name
 
 
 @lru_cache(maxsize=1)
@@ -248,9 +261,10 @@ class Receipts:
         db.row_factory = sqlite3.Row
         self.places = {p["id"]: dict(p) for p in db.execute("SELECT pk,id,name,kind,state,county,function,active,population FROM places WHERE kind IN ('state','county','city','town','school')")}
         self.splits = splits(folders)
-        # The typical bill, and where it is so high that the bureau only says "$10,000 or more".
+        # The typical bill, and where it is so high that the bureau only says "$10,000 or more". Only of today's survey: Fairfield, Connecticut,
+        # is over the limit now, and the number from five years before stood on its receipt.
         self.bills, self.at_least = ({r[0]: r[1] for r in db.execute(
-            "SELECT p.id,f.value FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure WHERE m.id=? AND f.category=? ORDER BY f.period", asked)} for asked in ((SURVEY, ""), (SURVEY + "_limit", "At least")))
+            "SELECT p.id,f.value FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure WHERE m.id=? AND f.category=? AND f.period=?", (*asked, SURVEYED))} for asked in ((SURVEY, ""), (SURVEY + "_limit", "At least")))
         # What the special districts of a county and of a state took in from property tax in 2022, by what they do.
         self.near = defaultdict(lambda: defaultdict(float))
         for county, state, function, value in db.execute("SELECT p.county,p.state,p.function,f.value FROM figures f JOIN measures m ON m.pk=f.measure JOIN places p ON p.pk=f.place WHERE m.id=? AND f.category='Property tax' "
@@ -273,10 +287,10 @@ class Receipts:
         """Learn one place's typical bill from the survey itself, as the build does. False when its file isn't on this computer."""
         survey, measure = SURVEY.rsplit("/", 1)
         folder = source.PLACES / survey
-        rows = sorted(national.rows_for(folder, id, source.read(folder, figures=False).meta), key=lambda r: r["period"])
+        rows = list(national.rows_for(folder, id, source.read(folder, figures=False).meta))
         for r in rows:
             for held, asked in ((self.bills, (measure, "")), (self.at_least, (measure + "_limit", "At least"))):
-                if (r["measure"], r["category"]) == asked:
+                if (r["measure"], r["category"], r["period"]) == (*asked, SURVEYED):
                     held[id] = float(r["value"])
         return bool(rows)
 
@@ -342,12 +356,14 @@ class Receipts:
         if len(parts) < 2 and (not parts or parts[0][0] not in WHOLE):
             return None
         survey, bill = self.bills.get(place["id"]), split["bill"]
-        # A township's average home can be nothing like the city's: Park Forest's would pay three times what its homeowners say.
-        if bill and state in SHARED_HOME and (survey and not 1 / SAME_HOME <= bill / survey <= SAME_HOME or bill * SAME_HOME < self.at_least.get(place["id"], 0)):
+        # A township's average home often says little about the city: Park Forest's would pay three times what its homeowners say. So it stands on
+        # a city's slip only where today's survey has a number, and about the same one.
+        if bill and state in SHARED_HOME and not (survey and 1 / SAME_HOME <= bill / survey <= SAME_HOME):
             bill = None
         total = bill or survey if town else None
         amounts = [v for _, v in parts]
-        hall = next((i for i, (k, _) in enumerate(parts) if WHOLE.get(k, k) == "City or town"), None)
+        # The line in blue belongs to whoever's slip it is, and the sentence at the foot is about the same one.
+        hall = next((i for i, (k, _) in enumerate(parts) if whose(k) == ("City or town" if town else "County")), None)
         shares, paid = cents(amounts, hall), dollars(amounts, round(total) if total else 100, 1 if total else 0.01)
         lines = []
         for i, ((category, _), cent, amount) in enumerate(zip(parts, shares, paid)):
@@ -360,7 +376,8 @@ class Receipts:
         # A printed bill was paid. An estimate is what somebody pays, about.
         guess = bool(total) and not bill
         verb = ("get" if who in PLURAL else "gets") if guess else "got"
-        foot = f"{who} {verb} every cent." if len(parts) == 1 else f"{who} {verb} nothing." if not amounts[got] else f"{who} {verb} {'about ' * (guess and not near_none)}{'less than a cent' if near_none else '1 cent' if much == 1 else f'{much} cents'} of every dollar."
+        schools = f", and {'run' if verb == 'get' else 'runs' if guess else 'ran'} the schools with it" if parts[got][0] in RUNS_SCHOOLS and much > 50 else ""
+        foot = f"{who} {verb} every cent{schools}." if len(parts) == 1 else f"{who} {verb} nearly every cent{schools}." if much == 100 else f"{who} {verb} nothing." if not amounts[got] else f"{who} {verb} {'about ' * (guess and not near_none)}{'less than a cent' if near_none else '1 cent' if much == 1 else f'{much} cents'} of every dollar{schools}."
         # "FY2025" is a clerk's word. The bills are for 2024-25.
         year = split["year"] if split["year"].isdigit() else f"{number(split['year']) - 1}-{number(split['year']) % 100:02}"
         if not town:
@@ -369,9 +386,11 @@ class Receipts:
             small, how = "The average home here. Yours can differ.", f"The total is the state’s own average bill for a home here in {year}{BEFORE.get(state, '')}. It is split by what each one charged."
             if state in SHARED_HOME:
                 small, how = "An average home in this area. Yours can differ.", f"The state took the average home of the township around here, not only of {place['name']}, and taxed it at the rates charged here in {year}{BEFORE.get(state, '')}."
+            elif survey:          # The question box says the middle bill, and the slip the average one: $8,226 and $12,633 in Long Branch.
+                how += f" Half the homeowners here told the Census Bureau, {answered()}, that they pay ${survey:,.0f} or less.{' A few expensive homes can pull an average up.' if bill > survey else ''}"
         elif total:
             small = "An estimate for a typical home. Yours can differ."
-            how = f"The total is what the middle homeowner here told the Census Bureau they pay, in answers from 2020 to 2024. We divided it {'by the rates charged here' if split.get('rates') else 'the way all property tax here is divided'} in {year}. So the two are from different years."
+            how = f"The total is what the middle homeowner here told the Census Bureau they pay, {answered()}. We divided it {'by the rates charged here' if split.get('rates') else 'the way all property tax here is divided'} in {year}. So the two are from different years."
         else:
             small, how = "Out of every $100 of property tax here. Yours can differ.", f"This is how the property tax charged here in {year} divides."
         if hall is not None and not amounts[hall]:
@@ -392,10 +411,12 @@ class Receipts:
         rest = [f"{spoken(l['name'])} {('get' if l['name'] in PLURAL else 'gets') if guess else 'got'} {l['cents']}" for l in lines if l is not hall and l["cents"]]
         others = (", ".join(rest[:-1]) + " and " + rest[-1] if len(rest) > 1 else rest[0] if rest else "").strip()
         others = f" {others[0].upper()}{others[1:]}." if others else ""
-        say = f"{slip['foot'][:-1]} of the property tax in {where}{by_rates if guess else f' in {year}'}{', and it runs the schools too' if 'schools' in lines[0]['who'] else ''}." if len(lines) == 1 else f"{slip['foot'][:-1]}{' of' if hall['amount'] else ' of the'} property tax {'charged in' if slip['of'] == 'county' else 'in'} {where}{by_rates if guess else f' in {year}'}.{others}"
+        got, _, schools = slip["foot"][:-1].partition(", and ")
+        by_when = (by_rates if guess else f" in {year}") + (", and it runs the schools too" if schools else "")
+        say = f"{got} of the property tax in {where}{by_when}." if len(lines) == 1 else f"{got}{' of' if hall['amount'] else ' of the'} property tax {('charged there' if hall['name'] == place['name'] else f'charged in {where}') if slip['of'] == 'county' else f'in {where}'}{by_when}.{others}"
         cent = f"{hall['cents']} cent{'' if hall['cents'] == 1 else 's'}"
         return dict(id="receipt", record="taxes", question=f"Where does property tax go in {where}?", say=say, lead=len(say) - len(others), short=cent,
-                    label=f"of every property tax dollar went to {hall['name'][0].lower() + hall['name'][1:] if hall.get('hall') else hall['name']}, {slip['year']}",
+                    label=f"of every property tax dollar went to {hall['name'][0].lower() + hall['name'][1:] if hall.get('hall') and slip['of'] == 'town' else hall['name']}, {slip['year']}",
                     source=slip.pop("source"), by=slip["by"], url=slip["url"], through=f"{number(slip['year'])}-12-31", topic="housing", receipt=slip)
 
 
@@ -473,8 +494,8 @@ def write(db: sqlite3.Connection, folders) -> int:
 
 
 def beside(made, facts):
-    """City hall's part of a dollar, held against something fair. A town: the middle one of the towns like it in its state. A
-    county: every dollar of its state together, because the middle county is a rural one with few cities."""
+    """The part of a dollar that is in blue, held against something fair. A town: the middle one of the towns like it in its state. A
+    county: all counties of its state together, because the middle county is a rural one with few cities."""
     towns, counties, all_of = defaultdict(list), defaultdict(list), Counter(p["state"] for p in made.places.values() if p["kind"] == "county" and p["active"])
     for id, fact in facts.items():
         place = made.places[id]
@@ -493,9 +514,9 @@ def beside(made, facts):
     for state, ids in counties.items():
         parts = [made.splits[id]["parts"] for id in ids if made.splits[id].get("dollars")]
         if len(parts) >= max(2, NEARLY_ALL * all_of[state]):
-            whole = round(100 * sum(p.get("City or town", 0) for p in parts) / sum(sum(p.values()) for p in parts))
+            whole = round(100 * sum(v for p in parts for k, v in p.items() if whose(k) == "County") / sum(sum(p.values()) for p in parts))
             for id in ids:
-                facts[id]["receipt"]["beside"] = dict(who=f"All of {made.places[state]['name']}", whole=whole)
+                facts[id]["receipt"]["beside"] = dict(who=f"{made.places[state]['name']}’s counties together", whole=whole)
 
 
 def spending(db, folders):
@@ -517,20 +538,22 @@ def spending(db, folders):
         if not people or len(spent) < 2 or mine.get(("filled_in", ""), 100) > MOST_FILLED:
             continue
         halls, schools = spent.pop("Cities", 0) + spent.pop("Towns and townships", 0), spent.pop("School and college districts", 0)
-        lines = [("Schools", "School and college districts", schools, {}), ("City halls", "All the cities and towns in the county", halls, {"hall": True}),
-                 (name, "The county itself. It pays for the schools too" if not schools and id[:2] in SCHOOLS_INSIDE | {"va", "ak"} else "The county itself", spent.pop("Counties", 0), {}), ("Special districts", BOARDS_DO, spent.pop("Special districts", 0), {})]
+        lines = [("Schools", "School and college districts", schools), ("City halls", "All the cities and towns in the county", halls),
+                 (name, "The county itself. It pays for the schools too" if not schools and id[:2] in SCHOOLS_INSIDE | {"va", "ak"} else "The county itself", spent.pop("Counties", 0)), ("Special districts", BOARDS_DO, spent.pop("Special districts", 0))]
         lines = sorted((l for l in lines if l[2]), key=lambda l: -l[2])
-        amounts, hall = [l[2] for l in lines], next((i for i, l in enumerate(lines) if l[3]), None)
+        amounts = [l[2] for l in lines]
+        # The county's own line, or the cities' where it has none to speak of.
+        hall = next((i for of in (name, "City halls") for i, l in enumerate(lines) if l[0] == of and l[2] >= sum(amounts) / 200), None)
         total = round(sum(amounts) / people)
         shares, each = cents(amounts, hall), dollars(amounts, total, 1)
         got = hall if hall is not None else 0
         foot = f"{lines[got][0]} spent {'1 cent' if shares[got] == 1 else f'{shares[got]} cents'} of every dollar."
         slip = dict(of="county", total=total, each="for each resident. Not a bill: it counts all money", foot=foot, by="U.S. Census Bureau", year="2022", url=item.meta["url"], spends=True,
-                    lines=[dict(name=n, who=w, amount=a, cents=c, **extra) for (n, w, _, extra), a, c in zip(lines, each, shares)],
+                    lines=[dict(name=n, who=w, amount=a, cents=c, **({"hall": True} if i == hall else {})) for i, ((n, w, _), a, c) in enumerate(zip(lines, each, shares))],
                     small="All money, not only taxes. Nobody’s bill.", how="It counts what people pay for water, buses or a public hospital too, and state and federal aid. The state’s own offices aren’t on it.")
         rest = [f"{spoken(l[0])} spent {c}" for i, (l, c) in enumerate(zip(lines, shares)) if i != got]
-        say = f"{foot[:-1]} that local bodies in {name} spent in 2022. {rest[0][0].upper()}{rest[0][1:]}{''.join(', ' + r for r in rest[1:-1])}{' and ' + rest[-1] if len(rest) > 1 else ''}. Together it was ${total:,} for each resident."
-        made[id] = dict(id="who-spends", record="spending", question=f"Who spends the money in {name}?", say=say, short=f"{shares[got]} cents", label=f"of every local dollar was spent by {'city halls' if hall is not None else lines[got][0]}, 2022",
+        say = f"{foot[:-1]} that local bodies {'there' if lines[got][0] == name else f'in {name}'} spent in 2022. {rest[0][0].upper()}{rest[0][1:]}{''.join(', ' + r for r in rest[1:-1])}{' and ' + rest[-1] if len(rest) > 1 else ''}. Together it was ${total:,} for each resident."
+        made[id] = dict(id="who-spends", record="spending", question=f"Who spends the money in {name}?", say=say, short=f"{shares[got]} cents", label=f"of every local dollar was spent by {spoken(lines[got][0])}, 2022",
                         source=SPENDS, by="Census Bureau", url=item.meta["url"], through="2022-06-30", topic="general", receipt=slip)
     return made
 

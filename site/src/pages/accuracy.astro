@@ -1,45 +1,45 @@
 ---
-/* How often we are wrong: the newest hard test first, what we do about it, the simple mistakes a program plants, and every
+/* How often we are wrong: what a second table showed in our own, what we do about it, what our checks catch in a test, and every
    correction. The tests before it are closed, and so is what second agents found. */
-import { correctionUrl } from '../../site.config.ts';
+import { correctionUrl, site } from '../../site.config.ts';
 import Fold from '../components/Fold.astro';
 import QA from '../components/QA.astro';
 import { rows } from '../country/db.ts';
 import { find, folders, yearly } from '../country/sources.ts';
 import { how, tally } from '../country/reads.ts';
-import { hard, latest, simple, worst } from '../country/tested.ts';
-import { called, corrected, day, inWords, num, upper } from '../country/words.ts';
+import { again, corrected as right, hard, latest, simple, worst } from '../country/tested.ts';
+import { called, corrected, day, howMany, num, upper } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
 const t = tally();
-const fixed = folders('').flatMap((id) => { const s = find(id)!; return s.corrections.map((c) => ({ id, title: s.meta.title, label: s.meta.measures?.[c.measure]?.label ?? '', date: c.date, place: c.place, category: c.category, period: c.period, was: c.was, now: c.now, reason: c.reason })); }).toSorted((a, b) => b.date.localeCompare(a.date));
+const fixed = folders('').flatMap((id) => { const s = find(id)!; return s.corrections.map((c) => ({ id, title: s.meta.title, label: s.meta.measures?.[c.measure]?.label ?? '', unit: s.meta.measures?.[c.measure]?.unit ?? '', date: c.date, place: c.place, category: c.category, period: c.period, was: c.was, now: c.now, reason: c.reason, count: c.count })); }).toSorted((a, b) => b.date.localeCompare(a.date) || Number(b.count || 1) - Number(a.count || 1));
 const placeOf = (id: string) => called(rows<{ name: string }>('SELECT name FROM places WHERE id = ?', id)[0]?.name ?? '');
 ---
 <Page title="How often are we wrong?" path="/accuracy" description="What our own tests miss, what second agents find in the official documents, and every correction." fix={false}>
   <div class="wrap page four">
     <QA as="h1" size="l" question="How often are we wrong?" answer={worst} />
-    <p class="dek">The test was {num(latest.records!)} copies of real documents. {latest.planted && `Another AI had planted ${num(latest.planted)} of the ${num(latest.serious)} mistakes, the way a careless agent makes them. The rest were there already. `}Our checks were a machine and a second AI reader.</p>
+    <p class="dek">An AI model from another company made them from the same official documents, without seeing ours. The two share {(again.numbers / 1e6).toFixed(1)} million numbers. We found {num(again.mistakes)} serious mistakes, and the second tables showed only {num(again.shown)}. {right} <a href={`${site.repo}/blob/main/docs/made-twice.md`}>What was wrong</a></p>
+    <p class="dek">Most of the others stand in the official file itself, such as the Census Bureau’s on what towns owe. Only another office’s count shows those. Before you rely on a number, open its document.</p>
     <section aria-labelledby="next">
-      <h2 class="qa m" id="next"><span class="q">What do we do about it?</span> <span class="a">We are building a program that compares every number.</span></h2>
-      <p class="dek">Today a machine looks up only the numbers an AI agent points to, so a mistake in another row can pass. The program will compare them all, wherever it can read the document.</p>
-    </section>
-    <section aria-labelledby="simple">
-      <h2 class="qa m" id="simple"><span class="q">What about simple mistakes?</span> <span class="a">{num(simple.missed)} of {num(simple.planted)} get through.</span></h2>
-      <p class="dek">A program plants these by itself, such as swapped digits or a wrong year. On {day(simple.on)} the checks refused {num(simple.refused)} and warned about {num(simple.warned)}.</p>
+      <h2 class="qa m" id="next"><span class="q">What do we do about it?</span> <span class="a">Big tables will be made twice.</span></h2>
+      <p class="dek">We are building that now. A program compares every number, and other official counts are held beside it.</p>
     </section>
     {fixed.length === 0 && <p class="dek gap">We have corrected nothing yet. A published number can’t change without a line here that says what it was, what it is now, and why.</p>}
     <div class="folds">
-      <Fold title="The tests before this one" held="They went worse">
+      <Fold title="What our checks catch in a test" held={`${num(latest.found)} of ${num(latest.serious)} serious mistakes`}>
+        <p>A test is copies of real documents with mistakes in them. The newest had {num(latest.records!)} {latest.of ?? 'records'}. {latest.let_in_wrong ? `The checks alone would have let in ${num(latest.let_in!)}, and ${latest.let_in === 1 ? 'it had a serious mistake' : `${num(latest.let_in_wrong)} of them had a serious mistake`}. So a person still decides what goes in.` : ''}</p>
+        <h3>The tests before it</h3>
         <ul class="rows">
-          {hard.slice(1).map((h) => <li><b>{day(h.on)}.</b> {upper(h.by)} found {num(h.found)} of {num(h.serious)} serious mistakes.</li>)}
+          {hard.slice(1).map((h) => <li><b>{day(h.on)}.</b> {upper(h.by)} found {num(h.found)} of {num(h.serious)} serious mistakes.{h.let_in !== undefined && ` The checks alone would have let in ${num(h.let_in)} of ${num(h.records!)} records${h.let_in_wrong ? '' : ', none with a serious mistake'}.`}</li>)}
           <li><b>December 2026.</b> A second AI model checked nine new documents we had copied. It found no number that was copied wrong, among 18,776. But eight of the nine had words that could mislead. All eight were rewritten.</li>
         </ul>
-        <h3>The {inWords(simple.missed)} simple mistakes that got through</h3>
+        <h3>Simple mistakes are easier: {num(simple.missed)} of {num(simple.planted)} get through</h3>
+        <p>A program plants these by itself, such as swapped digits or a wrong year. On {day(simple.on)} the checks refused {num(simple.refused)} and warned about {num(simple.warned)}. These got through:</p>
         <ul class="rows">{simple.through.map((x) => <li>{x}</li>)}</ul>
         {t && t.numbers > 0 && <><h3>What second agents found in the last 90 days</h3><p>{num(t.matched)} of {num(t.numbers)} numbers matched ours, in {num(t.records)} {t.records === 1 ? 'document' : 'documents'}.{t.labels > 0 && ` They also judged ${num(t.labels)} of our labels, and said ${num(t.misleading)} could mislead somebody.`}</p></>}
         <p class="gap">{how()}</p>
       </Fold>
-      {fixed.length > 0 && <Fold title="What we have corrected" held={`${num(fixed.length)} ${fixed.length === 1 ? 'number' : 'numbers'}, the newest first`}><ul class="rows">{fixed.map((c) => <li><b>{day(c.date)}.</b> <a href={`/${c.id}`}>{placeOf(c.place) || c.title}</a>{c.label && `, ${c.label.toLowerCase()}`}{c.category && `, ${c.category}`}, {yearly(c.period)}: {corrected(c)}</li>)}</ul></Fold>}
+      {fixed.length > 0 && <Fold title="What we have corrected" held={`${num(fixed.length)} ${fixed.length === 1 ? 'correction' : 'corrections'}, the newest first`}><ul class="rows">{fixed.map((c) => <li><b>{day(c.date)}.</b> {howMany(c) && <b>{howMany(c)}. </b>}<a href={`/${c.id}`}>{c.period && placeOf(c.place) || c.title}</a>{c.label && `, ${c.label.toLowerCase()}`}{c.category && `, ${c.category}`}{c.period && `, ${yearly(c.period)}`}: {corrected(c, c.unit)}</li>)}</ul></Fold>}
     </div>
     <p class="dek"><a href={correctionUrl('/accuracy')}>Tell us what looks wrong</a></p>
   </div>

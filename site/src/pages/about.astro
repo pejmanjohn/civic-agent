@@ -3,7 +3,7 @@
 import { correctionUrl, licenseUrl, privateUrl, questionUrl, site } from '../../site.config.ts';
 import Fold from '../components/Fold.astro';
 import QA from '../components/QA.astro';
-import { worst } from '../country/tested.ts';
+import { corrected, worst } from '../country/tested.ts';
 import { load } from '../data.ts';
 import Page from '../layouts/Page.astro';
 import { words } from '../lib/format.ts';
@@ -14,7 +14,7 @@ const rules: [string, string][] = [
   ['With its proof.', 'Every number links to the document it came from. New ones also say where in it to look.'],
   ['With its gaps.', 'Every page says what is missing and what a number leaves out. When the documents run out, we say so. A document can show that a tax went up and that crime went down. It can’t show that one caused the other.'],
   ['Without taking sides.', 'We say what was decided, what was spent and what changed. We don’t say who is to blame or how to vote.'],
-  ['Without private people.', `Officials are named for what they do in office. Nobody else is. In Washington, ${words(privacy.removed, 'count')} names of people the state paid are hidden, because they could belong to a private person or we couldn’t tell. Their payments still count in the totals. So some real companies are hidden too. If yours is one, suggest a correction.`],
+  ['Without private people.', `Officials are named for what they do in office. Nobody else is. We show who the state pays only when it is clearly an organization, so foster parents and caregivers aren’t listed. In Washington, ${words(privacy.removed, 'count')} names of people the state paid are hidden, because they could belong to a private person or we couldn’t tell. Their payments still count in the totals. So some real companies are hidden too. If yours is one, suggest a correction.`],
   ['Open to everyone.', 'The site is free, with no sign-in and no ads. It runs no AI while you read, so everyone sees the same page. The code and the data are here to copy.'],
 ];
 ---
@@ -29,12 +29,12 @@ const rules: [string, string][] = [
     </section>
     <section aria-labelledby="wrong">
       <h2 class="qa m" id="wrong"><span class="q">How often is it wrong?</span> <span class="a">{worst.map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</span></h2>
-      <p class="dek">Most of those mistakes were planted, to test us. AI did most of the work here, and no accountant has reviewed it. Before you rely on a number, open its document. <a href="/accuracy">What we do about it</a></p>
+      <p class="dek">{corrected} AI did most of the work here, and no accountant has reviewed it. <a href="/accuracy">What we do about it</a></p>
     </section>
     <section aria-labelledby="mistake">
       <h2 class="qa m" id="mistake"><span class="q">Did you find a mistake?</span> <span class="a">Tell us.</span></h2>
-      <p class="dek" id="private"><b>Is it somebody’s name?</b> We show who the state pays only when it is clearly an organization, so foster parents and caregivers aren’t listed. If you see a private person here, <a href={privateUrl}>tell us in private</a>. Say which page, and leave out the name. It takes a free GitHub account.</p>
-      <p class="dek"><b>Is it a number?</b> Press “Suggest a correction” at the foot of that page. Say which one is wrong and what the document says. It takes the same account, and what you send is public. <a href={correctionUrl('/about')}>Open the form</a></p>
+      <p class="dek" id="private"><b>Is it somebody’s name?</b> If you see a private person here, <a href={privateUrl}>tell us in private</a>. Say which page, and leave out the name.</p>
+      <p class="dek"><b>Is it a number?</b> Press “Suggest a correction” at the foot of that page. Say which one is wrong and what the document says. Both take a free GitHub account. This form is public. <a href={correctionUrl('/about')}>Open the form</a></p>
     </section>
     <div class="folds">
       <Fold title="What we hold ourselves to" held="Proof, gaps, no sides, private names, free to copy"><ol class="rows rules">{rules.map(([a, b]) => <li><b>{a}</b> {b}</li>)}</ol>

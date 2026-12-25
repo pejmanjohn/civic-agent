@@ -50,7 +50,7 @@
   {
     "category": "Corrections",
     "kind": "other",
-    "note": "Page 3 of the FY2026 report shows a different amount for this agency in FY2022. Page 7 of that report and four earlier reports agree on this one.",
+    "note": "The state's reports disagree. This is from page 3 of the 2026 one. Others have $9,578,269, but the five largest payments that year were already $15.8 million.",
     "period": "FY2022",
     "place": "wa",
     "measure": "lawsuit_payouts"
@@ -58,7 +58,15 @@
   {
     "category": "Transportation",
     "kind": "other",
-    "note": "Page 3 of the FY2026 report shows a different amount for this agency in FY2022. Page 7 of that report and four earlier reports agree on this one.",
+    "note": "The state's reports disagree. This is from page 3 of the 2026 one. Others have $5,562,646, and mix up three agencies. See the note on Corrections.",
+    "period": "FY2022",
+    "place": "wa",
+    "measure": "lawsuit_payouts"
+  },
+  {
+    "category": "Social and Health Services",
+    "kind": "other",
+    "note": "The state's reports mix up three agencies here. Those that name this one have $16,788,109, which belongs to Corrections. This is what is left of the year's total.",
     "period": "FY2022",
     "place": "wa",
     "measure": "lawsuit_payouts"
@@ -66,7 +74,7 @@
   {
     "category": "",
     "kind": "other",
-    "note": "DES reports since FY2024 show $33.2 million for this year, which counts outside lawyers twice. This figure is from the FY2022 report. Its Attorney General's Office part matches the state's audited annual report.",
+    "note": "State reports since 2024 show $33.2 million, with the outside lawyers in it twice. The rest, $24.3 million, is in the state's audited annual report for 2022, PDF page 136.",
     "period": "FY2022",
     "place": "wa",
     "measure": "lawsuit_defense_costs"
@@ -74,7 +82,7 @@
   {
     "category": "",
     "kind": "other",
-    "note": "DES reports since FY2024 show $56.6 million for this year and do not explain the change. Part of it appears to be outside lawyers counted twice. This figure is from the FY2023 report. Its Attorney General's Office part matches the state's audited annual report.",
+    "note": "State reports since 2024 show $56.6 million and don't say why. The part without outside lawyers, $32.7 million, is in the state's audited annual report for 2023, PDF page 134.",
     "period": "FY2023",
     "place": "wa",
     "measure": "lawsuit_defense_costs"

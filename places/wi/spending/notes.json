@@ -142,5 +142,29 @@
   "period": "2024",
   "kind": "other",
   "note": "The 2024 workbook prints this town's name as 1. It is matched by its code, 54-040."
+ },
+ {
+  "place": "wi/egg-harbor",
+  "measure": "spent",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Far above the year before. The village's report has $3.7 million of federal aid in 2024 and none in 2023."
+ },
+ {
+  "place": "wi/egg-harbor",
+  "measure": "took_in",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Far above the year before. The village's report has $3.7 million of federal aid in 2024 and none in 2023."
+ },
+ {
+  "place": "wi/wood-county",
+  "measure": "spent",
+  "category": "Police and sheriff",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state's file has $50.6 million for 2023, too. The Census Bureau counts $11.1 million for the county's police that year. The file doesn't say what else is in this line."
  }
 ]

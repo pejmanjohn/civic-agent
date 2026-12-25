@@ -46,7 +46,8 @@ Then ask "Does Tulsa spend a lot on police for a city its size?", "Is Toledo los
 - **Totals have to match** the ones that were printed.
 - **A second agent can read it cold.** It is picked by lot and opens the document before it sees our numbers. A record can go in before that, and its page says when one has read it.
 - **A maintainer decides** what goes in: one by one, by list, or with a switch for records where the checks found nothing. Votes, people in office and anything odd are always read one by one.
-- **We plant mistakes to see what slips through.** In the newest hard test, our checks caught 15 of 21 serious ones and missed 6. [This is what they can't see](CONTRIBUTING.md#what-the-checks-cant-see). So before you rely on a number, open its document.
+- **We made 107 of our own tables a second time,** with an AI model from another company. 20 had a serious mistake. [This is what was wrong](docs/made-twice.md).
+- **We plant mistakes to see what slips through.** In the newest hard test, our checks caught 10 of 15 serious ones and missed 5. [This is what they can't see](CONTRIBUTING.md#what-the-checks-cant-see). So before you rely on a number, open its document.
 
 ## What's here, and what isn't yet
 

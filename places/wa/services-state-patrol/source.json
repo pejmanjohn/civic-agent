@@ -28,7 +28,7 @@
       "basis": "count",
       "definition": "Officer-initiated contacts in the State Patrol's 2022 annual report. It counted differently in later reports, so they are not joined.",
       "label": "Times troopers stopped or approached someone",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -36,7 +36,7 @@
       "basis": "count",
       "definition": "Traffic infractions issued, 2022 to 2024, from the State Patrol's December 2025 report. Excludes warnings and arrests.",
       "label": "Tickets troopers wrote",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -44,7 +44,7 @@
       "basis": "count",
       "definition": "Citations, infractions and arrests, which the source cannot separate. Race and ethnicity are what the officer saw, not what the driver said.",
       "label": "Tickets and arrests by troopers, by race and ethnicity",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -60,7 +60,7 @@
       "basis": "count",
       "definition": "Case filings for speeding, counted by the Traffic Safety Commission from court records. The report does not say whether it has King County District Court.",
       "label": "Speeding tickets filed in court",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -68,7 +68,7 @@
       "basis": "count",
       "definition": "Case filings for speeding, distracted driving, seat belts and driving under the influence, counted by the Traffic Safety Commission from court records.",
       "label": "Tickets and charges for four risky habits",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     }

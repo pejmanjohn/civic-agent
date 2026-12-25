@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { notOfOne, PAY, STAFF, unsaid } from "./alone.ts";
 import type { Databases } from "./data.ts";
 import { database } from "./data.ts";
 import { comparison, lookup, compare, getFigures, UserError } from "./figures.ts";
@@ -7,7 +8,7 @@ import { pages } from "./routes.ts";
 import { nearest } from "./suggestions.ts";
 import { invalidPeriod, prohibitedBreak, recounted } from "./comparability.ts";
 import { nationalSQL, changeWarning } from "./place.ts";
-import { untested } from "./water.ts";
+import { knownBy, untested } from "./water.ts";
 import { heldYears } from "./years.ts";
 import { sameBorders } from "./borders.ts";
 
@@ -42,6 +43,17 @@ export async function figure(env: Databases, k: Lookup) {
   if (!k.measure_id.startsWith("us/")) return getFigures(database(env, k.government_id), k);
   if (k.per === "student" || k.inflation || k.keep_up)
     throw new UserError("National figures use the published unit. Omit per, inflation and keep_up.");
+  if (k.measure_id === PAY) {
+    const { results } = await env.DB_us.prepare(
+      `SELECT (SELECT id FROM measures WHERE pk=f.measure) id,f.value FROM figures f WHERE f.place=(SELECT pk FROM places WHERE id=?)
+      AND f.measure IN (SELECT pk FROM measures WHERE id IN (?,?)) AND f.category=? AND f.period=?`,
+    )
+      .bind(k.government_id, PAY, STAFF, k.category, k.period)
+      .all<{ id: string; value: number }>();
+    const people = results.find((r) => r.id === STAFF)?.value;
+    if (people && (people <= 1 || !results.some((r) => r.id === PAY)))
+      throw new UserError(`${unsaid(people)} How many work there is in ${STAFF}.`);
+  }
   const rows = await env.DB_us.prepare(
     nationalSQL +
       ` WHERE f.place=(SELECT pk FROM places WHERE id=?) AND m.id=? AND f.category=? AND f.period=? AND (? IS NULL OR f.period_type=?) LIMIT 2`,
@@ -52,7 +64,7 @@ export async function figure(env: Databases, k: Lookup) {
     // The number is here for other years: say which ones, not only the first and the last.
     const { results: held } = await env.DB_us.prepare(
       `SELECT f.period,f.period_type,f.value,f.status FROM figures f WHERE f.place=(SELECT pk FROM places WHERE id=?)
-      AND f.measure=(SELECT pk FROM measures WHERE id=?) AND f.category=? AND (? IS NULL OR f.period_type=?) ORDER BY f.through`,
+      AND f.measure=(SELECT pk FROM measures WHERE id=?) AND f.category=? AND (? IS NULL OR f.period_type=?)${notOfOne(k.measure_id, "f")} ORDER BY f.through`,
     )
       .bind(k.government_id, k.measure_id, k.category, k.period_type ?? null, k.period_type ?? null)
       .all<{ period: string; period_type: string; value: number; status: string }>();
@@ -106,7 +118,7 @@ export async function figure(env: Databases, k: Lookup) {
   }
   const meta = await env.DB_us.prepare(
     `SELECT p.name,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
-    (SELECT x.value FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<? ORDER BY x.period DESC LIMIT 1) previous,
+    (SELECT x.value FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<?${notOfOne(k.measure_id, "x")} ORDER BY x.period DESC LIMIT 1) previous,
     (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes n WHERE ${everywhere} AND measure=m.pk AND category=? AND period=?) source_notes
     FROM measures m JOIN sources s ON s.pk=m.source JOIN places p ON p.id=? WHERE m.id=?`,
   )
@@ -134,6 +146,7 @@ export async function figure(env: Databases, k: Lookup) {
     ...perResident,
     answers: inWords(category, k.per, unit),
     warning,
+    how_known: await knownBy(env.DB_us, k.government_id, k.measure_id, k.category),
     source_notes: JSON.parse(meta?.source_notes ?? "[]"),
     government_id: k.government_id,
     measure_id: k.measure_id,

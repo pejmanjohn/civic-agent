@@ -12,7 +12,7 @@
       "basis": "count",
       "definition": "Tickets from the eight school zone cameras that began in December 2012. The city turned them off from mid-March 2020 to April 5, 2021, while schools were closed. One of the eight sent none in 2023.",
       "label": "Tickets from Seattle's first eight school zone cameras",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -20,7 +20,7 @@
       "basis": "count",
       "definition": "Tickets from fixed school zone cameras. The number of cameras grew from 8 to 46. Leaves out cameras in vans.",
       "label": "Tickets from all of Seattle's school zone cameras",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -44,7 +44,7 @@
       "basis": "count",
       "definition": "The month in 2021, after the cameras came back on, and the usual number: the average for the same month in 2018 and 2019. The city's table doesn't name the cameras.",
       "label": "Tickets a month from Seattle's first eight school zone cameras",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety",
       "full_definition": "The month in 2021, after the cameras came back on, and the usual number: the average for the same month in 2018 and 2019. The city's table doesn't name the cameras. Its months add up to the 2021 total for these eight."

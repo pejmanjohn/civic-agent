@@ -8,5 +8,9 @@
   {"place": "tx/burleson", "measure": "owed", "category": "", "period": "FY2025", "kind": "as_filed",
    "note": "Includes an $8,055,000 bond that the file says closed on September 11, 2025, after the year ended. Kept as printed."},
   {"place": "tx/austin", "measure": "owed", "category": "", "period": "FY2025", "kind": "as_filed",
-   "note": "Includes a $5,000,000 bond that the file says closed on September 10, 2025, after the year ended. Kept as printed."}
+   "note": "Includes a $5,000,000 bond that the file says closed on September 10, 2025, after the year ended. Kept as printed."},
+  {"place": "tx/districts/sienna-mud-5", "measure": "owed", "category": "", "period": "FY2025", "kind": "other",
+   "note": "The state lists this district twice: $76,935,000 under its older name, Sienna Plantation MUD 5, and $9,375,000 as Sienna MUD 5. Both are added up here."},
+  {"place": "tx/districts/sienna-mud-10", "measure": "owed", "category": "", "period": "FY2025", "kind": "other",
+   "note": "The state lists this district twice: $47,340,000 under its older name, Sienna Plantation MUD 10, and $5,440,000 as Sienna MUD 10. Both are added up here."}
 ]

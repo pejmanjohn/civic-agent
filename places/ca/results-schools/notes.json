@@ -598,5 +598,245 @@
   "period": "2025-26",
   "kind": "other",
   "note": "The state counts this school system as two districts, a high school district and an elementary district, and prints no rate for the two together."
+ },
+ {
+  "place": "ca/schools/adelanto",
+  "measure": "graduation",
+  "category": "",
+  "period": "2021-22",
+  "kind": "other",
+  "note": "All 68 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/adelanto",
+  "measure": "graduation",
+  "category": "",
+  "period": "2022-23",
+  "kind": "other",
+  "note": "All 88 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/adelanto",
+  "measure": "graduation",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "All 98 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/adelanto",
+  "measure": "graduation",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "All 150 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/adelanto",
+  "measure": "graduation",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "All 153 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/kit-carson-union",
+  "measure": "graduation",
+  "category": "",
+  "period": "2021-22",
+  "kind": "other",
+  "note": "All 432 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/kit-carson-union",
+  "measure": "graduation",
+  "category": "",
+  "period": "2022-23",
+  "kind": "other",
+  "note": "All 425 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/kit-carson-union",
+  "measure": "graduation",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "All 357 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/kit-carson-union",
+  "measure": "graduation",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "All 353 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/kit-carson-union",
+  "measure": "graduation",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "All 331 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/raisin-city",
+  "measure": "graduation",
+  "category": "",
+  "period": "2021-22",
+  "kind": "other",
+  "note": "All 113 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/raisin-city",
+  "measure": "graduation",
+  "category": "",
+  "period": "2022-23",
+  "kind": "other",
+  "note": "All 98 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/raisin-city",
+  "measure": "graduation",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "All 115 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/raisin-city",
+  "measure": "graduation",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "All 101 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/raisin-city",
+  "measure": "graduation",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "All 99 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/robla",
+  "measure": "graduation",
+  "category": "",
+  "period": "2021-22",
+  "kind": "other",
+  "note": "All 128 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/robla",
+  "measure": "graduation",
+  "category": "",
+  "period": "2022-23",
+  "kind": "other",
+  "note": "All 146 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/robla",
+  "measure": "graduation",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "All 216 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/robla",
+  "measure": "graduation",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "All 231 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/robla",
+  "measure": "graduation",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "All 267 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/stone-corral",
+  "measure": "graduation",
+  "category": "",
+  "period": "2021-22",
+  "kind": "other",
+  "note": "All 197 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/stone-corral",
+  "measure": "graduation",
+  "category": "",
+  "period": "2022-23",
+  "kind": "other",
+  "note": "All 258 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/stone-corral",
+  "measure": "graduation",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "All 266 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/stone-corral",
+  "measure": "graduation",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "All 274 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/stone-corral",
+  "measure": "graduation",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "All 310 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/westside",
+  "measure": "graduation",
+  "category": "",
+  "period": "2021-22",
+  "kind": "other",
+  "note": "All 582 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/westside",
+  "measure": "graduation",
+  "category": "",
+  "period": "2022-23",
+  "kind": "other",
+  "note": "All 578 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/westside",
+  "measure": "graduation",
+  "category": "",
+  "period": "2023-24",
+  "kind": "other",
+  "note": "All 625 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/westside",
+  "measure": "graduation",
+  "category": "",
+  "period": "2024-25",
+  "kind": "other",
+  "note": "All 674 students were in charter schools listed under this district."
+ },
+ {
+  "place": "ca/schools/westside",
+  "measure": "graduation",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "All 675 students were in charter schools listed under this district."
  }
 ]

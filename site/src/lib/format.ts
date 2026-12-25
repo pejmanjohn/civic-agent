@@ -3,7 +3,7 @@
    scripts/check-data.mjs compares the two for every figure in the answers.
    Use a ready-made display string when the data has one. */
 
-export type Unit = 'usd' | 'usd_per_person' | 'usd_per_student' | 'usd_per_1000_av' | 'percent' | 'count' | 'times' | 'index';
+export type Unit = 'usd' | 'usd_per_person' | 'usd_per_student' | 'usd_per_1000_av' | 'cents' | 'percent' | 'count' | 'times' | 'index';
 
 /** Units with no sign of their own. */
 const BARE = new Set<Unit>(['count', 'times', 'index']);
@@ -18,6 +18,9 @@ function fixed(value: number, digits: number): string {
   return part ? `${grouped}.${part}` : grouped;
 }
 
+/** A property tax rate for each $100: "52 cents", "$3.78". `printed` in engine/build.py says it the same way. */
+export const rated = (v: number) => (Math.round(100 * v) >= 100 ? `$${v.toFixed(2)}` : `${Number((100 * v).toFixed(100 * v >= 10 ? 0 : 1))} cents`.replace(/^1 cents$/, '1 cent'));
+
 /* A change that rounds to nothing has no direction. */
 const signed = (value: number, text: string, plus = false) => (!/[1-9]/.test(text) ? '' : value < 0 ? MINUS : plus && value > 0 ? '+' : '') + text;
 
@@ -30,6 +33,7 @@ export function words(value: number, unit: Unit = 'usd', plus = false): string {
     if (unit === 'count') return fixed(v, 0);
     if (unit === 'index') return fixed(v, 1);
     if (unit === 'usd_per_1000_av') return '$' + fixed(v, 2);
+    if (unit === 'cents') return fixed(v, v < 10 && v % 1 ? 1 : 0) + '¢';
     if (unit === 'usd' && v >= 999_500_000) return `$${fixed(v / 1e9, 1)} billion`;
     if (unit === 'usd' && v >= 1e6) return `$${fixed(v / 1e6, v < 9_950_000 ? 1 : 0)} million`;
     return '$' + fixed(v, 0);
@@ -58,10 +62,10 @@ export function exact(value: number, unit: Unit = 'usd', plus = false): string {
 
 /** Round numbers on an axis: "$1.5B", "$20,000", "10%", "0.5". A step under 1 keeps its decimals. */
 export function tick(value: number, unit: Unit = 'usd', plus = false): string {
-  if (value === 0) return unit === 'percent' ? '0%' : BARE.has(unit) ? '0' : '$0';
+  if (value === 0) return unit === 'percent' ? '0%' : BARE.has(unit) ? '0' : unit === 'cents' ? '0¢' : '$0';
   const v = Math.abs(value), trim = (n: number) => String(Math.round(n * 100) / 100);
   if (unit === 'percent') return signed(value, trim(v) + '%', plus);
-  if (v < 1000 && v % 1) return signed(value, BARE.has(unit) ? trim(v) : '$' + fixed(v, 2), plus);
+  if (unit !== 'cents' && v < 1000 && v % 1) return signed(value, BARE.has(unit) ? trim(v) : '$' + fixed(v, 2), plus);
   if (unit === 'usd' && v >= 1e9) return signed(value, `$${trim(v / 1e9)}B`, plus);
   if (unit === 'usd' && v >= 1e6) return signed(value, `$${trim(v / 1e6)}M`, plus);
   return words(value, unit, plus);
@@ -69,7 +73,7 @@ export function tick(value: number, unit: Unit = 'usd', plus = false): string {
 
 /** What a value in this unit is counted against. */
 export const per: Record<Unit, string> = {
-  usd: '', usd_per_person: ' per resident', usd_per_student: ' per student', usd_per_1000_av: ' per $1,000 of value', percent: '', count: '', times: '', index: '',
+  usd: '', usd_per_person: ' per resident', usd_per_student: ' per student', usd_per_1000_av: ' per $1,000 of taxable value', cents: '', percent: '', count: '', times: '', index: '',
 };
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

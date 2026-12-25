@@ -139,7 +139,6 @@
 {"place": "mo/jackson-county", "measure": "voted", "category": "", "period": "2016", "kind": "other", "note": "Adds the county's election office and Kansas City's own election office."},
 {"place": "mo/jackson-county", "measure": "voted", "category": "", "period": "2020", "kind": "other", "note": "Adds the county's election office and Kansas City's own election office."},
 {"place": "mo/jackson-county", "measure": "voted", "category": "", "period": "2024", "kind": "other", "note": "Adds the county's election office and Kansas City's own election office."},
-{"place": "ms/sunflower-county", "measure": "registered", "category": "", "period": "2020", "kind": "as_filed", "note": "The office reported 18,362 voters, more than this number of people registered. Both numbers are as filed."},
 {"place": "mt/anaconda-deer-lodge", "measure": "voted", "category": "", "period": "2016", "kind": "other", "note": "This and the other election numbers here cover all of Deer Lodge County."},
 {"place": "mt/anaconda-deer-lodge", "measure": "voted", "category": "", "period": "2020", "kind": "other", "note": "This and the other election numbers here cover all of Deer Lodge County."},
 {"place": "mt/anaconda-deer-lodge", "measure": "voted", "category": "", "period": "2024", "kind": "other", "note": "This and the other election numbers here cover all of Deer Lodge County."},

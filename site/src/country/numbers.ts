@@ -49,16 +49,12 @@ const MAKE: Record<string, Make> = {
   spending: (f, n) => { const each = /for each resident/.test(f.label), big = /(?:spent|government spent) (\$[\d,.]*\d(?: (?:million|billion))?)/.exec(f.say)?.[1]; return { label: 'Everything it spends', question: `What does ${n} spend in a year?`, unit: each ? 'for each resident' : '', tells: each ? 'spent for each resident' : 'spent in a year', other: peers(f), when: books(f), note: [each && big && `That is ${big} in all.`, /That includes .+?\./.exec(f.say)?.[0], /That is for all of .+?\./.exec(f.say)?.[0], each && 'Places do different jobs, so high or low isn’t good or bad by itself.'].filter(Boolean).join(' ') }; },
   biggest: (f, n, c) => { const m = /, (\d+)%, went to (.+?): (\$[\d,.]*\d(?: (?:million|billion))?)/.exec(f.say); if (m) m[2] = m[2].replace('running the government', `running the ${noun(c, '')}`); return m ? { label: upper(m[2]), question: `What does ${n} spend the most on?`, big: m[3], unit: `${m[1]} cents of every dollar it spent`, answer: `${upper(m[2])}. **${m[3]}**, or ${m[1]} cents of every dollar.`, tells: `went to ${m[2]}, ${m[1]} cents of every dollar`, when: books(f), note: '' } : undefined; },
   'tax-bill': (f, n) => ({ label: 'A typical property tax bill', question: `What is a typical property tax bill in ${n}?`, unit: 'a year', tells: 'a typical property tax bill, for a year', other: whole(f), when: '2020 to 2024', note: 'The middle homeowner’s whole bill, for schools, the county and everybody else, as owners told a survey.' }),
-  'property-tax': (f, n) => { const each = /or (\$[\d,.]*\d) for each/.exec(f.say)?.[1]; return { label: 'Property tax it collects', question: `How much property tax does ${n} collect?`, unit: 'in a year', tells: 'collected in property tax in a year', when: books(f), note: each ? `That is ${each} for each resident.` : '' }; },
+  'property-tax': (f, n) => { const each = /or (\$[\d,.]*\d) for each/.exec(f.say)?.[1]; return { label: 'Property tax it collects', question: `How much property tax does ${n} collect?`, unit: 'in a year', tells: 'collected in property tax in a year', ...(/ raise up to /.test(f.say) && { answer: `Up to **${f.short}** in a year.`, tells: 'in property tax in a year, at most' }), when: books(f), note: [each && `That is ${each} for each resident.`, ...sentences(f.say).slice(1)].filter(Boolean).join(' ') }; },
   'per-student': (f, n) => ({ label: 'Spent on each student', question: `What does ${n} spend on each student?`, unit: '', tells: 'spent on each student', other: peers(f), when: '2023-24', note: 'Buildings and debt aren’t counted.' }),
-  students: (f, n) => { const m = /That is (.+?) (more|fewer) than in (\d{4})/.exec(f.say), fall = /fall \d{4}/.exec(f.label)?.[0] ?? ''; return m ? { label: 'Students', question: m[2] === 'more' ? `Is ${n} growing?` : `Is ${n} losing students?`, big: `${m[1]} ${m[2]}`, unit: `students than in ${m[3]}`, tells: `students than in ${m[3]}`, when: fall, note: `It has ${f.short} students.` } : { label: 'Students', question: `How many students does ${n} have?`, unit: 'students', tells: 'students', when: fall, note: '' }; },
+  students: (f, n) => { const m = /That is (.+?) (more|fewer) than in (\d{4})/.exec(f.say), fall = /fall \d{4}/.exec(f.label)?.[0] ?? ''; return m ? { label: 'Students', question: m[2] === 'more' ? `Is ${n} growing?` : `Is ${n} losing students?`, big: `${m[1]} ${m[2]}`, unit: `students than in ${m[3]}`, tells: `students than in ${m[3]}`, when: fall, note: `It has ${f.short} students.` } : { label: 'Students', question: `How many students does ${n} have?`, unit: f.short === '1' ? 'student' : 'students', tells: f.short === '1' ? 'student' : 'students', when: fall, note: '' }; },
   teachers: (f) => ({ label: 'Students for each teacher', question: 'How many students for each teacher?', unit: '', tells: 'students for each full-time teacher', when: /fall \d{4}/.exec(f.label)?.[0] ?? '', note: 'Classes can be larger or smaller.' }),
-  water: (f, n) => {
-    const count = value(f.short), open = /still (?:open|lists as open)/.test(f.say);
-    if (!/^\d/.test(f.short) || !(count > 0) || !/^health violation/.test(f.label)) return undefined;
-    const wrong = /What was wrong: (.+?)\.(?=\s|$)/.exec(f.say)?.[1];
-    return { label: 'Drinking water', question: `Is anything wrong with the water in ${n}?`, big: `${count} broken ${count === 1 ? 'rule' : 'rules'}`, unit: `for healthy water in five years${open ? `, and ${count === 1 ? 'it is' : 'one is'} still open` : ''}`, answer: `The EPA lists **${inWords(count)} broken health ${count === 1 ? 'rule' : 'rules'}** at its water system in five years, and it still calls ${count === 1 ? 'it' : 'one'} open.`, tells: `for healthy drinking water in five years${open ? `. The EPA still calls ${count === 1 ? 'it' : 'one'} open` : ''}`, when: 'five years to September 2026', note: wrong ? `What was wrong: ${wrong}.` : '' };
-  },
+  /* It never opens a page and has a row of its own words in rows.ts. Here it only says that the page has something about water. */
+  water: (f) => (/^[1-9]/.test(f.short) && /^health violation/.test(f.label) ? { label: 'Drinking water' } : undefined),
   people: (f, n) => { const m = value(f.short) >= SMALL ? /That is ([\d,]+ (?:more|fewer) than in \d{4})/.exec(f.say)?.[1] : ''; return { label: 'People', question: `How many people live in ${n}?`, unit: m ? `people, ${m}` : f.short === '1' ? 'person' : 'people', tells: `${f.short === '1' ? 'person lives' : 'people live'} there${m ? `, ${m}` : ''}`, when: 'July 2025', note: '' }; },
   debt: (f, n) => { const m = /or (\$[\d,.]*\d) for each/.exec(f.say); return { label: 'What it owes', question: `What does ${n} owe?`, unit: m ? `or ${m[1]} for each resident` : '', tells: m ? `owed, or ${m[1]} for each resident` : 'owed', when: `the end of ${month(f.through)}`, note: [...sentences(f.say).slice(1), 'Pensions are left out.'].join(' ') }; },
   staff: (f, n) => ({ label: 'People who work for it', question: `How many people work for ${n}?`, unit: 'full time', tells: `${f.short === '1' ? 'person works' : 'people work'} for it full time`, when: /\w+ \d{4}$/.exec(f.label)?.[0] ?? '', note: '' }),
@@ -79,7 +75,7 @@ export function numbers(card: Card, facts: Fact[], does = ''): Num[] {
   });
   /* The survey puts villages and towns with cities, and townships with towns. Here each is called what it is. */
   const own = noun(card), what = noun(card, does), many = card.kind === 'city' && what !== 'city' ? 'places' : card.kind === 'town' && what === 'township' ? 'townships' : '';
-  if (many) for (const n of all) if (n.other) n.other = { ...n.other, name: n.other.name.replace(own === 'city' ? 'cities' : /towns(?: and townships)?/, many), means: n.other.means.replace(new RegExp(` ${own}\\b`), ` ${many.replace(/s$/, '')}`) };
+  if (many) for (const n of all) if (n.other) n.other = { ...n.other, name: n.other.name.replace(own === 'city' ? 'cities' : /\b(?:towns and )?town(?:ship)?s\b/, many), means: n.other.means.replace(new RegExp(` ${own}\\b`), ` ${many.replace(/s$/, '')}`) };
   if (['city', 'town', 'county'].includes(card.kind) && (card.population ?? 0) < SMALL) for (const n of all) if (n.id === 'police' || n.id === 'spending') n.other = undefined;
   /* What most of the money went to says why a place spends more, and a power company says why so much goes to power. */
   const most = share && MAKE.biggest(share, card.name, card, does);
@@ -90,13 +86,14 @@ export function numbers(card: Card, facts: Fact[], does = ''): Num[] {
   return [...all.filter((n) => n.through >= FRESH), ...all.filter((n) => n.through < FRESH)];
 }
 
-/** The one that opens the page: the furthest from places like it, or where most of the money goes. */
+/** The one that opens the page: the furthest from places like it, or where most of the money goes. A water record never does,
+    good or bad: it holds what was reported, and doesn't say how serious it is. */
 export function best(all: Num[]): Num | undefined {
-  const now = all.filter((n) => n.through >= FRESH), by = (id: string) => now.find((n) => n.id === id), far = (id: string, least: number) => { const n = by(id); return n?.other && Math.abs(gap(n)) >= least ? n : undefined; };
-  const water = by('water'), most = by('biggest'), grew = by('students');
+  const now = all.filter((n) => n.through >= FRESH && n.id !== 'water'), by = (id: string) => now.find((n) => n.id === id), far = (id: string, least: number) => { const n = by(id); return n?.other && Math.abs(gap(n)) >= least ? n : undefined; };
+  const most = by('biggest'), grew = by('students');
   /* "Running the city" could be anything. */
   const twice = far('spending', 0.45), vague = /^Running the/.test(most?.label ?? '');
-  return (water && /still open/.test(water.unit) && !/^What was wrong: a list of lead pipes[^;]*$/.test(water.note) ? water : undefined) ?? (grew && value(grew.big) >= 8 && /%/.test(grew.big) ? grew : undefined) ?? far('police', 0.2) ?? twice ?? (most && !vague && Number(/^\d+/.exec(most.unit)?.[0]) >= 40 ? most : undefined) ?? far('tax-bill', 0.15) ?? far('per-student', 0.12) ?? far('spending', 0.2) ?? (vague ? undefined : most) ?? by('tax-bill') ?? now.find((n) => n.id !== 'staff' || value(n.big) >= 5);
+  return (grew && value(grew.big) >= 8 && /%/.test(grew.big) ? grew : undefined) ?? far('police', 0.2) ?? twice ?? (most && !vague && Number(/^\d+/.exec(most.unit)?.[0]) >= 40 ? most : undefined) ?? far('tax-bill', 0.15) ?? far('per-student', 0.12) ?? far('spending', 0.2) ?? (vague ? undefined : most) ?? by('tax-bill') ?? now.find((n) => n.id !== 'staff' || value(n.big) >= 5);
 }
 /** "Places its size in Indiana", from "Indiana places its size", which people read as what Indiana spends. */
 export const alike = (name: string): string => { const [, where, what] = /^(.+?) ([a-z].* its size)$/.exec(name) ?? []; return where ? `${upper(what)}${where === 'U.S.' ? '' : ` in ${where}`}` : name; };
@@ -110,7 +107,6 @@ export const since = (when: string) => (/^\d{4}$|^the year/.test(when) ? ` in ${
 const inYear = (when: string) => (/^\d{4} to \d{4}$/.test(when) ? `, owners told a survey from ${when}` : /^(?:\d{4}-\d\d|fall \d{4}|[A-Z][a-z]+ \d{4})$/.test(when) ? ` in ${when}` : since(when));
 /** The same with its year, for a link that somebody sees without the page. */
 export function dated(n: Num): string {
-  if (n.id === 'water') return told(n).replaceAll('**', '');
   if (n.id === 'students' && n.note) return `${told(n)} ${n.note.replace(/^It has (.+)\.$/, `It had $1${inYear(n.when)}.`)}`.replaceAll('**', '');
   return told({ ...n, unit: `${n.unit === 'in a year' ? '' : n.unit}${inYear(n.when)}`, answer: n.answer?.replace(/\.$/, `${inYear(n.when)}.`) }).replaceAll('**', '').replace(/ {2,}/g, ' ').replaceAll(' ,', ',');
 }

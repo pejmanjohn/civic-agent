@@ -18,9 +18,10 @@ export function gone({ card, does }: Pick<View, 'card' | 'does'>): RecordId[] {
 }
 /* ---------- the easiest good deed ---------- */
 
-const board = (card: Pick<Card, 'kind'>) => (card.kind === 'county' ? 'board' : 'council'), home = (card: Pick<Card, 'kind'>) => (card.kind === 'county' ? 'county' : card.kind === 'town' ? 'town' : 'city');
+/* Counties have boards, commissions, courts and councils. This is true of each. */
+const board = (card: Pick<Card, 'kind'>) => (card.kind === 'county' ? 'governing board' : 'council'), home = (card: Pick<Card, 'kind'>) => (card.kind === 'county' ? 'county' : card.kind === 'town' ? 'town' : 'city');
 const EASY: Partial<Record<RecordId, { what: (whose: string) => string; ask: (who: string) => string; time: string }>> = {
-  meetings: { what: (w) => `The calendar of ${w}`, ask: (w) => `${w} meetings`, time: 'five minutes' },
+  meetings: { what: (w) => `The meeting calendar of ${w}`, ask: (w) => `${w} meetings`, time: 'five minutes' },
   officials: { what: (w) => `Who is on ${w}`, ask: (w) => `${w} members`, time: 'five minutes' },
   laws: { what: (w) => `How ${w} votes`, ask: () => 'council votes', time: 'a quarter of an hour' },
 };
@@ -34,15 +35,19 @@ export function offer(v: Pick<View, 'card' | 'stateName'>): { record: RecordId; 
 /** What to call it when asking for it: "the budget", "council votes". */
 export const asked = (r: RecordId) => record(r).ask ?? thing(r);
 const bare = (r: RecordId) => asked(r).replace(/^the /, '');
+/** A school district and a county have no council. The line to paste keeps the word that /next knows. */
+const named = (r: RecordId, { kind }: Pick<Card, 'kind'>) => (r === 'laws' && (kind === 'school' || kind === 'county') ? 'board votes' : bare(r));
 
 /** Most people who read about their town won't add to it, and six of six would skip this. So it is one closed line, for those who will. */
 export const helping = (says: string, first: RecordId | '', box: string, send: string, more = '') => `<details class="fold" data-give="${first}"><summary>${says}</summary>${box}<p class="ways" data-ways><a href="${send}" data-send-page>No agent? Send us the page</a></p>${more}</details>`;
 
-export function missing(v: Pick<View, 'card' | 'does' | 'stateName' | 'hands'>): string {
+export function missing(v: Pick<View, 'card' | 'does' | 'stateName' | 'hands' | 'facts'>): string {
   const { card } = v, o = offer(v), left = gone(v).filter((r) => r !== o?.record), all = o ? [o.record, ...left] : left, [first, second, ...rest] = left, name = card.name, where = full(card, v.stateName), by = credit(v);
   if (!first && !o) return by && `<h2>Who added this</h2>${by}`;
-  const more = rest.length ? `${second && `, its ${bare(second)}`} and ${inWords(rest.length)} other ${rest.length === 1 ? 'kind' : 'kinds'} of document` : second ? ` and its ${bare(second)}` : '', many = !!second || (!!first && /s$/.test(bare(first)));
-  const says = card.kind === 'tribe' ? 'If its documents are public, an AI agent can bring them here, with somebody who knows the tribe.' : first ? `${its(name)} own ${bare(first)}${more} ${many ? 'aren’t' : 'isn’t'} here yet. ${many ? 'They are' : 'It is'} public.` : '';
+  /* Only two states count what each place owes. The Census Bureau's number is wrong too often to stand here. */
+  const owes = left.includes('audits') && card.kind !== 'state' && card.kind !== 'tribe' && !v.facts.some((f) => f.id === 'debt');
+  const more = rest.length ? `${second && `, its ${named(second, card)}`} and ${inWords(rest.length)} other ${rest.length === 1 ? 'kind' : 'kinds'} of document` : second ? ` and its ${named(second, card)}` : '', many = !!second || (!!first && /s$/.test(bare(first)));
+  const says = card.kind === 'tribe' ? 'If its documents are public, an AI agent can bring them here, with somebody who knows the tribe.' : first ? `${its(name)} own ${named(first, card)}${more} ${many ? 'aren’t' : 'isn’t'} here yet. ${many ? 'They are' : 'It is'} public.${owes ? ` ${its(name)} audit says what it owes.` : ''}` : '';
   const to = (r: RecordId) => `/send?place=${esc(card.id)}&amp;record=${r}`, line = (r: RecordId) => (r === o?.record ? o.line : promptFor(where, asked(r))), box = oneBox({ id: 'line-first', tab: name, line: o?.line ?? promptFor(where) });
   return `<h2>Not here yet</h2>${by}<p>${o ? `<span data-soon>${o.says} </span>` : ''}<span data-says>${esc(says)}</span></p>${helping(all.length > 1 || many ? 'Help add them' : 'Help add it', all[0], `${o ? `<p class="soon-how">${o.how}</p>` : ''}${box}`, to(first ?? all[0]), all.length > 1 ? `<h3>Or another kind of document</h3><ul class="rows3">${all.map((r, i) => `<li${i ? '' : ' hidden'}><a href="${to(r)}" data-rec="${r}" data-line="${esc(line(r))}"><span class="a">${esc(record(r).name)}</span> <span class="q">${esc(record(r).line)}</span></a></li>`).join('')}</ul>` : '')}`;
 }

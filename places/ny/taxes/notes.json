@@ -723,5 +723,37 @@
     "period": "2023",
     "kind": "moved",
     "note": "This doesn't show that fire tax ended. The state lists $205,086 for separate fire districts in this town in 2023, up from $0 in 2022. That isn't in the town's total."
+  },
+  {
+    "place": "ny/berne-town",
+    "measure": "levy",
+    "category": "",
+    "period": "2022",
+    "kind": "as_filed",
+    "note": "The state's file has $84,347 for the town's general and highway taxes in 2022. It has $644,095 for 2021 and $798,027 for 2024."
+  },
+  {
+    "place": "ny/berne-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2022",
+    "kind": "as_filed",
+    "note": "The state's file has $84,347 for the town's general and highway taxes in 2022. It has $644,095 for 2021 and $798,027 for 2024."
+  },
+  {
+    "place": "ny/berne-town",
+    "measure": "levy",
+    "category": "",
+    "period": "2023",
+    "kind": "as_filed",
+    "note": "The state's file has $92,787 for the town's general and highway taxes in 2023. It has $644,095 for 2021 and $798,027 for 2024."
+  },
+  {
+    "place": "ny/berne-town",
+    "measure": "levy",
+    "category": "General and highway",
+    "period": "2023",
+    "kind": "as_filed",
+    "note": "The state's file has $92,787 for the town's general and highway taxes in 2023. It has $644,095 for 2021 and $798,027 for 2024."
   }
 ]

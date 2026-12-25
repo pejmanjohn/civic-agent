@@ -184,8 +184,8 @@ input:not(:placeholder-shown) ~ .hint { display: none; }
 
 /* ---------- footer ---------- */
 .foot { padding-block: clamp(32px, 4vw, 56px) 40px; }
-.foot .colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 20px 40px; align-items: center; font-size: 15px; }
-.foot p { max-width: 40em; }
+.foot .colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: center; font-size: 15px; }
+.foot p { max-width: 46em; }
 .foot nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .foot nav a { display: inline-block; padding-block: 5px; font-weight: 600; }
 .foot button { background: none; border: 2px solid var(--ink); border-radius: 0; padding: 7px 14px; font-weight: 600; font-size: 14px; }

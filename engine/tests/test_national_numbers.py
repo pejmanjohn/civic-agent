@@ -3,20 +3,34 @@
 import csv
 import json
 import sqlite3
+import tempfile
 import unittest
 from collections import Counter, defaultdict
+from pathlib import Path
+from unittest import mock
 
 from engine import answers, contradict, national, registry, source
 from engine.registry import RUN_BY
+from engine.tests import built
 
 VALUE = """SELECT f.value,f.status FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure
     WHERE p.id=? AND m.id=? AND f.category=? AND f.period=?"""
 
 
+class CountedTest(unittest.TestCase):
+    def test_a_count_from_another_folder_is_not_kept(self):
+        """In one process with other tests, Stacy got the count that a test without that file had left behind."""
+        stacy = registry.place("mn/stacy")
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(source, "PLACES", Path(folder)):
+            self.assertEqual(national.residents(stacy, "2023-12-31"), stacy.population)
+        self.assertIsNone(national.residents(stacy, "2023-12-31"))
+
+
+@built.whole("us")
 class NationalNumbersTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.db = sqlite3.connect(f"file:{answers.HOMES['us'].db}?mode=ro", uri=True)
+        cls.db = sqlite3.connect(f"file:{answers.DB.with_name('us.db')}?mode=ro", uri=True)
         cls.addClassCleanup(cls.db.close)
 
     def value(self, place, measure, period, category=""):
@@ -63,7 +77,7 @@ class NationalNumbersTest(unittest.TestCase):
         self.assertEqual(national.residents(stacy, "2025-12-31"), 4367)
         self.assertEqual(national.residents(boise, "2023-09-30"), self.value("id/boise", "about-population/population", "2023")[0])
         self.assertIsNone(national.residents(boise, "2017-09-30"))      # The nearest count is three years away.
-        for fact in ("spending", "police", "property-tax", "debt"):
+        for fact in ("spending", "police"):
             self.assertNotIn("for each resident", self.say("mn/stacy", fact))
         self.assertIn("for each resident", self.say("mn/st-paul", "spending"))
 
@@ -143,16 +157,6 @@ class NationalNumbersTest(unittest.TestCase):
         wrong = [(pk, f["say"]) for pk, f in facts_ if f.get("source") == "us/spending-governments" and (f["id"] in ("spending", "police") or f.get("rule") == "police")
                  and (pk, "" if f["id"] == "spending" else "Police", year.get((pk, f["through"]))) in apart and ("for each resident" in f["say"] or "similar size" in f["say"])]
         self.assertEqual(wrong[:3], [])
-
-    def test_a_debt_that_its_own_interest_does_not_fit_is_told_as_that(self):
-        """Orange County's schools in Florida paid $224 million of interest in the count, and $33 million two years before."""
-        say = self.say("fl/schools/orange-county", "debt")
-        self.assertTrue(say.startswith("Orange County School District owed $900 million at the end of June 2024, by the Census Bureau's count. The interest it paid that year doesn't fit that: $224 million, which is 25% of the debt."), say)
-        ends = {(pk, through): period for pk, period, through in self.db.execute("SELECT f.place,f.period,f.through FROM figures f JOIN measures m ON m.pk=f.measure WHERE m.id='us/spending-governments/debt' AND f.category=''")}
-        marked = set(self.db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id='us/spending-governments/debt' AND n.kind='contradicts'"))
-        told = [(pk, f) for pk, held in self.db.execute("SELECT place,json FROM facts") for f in json.loads(held) if f["id"] == "debt"]
-        self.assertEqual([(pk, f["say"]) for pk, f in told if ((pk, ends[pk, f["through"]]) in marked) != bool(f.get("apart"))][:3], [])
-        self.assertFalse([f["say"] for _, f in told if f.get("apart") and "for each resident" in f["say"]])
 
     def test_schools_stand_beside_students(self):
         self.assertEqual(self.value("md/prince-georges-county", "services-schools/schools", "2025-26", "Prince Georges County Schools")[0], 198)

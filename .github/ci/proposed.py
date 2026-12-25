@@ -20,6 +20,10 @@ class Conflict(Exception):
     """GitHub couldn't merge it either."""
 
 
+class Unrelated(Exception):
+    """It has no commit in common with main, so there is nothing to compare it with."""
+
+
 class Moved(Exception):
     """Somebody pushed since. The check of the newer commit is on its way."""
 
@@ -48,6 +52,8 @@ def fetch(number, sha, main, into):
     git("fetch", "-q", "--no-tags", "--filter=blob:none", "origin", "+refs/heads/main:refs/civic/main", f"+refs/pull/{int(number)}/head:refs/civic/head")
     if say("rev-parse", "refs/civic/head") != sha:
         raise Moved("There is a newer commit.")
+    if git("merge-base", main, sha, ok=(0, 1)).returncode:
+        raise Unrelated("It has no commit in common with main.")
     merged = git("merge-tree", "--write-tree", "--no-messages", main, sha, ok=(0, 1))
     if merged.returncode:
         raise Conflict("Somebody else changed the same lines.")
@@ -90,9 +96,10 @@ def main():
     number, sha = said["number"], said["pull_request"]["head"]["sha"]
     try:
         fetch(number, sha, branch.git(".", "rev-parse", "HEAD").stdout.decode().strip(), Path("../proposed"))
-    except Conflict:
-        Path("../report.json").write_text(json.dumps({"number": number, "sha": sha, "problem": "conflict", "sources": []}))
-        raise SystemExit(FIX["conflict"])
+    except (Conflict, Unrelated) as error:
+        problem = "conflict" if isinstance(error, Conflict) else "unrelated"
+        Path("../report.json").write_text(json.dumps({"number": number, "sha": sha, "problem": problem, "sources": []}))
+        raise SystemExit(FIX[problem])
 
 
 if __name__ == "__main__":

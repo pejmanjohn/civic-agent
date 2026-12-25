@@ -32,22 +32,27 @@ export function gave(given: Given[], name: string, now = Date.now()): { fresh: b
   const site = given.find((g) => g.record === 'website'), pages = given.filter((g) => g.needs && !g.with);
   /* Whoever sent one page sent one thing. The website that it is on is only a part of what happens next. */
   const part = site?.state === 'waiting' && pages.some((g) => g.since === site.since);
-  if (site?.state === 'shown' && site.website) said.push({ fresh: fresh(site), says: `${owner} own website is here now, thanks to somebody who sent an address. ${site.by === 'list' ? 'The federal list of .gov names says that it is theirs' : 'A program could tell that it is theirs'}:`, website: site.website });
-  if (site?.state === 'unsure' && fresh(site) && pages.length !== 1) said.push({ fresh: true, says: `Somebody sent an address for ${its} own website. We couldn’t confirm that it is ${its} own, so it isn’t shown.` });
   /* What happens next with one of them. Nobody has opened it yet, so it is a page for the budget, and not the page where the budget is. */
   const next = (g: Given) =>
     g.record === 'website' ? 'A program checks that it is theirs. Only then is it shown here.'
     : g.needs && g.with === 'github' ? `We don’t know yet if the website it is on is ${its} own, so it waits.`
     : g.needs && site?.state !== 'shown' ? `A program checks if the website it is on is ${its} own. Then an agent takes it from there.`
     : 'An agent takes it from here.';
+  /* One paragraph at most stands above the place's own answer. So a page that waits speaks, and the website gets a few words after it. */
   for (const now of [true, false]) {
     const wait = given.filter((g) => g.state === 'waiting' && fresh(g) === now && !(part && g === site)), [g] = wait;
+    let says = '';
     if (wait.length === 1) {
       const who = g.who && LOGIN.test(g.who) ? `@${g.who}` : 'Somebody', what = g.record === 'website' ? `the address of ${its} own website` : page(g, its);
-      if (g.needs && !g.with && site?.state === 'unsure') said.push({ fresh: now, says: `${who} sent ${what}. We couldn’t confirm that the website it is on is ${its} own, so nothing from it is shown.` });
-      else said.push({ fresh: now, says: `${who} sent ${what} ${ago(g.since)}. ${next(g)}` });
+      says = g.needs && !g.with && site?.state === 'unsure' ? `${who} sent ${what}. We couldn’t confirm that the website it is on is ${its} own, so nothing from it is shown.` : `${who} sent ${what} ${ago(g.since)}. ${next(g)}`;
     }
-    if (wait.length > 1) said.push({ fresh: now, says: `${['Two', 'Three', 'Four', 'Five'][wait.length - 2] ?? wait.length} addresses came in, the last one ${ago(g.since)}: ${list(wait)}. Each is checked before anything is shown here.` });
+    const also = !!site && fresh(site) === now && (site.state === 'shown' || (site.state === 'unsure' && now)), many = ['Two', 'Three', 'Four', 'Five'][wait.length - 2] ?? wait.length;
+    if (wait.length > 1) says = also ? `${many} addresses wait to be checked: ${list(wait)}.` : `${many} addresses came in, the last one ${ago(g.since)}: ${list(wait)}. Each is checked before anything is shown here.`;
+    if (site?.state === 'shown' && site.website && fresh(site) === now)
+      said.push({ fresh: now, says: says ? `${says} ${owner} own website is here now, too:` : `${owner} own website is here now, thanks to somebody who sent an address. ${site.by === 'list' ? 'The federal list of .gov names says that it is theirs' : 'A program could tell that it is theirs'}:`, website: site.website });
+    else if (site?.state === 'unsure' && now && fresh(site) && !(wait.length === 1 && g.needs))
+      said.push({ fresh: now, says: says ? `${says} We couldn’t confirm an address for ${its} own website, so it isn’t shown.` : `Somebody sent an address for ${its} own website. We couldn’t confirm that it is ${its} own, so it isn’t shown.` });
+    else if (says) said.push({ fresh: now, says });
   }
   return said;
 }

@@ -20,8 +20,19 @@ Give each reader only their `BRIEF.md`. Their copy of the project leaves out thi
 | This reader, this set | 25 of 48 | 0.2 | 12 of 12 | 48,000 |
 | This reader, planted mistakes in two practice sets | 24 of 30 | 0.1 | 18 of 20 | 59,000 |
 | This reader, corrected records | none left to find | 0.5 | 4 of 4 | 58,000 |
+| This reader, 20 new records as first sent | 10 of 32 | 0.5 | 17 of 20 | 77,000 |
+| With counts and program-written sentences, planted mistakes in ten newer records | 14 of 16 | 0.6 | 10 of 10 | 65,000 |
+| The same ten records, other models, after our own notes stood beside the counts | 14 of 16 | 0 | 9 of 10 | 54,000 |
+| 20 records with mistakes planted by another model, check and reader together | 15 of 21 | 0.2 | | 55,000 |
+| The ten records again, when each flag says if it is serious | 14 of 16, and 11 called false | 0.1 | 10 of 10 | 56,000 |
 
 About 35,000 of the tokens are the agent's own instructions, before it reads a word of ours. This set shaped the reader, so its number is the kindest one. Planted mistakes are plainer than real ones.
+
+**What the 20 new records taught us.** Of 18 kinds of misses, 11 needed a count. So a program counts now (`engine/counts.py`), `./civic check --online` says it to the author first, and the reader gets what is left. For whoever writes the headline and what a record leaves out, `./civic words` shows those counts. The rows with ten records have mistakes of just those kinds, planted by whoever wrote the counts, so they are the kindest number here. Only new records can say how much it helps.
+
+**Is it serious?** All 17 reads of the fair test flagged something, clean records too. So each flag says now whether a neighbor would believe something false, which holds the record, or only miss something. In the last round nobody called anything false in the three clean records. Three of the 16 planted mistakes were called "misses", so those records would have gone in.
+
+**What no reader can find** is a mistake that no screen shows: two lines swapped, a number from the next column, two people with each other's dates. `engine/compare.py` compares every number with the printed table instead, and the report says how many it compared.
 
 **Practice sets.** `run.py` takes any folder with `places/` and `key.json`: corrected records, most with two or three mistakes planted in their words, a few left alone. Plant what real authors got wrong: "every" when some are missing, a total that isn't the whole, planned called spent, two lines that disagree, a year the publisher changed. Leave some correct, or false alarms mean nothing.
 

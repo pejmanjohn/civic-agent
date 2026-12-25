@@ -5,11 +5,13 @@ import csv
 import html
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
 import zipfile
 import zlib
+from collections import Counter
 from functools import lru_cache
 from itertools import islice
 from pathlib import Path
@@ -19,7 +21,9 @@ from xml.etree import ElementTree
 BIGGEST_INSIDE = 1_500_000_000
 BIGGEST_TEXT = 60_000_000
 MOST_ROWS = 5_000_000
+MOST_COLUMNS = 1000
 BIGGEST_KEPT = 200_000_000              # Letters. A larger sheet is read again each time, or it would fill the memory.
+MOST_KEPT = 2 * BIGGEST_KEPT            # All sheets together. A record with a workbook for each year goes through all of them several times.
 
 
 class CannotRead(Exception):
@@ -31,6 +35,13 @@ class NotThere(Exception):
 
 
 def kind(path: Path) -> str:
+    """What sort of file it is. A workbook with nine thousand proofs is asked for nine thousand times, so the answer is kept as long as the file stays as it is."""
+    seen = os.stat(path)
+    return _kind(str(path), seen.st_mtime_ns, seen.st_size, seen.st_ino)
+
+
+@lru_cache(maxsize=512)
+def _kind(path, *_) -> str:
     with open(path, "rb") as stream:
         start = stream.read(4096)
     if start.startswith(b"%PDF") or b"%PDF-" in start[:1024]:
@@ -274,20 +285,32 @@ def _sheet(path, name):
             for c in row:
                 value = next((v for v in c.iter() if v.tag.rsplit("}", 1)[-1] in ("v", "t") and v.text is not None), None)
                 if value is not None:
-                    where = re.match("[A-Z]+", c.get("r") or "")
+                    where = re.match("[A-Z]{1,3}(?![A-Z])", c.get("r") or "")
                     cells[where[0] if where else _letters(len(cells))] = strings[int(value.text)] if c.get("t") == "s" else value.text
             yield int(row.get("r") or count), cells
 
 
-@lru_cache(maxsize=2)
+_held = {}                              # (path, sheet) -> (letters, rows), the one used last at the end.
+
+
 def _kept(path, name):
     """A whole sheet in little memory: for each row its number, its columns, and its values as one text. None when it is too large."""
+    key = path, name
+    if key in _held:
+        _held[key] = _held.pop(key)
+        return _held[key][1]
     found, shapes, size = [], {}, 0
     for number, cells in _sheet(path, name):
+        shape = tuple(cells)
         size += 100 + sum(map(len, cells.values()))              # Counted before it is put together, because one word can be in a million cells.
+        size += 0 if shape in shapes else 100 * len(shape)       # The names of the columns are kept once for all rows alike. A hostile file has other columns in each.
         if size > BIGGEST_KEPT:
-            return None
-        found.append((number, shapes.setdefault(tuple(cells), tuple(cells)), "\0".join(cells.values())))
+            size, found = 0, None
+            break
+        found.append((number, shapes.setdefault(shape, shape), "\0".join(cells.values())))
+    while _held and size + sum(n for n, _ in _held.values()) > MOST_KEPT:
+        del _held[next(iter(_held))]
+    _held[key] = size, found
     return found
 
 
@@ -309,6 +332,13 @@ def _letters(index):
     return said
 
 
+def _twins(names: dict[str, str]) -> dict[str, str]:
+    """{letter: the name with its letter} for the columns that share a name with another, such as "Local Tax (AR)" and "Local Tax (BH)".
+    The bare name is the last of them, and nobody would see that there were more."""
+    times = Counter(n for n in names.values() if n)
+    return {letter: f"{name} ({letter})" for letter, name in names.items() if times[name] > 1}
+
+
 def table(path: Path, spec: dict) -> Iterator[dict[str, str]]:
     """The rows of a CSV, TSV, spreadsheet, JSON answer or fixed-width file, by column name."""
     for row in _table(path, spec):
@@ -323,11 +353,15 @@ def _table(path, spec):
         for number, cells in islice(_rows(path, spec.get("sheet") or ""), MOST_ROWS):
             if number == header:
                 names = {k: " ".join(v.split()) for k, v in cells.items()}
+                twins = _twins(names)
             elif names and number > header:
-                yield {**dict.fromkeys(names.values(), ""), **{names.get(k, k): v for k, v in cells.items()}, "": " | ".join(cells.values())}
+                yield {**dict.fromkeys(names.values(), ""), **{names.get(k, k): v for k, v in cells.items()}, **{said: cells.get(k, "") for k, said in twins.items()}, "": " | ".join(cells.values())}
         return
     if what == "json":
-        yield from _records(path)
+        found = _records(path)
+        blank = _blank(dict.fromkeys(k for row in found for k in row), len(found))          # An answer leaves out what a row hasn't got.
+        for row in found:
+            yield {**blank, **row} if len(row) < len(blank) else row
         return
     if what != "text":
         raise CannotRead("The checker can't read this file as a table")
@@ -347,10 +381,17 @@ def _table(path, spec):
         reader = csv.reader(stream, delimiter=mark)
         try:
             names = [" ".join(n.split()) for n in next(reader)]
+            twins = _twins({_letters(n): name for n, name in enumerate(names)})
+            blank = _blank(names)          # A row can end before the last heading does.
             for cells in islice(reader, MOST_ROWS):
-                yield {**dict(zip(names, cells)), "": " | ".join(cells)}
+                yield {**(blank if len(cells) < len(names) else {}), **dict(zip(names, cells)), **{said: cell for n, cell in enumerate(cells) if (said := twins.get(_letters(n)))}, "": " | ".join(cells)}
         except (csv.Error, StopIteration):
             raise CannotRead("The checker can't read this file as a table") from None
+
+
+def _blank(names, rows=1) -> dict:
+    """An empty cell for every heading. A file with a new heading in each row, or with a million of them, gets none, or filling it up would take all the memory there is."""
+    return dict.fromkeys(names, "") if len(names) <= MOST_COLUMNS and len(names) * rows <= 20 * MOST_ROWS else {}
 
 
 @lru_cache(maxsize=2)
@@ -412,8 +453,8 @@ def row_value(path: Path, spec: dict) -> tuple[str, str]:
         raise NotThere(f"No row has \"{words}\" in it")
     exact = [r for r in found if any(str(v).strip().lower() == words.lower() for v in r.values())]
     found = exact or found
-    if column not in found[0]:
+    if column not in names:
         raise NotThere(f"There is no column \"{column}\". It has: {', '.join(sorted(n for n in names if n)[:12])}")
-    if len({r[column] for r in found}) > 1:
+    if len({r.get(column, "") for r in found}) > 1:
         raise NotThere(f"{len(found)} rows have \"{words}\" in them, with different numbers. Give more of the row's text")
-    return found[0][column], found[0][""]
+    return found[0].get(column, ""), found[0][""]

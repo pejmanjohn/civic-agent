@@ -48,7 +48,7 @@ Contents: Who decides
 > We could trace about {voters} of the average {bill} bill to local votes. State lawmakers set {state}. The records don't say who approved all of the rest.
 Key: voters
 
-**Local voters, about {voters}.** All local school taxes, ambulance taxes and Sound Transit's tax, plus some extra city and county taxes that voters agreed to, and taxes that repay loans for things like fire stations.
+**Local voters, about {voters}.** All local school taxes, ambulance taxes and Sound Transit's tax, plus some extra taxes for cities, counties, fire and park districts that voters agreed to, and taxes that repay loans for things like fire stations.
 
 **State lawmakers, {state}.** The state's school tax.
 
@@ -119,6 +119,8 @@ School taxes make up the rest of the difference. On that home they were {school_
 
 - [Washington State Constitution, Article VII, section 2](https://leg.wa.gov/media/o3fg0ey1/washington-state-constitution.pdf) All taxes on a property together may not be more than 1% of its true value, with exceptions such as levies that voters approve.
 - [RCW 84.52.069, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.069) Emergency medical levies need voter approval.
+- [RCW 84.52.052, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.052) Extra levies of hospital, park and other districts, above the usual limits, need voter approval.
+- [RCW 84.52.130, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.130) So do extra levies of fire districts.
 - [RCW 81.104.175, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=81.104.175) Sound Transit's property tax pays for a plan that voters approved.
 - [Property tax: How the 1% property tax levy limit works, Washington State Department of Revenue](https://dor.wa.gov/forms-publications/publications-subject/tax-topics/property-tax-how-1-property-tax-levy-limit-works) The state, counties, cities, schools and smaller districts each set a tax. The 1% yearly limit is on each government, not on your bill. Voters can approve more, and school taxes that voters approve are outside it. A home that gains value faster than others can owe more. Statements arrive in February and usually list each tax. The average rate for 2025 was $8.96 for each $1,000 of value.
 

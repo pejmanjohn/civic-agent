@@ -6,7 +6,7 @@
     "spending"
   ],
   "covers": "Form F-65 annual reports for fiscal years ending in 2024 and 2025: money in, money spent, police, fire and wages. Matched by name and county.",
-  "leaves_out": "Schools and special districts. 2026, still being filed. Years before 2024. Governments with no report in the files. Debt, savings and budgets. Staff counts. Police and fire lines that hold $1 or a few cents, or zero beside a combined police and fire department, because they don't say what was spent.",
+  "leaves_out": "Schools and special districts. 2026, still being filed. Years before 2024. Governments with no report in the files. Debt, savings and budgets. Staff counts, and wages where the report counts one employee. Police and fire lines that hold $1 or a few cents, or zero beside a combined police and fire department, because they don't say what was spent.",
   "updates": "Yearly, as governments file their reports",
   "retrieved": "2026-12-24",
   "license": "public record",
@@ -44,7 +44,8 @@
       "label": "Wages and salaries",
       "unit": "usd",
       "basis": "filed_actual",
-      "definition": "Total wage and salary costs as reported. Benefits are not part of this line."
+      "definition": "Total wage and salary costs as reported. Benefits are not part of this line.",
+      "paid_to": "Lines T5R28C1 to T5R31C1 of the report count them. Where that is one or less, the pay is left out."
     },
     "police_fire_joint": {
       "record": "spending",

@@ -1,0 +1,98 @@
+[
+ {
+  "place": "wa/king-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2015",
+  "kind": "other",
+  "note": "The state’s file has one line for all of Bellevue’s city tax in this year. Any increase that voters approved there is in this number."
+ },
+ {
+  "place": "wa/king-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2016",
+  "kind": "other",
+  "note": "The state’s file has one line for all of Bellevue’s city tax in this year. Any increase that voters approved there is in this number."
+ },
+ {
+  "place": "wa/king-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2017",
+  "kind": "other",
+  "note": "The state’s file has one line for all of Bellevue’s city tax in this year. Any increase that voters approved there is in this number."
+ },
+ {
+  "place": "wa/king-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2018",
+  "kind": "other",
+  "note": "The state’s file has one line for all of Bellevue’s city tax in this year. Any increase that voters approved there is in this number."
+ },
+ {
+  "place": "wa/king-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2019",
+  "kind": "other",
+  "note": "The state’s file has one line for all of Bellevue’s city tax in this year. Any increase that voters approved there is in this number."
+ },
+ {
+  "place": "wa/king-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2020",
+  "kind": "other",
+  "note": "The state’s file has one line for all of Bellevue’s city tax in this year. Any increase that voters approved there is in this number."
+ },
+ {
+  "place": "wa/king-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2021",
+  "kind": "other",
+  "note": "The state’s file has one line for all of Bellevue’s city tax in this year. Any increase that voters approved there is in this number."
+ },
+ {
+  "place": "wa/king-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2022",
+  "kind": "other",
+  "note": "The state’s file has one line for all of Bellevue’s city tax in this year. Any increase that voters approved there is in this number."
+ },
+ {
+  "place": "wa/clark-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2024",
+  "kind": "other",
+  "note": "In 2024 the state’s file has the increase that Vancouver’s voters approved inside the city’s regular levy, so it is in this number. In 2023 and 2025 it is a line of its own."
+ },
+ {
+  "place": "wa/skagit-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2021",
+  "kind": "other",
+  "note": "In 2021, 2022 and 2024 the state’s file has the increase that Sedro-Woolley’s voters approved inside the city’s regular levy, so it is in this number. In 2020, 2023 and 2025 it is a line of its own."
+ },
+ {
+  "place": "wa/skagit-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2022",
+  "kind": "other",
+  "note": "In 2021, 2022 and 2024 the state’s file has the increase that Sedro-Woolley’s voters approved inside the city’s regular levy, so it is in this number. In 2020, 2023 and 2025 it is a line of its own."
+ },
+ {
+  "place": "wa/skagit-county",
+  "measure": "property_tax_by_approval",
+  "category": "Other local levies",
+  "period": "2024",
+  "kind": "other",
+  "note": "In 2021, 2022 and 2024 the state’s file has the increase that Sedro-Woolley’s voters approved inside the city’s regular levy, so it is in this number. In 2020, 2023 and 2025 it is a line of its own."
+ }
+]

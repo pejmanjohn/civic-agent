@@ -65,15 +65,16 @@ def due(sent, live, at):
         yield one
 
 
-def look(todo, at):
-    """One line for each. `proven` has the address, and the others have none."""
+def look(todo, live):
+    """One line for each. `proven` has the address, and the others have none. live.json says which places lost the address in the registry, and which names that people sent were lost."""
+    said = lambda key: [one for one in live.get(key) or () if isinstance(one, str)] if isinstance(live.get(key), list) else []
     if not todo:
         return []
     with tempfile.TemporaryDirectory() as folder:
         given, out = Path(folder) / "sent.json", Path(folder) / "out.json"
-        given.write_text(json.dumps({"websites": todo}), encoding="utf-8")
-        said = websites.sent(given, out)
-    return [{"place": o["place"], "print": fingerprint(o["place"], o["host"], o["on"]), "website": o["website"], "state": o["state"]} for o in said]
+        given.write_text(json.dumps({"websites": todo, "lost": said("websites_lost"), "names": said("names_lost")}), encoding="utf-8")
+        found = websites.sent(given, out)
+    return [{"place": o["place"], "print": fingerprint(o["place"], o["host"], o["on"]), "website": o["website"], "state": o["state"]} for o in found]
 
 
 def main(out):
@@ -89,7 +90,7 @@ def main(out):
         todo.append(one)
         if len(todo) == MOST:
             break
-    began, found = time.monotonic(), look(todo, at)
+    began, found = time.monotonic(), look(todo, live)
     count = {state: sum(o["state"] == state for o in found) for state in ("proven", "not-proven", "not-opened")}
     print(f"{len(sent)} wait, {len(found)} opened in {time.monotonic() - began:.0f} seconds: " + ", ".join(f"{n} {state}" for state, n in count.items()) + ".")
     if found:

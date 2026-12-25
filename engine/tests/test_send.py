@@ -1,7 +1,9 @@
 """From a finished folder to an open pull request, with every way it can be interrupted."""
+import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import unittest
@@ -143,7 +145,7 @@ class Sending(SignedIn):
         shutil.copytree(self.write(), clone / "places" / NAME)
         with mock.patch.object(source, "PLACES", clone / "places"):
             check.base.cache_clear()
-            self.assertEqual(check.base(), "HEAD")
+            self.assertEqual(check.base(), check._git("rev-parse", "HEAD").strip())
             self.assertIn("went in while you did yours", self.send(expect=2))
         self.nothing_public()
 
@@ -346,6 +348,52 @@ class Sending(SignedIn):
             with mock.patch.object(check, "base", lambda: unknown):
                 self.assertEqual(send.by_itself(folder), [], "when Git can't say, nothing runs")
         self.assertFalse(ran.exists())
+
+    def test_a_script_that_somebody_else_wrote_never_runs_here(self):
+        """Not the one on main, and not a copy of it with one line changed. The program that GitHub uses asks before it runs anything."""
+        spec = importlib.util.spec_from_file_location("extract_here", source.ROOT / ".github/ci/extract.py")
+        extract = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(extract)
+        ran, folder = self.home / "ran", self.clone / "places" / NAME
+        theirs = f'open({str(ran)!r}, "a").write("x")\n'
+
+        def here():
+            ran.unlink(missing_ok=True)
+            out = io.StringIO()
+            with redirect_stdout(out), mock.patch.dict(os.environ), mock.patch.object(extract, "SECONDS", 20), mock.patch.object(extract, "PAUSE", 0):
+                os.environ.pop("GITHUB_ACTIONS", None)
+                try:
+                    extract.here(folder)
+                    code = 0
+                except SystemExit as stop:
+                    code = stop.code
+            return code, ran.exists(), out.getvalue()
+        (self.clone / ".github/ci").mkdir(parents=True, exist_ok=True)
+        shutil.copy(source.ROOT / ".github/ci/extract.py", self.clone / ".github/ci/extract.py")
+        self.write(**{"extract.py": theirs})
+        self.assertEqual(here()[:2], (1, True))          # One's own, and new. It makes no table, and says so.
+        self.local("add", "-A")
+        self.local("commit", "-q", "-m", "it went in, and somebody else has it now")
+        with mock.patch.object(check, "base", lambda: "HEAD"):
+            for text in (theirs, theirs + "# the term starts on another day\n"):
+                (folder / "extract.py").write_text(text)
+                code, started, said = here()
+                self.assertEqual((code, started), (2, False), text)
+                self.assertIn("One that somebody else wrote runs in our closed container on GitHub, and nowhere else.", said)
+            mark = self.local("rev-parse", f"HEAD:places/{NAME}/extract.py").strip()
+            self.local("update-ref", f"refs/civic/script/{NAME}/{mark}", mark)          # Whoever wrote the one on main may go on with it.
+            self.assertTrue(here()[1])
+
+    def test_nothing_we_print_or_keep_tells_anybody_to_run_a_script_that_lies_there(self):
+        texts = [*(source.ROOT / "docs").glob("*.md"), *(source.ROOT / "skills").rglob("*.md"), *source.ROOT.glob("*.md"), *(source.ROOT / "engine").glob("*.py")]
+        self.assertGreater(len(texts), 60)
+        fine = ("run inside its folder, has to make the same tables again. You run your own that way.",      # docs/format.md, about one's own
+                "it can take the folder with the downloads as an argument",                                      # docs/national.md. Only maintainers send those.
+                "GitHub runs", "GitHub does", "runs only on GitHub", "Only said, never run", "in its closed container")
+        for path in texts:
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if re.search(r"(?i)\b(?:re-?run|run|start|execute|python3)\b[^.]{0,80}extract\.py", line) and not any(f in line for f in fine):
+                    self.assertRegex(line, r"(?i)by itself|your own|never run|If you wrote", f"{path.name}: {line.strip()[:200]}")
 
     def test_a_line_of_the_list_goes_alone_on_top_of_the_newest(self):
         """What somebody found out about a file nobody can load yet. Another line that changed on main in the meantime stays as it is there."""

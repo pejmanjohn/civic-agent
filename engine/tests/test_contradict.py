@@ -10,7 +10,7 @@ import string
 import unittest
 from unittest import mock
 
-from engine import check, contradict, national, records, source
+from engine import check, contradict, national, records, registry, source
 from engine.build import US_SCHEMA
 from engine.tests.sample import Case
 
@@ -33,6 +33,10 @@ class ContradictTest(unittest.TestCase):
                                                                   (MARCH_2025, "month", "2025-03"), (Y2024, "calendar_year", "2024"), (Y2022, "calendar_year", "2022")])
         self.db.execute("INSERT INTO editions VALUES (1,'final','2024-06-30','x')")
         self.db.executemany("INSERT INTO places(pk,id) VALUES (?,?)", [(1, "ky/louisville"), (2, "ky/lexington"), (3, "la/lafayette")])
+        states = mock.patch.object(contradict, "_states", lambda side: {name: held for name, held in self.states.items()} if "ky/taxes/levy" in side else {})
+        self.states = {}
+        states.start()
+        self.addCleanup(states.stop)
 
     def marks(self, *rows, kind=contradict.MARK):
         """Each row is (place, measure, category, period, value)."""
@@ -113,6 +117,51 @@ class ContradictTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT count(*) FROM notes WHERE kind=?", (contradict.MARK,)).fetchone(), (0,))
 
 
+    def test_a_states_own_table_marks_the_national_number(self):
+        """Connecticut has $641 million for Stamford, and the Census Bureau $309 million. The state's number is in no national table, so nothing marks it."""
+        rule = {**next(r for r in contradict.table() if r["id"] == "property-tax")}
+        rule["one"] = {**rule["one"], "held_by": {"ky/taxes/levy": ""}}
+        self.db.execute("INSERT INTO categories VALUES (6,'Property tax')")
+        levy = lambda value, through: contradict.Number(value, through, None, "levy", "", "Kentucky Department of Revenue")
+        self.states = {"ky/louisville": {("", "FY2025"): levy(640_543_767.0, "2025-06-30")}, "ky/lexington": {("", "FY2025"): levy(560_000_000.0, "2025-06-30")}}
+        with mock.patch.object(contradict, "table", lambda: (rule,)):
+            found = self.marks((1, INCOME, 6, FY2024, 308_528_000), (2, INCOME, 6, FY2024, 308_528_000))
+        self.assertEqual([m[:4] for m in found], [(1, INCOME, "Property tax", "FY2024")])
+        self.assertEqual(found[0][4], "Another official count doesn't fit this. The Kentucky Department of Revenue has $641 million in the year ending June 2025. "
+                                      "The two may not count the same taxes, or one of them is off. We don't know which.")
+
+    def test_a_wrong_property_tax_marks_the_total_it_is_in(self):
+        """Old Bridge, New Jersey: $303 million coming in, $203 million of it property tax, and the town's own is $37 million. Stamford, Connecticut is too low the same way.
+        Chicago's total stays, because it is 1.2 times what it would be. So does Elwood's, Illinois: the state's table leaves out the tax from development areas."""
+        rule = next(r for r in contradict.table() if r["id"] == "property-tax")
+        self.db.execute("INSERT INTO categories VALUES (6,'Property tax')")
+        self.db.execute("INSERT INTO places(pk,id,state) VALUES (11,'nj/old-bridge-township','nj'),(12,'ct/stamford','ct'),(13,'il/chicago','il'),(14,'il/elwood','il'),(15,'ny/buffalo','ny')")
+        count = lambda millions: {("", "FY2024"): contradict.Number(millions * 1e6, "2024-06-30", None, "levy", "", "state's office")}
+        own = {"nj/old-bridge-township": count(37.2), "ct/stamford": count(640.544), "il/chicago": count(1_908.5), "il/elwood": count(1.2), "ny/buffalo": count(150)}
+        states = lambda side: {"nj/old-bridge-township": count(226.9)} if "nj/taxes/levy" in side else own
+        rows = [(pk, INCOME, category, FY2024, millions * 1e6) for pk, total, tax in ((11, 302.6, 203.1), (12, 475.0, 308.528), (13, 14_391.5, 3_959.5), (14, 23.3, 12.0), (15, 1_728.7, 60.0))
+                for category, millions in ((ALL, total), (6, tax))]
+        with mock.patch.object(contradict, "table", lambda: (rule,)), mock.patch.object(contradict, "_states", states):
+            found = self.marks(*rows)
+        self.assertEqual([m[0] for m in found if m[2]], [11, 12, 13, 14, 15])
+        bridge, stamford = [m for m in found if not m[2]]
+        self.assertEqual((bridge[:4], stamford[:4]), ((11, INCOME, "", "FY2024"), (12, INCOME, "", "FY2024")))
+        self.assertEqual(bridge[4], "In the Census Bureau's count, the property tax for the county and the schools is in it, too. "
+                                    "Without theirs, the property tax was $37.2 million in the year ending June 2024, by the count of the state's office.")
+        self.assertEqual(stamford[4], "The Census Bureau's count doesn't fit another official count. It has $309 million in property tax, and the state's office has $641 million "
+                                      "in the year ending June 2024. This total has the Bureau's number in it.")
+
+    def test_the_bureaus_year_is_told_by_the_day_a_year_ended(self):
+        """Woodland, Washington billed $2,227,000 in 2021 and $883,000 in 2022. The Bureau's 2022 is the year that ended in December 2021."""
+        rule = {"when": contradict.CENSUS_YEAR, "one": {"category": ""}, "other": {"category": ""}, "at_least": 0.8, "at_most": 1.25}
+        year = lambda y, value: (("", str(y)), contradict.Number(value, f"{y}-12-31"))
+        ours = dict([year(2020, 2_178_000), year(2021, 2_227_000), year(2022, 883_000)])
+        self.assertEqual(list(contradict.hold(rule, "x", ours, {("", "FY2022"): contradict.Number(2_227_000, "2021-12-31")})), [])
+        pair, = contradict.hold(rule, "x", ours, {("", "FY2022"): contradict.Number(883_000, "2021-12-31")})
+        self.assertEqual((pair.period, pair.other_period), ("2021", "FY2022"))
+        self.assertEqual([contradict.year_of(p) for p in ("FY2024", "2024", "2023-24", "2024-12")], [2024, 2024, 2024, 2024])
+
+
 class TableTest(unittest.TestCase):
     """A new pair is a new row, so a row with a slip in it stops here and not in the build."""
 
@@ -122,11 +171,11 @@ class TableTest(unittest.TestCase):
         for rule in rules:
             with self.subTest(rule["id"]):
                 self.assertIn(rule["when"], contradict.WHEN)
-                self.assertIn(rule["mark"], ("contradicts", "context"))
+                self.assertIn(rule["mark"], ("contradicts", "context", contradict.ASK))
                 self.assertTrue({"at_least", "at_most"} & set(rule) and rule["source"].startswith("https://") and rule["because"])
                 self.assertTrue(any(rule[side].get("says") for side in contradict.SIDES))
-                for side in (rule["one"], rule["other"], *filter(None, [contradict._third(rule)])):
-                    for measure in (side["measure"], *side.get("also", ())):
+                for side in (rule["one"], rule["other"], *filter(None, [contradict._third(rule), rule["other"].get("share")])):
+                    for measure in (*side.get("held_by", [side.get("measure")]), *side.get("also", ())):
                         where, name = measure.rsplit("/", 1)
                         self.assertIn(name, json.loads((source.PLACES / where / "source.json").read_text())["measures"])
                     if side.get("same_as"):
@@ -135,7 +184,7 @@ class TableTest(unittest.TestCase):
     def test_every_sentence_can_be_filled_in(self):
         number = contradict.Number(1_000_000.0, "2024-06-30")
         for rule in contradict.table():
-            periods = {"the same period": ("FY2024", "FY2024"), "the closest March": ("FY2024", "2025-03"), "the five years around it": ("2022", "2024")}[rule["when"]]
+            periods = {"the closest March": ("FY2024", "2025-03"), "the five years around it": ("2022", "2024")}.get(rule["when"], ("FY2024", "FY2024"))
             pair = contradict.Pair(rule, 1, "Police", *periods, number, number, 10.0, 5.0)
             for said in filter(None, (pair.says("one"), pair.says("other"), "page" in rule and pair.page("the city", "police"))):
                 self.assertNotRegex(said, r"[{}\u2014]|None")
@@ -187,6 +236,49 @@ class ContributorTest(Case):
         self.row("Police")[5] = "51179800"
         note = {"place": "id/boise", "measure": "approved", "category": "Police", "period": "FY2027", "kind": "other", "note": "Only the first six months."}
         self.assertFalse([f for f in self.check(**{"notes.json": [note]}).looks if f.rule == "pairs"])
+
+    def levies(self, **theirs):
+        """A folder with the levies of eight towns, beside the Census Bureau's $1 million for each."""
+        towns = sorted(id for id, p in registry.places("id").items() if p.kind == "city")[:8]
+        self.national("us/spending-governments", "revenue", *([t, "Property tax", "fiscal_year", "FY2024", "1000000", "final", "2024-09-30"] for t in towns))
+        contradict._states.cache_clear()
+        measures = {"levy": {"record": "taxes", "unit": "usd", "basis": "levy", **theirs}}
+        return towns, lambda values: list(contradict.against("id/taxes", measures, {(t, "levy", "", "tax_year", "2024"): (str(v), n, "final", "2024-12-31", "") for n, (t, v) in enumerate(zip(towns, values), 2)}))
+
+    def test_a_levy_with_somebody_elses_part_in_it_is_asked_about(self):
+        towns, ask = self.levies()
+        self.assertEqual(ask([1_100_000] * 8), [])
+        (number, place, _, period, says, _), = ask([1_100_000] * 7 + [2_140_000])
+        self.assertEqual((number.line, place, period), (9, towns[7], "2024"))
+        self.assertEqual(says, "$2.1 million. That is 2.1 times the property tax that the Census Bureau counts for this government in the year ending September 2024, $1 million.")
+
+    def test_a_measure_that_counts_something_else_is_one_question(self):
+        """New Jersey's levy is the tax of the county, the schools and the town together."""
+        _, ask = self.levies()
+        (_, _, _, _, says, _), = ask([4_000_000] * 7 + [1_000_000])
+        self.assertTrue(says.endswith("It is the same for most of the 8 places here, so this measure may count something else than its name says."), says)
+        _, ask = self.levies(same_as="taxes/sales")
+        self.assertEqual(ask([4_000_000] * 8), [])
+
+    def test_more_voters_than_registered_people_need_a_note(self):
+        """East Hartford, Connecticut had 36,318 voters and 33,609 registered in the federal file of 2024."""
+        measures = {name: {"record": "elections", "unit": "people", "basis": "count"} for name in ("voted", "registered")}
+        rows = lambda voted: {("id/boise", name, "", "calendar_year", "2024"): (str(v), n, "final", "", "") for n, (name, v) in enumerate((("voted", voted), ("registered", 33_609)), 2)}
+        ask = lambda voted: list(contradict.against("id/boise/elections", measures, rows(voted)))
+        self.assertEqual(ask(33_609), [])
+        doubt, = ask(36_318)
+        self.assertEqual((doubt.number.line, doubt.refused, doubt.says), (2, True, "36,318. That is more than the 33,609 people registered to vote here for the same election."))
+        result = check.Result(id="id/boise/elections", source=source.Source("id/boise/elections", "id/boise", "elections", self.places, {}, measures), values=rows(36_318))
+        self.assertEqual([level for level, *_ in check.pairs(result)], ["fix"])
+
+    def test_the_towns_part_of_a_whole_tax(self):
+        """New Jersey's treasury has every government's tax together. The town's part of the rate gives the town's own."""
+        self.national("nj/taxes", "levy", ["nj/rahway", "", "tax_year", "2025", "100000000", "final", ""])
+        with open(self.places / "nj/taxes/figures.csv", "a", encoding="utf-8") as f:
+            f.write("nj/rahway,rate,,tax_year,2025,2.0,final,\nnj/rahway,rate,Town: local purpose,tax_year,2025,0.6,final,\n")
+        ask = lambda value: [doubt.says for doubt in contradict.against("nj/budget", {"levy": {}}, {("nj/rahway", "levy", "", "fiscal_year", "FY2025"): (value, 2, "final", "", "")})]
+        self.assertEqual(ask("30900000"), [])
+        self.assertEqual(ask("36000000"), ["$36 million. That is 120% of the town's part of the tax in the state treasury's table in 2025, $30 million."])
 
     def test_a_budget_is_not_held_against_what_was_paid(self):
         self.row("Police")[5] = "51179800"

@@ -567,6 +567,18 @@ class KeepGoing(Work):
         self.assertIn("3f9c04d1a2b7", posted["body"])
         self.assertIn("You checked 1 that somebody else sent.", self.civic("next", "--stop"))
 
+    def test_an_answer_that_was_changed_since_is_not_posted_as_it_was(self):
+        self.hub.pull("ana", {"source.json": "{}"}, name="id/nampa/budget")
+        self.hub.set(room=9, lot=[self.DRAW])
+        self.many_wait(self.item("id/taxes"))
+        folder = self.copy(self.go(*YES))
+        self.read(folder)
+        held = json.loads((folder / ".civic/desk/read.json").read_text())
+        (folder / ".civic/desk/read.json").write_text(json.dumps({**held, "answered": "the older one"}))
+        (folder / ".civic/desk/answer.json").write_text("{}")
+        self.go()
+        self.assertFalse([c for c in self.hub.state["comments"] if "3f9c04d1a2b7" in c["body"] and c["user"]["login"] == "sam"])
+
     def test_a_read_is_posted_once_even_after_a_crash(self):
         self.hub.pull("ana", {"source.json": "{}"}, name="id/nampa/budget")
         self.hub.set(room=9, lot=[self.DRAW])

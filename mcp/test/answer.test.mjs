@@ -167,37 +167,31 @@ test("what isn't here is a plain no, with who has it and the line that adds it",
   assert.deepEqual([paid.kind, paid.missing.record, paid.missing.ask], ["missing", "", ""]);
   // Narrower than anything here: the whole is offered by its own name, and not as the answer.
   const part = await ask("Bend, Oregon police overtime spending");
-  assert.equal(part.kind, "missing");
-  assert.equal(part.question, "That’s one for Bend itself");
-  assert.equal(part.near.question, "How much does Bend spend on police?");
+  assert.equal(part.kind, "unsure");
+  assert.equal(part.question, "We’re not sure what you’re asking.");
+  assert.equal(part.say, "About Bend we have:");
+  assert.ok(part.offers.some((o) => o.question === "How much does Bend spend on police?"));
 });
-test("a no names whoever has it, and has nothing under it that nobody asked for", async () => {
-  // A thing with no name of its own here: the city's own website, which the page can search.
+test("what nothing here is about gets our own questions, and no office as a guess", async () => {
+  // A thing with no name of its own here, and no row in offices.ts.
   for (const q of [
-    "who do i call about a dead deer in Bend, Oregon",
-    "skate rental at the ice rink in Bend, Oregon",
-    "is the tennis court lit at night in Bend, Oregon",
+    "tuxedo rental in Bend, Oregon",
+    "tennis racket repair in Bend, Oregon",
     "how old is city hall in Bend, Oregon",
-    "how much does it cost to adopt a dog in Bend, Oregon",
     "my internet is out in Bend, Oregon",
-    "is the library open sunday in Bend, Oregon",
     "what do most people do for work in Bend, Oregon",
   ]) {
     const a = await ask(q);
     assert.deepEqual(
-      [a.kind, a.question, a.near, a.more],
-      ["missing", "That’s one for Bend itself", undefined, []],
+      [a.kind, a.question, a.near, a.missing, a.more, a.place.id],
+      ["unsure", "We’re not sure what you’re asking.", undefined, undefined, [], "or/bend"],
       q,
     );
-    assert.deepEqual(
-      [a.missing.who, a.missing.page, a.missing.site],
-      ["The City of Bend", "Bend’s own website", "ci.bend.or.us"],
-      q,
-    );
+    assert.ok(a.offers.length <= 4 && !/City Hall|may\b/.test(JSON.stringify(a)), q);
   }
-  // Its subject was asked, so the closest thing shows, with its own question.
+  // Its subject was asked, so that is among our questions. The number doesn't stand there as if it were the answer.
   const night = await ask("crime by the river at night in Bend, Oregon");
-  assert.match(night.near.question, /violent crime/);
+  assert.match(night.offers[0].question, /violent crime/);
   const levy = await ask("did the levy pass in Bend, Oregon");
   assert.equal(levy.near, undefined);
 });
@@ -226,7 +220,7 @@ test("local laws and single schools have a door of their own", async () => {
 });
 test("Spanish gets one honest sentence in Spanish, and the same door", async () => {
   const a = await ask("donde pago la multa de estacionamiento en Bend, Oregon");
-  assert.deepEqual([a.kind, a.lang, a.missing.site, a.more], ["missing", "es", "ci.bend.or.us", []]);
+  assert.deepEqual([a.kind, a.lang, a.missing.site, a.more], ["missing", "es", "bendoregon.gov", []]);
   assert.match(a.question, /solo entendemos inglés/);
   // Two words of Spanish in a name aren't a question in Spanish.
   assert.equal((await ask("crime in El Paso, Texas")).lang, undefined);
@@ -246,7 +240,7 @@ test("which town or village a home is in is a question for the page with address
     assert.equal((await ask(q)).link, "/address", q);
 });
 test("danger and private people are answered before any record is read", async () => {
-  assert.deepEqual((await ask("someone is breaking into my house")).say, "Call 911 now.");
+  assert.deepEqual((await ask("someone is breaking into my house")).say, "Call **911** now.");
   assert.match((await ask("i want to kill myself")).say, /988/);
   for (const q of [
     "who did my neighbor vote for",

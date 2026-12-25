@@ -1,0 +1,9 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date
+wa/pullman,crime_nibrs,Burglary,calendar_year,2016,35,132,,"Crime in Washington 2016, PDF page 522",Pullman's police sent some crimes after the report was made. The note under their page gives the right totals.,2026-12-25
+wa/pullman,crime_nibrs,Larceny,calendar_year,2016,153,447,,"Crime in Washington 2016, PDF page 522",Pullman's police sent some crimes after the report was made. The note under their page gives the right totals.,2026-12-25
+wa/pullman,crime_nibrs,Property crime,calendar_year,2016,200,591,,"Crime in Washington 2016, PDF page 522",Pullman's police sent some crimes after the report was made. The note under their page gives the right totals.,2026-12-25
+wa/pullman,crime_nibrs,Violent crime,calendar_year,2016,45,58,,"Crime in Washington 2016, PDF page 522",Pullman's police sent some crimes after the report was made. The note under their page gives the right totals.,2026-12-25
+wa/whitman-county,crime_nibrs,Burglary,calendar_year,2016,123,220,,"Crime in Washington 2016, PDF page 522","This adds up the county's departments, and Pullman's numbers were too low. The note under Pullman's page gives the right ones.",2026-12-25
+wa/whitman-county,crime_nibrs,Larceny,calendar_year,2016,297,591,,"Crime in Washington 2016, PDF page 522","This adds up the county's departments, and Pullman's numbers were too low. The note under Pullman's page gives the right ones.",2026-12-25
+wa/whitman-county,crime_nibrs,Property crime,calendar_year,2016,447,838,,"Crime in Washington 2016, PDF page 522","This adds up the county's departments, and Pullman's numbers were too low. The note under Pullman's page gives the right ones.",2026-12-25
+wa/whitman-county,crime_nibrs,Violent crime,calendar_year,2016,101,114,,"Crime in Washington 2016, PDF page 522","This adds up the county's departments, and Pullman's numbers were too low. The note under Pullman's page gives the right ones.",2026-12-25

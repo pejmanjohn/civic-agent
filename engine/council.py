@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import download, motion, notes, plain, privacy, registry, source
+from engine import download, easy, motion, notes, plain, privacy, registry, source
 
 RECORDS = ("officials", "meetings", "laws")
 BACK, AHEAD, AGAIN = 60, 60, 45        # Days: on the first run, to look ahead, and to look back each day.
@@ -110,6 +110,7 @@ class Item:
     noted: notes.Vote | None = None             # Set when this line is one of those votes, and not one on the city's list. See settled().
     nth: int = 0                                # Which of them, when it came before the item's own vote.
     on_list: bool = False                       # Its votes are those on a whole list, by the service's own numbers.
+    change: str = ""                            # The number of the amendment that this vote was on, from the note: "23".
     differs: str = ""                           # What the other of the two says, when the list and the note count one vote in two ways.
 
 
@@ -332,6 +333,9 @@ def count(item: Item) -> tuple[dict[str, list], list[str]]:
     return found, strange
 
 
+BUDGET = re.compile(r"(?:Communication from the Mayor (?:relating to|regarding) )?(the (?:proposed )?\d{4} (?:proposed )?(?:operating |capital )?budget)\.?$", re.I)
+
+
 def settled(items: list[Item]) -> list[Item]:
     """Every vote once, from the city's list of votes and from the clerks' notes. A vote that only a note has becomes a line of its own.
     Where the two count one vote in two ways, neither is taken silently: the line says what the other one says. Of an item passed on a list, the city's list has the vote on the whole of it, so there the note is right about the item."""
@@ -363,7 +367,8 @@ def settled(items: list[Item]) -> list[Item]:
             own, before = item, votes
         else:
             own = replace(item, noted=last, flag=_flag(last), **({} if last.own else {"action": "", "words": ""}))
-        out += [replace(item, noted=v, flag=_flag(v), action="", words="", nth=n) for n, v in enumerate(before, 1)] + [own]
+        numbered = last.number if own.noted is last or listed and mine else ""
+        out += [replace(item, noted=v, flag=_flag(v), action="", words="", nth=n, change=v.number) for n, v in enumerate(before, 1)] + [replace(own, change=numbered)]
     return out
 
 
@@ -442,13 +447,13 @@ def said(item: Item, public: frozenset[str], here: str = "") -> tuple[str, bool]
         short, item = True, replace(item, title=item.name)           # Cook County prints "Chief Procurement Officer to enter into and execute contract", and says in a few words beside it for what.
     item = replace(item, title=plain.UNSEEN.sub("", item.title), kind=plain.UNSEEN.sub("", item.kind))      # A letter nobody can see mustn't hide the word "claim".
     case = bool(CASE.search(own[:600]) or CASE.search(item.title[:600]))
-    text = plain.title(item.title)
+    text = plain.title(item.title, here)
     if ONLY_A_CASE.match(text):
         text = ""
     if len(re.findall(r"[A-Za-z]{3,}", text)) < 2 or re.fullmatch(r"[\W\d]*", text):
         text = ""
     if text and not somebody(text, public, here, own, short and case) and not private_name(_ours(_shouted(item.title), here), public, case):
-        return text, False
+        return easy.easy(text), False          # The filter sees a name by its capitals, so they go last.
     kind = item.kind.lower() if re.fullmatch(r"(?:ordinance|resolution|motion|amendment|communication|petition|bill|contract|report|item|)", item.kind, re.I) else ""
     # What it is stands at the beginning. "Permitted wells", far down, don't make a lease a permit. A wrong word here is worse than none.
     for part in (text, f"{item.kind if len(item.kind) < 40 else ''} {plain._calm(' '.join(own[len(item.kind):].split()))}"[:170]):
@@ -592,7 +597,7 @@ def regulars(council: Council) -> dict[int, dict[int, str]]:
     return {meeting: {m: names[m] for m, n in people.items() if n >= max(3, calls[meeting] / 2)} for meeting, people in on.items()}
 
 
-def rows(place, council: Council, body: str, doc: str, today: date, seats: int = 0) -> Rows:
+def rows(place, council: Council, body: str, doc: str, today: date, seats: int = 0, ours: bool = False) -> Rows:
     """Every guard is here. A vote that can't be right is left out and counted, and too many of them stop the city."""
     now, out, day = in_office(council.members, today.isoformat()), Counter(), today.isoformat()
     apart = sum(bool(re.search(r"mayor|president", m.seat, re.I)) for m in now.values())      # Some cities don't count a mayor who presides.
@@ -672,7 +677,8 @@ def rows(place, council: Council, body: str, doc: str, today: date, seats: int =
         about_the_meeting = procedural(item) or not item.title.strip() or moved(item).kind == "meeting"
         if together or not split and (about_the_meeting or everyday(item) and not item.nth) or not yes + no and about_the_meeting:
             continue
-        title, hidden = said(item, public, place.name) if item.title.strip() else (f'{NAMELESS}{above[item.id]}"' if above.get(item.id) else "A vote that the city's list gives no name", False)
+        budget = BUDGET.match(" ".join(item.title.split())) if item.change else None          # Milwaukee has 71 votes on changes to one budget, all under one title.
+        title, hidden = (f"Change {item.change} to {budget[1]}", False) if budget else said(item, public, place.name) if item.title.strip() else (f'{NAMELESS}{above[item.id]}"' if above.get(item.id) else "A vote that the city's list gives no name", False)
         out["a name left out of a title"] += hidden
         names = {m: p.name for m, p in then.items()}
         if yes + no:
@@ -688,7 +694,7 @@ def rows(place, council: Council, body: str, doc: str, today: date, seats: int =
             text = f"{says}. The city's record doesn't say how each member voted."
         if passed is False and yes > no:
             text += " More voted yes, and the city's record says it failed."
-        later = "" if moved(item).kind in ("change", "part") else ends.get((item.meeting, item.url), {}).get((item.id, item.nth), "")
+        later = "" if budget or moved(item).kind in ("change", "part") else ends.get((item.meeting, item.url), {}).get((item.id, item.nth), "")
         if later and len(text) + len(later) < 296:         # "A try to put it off failed" isn't the end of it.
             head, count_, tail = re.match(r"(.*?(?:, \d+ to \d+\.|\.))( ?)(.*)$", text, re.S).groups()
             text = SOON.sub(later, text) if SOON.search(text) and "first vote" not in later else f"{head} {later} {tail}"
@@ -701,7 +707,7 @@ def rows(place, council: Council, body: str, doc: str, today: date, seats: int =
     if checked >= 10 and wrong > checked / 5:
         raise Stopped(f"{wrong} of {checked} votes don't add up: " + ", ".join(f"{v} with {k}" for k, v in out.most_common(3)))
     every, unread = council.motions if council.motions[0] else (checked, unread)
-    if unread >= 3 and unread > every / 5:         # A new city can write its motions in a way of its own. Then somebody has to read them first.
+    if unread >= 3 and unread > every / (2 if ours else 5):         # A new city can write its motions in a way of its own. Then somebody has to read them first. One whose votes we have was read, so a few odd evenings don't stop it. When most of them are odd, it has changed its way.
         raise Stopped(f"we can't read what {unread} of {every} motions were about")
     meetings = [_meeting(place, m, decided[m.id], day, doc) for m in council.meetings if (m.council and not (m.date < day and _off(m)) or m.date > day) and not TESTS.search(f"{m.body} {m.note}")]
     return Rows(officials, meetings, laws, votes, out)
@@ -823,11 +829,17 @@ def public_names(names) -> frozenset[str]:
     return frozenset(f"{words[0]} {words[-1]}".upper() for name in names if len(words := re.sub(r",? (?:Jr|Sr|II|III|IV)\.?$", "", name).split()) > 1)
 
 
+def office(folder: Path) -> list[dict]:
+    """The people of members.csv who voted in this record. A line for somebody who didn't says nothing about an office."""
+    voted = {m for v in source.votes(Path(folder)) for m in v["members"].split()}      # The votes of Congress are packed.
+    return [p for p in load(Path(folder), "members.csv", source.MEMBER_FIELDS) if p["member"] in voted]
+
+
 def without_members(text: str, folder: Path) -> str:
-    """The same text without the people who vote in this record, for a check that looks for private names. Whoever is in the record's own members.csv holds an office,
+    """The same text without the people who vote in this record, for a check that looks for private names. Whoever is in the record's own members.csv and voted holds an office,
     and nobody else becomes public by it: another David isn't David Benton. A last name alone counts only in a list of who voted how."""
     whole, last = set(), set()
-    for person_ in load(Path(folder), "members.csv", source.MEMBER_FIELDS):
+    for person_ in office(folder):
         name = re.sub(r",? (?:Jr|Sr|II|III|IV)\.?$", "", person_["name"].strip())
         parts = name.split()
         if len(parts) > 1:
@@ -1040,6 +1052,51 @@ def publisher_is_town(place) -> bool:
     return place.kind == "town" or place.name.startswith("Town of ")
 
 
+# What a council also votes on and nobody asks about: its calendar, its minutes, lists of bills, and who may speak. It stays in the list of votes, and never stands first on the page of a place.
+PAPERWORK = re.compile(
+    r"\b(?:calendars?|correspondence|reminders|referrals?|minutes|(?<!legislative )agenda|additions and deletions|(?:first|second) readings?$|action items?|members of the public|speakers?|public (?:comments?|participation)|purchase orders?|warrants?|vouchers?|payroll|payment of|claims? (?:list|docket|payments?)|"
+    r"accounts? payable|disbursements?|schedule of (?:the )?(?:regular |council )?(?:meetings|values)|meeting (?:dates|schedule)|office hours|rules of (?:procedure|order|council)|journal|bank signatures|signatory|signatories|audit plan|activity reports?|sealed bids|plans and specifications|change order|"
+    r"special assessments?|surplus|final acceptance|bid waiver|confidential communications|items? passed together)\b|^(?:reports?|communications?|presentations?|receive|information(?:al)?|status|update|letters?|documents?|recognition|recogni[sz]e|proclaim|proclamation|honor|accept (?:certified|sanitary|a gift)|quarterly report\\w*|"
+    r"items?|discussion|request a (?:report|hearing)|cancel|correction|authorize (?:city )?clerk)\b", re.I)
+ONLY_NUMBERS = re.compile(r"^(?:create|amend|repeal|add|adopt)(?: and \w+)? (?:new |various )?(?:sections?|chapters?|titles?|articles?|ordinances?|resolutions?|plan revision)\b[^a-z]*(?:(?:and|of|to|the|no|through|series)\b[^a-z]*)*(?:[\w ]{0,40}\b(?:code|ordinances|charter))?$|^(?:create|amend|repeal) (?:titles?|chapters?|sections?|articles?) [\dIVX]+[\w.()-]*(?: \"|, [\dIVX]| and [\dIVX]| through )", re.I)
+CARED = re.compile(r"\b(?:budget|tax(?:es)?|levy|fees?|rates?|charges?|rents?|rental|tenan\w+|housing|homes?|homeless\w*|shelters?|parks?|playground|police|fire|sheriff|jail|school|schools|children|youth|students?|senior|library|water|sewer|wastewater|storm\w*|streets?|roads?|bridge|sidewalks?|"
+                   r"traffic|parking|bus|transit|rail|bike\w*|airport|zoning|rezon\w+|land use|development|moratorium|prohibit\w*|ban|allow|require|policy|immigration|election|ballot|charter|salar\w+|wages?|contract|agreement|grant|bonds?|garbage|trash|recycling|solid waste|health|hospital|clinic|drug|"
+                   r"violence|crime|safety|gun|tobacco|cannabis|alcohol|animals?|dogs?|hunting|fishing|discriminat\w+|racis\w+|trees?|flood\w*|climate|energy|electric\w*|solar|data centers?|jobs?|workers?|business\w*|stadium|arena|museum|center|building|construction|sales|plan|neighborhood|community|residents?|veto)\b", re.I)
+SETTLED = re.compile(r"(?:Passed|Failed|Confirmed|Not confirmed|Turned down|The council (?:overrode|didn't override))\b")
+
+
+# Real decisions that say little to somebody who lives there: the council's own affairs, and contracts that nobody was against.
+OWN_AFFAIRS = re.compile(r"\b(?:officers of the|legislative (?:agenda|package|priorities)|mayor pro tem|vice mayor|major priorities|declaration of restrict|recordation)\b|^(?:request (?:that |the |a )|vacate |establish fund no|amend resolution|authorize the chairman)", re.I)
+DEALS = re.compile(r"\b(?:contracts?|agreements?|memorandum|leases?|sublease|amendment no|documents?|supplies|vehicles|equipment|grants?|overpayment|estoppel|litigation|conveyance|disposition|sewage facilities plan)\b|^(?:purchase|buy|provide legal)\b", re.I)
+
+
+def newest(rows: list[dict]) -> dict | None:
+    """The last thing this council decided that somebody who lives there would ask about. None when there was only paperwork.
+    On one evening an overridden veto comes first, then what somebody voted against, then what is about streets, homes, money and the like."""
+    def split(r):
+        found = re.match(r".+?, (\d+) to (\d+)\.", r["text"])
+        return bool(found and int(found[1]) and int(found[2]))
+
+    title = lambda r: COUNTED_AS.sub("", r["title"])
+    label = lambda t: t == NOT_SHOWN or t.startswith(NAMELESS[:32]) or t.endswith("The city's page has its title") or any(t.startswith(says) for _, says in CASES) or t == "An item on the agenda"
+    cares = lambda r: 0 if OWN_AFFAIRS.search(title(r)) or DEALS.search(title(r)) and not split(r) else len({w.lower() for w in CARED.findall(title(r))})
+    veto = lambda r: "veto" in f"{r['title']} {r['text'].partition('.')[0]}".lower()
+    real = [r for r in rows if r["record"] == "laws" and r["status"] == "done" and (SETTLED.match(r["text"]) or split(r) and re.match(r"A motion about it|Put off", r["text"]))
+            and not PAPERWORK.search(title(r)) and not PROCEDURE.search(title(r)[:160]) and not ONLY_NUMBERS.search(title(r)) and not label(title(r)) and (split(r) or not EVERYDAY.search(title(r)))]
+    asked = [r for r in real if veto(r) or cares(r) or split(r) and not OWN_AFFAIRS.search(title(r))] or real
+    best = max(asked, key=lambda r: (r["date"], veto(r), split(r) and not OWN_AFFAIRS.search(title(r)), bool(cares(r)), bool(SETTLED.match(r["text"])), cares(r), -len(title(r)), _line(r)), default=None)
+    # A vote on a change to it isn't what became of it.
+    same = [r for r in real if best and r["date"] == best["date"] and title(r) == title(best) and SETTLED.match(r["text"])]
+    return best if not same or SETTLED.match(best["text"]) else same[-1]
+
+
+def comes_next(rows: list[dict], body: str, day: str) -> dict | None:
+    """The council's own next meeting from that day on, or else its last one. A calendar ends with the boards that plan furthest ahead."""
+    all_ = sorted((r for r in rows if r["record"] == "meetings" and r["status"] != "cancelled"), key=lambda r: r["date"])
+    own = [r for r in all_ if r["title"] == body] or all_          # Some calendars don't say which board is the council.
+    return next((r for r in own if r["status"] == "planned" and r["date"] >= day), own[-1] if own else None)
+
+
 UNREAD = re.compile(r"left out here, because|because the city's own record of it doesn't add up")
 NOT_READ = re.compile(r" Votes that we can't read, because the city's own record of them doesn't add up: [^.]*\.")
 
@@ -1097,7 +1154,7 @@ def about(place, record: str, system: dict, body: str, kept: list[dict], today: 
             subject = subject.replace('"', "") if subject.count('"') % 2 else subject          # Cut inside a quote.
             # A newer meeting with a vote that we left out may have had a split one. Then this isn't "the last".
             unsure = any(r["date"] >= split["date"] and UNREAD.search(r["text"]) for r in load(source.PLACES / place.id / "meetings", "entries.csv", source.ENTRY_FIELDS))
-            headline = {"asks": f"What is the last split vote of {whose}'s {group} that we can read?" if unsure else f"What did {whose}'s {group} split on last?", "answers": f"{subject}. {said_[1]}, {said_[2]} to {said_[3]}."}
+            headline = {"asks": f"What is the last split vote of {whose}'s {group} that we can read?" if unsure else f"What did {whose}'s {group} split on last?", "answers": f"{subject.rstrip('.')}. {said_[1]}, {said_[2]} to {said_[3]}."}
         elif any(r["status"] == "done" and re.search(r"\d+ to \d+", r["text"]) for r in kept):
             headline = {"asks": f"Did {whose}'s {group} split on anything lately?", "answers": "Not in the votes we hold. Everything here passed with nobody against."}
         elif last := next((r for r in kept if r["status"] == "done"), None):

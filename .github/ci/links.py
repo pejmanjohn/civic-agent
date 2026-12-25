@@ -94,7 +94,8 @@ def send(place, record, link):
 def vouches(state, place, down):
     """The website that speaks for this place: a proven one from our notes, or the one in the registry. One that the owner holds back speaks for nobody."""
     sent = [one for one in state.get("sites", {}).get("held", {}).values() if one["place"] == place and one["state"] == "proven" and f"{place}/website" not in down]
-    return max(sent, key=lambda one: one["at"])["website"] if sent else registry.place(place).website
+    there = registry.place(place).website
+    return max(sent, key=lambda one: one["at"])["website"] if sent else "" if state.get("month", {}).get("lost", {}).get(place) == there else there
 
 
 APPROVED = """query($owner: String!, $name: String!, $number: Int!) { rateLimit { remaining } repository(owner: $owner, name: $name) { issue(number: $number) { createdAt lastEditedAt

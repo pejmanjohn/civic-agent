@@ -5,8 +5,8 @@
   "records": [
     "taxes"
   ],
-  "covers": "The total sales tax in 1,292 cities and villages and all 102 counties, since August 2026 and from January 2027. A county's rate is for places outside its cities.",
-  "leaves_out": "Extra tax at some addresses, such as inside business districts, which can add 1 point: in 174 places the rate here is for the other addresses. New Milford, which isn't on the list. Groceries, medicine, cars and cannabis, which have other rates.",
+  "covers": "The total sales tax in 1,294 cities and villages and all 102 counties, since August 2026 and from January 2027. A city in two counties with two rates has one for each part. A county's rate is for places outside its cities.",
+  "leaves_out": "Extra tax at some addresses, such as inside business districts, which can add 1 point: in 193 places the rate here is for the other addresses. The part of Columbia in St. Clair County, which has no rate in the list. Groceries, medicine, cars and cannabis, which have other rates.",
   "headline": {
     "asks": "What is the sales tax in Springfield?",
     "answers": "10.25%, state and local together, in the last three months of 2026."

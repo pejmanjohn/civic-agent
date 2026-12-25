@@ -72,7 +72,9 @@ Fill in `proof.json`: the document, its fingerprint (`./civic fingerprint <file>
 ./civic check --online <place>/<record>
 ```
 
-Fix what it finds in your folder. If totals don't match and the document doesn't explain why, stop and say so. That is a finding, not a failure. One bad year doesn't stop the good ones: leave it out, and say so in `leaves_out`.
+It says how many of your numbers it compared with the document, and names the others. Point a check at each of those, so that the record can say "all". Fix what it finds in your folder. If totals don't match and the document doesn't explain why, stop and say so. That is a finding, not a failure. One bad year doesn't stop the good ones: leave it out, and say so in `leaves_out`.
+
+**Let a program count, and write it yourself.** `./civic words <place>/<record>` counts what the headline and `leaves_out` have to say, and puts a "!" before what a neighbor gets wrong without it. Write both the way you'd tell a neighbor, with its numbers. Run it again until it has nothing to fix.
 
 **Then see if it makes sense.** An official file can be wrong. Look at the year before, the file's other columns, and anything `check` calls worth a look. docs/format.md says what to do.
 

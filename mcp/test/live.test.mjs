@@ -39,7 +39,7 @@ const written = {
   ],
   pages_proven: [print("or/spray", "https://spray-budget.example.org/2027"), "no print"],
   websites_lost: ["or/adrian"],
-  websites_held: ["md/aberdeen", "mn/ada", 7],
+  websites_held: ["md/friendsville", "mn/aastad-township", 7],
   websites: [
     { place: "id/riggins", print: print("id/riggins", "www.riggins-is-mine.org"), website: "", at: "2026-12-24T18:00:00Z" },
     { place: "or/mitchell", print: print("or/mitchell", "mitchell.example"), website: "https://www.mitchelloregon.us/", at: "2026-12-24T18:00:00Z" },
@@ -182,18 +182,18 @@ test("what a program said of a website reaches the page, and the name of one it 
   db.prepare("INSERT INTO links VALUES('id/riggins','website','https://www.riggins-is-mine.org/','2026-12-24',0)").run();
   assert.equal((await send({ place: "id/riggins", record: "website", link: "https://www.riggins-is-mine.org/" }, "10.9.1.1")).why, "opened");
   assert.equal((await given("id/riggins"))[0].state, "unsure");
-  // Mn/ada had a website that the owner holds back since. A page that only it spoke for waits again, and the page of the place says so. One on a .gov doesn't.
-  for (const [record, link] of [["budget", "https://www.not-really-ada.org/budget"], ["audits", "https://www.not-really-ada.org/audits"], ["audits", "https://www.osa.mn.gov/ada"]]) {
-    db.prepare("INSERT INTO links VALUES('mn/ada',?,?,'2026-12-25',0)").run(record, link);
-    db.prepare("INSERT OR IGNORE INTO given VALUES('mn/ada',?,60000,'')").run(record);
+  // Aastad had a website that the owner holds back since. A page that only it spoke for waits again, and the page of the place says so. One on a .gov doesn't.
+  for (const [record, link] of [["budget", "https://www.not-really-aastad.org/budget"], ["audits", "https://www.not-really-aastad.org/audits"], ["audits", "https://www.osa.mn.gov/aastad"]]) {
+    db.prepare("INSERT INTO links VALUES('mn/aastad-township',?,?,'2026-12-25',0)").run(record, link);
+    db.prepare("INSERT OR IGNORE INTO given VALUES('mn/aastad-township',?,60000,'')").run(record);
   }
-  assert.deepEqual((await given("mn/ada")).map((g) => [g.record, g.needs]).sort(), [["audits", undefined], ["budget", "website"]]);
-  assert.equal((await send({ place: "mn/ada", record: "budget", link: "https://www.not-really-ada.org/budget" }, "10.9.1.25")).needs, "website");
-  assert.equal(db.prepare("SELECT gone FROM links WHERE place='mn/ada' AND record='budget'").get().gone, 2);
+  assert.deepEqual((await given("mn/aastad-township")).map((g) => [g.record, g.needs]).sort(), [["audits", undefined], ["budget", "website"]]);
+  assert.equal((await send({ place: "mn/aastad-township", record: "budget", link: "https://www.not-really-aastad.org/budget" }, "10.9.1.25")).needs, "website");
+  assert.equal(db.prepare("SELECT gone FROM links WHERE place='mn/aastad-township' AND record='budget'").get().gone, 2);
   // The owner's word wins over the federal list, too.
-  const held = await send({ place: "md/aberdeen", record: "website", link: "https://www.aberdeenmd.gov/" }, "10.9.1.7");
+  const held = await send({ place: "md/friendsville", record: "website", link: "https://www.friendsvillemd.gov/" }, "10.9.1.7");
   assert.deepEqual([held.ok, held.settled], [true, undefined]);
-  assert.equal((await given("md/aberdeen"))[0].state, "waiting");
+  assert.equal((await given("md/friendsville"))[0].state, "waiting");
   // With the county's page that links to it, the same address is a new question.
   assert.equal((await send({ place: "id/riggins", record: "website", link: "https://www.riggins-is-mine.org/", on: "https://www.idaho.gov/cities" }, "10.9.1.5")).ok, true);
   assert.equal((await given("id/riggins"))[0].state, "waiting");

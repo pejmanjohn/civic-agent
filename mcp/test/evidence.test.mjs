@@ -57,6 +57,8 @@ test("what went wrong once", async () => {
     ["property tax Central High Oklahoma", "ok/central-high"],
     ["Kings Park West, VA trash pickup", "va/fairfax-county"],
     ["police in charleston west va", "wv/charleston"],
+    ["county of Jefferson CO parking ticket", "co/jefferson-county"],
+    ["when is trash day in county of lincoln co", "co/lincoln-county"],
     ["is the pool in Parker School, Montana open yet", "mt/hill-county"],
     ["trash day in Why, AZ", "az/pima-county"],
     ["how many people live in the villages", "fl/sumter-county"],
@@ -83,6 +85,9 @@ test("what went wrong once", async () => {
     ["East Providence trash pickup", "ri/east-providence"],
     ["buffalo grove parking ticket", "il/buffalo-grove"],
     ["denver city council", "co/denver"],
+    ["why does pueblo d60 only go 4 days a week and are kids behind in reading", "co/schools/pueblo-city"],
+    ["wichita usd 259 teachers", "ks/schools/wichita"],
+    ["route 60 in pueblo", "co/pueblo"],
     ["trash day in Town of Green Bay", "wi/green-bay-town"],
   ])
     assert.equal(await at(q), id, q);

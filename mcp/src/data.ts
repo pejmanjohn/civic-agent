@@ -11,7 +11,29 @@ export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Databas
   CONNECTOR_ADDRESSES: RateLimit;
   EVERYBODY: RateLimit;
   BUREAU: string;
+  /** Places whose website somebody else has by now, so that nothing names it. Without this list nothing names any website. */
+  lost: () => Promise<{ has(id: string): boolean }>;
 };
+/** Read as a browser reads it, so that nothing before or after the host can look like one. */
+function onGovernmentSite(url: string) {
+  if (!URL.canParse(url)) return false;
+  const { protocol, username, password, hostname } = new URL(url);
+  return /^https?:$/.test(protocol) && !username && !password && /(?:^|\.)[a-z0-9-]+\.gov$/.test(hostname);
+}
+/** Whether a page can be named for these places. Nobody else can get a .gov address. When one of them has lost its website, every
+    other address could be the one that somebody else has now. */
+export async function stillTheirs(env: Databases, url: string, ...ids: string[]): Promise<boolean> {
+  if (onGovernmentSite(url)) return true;
+  const lost = await env.lost();
+  return !ids.some((id) => id && lost.has(id));
+}
+/** The place with no website, when somebody else has its address by now. */
+export async function withoutLost<P extends { id: string; website: string }>(
+  env: Databases,
+  place: P,
+): Promise<P> {
+  return place.website && (await env.lost()).has(place.id) ? { ...place, website: "" } : place;
+}
 
 export function database(env: Databases, id: string, analysis = false) {
   const code = id.split("/")[0];

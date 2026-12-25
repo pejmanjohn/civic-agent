@@ -5,6 +5,7 @@ import { aboutCongress } from "./congress.ts";
 import { askCouncil, bySeat, council, councilRecord, decisionOf, short, type CouncilAnswer } from "./council.ts";
 import type { Databases } from "./data.ts";
 import { immediate } from "./questions.ts";
+import { nothing } from "./steady.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
 import { closed } from "../../site/src/country/words.ts";
 
@@ -48,7 +49,10 @@ export function voted(d: Decision) {
 }
 /** Where a vote is from when the city's own list of votes doesn't say it, or says another count. The link leads to that list. */
 const sources = (d: Decision) =>
-  (d.result.match(/[^.]*(?:clerk.s notes|list of votes)[^.]*\./g) ?? []).map((s) => s.trim()).join(" ");
+  (d.result.match(/[^.]*(?:clerk.s notes|list of votes)[^.]*\./g) ?? [])
+    .map((s) => s.trim())
+    .join(" ")
+    .replace(/^This vote is from (the clerk.s notes\. The city.s) list of votes says/, "From $1 own list says");
 const WORD = /^(?:Passed|Failed|Put off|Turned down|Confirmed)$/;
 
 /** One vote: what it was on, how it went, and who was against. With `first`, the question didn't say which vote, so the answer begins with that. */
@@ -248,10 +252,10 @@ const dbOf = (env: Databases, id: string): D1Database | undefined => env[`DB_${i
 const COMMON = new Set("city town county council board commission vote votes voted about that this with from what when".split(" "));
 export async function inCouncil(env: Databases, q: string, at?: string, today?: string): Promise<Answer | undefined> {
   if (immediate(q) || (aboutCongress(q) && !councilRecord(q) && !bySeat(q))) return;
-  let c = await askCouncil(env, q, today).catch(() => undefined);
+  let c = await askCouncil(env, q, today).catch(nothing);
   if (!c && at && councilRecord(q)) {
     const b = await open(env, at);
-    c = b && (await council(dbOf(env, at), b.place, q, today).catch(() => undefined));
+    c = b && (await council(dbOf(env, at), b.place, q, today).catch(nothing));
   }
   if (!c) return;
   const b = await open(env, c.place.id);

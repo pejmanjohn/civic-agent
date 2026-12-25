@@ -11,7 +11,7 @@ const phone = matchMedia('(max-width: 960px)'), calm = matchMedia('(prefers-redu
 
 /* ---------- the answer on the sheet ---------- */
 const seen = new Set<string>();
-let turn = 0, /** The place of the last answer that somebody asked for. */ about: { id: string; name: string } | undefined;
+let turn = 0, /** The place of the last answer that somebody asked for. */ about: { id: string; name: string } | undefined, /** Its address. */ last: string | undefined;
 const opening = sheet.parentElement!, head = document.querySelector<HTMLElement>('#first')!, was0 = { sheet: sheet.innerHTML, head: head.textContent!, hint: hint.textContent! };
 /** The page as it opened. */
 function begin() {
@@ -67,14 +67,18 @@ function look() {
   else if (top < 0 || bottom > innerHeight + 160) box.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
   sheet.querySelector<HTMLElement>('.ans-q')?.focus({ preventScroll: true });
 }
+/** A number to call stays on the screen until somebody clearly asks something else. */
+let helped: Answer | undefined;
 /** An answer somebody asked for. Its address goes in the bar, so that it can be passed on and gone back from. */
 function show(a: Answer, keep = true) {
+  helped = a.help ? a : undefined;
   input.value = '';
   hint.textContent = 'Ask something else';
   turn++;
   put(a);
   look();
   about = a.place ?? about;
+  last = [a.link, a.near?.link].find((l) => l?.includes('/ask/')) ?? last;
   if (a.place) mark(a.place.id);
   if (a.place) fill(`${a.place.name}${a.place.id.includes('/') ? `, ${a.place.state}` : ''}`);
   if (keep && a.link?.includes('/ask/')) { history.pushState({ asked: a.link }, '', a.link); document.title = `${a.question} | civic.sh`; }
@@ -100,7 +104,7 @@ const line = document.querySelector('#prompt')!, was = line.textContent!;
 function fill(name: string) { line.textContent = was.replace('my town', name || 'my town'); }
 const idle = go.textContent!;
 const asking = askbox(input, {
-  place: () => about, which, where,
+  place: () => about, last: () => last, helped: () => helped, which, where,
   open: (link) => { open(link); }, show,
   /* The words stay in the box, and the button says what is going on. */
   busy: (on) => { sheet.classList.toggle('slow', on); go.textContent = on ? 'Looking' : idle; if (on) go.setAttribute('aria-busy', 'true'); else go.removeAttribute('aria-busy'); },

@@ -183,13 +183,14 @@ def document(metric, year):
 SHARES = {"employees": "Employees", "payroll": "March payroll"}
 
 
-def measure(label, definition, unit="people"):
+def measure(label, definition, unit="people", **more):
     return dict(
         record="spending" if unit == "usd" else "services",
         label=label,
         definition=definition,
         unit=unit,
         basis={"usd": "filed_actual", "percent": "context"}.get(unit, "count"),
+        **more,
     )
 
 
@@ -199,7 +200,7 @@ SOURCE = dict(
     url="https://www.census.gov/programs-surveys/apes/data.html",
     records=["services", "spending"],
     covers="Employees and pay for March 2015, 2017, 2022 and 2025. The pay period includes March 12. Two jobs can count twice. Census checks statewide figures. It gives no local error range and has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
-    leaves_out="Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated means Census filled in more than half. Contractors and unpaid volunteers stay out.",
+    leaves_out="Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated means Census filled in more than half. Contractors and unpaid volunteers stay out. So does pay where one person works, and the pay beside it that would give it away.",
     beside="See spending-governments for a year's spending and services-schools for school staffing. These March counts cover the whole government.",
     retrieved="2026-12-24",
     updates="Every year, usually the following year.",
@@ -225,6 +226,7 @@ SOURCE = dict(
             "March payroll",
             "Gross pay for 31 days, before deductions. Excludes employer benefits. Hours and pay vary by month. Do not multiply by 12 to get annual pay. Parts can differ from the total by rounding.",
             "usd",
+            paid_to="employees",
         ),
         "estimated_share": measure(
             "Share Census estimated",
@@ -429,6 +431,23 @@ def receipts(proof, ids):
         )
 
 
+def without_the_pay_of_one(path):
+    """A state's table as it can be downloaded. The rule is the one that every reader of it uses."""
+    sys.path.insert(0, str(HERE.parents[2]))
+    from engine import source
+
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    while hidden := source.pay_of_one(rows, SOURCE["measures"]):
+        rows = [r for r in rows if tuple(r[k] for k in source.KEY) not in hidden]
+    raw = io.BytesIO()
+    with gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0, compresslevel=9) as gz, io.TextIOWrapper(gz, encoding="utf-8", newline="") as text:
+        out = csv.DictWriter(text, HEADER, lineterminator="\n")
+        out.writeheader()
+        out.writerows(rows)
+    return raw.getvalue()
+
+
 def verify_and_package(proof, folder, writers):
     expect = {}
     for check in proof["checks"] + proof["totals"]:
@@ -455,7 +474,7 @@ def verify_and_package(proof, folder, writers):
     with zipfile.ZipFile(path, "w") as z:
         for state in sorted(writers):
             filename = state + ".csv.gz"
-            z.writestr(zipfile.ZipInfo("figures/" + filename), (folder / filename).read_bytes())
+            z.writestr(zipfile.ZipInfo("figures/" + filename), without_the_pay_of_one(folder / filename))
     SOURCE["files"] = dict(
         name=path.name, size=path.stat().st_size, url="", sha256=hashlib.sha256(path.read_bytes()).hexdigest()
     )

@@ -2682,7 +2682,7 @@ nj/west-orange-township,rate,Town: open space,tax_year,2025,0.006,final,,essex-2
 nj/west-orange-township,rate,Town: library,tax_year,2025,0.028,final,,essex-2025
 nj/west-orange-township,levy,,tax_year,2025,262634498.01,final,,essex-2025
 nj/essex-county,county_billed,,tax_year,2025,2995159997.89,final,,essex-2025
-nj/essex-county,county_levy,County tax,tax_year,2025,460435003.65,final,,essex-2025
+nj/essex-county,county_levy,County tax,tax_year,2025,430435003.65,final,,essex-2025
 nj/essex-county,county_levy,County library tax,tax_year,2025,0.00,final,,essex-2025
 nj/essex-county,county_levy,County health service tax,tax_year,2025,0.00,final,,essex-2025
 nj/essex-county,county_levy,County open space tax,tax_year,2025,20530927.63,final,,essex-2025
@@ -3124,7 +3124,7 @@ nj/west-new-york,rate,Town: open space,tax_year,2025,0.000,final,,hudson-2025
 nj/west-new-york,rate,Town: library,tax_year,2025,0.161,final,,hudson-2025
 nj/west-new-york,levy,,tax_year,2025,82721708.06,final,,hudson-2025
 nj/hudson-county,county_billed,,tax_year,2025,2328421273.67,final,,hudson-2025
-nj/hudson-county,county_levy,County tax,tax_year,2025,453180876.11,final,,hudson-2025
+nj/hudson-county,county_levy,County tax,tax_year,2025,450180876.11,final,,hudson-2025
 nj/hudson-county,county_levy,County library tax,tax_year,2025,0.00,final,,hudson-2025
 nj/hudson-county,county_levy,County health service tax,tax_year,2025,0.00,final,,hudson-2025
 nj/hudson-county,county_levy,County open space tax,tax_year,2025,13567744.59,final,,hudson-2025
@@ -6342,7 +6342,7 @@ nj/wantage-township,rate,Town: open space,tax_year,2025,0.005,final,,sussex-2025
 nj/wantage-township,rate,Town: library,tax_year,2025,0.000,final,,sussex-2025
 nj/wantage-township,levy,,tax_year,2025,37006696.34,final,,sussex-2025
 nj/sussex-county,county_billed,,tax_year,2025,605409000.20,final,,sussex-2025
-nj/sussex-county,county_levy,County tax,tax_year,2025,103907650.00,final,,sussex-2025
+nj/sussex-county,county_levy,County tax,tax_year,2025,103907450.00,final,,sussex-2025
 nj/sussex-county,county_levy,County library tax,tax_year,2025,6903272.00,final,,sussex-2025
 nj/sussex-county,county_levy,County open space tax,tax_year,2025,395000.00,final,,sussex-2025
 nj/berkeley-heights-township,rate,,tax_year,2025,4.401,final,,union-2025
@@ -12304,7 +12304,7 @@ nj/wantage-township,rate,Town: open space,tax_year,2026,0.005,final,,sussex-2026
 nj/wantage-township,rate,Town: library,tax_year,2026,0.000,final,,sussex-2026
 nj/wantage-township,levy,,tax_year,2026,39183440.84,final,,sussex-2026
 nj/sussex-county,county_billed,,tax_year,2026,636008033.24,final,,sussex-2026
-nj/sussex-county,county_levy,County tax,tax_year,2026,108695401.00,final,,sussex-2026
+nj/sussex-county,county_levy,County tax,tax_year,2026,108695201.00,final,,sussex-2026
 nj/sussex-county,county_levy,County library tax,tax_year,2026,7290693.00,final,,sussex-2026
 nj/sussex-county,county_levy,County health service tax,tax_year,2026,0.00,final,,sussex-2026
 nj/sussex-county,county_levy,County open space tax,tax_year,2026,197500.00,final,,sussex-2026

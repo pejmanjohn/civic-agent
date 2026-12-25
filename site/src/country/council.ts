@@ -44,7 +44,7 @@ const COUNT = /^([^.]+?), (\d+) to (\d+)\./, NAMES = /\b(?:No|Abstained|Recused|
 export function decision(e: Record<string, string>, votes: Map<string, Record<string, string>[]>): Decision {
   const [whole, what, yes, no] = COUNT.exec(e.text) ?? [], tail = whole ? e.text.slice(whole.length) : '', names = tail.search(NAMES), over = /More voted yes, .+$/.exec(tail)?.[0] ?? '';
   return {
-    id: e.id, at: `meeting-${/^meeting (\d+)/.exec(e.where)?.[1] ?? ''}`, date: e.date, title: curl(closed(e.title)), url: web(e.url), text: curl(e.text), what: what ?? e.text, count: whole ? [Number(yes), Number(no)] : undefined, more: `${(names < 0 ? tail : tail.slice(0, names)).replace(over, '').trim()} ${over}`.trim(),
+    id: e.id, at: `meeting-${/^meeting (\d+)/.exec(e.where)?.[1] ?? ''}`, date: e.date, title: curl(closed(e.title)), url: web(e.url), text: curl(e.text), what: what ?? e.text, count: whole ? [Number(yes), Number(no)] : undefined, more: curl(`${(names < 0 ? tail : tail.slice(0, names)).replace(over, '').trim()} ${over}`.trim()),
     votes: (votes.get(e.id) ?? []).filter((v) => (SIDES as string[]).includes(v.vote)).map((v) => ({ member: v.member, name: curl(v.name), side: v.vote as Side })),
   };
 }

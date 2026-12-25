@@ -359,5 +359,124 @@
   "period": "FY2024",
   "kind": "as_filed",
   "note": "The state's file shows zero. It shows $276 million the year before and $56,900,029 the year after. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/balmorhea",
+  "measure": "income",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "The state's file shows $2,890,513, and $10,410,458 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/cotulla",
+  "measure": "running",
+  "period": "FY2014",
+  "kind": "as_filed",
+  "note": "The state's file shows $43,858,284, and $14,212,813 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/fort-stockton",
+  "measure": "income",
+  "period": "FY2024",
+  "kind": "moved",
+  "note": "The state's file shows $121,013,287, and $32,465,534 the year before. The federal count has 2,310 students in the fall of 2020 and 11,710 in 2025."
+ },
+ {
+  "place": "tx/schools/fort-stockton",
+  "measure": "running",
+  "period": "FY2024",
+  "kind": "moved",
+  "note": "The state's file shows $113,243,188, and $31,720,455 the year before. The federal count has 2,310 students in the fall of 2020 and 11,710 in 2025."
+ },
+ {
+  "place": "tx/schools/karnes-city",
+  "measure": "income",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "The state's file shows $54,220,898, and $14,617,056 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/mcmullen-county",
+  "measure": "income",
+  "period": "FY2013",
+  "kind": "as_filed",
+  "note": "The state's file shows $14,334,228, and $4,392,110 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/mcmullen-county",
+  "measure": "income",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows $8,563,567, and $27,853,306 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/mcmullen-county",
+  "measure": "income",
+  "period": "FY2017",
+  "kind": "as_filed",
+  "note": "The state's file shows $20,688,719, and $6,682,233 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/mcmullen-county",
+  "measure": "income",
+  "period": "FY2018",
+  "kind": "as_filed",
+  "note": "The state's file shows $6,801,555, and $20,688,719 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/mcmullen-county",
+  "measure": "running",
+  "period": "FY2013",
+  "kind": "as_filed",
+  "note": "The state's file shows $11,179,028, and $3,321,716 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/mcmullen-county",
+  "measure": "running",
+  "period": "FY2018",
+  "kind": "as_filed",
+  "note": "The state's file shows $4,957,158, and $19,460,356 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/midway-independent-school-district-clay-county",
+  "measure": "income",
+  "period": "FY2017",
+  "kind": "as_filed",
+  "note": "The state's file shows $4,586,390, and $1,370,002 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/pecos-barstow-toyah",
+  "measure": "income",
+  "period": "FY2019",
+  "kind": "as_filed",
+  "note": "The state's file shows $91,144,006, and $29,689,675 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/port-aransas",
+  "measure": "running",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows $6,123,258, and $18,912,921 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/rankin",
+  "measure": "running",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "The state's file shows $23,856,448, and $7,263,130 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/roscoe-collegiate",
+  "measure": "income",
+  "period": "FY2022",
+  "kind": "moved",
+  "note": "The state's file shows $57,069,744, and $17,494,876 the year before. The federal count has 681 students in the fall of 2020 and 14,906 in 2025."
+ },
+ {
+  "place": "tx/schools/roscoe-collegiate",
+  "measure": "running",
+  "period": "FY2022",
+  "kind": "moved",
+  "note": "The state's file shows $52,261,903, and $14,777,898 the year before. The federal count has 681 students in the fall of 2020 and 14,906 in 2025."
  }
 ]

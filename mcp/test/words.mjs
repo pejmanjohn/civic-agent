@@ -25,6 +25,7 @@ const wrong = [];
 let asked = 0;
 let pairs = 0;
 let records = 0;
+let dollars = 0;
 for (const { id } of results.filter((_, i) => i % parts === part - 1)) {
   const b = await open(env, id, "*");
   for (const topic of topics.filter((t) => t.over)) {
@@ -41,6 +42,16 @@ for (const { id } of results.filter((_, i) => i % parts === part - 1)) {
     if (down.test(word) && /\bmore\b/.test(t.say)) off("down, and the sentence says more");
     if ((up.test(word) || down.test(word)) && /as many as/.test(t.say))
       off("as many as before, and a direction");
+    // "3% less. It was $184 million, and $173 million before" made readers think that somebody fools them.
+    const amounts = /That is \$([\d.,]+)( \w+)?, from \$([\d.,]+)( \w+)? in the same dollars/.exec(
+      t.line ?? "",
+    );
+    if (amounts) {
+      const size = (n, unit) => plain(n) * ({ " million": 1e6, " billion": 1e9 }[unit] ?? 1);
+      const [now, then] = [size(amounts[1], amounts[2]), size(amounts[3], amounts[4])];
+      dollars++;
+      if (/\bmore\b/.test(t.say) ? now < then : now > then) off("the amounts go the other way");
+    }
     // It names every year that it is the lowest of, and it is.
     const [, end, many] = record.exec(word) ?? [];
     if (end) {
@@ -79,6 +90,8 @@ console.log(
   "with two counts,",
   records,
   "lowest or highest,",
+  dollars,
+  "in the same dollars,",
   wrong.length,
   "wrong",
   JSON.stringify(words),

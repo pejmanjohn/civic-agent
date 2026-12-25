@@ -1,6 +1,8 @@
 """Rebuild with python3 -I extract.py [cache-directory]."""
 import csv
+import gzip
 import io
+import statistics
 import sys
 import zipfile
 from pathlib import Path
@@ -17,7 +19,7 @@ measures = {
     "current": ("Day-to-day spending per student", "Operating costs divided by fall enrollment. Leaves out construction, equipment and debt payments. A few students can make this amount unusually high."),
     "instruction": ("Teaching costs per student", "Classroom instruction divided by fall enrollment. Includes pay, benefits and supplies. Part of day-to-day spending."),
     "construction": ("School construction spending", "Construction and major improvements during the year. This can change sharply when a project starts or ends."),
-    "debt": ("School debt at year end", "Debt still owed at the end of the school system's financial year. For a state it is long-term and short-term debt. For one district it is only long-term debt, because the Census Bureau's district table leaves short-term notes out."),
+    "debt": ("School debt at year end", "Long-term and short-term debt still owed at the end of the school system's financial year. Many town schools have none of their own, because the town or the state borrows for them."),
     "pr_current": ("Day-to-day spending per student", "Puerto Rico's current spending from the national state survey divided by fall enrollment. Its accounting differs from the Census state tables."),
     "pr_instruction": ("Teaching costs per student", "Puerto Rico's instructional expenses from the national state survey divided by fall enrollment."),
     "pr_facilities": ("School buildings and land", "Puerto Rico's spending on facilities and land, excluding equipment. This includes more than construction."),
@@ -36,6 +38,12 @@ figures, checks, totals = [], [], []
 # The Bureau can keep an old district's number for the new one it merged into, and what the old one did isn't the new one's.
 with (Path(__file__).resolve().parents[3] / "registry/evidence/district-starts.tsv").open(encoding="utf-8", newline="") as f:
     started = {r["place"]: r["started"] for r in csv.DictReader(f, delimiter="\t")}
+# The Bureau's table of 2024 says that the last six Texas districts of the alphabet paid back nearly all their bonds that year. For
+# Ysleta that is $849 million, more than it spent in all. The state's list, tx/taxes-debt, still has the bonds one by one.
+NOT_PAID_BACK = {"tx/schools/" + name for name in "wylie-independent-school-district-taylor-county yoakum ysleta zapata-county zavalla zephyr".split()}
+# The Bureau's notes say that the debt of Connecticut's town schools isn't available, and that Hawaii's state government borrows for its
+# schools and doesn't report it. Its files have a 0 there.
+NOT_REPORTED = {"ct", "hi"}
 latest = list(districts())
 census_systems = {t for _, _, t in latest}
 
@@ -50,7 +58,7 @@ def filled_in(key, items, marks):
 
 def add(place, category, key, amount, doc, status="final", share=0):
     """`share` is the percent the publisher filled in. A number is only called estimated when that is more than half."""
-    if place in started and through(place) < started[place]:
+    if place in started and through(place) < started[place] or key == "debt" and year == 24 and place in NOT_PAID_BACK:
         return
     if share > 50:
         status = "estimated"
@@ -64,11 +72,28 @@ def through(place):
     return "" if place == "us" else f"20{year}-{end}"
 
 
+def adds_up(row):
+    """Do federal, state and local money make the total? In thousands of dollars, each rounded."""
+    total, *parts = (float(row.get(c) or 0) if row.get(c) != "(X)" else 0 for c in "CDEF")
+    return abs(total - sum(parts)) <= 5
+
+
+def owed(place, long_term, items, marks):
+    """Long-term debt as the Bureau's table prints it, and the short-term notes that only its longer file has. None where a 0 stands for a
+    number that nobody reported."""
+    dollars = 1000 if year == 24 else 1
+    notes = int(items["_66V"]) * dollars
+    if notes < 0 or not float(long_term) and (place[:2] in NOT_REPORTED or not notes and marks.get("FL_41F") == "I"):
+        return None
+    return int(float(long_term) * 1000) + notes
+
+
 def state_totals():
     doc = f"sum{year}"
     if year == 24:
         path = file(doc, CENSUS + "elsec24_sumtables.xlsx")
         tabs = [dict(sheet(path, n)) for n in (2, 9, 10)]
+        local = {row.get("A", "").strip(" ."): (i, row.get("C")) for i, row in sheet(path, 5)}
     else:
         suffix = "sumtables" if year == 19 else "sttables"
         path = file(doc, base + f"elsec{year}_{suffix}.xls")
@@ -85,8 +110,18 @@ def state_totals():
                 continue
             place = STATES[name]
             count += 1
+            other = None
+            if title == "1" and not adds_up(row):
+                # Nebraska, 2024: Table 1 has $1.2 billion of local money and Table 4 has $3.4 billion. Only Table 4's fits the total in both.
+                other = local[name] if year == 24 else None
+                if not other or not adds_up({**row, "F": other[1]}):
+                    raise SystemExit(f"{name}, {period}: federal, state and local money don't make the total")
             for key, col in keys.items():
-                if place == "dc" and key == "state" and row.get(col) in (None, "(X)"):
+                if place == "dc" and key == "state" and row.get(col) in (None, "(X)") or key == "debt" and place == "hi":
+                    continue
+                if other and key == "local":
+                    add(place, "", key, int(other[1]) * 1000, doc)
+                    checks.append(dict(place=place, measure=key, category="", period=period, doc=doc, sheet="4", cell=f"C{other[0]}", as_printed=other[1], times=1000))
                     continue
                 value = round(float(row[col]), 2)
                 scale = 1 if title == "8" else 1000
@@ -181,7 +216,7 @@ def other_schools():
                 checks.append(dict(place=target[0], measure="federal", category="", period=period,
                                    doc="sdf24", row=r["LEAID"], column="TFEDREV", as_printed=r["TFEDREV"]))
             values["construction"] = int(r["F12"])
-            if min(int(r["_41F"]), int(r["_66V"])) >= 0:
+            if min(int(r["_41F"]), int(r["_66V"])) >= 0 and (int(r["_41F"]) or target[0][:2] not in NOT_REPORTED and r["FL_41F"] not in ("M", "I")):
                 values["debt"] = int(r["_41F"]) + int(r["_66V"])
             if int(r["V33"]) > 0:
                 for key, col in (("current", "TCURELSC"), ("instruction", "TCURINST")):
@@ -190,6 +225,83 @@ def other_schools():
             for key, value in values.items():
                 if value >= 0:
                     add(*target, key, value, f"sdf{year}", "provisional", filled_in(key, r, r))
+
+
+def surveys():
+    """{(place, system): {year: (students, kind of system)}} from the federal district survey. Kind 05 is a vocational or special system, and
+    06 runs no school."""
+    held = {}
+    for year in (14, 19, 24):
+        if year == 24:
+            data = (CACHE / "sdf24").open(encoding="latin1")
+        else:
+            z = zipfile.ZipFile(CACHE / f"sdf{year}")
+            data = io.TextIOWrapper(z.open(z.namelist()[0]), encoding="latin1")
+        with data:
+            for r in csv.DictReader(data, delimiter="\t"):
+                if r["LEAID"] in PLACES:
+                    held.setdefault(PLACES[r["LEAID"]], {})[year] = int(r["V33"] or 0), r["SCHLEV"]
+    return held
+
+
+def enrolled():
+    """{(place, system): {fall of the year: students}} from us/services-schools, the count between the surveys."""
+    held = {}
+    for path in sorted((Path(__file__).resolve().parents[1] / "services-schools/figures").glob("*.csv.gz")):
+        with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["measure"] == "students":
+                    held.setdefault((r["place"], r["category"]), {})[r["period"]] = float(r["value"])
+    return held
+
+
+# The federal counts before and after each survey, and the survey's own years beside it.
+AROUND = {14: ((), ()), 19: (("2015-16", "2020-21"), (14, 24)), 24: (("2020-21", "2025-26"), (19,))}
+FAR, NEAR = 1.5, 1.35
+
+
+def no_divisor(state, year, students, kind, others, between, times=1) -> str:
+    """Why an amount for each student would mislead, or nothing. `others` are the survey's own years, `between` the counts around it, and
+    `times` is the amount beside the middle of the state's other systems.
+
+    Mitchell, Indiana has 650 students in 2023-24, after 1,499 and before 1,432. A district that grows is between the two. One whose survey
+    has as many in the year beside it counts others on purpose: Piner-Olivet in California has its charter schools in it, and their money."""
+    # In Massachusetts and Delaware the vocational systems are whole high schools, with students of their own. New Jersey has both: whole
+    # high schools near the state's middle, and special systems at three to fifteen times as much.
+    if kind == "05" and state not in ("ma", "de") and (state != "nj" or times > 2):
+        return "shares its students"
+    if kind == "06":
+        return "runs no school"
+    around, beside = AROUND[year]
+    counts = [between.get(period, 0) for period in around]
+    if not counts or min(counts) <= 0 or students <= 0 or min(counts) / FAR < students < max(counts) * FAR:
+        return ""
+    if any(others.get(y, 0) > 0 and 1 / NEAR <= students / others[y] <= NEAR for y in beside):
+        return ""
+    return "the count fits no year"
+
+
+def without_doubtful(figures):
+    """Leaves out what a school system spent on each student where that count isn't its own, or can't be right."""
+    held, between, gone = surveys(), enrolled(), {}
+    others = {}
+    for place, measure, category, _, period, value, *_ in figures:
+        kind = held.get((place, category), {}).get(int(period[-2:]), (0, ""))[1]
+        if measure == "current" and kind not in ("", "05", "06"):
+            others.setdefault((place[:2], period), []).append(float(value))
+    middle = {key: statistics.median(values) for key, values in others.items()}
+    for place, measure, category, _, period, value, *_ in figures:
+        year, known = int(period[-2:]), held.get((place, category), {})
+        if measure == "current" and year in known:
+            students, kind = known[year]
+            why = no_divisor(place[:2], year, students, kind, {y: n for y, (n, _) in known.items()}, between.get((place, category), {}),
+                             float(value) / middle[place[:2], period])
+            if why:
+                gone[place, category, period] = why
+    named = {"current": "Day-to-day spending per student", "instruction": "Teaching costs per student"}
+    left = [f for f in figures if not ((f[0], f[2], f[4]) in gone and f[1] in named or f[1] == "estimated_share" and f[2] in named.values() and (f[0], "", f[4]) in gone)]
+    print(len(figures) - len(left), "amounts for each student left out:", {why: sum(w == why for w in gone.values()) for why in set(gone.values())})
+    return left
 
 
 for year in (14, 19, 24):
@@ -209,9 +321,19 @@ for year in (14, 19, 24):
                 continue
             if value is None or value in ("X", "N", "M") or float(value) < 0:
                 continue
+            if key in ("federal", "state", "local") and not float(value) and "M" in evidence:      # Missing isn't zero.
+                continue
             scale = 1000 if key in ("federal", "state", "local", "debt") else 1
             doc = f"tab{year}"
             status = "final"
+            if key == "debt":
+                total = owed(place, value, items, codes)
+                if total is None:
+                    continue
+                if total != int(float(value) * 1000):
+                    doc = "schools24.xlsx" if year == 24 else f"sdf{year}"
+                add(place, category, key, total, doc, status, filled_in(key, items, codes))
+                continue
             if key == "construction":
                 doc = "schools24.xlsx" if year == 24 else f"sdf{year}"
                 status = "final" if year == 24 else "provisional"
@@ -228,10 +350,10 @@ save(dict(title="Public school revenue, spending and debt",
           records=["spending", "taxes"], updates="Yearly in spring", next="2027-05-31",
           beside="School accounts only. See us/spending-governments for all government services.",
           covers="School finances in 2013-14, 2018-19 and 2023-24. Census state tables and the federal district survey cover the states and DC. Puerto Rico comes from the National Public Education Financial Survey. Dollars do not account for inflation.",
-          leaves_out="No Puerto Rico debt balance or systems without matching IDs. Estimated means Census filled in more than half. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high.",
+          leaves_out="No Puerto Rico debt balance or systems without matching IDs. Estimated means Census filled in more than half. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high. No cost per student where the count of students fits none of the years beside it, where a system runs no school, or where it teaches other districts' students, such as career centers and California's county offices.",
           measures={key: dict(record="taxes" if key == "debt" else "spending", label=label,
                               unit="usd", basis="filed_actual", definition=text,
                               **({"same_as": "spending/per_student"} if key == "current" else {}))
                     for key, (label, text) in measures.items()} | {
                         "estimated_share": dict(record="spending", label="Share Census estimated", unit="percent", basis="context", definition=SHARE)}),
-     figures, totals, checks)
+     without_doubtful(figures), totals, checks)

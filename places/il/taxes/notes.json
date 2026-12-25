@@ -244,5 +244,13 @@
     "period": "2025",
     "kind": "as_filed",
     "note": "The state's table shows a rate of 8.7e-05 for 2024 and 4e-06 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/oak-lawn",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "other",
+    "note": "The state's own table has 1.343992. That adds a tax of $1,234 that only one small area pays, so we left it out."
   }
 ]

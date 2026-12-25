@@ -5,8 +5,8 @@
   "records": [
     "taxes"
   ],
-  "covers": "School property tax levy and rate for 675 districts, and for its part in each city or town. The state's tables labelled 2024, 2025 and 2026 are for the school years 2023-24, 2024-25 and 2025-26. Library levy is shown apart.",
-  "leaves_out": "New York City, which counts school taxes with city taxes. Three high school districts in Nassau County that have no row in the table: Sewanhaka, Bellmore-Merrick and Valley Stream. Rockland Central, a new district with no page here yet. Livingston Manor and Roscoe have no rows after 2024-25. State aid and your own bill.",
+  "covers": "School property tax rate for 676 districts, and the levy for 665 of them, also for each district's part in a city or town. The state's tables labelled 2024, 2025 and 2026 are for the school years 2023-24, 2024-25 and 2025-26. Library levy is shown apart.",
+  "leaves_out": "New York City, which counts school taxes with city taxes. The levies of 11 elementary districts in Nassau County, because the table adds the tax of the high school district there to theirs. Those three have no row: Sewanhaka, Bellmore-Merrick and Valley Stream. Livingston Manor and Roscoe after 2024-25, when they became Rockland Central. State aid and your own bill.",
   "updates": "Once a year",
   "retrieved": "2026-12-24",
   "license": "public record",
@@ -23,7 +23,7 @@
       "label": "School tax rate per $1,000 of full value",
       "unit": "usd_per_1000_av",
       "basis": "levy",
-      "definition": "Levy for each $1,000 of estimated market value, without the library levy. It is not the rate on a tax bill, which uses assessed value."
+      "definition": "Levy for each $1,000 of estimated market value, without the library levy. In 11 elementary districts in Nassau County the high school district's tax is in it, too. It is not the rate on a tax bill, which uses assessed value."
     },
     "library": {
       "record": "taxes",

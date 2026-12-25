@@ -14,7 +14,7 @@
   "measures": {
     "revenue_cash": {
       "record": "spending",
-      "label": "Revenue, cash accounts",
+      "label": "Money taken in, counted when it came in",
       "unit": "usd",
       "basis": "filed_actual",
       "definition": "Taken in by the city's main funds: taxes, state aid, fees and more. Not borrowing, transfers or city businesses like water and power. Cash books; don't compare with accrual.",
@@ -22,7 +22,7 @@
     },
     "revenue_accrual": {
       "record": "spending",
-      "label": "Revenue, accrual accounts",
+      "label": "Money taken in, counted when it was earned",
       "unit": "usd",
       "basis": "filed_actual",
       "definition": "Taken in by the city's main funds: taxes, state aid, fees and more. Not borrowing, transfers or city businesses like water and power. Accrual books; don't compare with cash.",
@@ -30,7 +30,7 @@
     },
     "spending_cash": {
       "record": "spending",
-      "label": "Spending, cash accounts",
+      "label": "Money spent, counted when it was paid",
       "unit": "usd",
       "basis": "filed_actual",
       "definition": "Spent by the city's main funds, with building and debt payments. Not transfers or city businesses like water and power. Cash books; don't compare with accrual.",
@@ -38,7 +38,7 @@
     },
     "spending_accrual": {
       "record": "spending",
-      "label": "Spending, accrual accounts",
+      "label": "Money spent, counted when it was owed",
       "unit": "usd",
       "basis": "filed_actual",
       "definition": "Spent by the city's main funds, with building and debt payments. Not transfers or city businesses like water and power. Accrual books; don't compare with cash.",

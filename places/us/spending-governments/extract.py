@@ -48,6 +48,14 @@ PURPOSE = {
 }
 
 
+# The Bureau's file of 2024 says that the last six Texas districts of the alphabet paid back nearly all their bonds that year. For
+# Ysleta that is $849 million, more than it spent in all. The state's list, tx/taxes-debt, still has the bonds one by one.
+NOT_PAID_BACK = {
+    "tx/schools/" + name
+    for name in "wylie-independent-school-district-taylor-county yoakum ysleta zapata-county zavalla zephyr".split()
+}
+
+
 def fetch(proof, key, rel):
     CACHE.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = CACHE / rel.split("/")[-1]
@@ -66,7 +74,8 @@ def fetch(proof, key, rel):
 
 
 def places():
-    result = {}
+    """{number in the Bureau's list: our id}, and the kind of each place whose years are judged."""
+    result, judged = {}, {}
     for path in sorted(REGISTRY.glob("??.csv")):
         with path.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
@@ -76,9 +85,11 @@ def places():
                 if pid in result:
                     raise ValueError(f"Duplicate Census ID {pid}")
                 result[pid] = r["id"]
+                if r["kind"] in ("city", "town", "county", "district"):
+                    judged[r["id"]] = r["kind"]
     if not result:
         raise ValueError(f"Missing registry at {REGISTRY}")
-    return result
+    return result, judged
 
 
 def starts():
@@ -86,6 +97,40 @@ def starts():
     merged into, and what the old one did isn't the new one's."""
     with (REGISTRY / "evidence" / "district-starts.tsv").open(encoding="utf-8", newline="") as f:
         return {r["place"]: r["started"] for r in csv.DictReader(f, delimiter="\t")}
+
+
+def summed(items):
+    """What one year of a place holds: services, dollars spent, taken in and borrowed, and whether the Bureau filled in most of the spending."""
+    spent = {k: v for k, v in items.items() if k[0] in "EFGIJLMQS" and k not in ("E27", "F27", "M27")}
+    size = sum(abs(v) for v, _ in spent.values())
+    return dict(
+        services=len({k[1:] if k[0] in "EFG" else k[0] for k, (v, _) in spent.items() if v}),
+        spent=sum(v for v, _ in spent.values()),
+        guessed=2 * sum(abs(v) for v, filled in spent.values() if filled) > size,
+        came=sum(v for k, (v, _) in items.items() if k[0] in "TABCDU"),
+        borrowed=sum(items[k][0] for k in ("24T", "29U") if k in items),
+    )
+
+
+def unfit(kind, state, years):
+    """{year: why} for the years of one place that can't be all it spent. registry/rulers.md has the numbers behind each limit: how often
+    a year is wrong beside the state's own count, and how often the same rule fires where the state itself hands in every number."""
+    # In New Jersey all 12 years that this throws out were wrong beside the state's budgets. Elsewhere so wide a rule throws out good years.
+    of_income, of_another = (0.6, 0.9) if state == "nj" or kind == "district" else (0.4, 0.5)
+    found = {}
+    for year, a in years.items():
+        rest = [b for y, b in years.items() if y != year and b["spent"] > 0]
+        if a["spent"] < 0 or a["came"] < 0:
+            found[year] = BELOW
+        if a["spent"] <= 0 or a["came"] < 0 or a["guessed"]:
+            continue
+        fewer = any(2 * a["services"] <= b["services"] and a["spent"] < 0.8 * b["spent"] for b in rest)
+        less = a["spent"] < of_income * a["came"] and any(a["spent"] < of_another * b["spent"] for b in rest)
+        if kind != "district" and (fewer or less):      # Half of its services missing says nothing about a district: many have two.
+            found[year] = PART
+        elif less or a["spent"] >= 3 * (a["came"] + a["borrowed"]):
+            found[year] = FAR_OFF
+    return found
 
 
 def save(file, data):
@@ -102,8 +147,14 @@ def add(parts, metric, category, value, estimated):
 
 
 def export():
-    ids, started = places(), starts()
+    (ids, judged), started = places(), starts()
     proof = dict(documents=[], totals=[], checks=[])
+    held = defaultdict(dict)
+    for year, records in editions(dict(documents=[])):
+        for pid, through, items in records:
+            if ids.get(pid) in judged and through and through >= started.get(ids[pid], ""):
+                held[ids[pid]][year] = summed(items)
+    not_whole = {place: found for place, years in held.items() if (found := unfit(judged[place], place[:2], years))}
     folder = CACHE / "figures"
     folder.mkdir(parents=True, exist_ok=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -113,7 +164,8 @@ def export():
         for year, records in editions(proof):
             counts = Counter()
             seen = set()
-            for pid, through, parts in records:
+            for pid, through, items in records:
+                parts = added(items, year)
                 if pid in seen:
                     raise ValueError((year, pid))
                 seen.add(pid)
@@ -140,10 +192,21 @@ def export():
                     writers[state] = csv.writer(text, lineterminator="\n")
                     writers[state].writerow(HEADER)
                 writer = writers[state]
+                why = not_whole.get(place, {}).get(year)
+                if why:
+                    counts[why] += 1
+                    for name, metric in ((why, "spending"), ("Taken in", "revenue")):
+                        value, total, imputed, flag = parts.get((metric, ""), (0, 0, 0, False))
+                        writer.writerow([place, "not_whole", name, PERIOD, prefix(year), value, "estimated" if imputed * 2 > total else "final", through, document(metric, year)])
+                        counts["rows"] += 1
+                    parts = {k: v for k, v in parts.items() if k[0] in ("debt", "borrowed")}
                 for (metric, cat), (value, total, imputed, flag) in sorted(parts.items()):
                     # Only when Census filled in more than half of it. The share says how much it filled in of the others.
                     status = "estimated" if flag and (not total or imputed * 2 > total) else "final"
                     doc = document(metric, year)
+                    if metric == "debt" and cat != "Short term" and year == 2024 and place in NOT_PAID_BACK:
+                        counts["debt that the state contradicts"] += 1
+                        continue
                     writer.writerow([place, metric, cat, PERIOD, prefix(year), value, status, through, doc])
                     counts["rows"] += 1
                     if metric == "debt" and not cat:
@@ -174,6 +237,7 @@ def export():
 
 
 PERIOD = "fiscal_year"
+PART, FAR_OFF, BELOW = "Spent, probably only a part", "Spent, far from what came in", "Spent, with a total below zero"
 
 
 def prefix(y):
@@ -203,7 +267,7 @@ SOURCE = dict(
     url="https://www.census.gov/data/datasets/2024/econ/local/public-use-datasets.html",
     records=["spending", "taxes"],
     covers="Finances for 2017, 2022 and the 2024 survey, before adjusting for inflation. FY2022 covers Seattle through December 2021 and its schools through August 2022. Census checks statewide figures. It has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
-    leaves_out="Census asks most small governments only in years ending in 2 and 7. Missing figures or closing dates stay out. Estimated means Census filled in more than half. No local error range. In 2022 Census removed insurance funds from income and spending and excluded some debt issued for others.",
+    leaves_out="Census asks most small governments only in years ending in 2 and 7. Missing figures or closing dates stay out. A year that holds only part of a place's money is under a name of its own. Estimated means Census filled in more than half. In 2022 Census removed insurance funds from income and spending and excluded some debt issued for others.",
     beside="This covers the whole government. See spending-schools for school accounts and services-government-jobs for March payroll.",
     retrieved="2026-12-24",
     updates="Yearly, about two years after the year shown.",
@@ -213,17 +277,17 @@ SOURCE = dict(
         "spending": measure(
             "spending",
             "Spending",
-            "Includes buildings and interest. A separate district may run schools, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
+            "Includes buildings and interest. A separate district may run schools, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years. Beside the states' own lists, fire protection is off by a quarter or more for 1 city in 10.",
         ),
         "revenue": measure(
             "taxes",
             "Money in",
-            "Excludes borrowing. Sales tax covers specific goods and gross receipts too. Fees include utility bills. Everything else includes other taxes, investments and money from local governments.",
+            "Excludes borrowing. Beside the states' own lists, the property tax of 1 city in 3 is off by a quarter or more. Sales tax covers specific goods and gross receipts too. Fees include utility bills. Everything else includes other taxes, investments and money from local governments.",
         ),
         "debt": measure(
             "taxes",
             "Debt at year end",
-            "Long-term and short-term borrowing still owed. Includes utility debt. Excludes future pension payments. A drop in 2022 can reflect a change in which debts Census counts. Too high for Wisconsin.",
+            "Long-term and short-term borrowing still owed, also for utilities, without future pension payments. A drop in 2022 can reflect a change in which debts Census counts. Beside the states' own lists in Texas and Minnesota, 1 city in 6 is off by two times or more. Too high for Wisconsin.",
         ),
         "capital": measure(
             "spending",
@@ -240,6 +304,11 @@ SOURCE = dict(
             "Share Census estimated",
             "Percent of the named total that Census filled in. Above 50% means most was estimated. Count negative items at their size before subtracting. Shown for totals with flagged items and a measurable base.",
             "percent",
+        ),
+        "not_whole": measure(
+            "spending",
+            "Spending in a year that doesn't look whole",
+            "What the file has for a year that doesn't look like all a place spent, so it isn't in Spending or Money in. Either many services of another year are missing, or it spent far less or far more than came in.",
         ),
     },
 )
@@ -407,18 +476,23 @@ def records(z, y):
             if uid[2:3] == b"0":
                 for k, v in extra[uid[:2]].items():
                     items.setdefault(k, v)
-            parts = defaultdict(lambda: [0, 0, 0, False])
-            for k, (v, flag) in items.items():
-                pair = classify(k, y)
-                if not pair:
-                    continue
-                m, cat = pair
-                add(parts, m, "", v * 1000, flag)
-                if cat:
-                    add(parts, m, cat, v * 1000, flag)
-                if k[0] in "FG":
-                    add(parts, "capital", "", v * 1000, flag)
-            yield uid[6:].decode(), dates[uid], parts
+            yield uid[6:].decode(), dates[uid], items
+
+
+def added(items, y):
+    """One year of a place, added up by measure and category."""
+    parts = defaultdict(lambda: [0, 0, 0, False])
+    for k, (v, flag) in items.items():
+        pair = classify(k, y)
+        if not pair:
+            continue
+        m, cat = pair
+        add(parts, m, "", v * 1000, flag)
+        if cat:
+            add(parts, m, cat, v * 1000, flag)
+        if k[0] in "FG":
+            add(parts, "capital", "", v * 1000, flag)
+    return parts
 
 
 def editions(proof):

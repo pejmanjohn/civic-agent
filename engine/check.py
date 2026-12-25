@@ -9,6 +9,7 @@ import json
 import os
 import re
 import subprocess
+import time
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from datetime import date
@@ -19,9 +20,11 @@ from operator import itemgetter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import council, councils, download, entries, headline, legislature, privacy, proof, records, registry, source
+from engine import council, councils, download, entries, github, headline, legislature, privacy, proof, records, registry, source, spots
 
 OLDER = Path(__file__).resolve().parent / "older.txt"
+# What people earn, by the label of a measure in dollars.
+PAY = re.compile(r"\b(?:wages?|salar(?:y|ies)|payroll|earnings|pay (?:of|per))\b|\b(?:average|median|typical|base|starting|staff|teacher|officer|worker|employee)s?(?: \w+){0,3} pay\b", re.I)
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
          "notes.json", "extract.py", ".DS_Store"}
 NEEDED = ("title", "publisher", "url", "records", "covers", "leaves_out", "retrieved")
@@ -40,7 +43,18 @@ WHY = re.compile(r"\b(?:because|due to|thanks to|caused by|led to)\b", re.I)
 CHANGED = re.compile(r"\b(?:rose|fell|grew|shrank|dropped|jumped|doubled|tripled|(?:in|de)creased|declined|went (?:up|down)|cut|raised|lost|closed|"
                      r"(?:over)?spent|ran out|rising|falling|growing|higher|lower|more|less|fewer)\b", re.I)
 SHOWN = 5
+PEOPLE = {"people", "students", "households", "count", "fte"}
 ALL = {"question": 20, "shared": 20}      # Somebody filling in a folder needs the whole list.
+KEPT = 400
+
+
+def apart(findings, most) -> list:
+    """The ones to show when there are too many of one kind. A text that stands there once goes before the same text about six other lines."""
+    kinds = {}
+    for f in findings:
+        kinds.setdefault(re.sub(r"\"[^\"]*\"|\d[\d,.]*", "#", f.says), []).append(f)
+    some = sorted(kinds.values(), key=len)
+    return ([same[0] for same in some] + [f for same in some for f in same[1:]])[:most]
 
 
 @dataclass
@@ -70,6 +84,7 @@ class Result:
     changes: list = field(default_factory=list)
     values: dict = field(default_factory=dict)
     older: bool = False
+    numbers: dict = field(default_factory=lambda: {"all": 0, "compared": 0, "of": "numbers"})      # Filled by check --online.
 
     @property
     def fixes(self):
@@ -101,14 +116,14 @@ def check(folder: Path, others: dict | None = None, today: date | None = None) -
 
 
 def pairs(result: Result, fetch=False):
-    """(line, what, what to do) for each number that can't stand beside an official one for the same place. registry/pairs.json has the
+    """(level, line, what, what to do) for each number that can't stand beside an official one for the same place. registry/pairs.json has the
     pairs. Two of the national files are large. `fetch` gets one that isn't on this computer, and without it nothing is held against that one."""
     from engine import contradict
     noted = {(n.get("place"), n.get("measure"), n.get("category", ""), n.get("period")) for n in result.source.notes if isinstance(n, dict)}
     said = {f.line for f in result.findings if f.rule == "pairs"}
-    for number, place, category, period, sentence in contradict.against(result.id, result.source.measures, result.values, fetch):
+    for number, place, category, period, sentence, refused in contradict.against(result.id, result.source.measures, result.values, fetch):
         if number.line not in said and (place, number.measure, category, period) not in noted:
-            yield (number.line, f"{place}, {category or 'total'}, {period}: {sentence}",
+            yield ("fix" if refused else "look", number.line, f"{place}, {category or 'total'}, {period}: {sentence}",
                    "Look at the document again. If it is right, say in notes.json what this number counts.")
 
 
@@ -118,6 +133,7 @@ class _Checker:
         self.result = Result(id=source.source_id(folder))
         self.more = Counter()
         self.place = None
+        self.corrected = {}
 
     def run(self) -> Result:
         done = self.result
@@ -130,13 +146,16 @@ class _Checker:
             self.trusted = self.older or done.id.startswith("us/")
             cleared = self.meta.get("not_private") or {}
             self.cleared = frozenset(cleared) if isinstance(cleared, dict) else frozenset()
-            if councils.made(self.source):      # Whoever votes in a council holds an office. `check --online` asks the city's system for these names again.
-                self.cleared |= {row["name"] for row in council.votes(self.folder)}
+            # Whoever votes in a council or in Congress holds an office. `check --online` asks the city's system for these names again.
+            if councils.made(self.source) or done.id == "us/laws-congress":
+                people = {row["name"].strip() for row in council.office(self.folder)}
+                self.cleared |= people | {f"{name.split()[0]} {name.split()[-1]}" for name in people if len(name.split()) > 2}      # Also without the middle initial.
             self._address()
             self._about()
             self._measures()
             self._documents()
             self._numbers()
+            self._pay()
             self._entries()
             self._notes()
             self._headline()
@@ -148,17 +167,20 @@ class _Checker:
                 self._loads()
         except source.SourceError as error:
             self.fix("read", error.file, error.line, error.says[0].upper() + error.says[1:] + ".", "")
-        for finding in done.findings:
-            left = self.more[(finding.level, finding.rule)] - ALL.get(finding.rule, SHOWN)
-            if left > 0:
-                finding.says += f" ({left:,} more like this.)"
-                self.more[(finding.level, finding.rule)] = 0
+        for (level, rule), many in self.more.items():
+            most = ALL.get(rule, SHOWN)
+            if many > most:
+                some = [f for f in done.findings if (f.level, f.rule) == (level, rule)]
+                kept = apart(some, most)
+                gone = {id(f) for f in some} - {id(f) for f in kept}
+                done.findings[:] = [f for f in done.findings if id(f) not in gone]
+                kept[0].says += f" ({many - most:,} more like this.)"
         done.findings.sort(key=lambda f: f.level != "fix")
         return done
 
     def _say(self, level, rule, file, line, says, do, rows=()):
         self.more[(level, rule)] += 1
-        if self.more[(level, rule)] <= ALL.get(rule, SHOWN):
+        if self.more[(level, rule)] <= KEPT:
             self.result.findings.append(Finding(level, rule, file, line, says, do, rows))
 
     def fix(self, *args):
@@ -212,7 +234,7 @@ class _Checker:
                 self.fix("files", shown, None, "This is a link to another file.", "Put the file itself here.")
             elif path.is_file() and "__pycache__" not in name:
                 big += path.stat().st_size
-                known = name in FILES or re.fullmatch(r"figures/[a-z]+\.csv(\.gz)?", name) or name in ("votes.csv", "members.csv") and self.folder.name == "laws" and councils.fills(self.result.id.rpartition("/")[0], "laws")
+                known = name in FILES or re.fullmatch(r"figures/[a-z]+\.csv(\.gz)?", name) or name in councils.ROLL and councils.has_a_roll(self.result.id)
                 if not known and not national and self.result.id not in _older():
                     self.fix("files", shown, None, "civic.sh doesn't use this file.",
                              "Take it out. Keep the official document outside the repository. proof.json points to it.")
@@ -333,6 +355,32 @@ class _Checker:
             if not self.trusted:
                 self._fits(name, m, at)
 
+    def _pay(self):
+        """What one person earns isn't ours to show, whoever prints it. A count of one beside the pay says it."""
+        measures, file = self.source.measures, source.shown(self.folder / "figures.csv")
+        shown = {key[1] for key in published(self.folder)}
+        for name, m in measures.items():
+            if str(m.get("unit") or "").startswith("usd") and PAY.search(m.get("label") or "") and not m.get("paid_to") and name not in shown and not self.trusted:
+                self.fix("pay", *self.in_source(f'"{name}"'), f'"{m["label"]}" is what people are paid, and nothing says how many they are.',
+                         'Name the measure that counts them in "paid_to". If only the document counts them, say where in a few words. Leave out the pay where the count is one or less.')
+            elif m.get("paid_to"):
+                names = source.counted({name: m}).get(name, ())
+                unknown = [n for n in names if n not in measures]
+                if unknown:
+                    self.fix("pay", *self.in_source('"paid_to"'), f'"paid_to" names {", ".join(unknown)}, and there is no such measure here.',
+                             "Name the measure that counts the people who get this pay, or say in a few words where the document counts them.")
+                elif not names and not self.trusted:
+                    self.look("paid-to", *self.in_source('"paid_to"'), f'Only the document counts who gets "{m.get("label")}", so nothing here compares the two.', "Make sure that no pay is left where it counts one employee, or less.")
+        rows = ({**dict(zip(source.KEY, key)), "value": held[0]} for key, held in self.result.values.items() if _number(held[0]) is not None)
+        for key, alone in source.pay_of_one(rows, measures).items():
+            place, measure, part, _, period = key
+            what = f"{place}, {self._safe(part) or 'total'}, {period}"
+            if alone:
+                self.fix("pay-of-one", file, self.result.values[key][1], f"{what}: the document counts one employee, or less, so this pay is what one person earns.",
+                         f'Leave it out and keep the count. If it was published, write "{source.HIDDEN}" for the old number in corrections.csv.')
+            else:
+                self.fix("pay-of-one", file, self.result.values[key][1], f"{what}: with the total and the other parts, this shows what one person earns.", "Leave it out, too.")
+
     def _fits(self, name, m, at):
         """Do the label, the unit and the kind of number go together?"""
         basis, unit = m.get("basis"), m.get("unit")
@@ -427,17 +475,19 @@ class _Checker:
 
     def _numbers(self):
         self.wants = self.result.wants = self._wants()
+        self._one_spot()
         by_key = defaultdict(list)
         looking_for = defaultdict(dict)
         for want in self.wants:
-            by_key[(want.measure, want.period)].append(want)
+            by_key[(want.measure, want.period, want.place)].append(want)
             looking_for[want.measure][want.number] = None
         self.elsewhere = looking_for
         measures = self.source.measures
         seen, periods, places, owners, labels = set(), Counter(), set(), set(), {}
         totals, parts = {}, defaultdict(Decimal)
-        keep = self.result.values
+        keep, corrected = self.result.values, {tuple(row[k] for k in source.KEY) for row in self.source.corrections}
         zeros = 0
+        no_rate = []
         many_docs = len(self.documents) > 1
         national = self.result.id.startswith("us/")
         for place_id, group in groupby(source.rows(self.folder, self.meta), itemgetter("place")):
@@ -465,7 +515,10 @@ class _Checker:
                 if value is None:
                     self._bad_value(row, at)
                     continue
-                key = hash(tuple(row[k] for k in source.KEY))
+                whole = tuple(row[k] for k in source.KEY)
+                key = hash(whole)
+                if whole in corrected:
+                    self.corrected[whole] = (row["value"],)
                 if key in seen:
                     self.fix("twice", *at, "This row is in the file twice: "
                              f"{place_id}, {row['measure']}, {self._safe(row['category']) or 'the total'}, {row['period']}.",
@@ -485,9 +538,12 @@ class _Checker:
                                  'Add "lists": "payees" if they are who got paid, or "departments" if they are parts of the government.')
                 periods[(row["period_type"], row["period"])] += 1
                 zeros += value == 0
-                for want in by_key.get((row["measure"], row["period"]), ()):
-                    if want.takes(row, place):
-                        want.add(row, value)
+                if value == 0 and self._no_rate(row, m):
+                    no_rate.append((row, at))
+                for whose in (place_id, "*") if place_id != "*" else ("*",):      # Only the printed numbers about this place, or about every place.
+                    for want in by_key.get((row["measure"], row["period"], whose), ()):
+                        if want.takes(row, place):
+                            want.add(row, value)
                 spots = looking_for.get(row["measure"])
                 if spots and value in spots and spots[value] is None:
                     spots[value] = (place_id, category, row["period"], row.line)
@@ -502,6 +558,8 @@ class _Checker:
                 if not national:
                     keep[tuple(row[k] for k in source.KEY)] = (row["value"], row.line, row["status"], row["through"], row["doc"])
             self._jumps(place_id, series, measures)
+            if not self.trusted:
+                self._odd_years(place_id, series, measures)
         self.result.places = len(places)
         self.result.periods = [p for p, _ in sorted(periods, key=lambda p: (_year(*p), p[1]))]
         self.result.periods = [p for _, p in sorted(periods, key=lambda p: (_year(*p), p[1]))]
@@ -512,6 +570,11 @@ class _Checker:
         if self.result.figures and zeros > self.result.figures * 0.2 and zeros > 5 and not self.trusted:
             self.look("zeros", file, None, f"{zeros:,} of {self.result.figures:,} values are 0.",
                       "A zero says the document prints a zero. Leave out rows where it prints nothing.")
+        if no_rate and not self.trusted:
+            row, at = no_rate[0]
+            more = f" ({len(no_rate) - 1:,} more like this.)" if len(no_rate) > 1 else ""
+            self.fix("zero-rate", *at, f"The rate of {row['place']} is 0 in {row['period']}, and nothing says why.{more}",
+                     "Look at the row again. A flag beside a 0 often means that the rate is in a second file. If the file really says 0, add a note, or say in the definition or in \"leaves_out\" what a 0 means.")
         for key, (value, at) in totals.items():
             if value > 0 and parts.get(key, 0) > value * Decimal("1.01") and not self.trusted:
                 self.look("parts", *at, f"The categories for {key[0]}, {key[2]} add up to {proof.money(parts[key], 'usd')}, "
@@ -523,14 +586,22 @@ class _Checker:
             self._shared_rates(keep)
             self._gaps(keep)
             self._per_person(totals, parts)
-            for line, says, do in pairs(self.result):
-                self.look("pairs", file, line, says, do)
+            self._parts_of_a_place()
+            for level, line, says, do in pairs(self.result):
+                self._say(level, "pairs", file, line, says, do)
             if self.result.figures and not self.meta.get("year_ends") and any(t == "fiscal_year" for t, _ in periods):
                 if not any("fiscal_year" == k[3] and self._has_through for k in keep):
                     self.look("year-ends", *self.in_source('"measures"'), "Nothing says when the fiscal year ends.",
                               'Add "year_ends" to source.json, such as "09-30".')
 
     _has_through = False
+
+    def _no_rate(self, row, m):
+        """A tax rate of 0 for a whole place, without a word about it. Washington, Illinois charges 9%, and the state's list had a 0 and a flag."""
+        rate = m.get("basis") == "levy" and (m.get("unit") == "usd_per_1000_av" or m.get("unit") == "percent" and re.search(r"\brate\b|\bsales tax\b", f"{m.get('label')}", re.I))
+        if not rate or row["category"] and not row["category"].startswith("In ") or (row["place"], row["measure"], row["category"], row["period"]) in self.noted:
+            return False
+        return not re.search(r"(?<![\d.,$])0(?![\d.,%])|\bzeros?\b", f"{m.get('definition')} {self.meta.get('leaves_out')}", re.I)
 
     def _coverage(self, periods):
         if not periods or any(t == "biennium" for t, _ in periods):
@@ -599,7 +670,7 @@ class _Checker:
         last = None
         if through:
             self._has_through = True
-            last = _day(through)
+            last = _day_of(through)
             if last is None:
                 self.fix("through", *at, f'"{through[:20]}" isn\'t a date.', "Write the last day the number covers, such as 2027-09-30.")
         elif status == "partial":
@@ -668,6 +739,42 @@ class _Checker:
                     self.look("jump", file, line, f"{place_id}, {self._safe(category) or 'total'}: {proof.money(v2, unit)} in {p2} is "
                               f"{times:,.{1 if times < 4 else 0}f} {way} ({proof.money(v1, unit)} in {p1}).",
                               "Look at the document again. If it is right, say why it moved in notes.json.", (before, line))
+
+    def _odd_years(self, place_id, series, measures):
+        """One year far from the years beside it, which are close to each other. In Central Valley's schools, Washington, 88% of a class
+        graduated, then 5.8%, then 90%: the state's file had counted nearly everybody as still in school. Of the shares in our records
+        that stood 60 points away, none was right without a word. Closer ones, and counts, are right about once in four, so they only ask."""
+        none = {(category, p) for (name, category, _), points in series.items() if measures.get(name, {}).get("unit") in PEOPLE for _, v, p, *_ in points if v == 0}
+        for (name, category, _), points in series.items():
+            m = measures.get(name, {})
+            share = m.get("unit") == "percent" and m.get("record") != "taxes"
+            if not share and m.get("unit") in {"usd", *records.CANNOT_ADD} or share and not all(0 <= p[1] <= 100 for p in points):
+                continue
+            points.sort()
+            called = f"{place_id}, {self._safe(category) or 'total'}"
+            shown = lambda v: proof.money(v, m.get("unit"))
+            for n, (year, value, period, line, file) in enumerate(points):
+                beside = [p for p in points[max(0, n - 1):n] + points[n + 1:n + 2] if abs(p[0] - year) <= 3]
+                if (place_id, name, category, period) in self.noted:
+                    continue
+                if share and value == 0 and (category, period) in none:
+                    self.fix("zero-of-none", file, line, f"{called}: 0% in {period}, and the record says that there was nobody to count.", "Leave this row out. 0% of nobody isn't a result.")
+                    continue
+                near = [p[1] for p in beside]
+                if share and {value, *near} <= {0, 100}:        # A yes or a no, such as a measure that passed.
+                    continue
+                close = near and (max(near) - min(near) <= 15 if share else len(near) == 2 and min(near) >= 200 and 4 * max(near) <= 5 * min(near))
+                if len(beside) == 1 and close:      # At the end of a line the year beside it could be the odd one. The year beyond that tells.
+                    beyond = points[n - 2:n - 1] if beside[0] is points[n - 1] and n else points[n + 2:n + 3]
+                    close = abs(beyond[0][1] - near[0]) <= 15 if beyond else n > 0 and (place_id, name, category, beside[0][2]) not in self.noted
+                if not close:
+                    continue
+                away = min(abs(value - v) for v in near)
+                says = f"{called}: {shown(value)} in {period} stands alone. Beside it {'are' if len(beside) > 1 else 'is'} " + " and ".join(f"{shown(p[1])} in {p[2]}" for p in beside) + "."
+                if share and away >= 60:
+                    self.fix("odd-year", file, line, says, "Look at the document again, and at how many people are behind this number. Leave the row out if it can't be true. If it can, say in notes.json what happened.")
+                elif share and away >= 25 and len(near) == 2 or not share and (2 * value <= min(near) < 4 * value or 2 * max(near) <= value < 4 * max(near)):
+                    self.look("odd-year", file, line, says, "Is a part of the year missing, or was a file late? If it is right, say what happened in notes.json.")
 
     def _same_years(self, values):
         by_year = defaultdict(dict)
@@ -739,6 +846,32 @@ class _Checker:
             if missing and len(missing) < len(found) and self.place and place == self.place.id:
                 self.look("gap", source.shown(self.folder / "figures.csv"), None,
                           f"{name} skips {', '.join(map(str, missing[:4]))}.", 'Say so in "leaves_out", or add it.')
+
+    def _name(self, text):
+        """A name out of proof.json, for a message that an agent reads."""
+        return "a name that isn't one" if HIDDEN.search(text) or MARKUP.search(text) or TO_A_MACHINE.search(text) else self._safe(text)
+
+    def _parts_of_a_place(self):
+        """A city in two counties can have two rates, each called "In Clay County". Then both rows have the city's name. Missouri's record had the
+        rate of Appleton, far away, as a part of Appleton City."""
+        held = defaultdict(dict)
+        for c in self.source.proof.get("checks") or []:
+            named = re.fullmatch(r"In (.+ (?:County|Parish))", str(c.get("category") or "")) if isinstance(c, dict) else None
+            if named:
+                held[str(c.get("place")), c.get("measure"), c.get("period")][named[1]] = " ".join(re.sub(r"\(.*", "", str(c.get("near") or "").split("\n")[0]).lower().split())
+        told = set()
+        for (place_id, *_), parts in held.items():
+            place, names = registry.place(place_id), {n for n in parts.values() if n}
+            if place is None or place_id in told:
+                continue
+            homes = [registry.place(c) for c in place.counties]
+            far = [c.name for n in parts for c in [registry.place(f"{place.state}/{registry.slug(n)}")] if c and homes and c.id not in place.counties and min(registry.distance(c, home) for home in homes) > 130]
+            two = sorted(n for n in names if any(n != other and set(n.split()) < set(other.split()) or n != other and set(other.split()) < set(n.split()) for other in names))
+            if two or far:
+                told.add(place_id)
+                says = f"has parts under two names, {' and '.join(map(self._name, two))}" if two else f"has a part in {far[0]}, which isn't near it"
+                self.look("parts-of-a-place", source.shown(self.folder / "proof.json"), source.line_of(self.folder / "proof.json", json.dumps(place_id)),
+                          f"{place_id} {says}.", "Are they one place? A name that is part of a longer one is often somebody else.")
 
     def _per_person(self, totals, parts):
         from engine import national
@@ -859,9 +992,13 @@ class _Checker:
     def _votes(self):
         """votes.csv has one line for each side of a vote, and the sides add up to the count in the entry."""
         said = {row["id"]: (row["date"], entries.vote(row["text"])) for row in self.source.entries}
+        if any((self.folder / name).is_file() for name in councils.ROLL) and self.place and self.place.kind != "country" and not self.trusted and not councils.made(self.source):
+            self.fix("files", source.shown(self.folder / "members.csv"), None, "Only a program of ours writes a council's list of members, because the check for private names believes it.", f"Run ./civic councils {self.source.place}, or take both files out.")
         known, held, city = set(), defaultdict(dict), bool(self.place) and self.place.kind in ("city", "town", "county")      # A council has no terms like a Congress.
         words = council.WAYS if city else ("yes", "no", "present", "absent")
         for row in source.members(self.folder):
+            for part in ("name", "seat"):
+                self._quoted((row.file, row.line), part, row[part])
             at, place, year = (row.file, row.line), registry.place(row["place"]), "" if city else records.period_year("biennium", row["period"])
             if city and not (row["member"] and row["name"] and row["seat"] and place == self.place and not row["period"]):
                 self.fix("votes", *at, "This line needs the member's official number, name, place and seat, and no term.", "Copy them from the official list.")
@@ -920,7 +1057,7 @@ class _Checker:
 
     def _vote(self, row, at):
         vote = entries.vote(row["text"]) if row["record"] != "officials" else None
-        if vote and vote.names and not re.search(r"two.thirds|supermajority|requires?|required", row["text"], re.I):
+        if vote and not re.search(r"two.thirds|three.(?:fifths|quarters)|supermajority|requires?|required|needed|veto", row["text"], re.I):
             outcome = re.search(r"\b(passed|failed|adopted|rejected),?\s+" + entries.TALLY.pattern, row["text"], re.I)
             if outcome and (vote.yes, vote.no) == (int(outcome[2]), int(outcome[3])) and vote.yes != vote.no:
                 passed = outcome[1].lower() in ("passed", "adopted")
@@ -953,9 +1090,10 @@ class _Checker:
         path = self.folder / "notes.json"
         national = self.result.id.startswith("us/")
         known = {(k[0], k[1], k[2], k[4]) for k in self.result.values}
+        lines = source.lines_of(path)
         for note in self.source.notes:
             shown, said = source.shown(path), str(note.get("note", "")) if isinstance(note, dict) else ""
-            line = source.line_of(path, json.dumps(said, ensure_ascii=False)[1:40]) if said else None
+            line = source.line_of(path, json.dumps(said, ensure_ascii=False)[1:40], lines) if said else None
             if not said:
                 self.fix("note", shown, line, "A note has no words in it.", 'Write what a reader needs to know in "note".')
                 continue
@@ -1004,7 +1142,10 @@ class _Checker:
         shown = source.shown(path)
         given = self.source.proof
         text = path.read_text(encoding="utf-8", errors="replace").splitlines() if path.is_file() else []
-        used = Counter()
+        used, at = Counter(), defaultdict(list)
+        for n, line in enumerate(text, 1):              # Once, and not again for each of nine thousand proofs.
+            for mark in set(re.findall(r'"as_printed"\s*:\s*("(?:[^"\\]|\\.)*"|[^\s,}\]]+)', line)):
+                at[mark].append(n)
         for kind, name in (("total", "totals"), ("check", "checks")):
             items = given.get(name) or []
             if not isinstance(items, list) or not all(isinstance(i, dict) for i in items):
@@ -1012,13 +1153,23 @@ class _Checker:
             for item in items:
                 printed = item.get("as_printed")
                 mark = json.dumps(printed)
-                lines = [n for n, t in enumerate(text, 1) if '"as_printed"' in t and mark in t]
+                lines = at.get(mark) or at.get(json.dumps(printed, ensure_ascii=False)) or []
                 line = lines[min(used[mark], len(lines) - 1)] if lines else None
                 used[mark] += 1
                 want = self._want(kind, item, shown, line)
                 if want:
                     found.append(want)
         return found
+
+    def _one_spot(self):
+        """The same cell can't prove the numbers of two places. Their number and their proof agree, so nothing else would show it."""
+        shown, given = source.shown(self.folder / "proof.json"), self.source.proof.get("replay") or []
+        given = given if isinstance(given, list) else [given]
+        found = [] if self.older else [*spots.checks(self.wants), *spots.tables([b for b in given if isinstance(b, dict)])]
+        before = published_proof(self.folder) if found else {}
+        for s in found:
+            say = self.fix if s.differs and not spots.standing(s, before) else self.look
+            say("one-spot", shown, s.line, spots.says(s, self._safe), spots.DO if s.differs else "If the document gives one number for both, that's fine. Say so in a note.")
 
     def _want(self, kind, item, shown, line):
         about = item.get("adds_up") if kind == "total" else item
@@ -1076,6 +1227,7 @@ class _Checker:
                          f"The document prints {printed} for \"{want.says}\" ({where}). {ours}"
                          + proof.why_off(want, unit, self.elsewhere.get(want.measure, {}).get(want.number)),
                          "Open the document there and compare. If you can't explain it, stop and tell the person.")
+        self._words(shown, "not_missing", self.source.proof.get("not_missing"), 300)
         if not self.result.figures:
             return
         totals = [w for w in self.wants if w.kind == "total"]
@@ -1139,18 +1291,28 @@ class _Checker:
                 and checks[0].spot.get("page") and any(w.spot.get("page") and (w.doc, w.spot["page"]) not in pages for w in totals)):
             self.look("sample-pages", shown, None, "All the single figures are from one page. The totals use other pages.",
                       "Include figures from other pages too if the table spans several pages.")
+        spoken, here = {w.measure for w in self.wants}, {k[1] for k in self.result.values}
+        silent = sorted(m for m in here - spoken if m in self.source.measures)
+        if not self.trusted and silent and len(checks) >= 5 and not self._all_replayed():
+            self.look("sample-measures", shown, None, f"No printed number speaks for {' or '.join(self._safe(str(self.source.measures[m].get('label', m))) for m in silent[:3])}, and the others have {len(checks)}.",
+                      "Give each measure at least one single figure, from the page that prints it.")
 
     # What was published before
 
     def _changes(self):
-        before = published(self.folder)
+        same = untouched(self.folder)      # Then there is nothing to compare, and Git isn't asked for six files.
+        before = {} if same else published(self.folder)
         path = self.folder / "corrections.csv"
-        now = self.result.values
-        fixed = {}
+        now = self.result.values or self.corrected      # A national record has too many numbers to keep them all.
+        lines = {tuple(row[k] for k in source.CORRECTIONS) for row in self.source.corrections}
+        fixed, kinds, old = {}, [], lines if same else published_corrections(self.folder)
         for row in self.source.corrections:
             at = (row.file, row.line)
             key = tuple(row[k] for k in source.KEY)
-            fixed[key] = row
+            if row["count"] and self._kind(row, at) and tuple(row[k] for k in source.CORRECTIONS) not in old:
+                kinds.append((row, []))
+            if row["period"] or not row["count"]:
+                fixed[key] = row
             if not row["reason"]:
                 self.fix("correction", *at, "This correction has no reason.", "Say what was wrong, in one sentence.")
             self._words(row.file, "reason", row["reason"], 200, row.line)
@@ -1164,35 +1326,63 @@ class _Checker:
             ours, line, *_ = now.get(key, ("", None))
             if _number(was) == _number(ours) and ours:
                 continue
-            row = fixed.get(key)
-            self.result.changes.append({"key": key, "was": was, "now": ours, "reason": row["reason"] if row else ""})
+            row = fixed.get(key) or next((k for k, held in kinds if k["measure"] in ("", key[1]) and bool(ours) == bool(k["now"]) and not held.append(key)), None)
+            hidden = bool(row) and row["was"] == source.HIDDEN and not row["now"] and bool(self.source.measures.get(key[1], {}).get("paid_to"))
+            self.result.changes.append({"key": key, "was": source.HIDDEN if hidden else was, "now": ours, "reason": row["reason"] if row else ""})
             what = f"{key[0]}, {key[1]}, {self._safe(key[2]) or 'total'}, {key[4]}"
             if row is None:
                 self.fix("changed", source.shown(self.folder / "figures.csv"), line,
                          f"A published number changed without a correction. {what} was {was} and is now {ours or 'gone'}.",
                          f"Add a line to {path.name} with the old number, the new one and the reason. If you didn't mean to, put it back.")
+            elif row["count"] and row is not fixed.get(key):
+                continue
+            elif hidden:
+                self.look("hidden", row.file, row.line, f"A published number was taken out, and the correction doesn't show it: {what}.", "Make sure that it may be the pay of one person. Only that is hidden.")
             elif _number(row["was"]) != _number(was):
                 self.fix("correction", row.file, row.line, f"This correction says the number was {row['was']}. The published one is {was}.", 'Copy the published number into "was".')
+        single = [dict(zip(source.CORRECTIONS, line)) for line in old - lines if not line[-1]]          # Lines on main that this one takes the place of.
+        moved = {change["key"] for change in self.result.changes if "key" in change}
+        for row, held in kinds:
+            replaced = sum(row["measure"] in ("", was["measure"]) and bool(was["now"]) == bool(row["now"]) for was in single)
+            count = len(held) + (tuple(row[k] for k in source.KEY) in moved) + replaced
+            if count != int(row["count"]) and not self.result.id.startswith("us/"):          # Nobody keeps the national numbers of main beside these.
+                self.fix("correction", row.file, row.line, f"This line stands for {int(row['count']):,} numbers, and {count:,} change here that no other line names.",
+                         "Count them again. A number that changed for another reason needs a line of its own.")
+            else:
+                self.look("kind", row.file, row.line, f"One line stands for {int(row['count']):,} published numbers that change.", "Look at some of them. Each has to be wrong in the way this line says.")
         ours = {row["id"]: row for row in self.source.entries}
-        for key, row in published_entries(self.folder).items():
+        for key, row in ({} if same else published_entries(self.folder)).items():
             differ = [f for f in source.ENTRY_FIELDS if row[f] != ours.get(key, {}).get(f)]
             if differ:
                 what = f"changes the {', '.join(differ)} of" if key in ours else "takes out"
                 self.result.changes.append({"entry": key, "says": f"{row['title']} ({row['date']})", "what": what})
                 self.look("changed", source.shown(self.folder / "entries.csv"), ours[key].line if key in ours else None,
                           f"This {what} an item that is already published: {row['title']} ({row['date']}).", "Say why in the pull request.")
-        for says in rewritten(self.folder, self.source, before, now):
+        for says in () if same else rewritten(self.folder, self.source, before, now):
             self.result.changes.append({"says": says})
             self.look("changed", source.shown(self.folder), None, f"In a folder that is already published, this {says}", "Say why in the pull request.")
+
+    def _kind(self, row, at) -> bool:
+        """Can this line stand for many? With numbers that changed it names one of them, which is checked like any other."""
+        says = "" if re.fullmatch(r"[1-9]\d{0,8}", row["count"]) and row["count"] != "1" else '"count" says how many numbers a line stands for, so it has to be 2 or more.'
+        if not says and row["now"] and not row["period"]:
+            says = "A line for many numbers that changed has to name one of them, with the old and the new number."
+        if not says and row["was"] == source.HIDDEN and not self.source.measures.get(row["measure"], {}).get("paid_to"):
+            says = f'Only pay is hidden, and the measure "{self._safe(row["measure"])}" has no "paid_to".'
+        if not says and row["was"] == source.HIDDEN and (row["period"] or row["category"] or row["place"] != self.source.place):
+            says = "This line would say whose pay it was. Write the place of the record, and leave the category and the period empty."
+        if says:
+            self.fix("correction", *at, says, "docs/format.md has an example of each.")
+        return not says
 
     def _beside(self):
         meta, me = self.meta, self.result.id
         others = self.others if self.others is not None else survey()
         said = str(meta.get("beside") or "")
-        mine = {"url": meta.get("url") if not (self.result.figures or self.source.entries) else None}
-        docs = _marks(_read_for_numbers(self.source))
         if self.trusted or self.meta.get("adapter"):
             return
+        mine = {"url": meta.get("url") if not (self.result.figures or self.source.entries) else None}
+        docs = _marks(_read_for_numbers(self.source))
         same_record = []
         for name, other in others.items():
             if name == me or name.startswith("us/"):
@@ -1330,6 +1520,12 @@ def _day(text):
         return None
 
 
+@lru_cache(maxsize=4096)
+def _day_of(text: str):
+    """_day for a column of a table, where a million rows hold a handful of days."""
+    return _day(text)
+
+
 def _host(url):
     host = (urlsplit(url if "//" in url else "https://" + url).hostname or "").lower()
     return host[4:] if host.startswith("www.") else host
@@ -1375,12 +1571,23 @@ def _state_us(host):
     return found[1] if found and found[1] in registry.states() else None
 
 
+@lru_cache(maxsize=1)
+def _sites() -> dict[str, list]:
+    """The governments at each website in the registry, each with its place in the registry's order."""
+    found = defaultdict(list)
+    rows = (row for state in registry.states() for row in registry._rows(state))
+    for n, row in enumerate(rows):
+        if row["website"]:
+            found[_host(row["website"])].append((n, row["id"]))
+    return found
+
+
 @lru_cache(maxsize=None)
 def _owners(host):
     """Every government in the country whose own website this is, or is part of."""
     above = host.split(".")
     names = {name for name in (".".join(above[n:]) for n in range(len(above) - 1)) if not _is_shared(name)}
-    return [registry.place(row["id"]) for state in registry.states() for row in registry._rows(state) if row["website"] and _host(row["website"]) in names]
+    return [registry.place(id) for _, id in sorted(pair for name in names for pair in _sites().get(name, ()))]
 
 
 def _lookalike(host, hosts):
@@ -1447,6 +1654,8 @@ def survey() -> dict[str, dict]:
     """What every source folder says about itself, without its numbers."""
     found = {}
     for folder in source.folders():
+        if source.source_id(folder).startswith("us/"):      # Nobody is asked to stand beside a national publication, and they are the large ones.
+            continue
         try:
             s = source.read(folder, figures=False)
         except source.SourceError:
@@ -1470,24 +1679,99 @@ def _git(*args, text=True):
     return done.stdout if done.returncode == 0 else None
 
 
+MAINS = ("upstream/main", "origin/main", "main")
+
+
 @lru_cache(maxsize=1)
 def base() -> str | None:
-    """The commit that holds what is published: $CIVIC_BASE, or where this branch left main."""
-    for name in filter(None, (os.environ.get("CIVIC_BASE"), "upstream/main", "origin/main", "main")):
+    """The commit that holds what is published: $CIVIC_BASE, or where this branch left main. None when nobody can tell, and then blind() says why."""
+    told = os.environ.get("CIVIC_BASE")
+    for name in [told] if told else MAINS:            # What it was told to compare with, and never something else in its place.
         if _git("rev-parse", "--verify", "--quiet", name + "^{commit}"):
             if name.startswith("refs/civic/"):            # A copy made for one record says exactly which main its folder came from.
                 return name
             fork = _git("merge-base", name, "HEAD")
+            if fork:
+                return fork.strip()
+            if os.environ.get("GITHUB_ACTIONS"):            # There it has to be the real main. A copy that is one commit deep would be compared with itself.
+                return None
             # https://civic.sh/start names one commit, and a shallow clone doesn't know that main came after it. Its folders are that commit's, not main's.
-            return fork.strip() if fork else name if _git("symbolic-ref", "--quiet", "HEAD") else "HEAD"
+            # What was committed since then isn't published, so the oldest commit here counts.
+            return name if _git("symbolic-ref", "--quiet", "HEAD") else (_git("rev-list", "--max-parents=0", "HEAD") or "HEAD").split()[-1]
     return None
+
+
+CLONE = f"git clone --depth 1 https://github.com/{github.REPO}"
+
+
+@lru_cache(maxsize=1)
+def blind() -> tuple[str, str] | None:
+    """(why this check can't see what is published, what to do), or None when it can. Without main every record looks new, and a changed number like a first one."""
+    says = "This check can't see what is published, so it can't tell if a published number changed. "
+    if _git("rev-parse", "--git-dir") is None:
+        return says + "There is no Git history here that it can read.", f"Work in a clone: {CLONE}"
+    commit = base()
+    if commit and _git("ls-tree", "-r", commit, "--", "places") is not None:
+        return None
+    told = os.environ.get("CIVIC_BASE")
+    known = [name for name in ([told] if told else MAINS) if _git("rev-parse", "--verify", "--quiet", name) is not None]
+    if told and not known:
+        return says + f"CIVIC_BASE is set to {told[:80]!r}, and there is no such commit here.", "Unset CIVIC_BASE, then check again."
+    if not known:
+        return says + "This copy has no main to compare with.", "Get it: git fetch origin +refs/heads/main:refs/remotes/origin/main"
+    lent = _git("rev-parse", "--git-path", "objects/info/alternates")
+    if lent and (source.PLACES.parent / lent.strip()).is_file():
+        return says + f"Git can't read {known[0]}. This copy borrows Git's files from another folder, which can't be read from here.", f"Make a copy that has its own: {CLONE}"
+    return says + f"Git can't compare this work with {known[0]}.", "Get all of it: git fetch --unshallow origin, or make a new copy: " + CLONE
+
+
+def _committed(name) -> int:
+    return int((_git("log", "-1", "--format=%ct", name) or "0").strip() or 0)
+
+
+def old_main(now: float | None = None) -> str:
+    """What somebody who works on a record should know when their copy of main is old. "" when it isn't. A hint, because they can be offline."""
+    commit = None if os.environ.get("CIVIC_BASE") or blind() else base()
+    name = next((n for n in MAINS if _git("rev-parse", "--verify", "--quiet", n + "^{commit}")), None) if commit else None
+    if not name:
+        return ""
+    day, now = _committed(name), now or time.time()
+    newer = next((n for n in (*MAINS, "refs/civic/main") if _committed(n) > day), None)
+    # Main moves every day. One that is a few days old may still be the newest, so it counts when Git last asked.
+    asked = max((path.stat().st_mtime for path in (source.PLACES.parent / (_git("rev-parse", "--git-path", f) or "none").strip() for f in ("FETCH_HEAD", "packed-refs", f"refs/remotes/{name}")) if path.is_file()), default=0)
+    if not newer and (now - day < 2 * 86400 or now - asked < 86400):
+        return ""
+    when = time.gmtime(day)
+    remote = name.partition("/")[0] if "/" in name else "origin"
+    return f"Your copy of main is from {time.strftime('%B', when)} {when.tm_mday}. What was published since then isn't compared. Run: git fetch {remote}"
+
+
+@lru_cache(maxsize=1)
+def _published_files() -> frozenset[str]:
+    commit = base()
+    return frozenset((_git("ls-tree", "-r", "--name-only", commit, "--", "places") or "").splitlines()) if commit else frozenset()
 
 
 @lru_cache(maxsize=1)
 def _published_folders() -> frozenset[str]:
-    commit = base()
-    names = _git("ls-tree", "-r", "--name-only", commit, "--", "places") if commit else None
-    return frozenset(n.rsplit("/", 1)[0] for n in (names or "").splitlines() if n.endswith("/source.json"))
+    return frozenset(n.rsplit("/", 1)[0] for n in _published_files() if n.endswith("/source.json"))
+
+
+def _on_main(path: str, text=True):
+    """A published file, or None when main has none by that name. One that is there and can't be read is never taken for one that isn't there."""
+    if path not in _published_files():
+        return None
+    raw = _git("show", f"{base()}:{path}", text=text)
+    if raw is None:
+        raise source.SourceError(path, None, "Git can't read what is published here, so nobody can tell if a published number changed. Run git fetch, then check again")
+    return raw
+
+
+def untouched(folder: Path) -> bool:
+    """Is every file of this folder exactly as main has it, and no other file in it? Asked each time, because a file can
+    change while this program runs. When Git can't say, it isn't."""
+    commit, name = base(), "places/" + source.source_id(folder)
+    return bool(commit) and is_published(folder) and _git("diff", "--name-only", commit, "--", name) == "" and _git("ls-files", "--others", "--", name) == ""
 
 
 def is_published(folder: Path) -> bool:
@@ -1505,16 +1789,22 @@ def published(folder: Path) -> dict[tuple, tuple]:
     if not is_published(folder) or name.startswith("places/us/"):
         return {}
     for file in ("figures.csv", "figures.csv.gz"):
-        raw = _git("show", f"{base()}:{name}/{file}", text=False)
+        raw = _on_main(f"{name}/{file}", text=False)
         if raw is not None:
             rows = source.parse(raw, f"{file} on main")
             return {tuple(r[k] for k in source.KEY): (r["value"], r.line, r["status"], r["through"], r["doc"]) for r in rows}
     return {}
 
 
+def published_corrections(folder: Path) -> set[tuple]:
+    """The lines of corrections.csv on main. A line that stands for many numbers speaks only for what it came with."""
+    raw = _on_main(f"places/{source.source_id(folder)}/corrections.csv", text=False)
+    return {tuple(row[k] for k in source.CORRECTIONS) for row in source.parse_corrections(raw, "corrections.csv on main")} if raw else set()
+
+
 def published_proof(folder: Path) -> dict:
     """This folder's proof.json on main, or {}."""
-    raw = _git("show", f"{base()}:places/{source.source_id(folder)}/proof.json") if is_published(folder) else None
+    raw = _on_main(f"places/{source.source_id(folder)}/proof.json")
     try:
         found = json.loads(raw or "{}")
     except ValueError:
@@ -1524,13 +1814,13 @@ def published_proof(folder: Path) -> dict:
 
 def published_entries(folder: Path) -> dict[str, dict]:
     """The dated items of this folder on main, by id."""
-    raw = _git("show", f"{base()}:places/{source.source_id(folder)}/entries.csv", text=False) if is_published(folder) else None
+    raw = _on_main(f"places/{source.source_id(folder)}/entries.csv", text=False)
     return {row["id"]: row for row in source.parse_entries(raw, "entries.csv on main")} if raw else {}
 
 
 def published_votes(folder: Path) -> set[tuple]:
     """Each council member on each vote on main."""
-    raw = [_git("show", f"{base()}:places/{source.source_id(folder)}/{file}", text=False) if is_published(folder) else None for file in ("votes.csv", "members.csv")]
+    raw = [_on_main(f"places/{source.source_id(folder)}/{file}", text=False) for file in ("votes.csv", "members.csv")]
     sides, people = (list(csv.DictReader(io.StringIO(r.decode("utf-8", "replace")))) if r else [] for r in raw)
     return {tuple(row[k] for k in council.VOTE) for row in council.joined(sides, people)}
 
@@ -1584,7 +1874,7 @@ def rewritten(folder: Path, ours: source.Source, before: dict, now: dict) -> lis
             said.append(f"changes the {name} of {len(moved):,} figure{'s' * (len(moved) != 1)}, such as {quote(', '.join(p or 'total' for p in key))}: "
                         f"{quote(was or 'none')} is now {quote(is_now or 'none')}.")
     for name, data in (("source.json", ours.meta), ("notes.json", ours.notes), ("proof.json", ours.proof)):
-        raw = _git("show", f"{base()}:places/{ours.id}/{name}")
+        raw = _on_main(f"places/{ours.id}/{name}")
         was, new = _named(name, json.loads(raw) if raw else None), _named(name, data)
         held = {path[:2] for path, _ in _pieces(was)}
         gone, added = _pieces(was) - _pieces(new), _pieces(new) - _pieces(was)

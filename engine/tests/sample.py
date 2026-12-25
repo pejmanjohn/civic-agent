@@ -119,6 +119,8 @@ class Case(unittest.TestCase):
     """Each test gets its own places/ folder and no network."""
 
     def setUp(self):
+        # These tests play a person's computer, also when they run on GitHub. There the check is stricter about main.
+        self.addCleanup(lambda was=os.environ.pop("GITHUB_ACTIONS", None): was is None or os.environ.update(GITHUB_ACTIONS=was))
         self.home = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.home)
         self.places = self.home / "places"
@@ -136,7 +138,7 @@ class Case(unittest.TestCase):
         self.rows = [["id/boise", "approved", c, "fiscal_year", p, str(v), "final", "", "book"] for c, p, v in FIGURES]
 
     def forget(self):
-        for cached in (download._robots, check._older, check.base, check._published_folders, documents.page, documents.text, documents._records):
+        for cached in (download._robots, check._older, check.base, check.blind, check._published_files, check._published_folders, documents.page, documents.text, documents._records):
             cached.cache_clear()
 
     def _fetch(self, url, into, limit=0, seconds=0, patient=False):

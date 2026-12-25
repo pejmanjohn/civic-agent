@@ -27,7 +27,7 @@
     "class": {
       "record": "results",
       "topic": "schools",
-      "label": "Size of the class, by time in the district",
+      "label": "Students in the class, by their time in the district",
       "unit": "students",
       "basis": "count",
       "definition": "Adds up each student's share of high school time in the district, so it isn't a whole number of people. In a small class, a few students can change the rate a lot."

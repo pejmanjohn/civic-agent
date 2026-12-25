@@ -22,6 +22,8 @@
     "check:typed": "node scripts/check-typed.mjs",
     "check:text": "node scripts/check-text.mjs",
     "check:openings": "node scripts/openings.mjs --check",
+    "kinds": "node scripts/kinds.mjs",
+    "check:kinds": "node scripts/kinds.mjs --check",
     "check:places": "node scripts/check-places.mjs",
     "check:layout": "scripts/check-layout.sh",
     "check:asks": "node scripts/check-asks.mjs",

@@ -52,6 +52,13 @@ class Finding(unittest.TestCase):
 
 
 class Commands(Case):
+    def setUp(self):
+        super().setUp()
+        # The person here stands in a clone that has main. engine/tests/test_check.py plays the ones that don't.
+        sees = mock.patch.object(check, "blind", mock.Mock(return_value=None))
+        sees.start()
+        self.addCleanup(sees.stop)
+
     def run_civic(self, *args, expect=0):
         out, err = io.StringIO(), io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
@@ -188,7 +195,7 @@ class Commands(Case):
         self.run_civic("new", "pr/guaynabo/budget")
         self.assertNotIn("own site", (self.places / "pr/guaynabo/budget/source.json").read_text())
         self.run_civic("new", "id/boise/budget")
-        self.assertIn("Boise's own site is", (self.places / "id/boise/budget/source.json").read_text())
+        self.assertIn("Boise's website is", (self.places / "id/boise/budget/source.json").read_text())
 
     def test_questions_a_source_answers(self):
         from engine import report

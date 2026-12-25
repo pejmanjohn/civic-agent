@@ -23,10 +23,10 @@ nj/aberdeen-township,approved,Utilities and bulk purchases,fiscal_year,FY2026,62
 nj/aberdeen-township,debt,,fiscal_year,FY2022,34158835,final,,ufb
 nj/aberdeen-township,debt,,fiscal_year,FY2023,40551300,final,,ufb
 nj/aberdeen-township,debt,,fiscal_year,FY2026,52969245.36,final,,ufb
-nj/aberdeen-township,levy,,fiscal_year,FY2022,14540720.76,final,,ufb
-nj/aberdeen-township,levy,,fiscal_year,FY2023,14470738.38,final,,ufb
-nj/aberdeen-township,levy,,fiscal_year,FY2025,16038774.7,final,,ufb
-nj/aberdeen-township,levy,,fiscal_year,FY2026,17889870.19,final,,ufb
+nj/aberdeen-township,levy,,fiscal_year,FY2022,11931633.18,final,,ufb
+nj/aberdeen-township,levy,,fiscal_year,FY2023,11809469.38,final,,ufb
+nj/aberdeen-township,levy,,fiscal_year,FY2025,13269990.43,final,,ufb
+nj/aberdeen-township,levy,,fiscal_year,FY2026,15053664.19,final,,ufb
 nj/aberdeen-township,staff,,fiscal_year,FY2022,57,final,,ufb
 nj/aberdeen-township,staff,,fiscal_year,FY2023,114,final,,ufb
 nj/aberdeen-township,staff,,fiscal_year,FY2026,102,final,,ufb
@@ -92,10 +92,10 @@ nj/alexandria-township,debt,,fiscal_year,FY2023,2642740.92,final,,ufb
 nj/alexandria-township,debt,,fiscal_year,FY2024,2358399.62,final,,ufb
 nj/alexandria-township,debt,,fiscal_year,FY2025,2079058.32,final,,ufb
 nj/alexandria-township,debt,,fiscal_year,FY2026,1799717.02,final,,ufb
-nj/alexandria-township,levy,,fiscal_year,FY2022,2210572.27,final,,ufb
+nj/alexandria-township,levy,,fiscal_year,FY2022,2066500,final,,ufb
 nj/alexandria-township,levy,,fiscal_year,FY2023,2136500,final,,ufb
 nj/alexandria-township,levy,,fiscal_year,FY2024,2296500,final,,ufb
-nj/alexandria-township,levy,,fiscal_year,FY2025,2459030.18,final,,ufb
+nj/alexandria-township,levy,,fiscal_year,FY2025,2311777.6,final,,ufb
 nj/alexandria-township,levy,,fiscal_year,FY2026,2338179.9,final,,ufb
 nj/alexandria-township,staff,,fiscal_year,FY2022,6,final,,ufb
 nj/alexandria-township,staff,,fiscal_year,FY2023,6,final,,ufb
@@ -276,11 +276,11 @@ nj/alloway-township,debt,,fiscal_year,FY2022,946376.04,final,,ufb
 nj/alloway-township,debt,,fiscal_year,FY2023,781921.72,final,,ufb
 nj/alloway-township,debt,,fiscal_year,FY2025,443030.07,final,,ufb
 nj/alloway-township,debt,,fiscal_year,FY2026,982743.5,final,,ufb
-nj/alloway-township,levy,,fiscal_year,FY2022,1121989.91,final,,ufb
-nj/alloway-township,levy,,fiscal_year,FY2023,1126714.17,final,,ufb
-nj/alloway-township,levy,,fiscal_year,FY2024,1132626.31,final,,ufb
-nj/alloway-township,levy,,fiscal_year,FY2025,1138296.59,final,,ufb
-nj/alloway-township,levy,,fiscal_year,FY2026,851545.15,final,,ufb
+nj/alloway-township,levy,,fiscal_year,FY2022,811989.91,final,,ufb
+nj/alloway-township,levy,,fiscal_year,FY2023,816714.17,final,,ufb
+nj/alloway-township,levy,,fiscal_year,FY2024,817626.31,final,,ufb
+nj/alloway-township,levy,,fiscal_year,FY2025,823296.59,final,,ufb
+nj/alloway-township,levy,,fiscal_year,FY2026,837054.28,final,,ufb
 nj/alloway-township,staff,,fiscal_year,FY2022,6,final,,ufb
 nj/alloway-township,staff,,fiscal_year,FY2023,5,final,,ufb
 nj/alloway-township,staff,,fiscal_year,FY2025,6,final,,ufb
@@ -750,10 +750,10 @@ nj/barnegat-township,debt,,fiscal_year,FY2023,19867000,final,,ufb
 nj/barnegat-township,debt,,fiscal_year,FY2024,17937000,final,,ufb
 nj/barnegat-township,debt,,fiscal_year,FY2025,16152000,final,,ufb
 nj/barnegat-township,debt,,fiscal_year,FY2026,15203500,final,,ufb
-nj/barnegat-township,levy,,fiscal_year,FY2022,24865454.62,final,,ufb
+nj/barnegat-township,levy,,fiscal_year,FY2022,24606717.62,final,,ufb
 nj/barnegat-township,levy,,fiscal_year,FY2023,25558730.06,final,,ufb
-nj/barnegat-township,levy,,fiscal_year,FY2024,26569181.09,final,,ufb
-nj/barnegat-township,levy,,fiscal_year,FY2025,27052107.85,final,,ufb
+nj/barnegat-township,levy,,fiscal_year,FY2024,26298472.5,final,,ufb
+nj/barnegat-township,levy,,fiscal_year,FY2025,26779332.54,final,,ufb
 nj/barnegat-township,levy,,fiscal_year,FY2026,27611215.29,final,,ufb
 nj/barnegat-township,staff,,fiscal_year,FY2022,117,final,,ufb
 nj/barnegat-township,staff,,fiscal_year,FY2023,121,final,,ufb
@@ -1494,9 +1494,9 @@ nj/blairstown-township,debt,,fiscal_year,FY2024,5295851.33,final,,ufb
 nj/blairstown-township,debt,,fiscal_year,FY2025,4760851.33,final,,ufb
 nj/blairstown-township,debt,,fiscal_year,FY2026,4825501.33,final,,ufb
 nj/blairstown-township,levy,,fiscal_year,FY2022,1775309.77,final,,ufb
-nj/blairstown-township,levy,,fiscal_year,FY2023,1928763.57,final,,ufb
-nj/blairstown-township,levy,,fiscal_year,FY2024,2034392.89,final,,ufb
-nj/blairstown-township,levy,,fiscal_year,FY2025,2093205.08,final,,ufb
+nj/blairstown-township,levy,,fiscal_year,FY2023,1759766.47,final,,ufb
+nj/blairstown-township,levy,,fiscal_year,FY2024,1753647.54,final,,ufb
+nj/blairstown-township,levy,,fiscal_year,FY2025,1813113.84,final,,ufb
 nj/blairstown-township,levy,,fiscal_year,FY2026,2550652.21,final,,ufb
 nj/blairstown-township,staff,,fiscal_year,FY2022,18,final,,ufb
 nj/blairstown-township,staff,,fiscal_year,FY2023,18,final,,ufb
@@ -1715,10 +1715,10 @@ nj/boonton-township,debt,,fiscal_year,FY2023,2329656.08,final,,ufb
 nj/boonton-township,debt,,fiscal_year,FY2024,2407025.08,final,,ufb
 nj/boonton-township,debt,,fiscal_year,FY2025,11977626,final,,ufb
 nj/boonton-township,debt,,fiscal_year,FY2026,11790700,final,,ufb
-nj/boonton-township,levy,,fiscal_year,FY2022,4469284.88,final,,ufb
+nj/boonton-township,levy,,fiscal_year,FY2022,4206902.63,final,,ufb
 nj/boonton-township,levy,,fiscal_year,FY2023,4175293.21,final,,ufb
 nj/boonton-township,levy,,fiscal_year,FY2024,4180866.72,final,,ufb
-nj/boonton-township,levy,,fiscal_year,FY2025,4448179,final,,ufb
+nj/boonton-township,levy,,fiscal_year,FY2025,4186007.35,final,,ufb
 nj/boonton-township,levy,,fiscal_year,FY2026,4243947.61,final,,ufb
 nj/boonton-township,staff,,fiscal_year,FY2022,19,final,,ufb
 nj/boonton-township,staff,,fiscal_year,FY2023,18,final,,ufb
@@ -1790,7 +1790,7 @@ nj/bordentown-township,debt,,fiscal_year,FY2024,45541930.24,final,,ufb
 nj/bordentown-township,debt,,fiscal_year,FY2025,52652812.74,final,,ufb
 nj/bordentown-township,debt,,fiscal_year,FY2026,58245312.74,final,,ufb
 nj/bordentown-township,levy,,fiscal_year,FY2022,7479352.81,final,,ufb
-nj/bordentown-township,levy,,fiscal_year,FY2023,8259296.85,final,,ufb
+nj/bordentown-township,levy,,fiscal_year,FY2023,7985419.28,final,,ufb
 nj/bordentown-township,levy,,fiscal_year,FY2024,8257877.23,final,,ufb
 nj/bordentown-township,levy,,fiscal_year,FY2025,8849339.16,final,,ufb
 nj/bordentown-township,levy,,fiscal_year,FY2026,9410291.93,final,,ufb
@@ -1875,9 +1875,9 @@ nj/branchburg-township,debt,,fiscal_year,FY2023,9797412.62,final,,ufb
 nj/branchburg-township,debt,,fiscal_year,FY2024,17527412.62,final,,ufb
 nj/branchburg-township,debt,,fiscal_year,FY2025,35650364.62,final,,ufb
 nj/branchburg-township,debt,,fiscal_year,FY2026,16260364.62,final,,ufb
-nj/branchburg-township,levy,,fiscal_year,FY2022,13424290.84,final,,ufb
-nj/branchburg-township,levy,,fiscal_year,FY2023,13994507.12,final,,ufb
-nj/branchburg-township,levy,,fiscal_year,FY2024,16205791.15,final,,ufb
+nj/branchburg-township,levy,,fiscal_year,FY2022,11558153.24,final,,ufb
+nj/branchburg-township,levy,,fiscal_year,FY2023,11962908.87,final,,ufb
+nj/branchburg-township,levy,,fiscal_year,FY2024,13995268,final,,ufb
 nj/branchburg-township,levy,,fiscal_year,FY2025,15006801,final,,ufb
 nj/branchburg-township,levy,,fiscal_year,FY2026,16504732,final,,ufb
 nj/branchburg-township,staff,,fiscal_year,FY2022,87,final,,ufb
@@ -2270,8 +2270,8 @@ nj/burlington-township,debt,,fiscal_year,FY2026,17704609,final,,ufb
 nj/burlington-township,levy,,fiscal_year,FY2022,13020031.47,final,,ufb
 nj/burlington-township,levy,,fiscal_year,FY2023,13349890.61,final,,ufb
 nj/burlington-township,levy,,fiscal_year,FY2024,13556029,final,,ufb
-nj/burlington-township,levy,,fiscal_year,FY2025,23429062.1,final,,ufb
-nj/burlington-township,levy,,fiscal_year,FY2026,24400375.25,final,,ufb
+nj/burlington-township,levy,,fiscal_year,FY2025,13982650.1,final,,ufb
+nj/burlington-township,levy,,fiscal_year,FY2026,14755375.25,final,,ufb
 nj/burlington-township,staff,,fiscal_year,FY2022,135,final,,ufb
 nj/burlington-township,staff,,fiscal_year,FY2023,139,final,,ufb
 nj/burlington-township,staff,,fiscal_year,FY2024,143,final,,ufb
@@ -2500,37 +2500,18 @@ nj/cape-may-point,approved,,fiscal_year,FY2022,3242206,final,,ufb
 nj/cape-may-point,approved,,fiscal_year,FY2023,3075354.41,final,,ufb
 nj/cape-may-point,approved,,fiscal_year,FY2024,3377988,final,,ufb
 nj/cape-may-point,approved,,fiscal_year,FY2025,3551552.05,final,,ufb
-nj/cape-may-point,approved,,fiscal_year,FY2026,2868663,final,,ufb
-nj/cape-may-point,approved,Building code enforcement (Uniform Construction Code),fiscal_year,FY2026,30400,final,,ufb
-nj/cape-may-point,approved,Capital spending,fiscal_year,FY2026,233000,final,,ufb
-nj/cape-may-point,approved,Costs carried from earlier years (Deferred Charges),fiscal_year,FY2026,196000,final,,ufb
-nj/cape-may-point,approved,Debt payments,fiscal_year,FY2026,142600,final,,ufb
-nj/cape-may-point,approved,Health and human services,fiscal_year,FY2026,2800,final,,ufb
-nj/cape-may-point,approved,"Insurance, including employee health benefits",fiscal_year,FY2026,51265,final,,ufb
-nj/cape-may-point,approved,Municipal court and public defender,fiscal_year,FY2026,14650,final,,ufb
-nj/cape-may-point,approved,Parks and recreation,fiscal_year,FY2026,245399,final,,ufb
-nj/cape-may-point,approved,Pensions and payroll taxes (Statutory Expenditures),fiscal_year,FY2026,112705,final,,ufb
-nj/cape-may-point,approved,Planning and zoning (Land-Use Administration),fiscal_year,FY2026,24800,final,,ufb
-nj/cape-may-point,approved,Public safety,fiscal_year,FY2026,348247,final,,ufb
-nj/cape-may-point,approved,Public works,fiscal_year,FY2026,844122,final,,ufb
-nj/cape-may-point,approved,Set aside for unpaid property taxes (Reserve for Uncollected Taxes),fiscal_year,FY2026,57000,final,,ufb
-nj/cape-may-point,approved,Town administration (General Government),fiscal_year,FY2026,501825,final,,ufb
-nj/cape-may-point,approved,Utilities and bulk purchases,fiscal_year,FY2026,63850,final,,ufb
 nj/cape-may-point,debt,,fiscal_year,FY2022,1052800,final,,ufb
 nj/cape-may-point,debt,,fiscal_year,FY2023,849200,final,,ufb
 nj/cape-may-point,debt,,fiscal_year,FY2024,1665100,final,,ufb
 nj/cape-may-point,debt,,fiscal_year,FY2025,2951550,final,,ufb
-nj/cape-may-point,debt,,fiscal_year,FY2026,1260700,final,,ufb
 nj/cape-may-point,levy,,fiscal_year,FY2022,1558675,final,,ufb
 nj/cape-may-point,levy,,fiscal_year,FY2023,1599675,final,,ufb
 nj/cape-may-point,levy,,fiscal_year,FY2024,1704431.58,final,,ufb
 nj/cape-may-point,levy,,fiscal_year,FY2025,1808088.08,final,,ufb
-nj/cape-may-point,levy,,fiscal_year,FY2026,1467500,final,,ufb
 nj/cape-may-point,staff,,fiscal_year,FY2022,4,final,,ufb
 nj/cape-may-point,staff,,fiscal_year,FY2023,5,final,,ufb
 nj/cape-may-point,staff,,fiscal_year,FY2024,5,final,,ufb
 nj/cape-may-point,staff,,fiscal_year,FY2025,6,final,,ufb
-nj/cape-may-point,staff,,fiscal_year,FY2026,4,final,,ufb
 nj/carlstadt,approved,,fiscal_year,FY2022,24376595.6,final,,ufb
 nj/carlstadt,approved,,fiscal_year,FY2023,26478416.97,final,,ufb
 nj/carlstadt,approved,,fiscal_year,FY2024,29843205.38,final,,ufb
@@ -2674,11 +2655,11 @@ nj/cedar-grove-township,debt,,fiscal_year,FY2023,26447451.4,final,,ufb
 nj/cedar-grove-township,debt,,fiscal_year,FY2024,24501656,final,,ufb
 nj/cedar-grove-township,debt,,fiscal_year,FY2025,25826736.88,final,,ufb
 nj/cedar-grove-township,debt,,fiscal_year,FY2026,325000,final,,ufb
-nj/cedar-grove-township,levy,,fiscal_year,FY2022,12713644.82,final,,ufb
-nj/cedar-grove-township,levy,,fiscal_year,FY2023,13285314.16,final,,ufb
-nj/cedar-grove-township,levy,,fiscal_year,FY2024,13677594.06,final,,ufb
-nj/cedar-grove-township,levy,,fiscal_year,FY2025,14160964.75,final,,ufb
-nj/cedar-grove-township,levy,,fiscal_year,FY2026,14555800.56,final,,ufb
+nj/cedar-grove-township,levy,,fiscal_year,FY2022,11086391.82,final,,ufb
+nj/cedar-grove-township,levy,,fiscal_year,FY2023,11493548.18,final,,ufb
+nj/cedar-grove-township,levy,,fiscal_year,FY2024,11842545.1,final,,ufb
+nj/cedar-grove-township,levy,,fiscal_year,FY2025,12254481.64,final,,ufb
+nj/cedar-grove-township,levy,,fiscal_year,FY2026,12649317.45,final,,ufb
 nj/cedar-grove-township,staff,,fiscal_year,FY2022,86,final,,ufb
 nj/cedar-grove-township,staff,,fiscal_year,FY2023,84,final,,ufb
 nj/cedar-grove-township,staff,,fiscal_year,FY2024,85,final,,ufb
@@ -2790,8 +2771,8 @@ nj/cherry-hill-township,debt,,fiscal_year,FY2026,105235211.58,final,,ufb
 nj/cherry-hill-township,levy,,fiscal_year,FY2022,42679029.19,final,,ufb
 nj/cherry-hill-township,levy,,fiscal_year,FY2023,43009122,final,,ufb
 nj/cherry-hill-township,levy,,fiscal_year,FY2024,43119195,final,,ufb
-nj/cherry-hill-township,levy,,fiscal_year,FY2025,48625942,final,,ufb
-nj/cherry-hill-township,levy,,fiscal_year,FY2026,52585652,final,,ufb
+nj/cherry-hill-township,levy,,fiscal_year,FY2025,47823643,final,,ufb
+nj/cherry-hill-township,levy,,fiscal_year,FY2026,51791984,final,,ufb
 nj/cherry-hill-township,staff,,fiscal_year,FY2022,332,final,,ufb
 nj/cherry-hill-township,staff,,fiscal_year,FY2023,335,final,,ufb
 nj/cherry-hill-township,staff,,fiscal_year,FY2024,332,final,,ufb
@@ -2860,7 +2841,7 @@ nj/chester,debt,,fiscal_year,FY2023,3206300,final,,ufb
 nj/chester,debt,,fiscal_year,FY2024,3068900,final,,ufb
 nj/chester,debt,,fiscal_year,FY2025,3020330,final,,ufb
 nj/chester,debt,,fiscal_year,FY2026,2576119.55,final,,ufb
-nj/chester,levy,,fiscal_year,FY2022,3795080.95,final,,ufb
+nj/chester,levy,,fiscal_year,FY2022,3752091.29,final,,ufb
 nj/chester,levy,,fiscal_year,FY2023,3817851.98,final,,ufb
 nj/chester,levy,,fiscal_year,FY2024,3970498.99,final,,ufb
 nj/chester,levy,,fiscal_year,FY2025,3906312.76,final,,ufb
@@ -3315,11 +3296,11 @@ nj/collingswood,debt,,fiscal_year,FY2022,29205000,final,,ufb
 nj/collingswood,debt,,fiscal_year,FY2024,23700000,final,,ufb
 nj/collingswood,debt,,fiscal_year,FY2025,21625000,final,,ufb
 nj/collingswood,debt,,fiscal_year,FY2026,33815000,final,,ufb
-nj/collingswood,levy,,fiscal_year,FY2022,17335505,final,,ufb
+nj/collingswood,levy,,fiscal_year,FY2022,11735505,final,,ufb
 nj/collingswood,levy,,fiscal_year,FY2023,12046689,final,,ufb
-nj/collingswood,levy,,fiscal_year,FY2024,18604100,final,,ufb
+nj/collingswood,levy,,fiscal_year,FY2024,12384100,final,,ufb
 nj/collingswood,levy,,fiscal_year,FY2025,12886190,final,,ufb
-nj/collingswood,levy,,fiscal_year,FY2026,19458901,final,,ufb
+nj/collingswood,levy,,fiscal_year,FY2026,12998901,final,,ufb
 nj/collingswood,staff,,fiscal_year,FY2022,83,final,,ufb
 nj/collingswood,staff,,fiscal_year,FY2023,83,final,,ufb
 nj/collingswood,staff,,fiscal_year,FY2024,88,final,,ufb
@@ -3355,8 +3336,8 @@ nj/colts-neck-township,debt,,fiscal_year,FY2024,32019594.38,final,,ufb
 nj/colts-neck-township,debt,,fiscal_year,FY2025,30667901.81,final,,ufb
 nj/colts-neck-township,debt,,fiscal_year,FY2026,32875468.81,final,,ufb
 nj/colts-neck-township,levy,,fiscal_year,FY2022,9068315.47,final,,ufb
-nj/colts-neck-township,levy,,fiscal_year,FY2023,10580293.44,final,,ufb
-nj/colts-neck-township,levy,,fiscal_year,FY2024,11509729.27,final,,ufb
+nj/colts-neck-township,levy,,fiscal_year,FY2023,10136371.06,final,,ufb
+nj/colts-neck-township,levy,,fiscal_year,FY2024,11028155.92,final,,ufb
 nj/colts-neck-township,levy,,fiscal_year,FY2025,12573284.34,final,,ufb
 nj/colts-neck-township,levy,,fiscal_year,FY2026,12417065.99,final,,ufb
 nj/colts-neck-township,staff,,fiscal_year,FY2022,47,final,,ufb
@@ -3442,10 +3423,10 @@ nj/cranbury-township,debt,,fiscal_year,FY2023,19752767,final,,ufb
 nj/cranbury-township,debt,,fiscal_year,FY2024,19065307,final,,ufb
 nj/cranbury-township,debt,,fiscal_year,FY2026,19612376,final,,ufb
 nj/cranbury-township,levy,,fiscal_year,FY2022,6674297.95,final,,ufb
-nj/cranbury-township,levy,,fiscal_year,FY2023,7113449.38,final,,ufb
-nj/cranbury-township,levy,,fiscal_year,FY2024,7119618.41,final,,ufb
-nj/cranbury-township,levy,,fiscal_year,FY2025,7242559.56,final,,ufb
-nj/cranbury-township,levy,,fiscal_year,FY2026,8805345.13,final,,ufb
+nj/cranbury-township,levy,,fiscal_year,FY2023,6721718.4,final,,ufb
+nj/cranbury-township,levy,,fiscal_year,FY2024,6724930.09,final,,ufb
+nj/cranbury-township,levy,,fiscal_year,FY2025,6839403.8,final,,ufb
+nj/cranbury-township,levy,,fiscal_year,FY2026,8396759.17,final,,ufb
 nj/cranbury-township,staff,,fiscal_year,FY2022,34,final,,ufb
 nj/cranbury-township,staff,,fiscal_year,FY2023,33,final,,ufb
 nj/cranbury-township,staff,,fiscal_year,FY2024,35,final,,ufb
@@ -3585,7 +3566,6 @@ nj/deerfield-township,levy,,fiscal_year,FY2026,393214.8,final,,ufb
 nj/deerfield-township,staff,,fiscal_year,FY2022,6,final,,ufb
 nj/deerfield-township,staff,,fiscal_year,FY2023,6,final,,ufb
 nj/deerfield-township,staff,,fiscal_year,FY2024,6,final,,ufb
-nj/deerfield-township,staff,,fiscal_year,FY2025,6,final,,ufb
 nj/deerfield-township,staff,,fiscal_year,FY2026,5,final,,ufb
 nj/delanco-township,approved,,fiscal_year,FY2022,7291564.95,final,,ufb
 nj/delanco-township,approved,,fiscal_year,FY2023,7765074.72,final,,ufb
@@ -3652,8 +3632,8 @@ nj/delaware-township,debt,,fiscal_year,FY2026,9162163.65,final,,ufb
 nj/delaware-township,levy,,fiscal_year,FY2022,3588968.3,final,,ufb
 nj/delaware-township,levy,,fiscal_year,FY2023,3774659.8,final,,ufb
 nj/delaware-township,levy,,fiscal_year,FY2024,3910667.52,final,,ufb
-nj/delaware-township,levy,,fiscal_year,FY2025,4524618.44,final,,ufb
-nj/delaware-township,levy,,fiscal_year,FY2026,4731434.25,final,,ufb
+nj/delaware-township,levy,,fiscal_year,FY2025,4034814.44,final,,ufb
+nj/delaware-township,levy,,fiscal_year,FY2026,4241615.25,final,,ufb
 nj/delaware-township,staff,,fiscal_year,FY2022,17,final,,ufb
 nj/delaware-township,staff,,fiscal_year,FY2023,19,final,,ufb
 nj/delaware-township,staff,,fiscal_year,FY2024,21,final,,ufb
@@ -4016,7 +3996,6 @@ nj/eagleswood-township,approved,Town administration (General Government),fiscal_
 nj/eagleswood-township,approved,Utilities and bulk purchases,fiscal_year,FY2026,130000,final,,ufb
 nj/eagleswood-township,debt,,fiscal_year,FY2022,693994.72,final,,ufb
 nj/eagleswood-township,debt,,fiscal_year,FY2023,1754664.44,final,,ufb
-nj/eagleswood-township,debt,,fiscal_year,FY2025,1754664.44,final,,ufb
 nj/eagleswood-township,debt,,fiscal_year,FY2026,1754664.44,final,,ufb
 nj/eagleswood-township,levy,,fiscal_year,FY2022,1041341.27,final,,ufb
 nj/eagleswood-township,levy,,fiscal_year,FY2023,1050218.91,final,,ufb
@@ -4024,7 +4003,6 @@ nj/eagleswood-township,levy,,fiscal_year,FY2025,1154979.25,final,,ufb
 nj/eagleswood-township,levy,,fiscal_year,FY2026,1241074.36,final,,ufb
 nj/eagleswood-township,staff,,fiscal_year,FY2022,7,final,,ufb
 nj/eagleswood-township,staff,,fiscal_year,FY2023,7,final,,ufb
-nj/eagleswood-township,staff,,fiscal_year,FY2025,7,final,,ufb
 nj/eagleswood-township,staff,,fiscal_year,FY2026,7,final,,ufb
 nj/east-amwell-township,approved,,fiscal_year,FY2022,3252000,final,,ufb
 nj/east-amwell-township,approved,,fiscal_year,FY2023,2814197.25,final,,ufb
@@ -4125,7 +4103,7 @@ nj/east-greenwich-township,debt,,fiscal_year,FY2026,9946711,final,,ufb
 nj/east-greenwich-township,levy,,fiscal_year,FY2022,4000000,final,,ufb
 nj/east-greenwich-township,levy,,fiscal_year,FY2023,4088000,final,,ufb
 nj/east-greenwich-township,levy,,fiscal_year,FY2024,4532000,final,,ufb
-nj/east-greenwich-township,levy,,fiscal_year,FY2025,4926952.01,final,,ufb
+nj/east-greenwich-township,levy,,fiscal_year,FY2025,4538000,final,,ufb
 nj/east-greenwich-township,levy,,fiscal_year,FY2026,4643000,final,,ufb
 nj/east-greenwich-township,staff,,fiscal_year,FY2022,43,final,,ufb
 nj/east-greenwich-township,staff,,fiscal_year,FY2023,43,final,,ufb
@@ -4290,8 +4268,8 @@ nj/east-windsor-township,debt,,fiscal_year,FY2023,17202313.9,final,,ufb
 nj/east-windsor-township,debt,,fiscal_year,FY2024,22449377.07,final,,ufb
 nj/east-windsor-township,debt,,fiscal_year,FY2025,20422914.45,final,,ufb
 nj/east-windsor-township,debt,,fiscal_year,FY2026,19109377.07,final,,ufb
-nj/east-windsor-township,levy,,fiscal_year,FY2022,14702159.98,final,,ufb
-nj/east-windsor-township,levy,,fiscal_year,FY2023,14709152.09,final,,ufb
+nj/east-windsor-township,levy,,fiscal_year,FY2022,12380019.98,final,,ufb
+nj/east-windsor-township,levy,,fiscal_year,FY2023,12386357.09,final,,ufb
 nj/east-windsor-township,levy,,fiscal_year,FY2024,13220517.69,final,,ufb
 nj/east-windsor-township,levy,,fiscal_year,FY2025,13582731.07,final,,ufb
 nj/east-windsor-township,levy,,fiscal_year,FY2026,14374408.53,final,,ufb
@@ -5193,9 +5171,9 @@ nj/fanwood,approved,Town administration (General Government),fiscal_year,FY2026,
 nj/fanwood,approved,Utilities and bulk purchases,fiscal_year,FY2026,235000,final,,ufb
 nj/fanwood,debt,,fiscal_year,FY2023,30083419.94,final,,ufb
 nj/fanwood,debt,,fiscal_year,FY2024,870548,final,,ufb
-nj/fanwood,levy,,fiscal_year,FY2022,6682586.64,final,,ufb
+nj/fanwood,levy,,fiscal_year,FY2022,5903563.14,final,,ufb
 nj/fanwood,levy,,fiscal_year,FY2023,6740573.71,final,,ufb
-nj/fanwood,levy,,fiscal_year,FY2024,8084935.32,final,,ufb
+nj/fanwood,levy,,fiscal_year,FY2024,7296811.32,final,,ufb
 nj/fanwood,levy,,fiscal_year,FY2025,7772117.88,final,,ufb
 nj/fanwood,levy,,fiscal_year,FY2026,8400538.68,final,,ufb
 nj/fanwood,staff,,fiscal_year,FY2022,41,final,,ufb
@@ -6413,8 +6391,8 @@ nj/greenwich-township-gloucester-county,debt,,fiscal_year,FY2026,10365000,final,
 nj/greenwich-township-gloucester-county,levy,,fiscal_year,FY2022,7390430.74,final,,ufb
 nj/greenwich-township-gloucester-county,levy,,fiscal_year,FY2023,7403004.6,final,,ufb
 nj/greenwich-township-gloucester-county,levy,,fiscal_year,FY2024,7365269.51,final,,ufb
-nj/greenwich-township-gloucester-county,levy,,fiscal_year,FY2025,9049770.79,final,,ufb
-nj/greenwich-township-gloucester-county,levy,,fiscal_year,FY2026,8964730.56,final,,ufb
+nj/greenwich-township-gloucester-county,levy,,fiscal_year,FY2025,7249770.79,final,,ufb
+nj/greenwich-township-gloucester-county,levy,,fiscal_year,FY2026,7164730.56,final,,ufb
 nj/greenwich-township-gloucester-county,staff,,fiscal_year,FY2023,44,final,,ufb
 nj/greenwich-township-gloucester-county,staff,,fiscal_year,FY2025,44,final,,ufb
 nj/greenwich-township-gloucester-county,staff,,fiscal_year,FY2026,44,final,,ufb
@@ -6521,7 +6499,7 @@ nj/hackensack,levy,,fiscal_year,FY2022,86941558.63,final,,ufb
 nj/hackensack,levy,,fiscal_year,FY2023,88616205,final,,ufb
 nj/hackensack,levy,,fiscal_year,FY2024,91400836,final,,ufb
 nj/hackensack,levy,,fiscal_year,FY2025,92101601,final,,ufb
-nj/hackensack,levy,,fiscal_year,FY2026,102186179.51,final,,ufb
+nj/hackensack,levy,,fiscal_year,FY2026,101543456.13,final,,ufb
 nj/hackensack,staff,,fiscal_year,FY2022,433,final,,ufb
 nj/hackensack,staff,,fiscal_year,FY2023,411,final,,ufb
 nj/hackensack,staff,,fiscal_year,FY2024,435,final,,ufb
@@ -6701,8 +6679,8 @@ nj/hainesport-township,approved,Town administration (General Government),fiscal_
 nj/hainesport-township,approved,Utilities and bulk purchases,fiscal_year,FY2026,264000,final,,ufb
 nj/hainesport-township,debt,,fiscal_year,FY2022,683231.38,final,,ufb
 nj/hainesport-township,debt,,fiscal_year,FY2026,313213.33,final,,ufb
-nj/hainesport-township,levy,,fiscal_year,FY2022,2839162.79,final,,ufb
-nj/hainesport-township,levy,,fiscal_year,FY2023,2899654.53,final,,ufb
+nj/hainesport-township,levy,,fiscal_year,FY2022,2607528.41,final,,ufb
+nj/hainesport-township,levy,,fiscal_year,FY2023,2665241.16,final,,ufb
 nj/hainesport-township,levy,,fiscal_year,FY2024,2743233,final,,ufb
 nj/hainesport-township,levy,,fiscal_year,FY2025,2732265,final,,ufb
 nj/hainesport-township,levy,,fiscal_year,FY2026,2746458,final,,ufb
@@ -6957,10 +6935,10 @@ nj/hanover-township,approved,Utilities and bulk purchases,fiscal_year,FY2026,906
 nj/hanover-township,debt,,fiscal_year,FY2025,1500000,final,,ufb
 nj/hanover-township,debt,,fiscal_year,FY2026,1738000,final,,ufb
 nj/hanover-township,levy,,fiscal_year,FY2022,18105673.78,final,,ufb
-nj/hanover-township,levy,,fiscal_year,FY2023,18921998.45,final,,ufb
-nj/hanover-township,levy,,fiscal_year,FY2024,19638869.84,final,,ufb
-nj/hanover-township,levy,,fiscal_year,FY2025,20013353.97,final,,ufb
-nj/hanover-township,levy,,fiscal_year,FY2026,20770174.92,final,,ufb
+nj/hanover-township,levy,,fiscal_year,FY2023,18596998.45,final,,ufb
+nj/hanover-township,levy,,fiscal_year,FY2024,19303869.84,final,,ufb
+nj/hanover-township,levy,,fiscal_year,FY2025,19633353.97,final,,ufb
+nj/hanover-township,levy,,fiscal_year,FY2026,20435174.92,final,,ufb
 nj/hanover-township,staff,,fiscal_year,FY2022,111,final,,ufb
 nj/hanover-township,staff,,fiscal_year,FY2023,115,final,,ufb
 nj/hanover-township,staff,,fiscal_year,FY2024,115,final,,ufb
@@ -7027,10 +7005,10 @@ nj/hardwick-township,debt,,fiscal_year,FY2022,525440,final,,ufb
 nj/hardwick-township,debt,,fiscal_year,FY2023,540000,final,,ufb
 nj/hardwick-township,debt,,fiscal_year,FY2024,477325,final,,ufb
 nj/hardwick-township,levy,,fiscal_year,FY2022,835171,final,,ufb
-nj/hardwick-township,levy,,fiscal_year,FY2023,906321.94,final,,ufb
+nj/hardwick-township,levy,,fiscal_year,FY2023,875023.17,final,,ufb
 nj/hardwick-township,levy,,fiscal_year,FY2024,914765.41,final,,ufb
-nj/hardwick-township,levy,,fiscal_year,FY2025,997233.74,final,,ufb
-nj/hardwick-township,levy,,fiscal_year,FY2026,1059053.86,final,,ufb
+nj/hardwick-township,levy,,fiscal_year,FY2025,949968.01,final,,ufb
+nj/hardwick-township,levy,,fiscal_year,FY2026,1011698,final,,ufb
 nj/hardwick-township,staff,,fiscal_year,FY2022,2,final,,ufb
 nj/hardwick-township,staff,,fiscal_year,FY2023,3,final,,ufb
 nj/hardwick-township,staff,,fiscal_year,FY2024,3,final,,ufb
@@ -7569,9 +7547,9 @@ nj/highlands,debt,,fiscal_year,FY2025,21934884.99,final,,ufb
 nj/highlands,debt,,fiscal_year,FY2026,21129877.08,final,,ufb
 nj/highlands,levy,,fiscal_year,FY2022,8437652,final,,ufb
 nj/highlands,levy,,fiscal_year,FY2023,9650880.91,final,,ufb
-nj/highlands,levy,,fiscal_year,FY2024,10268885.99,final,,ufb
+nj/highlands,levy,,fiscal_year,FY2024,10217050.45,final,,ufb
 nj/highlands,levy,,fiscal_year,FY2025,10833621.93,final,,ufb
-nj/highlands,levy,,fiscal_year,FY2026,11601510.14,final,,ufb
+nj/highlands,levy,,fiscal_year,FY2026,11528670,final,,ufb
 nj/highlands,staff,,fiscal_year,FY2022,28,final,,ufb
 nj/highlands,staff,,fiscal_year,FY2023,28,final,,ufb
 nj/highlands,staff,,fiscal_year,FY2024,28,final,,ufb
@@ -7770,7 +7748,7 @@ nj/hoboken,levy,,fiscal_year,FY2022,60499808.47,final,,ufb
 nj/hoboken,levy,,fiscal_year,FY2023,64244834.02,final,,ufb
 nj/hoboken,levy,,fiscal_year,FY2024,66701811.74,final,,ufb
 nj/hoboken,levy,,fiscal_year,FY2025,69746635.81,final,,ufb
-nj/hoboken,levy,,fiscal_year,FY2026,82360248,final,,ufb
+nj/hoboken,levy,,fiscal_year,FY2026,78656169,final,,ufb
 nj/hoboken,staff,,fiscal_year,FY2022,553,final,,ufb
 nj/hoboken,staff,,fiscal_year,FY2023,577,final,,ufb
 nj/hoboken,staff,,fiscal_year,FY2024,565,final,,ufb
@@ -7835,7 +7813,7 @@ nj/holmdel-township,debt,,fiscal_year,FY2026,50409448,final,,ufb
 nj/holmdel-township,levy,,fiscal_year,FY2022,14832640.5,final,,ufb
 nj/holmdel-township,levy,,fiscal_year,FY2023,14832276.48,final,,ufb
 nj/holmdel-township,levy,,fiscal_year,FY2024,14832272.02,final,,ufb
-nj/holmdel-township,levy,,fiscal_year,FY2025,17064472.35,final,,ufb
+nj/holmdel-township,levy,,fiscal_year,FY2025,14832272.37,final,,ufb
 nj/holmdel-township,levy,,fiscal_year,FY2026,14832272.63,final,,ufb
 nj/holmdel-township,staff,,fiscal_year,FY2022,114,final,,ufb
 nj/holmdel-township,staff,,fiscal_year,FY2023,107,final,,ufb
@@ -8161,10 +8139,10 @@ nj/island-heights,debt,,fiscal_year,FY2024,2516498.05,final,,ufb
 nj/island-heights,debt,,fiscal_year,FY2025,5220072.31,final,,ufb
 nj/island-heights,debt,,fiscal_year,FY2026,2915615.81,final,,ufb
 nj/island-heights,levy,,fiscal_year,FY2022,2039952,final,,ufb
-nj/island-heights,levy,,fiscal_year,FY2023,3033222,final,,ufb
-nj/island-heights,levy,,fiscal_year,FY2024,3116995,final,,ufb
-nj/island-heights,levy,,fiscal_year,FY2025,3160140,final,,ufb
-nj/island-heights,levy,,fiscal_year,FY2026,3200454,final,,ufb
+nj/island-heights,levy,,fiscal_year,FY2023,2103222,final,,ufb
+nj/island-heights,levy,,fiscal_year,FY2024,2152995,final,,ufb
+nj/island-heights,levy,,fiscal_year,FY2025,2196140,final,,ufb
+nj/island-heights,levy,,fiscal_year,FY2026,2320454,final,,ufb
 nj/island-heights,staff,,fiscal_year,FY2022,11,final,,ufb
 nj/island-heights,staff,,fiscal_year,FY2023,11,final,,ufb
 nj/island-heights,staff,,fiscal_year,FY2024,11,final,,ufb
@@ -8261,9 +8239,9 @@ nj/jefferson-township,debt,,fiscal_year,FY2025,23691510.04,final,,ufb
 nj/jefferson-township,debt,,fiscal_year,FY2026,22495076.8,final,,ufb
 nj/jefferson-township,levy,,fiscal_year,FY2022,21747272.6,final,,ufb
 nj/jefferson-township,levy,,fiscal_year,FY2023,22760606.94,final,,ufb
-nj/jefferson-township,levy,,fiscal_year,FY2024,26687969.13,final,,ufb
-nj/jefferson-township,levy,,fiscal_year,FY2025,27536045.9,final,,ufb
-nj/jefferson-township,levy,,fiscal_year,FY2026,28655104.76,final,,ufb
+nj/jefferson-township,levy,,fiscal_year,FY2024,23828449.13,final,,ufb
+nj/jefferson-township,levy,,fiscal_year,FY2025,24606009.9,final,,ufb
+nj/jefferson-township,levy,,fiscal_year,FY2026,25520804.76,final,,ufb
 nj/jefferson-township,staff,,fiscal_year,FY2022,113,final,,ufb
 nj/jefferson-township,staff,,fiscal_year,FY2023,117,final,,ufb
 nj/jefferson-township,staff,,fiscal_year,FY2024,112,final,,ufb
@@ -8463,7 +8441,7 @@ nj/kingwood-township,debt,,fiscal_year,FY2024,925320.17,final,,ufb
 nj/kingwood-township,debt,,fiscal_year,FY2025,606320.17,final,,ufb
 nj/kingwood-township,debt,,fiscal_year,FY2026,406320.17,final,,ufb
 nj/kingwood-township,levy,,fiscal_year,FY2022,2038200,final,,ufb
-nj/kingwood-township,levy,,fiscal_year,FY2024,2209429.34,final,,ufb
+nj/kingwood-township,levy,,fiscal_year,FY2024,2020593.41,final,,ufb
 nj/kingwood-township,levy,,fiscal_year,FY2025,2155425.24,final,,ufb
 nj/kingwood-township,levy,,fiscal_year,FY2026,2121349,final,,ufb
 nj/kingwood-township,staff,,fiscal_year,FY2022,8,final,,ufb
@@ -8535,7 +8513,7 @@ nj/knowlton-township,levy,,fiscal_year,FY2022,1111063.34,final,,ufb
 nj/knowlton-township,levy,,fiscal_year,FY2023,1146880.3,final,,ufb
 nj/knowlton-township,levy,,fiscal_year,FY2024,1199158,final,,ufb
 nj/knowlton-township,levy,,fiscal_year,FY2025,1244418.08,final,,ufb
-nj/knowlton-township,levy,,fiscal_year,FY2026,1358512.66,final,,ufb
+nj/knowlton-township,levy,,fiscal_year,FY2026,1306196.8,final,,ufb
 nj/knowlton-township,staff,,fiscal_year,FY2022,3,final,,ufb
 nj/knowlton-township,staff,,fiscal_year,FY2023,3,final,,ufb
 nj/knowlton-township,staff,,fiscal_year,FY2024,3,final,,ufb
@@ -9221,7 +9199,7 @@ nj/little-egg-harbor-township,debt,,fiscal_year,FY2025,40085000,final,,ufb
 nj/little-egg-harbor-township,debt,,fiscal_year,FY2026,36842212.39,final,,ufb
 nj/little-egg-harbor-township,levy,,fiscal_year,FY2022,19912620.09,final,,ufb
 nj/little-egg-harbor-township,levy,,fiscal_year,FY2023,20694154.21,final,,ufb
-nj/little-egg-harbor-township,levy,,fiscal_year,FY2024,21701262.28,final,,ufb
+nj/little-egg-harbor-township,levy,,fiscal_year,FY2024,21462280.05,final,,ufb
 nj/little-egg-harbor-township,levy,,fiscal_year,FY2025,22140154.39,final,,ufb
 nj/little-egg-harbor-township,levy,,fiscal_year,FY2026,23614127.55,final,,ufb
 nj/little-egg-harbor-township,staff,,fiscal_year,FY2022,123,final,,ufb
@@ -10050,11 +10028,11 @@ nj/mannington-township,debt,,fiscal_year,FY2023,50000,final,,ufb
 nj/mannington-township,debt,,fiscal_year,FY2024,50000,final,,ufb
 nj/mannington-township,debt,,fiscal_year,FY2025,50000,final,,ufb
 nj/mannington-township,debt,,fiscal_year,FY2026,50000,final,,ufb
-nj/mannington-township,levy,,fiscal_year,FY2022,523129.2,final,,ufb
-nj/mannington-township,levy,,fiscal_year,FY2023,522154.94,final,,ufb
-nj/mannington-township,levy,,fiscal_year,FY2024,522171,final,,ufb
-nj/mannington-township,levy,,fiscal_year,FY2025,521422.96,final,,ufb
-nj/mannington-township,levy,,fiscal_year,FY2026,521231.51,final,,ufb
+nj/mannington-township,levy,,fiscal_year,FY2022,488178.48,final,,ufb
+nj/mannington-township,levy,,fiscal_year,FY2023,487223.92,final,,ufb
+nj/mannington-township,levy,,fiscal_year,FY2024,487236.88,final,,ufb
+nj/mannington-township,levy,,fiscal_year,FY2025,486543.38,final,,ufb
+nj/mannington-township,levy,,fiscal_year,FY2026,486365.81,final,,ufb
 nj/mannington-township,staff,,fiscal_year,FY2022,3,final,,ufb
 nj/mannington-township,staff,,fiscal_year,FY2023,3,final,,ufb
 nj/mannington-township,staff,,fiscal_year,FY2024,3,final,,ufb
@@ -10195,10 +10173,10 @@ nj/mantua-township,debt,,fiscal_year,FY2023,9488000,final,,ufb
 nj/mantua-township,debt,,fiscal_year,FY2024,9517250,final,,ufb
 nj/mantua-township,debt,,fiscal_year,FY2025,8570000,final,,ufb
 nj/mantua-township,debt,,fiscal_year,FY2026,9099000,final,,ufb
-nj/mantua-township,levy,,fiscal_year,FY2022,10121590.02,final,,ufb
+nj/mantua-township,levy,,fiscal_year,FY2022,9846590.02,final,,ufb
 nj/mantua-township,levy,,fiscal_year,FY2023,10324894.76,final,,ufb
 nj/mantua-township,levy,,fiscal_year,FY2024,10303917.67,final,,ufb
-nj/mantua-township,levy,,fiscal_year,FY2025,11406506.8,final,,ufb
+nj/mantua-township,levy,,fiscal_year,FY2025,11006506.8,final,,ufb
 nj/mantua-township,levy,,fiscal_year,FY2026,12003709.24,final,,ufb
 nj/mantua-township,staff,,fiscal_year,FY2022,66,final,,ufb
 nj/mantua-township,staff,,fiscal_year,FY2023,61,final,,ufb
@@ -10364,7 +10342,7 @@ nj/marlboro-township,levy,,fiscal_year,FY2022,29871619.56,final,,ufb
 nj/marlboro-township,levy,,fiscal_year,FY2023,29869564.22,final,,ufb
 nj/marlboro-township,levy,,fiscal_year,FY2024,32135755.82,final,,ufb
 nj/marlboro-township,levy,,fiscal_year,FY2025,32950807.11,final,,ufb
-nj/marlboro-township,levy,,fiscal_year,FY2026,37173211.98,final,,ufb
+nj/marlboro-township,levy,,fiscal_year,FY2026,36423784.87,final,,ufb
 nj/marlboro-township,staff,,fiscal_year,FY2022,203,final,,ufb
 nj/marlboro-township,staff,,fiscal_year,FY2023,204,final,,ufb
 nj/marlboro-township,staff,,fiscal_year,FY2024,202,final,,ufb
@@ -10538,9 +10516,9 @@ nj/medford-township,debt,,fiscal_year,FY2025,40288485,final,,ufb
 nj/medford-township,debt,,fiscal_year,FY2026,41111620,final,,ufb
 nj/medford-township,levy,,fiscal_year,FY2022,12845628.74,final,,ufb
 nj/medford-township,levy,,fiscal_year,FY2023,13067515.88,final,,ufb
-nj/medford-township,levy,,fiscal_year,FY2024,16114812.46,final,,ufb
-nj/medford-township,levy,,fiscal_year,FY2025,17325090.8,final,,ufb
-nj/medford-township,levy,,fiscal_year,FY2026,18383783.36,final,,ufb
+nj/medford-township,levy,,fiscal_year,FY2024,15358032.83,final,,ufb
+nj/medford-township,levy,,fiscal_year,FY2025,16376858.16,final,,ufb
+nj/medford-township,levy,,fiscal_year,FY2026,17433770.33,final,,ufb
 nj/medford-township,staff,,fiscal_year,FY2022,99,final,,ufb
 nj/medford-township,staff,,fiscal_year,FY2023,100,final,,ufb
 nj/medford-township,staff,,fiscal_year,FY2024,104,final,,ufb
@@ -10612,9 +10590,9 @@ nj/mendham-township,debt,,fiscal_year,FY2024,16602665.97,final,,ufb
 nj/mendham-township,debt,,fiscal_year,FY2025,19255976,final,,ufb
 nj/mendham-township,debt,,fiscal_year,FY2026,20665664.49,final,,ufb
 nj/mendham-township,levy,,fiscal_year,FY2022,8181289.46,final,,ufb
-nj/mendham-township,levy,,fiscal_year,FY2023,8396605.46,final,,ufb
+nj/mendham-township,levy,,fiscal_year,FY2023,8181288.46,final,,ufb
 nj/mendham-township,levy,,fiscal_year,FY2024,8181288.46,final,,ufb
-nj/mendham-township,levy,,fiscal_year,FY2025,8324386.05,final,,ufb
+nj/mendham-township,levy,,fiscal_year,FY2025,8078767.41,final,,ufb
 nj/mendham-township,levy,,fiscal_year,FY2026,8078767.41,final,,ufb
 nj/mendham-township,staff,,fiscal_year,FY2022,32,final,,ufb
 nj/mendham-township,staff,,fiscal_year,FY2023,33,final,,ufb
@@ -10652,7 +10630,7 @@ nj/merchantville,levy,,fiscal_year,FY2022,3522275.35,final,,ufb
 nj/merchantville,levy,,fiscal_year,FY2023,3950634.75,final,,ufb
 nj/merchantville,levy,,fiscal_year,FY2024,4380195.73,final,,ufb
 nj/merchantville,levy,,fiscal_year,FY2025,4563859.92,final,,ufb
-nj/merchantville,levy,,fiscal_year,FY2026,5175349.12,final,,ufb
+nj/merchantville,levy,,fiscal_year,FY2026,4695349.12,final,,ufb
 nj/merchantville,staff,,fiscal_year,FY2022,25,final,,ufb
 nj/merchantville,staff,,fiscal_year,FY2025,24,final,,ufb
 nj/merchantville,staff,,fiscal_year,FY2026,24,final,,ufb
@@ -11064,11 +11042,11 @@ nj/mine-hill-township,debt,,fiscal_year,FY2023,2611439,final,,ufb
 nj/mine-hill-township,debt,,fiscal_year,FY2024,2264788,final,,ufb
 nj/mine-hill-township,debt,,fiscal_year,FY2025,2114439,final,,ufb
 nj/mine-hill-township,debt,,fiscal_year,FY2026,2047939,final,,ufb
-nj/mine-hill-township,levy,,fiscal_year,FY2022,4103988,final,,ufb
-nj/mine-hill-township,levy,,fiscal_year,FY2023,4191861,final,,ufb
-nj/mine-hill-township,levy,,fiscal_year,FY2024,4276950,final,,ufb
-nj/mine-hill-township,levy,,fiscal_year,FY2025,4355212,final,,ufb
-nj/mine-hill-township,levy,,fiscal_year,FY2026,4366344,final,,ufb
+nj/mine-hill-township,levy,,fiscal_year,FY2022,3528034,final,,ufb
+nj/mine-hill-township,levy,,fiscal_year,FY2023,3615861,final,,ufb
+nj/mine-hill-township,levy,,fiscal_year,FY2024,3689430,final,,ufb
+nj/mine-hill-township,levy,,fiscal_year,FY2025,3755942,final,,ufb
+nj/mine-hill-township,levy,,fiscal_year,FY2026,3755089,final,,ufb
 nj/mine-hill-township,staff,,fiscal_year,FY2022,11,final,,ufb
 nj/mine-hill-township,staff,,fiscal_year,FY2023,13,final,,ufb
 nj/mine-hill-township,staff,,fiscal_year,FY2024,12,final,,ufb
@@ -11739,11 +11717,11 @@ nj/mount-olive-township,debt,,fiscal_year,FY2023,30916969.72,final,,ufb
 nj/mount-olive-township,debt,,fiscal_year,FY2024,32076392.88,final,,ufb
 nj/mount-olive-township,debt,,fiscal_year,FY2025,30885506.34,final,,ufb
 nj/mount-olive-township,debt,,fiscal_year,FY2026,31731131,final,,ufb
-nj/mount-olive-township,levy,,fiscal_year,FY2022,22004418,final,,ufb
-nj/mount-olive-township,levy,,fiscal_year,FY2023,22397296,final,,ufb
-nj/mount-olive-township,levy,,fiscal_year,FY2024,23554688,final,,ufb
-nj/mount-olive-township,levy,,fiscal_year,FY2025,25058949,final,,ufb
-nj/mount-olive-township,levy,,fiscal_year,FY2026,27548342,final,,ufb
+nj/mount-olive-township,levy,,fiscal_year,FY2022,19894418,final,,ufb
+nj/mount-olive-township,levy,,fiscal_year,FY2023,20263388,final,,ufb
+nj/mount-olive-township,levy,,fiscal_year,FY2024,21410688,final,,ufb
+nj/mount-olive-township,levy,,fiscal_year,FY2025,22893949,final,,ufb
+nj/mount-olive-township,levy,,fiscal_year,FY2026,25183892,final,,ufb
 nj/mount-olive-township,staff,,fiscal_year,FY2022,160,final,,ufb
 nj/mount-olive-township,staff,,fiscal_year,FY2023,163,final,,ufb
 nj/mount-olive-township,staff,,fiscal_year,FY2025,162,final,,ufb
@@ -12021,8 +11999,8 @@ nj/new-brunswick,debt,,fiscal_year,FY2026,64752321.54,final,,ufb
 nj/new-brunswick,levy,,fiscal_year,FY2022,36366298.47,final,,ufb
 nj/new-brunswick,levy,,fiscal_year,FY2023,38137282.91,final,,ufb
 nj/new-brunswick,levy,,fiscal_year,FY2024,39702257.48,final,,ufb
-nj/new-brunswick,levy,,fiscal_year,FY2025,41487494.72,final,,ufb
-nj/new-brunswick,levy,,fiscal_year,FY2026,41529096.25,final,,ufb
+nj/new-brunswick,levy,,fiscal_year,FY2025,41124051.63,final,,ufb
+nj/new-brunswick,levy,,fiscal_year,FY2026,41163215.77,final,,ufb
 nj/new-brunswick,staff,,fiscal_year,FY2022,512,final,,ufb
 nj/new-brunswick,staff,,fiscal_year,FY2023,546,final,,ufb
 nj/new-brunswick,staff,,fiscal_year,FY2024,564,final,,ufb
@@ -12363,7 +12341,7 @@ nj/north-caldwell,levy,,fiscal_year,FY2022,7459225.06,final,,ufb
 nj/north-caldwell,levy,,fiscal_year,FY2023,7504068.15,final,,ufb
 nj/north-caldwell,levy,,fiscal_year,FY2024,7726358.57,final,,ufb
 nj/north-caldwell,levy,,fiscal_year,FY2025,7917758.77,final,,ufb
-nj/north-caldwell,levy,,fiscal_year,FY2026,8252997.87,final,,ufb
+nj/north-caldwell,levy,,fiscal_year,FY2026,8063782.29,final,,ufb
 nj/north-caldwell,staff,,fiscal_year,FY2022,39,final,,ufb
 nj/north-caldwell,staff,,fiscal_year,FY2023,40,final,,ufb
 nj/north-caldwell,staff,,fiscal_year,FY2024,41,final,,ufb
@@ -13420,8 +13398,8 @@ nj/peapack-and-gladstone,debt,,fiscal_year,FY2024,1955000,final,,ufb
 nj/peapack-and-gladstone,debt,,fiscal_year,FY2025,1676000,final,,ufb
 nj/peapack-and-gladstone,debt,,fiscal_year,FY2026,1392000,final,,ufb
 nj/peapack-and-gladstone,levy,,fiscal_year,FY2022,4439858,final,,ufb
-nj/peapack-and-gladstone,levy,,fiscal_year,FY2023,5929498.76,final,,ufb
-nj/peapack-and-gladstone,levy,,fiscal_year,FY2024,5657762.33,final,,ufb
+nj/peapack-and-gladstone,levy,,fiscal_year,FY2023,4531778.75,final,,ufb
+nj/peapack-and-gladstone,levy,,fiscal_year,FY2024,4652762.33,final,,ufb
 nj/peapack-and-gladstone,levy,,fiscal_year,FY2026,4828831.38,final,,ufb
 nj/peapack-and-gladstone,staff,,fiscal_year,FY2022,19,final,,ufb
 nj/peapack-and-gladstone,staff,,fiscal_year,FY2023,19,final,,ufb
@@ -13660,7 +13638,7 @@ nj/pequannock-township,debt,,fiscal_year,FY2024,491489,final,,ufb
 nj/pequannock-township,debt,,fiscal_year,FY2025,540735.52,final,,ufb
 nj/pequannock-township,debt,,fiscal_year,FY2026,566711.59,final,,ufb
 nj/pequannock-township,levy,,fiscal_year,FY2022,12938572,final,,ufb
-nj/pequannock-township,levy,,fiscal_year,FY2023,13358065,final,,ufb
+nj/pequannock-township,levy,,fiscal_year,FY2023,13156217,final,,ufb
 nj/pequannock-township,levy,,fiscal_year,FY2024,13520483,final,,ufb
 nj/pequannock-township,levy,,fiscal_year,FY2025,13859666,final,,ufb
 nj/pequannock-township,levy,,fiscal_year,FY2026,14112796,final,,ufb
@@ -13772,10 +13750,9 @@ nj/pilesgrove-township,debt,,fiscal_year,FY2023,2532352,final,,ufb
 nj/pilesgrove-township,debt,,fiscal_year,FY2024,2207952,final,,ufb
 nj/pilesgrove-township,debt,,fiscal_year,FY2025,1560000,final,,ufb
 nj/pilesgrove-township,debt,,fiscal_year,FY2026,1280000,final,,ufb
-nj/pilesgrove-township,levy,,fiscal_year,FY2022,1375347.49,final,,ufb
 nj/pilesgrove-township,levy,,fiscal_year,FY2023,1378414.05,final,,ufb
 nj/pilesgrove-township,levy,,fiscal_year,FY2024,1462896.35,final,,ufb
-nj/pilesgrove-township,levy,,fiscal_year,FY2025,1616474.44,final,,ufb
+nj/pilesgrove-township,levy,,fiscal_year,FY2025,1467243.49,final,,ufb
 nj/pilesgrove-township,levy,,fiscal_year,FY2026,1631139.51,final,,ufb
 nj/pilesgrove-township,staff,,fiscal_year,FY2022,6,final,,ufb
 nj/pilesgrove-township,staff,,fiscal_year,FY2023,6,final,,ufb
@@ -13889,9 +13866,9 @@ nj/piscataway-township,debt,,fiscal_year,FY2025,137243060.7,final,,ufb
 nj/piscataway-township,debt,,fiscal_year,FY2026,158473999.82,final,,ufb
 nj/piscataway-township,levy,,fiscal_year,FY2022,48774112.4,final,,ufb
 nj/piscataway-township,levy,,fiscal_year,FY2023,49543426.98,final,,ufb
-nj/piscataway-township,levy,,fiscal_year,FY2024,66048080.81,final,,ufb
-nj/piscataway-township,levy,,fiscal_year,FY2025,68366686.86,final,,ufb
-nj/piscataway-township,levy,,fiscal_year,FY2026,64225270.08,final,,ufb
+nj/piscataway-township,levy,,fiscal_year,FY2024,49968695.31,final,,ufb
+nj/piscataway-township,levy,,fiscal_year,FY2025,51578686.86,final,,ufb
+nj/piscataway-township,levy,,fiscal_year,FY2026,52725270.08,final,,ufb
 nj/piscataway-township,staff,,fiscal_year,FY2022,250,final,,ufb
 nj/piscataway-township,staff,,fiscal_year,FY2023,246,final,,ufb
 nj/piscataway-township,staff,,fiscal_year,FY2024,225,final,,ufb
@@ -14175,7 +14152,7 @@ nj/point-pleasant-beach,approved,Utilities and bulk purchases,fiscal_year,FY2026
 nj/point-pleasant-beach,debt,,fiscal_year,FY2022,26932530.19,final,,ufb
 nj/point-pleasant-beach,debt,,fiscal_year,FY2023,46248604.53,final,,ufb
 nj/point-pleasant-beach,debt,,fiscal_year,FY2026,29464403.82,final,,ufb
-nj/point-pleasant-beach,levy,,fiscal_year,FY2022,9521864.01,final,,ufb
+nj/point-pleasant-beach,levy,,fiscal_year,FY2022,9316997.01,final,,ufb
 nj/point-pleasant-beach,levy,,fiscal_year,FY2023,11296183.16,final,,ufb
 nj/point-pleasant-beach,levy,,fiscal_year,FY2024,9757587.52,final,,ufb
 nj/point-pleasant-beach,levy,,fiscal_year,FY2025,10080002.19,final,,ufb
@@ -14211,9 +14188,9 @@ nj/pompton-lakes,debt,,fiscal_year,FY2023,10740000,final,,ufb
 nj/pompton-lakes,debt,,fiscal_year,FY2024,11401615,final,,ufb
 nj/pompton-lakes,debt,,fiscal_year,FY2026,12776719,final,,ufb
 nj/pompton-lakes,levy,,fiscal_year,FY2022,10383998,final,,ufb
-nj/pompton-lakes,levy,,fiscal_year,FY2023,10659717.2,final,,ufb
-nj/pompton-lakes,levy,,fiscal_year,FY2024,11031973.82,final,,ufb
-nj/pompton-lakes,levy,,fiscal_year,FY2025,11700153.08,final,,ufb
+nj/pompton-lakes,levy,,fiscal_year,FY2023,10540874.2,final,,ufb
+nj/pompton-lakes,levy,,fiscal_year,FY2024,10913472.87,final,,ufb
+nj/pompton-lakes,levy,,fiscal_year,FY2025,11579282.11,final,,ufb
 nj/pompton-lakes,levy,,fiscal_year,FY2026,12715681.09,final,,ufb
 nj/pompton-lakes,staff,,fiscal_year,FY2022,56,final,,ufb
 nj/pompton-lakes,staff,,fiscal_year,FY2023,62,final,,ufb
@@ -14277,7 +14254,7 @@ nj/princeton,debt,,fiscal_year,FY2025,204951186.77,final,,ufb
 nj/princeton,debt,,fiscal_year,FY2026,201975433.43,final,,ufb
 nj/princeton,levy,,fiscal_year,FY2022,33688655.7,final,,ufb
 nj/princeton,levy,,fiscal_year,FY2023,35048345.42,final,,ufb
-nj/princeton,levy,,fiscal_year,FY2024,37949778.96,final,,ufb
+nj/princeton,levy,,fiscal_year,FY2024,36735248.96,final,,ufb
 nj/princeton,levy,,fiscal_year,FY2025,37853634.96,final,,ufb
 nj/princeton,levy,,fiscal_year,FY2026,39308829.44,final,,ufb
 nj/princeton,staff,,fiscal_year,FY2022,229,final,,ufb
@@ -14490,9 +14467,9 @@ nj/raritan-township,debt,,fiscal_year,FY2023,20668000,final,,ufb
 nj/raritan-township,debt,,fiscal_year,FY2024,24950012.65,final,,ufb
 nj/raritan-township,levy,,fiscal_year,FY2022,13152599.87,final,,ufb
 nj/raritan-township,levy,,fiscal_year,FY2023,14485301.73,final,,ufb
-nj/raritan-township,levy,,fiscal_year,FY2024,17053294.05,final,,ufb
-nj/raritan-township,levy,,fiscal_year,FY2025,18119316.79,final,,ufb
-nj/raritan-township,levy,,fiscal_year,FY2026,19809768.84,final,,ufb
+nj/raritan-township,levy,,fiscal_year,FY2024,16193416.41,final,,ufb
+nj/raritan-township,levy,,fiscal_year,FY2025,17252872.85,final,,ufb
+nj/raritan-township,levy,,fiscal_year,FY2026,18254500.52,final,,ufb
 nj/raritan-township,staff,,fiscal_year,FY2022,97,final,,ufb
 nj/raritan-township,staff,,fiscal_year,FY2023,100,final,,ufb
 nj/raritan-township,staff,,fiscal_year,FY2024,94,final,,ufb
@@ -15501,6 +15478,7 @@ nj/sandyston-township,debt,,fiscal_year,FY2026,1428000,final,,ufb
 nj/sandyston-township,levy,,fiscal_year,FY2022,641218,final,,ufb
 nj/sandyston-township,levy,,fiscal_year,FY2023,660482.56,final,,ufb
 nj/sandyston-township,levy,,fiscal_year,FY2025,687136.3,final,,ufb
+nj/sandyston-township,levy,,fiscal_year,FY2026,736149.13,final,,ufb
 nj/sandyston-township,staff,,fiscal_year,FY2022,3,final,,ufb
 nj/sandyston-township,staff,,fiscal_year,FY2023,3,final,,ufb
 nj/sandyston-township,staff,,fiscal_year,FY2024,3,final,,ufb
@@ -15799,7 +15777,7 @@ nj/secaucus,debt,,fiscal_year,FY2025,57652584.98,final,,ufb
 nj/secaucus,debt,,fiscal_year,FY2026,55543678.83,final,,ufb
 nj/secaucus,levy,,fiscal_year,FY2022,46028452.08,final,,ufb
 nj/secaucus,levy,,fiscal_year,FY2023,50295074.38,final,,ufb
-nj/secaucus,levy,,fiscal_year,FY2024,53158147.15,final,,ufb
+nj/secaucus,levy,,fiscal_year,FY2024,52872891.1,final,,ufb
 nj/secaucus,levy,,fiscal_year,FY2025,53036235.52,final,,ufb
 nj/secaucus,levy,,fiscal_year,FY2026,56818198.5,final,,ufb
 nj/secaucus,staff,,fiscal_year,FY2022,246,final,,ufb
@@ -15932,10 +15910,10 @@ nj/shrewsbury,debt,,fiscal_year,FY2023,7321909.03,final,,ufb
 nj/shrewsbury,debt,,fiscal_year,FY2024,7469516.44,final,,ufb
 nj/shrewsbury,debt,,fiscal_year,FY2025,7269000,final,,ufb
 nj/shrewsbury,debt,,fiscal_year,FY2026,12421272.67,final,,ufb
-nj/shrewsbury,levy,,fiscal_year,FY2022,7767464.75,final,,ufb
+nj/shrewsbury,levy,,fiscal_year,FY2022,7630228,final,,ufb
 nj/shrewsbury,levy,,fiscal_year,FY2023,7718699,final,,ufb
 nj/shrewsbury,levy,,fiscal_year,FY2024,8106845,final,,ufb
-nj/shrewsbury,levy,,fiscal_year,FY2025,8644200,final,,ufb
+nj/shrewsbury,levy,,fiscal_year,FY2025,8465975,final,,ufb
 nj/shrewsbury,levy,,fiscal_year,FY2026,8939833,final,,ufb
 nj/shrewsbury,staff,,fiscal_year,FY2022,36,final,,ufb
 nj/shrewsbury,staff,,fiscal_year,FY2023,37,final,,ufb
@@ -16164,7 +16142,7 @@ nj/south-brunswick-township,approved,,fiscal_year,FY2023,107111667.22,final,,ufb
 nj/south-brunswick-township,debt,,fiscal_year,FY2022,45596698.63,final,,ufb
 nj/south-brunswick-township,debt,,fiscal_year,FY2023,45501721.89,final,,ufb
 nj/south-brunswick-township,levy,,fiscal_year,FY2022,40543350.44,final,,ufb
-nj/south-brunswick-township,levy,,fiscal_year,FY2023,45304669.63,final,,ufb
+nj/south-brunswick-township,levy,,fiscal_year,FY2023,43630669.63,final,,ufb
 nj/south-brunswick-township,staff,,fiscal_year,FY2022,258,final,,ufb
 nj/south-brunswick-township,staff,,fiscal_year,FY2023,258,final,,ufb
 nj/south-hackensack-township,approved,,fiscal_year,FY2022,11140587,final,,ufb
@@ -16457,8 +16435,8 @@ nj/sparta-township,debt,,fiscal_year,FY2024,5116200.36,final,,ufb
 nj/sparta-township,debt,,fiscal_year,FY2025,4854614.37,final,,ufb
 nj/sparta-township,debt,,fiscal_year,FY2026,4488461.02,final,,ufb
 nj/sparta-township,levy,,fiscal_year,FY2022,17784887.21,final,,ufb
-nj/sparta-township,levy,,fiscal_year,FY2023,17715476.76,final,,ufb
-nj/sparta-township,levy,,fiscal_year,FY2024,18355537.91,final,,ufb
+nj/sparta-township,levy,,fiscal_year,FY2023,17704496.76,final,,ufb
+nj/sparta-township,levy,,fiscal_year,FY2024,18344637.91,final,,ufb
 nj/sparta-township,levy,,fiscal_year,FY2025,18995152.99,final,,ufb
 nj/sparta-township,levy,,fiscal_year,FY2026,21747922,final,,ufb
 nj/sparta-township,staff,,fiscal_year,FY2022,121,final,,ufb
@@ -16555,10 +16533,10 @@ nj/springfield-township-burlington-county,debt,,fiscal_year,FY2023,9304800,final
 nj/springfield-township-burlington-county,debt,,fiscal_year,FY2024,8470950,final,,ufb
 nj/springfield-township-burlington-county,debt,,fiscal_year,FY2025,7590000,final,,ufb
 nj/springfield-township-burlington-county,debt,,fiscal_year,FY2026,7055000,final,,ufb
-nj/springfield-township-burlington-county,levy,,fiscal_year,FY2022,2902735.2,final,,ufb
+nj/springfield-township-burlington-county,levy,,fiscal_year,FY2022,2825215.2,final,,ufb
 nj/springfield-township-burlington-county,levy,,fiscal_year,FY2023,2982716.57,final,,ufb
-nj/springfield-township-burlington-county,levy,,fiscal_year,FY2024,3264298.68,final,,ufb
-nj/springfield-township-burlington-county,levy,,fiscal_year,FY2025,3427189,final,,ufb
+nj/springfield-township-burlington-county,levy,,fiscal_year,FY2024,3185840.68,final,,ufb
+nj/springfield-township-burlington-county,levy,,fiscal_year,FY2025,3348731,final,,ufb
 nj/springfield-township-burlington-county,levy,,fiscal_year,FY2026,3485377.87,final,,ufb
 nj/springfield-township-burlington-county,staff,,fiscal_year,FY2022,13,final,,ufb
 nj/springfield-township-burlington-county,staff,,fiscal_year,FY2023,13,final,,ufb
@@ -16724,6 +16702,7 @@ nj/stockton,debt,,fiscal_year,FY2022,492898.46,final,,ufb
 nj/stockton,debt,,fiscal_year,FY2023,440765.39,final,,ufb
 nj/stockton,debt,,fiscal_year,FY2024,350800,final,,ufb
 nj/stockton,debt,,fiscal_year,FY2025,300611.77,final,,ufb
+nj/stockton,levy,,fiscal_year,FY2022,500854.21,final,,ufb
 nj/stockton,levy,,fiscal_year,FY2023,528272.4,final,,ufb
 nj/stockton,levy,,fiscal_year,FY2024,549589.11,final,,ufb
 nj/stockton,levy,,fiscal_year,FY2025,561480.67,final,,ufb
@@ -16964,10 +16943,10 @@ nj/swedesboro,debt,,fiscal_year,FY2022,2700000,final,,ufb
 nj/swedesboro,debt,,fiscal_year,FY2023,2364000,final,,ufb
 nj/swedesboro,debt,,fiscal_year,FY2025,1485000,final,,ufb
 nj/swedesboro,debt,,fiscal_year,FY2026,1230000,final,,ufb
-nj/swedesboro,levy,,fiscal_year,FY2022,3329926.84,final,,ufb
-nj/swedesboro,levy,,fiscal_year,FY2023,3537686.14,final,,ufb
-nj/swedesboro,levy,,fiscal_year,FY2024,3561122.07,final,,ufb
-nj/swedesboro,levy,,fiscal_year,FY2025,3639231.61,final,,ufb
+nj/swedesboro,levy,,fiscal_year,FY2022,1929926.84,final,,ufb
+nj/swedesboro,levy,,fiscal_year,FY2023,1987686.14,final,,ufb
+nj/swedesboro,levy,,fiscal_year,FY2024,2061122.07,final,,ufb
+nj/swedesboro,levy,,fiscal_year,FY2025,2139231.61,final,,ufb
 nj/swedesboro,levy,,fiscal_year,FY2026,2191488.73,final,,ufb
 nj/swedesboro,staff,,fiscal_year,FY2022,9,final,,ufb
 nj/swedesboro,staff,,fiscal_year,FY2023,9,final,,ufb
@@ -17877,7 +17856,7 @@ nj/wall-township,debt,,fiscal_year,FY2026,30764631.41,final,,ufb
 nj/wall-township,levy,,fiscal_year,FY2022,29157997.33,final,,ufb
 nj/wall-township,levy,,fiscal_year,FY2023,30313750.85,final,,ufb
 nj/wall-township,levy,,fiscal_year,FY2024,31165475.16,final,,ufb
-nj/wall-township,levy,,fiscal_year,FY2025,33561913.21,final,,ufb
+nj/wall-township,levy,,fiscal_year,FY2025,32600224.55,final,,ufb
 nj/wall-township,levy,,fiscal_year,FY2026,33754483.94,final,,ufb
 nj/wall-township,staff,,fiscal_year,FY2022,194,final,,ufb
 nj/wall-township,staff,,fiscal_year,FY2023,174,final,,ufb
@@ -18029,7 +18008,7 @@ nj/warren-township,debt,,fiscal_year,FY2023,16501362.73,final,,ufb
 nj/warren-township,debt,,fiscal_year,FY2024,15299925.4,final,,ufb
 nj/warren-township,debt,,fiscal_year,FY2025,16151617.65,final,,ufb
 nj/warren-township,debt,,fiscal_year,FY2026,16181463.77,final,,ufb
-nj/warren-township,levy,,fiscal_year,FY2022,15297382.67,final,,ufb
+nj/warren-township,levy,,fiscal_year,FY2022,14328201.97,final,,ufb
 nj/warren-township,levy,,fiscal_year,FY2023,14710748.31,final,,ufb
 nj/warren-township,levy,,fiscal_year,FY2024,15267085.01,final,,ufb
 nj/warren-township,levy,,fiscal_year,FY2025,15812533.08,final,,ufb
@@ -18418,6 +18397,7 @@ nj/west-amwell-township,levy,,fiscal_year,FY2022,1873780.21,final,,ufb
 nj/west-amwell-township,levy,,fiscal_year,FY2023,1929925.02,final,,ufb
 nj/west-amwell-township,levy,,fiscal_year,FY2024,2094131,final,,ufb
 nj/west-amwell-township,levy,,fiscal_year,FY2025,2516875.76,final,,ufb
+nj/west-amwell-township,levy,,fiscal_year,FY2026,2765503.42,final,,ufb
 nj/west-amwell-township,staff,,fiscal_year,FY2022,14,final,,ufb
 nj/west-amwell-township,staff,,fiscal_year,FY2023,16,final,,ufb
 nj/west-amwell-township,staff,,fiscal_year,FY2024,19,final,,ufb
@@ -18594,10 +18574,10 @@ nj/west-milford-township,debt,,fiscal_year,FY2023,30500547.02,final,,ufb
 nj/west-milford-township,debt,,fiscal_year,FY2024,34895059.7,final,,ufb
 nj/west-milford-township,debt,,fiscal_year,FY2025,36356308.32,final,,ufb
 nj/west-milford-township,debt,,fiscal_year,FY2026,39232691.22,final,,ufb
-nj/west-milford-township,levy,,fiscal_year,FY2022,25632825,final,,ufb
-nj/west-milford-township,levy,,fiscal_year,FY2023,25572770,final,,ufb
-nj/west-milford-township,levy,,fiscal_year,FY2024,25524273,final,,ufb
-nj/west-milford-township,levy,,fiscal_year,FY2025,25606609,final,,ufb
+nj/west-milford-township,levy,,fiscal_year,FY2022,22340220,final,,ufb
+nj/west-milford-township,levy,,fiscal_year,FY2023,22204605,final,,ufb
+nj/west-milford-township,levy,,fiscal_year,FY2024,22089620,final,,ufb
+nj/west-milford-township,levy,,fiscal_year,FY2025,22461113,final,,ufb
 nj/west-milford-township,levy,,fiscal_year,FY2026,23563586,final,,ufb
 nj/west-milford-township,staff,,fiscal_year,FY2022,133,final,,ufb
 nj/west-milford-township,staff,,fiscal_year,FY2023,129,final,,ufb
@@ -18899,8 +18879,8 @@ nj/weymouth-township,debt,,fiscal_year,FY2023,539225,final,,ufb
 nj/weymouth-township,debt,,fiscal_year,FY2024,440725,final,,ufb
 nj/weymouth-township,debt,,fiscal_year,FY2025,350725,final,,ufb
 nj/weymouth-township,debt,,fiscal_year,FY2026,1302225,final,,ufb
-nj/weymouth-township,levy,,fiscal_year,FY2022,771353.75,final,,ufb
-nj/weymouth-township,levy,,fiscal_year,FY2023,825189.4,final,,ufb
+nj/weymouth-township,levy,,fiscal_year,FY2022,755000.19,final,,ufb
+nj/weymouth-township,levy,,fiscal_year,FY2023,808708.99,final,,ufb
 nj/weymouth-township,levy,,fiscal_year,FY2024,842527.43,final,,ufb
 nj/weymouth-township,levy,,fiscal_year,FY2025,894447.11,final,,ufb
 nj/weymouth-township,levy,,fiscal_year,FY2026,1016748.67,final,,ufb
@@ -18930,11 +18910,11 @@ nj/wharton,approved,Set aside for unpaid property taxes (Reserve for Uncollected
 nj/wharton,approved,Town administration (General Government),fiscal_year,FY2026,1105338.16,final,,ufb
 nj/wharton,approved,Utilities and bulk purchases,fiscal_year,FY2026,254723.04,final,,ufb
 nj/wharton,debt,,fiscal_year,FY2022,1000000,final,,ufb
-nj/wharton,levy,,fiscal_year,FY2022,5467113,final,,ufb
-nj/wharton,levy,,fiscal_year,FY2023,5799075.79,final,,ufb
-nj/wharton,levy,,fiscal_year,FY2024,7203254.7,final,,ufb
-nj/wharton,levy,,fiscal_year,FY2025,7096003.7,final,,ufb
-nj/wharton,levy,,fiscal_year,FY2026,7677828.21,final,,ufb
+nj/wharton,levy,,fiscal_year,FY2022,4190069.75,final,,ufb
+nj/wharton,levy,,fiscal_year,FY2023,4522032.54,final,,ufb
+nj/wharton,levy,,fiscal_year,FY2024,5782971.5,final,,ufb
+nj/wharton,levy,,fiscal_year,FY2025,5676374,final,,ufb
+nj/wharton,levy,,fiscal_year,FY2026,6092400.46,final,,ufb
 nj/wharton,staff,,fiscal_year,FY2022,46.6,final,,ufb
 nj/wharton,staff,,fiscal_year,FY2023,47.6,final,,ufb
 nj/wharton,staff,,fiscal_year,FY2024,47.6,final,,ufb
@@ -19096,6 +19076,7 @@ nj/winfield-township,levy,,fiscal_year,FY2022,1807058.58,final,,ufb
 nj/winfield-township,levy,,fiscal_year,FY2023,1828020.2,final,,ufb
 nj/winfield-township,levy,,fiscal_year,FY2024,1879566.65,final,,ufb
 nj/winfield-township,levy,,fiscal_year,FY2025,1993871.7,final,,ufb
+nj/winfield-township,levy,,fiscal_year,FY2026,2121375.53,final,,ufb
 nj/winfield-township,staff,,fiscal_year,FY2022,12,final,,ufb
 nj/winfield-township,staff,,fiscal_year,FY2023,13,final,,ufb
 nj/winfield-township,staff,,fiscal_year,FY2024,12,final,,ufb
@@ -19459,7 +19440,7 @@ nj/woodstown,debt,,fiscal_year,FY2023,1787875,final,,ufb
 nj/woodstown,debt,,fiscal_year,FY2024,1667875,final,,ufb
 nj/woodstown,debt,,fiscal_year,FY2025,1542875,final,,ufb
 nj/woodstown,debt,,fiscal_year,FY2026,1387875,final,,ufb
-nj/woodstown,levy,,fiscal_year,FY2022,2275257.81,final,,ufb
+nj/woodstown,levy,,fiscal_year,FY2022,2219324.31,final,,ufb
 nj/woodstown,levy,,fiscal_year,FY2023,2324416.53,final,,ufb
 nj/woodstown,levy,,fiscal_year,FY2024,2456414.69,final,,ufb
 nj/woodstown,levy,,fiscal_year,FY2025,2545854.68,final,,ufb

@@ -60,7 +60,7 @@ export function brief(reply: unknown): unknown {
             category: "",
             ...pick(
               f,
-              "measure_id category label value unit period_type period through status url".split(" "),
+              "measure_id category label value unit period_type period through status how_known url".split(" "),
             ),
           }
         : f,

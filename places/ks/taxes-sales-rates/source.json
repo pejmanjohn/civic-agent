@@ -6,7 +6,7 @@
     "taxes"
   ],
   "covers": "The total sales tax in 622 Kansas cities and 104 counties, for the last three months of 2026 and from January 2027. A county's rate is for places outside its cities.",
-  "leaves_out": "Extra tax inside special shopping districts, which can add 1 or 2 points. Groceries, which have a lower rate: the state charges no tax on them, and cities and counties do.",
+  "leaves_out": "Extra tax inside special shopping districts, which can add 1 or 2 points. Frederick, Howard and Tribune, which have no page here. Groceries, which have a lower rate: the state charges no tax on them, and cities and counties do.",
   "headline": {
     "asks": "What is the sales tax in Wichita?",
     "answers": "7.5%, state and local together, in the last three months of 2026."

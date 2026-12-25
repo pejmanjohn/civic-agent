@@ -305,7 +305,7 @@
   },
   {
     "place": "az/maricopa-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "Maricopa County Regional School District",
     "period": "2023-24",
     "kind": "other",
@@ -313,7 +313,7 @@
   },
   {
     "place": "az/navajo-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -345,7 +345,7 @@
   },
   {
     "place": "ca/alameda-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -353,7 +353,7 @@
   },
   {
     "place": "ca/amador-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -361,7 +361,7 @@
   },
   {
     "place": "ca/butte-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -369,7 +369,7 @@
   },
   {
     "place": "ca/calaveras-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -377,7 +377,7 @@
   },
   {
     "place": "ca/colusa-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -385,7 +385,7 @@
   },
   {
     "place": "ca/contra-costa-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -393,7 +393,7 @@
   },
   {
     "place": "ca/del-norte-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -401,7 +401,7 @@
   },
   {
     "place": "ca/el-dorado-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -409,7 +409,7 @@
   },
   {
     "place": "ca/fresno-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -417,7 +417,7 @@
   },
   {
     "place": "ca/glenn-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -425,7 +425,7 @@
   },
   {
     "place": "ca/humboldt-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -433,7 +433,7 @@
   },
   {
     "place": "ca/imperial-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -441,7 +441,7 @@
   },
   {
     "place": "ca/inyo-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -449,7 +449,7 @@
   },
   {
     "place": "ca/kern-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -457,7 +457,7 @@
   },
   {
     "place": "ca/kings-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -465,7 +465,7 @@
   },
   {
     "place": "ca/lake-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -473,7 +473,7 @@
   },
   {
     "place": "ca/lassen-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -481,7 +481,7 @@
   },
   {
     "place": "ca/los-angeles-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -489,7 +489,7 @@
   },
   {
     "place": "ca/madera-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -497,7 +497,7 @@
   },
   {
     "place": "ca/marin-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -505,7 +505,7 @@
   },
   {
     "place": "ca/mariposa-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -513,7 +513,7 @@
   },
   {
     "place": "ca/mendocino-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -521,7 +521,7 @@
   },
   {
     "place": "ca/merced-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -529,7 +529,7 @@
   },
   {
     "place": "ca/mono-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -537,7 +537,7 @@
   },
   {
     "place": "ca/monterey-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -545,7 +545,7 @@
   },
   {
     "place": "ca/napa-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -553,7 +553,7 @@
   },
   {
     "place": "ca/nevada-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -561,7 +561,7 @@
   },
   {
     "place": "ca/orange-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -569,7 +569,7 @@
   },
   {
     "place": "ca/placer-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -577,7 +577,7 @@
   },
   {
     "place": "ca/plumas-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -585,7 +585,7 @@
   },
   {
     "place": "ca/riverside-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -593,7 +593,7 @@
   },
   {
     "place": "ca/sacramento-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -601,7 +601,7 @@
   },
   {
     "place": "ca/san-benito-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -609,7 +609,7 @@
   },
   {
     "place": "ca/san-bernardino-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -617,7 +617,7 @@
   },
   {
     "place": "ca/san-diego-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -625,7 +625,7 @@
   },
   {
     "place": "ca/san-joaquin-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -633,7 +633,7 @@
   },
   {
     "place": "ca/san-luis-obispo-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -641,7 +641,7 @@
   },
   {
     "place": "ca/san-mateo-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -649,7 +649,7 @@
   },
   {
     "place": "ca/santa-barbara-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -657,7 +657,7 @@
   },
   {
     "place": "ca/santa-clara-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -665,7 +665,7 @@
   },
   {
     "place": "ca/santa-cruz-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -673,7 +673,7 @@
   },
   {
     "place": "ca/shasta-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -681,7 +681,7 @@
   },
   {
     "place": "ca/siskiyou-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -689,7 +689,7 @@
   },
   {
     "place": "ca/solano-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -697,7 +697,7 @@
   },
   {
     "place": "ca/sonoma-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -705,7 +705,7 @@
   },
   {
     "place": "ca/stanislaus-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -713,7 +713,7 @@
   },
   {
     "place": "ca/sutter-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -721,7 +721,7 @@
   },
   {
     "place": "ca/tehama-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -737,7 +737,7 @@
   },
   {
     "place": "ca/tulare-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -745,7 +745,7 @@
   },
   {
     "place": "ca/tuolumne-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -753,7 +753,7 @@
   },
   {
     "place": "ca/ventura-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -761,7 +761,7 @@
   },
   {
     "place": "ca/yolo-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -769,7 +769,7 @@
   },
   {
     "place": "ca/yuba-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4145,7 +4145,7 @@
   },
   {
     "place": "me/beaver-cove-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4153,7 +4153,7 @@
   },
   {
     "place": "me/beddington-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4177,7 +4177,7 @@
   },
   {
     "place": "me/bowerbank-town",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4185,7 +4185,7 @@
   },
   {
     "place": "me/bremen-town",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4209,7 +4209,7 @@
   },
   {
     "place": "me/brighton-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4249,7 +4249,7 @@
   },
   {
     "place": "me/burlington-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4257,7 +4257,7 @@
   },
   {
     "place": "me/byron-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4281,7 +4281,7 @@
   },
   {
     "place": "me/caratunk-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4289,7 +4289,7 @@
   },
   {
     "place": "me/carrabassett-valley-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4297,7 +4297,7 @@
   },
   {
     "place": "me/carroll-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4345,7 +4345,7 @@
   },
   {
     "place": "me/cooper-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4353,7 +4353,7 @@
   },
   {
     "place": "me/coplin-town",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4369,7 +4369,7 @@
   },
   {
     "place": "me/crawford-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4385,7 +4385,7 @@
   },
   {
     "place": "me/damariscotta-town",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4401,7 +4401,7 @@
   },
   {
     "place": "me/deblois-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4417,7 +4417,7 @@
   },
   {
     "place": "me/dennistown-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4425,7 +4425,7 @@
   },
   {
     "place": "me/dennysville-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4545,7 +4545,7 @@
   },
   {
     "place": "me/glenwood-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4633,7 +4633,7 @@
   },
   {
     "place": "me/isle-au-haut-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4681,7 +4681,7 @@
   },
   {
     "place": "me/lake-view-town",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4689,7 +4689,7 @@
   },
   {
     "place": "me/lakeville-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4745,7 +4745,7 @@
   },
   {
     "place": "me/lowell-town",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4769,7 +4769,7 @@
   },
   {
     "place": "me/macwahoc-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4785,7 +4785,7 @@
   },
   {
     "place": "me/marshfield-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4793,7 +4793,7 @@
   },
   {
     "place": "me/meddybemps-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4801,7 +4801,7 @@
   },
   {
     "place": "me/medford-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4849,7 +4849,7 @@
   },
   {
     "place": "me/nashville-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4865,7 +4865,7 @@
   },
   {
     "place": "me/newcastle-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4881,7 +4881,7 @@
   },
   {
     "place": "me/northfield-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4945,7 +4945,7 @@
   },
   {
     "place": "me/portage-lake-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4969,7 +4969,7 @@
   },
   {
     "place": "me/reed-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -4985,7 +4985,7 @@
   },
   {
     "place": "me/roque-bluffs-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5025,7 +5025,7 @@
   },
   {
     "place": "me/seboeis-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5041,7 +5041,7 @@
   },
   {
     "place": "me/shirley-town",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5097,7 +5097,7 @@
   },
   {
     "place": "me/talmadge-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5105,7 +5105,7 @@
   },
   {
     "place": "me/the-forks-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5137,7 +5137,7 @@
   },
   {
     "place": "me/vanceboro-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5161,7 +5161,7 @@
   },
   {
     "place": "me/waite-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5193,7 +5193,7 @@
   },
   {
     "place": "me/west-forks-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5209,7 +5209,7 @@
   },
   {
     "place": "me/westmanland-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5225,7 +5225,7 @@
   },
   {
     "place": "me/whitneyville-town",
-    "measure": "current",
+    "measure": "federal",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5233,7 +5233,7 @@
   },
   {
     "place": "me/willimantic-town",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -5249,7 +5249,7 @@
   },
   {
     "place": "me/winterville-town",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -6249,7 +6249,7 @@
   },
   {
     "place": "nh/coos-county",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -6545,7 +6545,7 @@
   },
   {
     "place": "nj/mercer-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "Mercer County Vocational Schools",
     "period": "2023-24",
     "kind": "other",
@@ -6601,7 +6601,7 @@
   },
   {
     "place": "nj/ocean-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "Ocean County Vocational School",
     "period": "2023-24",
     "kind": "other",
@@ -6649,7 +6649,7 @@
   },
   {
     "place": "nj/somerset-county",
-    "measure": "current",
+    "measure": "federal",
     "category": "Somerset County Vocational Schools",
     "period": "2023-24",
     "kind": "other",
@@ -6713,7 +6713,7 @@
   },
   {
     "place": "nj/warren-county",
-    "measure": "federal",
+    "measure": "construction",
     "category": "Warren County Special Services School District",
     "period": "2023-24",
     "kind": "other",
@@ -7137,7 +7137,7 @@
   },
   {
     "place": "tn/carroll-county",
-    "measure": "current",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -8385,7 +8385,7 @@
   },
   {
     "place": "va/fairfax",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",
@@ -9161,7 +9161,7 @@
   },
   {
     "place": "wi/calumet-county",
-    "measure": "federal",
+    "measure": "construction",
     "category": "",
     "period": "2023-24",
     "kind": "other",

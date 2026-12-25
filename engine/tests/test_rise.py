@@ -233,9 +233,15 @@ class TheTypicalBill(unittest.TestCase):
         self.assertIn("Riverton by itself has other borders than five years before.", told(moved=["zz/riverton"], **BILLS)["say"])
 
     def test_the_surveys_limit_is_never_a_number(self):
-        f = told(bills={"zz/riverton": (9000, None)}, most=[("zz/riverton", "2024")])
-        self.assertIn("went from $9,000 to $10,000 or more in the five years to 2024. The survey prints no exact bill above that.", f["say"])
-        self.assertNotIn("inflation", f["say"])
+        """The upper end is cut off, so a step to it may not be one. Allamuchy's page had one of a third, and the state's own average bill there is $7,696."""
+        over, under = [("zz/riverton", "2024")], [("zz/riverton", "2019")]
+        for bills, most, says in (((9000, None), over, "The typical bill in Riverton was $10,000 or more in 2024. The survey prints no exact bill above that, so it doesn’t say how much it changed."),
+                                  ((None, 9700), under, "The typical bill in Riverton was $9,700 in 2024. The survey has no exact bill from five years before."),
+                                  ((None, None), over + under, "The typical bill in Riverton was $10,000 or more in 2024, and five years before. The survey prints no exact bill above that.")):
+            f = told(bills={"zz/riverton": bills}, most=most)
+            self.assertEqual(f["say"], says)
+            self.assertNotIn("9,000", json.dumps(f))
+            self.assertNotRegex(f["say"], "inflation|went")
 
     def test_one_odd_year_in_the_middle_and_the_schools_stay_out(self):
         good, odd = {2017: 100, 2022: 130, 2024: 150}, {2017: 100, 2022: 300, 2024: 150}

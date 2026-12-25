@@ -6,7 +6,7 @@
     "Section One of OSPI's 2025-26 summary divides some statewide amounts (tables 5 and 8) by the 2024-25 enrollment. Per-student figures here use 2025-26 enrollment, as OSPI's tables 2 and 4 do.",
     "OSPI's 2024-25 data files round the largest amounts to the nearest ten cents, so a few districts differ from its workbook by less than a dime."
   ],
-  "leaves_out": "Private schools, individual schools inside a district, and regional educational service districts. General fund figures leave out construction, bond payments, school bus purchases and student club accounts.",
+  "leaves_out": "Private schools, individual schools inside a district, and regional educational service districts. General fund figures leave out construction, bond payments, school bus purchases and student club accounts. The pay of a kind of job that adds up to one full-time job or less.",
   "publisher": "Washington Office of Superintendent of Public Instruction",
   "related_pages": [
     "https://ospi.k12.wa.us/safs-data-files",
@@ -255,7 +255,8 @@
       "unit": "usd",
       "record": "spending",
       "topic": "schools",
-      "full_definition": "The same general fund spending as Total spending, split by what the money bought instead of by activity. Categories follow the objects of expenditure in OSPI's accounting manual. Certificated staff are in jobs that require a state education certificate, such as teachers, principals and counselors. Classified staff are in jobs that do not. Purchased services covers contractors, utilities, insurance, rentals and similar costs. Add both salary lines and employee benefits to get the cost of pay and benefits. Starts in 2019-20."
+      "full_definition": "The same general fund spending as Total spending, split by what the money bought instead of by activity. Categories follow the objects of expenditure in OSPI's accounting manual. Certificated staff are in jobs that require a state education certificate, such as teachers, principals and counselors. Classified staff are in jobs that do not. Purchased services covers contractors, utilities, insurance, rentals and similar costs. Add both salary lines and employee benefits to get the cost of pay and benefits. Starts in 2019-20.",
+      "paid_to": "The staff here in full-time jobs. Where a kind of job adds up to one or less, its pay is left out, with a part that would give it away."
     },
     "school_revenue": {
       "basis": "filed_actual",

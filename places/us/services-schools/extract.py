@@ -205,7 +205,7 @@ save(dict(title="Public school students and teachers", records=["services"],
           leaves_out="No missing, hidden or imputed counts. Lunch rules vary. Some schools serve everyone free. We omit districts with special meal rules or missing school reports. Oklahoma and Virginia report eligibility differently. No statewide lunch comparisons.",
           measures=dict(
               students=dict(record="services", label="Students enrolled", unit="students", basis="count", same_as="services/students",
-                            definition="Students enrolled in the fall, including part-time students and preschool. Excludes adult education. This is a head count."),
+                            definition="Students enrolled in the fall, including part-time students and preschool. California and Oregon don't report preschool. Excludes adult education. This is a head count."),
               schools=dict(record="services", label="Public schools", unit="count", basis="count",
                            definition="Schools the district runs that were open that year. A state's number adds up all of its districts, with charter schools."),
               teachers=dict(record="services", label="Full-time teaching jobs", unit="fte", basis="count", same_as="services/teachers",

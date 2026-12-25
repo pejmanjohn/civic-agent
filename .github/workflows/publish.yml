@@ -74,6 +74,18 @@ jobs:
         run: python3 -I .github/ci/councils.py over
       - name: Take out the words of lines that the owner hides
         run: python3 -I .github/ci/held.py lines
+      # What only national records go into takes most of the build, and changes about once a month. docs/build.md says what is kept.
+      # GitHub gives a kept folder back only to runs of the branch that kept it, and of branches made from it. This file runs for
+      # main alone, so a pull request can read what main kept and can never write it. It is saved when the job ends well.
+      - name: Name what the last build of main may have kept
+        id: kept
+        run: ./civic build --kept >> "$GITHUB_OUTPUT"
+      - name: Fetch it
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: build/kept
+          key: kept-${{ steps.kept.outputs.national }}-${{ steps.kept.outputs.answers }}
+          restore-keys: kept-${{ steps.kept.outputs.national }}-
       - name: Build the data
         env:
           CIVIC_LEDGER: ledger
