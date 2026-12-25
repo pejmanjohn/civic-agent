@@ -9,7 +9,7 @@ interface Props { s: Source }
 const { s } = Astro.props, { documents = [], totals = [], checks = [] } = s.proof;
 const entries = s.entries.toSorted((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)), doc = (id: string) => documents.find((d) => d.id === id);
 /* `near` is left out until the checks screen it for private names. */
-const where = (x: Shown) => [x.page && `page ${x.page}`, x.sheet && `sheet ${x.sheet}`, x.cell && `cell ${x.cell}`].filter(Boolean).join(', ');
+const where = (x: Shown) => [x.page && `page ${x.page}`, x.sheet && `sheet ${x.sheet.trim()}`, x.cell && `cell ${x.cell}`].filter(Boolean).join(', ');
 /* A PDF opens on the right page. */
 const at = (x: Shown) => { const url = web(doc(x.doc)?.url); return url && x.page ? `${url}#page=${x.page}` : url; };
 const label = (k = '') => s.meta.measures?.[k]?.label ?? k, STATUS: Record<string, string> = { planned: 'Planned', cancelled: 'Cancelled' };

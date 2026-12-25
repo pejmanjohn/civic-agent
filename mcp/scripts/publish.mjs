@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { liveName, liveTables, paired } from "./local.ts";
+import { liveName, liveTables, paired, tooFast } from "./local.ts";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -24,9 +24,9 @@ async function retry(action) {
     try {
       return await action(attempt);
     } catch (error) {
-      if (attempt === 4) throw error;
+      if (attempt === (tooFast(error) ? 10 : 4)) throw error;
       console.warn("Cloudflare request failed. Trying again.");
-      await sleep(attempt * 2000);
+      await sleep(tooFast(error) ? 60_000 : attempt * 2000);
     }
   }
 }

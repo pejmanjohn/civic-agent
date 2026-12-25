@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { Miniflare } from "miniflare";
-import { databases, liveId, liveTables, localPair, state } from "./local.ts";
+import { databases, liveId, liveTables, localPair, state, tooFast } from "./local.ts";
 import { answerParts } from "./answers.mjs";
 import { indexNames } from "./names.mjs";
 
@@ -27,6 +27,7 @@ if (!mode || (fixture && !target)) {
 }
 const { lookups: localId, queries: sqlId } = localPair(code);
 const national = code === "us";
+const small = !national && code !== "wa";
 const folder = process.env.MCP_BUILD || "../build";
 const path = fixture ? (national ? ".local/us.db" : ".local/fixture.db") : join(folder, code + ".db");
 const db = new DatabaseSync(path, { readOnly: true });
@@ -413,7 +414,8 @@ function* requests() {
   let group = [];
   let bytes = 0;
   for (const sql of statements(false)) {
-    const insert = sql.startsWith("INSERT INTO") && !sql.includes(" SELECT ");
+    // A small state's statements are all quick, so they travel together.
+    const insert = small ? group.length < 60 : sql.startsWith("INSERT INTO") && !sql.includes(" SELECT ");
     if (group.length && (!insert || bytes + sql.length > 1_000_000)) {
       yield group;
       group = [];
@@ -435,15 +437,23 @@ function* requests() {
 function remote(id) {
   if (!/^[0-9a-f-]{36}$/.test(id ?? "") || id === localId || id === sqlId)
     throw new Error("Give the id of a remote D1 database.");
-  const cf = (...args) =>
-    JSON.parse(
-      execFileSync("cf", ["d1", ...args], {
-        env: { ...process.env, NODE_OPTIONS: "--network-family-autoselection-attempt-timeout=5000" },
-        encoding: "utf8",
-        maxBuffer: 64 * 1024 * 1024,
-        stdio: ["ignore", "pipe", "pipe"],
-      }),
-    );
+  const cf = (...args) => {
+    for (let waited = 0; ; waited++)
+      try {
+        return JSON.parse(
+          execFileSync("cf", ["d1", ...args], {
+            env: { ...process.env, NODE_OPTIONS: "--network-family-autoselection-attempt-timeout=5000" },
+            encoding: "utf8",
+            maxBuffer: 64 * 1024 * 1024,
+            stdio: ["ignore", "pipe", "pipe"],
+          }),
+        );
+      } catch (error) {
+        if (!tooFast(error) || waited === 10) throw error;
+        // Nothing was done, so the same request can go again.
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 60_000);
+      }
+  };
   const { name } = cf("get", id);
   if (![`civic-${code}-${version}-lookups`, `civic-${code}-${version}-rankings`].includes(name))
     throw new Error("Refusing to change a database named " + name);
@@ -507,6 +517,8 @@ async function remoteLoad(id) {
 
 function digest() {
   const hash = createHash("sha256");
+  // A load that stopped goes on by its step number, so another way of grouping needs another name.
+  if (small) hash.update("grouped by 60;");
   for (const group of requests()) {
     total++;
     for (const sql of group) hash.update(sql + ";");
