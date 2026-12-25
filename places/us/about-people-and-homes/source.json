@@ -72,6 +72,14 @@
       "definition": "What owners thought their homes would sell for, in 2024 dollars. Half the estimates were higher and half lower.",
       "topic": "housing"
     },
+    "property_tax": {
+      "record": "about",
+      "label": "Typical yearly property tax bill",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "The middle bill on homes owners live in, as they told the survey. It is the whole bill, for schools, city, county and others, not one city's rate. No number at $10,000 or more: see property_tax_limit.",
+      "topic": "housing"
+    },
     "homeownership": {
       "record": "about",
       "label": "Households that own their home",
@@ -144,6 +152,14 @@
       "definition": "Share of households with a broadband internet plan. Includes households with only a cellular data plan.",
       "topic": "general"
     },
+    "property_tax_limit": {
+      "record": "about",
+      "label": "Typical yearly property tax bill, beyond what the survey prints",
+      "unit": "usd",
+      "basis": "context",
+      "topic": "housing",
+      "definition": "The survey prints no exact bill of $10,000 or more, or below $200. The category says which side of this amount the middle bill is on."
+    },
     "margin_people": {
       "record": "about",
       "label": "Margin of error in people",
@@ -182,8 +198,8 @@
   },
   "files": {
     "name": "figures.csv.gz",
-    "size": 9799724,
-    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/about-people-and-homes.csv.gz",
-    "sha256": "4cd66e4584675401dd5e39492ba8a6a0f1dcb593cb582ba4fd919f2577930a15"
+    "size": 10602740,
+    "url": "",
+    "sha256": "bd09e3dd1af4e11bb377988cdf0e0e6029de3539f894950817b8762b2f6e01c7"
   }
 }
