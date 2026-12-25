@@ -111,7 +111,7 @@ const homeSlug = school.county_slug, jump = [
 ].filter((j) => Boolean(j)) as { href: string; label: string }[];
 const neighbors = table('schools').rows.filter((r) => r.slug !== code && r.county === school.county).flatMap((r) => { const y = rows('schools', r.slug).find((x) => x.year === last); return y ? [{ name: r.name, slug: r.slug, row: y }] : []; }).sort((a, b) => b.row.people - a.row.people);
 ---
-<Page title={`${name}: spending, staff and enrollment`} description={`${name} spent ${plainAnswer} See what grew, teachers, enrollment, savings and the local levy.`} path={path} fix={false} bar={row && spendingBar(row, name, SCHOOL)}>
+<Page title={`${name}, Washington: spending, staff and enrollment`} description={`${row ? `${name}, Washington spent ${plainAnswer.replace(' in ', ' for each student in ')}` : `${name}, Washington. ${plainAnswer}`} See its teachers, enrollment, savings and local levy.`} path={path} fix={false} bar={row && spendingBar(row, name, SCHOOL)}>
   <div class="wrap ask">
     <QA as="h1" size="big" question={question} answer={answer} />
     <div class="under split">

@@ -10,6 +10,8 @@ import PlaceTax from '../../components/PlaceTax.astro';
 import QA from '../../components/QA.astro';
 import Squares from '../../components/country/Squares.astro';
 import StandsOut from '../../components/StandsOut.astro';
+import { rows as query } from '../../country/db.ts';
+import type { Fact } from '../../country/types.ts';
 import { answer, load } from '../../data.ts';
 import Page from '../../layouts/Page.astro';
 import { exact, list, words } from '../../lib/format.ts';
@@ -47,6 +49,10 @@ const cautions = [
   !long && full.length > 0 ? `It has only ${full.length} complete ${full.length === 1 ? 'report' : 'reports'} on file, for ${list(full.map((r) => r.year))}. That is too few to show a trend.` : '',
   early ? `An early ${early.year} report puts it at ${money(early.core)}${hasUtilities ? ' without utilities' : ''}. That can still change.` : '',
 ].filter(Boolean);
+
+/* The MCP and other sites lead with the Census Bureau's total, so the page says what makes the two differ. */
+const [told] = query<{ json: string }>('SELECT f.json FROM facts f JOIN places p ON p.pk = f.place WHERE p.id = ?', `wa/${slug}`), theirs = (JSON.parse(told?.json ?? '[]') as Fact[]).find((f) => f.id === 'spending');
+const [, booked, total] = /^In (.+?), .+? spent (\$[\d.,]+(?: (?:million|billion))?)/.exec(theirs?.say ?? '') ?? [], census = total && { all: total, year: booked };
 
 /* ---------- what stands out ---------- */
 /* A rise that ended years before the figures on this page is old news. */
@@ -141,7 +147,7 @@ const jump = [
 const similar = near[0]?.name, question = `What does ${name} spend per resident?`, path = `/wa/${slug}`, plainAnswer = said(false).map((p) => p.text).join('');
 const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'homelessness-spending'] : ['is-crime-going-up', 'police-spending', 'who-raised-my-property-tax']);
 ---
-<Page title={`${name}: what it spends and taxes`} description={`${name} spent ${plainAnswer} See what stands out, police, savings, property tax and the schools nearby.`} path={path} fix={false} bar={spendingBar(row, name, LOCAL)}>
+<Page title={`${name}, Washington: what it spends and taxes`} description={`${name}, Washington spent ${plainAnswer.replace(' in ', ' for each resident in ')} See its police, savings and property tax.`} path={path} fix={false} bar={spendingBar(row, name, LOCAL)}>
   <div class="wrap ask">
     <h1 class:list={['qa big stack', question.length + plainAnswer.length > 145 && 'longer']}>
       <span class="q">{question}</span>
@@ -151,7 +157,7 @@ const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'ho
       <div>
         {variants.map((v) => <p class:list={['dek counted', v.name]}>{after(v.answer)}</p>)}
         <p class="dek">{county ? <>{count(row.people)} residents in {year}, and {place.cities!.length} {place.cities!.length === 1 ? 'city or town' : 'cities and towns'}. This is what the county itself spends. Each city has its own budget.</> : <>In {homes.map((c, i) => <>{i > 0 && ' and '}<a href={`/wa/${c.slug}`}>{c.name}</a></>)}. {count(row.people)} residents in {year}.</>}
-          {' '}{hasUtilities ? `It spent ${words(row.all * row.people)} in all, with utilities.` : `It spent ${words(row.all * row.people)} in all and reported no utilities, such as water or power.`}</p>
+          {' '}{hasUtilities ? `It spent ${words(row.all * row.people)} in all, with utilities.` : `It spent ${words(row.all * row.people)} in all and reported no utilities, such as water or power.`}{census && ` These are its reports to the State Auditor, without construction. The Census Bureau’s count has construction in it: ${census.all} in ${census.year}.`}</p>
         {hasUtilities && (
           <form class="toggle">
             <fieldset class="choice"><legend>Utilities</legend>

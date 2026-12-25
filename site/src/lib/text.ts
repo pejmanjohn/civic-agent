@@ -42,7 +42,8 @@ export function shortAnswer(a: Answer, keys: string[]): string {
 /** Cut at a sentence end for a page description. */
 export function clip(text: string, max = 160): string {
   if (text.length <= max) return text;
-  const kept = sentences(text).reduce((sum, s) => ((sum + ' ' + s).trim().length <= max ? (sum + ' ' + s).trim() : sum), '');
+  /* From the front, and no further than the first that doesn't fit. Leaving one out left "In August 2026 it was 68" with nothing to be about. */
+  const all = sentences(text), kept = all.map((_, i) => all.slice(0, all.length - i).join(' ')).find((s) => s.length <= max);
   return kept || text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[,;:]$/, '') + '\u2026';
 }
 

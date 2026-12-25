@@ -10,7 +10,7 @@ import { holds, NOWHERE, PLAIN, type Near } from './view.ts';
 import { handsOf } from './credits.ts';
 import { examples } from './examples.ts';
 import { elsewhere, source, web } from './sources.ts';
-import { num } from './words.ts';
+import { num, sentences } from './words.ts';
 
 const KINDS = new Set(['state', 'county', 'city', 'town', 'school']);
 const maps = new Map<string, StateMap>();
@@ -58,7 +58,7 @@ export function tells(id: string): Told[] {
 
 /** The first sentences that fit in a few lines. */
 export function brief(text: string, most = 130): string {
-  const parts = text.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]+(?:\s|$)/g) ?? [text];
+  const parts = sentences(text);
   let out = parts[0].trim();
   for (const p of parts.slice(1)) { if (out.length + p.length > most) break; out += ` ${p.trim()}`; }
   return out;

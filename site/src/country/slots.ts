@@ -1,12 +1,12 @@
 /* The parts of a place's page, as finished HTML. The template in src/pages/_place.astro has one element for
    each, marked data-place="…". An empty part means the element goes away. No Node, no Astro and no database
    here, because the Worker runs this too. */
-import { order, record } from './records.ts';
-import { best, five, numbers, shown, told, type Num } from './numbers.ts';
+import { order, record, thing } from './records.ts';
+import { best, dated, five, numbers, shown, since, told, type Num } from './numbers.ts';
 import type { Pictured } from './sharepic.ts';
 import { credit, heading, marks, twelve } from './twelve.ts';
 import type { Card, Fact, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
-import { called, esc, full, inWords, its, lead, list, marked, month, noun, num, upper } from './words.ts';
+import { called, esc, full, inWords, its, lead, list, marked, month, noun, num, sentences, upper, whole } from './words.ts';
 import { within, type Near, type Peers } from './view.ts';
 
 export const REPO = 'https://github.com/pejmanjohn/civic-agent';
@@ -91,8 +91,7 @@ function against(f: Fact, then: string, name: string): [then: string, other: str
 
 /** The first sentence is the answer, with its number in blue. Whatever follows is plain text. */
 export function said(f: Fact, name = ''): string {
-  const cut = /(?<!\b[A-Z])[.!?](?=\s+[A-Z0-9])/.exec(f.say), end = cut ? cut.index + 1 : f.say.length, first = f.say.slice(0, end);
-  const [then, other] = against(f, f.say.slice(end).trim(), name);
+  const [first] = sentences(f.say), [then, other] = against(f, f.say.trim().slice(first.length).trim(), name);
   return `<div><p class="qa s"><span class="q">${esc(f.question)}</span> <span class="a">${blueIn(esc(first), esc(f.short))}</span></p>${other}${then ? `<p class="then">${esc(then)}</p>` : ''}<p class="note"><a href="${web(f.url)}">${esc(f.by)}</a></p></div>`;
 }
 
@@ -104,10 +103,10 @@ function opens(v: View): Fact | undefined {
   const first = v.news.length ? undefined : v.facts.find((f) => f.id === 'opening');
   /* A few percent more or fewer people is no news to the people who live there. */
   if (first?.rule === 'people' && Number.parseFloat(first.short) < MUCH) return undefined;
-  return first && (STANDS_OUT.has(first.rule ?? '') || (first.rule === 'where' && v.card.kind === 'county' && !best(numbers(v.card, v.facts, v.does)))) && first.through >= '2020' ? first : undefined;
+  return first && (STANDS_OUT.has(first.rule ?? '') || !best(numbers(v.card, v.facts, v.does))) && first.through >= '2020' ? first : undefined;
 }
 const leads0 = (v: View): Num | undefined => (v.news.length || opens(v) ? undefined : best(numbers(v.card, v.facts, v.does)));
-/** "It runs its own power company": the name is in the question already. A long sentence stops at its first turn, and the rest goes under it. */
+/** "It spent 36 cents of every dollar on electricity or gas": the name is in the question already. A long sentence stops at its first turn, and the rest goes under it. */
 function crisp(v: View, first: Fact): [heavy: string, rest: string] {
   const [one, more] = lead(first.say), said = one.replace(YEAR, '').replace(/ tax or serve people in [^:]+:/, ':'), short = first.question.includes(v.card.name) && said.startsWith(`${v.card.name} `) ? `It ${said.slice(v.card.name.length + 1)}` : said;
   const turn = short.split(' ').length > 16 || /^\d+ public bodies:/.test(short) ? short.search(/: |, (?=a (?:bigger|smaller)|more than|less than)/) : -1;
@@ -119,7 +118,7 @@ function headline(v: View): string {
   if (first) return `<span class="q">${esc(first.question)}</span> <span class="a">${blueIn(esc(crisp(v, first)[0]), esc(first.short))}</span>`;
   if (n) return qa(n.question, told(n));
   if (card.kind === 'tribe') return qa(`What can you look up about ${card.name}?`, 'Nothing here yet.');
-  return qa(`What does ${card.name} do with your money?`, 'We can’t say yet. Its records are public, and they aren’t here yet.');
+  return qa(`What does ${card.name} do with your money?`, 'We can’t say yet. Nobody has added its records.');
 }
 /** Two places can share a name. New York has a Town of Naples around the village called Naples. */
 function twin(v: View): string {
@@ -143,9 +142,9 @@ function lede(v: View): string {
   const first = opens(v), num = leads0(v), by = (url: string, who: string) => ` <a class="from-whom" href="${web(url)}">${esc(who)}</a>${twin(v)}`;
   if (first) {
     const year = YEAR.exec(lead(first.say)[0])?.[1];
-    return `${[year && `That was in the year ending ${year}.`, crisp(v, first)[1], first.beside].filter(Boolean).map((x) => esc(x as string)).join(' ')}${by(first.url, first.by)}`;
+    return `${[year && `That was in the year ending ${year}.`, crisp(v, first)[1], first.beside, first.rule === 'where' && 'Nobody has added its own records yet.'].filter(Boolean).map((x) => esc(x as string)).join(' ')}${by(first.url, first.by)}`;
   }
-  if (num) return `${esc([/^\d{4}$|^the/.test(num.when) ? `In ${num.when}.` : `${upper(num.when)}.`, num.other?.means, num.note, /^(police|spending|biggest)$/.test(num.id) && num.through < '2022-10' && v.card.kind !== 'school' ? five(v.card.kind) : ''].filter(Boolean).join(' '))}${by(num.url, num.by)}`;
+  if (num) return `${esc([`${upper(since(num.when).replace(/^[, ]+/, ''))}.`, num.other?.means, num.note, /^(police|spending|biggest)$/.test(num.id) && num.through < '2022-10' && v.card.kind !== 'school' ? five(v.card.kind) : ''].filter(Boolean).join(' '))}${by(num.url, num.by)}`;
   if (card.kind === 'tribe') return 'A tribe is a government of its own, and it decides what to publish. If its records are public, an AI agent can bring them here, with somebody who knows them.';
   return `They would say what it spends, who decided and what came of it.${twin(v)}`;
 }
@@ -204,14 +203,45 @@ function withThe(name: string, parts: Slots): Slots {
   return { ...parts, ...Object.fromEntries((['headline', 'lede', 'around', 'numbers', 'rest', 'asking', 'squares', 'examples', 'national', 'other'] as const).map((k) => [k, say(parts[k])])) };
 }
 
+/* What a search engine and a message show. Whole sentences, with the year of every number, and only what the page has. */
+const ABOUT: Record<string, string> = { biggest: 'spending', spending: 'spending', 'per-student': 'spending', police: 'police', 'tax-bill': 'property tax', water: 'drinking water', students: 'students', teachers: 'teachers', debt: 'debt' };
+/** Up to three things the page tells, its own records first. */
+function topics(v: View): string[] {
+  const own = order.filter((r) => v.held[r]).map((r) => (r === 'taxes' ? 'taxes' : thing(r)));
+  return [...new Set([...own, ...numbers(v.card, v.facts, v.does).flatMap((n) => ABOUT[n.id] ?? [])])].filter((t) => t !== 'property tax' || !own.includes('taxes')).slice(0, 3);
+}
+/** Many townships of a state share a name, so a town says its county. So does a city whose address had to. */
+function placed({ card, counties: [county], stateName }: View): string {
+  const twins = county && (card.kind === 'town' || card.id.endsWith(`-${county.id.split('/')[1]}`)) && !card.name.endsWith(county.name);
+  return full(card, twins ? `${county.name}, ${stateName}` : stateName);
+}
+/** As many topics as a search engine shows of a title. */
+const TITLE = 60, LONGEST = 160;
+function titled(v: View): string {
+  const where = placed(v), all = topics(v), fits = [3, 2, 1].map((n) => `${where}: ${list(all.slice(0, n))}`).find((t) => t.length <= TITLE);
+  return all.length && fits ? fits : where;
+}
+function described(v: View, news: News | undefined, n: Num | undefined): string {
+  const { card } = v, fact = v.facts.find((f) => f.id === 'opening'), where = placed(v), withState = (text: string) => (text.includes(` in ${v.stateName}`) ? text : text.replace(card.name, () => where)).replace(/(?<=[a-z] )(?<![Tt]he )(?=(?:Town|Village|City) of )/, 'the ');
+  /* "Boise. Approved spending, fiscal year 2027: $1.2 billion" goes the other way around, because the number is the news. */
+  const [answer, about] = news ? [whole(news.answer.replaceAll('**', '')), news.question.startsWith(`${card.name}. `) ? news.question.slice(card.name.length + 2) : ''] : ['', ''];
+  const says = news ? (!about ? withState(`${news.question} ${answer}`) : /^(?:\$|[\d.,]+%)/.test(answer) ? `${where}: ${answer} ${whole(about.replace(/:$/, ''))}` : `${where}: ${about} ${answer}`)
+    : n?.id === 'water' ? withState(dated(n).replace('its water system', `the water system of ${card.name}`)) : n ? withState(`${n.question} ${dated(n)}`) : fact ? withState(fact.say) : `${upper(where)}: what is here, and what its own records would add.`;
+  const tells = topics(v), beside = numbers(card, v.facts, v.does).some((x) => x.other) || !!news?.peers, county = card.kind === 'county' ? '' : v.counties[0]?.name;
+  const more = [beside && tells.length > 1 && `See its ${list(tells)}, beside places like it.`, beside && 'See it beside places like it.', !tells.length && 'Nobody has added its own records yet.', county && `See who else serves ${county}.`].filter((x) => x && says.length + x.length < LONGEST)[0];
+  if (more) return `${says} ${more}`;
+  /* Whole sentences from the front, as many as are shown. */
+  const all = sentences(says), fits = all.map((_, i) => all.slice(0, all.length - i).join(' ')).find((x) => x.length <= LONGEST);
+  return fits && !fits.endsWith('?') ? fits : says;
+}
+
 export function slots(v: View, near: Near): Slots {
-  const { card, news: [news] } = v, where = full(card, v.stateName), county = card.kind === 'county' ? card.name : v.counties[0]?.name ?? '';
+  const { card, news: [news] } = v, county = card.kind === 'county' ? card.name : v.counties[0]?.name ?? '';
   const shot = news?.picture ? `<div class="shot">${news.picture}</div>` : news?.peers ? `<div class="shot">${stand(v, news, news.peers)}</div>` : '';
   const beside = v.others.filter((o) => o.kind === card.kind), around = map(v, near), lit = card.lit > 0;
   const n = leads0(v), first = opens(v), nums = three(v);
   return withThe(card.name, {
-    title: `${where}: its numbers, beside places like it`,
-    description: `${news ? `${news.question} ${news.answer.replaceAll('**', '')}` : n ? `${n.question} ${told(n).replaceAll('**', '')}` : first ? first.say : `What national surveys say about ${where}, and what its own records would add.`} From official records, with the page each number is on.`,
+    title: titled(v), description: described(v, news, n),
     ground: lit ? '' : 'night', name: esc(card.name), notice: '',
     trail: trail(card, v.stateName, v.counties, beside, `${PLURAL[card.kind] ?? 'Others'} in ${county}`),
     headline: headline(v), lede: lede(v), around: lit ? shot || around : nums, acts: acts(v), numbers: lit && nums ? `<h2 class="qa l"><span class="q">What else would you tell a neighbor?</span></h2>${nums}` : '',

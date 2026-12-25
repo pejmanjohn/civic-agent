@@ -69,15 +69,17 @@ function leading(card: Card, record: string, { sources = [] }: Square): string {
 export const PLAIN = 'What is here:';
 export function holds(card: Card): View['held'] {
   return Object.fromEntries(Object.entries(card.squares).filter(([, s]) => s.own === 'loaded').map(([record, s]): [string, Held] => {
-    const from = leading(card, record, s);
+    /* The source of the number that is shown. For one that shows none, the nearest. */
+    const from = s.say?.source ?? leading(card, record, s);
     return [record, { ...(s.say ? { question: s.say.question, answer: blue(s.say.answer) } : { question: PLAIN, answer: card.sources?.find((t) => t.id === from)?.title ?? 'Its own records' }), title: card.sources?.find((t) => t.id === from)?.title ?? '', href: `/${from}` }];
   }));
 }
 
 /** The newest number or entry of each record, as the opening of a page. A place with a folder of its own gets better words from news.ts. */
 function opening(name: string, held: View['held']): News[] {
-  const best = order.flatMap((r) => (held[r] && held[r].question !== PLAIN ? [held[r]] : []));
-  return (best.length ? best : Object.values(held).slice(0, 1)).map((held): News => {
+  /* A district that bills no tax is no news. */
+  const best = order.flatMap((r) => (held[r] && held[r].question !== PLAIN && !/^\**\$?0\**\.?$/.test(held[r].answer) ? [held[r]] : []));
+  return (best.length ? best : Object.values(held).filter((h) => h.question === PLAIN).slice(0, 1)).map((held): News => {
     const h = { ...held, asked: held.question };
     const [, rate, year] = /^((?:city |county )?property tax rate), (\d{4})$/i.exec(h.question) ?? [];
     if (rate) return { ...h, question: `What is ${its(name)} property tax rate?`, answer: `${h.answer} in ${year}.` };
