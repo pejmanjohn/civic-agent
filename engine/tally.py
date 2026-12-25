@@ -46,7 +46,7 @@ def facts(s, papers) -> list[Fact]:
     for file in _files(s, papers):
         found += [*_hidden(record, file), *_missing(record, file), *_second(record, file)]
     seen, best = Counter(), []
-    for fact in sorted(found, key=lambda f: -f.weight):
+    for fact in sorted(found, key=lambda f: (-f.weight, f.kind, f.says)):
         told = any(set(fact.about) & set(f.about) for f in best if {f.kind, fact.kind} <= {"numbers", "years"})
         if not told and seen[fact.kind] < (2 if fact.kind in ("numbers", "years") else 1):
             seen[fact.kind] += 1
@@ -114,7 +114,7 @@ def _everyone(record):
     state = record.s.place
     if not record.many or state not in registry.states():
         return
-    for kind in {k for _, k in record.held} - {"state", ""}:
+    for kind in sorted({k for _, k in record.held} - {"state", ""}):
         claim = record.claim(_nouns(kind), [m for m, k in record.held if k == kind])
         here = {who for (m, k), by in record.held.items() if k == kind for some in by.values() for who in some}
         known = {p.id: p for p in registry.places(state).values() if p.kind == kind and p.active}
@@ -337,7 +337,7 @@ def _pairs(record):
     lines = [(k, str(s.meta[k])) for k in ("title", "covers", "leaves_out") if s.meta.get(k)] + [("definition", f"{m.get('label', '')}: {m.get('definition', '')}") for m in s.measures.values()]
     lines += [("note", str(n["note"])) for n in s.notes[:40] if n.get("note")]
     sentences = [(k, x.strip()) for k, text in lines for x in re.split(r"(?<=[.;]) ", text) if x.strip()]
-    kinds = {k for _, k in record.held}
+    kinds = sorted({k for _, k in record.held})
     for k, one in sentences:
         for kind in kinds:
             hit = re.search(CLAIMS % _nouns(kind), one, re.I)
@@ -370,7 +370,7 @@ def _kinds(s, papers):
         theirs = {k for head in heads for k, words in online.KINDS.items() if words.search(head)}
         ours = f"{m.get('label', '')}. {m.get('definition', '')}"
         said, plan = HAPPENED.search(ours), PLANNED.search(ours)
-        head = next((h for h in heads if any(words.search(h) for words in online.KINDS.values())), "")
+        head = next((h for h in sorted(heads) if any(words.search(h) for words in online.KINDS.values())), "")
         if said and not plan and theirs and "happened" not in theirs:
             yield Fact("kinds", f"Our words say \"{_short(said[0])}\", in \"{_short(ours, 110)}\" The document's heading over these numbers says \"{_short(head, 80)}\".", "Is this money that was really spent or taken in, or only planned?", 6)
         elif theirs == {"proposed"} and not re.search(r"propos|request|recommend", f"{ours} {s.meta.get('title')}", re.I):
@@ -509,7 +509,7 @@ def _missing(record, file):
         whole, placed = {r[0] for r in rows}, {r[0] for r in rows if r[2]}
         without = {r[0]: r[1] for r in rows if r[0] not in placed and len(r[1]) < 90 and len(r[3]) < 16 and (r[4] is not None or not re.search(r"[A-Za-z]{4}", r[3]))}      # A line of notes isn't somebody.
         out[period], everybody[period] = len(without), len(whole)
-        names.update(set(without.values()) if len(set(without.values())) > len(without) / 2 else ())      # The column of names can be the county's, for every township in it.
+        names.update(sorted(set(without.values())) if len(set(without.values())) > len(without) / 2 else ())      # The column of names can be the county's, for every township in it.
     if not any(out.values()):
         return
     newest = max(out)

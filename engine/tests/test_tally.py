@@ -1,7 +1,11 @@
+import os
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 from unittest import mock
 
-from engine import read, registry, tally
+from engine import read, registry, source, tally
 from engine.tests.sample import HAS_PDF, Case, pdf, xlsx
 
 URL = "https://tea.texas.gov/results.xlsx"
@@ -66,6 +70,18 @@ class Counting(Case):
         self.assertNotIn("Johnson", said)
         self.assertEqual(tally._nobody("Mary\u200b  Johnson", 40), "")
         self.assertEqual(tally._nobody("Paid to Mary Johnson for work", 14), "")
+
+    def test_the_same_words_in_another_process(self):
+        """The workflow counts again and looks for the same sentence. A set gives another order in every process, and a flag was lost."""
+        self.sheets["2025"] += [[str(n), f"Charter {n}", "No", "10", "9", "1"] for n in range(20, 40)]
+        self.facts()
+        code = ("import sys, tempfile; from pathlib import Path; from engine import read, source, tally\n"
+                "source.PLACES = Path(sys.argv[1]); s = read.load('tx/results')\n"
+                "print([f.says for f in tally.facts(s, read.Papers(s, tempfile.mkdtemp()))])")
+        said = {subprocess.run([sys.executable, "-c", code, str(source.PLACES)], capture_output=True, text=True, check=True, cwd=Path(tally.__file__).parents[1],
+                               env={**os.environ, "PYTHONHASHSEED": str(seed), "CIVIC_CACHE": str(source.CACHE), "CIVIC_OFFLINE": "1"}).stdout for seed in range(1, 5)}
+        self.assertEqual(len(said), 1)
+        self.assertIn("Charter 2", said.pop())
 
     def test_marks_that_hide_a_number(self):
         self.sheets["2025"] += [[str(n), f"Small {n}", "No", "*", ">95%", "1"] for n in range(4, 8)] + [["8", "Tiny", "No", "-1", "-1", "1"]]
