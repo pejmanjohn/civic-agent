@@ -1,0 +1,33 @@
+---
+/* The first screen. The words were tested on readers: strategy/home-story.md, section 1. */
+import { TAKES } from '../../country/words.ts';
+import Map from './Map.astro';
+---
+<section class="night first" aria-labelledby="first">
+    <div class="say">
+      <h1 id="first">Ask anything about your city, county, schools or state.</h1>
+      <p class="under">The answer comes from their own official records, with the page it is on.</p>
+      <div class="combo find"><label class="sr" for="your-place">Your city, county, school district or state</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true"><span class="all">Your city, county, school district or state</span><span class="less">City, county, schools or state</span></span><button id="go" type="button">Find</button></div>
+    </div>
+    <div class="land"><Map /></div>
+    <div class="foot1">
+      <ul class="lights">
+        <li><i class="on"></i><span><b>Bright.</b> Its own records are here. Ask about it.</span></li>
+        <li><i></i><span><b>Dim.</b> We have only national numbers for it. Its own records are waiting.</span></li>
+        <li id="key-now" hidden><i class="now"></i><span><b>Blinking.</b> Someone is adding it right now.</span></li>
+      </ul>
+      <p class="do"><a class="btn" href="#help">Light up your town</a><span>{TAKES}<br /><a href="#run">Have tokens to spare? Let it run.</a></span></p>
+    </div>
+</section>
+<style>
+  .first { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); grid-template-areas: "say map" "foot foot"; padding-left: var(--gut); overflow-x: clip; }
+  .say { grid-area: say; position: relative; z-index: 2; display: grid; gap: 20px; align-content: center; padding-bottom: 5vw; }
+  h1 { font: 480 clamp(33px, 3.55vw, 58px)/1.08 var(--head); letter-spacing: -.024em; text-wrap: balance; } .under { font-size: clamp(18px, 1.35vw, 21px); line-height: 1.45; max-width: 25em; text-wrap: pretty; }
+  .find { margin-top: 8px; margin-right: -3vw; } .find input { height: 62px; font-size: 18px; padding-inline: 18px; border-color: var(--lamp); } .find { display: flex; container-type: inline-size; } .less { display: none; } @container (max-width: 335px) { .all { display: none; } .less { display: inline; } } .find .hint { font-size: clamp(13px, 3.3cqw, 17px); left: 20px; } .find button { flex: none; border: 0; border-radius: 0; background: var(--lamp); color: var(--lamp-ink); font-weight: 700; font-size: 17px; padding: 0 24px; } .find button:hover { background: var(--ink); }
+  .land { grid-area: map; justify-self: end; width: min(100% + 5vw, (100svh - 220px) * 1.7); margin: 4px 0 0 -5vw; }
+  .foot1 { grid-area: foot; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 48px; align-items: center; padding: 18px var(--gut) 34px 0; }
+  .lights { display: grid; gap: 8px; font-size: 15.5px; line-height: 1.4; } .lights li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; } .lights li[hidden] { display: none; } .lights i { width: 7px; height: 7px; border-radius: 50%; background: var(--off); margin: .5em 0 0 3.5px; } .lights .on, .lights .now { width: 12px; height: 12px; background: var(--lamp); margin: .32em 0 0 1px; } .lights .now { box-shadow: 0 0 0 4px rgb(255 226 154 / .35); }
+  .do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 15.5px; line-height: 1.5; } .do .btn { background: var(--lamp); color: var(--lamp-ink); font-size: 17px; padding: 13px 22px; } .do .btn:hover { background: var(--ink); }
+  @media (max-width: 960px) { .first { display: block; padding: 0; } .say { padding: 26px var(--gut) 0; gap: 14px; } .find { margin-right: 0; max-width: 560px; } h1 { font-size: clamp(31px, 8.2vw, 50px); } .land { justify-self: auto; width: auto; margin: 24px 0 0; } .foot1 { display: grid; padding: 20px var(--gut) 38px; gap: 24px; } }
+  @media (max-width: 760px) { .say { padding-top: 20px; } .under { font-size: 17px; } .find input { height: 56px; font-size: 16px; padding-inline: 14px; } .find .hint { font-size: clamp(13px, 4cqw, 16px); left: 15px; } .find button { padding: 0 16px; font-size: 16px; } }
+</style>
