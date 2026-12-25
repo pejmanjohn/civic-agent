@@ -12,7 +12,7 @@ from contextlib import redirect_stdout
 from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from pretend import BOISE, NEIGHBOR, World, git, person
 import auto
@@ -753,6 +753,7 @@ class Stay(World):
     def play(self, happens, event="workflow_run", takes=20):
         """Things happen at these seconds, and each starts a run, as GitHub would. Returns (when a look began, which things started the writer again)."""
         start, looks, again, seen, waiting = self.hub.at, [], [], set(), []
+        self.told = io.StringIO()
         at = lambda: (self.hub.at - start).total_seconds()
         left = sorted(happens)
 
@@ -762,7 +763,7 @@ class Stay(World):
                 self.hub.at = max(self.hub.at, start + timedelta(seconds=second))
                 out = self.home / "output"
                 out.write_text("")
-                with patch.dict(os.environ, GITHUB_OUTPUT=str(out)), redirect_stdout(io.StringIO()):
+                with patch.dict(os.environ, GITHUB_OUTPUT=str(out)), redirect_stdout(self.told):
                     stay.ask(self.hub.at)
                 if "needed=yes" in out.read_text():
                     waiting.append(second)
@@ -777,7 +778,7 @@ class Stay(World):
             seen.update(new)
             waiting[:] = [s for s in waiting if s > began]
             return bool(new)
-        with patch("stay.look", look), patch("stay.now", lambda: self.hub.at), patch("stay.time.sleep", lambda s: pass_until(at() + s)), patch.dict(os.environ, GITHUB_EVENT_NAME=event):
+        with patch("stay.look", look), patch("stay.now", lambda: self.hub.at), patch("stay.time", Mock(sleep=lambda s: pass_until(at() + s))), patch.dict(os.environ, GITHUB_EVENT_NAME=event):
             stay.main()
             alone = list(again)
             while waiting or left:                     # The run that waited for the writer to leave, or the next one after it.
@@ -801,7 +802,7 @@ class Stay(World):
         with patch.object(stay, "MOST", timedelta(minutes=10)):
             looks, again = self.play(range(0, 1500, 30))
         self.assertTrue(again)
-        self.assertGreater(again[0], 600)
+        self.assertGreater(again[0], 600, self.told.getvalue())
 
     def test_the_clock_finds_nothing_and_leaves(self):
         with patch("stay.promise") as promise:

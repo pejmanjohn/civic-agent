@@ -38,7 +38,8 @@ def promised():
             git(folder, "init", "-q")
             git(folder, "fetch", "-q", "--depth=1", "--no-tags", remote(), REF, token=True)
             return when(git(folder, "log", "-1", "--format=%B", "FETCH_HEAD").stdout.decode().strip())
-        except (OSError, ValueError, subprocess.TimeoutExpired):
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            print(error)
             return None
 
 
