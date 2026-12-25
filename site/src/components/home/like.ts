@@ -1,4 +1,5 @@
 /* The two small drawings of the comparisons, as text. The build and the browser use the same ones. */
+import { sayParts } from '../../lib/place.ts';
 import type { Part } from '../../lib/text.ts';
 
 /** [id without the state, name, county, students now, change in percent over ten years or null when nobody can say, the sentence] */
@@ -34,8 +35,8 @@ export function pair(a: { n: number; name: string }, b?: { n: number; name: stri
   const across = Math.min(25, Math.max(7, Math.ceil(Math.sqrt(Math.max(a.n, b?.n ?? 0) * 1.15))));
   return [a, b].flatMap((c, i) => (c ? [`<div>${dots(c.n, across, i === 0)}<p><b>${c.n.toLocaleString('en-US')}</b>${esc(c.name)}</p></div>`] : [])).join('');
 }
-/** "**119** in Franklin County." and the rest, from the sentence the answer page has. */
+/** "**51** in Franklin County." and the rest, from the sentence the answer page has. */
 export function counted(name: string, say: string, n: number): { heavy: Part[]; rest: string } {
-  const [, what = '', more = ''] = /: (.+?)\.(?: (.+))?$/.exec(say.replaceAll('**', '')) ?? [];
-  return { heavy: [{ text: n.toLocaleString('en-US'), n: true }, { text: ` in ${name}.` }], rest: `${what.charAt(0).toUpperCase()}${what.slice(1)}.${more ? ` ${more}` : ''}` };
+  const only = /list: (.+?)\.(?: |$)/.exec(say.replaceAll('**', ''))?.[1];
+  return { heavy: [{ text: n.toLocaleString('en-US'), n: true }, { text: ` in ${name}.` }], rest: `${only ? `${only}. ` : ''}${sayParts(say).more}`.trim() };
 }

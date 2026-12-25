@@ -5,10 +5,10 @@ import { called } from '../../country/words.ts';
 import type { PlaceBlock, PlaceRow } from '../../lib/place.ts';
 import type { County, District, Near } from './like.ts';
 
-const DISTRICTS = 'us/fewer-students', COUNTIES = 'us/how-many-governments', WORDS = 'zero one two three four five six seven eight nine ten'.split(' ');
+const DISTRICTS = 'us/fewer-students', COUNTIES = 'us/special-districts-where-i-live', WORDS = 'zero one two three four five six seven eight nine ten'.split(' ');
 export const block = (slug: string) => Object.values(load<{ places: Record<string, PlaceBlock> }>(`answers/${slug}.json`).places)[0];
 const rows = (slug: string, state: string) => (block(slug).held?.[state] ?? []).flatMap((_, i) => load<{ rows: PlaceRow[] }>(`answers/${slug}/${state}-${i}.json`).rows);
-const number = (s: string) => (WORDS.includes(s) ? WORDS.indexOf(s) : Number(s.replaceAll(',', '')));
+const number = (s: string) => (s === 'no' ? 0 : WORDS.includes(s) ? WORDS.indexOf(s) : Number(s.replaceAll(',', '')));
 const strange = (slug: string, r: PlaceRow): never => { throw new Error(`The home page can't read what ${slug} says about ${r.id}: "${r.say}". Change src/components/home/near.ts to fit.`); };
 
 function district(r: PlaceRow): District {

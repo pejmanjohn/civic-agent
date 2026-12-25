@@ -35,7 +35,7 @@ function showDistrict(all: Near, mine: District, among: District[], why: string)
 }
 function showCounty(state: string, all: Near, mine: County, among: County[] = []) {
   const [, name, n, typical, text] = mine, { heavy, rest } = counted(name, text, n);
-  words('county', heavy, n > 1 ? rest : 'Only the county itself is on the Census Bureau’s list.');
+  words('county', heavy, rest);
   get('county-pic').innerHTML = pair({ n, name }, typical ? { n: typical, name: 'A typical county its size' } : undefined);
   others('county', among.length > 1 ? 'It reaches into more than one county. See' : '', among.filter((c) => c !== mine).slice(0, 4).map((c) => ({ name: c[1], go: () => showCounty(state, all, c, among) })));
 }
@@ -49,13 +49,13 @@ function showWhole(state: string, all: Near) {
   others('county', '', []);
   const [low, ...more] = all.counties.toSorted((x, y) => x[2] - y[2]), high = more.at(-1), whole = data.counties[state]?.replaceAll('**', '');
   if (low && high && whole) {
-    words('county', [{ text: `From ${low[2].toLocaleString('en-US')} to ` }, { text: high[2].toLocaleString('en-US'), n: true }, { text: `, depending on the ${WORD[state] ?? 'county'}.` }], whole.replace(/ local governments?,/, ' in all,'));
+    words('county', [{ text: `From ${low[2].toLocaleString('en-US')} to ` }, { text: high[2].toLocaleString('en-US'), n: true }, { text: `, depending on the ${WORD[state] ?? 'county'}.` }], whole);
     get('county-pic').innerHTML = pair({ n: high[2], name: high[1] }, { n: low[2], name: low[1] });
   } else noCounty(state);
 }
 /** Some states have no counties that run anything, and some cities belong to none. */
 function noCounty(state: string, name = '') {
-  const [, where, n, rest] = /^(.+?) has \*\*([\d,]+)\*\* local governments?, (.+)$/.exec(data.counties[state] ?? '') ?? [];
+  const [, where, n, rest] = /^(.+?) has \*\*([\d,]+)\*\* special districts?, (.+)$/.exec(data.counties[state] ?? '') ?? [];
   words('county', n ? [{ text: n, n: true }, { text: ` in all of ${where}.` }] : [{ text: 'We have no count there yet.' }], `${rest ? `${rest.charAt(0).toUpperCase()}${rest.slice(1)} ` : ''}${n && name ? `We have no ${WORD[state] ?? 'county'} for ${name}.` : ''}`.trim());
   get('county-pic').innerHTML = '';
 }

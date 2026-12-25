@@ -7,7 +7,7 @@ import { answerPath, nationalAnswers } from '../../../data.ts';
 import Page from '../../../layouts/Page.astro';
 
 /* In the order to read them. A page that is not named here comes after these. */
-const ORDER = ['are-students-doing-better', 'how-many-governments', 'is-my-town-shrinking', 'is-crime-going-up', 'are-paychecks-keeping-up', 'what-cities-spend-most-on', 'fewer-students', 'what-my-city-owes', 'who-pays-for-schools', 'did-mail-voting-stick'];
+const ORDER = ['are-students-doing-better', 'special-districts-where-i-live', 'is-my-town-shrinking', 'is-crime-going-up', 'are-paychecks-keeping-up', 'what-cities-spend-most-on', 'fewer-students', 'what-my-city-owes', 'who-pays-for-schools', 'did-mail-voting-stick'];
 const place = (slug: string) => (ORDER.indexOf(slug.slice(3)) + ORDER.length + 1) % (ORDER.length + 1);
 const all = nationalAnswers().toSorted((a, b) => place(a.slug) - place(b.slug));
 ---

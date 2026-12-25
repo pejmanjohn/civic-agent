@@ -11,7 +11,7 @@ import { block, everywhere, near } from './near.ts';
 
 const map = drawn(answer('us/is-my-town-shrinking'), 'main'), towns = block('us/is-my-town-shrinking'), all = everywhere().flatMap((s) => changes(near(s).districts));
 const lines = (slug: string) => Object.fromEntries(Object.entries(block(slug).states!).map(([id, s]) => [id, s.say]));
-const data = JSON.stringify({ towns: lines('us/is-my-town-shrinking'), districts: lines('us/fewer-students'), counties: lines('us/how-many-governments'), held: towns.held, near: everywhere() }).replaceAll('<', '\\u003c');
+const data = JSON.stringify({ towns: lines('us/is-my-town-shrinking'), districts: lines('us/fewer-students'), counties: lines('us/special-districts-where-i-live'), held: towns.held, near: everywhere() }).replaceAll('<', '\\u003c');
 const losing = quickParts(answer('us/fewer-students')), county = (state: string, id: string, name: string) => { const c = near(state).counties.find((x) => x[0] === id)!; return { n: c[2], name }; };
 const start = sayParts(towns.rows[0].say!);
 ---
@@ -37,11 +37,11 @@ const start = sayParts(towns.rows[0].say!);
         <p class="links"><a class="more" href="/us/answers/fewer-students">Read the whole answer</a></p>
       </article>
       <article class="item7">
-        <h3 class="qa m"><span class="q">How many cities, school districts and special districts tax or serve people in my county?</span> <span class="a" id="county-a">It depends where you live.</span></h3>
+        <h3 class="qa m"><span class="q">How many special districts are in my county?</span> <span class="a" id="county-a">It depends where you live.</span></h3>
         <div class="dots7" id="county-pic" set:html={pair(county('tx', 'harris-county', 'Harris County, Texas'), county('va', 'fairfax-county', 'Fairfax County, Virginia'))} />
-        <p id="county-more" aria-live="polite">Each dot is one, and the county itself is the first. A count says nothing about cost.</p>
+        <p id="county-more" aria-live="polite">Each dot is one special district, which does one job, such as water or fire. A count says nothing about cost.</p>
         <p class="others7" id="county-others" hidden></p>
-        <p class="links"><a class="more" href="/us/answers/how-many-governments">Read the whole answer</a></p>
+        <p class="links"><a class="more" href="/us/answers/special-districts-where-i-live">Read the whole answer</a></p>
       </article>
     </div>
     <script type="application/json" id="like-data" set:html={data} />
