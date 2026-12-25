@@ -530,10 +530,14 @@ def _put_aside(item) -> None:
 # What came of it
 
 def mine(id: str) -> Run | None:
-    """The session that handed this record out, when we are in the copy it made for it. It may have been sent once already."""
+    """The session that handed this record out, when we are in the copy it made for it, and while the person's yes still holds.
+    It may have been sent once already."""
     run, root = load(), source.PLACES.parent
-    here = any(i.id == id and i.kind != "read" and Path(i.folder) == root for i in run.open.values())
-    return run if here or root.parent.name == hand.COPIES and any(d["id"] == id and d["kind"] != "read" for d in run.done) else None
+    if not run.on or _older(run.last, A_DAY):
+        return None
+    its_own = [(i.id, Path(i.folder)) for i in run.open.values() if i.kind != "read"]
+    its_own += [(d["id"], hand.notebook() / hand.COPIES / _slug(d["key"])) for d in run.done if d["kind"] != "read"]
+    return run if (id, root) in its_own else None
 
 
 def elsewhere(id: str) -> str:

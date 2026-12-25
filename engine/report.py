@@ -126,7 +126,7 @@ def _change(change, unit):
 
 def _words(s, result):
     said = [(f"headline, {part}", text) for part, text in (s.meta.get("headline") or {}).items() if text]
-    said += [(f, s.meta[f]) for f in ("title", "covers", "leaves_out", "updates", "beside", "none", "license") if s.meta.get(f)]
+    said += [(f, s.meta[f]) for f in ("leaves_out", "title", "covers", "updates", "beside", "none", "license") if s.meta.get(f)]
     for name, m in s.measures.items():
         said += [(f"{name}, {part}", m[part]) for part in ("label", "definition") if m.get(part)]
     said += [("note", n["note"]) for n in s.notes if isinstance(n, dict) and n.get("note")]
@@ -205,7 +205,7 @@ def text(d: dict) -> str:
     if d["cleared_names"]:
         lines.append(f"- {d['cleared_names']} label(s) looked like a person's name, and the contributor says they aren't. See \"not_private\" in source.json.")
     lines += ["", "Every sentence that is new (quoted, not checked):"]
-    lines += [f"> {where}: {_quote(said, 300)}" for where, said in d["words"][:14]]
+    lines += [f"> {where}: {_quote(said, 600)}" for where, said in d["words"][:14]]
     if len(d["words"]) > 14:
         lines.append(f"> and {len(d['words']) - 14} more in source.json and notes.json")
     if d["samples"]:

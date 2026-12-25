@@ -353,7 +353,11 @@ class KeepGoing(Work):
             self.send("id/taxes", folder)
         with self.table("id/taxes", folder, ["id/boise", "id/kuna"]):
             self.assertIn("Sent again", self.send("id/taxes", folder))
+        shutil.copytree(folder, self.home / "kept")
         said = self.civic("next", "--stop")
+        shutil.copytree(self.home / "kept", folder, dirs_exist_ok=True)
+        with self.table("id/taxes", folder, ["id/boise"]):          # The yes ended with the session, so the person is asked again.
+            self.assertIn("Do you work for Idaho", self.send("id/taxes", folder, expect=2))
         self.assertIn("You sent records for 2 places.", said)
         self.assertEqual(said.count("https://civic.sh/id/taxes"), 1)
 

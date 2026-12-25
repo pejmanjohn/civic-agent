@@ -160,7 +160,7 @@ def card(folder):
         "source": name, "adds": data["adds"][:500], "publisher": data["publisher"], "url": data["url"][:500],
         "official": [[d["id"][:80], d["url"][:500], " ".join(filter(None, (d["why"], d["approved_by"], d["seen"])))[:500]] for d in data["official"][:SHOWN["official"]]],
         "changes": [r[:500] for r in data["changes"][:SHOWN["changes"]]],
-        "words": [[key[:80], text[:500]] for key, text in data["words"][:SHOWN["words"]]], "totals": totals[:SHOWN["totals"]],
+        "words": [[key[:80], text[:600]] for key, text in data["words"][:SHOWN["words"]]], "totals": totals[:SHOWN["totals"]],
         "samples": samples[:SHOWN["samples"]], "warnings": [w[:500] for w in shorten(found, SHOWN["warnings"])], "noted": [w[:300] for w in shorten(notes, SHOWN["noted"])],
         "questions": data["questions"], "checked": data["checked"][:500],
     }

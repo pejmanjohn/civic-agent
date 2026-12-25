@@ -375,8 +375,32 @@ class Tables(Case):
         self.refused(self.online(), "id/kuna, total, FY2027: the official file says 30, and figures.csv says 300")
 
     def test_cities_that_were_left_out(self):
-        self.publish(self.table() + b"\n999999,Atlantis,5\n", "https://www.idaho.gov/cities.csv")
-        self.assertIn("'999999'", self.says(self.online(), "look"))
+        """The largest one by name and number, not the first of the alphabet, and not a line that adds everything up."""
+        self.publish(self.table() + b"\n999999,Atlantis,5000000\n999998,Zion,361000000\n999997,Abbot,1\n999996,Total of all cities,999999999\n", "https://www.idaho.gov/cities.csv")
+        said = self.says(self.online(), "look")
+        self.assertIn('3 names in the official file match no place here. Together: $366 million, Approved spending. The largest: "Zion", $361 million.', said)
+        self.assertIn('name it in "leaves_out" with its number', said)
+        self.assertNotIn("The headline says who comes first", said)
+        self.meta["headline"] = {"asks": "Which city approved the most?", "answers": "Boise, the largest budget at $348 million for 2027."}
+        self.assertIn('"Zion" has more, $361 million. It isn\'t in this record.', self.says(self.online(), "look"))
+        self.publish(self.table() + b"\n999999,Atlantis,5000000\n", "https://www.idaho.gov/cities.csv")
+        self.assertNotIn("has more", self.says(self.online(), "look"))
+
+    def test_no_printed_totals_are_needed_when_every_number_is_replayed(self):
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.proof["totals"] = []
+        self.passes(self.online())                                  # Three figures, and three single ones.
+        self.proof["checks"] = self.proof["checks"][:2]
+        self.refused(self.check(), "There are 2 single figures here, and 3 are needed")
+
+    def test_what_replay_doesnt_read_still_needs_totals(self):
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.proof["totals"], self.proof["replay"]["period"] = [], "FY2026"
+        self.refused(self.check(), "There are 0 totals here, and 2 are needed")
+        self.proof["replay"]["period"] = "FY2027"                   # It says it reads them all, and the file has no such row.
+        self.rows.append(["id/kuna", "approved", "Parks", "fiscal_year", "FY2027", "5", "final", "", "book"])
+        self.proof["checks"].append(single("Parks", "Kuna", "FY2027", "5", place="id/kuna", row="Kuna", column="BUDGET"))
+        self.refused(self.online(), "1 figure isn't in any table that \"replay\" reads")
 
     def test_a_spreadsheet(self):
         rows = [["Idaho cities, 2027"], ["GovID", "CITY", "BUDGET"]] + [[self.ids[p], n, v] for p, _, n, v in self.CITIES] + [["", "All cities", 771321431]]

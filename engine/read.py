@@ -231,7 +231,7 @@ def _largest(rows, order):
 def statements(s: source.Source) -> list[dict]:
     """Everything we say in this record, one by one. `size` is the money or the people behind it."""
     head = s.meta.get("headline") or {}
-    said = [{"what": "headline", "ours": f"{head.get('asks', '')} {head.get('answers', '')}"}] if head else []
+    said = [{"what": "headline", "ours": f"{head.get('asks', '')} {head.get('answers', '')}", "less": s.meta.get("leaves_out", "")}] if head else []
     said += [{"what": f, "ours": s.meta[f]} for f in ("title", "covers", "leaves_out", "none") if s.meta.get(f)]
     for name, m in s.measures.items():
         who = {"enacted_budget": " Lawmakers approved it.", "proposed_budget": " It is only proposed."}.get(m.get("basis"), "")
@@ -1340,7 +1340,8 @@ def _show(n, item, papers):
             "none": "Who does it. We say", "measure": "What a number means. We say", "same as": "What it is compared with. We say",
             "jump": "A big change. We show", "note": "A note beside the number it starts with. We say", "item": "We say"}[what]
     told = papers.beside(item)
-    return [f"{n}. {head}: {ours}"] + ([f"     {ask}"] if ask else []) + ([f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])
+    less = [f"     Read it beside what we leave out: \"{_clean(item['less'], 600)}\" Does that take something off its number, or change who is first? Then it misleads."] if item.get("less") else []
+    return [f"{n}. {head}: {ours}"] + less + ([f"     {ask}"] if ask else []) + ([f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])
 
 
 def _words(held, given, s):
