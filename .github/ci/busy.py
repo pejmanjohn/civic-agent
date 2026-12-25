@@ -86,6 +86,7 @@ class Day:
         self.start, self.events, self.count, self.free, self.line = self.at, [], 0, RUNNERS, []
         self.hub, self.files, self.where = Limited(self), {"live": {}, "ledger": {}}, {}
         self.keeping = self.waiting = self.publishing = self.publish_waits = False
+        self.letting = False
         self.promise, self.folder = self.at, tempfile.TemporaryDirectory()
         self.asked, self.delay, self.open, self.queue, self.used = {}, {"answer": [], "report": [], "queue": []}, [], [], Counter()
         towns = [p.id for p in registry.places("wa").values() if p.kind in ("city", "county", "school", "district") and p.active]
@@ -156,6 +157,7 @@ class Day:
         first_bad = fresh and self.random.random() < AGAIN
         self.asked[f"PR_{number}"] = self.at
         self.job(CHECK, self.check, number, name, sha, first_bad)
+        self.job(LOOK, self.wake)                        # code.yml, which has little to do for a record.
         if first_bad:
             self.soon(20 * 60, self.send, number, name, who)
 
@@ -251,10 +253,14 @@ class Day:
             self.wake()
 
     def let_in(self):
+        if self.letting:
+            return
+        self.letting = True
         try:
             auto.main(self.at)
         except keep.REFUSED:
             self.used["auto refused"] += 1
+        self.letting = False
         while self.hub.dispatched:
             self.hub.dispatched.pop()
             self.publish()

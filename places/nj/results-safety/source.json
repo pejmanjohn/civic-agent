@@ -1,0 +1,35 @@
+{
+  "title": "Crimes reported to police in New Jersey",
+  "publisher": "New Jersey State Police",
+  "url": "https://nj.gov/njsp/ucr/uniform-crime-reports.shtml",
+  "records": [
+    "results"
+  ],
+  "covers": "Murders, rapes, robberies, serious assaults, burglaries, thefts and vehicle thefts counted by town police departments, 2019 to 2023, and in county totals for 2019, 2020, 2022 and 2023.",
+  "leaves_out": "Unreported and other crimes. Town years under 12 months. County totals for 2021, which hold only five months of the State Police, and Monmouth County's for 2019 and 2020, which don't equal their agencies. From 2022 the county totals have no State Police numbers at all. Towns with no police row of their own, and eight small ones like Buena. A statewide total.",
+  "updates": "yearly",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "police_offenses": {
+      "record": "results",
+      "topic": "safety",
+      "label": "Major crimes reported by town police",
+      "unit": "offenses",
+      "basis": "context",
+      "definition": "Seven kinds of crime counted by the town's police department. Arson and other crimes are not in it. Reports to transit or college police are not in it. Some departments also serve nearby areas."
+    },
+    "county_offenses": {
+      "record": "results",
+      "topic": "safety",
+      "label": "Major crimes reported in the county",
+      "unit": "offenses",
+      "basis": "context",
+      "definition": "The State Police county total of seven kinds of crime, from the agencies listed for the county. From 2022 the State Police are not in it, and some agencies sent less than a full year. Which agencies are listed changes between years."
+    }
+  },
+  "headline": {
+    "asks": "Which New Jersey county had the most major crimes reported in 2023?",
+    "answers": "Essex County, with 19,629. Hudson County was next, with 15,672."
+  }
+}

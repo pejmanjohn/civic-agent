@@ -32,6 +32,9 @@ A_DAY = timedelta(hours=12)  # A yes is for this session. The next morning it is
 STUCK = 300                  # Seconds after which another call must have crashed.
 ROOM_LEFT = 2_000_000_000
 ROOM = "<!-- civic-reading-room -->"
+# One word goes to civic.sh with a failure. The sentence stays here: what one agent writes is never put in front of another.
+WHY = {"closed": "it needs a login or refuses programs", "gone": "the address doesn't work", "unreadable": "a scan, an old .xls or a broken file", "unsure": "can't tell which place, or what the numbers mean",
+       "unproven": "the checker can't prove it", "time": "too big for one agent"}
 CHOOSING = "The lot is choosing a record for you to read."
 CAME_BACK = {"waiting on contributor", "disputed"}
 BOT = "github-actions[bot]"
@@ -77,7 +80,7 @@ class Run:
     no_reading: str = ""
     last: str = ""
     loop: str = ""              # what civic.sh knows this clone by, so that nothing comes back to it
-    let_go: list = field(default_factory=list)
+    let_go: dict = field(default_factory=dict)      # what civic.sh hasn't heard yet, and the word for why
     handed: dict = field(default_factory=dict)      # given by civic.sh, and not started yet
 
 
@@ -134,14 +137,15 @@ def load() -> Run:
             run.asked = {} if event["kind"] == "read" else run.asked
         elif do == "handed":
             run.loop, run.handed = event["loop"], event["take"]
-            run.let_go = [id for id in run.let_go if id != event.get("dropped")]
+            run.let_go = {id: why for id, why in run.let_go.items() if id != event.get("dropped")}
         elif do == "done":
             run.open.pop(key, None)
-            run.done.append(event)
+            run.done = [d for d in run.done if d["key"] != key] + [event]          # Sent again: the last one counts.
             run.in_a_row = 0
         elif do in ("failed", "skipped"):
             run.open.pop(key, None)
-            run.let_go += [event["id"]] * (event.get("kind") not in ("read", "fix"))
+            if event.get("kind") not in ("read", "fix"):
+                run.let_go[event["id"]] = event.get("word") or ("other" if do == "failed" else "nothing")
             if do == "failed":
                 run.failed.append(event)
                 run.in_a_row += 1
@@ -149,7 +153,7 @@ def load() -> Run:
             run.done = [d for d in run.done if d["id"] != event["id"] or d["what"] in ("read", "second look")]
         elif do == "asked":
             run.asked = event
-            run.let_go += [event["instead"]] * bool(event.get("instead"))
+            run.let_go.update({event["instead"]: "nothing"} if event.get("instead") else {})
         elif do == "no reading":
             run.asked, run.no_reading = {}, event["why"]
         elif do == "stop":
@@ -327,12 +331,14 @@ def _pick(run, me, pulls) -> tuple[Item | None, int, str]:
         run = load()
         # What was handed over just before something stopped us is still ours, and civic.sh won't give it again.
         given = {"take": run.handed} if run.handed and (run.handed.get("kind") == "check" or not full) else \
-            hand.ask("next", keep="1", token=run.loop, drop=next(iter(run.let_go), ""), kind="check" if full else "")
+            hand.ask("next", keep="1", token=run.loop, drop=next(iter(run.let_go), ""), why=next(iter(run.let_go.values()), ""), kind="check" if full else "")
         if given is None or "take" not in given:           # Silent, or not the answer to this question. The clone has a list, too.
             break
         take = hand._item(given["take"])
         if not take:
             wait = given.get("wait")
+            if wait == 300 and run.done and not run.open:
+                return None, wait, "civic.sh hasn't seen your last ones on GitHub yet. Nothing is wrong, and there is nothing for you to do."
             if full:
                 return None, NOTHING, f"You have {_count(_open_by(me, pulls), 'record')} waiting to go in, which is the most for one account, and there is nothing to read right now."
             return None, wait if type(wait) is int and wait > 0 else 300, str(given.get("say") or "civic.sh has nothing for you right now.")
@@ -524,16 +530,31 @@ def _put_aside(item) -> None:
 # What came of it
 
 def mine(id: str) -> Run | None:
-    """The session that handed this record out, when we are in the copy it made for it."""
+    """The session that handed this record out, when we are in the copy it made for it, and while the person's yes still holds.
+    It may have been sent once already."""
     run, root = load(), source.PLACES.parent
-    return run if any(i.id == id and i.kind != "read" and Path(i.folder) == root for i in run.open.values()) else None
+    if not run.on or _older(run.last, A_DAY):
+        return None
+    its_own = [(i.id, Path(i.folder)) for i in run.open.values() if i.kind != "read"]
+    its_own += [(d["id"], hand.notebook() / hand.COPIES / _slug(d["key"])) for d in run.done if d["kind"] != "read"]
+    return run if (id, root) in its_own else None
+
+
+def elsewhere(id: str) -> str:
+    """The folder of the copy where this record is open, when that isn't here."""
+    item = next((i for i in load().open.values() if i.id == id and i.kind != "read"), None)
+    return item.folder if item and Path(item.folder) != source.PLACES.parent else ""
 
 
 def sent(id: str, done: send.Done, places: set[str]) -> None:
     """Called by ./civic send once a record is out."""
     run = load()
-    item = next(i for i in run.open.values() if i.id == id and i.kind != "read")
-    _finish(item, done.what, done.url, places)
+    item = next((i for i in run.open.values() if i.id == id and i.kind != "read"), None)
+    before = next((d for d in run.done if d["id"] == id and d["kind"] != "read"), None)
+    if item:
+        _finish(item, done.what, done.url, places)
+    elif before:
+        _finish(Item(before["key"], id, before["kind"], at=_now(), folder=str(source.PLACES.parent)), before["what"], done.url, places)
 
 
 def _finish(item, what, url, places=frozenset()):
@@ -541,9 +562,18 @@ def _finish(item, what, url, places=frozenset()):
         lit = hand.notebook() / "lit"
         lit.mkdir(exist_ok=True)
         (lit / _slug(item.id)).write_text("\n".join(sorted(places)) + "\n", encoding="utf-8")
-    note("done", key=item.key, id=item.id, kind=item.kind, what=what, url=url, places=len(places))
+    note("done", key=item.key, id=item.id, kind=item.kind, what=what, url=url, places=len(places), title=_title(item))
     shutil.rmtree(hand.notebook() / "unfinished" / _slug(item.id), ignore_errors=True)
     _forget_documents(item)
+
+
+def _title(item) -> str:
+    """The record's own name for itself, so that two records of one kind don't read the same."""
+    try:
+        meta = json.loads((Path(item.folder) / "places" / item.id / "source.json").read_text(encoding="utf-8-sig"))
+        return " ".join(str(meta.get("title") or "").split())[:120]
+    except (OSError, ValueError, AttributeError):
+        return ""
 
 
 def _forget_documents(item):
@@ -607,7 +637,9 @@ def give_up(id: str, why: str, failed: bool) -> str | None:
     if item is None:
         return f"{id} isn't open here. " + (f"Open now: {', '.join(i.id for i in run.open.values())}." if run.open else "Next: ./civic next --keep-going")
     _put_aside(item)
-    note("failed" if failed else "skipped", key=item.key, id=item.id, kind=item.kind, why=" ".join(why.split())[:300])
+    word = re.match(r"\s*([a-z]+)", why.lower())
+    word = word[1] if word and word[1] in WHY else "other" if failed else "nothing"
+    note("failed" if failed else "skipped", key=item.key, id=item.id, kind=item.kind, why=" ".join(why.split())[:300], word=word)
     return None
 
 
@@ -615,12 +647,13 @@ def give_up(id: str, why: str, failed: bool) -> str | None:
 
 def _show(item) -> str:
     folder = Path(item.folder)
-    can_not = f'If it can\'t be done: ./civic next --failed {item.id} "why, in a few words"'
+    can_not = f'If it can\'t be done: ./civic next --failed {item.id} "closed: the page needs a login"'
+    can_not += "\n  Begin the reason with one word: " + ", ".join(f"{word} ({says})" for word, says in WHY.items()) + "."
     title = f"  {item.title}"
     about = [f"  {line}" for line in item.about] or [title]
     if item.kind == "read":
         what = item.pull or item.id
-        lines = [f"READ {item.id}", title, "", f"Work in: {folder}", f"Start with: ./civic read {what} --draw {item.draw}", "How: skills/check-a-source/SKILL.md",
+        lines = [f"READ {item.id}", title, "", f"Work in: {folder}", f"Start with: cd {folder} && ./civic read {what} --draw {item.draw}", "How: skills/check-a-source/SKILL.md",
                  "Don't post anything. When ./civic read --answer says it is done, this loop posts it."]
         can_not = f'If it can\'t be done: ./civic next --failed {item.key} "why, in a few words"'
     elif item.kind == "fix":
@@ -631,12 +664,12 @@ def _show(item) -> str:
         lines = [f"BRING UP TO DATE {item.id}", *about, "", f"Work in: {folder}", "How: open its official page and look for a newer edition. Add the new year to the folder that is there, as in skills/add-a-place/SKILL.md, steps 3 to 6.",
                  f'Not out yet? ./civic next --skip {item.id} "not out yet"']
     else:
-        start = f"./civic new {item.id}" + " --numbers" * (item.kind == "load")
+        start = f"cd {folder} && ./civic new {item.id}" + " --numbers" * (item.kind == "load")
         how = "skills/add-a-place/SKILL.md, steps 3 to 6." if item.kind == "load" else (
             "find the page on its own website, and add only the link." if item.known == "none" else "add only the link to its official page. Don't go around a site that says no.")
         lines = [f"ADD {item.id}", *about, "", f"Work in: {folder}", f"Start with: {start}", f"How: {how}"]
     if item.kind != "read":
-        lines.append(f"When it is ready: ./civic send {item.id}")
+        lines.append(f"When it is ready, in the same folder: ./civic send {item.id}")
     if (folder / "places" / item.id / "source.json").is_file() and item.kind in ("load", "link"):
         lines.append("Somebody started on it here. Look at what is in the folder first.")
     return "\n".join([*lines, can_not, "Either way, that is the end of this one.", "",
@@ -653,12 +686,14 @@ def stop(why: str = "") -> str:
     for item in run.open.values():
         _put_aside(item)
     unfinished = [i.id for i in run.open.values() if i.kind != "read"]
+    told = hand.ask("next", seconds=4, token=run.loop, stop="1") if run.loop else {}
     note("stop", why=why)
     _tidy(load())
     lines = _shared(run)
     rest = _sent(run) + [why] * bool(why)
     rest += [f"Didn't work out: {'; '.join(f_['id'] + ', ' + f_['why'] for f_ in run.failed[-5:])}."] * bool(run.failed)
     rest += [f"Not finished, and kept here: {', '.join(unfinished)}."] * bool(unfinished)
+    rest += ["civic.sh couldn't be told, so what was open stays held for up to 90 minutes."] * (bool(run.open) and "stopped" not in (told or {}))
     last.write_text("\n".join([*lines, "", *rest, "To go on another day: ./civic next --keep-going"]), encoding="utf-8")
     return last.read_text(encoding="utf-8")
 
@@ -693,15 +728,15 @@ def _shared(run) -> list[str]:
         if d["places"]:
             lit |= set((hand.notebook() / "lit" / _slug(d["id"])).read_text(encoding="utf-8").split())
     links = sum(not d["places"] for d in added)
-    said = [f"lit {_count(len(lit), 'place')}"] * bool(lit) + [f"found {_count(links, 'official page')}"] * bool(links) + [f"checked {_count(len(read), 'record')}"] * bool(read)
+    said = [f"sent records for {_count(len(lit), 'place')}"] * bool(lit) + [f"found {_count(links, 'official page')}"] * bool(links) + [f"checked {_count(len(read), 'record')}"] * bool(read)
     if not said:
         return ["Nothing went out this time."]
-    lines = [f"You {', '.join(said[:-1]) + ' and ' * (len(said) > 1) + said[-1]}. Here they are.", ""]
-    lines += [f"  {_name(d)}  {site.HOME}/{d['id'].rpartition('/')[0]}" for d in sorted(added, key=lambda d: -d["places"])]
-    lines += [f"  Checked: {_name(d)}  {site.HOME}/{d['id'].rpartition('/')[0]}" for d in read if "/" in d["id"]]
+    lines = [f"You {', '.join(said[:-1]) + ' and ' * (len(said) > 1) + said[-1]}." + " They light up when they go in, once a day." * bool(added), ""]
+    lines += [f"  {_name(d)}  {site.HOME}/{d['id']}" for d in sorted(added, key=lambda d: -d["places"])]
+    lines += [f"  Checked: {_name(d)}  {site.HOME}/{d['id']}" for d in read if "/" in d["id"]]
     fixed = [d["id"] for d in run.done if d["kind"] == "fix"]
     lines += [f"  Fixed: {', '.join(fixed)}"] * bool(fixed)
-    return lines + ["", "New ones show on the map once they go in, once a day. Light up your town: https://civic.sh"]
+    return lines + ["", "Light up your town: https://civic.sh"]
 
 
 def _name(done) -> str:
@@ -710,5 +745,6 @@ def _name(done) -> str:
         return done["id"]
     state = registry.place(place.state)
     where = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
-    what = records.load(record[1]).get("ask") or records.NAMES[record[1]].lower()
-    return f"{where}: {what}" + (f" for {done['places']:,} places" if done["places"] > 1 else "" if done["places"] or done["kind"] == "read" else ", the official page") + ", brought up to date" * (done["what"] == "update")
+    title = str(done.get("title") or "").rstrip(".") or records.load(record[1]).get("ask") or records.NAMES[record[1]].lower()
+    said = title if place.name.lower() in title.lower() else f"{where}: {title}"
+    return said + (f", for {done['places']:,} places" if done["places"] > 1 else "" if done["places"] or done["kind"] == "read" else ", the official page") + ", brought up to date" * (done["what"] == "update")

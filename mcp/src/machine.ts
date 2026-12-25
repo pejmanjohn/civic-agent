@@ -1,4 +1,4 @@
-import { cardFor } from "./cards";
+import { cardFor } from "./cards.ts";
 
 export async function machineCard(db: D1Database, assets: Fetcher, id: string) {
   const card = await cardFor(assets, id);

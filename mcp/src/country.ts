@@ -1,8 +1,8 @@
-import type { Databases } from "./data";
-import { UserError } from "./errors";
-import { normalize, weak, type Place } from "./lookup";
-import { pages } from "./routes";
-import { published } from "./wanted";
+import type { Databases } from "./data.ts";
+import { UserError } from "./errors.ts";
+import { normalize, weak, type Place } from "./lookup.ts";
+import { pages } from "./routes.ts";
+import { published } from "./wanted.ts";
 
 /** An answer about the whole country, and where it keeps its line about each place. */
 type Told = {

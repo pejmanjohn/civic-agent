@@ -1,0 +1,6 @@
+[
+  {"place": "tx/balmorhea", "measure": "sent", "category": "", "period": "2025", "kind": "as_filed",
+   "note": "One payment in June 2025 was $3,042,396.81. The state's payment detail (data.texas.gov, 3p4v-vsr3) lists $3,122,139.56 of that month's collections as from audits."},
+  {"place": "tx/balmorhea", "measure": "sent", "category": "", "period": "2026", "kind": "as_filed",
+   "note": "This looks like a steep fall because the year before held one payment of $3,042,396.81, in June 2025."}
+]

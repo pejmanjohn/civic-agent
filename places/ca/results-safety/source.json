@@ -1,0 +1,116 @@
+{
+  "title": "Crimes reported and solved in California",
+  "publisher": "California Department of Justice",
+  "url": "https://openjustice.doj.ca.gov/data",
+  "records": [
+    "results"
+  ],
+  "covers": "Violent and property crimes that police reported and solved. The state as a whole, 2020 to 2025. City police, county sheriffs, and some park, transit, college and school police, 2023 to 2025. We matched each agency to its government by name.",
+  "leaves_out": "Crimes nobody reported. Arson. Single agencies before 2023, because the state didn't say which of them sent only part of a year. State, railroad and university police, and a few airport, port, transit and college police, count only in the state total. Gridley's police changed in 2025. FBI counts for some places differ.",
+  "updates": "every summer",
+  "next": "2027-07-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "police_violent": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Violent crimes reported by local police",
+      "definition": "Homicide, rape, robbery and aggravated assault, reported by the police who serve this place. Some cities hire the county sheriff. The way rapes are counted changed in 2025."
+    },
+    "police_violent_solved": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Violent crimes solved by local police",
+      "definition": "Crimes police \"cleared\". Most often, a suspect was arrested, charged and sent to court. It can be higher than the number reported that year."
+    },
+    "police_property": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Property crimes reported by local police",
+      "definition": "Burglary, vehicle theft and other theft, reported by the police who serve this place. Some cities hire the county sheriff. Arson is not in it."
+    },
+    "police_property_solved": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Property crimes solved by local police",
+      "definition": "Crimes police \"cleared\". Most often, a suspect was arrested, charged and sent to court. It can be higher than the number reported that year."
+    },
+    "sheriff_violent": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Violent crimes reported in the sheriff's area",
+      "definition": "Homicide, rape, robbery and aggravated assault, reported by the sheriff. Cities listed on their own are not in it, so it is not a county total. Rape is counted differently from 2025."
+    },
+    "sheriff_violent_solved": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Violent crimes solved in the sheriff's area",
+      "definition": "Crimes the sheriff \"cleared\". Most often, a suspect was arrested, charged and sent to court. It can be higher than the number reported that year."
+    },
+    "sheriff_property": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Property crimes reported in the sheriff's area",
+      "definition": "Burglary, vehicle theft and other theft, reported by the sheriff. Cities listed on their own are not in it, so it is not a county total. Arson is not in it."
+    },
+    "sheriff_property_solved": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Property crimes solved in the sheriff's area",
+      "definition": "Crimes the sheriff \"cleared\". Most often, a suspect was arrested, charged and sent to court. It can be higher than the number reported that year."
+    },
+    "state_violent": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Violent crimes reported statewide",
+      "definition": "Homicide, rape, robbery and aggravated assault, from every agency that reported, campus and highway police included. Rape is counted differently from 2025."
+    },
+    "state_violent_solved": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Violent crimes solved statewide",
+      "definition": "Crimes police \"cleared\". Most often, a suspect was arrested, charged and sent to court. It can be higher than the number reported that year."
+    },
+    "state_property": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Property crimes reported statewide",
+      "definition": "Burglary, vehicle theft and other theft, from every agency that reported, campus, transit and railroad police included. Arson is not in it."
+    },
+    "state_property_solved": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Property crimes solved statewide",
+      "definition": "Crimes police \"cleared\". Most often, a suspect was arrested, charged and sent to court. It can be higher than the number reported that year."
+    }
+  },
+  "headline": {
+    "asks": "How many crimes do California police solve?",
+    "answers": "In 2025, police reported 170,397 violent crimes and solved 78,212. They reported 705,925 property crimes and solved 78,824."
+  }
+}

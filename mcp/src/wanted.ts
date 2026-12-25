@@ -1,3 +1,4 @@
+import { keeping } from "./kept.ts";
 import about from "../../records/about.json" with { type: "json" };
 import audits from "../../records/audits.json" with { type: "json" };
 import budget from "../../records/budget.json" with { type: "json" };
@@ -162,17 +163,13 @@ export function own(place: Government, card: Dark, lit: boolean, home = ""): Ite
 }
 
 // One release has one set of files, and an isolate serves one release.
-const loaded = new Map<string, Promise<unknown>>();
-export function published<T>(assets: Fetcher, path: string, empty: T): Promise<T> {
-  let held = loaded.get(path) as Promise<T> | undefined;
-  if (!held) {
+const loaded = keeping<unknown>();
+export const published = <T>(assets: Fetcher, path: string, empty: T) =>
+  loaded(path, async () => {
     // The asset binding only uses the path.
-    held = assets.fetch("http://localhost" + path).then((r) => (r.ok ? r.json<T>() : empty));
-    loaded.set(path, held);
-    held.catch(() => loaded.delete(path));
-  }
-  return held;
-}
+    const r = await assets.fetch("http://localhost" + path);
+    return r.ok ? r.json<T>() : empty;
+  }) as Promise<T>;
 export const listed = (assets: Fetcher, state: string) =>
   published<Item[]>(assets, "/wanted/" + state + ".json", []);
 /** The kinds of place each statewide file is for, and the states with a light. */

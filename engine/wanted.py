@@ -14,7 +14,7 @@ from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 
-from engine import check as rules, github, records, registry, source
+from engine import check as rules, github, legislature, records, registry, source
 
 FOLDER = registry.FOLDER / "wanted"
 FIELDS = ("source", "record", "topic", "title", "publisher", "url", "file", "covers", "places", "years", "format", "access", "notes")
@@ -137,7 +137,8 @@ def statewide(state: str, lit: Lit, asked: dict) -> list[dict]:
         share = min(1.0, count / len(covered)) if count else 1.0
         found.append({"id": row["source"], "place": state, "record": row["record"], "kind": "load" if row["access"] == "open" else "link",
                       "title": row["title"], "why": asks(row, home), "lights": min(count or 0, len(dark)), "people": people,
-                      "where": row["url"], "file": row["file"], "format": row["format"], "known": known, "notes": row["notes"], "asked": times,
+                      "where": row["url"], "file": row["file"], "format": row["format"], "known": known, "asked": times,
+                      "notes": row["notes"] + (f" Copy places/id/{legislature.NAME}, as docs/legislatures.md says." if row["source"].endswith("/" + legislature.NAME) else ""),
                       "score": score(people, known, row["format"], 1 if state in lit.states else 3, times, share)})
     return found
 
@@ -215,9 +216,11 @@ def due(lit: Lit) -> list[dict]:
         folder, place, record = source.PLACES / sid, registry.place(owner), source.SOURCE_NAME.fullmatch(sid.rpartition("/")[2])[1]
         when = source.read(folder, figures=False).meta.get("next") if (folder / "source.json").is_file() else ""
         if when and record != "payments":
-            found.append({"id": sid, "place": owner, "record": record, "kind": "update", "title": title, "why": f"A newer one may be out. {place.name}’s next was due on {when}.",
+            seats = sid.endswith("/" + legislature.NAME)
+            found.append({"id": sid, "place": owner, "record": record, "kind": "update", "title": title, "why": f"New members of {whose(place.name)} legislature start on {when}." if seats else f"A newer one may be out. {place.name}’s next was due on {when}.",
                           "lights": lights, "people": people or 0, "where": url, "file": "", "format": "", "known": "opened",
-                          "notes": "Add the new period to the folder that is there. If there is no newer one yet, say so and let it go.", "asked": 0, "score": 0, "next": when})
+                          "notes": f"Run {source.shown(folder)}/extract.py again, as docs/legislatures.md says. If the state’s list still has the old members, say so and let it go." if seats else
+                          "Add the new period to the folder that is there. If there is no newer one yet, say so and let it go.", "asked": 0, "score": 0, "next": when})
     return sorted(found, key=lambda i: (i["next"], i["id"]))
 
 

@@ -1,0 +1,18 @@
+{
+  "title": "When Colorado's special districts were formed",
+  "publisher": "Colorado Department of Local Affairs",
+  "url": "https://data.colorado.gov/d/7rar-v5z8",
+  "records": [
+    "services"
+  ],
+  "covers": "The day the state lists as the date formed for 2,349 active special districts, from 1938 to 2026. 2,153 of them are metropolitan districts, and only 61 are fire districts. Also the state's id and the town of the mailing address, which can be a lawyer's or manager's office.",
+  "leaves_out": "Most districts that are not metropolitan districts: 184 of the 245 fire districts on the list are not here. Districts with no date, or dated January 1, which often stands for only a year. Another 312 whose names didn't match one place here. School districts. Street addresses, as some may be homes. The state doesn't guarantee its list, and some rows were last updated in 2015.",
+  "updates": "monthly",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-24",
+  "license": "public domain",
+  "headline": {
+    "asks": "Which special district has the earliest exact founding date here?",
+    "answers": "Beulah Water Works District, formed March 21, 1938. Many older districts have no exact day on the list."
+  }
+}

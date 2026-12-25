@@ -1,0 +1,26 @@
+[
+  {
+    "place": "il/schools/school-district-u",
+    "measure": "left_over",
+    "category": "Buildings and grounds (Operations and Maintenance Fund)",
+    "period": "FY2025",
+    "kind": "as_filed",
+    "note": "Far larger than in other districts. The district's own yearly report to the state shows the same amount."
+  },
+  {
+    "place": "il",
+    "measure": "left_over",
+    "category": "",
+    "period": "FY2025",
+    "kind": "other",
+    "note": "This file shows 300 districts below zero. Page 8 of the state's 2026 School District Financial Profile Scores Report counts 301 with an operating deficit. Neither explains the difference."
+  },
+  {
+    "place": "il/schools/shirland",
+    "measure": "left_over",
+    "category": "",
+    "period": "FY2025",
+    "kind": "other",
+    "note": "Page 69 of the state's 2026 Financial Profile Scores Report gives Shirland 134 all zeros for 2025, as it does districts that filed no report. This file has figures for it, kept as printed."
+  }
+]

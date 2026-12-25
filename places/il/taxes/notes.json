@@ -99,13 +99,6 @@
     "note": "The state's table shows a rate of 0.3734 for 2023 and 0.1276 for 2024. It doesn't say why."
   },
   {
-    "place": "il/districts/mount-pulaski-public-library-district",
-    "measure": "billed",
-    "period": "2025",
-    "kind": "as_filed",
-    "note": "The state's table shows $215,471 billed for 2024 and $548,973 for 2025. It doesn't say why."
-  },
-  {
     "place": "il/districts/tower-rock-fire-protection-district",
     "measure": "rate",
     "period": "2024",

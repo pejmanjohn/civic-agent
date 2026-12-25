@@ -296,8 +296,10 @@ def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far, 
         so_far.append("Your folder is on GitHub, and the pull request isn't open yet.")
     _git("update-ref", f"refs/civic/sent/{s.id}", tip)
     page = _open(s, _title(s, now), _text(result, seen, job, agent, named), f"{me['login']}:{branch}", mine)
+    there = _gh(f"repos/{github.REPO}/pulls/{page.rpartition('/')[2]}").get("state") == "open"
     hand.done_with(s.id)
     done = "Sent" if not mine else "Sent again" if len(so_far) > 1 else "Already sent, and nothing has changed since"
+    done += ", and GitHub shows it open" * there
     return Done(f"{done}. {page}" if alone else _ending(result, page, done, bool(now)), page, "again" if mine else "update" if now else "new")
 
 

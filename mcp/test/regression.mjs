@@ -118,8 +118,10 @@ test("school count matches OSPI enrollment, no double division", async () => {
 test("coverage, partial matches and dates", async () => {
   const r = await call("find_data", { query: "Seattle police overtime budget" });
   assert.ok(r.unmatched.includes("overtime"));
+  // What was asked isn't here, so no number comes first. The police's whole budget is offered after that, by its name.
+  assert.match(r.summary, /^We don’t have anything on “overtime/);
   assert.match(r.coverage, /local budgets.*filed actual spending/i);
-  assert.equal(r.next.arguments.category, "Police and sheriff");
+  assert.equal(r.closest.next.arguments.category, "Police and sheriff");
   assert.equal((await call("find_data", { query: "state budget 2026" })).next.arguments.period, "2025-27");
 });
 test("state topics stay at the state level when the specific service is missing", async () => {

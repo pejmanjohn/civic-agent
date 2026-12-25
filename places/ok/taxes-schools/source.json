@@ -1,0 +1,38 @@
+{
+  "title": "Taxes and state aid for Oklahoma's school districts",
+  "publisher": "Oklahoma State Department of Education",
+  "url": "https://oklahoma.gov/education/services/state-aid/district-funding-and-yearly-detailed-reports/state-funding-formula.html",
+  "records": [
+    "taxes",
+    "budget"
+  ],
+  "covers": "Four taxes that go to 505 school districts, for July 2025 to June 2026, and the state aid set for each for July 2026 to June 2027, as of November 23, 2026. Districts are matched by their state numbers in the federal school directory.",
+  "leaves_out": "Most local property tax: each district's own school levies and building and bond taxes. School land earnings. 34 charter schools listed apart. Albion and Ravia, not in the state's list. On November 3, state aid was $55,333 higher in all.",
+  "updates": "several times a year, with a final calculation in January",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "06-30",
+  "measures": {
+    "school_taxes": {
+      "record": "taxes",
+      "label": "Taxes shared among school districts",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "definition": "Collections the state counts when it sets a district's aid. The county tax is shown in full, though the aid formula counts 75% of it. A district's own property tax isn't here. 90 districts, all of them elementary districts, show $0 of vehicle taxes. The state's sheet doesn't say why."
+    },
+    "state_aid": {
+      "record": "budget",
+      "label": "State aid expected for the full year",
+      "unit": "usd",
+      "basis": "forecast",
+      "topic": "schools",
+      "definition": "The state's preliminary yearly amount under its main school funding formula, after penalties. It is recalculated in January. Other state money for schools isn't included."
+    }
+  },
+  "headline": {
+    "asks": "Which shared taxes help pay for Oklahoma's schools?",
+    "answers": "Vehicle taxes and fees brought school districts $259 million in the 2026 fiscal year. A countywide property tax brought $207 million."
+  }
+}

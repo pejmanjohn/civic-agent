@@ -1,10 +1,10 @@
 import { gunzipSync } from "node:zlib";
 import { Buffer } from "node:buffer";
-import { bucket } from "./buckets";
-import { resolve } from "./lookup";
-import { pages } from "./routes";
-import { cardFor } from "./cards";
-import { machineCard } from "./machine";
+import { bucket } from "./buckets.ts";
+import { resolve } from "./lookup.ts";
+import { pages } from "./routes.ts";
+import { cardFor } from "./cards.ts";
+import { machineCard } from "./machine.ts";
 import { view, type Near } from "../../site/src/country/view";
 import { slots, nameOnly } from "../../site/src/country/slots";
 

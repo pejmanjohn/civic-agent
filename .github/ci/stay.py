@@ -72,16 +72,20 @@ def look():
 
 def main():
     began = now()
-    until = began
+    until, did = began, False
     if os.environ.get("GITHUB_EVENT_NAME") != "schedule":            # The clock most often comes for nothing. One look is enough then.
         until += CALM
         promise(until)
     while True:
         started = now()
         busy = look()
+        did |= busy
         ended = now()
         held, until = until, longer(began, until, started, ended, busy)
         if not until:
+            if did:
+                with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                    print("did=yes", file=output)
             return
         if until != held:
             promise(until)

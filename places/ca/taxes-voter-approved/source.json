@@ -1,0 +1,29 @@
+{
+  "title": "Extra property taxes California voters approved",
+  "publisher": "California State Controller's Office",
+  "url": "https://bythenumbers.sco.ca.gov/d/cigd-fqva",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Property tax billed on top of the basic 1% for cities, four counties, school and college districts and special districts that have it, 2019-20 to 2025-26.",
+  "leaves_out": "Flat parcel taxes and Mello-Roos taxes, which voters also approved. Redevelopment agencies. 66 cities, school districts and other districts we couldn't match, with $260 million in 2025-26. The largest are the Santa Rosa, Modesto, San Rafael and Santa Cruz high school districts, Tracy schools and the Sonoma County Water Agency. Oakdale and Paso Robles schools are missing too. Alpine and Modoc counties. Years where the state's homeowner share looks impossibly large.",
+  "updates": "every April",
+  "next": "2027-04-30",
+  "retrieved": "2026-12-24",
+  "license": "public domain",
+  "year_ends": "06-30",
+  "measures": {
+    "voter_approved": {
+      "record": "taxes",
+      "label": "Extra property tax voters approved",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "Property tax billed above the basic 1% for things voters approved. Includes the share the state pays for homeowners. It is what was billed, not what was collected.",
+      "topic": "general"
+    }
+  },
+  "headline": {
+    "asks": "Which place here billed the most above the basic 1%?",
+    "answers": "Los Angeles Unified School District: $1.2 billion in 2025-26."
+  }
+}

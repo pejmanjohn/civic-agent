@@ -1,0 +1,37 @@
+{
+  "title": "California property tax: each city's, county's and district's share",
+  "publisher": "California State Controller's Office",
+  "url": "https://bythenumbers.sco.ca.gov/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Each city, county, school and special district's share of the basic 1% property tax, and the ERAF amount listed beside it, for the years ending June 2022 to 2026.",
+  "leaves_out": "Extra voter-approved taxes. Redevelopment successor agencies. County education offices. Desert Community College. Places with only zeros. About 840 special districts and 85 school entries not matched here, $4.2 billion in 2026, the largest being Los Angeles County's fire district.",
+  "updates": "every year",
+  "next": "2027-05-31",
+  "retrieved": "2026-12-24",
+  "license": "public domain",
+  "year_ends": "06-30",
+  "measures": {
+    "allocation": {
+      "record": "taxes",
+      "label": "Share of the basic 1% property tax",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Secured, unsecured and state homeowner-relief lines added up, including a county's funds for only part of the county. ERAF is separate money that has already been taken out of this share."
+    },
+    "eraf": {
+      "record": "taxes",
+      "label": "Listed as going to the schools fund (ERAF)",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "The city, county or special district's ERAF contribution. ERAF is a county fund for schools. A minus sign is kept as filed."
+    }
+  },
+  "headline": {
+    "asks": "How much of the basic 1% property tax goes to Los Angeles County itself?",
+    "answers": "$5.3 billion in the year ending June 2026, up from $4.3 billion in 2022."
+  }
+}

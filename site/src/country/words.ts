@@ -10,6 +10,13 @@ export const month = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} 
 /** "September 28, 2026" from 2026-09-28. */
 export const day = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}, ${date.slice(0, 4)}`;
 
+/** A correction in words. A number that was taken out has nothing in its place. */
+export const corrected = (c: Record<string, string>) => {
+  const said = (n: string) => (/^-?\d{4,}(\.\d+)?$/.test(n) ? n.replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, ',') : n);
+  const why = c.reason + (/[.?!]$/.test(c.reason) ? '' : '.');
+  return c.now ? `we had ${said(c.was)}. It is ${said(c.now)}. ${why}` : `we had ${said(c.was)}, and took it out. ${why}`;
+};
+
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Text with a number between ** marks, as HTML. */
 export const marked = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="n">$1</span>');
@@ -27,9 +34,14 @@ export const called = (name: string) => name.replace(TOWN, '');
 const NUMBER = /(?<![\w.,$-])(?:\d+ to \d+(?! (?:years|days|months))|-?\$\d[\d,.]*\d(?: (?:thousand|million|billion|trillion))?|-?\$\d(?: (?:thousand|million|billion|trillion))?|\d[\d,.]*%|(?!(?:19|20)\d\d\b)\d[\d,.]*\d(?: (?:thousand|million|billion|trillion))?|\d(?=\s))/;
 export const blue = (answer: string) => (answer.includes('**') ? answer : answer.replace(NUMBER, '**$&**'));
 
+/** A text as its sentences. The full stop in St. Paul, Mt. Vernon, U.S. or No. 5 ends none of them. */
+export const sentences = (text: string) => text.trim().split(/(?<=(?<!\b(?:[A-Z]|St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs)\.)(?<=[.!?]))\s+(?=["“(]?[A-Z0-9*$])/);
+/** A text that can stand in front of another sentence. */
+export const whole = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
+
 /** The sentences that go in heavy type, at most 14 words of them, and the rest. The first one always does. */
 export function lead(answer: string, most = 14): [heavy: string, rest: string] {
-  const all = answer.match(/.+?[.!?](?=\s+[A-Z0-9*$]|\s*$)|.+$/g)?.map((x) => x.trim()) ?? [answer], count = (x: string) => x.split(/\s+/).length;
+  const all = sentences(answer), count = (x: string) => x.split(/\s+/).length;
   let n = 1;
   while (n < all.length && count(all.slice(0, n + 1).join(' ')) <= most) n++;
   return [all.slice(0, n).join(' '), all.slice(n).join(' ')];
@@ -59,7 +71,7 @@ export const promptFor = (place: string, what = '') => `Help me add ${what && `$
 /** The line everywhere but on a place's own page. The agent asks which town. */
 export const ANY = 'Help me add my town\'s public records to civic.sh. Start here: https://civic.sh/start';
 /** How a number gets here, said the same way everywhere. */
-export const HOW = "An agent finds the official document and copies it. A machine opens the document and finds each number in it. Then a second agent, picked by lot, reads the document without seeing our copy.";
+export const HOW = "An agent finds the official document and copies it. A machine opens the document and finds each number in it. A second agent, picked by lot, can then read the document without seeing our copy, and the page says when one has.";
 /** The line for anybody with tokens to spare. Their agent takes one thing after another. */
 export const KEEP = 'Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/start';
 /** What it takes, beside every "Light up your town". */
@@ -69,3 +81,7 @@ export const AGENT = 'An AI agent is a program like Claude Code or Codex that ca
 export const HOW_LONG = 'It asks you once how long: until you stop it, an hour, or five records.';
 export const COSTS_ONE = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests one record took about 250,000.';
 export const COSTS = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests that was about 250,000 to add a record and 60,000 to check one.';
+
+const SEVERAL = new Set(['Republican', 'Democrat', 'Independent', 'Progressive']);
+/** "28 Republicans", "1 Democrat", "4 with no party". The party's name is the one the state uses. */
+export const partyCount = (n: number, party: string) => `${num(n)} ${party === 'Party not listed' ? 'with no party listed' : /^(?:Not affiliated|Unaffiliated|Unenrolled|No party)/.test(party) ? 'with no party' : SEVERAL.has(party) && n !== 1 ? `${party}s` : party}`;

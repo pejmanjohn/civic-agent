@@ -12,7 +12,7 @@ jobs:
     name: Merge what is on lists A and B
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 130
     concurrency:
       group: merge
       queue: max

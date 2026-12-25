@@ -7,12 +7,14 @@ import { connect } from "./client.mjs";
 
 const raw = new DatabaseSync(":memory:");
 raw.exec(`CREATE TABLE places(pk INTEGER PRIMARY KEY,id TEXT,name TEXT,kind TEXT,state TEXT,county TEXT,population INTEGER,active INTEGER);
-CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE sources(pk INTEGER PRIMARY KEY,id TEXT,retrieved TEXT);
+CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE sources(pk INTEGER PRIMARY KEY,id TEXT,retrieved TEXT,leaves_out TEXT);
 CREATE TABLE measures(pk INTEGER PRIMARY KEY,id TEXT);
 CREATE TABLE figures(place INTEGER,measure INTEGER,category TEXT,period TEXT,value REAL,through TEXT,doc TEXT);
 CREATE TABLE entries(source INTEGER,id TEXT,place INTEGER,date TEXT,until TEXT,title TEXT,text TEXT,url TEXT,location TEXT);
-CREATE TABLE votes(source INTEGER,entry TEXT,place INTEGER,seat TEXT,member TEXT,name TEXT,vote TEXT);
-INSERT INTO sources VALUES(1,'us/officials-congress','2026-12-24'),(2,'us/laws-congress','2026-12-24');
+CREATE TABLE votes(source INTEGER,entry TEXT,vote TEXT,members TEXT);
+CREATE TABLE members(source INTEGER,member TEXT,period TEXT,name TEXT,place INTEGER,seat TEXT);
+CREATE TABLE words(source INTEGER,bill TEXT,period TEXT,parts TEXT,words TEXT);
+INSERT INTO sources VALUES(1,'us/officials-congress','2026-12-24',''),(2,'us/laws-congress','2026-12-24','Votes in committee.'),(3,'us/laws-congress-before','2026-12-24','');
 INSERT INTO measures VALUES(1,'us/officials-house-districts/land')`);
 const insert = (table, rows) => {
   for (const r of rows) raw.prepare(`INSERT INTO ${table} VALUES(${r.map(() => "?").join(",")})`).run(...r);
@@ -151,15 +153,106 @@ insert("entries", [
     "",
   ],
 ]);
+const entry = (id, date, title, text, source = 2) => [
+  source,
+  id,
+  99,
+  date,
+  "",
+  title,
+  text,
+  "https://example.org/" + id,
+  "",
+];
+insert("entries", [
+  entry(
+    "house-2025-102",
+    "2025-04-10",
+    "House: Pass H.R. 22, SAVE Act, the Safeguard American Voter Eligibility Act",
+    "Passed, 220 yes to 208 no.",
+  ),
+  entry(
+    "house-2026-30",
+    "2026-02-02",
+    "House: Pass H.R. 886, Save Our Seas 2.0 Amendments Act",
+    "Passed, 326 yes to 73 no.",
+  ),
+  entry(
+    "house-2025-175",
+    "2025-06-24",
+    "House: Set aside H.Res. 537, without a vote on it, impeaching Donald J. Trump, President of the United States",
+    "Agreed to, 344 yes to 79 no. A yes vote was to end it there.",
+  ),
+  entry(
+    "senate-2025-15",
+    "2025-01-24",
+    "Senate: Confirm Peter Hegseth, of Tennessee, to be Secretary of Defense",
+    "Confirmed, 50 yes to 50 no. The Vice President broke the tie.",
+  ),
+  entry(
+    "house-2025-281",
+    "2025-09-19",
+    "House: Pass H.R. 5371, Continuing Appropriations and Extensions Act, 2026",
+    "Passed, 217 yes to 212 no.",
+  ),
+  entry(
+    "house-2026-200",
+    "2026-07-22",
+    "House: Adopt the Issa amendment to H.R. 8800, to limit spending on tariffs",
+    "Failed, 1 yes to 2 no.",
+  ),
+  entry(
+    "house-2023-243",
+    "2023-05-31",
+    "House: Pass H.R. 3746, Fiscal Responsibility Act of 2023, to provide for a responsible increase to the debt ceiling",
+    "Passed, 314 yes to 117 no.",
+    3,
+  ),
+]);
 insert("votes", [
-  [2, "house-2025-190", 1, D(13), "B001315", "Nikki Budzinski", "no"],
-  [2, "house-2025-190", 1, D(15), "M001211", "Mary E. Miller", "yes"],
-  [2, "house-2025-190", 10, D(9), "M001222", "Max L. Miller", "present"],
-  [2, "house-2025-190", 3, D(1), "M001213", "Blake D. Moore", "yes"],
-  [2, "house-2025-190", 3, D(2), "X000001", "A. Former", "absent"],
-  [2, "house-2025-190", 5, D(1), "H001082", "Kevin Hern", "yes"],
-  [2, "senate-2025-372", 5, "Senate", "S378", "James Lankford", "no"],
-  [2, "senate-2025-372", 5, "Senate", "S419", "Markwayne Mullin", "yes"],
+  [2, "house-2025-190", "yes", "H001082 M001211 M001213"],
+  [2, "house-2025-190", "no", "B001315"],
+  [2, "house-2025-190", "present", "M001222"],
+  [2, "house-2025-190", "absent", "X000001"],
+  [2, "senate-2025-372", "yes", "S419"],
+  [2, "senate-2025-372", "no", "S378"],
+  [2, "house-2025-102", "yes", "H001082 M001211 M001213 M001222"],
+  [2, "house-2025-102", "no", "B001315"],
+  [2, "house-2026-30", "yes", "B001315 M001211"],
+  [2, "house-2025-175", "yes", "M001211 M001213"],
+  [2, "house-2025-175", "no", "B001315"],
+  [2, "senate-2025-15", "yes", "S378 S419"],
+  [2, "senate-2025-15", "no", "S386"],
+  [2, "house-2025-281", "yes", "M001211"],
+  [2, "house-2025-281", "absent", "B001315"],
+  [2, "house-2026-200", "yes", "M001211"],
+  [2, "house-2026-200", "no", "B001315 H001103"],
+  [3, "house-2023-243", "yes", "M001213"],
+  [3, "house-2023-243", "no", "M001211"],
+]);
+insert("members", [
+  [2, "B001315", "2025-27", "Nikki Budzinski", 1, D(13)],
+  [2, "M001211", "2025-27", "Mary E. Miller", 1, D(15)],
+  [2, "M001222", "2025-27", "Max L. Miller", 10, D(9)],
+  [2, "M001213", "2025-27", "Blake D. Moore", 3, D(1)],
+  [2, "X000001", "2025-27", "A. Former", 3, D(2)],
+  [2, "H001082", "2025-27", "Kevin Hern", 5, D(1)],
+  [2, "H001103", "2025-27", "Pablo Hernández", 7, "Congressional District (at Large)"],
+  [2, "S378", "2025-27", "James Lankford", 5, "Senate"],
+  [2, "S419", "2025-27", "Markwayne Mullin", 5, "Senate"],
+  [2, "S386", "2025-27", "Tammy Duckworth", 1, "Senate"],
+  [3, "M001213", "2023-25", "Blake Moore", 3, D(1)],
+  [3, "M001211", "2023-25", "Mary Miller", 1, D(15)],
+]);
+insert("words", [
+  [
+    2,
+    "H.R. 5371",
+    "2025-27",
+    "Legislative Branch Appropriations Act, 2026; Hemp Fairness Act",
+    "hemp continuing prevents shutdown",
+  ],
+  [2, "H.R. 22", "2025-27", "", "documentary proof citizenship"],
 ]);
 const db = {
   prepare: (sql) => ({
@@ -222,7 +315,7 @@ test("a vote stays with the district the town was in that day", async () => {
 });
 test("a law without a recorded vote says so and puts no vote on anybody", async () => {
   const said = await ask("did the congressman for Tulsa, Oklahoma vote for the License to Drill Act");
-  assert.match(said.summary, /House took no recorded vote on the License to Drill Act/);
+  assert.match(said.summary, /House took no recorded vote that decided the License to Drill Act/);
   assert.match(said.summary, /Nobody's vote is on record/);
   assert.deepEqual(said.votes, []);
   assert.doesNotMatch(said.summary, /Tedford|voted (?:yes|no)\b/);
@@ -241,8 +334,8 @@ test("somebody who took office later isn't given the vote of the person before",
   assert.deepEqual(
     senate.votes[0].members.map((m) => [m.name, m.vote]),
     [
-      ["Markwayne Mullin", "yes"],
       ["James Lankford", "no"],
+      ["Markwayne Mullin", "yes"],
     ],
   );
 });
@@ -268,7 +361,7 @@ test("an empty seat, a delegate and a new city get plain answers", async () => {
   );
   assert.match(
     (await ask("did Ponce, Puerto Rico's representative vote for H.R. 1")).summary,
-    /isn't on the list\. Delegates and the Resident Commissioner can't vote/,
+    /^Puerto Rico has no vote when the House passes a bill, only on amendments, and it has no senators\. Pablo Hernández speaks for it/,
   );
   const city = await ask("who represents Newtown, Utah in Congress");
   assert.equal(city.house[0].name, "Blake D. Moore");
@@ -281,6 +374,135 @@ test("a bill we don't hold is never guessed, and two towns with one name are not
   const which = await ask("who represents Medora in Congress");
   assert.deepEqual(which.alternatives.map((p) => p.id).sort(), ["il/medora", "in/medora"]);
   assert.equal(which.house, undefined);
+});
+test("the SAVE Act isn't the Save Our Seas Act, whichever of them we hold", async () => {
+  const said = await ask("did my congressman in Tulsa, Oklahoma vote for the SAVE Act");
+  assert.equal(said.bill.bill, "H.R. 22");
+  assert.equal(said.votes.length, 1);
+  assert.match(said.summary, /the SAVE Act \(H\.R\. 22\), April 10, 2025: Kevin Hern/);
+  raw.exec(
+    "UPDATE entries SET title=replace(title,'H.R. 22, SAVE Act','H.R. 22, Other Act') WHERE id='house-2025-102'",
+  );
+  const without = await ask("did my congressman in Tulsa, Oklahoma vote for the SAVE Act");
+  raw.exec("UPDATE entries SET title=replace(title,'Other Act','SAVE Act') WHERE id='house-2025-102'");
+  assert.equal(without.not_held, true);
+  assert.doesNotMatch(JSON.stringify(without), /Seas/);
+  // A question that names no office asks about the people who represent the place.
+  assert.equal((await ask("how did Tulsa vote on the SAVE Act")).votes[0].members[0].name, "Kevin Hern");
+});
+test("a yes to set aside an impeachment never reads as a yes to impeach", async () => {
+  const said = await ask("how did Medora, Illinois's representatives vote on impeaching Trump");
+  assert.match(
+    said.summary,
+    /House vote on setting aside, and so ending, the resolution impeaching Donald J\. Trump/,
+  );
+  assert.match(said.summary, /A yes vote was to end it there/);
+});
+test("a nominee is found by last name, with the senators of the day", async () => {
+  const said = await ask("how did Oklahomas senators vote on confirming Pete Hegseth");
+  assert.match(said.summary, /confirming Peter Hegseth, of Tennessee, to be Secretary of Defense/);
+  assert.deepEqual(
+    said.votes[0].members.map((m) => [m.name, m.vote]),
+    [
+      ["James Lankford", "yes"],
+      ["Markwayne Mullin", "yes"],
+    ],
+  );
+});
+test("words from the official summary find a bill whose title doesn't have them", async () => {
+  const said = await ask("how did Medora, Illinois's representative vote on the shutdown");
+  assert.equal(said.bill.bill, "H.R. 5371");
+  assert.match(said.summary, /Nikki Budzinski .* didn't vote\. Mary E\. Miller .* voted yes/);
+});
+test("an act inside a bigger bill is found by its own name, and the answer says it is only a part", async () => {
+  const said = await ask("did Medora, Illinois's representative vote for the Hemp Fairness Act");
+  assert.equal(said.bill.bill, "H.R. 5371");
+  assert.match(
+    said.summary,
+    /^The Hemp Fairness Act is a part of the Continuing Appropriations and Extensions Act, 2026 \(H\.R\. 5371\), and nobody voted on it by itself/,
+  );
+});
+test("lately gives the newest votes that decided something, and how many each person missed", async () => {
+  const said = await ask("How has my representative voted lately? I live in Medora, Illinois");
+  assert.deepEqual(
+    said.votes.map((v) => v.date),
+    ["2026-02-02", "2025-09-19", "2025-07-03", "2025-06-24", "2025-04-10", "2023-05-31"],
+  );
+  assert.deepEqual(said.missed, [
+    { name: "Nikki Budzinski", missed: 1, of: 6 },
+    { name: "Mary E. Miller", missed: 0, of: 6 },
+  ]);
+  assert.match(said.summary, /Nikki Budzinski missed 1 of the 6 votes here/);
+  assert.doesNotMatch(said.summary, /Issa/);
+});
+test("a delegate's votes on amendments are shown, and only those", async () => {
+  const said = await ask("how has Ponce, Puerto Rico's representative voted lately");
+  assert.match(said.summary, /has no vote when the House passes a bill, only on amendments/);
+  assert.deepEqual(
+    said.votes.map((v) => [v.date, v.members[0].vote]),
+    [["2026-07-22", "no"]],
+  );
+});
+test("an older vote goes to the person, and says when we don't know the district of the day", async () => {
+  const said = await ask("how did Salt Lake City's representative vote on the debt ceiling in 2023");
+  assert.deepEqual(
+    said.votes[0].members.map((m) => [m.name, m.vote]),
+    [["Blake D. Moore", "yes"]],
+  );
+  assert.match(said.summary, /don't say which district this place was in before 2025, so this/);
+});
+test("a year before the first vote here gets no newer vote", async () => {
+  raw.exec("UPDATE entries SET source=9 WHERE source=3; UPDATE sources SET id='gone' WHERE pk=3");
+  for (const query of [
+    "how did Salt Lake City's representative vote on the big beautiful bill in 2023",
+    "how did Senator Lankford vote on the big beautiful bill in 2023",
+    "how did Tulsa, Oklahoma's representative vote in 2023",
+  ]) {
+    const said = await ask(query);
+    assert.match(said.summary, /start in January 2025, so they don't have a vote from 2023/, query);
+    assert.equal(said.not_held, true, query);
+    assert.deepEqual(said.votes, [], query);
+  }
+  // A bill's number isn't a year, and a bill we don't hold never brings back the newest votes.
+  const numbered = await ask("how did Tulsa, Oklahoma's rep vote on H.R. 1944");
+  assert.match(numbered.summary, /No vote here is on something called “H\.R\. 1944”/);
+  assert.equal(numbered.not_held, true);
+  assert.deepEqual(numbered.votes, []);
+  raw.exec(
+    "UPDATE entries SET source=3 WHERE source=9; UPDATE sources SET id='us/laws-congress-before' WHERE pk=3",
+  );
+});
+test("a Senate vote that may only be missing is never called a vote that didn't happen", async () => {
+  const query = "how did Oklahoma's senators vote on the SAVE Act";
+  assert.match((await ask(query)).summary, /The Senate took no recorded vote that decided the SAVE Act/);
+  raw.exec(
+    "UPDATE sources SET leaves_out='Senate votes after number 248 of 2026, on September 28, except on laws. Votes in committee.' WHERE pk=2",
+  );
+  const gap = /Not here yet: Senate votes after number 248 of 2026, on September 28, except on laws\./;
+  for (const [q, says] of [
+    [query, /have no Senate vote that decided the SAVE Act/],
+    ["did the Senate vote on the SAVE Act", /have no Senate vote that decided the SAVE Act/],
+    ["how have Oklahoma's senators voted lately", /The newest votes here/],
+    ["how has Senator Lankford voted lately", /missed 0 of the/],
+    ["how did Oklahoma's senators vote on the Clean Rivers Act", /No vote here is on/],
+  ]) {
+    const said = (await ask(q)).summary;
+    assert.match(said, says, q);
+    assert.match(said, gap, q);
+    assert.doesNotMatch(said, /Senate took no recorded vote/, q);
+  }
+  // The House's votes are all here, and a law's own text says how the Senate passed it.
+  assert.doesNotMatch((await ask("how has Tulsa, Oklahoma's representative voted lately")).summary, gap);
+  assert.match(
+    (await ask("did Oklahoma's senators vote for the License to Drill Act")).summary,
+    /The Senate took no recorded vote that decided the License to Drill Act/,
+  );
+  raw.exec("UPDATE sources SET leaves_out='Votes in committee.' WHERE pk=2");
+});
+test("who voted against names a short side, and a local question isn't about Congress", async () => {
+  const said = await ask("who voted against the debt ceiling");
+  assert.deepEqual(said.votes[0].voted_no, ["Mary Miller (IL)"]);
+  assert.equal(await ask("who voted against the levy in Tulsa"), undefined);
 });
 test("other questions are left alone", async () => {
   for (const query of [

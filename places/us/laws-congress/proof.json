@@ -61,6 +61,11 @@
    "sha256": "3c76ac049cffc01fe65b3f7f04a5dd1814eea049bfcdc2bf72b5384ff1fb44cd"
   },
   {
+   "id": "house-2026-376",
+   "url": "https://clerk.house.gov/evs/2026/roll376.xml",
+   "sha256": "0e57b506602fabcb550bbf17a74d8093adea162dd698693aab8fa2f56118eb83"
+  },
+  {
    "id": "house-2026-375",
    "url": "https://clerk.house.gov/evs/2026/roll375.xml",
    "sha256": "af6149c6e51f245654930152f6b2bf3e6aed3ec39804c3db12932e28008f5843"
@@ -76,6 +81,66 @@
    "sha256": "5131e27a1dfb4dea8d9ec7c85db3b51f06dea976d07ddd47a7644b7d02d7d97e"
   },
   {
+   "id": "house-2026-372",
+   "url": "https://clerk.house.gov/evs/2026/roll372.xml",
+   "sha256": "4348bfc72cb7fa2cd758f26b82585a12eb15061d2813f7c462461e0db3b4e661"
+  },
+  {
+   "id": "house-2026-371",
+   "url": "https://clerk.house.gov/evs/2026/roll371.xml",
+   "sha256": "892ce54f0f7f88355fc4de4c5dae18f062244d086b384dc4061ab500f9dd67e6"
+  },
+  {
+   "id": "house-2026-370",
+   "url": "https://clerk.house.gov/evs/2026/roll370.xml",
+   "sha256": "c639d4c42400234d8c067df040ca7dde494cac1cc62a8c1602712f4cab7081d6"
+  },
+  {
+   "id": "house-2026-369",
+   "url": "https://clerk.house.gov/evs/2026/roll369.xml",
+   "sha256": "9b3b1c9c1bdc0336b9c1247efd5cbf4545ea8be11b56902674d2b07be34e4f95"
+  },
+  {
+   "id": "house-2026-368",
+   "url": "https://clerk.house.gov/evs/2026/roll368.xml",
+   "sha256": "3051e849cad18abd8dd174112f78587793405809cfb3a47a9879327638237736"
+  },
+  {
+   "id": "house-2026-367",
+   "url": "https://clerk.house.gov/evs/2026/roll367.xml",
+   "sha256": "bd4dff090b109f388566c0c881ccb9826064450f057f2caa525042f66a71e52d"
+  },
+  {
+   "id": "house-2026-366",
+   "url": "https://clerk.house.gov/evs/2026/roll366.xml",
+   "sha256": "b5ff85429ac95f15e04163247a7406286491691c8f5206ade4eb0471ccbdb0fa"
+  },
+  {
+   "id": "house-2026-365",
+   "url": "https://clerk.house.gov/evs/2026/roll365.xml",
+   "sha256": "5897d1431a799d57fb1f839b279611f9dd92e4a0a364bcafb757f7c3a93ccd17"
+  },
+  {
+   "id": "house-2026-364",
+   "url": "https://clerk.house.gov/evs/2026/roll364.xml",
+   "sha256": "669e10b54ca47726a9d175ea7872608463a8f0cfc2da72df58e96c9d38a45373"
+  },
+  {
+   "id": "house-2026-362",
+   "url": "https://clerk.house.gov/evs/2026/roll362.xml",
+   "sha256": "4a0fae22673a02383426a6330f7de18259d1517e3fadbbac3e0684bf20d261d2"
+  },
+  {
+   "id": "house-2026-357",
+   "url": "https://clerk.house.gov/evs/2026/roll357.xml",
+   "sha256": "715d5b1a55972aaebecac1f3e27f10ddf0b6e9dd7880a9640da62fa7f3aaa07f"
+  },
+  {
+   "id": "house-2026-356",
+   "url": "https://clerk.house.gov/evs/2026/roll356.xml",
+   "sha256": "9c60f5cb9d5a3f7f5f3b93c4121858552b7538f20ecd9494ec9ba8d5f011e18d"
+  },
+  {
    "id": "law-119-163",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1520.xml",
    "changes": "whenever something is added to the bill's history"
@@ -86,9 +151,44 @@
    "sha256": "ad02a248bfc1db9dd77d9b18d5d10f4edf80656094d2210acb5535c697026b80"
   },
   {
+   "id": "house-2026-355",
+   "url": "https://clerk.house.gov/evs/2026/roll355.xml",
+   "sha256": "9103d4db7e9fb4470be9d3f55f326fd4e21e05d05502a4642b8e945e28d8794e"
+  },
+  {
+   "id": "house-2026-354",
+   "url": "https://clerk.house.gov/evs/2026/roll354.xml",
+   "sha256": "b05d20604cfee5bb0bfd7140dae257631cd3e5525a460a3056dbcff91f44e595"
+  },
+  {
    "id": "law-119-162",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4624.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "house-2026-346",
+   "url": "https://clerk.house.gov/evs/2026/roll346.xml",
+   "sha256": "2d14cf293fdd9a6e2a0c81bf6c98c8a764d72386bb9305ddedd34ee15d8076c9"
+  },
+  {
+   "id": "house-2026-345",
+   "url": "https://clerk.house.gov/evs/2026/roll345.xml",
+   "sha256": "a854056cc4dcc34874433da04e1d93e4d45e10475a3e6402f5a2be9cbd04206d"
+  },
+  {
+   "id": "house-2026-344",
+   "url": "https://clerk.house.gov/evs/2026/roll344.xml",
+   "sha256": "5800a7c9de14d56e63af0e98f36dfbc3dd2553e13ff89a9a687022efffce9c16"
+  },
+  {
+   "id": "house-2026-343",
+   "url": "https://clerk.house.gov/evs/2026/roll343.xml",
+   "sha256": "c84e43dc89e93db865650d672c023fc7cedd426bb09471d35027e499d7a7c258"
+  },
+  {
+   "id": "house-2026-342",
+   "url": "https://clerk.house.gov/evs/2026/roll342.xml",
+   "sha256": "36802ceba3cb94ddccf71d7b7c705beea6bc0fce2f759c81cef66ed1f4a3284a"
   },
   {
    "id": "law-119-161",
@@ -121,6 +221,16 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-341",
+   "url": "https://clerk.house.gov/evs/2026/roll341.xml",
+   "sha256": "0ce5ed384a0480745ee26574415d461589c2a5d6aa0488fe4384b6e7e5682122"
+  },
+  {
+   "id": "house-2026-340",
+   "url": "https://clerk.house.gov/evs/2026/roll340.xml",
+   "sha256": "e51b4020707bef93c34a3c9c57cf8f6a7d02ca151ee47d3d4841b2b8be70e94b"
+  },
+  {
    "id": "senate-2026-291",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00291.xml",
    "sha256": "0f8f0ba191e6e8dfbed5d2ea193bd69285641bb453337b8610389343c5c1be91"
@@ -131,9 +241,29 @@
    "sha256": "54813ed10a1e1ff84a91534b5320213aae9ff8c71d05f6bb58827758ed0d8a71"
   },
   {
+   "id": "house-2026-339",
+   "url": "https://clerk.house.gov/evs/2026/roll339.xml",
+   "sha256": "d6af4cdfdb02d4beefcef0ec5b766d2651dd21bd50bf1737fb643ee8101536da"
+  },
+  {
    "id": "law-119-155",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2347.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "house-2026-338",
+   "url": "https://clerk.house.gov/evs/2026/roll338.xml",
+   "sha256": "f3472ace3d66fbc8eec7730aa625fa4f67213c2d54fbee1891f6a529f1f4ac8b"
+  },
+  {
+   "id": "house-2026-337",
+   "url": "https://clerk.house.gov/evs/2026/roll337.xml",
+   "sha256": "2048c1234234c957832b87a7ff5067522785aa56955fbe13a035133acd93c978"
+  },
+  {
+   "id": "house-2026-334",
+   "url": "https://clerk.house.gov/evs/2026/roll334.xml",
+   "sha256": "4a6078d0e950132534dda808922b5cdba55f7a54c998dc8fbc6efd6d0b0d8197"
   },
   {
    "id": "law-119-154",
@@ -169,6 +299,16 @@
    "id": "house-2026-332",
    "url": "https://clerk.house.gov/evs/2026/roll332.xml",
    "sha256": "51e7379326b314507ba09384d5dacace9f54ca028a3500e763259bfed5b92905"
+  },
+  {
+   "id": "house-2026-329",
+   "url": "https://clerk.house.gov/evs/2026/roll329.xml",
+   "sha256": "28cf04a4f444e95dbce63b68c561cdc54877e4252341b36b1e17941efa2e7387"
+  },
+  {
+   "id": "house-2026-328",
+   "url": "https://clerk.house.gov/evs/2026/roll328.xml",
+   "sha256": "42d6ed26dbb2da94167ea2c765b8a36da33d6a180c928ec7f2f8f283e100e6c0"
   },
   {
    "id": "law-119-149",
@@ -211,6 +351,41 @@
    "sha256": "3b61b1e4514833caf6926b5cc43356d6d8cbc5c0df0d1ce9013211620b1bd711"
   },
   {
+   "id": "house-2026-327",
+   "url": "https://clerk.house.gov/evs/2026/roll327.xml",
+   "sha256": "b1d98512a2f652d8427500fc24e3ca7415b1a5de00ccb2a7ab212a778bb8d3b5"
+  },
+  {
+   "id": "house-2026-326",
+   "url": "https://clerk.house.gov/evs/2026/roll326.xml",
+   "sha256": "07f5ef6a0a026bea26568162e6e8ff8ce81d1e70ec239b3f5646e5a1d59261a9"
+  },
+  {
+   "id": "house-2026-325",
+   "url": "https://clerk.house.gov/evs/2026/roll325.xml",
+   "sha256": "e7aeaf3d0cb109f996aa8923255ed8c3f1a4c69c6e4ea837e2e731bf608bbef2"
+  },
+  {
+   "id": "house-2026-324",
+   "url": "https://clerk.house.gov/evs/2026/roll324.xml",
+   "sha256": "6a7ed376471263f9c7c20ee7d982430e8c73c12e62d8831ea0acd98010b39ee6"
+  },
+  {
+   "id": "house-2026-323",
+   "url": "https://clerk.house.gov/evs/2026/roll323.xml",
+   "sha256": "5fe50064bedfcc0e34a2e723eb4fdad7123b4379bada70f9101b98d953aa1f82"
+  },
+  {
+   "id": "house-2026-321",
+   "url": "https://clerk.house.gov/evs/2026/roll321.xml",
+   "sha256": "135f952f39e13bbc8a909a8f18f63383e15a6d702d231cb5b2b4dd8c6b0497c1"
+  },
+  {
+   "id": "house-2026-317",
+   "url": "https://clerk.house.gov/evs/2026/roll317.xml",
+   "sha256": "8a27973128524c39d25f9151e9cae1f7fdf0d8b036d3c5149bc3eff4a71e9099"
+  },
+  {
    "id": "law-119-142",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7730.xml",
    "changes": "whenever something is added to the bill's history"
@@ -229,6 +404,16 @@
    "id": "law-119-139",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr997.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "house-2026-316",
+   "url": "https://clerk.house.gov/evs/2026/roll316.xml",
+   "sha256": "252f7542dfc0c6656fb2bff267b48805a7744b97a67d4ed83cc74dd87ea2700b"
+  },
+  {
+   "id": "house-2026-315",
+   "url": "https://clerk.house.gov/evs/2026/roll315.xml",
+   "sha256": "4959e3f3073d4d00c3a5345ff301e1a053625c6b284906f9addc2c6ce4d32703"
   },
   {
    "id": "law-119-138",
@@ -341,6 +526,21 @@
    "sha256": "7194114ea5332c376bef6c1cb308103dcfd014c48c701f69834fa8402dc06e32"
   },
   {
+   "id": "senate-2026-248",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00248.xml",
+   "sha256": "c898e55482610e0384ae2f8a562c364212377a02af73e5b38dcc2a71b3f72ffe"
+  },
+  {
+   "id": "senate-2026-247",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00247.xml",
+   "sha256": "8897c056da9e654268c5e27ddf54ec91d0aa18edf050ca990fb2b0857f264c3c"
+  },
+  {
+   "id": "senate-2026-245",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00245.xml",
+   "sha256": "f607a4cceafc35c3d46b4371668bcb855a92c24faeeb28b66b26d6165c30366c"
+  },
+  {
    "id": "law-119-117",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s790.xml",
    "changes": "whenever something is added to the bill's history"
@@ -371,14 +571,54 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2026-244",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00244.xml",
+   "sha256": "e189c7909795bec774614b5f8a4c3bba115cf05437416855819008cc9cce1da0"
+  },
+  {
+   "id": "senate-2026-241",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00241.xml",
+   "sha256": "ec7182e92740296474b3d53493df90ace437661bf8bcdab062b48cefe590c0aa"
+  },
+  {
    "id": "law-119-111",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5334.xml",
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2026-238",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00238.xml",
+   "sha256": "5490f1a74e0367fd1d7f45ea2aa1f3312180b13a133b43a4d5eeb0477de78fce"
+  },
+  {
    "id": "house-2026-314",
    "url": "https://clerk.house.gov/evs/2026/roll314.xml",
    "sha256": "e33561005e3b233619290d829ba68408d2983c5624c0af4f4d7edf5c8eeb2b61"
+  },
+  {
+   "id": "house-2026-313",
+   "url": "https://clerk.house.gov/evs/2026/roll313.xml",
+   "sha256": "7a57b3534c2aacc0e8a25b3e7c1dba4f29e20ae3df491627013ce940645dc51d"
+  },
+  {
+   "id": "house-2026-312",
+   "url": "https://clerk.house.gov/evs/2026/roll312.xml",
+   "sha256": "46469a2f0bbdffe2010ca2fac51e28d01c40ef424a1f00d36e8b820930234f0c"
+  },
+  {
+   "id": "house-2026-311",
+   "url": "https://clerk.house.gov/evs/2026/roll311.xml",
+   "sha256": "0bf25ccb37422612125f12d1a857010ce3e784e9cbf19f7eefc5c682d29087d8"
+  },
+  {
+   "id": "house-2026-310",
+   "url": "https://clerk.house.gov/evs/2026/roll310.xml",
+   "sha256": "2de9a3d27362568686150e35a49cc0aa18bc34c756147f3536c12623f35927b7"
+  },
+  {
+   "id": "house-2026-309",
+   "url": "https://clerk.house.gov/evs/2026/roll309.xml",
+   "sha256": "74cafef635b8eaab740820528a9d9993165a2b635e5aa92998473096403504f1"
   },
   {
    "id": "house-2026-308",
@@ -394,6 +634,66 @@
    "id": "law-119-109",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s32.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2026-234",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00234.xml",
+   "sha256": "b17cd1ad983f29b2b8875a4285529c6901da0dd43a3bb0fbe3a913321c5c20a5"
+  },
+  {
+   "id": "senate-2026-233",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00233.xml",
+   "sha256": "7e177f4820a0041bc57ca0e02ea0e1c54da60f7b71083e7b8807504c9f2f3adb"
+  },
+  {
+   "id": "house-2026-307",
+   "url": "https://clerk.house.gov/evs/2026/roll307.xml",
+   "sha256": "b320384038356beaebc7916f868a4748290669e1918fa383bd8c9164fce707be"
+  },
+  {
+   "id": "house-2026-306",
+   "url": "https://clerk.house.gov/evs/2026/roll306.xml",
+   "sha256": "7d0807c49ee6629ab0594b504ee1cf8939fdb28224c4f8733a40854a2c9d5d24"
+  },
+  {
+   "id": "house-2026-305",
+   "url": "https://clerk.house.gov/evs/2026/roll305.xml",
+   "sha256": "8d9d37b301993f54e78c7250bf59c7760bf6eb09289471fc07ab273e85df2a90"
+  },
+  {
+   "id": "house-2026-304",
+   "url": "https://clerk.house.gov/evs/2026/roll304.xml",
+   "sha256": "401044dbb8bd4534acc6e7be54c68bd06f0805ebdf44c5cb21f4b84163d20f13"
+  },
+  {
+   "id": "house-2026-303",
+   "url": "https://clerk.house.gov/evs/2026/roll303.xml",
+   "sha256": "d5851f99abcd9cc5fceda2bffdbaeb77402f4a8b33e95898d7a65e0dbf290123"
+  },
+  {
+   "id": "house-2026-302",
+   "url": "https://clerk.house.gov/evs/2026/roll302.xml",
+   "sha256": "ea1ae65cc47532e03e14f05267f5421d0d3d81f0fdfaba60f9f747a04d1fa104"
+  },
+  {
+   "id": "house-2026-301",
+   "url": "https://clerk.house.gov/evs/2026/roll301.xml",
+   "sha256": "a5a200672c932a56b46d0ee0ad361cfa26d920f7a34924dff7df05dcf585b374"
+  },
+  {
+   "id": "house-2026-298",
+   "url": "https://clerk.house.gov/evs/2026/roll298.xml",
+   "sha256": "99443754f52625459e9671e6cc0cd610d3c3fd07318523d7749ed0a065f97e58"
+  },
+  {
+   "id": "house-2026-297",
+   "url": "https://clerk.house.gov/evs/2026/roll297.xml",
+   "sha256": "417e60b3e2d0d57523576634de28cec73e8ef820983965f0298684fa09631010"
+  },
+  {
+   "id": "house-2026-296",
+   "url": "https://clerk.house.gov/evs/2026/roll296.xml",
+   "sha256": "b0c49ff97d7c161733b5ee3e03eb9e4e2007cdc059184867295198643fd6587e"
   },
   {
    "id": "law-119-108",
@@ -421,9 +721,39 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-295",
+   "url": "https://clerk.house.gov/evs/2026/roll295.xml",
+   "sha256": "701a680c17f2eb9cde487195e6d4c9cea8655d4f0244009a059363dd86e9ce9a"
+  },
+  {
+   "id": "house-2026-294",
+   "url": "https://clerk.house.gov/evs/2026/roll294.xml",
+   "sha256": "f01c42beefb0d368ba94e6e1a5529575380a9bc450247b60e9d97e3558825c91"
+  },
+  {
+   "id": "house-2026-293",
+   "url": "https://clerk.house.gov/evs/2026/roll293.xml",
+   "sha256": "d26f7fa0c316e73276fdcc529ca6a0613cdd24a646085b7550c14fbb2309a91b"
+  },
+  {
    "id": "law-119-103",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6500.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "house-2026-292",
+   "url": "https://clerk.house.gov/evs/2026/roll292.xml",
+   "sha256": "ff8a5418d25110fc78bc652ae461923ca5687211bcbc57a7e6d681821fabd182"
+  },
+  {
+   "id": "house-2026-291",
+   "url": "https://clerk.house.gov/evs/2026/roll291.xml",
+   "sha256": "2d035d23271aecf9f89ba85efc85e59b5d38bcb3a1484f4b311bce18e48fa603"
+  },
+  {
+   "id": "house-2026-289",
+   "url": "https://clerk.house.gov/evs/2026/roll289.xml",
+   "sha256": "1eed11c7859f6b3752841f9d1cf7a1cf453275d89c5b207dd6de700498e42793"
   },
   {
    "id": "house-2026-286",
@@ -441,14 +771,314 @@
    "sha256": "ba3e1e7b046eb223e5f263bc73dd7fcbedae8282b510400d2cf1c1c2f8605787"
   },
   {
+   "id": "senate-2026-231",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00231.xml",
+   "sha256": "00ae46067be9ade092621fe1ecee09d7db8fe845aa2fc38781b8258ab6875397"
+  },
+  {
+   "id": "senate-2026-230",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00230.xml",
+   "sha256": "4aad6fbe17aa11d3e2227027fccda5ffba754ad13b44459bfdc75cacdd2b23f6"
+  },
+  {
    "id": "senate-2026-228",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00228.xml",
    "sha256": "908e78a7a1077aadc6b0b024fad86de805dccd8667c4d9eaf6cac233c01cc24c"
   },
   {
+   "id": "senate-2026-227",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00227.xml",
+   "sha256": "a5af56c60f5420f212684f47d372aa8ac7ea820abd5c3d4329298b61a637f666"
+  },
+  {
+   "id": "senate-2026-225",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00225.xml",
+   "sha256": "f744595f81ca812aedaf3c107309a0e9d0b7162ded2607fc4bfb7cea027a6273"
+  },
+  {
    "id": "senate-2026-224",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00224.xml",
    "sha256": "476688b518081e46b27098b9b9459a293930b1bd516dc4152d32b4ef598b700d"
+  },
+  {
+   "id": "senate-2026-223",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00223.xml",
+   "sha256": "8210f12da7d26cc80735348fa2aacc483eb5581c28c3ffa9fc9ec6ad4266a6bc"
+  },
+  {
+   "id": "senate-2026-222",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00222.xml",
+   "sha256": "222759aac89c6a2b7b33aa3f165cf82bfa5d2d62497dd1cd53080bec07de6d15"
+  },
+  {
+   "id": "senate-2026-220",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00220.xml",
+   "sha256": "8d14ed50f0bfabe73e155326307e85ca0fba65bfa8dcada9e240b867ec0021ea"
+  },
+  {
+   "id": "senate-2026-216",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00216.xml",
+   "sha256": "eef175369d034dd6dc375f8eedefd3e8ea393f827b32202255328378478750ea"
+  },
+  {
+   "id": "senate-2026-215",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00215.xml",
+   "sha256": "78d5978557c0058510e409ce580cccf4daa547897bdcc6dbeb3a2a2dcd09c659"
+  },
+  {
+   "id": "senate-2026-211",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00211.xml",
+   "sha256": "4a423a4a070211a0d7616bfb0b54d45c61ba99997f83dab0ca6a84c865ed43d0"
+  },
+  {
+   "id": "senate-2026-209",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00209.xml",
+   "sha256": "b30b66c56993d2a1c9eb487a77bca54a4e74772c00b8efd5fedf10bc7602338a"
+  },
+  {
+   "id": "senate-2026-208",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00208.xml",
+   "sha256": "117ab29d6104eb53857ccbe055f83e2975096e56a2e3eb5992c87e85c8c96bde"
+  },
+  {
+   "id": "senate-2026-207",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00207.xml",
+   "sha256": "c52cc2fb9d755cf64ffedae4d00e2039ecab69601ef08dc9abdfdd701a436c93"
+  },
+  {
+   "id": "house-2026-283",
+   "url": "https://clerk.house.gov/evs/2026/roll283.xml",
+   "sha256": "bd517ba18e10ae4a11d60768d2a1307c88e977ee358434f7af6a9ad78d12d5d4"
+  },
+  {
+   "id": "house-2026-282",
+   "url": "https://clerk.house.gov/evs/2026/roll282.xml",
+   "sha256": "3bc8e86e67a5e60b7e164f19b94e72d3f778e859342a029d59387e575feddba0"
+  },
+  {
+   "id": "senate-2026-204",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00204.xml",
+   "sha256": "70da2f82ba14cc221c5fb699dbf9b291f58cfc7b226b1cf6eb6ec12a78a26abb"
+  },
+  {
+   "id": "senate-2026-202",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00202.xml",
+   "sha256": "73f19730ab40a59f931b3d5002508c81307d5640acf269054d6f414a25a529d5"
+  },
+  {
+   "id": "house-2026-281",
+   "url": "https://clerk.house.gov/evs/2026/roll281.xml",
+   "sha256": "41547348e64728b2fe1da765fdb6b6be7b6ce47d3ea86693a91c6c5ac5a05f80"
+  },
+  {
+   "id": "house-2026-280",
+   "url": "https://clerk.house.gov/evs/2026/roll280.xml",
+   "sha256": "543f0e2c7d60bdadd88f0b0da9ef88d05f23502b9e3609b37ddcc2bc411e889a"
+  },
+  {
+   "id": "house-2026-278",
+   "url": "https://clerk.house.gov/evs/2026/roll278.xml",
+   "sha256": "541fa8d9340952b4674afdc74e54b5ace14bbb7b465d1250b8b898ea1407e094"
+  },
+  {
+   "id": "house-2026-276",
+   "url": "https://clerk.house.gov/evs/2026/roll276.xml",
+   "sha256": "58ba211fccbfc02fee506ea4894c4b2cbf6629b0ab0e3a6e7bd0698c55c272ac"
+  },
+  {
+   "id": "house-2026-275",
+   "url": "https://clerk.house.gov/evs/2026/roll275.xml",
+   "sha256": "07ab443206c49fe20084c474b12b6ab2d37bdea221d0e0a356c0013b5dce2265"
+  },
+  {
+   "id": "house-2026-274",
+   "url": "https://clerk.house.gov/evs/2026/roll274.xml",
+   "sha256": "92972207cf64edf26fe2c274d51be73f08ebe03604ea18d022da6aa138d7caa5"
+  },
+  {
+   "id": "house-2026-273",
+   "url": "https://clerk.house.gov/evs/2026/roll273.xml",
+   "sha256": "d0129c5d8d2252f8a566d3b69416d6fb9c58451eca359ebb88ad7223b39be5e2"
+  },
+  {
+   "id": "senate-2026-201",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00201.xml",
+   "sha256": "fef991e10602c38c65ec1fc1fc84f0e3b78576c5d17b7a2749ed7a013afc04e5"
+  },
+  {
+   "id": "house-2026-272",
+   "url": "https://clerk.house.gov/evs/2026/roll272.xml",
+   "sha256": "c1104ec5fd295cb5fe8f4c6166bdb7d6810924c146bbba209e6bf05dfd3fee8b"
+  },
+  {
+   "id": "house-2026-271",
+   "url": "https://clerk.house.gov/evs/2026/roll271.xml",
+   "sha256": "90b42027b27ec42fd7412d5c661ed2fafeb9f1beccc658f2419e81cd70bfc442"
+  },
+  {
+   "id": "house-2026-269",
+   "url": "https://clerk.house.gov/evs/2026/roll269.xml",
+   "sha256": "3490f1e3d961fb3b2e6d4d3ceddd09ef2a25576175169919aacb8ddc2d0bb69e"
+  },
+  {
+   "id": "house-2026-268",
+   "url": "https://clerk.house.gov/evs/2026/roll268.xml",
+   "sha256": "95b8f94d910210d0cc7b645989eb81a0f641dfc702de0ed67f31e4cf8fc611e4"
+  },
+  {
+   "id": "house-2026-267",
+   "url": "https://clerk.house.gov/evs/2026/roll267.xml",
+   "sha256": "f0bb5bcc20aa2e2bfebe91f6eeefdcff527d66dbfefd083dab2e4150fa16bcdf"
+  },
+  {
+   "id": "house-2026-266",
+   "url": "https://clerk.house.gov/evs/2026/roll266.xml",
+   "sha256": "d082857c0f4fed15d4162ea1d23f4b47c6ac658c5bbb1f71ff109869f8f26565"
+  },
+  {
+   "id": "house-2026-265",
+   "url": "https://clerk.house.gov/evs/2026/roll265.xml",
+   "sha256": "906f278e5dfd6d58a8b02c13bbb0b1be68761dec98c266c21c0b335354513657"
+  },
+  {
+   "id": "house-2026-264",
+   "url": "https://clerk.house.gov/evs/2026/roll264.xml",
+   "sha256": "55ba40cd41d63d8f64dd330a2a689ea241653034801f2f92a5c868b8280be021"
+  },
+  {
+   "id": "house-2026-263",
+   "url": "https://clerk.house.gov/evs/2026/roll263.xml",
+   "sha256": "24e51dcc6e6b96b4784993487ef392c0433efbc820b79ac7691f3a7d85666bd5"
+  },
+  {
+   "id": "house-2026-262",
+   "url": "https://clerk.house.gov/evs/2026/roll262.xml",
+   "sha256": "2b616f2a58ba8fb8f9a9921713b0fee757590d8189a746e6da09e6b74dcb39ad"
+  },
+  {
+   "id": "house-2026-261",
+   "url": "https://clerk.house.gov/evs/2026/roll261.xml",
+   "sha256": "215bdf4f69a6c4185be13727d8b00a3cc6787093246bed2a4da9aabc2349d3b9"
+  },
+  {
+   "id": "house-2026-260",
+   "url": "https://clerk.house.gov/evs/2026/roll260.xml",
+   "sha256": "46102e93ffc0673815ab51f1efb699b50f66c0cee2f6680cc28a7a28a56f3960"
+  },
+  {
+   "id": "house-2026-259",
+   "url": "https://clerk.house.gov/evs/2026/roll259.xml",
+   "sha256": "3c2549f2a9d49cf201a07e58ba30f8fa37bfce4b821774e52b063ec2c41ae6ad"
+  },
+  {
+   "id": "house-2026-258",
+   "url": "https://clerk.house.gov/evs/2026/roll258.xml",
+   "sha256": "b4a3d127cef7f715d15ad086cafe2c2da5a3965e63f37b826ada5fdd94dc0272"
+  },
+  {
+   "id": "house-2026-257",
+   "url": "https://clerk.house.gov/evs/2026/roll257.xml",
+   "sha256": "12d94deb836cb614716981bc728fe70071abeef06793ecc5874d68e74e03bea3"
+  },
+  {
+   "id": "house-2026-256",
+   "url": "https://clerk.house.gov/evs/2026/roll256.xml",
+   "sha256": "2c4b1e9203e940c3777ebe838f708239c5cc4b4bccbe0964bb3eae64902ea10b"
+  },
+  {
+   "id": "house-2026-255",
+   "url": "https://clerk.house.gov/evs/2026/roll255.xml",
+   "sha256": "711b7eae9168e5af2c407ef56319a863021411c153663e42c455f6e607ebce8b"
+  },
+  {
+   "id": "house-2026-252",
+   "url": "https://clerk.house.gov/evs/2026/roll252.xml",
+   "sha256": "44062beed42ae7d60754650c16620b8f628cfd508bdc445d4c13aa292bf7d6ab"
+  },
+  {
+   "id": "house-2026-251",
+   "url": "https://clerk.house.gov/evs/2026/roll251.xml",
+   "sha256": "ef5f0e888a22dd002b69d3d060508d24ee060a9ea76a488e82b08223d1cfd492"
+  },
+  {
+   "id": "house-2026-250",
+   "url": "https://clerk.house.gov/evs/2026/roll250.xml",
+   "sha256": "c5e69e108cadea75642b16e95781f0511b7b68546a1fdc57ab3f7a5ebb4ae534"
+  },
+  {
+   "id": "senate-2026-199",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00199.xml",
+   "sha256": "70665a358034c83dc075ef4069801670cefc14517344ad66c67b172232e9c213"
+  },
+  {
+   "id": "house-2026-248",
+   "url": "https://clerk.house.gov/evs/2026/roll248.xml",
+   "sha256": "362b22a27ced50d9705e6864f0cebf22d00b0c1230822d10366bb97277a487ee"
+  },
+  {
+   "id": "senate-2026-197",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00197.xml",
+   "sha256": "d0b9a4f8d518134f1e9d95af116489fbc1733e8c25027db13d8181acfebb958b"
+  },
+  {
+   "id": "house-2026-247",
+   "url": "https://clerk.house.gov/evs/2026/roll247.xml",
+   "sha256": "edf6dd86982bebc2283d43a3f41149789121160112327b939263ac82fd65e441"
+  },
+  {
+   "id": "house-2026-245",
+   "url": "https://clerk.house.gov/evs/2026/roll245.xml",
+   "sha256": "7e7f7bf2f2acca2aea057f07b580638dee2d310348d6e9d45d74edc6e817563c"
+  },
+  {
+   "id": "house-2026-244",
+   "url": "https://clerk.house.gov/evs/2026/roll244.xml",
+   "sha256": "226f898483fd7809ebeca38a305a92d1a98cf78a766d9e75c8e7b25a8f47a859"
+  },
+  {
+   "id": "house-2026-243",
+   "url": "https://clerk.house.gov/evs/2026/roll243.xml",
+   "sha256": "6fec3a6d0a347d5cfeae4e2c86d8db60fddbc854d248a41eadcd87c4669c4528"
+  },
+  {
+   "id": "house-2026-242",
+   "url": "https://clerk.house.gov/evs/2026/roll242.xml",
+   "sha256": "bd41016a6223691c7bb29a383d3f012c0c6055248e4fab559d1122f3976b3855"
+  },
+  {
+   "id": "house-2026-241",
+   "url": "https://clerk.house.gov/evs/2026/roll241.xml",
+   "sha256": "7e1c32b212342b4c3d399430349165be8007c2aa192ec7559cf67814c0650946"
+  },
+  {
+   "id": "senate-2026-194",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00194.xml",
+   "sha256": "3fc15a4e5c2140b94e7dc0d0a8c853ee1c105b9667da9602bcc7eabc2dd72a94"
+  },
+  {
+   "id": "house-2026-240",
+   "url": "https://clerk.house.gov/evs/2026/roll240.xml",
+   "sha256": "fe1c3b2b7a3ae809b952c7e8c31c2fb8227ec9d6aa986d05ab5c439518244a4f"
+  },
+  {
+   "id": "house-2026-238",
+   "url": "https://clerk.house.gov/evs/2026/roll238.xml",
+   "sha256": "19c5e0c860917d43f6a188a81c28b2dd7c8b85cd0bbcae0929171a6590b45981"
+  },
+  {
+   "id": "senate-2026-193",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00193.xml",
+   "sha256": "a1e30b58e90b8df1ca671d9d6a339b615ec1f11ea96e975a08488bfa6dbae47e"
+  },
+  {
+   "id": "house-2026-235",
+   "url": "https://clerk.house.gov/evs/2026/roll235.xml",
+   "sha256": "c68bdcdb0a8ced7e666487462622bfb8a35c7b6ebc177ffcc4b8d1d9ee368b92"
+  },
+  {
+   "id": "house-2026-234",
+   "url": "https://clerk.house.gov/evs/2026/roll234.xml",
+   "sha256": "41a2e16dcf5778ce7551f46625625ea6931333601dc3a5c7764bad7dd55dd72b"
   },
   {
    "id": "law-119-102",
@@ -461,6 +1091,26 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-233",
+   "url": "https://clerk.house.gov/evs/2026/roll233.xml",
+   "sha256": "714d1393e648034fd4c8f414086410a48861c6cf51194f75f2167d11a4a7ba16"
+  },
+  {
+   "id": "house-2026-232",
+   "url": "https://clerk.house.gov/evs/2026/roll232.xml",
+   "sha256": "7c3e631d97a99968c4753bd69ae5fc4af4a7e6449478611ae08366638bab1544"
+  },
+  {
+   "id": "house-2026-229",
+   "url": "https://clerk.house.gov/evs/2026/roll229.xml",
+   "sha256": "a3369b5d8c8fcbffd29ded7660e914fbfd83b5603332ba2665df541ec87c515c"
+  },
+  {
+   "id": "house-2026-228",
+   "url": "https://clerk.house.gov/evs/2026/roll228.xml",
+   "sha256": "8ec5bd5969bb9ef0d8e79f6d8ff91d84ec7b33888f284fe8640107709cfd14a9"
+  },
+  {
    "id": "law-119-100",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1003.xml",
    "changes": "whenever something is added to the bill's history"
@@ -469,6 +1119,46 @@
    "id": "house-2026-227",
    "url": "https://clerk.house.gov/evs/2026/roll227.xml",
    "sha256": "7e81ace74f03b1150e004219db02fc44fac4dca5bdafd11411f9cef26a0a40ec"
+  },
+  {
+   "id": "senate-2026-192",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00192.xml",
+   "sha256": "cb8e0677022ac94ff5f3a05d443bf0c0e23f205eee8118482e41e10e32175d32"
+  },
+  {
+   "id": "senate-2026-190",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00190.xml",
+   "sha256": "8147660b7bb90ab1ce9c1befc90f256e69b60831666a7f5b26406fba5a5e3c1a"
+  },
+  {
+   "id": "senate-2026-188",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00188.xml",
+   "sha256": "89f9c429958f4abf3274b81f5f51d6005da7b2705e22cfbed984fb8035695789"
+  },
+  {
+   "id": "senate-2026-186",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00186.xml",
+   "sha256": "ea06ab6095694c0ad7961974930ea860d5292f8d277ae58cf71647e36ba194d0"
+  },
+  {
+   "id": "house-2026-226",
+   "url": "https://clerk.house.gov/evs/2026/roll226.xml",
+   "sha256": "e2cb2e0af07ead810c0258866b261c01d3ef39dc5f37fbab65dc317e168799e2"
+  },
+  {
+   "id": "house-2026-225",
+   "url": "https://clerk.house.gov/evs/2026/roll225.xml",
+   "sha256": "de87503bc17f11bde31c2514d1ba927c4565f0d13d82d7cd9c152ad8515f5167"
+  },
+  {
+   "id": "senate-2026-184",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00184.xml",
+   "sha256": "f75bb4102305464be6034d46a978935f5df9775ecf26309750753e60922ea74e"
+  },
+  {
+   "id": "senate-2026-183",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00183.xml",
+   "sha256": "3fdb105a85756e57977af3e465979267b2dd7c861abb3d97be8de865cfdfc25c"
   },
   {
    "id": "house-2026-224",
@@ -486,14 +1176,89 @@
    "sha256": "4d5d5e1d3aaa8df6c9f0a70dee0d892d5ea6da45a9c53de594d37c61cdca1975"
   },
   {
+   "id": "senate-2026-181",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00181.xml",
+   "sha256": "8cc96b57e7df401b91fde8b5855f83fb482a5317b8908d128d6f05da00e835aa"
+  },
+  {
+   "id": "senate-2026-179",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00179.xml",
+   "sha256": "5ae97d3ad446ce6d68a8ee24cba7614c0c38a2ca0fad27e6056de1c82cfa1feb"
+  },
+  {
+   "id": "senate-2026-177",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00177.xml",
+   "sha256": "f5212b5f22dad010a790fdb508001e142e3b970c04e2c63bbc084e09ce7e9652"
+  },
+  {
+   "id": "senate-2026-174",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00174.xml",
+   "sha256": "2192f207d6667192773f54edafebf3a5faec3d1794ffe301f1ad2747556fb309"
+  },
+  {
+   "id": "senate-2026-173",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00173.xml",
+   "sha256": "11dbaafa55a07f94d50d4497b2d2824de5f3d2dfc5ba1907def5c3275afe911c"
+  },
+  {
+   "id": "senate-2026-172",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00172.xml",
+   "sha256": "0c18024ed50dbb0cd742f64678379b2c0aa514f4ef0223310332b84f6d62cb74"
+  },
+  {
    "id": "law-119-99",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s254.xml",
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2026-170",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00170.xml",
+   "sha256": "7caa46a387d326bb16573a2f96831e6b6d38078f09c1d84796b6d2e52939df31"
+  },
+  {
+   "id": "house-2026-222",
+   "url": "https://clerk.house.gov/evs/2026/roll222.xml",
+   "sha256": "b5651aa695afa22ced4de21fbc94ebaad39884b026958bb9eb89af68e9d6f32f"
+  },
+  {
+   "id": "house-2026-221",
+   "url": "https://clerk.house.gov/evs/2026/roll221.xml",
+   "sha256": "96fc4098df1eac778be24a68de21dcece73cfef7d7c13bc8ecd671192bd560f9"
+  },
+  {
+   "id": "senate-2026-168",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00168.xml",
+   "sha256": "1ae0e1100de085928a61584b3bdeaaa59e10a3bfde5908d6e983f3316a929e84"
+  },
+  {
+   "id": "house-2026-220",
+   "url": "https://clerk.house.gov/evs/2026/roll220.xml",
+   "sha256": "7c30ad02bf146a77ffbe43fb66466ee18f5778b8f9e072299d72069575044428"
+  },
+  {
+   "id": "house-2026-218",
+   "url": "https://clerk.house.gov/evs/2026/roll218.xml",
+   "sha256": "92f055b53cf47c6cdba07d53541eedf7b117c9f04e5b87c11c9965547a9b71a9"
+  },
+  {
+   "id": "house-2026-217",
+   "url": "https://clerk.house.gov/evs/2026/roll217.xml",
+   "sha256": "94920619d906776f0a2d83eb9733cc3d70022908db2e6a8fdf08980e81da2a92"
+  },
+  {
    "id": "law-119-98",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2026-166",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00166.xml",
+   "sha256": "7b494df1322dcda58233fc7849910c8d1cdde375df96b509d0e4ca4ebd849bd5"
+  },
+  {
+   "id": "house-2026-216",
+   "url": "https://clerk.house.gov/evs/2026/roll216.xml",
+   "sha256": "c91f3ef8462cba52f3ac73b2c988c5d5a5de6dd0715438912b76f1a9c90fb907"
   },
   {
    "id": "house-2026-214",
@@ -511,14 +1276,184 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-209",
+   "url": "https://clerk.house.gov/evs/2026/roll209.xml",
+   "sha256": "f69a1a9cb509dbf0a55146d4a524fb4fa15631f433cbf9b0ffd913498063aa95"
+  },
+  {
+   "id": "house-2026-208",
+   "url": "https://clerk.house.gov/evs/2026/roll208.xml",
+   "sha256": "4ba10f9ad201cdd21ef341b4afe3fbc91bcbeab9ae53481e6671966ca1740c78"
+  },
+  {
    "id": "senate-2026-163",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00163.xml",
    "sha256": "44e9c6a8bde4a388c68965e2f03c25366d3a82c51a50d8b28871a852910f16e7"
   },
   {
+   "id": "senate-2026-162",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00162.xml",
+   "sha256": "e4a5ac2baac0089ac16261dfc9251223a6e6e2274dade07aa9a408fc700d2b93"
+  },
+  {
+   "id": "senate-2026-161",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00161.xml",
+   "sha256": "eff1c26311fffa7d68233e1d724658f846479bc72279268bd6f0e6407df97428"
+  },
+  {
+   "id": "senate-2026-160",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00160.xml",
+   "sha256": "4c527cca2870b5175ee77c03b5ffb0247ec57856567afbe3b3572db9c315e94d"
+  },
+  {
+   "id": "senate-2026-159",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00159.xml",
+   "sha256": "84aaea1556f5fbc1c7db6a3ce0d42bdfb2932a2b2e5beecf3554328973b36258"
+  },
+  {
+   "id": "senate-2026-158",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00158.xml",
+   "sha256": "aaf156a8a3e4e11932e0ad4fce66e9ace5eab6f1c15599578e0cbff160102fc9"
+  },
+  {
+   "id": "senate-2026-157",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00157.xml",
+   "sha256": "17213090363bb04c28a6383a45d7ba2f972980a8520bf4faf941e7f4f54e108b"
+  },
+  {
+   "id": "senate-2026-156",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00156.xml",
+   "sha256": "7570695127ffc9c79182cc23cea0898ef9df4436e64af5a1c3b5c20d1108f15a"
+  },
+  {
+   "id": "senate-2026-155",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00155.xml",
+   "sha256": "e00e257b41116eabe036f3c873833b077c0ce60850aacf0809b793a56fe0fe60"
+  },
+  {
+   "id": "senate-2026-154",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00154.xml",
+   "sha256": "80f7dd1383e8491d3654fa778c79d168d5dd3a4e0c149304b6791bd5d88e85ef"
+  },
+  {
+   "id": "senate-2026-152",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00152.xml",
+   "sha256": "d1db2678a60b3f676a0e6c903443596a142d0d7628c40a2e5f0a60e14c7d297a"
+  },
+  {
+   "id": "senate-2026-151",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00151.xml",
+   "sha256": "77c01c9536eece7cc6d73cba3d96f11c57c0a5c1cab9faf7029551cd8a2a61bb"
+  },
+  {
+   "id": "senate-2026-150",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00150.xml",
+   "sha256": "49d70998029e64f8b1b03de7edfb367ce8617622840c0720c417e97f9b581776"
+  },
+  {
+   "id": "senate-2026-149",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00149.xml",
+   "sha256": "5ee0e57a887073ee7be8998a354095addcaf6fad1f7494565413c2304cb2bc5d"
+  },
+  {
+   "id": "senate-2026-148",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00148.xml",
+   "sha256": "d91add61c1f7148244c9a8587f8d6b226d123eb9e398289eb3f7037debf52801"
+  },
+  {
+   "id": "senate-2026-146",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00146.xml",
+   "sha256": "7b1823c58b6e6c0fc9e03f69788ab3e646263e3c946e2978e724036d1a7523c4"
+  },
+  {
+   "id": "senate-2026-145",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00145.xml",
+   "sha256": "a07e63625cc8e9de28c65bbf4343c1ead602d0ef27ea502f35e3ee3da4b78b3a"
+  },
+  {
+   "id": "senate-2026-144",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00144.xml",
+   "sha256": "10d304edb1c9a77463077fa1a0a3b0748a99b1ae38f34745e6faeb4141ddf4c5"
+  },
+  {
+   "id": "senate-2026-143",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00143.xml",
+   "sha256": "60b838c6b92a11f1b37c7f2ea44c68e826db53215b0f9c1f035f6ce4ef678962"
+  },
+  {
+   "id": "senate-2026-142",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00142.xml",
+   "sha256": "d3178b86f8d46198044d94fac71abd8412d3a211e9c0fe3ffc46fe88bb807b24"
+  },
+  {
+   "id": "senate-2026-140",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00140.xml",
+   "sha256": "04be1c3a2d7a586d4495aea8563fb4c38f1c2d4f52a53e6433170907f52c7462"
+  },
+  {
+   "id": "senate-2026-139",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00139.xml",
+   "sha256": "bc83544e674b55246ccc913b4136d52115979dc0dbad7b578708fe6922d03b3e"
+  },
+  {
+   "id": "senate-2026-138",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00138.xml",
+   "sha256": "234abc3e9e622590683ab698f5c0b73251d85640ad5609b9b48d91c5bd436b1a"
+  },
+  {
+   "id": "house-2026-207",
+   "url": "https://clerk.house.gov/evs/2026/roll207.xml",
+   "sha256": "96d6c3c655cc041b1751458e44a0743935b5796d1732422d4f1779bd5a33caff"
+  },
+  {
+   "id": "house-2026-205",
+   "url": "https://clerk.house.gov/evs/2026/roll205.xml",
+   "sha256": "0219f24604a532812765ac29273877d4d65381f407d146e1ea8bab7efb0021cb"
+  },
+  {
+   "id": "house-2026-201",
+   "url": "https://clerk.house.gov/evs/2026/roll201.xml",
+   "sha256": "7b85bd1f44ca128da3df0535c9f88f4c4a5c695094fc182af3d6c3c2628d74a0"
+  },
+  {
+   "id": "senate-2026-135",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00135.xml",
+   "sha256": "0c33ec8e3ef670fcc8d22242b76ff0d766e97d0cf624904cb7b321654c4a0916"
+  },
+  {
+   "id": "house-2026-199",
+   "url": "https://clerk.house.gov/evs/2026/roll199.xml",
+   "sha256": "266905018608af9809caf6112e71f7b0cd44c684e3b8e2683ee319dce9b42e8a"
+  },
+  {
+   "id": "house-2026-198",
+   "url": "https://clerk.house.gov/evs/2026/roll198.xml",
+   "sha256": "bbf66a422d855560180d71fa028542a574621d257431cba60c9c865bfffbf494"
+  },
+  {
+   "id": "house-2026-196",
+   "url": "https://clerk.house.gov/evs/2026/roll196.xml",
+   "sha256": "090951171f52fa18a99ffe3089e5d415e935042a41e9513836c4f6b55dc53615"
+  },
+  {
    "id": "house-2026-193",
    "url": "https://clerk.house.gov/evs/2026/roll193.xml",
    "sha256": "803adab8147ffec2fd443206e21c3c2b597fa717bf2a3cac5a35b6c4681a336f"
+  },
+  {
+   "id": "house-2026-192",
+   "url": "https://clerk.house.gov/evs/2026/roll192.xml",
+   "sha256": "457876da057527a0ec279ae53f907cb6ad835d7a076d38c3e81ac174856a2321"
+  },
+  {
+   "id": "senate-2026-134",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00134.xml",
+   "sha256": "37ae8baa3f69be42869433ea900e2e7084e098d479218efb2b3dbcc98a9fc199"
+  },
+  {
+   "id": "senate-2026-132",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00132.xml",
+   "sha256": "3b698f3b0d22529f068a3215c4fb22da346621c71bf58ee74f74dff482f95d13"
   },
   {
    "id": "law-119-95",
@@ -531,6 +1466,36 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-191",
+   "url": "https://clerk.house.gov/evs/2026/roll191.xml",
+   "sha256": "b910a7edc72b36e0e17fd3f3ab384a6225d3f24b0d7d52490a5d7acd0c12351e"
+  },
+  {
+   "id": "house-2026-190",
+   "url": "https://clerk.house.gov/evs/2026/roll190.xml",
+   "sha256": "805c1ca5e6f2d9fd3a1f037ac9fb246895ec6ad3d0e28dfe30de51a75f9c629f"
+  },
+  {
+   "id": "house-2026-188",
+   "url": "https://clerk.house.gov/evs/2026/roll188.xml",
+   "sha256": "9d45b832d5380ca3400ecc465f933d45f88130eb67f92f7c9dd9cb4833390c03"
+  },
+  {
+   "id": "senate-2026-130",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00130.xml",
+   "sha256": "fbd79d283db6b07f20187d51f16f5b6b93fe2444aedb2060bda3949267bae83b"
+  },
+  {
+   "id": "house-2026-184",
+   "url": "https://clerk.house.gov/evs/2026/roll184.xml",
+   "sha256": "a19c20f13e901cb3004949252066f2dd110099679e5c932edfbd8244322c04aa"
+  },
+  {
+   "id": "house-2026-182",
+   "url": "https://clerk.house.gov/evs/2026/roll182.xml",
+   "sha256": "239613df38df911c2fe34025cd1c4a5a3cebf803e7d3b08fea77d464677e206e"
+  },
+  {
    "id": "house-2026-181",
    "url": "https://clerk.house.gov/evs/2026/roll181.xml",
    "sha256": "6dc0e2ea6ab317227c1f58e86260c9d1a316754eaedc985ed7510f6987436c66"
@@ -539,6 +1504,31 @@
    "id": "house-2026-180",
    "url": "https://clerk.house.gov/evs/2026/roll180.xml",
    "sha256": "cdcf9b4380ba0f7daae98c341396bea2407bf587f4b8994b28a77f45c897895b"
+  },
+  {
+   "id": "house-2026-179",
+   "url": "https://clerk.house.gov/evs/2026/roll179.xml",
+   "sha256": "57cd81296913c97e87735a897e707e91fcec5d4b43c3f9dec9dac982b3e2f3d6"
+  },
+  {
+   "id": "house-2026-178",
+   "url": "https://clerk.house.gov/evs/2026/roll178.xml",
+   "sha256": "6540f2a15b7c3ab40f941d1437d059140445b9bd7df9270f358edfe123fee05a"
+  },
+  {
+   "id": "house-2026-177",
+   "url": "https://clerk.house.gov/evs/2026/roll177.xml",
+   "sha256": "b986366eeb674fc197b7a0500b7e88fcbc7e6a86c149b6cf224cd54e16069c36"
+  },
+  {
+   "id": "house-2026-176",
+   "url": "https://clerk.house.gov/evs/2026/roll176.xml",
+   "sha256": "d8144acb9a26747d25704607a577bfcb62ab844c56364ebace6a93470c067fea"
+  },
+  {
+   "id": "senate-2026-127",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00127.xml",
+   "sha256": "c22a1d787c36ef3e211f09126dd3712e440bb97051e3cb67745694051ae04cd5"
   },
   {
    "id": "law-119-93",
@@ -556,6 +1546,111 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2026-125",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00125.xml",
+   "sha256": "8b0e582068b25c83113e95e20a7a14bf1efa836135d43a9a5be4a84769672fa4"
+  },
+  {
+   "id": "house-2026-175",
+   "url": "https://clerk.house.gov/evs/2026/roll175.xml",
+   "sha256": "83b3498925048a9574acd008cbf0d745bd2c65d4a094316577a28cab7ab9b628"
+  },
+  {
+   "id": "house-2026-174",
+   "url": "https://clerk.house.gov/evs/2026/roll174.xml",
+   "sha256": "bbf085a7f8077a69249e2447b5ff99a9cad4712ec08e0eba9ec9aec75bd2c693"
+  },
+  {
+   "id": "house-2026-173",
+   "url": "https://clerk.house.gov/evs/2026/roll173.xml",
+   "sha256": "04cd8295573b86294b6d943396aff59f042084c4a2831a2bfc8c718164a9a10c"
+  },
+  {
+   "id": "house-2026-171",
+   "url": "https://clerk.house.gov/evs/2026/roll171.xml",
+   "sha256": "3ddf57d28b95c50c37a89f751224bab66d427a8b5507cf1a6ae957ba528006ce"
+  },
+  {
+   "id": "house-2026-170",
+   "url": "https://clerk.house.gov/evs/2026/roll170.xml",
+   "sha256": "5f2d57aec09fb7ca20a18cd77251b30852f4e21c998dfd0898f25c7e17018bdf"
+  },
+  {
+   "id": "house-2026-169",
+   "url": "https://clerk.house.gov/evs/2026/roll169.xml",
+   "sha256": "9e90aa30b9036c3e18c903129e6c6a35ab131a0b40b48666754f8d7f840bc14a"
+  },
+  {
+   "id": "senate-2026-123",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00123.xml",
+   "sha256": "1d35fa225254b642957cae6e748dd7b53df441fba5c51d28d3caeab057268bff"
+  },
+  {
+   "id": "senate-2026-122",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00122.xml",
+   "sha256": "b96856fc47486b6bac844e2ee8ff57fb0ae84d1a4b37e4e71ad930ffcb676792"
+  },
+  {
+   "id": "senate-2026-121",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00121.xml",
+   "sha256": "418f96783465f2cd45a744aed44f296752a06bd9d8ba4ce8f65463b2d253b9d3"
+  },
+  {
+   "id": "senate-2026-120",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00120.xml",
+   "sha256": "059e76a7b1039c69f97d9098e4d9e20e4515714a22a68c36595f8442eb5eccfa"
+  },
+  {
+   "id": "senate-2026-118",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00118.xml",
+   "sha256": "3a0d49a30c92dba7a79239309afb60c97fe834b5f91e718626026e922babcde7"
+  },
+  {
+   "id": "house-2026-167",
+   "url": "https://clerk.house.gov/evs/2026/roll167.xml",
+   "sha256": "a379c07f13f31da04d6757c4a1475ac8ffd8409302313bda67c2db60ced83827"
+  },
+  {
+   "id": "house-2026-166",
+   "url": "https://clerk.house.gov/evs/2026/roll166.xml",
+   "sha256": "64cd9466ca77f623d3172e8359635a44cc3a74fb7995a144990b380d96e461c4"
+  },
+  {
+   "id": "house-2026-165",
+   "url": "https://clerk.house.gov/evs/2026/roll165.xml",
+   "sha256": "3f07e6e59c17baab04f0359d1110d7e10c4204a72b3344f0a6692920839536c2"
+  },
+  {
+   "id": "house-2026-164",
+   "url": "https://clerk.house.gov/evs/2026/roll164.xml",
+   "sha256": "784496f77a4e51ff763d7c44685c04a9af96fac1d227718fbcbbd164cf10d6aa"
+  },
+  {
+   "id": "house-2026-162",
+   "url": "https://clerk.house.gov/evs/2026/roll162.xml",
+   "sha256": "4c3b3f9a1970989b06a1ade3dfd734b0d30d9f5f289b24188ad9fe8a49de78a2"
+  },
+  {
+   "id": "house-2026-161",
+   "url": "https://clerk.house.gov/evs/2026/roll161.xml",
+   "sha256": "b3fcc6162122591c0af190cd8349acfc0964ec3706cc25843e4d4e0e7d5835ed"
+  },
+  {
+   "id": "senate-2026-116",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00116.xml",
+   "sha256": "fc5d98948699302060e0b79d916f997970601dd5e3ce97e69e498c8ebdcef2f9"
+  },
+  {
+   "id": "house-2026-157",
+   "url": "https://clerk.house.gov/evs/2026/roll157.xml",
+   "sha256": "2990efc2b789d33eb6f824f1f071e3ff602effd64fb01a276f9c11ee449d57de"
+  },
+  {
+   "id": "house-2026-156",
+   "url": "https://clerk.house.gov/evs/2026/roll156.xml",
+   "sha256": "530d0a77d380f34b402fc86dbec7fb4ccf9c76f496a3054b2141a3c59be48eeb"
+  },
+  {
    "id": "law-119-90",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1020.xml",
    "changes": "whenever something is added to the bill's history"
@@ -571,9 +1666,64 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2026-113",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00113.xml",
+   "sha256": "a051a8b487c5ae6ecf3412b1bb6b5936b4011e8602e610953218e534e985ea4b"
+  },
+  {
    "id": "house-2026-155",
    "url": "https://clerk.house.gov/evs/2026/roll155.xml",
    "sha256": "2b025b6c6ebca8f881e36fe1506a1ef70d7f5fc32dd771c09a49d60df1197c60"
+  },
+  {
+   "id": "house-2026-154",
+   "url": "https://clerk.house.gov/evs/2026/roll154.xml",
+   "sha256": "76642e459dd4f0759c68c08b018b1272cde006984922795c83cbe827cdbda1b0"
+  },
+  {
+   "id": "house-2026-152",
+   "url": "https://clerk.house.gov/evs/2026/roll152.xml",
+   "sha256": "d2559105b7c75b42c3fc7b2dccf102cd5cd0e64480131531d611ef881cf8fe3c"
+  },
+  {
+   "id": "house-2026-151",
+   "url": "https://clerk.house.gov/evs/2026/roll151.xml",
+   "sha256": "1e2cb6d0cbe14a1bc49e41ee47536c385217fb04eae79931233ef4a5bac7888d"
+  },
+  {
+   "id": "house-2026-150",
+   "url": "https://clerk.house.gov/evs/2026/roll150.xml",
+   "sha256": "68b864a45989148b4f810a6b52dd227554de577d6c60ce98792c405cea7a0634"
+  },
+  {
+   "id": "house-2026-149",
+   "url": "https://clerk.house.gov/evs/2026/roll149.xml",
+   "sha256": "098501f7064ddb2c0d4d096568bc3d20c8b8334da99c701fed130fb74501ffc2"
+  },
+  {
+   "id": "house-2026-148",
+   "url": "https://clerk.house.gov/evs/2026/roll148.xml",
+   "sha256": "d1d1ed6df4e7c72e43963dad5cca5ee628d43bbceffb106187261cd5d9d97cf0"
+  },
+  {
+   "id": "house-2026-147",
+   "url": "https://clerk.house.gov/evs/2026/roll147.xml",
+   "sha256": "86560a3d0b4884e7a05d8e26fc645e59289c067aef979e0a899dc69defdae19b"
+  },
+  {
+   "id": "house-2026-146",
+   "url": "https://clerk.house.gov/evs/2026/roll146.xml",
+   "sha256": "2bfc5aa8b892ba3084c335c148f247dffcc65f5878bd9242055efb592a953f75"
+  },
+  {
+   "id": "house-2026-145",
+   "url": "https://clerk.house.gov/evs/2026/roll145.xml",
+   "sha256": "99b4b317dcf5f78b9d010f92a9cbeae83b8b7e30620dd951ed7998751bb7893a"
+  },
+  {
+   "id": "house-2026-144",
+   "url": "https://clerk.house.gov/evs/2026/roll144.xml",
+   "sha256": "cbd3442937b2d36052c249e135457c6db75e85d700feb30db6c03c24b0fa23ca"
   },
   {
    "id": "law-119-87",
@@ -586,9 +1736,44 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2026-111",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00111.xml",
+   "sha256": "4507086bd7d32e4a833189e87312ef422100a19ca698be747c80ade99a0a210d"
+  },
+  {
+   "id": "senate-2026-110",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00110.xml",
+   "sha256": "be84354ae285d4bc815d4d77a5041e60546905ea13d1aa4a3775c81438a372c0"
+  },
+  {
+   "id": "senate-2026-109",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00109.xml",
+   "sha256": "391ea2e732113bd99c11fae83adfb1fd40cbafbb753171651396a15fd0e60acc"
+  },
+  {
+   "id": "house-2026-143",
+   "url": "https://clerk.house.gov/evs/2026/roll143.xml",
+   "sha256": "0dedef47be7b80342ccff1b1c44d743ef0d12d2d6499320a38235fa5c42020fb"
+  },
+  {
+   "id": "house-2026-142",
+   "url": "https://clerk.house.gov/evs/2026/roll142.xml",
+   "sha256": "039ece5b04253ee6ff0d7d7cb9e08096529e09daabe78f39d18de3ea3dbd11c7"
+  },
+  {
+   "id": "senate-2026-108",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00108.xml",
+   "sha256": "d932983a91ea4ab99a0b0a4f577a572e4736628bfa94ae3e6e179115157ff871"
+  },
+  {
    "id": "house-2026-139",
    "url": "https://clerk.house.gov/evs/2026/roll139.xml",
    "sha256": "c564d87391b061d230ba994ebd8957dc69eca86642065c114f3e790f7302f697"
+  },
+  {
+   "id": "house-2026-138",
+   "url": "https://clerk.house.gov/evs/2026/roll138.xml",
+   "sha256": "5e2112a45af804131f748f043c4b8b1cab5ebbd0a7fe69345ef9e2cfd63fa260"
   },
   {
    "id": "law-119-85",
@@ -596,9 +1781,144 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2026-99",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00099.xml",
+   "sha256": "46a28af9d6c5cb3f73ac5c7caad840ab6683d274632c7e4b24e978ccc47b6cf3"
+  },
+  {
+   "id": "senate-2026-98",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00098.xml",
+   "sha256": "7f36e9b30cb05e3e3404979626096d46d02d093c86eb6f4a21c6a2524f6041e0"
+  },
+  {
+   "id": "senate-2026-97",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00097.xml",
+   "sha256": "25d698a48867b5f51f2a0acc0f700985f02e8a68694d450c5075788c989c2217"
+  },
+  {
+   "id": "senate-2026-96",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00096.xml",
+   "sha256": "67f7d50a6f88800cfc706e3aea3cd130cb28cfe64060e9c86769a9c20ac913be"
+  },
+  {
+   "id": "senate-2026-105",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00105.xml",
+   "sha256": "b1ba5e6c3d1610fe790eb9e4b10113ca3498903248d52010dd1fe07d286345b9"
+  },
+  {
+   "id": "senate-2026-104",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00104.xml",
+   "sha256": "6a9d7586130ce1e2a34623f112bc9ef19ebecd26d54546584e3a9bd434e79c5a"
+  },
+  {
+   "id": "senate-2026-103",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00103.xml",
+   "sha256": "509750b57a53561873ab2f990080399df5a782b0e1c93f0644a44fea404026f2"
+  },
+  {
+   "id": "senate-2026-102",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00102.xml",
+   "sha256": "4d6a73e088c8beea99acdda4846b08189cefa0ff2f0020631a02818343455651"
+  },
+  {
+   "id": "senate-2026-101",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00101.xml",
+   "sha256": "14bcba8411f08ba15ca717e11841f65ad3029c275fff2f23c98a097162bbdb96"
+  },
+  {
+   "id": "senate-2026-100",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00100.xml",
+   "sha256": "48906457d412666e907d1afad4e66040df3585c737dd5f5b58cbf059fcb86a17"
+  },
+  {
+   "id": "house-2026-137",
+   "url": "https://clerk.house.gov/evs/2026/roll137.xml",
+   "sha256": "c2c0806d427a081fd26a552d57dc5822dfee8b7b7fdccbd46a7e650415457305"
+  },
+  {
+   "id": "senate-2026-95",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00095.xml",
+   "sha256": "f7bc81bcb0aae8bdbd30500bdb2eb32e43b7f374551b784595b446e9732ee867"
+  },
+  {
+   "id": "senate-2026-94",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00094.xml",
+   "sha256": "fd9267d7c076e89a6f15ff583fd72011facb25e30ed3b167d6f88de1b3f11ac9"
+  },
+  {
+   "id": "senate-2026-93",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00093.xml",
+   "sha256": "f59dbb9c6574333d5c125969eb990db41cca1356404ca8c500cd45ae348a1dee"
+  },
+  {
+   "id": "senate-2026-92",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00092.xml",
+   "sha256": "7b452f894df92290924dd6a979792fd2557c7fc8950515413bae40d8e7d3329a"
+  },
+  {
+   "id": "senate-2026-91",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00091.xml",
+   "sha256": "53623e7aa42b640a12c7b885dc73964eac52e9180fc50a3944a669d21541933d"
+  },
+  {
+   "id": "senate-2026-90",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00090.xml",
+   "sha256": "1114b41b95e3179719bb37c51fca338494416512bd52747674da4c168e194c86"
+  },
+  {
+   "id": "senate-2026-89",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00089.xml",
+   "sha256": "28135fe79184641c3b436005e6ea616a5c7db061229449f1fa38497e7fd61264"
+  },
+  {
+   "id": "senate-2026-88",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00088.xml",
+   "sha256": "64c535558ea92cde021a0f842595c5eeb07daaa2302ba86be442939aee3ffa36"
+  },
+  {
+   "id": "house-2026-136",
+   "url": "https://clerk.house.gov/evs/2026/roll136.xml",
+   "sha256": "8b39431dccc319aef3bbe39d9e457fa5fbb69e750e3bc714d11274b78d0c588a"
+  },
+  {
+   "id": "house-2026-134",
+   "url": "https://clerk.house.gov/evs/2026/roll134.xml",
+   "sha256": "7587e6d6f19c78280f2208c39d4df8d6443d2bf89cafac68e13381ff1d1e0b69"
+  },
+  {
+   "id": "house-2026-132",
+   "url": "https://clerk.house.gov/evs/2026/roll132.xml",
+   "sha256": "259d6a2bee396d09d745679b0f1fb4a16208c7710645e7bf7425eda34d7e82ca"
+  },
+  {
    "id": "house-2026-129",
    "url": "https://clerk.house.gov/evs/2026/roll129.xml",
    "sha256": "e70f79358608c7ac624d31490aae82845247b920c532577c571fdcc984cd4cf9"
+  },
+  {
+   "id": "house-2026-128",
+   "url": "https://clerk.house.gov/evs/2026/roll128.xml",
+   "sha256": "1eb715ffd3215341272267d5369c008559dd55040bdca0017d87f74d549d6e1e"
+  },
+  {
+   "id": "house-2026-127",
+   "url": "https://clerk.house.gov/evs/2026/roll127.xml",
+   "sha256": "0f1ade6935bbf3eac0e3c3cb46c65b72f79d1d8d0a8c2a4b4ed61e9756c5990e"
+  },
+  {
+   "id": "senate-2026-86",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00086.xml",
+   "sha256": "3077997b5e91b7bfabaf9b3638aed3cb4ac5844f55be52bef81160f9a867a5f9"
+  },
+  {
+   "id": "house-2026-126",
+   "url": "https://clerk.house.gov/evs/2026/roll126.xml",
+   "sha256": "8d6b1f53e8d61e319764b61cf674568bd80c988a9313514972b3d98557efad05"
+  },
+  {
+   "id": "house-2026-125",
+   "url": "https://clerk.house.gov/evs/2026/roll125.xml",
+   "sha256": "24721249da86d533f38bcee1e474a5221cdf01c7ce85e3fb87e8ecc6fc2e613e"
   },
   {
    "id": "law-119-84",
@@ -611,6 +1931,66 @@
    "sha256": "ba4e9f9a641d3574730b0df5b2fbc7b736a126e818750baac9bb3c987ce70994"
   },
   {
+   "id": "house-2026-121",
+   "url": "https://clerk.house.gov/evs/2026/roll121.xml",
+   "sha256": "09a909f2e90aa7a907741bc1f6397e8f0ef6f5dac5e705075fd6738e7c9c50f6"
+  },
+  {
+   "id": "house-2026-120",
+   "url": "https://clerk.house.gov/evs/2026/roll120.xml",
+   "sha256": "5f6fff2235b983525a1436479ce7c097a0c86d0b6cf55af06c33657faa974fee"
+  },
+  {
+   "id": "house-2026-118",
+   "url": "https://clerk.house.gov/evs/2026/roll118.xml",
+   "sha256": "a2375de6f755df128301127f03577ea647a4b4340d1c795a3c65dc14e63ca3ec"
+  },
+  {
+   "id": "house-2026-116",
+   "url": "https://clerk.house.gov/evs/2026/roll116.xml",
+   "sha256": "c428203f5364fd7e041fe5a0af568336197f803f5922ad119d5e41c7003ec9db"
+  },
+  {
+   "id": "house-2026-114",
+   "url": "https://clerk.house.gov/evs/2026/roll114.xml",
+   "sha256": "c078629f58e26d5492966f15aa936e7481ed3949eab815b696c36f77e27ff90b"
+  },
+  {
+   "id": "senate-2026-81",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00081.xml",
+   "sha256": "240c8e3d4d775fb60b4751361249485bc76e9d6a2e2fcd7dfa06466573ad9cd1"
+  },
+  {
+   "id": "senate-2026-80",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00080.xml",
+   "sha256": "3bb13b2d138dc4d671ea1308eb8e6aeb36f566026eda41b897fe14c8ef36d507"
+  },
+  {
+   "id": "senate-2026-79",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00079.xml",
+   "sha256": "5660ddc23eac69c6d050bb0ddea1a99260a0b0ce465736aa4cda20999d44d7c8"
+  },
+  {
+   "id": "senate-2026-78",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00078.xml",
+   "sha256": "e63d3ff7c9617fa6eff37bbcb0abd37f44b577074555c3b01042f54dc945ff52"
+  },
+  {
+   "id": "senate-2026-76",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00076.xml",
+   "sha256": "76cecfa8237281821aac15fb3737883f04087f668774bd915cc42c901b583d23"
+  },
+  {
+   "id": "house-2026-110",
+   "url": "https://clerk.house.gov/evs/2026/roll110.xml",
+   "sha256": "19812e110988000ad5d4ceb0942e072baa6e7aa3ccc991dd08a6d618f5705150"
+  },
+  {
+   "id": "house-2026-109",
+   "url": "https://clerk.house.gov/evs/2026/roll109.xml",
+   "sha256": "f60152f3c40ae074b1a1e73ec72d0c90a52f95b3394b82b24d108d1bc513b1d6"
+  },
+  {
    "id": "law-119-83",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3971.xml",
    "changes": "whenever something is added to the bill's history"
@@ -621,9 +2001,64 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-108",
+   "url": "https://clerk.house.gov/evs/2026/roll108.xml",
+   "sha256": "54b39dd05fb293cc30df7b87f0e27d88e159ef04531a1e4210567d0ef4495e76"
+  },
+  {
+   "id": "house-2026-105",
+   "url": "https://clerk.house.gov/evs/2026/roll105.xml",
+   "sha256": "da9ff5bcc44304c9cf20bb87d756b2cdf20b32ab34a2fb1a6f3f4125efb702ca"
+  },
+  {
+   "id": "house-2026-104",
+   "url": "https://clerk.house.gov/evs/2026/roll104.xml",
+   "sha256": "e8b08442f23e34f0843e73afea911f18cab0aa3d0932a73ad051f22155af8b70"
+  },
+  {
+   "id": "house-2026-102",
+   "url": "https://clerk.house.gov/evs/2026/roll102.xml",
+   "sha256": "65aaa51fb2731def88503a5b7bd0f02c3a801c7e45c080ce5d38e81d199b17f2"
+  },
+  {
    "id": "law-119-81",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7211.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2026-72",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00072.xml",
+   "sha256": "8111381b83c8565b4a81aaf8e6273de5b434b7386be7dead9103c3d3343abeed"
+  },
+  {
+   "id": "senate-2026-70",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00070.xml",
+   "sha256": "97ccaa753c0aa905ebc1b7ec3c19873bf81167f4069d429427c23de77501de44"
+  },
+  {
+   "id": "house-2026-101",
+   "url": "https://clerk.house.gov/evs/2026/roll101.xml",
+   "sha256": "2c9f29bbb79e9d6f144806678551c1b3723527c92cc89714ad93f688cedbea00"
+  },
+  {
+   "id": "senate-2026-69",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00069.xml",
+   "sha256": "6275daf261219b8ad363364a463124e2b8aaeb6ac522c71959c28969aa9c3a2a"
+  },
+  {
+   "id": "senate-2026-65",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00065.xml",
+   "sha256": "5e5ab4181aa36c400f00ee12f3bc2a6022ed19924eba60fa3bc1c9968024f229"
+  },
+  {
+   "id": "house-2026-97",
+   "url": "https://clerk.house.gov/evs/2026/roll097.xml",
+   "sha256": "c8c22e4c430adfac4707f30819d516928a58bf67380893b17cd2942f0756bd37"
+  },
+  {
+   "id": "senate-2026-63",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00063.xml",
+   "sha256": "1c581e7716d637e7580d862955f98ea00c8b4f2418c3a15dc89580e5f6c8e0d8"
   },
   {
    "id": "law-119-80",
@@ -631,9 +2066,44 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-96",
+   "url": "https://clerk.house.gov/evs/2026/roll096.xml",
+   "sha256": "f04255eb9b760dc0bec40acd9d511a3e4121b7a25d1f294a75ea446a089581cc"
+  },
+  {
+   "id": "senate-2026-58",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00058.xml",
+   "sha256": "37a879b9cb28df813e9f90d17a2f5d9c3f33ede16fd50618c1d798d2a85917d4"
+  },
+  {
+   "id": "house-2026-95",
+   "url": "https://clerk.house.gov/evs/2026/roll095.xml",
+   "sha256": "7b44c430b74cd1dda466626130b3b9252a7f5cb0a0dfa1079280ac576eee1b26"
+  },
+  {
+   "id": "house-2026-94",
+   "url": "https://clerk.house.gov/evs/2026/roll094.xml",
+   "sha256": "0b9ea1f2e7235b850b65c43ab44a5b4763b4e3232e835b0cfcaf4f333b937c6b"
+  },
+  {
+   "id": "house-2026-93",
+   "url": "https://clerk.house.gov/evs/2026/roll093.xml",
+   "sha256": "c6bcf4caa3c62da7ad92e9b7daaa2aed0a63aba30ce62db97ce61210c13d7256"
+  },
+  {
+   "id": "senate-2026-56",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00056.xml",
+   "sha256": "e376979edcc670aa82aa17214df6633ffd3ad0ea3437b3bab77696a47176aa7e"
+  },
+  {
    "id": "house-2026-89",
    "url": "https://clerk.house.gov/evs/2026/roll089.xml",
    "sha256": "82c9d716f7e317437c3f024067c4e6637b7cc8e41c98bbcbbb2b977141307d47"
+  },
+  {
+   "id": "house-2026-88",
+   "url": "https://clerk.house.gov/evs/2026/roll088.xml",
+   "sha256": "0f927a6890a8acac09723f6bd0e637457d5d7287ab9cd3f66da79591dc4a40dd"
   },
   {
    "id": "senate-2026-53",
@@ -641,9 +2111,74 @@
    "sha256": "273cd528bc074737a7a546bdefb706ff5ebfffc98841b4ccabb7f22d48944589"
   },
   {
+   "id": "senate-2026-49",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00049.xml",
+   "sha256": "76a76e3339769ad1aae198367ab86a3df1007662a6cd8b4083882a3a7e12fd13"
+  },
+  {
+   "id": "house-2026-87",
+   "url": "https://clerk.house.gov/evs/2026/roll087.xml",
+   "sha256": "40c938c462eb47d6abd29479770ba9fb01fcf64625ebdf2d7c0f4d63938c3a68"
+  },
+  {
+   "id": "house-2026-85",
+   "url": "https://clerk.house.gov/evs/2026/roll085.xml",
+   "sha256": "430187a91c76de11bf63e6886aab14427e03ac8a0fdb018eadac81cbcec59b40"
+  },
+  {
+   "id": "house-2026-84",
+   "url": "https://clerk.house.gov/evs/2026/roll084.xml",
+   "sha256": "4dbb45cf8f2d8379e7f24e9a776793198a0d27e3ef7ba350e07025b52d3ba2b1"
+  },
+  {
+   "id": "senate-2026-46",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00046.xml",
+   "sha256": "74d4ba2397aefdb0f9f79e903c5a3b31c4efc71c1354cced81726f208ae5b595"
+  },
+  {
+   "id": "house-2026-83",
+   "url": "https://clerk.house.gov/evs/2026/roll083.xml",
+   "sha256": "657dde9214eb0265df6ee843462f34c991a06d83903cf16be03757e6833d690d"
+  },
+  {
+   "id": "house-2026-82",
+   "url": "https://clerk.house.gov/evs/2026/roll082.xml",
+   "sha256": "b0bc703e50bd8cc12e4f6eac2b511a9e8a617cf91f40bf166abb02c16f9905c1"
+  },
+  {
    "id": "house-2026-81",
    "url": "https://clerk.house.gov/evs/2026/roll081.xml",
    "sha256": "c1de9bc1d358e4a7b8552bbc426bf2581cd5fca0b61da3ad3d6952370d01cf87"
+  },
+  {
+   "id": "senate-2026-43",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00043.xml",
+   "sha256": "d57824a722edae4feeb4507315a8e5b7ee610a5daa1ce3439c229bbd24fb396f"
+  },
+  {
+   "id": "senate-2026-41",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00041.xml",
+   "sha256": "051c84e869d17f677ae4794eef0f257578e2b14cde252c8520ea09a1c483e4bc"
+  },
+  {
+   "id": "house-2026-78",
+   "url": "https://clerk.house.gov/evs/2026/roll078.xml",
+   "sha256": "3a3233788aaf58d65b77b0daa1d991f2b0fe3052787fd38e142232d0e81d86d8"
+  },
+  {
+   "id": "house-2026-76",
+   "url": "https://clerk.house.gov/evs/2026/roll076.xml",
+   "sha256": "b29d9d017d11ddb0f06d619f868071abd44b2e605016050cb37a00f157fe2cda"
+  },
+  {
+   "id": "house-2026-72",
+   "url": "https://clerk.house.gov/evs/2026/roll072.xml",
+   "sha256": "b27d51f4ff5ce35cd451075217b21fe7a2edef71c504615b959fb905fab5d1f0"
+  },
+  {
+   "id": "house-2026-71",
+   "url": "https://clerk.house.gov/evs/2026/roll071.xml",
+   "sha256": "f6da84545192aba6871ff97f9a925d8bb1de0a60e340f6803b7fbdf63b7d3858"
   },
   {
    "id": "law-119-79",
@@ -661,9 +2196,49 @@
    "sha256": "d6bce6b1aca41efe418c0b8a44f6d7c85af495220df2e26f66ff51847f12dfa0"
   },
   {
+   "id": "house-2026-70",
+   "url": "https://clerk.house.gov/evs/2026/roll070.xml",
+   "sha256": "367e29f5c1ecd767a0d651880294facd930ee286b1835b1e84ee5a038eb23562"
+  },
+  {
+   "id": "house-2026-69",
+   "url": "https://clerk.house.gov/evs/2026/roll069.xml",
+   "sha256": "a609c7886b61bccecf88e09fddb2017afd6be47293e86236ff44b1866556e99d"
+  },
+  {
+   "id": "house-2026-67",
+   "url": "https://clerk.house.gov/evs/2026/roll067.xml",
+   "sha256": "cae155a395c3c3eebb1f3b182845c463a1aee5f1b447dacbd6b91656c54ac69b"
+  },
+  {
+   "id": "house-2026-65",
+   "url": "https://clerk.house.gov/evs/2026/roll065.xml",
+   "sha256": "78cdf182d27d2fbc5ec7f40bdeb9d6a13cb6f09a550ba2333d749e018bacc4f7"
+  },
+  {
+   "id": "house-2026-64",
+   "url": "https://clerk.house.gov/evs/2026/roll064.xml",
+   "sha256": "7ddc7a31ee99af6f97b1ae8ff649d0754345c7a0117f95fe8f2c8a1e411e5d6f"
+  },
+  {
+   "id": "senate-2026-35",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00035.xml",
+   "sha256": "bccdf3d4aa31b02a7ec0cca11963b41aa56489ea9b58907defa95e1073436cc9"
+  },
+  {
+   "id": "senate-2026-34",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00034.xml",
+   "sha256": "2bccfb3df67808ef39f02c96f929065569fb57c02e8b1664280e354007ffdae6"
+  },
+  {
    "id": "law-119-77",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s269.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "house-2026-58",
+   "url": "https://clerk.house.gov/evs/2026/roll058.xml",
+   "sha256": "0416b877de7108e0797ecbdebfc191e188191fe78907cbe61c1862fcbd3d05da"
   },
   {
    "id": "house-2026-57",
@@ -676,9 +2251,44 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2026-32",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00032.xml",
+   "sha256": "c2f015ae43147a33bc1def888a7bdf4f5e95a166b006f8448d1ba2aa33dd8f63"
+  },
+  {
+   "id": "senate-2026-30",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00030.xml",
+   "sha256": "ac0f4b614b1e6654ab60ac9ebfe707a1d146921a22d00acc7f92e3c28e9ab416"
+  },
+  {
+   "id": "senate-2026-28",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00028.xml",
+   "sha256": "93667ea2e2e9374ba3be240a6945fbfcf126100d27a1a32cc9074c4b98b9edb9"
+  },
+  {
+   "id": "senate-2026-26",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00026.xml",
+   "sha256": "fdb3a7e159339f80c31390fcc4c492b946854fe4262db04763320129270d0a2b"
+  },
+  {
    "id": "house-2026-56",
    "url": "https://clerk.house.gov/evs/2026/roll056.xml",
    "sha256": "ca0b04a27061411887b41e1d20e858b75b0fe14ef8bc788550d857d9b28cf821"
+  },
+  {
+   "id": "house-2026-55",
+   "url": "https://clerk.house.gov/evs/2026/roll055.xml",
+   "sha256": "7d0cc607176be8a863be575bc2aaf79387d59564ac3792d04451435839a25d9c"
+  },
+  {
+   "id": "senate-2026-24",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00024.xml",
+   "sha256": "a33db32b8bc097744cc052b6072da2b413f712edd7157672b7096f80d2c6158f"
+  },
+  {
+   "id": "senate-2026-22",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00022.xml",
+   "sha256": "38fbf61220cfa91d9e05062a93bdefad6dcbe98fa2faa189da82c8f56acede70"
   },
   {
    "id": "house-2026-53",
@@ -691,9 +2301,54 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-50",
+   "url": "https://clerk.house.gov/evs/2026/roll050.xml",
+   "sha256": "fa4f6090f6011f734e10189f0b2429df8f9c58249a312287921fda875b86ac4d"
+  },
+  {
+   "id": "house-2026-49",
+   "url": "https://clerk.house.gov/evs/2026/roll049.xml",
+   "sha256": "20c1dff32fe2ab207d4a7c44e2f934ab157563ff1119d706a34bdb250c3df208"
+  },
+  {
    "id": "senate-2026-20",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00020.xml",
    "sha256": "46610848870b2036c5a52225a8faef45b5d45c71afdd5973fe44d0b0f16a5a04"
+  },
+  {
+   "id": "senate-2026-19",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00019.xml",
+   "sha256": "b5eba0902b23fe820f3a66ddfac517b18e572402572408c85ee88b6ea0484575"
+  },
+  {
+   "id": "senate-2026-18",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00018.xml",
+   "sha256": "2be61a32a21a32ef83a43b1185bdea6f3822a6690066fbb014f34552b9c8de18"
+  },
+  {
+   "id": "senate-2026-17",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00017.xml",
+   "sha256": "d12347ae362c69435e17b9fb34bbe6b254ea0fa2cd3ecb7a40cbfc9735357af8"
+  },
+  {
+   "id": "senate-2026-16",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00016.xml",
+   "sha256": "182bc88d40f2fe8d7feb5f0145954d34c22a6d43c9fa8c353ef88c716e71e00e"
+  },
+  {
+   "id": "senate-2026-15",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00015.xml",
+   "sha256": "12708d7cda162d574da8ce3e43fb43effba0b36b1d6a24f533accf82507c0b8e"
+  },
+  {
+   "id": "senate-2026-14",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00014.xml",
+   "sha256": "7d0be9001f5401bd65c28a2be42861019db2df0bb3c74dc7a08bd48bb85d8966"
+  },
+  {
+   "id": "senate-2026-12",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00012.xml",
+   "sha256": "b810d92842fc410553403b433a13ff190f5848eb43a24206df86abd157d91bd0"
   },
   {
    "id": "law-119-74",
@@ -706,9 +2361,29 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2026-48",
+   "url": "https://clerk.house.gov/evs/2026/roll048.xml",
+   "sha256": "5dc3031cf9749d1ec7d1d4133ad889bd7d8bccbbc5a6974d00b8f30b037cdc05"
+  },
+  {
+   "id": "house-2026-47",
+   "url": "https://clerk.house.gov/evs/2026/roll047.xml",
+   "sha256": "4e773c8664e520b5f52fe57b63dbe84b8e3c2b04e7be17702e5d42316a612ee2"
+  },
+  {
    "id": "house-2026-45",
    "url": "https://clerk.house.gov/evs/2026/roll045.xml",
    "sha256": "44b7afdf794c8d462c147848018b65a16ae95209c51119279aa5a84b1cb3b8ef"
+  },
+  {
+   "id": "house-2026-44",
+   "url": "https://clerk.house.gov/evs/2026/roll044.xml",
+   "sha256": "f188bd853c93d1179db3e4d072697cb8d37aa91c8819529d28b05ba7d8284fb8"
+  },
+  {
+   "id": "house-2026-43",
+   "url": "https://clerk.house.gov/evs/2026/roll043.xml",
+   "sha256": "a72c22dbd81cc22f8049d3508fb431e900960e7d40b468a4dd970e26647a486d"
   },
   {
    "id": "house-2026-42",
@@ -719,6 +2394,21 @@
    "id": "house-2026-38",
    "url": "https://clerk.house.gov/evs/2026/roll038.xml",
    "sha256": "1317551fd70dab849e380f5120f73f5a0c88e18ab8273dda7c576e22cc67c4e4"
+  },
+  {
+   "id": "house-2026-37",
+   "url": "https://clerk.house.gov/evs/2026/roll037.xml",
+   "sha256": "a126ba7d858cbcbbace7056bfd8dffb9cbe387c3591f18d43e8b93ebd8576dfc"
+  },
+  {
+   "id": "house-2026-33",
+   "url": "https://clerk.house.gov/evs/2026/roll033.xml",
+   "sha256": "aa0daa726f2bf9effdb6de4c592562058af6c228e72fb9e83a6e1bde64ed624d"
+  },
+  {
+   "id": "house-2026-32",
+   "url": "https://clerk.house.gov/evs/2026/roll032.xml",
+   "sha256": "5010f3ecc18b0a1384dcad46d78aa0ce7b8f17d4337080ef57a5dcff5bf8b81f"
   },
   {
    "id": "law-119-72",
@@ -741,9 +2431,59 @@
    "sha256": "b26ec9898899f33a23b55d3906a6d48d0a6e9d183a15ea574c77257fc3f38126"
   },
   {
+   "id": "house-2026-31",
+   "url": "https://clerk.house.gov/evs/2026/roll031.xml",
+   "sha256": "9527757ed35a748ac0cca38e4b152b2ae08863e6aabf9c193f6b43458fe377f6"
+  },
+  {
+   "id": "house-2026-29",
+   "url": "https://clerk.house.gov/evs/2026/roll029.xml",
+   "sha256": "d4a70c1a0bf12992852c5242feac6189e2e13f5f24d8a57f258827f228151215"
+  },
+  {
+   "id": "senate-2026-9",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00009.xml",
+   "sha256": "e524feb157a6780ebe06434f28535f8fed74e76f5fe191dc3f38fc5a852dea98"
+  },
+  {
+   "id": "house-2026-28",
+   "url": "https://clerk.house.gov/evs/2026/roll028.xml",
+   "sha256": "7b5d7aae15fa2f41ab447180190931c754fba70248462805ca07e6db78b683a8"
+  },
+  {
+   "id": "house-2026-27",
+   "url": "https://clerk.house.gov/evs/2026/roll027.xml",
+   "sha256": "81e071847f5970b1c0967ae6ad80b5dccd1b1fc2276bf5748e1f17b3f0f67796"
+  },
+  {
+   "id": "house-2026-26",
+   "url": "https://clerk.house.gov/evs/2026/roll026.xml",
+   "sha256": "7a254b5392dfbf52c966dc0adea9bbd5ccd09e6acc0d6f3e6678ebcc0ff4d6dd"
+  },
+  {
    "id": "law-119-69",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s222.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2026-8",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00008.xml",
+   "sha256": "3784b5f0ad92eacd449c4744c91d95b337e8491d2cce73e68ae49919d81ac734"
+  },
+  {
+   "id": "house-2026-23",
+   "url": "https://clerk.house.gov/evs/2026/roll023.xml",
+   "sha256": "229c8dc2ef42d4706e72568821eee288537a90dbbdb6280a2b00256d30fa3d18"
+  },
+  {
+   "id": "house-2026-19",
+   "url": "https://clerk.house.gov/evs/2026/roll019.xml",
+   "sha256": "4ba281b6cfda348b2f2d3709abccde03f3a0aac55c3f85ed90ff424ad12855f8"
+  },
+  {
+   "id": "house-2026-15",
+   "url": "https://clerk.house.gov/evs/2026/roll015.xml",
+   "sha256": "8c2894a58434edaf6c991be8beb630a7fe583eb299d8f30c01b7ff313699e39b"
   },
   {
    "id": "house-2026-14",
@@ -751,9 +2491,69 @@
    "sha256": "beb384a35d0e13a41411ae6360cb83b77df59064a008b6c55330d7568ad8260f"
   },
   {
+   "id": "house-2026-13",
+   "url": "https://clerk.house.gov/evs/2026/roll013.xml",
+   "sha256": "15bf37bbb48589fb1ef0b34c98d69573e832e9f0d4db02966e8a8b9cb2bca0f9"
+  },
+  {
+   "id": "house-2026-12",
+   "url": "https://clerk.house.gov/evs/2026/roll012.xml",
+   "sha256": "08bad2fcf6c8c1cb9d83cf66fbd4195d16e43f5d44bddb66d7716cf69317a323"
+  },
+  {
+   "id": "senate-2026-6",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00006.xml",
+   "sha256": "829d796e4b1af4476c36ef8564de1bb256ddbcfb2d8e5770f49d57ef6977d95b"
+  },
+  {
+   "id": "house-2026-9",
+   "url": "https://clerk.house.gov/evs/2026/roll009.xml",
+   "sha256": "2580c2580335c97031e9e527f0cba43d534840ece671b1ebd1e7b71e0e4baf0e"
+  },
+  {
+   "id": "house-2026-8",
+   "url": "https://clerk.house.gov/evs/2026/roll008.xml",
+   "sha256": "87041b8ed63b4bbbbb355c3c2f234ca74fb30f5116745db49b4097c715108519"
+  },
+  {
    "id": "house-2026-7",
    "url": "https://clerk.house.gov/evs/2026/roll007.xml",
    "sha256": "52712da84a6c79d81366c5c448bbbd8d32ccf4969920a65f7f56867432e07940"
+  },
+  {
+   "id": "house-2026-6",
+   "url": "https://clerk.house.gov/evs/2026/roll006.xml",
+   "sha256": "9c0ca5736e88b2fb145fbae2bb38c675b9593c0a70998ff033fe33a30cd476da"
+  },
+  {
+   "id": "house-2026-5",
+   "url": "https://clerk.house.gov/evs/2026/roll005.xml",
+   "sha256": "07a21d6bef96a067167bd21cea2140a57dca5180a85675a8c21bc9ebee00ed69"
+  },
+  {
+   "id": "house-2026-11",
+   "url": "https://clerk.house.gov/evs/2026/roll011.xml",
+   "sha256": "474cbfaa05f1e995688814c832fada1d54dc15cf0d612d7e236671ea7fce9716"
+  },
+  {
+   "id": "senate-2026-4",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00004.xml",
+   "sha256": "57fe950524f0262e75108f9a19e07820b3209de14279ce8b426b5405711e700a"
+  },
+  {
+   "id": "senate-2026-3",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00003.xml",
+   "sha256": "fc52eeb1aa3181224c517693a7877a52748639b7c9876137c33e388ecb2f6cca"
+  },
+  {
+   "id": "senate-2026-2",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00002.xml",
+   "sha256": "f8ed39741e090245ccc5cef5527cf7a60424326c0456efe913b5bf2b93215a7c"
+  },
+  {
+   "id": "senate-2026-1",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00001.xml",
+   "sha256": "47dedce96cb9cc4e797e46dc82c39ca870f4abac0e48e53d4377a520aa17de10"
   },
   {
    "id": "law-119-68",
@@ -796,6 +2596,51 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-655",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00655.xml",
+   "sha256": "edf44e13beb93b2010b809f36cdab594ad159c81a0ad992cdaf8806a07ac66c5"
+  },
+  {
+   "id": "senate-2025-654",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00654.xml",
+   "sha256": "944d2687b80c924d3cb6d0a57de6add201135d214967fe8c1c0100cba5bba191"
+  },
+  {
+   "id": "house-2025-362",
+   "url": "https://clerk.house.gov/evs/2025/roll362.xml",
+   "sha256": "c391c901b34ef5f80c21748b7bd3c6e9ab27f2cd84e133c7e60a5bea84b296b4"
+  },
+  {
+   "id": "house-2025-360",
+   "url": "https://clerk.house.gov/evs/2025/roll360.xml",
+   "sha256": "4d1495485efe73e331b20b66ed9cf50abdbc289cbb108b609d423401aae4c658"
+  },
+  {
+   "id": "house-2025-358",
+   "url": "https://clerk.house.gov/evs/2025/roll358.xml",
+   "sha256": "2858dad6026306923e95ecba70f19e3fabc5a190fe93dc4ed11973ed678e0d5a"
+  },
+  {
+   "id": "house-2025-356",
+   "url": "https://clerk.house.gov/evs/2025/roll356.xml",
+   "sha256": "6f319b7ba9101be2a732314893327d9b5609a8dd1081bcf995ea2a1dbc562263"
+  },
+  {
+   "id": "house-2025-354",
+   "url": "https://clerk.house.gov/evs/2025/roll354.xml",
+   "sha256": "cc559b6977c1b0ca9dded589a48c3178ab8b0ecbb5c75758c1916744c17aa5d7"
+  },
+  {
+   "id": "house-2025-353",
+   "url": "https://clerk.house.gov/evs/2025/roll353.xml",
+   "sha256": "d1d2d92a72c77d26b1b5ddf5735267756c5c7a2e3839405b685ee00d68ac1602"
+  },
+  {
+   "id": "house-2025-352",
+   "url": "https://clerk.house.gov/evs/2025/roll352.xml",
+   "sha256": "903c4996e10d4a5dfc092b270ea8a1ccd9ccfdc2cd34e2b445dca2ea037ab2b7"
+  },
+  {
    "id": "law-119-60",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1071.xml",
    "changes": "whenever something is added to the bill's history"
@@ -811,14 +2656,69 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-652",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00652.xml",
+   "sha256": "9f65bfa4e601113cee71e373eea10cc4c42467b6a9bf5db9a69e2b1c86e047fa"
+  },
+  {
+   "id": "senate-2025-650",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00650.xml",
+   "sha256": "75a6445101b6be7530b6d911349f03af9783f1ad88c92334620b1a9b68be1007"
+  },
+  {
    "id": "senate-2025-648",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00648.xml",
    "sha256": "af1fcd3aacbe0ff1070b1e19de8753851823b20db498bb8727387d020fb81856"
   },
   {
+   "id": "house-2025-351",
+   "url": "https://clerk.house.gov/evs/2025/roll351.xml",
+   "sha256": "f91d4bd2cee00084c6bf32c7575f89e7b30b311df279b3d08d64d537f8fc3b13"
+  },
+  {
+   "id": "house-2025-349",
+   "url": "https://clerk.house.gov/evs/2025/roll349.xml",
+   "sha256": "1d7fc358c23358c3cc1f1e02fb8344f5062e3d54a0ad5b2e0015663f129641f9"
+  },
+  {
+   "id": "house-2025-347",
+   "url": "https://clerk.house.gov/evs/2025/roll347.xml",
+   "sha256": "53504ecea78930019fb76a47027e5aba44ea1fc765fdb0930b2aac1ad12efe66"
+  },
+  {
+   "id": "house-2025-346",
+   "url": "https://clerk.house.gov/evs/2025/roll346.xml",
+   "sha256": "cfdde8fcfecc65a96643f90fa106bd9fc998685e1648974ec0dfc425850e6304"
+  },
+  {
+   "id": "house-2025-345",
+   "url": "https://clerk.house.gov/evs/2025/roll345.xml",
+   "sha256": "6804f6bdd1bc3b7d98fdfa666171b971f68459afd0bc94227bf79adb4c7f3b07"
+  },
+  {
+   "id": "house-2025-342",
+   "url": "https://clerk.house.gov/evs/2025/roll342.xml",
+   "sha256": "a6fd057c9e82a79bde29f4d7659e37b8a6d4fe732f37dbc97f3b87d0df5939a9"
+  },
+  {
+   "id": "house-2025-340",
+   "url": "https://clerk.house.gov/evs/2025/roll340.xml",
+   "sha256": "fb003195c96249b2ae3a96f07cffb62bfbc0a3e80781aeb8335dbfc4c921db38"
+  },
+  {
+   "id": "house-2025-336",
+   "url": "https://clerk.house.gov/evs/2025/roll336.xml",
+   "sha256": "933d3f0d830b807961f97ceff0687aedaeea5c3341f9a8822cb8a302784c47f3"
+  },
+  {
    "id": "house-2025-335",
    "url": "https://clerk.house.gov/evs/2025/roll335.xml",
    "sha256": "33fc7b1d5ffe9d4b3aa7ebf6ba9f9744dc64315f8f0635d0ad433066c8be5ee2"
+  },
+  {
+   "id": "house-2025-334",
+   "url": "https://clerk.house.gov/evs/2025/roll334.xml",
+   "sha256": "5d0392f537faa7c3b4e983ca497e7a6c87df2273787fe8ad34695ae20d9a6b3a"
   },
   {
    "id": "law-119-57",
@@ -844,6 +2744,61 @@
    "id": "law-119-53",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr452.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2025-644",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00644.xml",
+   "sha256": "1a4844c310dd4fcd20aa7894a9e759fcb4917f92cd82cce8f5787722a1c3a69c"
+  },
+  {
+   "id": "senate-2025-643",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00643.xml",
+   "sha256": "8ff72f149c48af5bcc2e6b769b60b7d5fa9ea3767c8f38669eb9d26ddb4a72a5"
+  },
+  {
+   "id": "house-2025-332",
+   "url": "https://clerk.house.gov/evs/2025/roll332.xml",
+   "sha256": "ba3fbbf9de9afeadea704a55d6ab03bb5600e8f48fb5dcf964c9d901e5a73ba0"
+  },
+  {
+   "id": "house-2025-330",
+   "url": "https://clerk.house.gov/evs/2025/roll330.xml",
+   "sha256": "2a788a9fb85493a9cffe3c9293dad61abb3aa40838f5c865f2b87b9e3531995d"
+  },
+  {
+   "id": "house-2025-328",
+   "url": "https://clerk.house.gov/evs/2025/roll328.xml",
+   "sha256": "357341c2ea2fb99e1f1f15f68fdbde9d79fada87a459a33664f6836c02180c7d"
+  },
+  {
+   "id": "house-2025-327",
+   "url": "https://clerk.house.gov/evs/2025/roll327.xml",
+   "sha256": "1ba9eb204071d7f135927ddaf2dac6e617b63887ef5eeaae71501c9923375fd5"
+  },
+  {
+   "id": "house-2025-326",
+   "url": "https://clerk.house.gov/evs/2025/roll326.xml",
+   "sha256": "309dcaa8867e066e0df308f40f6daa836126ea4f1b8967dc78810653ddcbcf24"
+  },
+  {
+   "id": "house-2025-325",
+   "url": "https://clerk.house.gov/evs/2025/roll325.xml",
+   "sha256": "9503a466d0c0fd8b83f1d064d6d1eff01cb61c83d68a156d3026295bd9d94a3c"
+  },
+  {
+   "id": "house-2025-324",
+   "url": "https://clerk.house.gov/evs/2025/roll324.xml",
+   "sha256": "0e65de1074a362f735d9828f1d128c9ded39353075318fc840a4354ad959d6e5"
+  },
+  {
+   "id": "house-2025-323",
+   "url": "https://clerk.house.gov/evs/2025/roll323.xml",
+   "sha256": "069582c00dce081c24963daf8220e8366586d5f9cdbbeab4686e294c1048307f"
+  },
+  {
+   "id": "house-2025-322",
+   "url": "https://clerk.house.gov/evs/2025/roll322.xml",
+   "sha256": "381e34c1aefd2bf4177c04c953d8534cd0c5f92633682cd9b471e50dfbfea7a6"
   },
   {
    "id": "law-119-52",
@@ -876,6 +2831,26 @@
    "sha256": "899d6da1204573bd6c924a898841ec0baa316642f6e459013a3543ddba501d08"
   },
   {
+   "id": "senate-2025-640",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00640.xml",
+   "sha256": "e74546791d79535f49b139f46f06637eff6b050cf0c4dbc58e429ec14425923f"
+  },
+  {
+   "id": "senate-2025-638",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00638.xml",
+   "sha256": "c9313314f5901086f0706d180311f8c2ad8010d541e406d8ec5fc76eddcd9950"
+  },
+  {
+   "id": "senate-2025-636",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00636.xml",
+   "sha256": "54f430796d8cef6837ddbf7de0fdf9302a8390831481adaeabb3727d1b6cca39"
+  },
+  {
+   "id": "house-2025-316",
+   "url": "https://clerk.house.gov/evs/2025/roll316.xml",
+   "sha256": "d0c65cda8de5a7b784ca07534f68245802bbc1e223339d06f77064522756f3eb"
+  },
+  {
    "id": "house-2025-315",
    "url": "https://clerk.house.gov/evs/2025/roll315.xml",
    "sha256": "cd23696e071c5f76210e70ee16e1329379e1fb38460470702a20d245a521891b"
@@ -886,9 +2861,54 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-634",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00634.xml",
+   "sha256": "e72286b456a71e6af80c3d80d5bb98ab0dea916676f0db81b414a1b2d10c7d69"
+  },
+  {
    "id": "senate-2025-632",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00632.xml",
    "sha256": "4a17db3e379f8831f74e02f72782f57e95348796671ac586fd44ba9b5ced3540"
+  },
+  {
+   "id": "house-2025-314",
+   "url": "https://clerk.house.gov/evs/2025/roll314.xml",
+   "sha256": "3dd7735599898799eddff653b16b0935af8b643d3c758f2fe4f8ccf067fe6915"
+  },
+  {
+   "id": "house-2025-313",
+   "url": "https://clerk.house.gov/evs/2025/roll313.xml",
+   "sha256": "7396a1bf3453674d2b52e04864ef046ddd26ddc0f4f9fe17d5cee75e6d5496c9"
+  },
+  {
+   "id": "senate-2025-629",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00629.xml",
+   "sha256": "5a4bf01afbd216de64fabe07ef4f6a9071be647cb24fdff6ebf1443fdb34afa5"
+  },
+  {
+   "id": "house-2025-312",
+   "url": "https://clerk.house.gov/evs/2025/roll312.xml",
+   "sha256": "8a2a409f60779c8d76593ffe7db5a14c3fedf20560f6bab1d9c293a384ae61da"
+  },
+  {
+   "id": "house-2025-311",
+   "url": "https://clerk.house.gov/evs/2025/roll311.xml",
+   "sha256": "db5721075d7eb6393df02b892245d602d714e1d1b77aaca398cca879a7b11926"
+  },
+  {
+   "id": "house-2025-310",
+   "url": "https://clerk.house.gov/evs/2025/roll310.xml",
+   "sha256": "75a540ad0e3f8b1651996086140254dc7ec817519f4febb9db1f3248d632c188"
+  },
+  {
+   "id": "senate-2025-627",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00627.xml",
+   "sha256": "3417dfb4b0e1708e88a0e295cbc8660a3ff7b4e8b1135397c6853f420f61c573"
+  },
+  {
+   "id": "senate-2025-625",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00625.xml",
+   "sha256": "9be000989c2aadbbb5cc31ccab3e73c664c09626e28165675bee3f5da5dbdc87"
   },
   {
    "id": "law-119-46",
@@ -899,6 +2919,16 @@
    "id": "law-119-45",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1512.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "house-2025-307",
+   "url": "https://clerk.house.gov/evs/2025/roll307.xml",
+   "sha256": "ebbb9dadebc3a71b7c3b36c0c27ebf29908e9585c09441da72591f9f08666a09"
+  },
+  {
+   "id": "house-2025-306",
+   "url": "https://clerk.house.gov/evs/2025/roll306.xml",
+   "sha256": "f68489344116096fabbf4aca10c509c9611bf59591fa7ed7b9de01a04b54fd75"
   },
   {
    "id": "law-119-44",
@@ -931,14 +2961,69 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "house-2025-305",
+   "url": "https://clerk.house.gov/evs/2025/roll305.xml",
+   "sha256": "ea50abfedb846bbea4437e6fe2b1321feb101a70f98e90e82a8ab42e7c414c9e"
+  },
+  {
    "id": "senate-2025-623",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00623.xml",
    "sha256": "90a6c2c985c2c27fd9287542fb70c743ad06bf6b6581e8ce7ba382ae7ee56719"
   },
   {
+   "id": "house-2025-304",
+   "url": "https://clerk.house.gov/evs/2025/roll304.xml",
+   "sha256": "205d32a2707e24fd4b2a686d48d20072df539d5e63fbee5d2092e704d7ac1f48"
+  },
+  {
+   "id": "house-2025-303",
+   "url": "https://clerk.house.gov/evs/2025/roll303.xml",
+   "sha256": "351d81d732f5a8e1b077c5f12705834a05d0b47b26d8d28f15c08efbd5e468d0"
+  },
+  {
+   "id": "senate-2025-622",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00622.xml",
+   "sha256": "79669bfbb579f92564b5077096f1a410414ed58a06003a118ce6fd79bcaf973a"
+  },
+  {
+   "id": "senate-2025-620",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00620.xml",
+   "sha256": "45da75dd1f749a64f130ad4a16c1f0939643c9a829ed0119d04473dc62dfb8c6"
+  },
+  {
+   "id": "house-2025-302",
+   "url": "https://clerk.house.gov/evs/2025/roll302.xml",
+   "sha256": "699985eb401a708cc4b3b35752345abba2496103c93fe9026f30be03a3f973e8"
+  },
+  {
+   "id": "house-2025-301",
+   "url": "https://clerk.house.gov/evs/2025/roll301.xml",
+   "sha256": "347477a6777275fdc2086c16afe509849d49ce6a4034e6117e56ee051a5269cc"
+  },
+  {
+   "id": "house-2025-300",
+   "url": "https://clerk.house.gov/evs/2025/roll300.xml",
+   "sha256": "196b2400bb47c1516e2aff4caee6b3fa4c91f421cc57608822e59401f2af4b77"
+  },
+  {
+   "id": "house-2025-299",
+   "url": "https://clerk.house.gov/evs/2025/roll299.xml",
+   "sha256": "1d2f685b06de6af58b7b9aef7c07c1b4f78ffc368eb9a9a939adf077e0e7445a"
+  },
+  {
+   "id": "house-2025-298",
+   "url": "https://clerk.house.gov/evs/2025/roll298.xml",
+   "sha256": "4d9f6b087f1834857108167183f9f5e914e8f6a4ea6770227b41bb324ddec3e2"
+  },
+  {
    "id": "law-119-38",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4405.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "house-2025-297",
+   "url": "https://clerk.house.gov/evs/2025/roll297.xml",
+   "sha256": "b5cc5532ffb33127f794585a390b3b1a07d274ac6c6dcfce0c5c7b25c7bf46a4"
   },
   {
    "id": "house-2025-296",
@@ -956,9 +3041,24 @@
    "sha256": "f015bc588c1e16039af5efdd291fb4da27b19993f277319e4c4e69994030ca19"
   },
   {
+   "id": "house-2025-292",
+   "url": "https://clerk.house.gov/evs/2025/roll292.xml",
+   "sha256": "cd1b7347600810d6987b46f1c025adceebb234a2ad53ceb58987d7c9b4c311bf"
+  },
+  {
    "id": "house-2025-289",
    "url": "https://clerk.house.gov/evs/2025/roll289.xml",
    "sha256": "7d330596d2bfe26470bc500b75a249603e7147244b4dd7cf71f274b33f94a585"
+  },
+  {
+   "id": "house-2025-287",
+   "url": "https://clerk.house.gov/evs/2025/roll287.xml",
+   "sha256": "4c8b0d326ac0b319250f9a1748661ae7527d0a18e42118a18f5f2d076d493eec"
+  },
+  {
+   "id": "house-2025-286",
+   "url": "https://clerk.house.gov/evs/2025/roll286.xml",
+   "sha256": "b79e18e80fbd180711982053e18437c85c116088e0de8d99cfea6b46a1233dac"
   },
   {
    "id": "house-2025-285",
@@ -976,9 +3076,154 @@
    "sha256": "ab81bac6e53d98c8cc170882c53231ee2cc9fd0a4b4addbbdd264879d17e0129"
   },
   {
+   "id": "senate-2025-614",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00614.xml",
+   "sha256": "1bd6290a0bb979f5f770c6ee12cf6be0bc1bcd2e7fc35045f6c8022c0053acc4"
+  },
+  {
+   "id": "senate-2025-609",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00609.xml",
+   "sha256": "5c042d803257d576d292f725740a60014a6fc99bbb1b7062da8be58e6194f57c"
+  },
+  {
+   "id": "senate-2025-608",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00608.xml",
+   "sha256": "5625377f7edfb2e7ed9b99fb560ef4309a29358cd431daa0353094223cbb86e5"
+  },
+  {
+   "id": "senate-2025-607",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00607.xml",
+   "sha256": "1d059511e0d27d267e01faa9bdb390a37aa989d4ce7cbaacdc442bdc2bb3bc35"
+  },
+  {
+   "id": "senate-2025-605",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00605.xml",
+   "sha256": "1df3f3f7dc2cbdd3de1088e24f1d8e1a10854cfc9b654e612d3bfa688d7d1200"
+  },
+  {
+   "id": "senate-2025-604",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00604.xml",
+   "sha256": "4b3f74f0af0763c353bd64e084495cb5a75e4b71cf1490e75e400785cf5682bf"
+  },
+  {
+   "id": "senate-2025-600",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00600.xml",
+   "sha256": "443e963bb198d3cd21a90ab45c5a9094b3b32122b9c96a1b427357fc22a29255"
+  },
+  {
    "id": "senate-2025-599",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00599.xml",
    "sha256": "f08b6da4ad532c44d322c23776893acfe77898ecb1d9e855f0f1c1fbffb81318"
+  },
+  {
+   "id": "senate-2025-598",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00598.xml",
+   "sha256": "215026d89edd53edcd8de6472751cfe3754bd933dd2521603081d8b5062e86a0"
+  },
+  {
+   "id": "senate-2025-597",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00597.xml",
+   "sha256": "20dbdbaf70e9fe7daf36d1617bbf7a25aa5abf0c2f80a41d830e8ff1fdeccb55"
+  },
+  {
+   "id": "senate-2025-596",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00596.xml",
+   "sha256": "e37f79b63c486d861493862aee771fbfc4ff460e144543d6022885bce26492f8"
+  },
+  {
+   "id": "senate-2025-594",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00594.xml",
+   "sha256": "22e3d3930e6cc00e37dc9d37f2b6eb5c6f769b7d23b6b008ef0fa6ccaf6da0b2"
+  },
+  {
+   "id": "senate-2025-592",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00592.xml",
+   "sha256": "e565245a966e530bacb495af8c50930734bbdcc8e2006470a1cc1bb650a24f40"
+  },
+  {
+   "id": "senate-2025-589",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00589.xml",
+   "sha256": "0d3b8a2d637f5af54a4a0e660481b23e0d2a04766e1d50a1da26a88a944f1f38"
+  },
+  {
+   "id": "senate-2025-588",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00588.xml",
+   "sha256": "bea3387ad9ee0799ac64109f2552607cf490c06e693e56298075df288fca3966"
+  },
+  {
+   "id": "senate-2025-586",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00586.xml",
+   "sha256": "6adb1492053dc67288ad81c4761e416c824dca00a4e61543bd837ed84797ac0c"
+  },
+  {
+   "id": "senate-2025-584",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00584.xml",
+   "sha256": "9d487ebdb72da46b5cd476fd7463107eec775d2e57618166a4e7cbd950d3e782"
+  },
+  {
+   "id": "senate-2025-580",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00580.xml",
+   "sha256": "cec9a53bd7b43f0421c38ceb54b58b34461d4429da358b51aacffef2d9692043"
+  },
+  {
+   "id": "senate-2025-577",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00577.xml",
+   "sha256": "3fa3f30c1f3b08c793b09476e7ee88b8730492dcd96c5f3e09b96057099d9091"
+  },
+  {
+   "id": "senate-2025-575",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00575.xml",
+   "sha256": "c231904497af106d2b39328d1a7f930160b06f1cf479b32cc16be3f3cf9485a1"
+  },
+  {
+   "id": "senate-2025-570",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00570.xml",
+   "sha256": "abf2ebf8da845213e464d9eec4d258b90394efd90d5c66d915f41cc48da7ae7a"
+  },
+  {
+   "id": "senate-2025-569",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00569.xml",
+   "sha256": "7c81c1baf296e0c5328538720ae8bfe36f2788577e48757bc40f2ced0db27913"
+  },
+  {
+   "id": "senate-2025-568",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00568.xml",
+   "sha256": "44c01efce2f048c0d603916f3a34fcb944c1048dfae349ec9b59049b94078344"
+  },
+  {
+   "id": "senate-2025-567",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00567.xml",
+   "sha256": "dba219cb7da4e4c1bc1da6c98c31c0ff90e12eb55d4f647da7bec3f8c1ea8aeb"
+  },
+  {
+   "id": "senate-2025-566",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00566.xml",
+   "sha256": "14af3e0ad569d1e523a2b2f3a82b8e3fb5de58f97eb8c660802cbe3e1a366a90"
+  },
+  {
+   "id": "senate-2025-565",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00565.xml",
+   "sha256": "5cc9f57d4f3634d39ec42a56c7f0c90f954f19853457491a3b743a3836efc20e"
+  },
+  {
+   "id": "senate-2025-564",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00564.xml",
+   "sha256": "8a34b6bf431a6fc69331cbc93f20a03e53b710f538243cc694160ac17c2322e7"
+  },
+  {
+   "id": "senate-2025-563",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00563.xml",
+   "sha256": "97c07092b70c77523972bb7942c319e04ca5a5afd1ef3d3eafd49f7ce2a8f61e"
+  },
+  {
+   "id": "senate-2025-562",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00562.xml",
+   "sha256": "e4ad1d3ab80c359753080833aeda0be99aecdc4c54968907e683da045c92cc4a"
+  },
+  {
+   "id": "senate-2025-561",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00561.xml",
+   "sha256": "5c7f50dfd68809849677c416962c37f7b774bf04818629bb69bc079e2e3b9be9"
   },
   {
    "id": "senate-2025-560",
@@ -991,14 +3236,274 @@
    "sha256": "963114935bc2fc6738f2be0ce4b27a830b7bdb8771ac74babcdad213bb6c76ee"
   },
   {
+   "id": "senate-2025-555",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00555.xml",
+   "sha256": "68dc3ade3a439ce7a46f0570713261a0be698bd90824857a431d5157a57ed04f"
+  },
+  {
+   "id": "senate-2025-554",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00554.xml",
+   "sha256": "f1ac8430c62ffaf7e31df10711f2864ff4401afe00d7c9903b6ca8ea4b655e56"
+  },
+  {
    "id": "senate-2025-549",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00549.xml",
    "sha256": "d2bd7913b0d764e25635407a75d8392ce2c57af8de0adca35d84ea5ad729c527"
   },
   {
+   "id": "senate-2025-547",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00547.xml",
+   "sha256": "8b4496ef4edaba2581bf7d904f400dde0542b9427ed0ac9d6fd8d34b88395ae7"
+  },
+  {
+   "id": "senate-2025-539",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00539.xml",
+   "sha256": "a006456175159e30948edba4d5c42b1d63ac6eec92be2e53f0e451320dab6f09"
+  },
+  {
+   "id": "senate-2025-535",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00535.xml",
+   "sha256": "edf0679edeaa9f7d58ebb1df16045460168ccc56b424c68bda4cf8c193e13914"
+  },
+  {
+   "id": "senate-2025-534",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00534.xml",
+   "sha256": "d8d776715ba10f72945c5c7fc2fbc5bcdfacf982c3bb045e45973586daab7db4"
+  },
+  {
+   "id": "senate-2025-533",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00533.xml",
+   "sha256": "5fbd7c4c92729ec31cc4c77dd2751a096e786bdd9c2691d5ab1516ceea927dc9"
+  },
+  {
+   "id": "senate-2025-532",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00532.xml",
+   "sha256": "ee611c41ed4795b555f4366a82c4c1cceef8e5dc3265bbff0d0d4090e60708c7"
+  },
+  {
+   "id": "senate-2025-530",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00530.xml",
+   "sha256": "f0825e2724ebffba7b56bb894110250706f890f006ee01f9dc6a13a2b0b9266f"
+  },
+  {
+   "id": "senate-2025-528",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00528.xml",
+   "sha256": "af76a25dbedfee666ae028a56a149a4463ee8bc1ff498e588706693524e0e91b"
+  },
+  {
+   "id": "senate-2025-527",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00527.xml",
+   "sha256": "a112b7adc7f38cc1789d28b07a68c0d88b29564c7b3fda455a432b5ff40a5970"
+  },
+  {
+   "id": "house-2025-282",
+   "url": "https://clerk.house.gov/evs/2025/roll282.xml",
+   "sha256": "a38648831069822f8cb96346d2115659676139e245abee4ba52a3a44299651b8"
+  },
+  {
    "id": "house-2025-281",
    "url": "https://clerk.house.gov/evs/2025/roll281.xml",
    "sha256": "e1c31c1e4f8352accdeadf83e4da06eec354a813bbf56501531f17750417e092"
+  },
+  {
+   "id": "senate-2025-526",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00526.xml",
+   "sha256": "99b1e4de3b8c787b110154da593bbbfeb246d4f40b0567f5ccf619db42c18889"
+  },
+  {
+   "id": "house-2025-279",
+   "url": "https://clerk.house.gov/evs/2025/roll279.xml",
+   "sha256": "c4be4a8fc1950c5fc7b6e3376d39304b673c4b71e5a3854aef3b95c199ae38da"
+  },
+  {
+   "id": "house-2025-278",
+   "url": "https://clerk.house.gov/evs/2025/roll278.xml",
+   "sha256": "6f8a4bb2b5b36b0e1d6d5aafd23f86b768c0f61a03e03fbf1d30b0f6dcc8020c"
+  },
+  {
+   "id": "house-2025-277",
+   "url": "https://clerk.house.gov/evs/2025/roll277.xml",
+   "sha256": "390a32732f87e428963d92f53ef0bd1d12834d2c95484f0a26370a9d10ebabfe"
+  },
+  {
+   "id": "house-2025-276",
+   "url": "https://clerk.house.gov/evs/2025/roll276.xml",
+   "sha256": "fdc9d1cddf0aeefb0764a4af3808c6525cd76d168f3c48cea99a685f3d8488d8"
+  },
+  {
+   "id": "house-2025-275",
+   "url": "https://clerk.house.gov/evs/2025/roll275.xml",
+   "sha256": "34b710637af9a0dfaf8118790dde0ba50f2b0661660398eb5c04aed81748ff98"
+  },
+  {
+   "id": "house-2025-274",
+   "url": "https://clerk.house.gov/evs/2025/roll274.xml",
+   "sha256": "6d50a4540e1f8cac60bc38789cbac7d584516e67cc393a5b52fef4ab3efb8463"
+  },
+  {
+   "id": "senate-2025-521",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00521.xml",
+   "sha256": "5192e1fbc7d930949f02914eaea47a08a50effedbd3e0033810e2c7decef899a"
+  },
+  {
+   "id": "senate-2025-520",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00520.xml",
+   "sha256": "71ab1f12988f4288e7a3f69499a4fe99404b08cb6b65a58e50fab0715649bce3"
+  },
+  {
+   "id": "house-2025-271",
+   "url": "https://clerk.house.gov/evs/2025/roll271.xml",
+   "sha256": "bfa8ec65e40d70b2e5fc0ffb4ac1a4c5a56571f9692c055cb92e08de52991739"
+  },
+  {
+   "id": "house-2025-270",
+   "url": "https://clerk.house.gov/evs/2025/roll270.xml",
+   "sha256": "7e8747e1c87db65e17972d5957f981664a8d4984d1f6dc1e0c80a9e7071f1199"
+  },
+  {
+   "id": "house-2025-269",
+   "url": "https://clerk.house.gov/evs/2025/roll269.xml",
+   "sha256": "609dab2af082fa5a479dbb848a8ff478a11fadd59a4dfec736cc995df9e7bf2b"
+  },
+  {
+   "id": "senate-2025-519",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00519.xml",
+   "sha256": "eb3ae6d7734393ca5c551d18a82a2f6d698812a5c5e0f4e95eb8a87c017417a7"
+  },
+  {
+   "id": "house-2025-266",
+   "url": "https://clerk.house.gov/evs/2025/roll266.xml",
+   "sha256": "79dc9a90e82fdfc33022854fe93612c8a6a14eed137bcd27913d0317dde8b78b"
+  },
+  {
+   "id": "house-2025-264",
+   "url": "https://clerk.house.gov/evs/2025/roll264.xml",
+   "sha256": "372de4478197f17a02754dd97bebb14e11072587d80aea6834432aa746a49939"
+  },
+  {
+   "id": "senate-2025-512",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00512.xml",
+   "sha256": "2d9e2db6516809b04c397117a39dee4274f3c034ce5423b9e6a3f435f72da78e"
+  },
+  {
+   "id": "house-2025-262",
+   "url": "https://clerk.house.gov/evs/2025/roll262.xml",
+   "sha256": "7b68e677609922a00303c709551afa1477a5baf747b156382c4bae230585bb43"
+  },
+  {
+   "id": "house-2025-260",
+   "url": "https://clerk.house.gov/evs/2025/roll260.xml",
+   "sha256": "7d8d2aedaec801cda515b6fe5dd8cf50838dd01aced510b3515d5fd857b764b2"
+  },
+  {
+   "id": "house-2025-259",
+   "url": "https://clerk.house.gov/evs/2025/roll259.xml",
+   "sha256": "155d8ffe1a36c834abbcaa29b1c190e7793e3c5e1c760429412c68d705017b32"
+  },
+  {
+   "id": "house-2025-258",
+   "url": "https://clerk.house.gov/evs/2025/roll258.xml",
+   "sha256": "4ecdc93dccb1467181b639e5fe38bd7cf0148e5164d997ad445413e68db30a2d"
+  },
+  {
+   "id": "house-2025-257",
+   "url": "https://clerk.house.gov/evs/2025/roll257.xml",
+   "sha256": "60163c3dc5705d5f6476623d2d6611916628735f1008886edce140fc42623177"
+  },
+  {
+   "id": "house-2025-256",
+   "url": "https://clerk.house.gov/evs/2025/roll256.xml",
+   "sha256": "0492689dd8cc34e69c0f63b544deda9d8de6803cb999d26326b33d0af2a4a401"
+  },
+  {
+   "id": "house-2025-255",
+   "url": "https://clerk.house.gov/evs/2025/roll255.xml",
+   "sha256": "0276e0323febabe48793605adea0dcc3b5a977c61eb450cfcbea4d1321fac8e6"
+  },
+  {
+   "id": "house-2025-254",
+   "url": "https://clerk.house.gov/evs/2025/roll254.xml",
+   "sha256": "2d169646b43d5f8272476233cd7974c8ba6f93c69a167e74705b15c7db10ea88"
+  },
+  {
+   "id": "house-2025-253",
+   "url": "https://clerk.house.gov/evs/2025/roll253.xml",
+   "sha256": "d07742b24d7823f626a35d6ed6ffe3d516ab03ef0fadba5d44750696eb24a5d7"
+  },
+  {
+   "id": "house-2025-252",
+   "url": "https://clerk.house.gov/evs/2025/roll252.xml",
+   "sha256": "3e451a50ccbd6d129f4cc1ff4aea7e172ade99c058d97ef4f2c371cf3a896a00"
+  },
+  {
+   "id": "house-2025-251",
+   "url": "https://clerk.house.gov/evs/2025/roll251.xml",
+   "sha256": "b2ef0820c9d19054c512798571e6c5feaded794900149d401f4f4937808c8778"
+  },
+  {
+   "id": "house-2025-250",
+   "url": "https://clerk.house.gov/evs/2025/roll250.xml",
+   "sha256": "777675f606f144aecae0b6ed0818f94396ba53cda0a944ce15ac62eaff60b4b4"
+  },
+  {
+   "id": "house-2025-249",
+   "url": "https://clerk.house.gov/evs/2025/roll249.xml",
+   "sha256": "8b1dc22d539ac6855a7689805e2e31b050b1e713e30942e9db294ab56b9c5d3c"
+  },
+  {
+   "id": "house-2025-248",
+   "url": "https://clerk.house.gov/evs/2025/roll248.xml",
+   "sha256": "cf3f76a265f49a3b282615e6c45cc4b9f62d72fdf04af56654d15770720ed1a7"
+  },
+  {
+   "id": "house-2025-247",
+   "url": "https://clerk.house.gov/evs/2025/roll247.xml",
+   "sha256": "eb53778afe5b69fd614660ffa133fffda1cd4056350844edbb6e8c93817a9771"
+  },
+  {
+   "id": "house-2025-246",
+   "url": "https://clerk.house.gov/evs/2025/roll246.xml",
+   "sha256": "eebb23d7e7fb64e0a93bcca48fc190a6fd23e31f75348b653584b16743f97470"
+  },
+  {
+   "id": "house-2025-245",
+   "url": "https://clerk.house.gov/evs/2025/roll245.xml",
+   "sha256": "615f0a0171a65d7d9d935544764ab3792e41e0f96a033b9535f54a4b468dba8d"
+  },
+  {
+   "id": "house-2025-244",
+   "url": "https://clerk.house.gov/evs/2025/roll244.xml",
+   "sha256": "18dab38cdab3e80aad5d31b908401ed492eae649569f237af02ca7d5b4a27b55"
+  },
+  {
+   "id": "senate-2025-509",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00509.xml",
+   "sha256": "779fa988c56398c4b32d81222a10210a49143e704f9411314736e2ced08af3fd"
+  },
+  {
+   "id": "senate-2025-507",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00507.xml",
+   "sha256": "cbddcfb1d05fa9c3c7e04e3f56366272604b1053130231bab4a5e2761396d882"
+  },
+  {
+   "id": "senate-2025-505",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00505.xml",
+   "sha256": "57b2915500156ed99ba4720ebad4d050d0f67b66914a4209b52eea4fde00dbb0"
+  },
+  {
+   "id": "senate-2025-504",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00504.xml",
+   "sha256": "4c5f196d7675c2d72311006afa5ef23597f4fa28da8b12869c4d34bfeaafc4ef"
+  },
+  {
+   "id": "house-2025-241",
+   "url": "https://clerk.house.gov/evs/2025/roll241.xml",
+   "sha256": "12dc34b46591fd1d896edcf1030728b0c8ab72c4ea810aef116895a6b33d558e"
+  },
+  {
+   "id": "house-2025-240",
+   "url": "https://clerk.house.gov/evs/2025/roll240.xml",
+   "sha256": "5fada037bf1c3cf226c2daa889b255c40343f71348beee656fe86a00145e50e0"
   },
   {
    "id": "law-119-36",
@@ -1009,6 +3514,66 @@
    "id": "law-119-35",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2170.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "house-2025-239",
+   "url": "https://clerk.house.gov/evs/2025/roll239.xml",
+   "sha256": "2a4178e6a50b8d22d953882410214c3865a79bbc1aa259162ca6280afcbee49e"
+  },
+  {
+   "id": "house-2025-237",
+   "url": "https://clerk.house.gov/evs/2025/roll237.xml",
+   "sha256": "bc1a892cd2c4a78067dc58bdd2fdd51b46c34a3e993224d3e04c8774c238472d"
+  },
+  {
+   "id": "house-2025-236",
+   "url": "https://clerk.house.gov/evs/2025/roll236.xml",
+   "sha256": "463919daff545bd170929331665124c2747fe2e7c60a35cf510d7d6e5648ffc6"
+  },
+  {
+   "id": "house-2025-235",
+   "url": "https://clerk.house.gov/evs/2025/roll235.xml",
+   "sha256": "b2af4ac90407ffa311d320605ae7ce8dea371e7e71ebaee435117b43c423e009"
+  },
+  {
+   "id": "house-2025-234",
+   "url": "https://clerk.house.gov/evs/2025/roll234.xml",
+   "sha256": "3d20197eaae5643474d3cf6be15124dd68ecf9cfe12d305e5ef9cc4d6db1eb8b"
+  },
+  {
+   "id": "house-2025-233",
+   "url": "https://clerk.house.gov/evs/2025/roll233.xml",
+   "sha256": "ff051ff2073f016c036980ffd1a5920a01e0d470b8bb860323e55c51bab37d05"
+  },
+  {
+   "id": "house-2025-232",
+   "url": "https://clerk.house.gov/evs/2025/roll232.xml",
+   "sha256": "45d4c1f52065652e18501c1d0fe6b218c69d16d0031bf9687f55faf12c0e4812"
+  },
+  {
+   "id": "house-2025-231",
+   "url": "https://clerk.house.gov/evs/2025/roll231.xml",
+   "sha256": "2a577aec75d5d13eb15ca08385df812306b620ef433cd84e3f4c4f31b5d32825"
+  },
+  {
+   "id": "house-2025-230",
+   "url": "https://clerk.house.gov/evs/2025/roll230.xml",
+   "sha256": "9cfc9611fd7c8833c82e2ddedc80b649416a4fa5840855a2d2c15437933b435b"
+  },
+  {
+   "id": "house-2025-229",
+   "url": "https://clerk.house.gov/evs/2025/roll229.xml",
+   "sha256": "6e30082e92e34cdb745fcf0e6bb1f7f6c7328db5ecba4fe47a22a8be3d73543a"
+  },
+  {
+   "id": "house-2025-228",
+   "url": "https://clerk.house.gov/evs/2025/roll228.xml",
+   "sha256": "0d0986c9f62f47cdecd6bd2ca84efed06403281fdb434686a79545fd886842a4"
+  },
+  {
+   "id": "house-2025-227",
+   "url": "https://clerk.house.gov/evs/2025/roll227.xml",
+   "sha256": "a6fcf9d68ed99df34775ac61876482865055d2429f9de2b44b83c9580e56683f"
   },
   {
    "id": "house-2025-226",
@@ -1026,6 +3591,21 @@
    "sha256": "ca81b6c1537e42cdd499b12534049afb3cc1fa1304d486110dd1770e607ef0e5"
   },
   {
+   "id": "house-2025-223",
+   "url": "https://clerk.house.gov/evs/2025/roll223.xml",
+   "sha256": "a0ac57faedf31085159635606ed0bfff2e3566d4dc47e636a50f330c5ac38b77"
+  },
+  {
+   "id": "house-2025-220",
+   "url": "https://clerk.house.gov/evs/2025/roll220.xml",
+   "sha256": "05317f8a96f5bccc586eb9a77e10fb56fea8abb9e432595f26df1008315f2666"
+  },
+  {
+   "id": "house-2025-219",
+   "url": "https://clerk.house.gov/evs/2025/roll219.xml",
+   "sha256": "446bd606936f90d9c9b2506bd57a4de2c6124a21515429007f0367db60837d3a"
+  },
+  {
    "id": "law-119-34",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1316.xml",
    "changes": "whenever something is added to the bill's history"
@@ -1041,9 +3621,209 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-499",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00499.xml",
+   "sha256": "acfddf4ad8c53486100eb78405539fe8c4b9566096ef7dc14c460a6697c74d11"
+  },
+  {
+   "id": "senate-2025-498",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00498.xml",
+   "sha256": "75e159205a40447a3e5df1427bb00c79e3185f3f0b7820f02c2aa2d951298852"
+  },
+  {
+   "id": "senate-2025-497",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00497.xml",
+   "sha256": "4c667002808eb9f641df374ee6f228e14576900c273c33eeb9d1d65355bb8382"
+  },
+  {
+   "id": "senate-2025-496",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00496.xml",
+   "sha256": "3447318bdcab089818093fb3f83affae274b61a7f69ed0f689f5cc1de79cc44a"
+  },
+  {
+   "id": "senate-2025-495",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00495.xml",
+   "sha256": "230b39004fea705dbd3b6814df83ccf2cf17c5adb7735ecdbcc783146373fae6"
+  },
+  {
+   "id": "senate-2025-494",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00494.xml",
+   "sha256": "c8c39ab983ae5417f4f5a2865b46c383d49b3d51e24b70afd794b51739d352a9"
+  },
+  {
+   "id": "senate-2025-492",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00492.xml",
+   "sha256": "504f851ce2c3b78704f83013b7e74436c8ddfa748221512dc46e6b85db04f060"
+  },
+  {
+   "id": "senate-2025-490",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00490.xml",
+   "sha256": "50768cb84099184738eae4c653ce871b02d454b635baffb87823b4f260b53a86"
+  },
+  {
+   "id": "senate-2025-488",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00488.xml",
+   "sha256": "0b5eb33055da3edcaa92c0c52133f7b7b6fc2091900c09082971ba1ad32b64e0"
+  },
+  {
+   "id": "senate-2025-486",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00486.xml",
+   "sha256": "a195f53fca43e51343587e4da620ff99d19afd298ad1fc9d280e67d582be94cc"
+  },
+  {
+   "id": "senate-2025-484",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00484.xml",
+   "sha256": "434d9239426bdeb38bcc536983bff97c8ad39f40623c9460acaefd0872cd6efd"
+  },
+  {
+   "id": "senate-2025-483",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00483.xml",
+   "sha256": "442c596f683b71a20e3efb46ffc41ca5d15aa38b5aa1374a73f1898b7c324701"
+  },
+  {
+   "id": "senate-2025-482",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00482.xml",
+   "sha256": "4fed645a338ac90c144a608c9e719df631fd34fcd85ef075149c9764ba256612"
+  },
+  {
+   "id": "senate-2025-480",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00480.xml",
+   "sha256": "eb2b6356a221df2f8b1dd5ec3e0f573b463750321122c6e62d9974e608dab45b"
+  },
+  {
+   "id": "senate-2025-478",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00478.xml",
+   "sha256": "054bc604195fcb6df3f0e1b66612d24cad0244054844f2ad25a038f5eff86162"
+  },
+  {
+   "id": "senate-2025-477",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00477.xml",
+   "sha256": "bf0c507abef20310e9e8a1c5db569a2fa396573e43c79480b4981f81d0969174"
+  },
+  {
+   "id": "senate-2025-476",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00476.xml",
+   "sha256": "b983afa9ec070fcf8bb7e15b5870ba4ee28b55c4a4f69c2d9a55326b71767ada"
+  },
+  {
+   "id": "senate-2025-475",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00475.xml",
+   "sha256": "99a2196c0b8f3a433a25eed7efde5a2be5f9dbb9ec58538c4781a669a3d4a933"
+  },
+  {
+   "id": "senate-2025-474",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00474.xml",
+   "sha256": "69bc84915f81b5a1f6e44ab50a3a14cae19f5a83a8e900a98ade4b951c96ca7c"
+  },
+  {
+   "id": "senate-2025-473",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00473.xml",
+   "sha256": "3b591e911cb9dfac26b39d285a62d0db349ff76c9f004e66e596d167a089d54e"
+  },
+  {
+   "id": "senate-2025-472",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00472.xml",
+   "sha256": "7f2538710ce1acf8a58e869a905ce4fca8a2d36d0bdcf72d4547a27148811386"
+  },
+  {
+   "id": "senate-2025-470",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00470.xml",
+   "sha256": "e1840fc0ab61eb0c5038c28405093b7f3814020d19f1bc5c8f6d5bf602e2b39f"
+  },
+  {
+   "id": "senate-2025-469",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00469.xml",
+   "sha256": "e16067933c7243287e503e3f4240e54eda278877ca480224c8758d8dc2ae3b1c"
+  },
+  {
+   "id": "senate-2025-464",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00464.xml",
+   "sha256": "c5b4852345691e460cce8d7300c50faccf9234f3b16382948435779f21e66211"
+  },
+  {
+   "id": "senate-2025-463",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00463.xml",
+   "sha256": "3e4b50d47c773fdb18624e5a7f5457197cfd0231e7475a96b2594a555ac9da8d"
+  },
+  {
+   "id": "senate-2025-461",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00461.xml",
+   "sha256": "61ff129c4c20fb482a274ff67c8ad7e6d1d337a28e97d32d22d803fe4ddd9cc7"
+  },
+  {
+   "id": "senate-2025-460",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00460.xml",
+   "sha256": "a6bdb82218c60627bffb84f27086ec51c1d962faa4a72886580b4f64746f06ff"
+  },
+  {
+   "id": "senate-2025-459",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00459.xml",
+   "sha256": "4a2ac3a0016fe23bc0525ebf128a2f3cd0822cd71bd28adf96336f8323528542"
+  },
+  {
+   "id": "senate-2025-455",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00455.xml",
+   "sha256": "45787df32c9c72555e71414615251f8b39cca8dc58e40606255c1d4d94447ab3"
+  },
+  {
+   "id": "senate-2025-454",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00454.xml",
+   "sha256": "efc7f93b53ae701a47f6a78762a965540c826441a820179de99707036463f7f6"
+  },
+  {
+   "id": "senate-2025-452",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00452.xml",
+   "sha256": "1ed07f7b2dca30811a916344d1b57ba67dc924bd9a6f8569666845c1dd2f371e"
+  },
+  {
+   "id": "senate-2025-450",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00450.xml",
+   "sha256": "25bfc5b8191cb414eed717d8b6a027e9517eaec5a952ed03ce50746eef29d2b7"
+  },
+  {
    "id": "law-119-31",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1815.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2025-448",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00448.xml",
+   "sha256": "b763c73923ea4ca94fac32123412608a5833944f2867278bfbb45a0e6a95cc60"
+  },
+  {
+   "id": "senate-2025-447",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00447.xml",
+   "sha256": "3b6b957cecef48dc5c4aa4d11b44f71cf6c1d38e1a0bbc5ae9a20e8d888d2996"
+  },
+  {
+   "id": "senate-2025-445",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00445.xml",
+   "sha256": "a90cc3834014d58eb9a3549b66f8dfdb56cf13d83ed6457c4209c2bc3645ef9d"
+  },
+  {
+   "id": "senate-2025-443",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00443.xml",
+   "sha256": "3f8168feb28050b17b9a45bcca00d550a41454f9538ad31ea74eb978ac39fad7"
+  },
+  {
+   "id": "senate-2025-441",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00441.xml",
+   "sha256": "7e46ecf65b02453896258ff1aab31f4586b573c37465d454b5f698630c695d25"
+  },
+  {
+   "id": "senate-2025-439",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00439.xml",
+   "sha256": "75ca5dcf8bfb1a5dc27ecd2c9c3b1ec3d8c4e64074485612bc054ff5b2e9428c"
+  },
+  {
+   "id": "senate-2025-436",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00436.xml",
+   "sha256": "2e0b11e99a058ac361d518d85f9d74bee78c6118ce9e5683874550b6589cb48f"
+  },
+  {
+   "id": "senate-2025-434",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00434.xml",
+   "sha256": "ed5731718ef715aa2cb364e9ce5735ed785ec2c885dcfbcc18dc230a13157b61"
   },
   {
    "id": "law-119-30",
@@ -1061,6 +3841,126 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-432",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00432.xml",
+   "sha256": "f1dfabf39173a5bbf43c96115e8630d1a93dc90d0af223026e8b0a0436b2298f"
+  },
+  {
+   "id": "senate-2025-430",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00430.xml",
+   "sha256": "25955f7beb1f672f3fb063ef911c43aaace3e8f016837d629eaf3f1cdd9fb4d3"
+  },
+  {
+   "id": "senate-2025-427",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00427.xml",
+   "sha256": "2198babb368cb4309b0242cd20142734dce8f262406f557fa5915c584a89cb33"
+  },
+  {
+   "id": "senate-2025-426",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00426.xml",
+   "sha256": "1af90f1115140235098ea2a68e41ae190f2f8460448091062a6cb1d72b597db3"
+  },
+  {
+   "id": "house-2025-218",
+   "url": "https://clerk.house.gov/evs/2025/roll218.xml",
+   "sha256": "add90352023106f3a19efe5ccc92acefdf52b1eaa25c5320b6ff4cbcaece5fa2"
+  },
+  {
+   "id": "house-2025-217",
+   "url": "https://clerk.house.gov/evs/2025/roll217.xml",
+   "sha256": "58f4fa2055822a4f7be22491673bb8789450087d7568d8b2ee26a11b706a60ea"
+  },
+  {
+   "id": "senate-2025-425",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00425.xml",
+   "sha256": "d4b50c4a9501d978368054f198125a567e3fa305d26b17aae5c6d856dcd93558"
+  },
+  {
+   "id": "senate-2025-424",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00424.xml",
+   "sha256": "8b6519ba2dbe22e67fcb1b0247d04ffde339a8430808ec811cf0ad3167ae10ce"
+  },
+  {
+   "id": "senate-2025-421",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00421.xml",
+   "sha256": "2a8fa9e6b96cdf2e4ab89d031f70c3112bd9c9679b8ce98d588783f99a519c5d"
+  },
+  {
+   "id": "senate-2025-420",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00420.xml",
+   "sha256": "c97d8f12cb69388d76ebc9520f7396c290648ca178db5444e51eb3de65acd962"
+  },
+  {
+   "id": "senate-2025-419",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00419.xml",
+   "sha256": "b0c70ed56ae783281d12e9fb1d8a60b76d8d74711926701d8beebbf64144bd60"
+  },
+  {
+   "id": "house-2025-216",
+   "url": "https://clerk.house.gov/evs/2025/roll216.xml",
+   "sha256": "087b2e59059d6bbd0ee336f7b4c52fa4a3b634bda5142b3c606c5401b0848bb7"
+  },
+  {
+   "id": "house-2025-215",
+   "url": "https://clerk.house.gov/evs/2025/roll215.xml",
+   "sha256": "5201527fd6ed666b21ed876d6c8bfed935fbf266149dcb0276800c7d792f3197"
+  },
+  {
+   "id": "house-2025-214",
+   "url": "https://clerk.house.gov/evs/2025/roll214.xml",
+   "sha256": "f4fd81cd235d4cf1e13c863e02cb0492598cb0441f2aeeb7d9fb544c1c18c0d5"
+  },
+  {
+   "id": "house-2025-213",
+   "url": "https://clerk.house.gov/evs/2025/roll213.xml",
+   "sha256": "bab70f3ce4efb5e1067f06c73c5d56170462f2c4d89c5e8b01e46a56d0b13e49"
+  },
+  {
+   "id": "house-2025-212",
+   "url": "https://clerk.house.gov/evs/2025/roll212.xml",
+   "sha256": "549c912c3363e31fae74cfee3585a542a4d3f2562db5d86d88ca6c2f16074f6f"
+  },
+  {
+   "id": "house-2025-210",
+   "url": "https://clerk.house.gov/evs/2025/roll210.xml",
+   "sha256": "2ed69d60c878c8104b61bddd20226fd88b395d2a5ef90a89096fae6c4a2d14a6"
+  },
+  {
+   "id": "house-2025-209",
+   "url": "https://clerk.house.gov/evs/2025/roll209.xml",
+   "sha256": "c32190ad44b844babd249ee95394442fe32498152092da7c90cee3caa0f893d4"
+  },
+  {
+   "id": "house-2025-208",
+   "url": "https://clerk.house.gov/evs/2025/roll208.xml",
+   "sha256": "75f3c4e681cbec4cbc9fcab8ffdcb82faff77f287061215254e13bed6fef517e"
+  },
+  {
+   "id": "house-2025-207",
+   "url": "https://clerk.house.gov/evs/2025/roll207.xml",
+   "sha256": "564832e1afa38b63b973157dc78e2fe0482db216560a6078a4ff9b0ddc96e5be"
+  },
+  {
+   "id": "house-2025-206",
+   "url": "https://clerk.house.gov/evs/2025/roll206.xml",
+   "sha256": "3bb5470a3d88787872a1b9ffd3c3d778e163969e12809da00cd0261060b44143"
+  },
+  {
+   "id": "house-2025-205",
+   "url": "https://clerk.house.gov/evs/2025/roll205.xml",
+   "sha256": "a2a21ff3c61cedf0bf4c671c37bd1f76218ed3a37e2edf8a1e4bbdde84ca2f19"
+  },
+  {
+   "id": "house-2025-204",
+   "url": "https://clerk.house.gov/evs/2025/roll204.xml",
+   "sha256": "6529143a2a4b59eed9d08edd2002e0209bfc12ed3f930e839311cb9e033ab15a"
+  },
+  {
+   "id": "house-2025-203",
+   "url": "https://clerk.house.gov/evs/2025/roll203.xml",
+   "sha256": "d8fb2943dd7ca4f857ae08d8afe4c261eef85b11e8d5a6fd8c168edfc224d0a5"
+  },
+  {
    "id": "law-119-27",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1582.xml",
    "changes": "whenever something is added to the bill's history"
@@ -1071,14 +3971,84 @@
    "sha256": "5988b8fb3da987b8d0b30f355598f34af9efbde023150b3f9ffb44cbf9518fe2"
   },
   {
+   "id": "senate-2025-409",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00409.xml",
+   "sha256": "ad178946f810a091cdaabb3c536610c20eec0b8fc746cb71509a2f1e46b51b8f"
+  },
+  {
+   "id": "senate-2025-408",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00408.xml",
+   "sha256": "3e4e73c7aa5e9d273c5d0858d0ed418e42fb1f715eb398db0d43f15f3c88f491"
+  },
+  {
+   "id": "senate-2025-407",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00407.xml",
+   "sha256": "f3d1f00043412af20f12c96067781309adfc88e5fe5baf532b412fea14608090"
+  },
+  {
+   "id": "house-2025-201",
+   "url": "https://clerk.house.gov/evs/2025/roll201.xml",
+   "sha256": "640d63566f53d5ec6afe323ba3c4c4db3853974fcd1aafd18232c26016f15916"
+  },
+  {
    "id": "house-2025-200",
    "url": "https://clerk.house.gov/evs/2025/roll200.xml",
    "sha256": "7523f98c70ad86c60737b67e8daf00035b94d135e88c8384e0e68aa8473e9acc"
   },
   {
+   "id": "house-2025-199",
+   "url": "https://clerk.house.gov/evs/2025/roll199.xml",
+   "sha256": "1eb59aaf3cfa2e5ad420962b806cbd4b651de367bedebf6f67e3c4f10b6e3713"
+  },
+  {
+   "id": "senate-2025-404",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00404.xml",
+   "sha256": "532906005c5a6d321ad7f0a89f793bc9ced437104fc4086d0125285a928c0553"
+  },
+  {
+   "id": "senate-2025-402",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00402.xml",
+   "sha256": "f0bdaac989df83c9b6ae0381ce2c793680d2e5fea1d7e3bc1dc23d5a62aa27d1"
+  },
+  {
+   "id": "senate-2025-400",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00400.xml",
+   "sha256": "d4150e7aca1ce5b48d775b5f60612e0c3fc0dee32bd175cb6976e16b1edf243d"
+  },
+  {
+   "id": "senate-2025-397",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00397.xml",
+   "sha256": "60ab7e09c9db0b1eb742bbae6a1e96b949849e3599390517a967ac771966f67d"
+  },
+  {
+   "id": "senate-2025-393",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00393.xml",
+   "sha256": "00f8bd982c9208d173e6b8d58ba2028e4a3703e70def548ef0962b1093032b64"
+  },
+  {
    "id": "law-119-26",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s331.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2025-390",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00390.xml",
+   "sha256": "7aaba2c494b0e7ae2ce97242f153b68bb27f5c8d0d64ea096fbcb471474eff27"
+  },
+  {
+   "id": "senate-2025-388",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00388.xml",
+   "sha256": "b3199d4c18306cf97b6ba1854a48f65ce556ae4d5876113c94370b6343292f55"
+  },
+  {
+   "id": "senate-2025-386",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00386.xml",
+   "sha256": "643ff69a2cfbfd90f5cc485ba1f7cb8b26581883e4adf3f8273d8a8480223da2"
+  },
+  {
+   "id": "house-2025-196",
+   "url": "https://clerk.house.gov/evs/2025/roll196.xml",
+   "sha256": "77f9ec82f5bb9b030395de55e83689f2e451644643664460ccde73ad75ae6a41"
   },
   {
    "id": "law-119-25",
@@ -1091,9 +4061,49 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-384",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00384.xml",
+   "sha256": "5903ba2f3b0b347e757759850795b07c74a1131498217a6dacaf9ba0d36e6903"
+  },
+  {
    "id": "house-2025-193",
    "url": "https://clerk.house.gov/evs/2025/roll193.xml",
    "sha256": "e4ee8222afee6db59a90aafa27911c8d485a15843b119aa17cd2b2d6a3a70df9"
+  },
+  {
+   "id": "house-2025-192",
+   "url": "https://clerk.house.gov/evs/2025/roll192.xml",
+   "sha256": "9d01bb7203d6bb3e155c9fdcfd4b183be7ba07bdae6333fc90949352fb6d5fe3"
+  },
+  {
+   "id": "house-2025-191",
+   "url": "https://clerk.house.gov/evs/2025/roll191.xml",
+   "sha256": "a09ca039766ec6f08fabfa9214955e90dd507d6efe646f5b9c39418c41bf22c6"
+  },
+  {
+   "id": "senate-2025-383",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00383.xml",
+   "sha256": "e6d0e1055c6a3759503622b4455ee7aa467e07742b2fa3b5ef67e637aefcc938"
+  },
+  {
+   "id": "senate-2025-380",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00380.xml",
+   "sha256": "b644980f4dfde610ca8b1f4411164345b6871100de3fc5223fa85b16644f4d8a"
+  },
+  {
+   "id": "senate-2025-379",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00379.xml",
+   "sha256": "d8d4dc4e883ed10ce9d54bdc1d4be0d157b2113dee6e6fc9f39f1ace35ca8e1d"
+  },
+  {
+   "id": "senate-2025-377",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00377.xml",
+   "sha256": "98d7058b2dba068fbe1028cbfba56f9b8ec4ee1411192d0f9a94ffb97b0b4432"
+  },
+  {
+   "id": "senate-2025-375",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00375.xml",
+   "sha256": "211441f3ee295b0cf45d2cda52daa26c96381fd9aac25869909c8ce6789f77e2"
   },
   {
    "id": "law-119-23",
@@ -1121,6 +4131,161 @@
    "sha256": "b7c0944df3ffefd23575b12c92d405bac12e594b5b002417ff9ee1354ebacc13"
   },
   {
+   "id": "senate-2025-369",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00369.xml",
+   "sha256": "09e841f83c20a3b4d67ca9e4c51de08eea8cd3fe8a0de9272eb23c161393eeeb"
+  },
+  {
+   "id": "senate-2025-368",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00368.xml",
+   "sha256": "f169e4f043c25937adbc90b07651e4677e3f97d31e1922f395e470839d738450"
+  },
+  {
+   "id": "senate-2025-367",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00367.xml",
+   "sha256": "430a2ac271d3ec2e0fa45b5d8caf949872a5814477b6892995c09d55ef7fc62e"
+  },
+  {
+   "id": "senate-2025-366",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00366.xml",
+   "sha256": "90cf3e19d64068a342fd9808513422d824704334041bd148143f2fdf302bc519"
+  },
+  {
+   "id": "senate-2025-365",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00365.xml",
+   "sha256": "bcb0aae8d033a20abcd70fde0898bb636333efa408dee556dc269e9604d2a1f4"
+  },
+  {
+   "id": "senate-2025-364",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00364.xml",
+   "sha256": "3be75d2df76909db26ce37c21972a25f6bb0637ac52640ac728bc4b2d2eb96bf"
+  },
+  {
+   "id": "senate-2025-363",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.xml",
+   "sha256": "4f98f73dba5e847c61e50117c0dcd3c77d665164ffc8a86f4424197e38df5d9c"
+  },
+  {
+   "id": "senate-2025-362",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00362.xml",
+   "sha256": "b6fbab6fd2ed230eb252782cc8bf5486398270c9d196406084f864964722e0cc"
+  },
+  {
+   "id": "senate-2025-361",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00361.xml",
+   "sha256": "67638c1ad82f411c31f7c82736ab81ba00d52c9d7402643f91521d8bc280fe81"
+  },
+  {
+   "id": "senate-2025-360",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00360.xml",
+   "sha256": "93c8d07e74e50c8483bd746b91e56d2eb36b50bc192c2da098d8bceeafa71940"
+  },
+  {
+   "id": "senate-2025-358",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00358.xml",
+   "sha256": "f8474067a22f7171eef9417d0240a5fd8801956ed2d51fc95da6564be5709e7d"
+  },
+  {
+   "id": "senate-2025-356",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00356.xml",
+   "sha256": "40c8fc2a600526941c5f3f655a94526b7fe08e6215d505b6bf068d94f1b44699"
+  },
+  {
+   "id": "senate-2025-355",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00355.xml",
+   "sha256": "2b8482f68e5addf0760a76e64b9333d25523f809db19f77856a30fa6dad6e761"
+  },
+  {
+   "id": "senate-2025-352",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00352.xml",
+   "sha256": "ccbd665db02b6d5e08b854eddfef1f9c2da78da3dc523004da3f83cfd6dd8d16"
+  },
+  {
+   "id": "senate-2025-344",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00344.xml",
+   "sha256": "f82fabaf5c750408c27e930c5521ac520bfb0ff426a205f91ce3b9e78d227686"
+  },
+  {
+   "id": "senate-2025-343",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00343.xml",
+   "sha256": "2197120c5b3952f88fa9495d09a0f9f8345ceee232d32f2cb1e0e8a2feab9fcb"
+  },
+  {
+   "id": "senate-2025-342",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00342.xml",
+   "sha256": "08dda7a250be7c387fd587da822f3b10d02777b9f204a78eb412ff6aaed0af70"
+  },
+  {
+   "id": "senate-2025-328",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00328.xml",
+   "sha256": "25c8e8128589ac662767401bd420819c118cbd003f5e53e892d5eb64cef8308a"
+  },
+  {
+   "id": "house-2025-185",
+   "url": "https://clerk.house.gov/evs/2025/roll185.xml",
+   "sha256": "3d0265a134f1a4b0deaaf0326829d9677dda73fa1c063ea36db4215f9808a848"
+  },
+  {
+   "id": "senate-2025-327",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00327.xml",
+   "sha256": "d23633cb4f74591067608546fea08026be91c6f19a9aad89ea4b0123156fe641"
+  },
+  {
+   "id": "house-2025-184",
+   "url": "https://clerk.house.gov/evs/2025/roll184.xml",
+   "sha256": "96aecb53ec738fc12dc528de869729b1b44a0bd6d674f6cf031849417d415547"
+  },
+  {
+   "id": "house-2025-183",
+   "url": "https://clerk.house.gov/evs/2025/roll183.xml",
+   "sha256": "997c893be6bdefa34cb765d10584e7738679e743346a6b91609358c0ceca0f79"
+  },
+  {
+   "id": "senate-2025-325",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00325.xml",
+   "sha256": "ff29d70b476f6386ec44e381397644e50576c451a4429457f7a41dfe9c0cc3ed"
+  },
+  {
+   "id": "house-2025-182",
+   "url": "https://clerk.house.gov/evs/2025/roll182.xml",
+   "sha256": "805386e0ea100e3254ca7233ca5ec22bc7044e9d6acbbf0a1462fc9c02c8c3cb"
+  },
+  {
+   "id": "house-2025-180",
+   "url": "https://clerk.house.gov/evs/2025/roll180.xml",
+   "sha256": "1b2887dde1ce2d0456c49f88dffdf1914756819cbd9717672937c8f82a9cca2a"
+  },
+  {
+   "id": "house-2025-179",
+   "url": "https://clerk.house.gov/evs/2025/roll179.xml",
+   "sha256": "707bb362b5c290ef29ebab4a188ad1d0a3b4cc0cec77281ca670cbd8b72e49e5"
+  },
+  {
+   "id": "senate-2025-323",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00323.xml",
+   "sha256": "5663d8a1f8e340341c5127f664dbc30fc0ad405c2a5275d75b158d6ca3968102"
+  },
+  {
+   "id": "house-2025-175",
+   "url": "https://clerk.house.gov/evs/2025/roll175.xml",
+   "sha256": "a2c9a3304111b4c074b63959968e155c8e3deb3a8253a49f35c83b5c09b91c91"
+  },
+  {
+   "id": "house-2025-174",
+   "url": "https://clerk.house.gov/evs/2025/roll174.xml",
+   "sha256": "2af14a34737732bf2a8cfb5d2759b97aecd804c5daa8ba08f109ddf88fb5bdac"
+  },
+  {
+   "id": "house-2025-173",
+   "url": "https://clerk.house.gov/evs/2025/roll173.xml",
+   "sha256": "b76ff821f9ef3d359bbc7614c78619f1333edd613ec35a21208f547f75ec60dd"
+  },
+  {
+   "id": "house-2025-172",
+   "url": "https://clerk.house.gov/evs/2025/roll172.xml",
+   "sha256": "dc99c5734a1a2de881c2d49ad65bdaaec5ca17ffb4f8d869ea4d391404557e1b"
+  },
+  {
    "id": "law-119-20",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/sjres/BILLSTATUS-119sjres31.xml",
    "changes": "whenever something is added to the bill's history"
@@ -1131,9 +4296,39 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-321",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00321.xml",
+   "sha256": "43b734d2c78fb2fa598f946c201018639cd19d4e706e8064d13d1a68f84b3cb9"
+  },
+  {
+   "id": "senate-2025-320",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00320.xml",
+   "sha256": "69d2fa2fc619a5fbbac7bcda4514e530dcdf5ac259a1f8444d5db27da20284e6"
+  },
+  {
    "id": "senate-2025-318",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00318.xml",
    "sha256": "379f39e4d1c0c48d0e158dc9725a408536d2fe347d2c4d9443218d42b2c5e217"
+  },
+  {
+   "id": "senate-2025-317",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00317.xml",
+   "sha256": "bc347c63884be3fe2297fc7575f05b3554aff780a5b2ef66fec400eafa92adfa"
+  },
+  {
+   "id": "senate-2025-316",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00316.xml",
+   "sha256": "1cd066b0c99136f52b38322b9a29ad8038b6daf84a738b7aba4708314bb962aa"
+  },
+  {
+   "id": "senate-2025-308",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00308.xml",
+   "sha256": "10af0e9b3d10bcc62f4790e1b699fcfc691d3d80f1a9ba9d18573c094ff3871d"
+  },
+  {
+   "id": "house-2025-171",
+   "url": "https://clerk.house.gov/evs/2025/roll171.xml",
+   "sha256": "9232a9ee82e84d9a15ed8a4fc96ab79a2708f8edfd38afe1750700ae6c48a699"
   },
   {
    "id": "house-2025-168",
@@ -1166,9 +4361,129 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-307",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00307.xml",
+   "sha256": "a48f4d90edf676663bfdde6d094ae0c08eee97318818888156d8c073a9917117"
+  },
+  {
+   "id": "senate-2025-306",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00306.xml",
+   "sha256": "4b3a27d20cc98b243a2fd753c6291f465018c33fb7258cb28af9d412f85687ef"
+  },
+  {
+   "id": "senate-2025-303",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00303.xml",
+   "sha256": "2046f6c70b5e3cc84c2295d8552a5abe9ad9301e57ab1aa81043b0385d891045"
+  },
+  {
+   "id": "senate-2025-301",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00301.xml",
+   "sha256": "ee20aae026325fcce1d595c4c6c087fffe28bcb749cb5f3b35b98edde00bbeb8"
+  },
+  {
+   "id": "senate-2025-299",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00299.xml",
+   "sha256": "7a41a3e0a8e8d3f9239fe066ab658466bd48cd7d138311d467cc2514df2413a7"
+  },
+  {
+   "id": "house-2025-163",
+   "url": "https://clerk.house.gov/evs/2025/roll163.xml",
+   "sha256": "ba7dadf85952b9d6fd909e467703d935d490b4887b05c3fc51bf634c93b187d2"
+  },
+  {
+   "id": "house-2025-162",
+   "url": "https://clerk.house.gov/evs/2025/roll162.xml",
+   "sha256": "42f4d86205d8c6df1ef9d5b1e542d18435d396f49b538c4a0d51647309271c4a"
+  },
+  {
+   "id": "senate-2025-297",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00297.xml",
+   "sha256": "073f3b4a9999bf5b27a34ebd11bca2c0d8738910aeb2baf2a231c3f74f07e6cf"
+  },
+  {
+   "id": "house-2025-159",
+   "url": "https://clerk.house.gov/evs/2025/roll159.xml",
+   "sha256": "4a879de3f5fed845934f62fee44588d07539b18abf30645444b193f5a0858e60"
+  },
+  {
+   "id": "house-2025-158",
+   "url": "https://clerk.house.gov/evs/2025/roll158.xml",
+   "sha256": "03c04a55cc16fdb36005f1cbf127b380c2318e60bd37142ffaf27ccc2e5883b0"
+  },
+  {
+   "id": "house-2025-157",
+   "url": "https://clerk.house.gov/evs/2025/roll157.xml",
+   "sha256": "678e63c710ddfd118d84d3fa3ae39a08d0666d04aeaaaea2c4d0f285de82966a"
+  },
+  {
+   "id": "house-2025-156",
+   "url": "https://clerk.house.gov/evs/2025/roll156.xml",
+   "sha256": "6ff009fc55cdad24faa6bfbb114fed650621029abde093ed985eca033962366e"
+  },
+  {
+   "id": "senate-2025-295",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00295.xml",
+   "sha256": "41233ada088b64db07759d6e614a664862868be9f24b0adc02fcc87a04f76e59"
+  },
+  {
+   "id": "senate-2025-293",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00293.xml",
+   "sha256": "c5dc064f0f10c51703e5392af4054f8201f281ede751337218be9c2300dab86e"
+  },
+  {
+   "id": "house-2025-155",
+   "url": "https://clerk.house.gov/evs/2025/roll155.xml",
+   "sha256": "f2cc3610459f6b8b9f865a48025073328f62a320a76334c7db07e697cfca9c6e"
+  },
+  {
+   "id": "house-2025-153",
+   "url": "https://clerk.house.gov/evs/2025/roll153.xml",
+   "sha256": "e86025e663534fb6951db5c646e86c73b32a6e7f6d36c41ba31815b75becd619"
+  },
+  {
+   "id": "senate-2025-292",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00292.xml",
+   "sha256": "e30f82f084526fedd2250b79cf18290c8044863d224458d5b0f002d088bf1dc0"
+  },
+  {
+   "id": "senate-2025-291",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00291.xml",
+   "sha256": "b9b1f7fe21159412683f5a4dd73ae00a9b485d2fa85cdb49b82b1a4d9d209f03"
+  },
+  {
    "id": "house-2025-151",
    "url": "https://clerk.house.gov/evs/2025/roll151.xml",
    "sha256": "0a3fdf86b3c997dca3efc1a5c9f80a27ec15728abb8a58346bbb1924366c09c7"
+  },
+  {
+   "id": "house-2025-150",
+   "url": "https://clerk.house.gov/evs/2025/roll150.xml",
+   "sha256": "1dc3dfa1d681379466a748b7129918af671b822873cc22ba1492e43b613f0829"
+  },
+  {
+   "id": "senate-2025-287",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00287.xml",
+   "sha256": "16d8f8f347631924fd8f7f84f5741cb7fa5fe7f284663be106488ec5eb98f1d4"
+  },
+  {
+   "id": "senate-2025-285",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00285.xml",
+   "sha256": "6db6151167517db9f813f205a4bddf0cec9c0ed9b271a730e2a7626940afcce9"
+  },
+  {
+   "id": "senate-2025-283",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00283.xml",
+   "sha256": "2d88c4f2d23f3e5c7ce897ce833529648496998c2f24c43845320f76f2fcf8ed"
+  },
+  {
+   "id": "house-2025-147",
+   "url": "https://clerk.house.gov/evs/2025/roll147.xml",
+   "sha256": "d007a79bc7c9d3f2e513f6ac791be4128c4a73166f0796b65a4700fbafbed07c"
+  },
+  {
+   "id": "house-2025-146",
+   "url": "https://clerk.house.gov/evs/2025/roll146.xml",
+   "sha256": "831e3dbde48e62cd94ad0b41362327723481e95cce66241f13f3c194214e2388"
   },
   {
    "id": "law-119-14",
@@ -1206,9 +4521,34 @@
    "sha256": "d4c740660a039dfaf0cb883375639cd3c5b1957b488d6e6856b7d754ec51fc63"
   },
   {
+   "id": "senate-2025-275",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00275.xml",
+   "sha256": "c2998627bb225e36b6181a885582a16345c3bdf3016bf87421ae62c6c13328f6"
+  },
+  {
    "id": "house-2025-137",
    "url": "https://clerk.house.gov/evs/2025/roll137.xml",
    "sha256": "e57585b0a63a24aae0f9f9cf1213ccd352007846794aef92be095f080cf2ee56"
+  },
+  {
+   "id": "house-2025-136",
+   "url": "https://clerk.house.gov/evs/2025/roll136.xml",
+   "sha256": "10e550de7d8862fb4ba4b6d660b1c6fc290aea235b1727390837ce74a8f105bf"
+  },
+  {
+   "id": "senate-2025-261",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00261.xml",
+   "sha256": "ec4739d26b51cadd2329de457ffd0b9655e92a2206e02f08d6dd1dfb8f76775d"
+  },
+  {
+   "id": "house-2025-133",
+   "url": "https://clerk.house.gov/evs/2025/roll133.xml",
+   "sha256": "33e45977f6157550c4e2e9f9f1d1abcf957d84b9c0b287217d3f60527e0897cd"
+  },
+  {
+   "id": "house-2025-132",
+   "url": "https://clerk.house.gov/evs/2025/roll132.xml",
+   "sha256": "487eaa513dab5740602d832b786e4346dd39937cd46c73a4ab14a7f715367715"
   },
   {
    "id": "law-119-12",
@@ -1216,9 +4556,89 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-259",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00259.xml",
+   "sha256": "c43fa1e4d3308472f85aaa1b3fbfaec72531446833c0feb5bc5b3446ffd86240"
+  },
+  {
+   "id": "senate-2025-258",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00258.xml",
+   "sha256": "cc6c45c75dd0bbdddf7ea554985486dfc6a92d54156b84e0454959cb210e1bb6"
+  },
+  {
+   "id": "house-2025-131",
+   "url": "https://clerk.house.gov/evs/2025/roll131.xml",
+   "sha256": "09d57e7b9ef69de3222fa5b933b819bd74fe2d977b9b893e7b2e9458eb0d615f"
+  },
+  {
+   "id": "house-2025-130",
+   "url": "https://clerk.house.gov/evs/2025/roll130.xml",
+   "sha256": "0b7e4298c58c24da0840ff7dd911b6ac979a3802f0bf5b64a732ff858eb731be"
+  },
+  {
+   "id": "senate-2025-256",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00256.xml",
+   "sha256": "c01120a253f894f157b7bc7e77d14b8ec2f9d7731cff42bb3296a911d01e2ff0"
+  },
+  {
+   "id": "senate-2025-254",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00254.xml",
+   "sha256": "83934a8590c15e4e9e10a0cc3d0833700f2ce92a3d566c0f9e20e3824f02028b"
+  },
+  {
+   "id": "senate-2025-252",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00252.xml",
+   "sha256": "2056dd7000b54f03adfb3f0938cfa94f85fe43a759c7dd2e928eea36ee138442"
+  },
+  {
+   "id": "senate-2025-250",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00250.xml",
+   "sha256": "4ebeb1f354bff8ff31283b28d969c0e91acf7d70d642c0731c237b1d9424bafb"
+  },
+  {
+   "id": "house-2025-129",
+   "url": "https://clerk.house.gov/evs/2025/roll129.xml",
+   "sha256": "a575673d1ad47473e0a3f7efbc826aac82afa77756d1a7e66bcde6920ebe4a8f"
+  },
+  {
+   "id": "house-2025-128",
+   "url": "https://clerk.house.gov/evs/2025/roll128.xml",
+   "sha256": "76fbdacdd2d49da539fac030bcd2b9d44f4f587eae7b7db0c015610b63d908ce"
+  },
+  {
    "id": "house-2025-125",
    "url": "https://clerk.house.gov/evs/2025/roll125.xml",
    "sha256": "3c9fec77d00272ff590e6099616eb744914dcdcb500010a05221f05d10453026"
+  },
+  {
+   "id": "senate-2025-248",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00248.xml",
+   "sha256": "752949998f139cea16fb396d7a4bc3a44b5d7735aae8d7cca136d5ca6a4ea80f"
+  },
+  {
+   "id": "senate-2025-246",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00246.xml",
+   "sha256": "a688445f42c821a0600a2d39374377117bea43127af05d4a4969a247c4c3f1a7"
+  },
+  {
+   "id": "senate-2025-244",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00244.xml",
+   "sha256": "cdba17e5291dc518ffd4a4472317a76764d8f81bcece68b7141abddb91009594"
+  },
+  {
+   "id": "house-2025-124",
+   "url": "https://clerk.house.gov/evs/2025/roll124.xml",
+   "sha256": "4737191c8331149083243bcae01f3d0505a0f586103710c6870d5a88fd56cdd8"
+  },
+  {
+   "id": "house-2025-123",
+   "url": "https://clerk.house.gov/evs/2025/roll123.xml",
+   "sha256": "40506f001e22325ad3a85d822480361a21dc07b886fb30de8432ab7d07c7f36d"
+  },
+  {
+   "id": "senate-2025-242",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00242.xml",
+   "sha256": "85e1ab5095b88751d3cf02ad84830999d0fd3ba54042b68872acf80df4796235"
   },
   {
    "id": "law-119-9",
@@ -1256,14 +4676,49 @@
    "sha256": "a40fe82d426c7b2aa6c774cd3718388ed247806233d742e04cfcceaa07b26ffb"
   },
   {
+   "id": "senate-2025-238",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00238.xml",
+   "sha256": "dc1f4a2b063d7db4cae2e83c0830632b13e480c4ae2887fe669284a79cb9f750"
+  },
+  {
+   "id": "house-2025-122",
+   "url": "https://clerk.house.gov/evs/2025/roll122.xml",
+   "sha256": "c711b8bcde28ee97ef20f4ff9cefc1453993c44fd001634a82c2ad71a0bcc3be"
+  },
+  {
    "id": "senate-2025-237",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00237.xml",
    "sha256": "be07159e026a0e4e100b2d197d3dd619c986cd21a44a9d944496c0e44985acc4"
   },
   {
+   "id": "house-2025-120",
+   "url": "https://clerk.house.gov/evs/2025/roll120.xml",
+   "sha256": "fb9b5c5cad74425f302bdad4bdcb2acec4c8462e992b93797ed7deb6ab839854"
+  },
+  {
+   "id": "house-2025-119",
+   "url": "https://clerk.house.gov/evs/2025/roll119.xml",
+   "sha256": "7c1cff0b10b85cf25fc1a585dd0c3a9a58aa83c79d252696bf6e8582b7ecddc6"
+  },
+  {
+   "id": "senate-2025-234",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00234.xml",
+   "sha256": "77cf7b267c0ed75746a0b43d113e8bcdd33a8f071d1e6156228e0566419f187c"
+  },
+  {
    "id": "senate-2025-232",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00232.xml",
    "sha256": "512b15c75ae0328af24e47ac067f72eb25562485926d6e3dc6e66a28c547ab97"
+  },
+  {
+   "id": "house-2025-116",
+   "url": "https://clerk.house.gov/evs/2025/roll116.xml",
+   "sha256": "b36eb98644ea193ff3bd2f6e9bd22293bfea6e99ec05b8a1d2c2cc532f55a397"
+  },
+  {
+   "id": "house-2025-115",
+   "url": "https://clerk.house.gov/evs/2025/roll115.xml",
+   "sha256": "06f463ffabac75abc17f24541215eea692faf0b701aec3150521f10c2b55eb13"
   },
   {
    "id": "senate-2025-229",
@@ -1281,6 +4736,16 @@
    "sha256": "d9ce685a2b6671330ed3edb2714a1434c5da0ebd596ae133828985db9b9c64f3"
   },
   {
+   "id": "house-2025-113",
+   "url": "https://clerk.house.gov/evs/2025/roll113.xml",
+   "sha256": "b4a06955ca77b152c1b4c46c8cdadb5d4cf61f18bdf680459926dbd0a80864de"
+  },
+  {
+   "id": "senate-2025-225",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00225.xml",
+   "sha256": "50d4fad74928582a0b6bca6dec880b3d483d89f43e7044d496b46b192006522f"
+  },
+  {
    "id": "senate-2025-223",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00223.xml",
    "sha256": "7b8e805f70b3cfcb3352c2dc9f0ee421b05d5b3a86daae9ce5a6e5b3704aa77a"
@@ -1296,9 +4761,44 @@
    "sha256": "a5521e093a7c9914f822eb30365c8f0eacd69137282f147e8eeadc4a5fc1379c"
   },
   {
+   "id": "senate-2025-221",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00221.xml",
+   "sha256": "5d132fb08507943d641718880bb61995c07e0080ff2e9104d7d7d4bc8d7836b0"
+  },
+  {
+   "id": "senate-2025-219",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00219.xml",
+   "sha256": "3bd08f5b0486810a6ad69632fa3e945a39d316766cf6ccda00138b165ddbecde"
+  },
+  {
+   "id": "senate-2025-217",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00217.xml",
+   "sha256": "26b76f091caaab0e28c346665af07ff64b091cb6dc40b058929510c75f07938e"
+  },
+  {
+   "id": "senate-2025-215",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00215.xml",
+   "sha256": "b18456083cf56fd82c8664f69d1434e33dfc8c2e6102eaa2819d58488b81c793"
+  },
+  {
    "id": "house-2025-110",
    "url": "https://clerk.house.gov/evs/2025/roll110.xml",
    "sha256": "6c6c95e2a6537359bce17fd3b6a360f191fbc6863e1f0e8dd4e142f38cb8fb25"
+  },
+  {
+   "id": "house-2025-109",
+   "url": "https://clerk.house.gov/evs/2025/roll109.xml",
+   "sha256": "b77c593f21c94989ec00f5f34aaff13daab2a27f1ec15589b8ed95803b3af2cd"
+  },
+  {
+   "id": "house-2025-108",
+   "url": "https://clerk.house.gov/evs/2025/roll108.xml",
+   "sha256": "1c8992f5338f10954fcfc0c380b1bf41386a51ab3f374c1057ac93d2d19dddab"
+  },
+  {
+   "id": "house-2025-107",
+   "url": "https://clerk.house.gov/evs/2025/roll107.xml",
+   "sha256": "e33a2cabeb215d0e783caf1eb3872c60fd558ed373bc08fb6f9a23df442647d8"
   },
   {
    "id": "house-2025-104",
@@ -1311,14 +4811,74 @@
    "sha256": "b59ac21952909ce26ad34aac108017cca24fe380bde9e167abddbfd1efc365e1"
   },
   {
+   "id": "senate-2025-213",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00213.xml",
+   "sha256": "9d20fd04d22d82a08569e2fa70f0560c79190a1cc2b020ce7a76f0b229df43d9"
+  },
+  {
+   "id": "senate-2025-211",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00211.xml",
+   "sha256": "36da72c59d1c4323763e9d07d2bcfd5bd209a4e648b9d43ae378cb4dd81d8814"
+  },
+  {
+   "id": "senate-2025-209",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00209.xml",
+   "sha256": "d9ba0bb205b8144c38f12206ca2b9f5c809dfffa9cc9e26c27a5f8156e83d820"
+  },
+  {
    "id": "senate-2025-207",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00207.xml",
    "sha256": "65247d3a3407ce44c498cbdbf57c48675eb6cde28e3502517005771aeb28ae8f"
   },
   {
+   "id": "house-2025-102",
+   "url": "https://clerk.house.gov/evs/2025/roll102.xml",
+   "sha256": "c1cda91a796ecc71589fe568e68c59dbdb989a0df55780ae4aeb8804a07fc17b"
+  },
+  {
+   "id": "house-2025-100",
+   "url": "https://clerk.house.gov/evs/2025/roll100.xml",
+   "sha256": "c5836fe49216cf6f1126063360ec0cad24e55a20828f7b051b41e11006985167"
+  },
+  {
    "id": "law-119-5",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres25.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2025-205",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00205.xml",
+   "sha256": "7742bd72b037bffaae69b1aa8d02df3d71055845596aa4ae5e88edb778c1a6bd"
+  },
+  {
+   "id": "senate-2025-204",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00204.xml",
+   "sha256": "ecf6e6992a2faae73277d13d563a0be9a2753a8279c12103051a24618d1953ea"
+  },
+  {
+   "id": "senate-2025-203",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00203.xml",
+   "sha256": "f73e0892966ef28c4c8b112f3e3ee7053adf954f1d9211ceb97a347d047a130a"
+  },
+  {
+   "id": "senate-2025-202",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00202.xml",
+   "sha256": "885e1ed3d2290e41d272be96547fcc262bd433d79ee4b51c7d4f6837d2726b46"
+  },
+  {
+   "id": "senate-2025-201",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00201.xml",
+   "sha256": "77a206894f4322649f742cbf950aaa5c2904f43e6c1f5d62e6ca3b6fd12b5146"
+  },
+  {
+   "id": "house-2025-99",
+   "url": "https://clerk.house.gov/evs/2025/roll099.xml",
+   "sha256": "b3eb11b0b4319145c03b32373d20d0be58584cbe29f7bc5e621de7b657645b62"
+  },
+  {
+   "id": "house-2025-98",
+   "url": "https://clerk.house.gov/evs/2025/roll098.xml",
+   "sha256": "660febbad4346d75b0e8e9eb2462c730ef541b85ac4119e8ae9860c7ba617d97"
   },
   {
    "id": "house-2025-96",
@@ -1331,9 +4891,169 @@
    "sha256": "4d63f60e488009f2fa30d63ba0b12294f980bdafbcad96495bc50a51601ec15e"
   },
   {
+   "id": "senate-2025-195",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00195.xml",
+   "sha256": "5962b50665631ed666e66fcdde9984595aaaad847ab93b9f24b7f79c9a877a2d"
+  },
+  {
+   "id": "senate-2025-193",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00193.xml",
+   "sha256": "c7d64fe276f85a55f9e01c14a4945d0f3dbb86e9804b686e31c9f6fcfa3aa969"
+  },
+  {
+   "id": "house-2025-90",
+   "url": "https://clerk.house.gov/evs/2025/roll090.xml",
+   "sha256": "5950bd74a564b9f2ee834f217c6cd1f11446a9016b5af297ec4a400e6bf71b4a"
+  },
+  {
+   "id": "house-2025-89",
+   "url": "https://clerk.house.gov/evs/2025/roll089.xml",
+   "sha256": "cc7aaec6841214e4945213f8d43056e95bfe8e5d88d40f1291ffb07e7cc0b9e8"
+  },
+  {
+   "id": "senate-2025-191",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00191.xml",
+   "sha256": "d6e709da0623c0ccab19e1253178b13a1714a3435a0965746e1899d371fe5316"
+  },
+  {
+   "id": "senate-2025-190",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00190.xml",
+   "sha256": "1ceae791b15c6e5b24ef1b3164c067ed2d6705ea2df26893fa62156def3b107a"
+  },
+  {
+   "id": "senate-2025-189",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00189.xml",
+   "sha256": "e42965d27f68a5f47f246d7b92fc4a59085e05bd6b171887deab862ee2f896a5"
+  },
+  {
+   "id": "senate-2025-188",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00188.xml",
+   "sha256": "09e10292e06f516fbc6d68a9c688abbc2a922a9259188ba0495b7ce5243d1247"
+  },
+  {
+   "id": "senate-2025-187",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00187.xml",
+   "sha256": "1ebcfc28e1a16f549ade0147170418518ccc517bd46a66e3f26e00b9aa86da31"
+  },
+  {
+   "id": "senate-2025-186",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00186.xml",
+   "sha256": "f14794318291f794e8891978f6fef44a3772a2dd48185e17a0f61b81c2c65274"
+  },
+  {
+   "id": "senate-2025-184",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00184.xml",
+   "sha256": "0e167d4ad4b4d2d4c23301ed37cec1540706b42e4b8165b77c579f4ec4aa6542"
+  },
+  {
+   "id": "senate-2025-183",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00183.xml",
+   "sha256": "44a80a0d0dbd0fc39628487a83fab27ae1877dcc0b7690e9a2f52055b206c758"
+  },
+  {
+   "id": "senate-2025-182",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00182.xml",
+   "sha256": "193d18661e5538cae94b8ede187dba267b49bc4426b6f00b6e818944a37f839c"
+  },
+  {
+   "id": "senate-2025-181",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00181.xml",
+   "sha256": "ba592b008c11dc98d21840a94e1f9d26d2f0857d618834d4606e1bd35c9d2f0d"
+  },
+  {
+   "id": "senate-2025-180",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00180.xml",
+   "sha256": "bb65deddd976c33479b3bc55b07f5e7ee911e609cb3e9d83b7f0213c3d738ad5"
+  },
+  {
+   "id": "senate-2025-179",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00179.xml",
+   "sha256": "ce5a42112fbe9bbabf27e78949f53340a98d1581b657e7e61aab356a61926706"
+  },
+  {
+   "id": "senate-2025-178",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00178.xml",
+   "sha256": "32b549f4b601e0595ed5a3dc583c1abb48ed8f34d05950a4e1450d8969fcd6c4"
+  },
+  {
+   "id": "senate-2025-177",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00177.xml",
+   "sha256": "f6af8ab98e338a8f2c5267e9f7ad9a562135e74148edaa34ff91bb69dd4275bf"
+  },
+  {
+   "id": "senate-2025-176",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00176.xml",
+   "sha256": "bbaf9403b59ffa47eeb7064f326d2a5580b9fd3cba432a1be086f4500483b7a9"
+  },
+  {
+   "id": "senate-2025-175",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00175.xml",
+   "sha256": "0bd10135f0c3ca0ced915793da46afbeb6ffd2b980ab889944f27113239ef0b8"
+  },
+  {
+   "id": "senate-2025-174",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00174.xml",
+   "sha256": "f5d2155d91293655bacc45b0c2c2bdfffe339eb9db28854fbb861090c941c8fa"
+  },
+  {
+   "id": "senate-2025-173",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00173.xml",
+   "sha256": "9d4000374bf39f224ce84e0b468d24c151d03012f6a2ec6d42e64efd60bba291"
+  },
+  {
+   "id": "senate-2025-172",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00172.xml",
+   "sha256": "8e755c8afc4ab96fa0ccaa3fd51aa587b4620db79884d7fd474063d724738955"
+  },
+  {
+   "id": "senate-2025-171",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00171.xml",
+   "sha256": "940385ceeb5400246acd19401e8ad5982d862a17456e80fe97deec28612b3d5f"
+  },
+  {
+   "id": "senate-2025-170",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00170.xml",
+   "sha256": "3ee0a9afeae1d3a0aee7696c7b42ee9974bb1751ff52ef57885a159e03ce35ef"
+  },
+  {
+   "id": "senate-2025-168",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00168.xml",
+   "sha256": "8e1769ad3501d7896d48d971c2318234ac0e383cf56a4caae43ab45207737ec0"
+  },
+  {
+   "id": "senate-2025-167",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00167.xml",
+   "sha256": "7b6bc2ee4b190b87c54ac025d18405b1a4919a4958b03aff794b897b604654d2"
+  },
+  {
+   "id": "senate-2025-166",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00166.xml",
+   "sha256": "20d538c67d35da26524d0fc0869fddfd88228b28c9dbe3ead61f7790f12131f8"
+  },
+  {
+   "id": "senate-2025-165",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00165.xml",
+   "sha256": "e2d3888c1266da8099e356acf75674d6e33ababbbd9bcf3b443fe87bf0bd88f1"
+  },
+  {
+   "id": "senate-2025-163",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00163.xml",
+   "sha256": "9a1d1c61f5dec0ac70622da9e516787c66f35e87658b7e1b82e9c1c759be658f"
+  },
+  {
    "id": "senate-2025-162",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00162.xml",
    "sha256": "b23ad8099b92ac745d7844603aa45bc788f33b34eb82c8b0d3f0f52bb7ca21a9"
+  },
+  {
+   "id": "senate-2025-160",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00160.xml",
+   "sha256": "ba46bf7b00f9ae32db542cfd78f816331c9cf0d70bdadde212219919761cdd37"
+  },
+  {
+   "id": "senate-2025-157",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00157.xml",
+   "sha256": "fafc1afd7b08478825f4f260c96228588cb6b4b4b2e313cd050667a1d3b1ede1"
   },
   {
    "id": "house-2025-88",
@@ -1351,9 +5071,39 @@
    "sha256": "59a0684eb3a96206643fda4b0a2930fec342f23822c8f26d31c48c2985bd604a"
   },
   {
+   "id": "senate-2025-155",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00155.xml",
+   "sha256": "f39eff2ec754ff1341c602d83ed1fd1adf30359565028a235ad9791f3df2ae65"
+  },
+  {
    "id": "senate-2025-153",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00153.xml",
    "sha256": "7ec30d167ea22232fd77c7daf798243fc4edd05e12aa13a60784046a90b84827"
+  },
+  {
+   "id": "house-2025-83",
+   "url": "https://clerk.house.gov/evs/2025/roll083.xml",
+   "sha256": "f0ed07d4553dd0b543a5c9ff95c602bfcd60c1bace6e4af4ea7800761192c3e8"
+  },
+  {
+   "id": "house-2025-82",
+   "url": "https://clerk.house.gov/evs/2025/roll082.xml",
+   "sha256": "e65f7bc32139491ef1d72b697d147b1b8738489c066ec313ef181d3b0b61c5ca"
+  },
+  {
+   "id": "house-2025-81",
+   "url": "https://clerk.house.gov/evs/2025/roll081.xml",
+   "sha256": "0e94627430fd39b0c692e0b1df624af983fe1f16cf724a6a0a6cbe7129d37968"
+  },
+  {
+   "id": "house-2025-80",
+   "url": "https://clerk.house.gov/evs/2025/roll080.xml",
+   "sha256": "52ab7311c3c813afb872db8ccebcab0fd2d6e4d524482b2c971694515c1a55a9"
+  },
+  {
+   "id": "house-2025-79",
+   "url": "https://clerk.house.gov/evs/2025/roll079.xml",
+   "sha256": "f6360eb875a99cc02d0efe0b76df447ea75055a11eda1b6c03ee51c13c01eaf3"
   },
   {
    "id": "house-2025-78",
@@ -1371,6 +5121,61 @@
    "sha256": "f41950cdae5de3c4412be7b437a9683dd52941c62d94c51c10355a6de5c60130"
   },
   {
+   "id": "senate-2025-149",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00149.xml",
+   "sha256": "c578b9e3118181b5197a71d003b1de7cd69637b8bfe4a6ad1aaba0f1387f558a"
+  },
+  {
+   "id": "senate-2025-147",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00147.xml",
+   "sha256": "96e71571669b4ab00b02d0855cc8398816700662662a5de6fc57bbc4014035f5"
+  },
+  {
+   "id": "senate-2025-145",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00145.xml",
+   "sha256": "03328f3cd1126462e1c417f173d6be54ce152bee355bc7bf94ba5ff7f2e351b5"
+  },
+  {
+   "id": "senate-2025-143",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00143.xml",
+   "sha256": "e30bbf8c2bf7d15b6512c0598a374a24aa8e05ebb22393624ded4cf72af8c41d"
+  },
+  {
+   "id": "senate-2025-141",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00141.xml",
+   "sha256": "593fd76d1cfb6080c53752a59bb38d9154f87392de2310de984c3ba9cbc5e5b6"
+  },
+  {
+   "id": "senate-2025-139",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00139.xml",
+   "sha256": "e9d653aa4761f54c205d45812c27f10ef3ae37a2466d7d013f108b1753004d60"
+  },
+  {
+   "id": "house-2025-74",
+   "url": "https://clerk.house.gov/evs/2025/roll074.xml",
+   "sha256": "edb94f21a4be0d116bec06f1607f3cc973eac5c895cfa469ccc1f89c802c3b39"
+  },
+  {
+   "id": "senate-2025-137",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00137.xml",
+   "sha256": "4bd422d7a9d7679607f76b9580f3d44f4a7cc8945cb4e1fc112e47ccd59e9df6"
+  },
+  {
+   "id": "senate-2025-136",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00136.xml",
+   "sha256": "696b7769cb445c93222ddd5bd6510d71d86eb0f3fb288c023d1396b0bb2c2499"
+  },
+  {
+   "id": "house-2025-73",
+   "url": "https://clerk.house.gov/evs/2025/roll073.xml",
+   "sha256": "42d880a210fb8427000adb5b0e786eeb98bf1d9ad63a7603027f5f4bc6449a54"
+  },
+  {
+   "id": "house-2025-72",
+   "url": "https://clerk.house.gov/evs/2025/roll072.xml",
+   "sha256": "043f7e97ecff58b4b0985e64d8c5a5a094028d6d04fcc80ee2322e8ab2573fc2"
+  },
+  {
    "id": "law-119-4",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1968.xml",
    "changes": "whenever something is added to the bill's history"
@@ -1381,9 +5186,34 @@
    "sha256": "b7cacf27a97a168a5c98148dcc1251c5d785b2a840aa00ed689d55a34a9a5d8d"
   },
   {
+   "id": "senate-2025-132",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00132.xml",
+   "sha256": "397dc4f65e6ec685ea5051ef9aaf79f85e50b0933c6f375f97e3de215fd7c90e"
+  },
+  {
+   "id": "senate-2025-131",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00131.xml",
+   "sha256": "06ee15ccc2074954e5ed2a5e591532e42ccb99139202e6e65c1ba21352d949fc"
+  },
+  {
+   "id": "senate-2025-130",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00130.xml",
+   "sha256": "1423b5e5b3dce45c207b959194bf8703a88fc325f8814a3cbe0c34b906660ba6"
+  },
+  {
+   "id": "senate-2025-129",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00129.xml",
+   "sha256": "a03d82edf7b404bd7fcfa8388bdc5ade32c7797e464168962f475f835fcf689f"
+  },
+  {
    "id": "senate-2025-127",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00127.xml",
    "sha256": "db946beb802b973fec60926250c66fe9130c240a86eefac0739d4a454a1bbd40"
+  },
+  {
+   "id": "senate-2025-126",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00126.xml",
+   "sha256": "d0d28f2f682424bb03a158e9415e8332c986660459ef3f76526d3ca59faa48b0"
   },
   {
    "id": "law-119-3",
@@ -1396,6 +5226,36 @@
    "changes": "whenever something is added to the bill's history"
   },
   {
+   "id": "senate-2025-123",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00123.xml",
+   "sha256": "ccd2abc73e28608d0aa9fe19f47f690aa9ec10826582e431d6a0d925d43b8d5c"
+  },
+  {
+   "id": "senate-2025-121",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00121.xml",
+   "sha256": "23b30d5c06debc142743fd59070e6efb26a7fb550cbddef68261475257babb8a"
+  },
+  {
+   "id": "senate-2025-119",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00119.xml",
+   "sha256": "5b7eb3636c9f5c94da544c5c284c20efda85b2f98b1a8f3684615af07328483e"
+  },
+  {
+   "id": "senate-2025-117",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00117.xml",
+   "sha256": "cba48ae8e01c3b6e4ed98454bd635b7e5a635115635e77643fd383e90ed12f0f"
+  },
+  {
+   "id": "senate-2025-115",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00115.xml",
+   "sha256": "6cc1da13b743caeeb5abd87972b87e21c384f9295624152d81ac8126b05cc635"
+  },
+  {
+   "id": "senate-2025-113",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00113.xml",
+   "sha256": "3e49bd12bee296c733926be943af0ec97419d429e11afa8257456883517753df"
+  },
+  {
    "id": "house-2025-71",
    "url": "https://clerk.house.gov/evs/2025/roll071.xml",
    "sha256": "705275cb2545f319f2e82e3409012b6da1e34a94f3bd6ca4496c731619602d29"
@@ -1404,6 +5264,41 @@
    "id": "house-2025-70",
    "url": "https://clerk.house.gov/evs/2025/roll070.xml",
    "sha256": "571891266d531e26ede08c00a5ae950c71e61fcf17ecae2a4d82735b1398f17d"
+  },
+  {
+   "id": "house-2025-68",
+   "url": "https://clerk.house.gov/evs/2025/roll068.xml",
+   "sha256": "12fdf9208322b25ce8ee6658c87964f5dd1f083bf38b02c7d6020c4f5523447f"
+  },
+  {
+   "id": "senate-2025-111",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00111.xml",
+   "sha256": "adf5f5b88325d5d8f7bb53fac3b093902ab52009323a8ea7a3489f864c52d5e8"
+  },
+  {
+   "id": "house-2025-65",
+   "url": "https://clerk.house.gov/evs/2025/roll065.xml",
+   "sha256": "1a240028accdf0609904e6d97271b074f1d611632bf24cebec0ce344d5500933"
+  },
+  {
+   "id": "house-2025-64",
+   "url": "https://clerk.house.gov/evs/2025/roll064.xml",
+   "sha256": "8f45d850751f8681a54fc469eb6faebe6e4aabfc44750e80a4c4caed50877801"
+  },
+  {
+   "id": "house-2025-63",
+   "url": "https://clerk.house.gov/evs/2025/roll063.xml",
+   "sha256": "7d995cf69aef66b70d65477dd4def079c9784ce41c567f03fee64e0626da4de9"
+  },
+  {
+   "id": "senate-2025-108",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00108.xml",
+   "sha256": "4cc427f1d8deb2f9c4b6538bfdd4a5f526d1b5924cf67bd2c7edb81986443bc3"
+  },
+  {
+   "id": "house-2025-62",
+   "url": "https://clerk.house.gov/evs/2025/roll062.xml",
+   "sha256": "a770d572f6409a0cf66969809e868052b05f8e06f1d633bb3649a2fc6678e348"
   },
   {
    "id": "house-2025-61",
@@ -1416,6 +5311,11 @@
    "sha256": "210a58efc35ee10dc121ce1a9d6ec08414f5798e76c0fb227423763575b658b2"
   },
   {
+   "id": "senate-2025-105",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00105.xml",
+   "sha256": "f6a48b7eb7023632400b78e88e8840b12d00d6896f6c2b0a08d40927ddc88dd5"
+  },
+  {
    "id": "house-2025-59",
    "url": "https://clerk.house.gov/evs/2025/roll059.xml",
    "sha256": "04fc7f81497e450dae819401391df5dc9a1ac90861b0645578416ab0fa14b167"
@@ -1426,6 +5326,31 @@
    "sha256": "779a4be25fc130d0750a3e5f89ab2c8df5654f4bec342c609538807e038e8b59"
   },
   {
+   "id": "senate-2025-102",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00102.xml",
+   "sha256": "05c65e84d65f84bd5e84dad1273eb2c01f2d619ca6fae07a12e090f9e6ce96c3"
+  },
+  {
+   "id": "senate-2025-99",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00099.xml",
+   "sha256": "a8e4f78601e6921346af5f5d6189e4ccefe72ae237fc525e550a60be829b8589"
+  },
+  {
+   "id": "senate-2025-100",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00100.xml",
+   "sha256": "648f4fdbd64208049f5b623424bf737afd793b93e4b7064b1dd53b9f9a43b812"
+  },
+  {
+   "id": "house-2025-55",
+   "url": "https://clerk.house.gov/evs/2025/roll055.xml",
+   "sha256": "d1c8517f0f366ca9cbbdd49e8e57c82eff19372e6e71870333dec5e81109d388"
+  },
+  {
+   "id": "house-2025-54",
+   "url": "https://clerk.house.gov/evs/2025/roll054.xml",
+   "sha256": "c773a27c4937e44a9c27731acb7c85cebc8ec8704559c4880ad6a94ef6754c27"
+  },
+  {
    "id": "senate-2025-97",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00097.xml",
    "sha256": "dd7709dfac91b8459f75580e18deb600ec1705cc5f3fcaa35b6a5faeea87d67e"
@@ -1434,6 +5359,16 @@
    "id": "house-2025-53",
    "url": "https://clerk.house.gov/evs/2025/roll053.xml",
    "sha256": "1a8a6c32771e97d434e0ae8ac1deafed04b1774f90f7533573be76474ede5265"
+  },
+  {
+   "id": "senate-2025-95",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00095.xml",
+   "sha256": "9ef1c2411b12bc98cc07ff88dba59c7e04f886b6286d0b3047298652e023b246"
+  },
+  {
+   "id": "senate-2025-94",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00094.xml",
+   "sha256": "136c7e7302cd7c316c0de82bf7e03b3858d90bf185c1c6107513802afa34ba52"
   },
   {
    "id": "house-2025-52",
@@ -1451,14 +5386,329 @@
    "sha256": "0ad8ff97727b66827c788718f072b5c14d7bd07b93cfe59112f39c0fb4cfe162"
   },
   {
+   "id": "senate-2025-90",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00090.xml",
+   "sha256": "d16f39b513e23bd630e99a180f5bc3c3a8780107a0fdabbdc47e4d674add34c0"
+  },
+  {
+   "id": "house-2025-50",
+   "url": "https://clerk.house.gov/evs/2025/roll050.xml",
+   "sha256": "5b2f32f09f6430923c8fe8fc812c0b62a207d480fe4cff278e82b2d834618d8a"
+  },
+  {
+   "id": "house-2025-49",
+   "url": "https://clerk.house.gov/evs/2025/roll049.xml",
+   "sha256": "069bd60339c5fe5edc5107d8f2edeb12ab791a2a72342db1817c816d49fd3a98"
+  },
+  {
+   "id": "house-2025-48",
+   "url": "https://clerk.house.gov/evs/2025/roll048.xml",
+   "sha256": "857ea9a2d41a0128ebfd9fd8558dad42046c95acb585a452babca55f313200e8"
+  },
+  {
+   "id": "house-2025-45",
+   "url": "https://clerk.house.gov/evs/2025/roll045.xml",
+   "sha256": "019fa92f1c40e382a76f78ec46da91aaedbab8942b042daa412ce6b036dbc27a"
+  },
+  {
+   "id": "house-2025-44",
+   "url": "https://clerk.house.gov/evs/2025/roll044.xml",
+   "sha256": "718e25f344bf1af9fbc75fd71713fb5a715ed25efc3f786af6021bdcdbdd3ca5"
+  },
+  {
+   "id": "house-2025-43",
+   "url": "https://clerk.house.gov/evs/2025/roll043.xml",
+   "sha256": "fb4c2b2c0c1567f5c608a291a571809f69f653155def2e2b680c2fcadcca507d"
+  },
+  {
+   "id": "senate-2025-87",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00087.xml",
+   "sha256": "c4d2ec7648ef0560ee38c78f45893127556bcf44f5b3479774d8f6598e3525c1"
+  },
+  {
+   "id": "senate-2025-86",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00086.xml",
+   "sha256": "de617023750cf07c4b89e55793d064f27b6fc7dde4e4dc2d2519faf4cf6a6c7b"
+  },
+  {
+   "id": "senate-2025-85",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00085.xml",
+   "sha256": "40e5cd9924dfe03ba3b42452bc1c9da2bf34ec8566c8c68760161282191debea"
+  },
+  {
+   "id": "senate-2025-84",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00084.xml",
+   "sha256": "92b2bd4e0626e5099fafa0489d97e875e7d2cd5a7c26a0961981fcbdbcf21a3c"
+  },
+  {
+   "id": "senate-2025-83",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00083.xml",
+   "sha256": "217db44c33e77fb284c7b2f0d2a8c03ce89c19feaa9f558759c5788863f524d1"
+  },
+  {
+   "id": "senate-2025-82",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00082.xml",
+   "sha256": "4f72554b40b5b6ed7234986cd3691cd62c82e9f3c616dc4067cc661891d05b68"
+  },
+  {
+   "id": "senate-2025-81",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00081.xml",
+   "sha256": "29cd3010fe393b478cc441a8ab34771666c64042f9ee781844a97bc00622a4b1"
+  },
+  {
+   "id": "senate-2025-80",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00080.xml",
+   "sha256": "7ee34719ec13563ff818ad6d3cf13d8031c4ade22e887fec3c4bb1bd2d3e7123"
+  },
+  {
+   "id": "senate-2025-79",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00079.xml",
+   "sha256": "f753fa1efc2b5bfd8fa0ca0b58f1af52f8bcb764e0cb5d28d8f222d8daa8bee7"
+  },
+  {
+   "id": "senate-2025-78",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00078.xml",
+   "sha256": "c334506aeb77eef08af51246cc4a5140b1432062953d3cdbcd0cd8aa35385310"
+  },
+  {
+   "id": "senate-2025-76",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00076.xml",
+   "sha256": "e5bf1d6fed510a83dea6b3fd0546a29f11b278eec364d7ea558c4bde8d74b3ca"
+  },
+  {
+   "id": "senate-2025-75",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00075.xml",
+   "sha256": "88bb09a014d141e2f217f1e4191af269c1519ff5b88bd86b2c1a31c08393a318"
+  },
+  {
+   "id": "senate-2025-74",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00074.xml",
+   "sha256": "d3b2731d506065ba8230e8e59c03d2a261e85494e6bbfc00bdf3feb5af0070f3"
+  },
+  {
+   "id": "senate-2025-73",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00073.xml",
+   "sha256": "b5c69f74bbb324f03af3145cd55bf765d804555124fd762373e6f7542b7eee65"
+  },
+  {
+   "id": "senate-2025-72",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00072.xml",
+   "sha256": "3a5e72d41d233fbf9ce5c65e66543f07459b413e7623cc8f6df7d842954cdc54"
+  },
+  {
+   "id": "senate-2025-71",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00071.xml",
+   "sha256": "e29cd6e0ac73d1a36c7a2c18f9b76b661b06c690fd4d57b88a2aade2cce96dfa"
+  },
+  {
+   "id": "senate-2025-70",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00070.xml",
+   "sha256": "e65a63231cd01f9f395014205311b37525a1620cf64e66656c81799b3e34d7f2"
+  },
+  {
+   "id": "senate-2025-69",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00069.xml",
+   "sha256": "92fc1ef0c169053c669958afcaa44a36878e7ce99857ff5b285e7757c54910f5"
+  },
+  {
+   "id": "senate-2025-68",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00068.xml",
+   "sha256": "24b3376bae1bb82b650dec79fc3d7d9fb451e9143f79a6c31e070e690cbbc65c"
+  },
+  {
+   "id": "senate-2025-67",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00067.xml",
+   "sha256": "2c1aeb306727a02449dc9f3cc97e3f1113fc86f204a826e1df9eb482d1980601"
+  },
+  {
+   "id": "senate-2025-66",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00066.xml",
+   "sha256": "f2cb9c7e98ac3b8cc4e23e93032259a87a94ee694a39e1d5061c44ca62beb996"
+  },
+  {
+   "id": "senate-2025-65",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00065.xml",
+   "sha256": "86c66ec77b55fc72c65b0b0f8dfdd69fcbdcb7317a2f723b09e9d1a08cc5353d"
+  },
+  {
+   "id": "senate-2025-64",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00064.xml",
+   "sha256": "a67cb214ca9563ee7d06f99c475e2a85a8d81fc2dc966c89bfd9996b14d5c9be"
+  },
+  {
+   "id": "senate-2025-63",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00063.xml",
+   "sha256": "b80bbe8be9946df7b0717d4732cb3a35a8c07d3f6a20c4508bc8726e534bb142"
+  },
+  {
+   "id": "senate-2025-62",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00062.xml",
+   "sha256": "6788fc90bf7a5830a25004fd437ffc7491f1997b4c3dd45c26c770dc76198c32"
+  },
+  {
+   "id": "senate-2025-61",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00061.xml",
+   "sha256": "838d7b6f918869c84a9692295cf75d3593c754292c5b9882be5a1cecab58b6c4"
+  },
+  {
+   "id": "senate-2025-59",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00059.xml",
+   "sha256": "bc2118b203fa25c07ed0e912ad64a7b62b701df2827c2d0d88c94c7607f73e59"
+  },
+  {
+   "id": "senate-2025-57",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00057.xml",
+   "sha256": "cac1130049e61d8b0cd225ff5251f0a497b3ff9a49cd7ea0195339c2eac9302b"
+  },
+  {
+   "id": "senate-2025-53",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00053.xml",
+   "sha256": "b4574c31049e0c70cd465de5bc48781a7b4f380c75b522e980870dc0b1b19c06"
+  },
+  {
+   "id": "senate-2025-52",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00052.xml",
+   "sha256": "3f74ea960114bb502ea476b6b465f8f5671b82e895122c240ad12eb88edf469e"
+  },
+  {
+   "id": "house-2025-42",
+   "url": "https://clerk.house.gov/evs/2025/roll042.xml",
+   "sha256": "f39f232fc7f39cb5bd8425c8c159efe45e67b0836d8dff740aa55b1a115abf99"
+  },
+  {
+   "id": "senate-2025-50",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00050.xml",
+   "sha256": "dec03037d9cc12a8a5454f109e6416a2738894c0996dbebc46c65c7742f7157b"
+  },
+  {
+   "id": "house-2025-41",
+   "url": "https://clerk.house.gov/evs/2025/roll041.xml",
+   "sha256": "6970f2e4c6c4b4305510d4be2590d30a4cc322dc716ed597a6d69db707a89333"
+  },
+  {
+   "id": "house-2025-37",
+   "url": "https://clerk.house.gov/evs/2025/roll037.xml",
+   "sha256": "79495a750614c3a0f6c7fba625d5e528719792ec4335edfd91e3d833bcd89ae4"
+  },
+  {
+   "id": "house-2025-36",
+   "url": "https://clerk.house.gov/evs/2025/roll036.xml",
+   "sha256": "d357bded6ea6f7771d80da16605caaedb310d8ffa827463c0715560135d69f9d"
+  },
+  {
+   "id": "house-2025-35",
+   "url": "https://clerk.house.gov/evs/2025/roll035.xml",
+   "sha256": "22994f5659a0a5954e606c50babe908ac40b498579216f96be91d799ca94d8ab"
+  },
+  {
+   "id": "senate-2025-37",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00037.xml",
+   "sha256": "fcbbe401fab1cc48d3a43d990cd5fbd4275cb489c1c7bf26d431ab5acf23b135"
+  },
+  {
+   "id": "house-2025-33",
+   "url": "https://clerk.house.gov/evs/2025/roll033.xml",
+   "sha256": "4a80b21218bff211341f5379245accfa4b565df43bb22647803b9c815988580e"
+  },
+  {
+   "id": "house-2025-32",
+   "url": "https://clerk.house.gov/evs/2025/roll032.xml",
+   "sha256": "1adcbb0b005e6734acfc4f95ab5d3247073423ffd3ee9ae58b963a0ddaf40e89"
+  },
+  {
+   "id": "senate-2025-35",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00035.xml",
+   "sha256": "8525cccd802317f9786c45a697442179b496b04d91ecdc59dddf892ddc328d73"
+  },
+  {
+   "id": "senate-2025-33",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00033.xml",
+   "sha256": "5ec557eedcfab0cd9a698e28ab4b015da00a552f2470f0cbe00a65a50e8addd6"
+  },
+  {
+   "id": "senate-2025-32",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00032.xml",
+   "sha256": "da66f9ce8d30d9721abea37f2ce1ff5e5a46ab1da6bf50c4d90c458347250665"
+  },
+  {
+   "id": "house-2025-29",
+   "url": "https://clerk.house.gov/evs/2025/roll029.xml",
+   "sha256": "d2b1692b1fa5c158e4cd9086ec16575dc9886a29208da412853deb45f934ba1a"
+  },
+  {
    "id": "house-2025-28",
    "url": "https://clerk.house.gov/evs/2025/roll028.xml",
    "sha256": "a763877ba0825401dd3307755736a5d514e49d03838bcb5c4fd9c6842b55854b"
   },
   {
+   "id": "senate-2025-30",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00030.xml",
+   "sha256": "2a201be65316bf2f20367b07c7a97fd85c823a653ebd9d835933b92ed78206e5"
+  },
+  {
+   "id": "senate-2025-26",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00026.xml",
+   "sha256": "d859e4b1ba333a075324dc10d84563184576ef4879b1376a4643b91e54d81aa1"
+  },
+  {
+   "id": "senate-2025-24",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00024.xml",
+   "sha256": "f946f8f03fb390feacd81a58d954e991a884a26296ddeff82954941331c63118"
+  },
+  {
    "id": "law-119-1",
    "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s5.xml",
    "changes": "whenever something is added to the bill's history"
+  },
+  {
+   "id": "senate-2025-22",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00022.xml",
+   "sha256": "4adb35745f2ecee4279f82efacdf99bb84a2d5236b88174b685173305f0299ba"
+  },
+  {
+   "id": "senate-2025-21",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00021.xml",
+   "sha256": "9a4937508e0f7e19af4d30d7f4be1c7b815c795a4a4fdb07e056fdc5aa00ac3b"
+  },
+  {
+   "id": "senate-2025-19",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00019.xml",
+   "sha256": "9b4e49b29dd7f7812fb280db58fd959fbd7dbdf9086efa275146293718e8725f"
+  },
+  {
+   "id": "senate-2025-17",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00017.xml",
+   "sha256": "8bc3536108a579e701fe6100217ffb229646baf5b40cffb9b2aba7294709ec39"
+  },
+  {
+   "id": "senate-2025-15",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00015.xml",
+   "sha256": "05f7b0cf718b70edf642f1355b65ab501a3db4272e8221c1aca0a57ed47a9051"
+  },
+  {
+   "id": "senate-2025-13",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00013.xml",
+   "sha256": "557a08428369c0f020edec74c9eebfaf3e593aea5fdac091fc5781a67139aefc"
+  },
+  {
+   "id": "house-2025-27",
+   "url": "https://clerk.house.gov/evs/2025/roll027.xml",
+   "sha256": "4cd5e200b815f41aad77eae3954ee236bbf61f879f7f3a34186dd349bcf60c22"
+  },
+  {
+   "id": "house-2025-25",
+   "url": "https://clerk.house.gov/evs/2025/roll025.xml",
+   "sha256": "6be9105a30a1a45e9bfdd5c80e6ef8d0aac8b94e1aa8ad463e56b3e1dd5d9c3a"
+  },
+  {
+   "id": "house-2025-24",
+   "url": "https://clerk.house.gov/evs/2025/roll024.xml",
+   "sha256": "f27bb6fa1346c3a9a42176cb8654934cd20c1c5a34ca895c10fa2ff29b7badcf"
+  },
+  {
+   "id": "senate-2025-11",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00011.xml",
+   "sha256": "8dc24d1b183dc34735126b9a27115b811a71da634296d7715f8bcdfb356b0915"
   },
   {
    "id": "house-2025-23",
@@ -1476,9 +5726,84 @@
    "sha256": "f03a76d87c9a94844641a4e5f31b238b605d42f986ede48bd1d3170dd4f874af"
   },
   {
+   "id": "house-2025-18",
+   "url": "https://clerk.house.gov/evs/2025/roll018.xml",
+   "sha256": "6f909e4990186aad9532a899060e4976b2ab54ffe8e8fe58eec4a7ba697cfa8e"
+  },
+  {
+   "id": "senate-2025-8",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00008.xml",
+   "sha256": "b181879cb2e9d213e89c36d106bc07384e5489d7ce665e8ebece8823a5846dd1"
+  },
+  {
    "id": "senate-2025-7",
    "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00007.xml",
    "sha256": "75569bb8cc84e5f08771697375f15cd4b0e7f930f6face533ae46f22e76e29cc"
+  },
+  {
+   "id": "house-2025-17",
+   "url": "https://clerk.house.gov/evs/2025/roll017.xml",
+   "sha256": "450c17759c4fa92617c741acd1b9dfca50f15411df16768ad5fdc02f3da7edba"
+  },
+  {
+   "id": "senate-2025-4",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00004.xml",
+   "sha256": "8e1885dc704c0b1072e3e6d96cfd4de81c8446749ad37ebdec6a029a12d900d5"
+  },
+  {
+   "id": "senate-2025-3",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00003.xml",
+   "sha256": "f099e753743dc41ebd73aeb6164bb69cb1a52033859c1123fc8ea9ffe77fe94d"
+  },
+  {
+   "id": "house-2025-15",
+   "url": "https://clerk.house.gov/evs/2025/roll015.xml",
+   "sha256": "2e00648685eba780cacd9fe5b99e0ccaad5262debe0b32b6d886d691cb0ae2e8"
+  },
+  {
+   "id": "house-2025-14",
+   "url": "https://clerk.house.gov/evs/2025/roll014.xml",
+   "sha256": "de9f5a6d69fd0c3e9d9a15824ad9f808608f2ee207ff66adec9e1df7802b51d9"
+  },
+  {
+   "id": "house-2025-13",
+   "url": "https://clerk.house.gov/evs/2025/roll013.xml",
+   "sha256": "5f8b1df46d28bccbd8ae58dbb7c989cfb532ccd0c6f4f3e9cbbb9581bbf5fd45"
+  },
+  {
+   "id": "house-2025-12",
+   "url": "https://clerk.house.gov/evs/2025/roll012.xml",
+   "sha256": "d971c4012f67fa6cc8503d5b2e8364cc6e158f46ca4e633ec7d44d02c3e4394f"
+  },
+  {
+   "id": "house-2025-10",
+   "url": "https://clerk.house.gov/evs/2025/roll010.xml",
+   "sha256": "93f5840f4623ade7b128ecf455656f7192fefc115f11bc29e9fc53f18d093465"
+  },
+  {
+   "id": "house-2025-9",
+   "url": "https://clerk.house.gov/evs/2025/roll009.xml",
+   "sha256": "221e4346f7e8f92724920792edcaadb44a920e43a0421f207c38a1968c77a0cf"
+  },
+  {
+   "id": "house-2025-8",
+   "url": "https://clerk.house.gov/evs/2025/roll008.xml",
+   "sha256": "05548b3d3edf408093a1af8df071ecd915eb46fe6c2b254d3ffe321b49994bb2"
+  },
+  {
+   "id": "house-2025-7",
+   "url": "https://clerk.house.gov/evs/2025/roll007.xml",
+   "sha256": "a5d2250a2957444a258824be26643504689d64623a6aabc064d80fb61019fef2"
+  },
+  {
+   "id": "house-2025-6",
+   "url": "https://clerk.house.gov/evs/2025/roll006.xml",
+   "sha256": "58c75e9750226a49c55712812dc40dda0e67a192e5e18f4a49cbf32e3346ed6e"
+  },
+  {
+   "id": "house-2025-5",
+   "url": "https://clerk.house.gov/evs/2025/roll005.xml",
+   "sha256": "7ad2753cb1192f1cf4ae0f152abc50d21e2bf97f69a4358ddb4fafb5e1910cb0"
   }
  ]
 }

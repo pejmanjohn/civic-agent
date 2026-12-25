@@ -18,7 +18,7 @@ from contextlib import closing, contextmanager
 from itertools import groupby
 from pathlib import Path
 
-from engine import check, facts, records, registry, source, wanted
+from engine import check, facts, legislature, records, registry, source, wanted
 from engine.older.payments import PUBLIC, payment_rows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,6 +182,7 @@ CREATE TABLE places (pk INTEGER PRIMARY KEY, id TEXT UNIQUE, name TEXT, kind TEX
 CREATE INDEX by_state ON places(state,kind,name);
 CREATE TABLE aliases (name TEXT, place INTEGER, PRIMARY KEY(name,place)) WITHOUT ROWID;
 CREATE TABLE counties (county INTEGER, place INTEGER, PRIMARY KEY(county,place)) WITHOUT ROWID;
+CREATE TABLE zips (zip TEXT, n INTEGER, place INTEGER, alone INTEGER, PRIMARY KEY(zip,n)) WITHOUT ROWID;
 CREATE TABLE records (id TEXT PRIMARY KEY, json TEXT);
 CREATE TABLE leads (place INTEGER, record TEXT, topic TEXT, title TEXT, url TEXT, updated TEXT);
 CREATE INDEX leads_by_place ON leads(place,updated DESC,title);
@@ -208,8 +209,10 @@ CREATE TABLE notes (place INTEGER, measure INTEGER, category TEXT, period TEXT, 
 CREATE TABLE entries (source INTEGER, id TEXT, place INTEGER, record TEXT, date TEXT, until TEXT, title TEXT,
   text TEXT, status TEXT, url TEXT, doc TEXT, location TEXT, PRIMARY KEY(source,id)) WITHOUT ROWID;
 CREATE INDEX by_place ON entries(place,record,date);
-CREATE TABLE votes (source INTEGER, entry TEXT, place INTEGER, seat TEXT, member TEXT, name TEXT, vote TEXT,
-  PRIMARY KEY(source,entry,place,seat,member)) WITHOUT ROWID;
+CREATE TABLE votes (source INTEGER, entry TEXT, vote TEXT, members TEXT, PRIMARY KEY(source,entry,vote)) WITHOUT ROWID;
+CREATE TABLE members (source INTEGER, member TEXT, period TEXT, name TEXT, place INTEGER, seat TEXT,
+  PRIMARY KEY(source,member,period)) WITHOUT ROWID;
+CREATE TABLE words (source INTEGER, bill TEXT, period TEXT, parts TEXT, words TEXT, PRIMARY KEY(source,bill,period)) WITHOUT ROWID;
 CREATE TABLE cards (id TEXT PRIMARY KEY, json TEXT) WITHOUT ROWID;
 """
 
@@ -226,6 +229,8 @@ def directory(db):
          p.lat, p.lon, p.website, p.census_id, p.geoid, p.nces_id, p.function, int(p.active)) for p in places))
     db.executemany("INSERT INTO counties VALUES (?,?)", (
         (ids[c], ids[p.id]) for p in places for c in p.counties if c in ids))
+    db.executemany("INSERT INTO zips VALUES (?,?,?,?)", (
+        (code, n, ids[p], int(alone)) for code, (touched, alone) in registry.zips().items() for n, p in enumerate(touched) if p in ids))
     db.executemany("INSERT OR IGNORE INTO aliases VALUES (?,?)", (
         (registry.slug(name).replace("-", " "), ids[p.id]) for p in places
         for name in {p.name, p.id.rsplit("/", 1)[-1], p.id, p.name + " " + p.state}))
@@ -279,7 +284,7 @@ def catalog(db, item, ids, heads):
         held = heads.get((pk, record))
         key = (own, rank)
         if held is None or key < held[0] or key == held[0] and period_key(period) > period_key(held[1]):
-            heads[pk, record] = (key, period, question, answer)
+            heads[pk, record] = (key, period, question, answer, item.id)
 
     if national:
         categories = dict(db.execute("SELECT category,pk FROM categories"))
@@ -319,12 +324,14 @@ def catalog(db, item, ids, heads):
         pk = ids[row["place"]]
         cover(pk, row["record"], row["date"])
         if not national:
-            head(pk, row["record"], (False, -1), row["date"], row["title"], row["text"].split(". ")[0].rstrip(".") + ".")
+            head(pk, row["record"], (False, -1), row["date"], row["title"], facts.first_sentence(row["text"]))
         db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (key, row["id"], pk, *(row[k] for k in source.ENTRY_FIELDS[2:])))
     if national:
-        db.executemany("INSERT INTO votes VALUES (?,?,?,?,?,?,?)", (
-            (key, r["entry"], ids[r["place"]], r["seat"], r["member"], r["name"], r["vote"]) for r in source.votes(item.folder)))
+        db.executemany("INSERT INTO votes VALUES (?,?,?,?)", ((key, r["entry"], r["vote"], r["members"]) for r in source.votes(item.folder)))
+        db.executemany("INSERT INTO members VALUES (?,?,?,?,?,?)", (
+            (key, r["member"], r["period"], r["name"], ids[r["place"]], r["seat"]) for r in source.members(item.folder)))
+        db.executemany("INSERT INTO words VALUES (?,?,?,?,?)", ((key, r["bill"], r["period"], r["parts"], r["words"]) for r in source.words(item.folder)))
     for record in m["records"]:
         db.execute("INSERT INTO links VALUES (?,?,?,?,?)",
                    (owner, record, key, m.get("none", ""), m.get("see", "")))
@@ -362,6 +369,7 @@ def cards(db, places, heads):
                          FROM coverage c JOIN sources s ON s.pk=c.source ORDER BY c.place,c.record,c.source""")
     groups = groupby(rows, lambda r: r[0])
     current, group = next(groups, (None, ()))
+    seats = legislature.Seats(db)
     for i, p in enumerate(places, 1):
         squares = {r: {} for r in records.applies(p)}
         facts_square, used = {}, {}
@@ -386,13 +394,14 @@ def cards(db, places, heads):
             current, group = next(groups, (None, ()))
             for record, square in squares.items():
                 if square.get("own") == "loaded" and (i, record) in heads:
-                    _, period, question, answer = heads[i, record]
-                    square["say"] = (dict(question=question, answer=answer) if isinstance(answer, str) else
-                                     dict(question=f"{question}, {spoken(period)}", answer=printed(*answer)))
+                    _, period, question, answer, sid = heads[i, record]
+                    square["say"] = dict((dict(question=question, answer=answer) if isinstance(answer, str) else
+                                          dict(question=f"{question}, {spoken(period)}", answer=printed(*answer))), source=sid)
         lit = sum(s.get("own") == "loaded" for s in squares.values())
+        sits = seats.of(p, i) if p.active else None
         yield p.id, encode(dict(id=p.id, name=p.name, kind=p.kind, state=p.state, county="|".join(p.counties),
                                 population=p.population, website=p.website, squares=squares, about=facts_square, sources=list(used.values()),
-                                leads=leads.get(i, []), notes=notes.get(i, []), lit=lit))
+                                leads=leads.get(i, []), notes=notes.get(i, []), lit=lit, **({"facts": [sits]} if sits else {})))
 
 
 def spoken(period):

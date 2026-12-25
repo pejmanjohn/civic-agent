@@ -105,7 +105,7 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - run: ./civic build
+      - run: ./civic build --release     # It stops on any record that fails, a national one too.
       - if: needs.plan.outputs.engine == 'yes'
         env:
           CIVIC_OFFLINE: "1"
@@ -126,6 +126,7 @@ jobs:
           npm run check:pace
           npm run check:stories
           npm run check:text
+          npm run check:openings
 
   mcp:
     name: MCP with sample data

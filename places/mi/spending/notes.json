@@ -1,0 +1,2194 @@
+[
+ {
+  "place": "mi/ada-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $352,537 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/akron",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/akron",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/alma",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $95,214 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/alma",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $137,147 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/alma",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $95,214 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/alma",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $137,147 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/almira-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages are larger than all spending in the same report. This looks wrong, and it is what was filed."
+ },
+ {
+  "place": "mi/almont-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $441,039 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/almont-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $459,942 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/arcadia-township-lapeer-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $98,626 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/atlas-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $648,904 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/augusta",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/bay-city",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,512,726 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/bay-city",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,016,136 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/bay-city",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,512,726 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/bay-city",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,016,136 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/bellevue",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/benton-township-berrien-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $249 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/benton-township-berrien-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $249 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/benzonia-township",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/berlin-township-monroe-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $273,760 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/birch-run",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/bloomfield-township-oakland-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $31,849,555 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/bloomfield-township-oakland-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $31,339,670 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/bloomfield-township-oakland-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $31,849,555 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/bloomfield-township-oakland-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $31,339,670 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/branch-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $124,853 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/branch-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $114,725 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/branch-township",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/branch-township",
+  "measure": "spending",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Spending: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/bruce-township-macomb-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $357,687 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/bruce-township-macomb-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $341,876 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/buena-vista-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $447 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/buena-vista-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $447 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/burlington-township-lapeer-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $505 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/burtchville-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $80,269 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/burtchville-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $86,949 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/cadillac",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/casco-township-st-clair-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $101,123 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/casco-township-st-clair-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $272,871 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/cass-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $246,353 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/cass-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $307,816 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/charleston-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $96,294 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/chesterfield-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $475,666 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/chesterfield-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $656,262 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/chesterfield-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $475,666 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/chesterfield-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $656,262 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/chikaming-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $203,087 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/chikaming-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $193,432 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/chikaming-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $203,087 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/chikaming-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $193,432 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/clare-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/columbus-township-st-clair-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $77,879 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/covert-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,314,837 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/crystal-falls-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/detroit",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Less than half or more than twice the year before, as filed. Costs may have been entered on a different line."
+ },
+ {
+  "place": "mi/detroit",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Less than half or more than twice the year before, as filed. Costs may have been entered on a different line."
+ },
+ {
+  "place": "mi/east-china-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $634,901 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/east-china-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $679,154 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/elba-township-lapeer-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $271,295 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/ely-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $35,828 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/ely-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $34,264 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/emmet-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $572,708 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/ensley-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $72,978 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/enterprise-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,800 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/eveline-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $304,897 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/eveline-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $376,187 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/fenton",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $13,511 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/fenton",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $7,417 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/fenton",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $13,511 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/fenton",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $7,417 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/fountain",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/fountain",
+  "measure": "spending",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Spending: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/fraser",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $341,201 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/fraser",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $364,277 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/genesee-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $4,599,030 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/genesee-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $5,058,753 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/gladwin-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $100,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/grant-township-cheboygan-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,153 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/grim-township",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/grim-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/grosse-ile-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $17,828 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/grosse-ile-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $17,828 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/grosse-pointe-farms",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $6,986,169 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/grosse-pointe-farms",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $7,646,623 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hagar-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $738,695 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/hamburg-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $980 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hamburg-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $350 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hamburg-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $980 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hamburg-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $350 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hanover-township-wexford-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $166,064 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hartford-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $503,854 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/hastings",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/hebron-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/hersey",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/highland-township-oakland-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $9,646 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/highland-township-oakland-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $44,039 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/highland-township-oakland-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $9,646 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/highland-township-oakland-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $44,039 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hillsdale",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $37 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hillsdale",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $207 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hillsdale",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $37 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hillsdale",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $207 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/holland",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $414,965 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/holland",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $427,976 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/holland",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $414,965 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/holland",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $427,976 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hudson",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $751,428 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hudson",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $763,384 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hudson",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $751,428 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/hudson",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $763,384 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/huron-township-wayne-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $192 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/huron-township-wayne-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $192 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/ionia",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,901,948 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/ionia",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,158,416 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/kimball-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $206,543 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/kimball-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $209,204 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/kingston-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/kingston-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/la-grange-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $274,868 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/la-grange-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $324,959 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/lake-isabella",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $33,715 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/lake-isabella",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $28,744 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/lake-isabella",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $33,715 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/lake-isabella",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $28,744 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/lapeer",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $10,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/lapeer",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $10,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/leland-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,126,426 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/leoni-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,242,734 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/leoni-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,192,848 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/livingston-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Less than half or more than twice the year before, as filed. Costs may have been entered on a different line."
+ },
+ {
+  "place": "mi/long-lake-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $291,407 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/long-lake-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $294,652 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/mackinac-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $168,947 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/macon-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/macon-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/maple-forest-township",
+  "measure": "spending",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Spending: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/maple-ridge-township-alpena-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,501 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/maple-ridge-township-alpena-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,501 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/marshall-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $351,349 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/marysville",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $278,413 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/marysville",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $435,810 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mayfield-township-grand-traverse-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $195,443 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mayfield-township-grand-traverse-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $195,443 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mckinley-township-emmet-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,048 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/menominee",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $4,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/menominee",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $4,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/metamora-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $95,818 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/metamora-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $95,818 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/milford",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/milton-township-antrim-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $262,500 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/monroe",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,183,806 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/monroe",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,455,766 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/monroe",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,183,806 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/monroe",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,455,766 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/monroe-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,014,434 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/monroe-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $981,381 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/montcalm-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $671,810 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/montcalm-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $483,980 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/montrose",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $421,008 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/montrose",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $421,008 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/morley",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $12,377 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mt-morris-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $409,085 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mt-morris-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $196,344 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mt-morris-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $409,085 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mt-morris-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $196,344 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mt-pleasant",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $287,942 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mt-pleasant",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $287,942 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/mussey-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $69,988 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/newton-township-calhoun-county",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/north-plains-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/north-plains-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/norwich-township-missaukee-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/novi",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $24,504,451 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/novi",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $25,500,107 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/ontwa-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $2,004,485 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/ontwa-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $2,099,713 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/orion-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $28,733 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/orion-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $28,733 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/osceola-township-houghton-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $276,814 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/paradise-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $781,867 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/paradise-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $861,177 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/perry",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $125,066 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/perry",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $124,156 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/pittsfield-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,162,989 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/pittsfield-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,406,911 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/pittsfield-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,162,989 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/pittsfield-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,406,911 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/portage-township-houghton-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/porter-township-cass-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $842,176 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/porter-township-cass-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $815,877 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/presque-isle-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/quincy",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $315,899 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/richfield-township-roscommon-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $649,708 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/richfield-township-roscommon-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $728,584 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/richfield-township-roscommon-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $649,708 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/richfield-township-roscommon-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $728,584 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/richmond-township-macomb-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $477,368 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/richmond-township-macomb-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $416,650 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/river-rouge",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,879,978 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/river-rouge",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,573,471 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/rochester-hills",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $11,649,287 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/rochester-hills",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $12,617,141 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/romulus",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $650,425 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/romulus",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $802,369 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/romulus",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $650,425 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/romulus",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $802,369 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/ronald-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $76,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/roxand-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $4,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/royal-oak-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $502,759 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/royalton-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $343,700 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/royalton-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $1,311,017 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/sanilac-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $514,241 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/schoolcraft",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages are larger than all spending in the same report. This looks wrong, and it is what was filed."
+ },
+ {
+  "place": "mi/schoolcraft",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/scio-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $1,477,141 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/scio-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $1,668,330 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/sebewaing-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $400 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/sebewaing-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $500 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/shepherd",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $67,041 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/shepherd",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $67,296 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/shepherd",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/silver-creek-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $435,280 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/silver-creek-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $494,885 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/south-arm-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,875 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/south-branch-township-crawford-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $276,417 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/southfield",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $295,315 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/southfield",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $97,199 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/southfield",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $295,315 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/southfield",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $97,199 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/springfield-township-kalkaska-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,400 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/springfield-township-kalkaska-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,400 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/spurr-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $585 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/spurr-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $692 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/st-joseph",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $5,017,474 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/st-joseph",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $5,017,474 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/st-joseph-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $712,840 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/st-joseph-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $811,755 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/summerfield-township-monroe-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/sumpter-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $100 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/sumpter-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $100 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/swartz-creek",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $29,574 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/swartz-creek",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $41,741 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/swartz-creek",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $29,574 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/swartz-creek",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $41,741 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/tecumseh",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $709,892 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/tecumseh",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $637,247 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/tecumseh",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $709,892 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/tecumseh",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $637,247 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/tompkins-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $1,000 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/torch-lake-township-houghton-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/turner",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/turner",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/union-township-isabella-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $302,767 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/union-township-isabella-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The police line is zero. The same report has $387,712 of public safety costs that are not on the police or fire line."
+ },
+ {
+  "place": "mi/village-of-grosse-pointe-shores",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,716,683 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/wales-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $70,971 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/wales-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $75,624 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/washington-township-macomb-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,868,168 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/washington-township-macomb-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,638,244 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/washington-township-macomb-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,868,168 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/washington-township-macomb-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,638,244 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/washtenaw-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $2,307,154 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/washtenaw-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $4,580,718 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/worth-township",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $72,573 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/worth-township",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $72,573 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/wright-township-hillsdale-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $208,442 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/wright-township-hillsdale-county",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $134,084 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/wyoming",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,386,236 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/wyoming",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $26,583,864 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/wyoming",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $3,386,236 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/wyoming",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "This may not be all of it. The report also has $26,583,864 on the line for a combined police and fire department."
+ },
+ {
+  "place": "mi/zilwaukee-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ }
+]

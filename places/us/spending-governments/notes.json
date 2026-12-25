@@ -152,6 +152,22 @@
     "note": "The district spent $10,621,000 on fire protection and $458,000 on interest. Both are in this total."
   },
   {
+    "place": "ca/irvine",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The city's audit for June 2022 says it isn't liable for this debt. It borrowed for property owners in certain neighborhoods, and they repay it."
+  },
+  {
+    "place": "ca/irvine",
+    "measure": "debt",
+    "category": "",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "The city's audit for June 2022 says it isn't liable for this debt. It borrowed for property owners in certain neighborhoods, and they repay it."
+  },
+  {
     "place": "ky/adairville",
     "measure": "debt",
     "category": "",

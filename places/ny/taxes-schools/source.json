@@ -1,0 +1,40 @@
+{
+  "title": "New York school district property taxes",
+  "publisher": "New York State Office of the State Comptroller",
+  "url": "https://www.osc.ny.gov/local-government/data/real-property-tax-levies-taxable-full-value-and-full-value-tax-rates",
+  "records": [
+    "taxes"
+  ],
+  "covers": "School property tax levy and rate for 675 districts, and for its part in each city or town. The state's tables labelled 2024, 2025 and 2026 are for the school years 2023-24, 2024-25 and 2025-26. Library levy is shown apart.",
+  "leaves_out": "New York City, which counts school taxes with city taxes. Three high school districts in Nassau County that have no row in the table: Sewanhaka, Bellmore-Merrick and Valley Stream. Rockland Central, a new district with no page here yet. Livingston Manor and Roscoe have no rows after 2024-25. State aid and your own bill.",
+  "updates": "Once a year",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "levy": {
+      "record": "taxes",
+      "label": "School property taxes levied",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "Property tax billed for the school district, not money collected. The library levy is not in it. By city or town, it is only the part of the district there."
+    },
+    "rate": {
+      "record": "taxes",
+      "label": "School tax rate per $1,000 of full value",
+      "unit": "usd_per_1000_av",
+      "basis": "levy",
+      "definition": "Levy for each $1,000 of estimated market value, without the library levy. It is not the rate on a tax bill, which uses assessed value."
+    },
+    "library": {
+      "record": "taxes",
+      "label": "Library levy, apart from school taxes",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "Library property tax the table lists beside the school district. It is not part of the school levy or rate."
+    }
+  },
+  "headline": {
+    "asks": "How much do school districts raise in property taxes?",
+    "answers": "Outside New York City, from $168,210 in South Mountain-Hickory Common School District to $277 million in Yonkers, for the 2025-26 school year."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "title": "New Jersey school district budgets, enrollment and cost per student",
+  "publisher": "New Jersey Department of Education",
+  "url": "https://www.nj.gov/education/budget/ufb/2627/index.shtml",
+  "records": [
+    "spending"
+  ],
+  "covers": "515 school districts: 2024-25 spending, 2025-26 and 2026-27 budgets, cost per student from 2023-24, and fall 2024 students. Years end June 30. Matched by state district number using the federal school list (NCES).",
+  "leaves_out": "Lakewood and charter schools, which aren't in the state's files. 79 names not matched here, with $5.6 billion budgeted for 2026-27, such as Camden, Trenton, Edison, Union City and county vocational districts. Zero costs per student. Pay lists, income, and students part time or sent elsewhere. Upper Freehold's cost per student for 2024-25: the state prints $28,635, and its own parts add up to $17,898.",
+  "updates": "every year, after school budgets are approved",
+  "next": "2027-09-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "06-30",
+  "measures": {
+    "spent": {
+      "record": "spending",
+      "label": "Total school spending",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Audited spending: main budget, grant funds and debt payments. Includes money passed on to charter schools. It has no fund for building projects paid by borrowing.",
+      "topic": "schools"
+    },
+    "budget": {
+      "record": "spending",
+      "label": "Total school budget",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "Same funds as total spending. 2025-26 is the revised budget. 2026-27 is the approved budget, which the state's file calls proposed.",
+      "topic": "schools"
+    },
+    "per_student": {
+      "record": "spending",
+      "label": "Comparison cost per student",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "The state's figure for comparing districts. It leaves out costs such as busing, tuition paid to other schools and most grants, so it is not total spending divided by students.",
+      "topic": "schools"
+    },
+    "per_student_budget": {
+      "record": "spending",
+      "label": "Budgeted comparison cost per student",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "The same state comparison figure, as budgeted. It leaves out costs such as busing and tuition paid to other schools. 2025-26 is the revised budget.",
+      "topic": "schools"
+    },
+    "students": {
+      "record": "spending",
+      "label": "Full-time students the district counts, charter students included",
+      "unit": "students",
+      "basis": "count",
+      "definition": "Regular and special education students on roll full time on October 15, with those who live here and go to charter schools. Not counted: part-time (shared) students and those sent to other districts.",
+      "topic": "schools"
+    }
+  },
+  "headline": {
+    "asks": "What does Newark plan to spend on its schools?",
+    "answers": "$1.85 billion in the year ending June 2027, up from $1.78 billion. That includes money it passes on to charter schools."
+  }
+}

@@ -1,6 +1,6 @@
-import { starting } from "./like";
-import type { Read } from "./plan";
-import type { Budget } from "./slices";
+import { starting } from "./like.ts";
+import type { Read } from "./plan.ts";
+import type { Budget } from "./slices.ts";
 
 function distance(a: string, b: string) {
   const costs = Array.from({ length: b.length + 1 }, (_, i) => i);

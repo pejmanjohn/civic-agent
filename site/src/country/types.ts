@@ -5,7 +5,7 @@ export type RecordId = 'officials' | 'meetings' | 'laws' | 'elections' | 'budget
 export type Kind = 'country' | 'state' | 'county' | 'city' | 'town' | 'school' | 'district' | 'tribe';
 
 /** One kind of record. `{}` means nobody has looked yet. */
-export interface Square { own?: 'loaded' | 'link' | 'none'; first_period?: string; last_period?: string; sources?: string[]; national?: boolean; elsewhere?: string; /** Its newest number or entry. */ say?: Said }
+export interface Square { own?: 'loaded' | 'link' | 'none'; first_period?: string; last_period?: string; sources?: string[]; national?: boolean; elsewhere?: string; /** Its newest number or entry, and the source it is from. */ say?: Said & { source?: string } }
 export interface Lead { record: string; title: string; url: string }
 export interface Card {
   id: string; name: string; kind: Kind; state: string; county: string; population: number | null; website: string;
@@ -14,6 +14,8 @@ export interface Card {
   /** The sources behind its lit squares. National ones are left out. */
   sources?: { id: string; title: string; url?: string }[];
   leads: Lead[];
+  /** What a file from the state says about many places at once, such as who sits in its legislature. The national facts are in the database. */
+  facts?: Fact[];
   /** How many squares hold loaded records of its own. */
   lit: number;
 }

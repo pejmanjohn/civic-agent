@@ -33,7 +33,7 @@ const path = fixture ? (national ? ".local/us.db" : ".local/fixture.db") : join(
 const db = new DatabaseSync(path, { readOnly: true });
 const names = new DatabaseSync(":memory:");
 if (national) {
-  indexNames(names, db.prepare("SELECT id,name,kind FROM places ORDER BY id").iterate().map(Object.values));
+  indexNames(names, db.prepare("SELECT id,name,kind,population FROM places ORDER BY id").iterate().map(Object.values));
 }
 const snapshot =
   code !== "wa"
@@ -169,7 +169,7 @@ function* copy(from, tables) {
       if (national) {
         if (table === "sources") row.pk = sourceKeys.get(row.pk);
         if (table === "measures") row.pk = measureKeys.get(row.pk);
-        if (["measures", "entries", "votes"].includes(table)) row.source = sourceKeys.get(row.source);
+        if (["measures", "entries", "votes", "members", "words"].includes(table)) row.source = sourceKeys.get(row.source);
         if (table === "observations" || table === "notes") row.measure = measureKeys.get(row.measure);
       }
       const tuple = "(" + Object.values(row).map(literal).join(",") + ")";
