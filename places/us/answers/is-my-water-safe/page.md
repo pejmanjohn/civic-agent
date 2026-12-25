@@ -6,7 +6,7 @@ Even a clean record isn't proof. {unsure} of those systems missed a test of the 
 
 And the record doesn't show everything. Flint, Michigan changed its water source in April 2014, and many people there were exposed to lead. The federal record has six broken health rules for Flint from 2014 and 2015. None of them is about lead.^
 
-^ Three of the six are about bacteria and three about byproducts of cleaning the water. Too much lead at some taps doesn't count as a broken rule. When more than 10% of the taps tested have too much, the system has to do more about it.
+^ Three of the six are about bacteria and three about byproducts of cleaning the water. A system doesn't break a rule just because some taps have too much lead. When more than 10% of the taps tested do, it has to do more about it.
 
 A water system is the utility that sends water to your tap. The other {broke} broke at least one of the health rules set by the Environmental Protection Agency, the EPA. They serve about 1 in 6 people. More than 4 in 10 of them hadn't finished a list of their lead pipes, or hadn't made it public.
 
