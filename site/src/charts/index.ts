@@ -2,31 +2,38 @@
 import { exact } from '../lib/format.ts';
 import { esc, label } from './base.ts';
 import { bars, steps, withTotals } from './bars.ts';
+import { dotmap, type Ground } from './dotmap.ts';
 import { dots } from './dots.ts';
 import { mapChart, type Shapes } from './map.ts';
 import { multiples } from './multiples.ts';
 import { grew, paceChart, paceTable, parts } from './pace.ts';
 import { modes, pace, paceWords } from './pace-math.ts';
 import { scatter } from './scatter.ts';
+import { strandChart, strands } from './strands.ts';
 import { columns, lines, periods } from './time.ts';
+import { tally } from './tally.ts';
 import { isAhead } from './timeline.ts';
 import type { Chart, Kind, Point } from './types.ts';
 import { versus } from './versus.ts';
 import { shares } from './whole.ts';
 
-const draw: Record<Exclude<Kind, 'map'>, (chart: Chart) => string> = { bars, columns, lines, dots, steps, shares, multiples, scatter, versus, grew, pace: (chart) => paceChart(chart) };
+const draw: Record<Exclude<Kind, 'map' | 'dotmap'>, (chart: Chart) => string> = { bars, columns, lines, dots, steps, shares, multiples, scatter, versus, grew, pace: (chart) => paceChart(chart), strands: strandChart, tally };
 
-/** A map also needs the county shapes from build/site/map.json. Chart.astro passes them. */
-export function chartHtml(chart: Chart, shapes?: Shapes): string {
+/** A map also needs its shapes: the counties from build/site/map.json, or the states from dotmap-ink.ts. Chart.astro passes them. */
+export function chartHtml(chart: Chart, shapes?: Shapes | Ground): string {
+  if (chart.kind === 'dotmap') {
+    if (!shapes || !('cones' in shapes)) throw new Error('A map of dots needs the states');
+    return dotmap(chart, shapes);
+  }
   if (chart.kind !== 'map') return draw[chart.kind](chart);
-  if (!shapes) throw new Error('A map needs the county shapes');
+  if (!shapes || !('counties' in shapes)) throw new Error('A map needs the county shapes');
   return mapChart(chart, shapes);
 }
 
 const NAMES: Record<Kind, string> = {
   bars: 'Bar chart', columns: 'Column chart', lines: 'Line chart', dots: 'Dot chart', steps: 'Step chart', shares: 'Shares of a whole',
   multiples: 'Small charts', scatter: 'Scatter chart', map: 'Map of counties', versus: 'Comparison',
-  pace: 'Money over time', grew: 'What grew',
+  pace: 'Money over time', grew: 'What grew', strands: 'Lines over time, one for each state', dotmap: 'Map of dots', tally: 'Two counts in dots',
 };
 
 /** One sentence for a screen reader, before the reader steps through the values. */
@@ -36,6 +43,12 @@ export function describe(chart: Chart): string {
   if (chart.kind === 'scatter') return `${NAMES.scatter} of ${chart.series[0].points.length} places. ${chart.title}. ${chart.measure ?? chart.series[0].name} against ${chart.x!.label}.`;
   if (chart.kind === 'pace') return `${NAMES.pace}. ${chart.title}. ${paceWords(pace(chart), chart)}`;
   if (chart.kind === 'grew') { const list = parts(chart), beat = list.filter((p) => p.grew > chart.ref!.value).length; return `${NAMES.grew}. ${chart.title}. ${chart.ref!.label}. ${beat} of ${list.length} parts grew faster than that.`; }
+  if (chart.kind === 'strands') {
+    const all = strands(chart), named = all.filter((s) => s.look !== 'quiet'), fell = all.filter((s) => s.last < s.first).length;
+    return `${NAMES.strands}. ${chart.title}. ${fell} of ${all.length} ended lower than they started. ${named.map((s) => `${s.series.name}: ${s.moved}`).join('. ')}.`;
+  }
+  if (chart.kind === 'dotmap') return `${NAMES.dotmap}, one for each place. ${chart.title}. The arrow keys go through the states, and the table under the map has them all.`;
+  if (chart.kind === 'tally') return `${NAMES.tally}. ${chart.title}. ${chart.series.map((s) => `${s.name} has ${label(chart, s.points.reduce((n, p) => n + p.value, 0))}`).join('. ')}.`;
   const say = (p: Point) => `${p.label} at ${label(chart, p.value)}`, later = chart.forecast ? ` Figures from ${chart.forecast.from} on are a forecast.` : '';
   const said = chart.series.map((s) => {
     const sorted = [...s.points].sort((a, b) => a.value - b.value), name = chart.series.length > 1 ? `${s.name}: ` : '';
@@ -48,7 +61,7 @@ export function describe(chart: Chart): string {
 
 export interface Table { head: string[]; rows: string[][] }
 
-const NOUNS: Record<Kind, string> = { bars: 'Name', columns: 'Period', lines: 'Period', dots: 'Name', steps: 'Part', shares: 'Part', multiples: 'Period', scatter: 'Name', map: 'County', versus: 'Measure', pace: 'Year', grew: 'Part' };
+const NOUNS: Record<Kind, string> = { bars: 'Name', columns: 'Period', lines: 'Period', dots: 'Name', steps: 'Part', shares: 'Part', multiples: 'Period', scatter: 'Name', map: 'County', versus: 'Measure', pace: 'Year', grew: 'Part', strands: 'State', dotmap: 'State', tally: 'Part' };
 
 export function chartTable(chart: Chart): Table {
   const say = (v: number) => exact(v, chart.unit, chart.plus) + (chart.suffix ?? ''), noun = chart.noun ?? NOUNS[chart.kind];
@@ -57,6 +70,15 @@ export function chartTable(chart: Chart): Table {
   if (chart.kind === 'versus') {
     const [a, b] = chart.series;
     return { head: [noun, a.name, b.name], rows: a.points.map((p, i) => [p.label, ...[p, b.points[i]].map((q) => exact(q.value, q.unit ?? chart.unit, chart.plus))]) };
+  }
+  if (chart.kind === 'strands') {
+    const labels = chart.series[0].points.map((p) => p.label), sorted = [...chart.series].sort((a, b) => a.name.localeCompare(b.name));
+    return { head: [noun, ...labels, 'Change'], rows: sorted.map((s) => [s.name, ...s.points.map((p) => say(p.value)), exact(s.points.at(-1)!.value - s.points[0].value, chart.unit, true) + (chart.suffix ?? '')]) };
+  }
+  if (chart.kind === 'dotmap') return { head: [noun, chart.sides![0], 'How many'], rows: chart.series[0].points.map((p) => [p.label, say(p.value), p.more?.[0] ?? '']) };
+  if (chart.kind === 'tally') {
+    const [a, b] = chart.series, sum = (s: typeof a) => say(s.points.reduce((n, p) => n + p.value, 0));
+    return { head: [noun, a.name, b.name], rows: [...a.points.map((p, i) => [p.label, say(p.value), say(b.points[i].value)]), ['All together', sum(a), sum(b)]] };
   }
   if (chart.kind === 'scatter') {
     const x = chart.x!;

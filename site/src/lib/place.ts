@@ -24,6 +24,8 @@ export interface PlaceRow {
   x?: number;
   /** Lines and columns: one value for each of the chart's periods. Null where there is no figure. */
   values?: (number | null)[];
+  /** Latitude and longitude, for a page with a map of dots. */
+  at?: [number, number];
   /** Bars: this place and the ones to compare it with. */
   bars?: Point[];
 }
