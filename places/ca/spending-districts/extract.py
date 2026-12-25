@@ -89,7 +89,7 @@ BY_HAND = {
 
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "civic.sh"}), timeout=180) as answer:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "civic-data-client/1.0"}), timeout=180) as answer:
         return answer.read()
 
 

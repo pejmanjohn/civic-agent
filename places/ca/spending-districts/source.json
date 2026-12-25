@@ -6,7 +6,7 @@
     "spending"
   ],
   "covers": "Water, fire, hospital, transit and other special districts, and agencies several governments run together. Fiscal years 2023-24 (FY2024) and 2024-25 (FY2025), as each reported to the state. Matched by name and county. extract.py lists the 55 matched by hand.",
-  "leaves_out": "Districts that hadn't filed. Over 2,100 names a year, with $40 billion of 2025 spending, that we couldn't surely match, such as Los Angeles County's transit agency. For districts whose year ends in December, 2025 here means 2024. The state doesn't vouch for the numbers.",
+  "leaves_out": "Districts that hadn't filed. Over 2,100 names a year, with $40 billion of 2025 spending, that we couldn't surely match, such as Los Angeles County's transit agency ($6.2 billion) and an insurance pool for schools, SISC III ($3.7 billion). For districts whose year ends in December, 2025 here means 2024. The state doesn't vouch for the numbers.",
   "updates": "Every fall, with late filings added after that",
   "next": "2027-11-30",
   "retrieved": "2026-12-24",

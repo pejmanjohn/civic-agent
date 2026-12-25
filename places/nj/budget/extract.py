@@ -13,7 +13,7 @@ def download(path):
     """The server is slow, so go on from where the last try stopped."""
     for attempt in range(10):
         have = os.path.getsize(path) if os.path.exists(path) else 0
-        head = {"User-Agent": "civic.sh extract"}
+        head = {"User-Agent": "civic-data-client/1.0"}
         if have:
             head["Range"] = "bytes=%d-" % have
         try:

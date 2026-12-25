@@ -7,7 +7,7 @@ places = proof["replay"][0]["places"]
 
 def read(doc):
     d = next(d for d in proof["documents"] if d["id"] == doc)
-    raw = urllib.request.urlopen(urllib.request.Request(d["url"], headers={"User-Agent": "civic.sh"}), timeout=300).read()
+    raw = urllib.request.urlopen(urllib.request.Request(d["url"], headers={"User-Agent": "civic-data-client/1.0"}), timeout=300).read()
     if hashlib.sha256(raw).hexdigest() != d["sha256"]:
         raise SystemExit(d["url"] + " has changed")
     for r in csv.DictReader(io.StringIO(raw.decode("cp1252"))):
@@ -42,12 +42,24 @@ for place, rows in lines.items():
         if moved:
             add(place, measure, "Money moved between funds, taken out so it counts once", year, -moved)
 
+COST = "Total Budgetary Comparative Per Pupil Cost"
+PARTS = ("Total Classroom Instruction", "Total Support Services", "Total Administrative Costs", "Total Operations and Maintenance of Plant",
+         "Board Contribution to Food Services", "Total Extracurricular Costs")
+costs = collections.defaultdict(dict)
 for place, r in read("pupcst"):
-    if r["line_desc"] == "Total Budgetary Comparative Per Pupil Cost":
+    costs[place][r["line_desc"]] = r
+for place, rows in costs.items():
+    if COST in rows:
+        r = rows[COST]
         for col, measure, year in (("year_1", "per_student", 2024), ("year_2", "per_student", 2025),
                                    ("year_4", "per_student_budget", 2026), ("year_5", "per_student_budget", 2027)):
-            if r[col] not in ("", "0"):
-                add(place, measure, "", year, int(r[col]), doc="pupcst")
+            if r[col] in ("", "0"):
+                continue
+            parts = sum(int(rows[line][col] or 0) for line in PARTS if line in rows)
+            if abs(int(r[col]) - parts) > int(r[col]) / 4:      # Elsewhere the two are within 9%. Upper Freehold's 2025 total is 60% over its parts.
+                print("left out, the total does not fit its parts:", place, year, r[col], parts)
+                continue
+            add(place, measure, "", year, int(r[col]), doc="pupcst")
 
 students = collections.Counter()
 for place, r in read("enroll"):
