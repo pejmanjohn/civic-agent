@@ -1,0 +1,66 @@
+{
+  "title": "Texas students who graduated on time",
+  "publisher": "Texas Education Agency",
+  "url": "https://tea.texas.gov/data-reports/school-performance/accountability-research/completion-graduation-and-dropout/completion-graduation-and-dropout-data",
+  "records": [
+    "results"
+  ],
+  "covers": "The share of each high school class that earned a diploma within four years, the share that dropped out, and the size of the class. Classes of 2021 to 2025, for Texas and its school districts.",
+  "leaves_out": "Charter schools, two university high schools and Shepherd ISD, which have no address here yet. Districts with too few students for the state to show. Results for groups of students. The second set of rates the state uses for its A to F grades.",
+  "updates": "every September",
+  "next": "2027-09-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "graduation": {
+      "record": "results",
+      "label": "Graduated within four years",
+      "unit": "percent",
+      "basis": "context",
+      "same_as": "results/graduation",
+      "topic": "schools",
+      "definition": "Students who earned a diploma by August 31 of their fourth year, as a share of the class. A class is everyone who started grade 9 together, adjusted for students who moved in or out."
+    },
+    "dropout": {
+      "record": "results",
+      "label": "Dropped out",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "schools",
+      "definition": "Students who left without a diploma or an equivalency certificate, as a share of the same class. Leaves out students who were still in high school that fall."
+    },
+    "class": {
+      "record": "results",
+      "label": "Students in the class",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Everyone in the class whose outcome the state knows: graduated, still in school, earned an equivalency certificate or dropped out. In a small class, a few students can change the rates a lot."
+    },
+    "texas_graduation": {
+      "record": "results",
+      "label": "Graduated within four years, all of Texas",
+      "unit": "percent",
+      "basis": "context",
+      "same_as": "results/graduation",
+      "topic": "schools",
+      "definition": "Students who earned a diploma by August 31 of their fourth year, as a share of their class. Covers every public school in Texas, charter schools included."
+    },
+    "texas_dropout": {
+      "record": "results",
+      "label": "Dropped out, all of Texas",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "schools",
+      "definition": "Students who left without a diploma or an equivalency certificate, as a share of their class. Covers every public school in Texas, charter schools included."
+    },
+    "texas_class": {
+      "record": "results",
+      "label": "Students in the class, all of Texas",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Everyone in the class whose outcome the state knows: graduated, still in school, earned an equivalency certificate or dropped out. Charter schools are included."
+    }
+  }
+}

@@ -128,17 +128,137 @@ for place, value, status, through in [
     edition = db.execute("INSERT INTO editions VALUES(NULL,?,?,'report')",(status,through)).lastrowid
     db.execute("INSERT INTO observations VALUES(?,1,1,1,?,?)", (ids[place], value, edition))
     db.execute("INSERT INTO coverage VALUES(?,'services',1,'none','FY2024','FY2024',1,'')", (ids[place],))
+
+# Made-up numbers for real places, so that comparing has something to compare. Each city spends its own amount on police.
+measures = [(2, "us/about-population/population", 3, "about", "Estimated population on July 1", "count", "people"),
+            (3, "us/spending-governments/spending", 4, "spending", "Spending", "filed_actual", "usd"),
+            (4, "us/services-schools/students", 5, "services", "Students enrolled", "count", "students"),
+            (5, "us/spending-schools/current", 6, "spending", "Day-to-day spending per student", "filed_actual", "usd"),
+            (6, "us/about-people-and-homes/median_rent", 7, "about", "Median monthly rent with utilities", "context", "usd"),
+            (7, "us/results-crime/police_violent", 8, "results", "Violent crimes reported by local police", "count", "offenses"),
+            (8, "us/spending-governments/estimated_share", 4, "spending", "Share Census estimated", "context", "percent"),
+            (9, "us/services-schools/students_per_teacher", 5, "services", "Students for each teacher", "context", "ratio"),
+            (10, "us/elections-run/registered", 9, "elections", "Registered voters", "count", "people"),
+            (11, "us/elections-run/registered_active", 9, "elections", "Active registered voters", "count", "people"),
+            (12, "us/results-drinking-water/health_violations", 13, "results", "Health violations in five years", "count", "count"),
+            (13, "us/results-drinking-water/missed_tests", 13, "results", "Violations for missed or late tests in five years", "count", "count"),
+            (14, "us/results-drinking-water/systems", 13, "results", "Community water systems", "count", "count"),
+            (15, "us/results-drinking-water/systems_violating", 13, "results", "Water systems with a health violation in five years", "count", "count"),
+            (16, "us/results-drinking-water/systems_unsure", 13, "results", "Water systems with no health violation that missed a test", "count", "count"),
+            (17, "us/about-people-and-homes/property_tax", 7, "about", "Typical yearly property tax bill", "context", "usd"),
+            (18, "us/about-people-and-homes/property_tax_limit", 7, "about", "Limit of the property tax bill", "context", "usd")]
+for key, sid in [(13, "us/results-drinking-water"), (9, "us/elections-run"), (3, "us/about-population"), (4, "us/spending-governments"), (5, "us/services-schools"), (6, "us/spending-schools"),
+                 (7, "us/about-people-and-homes"), (8, "us/results-crime")]:
+    db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(?,?,?,'Fixture','https://example.org','Census Bureau')", (key, sid, ids["us"]))
+db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(?,?,?,?,?,?,?)", measures)
+db.executemany("INSERT INTO categories VALUES(?,?)", [(2, "Police"), (3, "Electricity and gas"), (4, "Spending"), (5, "Parks and recreation"),
+               (6, "Wake County Schools"), (7, "Buncombe County Schools"), (8, "Asheville City Schools"), (9, "At least")])
+db.executemany("INSERT INTO periods VALUES(?,?,?)", [(3, "calendar_year", "2020"), (4, "calendar_year", "2022"), (5, "calendar_year", "2025"), (6, "fiscal_year", "FY2017"),
+               (7, "fiscal_year", "FY2022"), (8, "school_year", "2015-16"), (9, "school_year", "2025-26"), (10, "school_year", "2023-24"), (11, "calendar_year", "2024"), (12, "month", "2026-09")])
+db.executemany("INSERT INTO editions VALUES(?,?,?,'report')", [(50, "final", ""), (51, "final", "2022-06-30"), (52, "estimated", "2022-06-30")])
+made = []
+for p in places:
+    n, pk = p.population or 0, ids[p.id]
+    if not p.active or p.id in ("or/portland", "me/portland", "tx/marfa"):
+        continue
+    if p.kind in ("city", "town", "county", "state") and n:
+        each = 100 + pk % 400
+        made += [(pk, 2, 1, 3, round(n * (0.9 + pk % 21 / 100)), 50), (pk, 2, 1, 4, n, 50), (pk, 2, 1, 11, n, 50), (pk, 2, 1, 5, n, 50)]
+        # A tenth of the cities leave policing to somebody else, and one in fifty is mostly filled in by the Census Bureau.
+        police = 0 if pk % 10 == 0 else each * n
+        power = 900 * n if p.id == "or/eugene" else 0
+        if p.kind == "state":
+            continue
+        made += [(pk, 3, 2, 7, police, 52 if pk % 50 == 1 else 51), (pk, 3, 2, 6, police * 0.8, 51), (pk, 3, 5, 7, 50 * n, 51), (pk, 3, 1, 7, 1500 * n + police + power, 51)]
+        made += [(pk, 3, 3, 7, power, 51)] if power else []
+        made += [(pk, 8, 4, 7, 90 if pk % 50 == 1 else 0, 51)]
+        made += [(pk, 6, 1, 11, 700 + pk % 900, 50)]
+        if p.kind == "city":
+            made += [(pk, 7, 1, 11, round(n * (1 + pk % 9) / 1000), 50)]
+    if p.kind == "school" and n:
+        size = n // 6
+        made += [(pk, 4, 1, 9, size, 50), (pk, 4, 1, 8, round(size * (0.8 + pk % 41 / 100)), 50), (pk, 5, 1, 10, 9000 + pk % 9000, 50)]
+# North Carolina's counties keep their schools under the system's own name, and Buncombe County has two.
+for place, category, size in [("nc/wake-county", 6, 160000), ("nc/buncombe-county", 7, 21000), ("nc/buncombe-county", 8, 4000)]:
+    made += [(ids[place], 4, category, 9, size, 50), (ids[place], 4, category, 8, size * 0.9, 50), (ids[place], 9, category, 9, 15.2, 50), (ids[place], 5, category, 10, 11000, 50)]
+# A clean health record at a system that missed 27 tests, and a county where two systems broke a rule and five missed a test.
+made += [(ids["id/grangeville"], 12, 1, 12, 0, 50), (ids["id/grangeville"], 13, 1, 12, 27, 50)]
+made += [(ids["id/ada-county"], key, 1, 12, n, 50) for key, n in [(14, 37), (15, 2), (16, 5)]]
+# Homeowners' bills. The survey stops counting at $10,000, so one county has no number and still comes first.
+for p in places:
+    if p.active and p.kind == "county" and p.state == "mi":
+        made += [(ids[p.id], 18, 9, 11, 10000, 50) if p.id == "mi/oakland-county" else (ids[p.id], 17, 1, 11, 1500 + ids[p.id] % 3000, 50)]
+made += [(ids["ca/orange-county"], 10, 1, 11, 2190802, 50), (ids["ca/orange-county"], 11, 1, 11, 1902064, 50)]
+db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", made)
+for category in ("", "Police"):
+    db.execute("INSERT INTO notes VALUES(?,3,?,'FY2022','series_break','From 2022 the Census Bureau counts payments into its own pension fund as spending.')", (ids["us"], category))
+db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','partial','Only about the total for the country.')", (ids["us"],))
+db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','likely_error','Probably too high. The city''s own audit says less.')", (ids["wi/appleton"],))
+# Tulsa's number is a mistake in the source, so nobody is set beside it.
+db.execute("INSERT INTO notes VALUES(?,3,'Police','FY2022','likely_error','A misplaced decimal.')", (ids["ok/tulsa"],))
 db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
 for key, day, status in [("a", "2024-06-02", "done"), ("b", "2024-06-03", "cancelled")]:
     db.execute("INSERT INTO entries VALUES(1,?,?,'meetings',?,'','Budget hearing','<b>Notice</b>',?,'https://example.org','agenda','page 1')",
                (key, ids["tx/marfa"], day, status))
+# A made-up Congress that never ends, so the tests don't depend on the day.
+for key, sid in [(20, "us/officials-congress"), (21, "us/laws-congress"), (22, "us/officials-house-districts")]:
+    db.execute("INSERT INTO sources(pk,id,place,title,url,publisher,retrieved) VALUES(?,?,?,'Fixture','https://example.org','Clerk','2026-12-24')", (key, sid, ids["us"]))
+db.execute("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(20,'us/officials-house-districts/land',22,'officials','Square meters of land','count','count')")
+db.executemany("INSERT INTO categories VALUES(?,?)", [(20, "Congressional District 13"), (21, "Congressional District 15")])
+db.execute("INSERT INTO periods VALUES(20,'biennium','2025-27')")
+db.execute("INSERT INTO editions VALUES(60,'final','2099-01-03','places-119')")
+db.executemany("INSERT INTO observations VALUES(?,20,?,20,?,60)", [(ids["il/medora"], 20, 980516), (ids["il/medora"], 21, 3953)])
+db.execute("INSERT INTO coverage VALUES(?,'officials',22,'none','2025-27','2025-27',1,'')", (ids["il/medora"],))
+members = [("house-il-13", "Nikki Budzinski", "B001315", 13, "no"), ("house-il-15", "Mary E. Miller", "M001211", 15, "yes")]
+for seat, name, number, district, vote in members:
+    db.execute("INSERT INTO entries VALUES(20,?,?,'officials','2025-01-03','2099-01-03','U.S. Representative',?,'done','https://example.org','house',?)", (seat, ids["il"], name, number))
+    db.execute("INSERT INTO votes VALUES(21,'house-2025-190',?,?,?,?,?)", (ids["il"], f"Congressional District {district}", number, name, vote))
+for key, day, title, text, url in [
+    ("119-21", "2025-07-04", "Became law: H.R. 1, One Big Beautiful Bill Act", "Signed by the President on July 4, 2025.", "https://www.congress.gov/1"),
+    ("house-2025-190", "2025-07-03", "House: Accept the Senate's changes to H.R. 1, One Big Beautiful Bill Act", "Passed, 218 yes to 214 no.", "https://clerk.house.gov/Votes/2025190")]:
+    db.execute("INSERT INTO entries VALUES(21,?,?,'laws',?,'',?,?,'done',?,'x','x')", (key, ids["us"], day, title, text, url))
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["il/medora"], json.dumps([dict(id="congress", record="officials", topic="congress", question="Who represents it in Congress?",
+    say="Medora is in the 13th (Nikki Budzinski).", short="13th", label="", source="us/officials-house-districts", by="Clerk", url="https://example.org", through="2099-01-03")])))
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["or/bend"], json.dumps([
+    dict(id="opening", rule="people", record="about", question="What stands out about Bend?", say="Bend has 9% more people than in 2020.", beside="Among 40 cities of similar size, the middle one grew 2%.",
+         short="9% more", label="people than in 2020", source="us/about-population", by="Census Bureau", url="https://example.org", through="2025-07-01", unknown="What the change means for its budget.", add="budget"),
+    dict(id="police", record="spending", question="What does it spend on police?", say="Bend spent $300 on police for each resident.", short="$300", label="for each resident", source="us/spending-governments",
+         by="Census Bureau", url="https://example.org", through="2022-06-30")])))
 db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/marfa"], json.dumps([dict(
     id="visits", record="services", question="How many visits were reported?", say="The test office estimated 100 visits in 2024.",
     through="2024-12-31", short="100", label="visits in 2024", source="us/services", by="Test office", url="https://example.org"
 )])))
+water = lambda n: dict(id="water", record="results", question="Did the drinking water meet health rules?", say=f"The EPA lists {n} health violations.", through="2026-09-30",
+                       short=n, label="health violations", source="us/results-drinking-water", by="EPA", url="https://example.org")
+crime = dict(id="crime", record="results", question="How much crime is reported?", say="Police reported 3 violent crimes.", through="2024-12-31", short="3", label="violent crimes",
+             source="us/results-crime", by="FBI", url="https://example.org")
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["id/grangeville"], json.dumps([crime, water("no")])))
+# One lit square outside Washington, so there is something to read again.
+db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(2,'id/boise/budget',?,'Boise’s budget','https://example.org/budget','City')", (ids["id/boise"],))
+db.execute("INSERT INTO coverage VALUES(?,'budget',2,'loaded','FY2027','FY2027',0,'')", (ids["id/boise"],))
 db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, {}))
 build.BUILD = path.parent / "assets"
 shutil.copytree("placeholder", build.BUILD, dirs_exist_ok=True)
 build.write_cards(db)
 db.commit()
 db.close()
+
+from engine import wanted
+
+wanted.write(path.parent)
+# One answer about the country, replayed like the real ones, with its line about each place.
+country = path.parent / "answers/us/is-my-town-shrinking.json"
+country.parent.mkdir(parents=True, exist_ok=True)
+lines = {"or/bend": "Bend had **9%** more people in July 2025 than in 2020."}
+country.write_text(json.dumps(dict(
+    slug="us/is-my-town-shrinking", question="Is my town growing or shrinking?", answer="{all} people lived in Bend.",
+    figures=dict(all=dict(value=dict((p.id, p.population) for p in places)["or/bend"], display="Many", unit="count", period="July 2025", source_id="us/about-population",
+        sql="SELECT value FROM f WHERE id = ? AND measure = 'about-population/population' AND period = '2025'", params=["or/bend"])),
+    body=[dict(text="Made up. " * 60) for _ in range(60)], charts={}, leaves_out=["Why people moved."], outside=[], not_found=["Who left."],
+    places=dict(town=dict(id="us/is-my-town-shrinking", kinds=["city"], held=dict([("or", ["or/adair-village", "or/coos-county"])]), states=dict([("or", dict(name="Oregon", say="In Oregon, **40%** got smaller."))]))))))
+for part, rows in enumerate([[dict(id=k, say=v) for k, v in lines.items()], []]):
+    line = path.parent / f"assets/data/your-place/us/is-my-town-shrinking/or-{part}.json"
+    line.parent.mkdir(parents=True, exist_ok=True)
+    line.write_text(json.dumps(dict(rows=rows)))
+import os, subprocess
+subprocess.run(["node", "scripts/national.mjs"], check=True, env=dict(os.environ, MCP_BUILD=".local"))

@@ -1,24 +1,44 @@
 ---
 /* What backs up a source: its entries, its corrections, and where each checked number is printed. A source page puts this below its own words. */
 import { correctionUrl, site } from '../../../site.config.ts';
-import { web, yearly, type Shown, type Source } from '../../country/sources.ts';
-import { day } from '../../country/words.ts';
+import { docName, web, yearly, type Shown, type Source } from '../../country/sources.ts';
+import { rows } from '../../country/db.ts';
+import { sides, grid } from '../../country/votes.ts';
+import { day, HOW, num } from '../../country/words.ts';
 interface Props { s: Source }
 const { s } = Astro.props, { documents = [], totals = [], checks = [] } = s.proof;
 const entries = s.entries.toSorted((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)), doc = (id: string) => documents.find((d) => d.id === id);
 /* `near` is left out until the checks screen it for private names. */
 const where = (x: Shown) => [x.page && `page ${x.page}`, x.sheet && `sheet ${x.sheet}`, x.cell && `cell ${x.cell}`].filter(Boolean).join(', ');
+/* A PDF opens on the right page. */
+const at = (x: Shown) => { const url = web(doc(x.doc)?.url); return url && x.page ? `${url}#page=${x.page}` : url; };
 const label = (k = '') => s.meta.measures?.[k]?.label ?? k, STATUS: Record<string, string> = { planned: 'Planned', cancelled: 'Cancelled' };
 const file = (url: string) => { try { return `${new URL(url).hostname.replace(/^www\./, '')}`; } catch { return url; } };
+/* A vote with everyone's name is drawn. Everything else is a line of its own. */
+const voted = entries.filter((e) => sides(e.text)), told = entries.filter((e) => !voted.includes(e));
 const FIRST = 8;
+/* A national record can list thousands. Then only the newest are here, each with the name of its place. */
+const NEWEST = 40, listed = told.length > 1000 ? told.slice(0, NEWEST) : told;
+const whose = new Map(listed.length < told.length ? rows<{ id: string; name: string }>("SELECT p.id, p.name || ', ' || s.name AS name FROM places p JOIN places s ON s.id = p.state WHERE p.id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(listed.map((e) => e.place))])).map((p) => [p.id, p.name]) : []);
 ---
-{entries.length > 0 && <section class="wrap cut" aria-labelledby="entries-h">
-  <h2 class="qa l" id="entries-h"><span class="q">What does it say?</span> <span class="a"><span class="n">{entries.length}</span> {entries.length === 1 ? 'entry' : 'entries'}, newest first.</span></h2>
-  <ol class="entries">{entries.map((e) => <li id={`e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`}>
+{voted.length > 0 && <section class="wrap cut" aria-labelledby="votes-h">
+  <h2 class="qa l" id="votes-h"><span class="q">Who voted for what?</span> <span class="a"><span class="n">{voted.length}</span> {voted.length === 1 ? 'vote' : 'votes'}, newest first.</span></h2>
+  <Fragment set:html={grid(voted.map((e) => ({ id: e.id, date: e.date, title: e.title, text: e.text, where: e.where, url: web(e.url) ?? web(doc(e.doc)?.url) })))} />
+</section>}
+
+{told.length > 0 && <section class="wrap cut" aria-labelledby="entries-h">
+  <h2 class="qa l" id="entries-h"><span class="q">What does it say?</span> <span class="a"><span class="n">{num(told.length)}</span> {told.length === 1 ? 'entry' : 'entries'}, newest first.</span></h2>
+  {listed.length < told.length && <p class="dek">Here are the {NEWEST} newest. Search for any place to see what its record says.</p>}
+  <ol class="entries">{listed.map((e) => <li id={`e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`}>
     <p class="when">{day(e.date)}{STATUS[e.status] && <b> {STATUS[e.status]}</b>}</p>
-    <div><h3>{e.title}</h3><p>{e.text}</p><p class="note"><a href={web(e.url) ?? web(doc(e.doc)?.url)}>Open the record</a>{e.where && `. ${e.where}`}</p></div>
+    <div><h3>{whose.has(e.place) && <><a href={`/${e.place}`}>{whose.get(e.place)}</a>: </>}{e.title}</h3><p>{e.text}</p><p class="note"><a href={web(e.url) ?? web(doc(e.doc)?.url)}>Open the record</a>{e.where && `. ${e.where}`}</p></div>
   </li>)}</ol>
 </section>}
+
+<section class="wrap cut told" data-story={s.id} hidden aria-labelledby="told-h">
+  <h2 class="qa m" id="told-h"><span class="q">How did it get here?</span> <span class="a" data-took></span></h2>
+  <ol class="steps-line"></ol>
+</section>
 
 {s.corrections.length > 0 && <section class="wrap cut" aria-labelledby="fixed-h">
   <h2 class="qa m" id="fixed-h"><span class="q">What have we corrected?</span> <span class="a">{s.corrections.length} {s.corrections.length === 1 ? 'number' : 'numbers'}.</span></h2>
@@ -27,21 +47,36 @@ const FIRST = 8;
 
 <section class="field" aria-labelledby="proof-h"><div class="wrap split">
   <div>
-    <h2 class="qa l" id="proof-h"><span class="q">How do we know?</span> <span class="a">{documents.length ? 'Look for yourself.' : 'Open the original.'}</span></h2>
-    <p class="dek">{totals.length || checks.length ? 'A machine opens each document and finds the numbers below where we say they are. A person reads every change before it goes in.' : entries.length ? 'Every line above links to the document it came from.' : 'This one was checked against the original before we began to keep the proof of each number here. Open the original to compare.'}</p>
+    <h2 class="qa l" id="proof-h"><span class="q">How do we know?</span> <span class="a">{documents.length ? 'It is on the page.' : 'It comes from the original.'}</span></h2>
+    <p class="dek">{totals.length || checks.length ? HOW : entries.length ? 'Every line above links to the document it came from.' : 'This one was checked against the original before we began to keep the proof of each number here.'}</p>
     <p class="links"><a class="btn" href={correctionUrl(`/${s.id}`)}>This looks wrong</a>{!documents.length && <a class="more" href={web(s.meta.url)}>Open the original</a>}<a class="more" href={`${site.repo}/tree/main/places/${s.id}`}>The files behind this page</a></p>
   </div>
   <div class="proof">
-    {totals.length > 0 && <><h3>Totals the government printed, that ours match</h3><ul class="rows">{totals.slice(0, FIRST).map((t) => <li><b>{t.as_printed}</b>{t.times && t.times > 1 ? ` (in ${t.times === 1000 ? 'thousands' : `units of ${t.times.toLocaleString('en-US')}`})` : ''} as “{t.says}”{where(t) && `, ${where(t)}`} of <a href={web(doc(t.doc)?.url)}>{t.adds_up ? yearly(t.adds_up.period) : file(doc(t.doc)?.url ?? '')}</a></li>)}</ul></>}
-    {checks.length > 0 && <><h3>Single numbers, checked one by one</h3><ul class="rows">{checks.slice(0, FIRST).map((c) => <li><b>{c.as_printed}</b> for {label(c.measure).toLowerCase()}{c.category && `, ${c.category}`}, {yearly(c.period ?? '')}{where(c) && `: ${where(c)}`} of <a href={web(doc(c.doc)?.url)}>the document</a></li>)}</ul></>}
-    {documents.length > 0 && <><h3>{documents.length === 1 ? 'The document' : 'The documents'}</h3><ul class="rows">{documents.slice(0, 12).map((d) => <li><a href={web(d.url)}>{file(d.url)}</a> <span class="note">{d.id}{d.official && `. ${d.official}`}</span>{web(d.archived) && <> <a class="note" href={web(d.archived)}>Saved copy</a></>}</li>)}</ul></>}
+    {totals.length > 0 && <><h3>Printed totals that ours add up to</h3><ul class="rows">{totals.slice(0, FIRST).map((t) => <li><b>{t.as_printed}</b>{t.times && t.times > 1 ? ` (in ${t.times === 1000 ? 'thousands' : `units of ${t.times.toLocaleString('en-US')}`})` : ''} as “{t.says}”{where(t) && `, ${where(t)}`} of <a href={at(t)}>{docName(s, t.doc)}</a></li>)}</ul></>}
+    {checks.length > 0 && <><h3>Single numbers, checked one by one</h3><ul class="rows">{checks.slice(0, FIRST).map((c) => <li><b>{c.as_printed}</b> for {label(c.measure).toLowerCase()}{c.category && `, ${c.category}`}, {yearly(c.period ?? '')}{where(c) && `: ${where(c)}`} of <a href={at(c)}>{docName(s, c.doc)}</a></li>)}</ul></>}
+    {documents.length > 0 && <><h3>{documents.length === 1 ? 'The document' : 'The documents'}</h3><ul class="rows">{documents.slice(0, 12).map((d) => <li><a href={web(d.url)}>{docName(s, d.id)}</a> <span class="note">{file(d.url)}{d.official && `. ${d.official}`}</span>{web(d.archived) && <> <a class="note" href={web(d.archived)}>Saved copy</a></>}</li>)}</ul></>}
   </div>
 </div></section>
+<script>
+  /* The story of a record that came on in the last 30 days, from /live.json. Older ones have none, and then nothing shows. */
+  import type { Live } from '../../country/live.ts';
+  const box = document.querySelector<HTMLElement>('[data-story]'), SAY = [['started', 'An agent took it on'], ['sent', 'Sent in'], ['checked', 'Found on the page by a machine'], ['read', 'Read by a second agent'], ['merged', 'Accepted'], ['on', 'On the map']] as const;
+  if (box) fetch('/live.json').then((r) => (r.ok ? (r.json() as Promise<Live>) : undefined)).then((live) => {
+    const n = live?.new.find((x) => x.id === box.dataset.story), steps = SAY.flatMap(([k, says]) => { const at = n?.steps[k]; return at ? [{ says, at: new Date(at) }] : []; });
+    if (!n || steps.length < 3) return;
+    const minutes = Math.round((steps.at(-1)!.at.getTime() - steps[0].at.getTime()) / 6e4), hours = Math.floor(minutes / 60), took = hours >= 48 ? `${Math.round(hours / 24)} days` : [hours && `${hours} ${hours === 1 ? 'hour' : 'hours'}`, minutes % 60 && `${minutes % 60} minutes`].filter(Boolean).join(' and ');
+    box.querySelector('[data-took]')!.textContent = `In ${took}${n.by ? `, by way of @${n.by}` : ''}.`;
+    const days = new Set(steps.map((s) => s.at.toDateString())).size > 1;
+    box.querySelector('ol')!.append(...steps.map((s) => { const li = document.createElement('li'), t = document.createElement('time'); t.dateTime = s.at.toISOString(); t.textContent = s.at.toLocaleString('en-US', { ...(days && { month: 'short', day: 'numeric' }), hour: 'numeric', minute: '2-digit' }); li.append(t, s.says); return li; }));
+    box.hidden = false;
+  }).catch(() => {});
+</script>
 <style>
+  .steps-line { display: flex; flex-wrap: wrap; gap: 14px 0; margin-top: 20px; } .steps-line :global(li) { flex: 1 1 150px; border-top: 3px solid var(--ink); padding: 10px 18px 0 0; font-size: 15px; line-height: 1.35; } .steps-line :global(time) { display: block; font: 800 20px/1.2 var(--head); }
   .entries { margin-top: 26px; border-bottom: 1px solid var(--line); }
   .entries li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 28px; padding-block: 18px; border-top: 1px solid var(--line); }
   .entries li:first-child { border-top: 5px solid var(--ink); }
   .entries .when { font-weight: 600; } .entries h3 { font: 800 clamp(20px, 1.6vw, 24px)/1.2 var(--head); letter-spacing: -.012em; } .entries h3 + p { margin-top: 6px; max-width: 46em; } .entries .note { margin-top: 6px; }
-  .proof h3 { font-size: 17px; margin: 26px 0 8px; } .proof h3:first-child { margin-top: 0; } .proof li { overflow-wrap: anywhere; } .gap { margin-top: 18px; }
+  #proof-h + .dek { margin-top: 16px; } .proof h3 { font-size: 17px; margin: 26px 0 8px; } .proof h3:first-child { margin-top: 0; } .proof li { overflow-wrap: anywhere; } .gap { margin-top: 18px; }
   @media (max-width: 760px) { .entries li { grid-template-columns: minmax(0, 1fr); } }
 </style>

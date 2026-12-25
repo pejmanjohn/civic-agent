@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import sqlite3
@@ -17,7 +18,7 @@ from contextlib import closing, contextmanager
 from itertools import groupby
 from pathlib import Path
 
-from engine import check, facts, records, registry, source
+from engine import check, facts, records, registry, source, wanted
 from engine.older.payments import PUBLIC, payment_rows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +68,10 @@ CREATE VIEW payments AS
   FROM payment_rows p JOIN agencies a ON a.id = p.agency_id
   JOIN payment_kinds k ON k.id = p.kind_id JOIN vendors v ON v.id = p.vendor_id;
 """
+
+
+# What a contributor calls a note, and what the MCP looks for in every database.
+NOTE_KIND = {"moved": "series_break", "as_filed": "likely_error", "other": "context"}
 
 
 def load_payments(conn: sqlite3.Connection) -> None:
@@ -130,7 +135,6 @@ def insert_source(db, item, state):
     db.executemany("INSERT INTO figures VALUES (?,?,?,?,?,?,?,?)", figures())
     db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
         (item.id, row["id"], row["place"], *(row[k] for k in source.ENTRY_FIELDS[2:])) for row in item.entries))
-    kinds = {"moved": "series_break", "as_filed": "likely_error", "other": "context"}
     notes = item.notes
     if item.id == "wa/results-crime":
         # The published series breaks exceed the reader's 5 MB JSON limit. Only this snapshot is exempt.
@@ -140,7 +144,7 @@ def insert_source(db, item, state):
             raise ValueError("The archived Washington crime notes changed. Add new notes in notes.json.")
         notes = notes + json.loads(gzip.decompress(archive.read_bytes()))
     db.executemany("INSERT INTO notes VALUES (?,?,?,?,?,?)", (
-        (n["place"], ids[n["measure"]], n.get("category", ""), n["period"], kinds.get(n["kind"], n["kind"]), n["note"])
+        (n["place"], ids[n["measure"]], n.get("category", ""), n["period"], NOTE_KIND.get(n["kind"], n["kind"]), n["note"])
         for n in notes if n["place"].partition("/")[0] == state))
 
 
@@ -204,6 +208,8 @@ CREATE TABLE notes (place INTEGER, measure INTEGER, category TEXT, period TEXT, 
 CREATE TABLE entries (source INTEGER, id TEXT, place INTEGER, record TEXT, date TEXT, until TEXT, title TEXT,
   text TEXT, status TEXT, url TEXT, doc TEXT, location TEXT, PRIMARY KEY(source,id)) WITHOUT ROWID;
 CREATE INDEX by_place ON entries(place,record,date);
+CREATE TABLE votes (source INTEGER, entry TEXT, place INTEGER, seat TEXT, member TEXT, name TEXT, vote TEXT,
+  PRIMARY KEY(source,entry,place,seat,member)) WITHOUT ROWID;
 CREATE TABLE cards (id TEXT PRIMARY KEY, json TEXT) WITHOUT ROWID;
 """
 
@@ -307,7 +313,7 @@ def catalog(db, item, ids, heads):
         db.executemany("INSERT INTO periods VALUES (?,?,?)", ((i, *p) for p, i in periods.items() if i > np))
         db.executemany("INSERT INTO editions VALUES (?,?,?,?)", ((i, *e) for e, i in editions.items() if i > ne))
         db.executemany("INSERT INTO notes VALUES (?,?,?,?,?,?)", (
-            (ids[n["place"]], measures[n["measure"]], n.get("category", ""), n["period"], n["kind"], n["note"])
+            (ids[n["place"]], measures[n["measure"]], n.get("category", ""), n["period"], NOTE_KIND.get(n["kind"], n["kind"]), n["note"])
             for n in item.notes))
     for row in item.entries:
         pk = ids[row["place"]]
@@ -316,6 +322,9 @@ def catalog(db, item, ids, heads):
             head(pk, row["record"], (False, -1), row["date"], row["title"], row["text"].split(". ")[0].rstrip(".") + ".")
         db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (key, row["id"], pk, *(row[k] for k in source.ENTRY_FIELDS[2:])))
+    if national:
+        db.executemany("INSERT INTO votes VALUES (?,?,?,?,?,?,?)", (
+            (key, r["entry"], ids[r["place"]], r["seat"], r["member"], r["name"], r["vote"]) for r in source.votes(item.folder)))
     for record in m["records"]:
         db.execute("INSERT INTO links VALUES (?,?,?,?,?)",
                    (owner, record, key, m.get("none", ""), m.get("see", "")))
@@ -488,6 +497,8 @@ def build(state=None, release=False):
             from engine import answers, export
             answers.main()
             export.main()
+    # The export removes files it didn't write, so these come last.
+    wanted.write(BUILD, os.environ.get("CIVIC_LEDGER"), os.environ.get("CIVIC_LIVE_JSON"))
 
 
 def main(argv=None):

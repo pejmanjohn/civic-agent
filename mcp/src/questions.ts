@@ -1,4 +1,5 @@
 import type { Databases } from "./data";
+import { fileOf } from "./files";
 import type { Place } from "./lookup";
 
 export function immediate(query: string) {
@@ -97,6 +98,7 @@ export async function paired(env: Databases, query: string, places: [Place, Plac
   const name = a.name + " and " + b.name;
   const unmatched = {
     summary: "I found " + name + ". Which shared measure should I compare?",
+    places,
     alternatives: places,
     unmatched: [query],
   };
@@ -156,7 +158,10 @@ export async function paired(env: Databases, query: string, places: [Place, Plac
     alternatives: places,
     measure_id: measure,
     category,
-    reported: [first, second],
+    reported: [first, second].map((f) => ({
+      ...f,
+      url: fileOf(measure, f.period, (f as unknown as { url: string }).url),
+    })),
     unmatched: [],
     next: { name: "compare", arguments: { items } },
   };

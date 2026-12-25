@@ -2,40 +2,38 @@
 /* What this is for, what we hold ourselves to, who checks it, and how to say it is wrong. The first half says what docs/vision.md says. */
 import { correctionUrl, licenseUrl, linkUrl, privateUrl, questionUrl, site } from '../../site.config.ts';
 import QA from '../components/QA.astro';
-import { states } from '../country/db.ts';
 import { litHeadline } from '../country/lit.ts';
-import { num } from '../country/words.ts';
+import { HOW, TAKES } from '../country/words.ts';
 import { answers, load } from '../data.ts';
 import Page from '../layouts/Page.astro';
 import { words } from '../lib/format.ts';
 
-const all = states(), total = Math.round(all.reduce((n, s) => n + s.all, 0) / 1000) * 1000, on = all.reduce((n, s) => n + s.lit, 0);
 const privacy = load<{ vendor_privacy: { removed: number } }>('manifest.json').vendor_privacy;
 const rules: [string, string][] = [
-  ['From the record.', 'Every number comes from the government that made it, or the body that collects it by law. Never from memory, a news story or a guess.'],
+  ['From the record.', 'Every number comes from the office that made it, or the body that collects it by law. Never from memory, a news story or a guess.'],
   ['With its proof.', 'Every number links to the document it came from. New ones also say where in it to look.'],
-  ['With its gaps.', 'Every page says what is missing and what a number leaves out. An empty square stays empty until somebody fills it.'],
+  ['With its gaps.', 'Every page says what is missing and what a number leaves out. A record that is missing stays missing until somebody adds it.'],
   ['Without taking sides.', 'We say what was decided, what was spent and what changed. We don’t say who is to blame or how to vote.'],
   ['Without private people.', 'Officials are named for what they do in office. Nobody else is.'],
   ['Open to everyone.', 'The site is free, with no sign-in and no ads. The code and the data are here to copy.'],
 ];
 ---
-<Page title={`About ${site.name}`} path="/about" description="You should be able to ask what your government decided, what it cost and what came of it, and get a straight answer from the record. How that works here, what we hold ourselves to, and how to report a mistake.">
+<Page title={`About ${site.name}`} path="/about" description="You should be able to ask what your city, county, school district and state decided, what it cost and what came of it, and get a straight answer from the record. How that works here, what we hold ourselves to, and how to report a mistake.">
   <div class="wrap top"><QA as="h1" size="big" question="What is this for?" answer="A straight answer about your government, from the record." /></div>
   <div class="wrap stories">
     <section class="story s12 split">
       <h2 class="qa m"><span class="q">Can’t I look it up already?</span> <span class="a">Mostly, no.</span></h2>
       <div>
-        <p class="dek">The United States has about {num(total)} governments: states, counties, cities, school boards, water districts. Their records are public. They are also scattered over thousands of websites, in long PDFs, meeting videos and spreadsheets that don’t line up. A reporter with a month can find an answer. Someone deciding how to vote on Tuesday can’t.</p>
+        <p class="dek">Your state, your county, your city, your school district and your water district all keep public records. They are scattered over thousands of websites, in long PDFs, meeting videos and spreadsheets that don’t line up. A reporter with a month can find an answer. Someone deciding how to vote on Tuesday can’t.</p>
         <p class="dek">Putting it all in one place used to be too much work for anyone. Now an AI agent can read a 300-page budget in minutes. What it can’t do is know which town you care about, notice what looks wrong to someone who lives there, or be believed without proof.</p>
       </div>
     </section>
     <section class="story s12 split">
       <h2 class="qa m"><span class="q">So how does it work?</span> <span class="a">We are building it together.</span></h2>
       <div>
-        <p class="dek">Every government has a page with <a href="/records">twelve squares</a> under three questions. Who decided? What did it cost? What came of it? Anyone can fill one, for any place, with their own agent. The numbers come from the official document. Machines check them against it. A person reads the result before it goes in. Then anyone can read it, and any AI can use it.</p>
-        <p class="dek">Every government is also a light on <a href="/">the map</a>. {litHeadline(all)} That is {num(on)} so far. The rest of the country is waiting, and so is the place you live.</p>
-        <p class="links"><a class="btn" href="/build">Light up your place</a></p>
+        <p class="dek">Every place has a page with <a href="/records">twelve records</a> under three questions. Who decided? What did it cost? What came of it? Anyone can add one, for any place, with their own agent. The numbers come from the official document. {HOW} Then anyone can read it, and any AI can use it.</p>
+        <p class="dek">Every place is also a light on <a href="/">the map</a>. {litHeadline()}</p>
+        <p class="links"><a class="btn" href="/build">Light up your town</a> <span class="note">{TAKES}</span></p>
       </div>
     </section>
     <section class="story s12 split">
@@ -47,15 +45,16 @@ const rules: [string, string][] = [
       <p class="dek">Some questions have no public record, and some records are sealed, late or wrong. A record can show that a tax went up and that crime went down. It can’t show that one caused the other. When the record runs out, we say so.</p>
     </section>
     <section class="story s12 split">
-      <h2 class="qa m"><span class="q">Who is behind it?</span> <span class="a">Not the government.</span></h2>
+      <h2 class="qa m"><span class="q">Who is behind it?</span> <span class="a">{site.signed.name || 'An open project, built by the people who add to it'}.</span></h2>
       <div>
-        <p class="dek">This is an independent, open project. No agency, city or school district runs it, pays for it or reviews what it says. We do not take a side on what a government should spend.</p>
+        {site.signed.line && <p class="dek">{site.signed.line}</p>}
+        <p class="dek">This is an independent, open project. No agency, city or school district runs it, pays for it or reviews what it says. We do not take a side on what anyone should spend.</p>
       </div>
     </section>
     <section class="story s12 split">
       <h2 class="qa m"><span class="q">Did AI make this?</span> <span class="a">Mostly, yes. It can be wrong.</span></h2>
       <div>
-        <p class="dek">AI models did most of the work of collecting the records, writing the code, designing the pages and drafting the answers. A person directs the project and decides what goes in. Different AI models then checked Washington’s {words(answers().length, 'count')} written answers against the official records. They found mistakes, and we fixed the ones they found.</p>
+        <p class="dek">AI models did most of the work of collecting the records, writing the code, designing the pages and drafting the answers. A person directs the project. Different AI models then checked Washington’s {words(answers().length, 'count')} written answers against the official records. They found mistakes, and we fixed the ones they found.</p>
         <p class="dek">No accountant or outside auditor has reviewed the site. If you plan to rely on a number, open its source first.</p>
         <p class="dek">The site itself runs no AI. Nothing is made up while you read, and everyone sees the same page. You can also <a href="/ask">connect the records to your own AI</a>.</p>
       </div>
@@ -74,7 +73,7 @@ const rules: [string, string][] = [
           <li><b>Suggest a correction.</b> Use the link near the bottom of any page. It opens a short form that already points to the page you were on. Say which number or sentence is wrong, and what the document says. <a href={correctionUrl('/about')}>Open the form</a></li>
           <li><b>Suggest a question.</b> Tell us what you wanted to know and could not find. <a href={questionUrl}>Open the form</a></li>
           <li><b>Point to a record.</b> Know where your town keeps its budget? Send the link. <a href={linkUrl()}>Open the form</a></li>
-          <li><b>Make the change yourself.</b> Everything behind the site is in one public place. Nothing changes until a person has read it and said yes. <a href={site.repo}>See the code</a></li>
+          <li><b>Make the change yourself.</b> Everything behind the site is in one public place. <a href={site.repo}>See the code</a></li>
         </ol>
         <p class="dek">You need a GitHub account for these. It is free. What you send there is public, and so is the name on your account.</p>
         <p class="dek">When we fix a number, the page of its source says what it was, what it is now, and when we changed it. If the official record itself is wrong, only the agency that published it can correct it.</p>

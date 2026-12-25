@@ -101,6 +101,18 @@ def counts(end, level, staff):
                 yield PLACES[office], sum(components[x] for x in parts), doc, col, None
 
 
+def recounted(rows):
+    """California's districts. Their files for fall 2015 hold 554,706 students at 1,233 charter schools. Agencies that run
+    only charter schools had 14,193 students there in 2015 and 561,502 in 2020, so a change from 2015 is mostly counting."""
+    held = {}
+    for place, measure, category, _, period, *_ in rows:
+        if place.startswith("ca/") and measure == "students" and not category:
+            held.setdefault(place, []).append(period)
+    return [dict(place=place, measure="students", category="", period=min(p for p in periods if p > "2015-16"), kind="moved",
+                 note="California counted many charter schools with their districts in 2015 and apart from them by 2020. Compare 2020 and later.")
+            for place, periods in sorted(held.items()) if "2015-16" in periods and max(periods) > "2015-16"]
+
+
 def lunch_counts():
     file("notes26", NCES + "xls/SY_2025-26_CCD_Final_1a_Data_Notes.xlsx")
     schools = defaultdict(set)
@@ -171,4 +183,4 @@ save(dict(title="Public school students and teachers", records=["services"],
                                         definition="Fall enrollment divided by full-time teaching jobs. Class sizes can be different."),
               lunch=dict(record="services", label="Eligible for free or reduced-price lunch", unit="percent", basis="context",
                          definition="Share of fall students who qualify in 2025-26. Every school must report eligibility under the regular federal rules. This does not measure poverty."))),
-     figures, totals, checks)
+     figures, totals, checks, moved=recounted(figures))

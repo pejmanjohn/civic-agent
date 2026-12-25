@@ -58,7 +58,7 @@ export function sections(a: Answer): Section[] {
     else if ('place' in block) {
       const place = a.places?.[block.place];
       if (!place) throw new Error(`${a.slug} has no place block named ${block.place}`);
-      now.items.push({ place });
+      if (!place.states) now.items.push({ place });  // the page puts the country's own block right under the lead
     } else if ('steps' in block) now.items.push({ steps: block.steps.map((step) => fill(step, a.figures)) });
     else if ('quiz' in block) {
       const say = (text: string) => fill(text, a.figures);
@@ -74,7 +74,7 @@ export function sections(a: Answer): Section[] {
 }
 
 /* These need the full width to be read. The rest sit beside their words. */
-const WIDE = new Set<Kind>(['dots', 'multiples', 'pace', 'grew']);
+const WIDE = new Set<Kind>(['dots', 'multiples', 'pace', 'grew', 'strands', 'dotmap', 'tally']);
 
 const DATED = /^((?:January|February|March|April|May|June|July|August|September|October|November|December)(?: \d{1,2},)? \d{4}): (.+)$/;
 /** Put dated lines that follow each other into one list. */

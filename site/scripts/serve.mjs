@@ -28,6 +28,16 @@ createServer((req, res) => answer(req, res).catch((error) => { console.error(req
 async function answer(req, res) {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/find') { res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ places: find(url.searchParams.get('q') ?? '') })); return; }
+  /* The Worker answers with the state Cloudflare attached to the request. STATE= tries another one, or none. */
+  if (url.pathname === '/where') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'private, no-store' }).end(JSON.stringify({ state: process.env.STATE ?? 'oh' })); return; }
+  /* What the Worker says is being added right now. LIVE is a made-up file in its shape, for trying the pages. */
+  if (url.pathname === '/live.json' && process.env.LIVE) { res.writeHead(200, { 'content-type': 'application/json' }).end(readFileSync(process.env.LIVE)); return; }
+  /* Profile photos, from a folder with a file for each name. Without PEOPLE nobody has one, and names stand alone. */
+  if (url.pathname.startsWith('/people/')) {
+    const photo = join(resolve(process.env.PEOPLE ?? 'none'), normalize(url.pathname).slice(8));
+    if (process.env.PEOPLE && file(photo)) res.writeHead(200, { 'content-type': 'image/png' }).end(readFileSync(photo)); else res.writeHead(404).end();
+    return;
+  }
   let path = normalize(decodeURIComponent(url.pathname)).replace(/\/$/, '');
   const go = moved.get(path);
   if (go && go.code !== 200) { res.writeHead(go.code, { location: go.to }).end(); return; }
@@ -36,7 +46,7 @@ async function answer(req, res) {
   if (proxied?.ok) { res.writeHead(200, { 'content-type': proxied.headers.get('content-type') ?? 'text/html' }).end(Buffer.from(await proxied.arrayBuffer())); return; }
   const found = !FROM && [join(root, path), join(root, path ? `${path}.html` : 'index.html')].find((p) => p.startsWith(root) && file(p));
   if (!found && place.test(path)) {
-    const filled = await page(path.slice(1), await text('/_place'), path.startsWith('/tribes/') ? undefined : JSON.parse(await text(`/near/${path.split('/')[1]}.json`)));
+    const filled = await page(path.slice(1), await text('/_place'), JSON.parse(await text(`/near/${path.split('/')[1]}.json`)));
     if (filled) { res.writeHead(200, { 'content-type': types['.html'] }).end(filled); return; }
   }
   const target = found ?? join(root, '404.html'), type = types[extname(target)] ?? 'application/octet-stream';

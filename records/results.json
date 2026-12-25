@@ -3,6 +3,8 @@
   "tab": "services",
   "order": 10,
   "name": "Results",
+  "line": "What changed for people: crime, police use of force, graduation, safe water, response times, health.",
+  "ask": "results",
   "question": "What changed for residents?",
   "opens": [
     "How long did it take emergency crews to arrive in {place}?",

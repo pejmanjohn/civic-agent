@@ -1,0 +1,206 @@
+{
+  "documents": [
+    {
+      "id": "cpi-1913",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1913&endyear=1922&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-1923",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1923&endyear=1932&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-1933",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1933&endyear=1942&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-1943",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1943&endyear=1952&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-1953",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1953&endyear=1962&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-1963",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1963&endyear=1972&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-1973",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1973&endyear=1982&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-1983",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1983&endyear=1992&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-1993",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=1993&endyear=2002&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-2003",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2003&endyear=2012&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-2013",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2013&endyear=2022&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    },
+    {
+      "id": "cpi-2023",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2023&endyear=2026&annualaverage=true",
+      "changes": "The address builds its answer each time. A new month comes every month."
+    }
+  ],
+  "checks": [
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "1913",
+      "doc": "cpi-1913",
+      "row": "1913 | M13 | Annual",
+      "column": "value",
+      "as_printed": "9.9"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "1929",
+      "doc": "cpi-1923",
+      "row": "1929 | M13 | Annual",
+      "column": "value",
+      "as_printed": "17.1"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "1936",
+      "doc": "cpi-1933",
+      "row": "1936 | M13 | Annual",
+      "column": "value",
+      "as_printed": "13.9"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "1947",
+      "doc": "cpi-1943",
+      "row": "1947 | M13 | Annual",
+      "column": "value",
+      "as_printed": "22.3"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "1955",
+      "doc": "cpi-1953",
+      "row": "1955 | M13 | Annual",
+      "column": "value",
+      "as_printed": "26.8"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "1965",
+      "doc": "cpi-1963",
+      "row": "1965 | M13 | Annual",
+      "column": "value",
+      "as_printed": "31.5"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "1979",
+      "doc": "cpi-1973",
+      "row": "1979 | M13 | Annual",
+      "column": "value",
+      "as_printed": "72.6"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "1990",
+      "doc": "cpi-1983",
+      "row": "1990 | M13 | Annual",
+      "column": "value",
+      "as_printed": "130.7"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "2000",
+      "doc": "cpi-1993",
+      "row": "2000 | M13 | Annual",
+      "column": "value",
+      "as_printed": "172.2"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "2010",
+      "doc": "cpi-2003",
+      "row": "2010 | M13 | Annual",
+      "column": "value",
+      "as_printed": "218.056"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "2015",
+      "doc": "cpi-2013",
+      "row": "2015 | M13 | Annual",
+      "column": "value",
+      "as_printed": "237.017"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "2019",
+      "doc": "cpi-2013",
+      "row": "2019 | M13 | Annual",
+      "column": "value",
+      "as_printed": "255.657"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "2022",
+      "doc": "cpi-2013",
+      "row": "2022 | M13 | Annual",
+      "column": "value",
+      "as_printed": "292.655"
+    },
+    {
+      "place": "us",
+      "measure": "cpi_us",
+      "category": "",
+      "period": "2025",
+      "doc": "cpi-2023",
+      "row": "2025 | M13 | Annual",
+      "column": "value",
+      "as_printed": "321.943"
+    }
+  ]
+}

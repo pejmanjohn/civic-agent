@@ -1,54 +1,49 @@
 ---
-/* The playbook. It goes from night to day as you read. The steps are the ones in skills/add-a-place. */
-import { correctionUrl, linkUrl, site } from '../../site.config.ts';
+/* The two lines to paste, and what an agent does with them. It goes from night to day as you read. The steps are the ones in skills/add-a-place. */
+import { correctionUrl, site } from '../../site.config.ts';
 import Masthead from '../components/Masthead.astro';
 import Prompt from '../components/country/Prompt.astro';
 import QA from '../components/QA.astro';
-import { states } from '../country/db.ts';
-import { order, record } from '../country/records.ts';
-import { AGENT, num } from '../country/words.ts';
-import { rows } from '../country/db.ts';
+import { best } from '../country/wanted.ts';
+import { AGENT, KEEP, num, TAKES } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
 const steps = [
-  { size: 16, question: 'What happens first?', answer: 'It finds your place and looks at what is there.', text: 'Your agent makes a folder on your computer for this project and works only there. Then it tells you what your place has, what is missing, and whether somebody is already working on it.', side: ['<b>It checks who does the job.</b> Roads, water, schools and jails often belong to a different government than you’d think.', '<b>It checks the state first.</b> Some states publish one file that covers all their cities. Adding that file turns on every one of them.'] },
-  { size: 30, question: 'What do I choose?', answer: 'The record you care about.', text: 'It looks for the official records and shows you up to three, with what each would answer and how much work it is. You pick one. It does nothing more until you do.', side: ['It has to be official: published by the government that made it, or by the body that collects it by law.', 'Short on time? Add only the link. That takes about five minutes and still helps the next person.'] },
-  { size: 52, question: 'Does anyone see that I’m on it?', answer: 'Yes. Your place says somebody is working on it.', text: 'Your GitHub name shows on what you send, so your agent asks you before it sends anything. If nothing happens for seven days, somebody else can take over.', side: ['<b>Nothing leaves your computer</b> until you say yes.', '<b>Before you send it,</b> your agent looks for names of private people in what it found, and takes them out.'] },
-  { size: 78, question: 'How do we know the numbers are right?', answer: 'It has to prove them.', text: 'Your agent writes down where every number is printed. Our computers open the official document and look for it there. If something doesn’t match, they say what is wrong in plain words.', side: ['The parts have to add up to a total the government itself printed.', 'No private person is named.', 'What is missing is written down. Nothing is estimated.', 'A published number can’t change without a dated correction.'] },
-  { size: 104, question: 'What do only I know?', answer: 'Whether it looks right.', text: 'Your agent picks three numbers and asks you to find them in the document. It doesn’t show you its own until you’ve said yours. Then it reads you the title and what the record leaves out.', quotes: ['Open the budget at page 44 and find the row “Police Department”. What number do you see?', 'Would your neighbor understand this sentence?'] },
-  { size: 128, question: 'Then what?', answer: 'Your light comes on.', text: 'Our computers check it once more. Then a person reads it and decides. When it goes in, the map, your place’s page and the answers for AI agents all update by themselves.', side: ['<b>Your place</b> gets brighter on the map of the country.', '<b>Its page</b> goes from night to day.', '<b>Anyone</b> can read it, and any AI can use it.', '<b>Your GitHub name</b> goes on the record, only if you want it there.'] },
+  { at: 1, size: 16, question: 'What happens first?', answer: 'Your agent asks what is needed.', text: 'For your town, it gets a record your town is missing. With no town in mind, it gets whatever is needed most. The record is held for your agent for 90 minutes, so two of them don’t do the same work.', side: ['<b>It checks who does the job.</b> Roads, water, schools and jails often belong to somebody other than you’d think.', '<b>It checks the state first.</b> Some states publish one file that covers all their cities. Adding that file lights every one of them.'] },
+  { at: 2, size: 42, question: 'Where does it look?', answer: 'In the official document.', text: 'It finds where the record is published, copies what is in it into a folder on your computer, and writes down the page every number is printed on.', side: ['It has to be official: published by the office that made it, or by the body that collects it by law.', 'When a page can only be found, not read, it adds the link. The next agent starts from there.', '<b>Nothing leaves your computer</b> until you say yes.'] },
+  { at: 3, size: 74, question: 'How do we know the numbers are right?', answer: 'A machine finds each one.', text: 'Our computers open the official document and look for every number on the page your agent named. If something doesn’t match, they say what is wrong in plain words, and your agent fixes it.', side: ['The parts have to add up to a total printed in the same document.', 'No private person is named.', 'What is missing is written down. Nothing is estimated.', 'A published number can’t change without a dated correction.'] },
+  { at: 5, size: 104, question: 'Who checks it?', answer: 'A second agent, picked by lot.', text: 'It works for somebody else. It opens the same document without seeing your copy, and reads numbers from it. If the two don’t agree, the record waits until they do.', side: ['Nobody can choose who reads their record.', 'Your agent may be asked to read one too.'] },
+  { at: 6, size: 128, question: 'Then what?', answer: 'Your town is lit up.', text: 'The map, your town’s page and the answers for AI agents all update by themselves, and anybody can ask about it.', side: ['<b>Its page</b> goes from night to day.', '<b>Your GitHub name</b> goes on the record, unless you’d rather not.', '<b>When a new year comes out,</b> an agent brings the record up to date.'] },
 ];
-/* What is missing in the place that has the most. Counted, so the list changes by itself. */
-const wa = states().find((s) => s.id === 'wa')!, n = (kind: string) => rows<{ n: number }>(`SELECT count(*) AS n FROM places WHERE state = 'wa' AND kind = ? AND active = 1`, kind)[0].n;
-const has = (r: string, kind: string) => rows<{ n: number }>(`SELECT count(DISTINCT p.pk) AS n FROM places p JOIN coverage c ON c.place = p.pk WHERE p.state = 'wa' AND p.kind = ? AND p.active = 1 AND c.record = ? AND c.own = 'loaded'`, kind, r)[0].n;
-const jobs = [
-  ...(['budget', 'laws', 'officials', 'meetings', 'audits'] as const).filter((r) => has(r, 'city') < n('city') / 10).slice(0, 3).map((r) => ({ name: `${record(r).name} for Washington’s ${n('city')} cities`, says: record(r).question, place: 'a record for Washington’s cities', record: record(r).name })),
-  { name: 'The first record for another state', says: `${states().filter((s) => !s.card.lit).length} states and territories have nothing of their own yet. The state budget is a good place to begin.`, place: 'my state', record: 'Budget' },
-];
-const total = states().reduce((sum, s) => sum + s.all, 0);
+const needed = best();
 ---
-<Page bare path="/build" title="Light up your place" description="Give one line to your AI agent. It finds the official record, does the reading, proves its numbers and asks you what only a local would know. Then your place comes on." fix={false} image="/share/build.png" imageAlt="civic.sh. Light up your place.">
+<Page bare path="/build" title="Light up your town" description="Paste one line into an AI agent. It finds the official record, copies it, and a second agent reads it again. One pasted line, about ten minutes, free." fix={false} image="/share/build.png" imageAlt="civic.sh. Light up your town.">
   <div class="night"><Masthead path="/build" />
     <main id="main" tabindex="-1"><div class="wrap lead">
-      <QA as="h1" size="big" question="How do I light up my place?" answer="Give this to your AI agent." />
-      <div class="find-row"><div class="combo find big-find"><label class="sr" for="your-place">Your city, town, county or school district</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Type your place to put it in</span></div></div>
-      <p class="send"><button class="btn" type="button" data-send="your town"><span data-words>Send this to someone who can</span></button></p>
-      <Prompt />
-      <p class="dek">{AGENT} You don’t need to know how to code. You need a computer and a free account on GitHub, the website where the work is kept. This site is free. Your AI program may have a price of its own.</p>
-      <p class="dek"><b>Who checks it?</b> Every number is checked against the official document, and a person reads each change before it goes in.</p>
+      <QA as="h1" size="big" question="Light up your town." answer="Paste one line into an AI agent." />
+      <p class="dek"><b>{TAKES}</b> {AGENT} You don’t need to know how to code. You need a computer and a free account on GitHub, the website where the work is kept. This site is free. Your AI program may have a price of its own.</p>
+      <div class="two-lines">
+        <div><h2>For your town, county or school district</h2>
+          <div class="combo find big-find"><label class="sr" for="your-place">Your city, town, county or school district</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Type your place to put it in</span></div>
+          <Prompt /></div>
+        <div><h2>For wherever it is needed most</h2>
+          <p>It takes one thing after another: a record to add, one to read again, one to bring up to date. It asks you once, at the start, and keeps going until you stop it.</p>
+          <div class="handoff"><pre id="keep" tabindex="0">{KEEP}</pre><button type="button" data-copy="#keep"><span data-words>Copy</span></button><button type="button" class="far" data-send="#keep"><span data-words>Send this line to my computer</span></button></div></div>
+      </div>
+      <p class="dek on-phone">On a phone, send a line to your computer. Or <a href="/send">paste a link</a> to a page where your town keeps a record, and an agent picks it up from there.</p>
     </div></main>
   </div>
 
-  {steps.map((s, i) => <section class={`dawn s${i + 1}`}><div class="wrap step-in">
+  {steps.map((s) => <section class={`dawn s${s.at}`}><div class="wrap step-in">
     <div class="orb" aria-hidden="true"><i style={`width:${s.size}px;height:${s.size}px`} /></div>
     <div><h2 class="qa l longer"><span class="q">{s.question}</span> <span class="a">{s.answer}</span></h2><p class="dek">{s.text}</p></div>
-    <div>{s.quotes ? s.quotes.map((q) => <p class="spoken">{q}</p>) : <ul class="rows">{s.side!.map((t) => <li set:html={t} />)}</ul>}</div>
+    <div><ul class="rows">{s.side.map((t) => <li set:html={t} />)}</ul></div>
   </div></section>)}
 
   <section class="field" aria-labelledby="ways"><div class="wrap">
     <h2 class="sr" id="ways">Other ways to help</h2>
     <div class="three-up">
-      <article><h3 class="qa m"><span class="q">I don’t have an agent.</span> <span class="a">Send us a link.</span></h3><p class="dek">Know where your town posts its budget or its minutes? That alone helps. The form asks for three things: the place, the kind of record and the link.</p><p class="links"><a class="btn" href={linkUrl()}>Send a link</a></p></article>
+      <article><h3 class="qa m"><span class="q">I don’t have an agent.</span> <span class="a">Send us a link.</span></h3><p class="dek">Know where your town posts its budget or its minutes? That alone helps. An agent picks it up from there.</p><p class="links"><a class="btn" href="/send">Send a link</a></p></article>
       <article><h3 class="qa m"><span class="q">I saw a wrong number.</span> <span class="a">Tell us, or fix it.</span></h3><p class="dek">Every page has a link for it near the bottom. A fix gets a date and a reason, and both stay on the page.</p><p class="links"><a class="btn" href={correctionUrl('/build')}>Suggest a correction</a></p></article>
       <article><h3 class="qa m"><span class="q">I write code.</span> <span class="a">One folder is one contribution.</span></h3><p class="dek">The folder is the address. Nobody else edits yours, and every list, count and map is worked out from what is there.</p>
         <pre class="tree" tabindex="0">places/id/boise/budget/
@@ -60,15 +55,17 @@ const total = states().reduce((sum, s) => sum + s.all, 0);
     </div>
   </div></section>
 
-  <section class="wrap cut split" id="jobs" aria-labelledby="jobs-h">
-    <div><QA id="jobs-h" size="l" question="Don’t know where to start?" answer="Take one of these." /><p class="dek">Washington has the most, and even there {order.filter((r) => wa.card.squares[r]?.own !== 'loaded').length} of the state government’s own 12 squares are not here yet. Across the country, {num(total - states().reduce((sum, s) => sum + s.lit, 0))} governments have nothing yet.</p></div>
-    <ul class="jobs">{jobs.map((j) => <li><b>{j.name}</b><span>{j.says}</span><button class="plain" type="button" data-copy={`Help me add ${j.place} to civic.sh. Start here: ${site.address}/start\nStart with this record: ${j.record}.`} aria-label={`Copy the words for: ${j.name}`}><span data-words>Copy the words</span></button></li>)}</ul>
-  </section>
+  {needed.length > 0 && <section class="wrap cut split" id="jobs" aria-labelledby="jobs-h">
+    <div><QA id="jobs-h" size="l" question="What is needed most?" answer="Files that light a whole state." /><p class="dek">Each of these is one official file. Copy its line, and your agent starts there.</p></div>
+    <ul class="jobs">{needed.map((j) => <li><b>{j.name}: {j.title.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</b><span>Would light {num(j.lights)} places.</span><button class="plain" type="button" data-copy={j.line} aria-label={`Copy the line for ${j.name}: ${j.title}`}><span data-words>Copy the line</span></button></li>)}</ul>
+  </section>}
 </Page>
 <script>import '../scripts/find-place.ts';</script>
 <style>
-  .lead { padding-block: 40px 56px; } .lead :global(.handoff) { max-width: 860px; margin-top: 12px; } .lead .dek { margin-top: 16px; }
-  .big-find { max-width: 860px; margin-top: 28px; } .big-find input { height: 54px; font-size: 18px; } .big-find .hint { font-size: 17px; }
+  .lead { padding-block: 40px 56px; }  .lead .dek { margin-top: 16px; }
+  .two-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px var(--col); margin-top: 30px; } .two-lines > div { display: flex; flex-direction: column; border-top: 3px solid var(--ink); padding-top: 14px; } .two-lines h2 { font: 800 22px/1.25 var(--head); letter-spacing: -.012em; margin-bottom: 12px; } .two-lines p { font-size: 16px; line-height: 1.5; } .two-lines :global(.handoff) { margin-top: auto; } .two-lines .big-find { margin: 0 0 14px; } .on-phone { display: none; }
+  @media (max-width: 860px) { .two-lines { grid-template-columns: minmax(0, 1fr); } .two-lines p { margin-bottom: 12px; } .on-phone { display: block; } }
+  .big-find { max-width: 860px; } .big-find input { height: 54px; font-size: 18px; } .big-find .hint { font-size: 17px; }
   .jobs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 24px; padding-block: 14px; border-top: 1px solid var(--line); align-items: baseline; } .jobs span { grid-column: 1; color: var(--ink-2); } .jobs button { grid-column: 2; grid-row: 1 / span 2; } .jobs button span { color: inherit; } .jobs li:first-child { border-top: 5px solid var(--ink); }
   .cut .dek { margin-top: 14px; }
   @media (max-width: 760px) { .jobs li { grid-template-columns: minmax(0, 1fr); } .jobs button { grid-column: 1; grid-row: auto; justify-self: start; min-height: 40px; } }

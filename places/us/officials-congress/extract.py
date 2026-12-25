@@ -2,7 +2,8 @@
 
     python3 extract.py [cache folder] [folder to write to]
 
-Two of the lists are only published as PDFs, so this needs pdftotext.
+Two of the lists are only published as PDFs, so this needs pdftotext. "where" holds the person's official numbers:
+the one the Senate uses in its votes, and the one the House and everybody else uses. us/laws-congress joins votes by them.
 """
 import csv
 import hashlib
@@ -144,7 +145,7 @@ def house():
         terms.remove(t)
         rows.append(base + [datetime.strptime(info.find("sworn-date").get("date"), "%Y%m%d").strftime("%Y-%m-%d"), FOUR_YEARS.get(state, HOUSE_ENDS),
                             facts(title, get("party"), "House", t["began"], ", and once before" if t["twice"] else "", HOUSE_NEXT),
-                            get("official-name"), "done", f"https://clerk.house.gov/members/{get('bioguideID')}", "house", code])
+                            get("official-name"), "done", f"https://clerk.house.gov/members/{get('bioguideID')}", "house", get("bioguideID")])
     if terms:
         raise SystemExit(f"in the terms list but not the member list: {terms}")
     return rows
@@ -178,7 +179,7 @@ def senate():
     today = {}
     for m in parse("senate-today").iter("senator"):
         part = lambda tag: " ".join((m.findtext(tag) or "").split())
-        today[part("bioguideId")] = (part("name/first") + " " + part("name/last"), part("state"), part("party"))
+        today[part("bioguideId")] = (part("name/first") + " " + part("name/last"), m.get("lis_member_id"), part("state"), part("party"))
     for m in parse("senate").iter("member"):
         get = lambda tag: " ".join((m.findtext(tag) or "").split())
         state, last, first = get("state"), get("last_name"), get("first_name")
@@ -189,12 +190,12 @@ def senate():
         began = now[0][0]
         before = [f", and before that from {s[0][:4]} to {s[1][-4:]}" for s in stretches if s[1] and set(key(first)) & set(s[2])]
         start, end, election = SENATE_TERM[get("class")]
-        name, *same = today.pop(get("bioguide_id"))
+        name, number, *same = today.pop(get("bioguide_id"))
         if same != [state, get("party")]:
             raise SystemExit(f"the Senate's two lists differ on {first} {last}: {same}")
         rows.append([f"senate-{state.lower()}-class-{get('class').split()[1].lower()}", state.lower(), "officials", max(start, began), end,
                      facts("U.S. Senator", get("party"), "Senate", began, "".join(before), election),
-                     name, "done", get("website"), "senate-today", f"{name}, {state}"])
+                     name, "done", get("website"), "senate-today", f"{number} {get('bioguide_id')}"])
     if today:
         raise SystemExit(f"in the Senate's daily list only: {today}")
     return rows

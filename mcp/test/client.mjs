@@ -16,6 +16,10 @@ export async function connect() {
     },
   );
   const transport = new StreamableHTTPClientTransport(url, {
+    // Suites that run side by side against one server each take an address, and so a quota, of their own.
+    requestInit: {
+      headers: process.env.TEST_ADDRESS ? { "CF-Connecting-IP": process.env.TEST_ADDRESS } : {},
+    },
     fetch: async (url, options) => {
       const response = await fetch(url, options);
       assert.equal(response.headers.get("mcp-session-id"), null);

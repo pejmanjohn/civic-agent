@@ -173,7 +173,7 @@ Key: washington
 That ranks {rank}th of 50. These numbers don't match the ones above because the year is older and the Census Bureau counts students differently. They also don't adjust for how much more it costs to live in some states.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

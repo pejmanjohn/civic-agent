@@ -8,12 +8,12 @@ from engine import check, download, github, records, registry, source
 
 
 def judge(sent: dict) -> tuple[str, str]:
-    """('good', the folder's address) or ('look', what a person has to settle)."""
+    """('good', the folder's address) or ('look', what is still open)."""
     place = registry.place(sent["place"].strip("/ ").lower())
     record = sent["record"].strip().lower()
     record = next((r for r, name in records.NAMES.items() if record in (r, name.lower())), "")
     if place is None:
-        return "look", f'"{sent["place"][:60]}" isn\'t the address of a government.'
+        return "look", f'"{sent["place"][:60]}" isn\'t an address we know.'
     if not record:
         return "look", "It names no record."
     problem = download.address_problem(sent["url"])
@@ -23,7 +23,7 @@ def judge(sent: dict) -> tuple[str, str]:
         return "look", f"places/{place.id}/{record}/ is already there."
     host = check._host(sent["url"])
     if not check._is_official(host, check._hosts_of(place)):
-        return "look", f"{host} isn't a government address. See who links to it."
+        return "look", f"{host} isn't an official address. See who links to it."
     return "good", f"{place.id}/{record}"
 
 

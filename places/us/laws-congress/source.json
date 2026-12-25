@@ -1,14 +1,23 @@
 {
-  "title": "The latest votes on bills in Congress",
-  "publisher": "Clerk of the U.S. House and the U.S. Senate",
+  "title": "Laws of this Congress, and how every member voted",
+  "publisher": "Clerk of the U.S. House, the U.S. Senate and the Federal Register",
   "url": "https://clerk.house.gov/Votes",
   "records": [
     "laws"
   ],
-  "covers": "The ten newest recorded votes in each chamber that passed or failed a bill. To see how one member voted, open the vote's link. It lists every member by name, and you can search the page for theirs.",
-  "leaves_out": "Bills passed without a recorded vote. Votes on nominations, amendments, debate rules and resolutions that can't become law. Passing one chamber does not make a bill law. Bill names are the ones Congress uses.",
+  "covers": "Every law since January 2025, with each recorded vote that passed it and how every member voted. If a chamber passed it without a recorded vote, it says so. Also the ten newest votes in each chamber that passed or failed a bill.",
+  "leaves_out": "Older votes on bills that aren't law. Votes on nominations, amendments, debate rules and other steps, and on resolutions that can't become law. Votes on a twin of the bill with another number.",
   "updates": "every day Congress votes",
   "next": "2027-01-08",
   "retrieved": "2026-12-24",
-  "license": "public record"
+  "license": "public record",
+  "headline": {
+    "asks": "Is every vote on a law written down?",
+    "answers": "No. Many laws pass by voice or because nobody objects. Then there is no list of who voted how."
+  },
+  "not_private": {
+    "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026": "The name of Public Law 119-111. Graham was a U.S. senator.",
+    "S. 254, ARTIST Act, the Alaska's Right to Ivory Sales and Tradition Act": "The name of Public Law 119-99, not a person",
+    "John W. Ripley": "A Marine named in the title of Public Law 119-81, which let the President award him the Medal of Honor"
+  }
 }

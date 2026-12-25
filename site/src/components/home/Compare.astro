@@ -1,0 +1,47 @@
+---
+/* One place beside every place like it. The reader's state fills both before anything is typed. */
+import { drawn } from '../../answers.ts';
+import { answer } from '../../data.ts';
+import { marked } from '../../country/words.ts';
+import { quickParts } from '../../answers.ts';
+import { sayParts } from '../../lib/place.ts';
+import Chart from '../Chart.astro';
+import { changes, crowd } from './like.ts';
+import { block, everywhere, near } from './near.ts';
+
+const map = drawn(answer('us/is-my-town-shrinking'), 'main'), towns = block('us/is-my-town-shrinking'), all = everywhere().flatMap((s) => changes(near(s)));
+const lines = (slug: string) => Object.fromEntries(Object.entries(block(slug).states!).map(([id, s]) => [id, s.say]));
+const data = JSON.stringify({ towns: lines('us/is-my-town-shrinking'), districts: lines('us/fewer-students'), held: towns.held, near: everywhere() }).replaceAll('<', '\\u003c');
+const losing = quickParts(answer('us/fewer-students'));
+const start = sayParts(towns.rows[0].say!);
+---
+<section class="field likes" id="compare" aria-labelledby="compare-h" data-country-place>
+  <div class="wrap">
+    <div class="top5">
+      <div><h2 class="qa l" id="compare-h"><span class="a">Compare your place with every place like it.</span></h2>
+      <p class="dek">Pick yours, and see it beside the others.</p></div>
+      <div class="combo find"><label class="sr" for="like">Your city, county or school district</label><input id="like" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Your city, county or school district</span></div>
+    </div>
+
+    <article class="item7 wide7">
+      <div class="says7"><h3 class="qa m"><span class="q">Is my town growing or shrinking?</span> <span class="a" id="town-a" set:html={marked(start.answer)} /></h3><p id="town-more" aria-live="polite">{start.more}</p><p class="links"><a class="more" href="/us/answers/is-my-town-shrinking">Read the whole answer</a></p></div>
+      <div class="pic7"><Chart chart={map} title /></div>
+    </article>
+
+    <article class="item7 wide7">
+      <div class="says7"><h3 class="qa m"><span class="q">Is my district losing students, and is that normal?</span> <span class="a" id="district-a">{losing.map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</span></h3><p id="district-more" aria-live="polite">Every school district in the country, by how its number of students changed in ten years.</p><p class="others7" id="district-others" hidden></p><p class="links"><a class="more" href="/us/answers/fewer-students">Read the whole answer</a></p></div>
+      <div class="many7"><div class="crowd7" id="district-pic" set:html={crowd(all)} /><p class="note">Each bar is a group of school districts. A taller bar has more of them in it.</p></div>
+    </article>
+    <script type="application/json" id="like-data" set:html={data} />
+  </div>
+</section>
+<script>import '../../scripts/home/compare.ts';</script>
+<style>
+  .likes { padding-block: var(--gap); } .top5 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px var(--col); align-items: end; } .top5 .dek { margin-top: 14px; } .top5 .find input { height: 58px; font-size: 18px; } .top5 .hint { font-size: 17px; }
+  .item7 { border-top: 5px solid var(--ink); padding-top: 16px; min-width: 0; } .item7 p { line-height: 1.5; } .wide7 { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px var(--col); margin-top: clamp(34px, 4vw, 60px); align-items: start; } .wide7 > * { min-width: 0; } .says7 > p { margin-top: 14px; } .pic7 :global(.fig) { margin-top: 0; }
+  .many7 { padding-top: 8px; } .many7 .note { margin-top: 12px; } .crowd7 :global(svg) { display: block; width: 100%; height: auto; overflow: visible; } .crowd7 :global(text) { font: 400 11px/1 var(--text); fill: var(--ink-2); } .crowd7 :global(.fewer) { fill: var(--mid); } .crowd7 :global(.more1) { fill: var(--mid); opacity: .5; } .crowd7 :global(.floor) { stroke: var(--ink); stroke-width: 1.5; fill: none; } .crowd7 :global(.mid1) { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; } .crowd7 :global(.own1) { stroke: var(--blue); stroke-width: 3; } .crowd7 :global(.own2) { fill: var(--blue); } .crowd7 :global(text.own3) { font: 800 15px/1 var(--head); fill: var(--blue); }
+  .others7 { margin-top: 12px; font-size: 15.5px; } .others7 :global(button) { border: 1.5px solid var(--ink); border-radius: 0; background: none; font-size: 15px; font-weight: 600; padding: 7px 11px; margin: 6px 6px 0 0; } .others7 :global(button:hover) { background: var(--ink); color: var(--bg); }
+  .crowd7:empty, .crowd7:empty + p { display: none; }
+  @media (max-width: 960px) { .top5, .wide7 { grid-template-columns: minmax(0, 1fr); } .top5 .find { max-width: 560px; } .crowd7 :global(text) { font-size: 14px; } .crowd7 :global(text.own3) { font-size: 18px; } }
+  @media (max-width: 760px) { .crowd7 :global(text) { font-size: 23px; } .crowd7 :global(text.own3) { font-size: 27px; } .top5 .hint { font-size: 16px; } }
+</style>

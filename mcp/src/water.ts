@@ -1,0 +1,69 @@
+/* A system that missed its tests can have a clean health record. So a count of health violations never stands alone. */
+const WATER = "us/results-drinking-water/";
+const partner: Record<string, string> = {
+  [WATER + "health_violations"]: WATER + "missed_tests",
+  [WATER + "still_open"]: WATER + "missed_tests",
+  [WATER + "systems_violating"]: WATER + "systems_unsure",
+  [WATER + "systems_open"]: WATER + "systems_unsure",
+};
+const count = (n: number) => n.toLocaleString("en-US");
+const said = (measure: string, n: number) =>
+  measure.endsWith("_unsure")
+    ? `${count(n)} ${n === 1 ? "system" : "systems"} with no health violation missed a test, so nobody can be sure about ${n === 1 ? "that one" : "those"}.`
+    : `The EPA also lists ${count(n)} ${n === 1 ? "violation" : "violations"} for missed or late tests, so nobody can be sure that the water met every limit.`;
+
+/** What has to be said beside a count of health violations, when there are tests that were missed. */
+export async function untested(
+  db: D1Database,
+  place: string,
+  measure: string,
+  category: string,
+  period: string,
+): Promise<string | undefined> {
+  const other = partner[measure];
+  if (!other) return;
+  const missed = await db
+    .prepare(
+      "SELECT value FROM figures WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id=?) AND category=? AND period=?",
+    )
+    .bind(place, other, category, period)
+    .first<number>("value");
+  return missed ? said(other, missed) : undefined;
+}
+
+/** For a list: a place without violations may only be one that didn't test. */
+export const untestedAll = (measure: string) =>
+  partner[measure]
+    ? `These counts leave out missed tests, so a zero doesn't show clean water. ${partner[measure]} has those.`
+    : undefined;
+
+/** The water of a county or a state, where many systems serve people. */
+export async function waterIn(db: D1Database, place: string, name: string): Promise<string | undefined> {
+  const { results } = await db
+    .prepare(
+      `SELECT m.id,f.value,f.period FROM figures f JOIN measures m ON m.pk=f.measure WHERE f.place=(SELECT pk FROM places WHERE id=?) AND f.category=''
+      AND m.id IN (SELECT value FROM json_each(?)) ORDER BY f.period DESC`,
+    )
+    .bind(
+      place,
+      JSON.stringify(
+        ["systems", "systems_violating", "systems_open", "systems_unsure"].map((m) => WATER + m),
+      ),
+    )
+    .all<{ id: string; value: number; period: string }>();
+  const at = (measure: string) => results.find((r) => r.id === WATER + measure)?.value;
+  const [all, broke, open, unsure] = ["systems", "systems_violating", "systems_open", "systems_unsure"].map(
+    at,
+  );
+  if (!all || broke === undefined) return;
+  return [
+    `${name} has ${count(all)} community water ${all === 1 ? "system" : "systems"}.`,
+    broke
+      ? `The EPA lists a health violation at ${broke === all && all > 1 ? "all of them" : count(broke)} from October 2021 to September 2026${open ? `, and at ${open === broke ? (broke === 1 ? "that one" : "all of those") : count(open)} one is still open` : ""}.`
+      : "The EPA lists no health violations there from October 2021 to September 2026.",
+    unsure ? said("_unsure", unsure) : "",
+    "Give the town for its own system.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}

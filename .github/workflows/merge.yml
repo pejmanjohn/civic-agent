@@ -1,0 +1,57 @@
+name: Do what the owner wrote
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  # Never waits, so `auto off` and `hold` count at once, also while something is still being merged.
+  hear:
+    name: Read the order
+    if: >-
+      github.event.comment.author_association == 'OWNER' && github.event.comment.user.id == github.event.repository.owner.id
+      && github.event.issue.user.login == 'github-actions[bot]' && !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+    outputs:
+      merge: ${{ steps.hear.outputs.merge }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: hear
+        run: python3 -I .github/ci/merge.py hear
+        env:
+          CIVIC_OFFLINE: "1"
+          GH_TOKEN: ${{ github.token }}
+
+  merge:
+    name: Merge what is on the list
+    needs: hear
+    if: needs.hear.outputs.merge == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # One order after the other. Without queue, GitHub would drop all but one that waits.
+    concurrency:
+      group: merge
+      queue: max
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I .github/ci/merge.py merge
+        env:
+          CIVIC_OFFLINE: "1"
+          GH_TOKEN: ${{ github.token }}

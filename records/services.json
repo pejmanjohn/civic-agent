@@ -3,6 +3,8 @@
   "tab": "services",
   "order": 9,
   "name": "Services",
+  "line": "What they run, how to use it and how it's going: roads, buses, parks, permits, staff, records requests.",
+  "ask": "services",
   "question": "What does this government provide?",
   "opens": [
     "How many students attend public schools in {place}?",
@@ -157,6 +159,22 @@
         "town",
         "school",
         "district",
+        "tribe"
+      ]
+    },
+    {
+      "id": "public-records",
+      "name": "Public records requests",
+      "question": "How can I ask for a public document?",
+      "where_to_look": "Find the records officer’s instructions, fee schedule and response times.",
+      "misleads": "A first reply may only confirm receipt. Keep requesters and their attachments private.",
+      "who_has_it": [
+        "country",
+        "state",
+        "county",
+        "city",
+        "town",
+        "school",
         "tribe"
       ]
     }

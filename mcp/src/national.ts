@@ -3,8 +3,14 @@ import type { Databases } from "./data";
 import { database } from "./data";
 import { comparison, lookup, compare, getFigures, UserError } from "./figures";
 import { pages } from "./routes";
-import { invalidPeriod, prohibitedBreak } from "./comparability";
+import { nearest } from "./suggestions";
+import { invalidPeriod, prohibitedBreak, recounted } from "./comparability";
 import { nationalSQL, changeWarning } from "./place";
+import { untested } from "./water";
+
+/** A change in how the whole country is counted is noted once, on the United States. Its other notes are about its own total. */
+export const everywhere =
+  "(n.place=p.pk OR n.place=(SELECT pk FROM places WHERE id='us') AND n.kind='series_break')";
 
 // Use the July 1 count nearest the middle of the reporting year, as in engine/facts.py.
 export function populationSQL(through: string) {
@@ -36,15 +42,19 @@ export async function figure(env: Databases, k: Lookup) {
     .all();
   if (rows.results.length !== 1) {
     const options = await env.DB_us.prepare(
-      `SELECT m.id,f.category,f.period_type,min(f.period) first,max(f.period) latest
-      FROM figures f JOIN measures m ON m.pk=f.measure WHERE f.place=(SELECT pk FROM places WHERE id=?)
-      GROUP BY f.measure,f.category,f.period_type ORDER BY (m.id=?) DESC,(f.category=?) DESC,m.id,f.category LIMIT 28`,
+      `SELECT m.id measure_id,f.category,f.period_type,min(f.period) first,max(f.period) latest
+      FROM figures f JOIN measures m ON m.pk=f.measure WHERE f.place=(SELECT pk FROM places WHERE id=?) AND instr(m.id,'/margin_')=0
+      GROUP BY f.measure,f.category,f.period_type LIMIT 400`,
     )
-      .bind(k.government_id, k.measure_id, k.category)
-      .all();
+      .bind(k.government_id)
+      .all<{ measure_id: string; category: string }>();
+    const name = (o: { measure_id: string; category: string }) => o.measure_id + " " + o.category;
+    const close = nearest(k.measure_id + " " + k.category, options.results.map(name), 5);
     throw new UserError(
-      "No unique national figure. Available measures, categories and periods: " +
-        JSON.stringify(options.results),
+      options.results.length
+        ? "No number here with exactly that key. The closest: " +
+            JSON.stringify(close.map((c) => options.results.find((o) => name(o) === c)))
+        : "We hold no national numbers for this place.",
     );
   }
   let perResident;
@@ -67,7 +77,7 @@ export async function figure(env: Databases, k: Lookup) {
   const meta = await env.DB_us.prepare(
     `SELECT p.name,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
     (SELECT x.value FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<? ORDER BY x.period DESC LIMIT 1) previous,
-    (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes WHERE place=p.pk AND measure=m.pk AND category=? AND period=?) source_notes
+    (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes n WHERE ${everywhere} AND measure=m.pk AND category=? AND period=?) source_notes
     FROM measures m JOIN sources s ON s.pk=m.source JOIN places p ON p.id=? WHERE m.id=?`,
   )
     .bind(
@@ -80,7 +90,13 @@ export async function figure(env: Databases, k: Lookup) {
       k.measure_id,
     )
     .first<{ previous: number | null; source_notes: string }>();
-  const warning = changeWarning(Number(rows.results[0].value), meta?.previous ?? null);
+  const warning =
+    [
+      changeWarning(Number(rows.results[0].value), meta?.previous ?? null),
+      await untested(env.DB_us, k.government_id, k.measure_id, k.category, k.period),
+    ]
+      .filter(Boolean)
+      .join(" ") || undefined;
   return {
     ...rows.results[0],
     ...meta,
@@ -121,6 +137,19 @@ export async function comparePlaces(env: Databases, input: z.infer<typeof compar
       );
   }
   const figures = await Promise.all(items.map((k) => figure(env, { ...k, per: input.per })));
+  const recount = recounted(items);
+  if (recount)
+    throw new UserError(
+      recount +
+        " Give each number with its year and don't work out a change: " +
+        (figures as Record<string, unknown>[])
+          .map(
+            (f, i) =>
+              `${items[i].government_id} ${items[i].period} ${Math.round(Number(f.per_resident ?? f.value))}`,
+          )
+          .join(", ") +
+        ".",
+    );
   const rows: Record<string, unknown>[] = figures;
   for (const field of ["unit", "basis", "period_type", "category"])
     if (rows.some((f) => f[field] !== rows[0][field]))
@@ -146,4 +175,37 @@ export async function comparePlaces(env: Databases, input: z.infer<typeof compar
   if (rows.some((f) => f.status !== "final"))
     warnings.push("Check status. Some figures are estimates or unfinished.");
   return { figures, warnings };
+}
+
+const told = [
+  "label",
+  "definition",
+  "title",
+  "url",
+  "publisher",
+  "covers",
+  "leaves_out",
+  "retrieved",
+  "same_as",
+  "source_page",
+];
+/** Says what a measure is and where it comes from once, not beside each of its numbers. */
+export function once<T extends { figures: object[] }>(result: T) {
+  const figures = result.figures as Record<string, unknown>[];
+  const measures: Record<string, Record<string, unknown>> = {};
+  for (const f of figures) {
+    const about = (measures[String(f.measure_id)] ??= {});
+    for (const field of told) if (f[field] !== undefined && f[field] !== "") about[field] ??= f[field];
+  }
+  return {
+    ...result,
+    figures: figures.map((f) =>
+      Object.fromEntries(
+        Object.entries(f).filter(
+          ([field, value]) => !told.includes(field) || measures[String(f.measure_id)][field] !== value,
+        ),
+      ),
+    ),
+    measures,
+  };
 }

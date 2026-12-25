@@ -60,7 +60,10 @@ def check(row, data):
               AND f.category=:category AND f.period_type=:period_type AND f.period=:period
         """, key).fetchone()
         fields = ("measure_id", "period", "category", "value", "unit", "status", "publisher", "url")
-        assert tuple(report[k] for k in fields) == original, "local evidence"
+        # Washington's report card has a file for each year. The link goes to that one.
+        if key["measure_id"].startswith("wa/results-schools/"):
+            fields = fields[:-1]
+        assert tuple(report[k] for k in fields) == original[:len(fields)], "local evidence"
     pk, card = db.execute("SELECT p.pk,c.json FROM places p JOIN cards c ON c.id=p.id WHERE p.id=?", (place,)).fetchone()
     card = json.loads(card)
     assert data["place"]["website"] == card["website"], "website"

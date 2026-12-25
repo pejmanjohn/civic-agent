@@ -64,7 +64,7 @@ NAMED_AFTER = (r"(?:Street|St|Avenue|Ave|Road|Rd|Way|Drive|Boulevard|Blvd|Lane|B
                r"Department|Division|District|Co|Schs?|Schools|Elem|Bridges?|Br|Terminal|Vicinity|Construction|Station|"
                r"Creek|River|Hill|Heights|Addition|Subdivision|Precinct|Ward|Day)")
 WORD = r"[A-Z][a-z]+(?:[-'][A-Z][a-z]+)?"
-FULL_NAME = re.compile(rf"\b({WORD})((?: [A-Z]\.?)?) ({WORD})\b")
+FULL_NAME = re.compile(rf"\b(?=({WORD})((?: [A-Z]\.?)?) ({WORD})\b)")       # Looks ahead, so "Paid Mary Johnson" is read as Mary Johnson too.
 LAST_FIRST = re.compile(rf"^\s*({WORD}|[A-Z]{{2,}}),\s+({WORD}|[A-Z]{{2,}})(?: [A-Z]\.?)?\s*$")
 LAWSUIT = re.compile(r"\w,? (?:v|vs)\.? [A-Z]")
 CONTACT = (
@@ -168,8 +168,9 @@ def text_problem(text: str, cleared=frozenset(), officials: bool = False) -> str
     """What private information a label or sentence seems to hold, or None. Never repeats it."""
     if not text or text in cleared:
         return None
+    typed, text = text, _plain(text)
     for pattern, what in CONTACT:
-        if pattern.search(text):
+        if pattern.search(typed) or pattern.search(re.sub("[\u2010-\u2015\u2212]", "-", text)):
             return f"seems to hold {what}"
     if officials:
         return None
@@ -178,11 +179,12 @@ def text_problem(text: str, cleared=frozenset(), officials: bool = False) -> str
     match = LAST_FIRST.match(text)
     if match and match[1].upper() in SURNAMES and match[2].upper() in GIVEN:
         return "may be a private person's name"
+    text = re.sub(r"\b(?!LLC\b)[A-Z]{2,}\b", lambda m: m[0].title(), text)
     for match in FULL_NAME.finditer(text):
-        whole = match[0]
+        whole = text[match.start():match.end(3)]
         if match[1].upper() not in GIVEN or match[3].upper() not in SURNAMES or any(whole in c for c in cleared):
             continue
-        before, after = text[:match.start()], text[match.end():]
+        before, after = text[:match.start()], text[match.end(3):]
         if re.search(OFFICE + r",? $", before) or re.match(r",? (?:the |acting |interim |as )*" + OFFICE, after, re.I):
             continue
         if re.match(r"(?:'s)?(?: [A-Z][\w.]*){0,3} " + NAMED_AFTER + r"\b", after) or re.search(r"\b(?:Mount|Fort|Lake|Port|San|Santa) $", before):
@@ -198,8 +200,10 @@ def _place_names():
     """Governments named after people, such as Franklin Pierce schools. Read only when a name is in doubt."""
     from engine import registry
     names = (row["name"].upper() for state in registry.states() for row in registry._rows(state))
-    pair = re.compile(r"([A-Z]+) ([A-Z]+)")
-    return frozenset(m[0] for m in map(pair.match, names) if m and m[1] in GIVEN)
+    kinds = {"PARISH", "COUNTY", "CITY", "TOWN", "TOWNSHIP", "VILLAGE", "BOROUGH", "SCHOOL", "SCHOOLS", "DISTRICT"}
+    # The first two words of a name, or a word before what kind of place it is, as in East Carroll Parish. Never any two words inside one.
+    return frozenset(f"{first} {last}" for words in map(str.split, names) for n, (first, last) in enumerate(zip(words, words[1:]))
+                     if first in GIVEN and (n == 0 or last in kinds))
 
 
 def check_answer(db, page, organization):

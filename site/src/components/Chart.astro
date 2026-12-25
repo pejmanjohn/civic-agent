@@ -1,7 +1,11 @@
 ---
 /* Any chart, with everything the design asks for under it: the note, the source, what it leaves
    out, and the numbers as a table. */
+import '../charts/national.css';
 import { chartHtml, chartTable, describe, tableHtml, type Chart } from '../charts/index.ts';
+import { groundOf } from '../charts/dotmap-files.ts';
+import { pack } from '../charts/own.ts';
+import OwnState from '../charts/OwnState.astro';
 import { load, source } from '../data.ts';
 import type { Shapes } from '../charts/index.ts';
 import Pace from './Pace.astro';
@@ -19,17 +23,19 @@ interface Props {
 }
 const { title = true, leavesOut, id, small = false } = Astro.props, chart: Chart = small ? { ...Astro.props.chart, compact: true } : Astro.props.chart;
 const from = [...new Set([...(chart.source_ids ?? []), ...(chart.result?.source_ids ?? [])])].map(source);
-const shapes = chart.kind === 'map' ? load<Shapes>('map.json') : undefined;
+const shapes = chart.kind === 'map' ? load<Shapes>('map.json') : chart.kind === 'dotmap' ? await groundOf(chart) : undefined;
 ---
 <figure class:list={['fig', small && 'small']} id={id}>
   <figcaption class:list={[!title && 'sr']}><Fragment set:html={rich(chart.title)} /></figcaption>
+  <OwnState chart={chart} />
+  {chart.kind === 'strands' && <script type="application/json" data-strands set:html={JSON.stringify(pack(chart)).replaceAll('<', '\\u003c')} />}
   {chart.kind === 'pace' ? <Pace chart={chart} /> : <div class="plot" data-chart={chart.kind} role="group" aria-label={describe(chart)} set:html={chartHtml(chart, shapes)} />}
   <slot name="under" />
   <div class="src">
     {chart.note && <p set:html={rich(chart.note)} />}
-    {from.length > 0 && <p class="from"><From sources={from} /></p>}
+    {from.length > 0 && <p class="from"><From sources={from} chart={chart} /></p>}
     {leavesOut && <details><summary>What it leaves out</summary><ul>{leavesOut.map((t) => <li set:html={rich(t)} />)}</ul></details>}
     {/* On a phone the names of the sources can take five lines, so there they open with the numbers. */}
-    <details><summary><span class="long">See the numbers</span><span class="brief">{from.length > 1 ? 'Sources and numbers' : from.length ? 'Source and numbers' : 'See the numbers'}</span></summary>{from.length > 0 && <p class="brief"><From sources={from} /></p>}<div class="tbl" role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
+    <details><summary><span class="long">See the numbers</span><span class="brief">{from.length > 1 ? 'Sources and numbers' : from.length ? 'Source and numbers' : 'See the numbers'}</span></summary>{from.length > 0 && <p class="brief"><From sources={from} chart={chart} /></p>}<div class="tbl" role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
   </div>
 </figure>

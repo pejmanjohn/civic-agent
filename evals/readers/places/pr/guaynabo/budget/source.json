@@ -1,0 +1,23 @@
+{
+  "title": "Guaynabo's approved budget by department",
+  "publisher": "Municipio Autónomo de Guaynabo",
+  "url": "https://www.guaynabocity.gov.pr/transparencia/",
+  "records": [
+    "budget"
+  ],
+  "covers": "How much Guaynabo approved for each of 28 departments from its main fund (Fondo Ordinario) each year from July 2023 through June 2027.",
+  "leaves_out": "Other funds, including federal grants. Later budget changes and what the city actually spent.",
+  "updates": "Every fiscal year",
+  "retrieved": "2026-12-24",
+  "year_ends": "06-30",
+  "measures": {
+    "ordinary": {
+      "record": "budget",
+      "label": "Approved spending from the main fund",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "The original amounts in the city's department table (Relación por Departamento). Each year ends in June.",
+      "topic": "general"
+    }
+  }
+}

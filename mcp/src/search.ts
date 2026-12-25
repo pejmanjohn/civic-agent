@@ -1,4 +1,5 @@
 import { figurePages, pages, vendorPaths } from "./routes";
+import { starting } from "./like";
 import { weak } from "./lookup";
 import { z } from "zod";
 import { answerTopic, levyResults, topic } from "./topics";
@@ -275,7 +276,7 @@ async function vendorMatches(db: D1Database, names: string[]) {
         .prepare(
           `SELECT vendor,amount FROM vendor_totals WHERE vendor LIKE ? ORDER BY vendor COLLATE NOCASE LIMIT 100`,
         )
-        .bind(prefix + "%")
+        .bind(starting(prefix))
         .all<{ vendor: string; amount: number }>()
     ).results;
   let candidates = await lookup(q);
@@ -464,7 +465,7 @@ export async function stateSearch(db: D1Database, query: string, place?: Gov): P
   if (!g)
     return {
       ...result,
-      coverage: answer ? undefined : scope + " Include the government or school district name.",
+      coverage: answer ? undefined : scope + " Include the name of the place or school district.",
       unmatched: answer ? [] : names,
     };
   result.governments = [g, ...locations.slice(1, 4).map((x) => x.item)];
@@ -548,7 +549,7 @@ export async function stateSearch(db: D1Database, query: string, place?: Gov): P
     result.unmatched = names.filter((t, i) => !locations[0]?.scores[terms.indexOf(t)]);
     result.coverage = [
       ...messages,
-      "No matching figure for this period and subject. Try another period or search the government alone.",
+      "No matching figure for this period and subject. Try another period or search the place alone.",
     ].join(" ");
     return result;
   }
@@ -575,9 +576,7 @@ export async function stateSearch(db: D1Database, query: string, place?: Gov): P
   );
   if (wanted === "homeless_operations" && has("state", "county")) {
     result.unmatched.push(has("county") ? "county" : "state");
-    messages.push(
-      "Project costs include public and private funding. The location does not identify which government paid.",
-    );
+    messages.push("Project costs include public and private funding. The location does not say who paid.");
   }
   if (
     wanted === "crime_nibrs" &&

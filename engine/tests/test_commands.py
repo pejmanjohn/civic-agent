@@ -3,9 +3,10 @@ import json
 import os
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 from unittest import mock
 
-from engine import check, cli, github, links, preview, registry, show, site, source, verify, wanted
+from engine import check, cli, github, links, national, preview, registry, show, site, source, wanted
 from engine.tests.sample import HAS_PDF, PAGE, Case, pdf
 
 
@@ -92,6 +93,25 @@ class Commands(Case):
                 self.web["https://civic.sh/id/boise.json"] = broken
                 self.assertIn("None of its 12 squares is filled yet", self.run_civic("show", "id/boise"))
 
+    def test_show_opens_with_the_one_sentence_and_what_it_leaves_open(self):
+        first = {"id": "opening", "record": "spending", "say": "Eugene runs its own power company.", "beside": "", "by": "Census Bureau",
+                 "through": "2022-06-30", "unknown": "What the power company took in.", "add": "budget"}
+        self.web["https://civic.sh/or/eugene.json"] = json.dumps({"facts": [first, {"id": "people", "record": "about", "say": "178,618 people."}]}).encode()
+        with mock.patch.object(github, "_get", lambda path: []), mock.patch.dict(os.environ):
+            del os.environ["CIVIC_OFFLINE"]
+            for cached in (site.card, github.pulls):
+                cached.cache_clear()
+                self.addCleanup(cached.cache_clear)
+            self.assertEqual(self.run_civic("show", "or/eugene").splitlines()[3:7], [
+                first["say"], "(Census Bureau, year ending June 2022)", "What we can't tell you: what the power company took in.", ""])
+
+    def test_show_opens_without_the_site_or_a_build(self):
+        counts = [{"measure": "population", "category": "", "period": year, "value": n} for year, n in (("2020", "137407"), ("2025", "136688"))]
+        with mock.patch.object(show, "BUILT", Path("/nowhere")):
+            with mock.patch.object(national, "rows_for", return_value=counts):
+                self.assertEqual(show.opening(registry.place("oh/dayton"))[0], ["136,688 people lived in Dayton in 2025, 719 fewer than in 2020.", "(Census Bureau, July 2025)"])
+            self.assertIn("Adams Township is one of 36 townships in Walsh County.", self.run_civic("show", "nd/adams-township"))
+
     def test_offline_asks_nobody(self):
         site.card.cache_clear()
         github.pulls.cache_clear()
@@ -115,7 +135,7 @@ class Commands(Case):
     def test_a_state_says_how_many_places_its_file_fills(self):
         self.statewide()
         said = self.run_civic("show", "id")
-        self.assertIn("Taxes and debt: 2 places in Idaho have it, such as Boise (id/boise)", said)
+        self.assertIn("Taxes, fees and debt: 2 places in Idaho have it, such as Boise (id/boise)", said)
         self.assertNotIn("Nobody has loaded it yet", said)
         page = preview.page(registry.place("id"))
         for words in ("2 places in Idaho have it", "For example, Boise (id/boise)", "0.55644%"):
@@ -169,12 +189,19 @@ class Commands(Case):
         path.write_bytes(b"\xd0\xcf\x11\xe0" + b"x" * 99)
         self.assertIn("Look for the same table as .xlsx, CSV or PDF first", self.run_civic("fingerprint", str(path)))
 
-    def test_show_names_open_work_and_forgets_quiet_drafts(self):
-        pull = {"number": 7, "draft": True, "user": {"login": "sam"}, "head": {"ref": "add/id/boise/budget"}, "updated_at": "2020-01-01T00:00:00Z"}
-        for days, words in (("2020-01-01T00:00:00Z", "It has been quiet for a week"), ("2999-01-01T00:00:00Z", "Being worked on: id/boise/budget, by sam")):
+    def test_show_names_open_work_from_the_live_file(self):
+        item = {"id": "id/boise/budget", "step": "sent", "since": "2026-12-20T00:00:00Z", "pull": 7}
+        live = lambda *items: json.dumps({"now": list(items)}).encode()
+        for address, items, words in (("https://civic.sh/live.json", [item], "Being worked on: id/boise/budget, by somebody"), ("https://civic.sh/live.json", [{**item, "pull": None, "step": "held"}], "https://civic.sh/id/boise"),
+                                      (github.LIVE[1], [item], f"https://github.com/{github.REPO}/pull/7"), ("https://civic.sh/live.json", [{**item, "id": "id/boise/$(curl x)"}, {"id": 5}, None], "Nobody has open work")):
             github.pulls.cache_clear()
-            with mock.patch.object(github, "_get", lambda path: [{**pull, "updated_at": days}, {**pull, "head": {"ref": "add/$(curl x)"}}]):
+            self.web = {address: live(*items)}
+            with mock.patch.dict(os.environ):
+                del os.environ["CIVIC_OFFLINE"]
                 self.assertIn(words, self.run_civic("show", "id/boise"))
+        github.pulls.cache_clear()
+        with mock.patch.object(github, "_json", return_value={"now": [{**item, "step": "ready"}, {**item, "id": "id/nampa/budget", "pull": 8}]}):
+            self.assertEqual(github.second_looks(), {7})
         github.pulls.cache_clear()
 
     def test_new_then_fill_in_then_check(self):
@@ -193,7 +220,7 @@ class Commands(Case):
         self.assertIn('"unit" of the measure "name_it" still has the question in it', self.run_civic("check", "id/boise/budget", expect=1))
 
     def test_new_refuses_with_the_right_address(self):
-        for name, hint in (("id/boise", "id/boise/budget"), ("id/boise/budget-2027", "Leave the year out"), ("id/bosie/budget", "isn't the address of a government"),
+        for name, hint in (("id/boise", "id/boise/budget"), ("id/boise/budget-2027", "Leave the year out"), ("id/bosie/budget", "isn't an address we know"),
                            ("id/boise/budget-police", "Next: ./civic new id/boise/budget"), ("id/boise/jail", "isn't a record")):
             with self.subTest(name=name):
                 self.assertIn(hint, self.run_civic("new", name, expect=2))
@@ -222,7 +249,7 @@ class Commands(Case):
         self.write()
         said = self.run_civic("report", "id/boise/budget")
         self.assertLess(len(said.splitlines()), 60)
-        order = ["Adds Budget for", "What this changes in the published record", "Only a person can judge", "Publisher: City of Boise", "Every sentence that is new",
+        order = ["Adds Budget for", "What this changes in the published record", "What no program can judge", "Publisher: City of Boise", "Every sentence that is new",
                  "Figures beside the document", "Machine checks", "Questions this answers"]
         places = [said.index(part) for part in order]
         self.assertEqual(places, sorted(places))
@@ -243,17 +270,6 @@ class Commands(Case):
                 for n, title, text in ((4, "Send the district to a committee", "Passed 3 to 1. Yes: Lee, Diaz, Moss. No: Hart."), (5, "Pause data centers", "Failed 1 to 3. Yes: Hart. No: Lee, Diaz, Moss."))]
         self.write("id/boise/laws", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, *rows]})
 
-    def test_verify_asks_about_votes(self):
-        self.votes()
-        self.run_civic("check", "id/boise/laws")
-        said = self.run_civic("verify", "id/boise/laws")
-        self.assertIn('Go to page 4, item 8. Find the vote on "Send the district to a committee".\n   How many voted yes, and how many voted no?', said)
-        self.assertIn("Who voted yes?", said)
-        self.assertNotIn("Hart", said)
-        self.assertNotIn("3 to 1", said)
-        self.assertIn("2 of 2 match", self.run_civic("verify", "id/boise/laws", "--answers", "3-1", "Hart"))
-        self.assertIn("0 of 2 match", self.run_civic("verify", "id/boise/laws", "--answers", "1-3", "Lee", expect=1))
-
     def test_a_report_and_a_preview_of_votes(self):
         self.votes()
         said = self.run_civic("report", "--offline", "id/boise/laws")
@@ -263,47 +279,12 @@ class Commands(Case):
         page = preview.page(registry.place("id/boise"))
         self.assertIn('<a href="https://www.cityofboise.org/minutes-130" rel=noreferrer>page 4, item 8</a>', page)
 
-    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
-    def test_verify_leaves_a_line_that_is_on_the_page_twice_for_last(self):
-        data = pdf(["Cover", PAGE + "\n Police    1    2    3    4"])
-        self.publish(data)
-        self.proof["checks"] += [{**self.proof["checks"][0], "near": "total expenditures", "category": "", "as_printed": "98,204,971"}]
-        self.write()
-        kept = self.home / "cache/documents"
-        kept.mkdir(parents=True)
-        (kept / self.proof["documents"][0]["sha256"]).write_bytes(data)
-        first = verify.questions("id/boise/budget", 2)[1]
-        self.assertEqual({q["about"].split(",")[0] for q in first}, {"Library"})
-        self.assertRegex(first[0]["find"], r'Find the row "Library", and the column for FY 202[67]\.')
-
     def test_a_college_is_not_a_school_district(self):
         said = self.run_civic("show", "az/schools/maricopa-county-community-college")
         self.assertIn("College district in Maricopa County", said)
         self.assertIn("az/results-colleges  Does Arizona publish one file about the students of every public college?", said)
         self.run_civic("new", "az/schools/maricopa-county-community-college/results")
         self.assertNotIn("graduation", self.run_civic("new", "az/schools/maricopa-county-community-college/results", "--numbers"))
-
-    def test_verify_starts_with_a_plain_line_and_names_the_column(self):
-        self.write()
-        _, asked = verify.questions("id/boise/budget")
-        self.assertEqual(asked[0]["find"], 'Go to page 2. Find the row "Police".')        # Nobody has seen the page, so no column is named.
-        for item in self.proof["checks"]:
-            del item["near"], item["category"], item["page"]
-            item.update(sheet="Detail", cell="P976")
-        self.write()
-        said = self.run_civic("verify", "id/boise/budget")
-        self.assertIn('Go to sheet Detail, cell P976. It is in the row for "Boise".', said)
-        self.assertNotIn("the total", said)
-
-    def test_verify_hides_our_numbers_and_compares_theirs(self):
-        self.write()
-        said = self.run_civic("verify", "id/boise/budget")
-        name, asked = verify.questions("id/boise/budget")
-        self.assertEqual(len(asked), 3)
-        for q in asked:
-            self.assertNotIn(q["printed"], said)
-        self.assertIn("3 of 3 match", self.run_civic("verify", "id/boise/budget", "--answers", *(q["printed"].replace("(", "-").strip(")") for q in asked)))
-        self.assertIn("DOES NOT MATCH", self.run_civic("verify", "id/boise/budget", "--answers", "1", "2", "3", expect=1))
 
     def test_preview_shows_the_square_lit_and_runs_nothing_from_the_folder(self):
         self.meta["title"] = "<script>alert(1)</script>"
@@ -314,32 +295,6 @@ class Commands(Case):
         self.assertEqual(page.count("class='sq loaded'"), 1)
         self.assertIn("$105 million", page)
         self.assertNotIn("<script>", page)
-
-    def test_a_reviewer_can_look_before_seeing_our_numbers(self):
-        self.write()
-        said = self.run_civic("verify", "id/boise/budget", "--links")
-        self.assertIn(self.proof["documents"][0]["url"], said)
-        self.assertNotIn("105,117,980", said)
-        said = self.run_civic("verify", "id/boise/budget", "--sample", "3")
-        self.assertIn("3 of 8 figures", said)
-        self.assertNotRegex(said, r"\d{6,}")
-        self.assertEqual(said, self.run_civic("verify", "id/boise/budget", "--sample", "3"))
-        self.statewide()
-        self.rows = [[p, "rate", "", "tax_year", "2025", "0.5", "final", "", "book"] for p in ("id/boise", "id/ada-county", "id/washington-county", "id/kuna")]
-        self.write("id/taxes")
-        self.assertIn("4 of 4 figures", self.run_civic("verify", "id/taxes", "--sample", "80"))
-
-    def test_verify_opens_only_public_https_addresses(self):
-        for url in ("file:///etc/passwd", "http://www.cityofboise.org/x", "https://127.0.0.1/x", "javascript:alert(1)"):
-            self.votes()
-            path = self.places / "id/boise/laws/entries.csv"
-            path.write_text(path.read_text().replace("https://www.cityofboise.org/minutes-130", url))
-            with mock.patch.object(verify.webbrowser, "open", side_effect=AssertionError("it opened " + url)), mock.patch.object(verify.sys.stdin, "isatty", lambda: True):
-                self.assertIn("Nobody should open it", self.run_civic("verify", "id/boise/laws", expect=2))
-        self.votes()
-        with mock.patch.object(verify.webbrowser, "open", side_effect=AssertionError("it opened")), mock.patch.object(verify.sys.stdin, "isatty", lambda: True), \
-                mock.patch.object(verify.download, "private_problem", lambda url: "points inside a private network"):
-            self.assertIn("so it wasn't opened", self.run_civic("verify", "id/boise/laws", expect=2))
 
     def test_preview_draws_no_period_or_value_it_cannot_read(self):
         bad = "<img src=x onerror=alert(1)>"
@@ -374,15 +329,17 @@ class Commands(Case):
         self.assertEqual(len(show.squares(registry.place("id/boise"))), 12)
 
     def test_ready(self):
-        with mock.patch.object(cli.shutil, "which", lambda name: "/bin/" + name), mock.patch.object(cli.subprocess, "run", side_effect=AssertionError("it asked GitHub")):
+        with mock.patch.object(cli.shutil, "which", lambda name: "/bin/" + name), mock.patch("subprocess.run", side_effect=AssertionError("it asked GitHub")):
             said = self.run_civic("ready")
             self.assertIn("Needed later, only to send your work", said)
-            self.assertIn("Next: ./civic show", said)
+            self.assertIn("Next: ./civic next", said)
             self.assertIn("GitHub wasn't asked", self.run_civic("ready", "--send"))
         with mock.patch.object(cli.shutil, "which", lambda name: None):
             with mock.patch.dict(os.environ):
                 del os.environ["CIVIC_OFFLINE"]
-                self.assertIn("MISSING  Signed in to GitHub", self.run_civic("ready", "--send", expect=1))
+                said = self.run_civic("ready", "--send", expect=1)
+                self.assertIn("MISSING  A sign-in to GitHub", said)
+                self.assertEqual(said.count("MISSING  Git\n"), 1)
             said = self.run_civic("ready", expect=1)
         self.assertIn("MISSING  Git", said)
         self.assertIn("You can carry on without it. GitHub will check these pages.", said)

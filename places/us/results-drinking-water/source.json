@@ -1,10 +1,12 @@
 {
-  "title": "Drinking water systems serving cities and towns",
+  "title": "Drinking water systems and the places they serve",
   "publisher": "U.S. Environmental Protection Agency",
   "url": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
-  "records": ["results"],
-  "covers": "EPA's September 2026 records for active community water systems owned by a local government. EPA lists one city served and one county. The system name must also match the city. Each number covers the whole system, which may serve people outside town.",
-  "leaves_out": "EPA does not name the legal owner. A city served may not own the system. We omit uncertain matches, wholesalers and private wells. Reports can arrive late. Zero means EPA lists no such violation. These records cannot tell you whether your tap water is safe today.",
+  "records": [
+    "results"
+  ],
+  "covers": "EPA's September 2026 records for 49,000 active community water systems, whoever owns them. A system is matched to a city when EPA's map of its area covers a quarter of the city or more. Every system also counts in the county EPA lists. City numbers cover the whole system.",
+  "leaves_out": "Private wells, and systems that only sell to others. Late yearly reports and public notices. EPA draws some areas itself, so a few may be wrong. Reports can arrive late. Zero means EPA lists no such violation. These records can't tell you whether your tap water is safe today.",
   "updates": "quarterly",
   "next": "2027-01-31",
   "retrieved": "2026-12-24",
@@ -12,19 +14,76 @@
   "license": "public record",
   "measures": {
     "people_served": {
-      "record": "results", "topic": "water", "basis": "context", "unit": "people",
+      "record": "results",
+      "topic": "water",
+      "basis": "context",
+      "unit": "people",
       "label": "People served by the water system",
-      "definition": "EPA's estimate of the average number of people the system serves each day. A person may use more than one system."
+      "definition": "EPA's count of the people the whole system serves, inside and outside the city. A city can have more than one system."
     },
     "health_violations": {
-      "record": "results", "topic": "water", "basis": "count", "unit": "count",
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
       "label": "Health violations in five years",
-      "definition": "Violations of water treatment rules or limits on contaminants or disinfectants that began from October 2021 through September 2026. Each violation counts once."
+      "definition": "Broken treatment rules and limits on substances, in effect at any time from October 2021 through September 2026. Zero means EPA lists none. A system that missed tests can have zero: see missed_tests."
     },
     "still_open": {
-      "record": "results", "topic": "water", "basis": "count", "unit": "count",
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
       "label": "Five-year health violations still open",
-      "definition": "Of those violations, how many EPA still listed as unresolved in September 2026. This includes cases where officials took action but EPA had not recorded a resolution."
+      "definition": "Of those violations, how many EPA still listed as unresolved in September 2026. Some began years earlier. Officials may have acted without EPA recording that it was resolved."
+    },
+    "testing_violations": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Testing and reporting violations in five years",
+      "definition": "Times it didn't do a required test, or didn't send a result or report on time, from October 2021 through September 2026. One missed test can count once for each substance. Some are since resolved."
+    },
+    "missed_tests": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Violations for missed or late tests in five years",
+      "definition": "The part of those that is about a test of the water. It wasn't done, or the result wasn't sent on time. EPA doesn't say which. The rest are other reports, such as plans and notices."
+    },
+    "systems": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Community water systems",
+      "definition": "Water systems that serve people's homes all year, counted in every county EPA lists for them. A system has at least 15 connections or 25 residents."
+    },
+    "systems_violating": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Water systems with a health violation in five years",
+      "definition": "Community water systems with at least one violation of a treatment rule or a limit on a substance in effect at any time from October 2021 through September 2026."
+    },
+    "systems_open": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Water systems with a health violation still open",
+      "definition": "Of those systems, how many had a violation EPA still listed as unresolved in September 2026. Officials may have acted without EPA recording a resolution."
+    },
+    "systems_unsure": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Water systems with no health violation that missed a test",
+      "definition": "Community water systems with no health violation in the five years, but at least one test of the water that wasn't done or wasn't reported on time."
     }
   }
 }

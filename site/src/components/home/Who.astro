@@ -1,0 +1,32 @@
+---
+/* Who added what, with the place first and the person after it. The names come from /live.json. Without it, this says
+   only what the build knows. Then every state as a tile, so somebody can be the first in theirs. */
+import { states } from '../../country/db.ts';
+import { elsewhere, source } from '../../country/sources.ts';
+import { num } from '../../country/words.ts';
+
+const TILES = { ak: [1, 1], me: [11, 1], vt: [10, 2], nh: [11, 2], wa: [1, 3], id: [2, 3], mt: [3, 3], nd: [4, 3], mn: [5, 3], wi: [6, 3], mi: [8, 3], ny: [9, 3], ma: [10, 3], ri: [11, 3], or: [1, 4], nv: [2, 4], wy: [3, 4], sd: [4, 4], ia: [5, 4], il: [6, 4], in: [7, 4], oh: [8, 4], pa: [9, 4], nj: [10, 4], ct: [11, 4], ca: [1, 5], ut: [2, 5], co: [3, 5], ne: [4, 5], mo: [5, 5], ky: [6, 5], wv: [7, 5], va: [8, 5], md: [9, 5], de: [10, 5], az: [2, 6], nm: [3, 6], ks: [4, 6], ar: [5, 6], tn: [6, 6], nc: [7, 6], sc: [8, 6], dc: [9, 6], ok: [4, 7], la: [5, 7], ms: [6, 7], al: [7, 7], ga: [8, 7], hi: [1, 8], tx: [4, 8], fl: [9, 8] } as Record<string, [number, number]>;
+const all = states().filter((s) => TILES[s.id]), dark = all.filter((s) => !s.lit && s.id !== 'dc').length, theirs = elsewhere().filter((id) => source(id).meta.added_by).length, isles = states().filter((s) => !TILES[s.id]);
+const says = (s: (typeof all)[number]) => (!s.lit ? 'National numbers and stories are in. An AI agent can add its own records.' : s.card.lit ? 'The state itself has a light, and so do some places in it.' : `${s.lit === 1 ? 'One place has' : `${num(s.lit)} places have`} a light.`);
+---
+<section class="wrap adding" id="who" aria-labelledby="who-h">
+  <div class="who1">
+    <h2 class="qa l" id="who-h">{theirs ? <><span class="q">What just came on?</span> <span class="a">These did.</span></> : <span class="a">So far, only us.</span>}</h2>
+    <p class="dek" id="who-says">{theirs ? 'Each of these is one record, from the place’s own official documents.' : 'Every light on this map was added by the project’s own AI agents. Washington came first. Yours would be the first from anyone else.'}</p>
+    <ol class="came" id="came" hidden></ol>
+  </div>
+  <div class="who1">
+    <h3 class="qa l"><span class="q">{num(dark)} states have no light yet.</span> <span class="a">Be the first in yours.</span></h3>
+    <p class="dek" id="tile-says" aria-live="polite">Each tile is a state. A bright one has at least one light.</p>
+    <p class="links"><a class="btn" href="#help">Light up your town</a></p>
+  </div>
+  <div class="right1"><ul class="tiles" id="tiles">{all.map((s) => <li style={`grid-area:${TILES[s.id][1]}/${TILES[s.id][0]}`}><a href={`/${s.id}`} class:list={[s.card.lit ? 'full1' : s.lit ? 'some1' : 'none1']} data-st={s.id} data-name={s.name} data-says={says(s)} aria-label={`${s.name}. ${says(s)}`}>{s.id.toUpperCase()}</a></li>)}</ul>
+  <p class="note isles1">Also on the map: {isles.map((s, i) => <>{i > 0 && ', '}<a href={`/${s.id}`}>{s.name}</a></>)} and <a href="/tribes">the federally recognized tribes</a>.</p></div>
+</section>
+<script>import '../../scripts/home/who.ts';</script>
+<style>
+  .adding { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px var(--col); padding-block: var(--gap); align-items: start; } .who1 .dek { margin-top: 14px; } .who1:first-child { grid-column: 1; } .who1:nth-child(2) { grid-column: 1; margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); } .right1 { grid-column: 2; grid-row: 1 / span 2; } .isles1 { margin-top: 26px; }
+  .tiles { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: clamp(3px, .4vw, 6px); } .tiles a { display: grid; place-items: center; aspect-ratio: 1; border: 1.5px solid var(--mid); font-weight: 700; font-size: clamp(11.5px, 1.05vw, 16px); text-decoration: none; } .tiles a:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); } .tiles .full1 { background: var(--lamp); border-color: var(--lamp-ink); color: var(--lamp-ink); } .tiles .some1 { background: linear-gradient(135deg, var(--lamp) 30%, transparent 30%); border-color: var(--ink); } .tiles :global(.ours1) { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .came { margin-top: 20px; } .came :global(li) { border-top: 1px solid var(--line); padding: 11px 0 12px; line-height: 1.4; } .came :global(b) { font-weight: 800; } .came :global(small) { display: block; font-size: 14.5px; color: var(--ink-2); }
+  @media (max-width: 960px) { .adding { grid-template-columns: minmax(0, 1fr); } .right1 { grid-column: 1; grid-row: auto; } .tiles { max-width: 640px; margin-top: 10px; } }
+</style>

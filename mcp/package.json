@@ -21,6 +21,7 @@
     "test:questions": "node test/questions.mjs",
     "test:regression": "node --test test/regression.mjs",
     "test:rank": "node --test test/rank-real.mjs",
+    "test:peers": "node test/peers.mjs",
     "test:analysis": "node test/analysis.mjs",
     "test:largest": "node test/largest.mjs",
     "test:cost": "node test/cost.mjs",

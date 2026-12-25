@@ -223,3 +223,14 @@ const BASIS: Record<string, string> = {
 };
 /** What kind of figure it is. A budget, a payment and a forecast are never mixed. */
 export const basis = (id?: string) => (id && BASIS[id] ? BASIS[id] : undefined);
+
+const OURS = /(?<![\w/@.:])[a-z]+_[a-z_]+\b/g;
+let labels: Map<string, string> | undefined;
+/** A definition may point to another measure by the name it has in our files. A reader gets its label, and a sentence that points to something without one is left out. */
+export function readable(text: string): string {
+  labels ??= new Map(sources().flatMap((s) => (s.measures ?? []).map((m) => [m.id.slice(m.id.lastIndexOf('/') + 1), m.label])));
+  return text.split(/(?<=[.!?])\s+/).flatMap((sentence) => {
+    const plain = sentence.replace(OURS, (id) => (labels!.has(id) ? `“${labels!.get(id)}”` : id)).replace(/ in [a-z]+_[a-z_]+\b/g, '');
+    return new RegExp(OURS.source).test(plain) ? [] : [plain];
+  }).join(' ');
+}

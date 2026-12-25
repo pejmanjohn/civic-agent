@@ -32,8 +32,12 @@ export async function page(id, template, near = NOWHERE) {
 }
 
 const kinds = "CASE p.kind WHEN 'state' THEN 0 WHEN 'city' THEN 1 WHEN 'county' THEN 1 WHEN 'town' THEN 2 ELSE 3 END";
-/** Like the Worker's /find, only plainer: names that begin with what was typed, larger places first. */
+const STATES = new Map(db.prepare("SELECT id, lower(name) AS name FROM places WHERE kind = 'state'").all().flatMap((s) => [[s.name, s.id], [s.id, s.id]]));
+/** Like the Worker's /find, only plainer: names that begin with what was typed, larger places first. The state can follow with or without a comma. */
 export function find(typed) {
-  const [name, st] = typed.toLowerCase().replace(/[^a-z0-9, ]/g, '').split(',').map((s) => s.trim());
-  return db.prepare(`SELECT p.id, p.name, p.kind, p.county FROM aliases a JOIN places p ON p.pk = a.place WHERE a.name >= ? AND a.name < ? AND p.active = 1 ${st ? 'AND p.state = ?' : ''} GROUP BY p.pk ORDER BY ${kinds}, p.population DESC LIMIT 12`).all(name, `${name}~`, ...(st ? [st.slice(0, 2)] : []));
+  const words = typed.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/);
+  let st, name = words.join(' ');
+  for (const n of [3, 2, 1]) { const end = words.slice(-n).join(' '); if (words.length > n && STATES.has(end)) { st = STATES.get(end); name = words.slice(0, -n).join(' '); break; } }
+  const school = / schools?$/.test(name), plain = name.replace(/ schools?$/, '');
+  return db.prepare(`SELECT p.id, p.name, p.kind, p.county FROM aliases a JOIN places p ON p.pk = a.place WHERE a.name >= ? AND a.name < ? AND p.active = 1 ${st ? 'AND p.state = ?' : ''} ${school ? "AND p.kind = 'school'" : ''} GROUP BY p.pk ORDER BY ${kinds}, a.name != ?, p.population IS NULL, p.population DESC, p.name LIMIT 12`).all(plain, `${plain}~`, ...(st ? [st] : []), plain);
 }

@@ -96,7 +96,7 @@ def add(parts, metric, category, value, estimated):
 
 def export():
     ids = places()
-    proof = dict(documents=[], totals=[], checks=[], read_by_a_person=0)
+    proof = dict(documents=[], totals=[], checks=[])
     folder = CACHE / "figures"
     folder.mkdir(parents=True, exist_ok=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)

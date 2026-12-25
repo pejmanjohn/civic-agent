@@ -2,7 +2,7 @@
    which number is blue, what the page-wide bar stands for, and how a chart is drawn.
    Everything here names a figure or a label. Nothing here is a number. */
 import type { Chart, MoneyBar, Point, Slice } from './charts/index.ts';
-import { answer, answers, paymentYear, type Answer, type Topic } from './data.ts';
+import { answer, answers, isNational, nationalAnswers, paymentYear, type Answer, type Topic } from './data.ts';
 import { exact, per, sentences, words } from './lib/format.ts';
 import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 
@@ -91,16 +91,16 @@ const last = <T>(list: T[]) => list.at(-1)!;
 export const choices: Record<string, Choices> = {
   /* ---------- the long answers ---------- */
   'why-washington-has-a-deficit': {
-    quick: (a) => `It spends more than it collects, and the money left over from better years is running out. It would be {staff} short by ${f(a, 'staff').period.replace(/ \d+,/, '')}.`,
+    quick: (a) => `It spends more than it collects. By ${f(a, 'staff').period.replace(/ \d+,/, '')} it would be {staff} short.`,
     bar: (a) => part(f(a, 'year_spending').value, f(a, 'staff').value, 'usd', `Short by ${f(a, 'staff').period.replace(/ \d+,/, '')}`, 'Covered', `The width of this page is **${f(a, 'year_spending').display}**, what the state's main account would spend from ${f(a, 'year_spending').period}. The blue part is how far short it would be.`),
   },
   'what-the-state-owes': {
-    quick: '{total}, or {person} for each resident. Most of it went into things that last, such as roads, bridges and buildings.',
+    quick: '{total}, or {person} for each resident. Most went into things that last, such as roads, bridges and buildings.',
     bar: (a) => part(f(a, 'income').value, f(a, 'total').value, 'usd', 'What the state owes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, everything Washington residents earned in ${f(a, 'income').period}. What the state owed on ${f(a, 'total').period} is blue.`),
   },
   'is-there-enough-for-public-pensions': {
     key: ['pers1', 'trs1'], take: 'cents',
-    quick: 'Two old plans are a little short, with {pers1} and {trs1} cents for each dollar of pensions earned so far. The rest have at least a dollar, if investments earn what the plans count on.',
+    quick: 'Two old plans are short, with {pers1} and {trs1} cents for each dollar of pensions earned.',
     bar: (a) => part(100, f(a, 'pers1').value, 'count', 'Set aside', 'Still short', `The width of this page is **every dollar** of pensions earned so far in the old plan for public employees. The blue part is what it had set aside on ${f(a, 'pers1').period}.`),
   },
   'what-the-state-spends-more-on': {
@@ -113,7 +113,7 @@ export const choices: Record<string, Choices> = {
   },
   'what-cities-and-counties-spend-more-on': {
     key: ['city_more', 'county_more'],
-    quick: 'Cities: construction and police. Counties: help with homelessness and housing, and their own offices. After inflation, cities spend {city_more} more for each resident than in 2015.',
+    quick: 'Cities: construction and police. Counties: homelessness, housing and offices. Cities spend {city_more} more per resident than in 2015, after inflation.',
     bar: (a) => part(f(a, 'city_now').value, f(a, 'city_more').value, 'usd_per_person', `More than in ${f(a, 'city_more').period.slice(0, 4)}, after inflation`, `As much as in ${f(a, 'city_more').period.slice(0, 4)}, after inflation`, `The width of this page is **${f(a, 'city_now').display}**, what cities outside Seattle spent for each resident in ${f(a, 'city_now').period}. The blue part is how much more that is than in ${f(a, 'city_more').period.slice(0, 4)}, after inflation.`),
   },
   'is-crime-going-up': {
@@ -133,11 +133,11 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'total').value, f(a, 'over').value, 'usd', 'More than inflation and population growth explain', 'What inflation and population growth explain', `The width of this page is **${f(a, 'total').display}**, what cities and counties reported spending on police and sheriffs in ${f(a, 'total').period}. The blue part is more than inflation and population growth explain since ${f(a, 'rose').period.slice(0, 4)}.`),
   },
   'are-police-writing-fewer-tickets': {
-    quick: (a) => `{down} fewer in ${f(a, 'now').period} than in ${f(a, 'down').period.slice(0, 4)}, but rising since ${f(a, 'low').period}. Cameras now send out more tickets than officers write.`,
+    quick: (a) => `{down} fewer than in ${f(a, 'down').period.slice(0, 4)}. But they have risen since ${f(a, 'low').period}, and cameras now send more than officers do.`,
     bar: (a) => part(f(a, 'now').value + f(a, 'cameras').value, f(a, 'cameras').value, 'count', 'From cameras', 'From officers', `The width of this page is all the tickets that officers and traffic cameras gave drivers in ${f(a, 'now').period}. The blue part is the **${f(a, 'cameras').display}** that came from cameras.`),
   },
   'are-traffic-cameras-about-safety-or-money': {
-    quick: (a) => `They bring in money and can slow drivers down. The state estimates that {measured} cameras in {sixteen} cities had about {left} each left after costs in ${f(a, 'left').period}. Whether they prevent crashes here isn't settled.`,
+    quick: () => "They bring in money, about {left} each after costs, the state estimates. Whether they prevent crashes here isn't settled.",
     bar: (a) => part(f(a, 'collected').value, f(a, 'left').value, 'usd', 'Left for the city', 'What it cost to run', `The width of this page is **${f(a, 'collected').display}**, the state's estimate of what the average traffic camera collected in fines in ${f(a, 'collected').period}. It covers ${f(a, 'measured').display} cameras in ${f(a, 'sixteen').display} cities. The blue part is what was left after costs.`),
   },
   'are-students-doing-better': {
@@ -167,7 +167,7 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'now').value, f(a, 'added').value, 'usd', 'More than first planned', 'First planned', `The width of this page is **${f(a, 'now').display}**, what lawmakers plan to spend on four big highway projects, as of ${f(a, 'now').period}. The blue part is how much more that is than in ${f(a, 'then').period}.`),
   },
   'why-school-bonds-fail': {
-    key: ['lost_majority'], quick: 'A bond needs {bond_rule} yes votes. Since 2010, {lost_majority} of {votes} won a majority and still failed.',
+    key: ['lost_majority'], quick: 'They need {bond_rule}. Since 2010, {lost_majority} of {votes} won a majority and still failed.',
     bar: (a) => part(f(a, 'votes').value, f(a, 'lost_majority').value, 'count', 'Won a majority and failed', 'Every other bond vote', `The width of this page is **${f(a, 'votes').display} school bond votes**, every one on file from ${f(a, 'votes').period}. The ${f(a, 'lost_majority').display} that won a majority and still failed are blue.`),
   },
   'state-budget-what-it-pays-for': {
@@ -180,11 +180,11 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'income').value, f(a, 'taxes').value, 'usd', 'State taxes', 'The rest of their income', `The width of this page is **${f(a, 'income').display}**, all the income of Washington residents from ${f(a, 'income').period}. State taxes are blue.`),
   },
   'what-tax-breaks-cost': {
-    quick: 'They save people and businesses about {savings} a year in state taxes. Ending them all would bring in much less, about {repeal}.',
+    quick: 'They save people and businesses about {savings} a year. Ending them all would bring in about {repeal}.',
     bar: (a) => part(f(a, 'savings').value, f(a, 'repeal').value, 'usd', 'What ending them would bring in', "What the state couldn't collect", `The width of this page is **${f(a, 'savings').display}**, what tax breaks save people and businesses in state taxes from ${f(a, 'savings').period}. The blue part is what the state expects it could collect if it ended them all.`),
   },
   'are-taxes-high-in-washington': {
-    quick: 'About in the middle as a share of income, number {rank} of the 50 states. Higher per person, at number {rank_person}.',
+    quick: 'About in the middle as a share of income, number {rank} of 50 states. Per person, higher, at number {rank_person}.',
     bar: (a) => part(1000, f(a, 'wa_income').value, 'usd', 'State and local taxes', 'The rest of the income', `The width of this page is **$1,000** of income in Washington. The blue part is what state and local taxes took in the ${f(a, 'wa_income').period.replace('Year', 'year')}: ${f(a, 'wa_income').display}.`),
   },
 
@@ -194,7 +194,7 @@ export const choices: Record<string, Choices> = {
   },
   /* Payouts only. Money going into the fund is a different thing and never shares a chart or a bar with them. */
   'what-lawsuits-cost-the-state': {
-    quick: '{payouts} in 2026, {times} what it paid in 2022. Most of it was for people who say the state failed to protect them as children.',
+    quick: '{payouts} in 2026, {times} 2022. Most went to people who say it failed to protect them as children.',
     bar: (a) => {
       const years = a.charts.payouts.series[0].points, total = years.reduce((n, p) => n + p.value, 0), last = years.at(-1)!;
       return {
@@ -209,7 +209,7 @@ export const choices: Record<string, Choices> = {
   },
   'city-spending-per-resident': {
     key: ['typical'],
-    quick: 'The typical larger city spent {typical} for each resident in 2024. Most that spend far more pay for fire crews, or serve many people who live elsewhere.',
+    quick: 'The typical larger city spent {typical} for each resident in 2024, not counting power, water and garbage.',
     bar: (a) => part(f(a, 'seattle').value, f(a, 'typical').value, 'usd_per_person', 'The typical larger city', 'How much more Seattle spent', `The width of this page is **${f(a, 'seattle').display}**, what Seattle spent for each resident in ${f(a, 'seattle').period}, not counting utilities. What the typical larger city spent is blue.`),
   },
   'school-reserves': {
@@ -238,30 +238,14 @@ const chosen = (slug: string): Partial<Choices> => choices[slug] ?? {};
 /** The word or two an answer opens with, such as "No. ". It goes in front of `quick`. */
 const opening = (a: Answer) => { const [first] = sentences(a.answer); return first.length < 40 && !first.includes('{') ? `${first} ` : ''; };
 
-/* A choice names figures and charts in an answer file. Those files change, so check every name before
-   anything is drawn. A name that is gone would leave a hole in a page without a word. */
-{
-  const wrong: string[] = [], names = (text: string) => [...text.matchAll(/\{([a-z0-9_]+)\}/g)].map((m) => m[1]), say = (list: string[]) => list.map((k) => `{${k}}`).join(', ') || 'no figures';
-  for (const [slug, c] of Object.entries(choices)) {
-    const a = answers().find((x) => x.slug === slug);
-    if (!a) { wrong.push(`There is no answer called ${slug}. Take its entry out of choices.`); continue; }
-    const open = names(a.answer);
-    for (const k of c.key ?? []) if (!open.includes(k)) wrong.push(`${slug}: the blue figure "${k}" is not in the opening of the page, so the short answer would be empty. The opening has ${say(open)}. Name one of those in \`key\`, or leave \`key\` out to use the first.`);
-    const quick = typeof c.quick === 'function' ? c.quick(a) : c.quick ?? '', opens = opening(a).replace(/[.!?] $/, '');
-    if (opens && quick.startsWith(opens)) wrong.push(`${slug}: \`quick\` begins with "${opens}", which the site already puts in front of it. Take it out.`);
-    for (const k of names(quick)) if (!a.figures[k]) wrong.push(`${slug}: \`quick\` uses {${k}}, and the page has no figure by that name.`);
-    for (const id of Object.keys(c.charts ?? {})) if (!a.charts[id]) wrong.push(`${slug}: there is no chart called "${id}". It has ${Object.keys(a.charts).join(', ')}.`);
-  }
-  for (const slug of GROUPS.flatMap((g) => g.slugs)) if (!answers().some((a) => a.slug === slug)) wrong.push(`There is no answer called ${slug}. Take it out of GROUPS.`);
-  if (wrong.length) throw new Error(`site/src/answers.ts no longer matches the answers:\n${wrong.map((w) => `  - ${w}`).join('\n')}`);
-}
-
 export const keys = (a: Answer) => chosen(a.slug).key ?? [a.answer.match(/\{([a-z0-9_]+)\}/)![1]];
 
 /** The whole answer, or just enough of it to stand alone in a list. */
 export const answerParts = (a: Answer, brief = false): Part[] =>
   parts(brief ? shortAnswer(a, keys(a)) : a.answer, a.figures, keys(a), chosen(a.slug).take);
 
+/** Words in heavy type. When everything is heavy, nothing is the answer. */
+const HEAVY = 20;
 /** The answer in a few words, or in its first sentences when nobody has written a shorter one. */
 export const quickParts = (a: Answer): Part[] => {
   const opens = opening(a), own = chosen(a.slug).quick, text = own && opens + (typeof own === 'string' ? own : own(a)), named = text?.match(/\{([a-z0-9_]+)\}/g)?.map((k) => k.slice(1, -1)) ?? [];
@@ -286,7 +270,27 @@ export function drawn(a: Answer, id: string): Chart {
 
 /** Related answers first, then others on the same topic, then the rest, so there are always three. */
 export function related(a: Answer, count = 3): Answer[] {
-  const others = answers().filter((b) => b.slug !== a.slug && !a.related.includes(b.slug));
+  const others = (isNational(a) ? nationalAnswers() : answers()).filter((b) => b.slug !== a.slug && !a.related.includes(b.slug));
   return [...a.related.map(answer), ...others.filter((b) => b.topic === a.topic), ...others.filter((b) => b.related.includes(a.slug)), ...others]
     .filter((b, i, all) => all.findIndex((c) => c.slug === b.slug) === i).slice(0, count);
+}
+
+/* A choice names figures and charts in an answer file. Those files change, so check every name before
+   anything is drawn. A name that is gone would leave a hole in a page without a word. */
+{
+  const wrong: string[] = [], names = (text: string) => [...text.matchAll(/\{([a-z0-9_]+)\}/g)].map((m) => m[1]), say = (list: string[]) => list.map((k) => `{${k}}`).join(', ') || 'no figures';
+  for (const [slug, c] of Object.entries(choices)) {
+    const a = answers().find((x) => x.slug === slug);
+    if (!a) { wrong.push(`There is no answer called ${slug}. Take its entry out of choices.`); continue; }
+    const open = names(a.answer);
+    for (const k of c.key ?? []) if (!open.includes(k)) wrong.push(`${slug}: the blue figure "${k}" is not in the opening of the page, so the short answer would be empty. The opening has ${say(open)}. Name one of those in \`key\`, or leave \`key\` out to use the first.`);
+    const quick = typeof c.quick === 'function' ? c.quick(a) : c.quick ?? '', opens = opening(a).replace(/[.!?] $/, '');
+    if (opens && quick.startsWith(opens)) wrong.push(`${slug}: \`quick\` begins with "${opens}", which the site already puts in front of it. Take it out.`);
+    for (const k of names(quick)) if (!a.figures[k]) wrong.push(`${slug}: \`quick\` uses {${k}}, and the page has no figure by that name.`);
+    const long = plain(quickParts(a)).trim().split(/\s+/).length;
+    if (long > HEAVY) wrong.push(`${slug}: the heavy part of the answer has ${long} words, and the most is ${HEAVY}. Shorten \`quick\`. The rest is told under it.`);
+    for (const id of Object.keys(c.charts ?? {})) if (!a.charts[id]) wrong.push(`${slug}: there is no chart called "${id}". It has ${Object.keys(a.charts).join(', ')}.`);
+  }
+  for (const slug of GROUPS.flatMap((g) => g.slugs)) if (!answers().some((a) => a.slug === slug)) wrong.push(`There is no answer called ${slug}. Take it out of GROUPS.`);
+  if (wrong.length) throw new Error(`site/src/answers.ts no longer matches the answers:\n${wrong.map((w) => `  - ${w}`).join('\n')}`);
 }

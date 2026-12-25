@@ -2,14 +2,19 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from engine import github, national, records, registry, site, source, wanted
+from engine import github, national, opening as words, records, registry, site, source, wanted
+from engine.facts import lower, when
 
 WIDTH = 118
+MONTHS = words.MONTHS
 
 
 @dataclass
@@ -133,24 +138,26 @@ def big(value: float, unit: str = "") -> str:
     return f"{sign}{dollar}{value:,.0f}" if value >= 100 or value == int(value) else f"{sign}{dollar}{value:,.2f}"
 
 
-FIRST = ("about/population", "spending/total", "results/crime", "services/students", "spending/per_student", "about/income",
-         "about/rent", "results/graduation", "taxes/debt")
+FIRST = ("spending/total", "spending/per_student", "services/students", "taxes/debt", "results/graduation", "about/population")
+
+
+NEVER_FIRST = {"results/crime", "about/income", "about/rent"}   # They describe the residents, or depend on who reports.
 
 
 def national_words(place, most: int = 3) -> list[str]:
     """Two or three true sentences from national records."""
-    facts = [f for f in national.facts(place.id) if f.same_as != "about/population" or f.period != place.population_year]
+    facts = [f for f in national.facts(place.id) if f.same_as not in NEVER_FIRST and (f.same_as != "about/population" or f.period != place.population_year)]
     facts = sorted(facts, key=lambda f: (FIRST.index(f.same_as) if f.same_as in FIRST else 99, f.source))
     said, used = [], set()
     for fact in facts:
         if fact.source in used or len(said) == most:
             continue
         used.add(fact.source)
-        year = fact.period.replace("FY", "fiscal year ")
+        year = lower(when(fact.through)) if fact.period.startswith("FY") and fact.through else "in " + fact.period.replace("FY", "fiscal year ")
         value = big(fact.value, fact.unit)
-        text = f"{fact.label}: {value} in {year} ({fact.publisher})."
+        text = f"{fact.label}: {value} {year} ({fact.publisher})."
         if fact.same_as == "about/population":
-            text = f"{fact.value:,.0f} people lived in {place.name} in {year} ({fact.publisher})."
+            text = f"{fact.value:,.0f} people lived in {place.name} {year} ({fact.publisher})."
         if fact.same_as == "spending/total" and place.population:
             text = f"{fact.label}: {value}, about {big(fact.value / place.population, 'usd')} for each person, {year} ({fact.publisher})."
         said.append(text)
@@ -268,7 +275,7 @@ def help_most(place, found, taken=()) -> list[dict]:
     ideas = []
     state = registry.place(place.state)
     missing = [r for r in found if found[r].own != "loaded" and not found[r].inside and not found[r].elsewhere]
-    checked = [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
+    checked = [] if college(place) else [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
     for row in checked[:4 if place.id == place.state else 1]:
         ideas.append({"source": row["source"], "record": row["record"], "url": row["url"], "why": wanted.says(row, place), "file": row["file"], "notes": row["notes"]})
     if state and not checked and place.state not in ("tribes", "us"):
@@ -300,11 +307,70 @@ def about(place) -> str:
     return said
 
 
+BUILT = source.PLACES.parent / "build" / "us.db"
+
+
+def built(place_id) -> list[dict]:
+    """The same facts from a build on this computer, for when civic.sh can't be asked."""
+    if not BUILT.is_file():
+        return []
+    try:
+        with closing(sqlite3.connect(f"file:{BUILT}?mode=ro", uri=True, timeout=0.2)) as db:
+            row = db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id=?", (place_id,)).fetchone()
+    except sqlite3.Error:
+        return []
+    return site.ordered(json.loads(row[0])) if row else []
+
+
+def year_of(through) -> str:
+    """The time a national number is about: "year ending June 2022", "2021", "July 2025", "2023-24"."""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", through):
+        return through
+    year, month, day = map(int, through.split("-"))
+    if day >= 28 and month == 12:
+        return str(year)
+    return ("year ending " if day >= 28 else "") + f"{MONTHS[month - 1]} {year}"
+
+
+def plain(place) -> list[str]:
+    """The opening without comparing: how many people or students and the change, or where the place sits in its county."""
+    def column(folder, measure):
+        s = source.PLACES / "us" / folder
+        return {r["period"]: float(r["value"]) for r in national.rows_for(s, place.id) if r["measure"] == measure and not r["category"]}
+
+    if place.kind in ("city", "town"):
+        held = column("about-population", "population")
+        now, then = held.get("2025"), held.get("2020")
+        if now is not None and then and (then >= 1000 or abs(now - then) >= 50):
+            return [words.lived(place.name, now, then), "(Census Bureau, July 2025)"]
+    if place.kind == "school":
+        held = column("services-schools", "students")
+        first = words.first_count(place.state)
+        now, then = held.get("2025-26"), held.get(first, 0)
+        if now is not None and then >= 100:
+            return [words.enrolled(place.name, now, then, first), "(National Center for Education Statistics, 2025-26)"]
+    county = registry.place(place.counties[0]) if place.counties else None
+    if county and place.kind in ("city", "town", "school", "district"):
+        same = sum(p.kind == place.kind and p.active and bool(p.census_id) and county.id in p.counties for p in registry.places(place.state).values())
+        return [words.one_of(place.name, place.kind, place.state, same if place.census_id else 0, county.name)]
+    return []
+
+
 def opening(place, most: int = 2) -> tuple[list[str], bool]:
-    """The first thing a resident hears: sentences from civic.sh, or our own reading of the national files."""
-    facts = site.facts(place.id)[:most]
-    by = " and ".join(dict.fromkeys(f["by"] for f in facts if f["by"]))
-    return ([*(f["say"] for f in facts), f"({by})"] if by else [f["say"] for f in facts]) if facts else national_words(place, most), bool(facts)
+    """The first thing a resident hears. From civic.sh, from a build on this computer, or worked out here without comparing."""
+    online = site.facts(place.id)
+    facts = online or built(place.id)
+    if not facts:
+        return plain(place) or national_words(place, most), False
+    first = facts[0]
+    if first["id"] != "opening":
+        facts = facts[:most]
+        by = " and ".join(dict.fromkeys(f["by"] for f in facts if f["by"]))
+        return [*(f["say"] for f in facts), *([f"({by})"] if by else [])], bool(online)
+    said = [first["say"], *([first["beside"]] if first["beside"] else []), f"({first['by']}, {year_of(first['through'])})"]
+    if first["unknown"]:
+        said.append(f"What we can't tell you: {first['unknown'][0].lower()}{first['unknown'][1:]}")
+    return said, bool(online)
 
 
 def data(place) -> dict:
@@ -332,19 +398,19 @@ def about_record(place, record) -> str:
     title = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
     lines = [f"{title}  ({place.id})", ""]
     if square is None:
-        lines.append(f"{records.NAMES[record]}: a government like this one doesn't usually have this record. Look at: ./civic show {place.id}")
+        lines.append(f"{records.NAMES[record]}: a place like this one doesn't usually have this record. Look at: ./civic show {place.id}")
         return "\n".join(lines)
     lines.append(f"{records.NAMES[record]}: {square.words(place)}" + (f": {square.link}" if square.own == "link" and square.link else "."))
     pulls = [p for p in github.pulls() or () if p["source"].startswith(f"{place.id}/{record}") and not p["stale"]]
     lines += [f"Being worked on: {p['source']}, by {p['by']}. {p['url']}" for p in pulls[:3]]
     lines += ["", "What it can answer"] + [f"  {q}" for q in records.questions(record, place.name)]
     lines += ["", f"Where to look: {kind.get('where_to_look', '')}", f"What misleads: {kind.get('misleads', '')}"]
-    lines += [f"  In a government like this one: {s['asks'].format(place=place.name)} {s['look']}" for s in records.first(place.kind, does(place)) if s["record"] == record]
+    lines += [f"  In a place like this one: {s['asks'].format(place=place.name)} {s['look']}" for s in records.first(place.kind, does(place)) if s["record"] == record]
     lines += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])]
     nearby_leads = leads(place, [record], 4)
     if nearby_leads:
         lines += ["", "Found by machine, not checked yet"] + [f"  {l['title'][:70]}  {l['url']}" for l in nearby_leads]
-    lines += ["", f"Next: ./civic preview {place.id}" if square.own == "loaded" else f"Next: find the official page and show it to the person. Then: ./civic new {place.id}/{record}"]
+    lines += ["", f"Next: ./civic preview {place.id}" if square.own == "loaded" else f"Next: find the official page. Then: ./civic new {place.id}/{record}"]
     return "\n".join(lines)
 
 
@@ -354,7 +420,7 @@ def text(place) -> str:
     title = place.name if place.id == place.state or not state else f"{place.name}, {state.name}"
     lines = [f"{title}  ({place.id})", d["about"]]
     if not place.active:
-        lines.append("The Census Bureau says this government has ended.")
+        lines.append("The Census Bureau says this place no longer runs itself.")
     lines += ["", *d["opening"], ""] if d["opening"] else [""]
     by_record = {s["record"]: s for s in d["squares"]}
     here = [s for s in d["squares"] if s["words"] != "Not here yet"]
@@ -369,7 +435,7 @@ def text(place) -> str:
         if empty:
             lines.append(f"{question:<18} Not here yet: {', '.join(empty)}")
     if d["nearby"]:
-        lines += ["", "Other governments here, which may hold the record instead"] + _fill_lines(d["nearby"], 5)
+        lines += ["", "Also here, and may hold the record instead"] + _fill_lines(d["nearby"], 5)
     lines.append("")
     if d["working"] is None:
         lines.append(f"Who is working on it isn't known right now. {github.silent()}")

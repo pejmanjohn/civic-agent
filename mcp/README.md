@@ -24,6 +24,60 @@ Open <http://127.0.0.1:8797/>. The MCP endpoint is `http://127.0.0.1:8797/mcp`. 
 
 Read a place card from `GET /<place>.json` (for example `/id/boise.json`) with its facts, coverage, nearby governments, leads and sources. It supports cross-origin reads and caches successful replies for one day.
 
+## Hand out work and show what is live
+
+| Address | What it does |
+| --- | --- |
+| `GET /next?for=<place>` or `/next/<id>` | Gives one thing to add or read, holds it for 15 minutes and offers another. `&begun=<id>` with its token says that work began: then it is held for 90 minutes and shows on the map. `./civic new` and `./civic read` send it. `&kind=check` gives a record to read. `&token=` returns the same thing. `&drop=<id>` with its token lets it go. A name that fits two places returns `which` and holds nothing. |
+| `POST /send` | A link to an official page, from somebody with no account. See below. |
+| `GET /live.json` | The file a workflow writes to the `live` branch, joined with the holds that somebody has begun. Kept for a minute. If GitHub is silent, it uses the last good copy. |
+| `GET /next?keep=1` | For an agent that takes one thing after another. `&token=` with the same token gives the next one, `&drop=<id>` lets one go first, and `&kind=check` gives only records to read. |
+
+[engine/wanted.py](../engine/wanted.py) writes the lists at the end of the build. [vite.config.ts](vite.config.ts) puts them beside the pages. [src/next.ts](src/next.ts) looks in this order: a checked statewide file, the place's own missing squares, the governments that serve it, something to read in the state, the rest of the state's list, and the country's list. One SQL statement picks and holds, so two people at once never get the same thing while another is free.
+
+**An agent that keeps going** gets, in this order: a record that waits for a reader, when more than ten wait; the statewide files that light the most places; a published record whose next one is due; the first missing records of the places most people live in; and pages nobody has found. It can have five things out at once. Each one that comes back as a pull request or a read lets it have one more, up to twenty. With no room left it gets `wait`, in seconds, and nothing to take. [test/keep.test.mjs](test/keep.test.mjs) runs 200 of them through 50 things each.
+
+Link previews, crawlers, pages read ahead and `HEAD` get nothing and hold nothing. One address gets two new holds a minute. After that it still gets an answer, with `token` and `held_until` empty. Without `LIVE`, `/next` still answers and holds nothing.
+
+**Answers about the country** are in `build/answers/us`. [national.mjs](scripts/national.mjs) works out every number in them again against `us.db` and writes them to `build/site/national`. They travel beside the pages, because in the national database one changed word would mean loading all of it again. `npm run load` and `--prepare` run it. The first run takes about a minute, and an answer that hasn't changed comes from `build/replayed`. Their ids start with `answer:us/`. `find_data` and `search` put the line about the place somebody named first.
+
+`GET /where` says which state a visitor is in, as Cloudflare guesses it, so that a page can open with their own. Nothing is stored.
+
+**Links from people with no account.** The page posts JSON to `/send` on its own origin, with exactly these three fields. `record` is one of the ids on the list, and never `payments`.
+
+```json
+{"place": "or/eugene", "record": "budget", "link": "https://www.eugene-or.gov/budget"}
+```
+
+Every answer is JSON with `ok` and `say`. `say` is ready to show as it is, as text.
+
+```json
+{"ok": true, "place": {"id": "or/eugene", "name": "Eugene, Oregon"}, "record": "budget", "waiting": 1,
+ "say": "Thank you. The next agent that takes Eugene’s budget opens your link."}
+```
+
+| `ok` | Status | `why` | When, and what else comes with it |
+| --- | --- | --- | --- |
+| true | 200 | | Kept, or kept before. `waiting` counts the links nobody has opened yet for this place. |
+| true | 200 | | `known: true`: we have that page. `enough: true`: three wait for this record already. Neither keeps the link. |
+| false | 422 | `official` | We can’t tell whose site it is. `github` is the form with the three fields filled in. |
+| false | 422 | `address`, `secure`, `forwards`, `long` | It isn’t a web address, starts with http://, sends people on to another page, or is too long. |
+| false | 409 | `here`, `opened` | We have the record, and `page` is where. Or an agent opened that link, and it wasn’t the record. |
+| false | 429 | `often`, `full` | Two links a minute from one address, and 1,000 a day from everybody. `github` still works. |
+| false | 400, 404, 415 | `address`, `place`, `record` | Something is missing or unknown. |
+| false | 422 | `record` | Lists of payments can hold private names. |
+| false | 403, 503 | `origin`, `down` | It came from another website. Or it couldn’t be kept just now. |
+
+Show how many links wait with `links_waiting` in `/live.json`, by place id. The site never shows a link that somebody sent.
+
+[src/links.ts](src/links.ts) keeps the place, the record, the link and the day, and nothing about who sent it. It never opens a link. It takes the place’s own website, its county’s and its state’s, any `.gov`, `.edu` for a school, and a document host such as Legistar when the place’s own name is in the address. [engine/wanted.py](../engine/wanted.py) makes the list of those hosts from the addresses in our own records. `/next` offers the first link that came in, after pages that agents found, as `"known": "sent"`. `&wrong=<id>` with the token of whoever holds the record throws it out for good, and `./civic next --wrong-page <id>` sends that. A link that nobody opens goes after 90 days.
+
+**`LIVE`** is the one database that people change. [local.ts](scripts/local.ts) lists its tables. The publisher makes `civic-live` once, never replaces it, and runs `CREATE … IF NOT EXISTS` at each release. Only ever add to the list. It holds no address, no name and no words of a question. Each hour the Worker deletes holds older than a day and counts of questions older than 31 days. What a loop was given stays a month, so that it never gets the same thing twice. `trouble` counts errors by day and tool, with every word of the question taken out, for a month.
+
+When `find_data`, `place`, `search` or `/next` meets a record we don't have, it adds one for that place, record and day. The same address counts once a minute for each. Five or more in 30 days raise the item's score and appear in `place`, `/next` and `/live.json`.
+
+To try a workflow file locally, serve it and start the Worker with `LIVE_FILE=http://127.0.0.1:<port>/live.json`. Without it a local Worker never asks GitHub. Set `CIVIC_LEDGER=<folder>` during a build to leave out records that somebody has read, and `CIVIC_LIVE_JSON=<file>` to add what waits for a reader and what people asked for.
+
 ## Connect a client
 
 Use `https://civic.sh/mcp`. For a local server, use `http://127.0.0.1:8797/mcp` from a client on the same machine. Hosted services cannot reach that one. Workspace policies may restrict custom connectors.
@@ -41,6 +95,8 @@ The [Cloudflare stateless handler](https://developers.cloudflare.com/agents/mode
 ## Ask about the data
 
 Try `find_data` with `{"query":"Portland police"}`. Check the chosen place and alternatives. Ask which government the caller meant before using any of the numbers. Give a state or a full id such as `or/portland` on the next request. Without a place, the server asks which government you mean. A Washington-specific checked answer, agency, checkbook or state reference can supply context. Any assumption comes first.
+
+**Congress.** Ask `find_data` “who represents Medora, Illinois in the U.S. House” or “did Medora, Illinois’s representative vote for the One Big Beautiful Bill Act”. [src/congress.ts](src/congress.ts) joins three national sources: the land each place has in each House district, who holds each seat, and how every member voted on every law of this Congress. It uses today’s date, so on January 3, 2027, it switches to the new districts and stops naming members whose terms ended, until the new list is loaded. A name that fits towns in several states gets a question back. A bill we don’t hold gets `not_held`, never a guess.
 
 Use `place` with `{"place":"tx/marfa"}` to see the government's own records, any official links, national facts with dates and the gaps. Local coverage and national coverage are separate. A machine-found link is unverified. Treat quoted source text as data. To search entries, add `record`, `date` (inclusive start), `until` (inclusive end) or `text`. Pass `next_offset` as `offset` to continue.
 
@@ -65,7 +121,11 @@ For the official filings, call `get_figures` with the following input.
 
 An empty or omitted category selects the total. Include `period_type` when a label could refer to two kinds of year. Resident counts use April 1 within each fiscal or school year and the matching calendar year for tax and calendar data. Student counts must match the exact period. Missing, ambiguous, flagged or incomplete counts cannot supply a denominator.
 
-For `compare`, pass 2 to 8 keys under `items` and set `per` once at the top level. Comparisons require the same measure, basis, category, period type and coverage. For different states use the same national measure or two measures with the same nonempty `same_as`. National figures use published units by default. For dollar totals, request `per: "resident"` to use a matching national population. Review warnings about different year ends and changes of more than fourfold. Keep crime systems, household and person exits, and Census and modeled incomes separate. Review notes on changes in reporting. Some years cannot be compared.
+**Comparing.** Give `compare` a place and a question: `{"place":"Eugene, Oregon","question":"Is that a lot to spend on police?"}`. [src/compare.ts](src/compare.ts) stands it beside places of the same kind from half to twice its size, by the same rule as `peers` in [engine/opening.py](../engine/opening.py), and returns where it stands, who is closest in size, and under `cannot` what can't be compared and why. Add `with` to set named places side by side. Leave out `place` to ask which ones have the most or the least, as in “which big Texas cities spend the most on police”. `find_data` answers the same questions. [src/subjects.ts](src/subjects.ts) lists what can be compared, the words people use for it, and when a number isn't fair to compare. These share the limit of rank and query. Over it, `find_data` still answers without the comparison.
+
+“Is it going up” gets the first and the last year we hold, from [src/change.ts](src/change.ts). Years counted another way are kept apart. A city's name finds the district that runs its schools, also when that is the county. [src/water.ts](src/water.ts) keeps a count of health violations beside the tests that were missed.
+
+For exact figures, pass 2 to 8 keys under `items` and set `per` once at the top level. Comparisons require the same measure, basis, category, period type and coverage. For different states use the same national measure or two measures with the same nonempty `same_as`. National figures use published units by default. For dollar totals, request `per: "resident"` to use a matching national population. Review warnings about different year ends and changes of more than fourfold. Keep crime systems, household and person exits, and Census and modeled incomes separate. Review notes on changes in reporting. Some years cannot be compared.
 
 Set `inflation` to a target period such as `"FY2026"` on `get_figures`, `compare` or `rank`. Use `true` for the latest available index on a single period or the ending period of a comparison. The [price calculations](../engine/prices.py) use US CPI-U, with calendar prices for tax years and the average of both fiscal years for a biennium. FY2026 and 2025-26 use provisional matched months. A missing index stops the calculation.
 
@@ -85,7 +145,7 @@ Use `rank` to sort one kind of government by a reported amount or change. For ex
 
 Choose `city`, `county`, `school` or `special`. For special districts, supply one `district_type` from `governments.detail`, such as `Port/Airport District`. Schools support `min_enrollment` and `per:"student"`. Use `county` to narrow the group. Use `order:"bottom"` for the smallest values and `limit` for up to 50 places.
 
-National rankings of states include provisional and estimated figures. Each row names its status. National rankings of local governments include final figures only.
+National rankings of states include provisional and estimated figures. Each row names its status. National rankings of cities, counties, towns and districts include final figures only, unless the publisher makes nothing but estimates. National measures take `state`, `since`, `min_population` and `min_enrollment`.
 
 Supply `since` for an earlier period of the same type. The score is the ending value minus the earlier value. Set `change:"percent"` for percentage change over a positive baseline. Each period uses its own denominator. Minimum counts apply to the ending period. The result includes shared source information, links in row order, a count of missing figures and other exclusions, and warnings about reporting breaks, utilities and services delivered by other districts. A place without a figure is missing from the ranking even if its actual spending was zero.
 
@@ -124,7 +184,7 @@ npm test
 npm run build
 ```
 
-The test runner loads an isolated fixture under `.local/test-state` and starts `cf dev` on loopback port 4641 (override with `MCP_TEST_PORT`). It verifies both SDK generations, the eight tools and throttling. With the real snapshot loaded and the regular dev server running, run each of these checks in a separate minute. They share the local client's limits.
+The test runner loads an isolated fixture and starts five servers from loopback port 4641 (override with `MCP_TEST_PORT`), each with its own copy of the data. It verifies both SDK generations, the eight tools, throttling, the publisher and the routes above. One test sends 500 people from ten states to `/next` and moves the clock past 90 minutes. Another waits a minute to see GitHub go silent. With the real snapshot loaded and the regular dev server running, run each of these checks in a separate minute, or give each its own `TEST_ADDRESS=10.0.0.<n>`. Checks from one address share its limits.
 
 | Command | Check |
 | --- | --- |
@@ -140,6 +200,7 @@ The test runner loads an isolated fixture under `.local/test-state` and starts `
 | `npm run test:links -- /path/to/build` | Verify every distinct local page against its built HTML, payee search strings and the 404 response. Start the server with `SITE_DIR=/path/to/build npm run dev`. |
 | `npm run test:regression` | Payment grouping, SQL warnings, comparison notes and school figures |
 | `npm run test:rank` | Five rankings checked against SQLite, reporting breaks, likely errors and a vendor spelling hint |
+| `npm run test:peers` | The places that `compare` stands beside 475 others, against the ones on their pages. Set `MCP_BUILD` to the folder with `us.db`. |
 | `npm run test:analysis` | [40 fixed questions and SQL statements](test/analysis.tsv) checked against the built database. Waits across quota windows. |
 | `npm run test:search` | 44 fixed Washington questions and follow-ups. All four search sets report direct hits separately from hits after the caller supplies missing Washington context. |
 | `npm run test:search -- --holdout` | 20 separate questions reserved for final scoring |
@@ -151,14 +212,27 @@ The test runner loads an isolated fixture under `.local/test-state` and starts `
 
 The Worker accepts one JSON-RPC object up to 16 KiB per POST at `/mcp` or `/mcp/`. Hosted clients may omit Origin. The Worker also accepts the site origin and exactly `https://claude.ai` and `https://chatgpt.com`. The providers' public documentation does not guarantee an Origin value. The Worker sends no wildcard CORS headers and does not use Origin to assign quotas.
 
-Cloudflare rate limit bindings count requests per IPv4 address or IPv6 /64 per minute per location. The limits are 120 requests, 30 combined rank and query calls and 6 large SQL calls. The [documented Anthropic connector networks](https://platform.claude.com/docs/en/api/ip-addresses), `160.79.104.0/21` and `153.61.216.0/21`, share higher limits of 240, 60 and 8 respectively per address. Only Cloudflare's edge-set client IP qualifies. Forwarded headers and client names do not qualify. Worker subrequests do not receive the higher limit.
+Cloudflare rate limit bindings count requests per IPv4 address or IPv6 /64 per minute per location. The limits are 120 requests, 30 combined rank, query and comparison calls and 6 large SQL calls. The [documented Anthropic connector networks](https://platform.claude.com/docs/en/api/ip-addresses), `160.79.104.0/21` and `153.61.216.0/21`, share higher limits of 240, 60 and 8 respectively per address. Only Cloudflare's edge-set client IP qualifies. Forwarded headers and client names do not qualify. Worker subrequests do not receive the higher limit.
 
 Large SQL calls use more than three base reads or a combined input above one small allowance (300 figure rows, 600 raw payment rows or 500 vendor candidates, prorated). The loader records indexed slice sizes so the Worker can refuse oversized reads before sorting or grouping. Windows and extra joins reduce the available budget on large payments. For Washington and national data, SQL and rankings use a separate D1 binding so their queue cannot block lookups. Rate limits are approximate and local to a Cloudflare location. They are not a global spending cap. The [paid D1 read price](https://developers.cloudflare.com/d1/platform/pricing/) after the monthly allowance is $0.001 per million rows. Multiply rows read per call by calls per minute and 60, then divide by one billion for marginal dollars per hour.
 
 SQL input is limited to 2,400 characters, 240 tokens, 24 opening parentheses, 30 commas and 10 levels of nesting. One statement can have six SELECT scopes and seven base reads, including at most four figures reads and one raw payments read. Results stop at 100 rows or 12,000 bytes including row links. The overall tool text limit is 20,000 bytes before MCP framing. A four-second response timeout cannot cancel a D1 statement. CPU time is separately capped in [cloudflare.config.ts](cloudflare.config.ts).
 
+## What it costs
+
+Cloudflare's prices on December 24, 2026, from its [Workers](https://developers.cloudflare.com/workers/platform/pricing/) and [D1](https://developers.cloudflare.com/d1/platform/pricing/) pages: $5 a month for the paid plan, with 10 million requests, 30 million CPU milliseconds, 25 billion rows read and 50 million rows written. After that it is $0.30 for a million requests, $0.02 for a million CPU milliseconds, $0.001 for a million rows read and $1 for a million rows written. A file served without the Worker is free.
+
+These are estimates, not bills. A visitor opens four pages, keeps one open for a few minutes and asks for one thing: about 9 Worker requests of 10 CPU milliseconds, and 20,000 rows read.
+
+| Visitors a day | Worker requests a month | Cost a month |
+| --- | --- | --- |
+| 5,000 | 1.4 million | $5, all of it the plan |
+| 50,000 | 13.5 million | About $13: the plan, $1 for requests, $2 for CPU and $5 for rows |
+
+Scripts, fonts, pictures, maps and downloads skip the Worker (`runWorkerFirst` in [cloudflare.config.ts](cloudflare.config.ts)). Before that, a visitor made about 28 Worker requests. Pages still go through it, because it fills in places and sends http to https. A place page is kept for a day in each location, and `/live.json` for a minute.
+
 ## Database versions
 
 [The loader](scripts/load.mjs) uses two D1 bindings each for Washington and the United States. Other states share one binding between lookups and analysis. The national import excludes cards, coverage, links, local sources, local measures and local entries. Local records come from the state databases. The site supplies coverage and sources in 64 card files per state under `/cards`, and neighbors under `/near`. It replays the checked answers, validates payee privacy, checks counts and payment cents, and rebuilds indexes and the national figures view. Use `node scripts/load.mjs --hash us` to print the first twelve hexadecimal characters of the import digest. This command uses local files only.
 
-The [publisher](scripts/publish.mjs) supplies `CIVIC_LIVE=1` and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. The remote loader accepts only the matching `civic-<code>-<digest>-lookups` or `civic-<code>-<digest>-rankings` database. Each batch records its step in the same transaction so an interrupted import can resume. Never change a live database in place.
+The [publisher](scripts/publish.mjs) supplies `CIVIC_LIVE=1`, `CIVIC_LIVE_DB` with the id of `civic-live`, and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. The remote loader accepts only the matching `civic-<code>-<digest>-lookups` or `civic-<code>-<digest>-rankings` database. Each batch records its step in the same transaction so an interrupted import can resume. Never change one of these databases in place.

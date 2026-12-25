@@ -3,6 +3,8 @@
   "tab": "decisions",
   "order": 4,
   "name": "Elections",
+  "line": "Results, ballot measures, turnout, campaign money and lobbyists.",
+  "ask": "election results",
   "question": "What did voters decide?",
   "opens": [
     "Which measures passed in {place}?",

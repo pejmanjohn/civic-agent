@@ -3,7 +3,7 @@
    column starts at zero, and that words on a chart are both on it, or in its list, and never too tall.
    node scripts/check-scale.mjs */
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { withTotals } from '../src/charts/bars.ts';
 import { chartHtml, chartTable } from '../src/charts/index.ts';
 
@@ -23,12 +23,19 @@ function hold(name, sizes, values, whole) {
   });
 }
 
-for (const file of readdirSync(`${root}/answers`)) {
-  const a = read(`answers/${file}`);
+const pages = ['answers', 'answers/us'].flatMap((folder) => (existsSync(`${root}/${folder}`) ? readdirSync(`${root}/${folder}`).filter((f) => f.endsWith('.json')).map((f) => `${folder}/${f}`) : [])).filter((f) => !/^answers\/us(-sources)?\.json$/.test(f));
+for (const file of pages) {
+  const a = read(file);
   for (const [id, raw] of Object.entries(a.charts)) {
-    if (raw.kind === 'map') continue;
+    if (raw.kind === 'map' || raw.kind === 'dotmap') continue;
     const chart = { ...raw, callouts: raw.callouts?.map((c) => ({ ...c, text: c.text.replace(/\{([a-z0-9_]+)\}/g, (_, k) => a.figures[k].display) })) }, html = chartHtml(chart), name = `${a.slug} ${id}`, points = chart.series[0].points, values = points.map((p) => p.value);
     if (chart.kind === 'bars') hold(name, numbers(html, /--w:([\d.]+)/g), withTotals(points).map((r) => r.point.value), 1);
+    if (chart.kind === 'tally') { const [a, b] = [...html.matchAll(/<svg class="field-of"[\s\S]*?<\/svg>/g)].map(([svg]) => (svg.match(/M/g) ?? []).length); hold(name, [a, b], chart.series.map((s) => s.points.reduce((n, p) => n + p.value, 0)), 1); }
+    if (chart.kind === 'strands') {
+      /* These don't start at zero, so hold every line to the numbers on the scale. */
+      const lines = [...html.matchAll(/class="gl" style="bottom:([\d.]+)%"><em>([\d.]+)</g)].map(([, at, v]) => [Number(v), Number(at)]), [[v0, y0], [v1, y1]] = [lines[0], lines.at(-1)], drawn = [...html.matchAll(/class="d [^"]*" data-m="\d+"[^>]*top:([\d.]+)%/g)].map((m) => v0 + ((100 - Number(m[1]) - y0) * (v1 - v0)) / (y1 - y0));
+      hold(name, drawn, chart.series.map((s) => s.points.at(-1).value).sort((x, y) => y - x), 1);
+    }
     if (chart.kind === 'shares') hold(name, numbers(html, /<i class="[^"]*" data-m="\d+" style="left:[\d.]+%;width:([\d.]+)%/g), values, 100);
     if (chart.kind === 'columns') {
       hold(name, numbers(html, /<i style="bottom:[\d.]+%;height:([\d.]+)%"/g), values, 100);

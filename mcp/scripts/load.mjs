@@ -6,7 +6,8 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { Miniflare } from "miniflare";
-import { databases, localPair, state } from "./local.ts";
+import { databases, liveId, liveTables, localPair, state } from "./local.ts";
+import { answerParts } from "./answers.mjs";
 import { indexNames } from "./names.mjs";
 
 const mode = process.argv[2];
@@ -20,6 +21,8 @@ if (!mode || (fixture && !target)) {
     execFileSync(process.execPath, ["scripts/load.mjs", fixture ? "--fixture" : "--local", name], {
       stdio: "inherit",
     });
+  if (!fixture && existsSync((process.env.MCP_BUILD ?? "../build") + "/answers/us"))
+    execFileSync(process.execPath, ["scripts/national.mjs"], { stdio: "inherit" });
   process.exit(0);
 }
 const { lookups: localId, queries: sqlId } = localPair(code);
@@ -142,56 +145,9 @@ function literal(value) {
   return "'" + value.replaceAll("'", "''") + "'";
 }
 
-// Bytes a part takes in a reply, which holds it as text inside JSON. The server refuses replies over 20,000.
-const replyLimit = 19000;
-const replyBytes = (part) => Buffer.byteLength(JSON.stringify(JSON.stringify(part)));
-
-// A list too long for one reply is split into several, in order.
-function split(list) {
-  const pieces = [[]];
-  for (const item of list) {
-    if (pieces.at(-1).length && replyBytes([...pieces.at(-1), item]) > replyLimit) pieces.push([]);
-    pieces.at(-1).push(item);
-  }
-  return pieces;
-}
-
-function answerInsert(page) {
-  const { slug, inputs } = page.summary;
-  const parts = { body: null, outside: null, notes: null };
-  const moveOut = (name) => {
-    parts[name] = split(page[name]);
-    delete page[name];
-    page[name + "_ids"] = parts[name].map((_, i) => `answer:${slug}:${name}:${i + 1}`);
-  };
-  if (replyBytes(page) > replyLimit) {
-    moveOut("body");
-    page.input_key =
-      "Expand each periods array in order. Figure inputs are zero-based positions in that expanded list.";
-    const positions = new Map(inputs.map((key, i) => [JSON.stringify(key), i]));
-    const compact = [];
-    for (const key of inputs) {
-      const last = compact.at(-1);
-      if (!key.measure_id) compact.push(key);
-      else if (last?.measure_id === key.measure_id && last.period_type === key.period_type)
-        last.periods.push(key.period);
-      else compact.push({ measure_id: key.measure_id, period_type: key.period_type, periods: [key.period] });
-    }
-    page.summary.inputs = compact;
-    for (const [name, f] of Object.entries(page.figures)) {
-      const refs = f.inputs.map((key) => positions.get(JSON.stringify(key)));
-      if (refs.includes(undefined)) throw new Error("Missing input for " + slug);
-      page.figures[name] = {
-        value: f.value,
-        source_id: f.source_id,
-        inputs: refs,
-        calculation: f.calculation,
-      };
-    }
-  }
-  for (const name of ["outside", "notes"]) if (replyBytes(page) > replyLimit) moveOut(name);
-  for (const reply of [page, ...Object.values(parts).flatMap((pieces) => pieces ?? [])])
-    if (replyBytes(reply) > replyLimit) throw new Error(`A part of ${slug} is too long for one reply.`);
+function answerInsert(answer) {
+  const { page, parts } = answerParts(answer);
+  const { slug } = page.summary;
   const columns = Object.values(parts).map((p) => (p ? literal(JSON.stringify(p)) : "NULL"));
   const sql = `INSERT INTO answers VALUES (${literal(slug)},${literal(JSON.stringify(page.summary))},${literal(JSON.stringify(page))},${columns.join(",")})`;
   if (Buffer.byteLength(sql) > 80000) throw new Error("Answer exceeds the import limit: " + slug);
@@ -212,7 +168,7 @@ function* copy(from, tables) {
       if (national) {
         if (table === "sources") row.pk = sourceKeys.get(row.pk);
         if (table === "measures") row.pk = measureKeys.get(row.pk);
-        if (table === "measures" || table === "entries") row.source = sourceKeys.get(row.source);
+        if (["measures", "entries", "votes"].includes(table)) row.source = sourceKeys.get(row.source);
         if (table === "observations" || table === "notes") row.measure = measureKeys.get(row.measure);
       }
       const tuple = "(" + Object.values(row).map(literal).join(",") + ")";
@@ -249,6 +205,8 @@ function* statements(local) {
     yield* copy(names, indexes);
     yield db.prepare("SELECT sql FROM sqlite_schema WHERE type='view' AND name='figures'").get().sql;
     yield "CREATE INDEX period_label ON periods(period,period_type)";
+    // Finds places of one kind and about one size.
+    yield "CREATE INDEX by_size ON places(kind,active,population)";
     return;
   }
   yield "CREATE TABLE measure_links(id TEXT PRIMARY KEY,same_as TEXT NOT NULL) WITHOUT ROWID";
@@ -373,7 +331,13 @@ async function verify(value) {
   for (const [table, count] of Object.entries(counts))
     await same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
   if (national) {
-    await same("SELECT count(*) n FROM figures", counts.observations, "National figures view is incomplete.");
+    // Joining every national figure in one query can run past D1's time limit, so count the places in slices.
+    const last = db.prepare("SELECT max(place) n FROM observations").get().n,
+      size = Math.ceil((last + 1) / 24);
+    let seen = 0;
+    for (let from = 0; from <= last; from += size)
+      seen += await value(`SELECT count(*) n FROM figures WHERE place>=${from} AND place<${from + size}`);
+    if (seen !== counts.observations) throw new Error("National figures view is incomplete.");
     return;
   }
   await same("SELECT count(*) n FROM payments", counts.payment_rows, "Payments view is incomplete.");
@@ -408,12 +372,18 @@ async function localLoad() {
             mainModule: "load.js",
             modules: { "load.js": { type: "esm", contents: "export default {}" } },
           },
-          env: { DB: { type: "d1", id: localId }, ANALYTICS: { type: "d1", id: sqlId } },
+          env: {
+            DB: { type: "d1", id: localId },
+            ANALYTICS: { type: "d1", id: sqlId },
+            LIVE: { type: "d1", id: liveId },
+          },
         },
       },
     ],
   });
   try {
+    const live = await mf.getD1Database("LIVE");
+    await live.batch(liveTables.map((sql) => live.prepare(sql)));
     const databases = await Promise.all(
       (localId === sqlId ? ["DB"] : ["DB", "ANALYTICS"]).map((name) => mf.getD1Database(name)),
     );

@@ -3,7 +3,8 @@
 import type { Chart, Point, Series } from '../charts/types.ts';
 import { sentences } from './format.ts';
 
-export type PlaceKind = 'city' | 'county' | 'school';
+/** The last three are only in answers about the country. */
+export type PlaceKind = 'city' | 'county' | 'school' | 'town' | 'district' | 'state';
 
 export interface PlaceRow {
   /** The part of its page address after the last slash: "spokane", "king-county", "seattle". */
@@ -23,6 +24,8 @@ export interface PlaceRow {
   x?: number;
   /** Lines and columns: one value for each of the chart's periods. Null where there is no figure. */
   values?: (number | null)[];
+  /** Latitude and longitude, for a page with a map of dots. */
+  at?: [number, number];
   /** Bars: this place and the ones to compare it with. */
   bars?: Point[];
 }
@@ -45,6 +48,13 @@ export interface PlaceBlock {
     series_name?: string;
   };
   rows: PlaceRow[];
+  /** Answers about the country only: what is true of each state, and the first address in each of its files.
+      Then `rows` has the starting place and the rest are in /data/your-place/<id>/<state>-<number>.json. */
+  states?: Record<string, { name: string; say: string }>;
+  held?: Record<string, string[]>;
+  kinds?: PlaceKind[];
+  /** The ids of a kind that has only a few places, such as cities that run their own schools. */
+  few?: Partial<Record<PlaceKind, string[]>>;
 }
 
 /** "Grays Harbor" and "King, Pierce" become the address of the first county's page. */

@@ -1,0 +1,37 @@
+name: Keep everything up to date
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_run:
+    workflows: [Check a contribution, Run what a change brings, Read a record by lot, Publish]
+    types: [requested, completed]
+  workflow_dispatch:
+
+permissions: {}
+
+# The only job that answers, labels and writes live.json, so nothing it knows can be out of date and nobody races it. One runs and one waits.
+# The one that waits takes in everything that came before it, however much that is.
+concurrency:
+  group: keep
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    name: Collect, decide and answer
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I .github/ci/keep.py
+        env:
+          CIVIC_OFFLINE: "1"
+          GH_TOKEN: ${{ github.token }}

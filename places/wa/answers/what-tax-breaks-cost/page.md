@@ -187,7 +187,7 @@ The governor wants to end the rest on July 1, 2027. That is the part for buildin
 ^ The state estimated that about 70% of the savings came from replacing old computers. The $25 million also counts state tax only.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

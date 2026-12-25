@@ -3,6 +3,8 @@
   "tab": "decisions",
   "order": 2,
   "name": "Meetings",
+  "line": "When they meet, the agenda, and how to speak.",
+  "ask": "meetings",
   "question": "When can I speak before a decision?",
   "opens": [
     "What is on the next agenda in {place}?",

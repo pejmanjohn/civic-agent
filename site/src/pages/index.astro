@@ -1,73 +1,29 @@
 ---
-/* The country at night. The map leads, then what a light is for, then your own place. */
+/* The home page. The first screen, the reader's own state, two lines to paste, how a record gets here, the comparisons,
+   who added what, a finished example and the address for an AI. The lines come early, because nobody in a test of ten
+   scrolled as far as they were before. The words began in strategy/home-story.md. */
 import { mcpUrl } from '../../site.config.ts';
-import { grouped, quickParts } from '../answers.ts';
-import Masthead from '../components/Masthead.astro';
-import Prompt from '../components/country/Prompt.astro';
+import Compare from '../components/home/Compare.astro';
+import Finished from '../components/home/Finished.astro';
+import First from '../components/home/First.astro';
+import Help from '../components/home/Help.astro';
+import Story from '../components/home/Story.astro';
+import Top from '../components/home/Top.astro';
+import Who from '../components/home/Who.astro';
+import YourState from '../components/home/YourState.astro';
 import QA from '../components/QA.astro';
-import Usa from '../components/country/Usa.astro';
-import { states } from '../country/db.ts';
-import { litHeadline } from '../country/lit.ts';
-import { mark } from '../country/slots.ts';
-import { AGENT, num } from '../country/words.ts';
-import { answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
-
-const all = states(), total = all.reduce((n, s) => n + s.all, 0), some = all.filter((s) => s.lit).toSorted((a, b) => b.card.lit - a.card.lit || b.lit - a.lit), most = all.toSorted((a, b) => b.all - a.all)[0];
-const lead = answer('why-washington-has-a-deficit'), more = ['is-crime-going-up', 'taxes-and-paychecks', 'homelessness-spending', 'who-raised-my-property-tax'].map(answer), written = grouped().reduce((n, g) => n + g.answers.length, 0);
-const headline = litHeadline(all);
 ---
-<Page bare path="/" description={`Every government in the United States is a light on this map. ${headline} See what yours decided, what it cost and what came of it, from the official record.`} image="/share/home.png" imageAlt={`A map of the United States at night, with a point for each of ${num(total)} governments. ${headline}`} fix={false}>
-  <div class="night sky">
-    <Masthead path="/" />
-    <main id="main" tabindex="-1">
-      <div class="wrap sky-top">
-        <h1 class="qa"><span class="q">Every light is a government.</span> <span class="a">{headline}</span></h1>
-        <div class="pitch">
-          <p class="dek">Ask what your government is doing and get a straight answer from the official record. People and their AI agents are building this, one place at a time. Every number is checked against the official document, and a person reads each change before it goes in.</p>
-          <p class="links"><a class="btn" href={`/${some[0].id}`}>See {some[0].name}</a><a class="more" href="/build">Light up your place</a></p>
-        </div>
-      </div>
-      <Usa />
-      <div class="wrap mapkey">
-        <p><i class="k-on"></i><b>On.</b> At least one of its records is here.</p>
-        <p><i class="k-off"></i><b>Off.</b> We know it exists. Its records are waiting.</p>
-        <p class="last">This is a map of who governs, not of where people live. It has {num(total)} states, counties, cities, towns, school districts and special districts. {most.name} has the most, {num(most.all)}.</p>
-      </div>
-    </main>
-  </div>
-
-  <section class="wrap cut lead-q" aria-labelledby="lead-q">
-    <p class="from">What you can ask where the lights are on. These are about Washington State.</p>
-    <div>
-      <QA id="lead-q" size="l" stack question={lead.question} answer={quickParts(lead)} href={`/wa/answers/${lead.slug}`} />
-      <p class="dek">This is what a light is for. Somebody asked a plain question. An agent read the state’s own records, and the numbers were checked against the totals the state prints. Every answer links to where it came from.</p>
-      <p class="links"><a class="btn" href="/wa/answers">See all {written} answers</a></p>
-    </div>
-    <ul class="rows">{more.map((a) => <li><QA as="p" size="s" stack question={a.question} answer={quickParts(a)} href={`/wa/answers/${a.slug}`} /></li>)}</ul>
-  </section>
-
-  <section class="field" id="yours" aria-labelledby="yours-q">
-    <div class="wrap yours">
-      <div>
-        <QA id="yours-q" size="l" question="Are the lights on where you live?" answer="Every place has a page. Find yours." />
-        <div class="combo find big-find"><label class="sr" for="your-place">Your city, town, county or school district</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Your city, town, county or school district</span></div>
-        <p class="note">Nothing there yet? You’ll see what national records say, what is missing, and how to be the first to add it.</p>
-      </div>
-      <div>
-        <h3 class="qa m"><span class="q">Want to turn one on?</span> <span class="a">Give this to your AI agent.</span></h3>
-        <Prompt place="______" />
-        <p class="note">{AGENT} You don’t need to know how to code. <a href="/build">How it works</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap cut" aria-labelledby="all">
-    <QA id="all" size="l" question="Where are the lights on?" answer={some.length === 1 ? 'In one state so far.' : `In ${some.length} states so far.`} />
-    <p class="dek">Every government has twelve squares, one for each kind of public record. The small marks show which ones the state government itself has here. The number is how many governments are in the state, and how many are on.</p>
-    <ul class="roll">{all.map((s) => <li class={s.lit ? 'on' : undefined}><a href={`/${s.id}`}><Fragment set:html={mark(s.card)} /><b>{s.name}</b><span class="n2">{s.lit ? `${num(s.lit)} of ${num(s.all)} on` : num(s.all)}</span></a></li>)}</ul>
-    <p class="note" style="margin-top:22px">From the Census Bureau’s list, with state records for a few it leaves out. A point sits at its town. A special district has no address on that list, so its point sits somewhere in its county. The 575 federally recognized tribes are on the map too, and <a href="/tribes">have a list of their own</a>.</p>
-  </section>
+<Page bare path="/" description="Ask anything about your city, county, schools or state. The answer comes from their own official records, with the page it is on." image="/share/home.png" imageAlt="A map of the United States at night, with a point for each state, county, city, town, school district and special district." fix={false}>
+  <Top />
+  <main id="main" tabindex="-1">
+  <First />
+  <YourState />
+  <Help />
+  <Story />
+  <Compare />
+  <Who />
+  <Finished />
 
   <section class="slab" id="ask"><div class="wrap slab-in">
     <div>
@@ -78,17 +34,6 @@ const headline = litHeadline(all);
     </div>
     <div class="try" style="margin-top:0"><p><b>Then ask something like this</b></p><ul>{['What did Spokane spend on police last year, after inflation?', 'What is known about my town, and what is missing?', 'Which school districts with at least 5,000 students spend the most per student?'].map((q) => <li><span>{q}</span><button type="button" data-copy={q} aria-label={`Copy the question: ${q}`}><span data-words>Copy</span></button></li>)}</ul></div>
   </div></section>
+  </main>
 </Page>
-<script>import '../scripts/find-place.ts';</script>
-<style>
-  .lead-q { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px var(--col); }
-  .from { grid-column: 1 / -1; font-weight: 700; } .lead-q .dek { margin-top: 22px; }
-  .lead-q .rows { border-left: 1px solid var(--line); padding-left: var(--col); border-bottom: 0; }
-  .lead-q .rows li { padding-block: 16px; } .lead-q .rows li:first-child { border-top: 5px solid var(--ink); }
-  .yours { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 40px var(--col); align-items: start; }
-  .big-find { margin-top: 24px; max-width: 560px; } .big-find input { height: 58px; font-size: 19px; } .big-find .hint { font-size: 18px; }
-  .yours .note { margin-top: 12px; } .yours :global(.handoff) { margin-top: 18px; }
-  .cut .dek { margin-top: 14px; }
-  @media (max-width: 960px) { .lead-q, .yours { grid-template-columns: minmax(0, 1fr); } .lead-q .rows { border-left: 0; padding-left: 0; } }
-  @media (max-width: 420px) { .big-find .hint { font-size: 15px; } }
-</style>
+<script>import '../scripts/home/first.ts';</script>

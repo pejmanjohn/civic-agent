@@ -17,7 +17,7 @@ os.environ["CIVIC_OFFLINE"] = "1"
 for name in [n for n in os.environ if n.startswith("GIT_")]:
     del os.environ[name]
 
-from engine import check, documents, download, online, source
+from engine import check, documents, download, online, show, source
 
 PDF = "https://www.cityofboise.org/media/21519/fy-2027-adopted-budget.pdf"
 HEAD = "         expenditures by           FY 2024         FY 2025         FY 2026          FY 2027"
@@ -32,7 +32,8 @@ PAGE = "\n".join(["GENERAL FUND BUDGET SUMMARY", "Year ending September 30, 2027
 META = {
     "title": "Boise's adopted budget", "publisher": "City of Boise", "url": "https://www.cityofboise.org/budget",
     "records": ["budget"], "covers": "What the council approved for three departments, 2026 and 2027.",
-    "leaves_out": "The other departments. What was really spent.", "updates": "every summer", "next": "2027-08-31",
+    "leaves_out": "The other departments. What was really spent.",
+    "headline": {"asks": "What does Boise's general fund pay most for?", "answers": "Police. They get $105 million in 2027."}, "updates": "every summer", "next": "2027-08-31",
     "retrieved": "2026-12-24", "license": "public record", "year_ends": "09-30",
     "measures": {"approved": {"record": "budget", "label": "Approved spending", "unit": "usd", "basis": "enacted_budget",
                               "definition": "The general fund."}},
@@ -114,6 +115,7 @@ class Case(unittest.TestCase):
         self.places.mkdir()
         for target, value in ((source, {"PLACES": self.places, "CACHE": self.home / "cache"}),
                               (check, {"OLDER": self.home / "older.txt"}),
+                              (show, {"BUILT": self.home / "us.db"}),
                               (download, {"fetch": self._fetch})):
             patch = mock.patch.multiple(target, **value)
             patch.start()

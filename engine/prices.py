@@ -1,4 +1,4 @@
-"""Compare money across years using the national all-items CPI-U.
+"""Compare money across years using the national all-items CPI-U, from places/us/about-inflation.
 
 BLS has monthly national coverage. Seattle covers only part of Washington
 and its publication schedule varies. This is a household purchasing-power
@@ -8,18 +8,17 @@ estimate, even for a biennium.
 """
 
 import csv
-import gzip
 import math
 import re
 from functools import lru_cache
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[1] / "places/wa/about-income-and-inflation/figures.csv.gz"
+DATA = Path(__file__).resolve().parents[1] / "places/us/about-inflation/figures.csv"
 
 
 @lru_cache(maxsize=1)
 def _indexes():
-    with gzip.open(DATA, "rt", newline="") as stream:
+    with DATA.open(encoding="utf-8", newline="") as stream:
         return {
             (r["period_type"], r["period"]): (float(r["value"]), r["status"])
             for r in csv.DictReader(stream)

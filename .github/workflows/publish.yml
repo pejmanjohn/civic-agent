@@ -4,8 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: production
@@ -16,12 +15,39 @@ env:
   ASTRO_TELEMETRY_DISABLED: "1"
 
 jobs:
-  build:
+  ready:
+    name: Is the token there
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 3
+    environment: production
+    outputs:
+      token: ${{ steps.token.outputs.there }}
+    steps:
+      - id: token
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if test -n "$CLOUDFLARE_API_TOKEN"; then
+            echo "there=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Nothing was published, because CLOUDFLARE_API_TOKEN isn't there yet"
+          fi
+
+  # Building and publishing are one job, because the databases are over 1 GB and nothing that size may be stored between jobs.
+  # The token is given to the last step only. The website's packages run in a container that can write only what they make.
+  release:
+    name: Build and publish
+    needs: ready
+    if: needs.ready.outputs.token == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    environment: production
+    permissions:
+      contents: read
     outputs:
       revision: ${{ steps.main.outputs.commit }}
+      current: ${{ steps.latest.outputs.current }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         id: main
@@ -32,80 +58,43 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - run: |
-          ./civic build --release
-          npm ci --prefix site --no-audit --no-fund
-          npm run build --prefix site
-          npm ci --prefix mcp --no-audit --no-fund
-          node mcp/scripts/publish.mjs --prepare
-          tar -cf release.tar build/??.db build/answers build/site build/bindings.json mcp/.cloudflare/output
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        with:
-          name: release-${{ steps.main.outputs.commit }}
-          path: release.tar
-          if-no-files-found: error
-          retention-days: 1
-
-  release:
-    needs: build
-    outputs:
-      current: ${{ steps.latest.outputs.current }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    environment: production
-    steps:
-      - name: Check the production token
+      - name: Put the ledger beside the code, and leave out what the owner is holding back
+        run: python3 -I .github/ci/held.py out
+      - name: Build the data
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CIVIC_LEDGER: ledger
+        run: ./civic build --release
+      - name: Build the website
+        run: .github/ci/site.sh
+      - name: Build the Worker
         run: |
-          if test -z "$CLOUDFLARE_API_TOKEN"; then
-            echo "::error::The owner must add CLOUDFLARE_API_TOKEN under Settings > Environments > production > Environment secrets."
-            exit 1
-          fi
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: ${{ needs.build.outputs.revision }}
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: "24"
-          package-manager-cache: false
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
-        with:
-          name: release-${{ needs.build.outputs.revision }}
-      - run: |
-          tar -xf release.tar
           npm ci --prefix mcp --ignore-scripts --no-audit --no-fund
-      - name: Check that main still matches the build
+          node mcp/scripts/publish.mjs --prepare
+      - name: Ask if anything was taken away since
         id: latest
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
-          if test "$head" = "$(git rev-parse HEAD)"; then
-            echo "current=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "A newer main is waiting. Leave this release alone."
-          fi
-      - if: steps.latest.outputs.current == 'yes'
+        run: python3 -I .github/ci/held.py still
+      - name: Publish
+        if: steps.latest.outputs.current == 'yes'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node mcp/scripts/publish.mjs --prepared
 
-  thank:
-    needs: [build, release]
+  told:
+    name: Write down what is on the site now
+    needs: release
     if: needs.release.outputs.current == 'yes'
-    permissions:
-      contents: read
-      pull-requests: write
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ needs.build.outputs.revision }}
+          ref: ${{ needs.release.outputs.revision }}
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
       - run: python3 -I .github/ci/published.py
         env:
+          CIVIC_OFFLINE: "1"
           GH_TOKEN: ${{ github.token }}
-          REVISION: ${{ needs.build.outputs.revision }}

@@ -1,7 +1,35 @@
-"""What a reviewer reads: what only a person can judge comes first."""
+"""What a reviewer reads: what no program can judge comes first."""
 from __future__ import annotations
 
+import textwrap
+
 from engine import check, entries, national, online, proof, records, registry, show, source
+
+
+# Worth knowing, and no reason to doubt the work. Every other remark earns "look closely", and the contributor can answer it.
+MILD = {"headline-none", "words", "zeros", "gap", "year-ends", "proof-doc", "proof-years", "settled", "online-replay-unknown", "online-replay-left", "online-replay-spelled"}
+# What somebody hides or fakes comes before what somebody got wrong.
+FIRST = ("online-orders", "online-unseen", "lookalike", "host", "online-document", "online-link", "none", "proposal", "online-cover", "online-replay-names", "unproven")
+
+
+def _doubts(result):
+    """Remarks for a person, the gravest first. What a pull request changes has a list of its own."""
+    rank = {rule: n for n, rule in enumerate(FIRST)}
+    return sorted((f for f in result.looks if f.rule not in MILD and f.rule != "changed"), key=lambda f: rank.get(f.rule, len(rank)))
+
+
+def _few(findings, most):
+    """No more than this many lines of one kind, so ten small things can't bury a large one."""
+    seen, said = {}, []
+    for f in findings:
+        seen.setdefault(f.rule, []).append(f)
+    for f in findings:
+        same = seen[f.rule]
+        at = next(n for n, other in enumerate(same) if other is f)
+        if at < most:
+            left = len(same) - most
+            said.append(f"{f.where}: {f.says}" + f" ({left} more like this.)" * (at == most - 1 and left > 0))
+    return said
 
 
 def data(result, evidence: dict | None) -> dict:
@@ -27,8 +55,9 @@ def data(result, evidence: dict | None) -> dict:
         "publisher": s.meta.get("publisher", ""), "url": s.meta.get("url", ""),
         "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": " ".join(filter(None, (d.get("official"), d.get("official_url")))), "approved_by": " ".join(filter(None, (d.get("approved_by"), d.get("approved_url")))),
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
-        "totals": totals, "samples": samples[:10], "entries": items[:10], "words": _words(s), "cleared_names": len(s.meta.get("not_private") or {}),
-        "warnings": [f"{f.where}: {f.says}" for f in result.looks], "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
+        "totals": totals, "samples": samples[:10], "entries": items, "words": _words(s, result), "cleared_names": len(s.meta.get("not_private") or {}),
+        "warnings": _few(_doubts(result), 3), "noted": _few([f for f in result.looks if f.rule in MILD], 1),
+        "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
         "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
     }
 
@@ -95,12 +124,14 @@ def _change(change, unit):
     return f"{place}, {measure}, {category or 'total'}, {period}: {proof.money(change['was'], unit)} -> {now}. {change['reason'] or 'No reason given.'}"
 
 
-def _words(s):
-    said = [(f, s.meta[f]) for f in ("title", "covers", "leaves_out", "updates", "beside", "none") if s.meta.get(f)]
+def _words(s, result):
+    said = [(f"headline, {part}", text) for part, text in (s.meta.get("headline") or {}).items() if text]
+    said += [(f, s.meta[f]) for f in ("title", "covers", "leaves_out", "updates", "beside", "none", "license") if s.meta.get(f)]
     for name, m in s.measures.items():
         said += [(f"{name}, {part}", m[part]) for part in ("label", "definition") if m.get(part)]
     said += [("note", n["note"]) for n in s.notes if isinstance(n, dict) and n.get("note")]
     said += [("correction", c["reason"]) for c in s.corrections if c["reason"]]
+    said += [("categories", line) for line in textwrap.wrap("; ".join(dict.fromkeys(k[2] for k in result.values if k[2])), 480)]
     return [[where, str(text)] for where, text in said]
 
 
@@ -161,7 +192,7 @@ def text(d: dict) -> str:
         lines += [f"- and {len(d['changes']) - 8} more"] * (len(d["changes"]) > 8) + [""]
     else:
         lines += ["**What this changes in the published record:** nothing.", ""]
-    lines += ["**Only a person can judge**", "", f"- Publisher: {_quote(d['publisher'])}. {d['url']}"]
+    lines += ["**What no program can judge**", "", f"- Publisher: {_quote(d['publisher'])}. {d['url']}"]
     for doc in d["official"][:4]:
         why = f" The contributor says: \"{_quote(doc['why'])}\"" if doc["why"] else ""
         passed = f" Passed as: \"{_quote(doc['approved_by'])}\"" if doc["approved_by"] else ""
@@ -191,6 +222,9 @@ def text(d: dict) -> str:
     if d["warnings"]:
         lines += ["", "**Worth a look**", ""] + [f"- {_quote(w, 260)}" for w in d["warnings"][:7]]
         lines += [f"- and {len(d['warnings']) - 7} more"] * (len(d["warnings"]) > 7)
+    if d["noted"]:
+        lines += ["", "**Also noted**", ""] + [f"- {_quote(w, 200)}" for w in d["noted"][:4]]
+        lines += [f"- and {len(d['noted']) - 4} more"] * (len(d["noted"]) > 4)
     lines += ["", f"**Machine checks:** {d['checked']}"]
     if d["not_checked"]:
         lines.append(f"**Not checked by a machine:** {d['not_checked']}")
@@ -204,4 +238,4 @@ def for_workflow(d: dict) -> dict:
     samples = [{**s, "measure": f"{s['category'] or s['measure']}, {s['period']}"} for s in d["samples"]]
     samples += [{"measure": f"{e['title']}, {e['date']}", "value": e["text"], "as_printed": "", "matches": bool(e["line"]), "line": e["line"] or e["where"],
                  "category": "", "period": e["date"], "place": "", "where": e["where"], "doc": "", "says": "", "times": "1"} for e in d["entries"]]
-    return {**d, "samples": samples[:10], "checked": d["checked"] + (f" Not checked by a machine: {d['not_checked']}" if d["not_checked"] else "")}
+    return {**d, "samples": samples[:30], "checked": d["checked"] + (f" Not checked by a machine: {d['not_checked']}" if d["not_checked"] else "")}

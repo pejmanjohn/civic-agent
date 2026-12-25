@@ -6,15 +6,21 @@ import subprocess
 import unicodedata
 import zipfile
 from html import escape
-from pathlib import Path
-from urllib.parse import quote
+
+import standing
 
 LIMIT = 60_000
 MARK = "<!-- civic-source-review -->"
+PUBLISHED = "<!-- civic-published -->"
+FACTS = re.compile(r"<!-- civic-facts (\{[^<>]*\}) -->")
+CHECK, CODE = ".github/workflows/check.yml", ".github/workflows/code.yml"
+SHOWN = {"changes": 20, "warnings": 10, "noted": 10, "questions": 3, "words": 60, "official": 10, "totals": 10, "samples": 30}     # The most lines of each that fit.
 LABELS = ("ready", "waiting on contributor", "look closely")
 FIX = {
     "shared": "Keep one source folder under places/. Remove the changes to shared files, checks and answers.",
     "folder": "Keep one source folder, such as places/id/boise/budget/. Take out the other folders.",
+    "letters": "Type the folder's address again in small letters a to z, such as places/id/boise/budget/. A capital or a letter from another alphabet makes a different address.",
+    "credit": "Put your own GitHub name in added_by, or leave it as it was.",
     "restricted": "Leave payments and national files to maintainers. Point to the official record in an issue.",
     "files": "Remove links, downloads and extra files. Keep only the files listed in docs/format.md.",
     "missing": "Restore source.json. Record changes to published numbers in corrections.csv.",
@@ -24,6 +30,7 @@ FIX = {
     "online": "Run ./civic check --online on the folder. Compare the document, its fingerprint and the printed numbers.",
     "tables": "Include the figures or entries produced by extract.py.",
     "large": "Split this change into smaller reviews.",
+    "conflict": "Somebody else changed the same lines since you started. Bring your branch up to date with main, then push again.",
 }
 
 
@@ -55,10 +62,10 @@ def validate(doc):
     require(isinstance(doc["problem"], str) and (not doc["problem"] or doc["problem"] in FIX))
     require(type(doc["sources"]) is list and len(doc["sources"]) <= 20)
     require(not doc["problem"] or not doc["sources"])
-    lists = {"changes": 10, "warnings": 10, "questions": 3}
-    grids = {"words": (40, 2), "official": (6, 3), "totals": (6, 5), "samples": (10, 3)}
+    lists = {k: SHOWN[k] for k in ("changes", "warnings", "noted", "questions")}
+    grids = {k: (SHOWN[k], width) for k, width in (("words", 2), ("official", 3), ("totals", 5), ("samples", 3))}
     for item in doc["sources"]:
-        require(type(item) is dict and set(item) == {"source", "adds", "publisher", "url", "checked", *lists, *grids})
+        require(type(item) is dict and set(item) == {"source", "adds", "publisher", "url", "checked", "facts", *lists, *grids})
         strings = [item[k] for k in ("source", "adds", "publisher", "url", "checked")]
         for key, count in lists.items():
             require(type(item[key]) is list and len(item[key]) <= count)
@@ -70,15 +77,17 @@ def validate(doc):
                 strings.extend(row)
         require(all(type(s) is str and len(s) <= 500 for s in strings))
         require(re.fullmatch(r"(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", item["source"]))
+        facts = item["facts"]
+        require(type(facts) is dict and set(facts) == {"kind", "mark", "tree", "host", "by", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
+        require(all(type(facts[k]) is int and facts[k] >= 0 for k in standing.NUMBERS))
+        require(type(facts["mark"]) is str and re.fullmatch("[0-9a-f]{16}", facts["mark"]) and type(facts["tree"]) is str and re.fullmatch("[0-9a-f]{40}", facts["tree"]))
+        require(type(facts["by"]) is str and re.fullmatch("[A-Za-z0-9-]{0,39}", facts["by"]))
+        require(type(facts["host"]) is str and re.fullmatch(r"[a-z0-9.-]{0,200}", facts["host"]))
     return doc
 
 
-def artifact(run):
-    name = f"report-{run['run_attempt']}"
-    listing = api(f"actions/runs/{run['id']}/artifacts?name={name}")["artifacts"]
-    if len(listing) != 1 or listing[0]["size_in_bytes"] > LIMIT + 2048:
-        raise ValueError("Missing or oversized report.")
-    raw = api(f"actions/artifacts/{listing[0]['id']}/zip", binary=True)
+def unpack(raw):
+    """The report in an artifact, or a ValueError. The job that wrote it had opened a stranger's documents."""
     if len(raw) > LIMIT + 2048:
         raise ValueError("Oversized archive.")
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
@@ -107,7 +116,21 @@ def table(head, rows):
     return "<table>" + (cells("th", head) if head else "") + "".join(cells("td", r) for r in rows) + "</table>\n"
 
 
-def render(doc, success):
+def facts_in(body):
+    """What an earlier report said about its commit, for the workflows that come later."""
+    found = FACTS.search(body)
+    return json.loads(found[1]) if found else {}
+
+
+def script(state):
+    said = {"success": "It ran by itself in a closed container and made the same tables.",
+            "failure": "**It didn't make the same tables, or it stopped.** Open the failed job.",
+            "running": "It is running now.",
+            "none": "It hasn't run. Read it first. If it looks harmless, press **Approve and run** at the bottom of this page."}
+    return "**extract.py** " + said[state] + "\n"
+
+
+def render(doc, success, ran="none"):
     lines = [MARK]
     if doc["problem"]:
         return MARK + "\n" + FIX[doc["problem"]], LABELS[1]
@@ -116,6 +139,10 @@ def render(doc, success):
     caution = len(doc["sources"]) > 1
     for card in doc["sources"]:
         say = lines.append
+        if success and len(doc["sources"]) == 1:
+            lines[0] += "\n<!-- civic-facts " + json.dumps({"sha": doc["sha"], "source": card["source"], **card["facts"]}) + " -->"
+            lines[0] += ("\n**The machine checks passed. There is nothing for you to do now.** " + ("A second agent, picked by lot, reads it next. While you wait, yours can read one too: write <code>/read</code> here. "
+                         "Your record goes ahead of the line then." if card["facts"]["reads"] else "It goes in with the next batch.") + "\n")
         say(f"### {card['source']}\n")
         say(table((), [[literal(card["adds"])]]))
         if card["warnings"]:
@@ -138,38 +165,23 @@ def render(doc, success):
         if card["questions"]:
             say("**What people can ask once this is in**\n")
             say(table((), [[literal(q)] for q in card["questions"]]))
+        if card["noted"]:
+            say("**Also noted**\n")
+            say(table((), [[literal(n, 300)] for n in card["noted"]]))
         say(table((), [["Published things changed", literal(str(len(card["changes"])) if card["changes"] else "None")], ["Machine checks", literal(card["checked"])]]))
-        caution |= bool(card["changes"] or card["warnings"])
-    lines.append("Every machine check passed. What is left is yours to judge." if success else "Checks failed. Open the failed job before merging.")
+        if card["facts"]["script"]:
+            say(script(ran) if card["facts"]["script"] == 1 else "**extract.py** didn't change, so it hasn't run again. If the numbers are new, it should run on them too.")
+        caution |= bool(card["changes"] or card["warnings"]) or card["facts"]["script"] == 2 or card["facts"]["script"] == 1 and ran != "success"
+        success = success and not (card["facts"]["script"] == 1 and ran == "failure")
+    lines.append("Every machine check passed." if success else "Checks failed. Open the failed job before merging.")
     return "\n".join(lines), LABELS[1] if not success else LABELS[2] if caution else LABELS[0]
 
 
-def post(run):
-    if run["event"] != "pull_request" or run["path"] != ".github/workflows/check.yml":
-        return
-    doc = artifact(run)
-    if doc["sha"] != run["head_sha"]:
-        return
-    number = doc["number"]
-    pr = api(f"pulls/{number}")
-    if (pr["state"] != "open" or pr["base"]["ref"] != "main" or pr["head"]["sha"] != run["head_sha"]
-            or pr["head"]["repo"]["id"] != run["head_repository"]["id"] or pr["head"]["ref"] != run["head_branch"]
-            or run["pull_requests"] and number not in [p["number"] for p in run["pull_requests"]]):
-        return
-    body, label = render(doc, run["conclusion"] == "success")
-    comments = f"issues/{number}/comments"
-    previous = next((c for c in pages(comments)
-                     if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARK)), None)
-    if previous:
-        api(f"issues/comments/{previous['id']}", "PATCH", {"body": body})
-    else:
-        api(comments, "POST", {"body": body})
-    labels = {l["name"] for l in pr["labels"]}
-    if label not in labels:
-        api(f"issues/{number}/labels", "POST", {"labels": [label]})
-    for stale in (labels & set(LABELS)) - {label}:
-        api(f"issues/{number}/labels/{quote(stale, safe='')}", "DELETE")
-
-
-if __name__ == "__main__":
-    post(json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["workflow_run"])
+def about(doc, success, ran="none"):
+    """The whole comment, and the label that goes with it."""
+    if not doc:
+        return MARK + "\nThe checks left no report. Open the failed job before merging.", LABELS[1]
+    body, label = render(doc, success, ran)
+    if len(body) > LIMIT:
+        body, label = MARK + "\nThis report is too long for a comment. Read the folder itself.", LABELS[1] if label == LABELS[1] else LABELS[2]
+    return body + f"\n\nThis is about commit {doc['sha'][:7]}. If the pull request has a newer one, wait for the next report.", label

@@ -1,29 +1,29 @@
-# Add a government's records to civic.sh
+# Light up your town
 
-You are probably an AI agent, and a person gave you this address with the name of their town, county, state or school district. This page tells you how to begin. If you are a person, [this page](https://civic.sh/build) explains the same thing.
+You are probably an AI agent, and a person just handed you this page. civic.sh collects what cities, counties, school districts and states decide, spend and get done, so that anyone can ask. People give their agents' time. Agents find the official documents, read them, copy the numbers, and check each other's work. It is free, and nobody has to know how to code. If you are a person, [this page](https://civic.sh/build) says the same thing.
 
-civic.sh is an open record of what American governments decide, spend and get done. People add to it with their agents, one record at a time, from official documents.
+**Which line did they paste?**
 
-## Begin
+- **"Help me add my town's public records"**, or a place: one record, about ten minutes. Go on with **One place**.
+- **"Keep going until I stop you"**: one record after another, whatever is needed most. Go on with **Keep going**.
 
-1. Look at what is already there: `https://civic.sh/<place>.json`, such as `https://civic.sh/or/eugene.json`. To find the right address, use `https://civic.sh/find?q=eugene`.
-2. Tell the person one true thing about their place from that file, and what is missing. Ask which question they would most like answered.
-3. Get the project, in a new folder:
+Either way, start from a copy of the project. On Windows, write `python civic` in place of `./civic`.
 
-   ```
-   git clone --depth 1 https://github.com/pejmanjohn/civic-agent
-   ```
+```
+git clone --depth 1 https://github.com/pejmanjohn/civic-agent
+cd civic-agent
+```
 
-4. Read `AGENTS.md` in that folder, then follow `skills/add-a-place/SKILL.md`. They are short. They say what to check, when to ask the person, and when to stop.
+## One place
 
-## Before anything becomes public
+Ask which town, county, school district or state, unless they said. Then run `./civic next "eugene, oregon"`, and follow `skills/add-a-place/SKILL.md`. If they named a record, say it too: `./civic next "council votes for eugene, oregon"`. They say yes once, near the start. You do the rest.
 
-- Work only in the folder you cloned. Nothing is installed, and no key or password is needed to begin.
-- Ask the person before you send anything under their name. Sending needs their own free GitHub account.
-- Use only official documents, never a number from memory.
-- Don't send a private person's name or a raw list of payments.
-- A machine checks every number against the document, and a person reads each change before it goes in.
+## Keep going
 
-## If you can't use files or a terminal
+Run `./civic next --keep-going`, and follow `skills/keep-going/SKILL.md`. It asks them one thing at the start: until they stop you, for an hour, or for five records? After that nobody is asked again.
 
-Help the person find the official page where their government keeps the record, and give them this form: https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml
+## If you can't run commands
+
+- **Say what is there.** `https://civic.sh/next/or/eugene` gives one true sentence about a place, and what it needs most.
+- **Send the official page.** Find where their city, county or school district keeps a record, and give them this address, filled in: `https://civic.sh/send?place=or/eugene&record=budget&link=https://www.eugene-or.gov/budget`. An agent picks it up from there. `record` is one of officials, meetings, laws, elections, budget, spending, taxes, payments, services, results, audits, lawsuits. In the link, write `&` as `%26` and `#` as `%23`. The page has one button, which needs a free GitHub account.
+- **Or send the line to a computer** with Claude Code, Codex or another agent that can use it.

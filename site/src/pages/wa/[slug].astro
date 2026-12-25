@@ -55,6 +55,9 @@ const found = standouts(place.standouts.filter((f) => f.type !== 'growth' || Num
 /* ---------- over time ---------- */
 const population = Object.fromEntries(all.map((r) => [r.year, r.people])), near = closest(field, slug!, row.people).map((o) => ({ ...o, href: `/wa/${o.slug}` }));
 const shaky = drawable.filter((r) => r.shaky).map((r) => r.year);
+/* The headline stops at the number. How it compares is the line under it. */
+const short = (a: Part[]): Part[] => { const [n, rest] = [a.findIndex((p) => p.n), a]; return rest.slice(0, n + 1).concat({ text: `${/^ in \d{4}/.exec(rest[n + 1]?.text ?? '')?.[0] ?? ''}.` }); };
+const after = (a: Part[]) => { const n = a.findIndex((p) => p.n), text = a.slice(n + 1).map((p) => p.text).join('').replace(/^ in \d{4}[,.]?\s*/, ''); return text.replace(/^./, (c) => c.toUpperCase()); };
 const overTime = variants.map(({ utilities, ...v }) => {
   const chart = long ? paceChart(drawable.map((r) => ({ year: r.year, amount: (utilities ? r.all : r.core) * r.people, provisional: r.provisional })), population,
     `What ${name} spent each year${hasUtilities ? (utilities ? ', with utilities' : ', without utilities') : ''}`, 'Spending', LOCAL, { note: 'Construction, other capital projects and debt payments are not in this figure.' }) : undefined;
@@ -142,11 +145,12 @@ const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'ho
   <div class="wrap ask">
     <h1 class:list={['qa big stack', question.length + plainAnswer.length > 145 && 'longer']}>
       <span class="q">{question}</span>
-      {variants.map((v) => <span class:list={['a', v.name]}>{v.answer.map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</span>)}
+      {variants.map((v) => <span class:list={['a', v.name]}>{short(v.answer).map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</span>)}
     </h1>
     <div class="under split">
       <div>
-        <p class="dek">{county ? <>{count(row.people)} residents in {year}, and {place.cities!.length} {place.cities!.length === 1 ? 'city or town' : 'cities and towns'}. This is the county government. Each city has its own budget.</> : <>In {homes.map((c, i) => <>{i > 0 && ' and '}<a href={`/wa/${c.slug}`}>{c.name}</a></>)}. {count(row.people)} residents in {year}.</>}
+        {variants.map((v) => <p class:list={['dek counted', v.name]}>{after(v.answer)}</p>)}
+        <p class="dek">{county ? <>{count(row.people)} residents in {year}, and {place.cities!.length} {place.cities!.length === 1 ? 'city or town' : 'cities and towns'}. This is what the county itself spends. Each city has its own budget.</> : <>In {homes.map((c, i) => <>{i > 0 && ' and '}<a href={`/wa/${c.slug}`}>{c.name}</a></>)}. {count(row.people)} residents in {year}.</>}
           {' '}{hasUtilities ? `It spent ${words(row.all * row.people)} in all, with utilities.` : `It spent ${words(row.all * row.people)} in all and reported no utilities, such as water or power.`}</p>
         {hasUtilities && (
           <form class="toggle">
@@ -308,6 +312,7 @@ const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'ho
 </Page>
 
 <style is:global>
+  .counted { font-weight: 600; margin-bottom: 8px; }
   main:not(:has(#count-in:checked)) .u-in, main:has(#count-in:checked) .u-out { display: none; }
 </style>
 <style>
