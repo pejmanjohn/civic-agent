@@ -72,7 +72,7 @@ CHARTS = {
     "tally": "One dot for each thing counted, two counts side by side at the same size",
 }
 UNITS = {"usd", "usd_per_person", "usd_per_student", "usd_per_1000_av", "percent", "count", "times", "index"}
-ONE_PLACE = {"bars", "columns", "lines"}  # charts that need only the reader's own place
+ONE_PLACE = {"bars", "columns", "lines", "versus"}  # charts that need only the reader's own place
 IN_A_FILE = 400  # places in one file for the "your place" box
 FEW = 1000  # places of one kind that a page can name one by one
 HEADLINE = 20  # words in heavy type on a page about the country. When everything is heavy, nothing is the answer
@@ -197,8 +197,10 @@ class PlaceRow:
     x: float | None = None
     values: list[float | None] = field(default_factory=list)
     bars: list[Point] = field(default_factory=list)
+    beside: list[Point] = field(default_factory=list)  # versus: what to set each of the bars against, with the same labels
     at: list[float] = field(default_factory=list)  # latitude and longitude, for a page with a map of dots
     say: str = ""        # leave empty to use the block's sentence
+    names: dict[str, str] = field(default_factory=dict)  # names from the registry that fill {braces} in say, such as a district's
 
 
 @dataclass
@@ -210,6 +212,8 @@ class Places:
     start: str
     chart: dict          # as PlaceBlock.chart in site/src/lib/place.ts
     rows: list[PlaceRow]
+    # {"oh": "oh/franklin-county"}: the place a reader in that state sees, named as an example, until they pick their own.
+    examples: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -564,16 +568,20 @@ def place_problems(block: Places, literals: list[str], source_ids: set[str]) -> 
     for row in block.rows:
         if row.kind not in PLACE_KINDS:
             problems.append(f"{row.id}: unknown kind {row.kind}")
-        missing = (set(PLACEHOLDER.findall(row.say)) if row.say else needed) - {"place"} - set(row.figures)
+        missing = (set(PLACEHOLDER.findall(row.say)) if row.say else needed) - {"place"} - set(row.figures) - set(row.names)
         if missing or (row.say and bare_digits(row.say, literals)):
             problems.append(f"{row.id}: missing figures {sorted(missing)} or a number typed by hand")
         if any(f.unit not in UNITS or f.source_id not in source_ids for f in row.figures.values()):
             problems.append(f"{row.id}: bad unit or source")
+    kinds = {row.id: row.kind for row in block.rows}
+    for state, example in block.examples.items():
+        if kinds.get(example) in (None, "state") or example.partition("/")[0] != state:
+            problems.append(f"the example for {state} must be a place in that state that has a row: {example}")
     return problems[:8]
 
 
 def place_say(block: Places, row: PlaceRow) -> str:
-    words = {"place": row.name, **{k: display(f) for k, f in row.figures.items()}}
+    words = {"place": row.name, **row.names, **{k: display(f) for k, f in row.figures.items()}}
     return PLACEHOLDER.sub(lambda match: words[match.group(1)], row.say or block.sentence)
 
 
@@ -585,8 +593,9 @@ def by_state(block: dict) -> dict[str, dict]:
     for row in block["rows"]:
         if row["kind"] != "state":
             slim = {k: v for k, v in row.items() if k != "link"}  # its address is its id
-            if row.get("bars"):
-                slim["bars"] = [{k: round(v, 4) if isinstance(v, float) else v for k, v in bar.items() if not unset(v)} for bar in row["bars"]]
+            for points in ("bars", "beside"):
+                if row.get(points):
+                    slim[points] = [{k: round(v, 4) if isinstance(v, float) else v for k, v in bar.items() if not unset(v)} for bar in row[points]]
             states.setdefault(row["id"].partition("/")[0], []).append(slim)
     block["states"] = {row["id"]: {"name": row["name"], "say": row["say"]} for row in block["rows"] if row["kind"] == "state"}
     files, block["held"], kinds = {}, {}, defaultdict(list)
@@ -608,10 +617,11 @@ def place_block(key: str, block: Places) -> dict:
     """The finished file the site loads. Every sentence is filled in here."""
     rows = []
     for row in block.rows:
-        held = {name: getattr(row, name) for name in PlaceRow.__dataclass_fields__ if name not in ("figures", "say")}
-        held["bars"] = [asdict(point) for point in row.bars]
+        held = {name: getattr(row, name) for name in PlaceRow.__dataclass_fields__ if name not in ("figures", "say", "names")}
+        held["bars"], held["beside"] = [asdict(point) for point in row.bars], [asdict(point) for point in row.beside]
         rows.append({**prune(held), "say": place_say(block, row)})
-    return {"id": key, "question": block.question, "start": block.start, "chart": block.chart, "rows": rows}
+    return {"id": key, "question": block.question, "start": block.start, "chart": block.chart, "rows": rows,
+            **({"examples": block.examples} if block.examples else {})}
 
 
 OPTIONAL = {

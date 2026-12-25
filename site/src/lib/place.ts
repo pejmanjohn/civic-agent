@@ -26,8 +26,10 @@ export interface PlaceRow {
   values?: (number | null)[];
   /** Latitude and longitude, for a page with a map of dots. */
   at?: [number, number];
-  /** Bars: this place and the ones to compare it with. */
+  /** Bars: this place and the ones to compare it with. Versus: this place's own amounts. */
   bars?: Point[];
+  /** Versus: what each of the bars is set against, with the same labels. */
+  beside?: Point[];
 }
 
 export interface PlaceBlock {
@@ -46,6 +48,8 @@ export interface PlaceBlock {
     /** Dots, scatter and maps: ids that always keep their name. */
     named?: string[];
     series_name?: string;
+    /** Versus: the name over the second column, such as "Typical for its size". */
+    beside_name?: string;
   };
   rows: PlaceRow[];
   /** Answers about the country only: what is true of each state, and the first address in each of its files.
@@ -55,6 +59,8 @@ export interface PlaceBlock {
   kinds?: PlaceKind[];
   /** The ids of a kind that has only a few places, such as cities that run their own schools. */
   few?: Partial<Record<PlaceKind, string[]>>;
+  /** The place a reader in each state sees, named as an example, until they pick their own: { oh: "oh/franklin-county" }. */
+  examples?: Record<string, string>;
 }
 
 /** "Grays Harbor" and "King, Pierce" become the address of the first county's page. */
@@ -82,8 +88,9 @@ const series = (name: string, periods: string[], values: (number | null)[], part
 
 /** The chart for one place. */
 export function placeChart(block: PlaceBlock, id: string): Chart {
-  const { periods = [], partial, others = [], named = [], series_name, ...chart } = block.chart, row = block.rows.find((r) => r.id === id)!;
+  const { periods = [], partial, others = [], named = [], series_name, beside_name, ...chart } = block.chart, row = block.rows.find((r) => r.id === id)!;
   const title = fillPlace(chart.title, row.name);
+  if (chart.kind === 'versus') return { ...chart, title, series: [{ name: row.name, points: row.bars ?? [] }, { name: beside_name ?? 'The other', points: row.beside ?? [] }] };
   if (chart.kind === 'bars') return { ...chart, title, series: [{ name: series_name ?? 'Amount', points: row.bars ?? [] }] };
   if (periods.length) {
     const own = series(row.name, periods, row.values ?? [], partial);
