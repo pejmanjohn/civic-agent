@@ -789,6 +789,15 @@
    "page": 3,
    "near": "Wyandot",
    "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/jefferson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Jefferson",
+   "as_printed": "7.25%"
   }
  ]
 }

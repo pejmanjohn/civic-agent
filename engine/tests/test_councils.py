@@ -407,6 +407,22 @@ class Motions(City):
         self.assertEqual(list(self.said()), [70])
         self.assertIn("One vote is left out here, because the city's own record of it doesn't add up.", self.rows("meetings")[0]["text"])
 
+    def test_a_vote_left_out_later_makes_no_older_one_the_last(self):
+        """Wake County, November 2026: one member said no, four were blank, and the feed said "Fail". Ours called a vote from October the last split one."""
+        self.events.append(event(12, "2026-12-15", changed="2026-12-24"))
+        self.items[12], self.votes[90] = [item(90, "A resolution on the hospital's board", flag="Fail")], [dict(VotePersonId=i, VotePersonName=PEOPLE[i], VoteValueName=v) for i, v in ((1, "Aye"), (2, "Nay"), (3, "Excused"), (4, None), (5, None))]
+        self.run_it()
+        about = self.places / "ct/ledyard-town/laws/source.json"
+        self.assertEqual(json.loads(about.read_text())["headline"], {"asks": "What is the last split vote of Ledyard's council that we can read?", "answers": "Adopt the 2027 budget. Passed, 4 to 1."})
+        meta = json.loads(about.read_text())
+        about.write_text(json.dumps({**meta, "leaves_out": meta["leaves_out"] + " And the vote on the hospital's board."}))
+        self.items[12].append(item(91, "An ordinance on bike lanes downtown"))
+        self.votes[91] = votes(no=(3,))
+        self.run_it(whole=True)
+        again = json.loads(about.read_text())
+        self.assertTrue(again["leaves_out"].endswith("And the vote on the hospital's board."), "What somebody added stays.")
+        self.assertIn("that we can read?", again["headline"]["asks"], "The left-out vote was on the same evening.")
+
     def test_a_city_whose_motions_we_cannot_read_stops_alone(self):
         self.items[7] = [item(n, f"An ordinance on street number {n}", action="Action taken", words="Moved, Hart/Park, item as is, 4-1.") for n in range(1, 6)]
         self.votes = {n: votes(no=(1,)) for n in range(1, 6)}
@@ -465,6 +481,17 @@ class Members(City):
         self.system = {**SYSTEM, "seats": "7"}
         councils.update("ct/ledyard-town", TODAY, council.RECORDS)
         self.assertIn("It has 7 seats, and the list names 5 people.", json.loads((self.places / "ct/ledyard-town/officials/source.json").read_text())["covers"])
+
+    def test_a_term_is_the_one_in_the_councils_own_list(self):
+        """Kansas City lists its mayor in the Council until July 31 and in its work sessions until July 27. Ours said July 27."""
+        own = lambda **more: {**seat(1, "Ana Lopez", until="2027-07-31", title="Mayor", start="2023-08-01"), "OfficeRecordBodyId": 138, **more}
+        self.system = {**SYSTEM, "bodies": "138:City Council|333:City Council Business Session"}
+        others = [{**r, "OfficeRecordBodyId": 138} for r in self.seats[1:]]
+        for rest in ([own(), own(OfficeRecordBodyId=333, OfficeRecordEndDate="2027-07-27T00:00:00")], [own(OfficeRecordBodyId=333, OfficeRecordEndDate="2027-07-27T00:00:00"), own()],
+                     [own(OfficeRecordTitle="Council Member"), own(OfficeRecordBodyId=333, OfficeRecordEndDate="2027-07-27T00:00:00")]):
+            self.seats = [*rest, *others]
+            self.run_it(whole=True)
+            self.assertEqual([(r["title"], r["until"]) for r in self.rows("officials") if r["text"] == "Ana Lopez"], [("Mayor", "2027-07-31")])
 
     def test_a_deputy_may_vote_and_is_not_called_a_member(self):
         self.seats[4] = seat(5, "Eli Stone", title="District 2 - Chief Deputy")
@@ -539,6 +566,13 @@ class Days(City):
         self.items[12], self.votes[90] = [item(90, "An ordinance on bike lanes downtown")], votes()
         self.run_it()
         self.assertEqual({r["id"]: r["title"] for r in self.rows()}, {"item-70": "Pass the city's budget for 2027", "item-90": "Bike lanes downtown"})
+
+    def test_a_day_without_news_changes_no_title(self):
+        """Then no row is new, and the run forgot what the place is called. "Dairy Queen Deltona" became "A contract"."""
+        self.items[7] = [item(70, "Fair share agreement for Dairy Queen Ledyard, on Oak Street")]
+        self.run_it()
+        self.assertEqual([r["title"] for r in self.rows()], ["Fair share agreement for Dairy Queen Ledyard, on Oak Street"])
+        self.assertEqual(self.run_it().changed, [])
 
     def test_our_own_title_is_the_same_on_the_next_day(self):
         """What said() lets through, screened() has to let through too. Else a title turns plain on the second day."""

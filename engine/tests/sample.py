@@ -86,6 +86,16 @@ def pdf(pages) -> bytes:
     return out + b"trailer << /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF" % (len(parts) + 1, table)
 
 
+def joined(pages) -> bytes:
+    """The same PDF as Ohio prints it: each ff, fi and fl is one letter, and a program that copies the text gets U+FB00."""
+    for letters, code in (("ff", "\x01"), ("fi", "\x02"), ("fl", "\x03")):
+        pages = [text.replace(letters, code) for text in pages]
+    said = (b"/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /J def /CMapType 2 def 1 begincodespacerange <00> <FF> endcodespacerange "
+            b"3 beginbfchar <01> <FB00> <02> <FB01> <03> <FB02> endbfchar 1 beginbfrange <20> <7E> <0020> endbfrange endcmap end end")
+    font = b"/BaseFont /Courier >>"
+    return pdf(pages).replace(font, b"/BaseFont /Courier /ToUnicode 900 0 R >>").replace(b"xref\n0 ", b"900 0 obj\n<< /Length %d >>\nstream\n%s\nendstream\nendobj\nxref\n0 " % (len(said), said), 1)
+
+
 def xlsx(sheets: dict) -> bytes:
     """A small spreadsheet, with words written in the cells."""
     import io

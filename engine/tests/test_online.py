@@ -4,13 +4,15 @@ import json
 import os
 import shutil
 import socket
+import subprocess
+import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 from unittest import mock
 
-from engine import documents, download, online, registry, source
-from engine.tests.sample import HAS_PDF, KIND, PAGE, PDF, TABLE, Case, pdf, single, total, without_pdftotext, xlsx
+from engine import documents, download, online, read, registry, source
+from engine.tests.sample import HAS_PDF, KIND, PAGE, PDF, TABLE, Case, joined, pdf, single, total, without_pdftotext, xlsx
 
 BOOK = ["FY 2027 Adopted Budget\nCity of Boise, Idaho\nCover", PAGE]
 
@@ -66,6 +68,24 @@ class Pages(Case):
         self.proof["checks"][0]["page"] = 1
         self.publish(pdf(BOOK))
         self.refused(self.online(), "105,117,980 is on page 2, not page 1", "not the number printed on the paper")
+
+    def test_a_name_printed_with_joined_letters(self):
+        """Ohio's table prints Jefferson with one letter for ff. A search found nothing, and the county was missing here."""
+        page = PAGE.replace("Police", "Sheriff")
+        path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "joined.pdf"
+        path.write_bytes(joined([BOOK[0], page]))
+        raw = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"], capture_output=True, timeout=60).stdout.decode()
+        self.assertIn("Sheri\ufb00", raw, "The test's own file has to be like Ohio's.")
+        for said in (documents.page(path, 2), documents.text(path), " ".join(word for _, word in documents._shown_words(path, 2)[1]), " ".join(read.Papers.prose(mock.Mock(texts={}, pages=lambda p: []), path))):
+            self.assertIn("Sheriff", said)
+            self.assertNotRegex(said, "[\ufb00-\ufb06]")
+        self.assertEqual(documents.ordinary("8¼ and x² in the o\ufb03ce"), "8¼ and x² in the office", "A fraction stays what it is.")
+
+    def test_joined_letters_in_a_table_and_in_our_own_words(self):
+        path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "rates.csv"
+        path.write_text("County,Rate\nJe\ufb00erson,7.25\nWhite\ufb01eld,6.5\n", encoding="utf-8")
+        self.assertEqual([row["County"] for row in documents.table(path, {})], ["Jefferson", "Whitefield"])
+        self.assertTrue(online._has("Je\ufb00erson", online._squeeze("Jackson and Jefferson")))
 
     def test_a_number_beside_other_words(self):
         self.proof["checks"][0]["near"] = "Fire Department"

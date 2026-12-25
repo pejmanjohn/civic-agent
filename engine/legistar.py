@@ -112,7 +112,7 @@ def read(client: str, body_ids: list[int], today: date, since: date, fresh, ahea
     ask = Service(client, pause)
     where = " or ".join(f"EventBodyId eq {b}" for b in body_ids)
     listed = ask.get("officerecords", filter=f"({' or '.join(f'OfficeRecordBodyId eq {b}' for b in body_ids)}) and OfficeRecordEndDate ge datetime'{since - timedelta(400)}'", select=MEMBER, top=1000)
-    members = [m for r in listed if (m := _member(r))]
+    members = [m for r in listed if (m := _member(r, body_ids[0]))]
     if seats:
         return Council(members, [], [], ask.asked)
     before = ask.get("events", filter=f"({where}) and EventDate ge datetime'{since}' and EventDate lt datetime'{today + timedelta(1)}'", orderby="EventDate desc", top=1000)
@@ -205,14 +205,14 @@ def _day(text) -> str:
     return (text or "")[:10]
 
 
-def _member(r) -> Member | None:
+def _member(r, council: int | None = None) -> Member | None:
     first, last, whole = (_words(r[k]) for k in ("OfficeRecordFirstName", "OfficeRecordLastName", "OfficeRecordFullName"))
     if not whole or not r["OfficeRecordStartDate"]:
         return None
     held = re.match(r"(?:(?:vice|deputy) )?mayor\b(?: pro ?-?tem(?:pore)?)?|(?:council |vice )?president\b|(?:vice[ -])?chair\w*\b", whole, re.I)      # "Vice Mayor Avila-Vazquez"
     title = held[0].capitalize() if held else _words(r["OfficeRecordTitle"]) or _words(r["OfficeRecordMemberType"])
     return Member(id=r["OfficeRecordPersonId"], name=person(f"{first} {last}" if first and last else whole), printed=whole, seat=title,
-                  start=_day(r["OfficeRecordStartDate"]), until=_day(r["OfficeRecordEndDate"]), where=district(r.get("OfficeRecordExtraText") or ""))
+                  start=_day(r["OfficeRecordStartDate"]), until=_day(r["OfficeRecordEndDate"]), where=district(r.get("OfficeRecordExtraText") or ""), own=r.get("OfficeRecordBodyId") in (None, council))
 
 
 def _meeting(r, council) -> Meeting | None:

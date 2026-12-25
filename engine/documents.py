@@ -85,6 +85,15 @@ def unpack(path: Path, name: str, into: Path) -> Path:
 
 # Text, page by page
 
+# Some PDFs print ff, fi and fl as one letter. Ohio's table has "Je\ufb00erson", so a search for Jefferson found nothing, and the county was missing here.
+JOINED = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl", "\ufb05": "st", "\ufb06": "st"})
+
+
+def ordinary(text: str) -> str:
+    """Joined letters as ordinary ones. Only those: fractions such as 8¼ and footnote marks mean something of their own."""
+    return text.translate(JOINED)
+
+
 def can_read_pdf() -> bool:
     return shutil.which("pdftotext") is not None
 
@@ -102,7 +111,7 @@ def page(path: Path, number: int) -> str:
     if done.returncode not in (0, 3):
         raise NotThere(f"The PDF has no page {number}") if b"Wrong page range" in done.stderr or b"page range" in done.stderr \
             else CannotRead("The PDF can't be read")
-    return done.stdout[:2_000_000].decode("utf-8", "replace").replace("\f", "\n")
+    return ordinary(done.stdout[:2_000_000].decode("utf-8", "replace")).replace("\f", "\n")
 
 
 def unseen(path: Path, number: int, printed: str) -> bool | None:
@@ -132,7 +141,7 @@ def _shown_words(path, number):
     words = _poppler("pdftotext", "-bbox", *page, str(path), "-").decode("utf-8", "replace")
     wide, high = (float(n) for n in re.search(r'<page width="([\d.]+)" height="([\d.]+)"', words).groups()) if "<page " in words else (1, 1)
     boxes = re.finditer(r'<word xMin="(-?[\d.]+)" yMin="(-?[\d.]+)" xMax="(-?[\d.]+)" yMax="(-?[\d.]+)">([^<]*)</word>', words)
-    return html.unescape(re.sub(r"<[^>]+>", "", shown)), [((float(b[1]) / wide, float(b[2]) / high, float(b[3]) / wide, float(b[4]) / high), html.unescape(b[5])) for b in boxes]
+    return ordinary(html.unescape(re.sub(r"<[^>]+>", "", shown))), [((float(b[1]) / wide, float(b[2]) / high, float(b[3]) / wide, float(b[4]) / high), ordinary(html.unescape(b[5]))) for b in boxes]
 
 
 @lru_cache(maxsize=16)
@@ -157,6 +166,10 @@ def _ink(drawn, box) -> int:
 @lru_cache(maxsize=16)
 def text(path: Path) -> str:
     """All the words of a page, document or text file."""
+    return ordinary(_text(path))
+
+
+def _text(path):
     what = kind(path)
     if what == "pdf":
         done = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"], capture_output=True, timeout=120) if can_read_pdf() else None
@@ -298,6 +311,11 @@ def _letters(index):
 
 def table(path: Path, spec: dict) -> Iterator[dict[str, str]]:
     """The rows of a CSV, TSV, spreadsheet, JSON answer or fixed-width file, by column name."""
+    for row in _table(path, spec):
+        yield row if row[""].isascii() else {ordinary(k): ordinary(v) if isinstance(v, str) else v for k, v in row.items()}
+
+
+def _table(path, spec):
     what = kind(path)
     header = int(spec.get("header_row") or 1)
     if what == "xlsx":
@@ -373,7 +391,7 @@ def cells(path: Path) -> str:
             raw = archive.read(name) if name in archive.namelist() else b""
             if b"inlineStr" in raw or b't="str"' in raw:
                 found += [html.unescape(t.decode("utf-8", "replace")) for t in re.findall(rb"<(?:\w+:)?[tv]\b[^>]*>([^<]*[A-Za-z][^<]*)<", raw)]
-    return "\n".join(found)
+    return ordinary("\n".join(found))
 
 
 def row_value(path: Path, spec: dict) -> tuple[str, str]:

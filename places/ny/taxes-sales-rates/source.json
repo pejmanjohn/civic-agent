@@ -5,7 +5,7 @@
   "records": [
     "taxes"
   ],
-  "covers": "The total sales tax in every New York county outside New York City, in the city, and in the 20 cities the state lists by themselves. It is the state's list in force on the day we read it, dated March 1, 2025.",
+  "covers": "The total sales tax in every New York county outside New York City, in the city, and in the 18 other cities the state lists by themselves. It is the state's list in force on the day we read it, dated March 1, 2025.",
   "leaves_out": "Clothing and shoes under $110, which the state and some counties don't tax. Meals, parking, hotel rooms and fuel, which can have other rates.",
   "headline": {
     "asks": "What is the sales tax in New York City?",
