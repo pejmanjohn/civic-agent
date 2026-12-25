@@ -1,0 +1,45 @@
+{
+  "title": "Ohio school districts' enrollment, teacher pay and spending",
+  "publisher": "Ohio Department of Education and Workforce",
+  "url": "https://education.ohio.gov/Topics/Finance-and-Funding/School-Payment-Reports/District-Profile-Reports",
+  "records": [
+    "spending"
+  ],
+  "covers": "FY2026, the year to June 30, 2026: enrollment, average classroom teacher salary and operating spending per student for Ohio's 606 traditional school districts.",
+  "leaves_out": "Charter (community) and joint vocational schools. Building and other capital costs in spending. Figures marked #N/A: spending for Southern Local in Columbiana County. The report's tax, revenue and student group figures.",
+  "updates": "every year",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "06-30",
+  "beside": "spending-schools in places/us has Census figures to 2023-24, counted another way. This is Ohio's own FY2026 report, with teacher pay.",
+  "measures": {
+    "students": {
+      "record": "spending",
+      "label": "Students enrolled, as counted for state funding",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Average daily enrollment. Adds 20% for each student at a joint vocational school who would otherwise be in the district. It can be a fraction."
+    },
+    "teacher_pay": {
+      "record": "spending",
+      "label": "Average classroom teacher salary",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "definition": "Average salary of full-time-equivalent classroom teachers, without benefits. The Ohio figure is the state's average, weighted by enrollment."
+    },
+    "per_student": {
+      "record": "spending",
+      "label": "Operating spending per student",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "definition": "Day-to-day costs, not buildings or other capital, divided by year-end enrollment, a different count from the one shown. The Ohio figure is a weighted state average."
+    }
+  },
+  "headline": {
+    "asks": "How much do Ohio school districts spend to run schools, and what do teachers earn?",
+    "answers": "In FY2026 the state averages were $18,240 in operating spending per student and $78,536 in classroom teacher salary."
+  }
+}
