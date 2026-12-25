@@ -34,7 +34,7 @@ Key: big
 
 [chart: sizes]
 
-This doesn't mean that half of Americans live in a shrinking place. Most places are small, so they fill the list but hold few of the people. Count people instead of places, and {residents} of those in a city, village or borough live in one that got smaller.
+This is not a share of Americans. Small places fill the list but hold few of the people.
 
 ## Why do places shrink?
 Contents: Why
@@ -52,7 +52,7 @@ The records stop there. They don't say why people moved, or why there were more 
 - Every number of people is a Census Bureau estimate for July 1, through July 2025.
 - A place with one person fewer counts as smaller. The second chart shows how big the changes were.
 - Shrinking isn't new. More than half of cities and towns got smaller from 2010 to 2020.
-- In some states a village is also part of a township. Then both are on the list. Towns and townships are left out of the share of people who live in a place that got smaller, because their people would count twice.
+- In some states a village is also part of a township. Then both are on the list. Counted by people instead of places, {residents} of everybody who lives in a city, village or borough lives in one that got smaller. Towns and townships are left out of that share, because their people would count twice.
 - Since the 2020 count, the Census Bureau has worked out each county's people from births, deaths and moves, and divided them among its towns, mostly by how many homes each one has. So when no new homes go up in a town, its number mostly follows its county's. College dorms, prisons and nursing homes are added separately, and one of them opening, closing or filling up can move a small town's number a lot.
 - The answer holds from other starting years. Since 2021, {since_2021} of places got smaller, and since 2023, {since_2023}.
 - The country's total leaves out Puerto Rico, so our count of places does too. In Puerto Rico, {puerto_rico} of {puerto_rico_all} cities and towns got smaller.

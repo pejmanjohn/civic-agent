@@ -27,7 +27,7 @@ Lebanon's schools got $34 million from local property tax. Hartford's got none. 
 
 **In Vermont,** the state sets the tax and puts it in one fund, along with some sales tax and other money. That fund pays every district.
 
-**In New Hampshire,** most of the tax is set town by town, and pays for that town's own schools. The state sets one part of the tax, but even that part stays in the town that paid it.
+**In New Hampshire,** most of the tax is set town by town, and pays for that town's own schools. There is a state school tax too, but each town keeps what it collects for its own schools.
 
 **They used to be more alike.** In 1996-97, local money paid nearly 90% of the bill in New Hampshire and about two-thirds in Vermont. In 1997, the top court in each state ruled that leaning so heavily on local property tax broke the state's constitution. Vermont's lawmakers moved school funding to the state that same year. New Hampshire's added the state property tax in 1999, but local money still pays most of the bill.
 

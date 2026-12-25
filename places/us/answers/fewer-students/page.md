@@ -32,7 +32,7 @@ This count doesn't give reasons, and we can't give one for your district. For th
 
 **Private schools** can't be most of it. From fall 2015 to fall 2023, they gained about 190,000 students while public schools lost about 920,000.
 
-**Charter schools** gained more, about 850,000 students in the states we compared. They are public schools that a district doesn't run, so a district's count leaves them out. The districts themselves have {lost_all} million fewer students than ten years ago.
+**Charter schools** grew by about 850,000 students in the same ten years. They are public schools that a district doesn't run, so a district's count leaves them out. The districts lost {lost_all} million students.
 
 ## Are there fewer teachers too?
 Contents: Teachers
@@ -55,7 +55,7 @@ One state's records go further. See [why Washington's schools spend more with fe
 - A district here is whoever runs the public schools. In some places that is a city or a county, such as Boston and Fairfax County, Virginia. We left out districts with fewer than 100 students in 2015.
 - The answer holds if we count only districts with at least 300 students. Then {at_300} have fewer.
 - California's districts aren't in the ten-year comparison. In 2015 their numbers included about 555,000 students at charter schools, and by 2020 most charter schools were counted on their own. From fall 2020 to fall 2025, {ca_since} of California's districts lost students.
-- Charter schools that a district doesn't run count in a state's total, but not in any district. The gain of about 850,000 is for organizations that run only charter schools.
+- Charter schools that a district doesn't run count in a state's total, but not in any district. The gain of about 850,000 is for organizations that run only charter schools, in the states we compared.
 - Fall 2023 is the last year we have for both public and private schools. About 3 in 100 children were taught at home in 2016, and about the same in 2023.
 - Teaching jobs are full-time jobs, so two half-time teachers count as one.
 - Teaching jobs fell by about a sixth in Florida, Alaska and Louisiana, more than in any other state. We couldn't find out why. Without those states the drop in shrinking districts is {teachers_without}.

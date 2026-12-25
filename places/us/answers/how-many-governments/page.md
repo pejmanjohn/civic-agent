@@ -4,9 +4,7 @@ It depends where you live. Harris County, Texas has {harris} local governments. 
 
 A government here means any public body with its own budget and its own leaders. That can be a county, a city, a school district, or a small district that only runs the water. Is {harris} a lot? Yes. Half of all counties have {typical_county} or fewer.
 
-Nobody lives under all {harris}. Most of them cover only part of the county. A home in the city of Houston has eight names on its property tax bill.^ Add the state and the country and that makes ten. In most of Fairfax County the bill has one name, the county.
-
-^ That is for a home in the Houston school district. The eight are listed under How we know.
+Nobody lives under all {harris}. Most of them cover only part of the county. A home in Houston can have eight names on its property tax bill. Add the state and the country and that makes ten. In most of Fairfax County the bill has one name, the county.
 
 [chart: two]
 
@@ -16,7 +14,7 @@ Nobody lives under all {harris}. Most of them cover only part of the county. A h
 
 A high number isn't proof of waste, and a low one isn't proof of thrift. The count says how the work is split up. It doesn't say what the work costs. We couldn't find out whether places with more of them spend more.
 
-## Why do some counties have hundreds, and others a handful?
+## Why does Harris County have so many, and Fairfax County so few?
 Contents: Why so different
 > Mostly water. Of Harris County's {harris_districts} special districts, {harris_utility} have a name like water district or utility district.
 Key: harris_utility
