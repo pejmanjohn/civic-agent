@@ -5,7 +5,7 @@ import { locate, normalize, type Place } from "./lookup.ts";
 const SEATS = "us/officials-congress",
   LAWS = "us/laws-congress",
   LAND = "us/officials-house-districts/land";
-const LOOK_UP = {
+export const LOOK_UP = {
   house_member: "https://www.house.gov/representatives/find-your-representative",
   senators: "https://www.senate.gov/senators/senators-contact.htm",
   house_votes: "https://clerk.house.gov/Votes",
@@ -29,10 +29,10 @@ type Bill = { bill: string; name: string; law?: Entry; votes: Entry[] };
 const months = "January February March April May June July August September October November December".split(
   " ",
 );
-const day = (iso: string) => `${months[+iso.slice(5, 7) - 1]} ${+iso.slice(8)}, ${iso.slice(0, 4)}`;
+export const day = (iso: string) => `${months[+iso.slice(5, 7) - 1]} ${+iso.slice(8)}, ${iso.slice(0, 4)}`;
 const list = (items: string[]) =>
   items.length < 3 ? items.join(" and ") : items.slice(0, -1).join(", ") + " and " + items.at(-1);
-function nth(category: string) {
+export function nth(category: string) {
   const n = Number(/\d+$/.exec(category)?.[0]);
   if (!n) return "whole state";
   const end = [11, 12, 13].includes(n % 100) ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
@@ -154,8 +154,8 @@ const seat = (e: Entry & { until: string; location: string }): Seat => ({
   url: e.url,
   numbers: e.location.match(/\b(?:[A-Z]\d{6}|S\d{3})\b/g) ?? [],
 });
-const vacant = (s: Seat) => s.name === "Vacant";
-const seatId = (state: string, category: string) =>
+export const vacant = (s: Seat) => s.name === "Vacant";
+export const seatId = (state: string, category: string) =>
   `house-${state}-${(/\d+$/.exec(category)?.[0] ?? "0").padStart(2, "0")}`;
 
 /** The House districts of a place for each Congress, the largest part of its land first. */
@@ -202,7 +202,7 @@ async function located(db: D1Database, place: Place) {
   return { maps: [] };
 }
 
-async function members(db: D1Database, place: Place, today: string) {
+export async function members(db: D1Database, place: Place, today: string) {
   const state = place.id.split("/")[0];
   const [seats, { maps, by }, info] = await Promise.all([
     entriesOf(db, SEATS, " AND place=(SELECT pk FROM places WHERE id=?)", state).then((r) => r.map(seat)),

@@ -43,6 +43,8 @@ export const liveTables = [
   "CREATE TABLE IF NOT EXISTS links(place TEXT NOT NULL, record TEXT NOT NULL, url TEXT NOT NULL, day TEXT NOT NULL, gone INTEGER NOT NULL, UNIQUE(place, record, url))",
   "CREATE INDEX IF NOT EXISTS links_by_day ON links(day)",
   "CREATE TABLE IF NOT EXISTS trouble(day TEXT NOT NULL, tool TEXT NOT NULL, error TEXT NOT NULL, times INTEGER NOT NULL, PRIMARY KEY(day, tool, error)) WITHOUT ROWID",
+  // How many addresses were looked up on a day. Never which.
+  "CREATE TABLE IF NOT EXISTS looked_up(day TEXT PRIMARY KEY, times INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS kept(name TEXT PRIMARY KEY, json TEXT NOT NULL, at TEXT NOT NULL) WITHOUT ROWID",
 ];
 
