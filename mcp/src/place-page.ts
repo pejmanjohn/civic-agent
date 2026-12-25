@@ -87,6 +87,8 @@ function render(template: Response, id: string, name: string, content?: ReturnTy
       description,
     ],
     ['meta[property="og:url"]', url],
+    ['meta[property="og:image"]', new URL("/card/" + id + ".png", url).href],
+    ['meta[property="og:image:alt"]', description],
   ])
     html.on(selector, {
       element(e) {

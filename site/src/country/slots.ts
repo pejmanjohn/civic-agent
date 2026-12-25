@@ -3,6 +3,7 @@
    here, because the Worker runs this too. */
 import { order, record } from './records.ts';
 import { best, numbers, shown, told, type Num } from './numbers.ts';
+import type { Pictured } from './sharepic.ts';
 import { credit, heading, marks, twelve } from './twelve.ts';
 import type { Card, Fact, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
 import { called, esc, full, inWords, its, lead, list, marked, month, noun, num, upper } from './words.ts';
@@ -18,11 +19,13 @@ const web = (url: string) => (/^https?:\/\//.test(url) ? esc(url) : '#');
 
 /* ---------- where am I ---------- */
 
+/** A county called Indiana, in Pennsylvania, keeps its last word. */
+const STATES = /^(?:Arkansas|Colorado|Delaware|Hawaii|Idaho|Indiana|Iowa|Mississippi|Nevada|New York|Ohio|Oklahoma|Oregon|Texas|Utah|Washington|Wyoming) County$/;
 const MENU = 14;
 /** Up by the names, sideways by the menu on the last one. */
 export function trail(card: Card, stateName: string, counties: Named[], beside: Named[], heading: string): string {
   const up = [card.id === 'us' ? '' : '<li><a href="/"><span class="long">United States</span><span class="brief">U.S.</span></a></li>', card.kind === 'state' || card.kind === 'tribe' || card.kind === 'country' ? '' : `<li>${link(card.state, stateName)}</li>`,
-    ...(card.kind === 'county' ? [] : counties.slice(0, 1).map((c) => `<li>${link(c.id, c.name).replace(/( (?:County|Parish|Borough))<\/a>/, c.name.startsWith(`${card.name} `) ? '$1</a>' : '<span class="long">$1</span></a>')}</li>`))];
+    ...(card.kind === 'county' ? [] : counties.slice(0, 1).map((c) => `<li>${link(c.id, c.name).replace(/( (?:County|Parish|Borough))<\/a>/, c.name.startsWith(`${card.name} `) || STATES.test(c.name) ? '$1</a>' : '<span class="long">$1</span></a>')}</li>`))];
   const here = beside.length ? `<details class="hop"><summary aria-current="page">${esc(card.name)}</summary><div class="hop-list"><p>${esc(heading)}</p><ul>${beside.slice(0, MENU).map((p) => `<li>${link(p.id, p.name)}</li>`).join('')}</ul></div></details>` : `<span aria-current="page">${esc(card.name)}</span>`;
   return `<ol>${up.join('')}<li class="here">${here}</li></ol>`;
 }
@@ -96,7 +99,7 @@ export function said(f: Fact, name = ''): string {
 /* How a page without records opens. Where something stands out that people wouldn't guess, with that sentence, from
    engine/opening.py. Everywhere else with the number that is furthest from places like it. With no number at all, with
    the question its own records would answer. */
-const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/, STANDS_OUT = new Set(['people', 'runs', 'debt', 'governments']);
+const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/, STANDS_OUT = new Set(['people', 'runs']);
 function opens(v: View): Fact | undefined {
   const first = v.news.length ? undefined : v.facts.find((f) => f.id === 'opening');
   return first && (STANDS_OUT.has(first.rule ?? '') || (first.rule === 'where' && v.card.kind === 'county' && !best(numbers(v.card, v.facts)))) && first.through >= '2020' ? first : undefined;
@@ -160,8 +163,10 @@ const leads = (card: Card) => (card.leads.length ? `<h2 class="qa l"><span class
 /** Three numbers beside the headline of a place without records, or under the news of one with them. */
 const CARDS = 3;
 function cards(v: View): Num[] {
-  const n = leads0(v), said = opens(v), all = numbers(v.card, v.facts).filter((x) => x.id !== n?.id && !(said && { people: 'people', debt: 'debt', runs: 'biggest' }[said.rule ?? ''] === x.id));
-  return all.slice(0, CARDS);
+  const n = leads0(v), said = opens(v), all = numbers(v.card, v.facts).filter((x) => x.id !== n?.id && !(said && { people: 'people', runs: 'biggest' }[said.rule ?? ''] === x.id));
+  /* Police can be what most of the money goes to. Once is enough. */
+  const police = n?.id === 'police' || all[0]?.id === 'police';
+  return all.filter((x) => !(police && x.id === 'biggest' && x.label === 'Police')).slice(0, CARDS);
 }
 const three = (v: View) => { const all = cards(v); return all.length ? `<div class="nums">${all.map((n) => shown(n, v.card.name)).join('')}</div>` : ''; };
 /** Why a number can be low or high without anything being wrong. */
@@ -178,6 +183,16 @@ const rest = (v: View) => {
 const PLURAL: Partial<Record<Kind, string>> = { city: 'Cities and towns', town: 'Towns', county: 'Counties', school: 'School districts', district: 'Districts' };
 /** Under the headline: how many of the twelve are here, and the way to them. */
 const acts = (v: Pick<View, 'card'>) => `<div class="acts">${marks(v.card)}</div>`;
+
+/** What the share picture says: the number the page opens with. */
+export function pictured(v: View): Pictured {
+  const { card } = v, all = numbers(card, v.facts), first = opens({ ...v, news: [] }), n = first ? undefined : best(all), at = { name: card.name, state: v.stateName };
+  if (n) return { ...at, big: n.big, tells: n.tells, other: n.other, more: n.id === 'water' && n.note.length < 150 ? n.note : undefined, source: `${upper(n.when)}. ${n.by}.` };
+  if (first) return { ...at, big: upper(first.short).replace('.0%', '%'), tells: first.label.replace(/, in the year ending .+$|, in \d{4}$/, ''), more: [crisp(v, first)[1], first.beside].filter(Boolean).join(' '), source: `${/^\d{4}-12-31$/.test(first.through) ? first.through.slice(0, 4) : month(first.through)}. ${first.by}.` };
+  if (card.kind === 'tribe') return { ...at, question: `What would you ask ${card.name.length > 40 ? 'about it' : `about ${card.name}`}?`, more: 'Its page is ready for its own records.' };
+  const what = noun(card, v.does);
+  return { ...at, question: `What does this ${what} do with your money?`, more: 'See what we know, and help add its records.' };
+}
 
 /** New York has a Town of Naples and a village called Naples. In a sentence it is "the Town of Naples". */
 function withThe(name: string, parts: Slots): Slots {

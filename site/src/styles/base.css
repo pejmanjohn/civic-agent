@@ -181,7 +181,7 @@ input:not(:placeholder-shown) ~ .hint { display: none; }
 .foot nav a { display: inline-block; padding-block: 5px; font-weight: 600; }
 .foot button { background: none; border: 2px solid var(--ink); border-radius: 0; padding: 7px 14px; font-weight: 600; font-size: 14px; }
 .foot button:hover { background: var(--ink); color: var(--paper); }
-@media (max-width: 960px) { .foot .colophon { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
+@media (max-width: 1160px) { .foot .colophon { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
 
 /* ---------- related answers ---------- */
 .next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--col); padding-block: var(--gap); }

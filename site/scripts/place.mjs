@@ -5,16 +5,21 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
+import { deflateSync } from 'node:zlib';
 import { rolldown } from 'rolldown';
 
 const here = import.meta.dirname, db = new DatabaseSync(resolve(process.env.US_DB ?? join(here, '../../build/us.db')), { readOnly: true });
 const out = join(mkdtempSync(join(tmpdir(), 'civic-place-')), 'place.mjs');
-const entry = `export { view, NOWHERE } from ${JSON.stringify(join(here, '../src/country/view.ts'))}; export { slots } from ${JSON.stringify(join(here, '../src/country/slots.ts'))};`;
+const entry = `export { view, NOWHERE } from ${JSON.stringify(join(here, '../src/country/view.ts'))}; export { slots, pictured } from ${JSON.stringify(join(here, '../src/country/slots.ts'))}; export { sharePicture } from ${JSON.stringify(join(here, '../src/country/sharepic.ts'))};`;
 const bundle = await rolldown({ input: 'entry', plugins: [{ name: 'entry', resolveId: (id) => (id === 'entry' ? id : null), load: (id) => (id === 'entry' ? entry : null) }] });
 await bundle.write({ file: out, format: 'esm' });
-const { view, slots, NOWHERE } = await import(pathToFileURL(out));
+const { view, slots, pictured, sharePicture, NOWHERE } = await import(pathToFileURL(out));
 
 const sql = { all: async (text, ...values) => db.prepare(text).all(...values) };
+
+const cardOf = (id) => { const row = db.prepare('SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE c.id = ? AND p.active = 1').get(id); return row && JSON.parse(row.json); };
+/** What its link looks like in a message, or undefined when there is no such place. */
+export async function picture(id) { const card = cardOf(id); return card && sharePicture(pictured(await view(sql, id, NOWHERE, card)), (d) => deflateSync(d, { level: 6 })); }
 
 /** The finished page, or undefined when there is no such place. */
 export async function page(id, template, near = NOWHERE) {
@@ -27,7 +32,7 @@ export async function page(id, template, near = NOWHERE) {
   const say = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'), address = `https://civic.sh/${id}`;
   return done.replace(/<title>[^<]*/, html(`<title>${say(parts.title)} | civic.sh`))
     .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, (_, a) => a + say(parts.description))
-    .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + say(parts.title)).replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + address)
+    .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + say(parts.title)).replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + address).replace(/(<meta property="og:image" content=")[^"]*/, (_, a) => `${a}https://civic.sh/card/${id}.png`).replace(/(<meta property="og:image:alt" content=")[^"]*/, (_, a) => a + say(parts.description))
     .replace('<meta name="robots" content="noindex">', html(`<link rel="canonical" href="${address}">`));
 }
 
