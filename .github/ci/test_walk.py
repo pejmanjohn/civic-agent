@@ -520,19 +520,29 @@ class Trouble(World):
 
     def test_more_files_than_one_run_can_open(self):
         hub = self.hub
+        for name in ("report", "report", "report", "junk"):              # Somebody else's files come first, under our name and under another.
+            hub.run(".github/workflows/theirs.yml", "pull_request", "x", files=(name, {"report.json": "{}"}))
         for n, town in enumerate(("nampa", "caldwell", "moscow"), 20):
             hub.pull(n, {f"places/id/{town}/budget/source.json": "{}"}, person(town, n))
             hub.run(report.CHECK, "pull_request", hub.pulls[n]["head"]["sha"], "failure", ("report", {"report.json": json.dumps({"number": n, "sha": hub.pulls[n]["head"]["sha"], "problem": "invalid", "sources": []})}))
-        for name in ("report", "junk"):                                  # Somebody else's files, under our name and under another.
-            hub.run(".github/workflows/theirs.yml", "pull_request", "x", files=(name, {"report.json": "{}"}))
         with mock.patch.object(keep, "FILES", 2):
             for want in (2, 3, 3):
                 self.keep()
                 self.assertEqual(sum(hub.labels(n) == {"waiting on contributor"} for n in range(20, 23)), want)
-        self.assertEqual(len(self.notes()["files"]), 1)
+        self.assertEqual(len(self.notes()["files"]), 3)
         hub.later(minutes=61)
         self.keep()
         self.assertEqual(self.notes()["files"], [])
+
+    def test_a_file_that_is_gone_does_not_stop_the_line(self):
+        hub = self.hub
+        for n, town in enumerate(("nampa", "caldwell"), 20):
+            hub.pull(n, {f"places/id/{town}/budget/source.json": "{}"}, person(town, n))
+            hub.run(report.CHECK, "pull_request", hub.pulls[n]["head"]["sha"], "failure", ("report", {"report.json": json.dumps({"number": n, "sha": hub.pulls[n]["head"]["sha"], "problem": "invalid", "sources": []})}))
+        first, real = min(hub.zips), hub.api
+        with mock.patch.object(keep, "api", lambda path, *a, **k: refuse(404, "Not Found") if path == f"actions/artifacts/{first}/zip" else real(path, *a, **k)):
+            self.keep()
+        self.assertEqual((self.notes()["files"], hub.labels(21)), ([], {"waiting on contributor"}))
 
     def test_when_the_notes_are_gone(self):
         hub = self.hub

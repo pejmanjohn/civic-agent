@@ -4,6 +4,7 @@ agents that wait for an answer, then authors who have something to fix, then the
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -100,7 +101,7 @@ def stored(state, at):
             if len(said) < 100 or said[-1]["created_at"] < since:
                 break
     state["files"] = sorted((f for f in state["files"] if when(f["at"]) > at - timedelta(days=1)), key=lambda f: f["id"])
-    return {name: [(f["run"], f["id"]) for f in state["files"] if f["name"] == name][:FILES] for name in ("report", "read")}
+    return {name: [(f["run"], f["id"]) for f in state["files"] if f["name"] == name] for name in ("report", "read")}
 
 
 def done_with(state, number):
@@ -108,10 +109,14 @@ def done_with(state, number):
     state["seen"].append(f"a{number}")
 
 
-def strange(state, number, at):
-    """No finished run of ours left this file. Perhaps the run is still ending. After an hour it was somebody else's."""
-    if any(f["id"] == number and when(f["at"]) < at - timedelta(hours=1) for f in state["files"]):
-        done_with(state, number)
+def ours_first(state, files, runs, at):
+    """As many files as one run may open, and only those that a finished run of ours left. The others don't use up the room. Their run may still be ending, and after
+    an hour they were somebody else's."""
+    old = {f["id"] for f in state["files"] if when(f["at"]) < at - timedelta(hours=1)}
+    for run, number in files:
+        if run not in runs and number in old:
+            done_with(state, number)
+    return [(run, number) for run, number in files if run in runs][:FILES]
 
 
 def runs_of(workflow, events, wanted):
@@ -128,7 +133,13 @@ def runs_of(workflow, events, wanted):
 def opened(number, name):
     """The one small file inside. Each is fetched once in a run."""
     if number not in fetched:
-        fetched[number] = api(f"actions/artifacts/{number}/zip", binary=True)
+        try:
+            fetched[number] = api(f"actions/artifacts/{number}/zip", binary=True)
+        except subprocess.CalledProcessError as error:
+            # Gone, and that is about this one file. Anything else is GitHub asking us to wait.
+            if re.search(rb'"status": ?"(404|410)"|HTTP (404|410)', (error.output or b"") + (error.stderr or b"")):
+                raise ValueError("The file is gone.") from None
+            raise
     raw = fetched[number]
     if name == "report.json":
         return report.unpack(raw)
@@ -151,11 +162,8 @@ def reports(state, book_folder, at, files):
         return
     runs = runs_of("check.yml", ("pull_request_target", "pull_request"), {run for run, _ in files})
     silent = [r for r in runs.values() if r["conclusion"] in ("failure", "timed_out", "startup_failure")] if late else []
-    for id, number in files:
-        run = runs.get(id)
-        if not run:
-            strange(state, number, at)
-            continue
+    for id, number in ours_first(state, files, runs, at):
+        run = runs[id]
         try:
             doc = opened(number, "report.json")
         except (ValueError, KeyError, zipfile.BadZipFile):
@@ -202,10 +210,7 @@ def readings(state, book, book_folder, at, lines, files):
     """Answer the agents that asked for a record or read one, and fill in the lines for the ledger. Each comment stands by itself: one that breaks
     something is answered and put away, and never keeps the others waiting."""
     runs, asked = runs_of("read.yml", ("issue_comment",), {run for run, _ in files}) if files else {}, {}
-    for id, number in files:
-        if id not in runs:
-            strange(state, number, at)
-            continue
+    for id, number in ours_first(state, files, runs, at):
         try:
             left = opened(number, "read.json")
             asked[str(left["comment"])] = {"verdict": left.get("verdict"), "print": left.get("print"), "file": number}
