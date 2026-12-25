@@ -1,0 +1,255 @@
+[
+  {
+    "place": "il/effingham",
+    "measure": "billed",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows no tax for the library and about $1,000 for each pension fund this year. Each was over $900,000 in 2024."
+  },
+  {
+    "place": "il/baylis",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $2,088 billed for 2023 and $9,330 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/baylis",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.23588 for 2023 and 0.92907 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/ford-heights-public-library-district",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.004069 for 2024 and 0.001373 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/districts/fort-russell-fire-protection-district",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $51,177 billed for 2023 and $153,602 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/fort-russell-fire-protection-district",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.067 for 2023 and 0.187 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/franklin-fire-protection-district",
+    "measure": "billed",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows $47,764 billed for 2024 and $175,777 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/districts/franklin-fire-protection-district",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.05956 for 2024 and 0.21209 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/districts/grand-tower-park-district",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $3,135 billed for 2023 and $91,420 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/grand-tower-park-district",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.01769 for 2023 and 2.31439 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/lake-marian-river-conservancy-district",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $52 billed for 2023 and $22,191 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/lake-marian-river-conservancy-district",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.000264 for 2023 and 0.10071 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/marshall-fire-protection-district",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $664,603 billed for 2023 and $253,104 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/marshall-fire-protection-district",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.3734 for 2023 and 0.1276 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/mount-pulaski-public-library-district",
+    "measure": "billed",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows $215,471 billed for 2024 and $548,973 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/districts/tower-rock-fire-protection-district",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.29272 for 2023 and 1.4439 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/virgil-township-solid-waste-disposal-district",
+    "measure": "billed",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows $13,756 billed for 2024 and $20 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/districts/virgil-township-solid-waste-disposal-district",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.014806 for 2024 and 2e-05 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/districts/warren-waukegan-fire-protection-district",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $994,886 billed for 2023 and $3,723,937 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/warren-waukegan-fire-protection-district",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.179199 for 2023 and 0.603368 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/districts/west-peoria-fire-protection-district",
+    "measure": "billed",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows $146,604 billed for 2024 and $432,895 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/districts/west-peoria-fire-protection-district",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.30326 for 2024 and 0.82796 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/eliza-township",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $121,960 billed for 2023 and $47,651 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/eliza-township",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.686881 for 2023 and 0.241839 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/grand-tower-township",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.63863 for 2023 and 3.72855 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/liverpool",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $2,187 billed for 2023 and $5,662 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/sadorus",
+    "measure": "billed",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows $21,482 billed for 2024 and $28 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/sadorus",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.2577 for 2024 and 0.0003 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/south-roxana",
+    "measure": "billed",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows $337,894 billed for 2024 and $119,877 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/south-roxana",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 1.5014 for 2024 and 0.5008 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/vermont",
+    "measure": "billed",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows $75,233 billed for 2024 and $21,464 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/vermont",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 1.471 for 2024 and 0.4054 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/wadsworth",
+    "measure": "billed",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows $20,947 billed for 2023 and $158 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/wadsworth",
+    "measure": "billed",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows $158 billed for 2024 and $8 for 2025. It doesn't say why."
+  },
+  {
+    "place": "il/wadsworth",
+    "measure": "rate",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 0.013021 for 2023 and 8.7e-05 for 2024. It doesn't say why."
+  },
+  {
+    "place": "il/wadsworth",
+    "measure": "rate",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's table shows a rate of 8.7e-05 for 2024 and 4e-06 for 2025. It doesn't say why."
+  }
+]
