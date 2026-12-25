@@ -76,6 +76,11 @@
       "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816"
     },
     {
+      "id": "B25103",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25103.dat",
+      "sha256": "ba3a7cd0955d1d94d8e34632ba9e5e41780a97d4820fa7c534d23da7dfe2e1c8"
+    },
+    {
       "id": "B27020",
       "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b27020.dat",
       "sha256": "212509d501f1e44a2540822a0dcaf845d6824199ded9fed2cd47f8d1c99fb125"
@@ -176,6 +181,26 @@
       "period": "2024"
     },
     {
+      "doc": "B25103",
+      "row": "1600000US0642524",
+      "column": "B25103_E001",
+      "as_printed": "2737",
+      "times": 1,
+      "place": "ca/lompoc",
+      "measure": "property_tax",
+      "period": "2024"
+    },
+    {
+      "doc": "B25103",
+      "row": "0500000US26161",
+      "column": "B25103_E001",
+      "as_printed": "5678",
+      "times": 1,
+      "place": "mi/washtenaw-county",
+      "measure": "property_tax",
+      "period": "2024"
+    },
+    {
       "doc": "B25077",
       "row": "1600000US5333175",
       "column": "B25077_E001",
@@ -256,6 +281,17 @@
       "period": "2024"
     },
     {
+      "doc": "B25103",
+      "row": "1600000US0642524",
+      "column": "B25103_M001",
+      "as_printed": "207",
+      "times": 1,
+      "place": "ca/lompoc",
+      "measure": "margin_usd",
+      "period": "2024",
+      "category": "Typical yearly property tax bill"
+    },
+    {
       "doc": "B25064",
       "row": "0500000US53033",
       "column": "B25064_M001",
@@ -287,6 +323,68 @@
       "measure": "margin_people",
       "period": "2024",
       "category": "Residents in the five-year survey"
+    }
+  ],
+  "replay": [
+    {
+      "doc": "B01003",
+      "id_column": "GEO_ID",
+      "matches": "geo_id",
+      "period": "2024",
+      "columns": {
+        "population": "B01003_E001",
+        "margin_people/Residents in the five-year survey": "B01003_M001"
+      }
+    },
+    {
+      "doc": "B19013",
+      "id_column": "GEO_ID",
+      "matches": "geo_id",
+      "period": "2024",
+      "columns": {
+        "median_income": "B19013_E001",
+        "margin_usd/Median household income": "B19013_M001"
+      }
+    },
+    {
+      "doc": "B25064",
+      "id_column": "GEO_ID",
+      "matches": "geo_id",
+      "period": "2024",
+      "columns": {
+        "median_rent": "B25064_E001",
+        "margin_usd/Median monthly rent with utilities": "B25064_M001"
+      }
+    },
+    {
+      "doc": "B25077",
+      "id_column": "GEO_ID",
+      "matches": "geo_id",
+      "period": "2024",
+      "columns": {
+        "home_value": "B25077_E001",
+        "margin_usd/Median value of owner-occupied homes": "B25077_M001"
+      }
+    },
+    {
+      "doc": "B25103",
+      "id_column": "GEO_ID",
+      "matches": "geo_id",
+      "period": "2024",
+      "columns": {
+        "property_tax": "B25103_E001",
+        "margin_usd/Typical yearly property tax bill": "B25103_M001"
+      }
+    },
+    {
+      "doc": "B01002",
+      "id_column": "GEO_ID",
+      "matches": "geo_id",
+      "period": "2024",
+      "columns": {
+        "median_age": "B01002_E001",
+        "margin_count/Median age in years": "B01002_M001"
+      }
     }
   ]
 }

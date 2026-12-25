@@ -78,7 +78,7 @@ import { appendFileSync } from "node:fs";
 globalThis.fetch = async url => {
   appendFileSync("requests", url+"\\n");
   if (url.includes("grads.") && process.env.BAD) return new Response("", {status: 500});
-  return new Response(url.endsWith("/mcp") ? '{"result":{"tools":[{"name":"place"}]}}' : "<html>Washington");
+  return new Response(url.endsWith("/mcp") ? '{"result":{"tools":[{"name":"place"}]}}' : '<html>Washington<link rel="stylesheet" href="/_a/page.css">');
 };
 '''
 
@@ -134,7 +134,7 @@ class Release(unittest.TestCase):
         self.assertEqual(sum(cmd[0] == "deploy" for cmd in calls), 3)
         self.assertFalse(any("delete" in cmd for cmd in calls))
         self.assertEqual((self.mcp / "requests").read_text().splitlines()[:3],
-                         ["https://civic.sh/", "https://civic.sh/mcp", "https://grads.civic.sh/"])
+                         ["https://civic.sh/", "https://civic.sh/id/boise", "https://civic.sh/_a/page.css"])
         state["db"][0]["digest"] = "wrong"
         self.state.write_text(json.dumps(state))
         self.assertIn("Unverified", self.invoke("--prepared", ok=False))

@@ -419,11 +419,14 @@ async function nationalRank(db: D1Database, input: Input) {
   const students = `(SELECT o3.value FROM observations o3 WHERE o3.place=p.pk AND o3.measure=(SELECT pk FROM measures WHERE id='us/services-schools/students')
     AND o3.category=(SELECT pk FROM categories WHERE category='') AND o3.period=(SELECT pk FROM periods WHERE period='2025-26'))`;
   const select = `WITH points AS MATERIALIZED (
-    SELECT p.id government_id,p.name,p.state,o.value,e.status,e.through,d.period_type,p.pk,o.measure,
+    SELECT p.id government_id,p.name,p.state,o.value,e.through,d.period_type,p.pk,o.measure,
+      CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.period${since ? " IN (d.period,?6)" : "=d.period"}
+        AND n.category IN ('',c.category) AND n.kind='likely_error') THEN 'likely_error' ELSE e.status END status,
       ${people("coalesce(nullif(e.through,''),replace(d.period,'FY','')||'-12-31')")} population,
       ${since ? "(SELECT o2.value FROM observations o2 JOIN periods d2 ON d2.pk=o2.period WHERE o2.place=p.pk AND o2.measure=o.measure AND o2.category=o.category AND d2.period=?6 AND d2.period_type=d.period_type)" : "NULL"} base,
       ${since ? people("(replace(?6,'FY','')||'-12-31')") : "NULL"} base_population
     FROM ${state ? "places p CROSS JOIN observations o ON o.place=p.pk" : "observations o INDEXED BY ranking JOIN places p ON p.pk=o.place"}
+    JOIN categories c ON c.pk=o.category
     JOIN periods d ON d.pk=o.period JOIN editions e ON e.pk=o.edition
     WHERE o.measure=?1 AND o.period IN (SELECT pk FROM periods WHERE period=?2) AND o.category=(SELECT pk FROM categories WHERE category=?3)
       AND p.kind=?4 AND (?5 IS NULL OR d.period_type=?5) AND ?6=?6 AND (?7 IS NULL OR p.state=?7)
@@ -481,6 +484,10 @@ async function nationalRank(db: D1Database, input: Input) {
   if (included.some((r) => r.status !== "final"))
     warnings.push("Some figures are the publisher's own estimates or provisional. Check each row's status.");
   if (excluded.estimated) warnings.push("The ranking leaves out estimated figures.");
+  if (excluded.likely_error)
+    warnings.push(
+      `The ranking leaves out ${excluded.likely_error} figures that are probably wrong. Their source notes say why.`,
+    );
   if (new Set(included.flatMap((r) => [r.first, r.last])).size > 1)
     warnings.push("Reporting years end on different dates.");
   if (!included.length) warnings.push("No eligible figures for this period, category and kind of place.");

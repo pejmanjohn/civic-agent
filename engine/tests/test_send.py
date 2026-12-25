@@ -1,67 +1,19 @@
 """From a finished folder to an open pull request, with every way it can be interrupted."""
-import csv
 import io
 import json
 import os
 import subprocess
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import redirect_stdout
 from unittest import mock
 
 from engine import check, cli, next as hand, send, source
 from engine.tests import hub
-from engine.tests.sample import PAGE, Case, pdf
-
-NAME = "id/boise/budget"
-ANSWERS = ("--job", "no")
+from engine.tests.sample import pdf
+from engine.tests.signed_in import NAME, SignedIn
 
 
-@unittest.skipIf(os.name == "nt", "the stand-ins for gh and git are scripts")
-class Sending(Case):
-    def setUp(self):
-        super().setUp()
-        self.hub = hub.Hub(self.home / "hub")
-        self.clone = self.hub.clone(self.home / "clone")
-        self.places = self.clone / "places"
-        settings = self.home / "gitconfig"
-        settings.write_text("[user]\n\tname = Sam Example\n\temail = sam@example.com\n")
-        env = mock.patch.dict(os.environ, {"PATH": f"{self.hub.bin}{os.pathsep}{os.environ['PATH']}", "GIT_CONFIG_GLOBAL": str(settings), "GIT_CONFIG_NOSYSTEM": "1", "CLAUDECODE": "1"})
-        env.start()
-        self.addCleanup(env.stop)
-        for gone in ("CIVIC_OFFLINE", "GH_TOKEN", "GITHUB_TOKEN"):
-            os.environ.pop(gone, None)
-        for patch in (mock.patch.object(source, "PLACES", self.places), mock.patch.object(send.time, "sleep", lambda seconds: None)):
-            patch.start()
-            self.addCleanup(patch.stop)
-        self.settings = settings
-        self.publish(pdf(["Cover of the adopted budget", PAGE]))
-        self.forget()
-
-    def send(self, *args, expect=0, name=NAME, answers=ANSWERS):
-        out, err = io.StringIO(), io.StringIO()
-        check.base.cache_clear()
-        check._published_folders.cache_clear()
-        with redirect_stdout(out), redirect_stderr(err):
-            code = cli.main(["send", name, *answers, *args])
-        self.assertEqual(code, expect, out.getvalue() + err.getvalue())
-        return out.getvalue() + err.getvalue()
-
-    def pulls(self):
-        return self.hub.state["pulls"]
-
-    def nothing_public(self):
-        state = self.hub.state
-        self.assertEqual((state["pulls"], state["forks"], state["comments"]), ([], {}, []))
-        self.assertNotIn("git push", state["calls"])
-
-    def local(self, *args):
-        return hub.run("-C", str(self.clone), *args)
-
-    def table(self, rows=None):
-        text = io.StringIO()
-        csv.writer(text, lineterminator="\n").writerows([source.FIGURE_FIELDS, *(rows or self.rows)])
-        return text.getvalue()
-
+class Sending(SignedIn):
     # The way it should go
 
     def test_the_first_time_makes_a_copy_and_opens_a_ready_pull_request(self):
@@ -75,11 +27,13 @@ class Sending(Case):
         pull, = self.pulls()
         self.assertEqual(self.hub.files_in(1), [f"places/{NAME}/{f}" for f in ("figures.csv", "proof.json", "source.json")])
         self.assertEqual((pull["draft"], pull["head"]["label"], pull["title"]), (False, f"sam:add/{NAME}", f"Add Boise's adopted budget ({NAME})"))
-        for words in ("### id/boise/budget", "Made with Claude Code.", "Nobody has read these numbers by hand", "**Works for Boise, for a campaign, or for a company that sells to it?** no"):
+        for words in ("### id/boise/budget", "Made with Claude Code.", "**Works for Boise, for a campaign, or for a company that sells to it?** no"):
             self.assertIn(words, pull["body"])
         self.assertIn(f"Sent. https://github.com/{hub.REPO}/pull/1", said)
         self.assertIn("Boise shows on the map as being added: https://civic.sh/id/boise", said)
-        self.assertIn("./civic next --check", said)
+        self.assertIn("another agent, picked by lot, reads the document cold", said)
+        self.assertIn("./civic next --keep-going", said)
+        self.assertNotRegex(said + pull["body"], r"(?i)by hand|a person read")
         self.assertEqual(json.loads(self.hub.show(f"add/{NAME}:places/{NAME}/source.json"))["added_by"], "sam")
         self.assertEqual((self.local("status", "--porcelain"), self.local("rev-parse", "HEAD"), self.local("branch", "--show-current")), before)
 
@@ -115,7 +69,6 @@ class Sending(Case):
         self.write(**{"figures.csv": None, "proof.json": None})
         said = self.send()
         self.assertIn("A link doesn't light the map", said)
-        self.assertIn("**A link only.**", self.pulls()[0]["body"])
 
     def test_two_records_go_in_two_pull_requests_with_one_folder_each(self):
         self.write()
@@ -131,7 +84,6 @@ class Sending(Case):
         self.web["https://civic.sh/live.json"] = json.dumps({"counts": {"hours_to_merge": 19.6}, "readers_wanted": 14}).encode()
         said = self.send()
         self.assertIn("What they clear goes in once a day.\nLately that has taken about 20 hours. GitHub will email you when it is in.", said)
-        self.assertIn("14 records need a second look", said)
 
     def test_only_the_files_a_source_is_made_of_go_out(self):
         self.write()
@@ -148,29 +100,7 @@ class Sending(Case):
         self.send()
         self.assertEqual(len(self.hub.files_in(1)), 3)
 
-    # What the person said and read
-
-    def test_what_a_person_read_goes_along_until_the_numbers_change(self):
-        self.write()
-        from engine import verify
-        read = [q["printed"] for q in verify.questions(NAME)[1]]
-        with redirect_stdout(io.StringIO()) as said:
-            self.assertEqual(cli.main(["verify", NAME, "--answers", *read]), 0)
-        self.assertIn("puts this in the pull request for you", said.getvalue())
-        self.send()
-        self.assertIn("A person read 3 things from the official document for id/boise/budget. 3 of 3 match.", self.pulls()[0]["body"])
-        self.row("Library")[2] = "Libraries"
-        self.proof["checks"][2]["category"] = "Libraries"
-        self.write()
-        self.send()
-        self.assertIn("Nobody has read this version by hand.", self.pulls()[0]["body"])
-
-    def test_a_mismatch_is_not_hidden(self):
-        self.write()
-        with redirect_stdout(io.StringIO()):
-            self.assertEqual(cli.main(["verify", NAME, "--answers", "1", "2", "3"]), 1)
-        self.send()
-        self.assertIn("DOES NOT MATCH", self.pulls()[0]["body"])
+    # What the person said
 
     def test_the_question_comes_first_when_nobody_asked_it(self):
         self.write()
@@ -416,7 +346,7 @@ class Sending(Case):
         self.assertNotIn("15117980", said)
         self.assertEqual((len(self.pulls()), self.hub.state["comments"]), (1, []))
         for _ in range(2):
-            self.assertIn("Posted.", self.send("--second-look", answers=()))
+            self.assertIn("posted beside it as a second look", self.send("--second-look", answers=()))
         comment, = self.hub.state["comments"]
         self.assertEqual((comment["on"], comment["user"]["login"]), (number, "sam"))
         self.assertIn("7 of my 8 figures are in this one too", comment["body"])

@@ -7,6 +7,7 @@ places/id/riverton/budget/        civic.sh/id/riverton/budget
   source.json       always
   figures.csv       numbers
   entries.csv       dated items that are not numbers
+  votes.csv         how each member voted, when the list is too long for an entry. Only in places/us/ so far
   proof.json        always, when there are figures or entries
   corrections.csv   published numbers that were fixed
   notes.json        warnings about single figures
@@ -137,6 +138,15 @@ seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",
 
 `id` is the publisher's own number if there is one. If not, use the meeting's number and the item, such as `130-8c`. It stays the same when the date or title changes. For a vote, `text` starts with the count, then the names on each side if the document lists them. `status` is `planned`, `done` or `cancelled`. For an official, `title` is the office and district, `text` is the name, and `date` and `until` are the term. Name only people in public office.
 
+## votes.csv
+
+```
+entry,member,name,place,seat,vote
+house-2025-190,B001315,Nikki Budzinski,il,Congressional District 13,no
+```
+
+One line for each member on a vote in `entries.csv`, when there are too many for its `text`. `entry` is the id there. `member` is the number the official list gives the person, so a changed name, two people with one name or a move to the other chamber can't mix them up. `place` is the state and `seat` is what they held that day. `vote` is `yes`, `no`, `present` or `absent`. The lines have to add up to the count in the entry, and `check --online` reads each one again in the official list.
+
 ## proof.json
 
 ```json
@@ -178,7 +188,7 @@ seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",
            "period": "FY2025", "columns": {"spending": "TOT_EXP"}}
 ```
 
-`matches` is a registry column: `census_id`, `geoid`, `nces_id`, `aka` or `name`. When the publisher has its own numbers, list them in `places` instead:
+`matches` is a registry column: `census_id`, `geoid`, `nces_id`, `aka` or `name`. `geo_id` is the Census Bureau's longer code, such as 1600000US1608830. When the publisher has its own numbers, list them in `places` instead:
 
 ```json
 "replay": {"doc": "rates-2025", "sheet": "Statewide", "header_row": 4, "id_column": "Unit",
@@ -188,7 +198,7 @@ seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",
 
 A state's school files often use the state's own district numbers. NCES prints that number beside its own, and its own is `nces_id` in the registry. Join them once and keep the pairs in `places`.
 
-`replay` can also take `where` (`{"Year": "2025"}` keeps those rows), `period_column`, `"adds": true` (adds up several rows for one place) and `fixed` (column positions). With several documents, make it a list, one for each. Every number the table holds is compared, whatever `doc` its row names.
+`replay` can also take `where` (`{"Year": "2025"}` keeps those rows), `period_column`, `"adds": true` (adds up several rows for one place) and `fixed` (column positions). When one column says what each number is for, name it in `category_column`. If it holds codes, `categories` says which of ours each one is (`{"E52": "Libraries"}`), and other codes are skipped. With several documents, make it a list, one for each. Every number the table holds is compared, whatever `doc` its row names.
 
 ## extract.py
 

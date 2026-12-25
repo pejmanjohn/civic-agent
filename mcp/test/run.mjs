@@ -22,6 +22,7 @@ const groups = [
     "test/missing.test.mjs",
     "test/country.test.mjs",
     "test/compare.test.mjs",
+    "test/congress.test.mjs",
   ],
   ["test/next.test.mjs", "test/keep.test.mjs", "test/first-reply.test.mjs"],
   ["test/live.test.mjs"],

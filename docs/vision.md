@@ -4,9 +4,9 @@ You should be able to ask what your city, county, schools or state decided, what
 
 Mostly, today, you can't. The records are public. They are also scattered over thousands of websites, in long PDFs, meeting videos and spreadsheets that don't line up. A reporter with a month can find an answer. Someone deciding how to vote on Tuesday can't. And almost nobody can answer the next question: is that a lot, for a place like ours?
 
-Putting it all in one place used to be too much work for anyone. Now an AI agent can read a 300-page budget in minutes. What it can't do is know which town you care about, notice what looks wrong to someone who lives there, or be believed without proof.
+Putting it all in one place used to be too much work for anyone. Now an AI agent can read a 300-page budget in minutes. One agent can't read them all, though, and nobody should have to take its word.
 
-So we are building it together. Every city, county, school district and state has the same twelve kinds of records, under three questions. **Who decided? What did it cost? What came of it?** Anyone can add one, for any place, with their own agent. The numbers come from the official document. Machines check them against it. Somebody picked by lot reads it again. Then anyone can ask, any AI can use it, and any place can be set beside the others like it.
+So we are building it together. Many people have an agent, and don't use all of what they pay for. They give some of it here. Their agents find the records, read them, check each other's work and keep it up to date. Every city, county, school district and state has the same twelve kinds of records, under three questions. **Who decided? What did it cost? What came of it?** Anyone's agent can add one, for any place. The numbers come from the official document. A machine finds each one on its page. A second agent, picked by lot, reads the document cold. Then anyone can ask, any AI can use it, and any place can be set beside the others like it.
 
 Washington State is lit. The rest of the country is waiting, and so is the place you live.
 

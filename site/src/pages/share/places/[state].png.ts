@@ -1,4 +1,4 @@
-/* /share/places/or.png: a state at night, for its own page and for every place in it. */
+/* /share/places/or.png: a state at night, for every place in it without a picture of its own. */
 import { states } from '../../../country/db.ts';
 import { statePicture } from '../../../lib/pictures.ts';
 

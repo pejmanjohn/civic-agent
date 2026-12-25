@@ -5,10 +5,11 @@ import { chartHtml, describe, type Chart } from '../charts/index.ts';
 import { rows } from './db.ts';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { find, folders, github, web, type Source } from './sources.ts';
+import { readers } from './credits.ts';
+import { docName, find, folders, github, web, type Source } from './sources.ts';
 import type { Held, News, RecordId } from './types.ts';
 import { grid } from './votes.ts';
-import { blue, called, day, esc } from './words.ts';
+import { blue, called, day, esc, its, upper } from './words.ts';
 
 const MOST = 25, count = (s: string) => s.trim().split(/\s+/).length, TALLY = /\b(\d{1,3}) to (\d{1,3})\b/;
 /** The line a contributor wrote, and what in the folder it is about. A line that is missing or too long is left out, and the page opens the plain way. */
@@ -69,19 +70,23 @@ export function picture(s: Source, small = false): string {
   const h = headlineOf(s), e = h?.entry ? s.entries.find((x) => x.id === h.entry) : undefined;
   if (e) return grid([{ ...e, id: e.id, date: e.date, title: e.title, text: e.text }], { small: true });
   const c = chartOf(s);
-  return c ? `<figure class="fig${small ? ' small' : ''}"><figcaption>${esc(c.title)}</figcaption>${drawn({ ...c, compact: small })}${c.note && !small ? `<div class="src"><p>${esc(c.note)}</p></div>` : ''}</figure>` : '';
+  return c ? `<figure class="fig${small ? ' small' : ''}"><figcaption>${esc(c.title)}</figcaption>${drawn({ ...c, compact: small })}${small ? '' : `<div class="src"><p>${esc([c.note, s.meta.measures?.[h!.measure!]?.definition].filter(Boolean).join(' '))}</p></div>`}</figure>` : '';
 }
 
-/** Where the headline's number or vote is printed, as a link that opens the document on that page. */
-function printed(s: Source): string {
-  const h = headlineOf(s)!, docs = s.proof.documents ?? [], open = (id: string, page?: number) => { const url = web(docs.find((d) => d.id === id)?.url); return url && page ? `${url}#page=${page}` : url; };
-  if (h.entry) {
-    const e = s.entries.find((x) => x.id === h.entry), page = Number(/\bpage (\d+)/i.exec(e?.where ?? '')?.[1]) || undefined, url = e && (open(e.doc, page) ?? web(e.url));
-    return e && url ? `Printed in the <a href="${esc(url)}">${/^minutes/.test(e.doc) ? 'minutes' : 'record'} of ${day(e.date)}${page ? `, page ${page}` : ''}</a>.` : '';
+/** "Page 53 of Boise's 2027 budget book. Found there by a machine, and read again by a second agent." The first half opens the page. */
+export function printed(s: Source, measure = headlineOf(s)?.measure, category = headlineOf(s)?.category ?? '', entry = headlineOf(s)?.entry): string {
+  const docs = s.proof.documents ?? [], open = (id: string, page?: number) => { const url = web(docs.find((d) => d.id === id)?.url); return url && page ? `${url}#page=${page}` : url; }, again = readers(s.id).length > 0;
+  const say = (url: string, page: number | undefined, doc: string, how: string) => `<a href="${esc(url)}">${page ? `Page ${page} of ` : ''}${esc(page ? doc : upper(doc))}</a>. ${how}${how && again ? `, and read again by a second agent` : again ? 'Read again by a second agent' : ''}${how || again ? '.' : ''}`;
+  const [home] = rows<{ name: string }>('SELECT name FROM places WHERE id = ?', s.place), whose = its(called(home?.name ?? s.meta.publisher));
+  if (entry) {
+    const e = s.entries.find((x) => x.id === entry), page = Number(/\bpage (\d+)/i.exec(e?.where ?? '')?.[1]) || undefined, url = e && (open(e.doc, page) ?? web(e.url));
+    return e && url ? say(url, page, `the ${/^minutes/.test(e.doc) ? 'minutes' : 'record'} of ${day(e.date)}`, 'Found there by a machine') : '';
   }
-  const last = s.figures.filter((f) => f.measure === h.measure && f.category === (h.category ?? '')).map((f) => f.period).sort().at(-1);
-  const c = (s.proof.checks ?? []).find((x) => x.measure === h.measure && (x.category ?? '') === (h.category ?? '') && x.period === last) ?? (h.category ? undefined : (s.proof.totals ?? []).find((x) => x.adds_up?.measure === h.measure && x.adds_up?.period === last)), url = c && open(c.doc, c.page);
-  return c && url ? `Printed as “${esc(c.as_printed)}” on <a href="${esc(url)}">${c.page ? `page ${c.page} of the document` : 'the official page'}</a>.` : '';
+  const last = s.figures.filter((f) => f.measure === measure && f.category === category).map((f) => f.period).sort().at(-1);
+  const c = (s.proof.checks ?? []).find((x) => x.measure === measure && (x.category ?? '') === category && x.period === last) ?? (category ? undefined : (s.proof.totals ?? []).find((x) => x.adds_up?.measure === measure && x.adds_up?.period === last)), url = c && open(c.doc, c.page);
+  if (!c || !url) return '';
+  const [kind, year] = docName(s, c.doc).split(', ');
+  return say(url, c.page, kind === 'Document' ? 'the official document' : `${whose} ${year ? `${year} ` : ''}${kind.toLowerCase()}`, 'Found there by a machine');
 }
 
 /** Who added each record that is here, and a picture of its document when there is one in public/covers. */

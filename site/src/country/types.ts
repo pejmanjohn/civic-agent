@@ -12,12 +12,14 @@ export interface Card {
   /** Only the squares that apply to this kind of government. */
   squares: Partial<Record<RecordId, Square>>;
   /** The sources behind its lit squares. National ones are left out. */
-  sources?: { id: string; title: string }[];
+  sources?: { id: string; title: string; url?: string }[];
   leads: Lead[];
   /** How many squares hold loaded records of its own. */
   lit: number;
 }
 
+/** Who added a source and who read it again, by their GitHub names. */
+export interface Hands { added?: string; read?: string[] }
 export interface Named { id: string; name: string }
 export interface Other extends Named { kind: Kind; function: string }
 
@@ -26,6 +28,8 @@ export interface Said { question: string; answer: string }
 /** One thing national records say, worked out by engine/facts.py. */
 export interface Fact {
   id: string; record: string; question: string; say: string; short: string; label: string; by: string; url: string; source: string; through: string;
+  /** Only the opening has these: what it can't tell, the record that would, and how it sits beside others. */
+  unknown?: string; add?: string; beside?: string; rule?: string;
   /** The place itself first, then two others. */
   bars?: { id: string; name: string; value: number; through: string }[];
 }
@@ -41,6 +45,10 @@ export interface News extends Held { /** The question as the card has it. */ ask
 export interface View {
   card: Card;
   held: Partial<Record<RecordId, Held>>;
+  /** For each record that is here, who added it and who read it. Records nobody put a name to are left out. */
+  hands: { record: RecordId; added: string[]; read: string[] }[];
+  /** The names of places that do one of its jobs, by their addresses. */
+  elsewhere: Record<string, string>;
   /** The best first. Nothing for a place that has no record of its own. */
   news: News[];
   stateName: string;

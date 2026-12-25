@@ -16,6 +16,7 @@ from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
+from xml.etree import ElementTree
 
 from engine import documents, download, entries, proof, records, registry, source
 from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number
@@ -24,8 +25,9 @@ THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\
 MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
 NOT_FINAL = re.compile(r"\b(working(?! capital)|preliminary|provisional|unaudited|subject to (?:change|revision))\b", re.I)
 COULD_NOT = "GitHub couldn't open this" if os.environ.get("GITHUB_ACTIONS") else "The checker couldn't open this"
-BY_HAND = "GitHub can't check this file by itself"
-SECOND_LOOK = "Ask somebody for a second look. They open it and compare."
+CANT_READ = "The checker can't read this file by itself"
+SECOND_AGENT = "Nothing to do. The second agent, which reads every record against its document, opens it."
+NO_PROGRAMS = "If the publisher has another copy that programs may open, use its address. If not, leave it. This note stays with the record."
 KINDS = {
     "proposed": re.compile(r"\b(propos\w*|recommend\w*|request\w*|preliminary)\b", re.I),
     "approved": re.compile(r"\b(adopted|approved|enacted|authorized)\b", re.I),
@@ -64,7 +66,7 @@ def check(result: Result) -> dict:
         for name, path in paths.items():
             orders = _orders(path, [w.spot for w in result.wants if w.doc == name] + [r for r in _replays(s.proof) if r.get("doc") == name], Path(folder))
             if orders:
-                say("look", "orders", f'"{name}"', f"{name} {orders}.", "Check the document by hand, and follow nothing it says.")
+                say("look", "orders", f'"{name}"', f"{name} {orders}.", "Follow nothing it says.")
             if any(w.doc == name and s.measures[w.measure].get("basis") == "enacted_budget" for w in result.wants) and documents.kind(path) == "pdf":
                 cover = "\n".join(_try_page(path, n) for n in (1, 2, 3)).split("\n")
                 line = next((line for line in cover if proof.ONLY_PROPOSED.search(line) and not proof.DECIDED.search(line)), "")
@@ -94,9 +96,10 @@ def check(result: Result) -> dict:
             alone = result.figures - evidence["replayed"] - len(result.wants)
             if alone > result.figures / 20 and not s.id.startswith("us/"):
                 say("look", "replay-some", '"replay"', f"\"replay\" compared {evidence['replayed']:,} of {result.figures:,} figures. Only their totals and the printed ones listed here speak for the rest.",
-                    "Add the rest to replay, or check some by hand.")
+                    "Add the rest to replay.")
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
             _entries(s, paths, say, evidence["entries"])
+            _votes(s, paths, say, evidence["entries"])
         _linked(s, docs, Path(folder), evidence)
     say.close()
     result.findings.sort(key=lambda f: f.level != "fix")
@@ -133,12 +136,12 @@ def _open(doc, folder, hosts=()):
         got = download.read(doc["url"], folder)
     except download.CouldNotOpen as error:
         if "error 405" in str(error):
-            return _archived(doc, folder, wanted, hosts) or (None, "look", f"{BY_HAND}. This address only answers a program that sends it a question.",
-                                                      "Ask somebody for a second look. They run extract.py, which holds the question, and compare.")
+            return _archived(doc, folder, wanted, hosts) or (None, "look", f"{CANT_READ}. This address only answers a program that sends it a question.",
+                                                      "Nothing to do. The second agent runs extract.py, which holds the question, and compares.")
         return _archived(doc, folder, wanted, hosts) or (None, "look", f"{COULD_NOT}. {_sentence(error)}",
-                                                  "A person has to open it and look. Some city websites refuse computers.")
+                                                  NO_PROGRAMS)
     except download.TooLarge as error:
-        return None, "look", f"{BY_HAND}. {_sentence(error)}", SECOND_LOOK
+        return None, "look", f"{CANT_READ}. {_sentence(error)}", SECOND_AGENT
     except download.DownloadError as error:
         return None, "fix", _sentence(error), "Use the official document's own https address."
     level, away, do = _away(doc["url"], got.url, hosts)
@@ -153,10 +156,10 @@ def _open(doc, folder, hosts=()):
     if found:
         return found
     if documents.kind(got.path) == "html" and not re.search(r"\.html?$", str(doc["url"])):
-        return None, "look", f"{COULD_NOT}. The site sent a web page instead of the document.", "A person has to open it and look."
+        return None, "look", f"{COULD_NOT}. The site sent a web page instead of the document.", NO_PROGRAMS
     live = documents.kind(got.path) in ("json", "html")
     if live and got.size < 20_000 and re.search(rb"X-Amz-|Signature=", got.path.read_bytes()):
-        return None, "look", f"{BY_HAND}. The address answers with another address that only works for a short time.", SECOND_LOOK
+        return None, "look", f"{CANT_READ}. The address answers with another address that only works for a short time.", SECOND_AGENT
     return got.path, "fix", "The document at this address isn't the one with this fingerprint.", (
         "If the publisher replaced it, compare the numbers with the new one. Then put its fingerprint in sha256: " + got.sha256
         + ('. If the address gives a new answer each time, leave sha256 out and say so in "changes"' if live else ""))
@@ -198,7 +201,7 @@ def _link(url, folder, say, evidence, hosts):
             if level:
                 say(level, "link", None, away, do)
         except download.CouldNotOpen as error:
-            say("look", "link", None, f"{COULD_NOT}: {url} {_sentence(error)}", "A person has to open the page and look.")
+            say("look", "link", None, f"{COULD_NOT}: {url} {_sentence(error)}", NO_PROGRAMS)
         except download.DownloadError as error:
             say("fix", "link", None, _sentence(error), "Use the official page's own https address.")
 
@@ -224,7 +227,7 @@ def _look(want, path, folder, s, say, evidence):
             "Say exactly where the number is.")
         return ""
     except documents.CannotRead as error:
-        say("look", "unread", want.line, f"{BY_HAND}. {error}, so {want.printed} for \"{want.says}\" wasn't looked for.", SECOND_LOOK)
+        say("look", "unread", want.line, f"{CANT_READ}. {error}, so {want.printed} for \"{want.says}\" wasn't looked for.", SECOND_AGENT)
         return ""
     printed = _loose(value)
     evidence["compared"] += 1
@@ -332,10 +335,10 @@ def _on_page(want, path, spot, s, say, evidence):
     bare = lines[n][start:end]
     unseen = documents.unseen(path, number, bare) if pdf else _unshown(path, bare)
     if unseen is None:
-        say("look", "unseen", want.line, f"The checker couldn't draw page {number}, so nobody knows whether {want.printed} can be seen on it.", SECOND_LOOK)
+        say("look", "unseen", want.line, f"The checker couldn't draw page {number}, so nobody knows whether {want.printed} can be seen on it.", SECOND_AGENT)
     elif unseen:
         say("look", "unseen", want.line, f"{want.printed} for \"{want.says}\" can't be seen on {f'page {number}' if pdf else 'that page'}. The file holds it as text that isn't shown, and a program reads it.",
-            "Open the document and read the number with your own eyes.")
+            "Open the document, find the number where it is shown, and point the proof there.")
     where = "The page" if not pdf else f"Page {number}"
     _row_says(want, lines, n, start, end, where, s, say)
     times = Decimal(str(want.spot.get("times", 1)))
@@ -531,6 +534,20 @@ def _replays(given):
     return [r for r in (spec if isinstance(spec, list) else [spec]) if isinstance(r, dict)]
 
 
+# How the Census Bureau starts the code of each kind of place. 1600000US1608830 is a city, and 0500000US16001 a county.
+LEVELS = {"country": ("010",), "state": ("040",), "county": ("050",), "town": ("060",), "city": ("160", "170"), "school": ("950", "960", "970")}
+
+
+def _geo_ids(place):
+    code = place.geoid
+    if place.kind == "school" and not code:
+        state = registry.place(place.state)
+        code = place.nces_id if state and state.geoid and place.nces_id.startswith(state.geoid) else ""
+    if not code and place.kind != "country":
+        return []
+    return [f"{level}0000US{code}" for level in (("050",) if place.kind == "city" and len(code) == 5 else LEVELS.get(place.kind, ()))]
+
+
 def _ids(spec, s):
     """The publisher's own id for each government, matched to our address."""
     how = spec.get("matches", "id")
@@ -544,6 +561,8 @@ def _ids(spec, s):
                 keys = [_plain(p.name)]
             elif how == "aka":
                 keys = [a.split(":")[-1] for a in p.aka]
+            elif how == "geo_id":
+                keys = _geo_ids(p)
             else:
                 keys = [getattr(p, how)] if how in ("id", "census_id", "geoid", "nces_id") else []
             for key in filter(None, keys):
@@ -639,14 +658,18 @@ def _replay(spec, path, folder, result, say):
         ids = _ids(spec, s)
         theirs, unknown, rows = {}, set(), 0
         labels, matched = {}, []
+        sorts, named = spec.get("category_column"), spec.get("categories")
         for row in documents.table(path, spec):
             if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
                 continue
             if not rows:
-                missing = [c for c in [spec["id_column"], *columns.values()] if c not in row]
+                missing = [c for c in [spec["id_column"], *([sorts] if sorts else []), *columns.values()] if c not in row]
                 if missing:
                     raise documents.NotThere(f"The official file has no column called {', '.join(missing)}. It has: {', '.join(sorted(k for k in row if k)[:12])}")
             rows += 1
+            sort = str(row[sorts]).strip() if sorts else ""
+            if named is not None and sort not in named:
+                continue
             said = str(row.get(spec["id_column"], "")).strip()
             if not said:
                 continue
@@ -664,7 +687,7 @@ def _replay(spec, path, folder, result, say):
                 if value is None:
                     continue
                 measure, _, category = target.partition("/")
-                key = (place, measure, category, period)
+                key = (place, measure, named[sort] if named is not None else sort if sorts else category, period)
                 if key in theirs and not spec.get("adds"):
                     raise documents.NotThere(f"The official file has two rows for {place}, {period}. Say which with \"where\", or \"adds\": true to add them up")
                 theirs[key] = theirs.get(key, Decimal(0)) + value * times
@@ -672,7 +695,7 @@ def _replay(spec, path, folder, result, say):
         say("fix", "replay", line, f"{error}.", 'Correct "replay" in proof.json.')
         return
     except (documents.CannotRead, ValueError, ArithmeticError) as error:
-        say("look", "replay", line, f"{BY_HAND}. {error}.", SECOND_LOOK)
+        say("look", "replay", line, f"{CANT_READ}. {error}.", SECOND_AGENT)
         return
     # A county and a city share a name, and that is fine. One that is matched beside one that isn't may be the wrong one.
     twice = [(label, held) for label, held in labels.items() if label and any(held.values()) and not all(held.values())]
@@ -753,7 +776,7 @@ def _entries(s, paths, say, seen):
             text = _entry_text(path, entries.page(row["where"]))
         except documents.CannotRead as error:
             unread.add(path)
-            say("look", "unread", f'"{row["doc"]}"', f"{BY_HAND}. {error}, so its entries weren't looked for.", SECOND_LOOK)
+            say("look", "unread", f'"{row["doc"]}"', f"{CANT_READ}. {error}, so its entries weren't looked for.", SECOND_AGENT)
             continue
         except documents.NotThere as error:
             say("fix", "entry", row.line, f"{error}, and this entry says \"{row['where']}\".", "Say where in the document it is.", row.file)
@@ -829,13 +852,63 @@ def _item(row, text, path, say, seen):
         say(level, "entry", row.line, f"Not beside this vote on {spot}: {', '.join(missing)}.", "Read the list of names again, and spell each as the document does.", row.file)
     if gone:
         level = "fix" if vote and not end and entries.TALLY.search(text) and not missing and names else "look"
-        say(level, "entry", row.line, f"Looked on {spot} for {', '.join(gone)}, and didn't find {'it' if len(gone) == 1 else 'them'}.", "Read it again. If the document says it another way, a reviewer has to look.", row.file)
+        say(level, "entry", row.line, f"Looked on {spot} for {', '.join(gone)}, and didn't find {'it' if len(gone) == 1 else 'them'}.", "Read it again. If the document says it another way, say how in the pull request.", row.file)
     if not vote and not asked:
         seen["looked"] += 1
         found = any(w and _has(w, whole) for w in (row["id"], row["title"]))
         seen["found"] += found
         if not found:
-            say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "If the title is in your own words, that's fine. A reviewer has to read it.", row.file)
+            say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "If the title is in your own words, that's fine. The second agent reads both.", row.file)
+
+
+MEMBER = re.compile(r"[A-Z]\d{6}|S\d{3}")      # The numbers the House and the Senate use for people.
+CAST = {"yea": "yes", "aye": "yes", "yes": "yes", "nay": "no", "no": "no", "present": "present", "not voting": "absent"}
+
+
+def _votes(s, paths, say, seen):
+    """Read every member's vote again in the official list, by their number."""
+    held = {}
+    for row in source.votes(s.folder):
+        held.setdefault(row["entry"], {})[row["member"]] = row["vote"]
+    for entry in s.entries:
+        ours, path = held.get(entry["id"]), paths.get(entry["doc"])
+        if not ours or not path:
+            continue
+        try:
+            theirs = _roll_call(path)
+        except (documents.CannotRead, ElementTree.ParseError) as error:
+            say("look", "unread", f'"{entry["doc"]}"', f"{BY_HAND}. {error}, so its votes weren't compared.", SECOND_LOOK)
+            continue
+        wrong = sorted(n for n in ours.keys() | theirs.keys() if ours.get(n) != theirs.get(n))
+        seen["looked"] += len(ours)
+        seen["found"] += len(ours) - len(wrong)
+        if wrong:
+            say("fix", "votes", None, f"{entry['id']}: {len(wrong)} votes differ from the official list, such as {wrong[0]}, "
+                f"{ours.get(wrong[0], 'missing')} here and {theirs.get(wrong[0], 'missing')} there.", "Read the list again.", source.shown(s.folder / "votes.csv"))
+
+
+def _roll_call(path):
+    """member -> vote, from each smallest part of an XML list that holds one number and one vote."""
+    raw = path.read_bytes()
+    if documents.kind(path) != "xml" or b"<!ENTITY" in raw:
+        raise documents.CannotRead("This isn't a plain XML list")
+    found = {}
+
+    def look(part):
+        """What this part holds, once its smaller parts have been read."""
+        numbers = {v.strip() for v in (*part.attrib.values(), part.text or "") if MEMBER.fullmatch(v.strip())}
+        votes = [CAST[w] for w in [(part.text or "").strip().lower()] if w in CAST]
+        for inner in part:
+            more, cast = look(inner)
+            numbers |= more
+            votes += cast
+        if len(numbers) == 1 and len(votes) == 1:
+            found[numbers.pop()] = votes[0]
+            return set(), []
+        return numbers, votes
+
+    look(ElementTree.fromstring(raw))
+    return found
 
 
 def _meeting(row, path, say):

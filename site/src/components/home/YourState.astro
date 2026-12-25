@@ -1,0 +1,29 @@
+---
+/* The reader's own state, without typing. Its sentence is the one from the answer about the whole country. */
+import { drawn } from '../../answers.ts';
+import { answer } from '../../data.ts';
+import Chart from '../Chart.astro';
+import { block } from './near.ts';
+
+const a = answer('us/are-students-doing-better'), states = block('us/are-students-doing-better').states!, chart = drawn(a, 'main');
+const said = JSON.stringify(Object.fromEntries(Object.entries(states).map(([id, s]) => [id, [s.name, s.say]]))).replaceAll('<', '\\u003c');
+---
+<section class="wrap mystate" id="yours" aria-labelledby="yours-h">
+  <div class="telling">
+    <div class="outline1" id="outline1" hidden><svg viewBox="0 0 100 80" aria-hidden="true"><path /></svg></div>
+    <h2 class="qa l" id="yours-h"><span class="q"><span id="yours-more">We spend more on schools.</span> Are kids doing better<span id="yours-in"></span>?</span> <span class="a" id="yours-a">Not on the national test.</span></h2>
+    <p class="yours-say" id="yours-say" aria-live="polite">In ten years, spending on each student rose faster than inflation almost everywhere, and scores fell. Pick your state to see its own numbers.</p>
+    <p class="links"><a class="more" href="/us/answers/are-students-doing-better">Read the whole answer</a></p>
+    <script type="application/json" id="yours-data" set:html={said} />
+  </div>
+  <div class="strandbox"><Chart chart={chart} title /></div>
+</section>
+<script>import '../../scripts/home/state.ts';</script>
+<style>
+  .mystate { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px var(--col); align-items: center; padding-block: var(--gap); }
+  .telling, .strandbox { min-width: 0; } .outline1 svg { display: block; height: clamp(84px, 9vw, 140px); max-width: 62%; margin-bottom: 18px; } .outline1 path { fill: var(--blue); }
+  .yours-say { margin-top: 20px; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.45; max-width: 27em; min-height: 5.8em; text-wrap: pretty; } .yours-say :global(b) { font-weight: 800; } .yours-say :global(.n) { color: var(--blue); font-weight: 800; }
+  .strandbox :global(.fig) { margin-top: 0; }
+  @media (prefers-reduced-motion: no-preference) { .outline1:not([hidden]) { animation: set 1s cubic-bezier(.2, .7, .1, 1); } @keyframes set { from { opacity: 0; transform: translateY(14px); } } }
+  @media (max-width: 960px) { .mystate { grid-template-columns: minmax(0, 1fr); } .yours-say { min-height: 0; } .outline1 svg { height: 92px; } }
+</style>

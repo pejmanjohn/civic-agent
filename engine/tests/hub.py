@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 REPO = "pejmanjohn/civic-agent"
+BOT = "github-actions[bot]"
 REAL_GIT = shutil.which("git")
 
 PYTHON = """#!{python}
@@ -42,7 +43,7 @@ class Hub:
                            ("git.py", PYTHON.format(python=sys.executable, root=root, name="git", home=str(home))), ("git", SHELL.format(bin=self.bin, git=REAL_GIT))):
             (self.bin / file).write_text(text)
             (self.bin / file).chmod(0o755)
-        self.save({"me": {"login": "sam", "id": 4321, "name": "Sam Example"}, "forks": {}, "pulls": [], "comments": [], "lose": [], "refuse": {}, "not_ready": 0, "calls": []})
+        self.save({"me": {"login": "sam", "id": 4321, "name": "Sam Example"}, "forks": {}, "pulls": [], "comments": [], "lose": [], "refuse": {}, "not_ready": 0, "calls": [], "lot": [], "slow": 0, "room": 0})
         shutil.copytree(_start(), self.bare(REPO))
 
     def bare(self, repo):
@@ -244,6 +245,9 @@ def _answer(home, state, method, path, body):
         if not body["title"] or any(p["head"]["label"] == body["head"] and p["state"] == "open" for p in state["pulls"]):
             raise No(422, "Validation Failed", [{"resource": "PullRequest", "code": "custom", "message": f"A pull request already exists for {body['head']}."}])
         return _new_pull(home, state, me["login"], body)
+    if path == f"repos/{REPO}/issues" and method == "GET":
+        room = {"number": state["room"], "body": "<!-- civic-reading-room -->\nHere people read.", "user": {"login": BOT}}
+        return [room] * bool(state["room"])
     if path == f"repos/{REPO}/pulls":
         return [p for p in state["pulls"] if p["state"] == "open" and p["head"]["label"] == query["head"]]
     found = re.fullmatch(rf"repos/{REPO}/pulls/(\d+)", path)
@@ -255,10 +259,15 @@ def _answer(home, state, method, path, body):
     found = re.fullmatch(rf"repos/{REPO}/issues/(\d+)/comments", path)
     if found:
         if method == "GET":
-            return [c for c in state["comments"] if c["on"] == int(found[1])]
-        state["comments"].append({"id": len(state["comments"]) + 1, "on": int(found[1]), "user": {"login": me["login"]}, "body": body["body"],
-                                  "html_url": f"https://github.com/{REPO}/pull/{found[1]}#issuecomment-{len(state['comments']) + 1}"})
-        return state["comments"][-1]
+            if state.get("waiting"):
+                state["slow"] -= 1
+                if state["slow"] < 0:
+                    comment(state, *state.pop("waiting"))
+            return [c for c in state["comments"] if c["on"] == int(found[1]) and c["created_at"] >= query.get("since", "")]
+        said = comment(state, int(found[1]), me["login"], body["body"])
+        if body["body"] == "/read":
+            state["waiting"] = [int(found[1]), BOT, f"@{me['login']}, " + (state["lot"].pop(0) if state["lot"] else "there is nothing here for you to read right now. Look again tomorrow.")]
+        return said
     found = re.fullmatch(rf"repos/{REPO}/issues/comments/(\d+)", path)
     if found and method == "PATCH":
         state["comments"][int(found[1]) - 1].update(body)
@@ -277,18 +286,30 @@ def _answer(home, state, method, path, body):
     raise No(404, "Not Found")
 
 
+def comment(state, on, by, body):
+    number = len(state["comments"]) + 1
+    state["comments"].append({"id": number, "on": on, "user": {"login": by}, "body": body, "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                              "html_url": f"https://github.com/{REPO}/pull/{on}#issuecomment-{number}"})
+    return state["comments"][-1]
+
+
 def _graphql(home, state, body):
     if "markPullRequestReadyForReview" in body["query"]:
         next(p for p in state["pulls"] if p["node_id"] == body["variables"]["id"])["draft"] = False
         return {"data": {"markPullRequestReadyForReview": {"clientMutationId": None}}}
     bare, nodes = str(home / "github.com" / REPO), []
+    refs = lambda repo: dict(line.split(" ")[::-1] for line in run("-C", str(home / "github.com" / repo), "for-each-ref", "--format=%(objectname) %(refname)").splitlines())
+    here, theirs, files = refs(REPO), {}, state.setdefault("files", {})
     for p in [p for p in state["pulls"] if p["state"] == "open"]:
-        # A push to the branch moves the pull request with it.
         owner, _, branch = p["head"]["label"].partition(":")
-        run("-C", bare, "fetch", "-q", str(home / "github.com" / state["forks"].get(owner, REPO)), f"+refs/heads/{branch}:refs/pull/{p['number']}/head")
-        head = f"refs/pull/{p['number']}/head"
+        fork, head = state["forks"].get(owner, REPO), f"refs/pull/{p['number']}/head"
+        theirs.setdefault(fork, refs(fork))
+        sha = theirs[fork][f"refs/heads/{branch}"]
+        if here.get(head) != sha:                        # A push to the branch moves the pull request with it.
+            run("-C", bare, "fetch", "-q", str(home / "github.com" / fork), f"+refs/heads/{branch}:{head}")
+        files[sha] = files.get(sha) or _files(home, sha)[:5]
         nodes.append({"number": p["number"], "url": p["html_url"], "isDraft": p["draft"], "createdAt": p["created_at"], "updatedAt": p["updated_at"], "headRefName": branch,
-                      "headRefOid": run("-C", bare, "rev-parse", head).strip(), "author": p["user"], "labels": {"nodes": p["labels"]},
-                      "files": {"nodes": [{"path": f} for f in _files(home, head)[:5]]}})
+                      "headRefOid": sha, "author": p["user"], "labels": {"nodes": p["labels"]},
+                      "files": {"nodes": [{"path": f} for f in files[sha]]}})
     size, start = state.get("page", 100), int(body["variables"]["after"] or 0)
     return {"data": {"repository": {"pullRequests": {"pageInfo": {"hasNextPage": start + size < len(nodes), "endCursor": str(start + size)}, "nodes": nodes[start:start + size]}}}}

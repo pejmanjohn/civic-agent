@@ -7,10 +7,10 @@ import { order, record } from '../country/records.ts';
 import Page from '../layouts/Page.astro';
 const names = Object.fromEntries(states().map((s) => [s.id, s.name]));
 ---
-<Page title="Send a link" path="/send" description="Know where a town keeps one of its records? Send the link." listed={false} fix={false}>
+<Page title="Send a link" path="/send" description="Know where a town keeps one of its records? Paste the link, and an agent picks it up from there." listed={false} fix={false}>
   <div class="wrap top send-page" data-form={linkUrl()} data-states={JSON.stringify(names)}>
     <h1 class="qa big"><span class="q" id="send-q">Know where a record is?</span> <span class="a" id="send-a">Send the link.</span></h1>
-    <p class="dek" id="send-says">It helps the next person find it. It doesn’t light the map yet. For that, somebody has to add what is in it.</p>
+    <p class="dek" id="send-says">The next agent starts from there. It doesn’t light the map yet. For that, an agent has to add what is in it.</p>
     <form class="fields" id="send-form">
       <label>Place<input id="send-place" name="place" required pattern="[a-z]{2}(/[a-z0-9\-]+)*" placeholder="or/eugene" autocapitalize="off" spellcheck="false" /></label>
       <label>Record<select id="send-record" name="record" required>{order.map((r) => <option value={r}>{record(r).name}</option>)}</select></label>
@@ -35,7 +35,7 @@ const names = Object.fromEntries(states().map((s) => [s.id, s.name]));
     const u = address(link.value.trim()), what = record.selectedOptions[0].textContent!.toLowerCase();
     get('send-q').textContent = name ? `${name}.` : 'Know where a record is?';
     get('send-a').textContent = name ? `${what.charAt(0).toUpperCase()}${what.slice(1)}${u ? `, on ${u.hostname.replace(/^www\./, '')}.` : '.'}` : 'Send the link.';
-    host.textContent = !u ? '' : /\.(gov|mil)$/.test(u.hostname) ? 'This is an official government address.' : 'We can’t tell from this address whether the site is the place’s own. A person will look.';
+    host.textContent = !u ? '' : /\.(gov|mil)$/.test(u.hostname) ? 'This is an official government address.' : 'We can’t tell from this address whether the site is the place’s own. An agent will look.';
   }
   say();
   if (place.value) fetch(`/${place.value}.json`).then((r) => (r.ok ? r.json() : undefined)).then((c: { name?: string } | undefined) => { const st = place.value.split('/')[0]; if (c?.name) say(place.value.includes('/') && names[st] ? `${c.name}, ${names[st]}` : c.name); }).catch(() => {});

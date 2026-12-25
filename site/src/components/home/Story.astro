@@ -1,0 +1,83 @@
+---
+/* One record from a pasted line to an answer, in five moments. Boise's budget, December 24, 2026, with the real times.
+   Each picture follows the scroll through --p, from 0 to 1. Without a script or with motion off, --p is 1 and all five
+   pictures are finished. The page is the city's own: https://www.cityofboise.org/media/21519/fy-2027-adopted-budget.pdf, page 53. */
+import { card } from '../../country/db.ts';
+import { promptFor } from '../../country/words.ts';
+import book24 from './boise/book-2024.webp';
+import book25 from './boise/book-2025.webp';
+import book26 from './boise/book-2026.webp';
+import book27 from './boise/book-2027.webp';
+import slimDim from './boise/page53-slim-dim.webp';
+import slimLit from './boise/page53-slim-lit.webp';
+import wideDim from './boise/page53-wide-dim.webp';
+import wideLit from './boise/page53-wide-lit.webp';
+
+/* Boise's budget went through a test before it went in. Until it is in, nobody can ask about it, and the page says so. */
+const here = card('id/boise')?.squares.budget?.own === 'loaded', PAPER = 'https://www.cityofboise.org/media/21519/fy-2027-adopted-budget.pdf#page=53';
+const moments = [
+  { when: '1:45 pm', says: 'One line goes to an AI agent. Nothing else.' },
+  { when: '1:46 pm', says: 'It finds the city’s own budget library. Four books.' },
+  { when: '1:51 pm', says: '151 numbers copied out. A machine finds the totals match.' },
+  { when: '2:02 pm', says: 'A second agent reads the pages cold. All 151 match.', more: 'The numbers were right. The second check fixed the words.' },
+  { when: here ? 'Now' : 'Next', says: here ? 'Now anyone can ask. The answer shows its page.' : 'Then anyone can ask. The answer shows its page.', more: here ? '' : 'This one is waiting to go in.' },
+];
+const sheet = [{ of: 'dim', wide: wideDim, slim: slimDim }, { of: 'read', wide: wideLit, slim: slimLit }, { of: 'band', wide: wideLit, slim: slimLit }, { of: 'row', wide: wideLit, slim: slimLit }];
+---
+<section class="night tale" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 class="qa l" id="how-h"><span class="q">How does a place light up?</span> <span class="a">Follow Boise’s budget.</span></h2>
+    <ol class="thread" id="thread">
+      {moments.map((m, i) => <li class:list={['moment', i === 4 && !here && 'later']}>
+        <div class="mwords"><p class="when">{m.when}</p><h3>{m.says}</h3>{m.more && <p class="also">{m.more}</p>}</div>
+        <div class="mpic">
+          {i === 0 && <div class="term"><p class="dots3" aria-hidden="true"><i></i><i></i><i></i></p><p class="typed"><span id="typed">{promptFor('Boise, Idaho')}</span></p></div>}
+          {i === 1 && <div class="windows" role="img" aria-label="From the city’s website to its finance page, to its budget library, where there are four budget books, 2024 to 2027.">
+            <div class="win w1"><p>cityofboise.org</p><i></i><i></i><b>Finance</b><i></i></div>
+            <div class="win w2"><p>Finance</p><b>Budget Library</b><i></i></div>
+            <div class="win w3"><p>Budget Library</p><div class="books">{[book24, book25, book26, book27].map((b, n) => <img src={b.src} width={b.width} height={b.height} alt="" loading="lazy" decoding="async" style={`--i:${n}`} />)}</div></div>
+          </div>}
+          {i === 2 && <>
+            <div class="page53" id="paper" role="img" aria-label="Page 53 of Boise’s 2027 budget. A light goes down the page, row by row, and stops at the airport: 460,803,690 for 2027.">{sheet.map((s) => <picture class={s.of}><source media="(max-width: 760px)" srcset={s.slim.src} width={s.slim.width} height={s.slim.height} /><img src={s.wide.src} width={s.wide.width} height={s.wide.height} alt="" loading="lazy" decoding="async" /></picture>)}</div>
+            <p class="totals1"><span><b id="copied">151</b> numbers copied out</span><span class="match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" /></svg>8 of 8 printed totals match</span></p>
+          </>}
+          {i === 3 && <>
+            <div class="pairs" role="img" aria-label="151 of 151 numbers match.">{Array.from({ length: 151 }, (_, n) => <i style={`--i:${n}`}></i>)}</div>
+            <p class="who2"><span><i class="first1"></i>The first agent</span><span><i class="second1"></i>The second agent</span></p>
+            <div class="fixed"><p class="was"><span class="sr">Before: </span><s>Golf left Parks and Recreation in 2027.</s></p><p class="now2"><span class="sr">After: </span>Parks and Recreation still runs both city courses.</p><p class="why">One of five sentences it sent back.</p></div>
+          </>}
+          {i === 4 && <div class:list={['asked', !here && 'dashed']}><p class="youask">How much did Boise approve for its airport in 2027?</p><div class="reply"><p class="amount">$460,803,690</p><img class="slice" src={slimLit.src} width={slimLit.width} height={slimLit.height} alt="The row Airport on the city’s page: 227,551,453 for 2026 and 460,803,690 for 2027." loading="lazy" decoding="async" /><p>Page 53 of the city’s own budget. <a href={PAPER}>See the page</a></p></div></div>}
+        </div>
+      </li>)}
+    </ol>
+    <p class="note ownwords">This run was our own test. The times are real. For every new record, the second agent is somebody else’s.</p>
+  </div>
+</section>
+<script>import '../../scripts/home/story.ts';</script>
+<style>
+  .tale { padding-block: var(--gap) calc(var(--gap) * .8); overflow-x: clip; }
+  .thread { position: relative; margin-top: clamp(40px, 5vw, 76px); } .thread::before, .thread::after { content: ""; position: absolute; left: 6px; top: 10px; bottom: 9%; width: 2px; background: #2c4b3d; } .thread::after { background: var(--lamp); transform-origin: top; transform: scaleY(var(--run, 1)); box-shadow: 0 0 12px 1px rgb(255 226 154 / .6); }
+  .moment { --p: 1; position: relative; display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); gap: 24px clamp(36px, 5vw, 84px); align-items: center; padding: 0 0 clamp(72px, 9vw, 140px) 42px; } .moment > * { min-width: 0; }
+  .mwords { display: grid; gap: 10px; } .when { font-weight: 600; color: var(--lamp); font-variant-numeric: tabular-nums; } .when::before { content: ""; position: absolute; z-index: 1; left: 0; margin-top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 14px 3px rgb(255 226 154 / .5); } .later .when::before { background: var(--slab); box-shadow: inset 0 0 0 2.5px var(--lamp); }
+  h3 { font: 700 clamp(25px, 2.5vw, 38px)/1.12 var(--head); letter-spacing: -.018em; text-wrap: balance; } .also { font-size: 17px; line-height: 1.45; color: var(--ink-2); max-width: 27em; } .ownwords { padding-left: 42px; }
+  .term { background: #07140e; border: 1.5px solid #35584a; min-height: 220px; } .dots3 { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1.5px solid #234738; } .dots3 i { width: 10px; height: 10px; border-radius: 50%; background: #35584a; }
+  .typed { padding: 24px 24px 30px; min-height: 6.2em; font: 500 clamp(16px, 1.55vw, 22px)/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; } .typed::before { content: "> "; color: var(--lamp); } .typed::after { content: ""; display: inline-block; width: .55em; height: 1.1em; margin-left: 3px; background: var(--lamp); vertical-align: -.18em; }
+  .windows { position: relative; aspect-ratio: 1.6; } .win { position: absolute; display: grid; align-content: start; gap: 11px; padding-bottom: 14px; background: #143025; border: 1.5px solid #3f6351; } .win > p { font-weight: 700; font-size: 15px; padding: 9px 14px; border-bottom: 1.5px solid #3f6351; } .win > i { height: 7px; margin-inline: 14px; background: #2f5142; width: 62%; } .win > i:nth-of-type(2) { width: 44%; } .win > b { margin-inline: 14px; justify-self: start; color: var(--lamp); border-bottom: 2px solid var(--lamp); font-size: 16px; line-height: 1.3; }
+  .w1 { left: 0; top: 0; width: 46%; height: 48%; opacity: calc(var(--p) * 12); } .w2 { left: 15%; top: 17%; width: 46%; height: 48%; opacity: calc((var(--p) - .22) * 9); } .w3 { left: 27%; top: 38%; width: 73%; border-color: var(--lamp); opacity: calc((var(--p) - .42) * 9); transform: translateY(calc(clamp(0, (.6 - var(--p)) * 5, 1) * 26px)); } .w3 > p { border-color: var(--lamp); }
+  .books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 4px 14px 2px; } .books img { display: block; width: 100%; height: auto; background: #fff; opacity: calc((var(--p) - .54 - var(--i) * .09) * 12); transform: translateX(calc(clamp(0, (.64 + var(--i) * .09 - var(--p)) * 9, 1) * -40px)); }
+  .page53 { --y: calc(var(--p) * 108%); --row: 64.8%; --lx: 60%; --ly: 64.8%; position: relative; box-shadow: 0 0 0 1px #35584a; } .page53 picture, .page53 img { display: block; width: 100%; height: auto; } .page53 picture:not(.dim) { position: absolute; inset: 0; }
+  .page53 .read { opacity: .4; -webkit-mask: var(--m); mask: var(--m); --m: linear-gradient(#000 calc(var(--y) - 5%), transparent var(--y)); }
+  .page53 .band { opacity: calc((.98 - var(--p)) * 20); -webkit-mask: var(--m); mask: var(--m); --m: radial-gradient(ellipse 90% 6% at 55% var(--y), #000 55%, transparent 100%); }
+  .page53 .row { opacity: calc((var(--p) - .72) * 12); -webkit-mask: var(--m); mask: var(--m); --m: radial-gradient(ellipse 88% 6.4% at 57% var(--row), #000 58%, transparent 100%); }
+  .page53:global(.held) .read { opacity: .16; } .page53:global(.held) .row { --m: radial-gradient(ellipse 27% 17% at var(--lx) var(--ly), #000 42%, rgb(0 0 0 / .5) 68%, transparent 100%); }
+  .totals1 { display: flex; flex-wrap: wrap; gap: 8px 34px; align-items: baseline; padding-top: 18px; font-size: 18px; } .totals1 b { display: inline-block; min-width: 1.75em; font: 800 46px/1 var(--head); letter-spacing: -.02em; } .match { display: flex; gap: 9px; align-items: center; opacity: calc((var(--p) - .84) * 12); } .match svg { width: 25px; height: 25px; fill: none; stroke: var(--lamp); stroke-width: 4; }
+  .pairs { display: grid; grid-template-columns: repeat(24, 1fr); gap: 7px; } .pairs i { position: relative; aspect-ratio: 1; border-radius: 50%; background: var(--lamp); } .pairs i::after { content: ""; position: absolute; inset: -3.5px; border-radius: 50%; border: 2.5px solid #9aa8ff; opacity: calc((var(--p) * 1.75 - var(--i) / 151) * 30); }
+  .who2 { display: flex; flex-wrap: wrap; gap: 4px 26px; padding-top: 18px; font-size: 15px; color: var(--ink-2); } .who2 span { display: flex; align-items: center; gap: 9px; } .who2 i { width: 13px; height: 13px; border-radius: 50%; background: var(--lamp); } .who2 .second1 { background: none; border: 2.5px solid #9aa8ff; }
+  .fixed { display: grid; gap: 5px; margin-top: 18px; padding-top: 14px; border-top: 1.5px solid var(--line); } .was { font-size: 19px; color: var(--ink-2); } .was s { text-decoration: none; background: linear-gradient(#ff9d8a, #ff9d8a) 0 58% / calc(clamp(0, (var(--p) - .6) * 6, 1) * 100%) 2px no-repeat; } .now2 { font: 700 clamp(20px, 1.8vw, 25px)/1.2 var(--head); opacity: calc((var(--p) - .74) * 9); } .why { font-size: 15px; color: var(--ink-2); }
+  .asked { max-width: 390px; margin-inline: auto; display: grid; gap: 14px; padding: 34px 18px 28px; background: #0f271c; border: 2px solid #5f8270; border-radius: 34px; } .dashed { border-style: dashed; } .youask { justify-self: end; max-width: 86%; padding: 11px 15px; border-radius: 16px 16px 4px; background: #24493a; line-height: 1.35; font-size: 16px; opacity: calc((var(--p) - .1) * 9); } .reply { display: grid; gap: 9px; font-size: 15px; opacity: calc((var(--p) - .34) * 9); } .amount { font: 800 31px/1.08 var(--head); letter-spacing: -.02em; }
+  .slice { width: calc(100% + 36px); max-width: none; height: auto; margin-inline: -18px; aspect-ratio: 290 / 17; object-fit: cover; object-position: 0 69.2%; --s: calc((var(--p) - .45) * 280%); --m: linear-gradient(90deg, #000 calc(var(--s) - 30%), rgb(0 0 0 / .12) var(--s)); -webkit-mask: var(--m); mask: var(--m); }
+  @media (max-width: 960px) { .moment { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 0 0 62px 30px; } .ownwords { padding-left: 30px; } .pairs { grid-template-columns: repeat(18, 1fr); } }
+  @media (max-width: 760px) { .page53 { --row: 67.4%; --ly: 67.4%; margin-right: calc(var(--gut) * -1); } .windows { aspect-ratio: 1.16; } .w1 > i:nth-of-type(-n + 2) { display: none; } .w2 { top: 28%; } .w3 { top: 54%; } .win { gap: 8px; padding-bottom: 9px; } .win > p { font-size: 13px; padding: 6px 10px; } .win > i { height: 5px; margin-inline: 10px; } .win > b { margin-inline: 10px; font-size: 13.5px; } .books { gap: 6px; padding: 2px 9px; } .term { min-height: 0; } .typed { padding: 16px 16px 20px; } .totals1 b { font-size: 38px; } }
+  @media (max-width: 370px) { .windows { aspect-ratio: .98; } .w2 { top: 25%; } .w3 { top: 55%; } }
+  @media (forced-colors: active) { .moment { --p: 1 !important; } }
+</style>

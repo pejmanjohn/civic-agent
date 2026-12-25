@@ -91,7 +91,7 @@ class NationalTest(unittest.TestCase):
         rows = {r["id"]: r for part in parts for r in part}
         self.assertTrue(all(name.startswith("oh/") for name in rows))
         self.assertIn("719 fewer", rows["oh/dayton"]["say"])
-        self.assertEqual(rows["oh/dayton"]["sub"], "Greene and Montgomery counties")
+        self.assertEqual(rows["oh/dayton"]["sub"], "Montgomery and Greene counties")
         self.assertNotIn("link", rows["oh/dayton"])
 
     def test_related_pages_can_be_washingtons_and_have_to_exist(self):

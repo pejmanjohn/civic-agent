@@ -134,8 +134,8 @@ class Trouble(Case):
             shutil.rmtree(self.home / "cache", ignore_errors=True)
             result = self.online()
             self.passes(result)
-            self.assertIn("GitHub can't check this file by itself", self.says(result, "look"))
-            self.assertIn("second look", self.says(result, "look"))
+            self.assertIn("The checker can't read this file by itself", self.says(result, "look"))
+            self.assertIn("The second agent", self.says(result, "look"))
 
     def test_an_address_with_a_new_answer_each_time(self):
         rows = [{"dept": a, "FY2026": c, "FY2027": d, "asked_at": 1} for a, _, _, c, d in TABLE]
@@ -158,14 +158,14 @@ class Trouble(Case):
         self.web["https://www.cityofboise.org/robots.txt"] = b"User-agent: *\nDisallow: /media/"
         result = self.online()
         self.passes(result)
-        self.assertIn("This site asks programs not to read it. A person has to open it and look.", self.says(result, "look"))
+        self.assertIn("This site asks programs not to read it. If the publisher has another copy that programs may open", self.says(result, "look"))
         self.assertEqual(self.evidence["opened"], 0)
 
     def test_a_site_that_refuses_computers_is_not_an_error(self):
         result = self.online()
         self.passes(result)
         self.assertIn("couldn't open this", self.says(result, "look"))
-        self.assertIn("A person has to open it", self.says(result, "look"))
+        self.assertNotIn("person", self.says(result, "look"))
 
     def test_without_the_pdf_tool_a_person_looks(self):
         self.publish(pdf(BOOK))
@@ -255,7 +255,7 @@ class Votes(Case):
         with mock.patch.object(download, "fetch", mock.Mock(side_effect=download.CouldNotOpen("api.usaspending.gov answered with error 405"))):
             result = self.online()
         self.passes(result)
-        self.assertIn("only answers a program that sends it a question. Ask somebody for a second look", self.says(result, "look"))
+        self.assertIn("only answers a program that sends it a question. Nothing to do. The second agent runs extract.py", self.says(result, "look"))
 
 
 class Tables(Case):
@@ -414,6 +414,35 @@ class Tables(Case):
         self.proof["replay"].update(fixed={"GovID": [1, 8], "BUDGET": [21, 32]})
         self.passes(self.online())
         self.assertEqual(self.evidence["replayed"], 3)
+
+
+    def test_a_long_table_with_a_code_for_each_kind_of_spending(self):
+        """One line for each city and service, and two codes that add up to one service."""
+        self.rows = [[p, "approved", c, "fiscal_year", "FY2027", str(v), "final", "", "book"] for p, *_ in self.CITIES for c, v in (("Libraries", 30), ("Parks", 5))]
+        self.proof["totals"], self.proof["checks"] = [], []
+        lines = [f"{self.ids[p]},{code},{v}" for p, *_ in self.CITIES for code, v in (("E52", 20), ("F52", 10), ("E61", 5), ("T01", 999))]
+        self.publish("\n".join(["GovID,ITEM,BUDGET", *lines]).encode(), "https://www.idaho.gov/cities.csv")
+        self.proof["replay"].update(category_column="ITEM", categories={"E52": "Libraries", "F52": "Libraries", "E61": "Parks"}, adds=True)
+        result = self.online()
+        self.assertEqual((self.evidence["replayed"], [f.says for f in result.findings if f.rule.startswith("online-replay")]), (6, []))
+        self.rows[0][5] = "20"
+        self.refused(self.online(), "id/boise, Libraries, FY2027: the official file says 30, and figures.csv says 20")
+        self.proof["replay"]["category_column"] = "KIND"
+        self.refused(self.online(), "The official file has no column called KIND")
+
+    def test_the_census_bureaus_longer_codes(self):
+        """A city and a county can share digits, so the first three say which kind of place it is."""
+        from engine import online as looks, registry
+        self.assertEqual([looks._geo_ids(registry.place(p)) for p in ("us", "id", "id/ada-county", "id/boise", "pr/ponce")],
+                         [["0100000US"], ["0400000US16"], ["0500000US16001"], ["1600000US1608830", "1700000US1608830"], ["0500000US72113"]])
+        long = {p: looks._geo_ids(registry.place(p))[0] for p, *_ in self.CITIES}
+        self.publish("\n".join(["GEO_ID|NAME|BUDGET"] + [f"{long[p]}|{n}|{v}" for p, _, n, v in self.CITIES] + ["1600000US9999999|Atlantis|5", "|All cities|771321431"]).encode(), "https://www.idaho.gov/cities.csv")
+        self.proof["replay"].update(id_column="GEO_ID", matches="geo_id")
+        self.passes(self.online())
+        self.assertEqual(self.evidence["replayed"], 3)
+        self.rows[0][5] = "347821432"
+        self.proof["totals"], self.proof["checks"] = [], []
+        self.refused(self.online(), "id/boise, total, FY2027: the official file says 347821431, and figures.csv says 347821432")
 
 
 class Hostile(unittest.TestCase):
