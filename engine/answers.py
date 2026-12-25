@@ -70,6 +70,7 @@ CHARTS = {
 }
 UNITS = {"usd", "usd_per_person", "usd_per_student", "usd_per_1000_av", "percent", "count", "times", "index"}
 ONE_PLACE = {"bars", "columns", "lines"}  # charts that need only the reader's own place
+IN_A_FILE = 400  # places in one file for the "your place" box
 FEW = 1000  # places of one kind that a page can name one by one
 HEADLINE = 20  # words in heavy type on a page about the country. When everything is heavy, nothing is the answer
 PLACE_KINDS = {"city", "county", "school", "town", "district", "state"}
@@ -533,20 +534,24 @@ def place_say(block: Places, row: PlaceRow) -> str:
 
 
 def by_state(block: dict) -> dict[str, dict]:
-    """One small file for each state, so a reader downloads only their own. Takes a finished block and leaves the
-    states' own lines and the starting place in it."""
-    files: dict[str, dict] = {}
+    """Small files of a few hundred places each, so a reader downloads only the one with their own. A state has one or
+    more, in the order of the addresses, and `held` in the page has the first address in each. Takes a finished block
+    and leaves the states' own lines and the starting place in it."""
+    states: dict[str, list[dict]] = {}
     for row in block["rows"]:
         if row["kind"] != "state":
             slim = {k: v for k, v in row.items() if k != "link"}  # its address is its id
             if row.get("bars"):
                 slim["bars"] = [{k: round(v, 4) if isinstance(v, float) else v for k, v in bar.items() if not unset(v)} for bar in row["bars"]]
-            files.setdefault(row["id"].partition("/")[0], {"rows": []})["rows"].append(slim)
+            states.setdefault(row["id"].partition("/")[0], []).append(slim)
     block["states"] = {row["id"]: {"name": row["name"], "say": row["say"]} for row in block["rows"] if row["kind"] == "state"}
-    block["held"] = {state: len(held["rows"]) for state, held in sorted(files.items())}
-    kinds = defaultdict(list)
-    for held in files.values():
-        for row in held["rows"]:
+    files, block["held"], kinds = {}, {}, defaultdict(list)
+    for state, rows in sorted(states.items()):
+        rows.sort(key=lambda row: row["id"])
+        parts = [rows[i:i + IN_A_FILE] for i in range(0, len(rows), IN_A_FILE)]
+        block["held"][state] = [part[0]["id"] for part in parts]
+        files.update((f"{state}-{i}", {"rows": part}) for i, part in enumerate(parts))
+        for row in rows:
             kinds[row["kind"]].append(row["id"])
     block["kinds"] = sorted(kinds)
     # Few cities run their own schools. The search has to know which, or it offers Houston and then has nothing to say.
@@ -911,7 +916,7 @@ def page_json(answer: Answer, home: str = "wa") -> tuple[str, dict[str, dict]]:
     states = {}
     if home == "us":  # the site keys every page by its slug, and Washington has some of the same names
         page["slug"] = "us/" + answer.slug
-        page["related"] = [name if "/" in name else "us/" + name for name in answer.related]
+        page["related"] = [name[3:] if name.startswith("wa/") else name if "/" in name else "us/" + name for name in answer.related]
         for block in page["places"].values():
             block["id"] = page["slug"]
             states = by_state(block)
@@ -958,6 +963,13 @@ def tell(answer: Answer) -> None:
             print(f"     {name}: {render(text, answer)}")
 
 
+def exists(name: str, home: Home) -> bool:
+    """Is there a page by this name? "wa/police-spending" is Washington's, whoever links to it. A bare name is the home's own."""
+    owner, _, slug = name.rpartition("/")
+    pages = home.pages if owner in ("", home.id) else HOMES[owner].pages if owner in HOMES else None
+    return bool(pages) and any((pages / slug / file).exists() for file in ("page.md", "answer.py"))
+
+
 def build_home(home: Home, wanted: set[str]) -> int:
     """Build this home's pages, or only the wanted ones. Returns how many failed."""
     db = Database(home.id)
@@ -982,10 +994,13 @@ def build_home(home: Home, wanted: set[str]) -> int:
                         raise AnswerError(f"a chart of one place can be {', '.join(sorted(ONE_PLACE))}. The others need every place in the country at once")
                     if len(render(answer.answer, answer).split()) > HEADLINE:
                         raise AnswerError(f"the answer under the question can have {HEADLINE} words. Say the rest in the next paragraph")
-                content, states = page_json(answer, home.id)
             except AnswerError as error:
                 path = folder / ("page.md" if (folder / "page.md").exists() else "answer.py")
                 raise AnswerError(f"{path}:1: {error}") from error
+            for name in [n for n in answer.related if not exists(n, home)]:
+                print(f"     Related pages: there is no page called {name} yet, so nothing links to it.")
+                answer.related.remove(name)
+            content, states = page_json(answer, home.id)
             for key in answer.places:  # each block becomes one file, named by its key
                 if place_owner.setdefault(key, answer.slug) != answer.slug:
                     raise AnswerError(f"{answer.slug}: place block {key!r} is already used by {place_owner[key]}")
@@ -996,9 +1011,9 @@ def build_home(home: Home, wanted: set[str]) -> int:
         (home.out / f"{answer.slug}.json").write_text(content, encoding="utf-8")
         if home.id == "us":
             shutil.rmtree(home.out / answer.slug, ignore_errors=True)
-            for state, held in states.items():
+            for name, held in states.items():
                 (home.out / answer.slug).mkdir(exist_ok=True)
-                (home.out / answer.slug / f"{state}.json").write_text(encode(held), encoding="utf-8")
+                (home.out / answer.slug / f"{name}.json").write_text(encode(held), encoding="utf-8")
         print(f"ok   {answer.slug}: {len(answer.figures)} figures, {len(answer.charts)} charts")
         print(f"     {answer.question} {render(answer.answer, answer)}")
         if wanted:
