@@ -644,7 +644,7 @@ def prices(db):
         SELECT period FROM notes WHERE government_id='wa' AND measure_id='wa/about-income-and-inflation/cpi_us'
         AND kind IN ('likely_error','series_break')
     """)}
-    with gzip.open(DATA, "rt") as stream:
+    with DATA.open(encoding="utf-8", newline="") as stream:
         return {r["period"]: float(r["value"]) for r in csv.DictReader(stream)
                 if r["measure"] == "cpi_us" and r["status"] == "final" and r["period"] not in blocked}
 
