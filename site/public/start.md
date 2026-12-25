@@ -16,7 +16,7 @@ cd civic-agent
 
 ## One place
 
-Ask which town, county, school district or state, unless they said. Then run `./civic next "eugene, oregon"`, and follow `skills/add-a-place/SKILL.md`. If they named a record, say it too: `./civic next "council votes for eugene, oregon"`. They say yes once, near the start. You do the rest.
+Ask which town, county, school district or state, unless they said. Then run `./civic next "eugene, oregon"`, and follow `skills/add-a-place/SKILL.md`. If they named a record, say it too: `./civic next "council votes for eugene, oregon"`. They say yes once, near the start, or ask to see it before it goes out. You do the rest.
 
 ## Keep going
 

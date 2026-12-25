@@ -399,6 +399,35 @@ class Sending(SignedIn):
         self.write()
         self.assertIn("nothing to compare", self.send("--second-look", expect=2))
 
+    # Taking it back
+
+    def test_a_record_can_be_taken_back_and_sent_again(self):
+        self.write()
+        self.assertIn(f"./civic send {NAME} --withdraw", self.send())
+        self.hub.set(lose=["PATCH"])
+        self.assertIn("it wasn't taken back yet", self.send("--withdraw", answers=(), expect=2))
+        self.hub.set(lose=[], refuse={"PATCH": [403, "Resource not accessible"]})
+        self.assertIn("GitHub said no: Resource not accessible. It wasn't taken back.", self.send("--withdraw", answers=(), expect=2))
+        self.hub.set(refuse={})
+        said = self.send("--withdraw", answers=())
+        self.assertIn(f"Taken back. {NAME} won't go in: https://github.com/{hub.REPO}/pull/1", said)
+        self.assertIn("people can still read what was in it", said)
+        self.assertEqual([p["state"] for p in self.pulls()], ["closed"])
+        self.assertTrue((self.places / NAME / "source.json").is_file())
+        self.assertIn("nothing to take back", self.send("--withdraw", answers=(), expect=2))
+        self.send()
+        self.assertEqual([p["state"] for p in self.pulls()], ["closed", "open"])
+
+    def test_only_your_own_and_only_before_it_goes_in(self):
+        self.hub.pull("ana", {"source.json": "{}"})
+        self.assertIn("nothing to take back", self.send("--withdraw", answers=(), expect=2))
+        self.assertEqual(self.pulls()[0]["state"], "open")
+        self.hub.land({f"places/{NAME}/source.json": "{}"})
+        said = self.send("--withdraw", answers=(), expect=2)
+        self.assertIn("went in already", said)
+        self.assertIn("template=correction.yml", said)
+        self.assertIn("isn't the address of a record", self.send("--withdraw", name="id/boise; rm", answers=(), expect=2))
+
     # Getting ready
 
     def test_ready_shows_what_everyone_will_see(self):

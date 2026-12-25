@@ -16,7 +16,7 @@ Paste this into Claude Code, Codex or any agent that can use your computer. It t
 Help me add my town's public records to civic.sh. Start here: https://civic.sh/start
 ```
 
-The agent asks which place, tells you something true about it, and offers you one record that nobody else is adding. You say yes once. It does the rest, and shows you your town's page. You need a free GitHub account, only at the end, and your GitHub name goes on what you add. You don't need to know how to code.
+The agent asks which place, tells you something true about it, and offers you one record that nobody else is adding. You say yes once, and choose: send it when it's ready, or show you first and wait. It does the rest, and shows you your town's page. Until a record goes in, you can take it back. You need a free GitHub account, only at the end, and your GitHub name goes on what you add. You don't need to know how to code.
 
 ## Tokens to spare?
 
