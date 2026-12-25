@@ -10,7 +10,7 @@ Some fourth and eighth graders in every state take the same reading and math tes
 
 None of this shows whether the money helped. Nobody knows what scores would be without it.
 
-[place: mine]
+[place: my-schools]
 
 ## Did every student fall behind?
 Contents: Who fell behind

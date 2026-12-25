@@ -4,15 +4,17 @@ From 2020 to 2025, {fewer} of cities and towns got smaller, while the country ad
 
 Both are true because the growth went to some places and not others. Texas and Florida had {two_people} of the country's people and got {two_growth} of its growth.
 
-Most of the losses were small. Half of the places that shrank lost less than {middle_loss} of their people in five years. One in ten lost more than 5%.^
-
-^ Each place counts once, so a village of 50 people counts as much as Chicago. There are {all_towns}: every city, village, borough, town and township.
-
 [chart: main]
 
 [place: my-town]
 
 These are estimates, not counts. The last full count was in 2020. In a small town, a change of a few people means very little.
+
+Most of the losses were small. Half of the places that shrank lost less than {middle_loss} of their people in five years. One in ten lost more than 5%.^
+
+^ Each place counts once, so a village of 50 people counts as much as Chicago. There are {all_towns}: every city, village, borough, town and township.
+
+[chart: amounts]
 
 ## Does it depend on the state?
 Contents: Your state
@@ -48,7 +50,7 @@ The records stop there. They don't say why people moved, or why there were more 
 ## How we know
 
 - Every number of people is a Census Bureau estimate for July 1, through July 2025.
-- A place with one person fewer counts as smaller. The first chart shows how big the changes were.
+- A place with one person fewer counts as smaller. The second chart shows how big the changes were.
 - Shrinking isn't new. More than half of cities and towns got smaller from 2010 to 2020.
 - In some states a village is also part of a township. Then both are on the list. Towns and townships are left out of the share of people who live in a place that got smaller, because their people would count twice.
 - Since the 2020 count, the Census Bureau has worked out each county's people from births, deaths and moves, and divided them among its towns, mostly by how many homes each one has. So when no new homes go up in a town, its number mostly follows its county's. College dorms, prisons and nursing homes are added separately, and one of them opening, closing or filling up can move a small town's number a lot.

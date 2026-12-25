@@ -325,9 +325,9 @@ class World(sample.Case):
             given.append({"key": q.key, "page": "2", "near": near, "as_printed": b if q.row["period"] == "FY2027" else a})
         for n, change in (rows or {}).items():
             given[n].update(change)
-        judged = [{"ours": item["ours"], "says": "fair"} for item in reading.statements(s, draw["draw"])]
+        judged = [{"ours": item["ours"], "says": "fair"} for item in reading.statements(s)]
         for n, change in (words or {}).items():
             judged[n].update(change)
-        said = {"read": 1, "source": s.id, "draw": draw["draw"], "practice": False, "mark": reading.mark(s.folder), "title_seen": "FY 2027 Adopted Budget", "rows": given,
-                "nearby": None, "expected": "What was spent", "words": judged, "by_hand": 1, **more}
+        said = {"read": reading.VERSION, "source": s.id, "draw": draw["draw"], "practice": False, "model": "claude-opus-5-6", "mark": reading.mark(s.folder), "title_seen": "FY 2027 Adopted Budget", "rows": given,
+                "expected": "What was spent", "words": judged, "by_hand": 1, **more}
         return f"Here it is.\n\n```json\n{json.dumps(said)}\n```\n"

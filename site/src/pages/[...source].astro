@@ -3,9 +3,10 @@
 import { elsewhere, exact, github, reach, said, source, web, yearly } from '../country/sources.ts';
 import { rows } from '../country/db.ts';
 import Proof from '../components/country/Proof.astro';
+import { headlineOf, split, yearOf } from '../country/news.ts';
 import { record } from '../country/records.ts';
 import type { RecordId } from '../country/types.ts';
-import { day, num } from '../country/words.ts';
+import { called, day, inWords, num } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
 export const getStaticPaths = () => elsewhere().map((id) => ({ params: { source: id } }));
@@ -20,11 +21,25 @@ const tables = measures.map(([key, m]) => {
   const mine = s.figures.filter((f) => f.measure === key), periods = [...new Set(mine.map((f) => f.period))].sort().slice(-5), last = periods.at(-1)!;
   const by = Map.groupBy(mine, (f) => (alone ? f.category : f.place)), at = (name: string, p: string) => by.get(name)?.find((f) => f.period === p && (alone || !f.category));
   const names = [...by.keys()].toSorted((a, b) => (alone ? Number(b === '') - Number(a === '') || Number(at(b, last)?.value ?? 0) - Number(at(a, last)?.value ?? 0) : (people.get(b)?.population ?? 0) - (people.get(a)?.population ?? 0)));
-  return { m, periods: alone ? periods : [last], names, at };
+  return { m, key, periods: alone ? periods : [last], names, at };
 }).filter((t) => t.names.length);
+const DOWN = '\u2212';
+/** Four years as a small line, from zero, so a row can be read without its numbers. */
+const W = 92, H = 26, line = (v: (number | undefined)[]) => {
+  const most = Math.max(...v.map((x) => x ?? 0), 1), least = Math.min(...v.map((x) => x ?? 0), 0), at = (x: number, i: number) => [4 + (i / Math.max(1, v.length - 1)) * (W - 8), H - 4 - ((x - least) / (most - least)) * (H - 8)].map((n) => n.toFixed(1)).join(' ');
+  const got = v.flatMap((x, i) => (x === undefined ? [] : [at(x, i)]));
+  return { d: got.length > 1 ? `M${got.join('L')}` : '', end: got.at(-1)?.split(' ') };
+};
+/* One unit for a whole table, so its numbers can be read against each other. The exact ones open below it. */
+const scaled = (all: number[], unit: string) => {
+  const most = Math.max(...all.map(Math.abs)), [by, word] = unit !== 'usd' ? [1, ''] : most >= 2e7 ? [1e6, '$ million'] : most >= 2e5 ? [1e3, '$ thousand'] : [1, ''];
+  const say = (v: number) => (by === 1 ? said(v, unit) : (Math.abs(v) / by).toLocaleString('en-US', { minimumFractionDigits: by === 1e6 ? 1 : 0, maximumFractionDigits: by === 1e6 ? 1 : 0 }));
+  return { word, now: (v: number) => (v < 0 ? DOWN : '') + say(Math.abs(v)), since: (d: number) => (d === 0 ? 'No change' : by === 1e6 && Math.abs(d) < 5e4 ? 'Little change' : (d > 0 ? '+' : DOWN) + say(Math.abs(d))) };
+};
+const wordy = (label: string, period: string) => (label.includes(yearOf(period, meta.year_ends)) ? '' : ` in ${yearOf(period, meta.year_ends)}`), best = headlineOf(s);
 const notes = s.notes.filter((n) => n.note).slice(0, 12);
 ---
-<Page title={`${meta.title} | ${home.name}`} path={`/${s.id}`} description={`${meta.covers} From ${meta.publisher}.`} fix={false} image={`/share/places/${s.place.split('/')[0]}.png`}>
+<Page title={`${meta.title} | ${home.name}`} path={`/${s.id}`} description={`${meta.covers} From ${meta.publisher}.`} fix={false} image={s.place.includes('/') ? `/share/${s.place}.png` : `/share/places/${s.place}.png`}>
   <div class="wrap top">
     <p class="note kinds">{kinds.join(', ')}</p>
     <h1 class="qa big">{meta.title}</h1>
@@ -44,15 +59,27 @@ const notes = s.notes.filter((n) => n.note).slice(0, 12);
     </div>
   </div>
 
-  {tables.map(({ m, periods, names, at }) => <section class="wrap cut">
-    <h2 class="qa l"><span class="q">{m.label}</span> {alone && at('', periods.at(-1)!) && <span class="a"><span class="n">{said(Number(at('', periods.at(-1)!)!.value), m.unit)}</span> in {yearly(periods.at(-1)!)}.</span>}</h2>
+  {tables.map(({ m, key, periods, names, at }) => { const last = periods.at(-1)!, before = periods.at(-2), all = at('', last), value = (n: string, p: string) => { const f = at(n, p); return f && Number(f.value); }, u = scaled(names.flatMap((n) => value(n, last) ?? []), m.unit); return <section class="wrap cut">
+    <h2 class="qa l"><span class="q">{m.label}{alone && all && ':'}</span> {alone && all && <span class="a"><span class="n">{said(Number(all.value), m.unit)}</span>{wordy(m.label, last)}.</span>}</h2>
     <p class="dek">{m.definition}</p>
-    <div class="scroll" tabindex="0" role="region" aria-label={`Table: ${m.label}`}><table class="numbers">
-      <thead><tr><th scope="col">{alone ? 'What for' : 'Place'}</th>{periods.map((p) => <th scope="col">{p}</th>)}</tr></thead>
-      <tbody>{names.slice(0, SHOWN).map((n) => <tr class={alone && n === '' ? 'all' : undefined}><th scope="row">{alone ? n || 'Total' : <a href={`/${n}`}>{people.get(n)?.name}</a>}</th>{periods.map((p) => { const f = at(n, p); return <td>{f ? exact(Number(f.value), m.unit) : <span class="sr">No figure</span>}{f && f.status !== 'final' && <span class="note"> {f.status}</span>}</td>; })}</tr>)}</tbody>
-    </table></div>
-    {names.length > SHOWN && <p class="note">The {SHOWN} largest of {num(names.length)}. Search for any place to see its own, or open the files behind this page.</p>}
-  </section>)}
+    {alone && before && names.length > 1 ? <>
+      <table class="numbers brief-rows">
+        <thead><tr><th scope="col">What for</th><th scope="col" class="sp"><span class="sr">All years</span></th><th scope="col">{yearOf(last, meta.year_ends)}{u.word && <span class="note">{u.word}</span>}</th><th scope="col">Since {yearOf(before, meta.year_ends)}{u.word && <span class="note">{u.word}</span>}</th></tr></thead>
+        <tbody>{names.slice(0, SHOWN).map((n) => { const [plain, own] = split(n || 'Total'), v = periods.map((p) => value(n, p)), now = v.at(-1), then = v.at(-2), sp = line(v), hot = best?.measure === key && (best.category ?? '') === n && n !== ''; return <tr class:list={[n === '' && 'all', hot && 'hot']}>
+          <th scope="row">{plain}{own && <span class="note">{own}</span>}</th>
+          <td class="sp"><svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">{sp.d && <path d={sp.d} />}{sp.end && <circle cx={sp.end[0]} cy={sp.end[1]} r="3" />}</svg></td>
+          <td title={now === undefined ? undefined : exact(now, m.unit)}>{now === undefined ? 'None' : u.now(now)}</td><td>{now !== undefined && then !== undefined ? u.since(now - then) : now === undefined ? '' : 'New'}</td></tr>; })}</tbody>
+      </table>
+      <details class="exact"><summary>All {inWords(periods.length)} years, to the dollar</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label={`Table: ${m.label}`}><table class="numbers"><thead><tr><th scope="col">What for</th>{periods.toReversed().map((p) => <th scope="col">{yearOf(p, meta.year_ends)}</th>)}</tr></thead>
+          <tbody>{names.slice(0, SHOWN).map((n) => <tr class={n === '' ? 'all' : undefined}><th scope="row">{n || 'Total'}</th>{periods.toReversed().map((p) => { const f = at(n, p); return <td>{f ? exact(Number(f.value), m.unit) : <span class="sr">No figure</span>}{f && f.status !== 'final' && <span class="note"> {f.status}</span>}</td>; })}</tr>)}</tbody></table></div></details>
+    </> : <table class="numbers">
+      <thead><tr><th scope="col">{alone ? names.length > 1 ? 'What for' : 'Year' : 'Place'}</th><th scope="col">{alone && names.length === 1 ? m.label : yearOf(last, meta.year_ends)}{names.length > 1 && u.word && <span class="note">{u.word}</span>}</th></tr></thead>
+      <tbody>{alone && names.length === 1 ? periods.toReversed().map((p) => <tr><th scope="row">{yearOf(p, meta.year_ends)}</th><td>{exact(value(names[0], p) ?? 0, m.unit)}</td></tr>)
+        : names.slice(0, SHOWN).map((n) => { const [plain, own] = split(n || 'Total'), v = value(n, last); return <tr class:list={[alone && n === '' && 'all', alone && best?.measure === key && best.category === n && 'hot']}><th scope="row">{alone ? <>{plain}{own && <span class="note">{own}</span>}</> : <a href={`/${n}`}>{called(people.get(n)?.name ?? n)}</a>}</th><td title={v === undefined ? undefined : exact(v, m.unit)}>{v === undefined ? '' : u.now(v)}</td></tr>; })}</tbody>
+    </table>}
+    {names.length > SHOWN && <p class="note">The {SHOWN} largest of {num(names.length)}. {alone ? 'The rest are in the files behind this page.' : 'Search for any place to see its own.'}</p>}
+  </section>; })}
 
   {s.big && measures.length > 0 && <section class="wrap cut"><h2 class="qa l"><span class="q">What is in it?</span> <span class="a">Numbers for <span class="n">{num(covers)}</span> places.</span></h2>
     <dl class="rows facts means">{measures.filter(([, m]) => !/margin/i.test(m.label)).map(([, m]) => <div><dt>{m.label}</dt><dd>{m.definition}</dd></div>)}</dl></section>}
@@ -64,8 +91,13 @@ const notes = s.notes.filter((n) => n.note).slice(0, 12);
   .top { padding-block: clamp(22px, 2.6vw, 36px) 0; } .kinds { font-weight: 700; margin-bottom: 12px; }
   .big { max-width: 20em; font-weight: 800; text-wrap: balance; font-size: clamp(30px, 3.8vw, 62px); }
   .under { margin-top: 24px; } .cut { padding-block: clamp(36px, 4vw, 60px); }
-  .scroll { position: relative; overflow-x: auto; margin-top: 22px; } .numbers { border-collapse: collapse; min-width: min(100%, 520px); width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .scroll { position: relative; overflow-x: auto; margin-top: 22px; } .numbers { border-collapse: collapse;  width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
   .numbers th, .numbers td { padding: 10px 18px 10px 0; border-top: 1px solid var(--line); text-align: right; vertical-align: top; white-space: nowrap; } .numbers th:first-child { text-align: left; font-weight: 500; white-space: normal; min-width: 9em; } .numbers thead th { font-weight: 700; border-top: 5px solid var(--ink); } .numbers .all th, .numbers .all td { font-weight: 800; }
+  .numbers { margin-top: 22px; } .numbers th .note { display: block; margin: 1px 0 0; } .numbers .sp { width: 92px; padding-right: 26px; } .numbers svg { display: block; overflow: visible; } .numbers path { fill: none; stroke: var(--mid); stroke-width: 2; } .numbers circle { fill: var(--ink-2); }
+  .numbers .hot th, .numbers .hot td { font-weight: 800; } .numbers .hot td { color: var(--blue); } .numbers .hot path { stroke: var(--blue); } .numbers .hot circle { fill: var(--blue); }
+  .exact { margin-top: 18px; } .exact summary { cursor: pointer; font-weight: 700; padding: 6px 0; text-decoration: underline; text-underline-offset: .2em; } .exact .scroll .numbers th:first-child { position: sticky; left: 0; background: var(--paper); }
+  @media (max-width: 620px) { .numbers th, .numbers td { padding-right: 12px; } .numbers th:last-child, .numbers td:last-child { padding-right: 0; } .numbers th:first-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } .numbers .sp { display: none; } .exact .numbers th:first-child { min-width: 9em; } }
+  @media (max-width: 360px) { .numbers { font-size: 14px; } .numbers th, .numbers td { padding-right: 8px; } }
   .means { margin-top: 20px; } .means > div { grid-template-columns: minmax(0, 15em) minmax(0, 1fr); } .notes { margin-top: 16px; } .note { margin-top: 10px; }
   @media (max-width: 760px) { .means > div { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -22,7 +22,7 @@ from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from engine.facts import BY, MONTHS, NOUN, PLURAL, RECOUNTED, count, first_count, money
+from engine.facts import BY, MONTHS, NOUN, PLURAL, RECOUNTED, count, first_count, lower, money, when
 
 TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
 MONEY = "us/spending-governments/"
@@ -102,7 +102,8 @@ class Openings:
         self.people = {year: self._column(PEOPLE, year) for year in ("2020", "2022", "2025")}
         self.spent, self.income, self.owed = (self._column(MONEY + m, "FY2022") for m in ("spending", "revenue", "debt"))
         self.police = self._column(MONEY + "spending", "FY2022", "Police")
-        self.closed = dict(db.execute("SELECT place,through FROM figures WHERE measure=? AND category='' AND period='FY2022'", (self.measures.get(MONEY + "spending"),)))
+        self.closed = {pk: through for m in ("debt", "revenue", "spending") for pk, through in db.execute(
+            "SELECT place,through FROM figures WHERE measure=? AND category='' AND period='FY2022'", (self.measures.get(MONEY + m),))}
         self.filled_in = {what: self._column(MONEY + "estimated_share", "FY2022", what) for what in ("Spending", "Money in", "Debt")}
         self.run = {c: self._column(MONEY + "spending", "FY2022", c) for c in RUNS}
         self.students = {year: self._column(STUDENTS, year) for year in ("2015-16", "2020-21", "2025-26")}
@@ -211,7 +212,7 @@ class Openings:
         start = max(0, min(bisect_left(held, (self.size(p), 0)) - 15, len(held) - 30))
         found = held[start:start + 30]
         if len(found) == 30 and found[0][0] >= self.size(p) / 4:
-            return [have[pk] for _, pk in found], f"the 30 U.S. {called(p['kind'])} closest in size"
+            return [have[pk] for _, pk in found], f"of the 30 U.S. {called(p['kind'])} closest in size"
         return None, None
 
     def standing(self, p, key):
@@ -257,13 +258,14 @@ class Openings:
     def say(self, p, key, s):
         """The sentence, the words in it that carry the news, and what to put under those words when they stand alone."""
         name, m, of = p["name"], s.get("mine"), s.get("of")
+        year = lower(when(self.closed[p["pk"]])) if SOURCE.get(key) == MONEY else ""
         if key == "water":
             short = f"{m:.0f} health violation{'s' * (m != 1)}"
             return f"The water system that serves {name} has {short} that the EPA still lists as open.", short, "still open at the water system, September 2026"
         if key == "runs":
             short = f"{100 * m:.0f} cents"
-            return (f"{name} runs {RUNS[s['what']]}, and it took {short} of every dollar the {p['kind']} spent in 2022. Fewer than 1 in 5 {of} do.",
-                    short, f"of every dollar the {p['kind']} spent went to {RUNS[s['what']]}, 2022")
+            return (f"{name} runs {RUNS[s['what']]}, and it took {short} of every dollar the {p['kind']} spent {year}. Fewer than 1 in 5 {of} do.",
+                    short, f"of every dollar the {p['kind']} spent went to {RUNS[s['what']]}, {year}")
         if key == "count":
             return lived(name, s["now"], s["then"]), count(s["now"]), "people, 2025"
         if key == "enrolled":
@@ -281,15 +283,15 @@ class Openings:
                     f"The middle one {'grew' if middle >= 0 else 'shrank'} {abs(middle):.1f}%."), short, "people than in 2020"
         if key == "debt":
             short = f"{max(m, 1):.0f} month{'s' * (m >= 1.5)}"
-            return f"{name} owed {short} of its income in 2022, {tenth} {of}. The middle one owed {middle:.0f} months.", short, "of its income is what it owed, 2022"
+            return f"{name} owed {short} of its income {year}, {tenth} {of}. The middle one owed {middle:.0f} months.", short, f"of its income is what it owed, {year}"
         if key == "students":
             short, then = f"{abs(m):.0f}% {more(m)}", "in 2020" if p["state"] in RECOUNTED else "ten years ago"
             return (f"{name} has {short} students than {then}, a bigger {'gain' if m > 0 else 'loss'} than in 9 of 10 {of}. "
                     f"The middle one {'gained' if middle >= 0 else 'lost'} {abs(middle):.0f}%."), short, f"students than {then}"
         if key == "governments":
             return f"{count(m)} public bodies tax or serve people in {name}, {tenth} {of}. The middle one has {count(middle)}.", count(m), "public bodies tax or serve people here"
-        what, when = ("for each resident on police", "2022") if key == "police" else ("on each student", "2023-24")
-        return f"{name} spent ${count(m)} {what} in {when}, {tenth} {of}. The middle one spent ${count(middle)}.", f"${count(m)}", f"{what}, {when}"
+        what, year = ("for each resident on police", year) if key == "police" else ("on each student", "in 2023-24")
+        return f"{name} spent ${count(m)} {what} {year}, {tenth} {of}. The middle one spent ${count(middle)}.", f"${count(m)}", f"{what}, {year}"
 
     def _where(self, p, county):
         if p["kind"] == "county":
@@ -298,7 +300,7 @@ class Openings:
             return (f"{all_of_them} public bodies tax or serve people in {p['name']}: {', '.join(['the county itself', *parts[:-1]])} and {parts[-1]}.",
                     all_of_them, "public bodies tax or serve people here")
         spent, same = self.spent.get(p["pk"], 0), self.held[county["pk"]][p["kind"]] if p["census_id"] else 0
-        tail = f" It spent {money(spent)} in 2022." if spent > 0 and self.sound(p["pk"], "Spending") else ""
+        tail = f" It spent {money(spent)} {lower(when(self.closed[p['pk']]))}." if spent > 0 and self.sound(p["pk"], "Spending") else ""
         what = called(p["kind"], p["state"], 2 if same > 1 else 1)
         short = f"one of {count(same)} {what}" if same > 1 else what
         return one_of(p["name"], p["kind"], p["state"], same, county["name"]) + tail, short, f"in {county['name']}"
@@ -318,7 +320,7 @@ class Openings:
         return dict(
             id="opening", rule=key, record=RECORD[key], question=self._question(p, key), say=say, short=short, label=label,
             source=source or "registry", by=BY.get(publisher, publisher), url=url,
-            through=self.closed.get(p["pk"], "2022") if source == MONEY.rstrip("/") else THROUGH[key],
+            through=self.closed[p["pk"]] if source == MONEY.rstrip("/") else THROUGH[key],
             unknown=unknown.format(kind=NOUN[p["kind"]]), add=add, **({"beside": beside} if beside else {}))
 
     def beside(self, p, key):
@@ -328,7 +330,7 @@ class Openings:
             return ""
         change = f"{abs(s['middle']):.1f}%" if key == "count" else f"{abs(s['middle']):.0f}%"
         did = ("grew" if s["middle"] >= 0 else "shrank") if key == "count" else "gained" if s["middle"] >= 0 else "lost"
-        return f"Among {s['of']}, the middle one {did} {change}." if s["of"].startswith("the ") else f"Among {count(s['among'])} {s['of']}, the middle one {did} {change}."
+        return f"Among {s['of'][3:]}, the middle one {did} {change}." if s["of"].startswith("of ") else f"Among {count(s['among'])} {s['of']}, the middle one {did} {change}."
 
     def _question(self, p, key):
         if key in UNUSUAL:

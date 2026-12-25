@@ -16,7 +16,7 @@ These numbers cover {cities} cities with at least 1,000 people. They come from t
 
 @ Something else: Parks, fire protection, schools, hospitals and more.
 
-[place: mine]
+[place: biggest-bill]
 
 Read your city's line as one year, not a habit. A new fire station or water plant counts in the year it is built.
 

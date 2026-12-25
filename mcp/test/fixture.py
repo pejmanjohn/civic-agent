@@ -128,10 +128,58 @@ for place, value, status, through in [
     edition = db.execute("INSERT INTO editions VALUES(NULL,?,?,'report')",(status,through)).lastrowid
     db.execute("INSERT INTO observations VALUES(?,1,1,1,?,?)", (ids[place], value, edition))
     db.execute("INSERT INTO coverage VALUES(?,'services',1,'none','FY2024','FY2024',1,'')", (ids[place],))
+
+# Made-up numbers for real places, so that comparing has something to compare. Each city spends its own amount on police.
+measures = [(2, "us/about-population/population", 3, "about", "Estimated population on July 1", "count", "people"),
+            (3, "us/spending-governments/spending", 4, "spending", "Spending", "filed_actual", "usd"),
+            (4, "us/services-schools/students", 5, "services", "Students enrolled", "count", "students"),
+            (5, "us/spending-schools/current", 6, "spending", "Day-to-day spending per student", "filed_actual", "usd"),
+            (6, "us/about-people-and-homes/median_rent", 7, "about", "Median monthly rent with utilities", "context", "usd"),
+            (7, "us/results-crime/police_violent", 8, "results", "Violent crimes reported by local police", "count", "offenses"),
+            (8, "us/spending-governments/estimated_share", 4, "spending", "Share Census estimated", "context", "percent")]
+for key, sid in [(3, "us/about-population"), (4, "us/spending-governments"), (5, "us/services-schools"), (6, "us/spending-schools"),
+                 (7, "us/about-people-and-homes"), (8, "us/results-crime")]:
+    db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(?,?,?,'Fixture','https://example.org','Census Bureau')", (key, sid, ids["us"]))
+db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(?,?,?,?,?,?,?)", measures)
+db.executemany("INSERT INTO categories VALUES(?,?)", [(2, "Police"), (3, "Electricity and gas"), (4, "Spending"), (5, "Parks and libraries")])
+db.executemany("INSERT INTO periods VALUES(?,?,?)", [(3, "calendar_year", "2020"), (4, "calendar_year", "2022"), (5, "calendar_year", "2025"), (6, "fiscal_year", "FY2017"),
+               (7, "fiscal_year", "FY2022"), (8, "school_year", "2015-16"), (9, "school_year", "2025-26"), (10, "school_year", "2023-24"), (11, "calendar_year", "2024")])
+db.executemany("INSERT INTO editions VALUES(?,?,?,'report')", [(50, "final", ""), (51, "final", "2022-06-30"), (52, "estimated", "2022-06-30")])
+made = []
+for p in places:
+    n, pk = p.population or 0, ids[p.id]
+    if not p.active or p.id in ("or/portland", "me/portland", "tx/marfa"):
+        continue
+    if p.kind in ("city", "town", "county", "state") and n:
+        each = 100 + pk % 400
+        made += [(pk, 2, 1, 3, round(n * (0.9 + pk % 21 / 100)), 50), (pk, 2, 1, 4, n, 50), (pk, 2, 1, 11, n, 50), (pk, 2, 1, 5, n, 50)]
+        # A tenth of the cities leave policing to somebody else, and one in fifty is mostly filled in by the Census Bureau.
+        police = 0 if pk % 10 == 0 else each * n
+        power = 900 * n if p.id == "or/eugene" else 0
+        if p.kind == "state":
+            continue
+        made += [(pk, 3, 2, 7, police, 52 if pk % 50 == 1 else 51), (pk, 3, 2, 6, police * 0.8, 51), (pk, 3, 5, 7, 50 * n, 51), (pk, 3, 1, 7, 1500 * n + police + power, 51)]
+        made += [(pk, 3, 3, 7, power, 51)] if power else []
+        made += [(pk, 8, 4, 7, 90 if pk % 50 == 1 else 0, 51)]
+        made += [(pk, 6, 1, 11, 700 + pk % 900, 50)]
+        if p.kind == "city":
+            made += [(pk, 7, 1, 11, round(n * (1 + pk % 9) / 1000), 50)]
+    if p.kind == "school" and n:
+        size = n // 6
+        made += [(pk, 4, 1, 9, size, 50), (pk, 4, 1, 8, round(size * (0.8 + pk % 41 / 100)), 50), (pk, 5, 1, 10, 9000 + pk % 9000, 50)]
+db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", made)
+for category in ("", "Police"):
+    db.execute("INSERT INTO notes VALUES(?,3,?,'FY2022','series_break','From 2022 the Census Bureau counts payments into its own pension fund as spending.')", (ids["us"], category))
+db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','partial','Only about the total for the country.')", (ids["us"],))
 db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
 for key, day, status in [("a", "2024-06-02", "done"), ("b", "2024-06-03", "cancelled")]:
     db.execute("INSERT INTO entries VALUES(1,?,?,'meetings',?,'','Budget hearing','<b>Notice</b>',?,'https://example.org','agenda','page 1')",
                (key, ids["tx/marfa"], day, status))
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["or/bend"], json.dumps([
+    dict(id="opening", rule="people", record="about", question="What stands out about Bend?", say="Bend has 9% more people than in 2020.", beside="Among 40 cities of similar size, the middle one grew 2%.",
+         short="9% more", label="people than in 2020", source="us/about-population", by="Census Bureau", url="https://example.org", through="2025-07-01", unknown="What the change means for its budget.", add="budget"),
+    dict(id="police", record="spending", question="What does it spend on police?", say="Bend spent $300 on police for each resident.", short="$300", label="for each resident", source="us/spending-governments",
+         by="Census Bureau", url="https://example.org", through="2022-06-30")])))
 db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/marfa"], json.dumps([dict(
     id="visits", record="services", question="How many visits were reported?", say="The test office estimated 100 visits in 2024.",
     through="2024-12-31", short="100", label="visits in 2024", source="us/services", by="Test office", url="https://example.org"
@@ -149,10 +197,19 @@ db.close()
 from engine import wanted
 
 wanted.write(path.parent)
-proof = path.parent / "places/id/boise/budget/proof.json"
-proof.parent.mkdir(parents=True, exist_ok=True)
-proof.write_text(json.dumps(dict(checks=[
-    dict(measure="approved", category="Police", period="FY2027", page=44, as_printed="$41,210", times=1000),
-    dict(measure="approved", category="Charged to other funds", period="FY2027", page=44, as_printed="(27,077,168)"),
-    dict(measure="approved", category="Parks", period="FY2027", sheet="A", cell="B2", as_printed="5"),
-])))
+# One answer about the country, replayed like the real ones, with its line about each place.
+country = path.parent / "answers/us/is-my-town-shrinking.json"
+country.parent.mkdir(parents=True, exist_ok=True)
+lines = {"or/bend": "Bend had **9%** more people in July 2025 than in 2020."}
+country.write_text(json.dumps(dict(
+    slug="us/is-my-town-shrinking", question="Is my town growing or shrinking?", answer="{all} people lived in Bend.",
+    figures=dict(all=dict(value=dict((p.id, p.population) for p in places)["or/bend"], display="Many", unit="count", period="July 2025", source_id="us/about-population",
+        sql="SELECT value FROM f WHERE id = ? AND measure = 'about-population/population' AND period = '2025'", params=["or/bend"])),
+    body=[dict(text="Made up. " * 60) for _ in range(60)], charts={}, leaves_out=["Why people moved."], outside=[], not_found=["Who left."],
+    places=dict(town=dict(id="us/is-my-town-shrinking", kinds=["city"], held=dict([("or", ["or/adair-village", "or/coos-county"])]), states=dict([("or", dict(name="Oregon", say="In Oregon, **40%** got smaller."))]))))))
+for part, rows in enumerate([[dict(id=k, say=v) for k, v in lines.items()], []]):
+    line = path.parent / f"assets/data/your-place/us/is-my-town-shrinking/or-{part}.json"
+    line.parent.mkdir(parents=True, exist_ok=True)
+    line.write_text(json.dumps(dict(rows=rows)))
+import os, subprocess
+subprocess.run(["node", "scripts/national.mjs"], check=True, env=dict(os.environ, MCP_BUILD=".local"))

@@ -13,10 +13,10 @@ const facts = JSON.parse(rows<{ json: string }>(`SELECT f.json FROM facts f JOIN
 const all = rows<{ id: string }>(`SELECT id FROM sources WHERE id LIKE 'us/%' ORDER BY title`).map((s) => ({ s: source(s.id), covers: reach(s.id) }));
 const kinds = (l: string[]) => l.map((r) => (r === 'about' ? 'About the place' : record(r as RecordId).name)).join(', ');
 ---
-<Page title="National records" path="/us" description={`${all.length} national records give every government in the country a first few numbers, such as people, police spending and school costs. See what each one covers and leaves out.`} fix={false}>
+<Page title="National records" path="/us" description={`${all.length} national records give every city, county and school district a first few numbers, such as people, police spending and school costs. See what each one covers and leaves out.`} fix={false}>
   <div class="wrap top"><QA as="h1" size="big" question="What do we know about every place already?" answer="What the national records say." />
-    <p class="dek">Federal agencies ask every city, county, school district and state the same few questions. Those answers are on every page here, even where nobody has added anything. They are a start. They can be years old, and they never light a square, because a light means somebody opened that place’s own records.</p></div>
-  <section class="wrap cut"><div class="basics" set:html={facts.map(said).join('')} /></section>
+    <p class="dek">Federal agencies ask every city, county, school district and state the same few questions. Those answers are on every page here, even where nobody has added anything. They are a start. They can be years old, and the record still counts as missing, because a light means somebody opened that place’s own records.</p></div>
+  <section class="wrap cut"><div class="basics" set:html={facts.map((f) => said(f)).join('')} /></section>
   <section class="field" aria-labelledby="list"><div class="wrap"><QA id="list" size="l" question="Where do they come from?" answer={[{ text: String(all.length), n: true }, { text: ' national records.' }]} />
     <ul class="rows natl">{all.map(({ s, covers }) => <li><div><h3><a href={`/${s.id}`}>{s.meta.title}</a></h3><p class="note">{s.meta.publisher}</p></div><p>{s.meta.covers}</p><p class="when">{covers > 1 ? `${num(covers)} places` : kinds(s.meta.records)}</p></li>)}</ul></div></section>
 </Page>

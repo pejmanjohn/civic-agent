@@ -2,6 +2,8 @@
 
     python3 evals/readers/run.py prepare <empty folder> [readers]    a folder for each reader, with one record and BRIEF.md
     python3 evals/readers/run.py score <that folder>                 what they found, and how long it took
+
+Another set of records is another folder with places/ and key.json: --set <folder>. A sealed one is checked against its line in sealed.txt.
 """
 from __future__ import annotations
 
@@ -23,7 +25,29 @@ from engine import read, source  # noqa: E402
 
 ORDER = ["id/boise/budget", "or/portland/budget", "pr/guaynabo/budget", "az/schools/maricopa-county-community-college/taxes", "ma/amherst-town/laws",
          "oh/cuyahoga-county/payments", "tx/results", "tx/taxes", "tx/marfa/taxes", "id/boise/budget", "or/portland/budget", "tx/taxes"]
-KEY = json.loads((HERE / "key.json").read_text(encoding="utf-8"))
+SET = HERE
+KEY = {}
+
+
+def use(folder: Path) -> None:
+    """Take the records and the key from this folder. A sealed set has to be the one that was sealed."""
+    global SET, KEY, ORDER
+    SET = folder.resolve()
+    for line in (HERE / "sealed.txt").read_text(encoding="utf-8").splitlines() if (HERE / "sealed.txt").is_file() else ():
+        name, _, seal = line.partition("  ")
+        if name == SET.name and seal != fingerprint(SET):
+            sys.exit(f"{SET} was changed after it was sealed. Its results wouldn't mean anything.")
+    KEY = json.loads((SET / "key.json").read_text(encoding="utf-8"))
+    if SET != HERE:
+        ORDER = list(KEY)
+
+
+def fingerprint(folder: Path) -> str:
+    """One mark for every byte of a set."""
+    digest = hashlib.sha256()
+    for path in sorted(p for p in folder.rglob("*") if p.is_file() and p.name != ".DS_Store"):
+        digest.update(path.relative_to(folder).as_posix().encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
 
 
 def prepare(home: Path, readers: int = 10) -> None:
@@ -40,7 +64,7 @@ def prepare(home: Path, readers: int = 10) -> None:
         clone.mkdir(parents=True)
         with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
             archive.extractall(clone, **({"filter": "data"} if sys.version_info >= (3, 12) else {}))
-        shutil.copytree(HERE / "places" / name, clone / "places" / name)
+        shutil.copytree(SET / "places" / name, clone / "places" / name)
         _lend(name, folder / "cache" / "documents")
         (folder / "BRIEF.md").write_text(brief.replace("FOLDER", str(folder)).replace("SOURCE", name).replace("DRAW", draw), encoding="utf-8")
         (folder / "given.json").write_text(json.dumps({"source": name, "draw": draw}), encoding="utf-8")
@@ -50,7 +74,7 @@ def prepare(home: Path, readers: int = 10) -> None:
 def _lend(name: str, cache: Path) -> None:
     """Documents this computer already has, so the test times reading and not a slow website."""
     cache.mkdir(parents=True)
-    for doc in json.loads((HERE / "places" / name / "proof.json").read_text(encoding="utf-8"))["documents"]:
+    for doc in json.loads((SET / "places" / name / "proof.json").read_text(encoding="utf-8"))["documents"]:
         kept = source.CACHE / "documents" / doc["sha256"].lower()
         if kept.is_file():
             shutil.copyfile(kept, cache / kept.name)
@@ -64,22 +88,26 @@ def _reach(problem, seen):
 
 
 def _found(problem, seen):
+    """The reader's own reason for the flag that shows this problem, or ""."""
     if problem.get("places"):
-        return any(r["matches"] is False and r["key"].split("/rate/")[0] in problem["places"] for r in seen["rows"])
+        return next((f"read {r['as_printed']}" for r in seen["rows"] if r["matches"] is False and r["key"].split("/rate/")[0] in problem["places"]), "")
     flagged = [w for w in seen["words"] if w["says"] == "misleads"]
     if problem.get("anywhere"):
-        said = [w["why"] for w in flagged] + [r.get("what", "") for r in seen["rows"]] + ["; ".join(r.get("missing", [])) for r in seen["rows"]]
-        if any(re.search(problem["anywhere"], text, re.I) for text in [*said, (seen["nearby"] or {}).get("says", "")]):
-            return True
-        if not problem.get("ours"):
-            return False
-    return any(re.search(problem["ours"], w["ours"]) and re.search(problem.get("why", ""), w["why"], re.I) for w in flagged)
+        said = [f"{w['theirs']} {w['why']}" for w in flagged] + [r.get("what", "") for r in seen["rows"]] + ["; ".join(r.get("missing", [])) for r in seen["rows"]]
+        hit = next((text for text in said if re.search(problem["anywhere"], text, re.I)), "")
+        if hit or not problem.get("ours"):
+            return hit
+    for w in flagged:
+        said = f"{w['theirs']} {w['why']}" if w["what"] == "noticed" else w["why"]
+        # Something they noticed isn't about one phrase of ours, so it has to give the reason in the key.
+        if (problem.get("why") if w["what"] == "noticed" else re.search(problem["ours"], w["ours"])) and re.search(problem.get("why", ""), said, re.I):
+            return said or "flagged"
+    return ""
 
 
 def _about(word, problems):
-    """Is this word one that the key says has a problem, whatever reason the reader gave?"""
-    return any(p.get("ours") and re.search(p["ours"], word["ours"]) and re.search(p.get("why", ""), word["why"], re.I)
-               or p.get("anywhere") and re.search(p["anywhere"], word["why"], re.I) for p in problems)
+    """Is this word one that the key says has a problem?"""
+    return any(_found(p, {"rows": [], "words": [word]}) for p in problems)
 
 
 def score(home: Path) -> None:
@@ -89,7 +117,7 @@ def score(home: Path) -> None:
     for folder in readers:
         given = json.loads((folder / "given.json").read_text(encoding="utf-8"))
         name, desk = given["source"], folder / "civic-agent" / ".civic"
-        source.PLACES = (HERE / "places").resolve()
+        source.PLACES = (SET / "places").resolve()
         if not (desk / "read.md").is_file():
             lines.append(f"{folder.name}\t{name}\tdidn't finish")
             continue
@@ -97,17 +125,19 @@ def score(home: Path) -> None:
         held = json.loads((desk / "read.json").read_text(encoding="utf-8"))
         minutes = (held["done"] - held["began"]) / 60
         problems, fair = KEY[name]["problems"], KEY[name]["fair"]
-        found = [p for p in problems if _found(p, seen)]
+        why = {p["id"]: _found(p, seen) for p in problems}
+        found = [p for p in problems if why[p["id"]] and rulings.get(f"{folder.name} > {p['id']}") != "false"]
         big, big_found = [p for p in problems if p["big"]], [p for p in found if p["big"]]
         flags = [w for w in seen["words"] if w["says"] == "misleads"]
-        extra = [w for w in flags if not _about(w, problems)]
-        wrong = [w for w in extra if any(re.search(f, w["ours"]) for f in fair) or rulings.get(f"{folder.name}: {w['ours'][:60]}") == "false"]
-        open_ones = [w for w in extra if w not in wrong and f"{folder.name}: {w['ours'][:60]}" not in rulings]
+        about = lambda w: f"{folder.name}: {(w['ours'] or w['theirs'])[:60]}"
+        extra = [w for w in flags if not _about(w, found) and rulings.get(about(w)) != "real"]
+        wrong = [w for w in extra if w["ours"] and any(re.search(f, w["ours"]) for f in fair) or rulings.get(about(w)) == "false"]
+        open_ones = [w for w in extra if w not in wrong]
         numbers = [r for r in seen["rows"] if r["kind"] != "elsewhere"]
         lines.append(f"{folder.name}\t{name}\t{minutes:.1f} min\trows {sum(bool(r['found']) for r in numbers)}/{len(numbers)}\tbig {len(big_found)}/{len(big)}\t"
                      f"all {len(found)}/{len(problems)} ({sum(_reach(p, seen) for p in problems)} in view)\tfalse {len(wrong)}\topen {len(open_ones)}\t{'counts' if seen['ok'] else seen['problems'][0]}")
-        lines += [f"\tfound: {', '.join(p['id'] for p in found) or 'none'}", f"\tmissed: {', '.join(p['id'] for p in problems if p not in found) or 'none'}"]
-        new += [f"{folder.name}: {w['ours'][:60]}\n    why: {w['why']} (page {w['page']}, {'quote found' if w['found'] else 'quote not found'})" for w in open_ones]
+        lines += [f"\tfound{'!' * p['big']} {p['id']}: {' '.join(why[p['id']].split())[:150]}" for p in found] + [f"\tmissed: {', '.join(p['id'] for p in problems if p not in found) or 'none'}"]
+        new += [f"{about(w)}\n    why: {w['why'] or w['theirs']} (page {w['page']}, {'quote found' if w['found'] else 'quote not found'})" for w in open_ones]
         for k, v in (("big", len(big_found)), ("big_all", len(big)), ("all", len(found)), ("all_all", len(problems)), ("seen", sum(_reach(p, seen) for p in problems)),
                      ("rows", sum(bool(r["found"]) for r in numbers)), ("rows_all", len(numbers)), ("false", len(wrong)), ("flags", len(flags)), ("quick", minutes < 5), ("done", 1)):
             sums[k] += v
@@ -115,12 +145,18 @@ def score(home: Path) -> None:
     print(f"\n{sums['done']} of {len(readers)} finished, {sums['quick']} in under 5 minutes (bar: 8 of 10).")
     print(f"Rows the machine found where they said: {sums['rows']} of {sums['rows_all']} (bar: 9 in 10).")
     print(f"Known problems found: {sums['big']} of {sums['big_all']} that had to be fixed (bar: half), {sums['all']} of {sums['all_all']} in all, of which {sums['seen']} were in view.")
+    print("Read each reason above. A find with the wrong reason doesn't count: put \"r01 > its name\": \"false\" in rulings.json.")
     print(f"False alarms: {sums['false']} of {sums['flags']} words flagged. {len(new)} more aren't in the key, and a person has to judge them.")
     if new:
         print(f"\nNot in the key. Put each in {home / 'rulings.json'} as \"real\" or \"false\", by the line that starts with the reader:\n" + "\n".join(new))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in ("prepare", "score"):
+    args = sys.argv[1:]
+    where = Path(args.pop(args.index("--set") + 1)) if "--set" in args else HERE
+    args = [a for a in args if a != "--set"]
+    if len(args) < 2 or args[0] not in ("prepare", "score"):
         sys.exit(__doc__)
-    prepare(Path(sys.argv[2]).resolve(), int(sys.argv[3]) if len(sys.argv) > 3 else 10) if sys.argv[1] == "prepare" else score(Path(sys.argv[2]).resolve())
+    use(where)
+    home = Path(args[1]).resolve()
+    prepare(home, int(args[2]) if len(args) > 2 else 10) if args[0] == "prepare" else score(home)

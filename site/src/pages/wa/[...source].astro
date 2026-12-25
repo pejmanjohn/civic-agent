@@ -1,6 +1,6 @@
 ---
 /* One source: what it is, what it covers, what is wrong with it, and what each measure means. */
-import { answerParts } from '../../answers.ts';
+import { quickParts } from '../../answers.ts';
 import Correct from '../../components/Correct.astro';
 import Proof from '../../components/country/Proof.astro';
 import QA from '../../components/QA.astro';
@@ -86,7 +86,7 @@ const file = /\.(pdf|xlsx?|csv|txt)(\?|$)/i.test(s.url) ? s.url.match(/\.(pdf|xl
   {used.length > 0 && (
     <section class="wrap answers" aria-labelledby="used-h">
       <h2 class="qa m" id="used-h"><span class="a">{used.length === 1 ? 'The answer that uses it' : 'Answers that use it'}</span></h2>
-      <div class="grid">{used.slice(0, 6).map((a) => <QA as="h3" size="s" question={a.question} answer={answerParts(a, true)} href={`/wa/answers/${a.slug}`} />)}</div>
+      <div class="grid">{used.slice(0, 6).map((a) => <QA as="h3" size="s" question={a.question} answer={quickParts(a)} href={`/wa/answers/${a.slug}`} />)}</div>
     </section>
   )}
   {files ? <Proof s={files} /> : <div class="wrap again"><Correct path={`/${s.id}`} /></div>}

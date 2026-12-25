@@ -1,7 +1,7 @@
 ---
 /* One answer in brief with one of its charts, linked to its page. For the front page and other pages that
    want to show an answer inside their own. */
-import { answerParts, drawn } from '../answers.ts';
+import { drawn, quickParts } from '../answers.ts';
 import { answer } from '../data.ts';
 import Chart from './Chart.astro';
 import QA from './QA.astro';
@@ -21,7 +21,7 @@ const a = answer(slug);
 ---
 <article class:list={['story', `s${span}`, span === 12 && 'split']}>
   <div>
-    <QA size={size} question={a.question} answer={answerParts(a, true)} href={`/wa/answers/${slug}`} />
+    <QA size={size} question={a.question} answer={quickParts(a)} href={`/wa/answers/${slug}`} />
     <slot name="text" />
   </div>
   <div class="shown">{chart ? <Chart chart={drawn(a, chart)} /> : <slot />}</div>

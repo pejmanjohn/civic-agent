@@ -16,7 +16,7 @@ It works the same way, with four differences.
 - **The folder is `places/us/answers/<slug>/`**, and the page is at `civic.sh/us/answers/<slug>`. Print it with `python3 -m engine.answers us/<slug>`. The `us/` is needed only when Washington has a page by the same name.
 - **It reads `build/us.db` through one table called `f`**, a row for each number: `id` `name` `kind` `state` `active` `reg_pop` for the place, `measure` `category` `period_type` `period` for what it is, then `value` `status` `through`. `measure` leaves out `us/`, as in `measure = 'spending-schools/current'`. A total has `category = ''`. `f` also holds governments that have closed, so say `active = 1` when you count places. `places` and `counties` are there too. Sources are named in full: `source_id="us/spending-schools"`.
 - **The answer under the question has at most 20 words.** The next paragraph says the rest. A test score or a change in one has the unit `index`, which keeps a tenth of a point.
-- **"Your place" comes second.** Put `[place: mine]` in the page once. The site shows it right under the first picture. One block holds every place and also each state's own line, which readers in that state see without typing.
+- **"Your place" comes second.** Put `[place: my-schools]` in the page once, with a name no other story uses. The site shows it right under the first picture. One block holds every place and also each state's own line, which readers in that state see without typing.
 
 Inflation is in `f` too, for the country: `id = 'us' AND measure = 'about-inflation/cpi_us'`, by `calendar_year`, `fiscal_year` and `school_year`. `db.prices("school_year")` gives the line for a chart.
 
@@ -29,7 +29,7 @@ def say(row):
 spec = dict(now=dict(unit="count", period="fall 2025", source_id="us/services-schools"),
             change=dict(unit="percent", period="2015 to 2025", source_id="us/services-schools"))
 rows = [*db.place_rows(DISTRICTS, say=say, **spec), *db.place_rows(STATES, say=say_state, **spec)]
-places = {"mine": Places("Is {place} losing students?", "", "oh/schools/olentangy", {}, rows)}
+places = {"my-schools": Places("Is {place} losing students?", "", "oh/schools/olentangy", {}, rows)}
 ```
 
 To see it on the site: `python3 -m engine.answers us/<slug> && python3 -m engine.export us`, then `npx astro build` in `site/`.

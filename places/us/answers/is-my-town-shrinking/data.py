@@ -50,6 +50,7 @@ def towns(db: Database):
         "added": db.figure(f"SELECT (({COUNTRY}) - ({COUNTRY})) / 1e6", "2025", "2020", unit="index", period=TOWN_YEARS, source_id=SOURCE, status="estimated"),
         "fewer": db.figure(share("y2025 < y2020"), period=TOWN_YEARS, **percent),
         "all_towns": db.figure(TOWNS + "SELECT COUNT(*) FROM towns", period="2025", **count),
+        "no_dot": db.figure(TOWNS + "SELECT COUNT(*) FROM towns JOIN places p ON p.id = towns.id WHERE p.lat IS NULL", period="2025", **count),
         "two_people": db.figure("SELECT 100.0 * SUM(CASE WHEN id IN ('tx', 'fl') THEN value END) / (" + COUNTRY + ") FROM f "
                                 "WHERE kind = 'state' AND measure = 'about-population/population' AND period = '2020'", "2020", period="July 2020", **percent),
         "two_growth": db.figure(f"SELECT 100.0 * SUM(CASE WHEN period = '2025' THEN value ELSE -value END) / (({COUNTRY}) - ({COUNTRY})) FROM f "
@@ -76,12 +77,21 @@ def towns(db: Database):
 
 def charts(db: Database) -> dict[str, Chart]:
     parts = db.rows(TOWNS + "SELECT " + ", ".join(f"100.0 * SUM({where}) / COUNT(*) AS p{i}" for i, (_, where) in enumerate(PARTS)) + " FROM towns")[0]
+    mapped = db.rows(TOWNS + "SELECT s.name, towns.state, SUM(y2025 < y2020) AS fewer, 100.0 * SUM(y2025 < y2020) / COUNT(*) AS share, COUNT(*) AS n FROM towns "
+                     "JOIN places s ON s.id = towns.state GROUP BY towns.state ORDER BY s.name")
+    dots = {r["state"]: [] for r in mapped}
+    for r in db.rows(TOWNS + "SELECT towns.state, ROUND(p.lat, 2) AS lat, ROUND(p.lon, 2) AS lon, y2025 >= y2020 AS side FROM towns JOIN places p ON p.id = towns.id WHERE p.lat IS NOT NULL ORDER BY p.id"):
+        dots[r["state"]].append([r["lat"], r["lon"], r["side"]])
     sizes = [Point(name, db.value(share("y2025 < y2020", f"y2020 >= {low} AND y2020 < {high}")), highlight=i == 3)
              for i, (name, low, high) in enumerate(SIZES)]
     states = db.rows(TOWNS + "SELECT s.name, towns.state, 100.0 * SUM(y2025 < y2020) / COUNT(*) AS share, COUNT(*) AS n FROM towns "
                      f"JOIN places s ON s.id = towns.state GROUP BY towns.state HAVING COUNT(*) >= {FEWEST} ORDER BY share")
     return {
-        "main": Chart("shares", "How much each city and town changed from 2020 to 2025", "percent",
+        "main": Chart("dotmap", "Every city and town, and whether it got smaller from 2020 to 2025", "percent",
+                      [Series("Got smaller", [Point(r["name"], r["share"], link="/" + r["state"], more=[f"{r['fewer']:,} of {r['n']:,} cities and towns" if r["n"] > 1 else "It counts as one city"]) for r in mapped])], [SOURCE],
+                      noun="State", sides=["Got smaller", "Same size or grew"], dots=dots,
+                      note="One dot for each place, whatever its size. We have no location for {no_dot} of them, so they aren't on the map."),
+        "amounts": Chart("shares", "How much each city and town changed from 2020 to 2025", "percent",
                       [Series("Share of cities and towns", [Point(name, parts[f"p{i}"], highlight=i < 3) for i, (name, _) in enumerate(PARTS)])], [SOURCE],
                       noun="Change", note="The blue parts are the places that got smaller. Each city or town counts once, whatever its size."),
         "sizes": Chart("bars", "Share of places with fewer people in 2025 than in 2020, by size", "percent",
@@ -154,9 +164,11 @@ def my_town(db: Database) -> Places:
                          change=dict(unit="count", period=TOWN_YEARS, source_id=SOURCE, status="estimated"),
                          size=dict(unit="percent", period=TOWN_YEARS, source_id=SOURCE, status="estimated", exact=True),
                          smaller=dict(unit="percent", period=TOWN_YEARS, source_id=SOURCE, status="estimated"))
+    where = {r["id"]: [r["lat"], r["lon"]] for r in db.rows("SELECT id, ROUND(lat, 2) AS lat, ROUND(lon, 2) AS lon FROM places WHERE lat IS NOT NULL")}
     country = db.value(f"SELECT 100.0 * (({COUNTRY}) / ({COUNTRY}) - 1)", "2025", "2020")
     for row in rows:
         change, among, places, state, kind = middles[row.id]
+        row.at, row.value = where.get(row.id, []), change
         row.bars = [Point(row.name, change, highlight=True)]
         if kind != "state" and places >= FEWEST:
             row.bars.append(Point(f"The typical {'county' if kind == 'county' else 'city or town'} in {state}", among))

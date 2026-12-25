@@ -22,7 +22,7 @@ from urllib.parse import quote
 ROOM = "<!-- civic-reading-room -->"
 VERDICT = Path("../verdict.json")
 HOURS, APART, WAIT = 48, 30, 7
-TEXT = ("title_seen", "expected")
+TEXT = ("title_seen", "expected", "model")
 ROW = ("key", "kind", "doc", "page", "near", "as_printed", "found", "matches", "ours_there", "slipped", "url", "what", "why")
 WORD = ("what", "ours", "theirs", "says", "why", "page", "quote", "found")
 
@@ -87,6 +87,7 @@ def waiting(pulls, book, reader, known, no, at):
         reads = standing.of(book["reads"], pull.source, facts["tree"])
         if any(r["reader_id"] == reader for r in reads):
             continue
+        reads = standing.on_words(reads)
         if not known and facts["reads"] > 1 and len(reads) >= facts["reads"] - 1 and not any(r["known"] for r in reads):
             continue
         busy = sum(d["source"] == pull.source and d["tree"] == facts["tree"] for d in out)
@@ -105,7 +106,7 @@ def published(book, reader):
         if any(r["reader_id"] == reader for r in reads):
             continue
         many = len({p for places in show.reaches(folder, "").values() for p in places}) > 1
-        yield (1 if reads else 2) * (4 if many else 1), name, None, "", reading.mark(folder), tree, 0
+        yield (1 if standing.on_words(reads) else 2) * (4 if many else 1), name, None, "", reading.mark(folder), tree, 0
 
 
 def lot(book, reader, login, another, at):
@@ -205,7 +206,7 @@ def lines_for(verdict, draw, at):
         raise ValueError("This isn't a verdict on that draw.")
     return {"source": draw["source"], "pull": draw["pull"], "reader": draw["reader"], "reader_id": draw["reader_id"], "author_id": draw["author_id"], "known": draw["known"],
             "kind": "lot", "draw": draw["draw"], "given": draw["given"], "read": stamp(at), "mark": draw["mark"], "tree": draw["tree"], "verdict": verdict["verdict"],
-            **{k: kept(verdict.get(k), draw) for k in TEXT}, "rows": rows, "words": words, "by_hand": min(3, max(0, int(verdict["by_hand"])))}
+            **{k: kept(verdict.get(k), draw) for k in TEXT}, "words_count": verdict.get("words_count") is True, "rows": rows, "words": words, "by_hand": min(3, max(0, int(verdict["by_hand"])))}
 
 
 def quoted(says, draw):

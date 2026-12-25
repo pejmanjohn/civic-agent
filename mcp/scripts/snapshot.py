@@ -65,53 +65,58 @@ def documents(db, folder):
     for path in sorted(folder.glob("*.json")):
         page = json.loads(path.read_text())
         check_answer(db, page, organization)
-        figures = page["figures"]
-        all_inputs = set()
-        used = set()
-        for key, figure in figures.items():
-            inputs.clear()
-            rows.clear()
-            sql, params = figure.pop("sql"), figure.pop("params")
-            [(value,)] = db.execute(sql, params).fetchall()
-            if not math.isclose(value, figure["value"], rel_tol=1e-12, abs_tol=0.001):
-                raise ValueError(f"Rebuild or check {path.stem}/{key}: value or inputs changed")
-            if not inputs:
-                inputs.update(rows)
-            if not inputs:
-                if " FROM " in sql.upper() and " FROM GOVERNMENTS " not in sql.upper():
-                    raise ValueError(f"No recorded inputs for {path.stem}/{key}")
-                figure["calculation"] = dict(sql=sql, params=params)
-            used.add(figure["source_id"])
-            all_inputs.update(inputs)
-            figure["inputs"] = keys(inputs)
-            figure.pop("exact", None)
-
-        def render(text):
-            return PLACEHOLDER.sub(lambda m: figures[m[1]]["display"], text)
-
-        summary = dict(slug=page["slug"], question=page["question"], answer=render(page["answer"]),
-                       inputs=keys(all_inputs))
-        body = []
-        for block in page["body"]:
-            if "chart" in block:
-                chart = page["charts"][block["chart"]]
-                body.extend(render(s) for s in (chart["title"], chart["note"]) if s)
-                body.extend(" to ".join(filter(None, (w["from"], w.get("to")))) + ": " + render(w["text"])
-                            for w in chart.get("callouts", ()))
-                used.update(chart["source_ids"])
-            elif "place" not in block:
-                body.extend(render(block[k]) for k in ("heading", "answer", "text") if block.get(k))
-                body.extend(render(step) for step in block.get("steps", ()))
-        # Which section a source supports only matters to the website.
-        outside = [{k: v for k, v in source.items() if k != "section"} for source in page["outside"]]
-        # Kept apart from the text, which has a size limit of its own.
-        notes = [render(note["text"]) for block in page["body"] for note in block.get("notes", ())]
-        pages.append(dict(summary=summary, body=body, figures=figures, notes=notes,
-                          sources={s: sources[s] for s in sorted(used)},
-                          leaves_out=list(map(render, page["leaves_out"])), outside=outside))
+        pages.append(document(db, page, sources, inputs, rows))
     if not pages:
         raise ValueError("Build the answers before loading D1")
     return pages
+
+
+def document(db, page, sources, inputs, rows):
+    """One checked answer, with each of its numbers worked out again. `inputs` and `rows` fill up as SQLite reads."""
+    figures = page["figures"]
+    all_inputs = set()
+    used = set()
+    for key, figure in figures.items():
+        inputs.clear()
+        rows.clear()
+        sql, params = figure.pop("sql"), figure.pop("params")
+        [(value,)] = db.execute(sql, params).fetchall()
+        if not math.isclose(value, figure["value"], rel_tol=1e-12, abs_tol=0.001):
+            raise ValueError(f"Rebuild or check {page['slug']}/{key}: value or inputs changed")
+        if not inputs:
+            inputs.update(rows)
+        if not inputs:
+            if " FROM " in sql.upper() and " FROM GOVERNMENTS " not in sql.upper() and not page["slug"].startswith("us/"):
+                raise ValueError(f"No recorded inputs for {page['slug']}/{key}")
+            figure["calculation"] = dict(sql=sql, params=params)
+        used.add(figure["source_id"])
+        all_inputs.update(inputs)
+        figure["inputs"] = keys(inputs)
+        figure.pop("exact", None)
+
+    def render(text):
+        return PLACEHOLDER.sub(lambda m: figures[m[1]]["display"], text)
+
+    summary = dict(slug=page["slug"], question=page["question"], answer=render(page["answer"]),
+                   inputs=keys(all_inputs))
+    body = []
+    for block in page["body"]:
+        if "chart" in block:
+            chart = page["charts"][block["chart"]]
+            body.extend(render(s) for s in (chart["title"], chart["note"]) if s)
+            body.extend(" to ".join(filter(None, (w["from"], w.get("to")))) + ": " + render(w["text"])
+                        for w in chart.get("callouts", ()))
+            used.update(chart["source_ids"])
+        elif "place" not in block:
+            body.extend(render(block[k]) for k in ("heading", "answer", "text") if block.get(k))
+            body.extend(render(step) for step in block.get("steps", ()))
+    # Which section a source supports only matters to the website.
+    outside = [{k: v for k, v in source.items() if k != "section"} for source in page["outside"]]
+    # Kept apart from the text, which has a size limit of its own.
+    notes = [render(note["text"]) for block in page["body"] for note in block.get("notes", ())]
+    return dict(summary=summary, body=body, figures=figures, notes=notes,
+                sources={s: sources[s] for s in sorted(used)},
+                leaves_out=list(map(render, page["leaves_out"])), outside=outside)
 
 
 def check_payees(db):

@@ -29,7 +29,7 @@ So a low number can simply mean that the county does many jobs itself.
 
 ## How big are special districts, all together?
 Contents: Special districts
-> Nearly half of the country's {total} local governments, {districts}, are special districts. Together they spent at least {spent} in 2022.
+> Nearly half of the country's {total} local governments, {districts}, are special districts. Together they spent at least {spent} in one budget year.
 Key: districts
 
 [chart: kinds]
@@ -46,11 +46,11 @@ Who runs them? Voters elect some of their boards, and officials appoint others. 
 
 ## How we know
 
-- The count is the Census Bureau's list of governments from June 2026. Our total matches the bureau's own. That total includes {dormant} the bureau calls dormant. Our county and state counts leave them out.
+- The counts for the country and each state are the Census Bureau's own totals from June 2026. They include {dormant} that the bureau calls dormant. Our county counts come from the same list and leave those out.
 - For a home in the Houston school district, the eight names on the bill are Harris County, its flood control district, its hospital district, its department of education, the Port of Houston, the city, the Houston school district and Houston City College. The Census Bureau counts one of them, the flood control district, as part of the county. In Fairfax County, homes in the towns of Vienna and Herndon also pay their town.
 - A city or school district that reaches into two counties counts in both. A special district is listed only in its main county, so your county may have a few more than we show.
 - For a typical county with about as many people, we take the counties with between half and twice as many people and use the one in the middle.
-- Spending covers {reported} special districts. About 5,000 more are left out because the Census Bureau's file doesn't say when their year ended. Many small ones didn't report every number, so the bureau filled some in. Those districts add up to {filled} of the money.
+- Spending is for the budget years that ended between July 2021 and June 2022, the last time the Census Bureau asked every district. It covers {reported} special districts. About 5,000 more are left out because the Census Bureau's file doesn't say when their year ended. Many small ones didn't report every number, so the bureau filled some in. Those districts add up to {filled} of the money.
 
 ## What we couldn't find
 
@@ -88,7 +88,7 @@ Who runs them? Voters elect some of their boards, and officials appoint others. 
 ## Ask next
 
 - Which special districts are in my county, and what does each one do?
-- Which special districts in my state spent the most in 2022?
+- Which special districts in my state spent the most?
 - Which counties of similar size to mine have the most governments?
 
 ## Dates and other fixed labels
@@ -99,5 +99,6 @@ Who runs them? Voters elect some of their boards, and officials appoint others. 
 - more than 400
 - 2025
 - 10,000
+- 2021
 - 2022
 - June 2026

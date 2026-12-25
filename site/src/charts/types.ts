@@ -2,7 +2,7 @@
    optional fields, so a chart from an answer file can be drawn as it is. */
 import type { Unit } from '../lib/format.ts';
 
-export type Kind = 'bars' | 'columns' | 'lines' | 'dots' | 'steps' | 'shares' | 'multiples' | 'scatter' | 'map' | 'versus' | 'pace' | 'grew';
+export type Kind = 'bars' | 'columns' | 'lines' | 'dots' | 'steps' | 'shares' | 'multiples' | 'scatter' | 'map' | 'versus' | 'pace' | 'grew' | 'strands' | 'dotmap' | 'tally';
 
 export interface Point {
   label: string;
@@ -36,6 +36,8 @@ export interface Series {
   points: Point[];
   /** Multiples and versus. The page for this place. */
   link?: string;
+  /** Strands. The id of the state this line is about, such as "oh". */
+  place?: string;
 }
 
 export interface Mark {
@@ -84,6 +86,12 @@ export interface Chart {
   breaks?: number[];
   /** Multiples only. A line drawn in every panel, such as the statewide figure. */
   compare?: Series;
+  /** Strands only. The lines the page is about, in blue, with their names at the end. */
+  picked?: string[];
+  /** Strands only. The reader's own state, by id. The page sets it. It is never in the data. */
+  own?: string;
+  /** Dotmap only. What the two colors mean. The first is blue. The dots themselves are in a file beside the page. */
+  sides?: string[];
 
   /* Pace only: money over time against what it would take to keep up. The first series is the amount
      as spent. The next three are yearly figures in any base, because only their growth is used. */

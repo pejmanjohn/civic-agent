@@ -2,6 +2,7 @@ import { z } from "zod";
 import { key, UserError } from "./figures";
 import { findData, readPlace } from "./place";
 import { figure } from "./national";
+import { countryDocument } from "./country";
 import type { Databases } from "./data";
 import type { Visit } from "./help";
 import { pages } from "./routes";
@@ -33,36 +34,42 @@ export const listOutput = z.object({
 export const documentOutput = citation.extend({ text: z.string() });
 export const documentInput = z.strictObject({ id: z.string().min(1).max(1600) });
 
+type Cited = { id: string; question: string; answer: string; page: string; here?: string; inputs?: object[] };
+const cite = (a: Cited) => ({
+  id: a.id,
+  title: a.question,
+  question: a.question,
+  url: a.page,
+  answer: a.here ?? a.answer,
+  inputs: a.inputs as z.infer<typeof listOutput>["results"][number]["inputs"],
+});
+
 export async function searchFigures(db: Databases, query: string, visit: Visit) {
   const data = await findData(db, query, visit);
+  const answers = [
+    ...("answer" in data && data.answer ? [data.answer] : []),
+    ...("country_answer" in data ? [data.country_answer] : []),
+  ].map(cite);
   if (!("place" in data))
     return {
-      results: (data.alternatives ?? []).map((p) => ({
-        id: "place:" + p.id,
-        title: p.name,
-        url: pages.government(p.id),
-      })),
+      results: [
+        ...answers,
+        ...(("alternatives" in data && data.alternatives) || []).map((p) => ({
+          id: "place:" + p.id,
+          title: p.name,
+          url: pages.government(p.id),
+        })),
+      ],
     };
   return {
     results: [
-      ...(!data.answer && !data.figures?.length
+      ...answers,
+      ...(!answers.length && !data.figures?.length
         ? [
             {
               id: "place:" + data.place.id,
               title: data.not_here ? data.summary : data.place.name,
               url: data.place.page,
-            },
-          ]
-        : []),
-      ...(data.answer
-        ? [
-            {
-              id: data.answer.id,
-              title: data.answer.question,
-              question: data.answer.question,
-              url: data.answer.page,
-              answer: data.answer.answer,
-              inputs: data.answer.inputs,
             },
           ]
         : []),
@@ -99,6 +106,7 @@ export async function fetchFigure(db: Databases, id: string) {
   }
   if (id.startsWith("answer:")) {
     const [, slug = "", part, number] = id.split(":");
+    if (slug.startsWith("us/")) return { id, ...(await countryDocument(db, slug, part, number)) };
     const row = await db.DB_wa.prepare("SELECT document,body,outside,notes FROM answers WHERE slug=?")
       .bind(slug)
       .first<{ document: string } & Record<Part, string | null>>();

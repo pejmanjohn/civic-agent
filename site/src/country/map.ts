@@ -1,11 +1,11 @@
 /* Draws the maps while the site is built, from the registry and the national database. A point is one
    government that is active today. It sits at its own spot when the registry has one. A district without one
-   is put somewhere inside its county, always the same place, and the page says so. */
+   is put near one of its county's towns, always the same place, and the page says so. */
 import sharp from 'sharp';
 import countiesFile from 'us-atlas/counties-10m.json';
 import statesFile from 'us-atlas/states-albers-10m.json';
 import { cone, decode, inside, path, rings, bounds, thin, type Cone, type Point, type Project, type Ring, type Topology } from './geo.ts';
-import type { Dot } from './db.ts';
+import { dots, type Dot } from './db.ts';
 
 const flat = statesFile as unknown as Topology, round = countiesFile as unknown as Topology;
 const FIPS: Record<string, string> = { al: '01', ak: '02', az: '04', ar: '05', ca: '06', co: '08', ct: '09', de: '10', dc: '11', fl: '12', ga: '13', hi: '15', id: '16', il: '17', in: '18', ia: '19', ks: '20', ky: '21', la: '22', me: '23', md: '24', ma: '25', mi: '26', mn: '27', ms: '28', mo: '29', mt: '30', ne: '31', nv: '32', nh: '33', nj: '34', nm: '35', ny: '36', nc: '37', nd: '38', oh: '39', ok: '40', or: '41', pa: '42', ri: '44', sc: '45', sd: '46', tn: '47', tx: '48', ut: '49', vt: '50', va: '51', wa: '53', wv: '54', wi: '55', wy: '56', as: '60', gu: '66', mp: '69', pr: '72', vi: '78' };
@@ -24,10 +24,15 @@ function chance(id: string) {
   return () => { h = Math.imul(h ^ (h >>> 15), 2246822519); h = Math.imul(h ^ (h >>> 13), 3266489917); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
 }
 const boxes = new Map<Ring[], [number, number, number, number]>();
-function somewhere(id: string, area: Ring[]): Point | undefined {
+function somewhere(id: string, area: Ring[], near?: Point[]): Point | undefined {
   /* The Aleutians cross the date line, so a box around them would circle the world. */
   const box = boxes.get(area) ?? bounds(area.map((r) => r.map(([x, y]): Point => [x > 170 ? x - 360 : x, y]))), next = chance(id);
   boxes.set(area, box);
+  /* Around a town of the county, thinner further out, the way the people it serves live. */
+  if (near?.length) for (let i = 0; i < 40; i++) {
+    const [x, y] = near[Math.floor(next() * near.length)], far = next() ** 1.6 * 0.2, turn = next() * 2 * Math.PI, p: Point = [x + (far * Math.cos(turn)) / Math.cos((y * Math.PI) / 180), y + far * Math.sin(turn)];
+    if (inside(area, p)) return p;
+  }
   for (let i = 0; i < 200; i++) {
     /* The middle of two chances, so a crowded county fades out and doesn't fill to a hard edge. */
     const p: Point = [box[0] + ((next() + next()) / 2) * (box[2] - box[0]), box[1] + ((next() + next()) / 2) * (box[3] - box[1])]; 
@@ -39,10 +44,12 @@ function somewhere(id: string, area: Ring[]): Point | undefined {
 export const home = <C extends { geoid: string }>(counties: C[], lat: number | null, lon: number | null): C | undefined =>
   (lat === null || lon === null ? undefined : counties.find((c) => county[c.geoid] && inside(county[c.geoid], [lon, lat]))) ?? counties[0];
 
+let towns: Map<string, Dot[]> | undefined;
 export function spot(d: Dot): Point | undefined {
   if (d.lat !== null && d.lon !== null) return [d.lon, d.lat];
+  towns ??= Map.groupBy(dots().filter((t) => (t.kind === 'city' || t.kind === 'town') && t.lat !== null && t.lon !== null), (t) => t.county);
   const area = (d.county && county[d.county]) || outline[d.state];
-  return area && somewhere(d.id, area);
+  return area && somewhere(d.id, area, d.county ? towns.get(d.county)?.map((t): Point => [t.lon!, t.lat!]) : undefined);
 }
 
 /* ---------- the country ---------- */
@@ -112,7 +119,8 @@ export async function draw(dots: Dot[], on: boolean, tint = on ? LAMP : DIM): Pr
 
 /* ---------- one state, turned upright, with some of its neighbors ---------- */
 
-export interface StateMap { width: number; height: number; cone: Cone; near: string; counties: { geoid: string; name: string; d: string }[]; edge: string; off: string; on: string[] }
+/** `few` holds the lights of a state with fewer than ten, which are drawn large and named. */
+export interface StateMap { width: number; height: number; cone: Cone; few: { id: string; name: string; x: number; y: number }[]; holds: (p: Point) => boolean; near: string; counties: { geoid: string; name: string; d: string }[]; edge: string; off: string; on: string[] }
 /** Points as one path, each a step from the last, in whole units. Sorting them in narrow bands keeps the steps short. */
 function spots(points: Point[]): string {
   const band = 12, all = points.map(([x, y]): Point => [Math.round(x), Math.round(y)]).sort((a, b) => Math.floor(a[1] / band) - Math.floor(b[1] / band) || a[0] - b[0]);
@@ -134,11 +142,13 @@ export function stateMap(state: string, dots: Dot[]): StateMap {
   const others = round.objects.states.geometries.filter((g) => POSTAL[g.id] !== state && POSTAL[g.id] !== 'ak').map((g) => rings(g, close).filter((r) => r.some(seen))).filter((r) => r.length && shows(r));
   const inState = round.objects.counties.geometries.filter((g) => g.id.startsWith(FIPS[state]));
   const points = dots.flatMap((x) => { const p = Math.abs((x.lat ?? mid) - mid) < (n - s) + 2 ? spot(x) : undefined, q = p && to(p); return q && seen(q) ? [{ at: q, step: steps(x.lit) }] : []; });
+  const ours = dots.filter((x) => x.state === state && x.lit), own = rings(round.objects.states.geometries.find((g) => g.id === FIPS[state])!, close);
   return {
+    few: ours.length < 10 ? ours.flatMap((x) => { const p = spot(x); if (!p) return []; const [left, top] = to(p); return [{ id: x.id, name: x.name, x: left, y: top }]; }) : [], holds: (p) => inside(own, p),
     width: WIDTH, height, cone: shape.map((v) => Math.round(v * 1e4) / 1e4) as unknown as Cone,
     near: others.map((r) => path(r, 3)).join(''),
     counties: inState.map((g) => ({ geoid: g.id, name: g.properties.name, d: path(rings(g, close), 1.5) })),
-    edge: path(rings(round.objects.states.geometries.find((g) => g.id === FIPS[state])!, close), 1.5),
+    edge: path(own, 1.5),
     off: spots(points.filter((p) => !p.step).map((p) => p.at)), on: [1, 2, 3].map((i) => spots(points.filter((p) => p.step === i).map((p) => p.at))),
   };
 }
@@ -146,5 +156,5 @@ export function stateMap(state: string, dots: Dot[]): StateMap {
 /** The same map as a file, always on the night ground, for the page of a place that has nothing yet. */
 export function nightFile(m: StateMap): string {
   const dot = (d: string, color: string, wide: number) => (d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="${wide}" stroke-linecap="round"/>` : '');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${m.width} ${m.height}" preserveAspectRatio="xMidYMid slice"><path fill="#1b2f22" stroke="#3d5a49" stroke-width=".6" d="${m.near}"/><path fill="#172f23" stroke="#33513f" stroke-width=".5" d="${m.counties.map((c) => c.d).join('')}"/><path fill="none" stroke="#86a593" stroke-width=".9" d="${m.edge}"/>${dot(m.off, '#6f9180', 1.9)}${m.on.map((d, i) => dot(d, '#ffe29a', [2.2, 3.2, 4.2][i])).join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${m.width} ${m.height}" preserveAspectRatio="xMidYMid slice"><path fill="#1b2f22" stroke="#3d5a49" stroke-width=".6" d="${m.near}"/><path fill="#172f23" stroke="#33513f" stroke-width=".5" d="${m.counties.map((c) => c.d).join('')}"/><path fill="none" stroke="#86a593" stroke-width=".9" d="${m.edge}"/>${dot(m.off, '#6f9180', 1.9)}${m.on.map((d, i) => dot(d, '#ffe29a', [2.2, 3.2, 4.2][i])).join('')}${m.few.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="16" fill="#ffe29a" opacity=".2"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="#ffe29a"/>`).join('')}</svg>`;
 }
