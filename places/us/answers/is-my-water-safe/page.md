@@ -4,19 +4,17 @@ No national record can say. But {clean} of water systems have no broken health r
 
 Even a clean record isn't proof. {unsure} of those systems missed a test of the water in that time, or reported it late.
 
-A water system is the utility that sends water to your tap. The {broke} without a clean record broke at least one of the health rules set by the Environmental Protection Agency, the EPA. They serve about 1 in 6 people.
+And the record doesn't show everything. Flint, Michigan changed its water source in April 2014, and many people there were exposed to lead. The federal record has six broken health rules for Flint from 2014 and 2015. None of them is about lead.^
 
-For more than 4 in 10 of them, the rule was about a list. Lead is harmful, so by October 16, 2024, every system had to list the pipes that run to people's homes and say which ones are lead, or might be. About 4,700 systems didn't finish that list or didn't make it public.^
+^ Three of the six are about bacteria and three about byproducts of cleaning the water. Too much lead at some taps doesn't count as a broken rule. When more than 10% of the taps tested have too much, the system has to do more about it.
 
-^ Two out of three of these 4,700 cases are now marked resolved.
-
-A missing list doesn't mean there is lead in the water. It doesn't mean there is none, either.
+A water system is the utility that sends water to your tap. The other {broke} broke at least one of the health rules set by the Environmental Protection Agency, the EPA. They serve about 1 in 6 people. More than 4 in 10 of them hadn't finished a list of their lead pipes, or hadn't made it public.
 
 [chart: main]
 
 @ Broke one, none still listed as open: Most are marked resolved. For about 1 in 6, the record doesn't say whether the problem was fixed.
 
-@ Has one still open: Mostly missing lists. For about half, the list of pipes is the only thing still open.
+@ Has one still open: Mostly the list of lead pipes. For about half, that list is the only thing still open.
 
 [place: my-water]
 
@@ -27,24 +25,11 @@ Key: clean
 
 **Missed tests.** When a system misses a test, nobody knows what it would have shown. Federal rules make the system tell its customers that it "cannot be sure of the quality" of the water in that time.
 
-**Flint, Michigan.** The city changed its water source in April 2014, and many people there were exposed to lead. The federal record has six broken health rules for Flint from 2014 and 2015. None of them is about lead.^
-
-^ Three are about bacteria and three about byproducts of cleaning the water. Too much lead at some taps isn't a broken rule by itself. When it's more than 10% of the taps tested, the system has to do more about it.
-
 **Your own pipes.** Lead mostly gets in from pipes, faucets and fixtures. The record doesn't test the ones in your home.
 
 **PFAS.** These are long-lasting chemicals used in many products. Systems have until at least 2029 to meet the federal limits on them, so the record can't show a broken one yet.
 
 **Missing reports.** States report broken rules to the EPA. It says it knows that some are wrong or missing.
-
-## What was wrong when a rule was broken?
-Contents: What was wrong
-
-About 1 in 3 of the systems that broke a rule had too much of something in the water. The others broke rules about how to run a system: how to treat the water, fix a known problem or list the pipes.
-
-The limit broken most often is on something that comes from cleaning the water. It was the problem in half of the systems that had too much of something. Chlorine and other disinfectants kill germs that make people sick. They can also react with natural material in the water and leave byproducts behind.
-
-There is a limit on these byproducts because years of drinking too much of them can harm the liver, kidneys or nervous system and raise the risk of cancer, the EPA says.
 
 ## How do I find out about mine?
 Contents: Find out about yours
@@ -58,6 +43,19 @@ Contents: Find out about yours
 4. If you have your own well, none of this covers you. The EPA says to test it once a year.
 
 If something in the water could hurt people right away, your system has 24 hours to tell you.
+
+## What does a broken rule mean?
+Contents: What was wrong
+
+More than 4 in 10 of the systems that broke one were missing a list. Lead is harmful, so by October 16, 2024, every system had to list the pipes that run to people's homes and say which ones are lead, or might be. About 4,700 systems didn't finish that list or didn't make it public.^
+
+^ Two out of three of these 4,700 cases are now marked resolved.
+
+A missing list doesn't mean there is lead in the water. It doesn't mean there is none, either.
+
+About 1 in 3 of the systems that broke a rule had too much of something in the water. For half of those, it was a byproduct of cleaning the water. Chlorine and other disinfectants kill germs that make people sick. They can also react with natural material in the water and leave byproducts behind. Years of drinking too much of them can harm the liver, kidneys or nervous system and raise the risk of cancer, the EPA says.
+
+Other broken rules were about how to run a system, such as how to treat the water or fix a known problem.
 
 ---
 
