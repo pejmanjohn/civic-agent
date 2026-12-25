@@ -1,13 +1,14 @@
 """What would help most: the checked statewide files, each place's missing squares, and records nobody has read again.
 
 `left`, `covering` and `says` serve `./civic show`. `write` makes build/site/wanted/<st>.json and us.json for the site and
-the Worker, and about.json: the kinds of place each statewide file is for, and the states with a light. mcp/src/wanted.ts makes the same item for any place that is not in these files. Keep the two alike.
+the Worker, and about.json: the kinds of place each statewide file is for, and the states with a light. keep/ is for agents that take one thing after another. mcp/src/wanted.ts makes the same item for any place that is not in these files. Keep the two alike.
 """
 from __future__ import annotations
 
 import csv
 import json
 import re
+import shutil
 import sqlite3
 from contextlib import closing
 from functools import lru_cache
@@ -26,6 +27,7 @@ CHECK = .1          # A second read matters less than a first light
 LARGEST = 20
 EACH = 3
 BEST = 400
+DEEP, FURTHER, CHUNK = 6000, 12000, 250      # For the loop: places with their first missing records, places with a page to find, ids in a file
 FOUND = " A machine or a neighbor found this page. Open it first to see that it is the right one."
 ENOUGH = 5          # Fewer people than this asking is never shown
 
@@ -206,6 +208,41 @@ def items(state: str, lit: Lit, ledger=None, live=None) -> list[dict]:
     return sorted([*found.values(), *reading(lit, state, ledger, live)], key=lambda i: (-i["score"], i["kind"], i["id"]))
 
 
+def due(lit: Lit) -> list[dict]:
+    """Published records with a date for the next one, the earliest first. The Worker hands one out once that day has come."""
+    found = []
+    for sid, owner, title, url, home, lights, people in lit.sources:
+        folder, place, record = source.PLACES / sid, registry.place(owner), source.SOURCE_NAME.fullmatch(sid.rpartition("/")[2])[1]
+        when = source.read(folder, figures=False).meta.get("next") if (folder / "source.json").is_file() else ""
+        if when and record != "payments":
+            found.append({"id": sid, "place": owner, "record": record, "kind": "update", "title": title, "why": f"A newer one may be out. {place.name}’s next was due on {when}.",
+                          "lights": lights, "people": people or 0, "where": url, "file": "", "format": "", "known": "opened",
+                          "notes": "Add the new period to the folder that is there. If there is no newer one yet, say so and let it go.", "asked": 0, "score": 0, "next": when})
+    return sorted(found, key=lambda i: (i["next"], i["id"]))
+
+
+def loop(lit: Lit, files: list[dict]) -> tuple[dict, list[list[str]]]:
+    """What an agent that keeps going is handed, after the records that wait for a reader: the files that light the most places,
+    the records that are due, the first missing records of the places most people live in, and pages nobody has found."""
+    index = {"files": sorted((i for i in files if i["kind"] == "load" and "/" not in i["place"] and i["known"] == "opened"),
+                             key=lambda i: (-(i["lights"] or 1), -i["score"], i["id"])), "due": due(lit),
+             "reads": sorted((i for i in files if i["kind"] == "check" and not i["pull"]), key=lambda i: (-i["people"], i["id"]))[:BEST]}
+    places = sorted((p for state in registry.states() if state not in ("us", "tribes") for p in registry.places(state).values()
+                     if p.active and p.population and p.kind != "district"), key=lambda p: (-p.population, p.id))
+    first, find = [], []
+    for n, place in enumerate(places[:DEEP + FURTHER]):
+        missing = [r for r in starts(place) if (place.id, r) not in lit.filled][:EACH if n < DEEP else 1]
+        if n < DEEP:
+            first += [(-place.population / (1 + rank), f"{place.id}/{record}") for rank, record in enumerate(missing)]
+        else:
+            find += [f"{place.id}/{record}" for record in missing]
+    ids = [id for _, id in sorted(first)]
+    chunks = [ids[i:i + CHUNK] for i in range(0, len(ids), CHUNK)]
+    index["links_from"] = len(chunks)
+    chunks += [find[i:i + CHUNK] for i in range(0, len(find), CHUNK)]
+    return {**index, "chunks": len(chunks), "size": CHUNK}, chunks
+
+
 def _live(path) -> dict:
     said = json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
     return said if isinstance(said, dict) else {}
@@ -219,15 +256,23 @@ def write(build: Path, ledger=None, live=None) -> None:
     with closing(sqlite3.connect(f"file:{build / 'us.db'}?mode=ro", uri=True)) as db:
         lit = Lit(db)
     encode = lambda found: json.dumps(found, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    count = 0
+    covers = {r["source"]: r["covers"].split("|") for state in registry.states() for r in rows(state)}
+    count, files = 0, []
     for state in registry.states():
         if state != "us":
             found = items(state, lit, Path(ledger) if ledger else None, said)
             (folder / f"{state}.json").write_text(encode(found), encoding="utf-8")
             count += len(found)
             best += found[:BEST]
-    covers = {r["source"]: r["covers"].split("|") for state in registry.states() for r in rows(state)}
+            files += [i for i in found if i["id"] in covers or i["kind"] == "check"]
     (folder / "about.json").write_text(encode({"covers": covers, "lit": sorted(lit.states)}), encoding="utf-8")
     best.sort(key=lambda i: (-i["score"], i["kind"], i["id"]))
     (folder / "us.json").write_text(encode(best[:BEST]), encoding="utf-8")
-    print(f"Wrote {count:,} wanted records", flush=True)
+    index, chunks = loop(lit, files)
+    keep = folder / "keep"
+    shutil.rmtree(keep, ignore_errors=True)
+    keep.mkdir()
+    (keep / "index.json").write_text(encode(index), encoding="utf-8")
+    for n, ids in enumerate(chunks):
+        (keep / f"{n}.json").write_text(encode(ids), encoding="utf-8")
+    print(f"Wrote {count:,} wanted records, and {sum(map(len, chunks)):,} for agents that keep going", flush=True)
