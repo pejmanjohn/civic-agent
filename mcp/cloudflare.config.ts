@@ -47,6 +47,15 @@ export default defineConfig({
       HOLDS: bindings.rateLimit({ namespace: "82607", simple: { limit: 2, period: 60 } }),
       ASKS: bindings.rateLimit({ namespace: "82609", simple: { limit: 1, period: 60 } }),
       LINKS: bindings.rateLimit({ namespace: "82610", simple: { limit: 2, period: 60 } }),
+      // Street addresses: from one visitor, from one network of an AI company, and from everybody in one location.
+      ADDRESSES: bindings.rateLimit({ namespace: "82611", simple: { limit: 5, period: 60 } }),
+      CONNECTOR_ADDRESSES: bindings.rateLimit({ namespace: "82612", simple: { limit: 60, period: 60 } }),
+      EVERYBODY: bindings.rateLimit({ namespace: "82613", simple: { limit: 240, period: 60 } }),
+      // The only place an address is ever sent. The tests put a pretend one here.
+      BUREAU: bindings.text(
+        (process.env.CIVIC_LIVE !== "1" && process.env.BUREAU) ||
+          "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress",
+      ),
     },
     triggers: [{ type: "scheduled", schedule: "17 * * * *" }],
     limits: { cpuMs: 100 },

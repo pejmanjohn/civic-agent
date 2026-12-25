@@ -240,6 +240,10 @@ db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, {}))
 build.BUILD = path.parent / "assets"
 shutil.copytree("placeholder", build.BUILD, dirs_exist_ok=True)
 build.write_cards(db)
+# The template for everybody who decides at an address, and the school districts that a link may name.
+(build.BUILD / "_who.html").write_text('<!doctype html><title>x</title><meta name="description" content="x"><div data-place="top"></div><div data-place="list"></div><div data-place="foot"></div>')
+(build.BUILD / "near").mkdir(exist_ok=True)
+(build.BUILD / "near/schools-oh.json").write_text(json.dumps({"columbus": ["columbus-city", "worthington-city"], "toledo": ["toledo-city"]}))
 db.commit()
 db.close()
 

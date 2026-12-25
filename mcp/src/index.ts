@@ -20,6 +20,7 @@ import { clientLimit } from "./limits";
 import { rank, ranking } from "./rank";
 import { next } from "./next";
 import { send } from "./links";
+import { address, placeAt, who } from "./address";
 import { file, liveJson, tidy } from "./live";
 import { person } from "./people";
 import { shareCard } from "./share";
@@ -121,11 +122,16 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
     {
       title: "See a place’s records and gaps",
       description:
-        "Give a place id or name and state. Lists local coverage, national figures, links, dated entries, and what is wanted here with help to add it. Filter entries by record, date, until and text. Pass next_offset as offset for more.",
+        "Give a place id or name and state. Lists local coverage, national figures, links, dated entries, and what is wanted here with help to add it. Filter entries by record, date, until and text. Pass next_offset as offset for more. Or give address alone, for everybody who decides something there: city, county, school district, state seats and the people in Congress. An address is somebody’s home, and it goes to the U.S. Census Bureau. Ask the person before you send it.",
       annotations,
       inputSchema: placeInput,
     },
-    (input) => run("place", input, () => place(data, input, visit)),
+    ({ address: at, ...input }) =>
+      run("place", { at, ...input }, () => {
+        if (at && !input.place) return placeAt(data, at, { key, connector });
+        if (!input.place || at) throw new UserError("Give place, or address alone.");
+        return place(data, { ...input, place: input.place }, visit);
+      }),
   );
   mcp.registerTool(
     "get_figures",
@@ -307,6 +313,7 @@ async function handle(
   const data = env as unknown as Databases;
   if (url.pathname === "/where") return where(request);
   if (url.pathname === "/live.json") return liveJson(data, ctx);
+  if (/^(?:\/card)?\/who\//.test(url.pathname)) return who(request, data, ctx);
   if (url.pathname.startsWith("/card/")) return shareCard(request, env.ASSETS, data.DB_us, ctx);
   if (url.pathname.startsWith("/people/"))
     return person(url.pathname.slice(8), request.method, () => named(data, ctx), ctx);
@@ -314,13 +321,22 @@ async function handle(
   const handsOut = /^\/next(?:\/|$)/.test(url.pathname);
   // The page to send a link from has the same address.
   const sending = url.pathname === "/send" && request.method === "POST";
-  if (!find && !handsOut && !sending && !["/mcp", "/mcp/"].includes(url.pathname))
+  // So has the page to type a street address on.
+  const looking = url.pathname === "/address" && request.method === "POST";
+  if (!find && !handsOut && !sending && !looking && !["/mcp", "/mcp/"].includes(url.pathname))
     return site(request, env.ASSETS, (env as unknown as Databases).DB_us, ctx);
   const { key, connector } = clientLimit(request.headers);
   if (!(await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success)
     return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
   if (handsOut) return next(request, data, ctx, key);
   if (sending) return send(request, data, key, request.body ? await atMost(request.body, 4096) : undefined);
+  if (looking)
+    return address(
+      request,
+      data,
+      { key, connector },
+      request.body ? await atMost(request.body, 2048) : undefined,
+    );
   if (find) {
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
     const parsed = search.safeParse({ query: url.searchParams.get("q") });
