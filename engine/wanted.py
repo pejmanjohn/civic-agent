@@ -59,7 +59,7 @@ def covering(place, missing) -> list[dict]:
 def says(row: dict, place=None) -> str:
     many = f"One file, {int(row['places']):,} places" if int(row["places"] or 0) > 1 else "One file"
     many += f". Check that {place.name} is in it" if place and place.id != place.state else ""
-    how = {"asks not to": " Its site asks programs to stay out, so a person has to download it.", "refused": " Its site refused a program, so a person has to download it.",
+    how = {"asks not to": " Its site asks programs to stay out. Leave it, unless the person you work for offers to download it.", "refused": " Its site refused a program. Leave it, unless the person you work for offers to download it.",
            "sign-in": " It needs a free sign-up."}.get(row["access"], "")
     return f"{row['title']}. {many}. {row['publisher']}, {row['years'] or 'years not checked'}, {row['format']}.{how}"
 

@@ -369,7 +369,7 @@ def fingerprint(args):
         old = False
     if old:
         print("This is an old Office file, such as .xls, and the checker can't read those. Look for the same table as .xlsx, CSV or PDF first. "
-              "If there is none, a person has to check every number.", file=sys.stderr)
+              "If there is none, a second agent has to read every number from the file itself, so keep the table small.", file=sys.stderr)
     print('Next: put this in proof.json, as the document\'s "sha256".', file=sys.stderr)
     return 0
 
