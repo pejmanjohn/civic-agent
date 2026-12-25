@@ -247,5 +247,5 @@ def build(db):
                        **spec("usd_per_person", "police", "peer", "shared_each")),
         *db.place_rows(STATES, say=say_state, **spec("percent", "share", "next_share"), **spec("count", "n", "cities")),
     ]
-    places = {"mine": Places("What does {place} spend the most on?", "", "oh/columbus", {}, rows)}
+    places = {"biggest-bill": Places("What does {place} spend the most on?", "", "oh/columbus", {}, rows)}
     return PageData("places", figures, charts, places)

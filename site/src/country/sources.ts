@@ -4,13 +4,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { rows } from './db.ts';
 import type { RecordId } from './types.ts';
-import { num } from './words.ts';
+import { day, num } from './words.ts';
 
 const ROOT = resolve(process.env.CIVIC_PLACES ?? '../places');
 type Row = Record<string, string>;
 export interface Measure { record: RecordId | 'about'; label: string; unit: string; definition: string; topic?: string }
-export interface Meta { title: string; publisher: string; url: string; records: string[]; covers: string; leaves_out: string; retrieved: string; updates?: string; measures?: Record<string, Measure>; beside?: string; added_by?: string; none?: string; see?: string }
-export interface Shown { says?: string; measure?: string; category?: string; period?: string; doc: string; page?: number; sheet?: string; cell?: string; near?: string; as_printed: string; times?: number; adds_up?: { measure: string; period: string } }
+/** The one thing to know: a question, and its answer in at most 25 words. ./civic check finds its numbers in the folder. */
+export interface Headline { asks: string; answers: string }
+export interface Meta { title: string; headline?: Headline; publisher: string; url: string; records: string[]; covers: string; leaves_out: string; retrieved: string; updates?: string; measures?: Record<string, Measure>; year_ends?: string; beside?: string; added_by?: string; none?: string; see?: string }
+export interface Shown { says?: string; measure?: string; category?: string; period?: string; doc: string; page?: number; sheet?: string; cell?: string; near?: string; as_printed: string; times?: number; adds_up?: { measure: string; period: string; category?: string } }
 export interface Source { id: string; place: string; name: string; meta: Meta; figures: Row[]; entries: Row[]; notes: Row[]; corrections: Row[]; proof: { documents?: { id: string; url: string; official?: string; archived?: string }[]; totals?: Shown[]; checks?: Shown[] }; big: boolean }
 
 /** A CSV with quoted cells, as rows by column name. */
@@ -37,6 +39,13 @@ const read = <T>(folder: string, file: string, turn: (text: string) => T, none: 
 export const web = (url?: string) => { try { return url && new URL(url).protocol === 'https:' ? url : undefined; } catch { return undefined; } };
 /** A GitHub name, or nothing. */
 export const github = (name?: string) => (name && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(name) ? name : undefined);
+
+const KIND_OF: [RegExp, string][] = [[/minutes/, 'Minutes'], [/agenda/, 'Agenda'], [/book/, 'Budget book'], [/budget/, 'Budget'], [/audit|acfr|cafr|financial/, 'Financial report'], [/ordinance|resolution/, 'Ordinance'], [/report/, 'Report'], [/rates?/, 'Tax rates']];
+/** What a person would call a document: "Minutes, September 14, 2026" or "Budget book, 2027". Never the name of our own file. */
+export function docName(s: Source, id: string): string {
+  const what = KIND_OF.find(([test]) => test.test(id))?.[1] ?? 'Document', dates = [...new Set(s.entries.filter((e) => e.doc === id).map((e) => e.date))], [year] = /(?:19|20)\d\d(?:-\d\d(?!\d))?/.exec(id) ?? [];
+  return dates.length === 1 ? `${what}, ${day(dates[0])}` : year ? `${what}, ${year}` : what;
+}
 
 /** Every folder with a source.json at or below an address. */
 export function folders(under: string): string[] {

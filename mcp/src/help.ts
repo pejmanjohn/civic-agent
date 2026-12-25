@@ -3,13 +3,14 @@ import { publicBase } from "./config";
 import type { Databases } from "./data";
 import { ask, enough, asked, type Miss } from "./live";
 import { missing, open, spot, statewide, titled } from "./next";
-import { listed, nameOf } from "./wanted";
+import { askFor, listed, nameOf } from "./wanted";
 
 /** The request a tool is answering. The address only meets Cloudflare's limiter. */
 export type Visit = { ctx: ExecutionContext; address: string };
 
 function help(id: string, name: string, record?: string) {
-  const line = id === "us" ? "add my town’s public records" : "add " + name;
+  const ask = record ? askFor(record) : "";
+  const line = id === "us" ? "add my town’s public records" : ask ? `add ${ask} for ${name}` : "add " + name;
   return {
     paste: `Help me ${line} to civic.sh. Start here: ${publicBase}/start`,
     next: `${publicBase}/next/${id}${record && record !== "payments" ? "/" + record : ""}`,
@@ -71,7 +72,7 @@ export async function notHere(env: Databases, { ctx, address }: Visit, miss: Mis
       ? `Payment lists can hold private names, so only maintainers load them, but you can send the official page with ${how.send}`
       : `To add it, read ${publicBase}/start and open ${how.next}, which holds it for you while you work`;
   return {
-    say: `For ${titled(place)}, civic.sh doesn’t have ${miss.record === "budget" ? "the budget" : nameOf(miss.record)} yet${page}. ${add}.`,
+    say: `For ${titled(place)}, civic.sh doesn’t have ${askFor(miss.record) || (miss.record === "budget" ? "the budget" : nameOf(miss.record))} yet${page}. ${add}.`,
     help: how,
   };
 }

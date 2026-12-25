@@ -212,7 +212,7 @@ class Openings:
         start = max(0, min(bisect_left(held, (self.size(p), 0)) - 15, len(held) - 30))
         found = held[start:start + 30]
         if len(found) == 30 and found[0][0] >= self.size(p) / 4:
-            return [have[pk] for _, pk in found], f"the 30 U.S. {called(p['kind'])} closest in size"
+            return [have[pk] for _, pk in found], f"of the 30 U.S. {called(p['kind'])} closest in size"
         return None, None
 
     def standing(self, p, key):
@@ -330,7 +330,7 @@ class Openings:
             return ""
         change = f"{abs(s['middle']):.1f}%" if key == "count" else f"{abs(s['middle']):.0f}%"
         did = ("grew" if s["middle"] >= 0 else "shrank") if key == "count" else "gained" if s["middle"] >= 0 else "lost"
-        return f"Among {s['of']}, the middle one {did} {change}." if s["of"].startswith("the ") else f"Among {count(s['among'])} {s['of']}, the middle one {did} {change}."
+        return f"Among {s['of'][3:]}, the middle one {did} {change}." if s["of"].startswith("of ") else f"Among {count(s['among'])} {s['of']}, the middle one {did} {change}."
 
     def _question(self, p, key):
         if key in UNUSUAL:

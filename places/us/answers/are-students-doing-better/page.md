@@ -12,7 +12,7 @@ How big is that? The country's average in fourth-grade reading fell {reading_dow
 
 None of this shows whether the money helped. Nobody knows what scores would be without it.
 
-[place: mine]
+[place: my-schools]
 
 ## The short version
 Contents: The short version

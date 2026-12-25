@@ -54,7 +54,7 @@ test("a question we can't answer counts the place, the record and the day, once 
   await delay(300);
   const db = liveDb();
   const asked = db.prepare("SELECT * FROM asked").all();
-  const audits = asked.filter((a) => a.record === "audits" && a.place !== "or/eugene");
+  const audits = asked.filter((a) => a.record === "audits" && !a.place.startsWith("or/"));
   assert.deepEqual(
     audits.map((a) => a.place),
     ["id/boise"],

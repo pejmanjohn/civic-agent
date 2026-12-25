@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.." || exit 1
 port="${PORT:-4321}"; bad=0
 curl -sf -o /dev/null "http://127.0.0.1:$port/" || { echo "No pages on port $port. Build the site first, then: npm run serve"; exit 1; }
 script="(() => { const sheet = new CSSStyleSheet(), found = new Set(); sheet.replaceSync($(node -p 'JSON.stringify(require("fs").readFileSync("src/styles/country.css", "utf8"))'));
-  const shared = 'header.mast, nav.instate, .squares, .handoff, .pick-line, footer';
+  const shared = 'header.mast, nav.instate, .squares, .handoff, footer';
   const walk = (rules) => { for (const r of rules) { if (r.cssRules?.length && !r.selectorText) { walk(r.cssRules); continue; } if (!r.selectorText || /^(:root|body|:is)/.test(r.selectorText)) continue;
     for (const s of r.selectorText.split(',')) { try { if ([...document.querySelectorAll(s.replace(/::?(before|after|hover|focus-visible)/g, ''))].some((e) => !e.closest(shared))) found.add(s.trim()); } catch {} } } };
   walk(sheet.cssRules); return [...found].join('  '); })()"

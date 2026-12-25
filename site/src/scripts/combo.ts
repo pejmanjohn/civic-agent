@@ -7,7 +7,7 @@ interface Options {
   items: Item[] | (() => Promise<Item[]>);
   pick(item: Item): void;
   /** Words shown when nothing matches. */
-  none: string;
+  none: string | ((typed: string) => string);
   /** Words shown when the list cannot be fetched. */
   failed?: string;
   /** Also ask the server, once typing pauses. Its matches come first, and the list still works without them. */
@@ -23,7 +23,7 @@ const make = (tag: string, props: Record<string, string> = {}, ...kids: (Node | 
   return node;
 };
 
-export function combo(input: HTMLInputElement, { items, pick, none, failed = none, keep = false, ask }: Options) {
+export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, ask }: Options) {
   const box = input.closest<HTMLElement>('.combo')!, id = `${input.id}-list`, ghost = box.querySelector('.ghost');
   const list = make('ul', { class: 'list', role: 'listbox', id, 'aria-label': input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent ?? 'Matches', hidden: '' });
   const status = make('span', { class: 'sr', role: 'status' });
@@ -99,7 +99,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = non
           return li;
         }));
         status.textContent = `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}`;
-      } else say(waiting ? 'Looking' : none);
+      } else say(waiting ? 'Looking' : typeof none === 'string' ? none : none(typed));
     }
     if (keep && list.hidden) {
       /* The sentence keeps the room the old name had, so it stays still while the box grows over it. */

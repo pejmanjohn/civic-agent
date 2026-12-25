@@ -38,7 +38,7 @@ async function answer(req, res) {
   if (proxied?.ok) { res.writeHead(200, { 'content-type': proxied.headers.get('content-type') ?? 'text/html' }).end(Buffer.from(await proxied.arrayBuffer())); return; }
   const found = !FROM && [join(root, path), join(root, path ? `${path}.html` : 'index.html')].find((p) => p.startsWith(root) && file(p));
   if (!found && place.test(path)) {
-    const filled = await page(path.slice(1), await text('/_place'), path.startsWith('/tribes/') ? undefined : JSON.parse(await text(`/near/${path.split('/')[1]}.json`)));
+    const filled = await page(path.slice(1), await text('/_place'), JSON.parse(await text(`/near/${path.split('/')[1]}.json`)));
     if (filled) { res.writeHead(200, { 'content-type': types['.html'] }).end(filled); return; }
   }
   const target = found ?? join(root, '404.html'), type = types[extname(target)] ?? 'application/octet-stream';

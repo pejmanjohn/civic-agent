@@ -22,7 +22,7 @@ These numbers cover {cities} cities with at least 1,000 people.^ They come from 
 
 @ Something else: Parks, fire protection, schools, hospitals and more.
 
-[place: mine]
+[place: biggest-bill]
 
 ## The short version
 Contents: The short version

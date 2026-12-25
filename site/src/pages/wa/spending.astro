@@ -2,7 +2,7 @@
 /* The state's money on one page, for someone who has never looked. One ledger all the way down: the
    audited yearly reports. Budgets come last, and are called budgets. */
 import { site } from '../../../site.config.ts';
-import { answerParts, drawn } from '../../answers.ts';
+import { drawn, quickParts } from '../../answers.ts';
 import type { Chart as Spec } from '../../charts/index.ts';
 import AskAI from '../../components/AskAI.astro';
 import Chart from '../../components/Chart.astro';
@@ -188,7 +188,7 @@ const jumps = [['buys', 'What it buys'], ['a-lot', 'Is that a lot?'], ['grew', '
   <section class="wrap" id="fight" aria-labelledby="fight-h">
     <div class="story split">
       <div>
-        <QA id="fight-h" size="l" question={gap.question} answer={answerParts(gap, true)} />
+        <QA id="fight-h" size="l" question={gap.question} answer={quickParts(gap)} />
         <p class="dek gap" set:html={rich(says(gap, 0))} />
         <p class="links"><a class="btn" href={`/wa/answers/${gap.slug}`}>Read the whole answer</a></p>
       </div>

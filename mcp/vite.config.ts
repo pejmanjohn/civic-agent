@@ -13,10 +13,11 @@ const registry = execFileSync("python3", ["-I", "scripts/registry.py"], {
 });
 const publicDir =
   process.env.SITE_DIR ?? (existsSync("../site/dist/index.html") ? "../site/dist" : "placeholder");
-// The Worker reads these two beside the pages: what is wanted, and the numbers a person can look up.
+// The Worker reads these beside the pages: what is wanted, the answers about the country, and the numbers a person can look up.
 const built = process.env.FIXTURE_TEST ? ".local" : (process.env.MCP_BUILD ?? "../build");
-if (existsSync(built + "/site/wanted"))
-  cpSync(built + "/site/wanted", publicDir + "/wanted", { recursive: true });
+for (const folder of ["wanted", "national"])
+  if (existsSync(built + "/site/" + folder))
+    cpSync(built + "/site/" + folder, publicDir + "/" + folder, { recursive: true });
 execFileSync("python3", [
   "-I",
   "scripts/readable.py",

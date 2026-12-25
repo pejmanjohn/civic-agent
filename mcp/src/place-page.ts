@@ -146,7 +146,7 @@ export async function site(request: Request, assets: Fetcher, db: D1Database, ct
     const prefix = id.split("/").at(-1)!.replaceAll("-", " ");
     const matches =
       (await available(resolve(db, prefix.slice(0, Math.max(2, prefix.length - 2)), true))) ?? [];
-    if (machine) return json({ error: "Unknown government.", suggestions: matches.slice(0, 4) }, 404);
+    if (machine) return json({ error: "Unknown place.", suggestions: matches.slice(0, 4) }, 404);
     if (!matches.length) return original;
     const message = "<p>Did you mean " + matches.slice(0, 4).map(anchor).join(", ") + "?</p>";
     return new HTMLRewriter()
