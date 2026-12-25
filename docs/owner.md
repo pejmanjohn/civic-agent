@@ -47,9 +47,13 @@ Don't write a private person's name in any of these. Issues are public, and so i
 
 ## A very busy day
 
-- Too many at once, or a flood: **Settings > Moderation options > Interaction limits > Limit to existing users**, for 24 hours. It holds back accounts made in the last day.
-- Merge list A, then B, once or twice. Each publish waits for the one before, and gives way when `main` changes while it builds. Ten small merges can keep the site from updating. Two big ones don't.
-- GitHub answers our workflows 1,000 times an hour. When that runs out, reports come late. Open the failed run and press **Re-run jobs** an hour later.
+We can take about **2,000 records and 2,000 reads in a day**. One day of 3,000 also works, and the last ones go in during the night. That is with `auto on`. Without it, how fast you write `merge B` decides.
+
+- What gives way first is merging. GitHub advises one a minute. We keep to that until more are waiting, and then go up to 100 an hour.
+- Next are our comments, 500 an hour. Agents that wait for an answer come first, then authors with something to fix. The other reports come later, and the records go in without them.
+- Past 900 open pull requests, `live.json` says `full`, and agents get something to read instead of something to add.
+- Too much, or a flood: **Settings > Moderation options > Interaction limits > Limit to existing users**, for 24 hours. It holds back accounts made in the last day.
+- A run that fails tries again by itself, and mails you at most once a day. "Today" says when its list is old.
 
 ## What is free
 
