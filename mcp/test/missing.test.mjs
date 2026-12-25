@@ -8,9 +8,9 @@ import { liveDb } from "./live-db.mjs";
 import { does, listed, own } from "../src/wanted.ts";
 
 const { call } = await connect();
-test("what isn't here is said in two sentences that an agent can go on from", async () => {
+test("what isn't here is said first, then who has it, and only then how to add it", async () => {
   const say =
-    /^For Marfa, Texas, civic\.sh doesn’t have the budget yet(?:, [^.]*https?:\S+)?\. To add it, read https:\/\/civic\.sh\/start and open https:\/\/civic\.sh\/next\/tx\/marfa\/budget, which holds it for you while you work\.$/;
+    /^We don’t have the budget of Marfa, Texas\. The city does\.(?: Its own site is https?:\S+)? Anyone can add it\. The line to paste is in help\.$/;
   const found = await call("find_data", { query: "What is the approved budget of Marfa, Texas?" });
   assert.match(found.summary, say);
   assert.equal(found.not_here, "budget");
@@ -26,14 +26,11 @@ test("what isn't here is said in two sentences that an agent can go on from", as
   const place = await call("place", { place: "tx/marfa", record: "budget" });
   assert.match(place.summary, say);
   const { results } = await call("search", { query: "Marfa, Texas approved budget" });
-  assert.match(results[0].title, /Marfa, Texas, civic\.sh doesn’t have the budget/);
+  assert.match(results[0].title, /We don’t have the budget of Marfa, Texas/);
   const eugene = await call("place", { place: "or/eugene", record: "audits" });
-  assert.match(
-    eugene.summary,
-    /doesn’t have audits yet, and nobody has found the page, so start at its own site, http:\/\/www\.eugene-or\.gov\. To add it/,
-  );
+  assert.match(eugene.summary, /^We don’t have .* for Eugene, Oregon\. The city does\. Its own site is http/);
   const paid = await call("place", { place: "tx/marfa", record: "payments" });
-  assert.match(paid.summary, /only maintainers load them/);
+  assert.match(paid.summary, /only maintainers add them\.$/);
   assert.doesNotMatch(paid.help.next, /payments/);
   // What the line promises has to work.
   const next = await (

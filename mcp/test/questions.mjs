@@ -93,9 +93,10 @@ assert.deepEqual(
   new Set([la.place.id, ...la.alternatives.map((p) => p.id)]),
   new Set(["la", "ca/los-angeles"]),
 );
-const crime = await find("Kansas City Missouri crime");
-assert.equal(crime.place.id, "mo/kansas-city");
-assert.equal(crime.broader_area.government_id, "mo");
+// Its police sent the FBI no full year.
+const crime = await find("Las Vegas Nevada crime");
+assert.equal(crime.place.id, "nv/las-vegas");
+assert.equal(crime.broader_area.government_id, "nv");
 assert.equal((await find("cook county jail cost")).national[0].category, "Jails and courts");
 for (const [query, place, measure] of [
   ["Lynwood WA red light camera tickets", "wa/lynnwood", "camera_tickets"],

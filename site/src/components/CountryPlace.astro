@@ -36,7 +36,7 @@ const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (
     <div class="plot" data-chart={chart.kind} role="group" aria-label={describe(chart)} set:html={chartHtml(chart)} />
     <div class="src">
       {chart.note && <p set:html={rich(chart.note)} />}
-      <p class="from"><From sources={from} /></p>
+      <p class="from"><From sources={from} chart={chart} /></p>
       <details><summary>See the numbers</summary><div class="tbl" data-table role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
     </div>
   </figure>}

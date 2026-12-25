@@ -242,5 +242,6 @@ export async function tidy(db: D1Database) {
     db.prepare("DELETE FROM holds WHERE abs(at)<?").bind(now - 30 * day),
     db.prepare("DELETE FROM started WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM asked WHERE day<?").bind(ago(31)),
+    db.prepare("DELETE FROM trouble WHERE day<?").bind(ago(31)),
   ]);
 }

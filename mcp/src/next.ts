@@ -6,7 +6,7 @@ import { locate, normalize } from "./lookup.ts";
 import { bare, isReading, key, letGo, mineOf, nextInLine, room, type Hold } from "./keep.ts";
 import { aboutLists, boost, listed, nameOf, own, whose, work, type Government, type Item } from "./wanted.ts";
 
-type Spot = Government & { stateName: string | null; home: string | null; facts: string | null };
+export type Spot = Government & { stateName: string | null; home: string | null; facts: string | null };
 type Waiting = Pick<Now, "id" | "place" | "name" | "record" | "since" | "pull"> & { step: string };
 
 const columns = "p.id,p.name,p.kind,p.state,p.county,p.population,p.population_year,p.website,p.function";

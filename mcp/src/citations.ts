@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { key, UserError } from "./figures";
-import { findData, readPlace } from "./place";
+import { findAnswers, readPlace } from "./place";
 import { congress } from "./congress";
 import { figure } from "./national";
 import { countryDocument } from "./country";
@@ -46,7 +46,7 @@ const cite = (a: Cited) => ({
 });
 
 export async function searchFigures(db: Databases, query: string, visit: Visit) {
-  const data = await findData(db, query, visit);
+  const data = await findAnswers(db, query, visit);
   if ("look_up" in data)
     return {
       results: [

@@ -1,0 +1,141 @@
+"""Records go in by themselves, when the owner has written `auto on`. Off until then. Only what stands on lists A and B of "Today" goes in: the checks passed, the
+website is official, nothing was flagged, and what has numbers was read again by a second agent picked by lot. Votes, people in office, tribal nations, files for
+1,000 places, anything with a script and everything with a doubt wait for the owner."""
+import sys
+import time
+from datetime import timedelta
+from pathlib import Path
+
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
+import branch
+import ledger
+import live
+from engine import source
+from ledger import stamp, when
+from report import api
+
+QUIET = timedelta(hours=1)         # Nothing goes in sooner after its last push.
+MOST = 100                         # In one hour. The owner's number, kept by waiting long enough between two.
+CALM, FAST = 60, 3600 // MOST      # Seconds between two. GitHub advises one merge a minute, and we go faster only when more are waiting than that allows.
+TIME = 55 * 60
+WRONG = 50                         # One in this many is too many.
+LATELY = 500
+
+
+def went_in(book):
+    """What went in by itself since the owner last turned it on, the newest 500."""
+    on = next((o["at"] for o in reversed(book["orders"]) if o.get("auto") and o.get("by") == "owner"), "")
+    return [a for a in book["auto"] if a["at"] >= on][-LATELY:] if on else []
+
+
+def wrong(book, weekly=None):
+    """Which of those were corrected later, doubted by another agent, held by the owner, or lost a number that the document never had."""
+    found = []
+    held = {o["source"]: o["at"] for o in book["orders"] if o.get("held")}
+    doubts = {d["source"]: d["read"] for d in book["done"] if d["pull"] is None and d["verdict"] != "agrees"}
+    for a in went_in(book):
+        name, day = a["source"], a["at"][:10]
+        folder = source.PLACES / name
+        s = live.opened(folder) if (folder / "corrections.csv").is_file() else None
+        look = (weekly or {}).get("sources", {}).get(name, {})
+        if s and any(c["date"] >= day for c in s.corrections):
+            found.append((a, "corrected"))
+        elif doubts.get(name, "") > a["at"]:
+            found.append((a, "in doubt"))
+        elif held.get(name, "") > a["at"]:
+            found.append((a, "held by you"))
+        elif look.get("gone") and not look.get("changed") and look.get("at", "") > a["at"]:
+            found.append((a, "a number isn't in the document"))
+    return found
+
+
+def too_many(book, bad):
+    return len(bad) * WRONG > len(went_in(book))
+
+
+def candidates(pulls, book, at):
+    """What may go in by itself now, in the order of the lists."""
+    import today
+    letters = ledger.switch(book)["auto"]
+    found = today.sort(pulls, book, at.date())
+    # A script is somebody's code. It runs without any secret here, but next year somebody runs it on their own computer.
+    fine = lambda p: when(p.pushed) <= at - QUIET and not p.facts["script"] and (p.facts["kind"] == "link" or any(r["known"] and r["words_count"] for r in p.reads))
+    return [(p, letter) for letter in letters for p, _ in today.order(found[letter], book, at) if fine(p)]
+
+
+def orders(book):
+    """How many orders the owner has written. One more than at the start means that this run stops, because the owner's word goes first."""
+    return sum(o["by"] == "owner" for o in book["orders"])
+
+
+def says(book, bad, at):
+    """For "Today": is it on, and what did it do."""
+    switch, lately = ledger.switch(book), [a for a in book["auto"] if when(a["at"]) > at - timedelta(days=1)]
+    names = " and ".join({"A": "links", "B": "records with numbers"}[l] for l in switch["auto"])
+    lines = [f"**Going in by themselves: {names}.** To stop: \x60auto off\x60" if names else
+             f"**It turned itself off** on {when(switch['at']):%B} {when(switch['at']).day}. {switch['why']} To turn it on again: \x60auto on\x60" if switch["by"] == "itself" else
+             "**Nothing goes in by itself.** To let lists A and B go in each hour, once a second agent has read them: \x60auto on\x60"]
+    if lately:
+        lines += ["", f"<details><summary>{len(lately)} went in by themselves in the last day.</summary>", "",
+                  *(f"- [{a['source']}](https://civic.sh/{a['source']}) #{a['pull']}" for a in reversed(lately[-100:])), "", "</details>"]
+    if bad:
+        lines += ["", f"Of {len(went_in(book)):,} that went in by themselves, {len(bad)} had something wrong:", "", *(f"- [{a['source']}](https://civic.sh/{a['source']}), {why}" for a, why in bad[:20])]
+    return [*lines, ""]
+
+
+def turn_off(book, bad, at):
+    import merge
+    import today
+    why = f"{len(bad)} of the {len(went_in(book)):,} that went in by themselves had something wrong, and 1 in {WRONG} is the limit."
+    branch.add(ledger.NAME, "It turned itself off", lambda folder: ledger.write(folder, "orders.jsonl", {"auto": "", "at": stamp(at), "by": "itself", "why": why}))
+    issue = today.own_issue(today.MARK, "Today")
+    merge.answer(issue["number"], f"**Records no longer go in by themselves.** {why}\n\n" + "\n".join(f"- [{a['source']}](https://civic.sh/{a['source']}), {what}" for a, what in bad[:20])
+                 + "\n\nThey are on your lists again. When you have looked, `auto on` starts it again and counts from zero.")
+
+
+def main(at=None):
+    import keep
+    import merge
+    import today
+    at = at or ledger.now()
+    tip, book, began = branch.tip(ledger.NAME), ledger.newest(at), time.monotonic()
+    if not ledger.switch(book)["auto"]:
+        return None
+    try:
+        weekly = today.last_week()
+    except Exception:                    # Without the weekly file the other three signs still count.
+        weekly = None
+    bad = wrong(book, weekly)
+    if bad and too_many(book, bad):
+        turn_off(book, bad, at)
+        return today.main(at)
+    before = orders(book)
+    ready = candidates(list(keep.newest()["pulls"].values()), book, at)[:MOST]
+    now, wait, done = merge.look([p for p, _ in ready]), FAST if len(ready) > TIME // CALM else CALM, []
+    for p, letter in ready:
+        if time.monotonic() - began > TIME:
+            break
+        if branch.tip(ledger.NAME) != tip:
+            tip, book = branch.tip(ledger.NAME), ledger.newest(at)
+        if orders(book) > before or not ledger.switch(book)["auto"]:
+            print("The owner wrote something. This stops here.")
+            break
+        if p.source in ledger.held(book):
+            continue
+        try:
+            merge.one(p, letter, now, "by itself. " + ("Read again by a second agent, picked by lot." if p.reads else "The page opened."))
+        except merge.Skip as why:
+            print(f"#{p.number}: {why}")
+            wait = min(300, wait * 2) if why.busy else wait
+            continue
+        line = {"source": p.source, "pull": p.number, "sha": p.sha, "at": stamp(ledger.now())}
+        branch.add(ledger.NAME, "One went in by itself", lambda folder: ledger.write(folder, "auto.jsonl", line))
+        done.append(p.number)
+        time.sleep(wait)
+    if done:
+        api("actions/workflows/publish.yml/dispatches", "POST", {"ref": "main"})
+    return today.main(ledger.now(), gone=done)
+
+
+if __name__ == "__main__":
+    ledger.calmly(main)

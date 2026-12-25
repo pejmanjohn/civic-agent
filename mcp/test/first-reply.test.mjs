@@ -1,0 +1,266 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
+import { liveDb } from "./live-db.mjs";
+
+// An address, and so a quota, of its own. The questions come from residents, as they typed them.
+process.env.TEST_ADDRESS = "10.7.0.1";
+const { connect } = await import("./client.mjs");
+const { client, call } = await connect();
+const ask = (query) => call("find_data", { query });
+const instructions = client.getInstructions();
+
+test("a long question gets an answer, whatever words are in it", async () => {
+  for (const query of [
+    "Idaho drinking water quality violations public water systems",
+    "Kentucky 1st Congressional District representative James Comer",
+    "Marion County, Kentucky U.S. House representative congressional district",
+    "Maryland municipal elected officials governing body size how council members are elected",
+    "Chicago Public Library operating expenditures, Public Libraries Survey, Illinois",
+    "has Eaton, Colorado drinking water broken any health rules lately",
+  ])
+    assert.ok((await ask(query)).summary.length > 20, query);
+});
+test("an error is counted by day and tool, without a word of the question", async () => {
+  const { trouble } = await import("../src/trouble.ts").catch(() => ({}));
+  if (trouble) {
+    const kept = [];
+    const db = {
+      prepare: () => ({ bind: (...row) => ({ run: async () => void kept.push(row) }) }),
+    };
+    const quiet = console.error;
+    console.error = () => {};
+    await trouble(db, "find_data", new Error("D1_ERROR: near zebra: LIKE too complex 'my street 12'"), {
+      query: "Zebra crossing on My Street 12",
+    });
+    console.error = quiet;
+    assert.match(kept[0][0], /^\d{4}-\d\d-\d\d$/);
+    assert.equal(kept[0][1], "find_data");
+    assert.match(kept[0][2], /^D1_ERROR: near …: LIKE too complex …$/);
+  }
+  await ask("Boise, Idaho zebra crossing");
+  await delay(200);
+  const db = liveDb();
+  assert.deepEqual(
+    db
+      .prepare("SELECT name FROM pragma_table_info('trouble')")
+      .all()
+      .map((c) => c.name),
+    ["day", "tool", "error", "times"],
+  );
+  assert.doesNotMatch(JSON.stringify(db.prepare("SELECT * FROM trouble").all()), /zebra/i);
+  db.close();
+});
+test("a question about water gets water, even when it asks about rules", async () => {
+  for (const query of [
+    "Has the drinking water in Grangeville, Idaho broken any rules lately?",
+    "is the tap water in Grangeville Idaho safe?",
+  ]) {
+    const r = await ask(query);
+    assert.equal(r.record, "results", query);
+    assert.match(r.summary, /^The EPA lists no health violations/);
+  }
+  assert.match((await ask("violent crime in Grangeville Idaho")).summary, /3 violent crimes/);
+});
+test("a clean water record never stands alone when tests were missed", async () => {
+  const key = { measure_id: "us/results-drinking-water/health_violations", period: "2026-09" };
+  const { value, warning } = await call("get_figures", { government_id: "id/grangeville", ...key });
+  assert.equal(value, 0);
+  assert.match(warning, /27 violations for missed or late tests, so nobody can be sure/);
+  const county = await ask("is the drinking water safe in Ada County, Idaho?");
+  assert.match(
+    county.summary,
+    /^Ada County has 37 community water systems\. The EPA lists a health violation at 2 .* 5 systems with no health violation missed a test/,
+  );
+  const list = await call("rank", { ...key, kind: "city", order: "bottom" });
+  assert.match(list.warnings.join(" "), /a zero doesn't show clean water/);
+  // Nobody can rank tap water by its violations.
+  assert.ok(
+    !(
+      "comparison" in (await ask("is the drinking water in Grangeville Idaho worse than in similar cities?"))
+    ),
+  );
+});
+test("what homeowners pay has a number, and the rules behind it are the state's", async () => {
+  const last = / Anyone can add it\. The line to paste is in help\.$/;
+  for (const [query, first] of [
+    [
+      "im 66 and own my home in Ravenswood WV. do I get a break on property tax",
+      /^We don’t have the rules for taxing homes in Ravenswood, West Virginia\. State law/,
+    ],
+    [
+      "I own a house in Firebaugh. how much can they raise my assessed value this year?",
+      /^We don’t have the rules for taxing homes in/,
+    ],
+    [
+      "what part of my homes value actually gets taxed in Society Hill SC",
+      /^We don’t have the rules for taxing homes in/,
+    ],
+    [
+      "what is the sales tax in Pasadena TX",
+      /^We don’t have the sales tax rate of Pasadena, Texas\. The tax office of the state publishes it\./,
+    ],
+  ]) {
+    const r = await ask(query);
+    assert.match(r.summary, first);
+    assert.match(r.summary, last);
+    assert.equal(r.not_here, "taxes", query);
+  }
+  const { summary, ranking } = await ask(
+    "which michigan counties have the highest property tax bills for homeowners",
+  );
+  assert.match(
+    summary,
+    /^In one Michigan county, it is \$10,000 or more, and the survey gives no closer number: Oakland County\. Among the other 82 Michigan counties/,
+  );
+  assert.ok(ranking.places.every((p, i, a) => !i || p.value <= a[i - 1].value));
+  const bill = await ask("whats a typical property tax bill for a house in Ingham County Michigan");
+  assert.match(bill.summary, /middle property tax bill of \$[\d,]+ a year/);
+});
+test("nobody's member of Congress, mayor or vote is guessed", async () => {
+  const { summary, look_up } = await ask("who is the congressman for Lebanon Kentucky");
+  assert.match(summary, /don't say which U\.S\. House district Lebanon, Kentucky is in/);
+  assert.equal(look_up.house_member, "https://www.house.gov/representatives/find-your-representative");
+  assert.match(instructions, /Never name a place’s member of Congress, or say how one voted, from memory/);
+  const mayor = await ask("who is the mayor of Yuma County?");
+  assert.match(
+    mayor.summary,
+    /^We don’t know yet who holds office in Yuma County, Arizona\..*elected board, not a mayor/,
+  );
+  const vote = await ask(
+    "did the paid family leave bill pass the New Mexico house in 2025? what was the vote",
+  );
+  assert.match(vote.summary, /^We don’t have the votes on bills in the legislature of New Mexico\./);
+  assert.equal(vote.place.id, "nm");
+  const council = await ask("how did the milwaukee common council vote on the city sales tax");
+  assert.match(council.summary, /^We don’t have council votes for Milwaukee, Wisconsin\./);
+});
+test("the place somebody means comes first, and two that fit are both offered", async () => {
+  const first = async (query) => (await ask(query)).place?.id;
+  assert.equal(await first("how much does Omaha spend on its police"), "ne/omaha");
+  assert.equal((await ask("how much does Omaha spend on its police")).assumed, "ne/omaha");
+  assert.equal(await first("which Kansas cities spend the most on police"), "ks");
+  assert.equal(await first("is Kansas growing"), "ks");
+  const boonton = await ask("whats the population of Boonton NJ");
+  assert.match(boonton.summary, /^Which do you mean: Boonton \(.*Boonton Township/);
+  const york = await ask("New York spending");
+  assert.match(york.summary, /Which do you mean: New York \(state.*New York City/);
+});
+test("a city's schools are found under whatever name they have", async () => {
+  const both = await ask("how much does Kansas City public schools spend per kid");
+  assert.match(
+    both.summary,
+    /Kansas City 33 School District \(school, MO.*Kansas City Unified School District 500 \(school, KS/,
+  );
+  assert.match(
+    (await ask("where does Davis school districts money come from?")).summary,
+    /Davis Joint Unified/,
+  );
+  const vegas = await ask("Las Vegas schools spending per student");
+  assert.equal(vegas.place.id, "nv/schools/clark-county");
+  assert.match(
+    vegas.summary,
+    /^The schools in Las Vegas are part of Clark County School District\. In 2023-24, Clark County School District spent \$/,
+  );
+  const raleigh = await ask("students per teacher in Raleigh schools");
+  assert.match(
+    raleigh.summary,
+    /^Wake County runs the schools in Raleigh\. In fall 2025, Wake County Schools had 15\.2 students for each teacher\./,
+  );
+  const asheville = await ask("is Asheville schools enrollment growing");
+  assert.match(
+    asheville.summary,
+    /^Students in Asheville City Schools: 3,600 in 2015-16 and 4,000 in 2025-26\. That is 11% more\./,
+  );
+  assert.match(
+    (await ask("Phoenix schools spending per student")).summary,
+    /which school district you mean in Phoenix/,
+  );
+  const list = await ask("which North Carolina school districts have the most students per teacher");
+  assert.match(list.summary, /^Among 2 North Carolina school districts/);
+});
+test("going up or down gets the first and the last year, and never across a change in counting", async () => {
+  const { summary, over_time } = await ask("is the population of Bend, Oregon going up");
+  assert.match(
+    over_time.say,
+    /^People in Bend: [\d,]+ in 2020 and [\d,]+ in 2025\. That is \d+% (?:more|fewer)\./,
+  );
+  assert.ok(over_time.years.length >= 2 && summary);
+  const police = await ask("how much more is Eugene Oregon paying for police than it used to");
+  assert.match(
+    police.summary,
+    /in 2017 and \$[\d.]+ million in 2022\. Don't work out a change from these two/,
+  );
+  assert.match(police.over_time.why, /pension fund/);
+});
+test("a number that is probably a mistake is set beside nobody", async () => {
+  const r = await call("compare", { place: "ok/tulsa", question: "police spending" });
+  assert.equal(r.compared.length, 0);
+  assert.match(r.cannot[0].why, /probably a mistake/);
+});
+test("registered voters are the ones who signed up, not the ones who voted", async () => {
+  const { summary } = await ask("how many registered voters are there in Orange County California");
+  assert.match(
+    summary,
+    /^Orange County had 2,190,802 registered voters in November 2024, and 1,902,064 of them/,
+  );
+});
+test("a wrong key gets the closest ones, and a definition is said once", async () => {
+  await call(
+    "get_figures",
+    { government_id: "or/eugene", measure_id: "us/spending-governments/spendng", period: "FY2022" },
+    /us\/spending-governments\/spending/,
+  );
+  const row = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
+  const { measures, figures } = await call("compare", {
+    items: ["or/eugene", "or/bend"].map((government_id) => ({ government_id, ...row })),
+  });
+  assert.equal(figures.length, 2);
+  assert.equal(Object.keys(measures).length, 1);
+  const once = Object.values(measures)[0];
+  for (const key of Object.keys(once))
+    assert.ok(
+      figures.every((r) => !(key in r)),
+      key,
+    );
+});
+test("each graduation figure links to the state's file for its year", async () => {
+  const { fileOf } = await import("../src/files.ts");
+  const at = (period) => fileOf("wa/results-schools/student_graduation", period, "x").split("/").at(-1);
+  assert.deepEqual(["2014-15", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"].map(at), [
+    "9dvy-pnhx",
+    "9dvy-pnhx",
+    "i23g-ymbg",
+    "kigx-4b2d",
+    "76iv-8ed4",
+    "isxb-523t",
+    "j8mi-eris",
+  ]);
+  assert.equal(fileOf("us/about-jobs/jobs", "2024", "https://example.org"), "https://example.org");
+});
+test("nothing an agent repeats calls a place a government", async () => {
+  const texts = [instructions];
+  for (const query of [
+    "Eugene, Oregon",
+    "What is the budget of Marfa, Texas?",
+    "How does Bend, Oregon compare?",
+  ])
+    texts.push((await ask(query)).summary);
+  for (const { description } of (await client.listTools()).tools) texts.push(description);
+  for (const text of texts)
+    assert.doesNotMatch(text, /\b(?:a|this|the|your|their) (?:local )?governments?\b/i);
+});
+test("comparing shares the limit of rank, and a question over it still gets an answer", async () => {
+  process.env.TEST_ADDRESS = "10.7.0.2";
+  const busy = await connect();
+  const question = { place: "Bend, Oregon", question: "police" };
+  const replies = await Promise.all(
+    Array.from({ length: 36 }, () => busy.client.callTool({ name: "compare", arguments: question })),
+  );
+  const refused = replies.filter((r) => r.isError);
+  assert.ok(refused.length >= 1 && refused.length < 36);
+  assert.match(refused[0].content[0].text, /Analysis rate limit reached/);
+  const plain = await busy.call("find_data", { query: "Is that a lot to spend on police in Bend, Oregon?" });
+  assert.equal(plain.place.id, "or/bend");
+  assert.ok(!("comparison" in plain) && plain.summary);
+});

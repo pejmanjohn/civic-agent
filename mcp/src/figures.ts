@@ -1,3 +1,5 @@
+import { fileOf } from "./files";
+import { nearest } from "./suggestions";
 import { z } from "zod";
 import { figurePages, pages } from "./routes";
 
@@ -93,15 +95,19 @@ async function read(db: D1Database, keys: Key[]) {
       )
       .bind(k.government_id, k.measure_id)
       .all();
-    let hint = "Reported keys: " + JSON.stringify(alternatives.results);
+    let hint = "The closest: " + JSON.stringify(alternatives.results.slice(0, 5));
     if (!alternatives.results.length) {
       const related = await db
-        .prepare(
-          "SELECT measure_id FROM catalogue WHERE government_id=? AND measure_id LIKE ? ORDER BY measure_id LIMIT 15",
-        )
-        .bind(k.government_id, k.measure_id.split("_")[0] + "%")
+        .prepare("SELECT measure_id FROM catalogue WHERE government_id=? ORDER BY measure_id LIMIT 400")
+        .bind(k.government_id)
         .all<{ measure_id: string }>();
-      hint = "Related measures: " + related.results.map((r) => r.measure_id).join(", ");
+      hint =
+        "The closest measures: " +
+        nearest(
+          k.measure_id,
+          related.results.map((r) => r.measure_id),
+          5,
+        ).join(", ");
     }
     throw new UserError(
       (batch[missing].results.length ? "Specify period_type" : "No exact figure") +
@@ -109,7 +115,8 @@ async function read(db: D1Database, keys: Key[]) {
     );
   }
   return batch.map(({ results }) => {
-    return { ...results[0], notes: JSON.parse(results[0].notes) as Note[] };
+    const [f] = results;
+    return { ...f, url: fileOf(f.measure_id, f.period, f.url), notes: JSON.parse(f.notes) as Note[] };
   });
 }
 
@@ -269,8 +276,7 @@ export async function compare(db: D1Database, input: z.infer<typeof comparison>)
     warnings.add("These reporting years end on different dates. Check data_through.");
   if (rows.some((f) => f.status !== "final"))
     warnings.add("Check status and data_through. These figures include unfinished or proposed data.");
-  if (rows.some((f) => f.kind !== first.kind))
-    warnings.add("Different kinds of governments provide different services.");
+  if (rows.some((f) => f.kind !== first.kind)) warnings.add("Different kinds of places do different jobs.");
   const districts = new Set(rows.filter((f) => f.kind === "special").map((f) => f.detail));
   if (districts.size > 1)
     warnings.add(

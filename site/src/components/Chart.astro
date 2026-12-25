@@ -33,9 +33,9 @@ const shapes = chart.kind === 'map' ? load<Shapes>('map.json') : chart.kind === 
   <slot name="under" />
   <div class="src">
     {chart.note && <p set:html={rich(chart.note)} />}
-    {from.length > 0 && <p class="from"><From sources={from} /></p>}
+    {from.length > 0 && <p class="from"><From sources={from} chart={chart} /></p>}
     {leavesOut && <details><summary>What it leaves out</summary><ul>{leavesOut.map((t) => <li set:html={rich(t)} />)}</ul></details>}
     {/* On a phone the names of the sources can take five lines, so there they open with the numbers. */}
-    <details><summary><span class="long">See the numbers</span><span class="brief">{from.length > 1 ? 'Sources and numbers' : from.length ? 'Source and numbers' : 'See the numbers'}</span></summary>{from.length > 0 && <p class="brief"><From sources={from} /></p>}<div class="tbl" role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
+    <details><summary><span class="long">See the numbers</span><span class="brief">{from.length > 1 ? 'Sources and numbers' : from.length ? 'Source and numbers' : 'See the numbers'}</span></summary>{from.length > 0 && <p class="brief"><From sources={from} chart={chart} /></p>}<div class="tbl" role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
   </div>
 </figure>

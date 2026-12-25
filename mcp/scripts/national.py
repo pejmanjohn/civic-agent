@@ -41,7 +41,7 @@ def replay(build, path):
     figures = page["figures"]
     made["not_found"] = [PLACEHOLDER.sub(lambda m: figures[m[1]]["display"], text) for text in page.get("not_found", ())]
     # Where the line about one place is. The site keeps a few hundred places in each file, in the order of their addresses.
-    made["here"] = [dict(id=b["id"], kinds=b["kinds"], held=b["held"], states={k: v["say"] for k, v in b["states"].items()})
+    made["here"] = [dict(id=b["id"], question=b.get("question") or page["question"], kinds=b["kinds"], held=b["held"], states={k: v["say"] for k, v in b["states"].items()})
                     for b in page["places"].values()] if page.get("places") else []
     kept.parent.mkdir(exist_ok=True)
     kept.write_text(json.dumps(made, ensure_ascii=False), encoding="utf-8")
