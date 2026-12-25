@@ -6,7 +6,7 @@ No bill wins everywhere, because cities don't all do the same jobs. Some run a p
 
 ^ Water and sewers are counted together here. Counted separately, police would come first most often.
 
-These numbers cover {cities} cities with at least 1,000 people. They come from the 2022 count, the newest year the Census Bureau asked every city what it spent.
+These numbers cover {cities} cities with at least 1,000 people. They come from the 2022 count, the newest year the Census Bureau asked every city what it spent. Each city's budget year ended between July 2021 and June 2022.
 
 [chart: first]
 
@@ -59,7 +59,7 @@ And {no_police} of cities reported no police bill at all. Somebody else may do t
 
 ## How we know
 
-- Every five years the Census Bureau asks every city, county and district what it spent. Each city reported its own budget year, and those years ended between July 2021 and June 2022. We left out {left_out} cities where the bureau had to estimate most of the spending itself. Counting them hardly changes the answer.
+- Every five years the Census Bureau asks every city, county and district what it spent. We left out {left_out} cities where the bureau had to estimate most of the spending itself. Counting them hardly changes the answer.
 - We ranked single services only. We left out interest, payments a city passes on to others, such as a county, and a group called "other." That group holds trash, airports, inspections and costs a city didn't sort. In {loose_first} of cities it is bigger than any one service, but it is a pile of different things and not one bill.
 - Grouping matters. We count water and sewers as one bill, because they are two ends of the same pipes. Counted as one bill, police and fire pass water and sewers in some cities. Then police and fire come first in {safety} of cities, and water and sewers in {water_beside_safety}.
 - One year isn't a habit. We can also see 2024 for {checked} of these cities, mostly larger ones. In {moved} of them, a different bill came first.
