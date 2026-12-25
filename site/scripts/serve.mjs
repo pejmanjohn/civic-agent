@@ -32,6 +32,12 @@ async function answer(req, res) {
   if (url.pathname === '/where') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'private, no-store' }).end(JSON.stringify({ state: process.env.STATE ?? 'oh' })); return; }
   /* What the Worker says is being added right now. LIVE is a made-up file in its shape, for trying the pages. */
   if (url.pathname === '/live.json' && process.env.LIVE) { res.writeHead(200, { 'content-type': 'application/json' }).end(readFileSync(process.env.LIVE)); return; }
+  /* Profile photos, from a folder with a file for each name. Without PEOPLE nobody has one, and names stand alone. */
+  if (url.pathname.startsWith('/people/')) {
+    const photo = join(resolve(process.env.PEOPLE ?? 'none'), normalize(url.pathname).slice(8));
+    if (process.env.PEOPLE && file(photo)) res.writeHead(200, { 'content-type': 'image/png' }).end(readFileSync(photo)); else res.writeHead(404).end();
+    return;
+  }
   let path = normalize(decodeURIComponent(url.pathname)).replace(/\/$/, '');
   const go = moved.get(path);
   if (go && go.code !== 200) { res.writeHead(go.code, { location: go.to }).end(); return; }

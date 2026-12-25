@@ -52,8 +52,11 @@ function opened(r: RecordId, v: Place, file?: StateFile): string {
   const { card } = v, t = record(r), name = thing(r), first = firstFor(card.kind, v.does).find((f) => f.record === r), site = card.website && host(card.website), s = card.squares[r]!, lead = card.leads.find((l) => l.record === r);
   const theirs = s.elsewhere && v.elsewhere?.[s.elsewhere], page = s.own === 'link' && card.sources?.find((x) => s.sources?.includes(x.id))?.url;
   if (theirs) return `<section class="opened short" id="open-${r}" hidden aria-label="${esc(t.name)}"><div class="o1"><h3 class="qa m"><span class="q">Who runs ${esc(its(card.name))} ${esc(name)}?</span> <span class="a">${esc(theirs)} does.</span></h3><p class="lead"><a href="/${esc(s.elsewhere!)}#${r}">See it there</a></p></div></section>`;
-  const where = `${page ? `Here is the official page: <a href="${web(page)}" rel="nofollow">${esc(host(page))}</a>. No agent has read it yet. ` : ''}${first?.look ?? t.usually}${site ? ` Start at <a href="${web(card.website)}" rel="nofollow" class="whole-line">${esc(site)}</a>.` : ''}`;
-  return `<section class="opened" id="open-${r}" hidden aria-label="${esc(t.name)}"><div class="o1"><h3 class="qa m"><span class="q">${esc(its(card.name))} ${esc(name)} ${MANY.test(name) && r !== 'spending' ? 'are' : 'is'} missing.</span> <span class="a">You could light it.</span></h3><p class="lead">Then anybody could ask:</p><ul class="could">${asks(r, v).map((q) => `<li>${esc(q)}</li>`).join('')}</ul></div>
+  const top = page
+    ? `<h3 class="qa m"><span class="q">Here is <a href="${web(page)}" rel="nofollow">${esc(its(card.name))} official page</a> for its ${esc(name)}.</span> <span class="a">No agent has read it yet.</span></h3><p class="lead">Paste this line and yours will. Then anybody could ask:</p>`
+    : `<h3 class="qa m"><span class="q">${esc(its(card.name))} ${esc(name)} ${MANY.test(name) && r !== 'spending' ? 'are' : 'is'} missing.</span> <span class="a">You could light it.</span></h3><p class="lead">Then anybody could ask:</p>`;
+  const where = `${first?.look ?? t.usually}${site ? ` Start at <a href="${web(card.website)}" rel="nofollow" class="whole-line">${esc(site)}</a>.` : ''}`;
+  return `<section class="opened" id="open-${r}" hidden aria-label="${esc(t.name)}"><div class="o1">${top}<ul class="could">${asks(r, v).map((q) => `<li>${esc(q)}</li>`).join('')}</ul></div>
 <div class="o2"><h4>Where it usually is</h4><p>${where}</p>${lead ? `<p class="look">A machine found this page, and nobody has checked it: <a href="${web(lead.url)}" rel="nofollow">${esc(lead.title)}</a></p>` : ''}${file && file.kinds.includes(card.kind) ? `<p class="look">Or light ${file.lights.toLocaleString('en-US')} places at once with one file from ${esc(v.stateName || card.name)}: <a href="${web(file.where)}" rel="nofollow">${esc(file.title)}</a></p>` : ''}<p class="look">Look for: ${esc(t.look_for.map((l) => l.name.toLowerCase()).join(', '))}.</p>${today(r, v.facts)}</div>
 <div class="o3"><h4>With Claude Code or Codex</h4><div class="handoff"><pre id="line-${r}" tabindex="0">${esc(promptFor(full(card, v.stateName), t.ask ?? (r === 'budget' ? 'the budget' : name)))}</pre><button type="button" data-copy="#line-${r}"><span data-words>Copy</span></button></div><p class="cost">${TAKES} Your GitHub name goes on it.</p>
 <h4>On your phone</h4><form class="post" action="/send"><input type="hidden" name="place" value="${esc(card.id)}"><input type="hidden" name="record" value="${r}"><input type="text" inputmode="url" name="link" required aria-label="${esc(`Link to the official page with ${its(card.name)} ${name}`)}" placeholder="Paste the link to the page"><button>Send</button></form></div></section>`;
@@ -102,7 +105,9 @@ export function heading(v: Pick<View, 'card' | 'does'>, name = v.card.name): str
 
 /* ---------- the people behind them ---------- */
 
-const person = (n: string) => `<a href="https://github.com/${esc(n)}">@${esc(n)}</a>`, SHOWN = 6;
+/** A profile photo, from our own address. When it doesn't load it goes away, and the name stands alone. */
+const face = (n: string) => `<img class="face" src="/people/${esc(n.toLowerCase())}" alt="" width="24" height="24" loading="lazy" onerror="this.remove()">`;
+export const person = (n: string) => `<a class="who-is" href="https://github.com/${esc(n)}">${face(n)}@${esc(n)}</a>`, SHOWN = 6;
 /** Names in one line. Past six, the rest are one tap away, so a line for one person and a line for forty look alike. */
 function people(names: string[]): string {
   const some = names.slice(0, names.length > SHOWN + 1 ? SHOWN : names.length).map(person), rest = names.slice(some.length);
@@ -116,5 +121,5 @@ export function credit(v: Pick<View, 'card' | 'hands'>): string {
   const list = `<ul>${hands.map(line).join('')}</ul>`;
   if (hands.length === 1) return list;
   const lead = (adders.length ? adders : all).slice(0, all.length === 3 ? 3 : 2), more = all.length - lead.length;
-  return `<details class="who"><summary>${adders.length ? 'Added' : 'Read'} by ${lead.map((n) => `<b>@${esc(n)}</b>`).join(more ? ', ' : ' and ')}${more ? ` and ${more === 1 ? 'one other' : `${more} others`}` : ''}</summary>${list}</details>`;
+  return `<details class="who"><summary>${adders.length ? 'Added' : 'Read'} by ${lead.map((n) => `<b class="who-is">${face(n)}@${esc(n)}</b>`).join(more ? ', ' : ' and ')}${more ? ` and ${more === 1 ? 'one other' : `${more} others`}` : ''}</summary>${list}</details>`;
 }
