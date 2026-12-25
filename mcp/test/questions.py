@@ -24,7 +24,7 @@ def ask(question, number):
     body = dict(jsonrpc="2.0", id=number, method="tools/call",
                 params=dict(name="find_data", arguments={"query": question}))
     headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
-               "User-Agent": "civic-data-client/1.0", "MCP-Protocol-Version": "2025-06-18"}
+               "User-Agent": "civic-data-client/1.0", "MCP-Protocol-Version": "2025-06-18", **({"CF-Connecting-IP": os.environ["TEST_ADDRESS"]} if os.environ.get("TEST_ADDRESS") else {})}
     req = urllib.request.Request(url, json.dumps(body).encode(), headers)
     with urllib.request.urlopen(req, timeout=8) as response:
         text = response.read().decode()

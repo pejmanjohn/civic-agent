@@ -5,6 +5,8 @@ export type Kind = "state" | "county" | "city" | "town" | "school";
 export type Series = [measure: string, category: string, period: string];
 export type Row = { value: number; status: string };
 export type Home = { size: number; state: string };
+/** Whose number is read, and of which year, so that a missing one can be called by its name. */
+export type Whose = { kind: Kind; people: number; state: string; name: string; year: string };
 type Got<K extends string> = Partial<Record<K, Row>>;
 
 export type Subject = {
@@ -19,11 +21,7 @@ export type Subject = {
   series: (year: string) => Record<string, Series>;
   /** The number to compare, or why this place has none that is fair. `beside` is the place that this one is to
       stand beside. Then the rule is the one in engine/opening.py, so that a page and an answer never name two middles. */
-  value: (
-    got: Got<string>,
-    place: { kind: Kind; people: number; state: string },
-    beside?: Home,
-  ) => number | Why | undefined;
+  value: (got: Got<string>, place: Whose, beside?: Home) => number | Why | undefined;
   /** "spent $446 on police for each resident". `when` stands before the name: "In 2022, Eugene spent…" */
   did: (value: number, kind: Kind, state?: string) => string;
   /** The middle place in the same words, shorter: "spent $366" */
@@ -79,6 +77,12 @@ const tiny = (people: Row | undefined, beside?: Home) =>
   !!beside && beside.size >= 2500 && (people?.value ?? 0) < 2500;
 const half = (m: number, middle: number) => middle > 0 && (m < middle / 4 || m > middle * 4);
 
+/** A line that isn't in the file says nothing about the place. In 2022 the Census Bureau filled in all of Toledo's spending
+    and gave no line for its police, who have 671 people. So this is the most anybody can say. */
+const hole = (what: string, { name, year }: Whose, total?: Row): Why => ({
+  why: `The Census Bureau’s file has no ${what} for ${name} in ${year}, and we don’t know why.${filled(total) ? ` The Bureau filled in most of ${name}’s total itself.` : ""}`,
+  few: `with no ${what} in the file`,
+});
 /** Dollars for each resident on one kind of service. */
 function service(
   id: string,
@@ -86,7 +90,6 @@ function service(
   name: string,
   asks: RegExp,
   kinds: Kind[],
-  elsewhere: string,
   careful?: Subject["careful"],
 ): Subject {
   return {
@@ -101,17 +104,18 @@ function service(
       people: [people, "", year(y)],
       filled: [money + "estimated_share", "Spending", y],
     }),
-    value: ({ spent, people, filled: share }, { kind }, beside) => {
+    value: ({ spent, people, filled: share }, whose, beside) => {
       if (!people?.value) return;
-      const each = (spent?.value ?? 0) / people.value;
+      if (!spent) return hole(name + " spending", whose, share);
+      const each = spent.value / people.value;
       // One line can be the place's own number when most of the total isn't.
-      if (filled(share) && (beside !== undefined || spent?.status === "estimated")) return guessed(each);
+      if (filled(share) && (beside !== undefined || spent.status === "estimated")) return guessed(each);
       if (tiny(people, beside)) return;
-      // A few dollars are a contract or a grant, not a service of its own.
-      if (each < (kind === "state" ? 1 : id === "police" ? 25 : 5))
+      // So little is a contract, a grant or a mistake. It isn't what the service costs.
+      if (each < (whose.kind === "state" ? 1 : id === "police" ? 25 : 5))
         return {
-          why: `It reported little or no spending of its own on ${name}. ${elsewhere}`,
-          few: "that reported little or none of their own",
+          why: `The Census Bureau’s file ${each > 0 ? `has only ${dollars(each)} for each resident of ${whose.name} on ${name} in ${whose.year}` : `says $0 on ${name} for ${whose.name} in ${whose.year}`}, and we don’t know why it is so low.`,
+          few: `with very little ${name} spending in the file`,
         };
       return each;
     },
@@ -195,12 +199,12 @@ const offense = (what: "violent" | "property", asks: RegExp): Subject => ({
     counted: [crime + "crime_population", "", y],
     people: [people, "", y],
   }),
-  value: ({ police, state, counted, people }, { kind }) => {
+  value: ({ police, state, counted, people }, { kind, name, year }) => {
     if (kind === "state") return state && counted ? (state.value / counted.value) * 1000 : undefined;
     if (!police)
       return {
-        why: "Its police sent the FBI no full year, or it has no police of its own.",
-        few: "whose police sent the FBI no full year",
+        why: `The FBI’s file has no full year from the police of ${name} for ${year}, and we don’t know why.`,
+        few: "with no full year in the FBI’s file",
       };
     return people?.value ? (police.value / people.value) * 1000 : undefined;
   },
@@ -220,48 +224,24 @@ export const subjects: Subject[] = [
     "police",
     /\b(?:police|policing|cops?|sheriffs?|law enforcement|public safety)\b/,
     all,
-    "The county sheriff or another place may do the policing.",
   ),
-  service(
-    "fire",
-    "Fire",
-    "fire protection",
-    /\bfire(?:fight\w*| department| protection| service)?\b/,
-    all,
-    "A fire district may do it instead.",
-  ),
+  service("fire", "Fire", "fire protection", /\bfire(?:fight\w*| department| protection| service)?\b/, all),
   service(
     "jails",
     "Jails and courts",
     "jails and courts",
     /\b(?:jails?|prisons?|courts?|corrections)\b/,
     all,
-    "The county may run them.",
   ),
-  service(
-    "roads",
-    "Roads",
-    "roads",
-    /\b(?:roads?|streets?|highways?|potholes?)\b/,
-    all,
-    "The county or the state may keep up the roads.",
-  ),
-  service(
-    "parks",
-    "Parks and recreation",
-    "parks and recreation",
-    /\b(?:parks?|recreation)\b/,
-    all,
-    "A park district may run them.",
-  ),
-  service("libraries", "Libraries", "libraries", /\blibrar\w*\b/, all, "A library district may run them."),
+  service("roads", "Roads", "roads", /\b(?:roads?|streets?|highways?|potholes?)\b/, all),
+  service("parks", "Parks and recreation", "parks and recreation", /\b(?:parks?|recreation)\b/, all),
+  service("libraries", "Libraries", "libraries", /\blibrar\w*\b/, all),
   service(
     "water",
     "Water and sewer",
     "water and sewers",
     /\b(?:water|sewers?|sewage)\b.*\b(?:spen\w*|cost\w*|budget)\b|\b(?:spen\w*|cost\w*|budget)\b.*\b(?:water|sewers?)\b/,
     local,
-    "A water district or a company may run them.",
   ),
   service(
     "housing",
@@ -269,7 +249,6 @@ export const subjects: Subject[] = [
     "housing",
     /\bhousing\b.*\b(?:spen\w*|budget|program\w*)\b|\b(?:spen\w*|budget)\b.*\bhousing\b/,
     all,
-    "A housing authority may do it instead.",
   ),
   service(
     "health",
@@ -277,7 +256,6 @@ export const subjects: Subject[] = [
     "health and hospitals",
     /\b(?:hospitals?|public health|health (?:care |department )?spending)\b/,
     ["county", "state"],
-    "Another body may run them.",
   ),
   {
     id: "debt",
@@ -293,15 +271,17 @@ export const subjects: Subject[] = [
       guessed: [money + "estimated_share", "Money in", y],
       people: [people, "", year(y)],
     }),
-    value: ({ owed, income, filled: a, guessed: b, people }, _, beside) => {
+    value: ({ owed, income, filled: a, guessed: b, people }, whose, beside) => {
       if (tiny(people, beside)) return;
-      if (!income || income.value < 1e6)
+      if (!income) return hole("income", whose, b);
+      if (income.value < 1e6)
         return {
           why: "It takes in less than a million dollars a year, and one loan changes the picture.",
           few: "that take in very little",
         };
-      if (filled(a) || filled(b)) return guessed(owed ? (12 * owed.value) / income.value : 0);
-      if (!owed || owed.value <= 0) return { why: "It reported no debt.", few: "that reported no debt" };
+      // Some places that owe money leave the line out.
+      if (!owed || owed.value <= 0) return hole("debt", whose, a);
+      if (filled(a) || filled(b)) return guessed((12 * owed.value) / income.value);
       return (12 * owed.value) / income.value;
     },
     did: (v) =>
@@ -324,15 +304,10 @@ export const subjects: Subject[] = [
       people: [people, "", year(y)],
       filled: [money + "estimated_share", "Money in", y],
     }),
-    value: ({ tax, people, filled: share }) => {
+    value: ({ tax, people, filled: share }, whose) => {
       if (!people?.value) return;
       if (filled(share) && tax?.status === "estimated") return guessed(tax.value / people.value);
-      return tax?.value
-        ? tax.value / people.value
-        : {
-            why: "It reported no property tax of its own.",
-            few: "that reported no property tax of their own",
-          };
+      return tax?.value ? tax.value / people.value : hole("property tax", whose, share);
     },
     did: (v) => `collected ${dollars(v)} in property tax for each resident`,
     short: (v) => "collected " + dollars(v),
@@ -643,12 +618,14 @@ export const subjects: Subject[] = [
     series: () => ({ now: [people, "", "2025"], then: [people, "", "2020"] }),
     rest: ({ now }) => (now ? `That is ${number(now.value, 0)} people.` : ""),
     value: ({ now, then }) =>
-      now && then && then.value >= 1000
-        ? 100 * (now.value / then.value - 1)
-        : {
-            why: "It has fewer than 1,000 people, where one family changes the number.",
-            few: "with fewer than 1,000 people",
-          },
+      !now || !then
+        ? undefined
+        : then.value >= 1000
+          ? 100 * (now.value / then.value - 1)
+          : {
+              why: "It has fewer than 1,000 people, where one family changes the number.",
+              few: "with fewer than 1,000 people",
+            },
     did: (v) =>
       Math.abs(v) < 0.05
         ? "had as many people as in 2020"
