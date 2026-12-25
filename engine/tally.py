@@ -8,19 +8,23 @@ import json
 import math
 import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal
 
-from engine import check, documents, entries, online, proof, records, registry, source
+from engine import check, documents, entries, online, privacy, proof, records, registry, source
 
 KINDS = {"school": "school districts", "district": "special districts", "county": "counties", "city": "cities and villages", "town": "towns and townships", "state": "states", "tribe": "nations"}
-CLAIMS = r"\b(?:every|each|all(?: of)?(?: the)?|the whole|the entire)\b(?: (?!and\b|or\b|of\b)[\w'’-]+){0,2}? (?:%s)\b(?: and (?!the\b|its\b|a\b|their\b)[\w'’-]+)?"
+OTHER = r"(?!(?:but|except|most|some|nearly|almost|about|of|for|in|with|the|its|their|a|that|who|from|to|on|by|is|are)\b)"
+CLAIMS = (r"(?<!nearly )(?<!almost )(?<!not )\b(?:every|each|all(?: of)?(?: the)?|the whole|the entire)\b(?:,? " + OTHER + r"[\w'’-]+){0,8}?,? (?:%s)\b"
+          r"(?!,? (?:but|except)\b)(?: and " + OTHER + r"[\w'’-]+)?")
 HAPPENED = re.compile(r"\b(?:spent|paid|cost|took in|collected|received|raised|earned)\b", re.I)
 PLANNED = re.compile(r"\b(?:budget(?:ed|s)?|approved|adopted|plan(?:ned|s)?|proposed|certified|estimate[ds]?|forecast)\b", re.I)
 HOLES = re.compile(r"\b(?:missing|some|not|no|only|except|left out|leave out|lacks?|starts? in|first|until|gaps?)\b", re.I)
 PLACES = r"(?:districts?|counties|cities|towns?|townships|villages|places|governments|libraries|parishes|departments|systems|municipalities|states)"
 NUMBERED = re.compile(rf"(?<![\d$.,-])(\d{{1,3}}(?:,\d{{3}})+|\d{{2,4}})((?: [a-z-]+){{0,3}}? {PLACES})\b", re.I)
 VOTED = re.compile(r"\b(?:vote|voted|ayes?|yeas?|roll call|passed|failed|carried|adopted|approved)\b", re.I)
+AMOUNT = re.compile(r"(?<![\d.,-])\(?\$? ?(\d{1,3}(?:,\d{3})+)(?:\.\d\d)?\b(?!,)")
+WHOLE = re.compile(r"\b(?:total\w*|all funds|net budget|whole)\b", re.I)
 MOST = 6
 WORDS = " words "       # All the words of a row, for somebody who reads another cell than the one we took for the name.
 MARKS = {"-1", "-2", "-3", "-4", "-9", "-99", "-999"}      # Some files write a hidden number as one that can't be.
@@ -38,7 +42,7 @@ class Fact:
 def facts(s, papers) -> list[Fact]:
     """The most telling ones first. The same record and documents always give the same."""
     record = Record(s)
-    found = [*_years(record), *_numbers(record), *_totals(record), *_ends(record), *_changes(record), *_votes(s, papers), *_pairs(record), *_kinds(s, papers)]
+    found = [*_everyone(record), *_years(record), *_numbers(record), *_totals(record), *_ends(record), *_changes(record), *_votes(s, papers), *_larger(s, papers), *_flips(record), *_pairs(record), *_kinds(s, papers)]
     for file in _files(s, papers):
         found += [*_hidden(record, file), *_missing(record, file), *_second(record, file)]
     seen, best = Counter(), []
@@ -70,7 +74,7 @@ class Record:
         """Our own words that promise everything, such as "every city and town", when they are about these."""
         for text in (self.s.meta.get("covers"), self.s.meta.get("title"), *(self.s.measures.get(m, {}).get("definition") for m in measures)):
             hit = re.search(CLAIMS % nouns, str(text or ""), re.I)
-            if hit:
+            if hit and (text in (self.s.meta.get("covers"), self.s.meta.get("title")) or not hit[0].lower().startswith("each")):      # "Each government" in a definition promises nothing.
                 return f"Our words say \"{hit[0]}\". "
         return ""
 
@@ -80,7 +84,7 @@ def _kind(id):
     return place.kind if place else ""
 
 
-NOUNS = {"school": r"(?:school )?districts?|schools?(?! district)|places?", "district": r"districts?|places?", "county": r"count(?:y|ies)|places?|governments?", "names": r"funds?|departments?|services?|programs?|items?",
+NOUNS = {"school": r"(?:school )?districts?|school systems?|places?", "district": r"(?<!school )(?<!college )districts?|places?", "county": r"count(?:y|ies)|places?|governments?", "names": r"funds?|departments?|services?|programs?|items?",
          "city": r"cit(?:y|ies)|towns?|villages?|municipalit(?:y|ies)|places?|governments?", "town": r"towns?|townships?|places?|governments?", "state": r"states?"}
 
 
@@ -103,6 +107,21 @@ def _runs(pairs, noun="") -> str:
 def _join(names, most=4):
     names = list(dict.fromkeys(names))
     return ", ".join(names[:most]) + (f" and {len(names) - most:,} more" if len(names) > most else "")
+
+
+def _everyone(record):
+    """Where we promise every one of them: how many there are, and the largest that the record hasn't got."""
+    state = record.s.place
+    if not record.many or state not in registry.states():
+        return
+    for kind in {k for _, k in record.held} - {"state", ""}:
+        claim = record.claim(_nouns(kind), [m for m, k in record.held if k == kind])
+        here = {who for (m, k), by in record.held.items() if k == kind for some in by.values() for who in some}
+        known = {p.id: p for p in registry.places(state).values() if p.kind == kind and p.active}
+        gone = sorted((p for id, p in known.items() if id not in here), key=lambda p: -(p.population or 0))
+        if claim and len(here) > 0.3 * len(known) and gone and (len(gone) > 0.01 * len(known) or (gone[0].population or 0) > 50_000):
+            yield Fact("everyone", f"{claim}We know {len(known):,} {KINDS.get(kind, 'places')} in {registry.place(state).name}, and the record has {len(here & set(known)):,}. The largest that aren't in it: {', '.join(p.name for p in gone[:3])}.",
+                       "Do our words say that some are missing, and which?", 4.6 + (gone[0].population or 0) / 1e7)
 
 
 def _years(record):
@@ -239,6 +258,27 @@ def _changes(record):
         yield Fact("changes", f"The largest changes with no note, of {len(found):,}: {'; '.join(top)}.", "Does the file say why, and should a neighbor be warned?", 2 + min(1, len(found) / 200))
 
 
+def _flips(record):
+    """Two of our numbers that nearly always stand one way, such as less collected than billed, and where they don't."""
+    s, held, most = record.s, defaultdict(dict), None
+    for r in s.figures:
+        if not r["category"]:
+            held[r["place"], r["period"]][r["measure"]] = Decimal(r["value"])
+    names = [m for m, x in s.measures.items() if x.get("unit") not in ("percent", "context", None)]
+    for a in names:
+        for b in names:
+            both = [(k, v[a], v[b]) for k, v in held.items() if a in v and b in v and v[a] != v[b]] if a != b and s.measures[a]["unit"] == s.measures[b]["unit"] else []
+            over = [x for x in both if x[1] > x[2]]
+            if over and len(both) > 4 and len(over) <= max(1, 0.05 * len(both)) and sorted(x[1] / x[2] if x[2] else 0 for x in both)[len(both) // 2] > 0.7 and (most is None or len(over) < len(most[2])):
+                most = a, b, over, len(both)
+    if most:
+        a, b, over, count = most
+        (place, period), more, less = max(over, key=lambda x: x[1] - x[2])
+        where = f"{registry.place(place).name}, {period}" if record.many and registry.place(place) else period
+        unit = s.measures[a]["unit"]
+        yield Fact("flips", f"\"{record.label(a)}\" is less than \"{record.label(b)}\" {count - len(over):,} times of {count:,}. Not in {where}: {_say(more, unit)} and {_say(less, unit)}.", "Can that be right? Do our words say why?", 4.4)
+
+
 def _votes(s, papers):
     """Counts of votes that the minutes print near one of ours, and the record doesn't have."""
     for doc in dict.fromkeys(e["doc"] for e in s.entries if entries.vote(e["text"])):
@@ -252,9 +292,42 @@ def _votes(s, papers):
                     continue
                 before = text[max(0, hit.start() - 900):hit.start()]
                 motion = (re.findall(r"(?is)\b(?:motion:|moved)\s+(.{20,160})", before) or [before[-120:]])[-1]
-                others.append(f"{count[0]} to {count[1]} on page {n}, \"{_short(motion, 110)}\"")
+                others.append(f"{count[0]} to {count[1]} on page {n}" + f", \"{_short(motion, 110)}\"" * (not privacy.text_problem(motion)))
         if others:
             yield Fact("votes", f"{_short(doc)} prints other votes beside these, and the record hasn't got them: {'; '.join(list(dict.fromkeys(others))[:3])}.", "Is one of them the final vote on something here? Do our words say how it ended?", 4)
+
+
+def _larger(s, papers):
+    """A bigger total that the same book prints, such as one with other funds in it."""
+    parts, whole = defaultdict(Decimal), {}
+    for r in s.figures:
+        if s.measures.get(r["measure"], {}).get("unit") == "usd" and not s.measures[r["measure"]].get("lists"):
+            key = r["period"], r["measure"], r["doc"], r["place"]
+            if r["category"]:
+                parts[key] += abs(Decimal(r["value"]))
+            else:
+                whole[key] = abs(Decimal(r["value"]))
+    ours = {**parts, **whole}
+    if not ours or len({key[3] for key in ours}) > 1:
+        return
+    (period, measure, doc, _), most = max(ours.items(), key=lambda x: (x[0][0], x[1]))
+    path = papers.path(doc)[0]
+    if not path or documents.kind(path) != "pdf":
+        return
+    most, times, where = most / papers.scale({"doc": doc, "measure": measure}), Counter(), {}
+    for n, text in enumerate(papers.pages(path), 1):
+        for line in text.split("\n"):
+            for amount in {int(a.replace(",", "")) for a in AMOUNT.findall(line)}:
+                if most * Decimal("1.02") < amount < most * 15:
+                    times[amount] += 1
+                    label = " ".join(re.split(r"\s{3,}", AMOUNT.split(line.strip())[0].strip())[0].split())
+                    if WHOLE.search(label):
+                        where.setdefault(amount, (label, n))
+    best = sorted(where, key=lambda a: (-times[a], -a))[:2]
+    shown = [f"{_say(a, 'usd')}, \"{_short(where[a][0], 60)}\" on page {where[a][1]}" for a in best]
+    if shown:
+        yield Fact("larger", f"Our largest total for {period} is {_say(most, 'usd')}. The same book prints bigger ones: {' and '.join(shown)}.",
+                   "Do our words say what those hold that ours doesn't?", 4.5)
 
 
 def _pairs(record):
@@ -311,6 +384,7 @@ class File:
     measures: list
     rows: dict          # period -> [(id, label, place or None, text of the cell, number or None)]
     second: list        # (filter, the value we take, another value, how many of the same ids it has)
+    ids: set = field(default_factory=set)
 
 
 TABLES = {}
@@ -390,10 +464,11 @@ def _files(s, papers) -> list[File]:
                     if len(text) > 3 and online._plain(text) in online._plain(column):      # The headings again, further down.
                         continue
                     value = online._loose(text)
-                    file.rows[period_of(spec, row)].append((id, row[""] or id, match.get(online._plain(id) if name else id) or match.get(id), text, value if value is None or value.is_finite() else None))
-            kept = {r[0] for rows in file.rows.values() for r in rows}
+                    who = " ".join([re.sub(r"\W*\btotal$", "", id, flags=re.I), *map(str, where.values())])      # One county's number can stand for forty townships.
+                    file.rows[period_of(spec, row)].append((who, row[""] or id, match.get(online._plain(id) if name else id) or match.get(id), text, value if value is None or value.is_finite() else None))
+                    file.ids.add(id)
             for (key, value), who in others.items():
-                file.second.append((key, str(where[key]), value, len(who & kept), len(kept)))
+                file.second.append((key, str(where[key]), value, len(who & file.ids), len(file.ids)))
     return list(found.values())[:12]
 
 
@@ -430,17 +505,19 @@ def _missing(record, file):
     """Who the file has and the record hasn't."""
     out, names, everybody = {}, Counter(), {}
     for period, rows in sorted(file.rows.items()):
-        whole = {r[0] for r in rows}
-        without = {r[0]: r[1] for r in rows if not r[2] and len(r[0]) < 40 and len(r[3]) < 16 and (r[4] is not None or not re.search(r"[A-Za-z]{4}", r[3]))}      # A line of notes isn't somebody.
+        whole, placed = {r[0] for r in rows}, {r[0] for r in rows if r[2]}
+        without = {r[0]: r[1] for r in rows if r[0] not in placed and len(r[1]) < 90 and len(r[3]) < 16 and (r[4] is not None or not re.search(r"[A-Za-z]{4}", r[3]))}      # A line of notes isn't somebody.
         out[period], everybody[period] = len(without), len(whole)
-        names.update(without.values())
+        names.update(set(without.values()) if len(set(without.values())) > len(without) / 2 else ())      # The column of names can be the county's, for every township in it.
     if not any(out.values()):
         return
     newest = max(out)
     share = out[newest] / max(1, everybody[newest])
-    some = [_short(n.split(" | ")[0]) for n, _ in names.most_common(40) if re.search(r"[^\W\d_]{3}", n)]
+    some = [_short(n.split(" | ")[0]) for n, _ in names.most_common(40) if re.search(r"[^\W\d_]{3}", n) and not privacy.text_problem(n)]
+    if any(m.get("record") == "payments" for m in record.s.measures.values()):      # Whoever a government pays may be a person.
+        some = []
     kind = next(iter(Counter(k for (m, k) in record.held if m == file.measures[0] and k != "state")), "")
-    yield Fact("missing", f"{record.claim(_nouns(kind), file.measures)}The publisher's file also lists others that the record hasn't got for \"{record.label(file.measures[0])}\": {_runs(out.items())}{', such as ' * bool(some)}{_join(some, 4)}.",
+    yield Fact("missing", f"{record.claim(_nouns(kind), file.measures)}The publisher's file also lists others that the record hasn't got for \"{record.label(file.measures[0])}\": {_runs(out.items())}{', such as ' * bool(some)}{', '.join(some[:4])}.",
                "Do our words say who is left out, and roughly how many?", 2.5 + min(1, share * 2) + bool(record.claim(_nouns(kind), file.measures)))
 
 

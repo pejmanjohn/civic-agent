@@ -14,7 +14,7 @@ import graph
 import ledger
 import proposed
 import standing
-from engine import privacy, read as reading, registry, show, source
+from engine import read as reading, registry, show, source
 from ledger import stamp, when
 from report import api, literal, pages, table
 from urllib.parse import quote
@@ -186,8 +186,7 @@ def judge(event):
 
 
 def private(text, draw):
-    """In a vote or a list of officials the names are the content. Anywhere else they have no reason to be there."""
-    return privacy.text_problem(text, officials=draw["source"].rpartition("/")[2].split("-")[0] in ("officials", "meetings", "laws", "elections"))
+    return reading.private(text, draw["source"])
 
 
 def kept(value, draw, most=500):

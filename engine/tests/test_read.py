@@ -294,16 +294,28 @@ class Phrases(Reading):
         with read.tempfile.TemporaryDirectory() as folder:
             return [(i["what"], i["ours"]) for i in read.pick(s, read.Papers(s, folder))]
 
-    def test_a_dozen_at_most_with_the_most_money_first(self):
-        notes = [{"category": c, "period": "FY2027", "kind": "other", "note": f"About {c}."} for c in ("Clerk", "Police", "Legal", "Fire")]
+    def test_a_few_at_most_with_the_most_money_first(self):
+        notes = [{"category": c, "period": "FY2027", "kind": "other", "note": f"About {c}."} for c in (r[0] for r in ROWS)]
         asked = self.picked(self.load(**{"notes.json": notes}))
         self.assertEqual(len(asked), read.MOST)
         self.assertEqual([w for w, _ in asked[:4]], ["headline", "title", "covers", "leaves_out"])
         self.assertEqual({ours for what, ours in asked if what == "note"} & {"Police FY2027: About Police.", "Clerk FY2027: About Clerk."}, {"Police FY2027: About Police."})
-        # The document says Solid Waste where we say Trash. Police is Police, so there is less to judge.
+        # The document says Solid Waste where we say Trash. Legal is Legal, so there is less to judge.
         names = [ours for what, ours in asked if what == "name"]
         self.assertIn("Trash", names)
-        self.assertNotIn("Police", names)
+        self.assertNotIn("Legal", names)
+
+    def test_the_documents_own_words_stand_beside_a_note_that_names_its_page(self):
+        self.publish(pdf([*BOOK[:2], "Golf moves to its own fund in 2027. This change does not affect who runs the golf courses. Parks still does."]))
+        note = {"category": "Parks", "period": "FY2027", "kind": "moved", "note": "Golf left Parks in 2027 (2027 book, page 3)."}
+        s = self.load(**{"notes.json": [note, {**note, "category": "Fire", "note": "No page is named here."}]})
+        with read.tempfile.TemporaryDirectory() as folder:
+            papers = read.Papers(s, folder)
+            first, second = [i for i in read.statements(s) if i["what"] == "note"]
+            self.assertEqual(papers.beside(first)[0], 3)
+            self.assertIn("does not affect who runs the golf courses", papers.beside(first)[1])
+            self.assertIn("The document says (page 3), not us", " ".join(read._show(1, first, papers)))
+            self.assertIsNone(papers.beside(second))
 
     def test_a_name_in_two_lists_stands_where_its_larger_sum_puts_it(self):
         self.meta["measures"]["other"] = {**self.meta["measures"]["approved"], "label": "Another list"}
@@ -459,6 +471,15 @@ class Votes(Reading):
         self.assertIn("In the document and not in the record: 2: 12 to 0.", seen["says"])
         self.assertEqual(read.judge(self.answers(listed="2: 7 to 5"), self.source, DRAW)["rows"][1]["missing"], [])
 
+    def test_the_motion_stands_beside_our_title(self):
+        with read.tempfile.TemporaryDirectory() as folder:
+            papers = read.Papers(self.source, folder)
+            item = next(i for i in read.statements(self.source) if i["what"] == "item")
+            page, words = papers.beside(item)
+            self.assertEqual(page, 2)
+            self.assertIn("replace the 100 foot buffer around private wells with a 200 foot buffer", words)
+            self.assertNotIn("adopt the bylaw", words)
+
     def test_a_count_that_is_not_there(self):
         self.assertFalse(read.judge(self.answers(count="9 to 3"), self.source, DRAW)["rows"][0]["found"])
         self.assertFalse(read.judge(self.answers(listed="2: 11 to 1"), self.source, DRAW)["ok"])
@@ -470,6 +491,12 @@ class WalkThrough(Reading):
         data = json.loads(path.read_text()) if path.is_file() else json.JSONDecoder().raw_decode(self.shown[self.shown.rindex('\n{"') + 1:])[0]      # The form as it was printed.
         change(data)
         path.write_text(json.dumps(data))
+
+    def close(self, *numbers):
+        return [{"n": n, "believe": "What it says.", "document": "The same.", "misleads": "no", "page": "", "quote": ""} for n in numbers]
+
+    def looked(self, data):
+        return {n: {"lines": "not there", "expected": ""} for n in data.get("inside", {})}
 
     def numbers(self, data):
         for n, q in enumerate(read.questions(self.source, DRAW), 1):
@@ -493,23 +520,34 @@ class WalkThrough(Reading):
         self.assertIn('The document\'s row is "Fleet Services" (book, page 2). We call it "City vehicle repair". $5,273,584', shown)
         self.assertIn('The document says (page 3), not us: "Fleet Services Fund provides fuel, repairs and new vehicles', shown)
         count = len(json.loads((read.DESK / "read.json").read_text())["asked"])
-        self.assertEqual(count, 12)
+        self.assertIn(f'{count + 1}. Our largest total for FY2027 is ', shown)
+        self.assertIn('The same book prints bigger ones: $400,000,000, "The contingency brings the legal total to" on page 3.', shown)
+        count += 1
         self.assertIn(f'{count + 1}. book, page 2: "This presentation excludes the budget contingency', shown)
         self.assertIn(f'{count + 2}. You wrote, from page 3: "A bigger total, 400 million', shown)
+        self.assertIn('In "inside": the two or three biggest "lines" each name holds', shown)
         self.fill(lambda data: None)
         again = self.civic("read", "--answer")
-        self.assertIn("Not in any list yet", again)
+        self.assertIn('what are the biggest "lines" under that name', again)
+        self.assertIn('"closest" needs three different numbers', again)
         self.assertIn(f"{count + 1}. Those aren't our words.", again)
-        flag = {"n": 1, "why": "It is one fund.", "page": "book, page 1", "quote": "brings the legal total to 400,000,000"}
-        self.fill(lambda data: data.update(fair=list(range(2, count + 1)), misleads=[flag], settle={"13": "no", "14": "The other departments"}))
+        ours = count - 1
+        flag = {"n": 1, "believe": "This is all the money.", "document": "It is one fund.", "misleads": "Yes", "page": "book, page 1", "quote": "brings the legal total to 400,000,000"}
+        self.fill(lambda data: data.update(closest=[flag, *self.close(2, 3)], cant_tell=[ours], settle={str(count): "no: they'd miss the larger total", str(count + 1): "no", str(count + 2): "The other departments"}, inside=self.looked(data)))
+        self.fill(lambda data: data["inside"].update({str(min(map(int, data["inside"]))): {"lines": "Pensions 90, page 3", "expected": "no"}}))
         again = self.civic("read", "--answer")
         self.assertIn("1. The machine can't find that quote on page 1. It is on page 3 of book.", again)
-        self.assertIn("13. No, and what would a neighbor get wrong?", again)
-        self.assertNotIn("14.", again)
-        self.fill(lambda data: (data["misleads"][0].update(page="page 3"), data["settle"].update({"13": "no: they'd think this is all the money"})))
+        self.assertIn(f"{count + 1}. No, and what would a neighbor get wrong?", again)
+        self.assertNotIn(f"{count + 2}.", again)
+        self.fill(lambda data: data["settle"].update({str(count + 1): "no: they'd think Mary Johnson was paid from it"}))
+        self.assertIn(f"{count + 1}. That may name a private person.", self.civic("read", "--answer"))
+        self.fill(lambda data: (data["closest"][0].update(page="page 3"), data["settle"].update({str(count + 1): "no: they'd think this is all the money"})))
         done = self.civic("read", "--answer")
         self.assertIn("Our words don't tell a neighbor this: This presentation excludes the budget contingency.", done)
         self.assertIn("They'd think this is all the money. Page 2.", done)
+        self.assertIn("A neighbor would believe: This is all the money. The document: It is one fund. Page 3.", done)
+        self.assertIn("A neighbor wouldn't expect its biggest lines: Pensions 90, page 3.", done)
+        self.assertIn("2 mislead, 1 they couldn't tell", done)
         self.assertIn("Read by claude-opus-5-6.", done)
         self.assertIn("3 of 3 are in the document where they said. 3 match ours.", done)
         comment = (read.DESK / "read.md").read_text()
@@ -538,12 +576,13 @@ class WalkThrough(Reading):
         shown = self.shown = self.civic("read", "--answer")
         self.assertIn('Our words say "Every department". "Approved spending" lists 5 names in FY2026 and 8 in FY2027. Not in every year: Clerk, Legal, Trash.', shown)
         held = json.loads((read.DESK / "read.json").read_text())
-        count, first = len(held["asked"]), str(len(held["asked"]) + 1)
-        settle = {str(n): "small" for n in range(count + 1, count + 1 + len(held["settle"]))}
-        self.fill(lambda data: data.update(fair=list(range(1, count + 1)), settle={**settle, first: "Every department"}))
+        count = len(held["asked"])
+        first = str(count + 1 + next(n for n, x in enumerate(held["settle"]) if x.get("kind") == "names"))
+        settle = {str(n): "small: nobody would mind that" for n in range(count + 1, count + 1 + len(held["settle"]))}
+        self.fill(lambda data: data.update(closest=self.close(1, 2, 3), settle={**settle, first: "Every department"}, inside=self.looked(data)))
         self.assertIn("Those are the very words in question", self.civic("read", "--answer"))
         self.fill(lambda data: data["settle"].update({first: "small"}))
-        self.assertIn("If that is small, say why", self.civic("read", "--answer"))
+        self.assertIn("Why would a neighbor lose nothing by not knowing it?", self.civic("read", "--answer"))
         self.fill(lambda data: data["settle"].update({first: "No grants, and what was really spent."}))      # Our own words, and not a "no".
         self.assertIn("give no year or number from this count", self.civic("read", "--answer"))
         self.fill(lambda data: data["settle"].update({first: "no: they'd think each year has all eight"}))
@@ -553,7 +592,7 @@ class WalkThrough(Reading):
         self.assertEqual([(w["what"], w["found"]) for w in seen["words"] if w["says"] == "misleads"], [("counted", True)])
         self.assertEqual(seen["verdict"], "words")
         made_up = comment.replace("lists 5 names", "lists 1 names")
-        self.assertEqual([w for w in read.judge(made_up, self.source, DRAW)["words"] if w["what"] == "counted"], [])
+        self.assertEqual([w for w in read.judge(made_up, self.source, DRAW)["words"] if "lists" in w["theirs"]], [])
 
     def test_without_a_draw_it_is_practice(self):
         self.assertIn("won't count", self.civic("read"))

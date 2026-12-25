@@ -1,6 +1,7 @@
 import unittest
+from unittest import mock
 
-from engine import read, tally
+from engine import read, registry, tally
 from engine.tests.sample import HAS_PDF, Case, pdf, xlsx
 
 URL = "https://tea.texas.gov/results.xlsx"
@@ -20,18 +21,20 @@ class Counting(Case):
         self.meta.pop("year_ends", None)
         self.sheets = {"2024": [["1", "Abbott", "No", "100", "90", "1"], ["2", "Abilene", "No", "200", "80", "1"], ["3", "Clarksville", "No", "50", "70", "2"]],
                        "2025": [["1", "Abbott", "No", "110", "91", "1"], ["2", "Abilene", "No", "210", "81", "1"], ["3", "Clarksville", "No", "55", "71", "2"]]}
-        self.state = {"2024": 350, "2025": 375}
+        self.state, self.extra, self.totals = {"2024": 350, "2025": 375}, [], False
 
     def facts(self, kind=None, **files):
         self.publish(xlsx({y: [HEAD, *rows] for y, rows in self.sheets.items()}), URL)
         ids = {"1": A, "2": B, "3": C}
         self.proof = {"documents": self.proof["documents"], "checks": [], "totals": [], "replay": [
-            {"doc": "book", "sheet": y, "header_row": 1, "id_column": "ID", "period": y, "where": {"Adjusted": "No"}, "columns": {"class": "Class", "rate": "Rate"}, "places": ids} for y in self.sheets]}
+            {"doc": "book", "sheet": y, "header_row": 1, "id_column": "ID", "period": y, "where": {"Adjusted": "No"}, "columns": {"class": "Class", "rate": "Rate"}, "places": {f"{k} Total": v for k, v in ids.items()} if self.totals and y == "2025" else ids} for y in self.sheets]}
         self.rows = [[STATE, "class", "", "calendar_year", y, str(n), "final", "", "book"] for y, n in self.state.items()]
         for y, rows in self.sheets.items():
             for id, _, adjusted, size, rate, _ in rows:
-                if id in ids and adjusted == "No":
+                id = id.replace(" Total", "")
+                if id in ids and adjusted == "No" and not (self.totals and y == "2025" and size == "60"):
                     self.rows += [[ids[id], m, "", "calendar_year", y, v, "final", "", "book"] for m, v in (("class", size), ("rate", rate)) if v.replace(".", "").isdigit()]
+        self.rows += self.extra
         self.write("tx/results", **files)
         s = read.load("tx/results")
         with read.tempfile.TemporaryDirectory() as folder:
@@ -56,6 +59,12 @@ class Counting(Case):
         self.assertNotIn("all the years together", self.facts("numbers"))
         self.assertIn("others that the record hasn't got", self.facts("missing"))
 
+    def test_no_name_that_may_be_a_persons(self):
+        self.sheets["2025"] += [["91", "Mary Johnson", "No", "10", "9", "1"], ["92", "Cottonwood Charter", "No", "10", "9", "1"]]
+        said = self.facts("missing")
+        self.assertIn("Cottonwood Charter", said)
+        self.assertNotIn("Johnson", said)
+
     def test_marks_that_hide_a_number(self):
         self.sheets["2025"] += [[str(n), f"Small {n}", "No", "*", ">95%", "1"] for n in range(4, 8)] + [["8", "Tiny", "No", "-1", "-1", "1"]]
         said = self.facts("hidden")
@@ -76,6 +85,26 @@ class Counting(Case):
         self.assertIn("Abilene Independent School District", self.facts("changes"))
         note = [{"place": B, "measure": "class", "period": "2025", "kind": "as_filed", "note": "An online school opened."}]
         self.assertEqual(self.facts("changes", **{"notes.json": note}), "")
+
+    def test_two_numbers_that_change_places_once(self):
+        self.meta["measures"]["left"] = {"record": "results", "label": "Finished school", "unit": "students", "basis": "count", "definition": "Those with a diploma."}
+        self.extra = [[p, "left", "", "calendar_year", y, str(n), "final", "", "book"] for y, by in (("2024", (90, 180, 45)), ("2025", (99, 260, 50))) for p, n in zip((A, B, C), by)]
+        self.assertIn('"Finished school" is less than "Students in the class" 5 times of 6. Not in Abilene Independent School District, 2025: 260 and 210.', self.facts("flips"))
+
+    def test_every_one_of_them_beside_the_list_of_places(self):
+        """Three districts of Texas's thousand can't stand for all, so only a record that has nearly all is asked."""
+        self.meta["covers"] = "Graduation for every school district."
+        self.assertEqual(self.facts("everyone"), "")
+        few = {p.id: p for p in (registry.place(id) for id in (A, B, C, "tx/schools/dallas"))}
+        state_itself = registry.place("tx")
+        with mock.patch.object(registry, "places", lambda state: {**few, "tx": state_itself}):
+            self.assertIn('We know 4 school districts in Texas, and the record has 3. The largest that aren\'t in it: Dallas', self.facts("everyone"))
+
+    def test_the_lines_that_make_up_a_total_are_not_somebody_else(self):
+        self.sheets["2025"] = [[f"{id} Total", *rest] for id, *rest in self.sheets["2025"]] + [["1", "Abbott", "No", "60", "91", "1"], ["7", "Somebody Else", "No", "60", "91", "1"]]
+        self.totals = True
+        said = self.facts("missing")
+        self.assertIn("none in 2024 and 1 in 2025, such as Somebody Else.", said)
 
     def test_two_lines_of_ours_that_disagree(self):
         self.meta.update(covers="Graduation for every school district.", leaves_out="Some districts are missing in 2025.")
