@@ -3744,7 +3744,7 @@ co/empire,Empire,city,co/clear-creek-county,324,2024,39.75944,-105.681677,,16134
 co/englewood,Englewood,city,co/arapahoe-county,35238,2024,39.646979,-104.994465,http://www.englewoodgov.org,207617,0824785,,City,Y,
 co/erie,Erie,city,co/weld-county|co/boulder-county,38594,2024,40.040287,-105.03831,http://www.erieco.gov,161425,0824950,,Town,Y,
 co/estes-park,Estes Park,city,co/larimer-county,5795,2024,40.368908,-105.531213,http://www.estesnet.com/,194648,0825115,,Town,Y,
-co/evans,Evans,city,co/weld-county,22394,2024,40.350165,-104.748355,http://www.cityofevans.org,161426,0825280,,City,Y,
+co/evans,Evans,city,co/weld-county,22394,2024,40.350165,-104.748355,,161426,0825280,,City,Y,
 co/fairplay,Fairplay,city,co/park-county,755,2024,39.224332,-105.998396,http://www.fairplayco.us,184595,0825610,,Town,Y,
 co/federal-heights,Federal Heights,city,co/adams-county,13971,2024,39.864973,-105.01534,http://www.fedheights.org,161327,0826270,,City,Y,
 co/firestone,Firestone,city,co/weld-county,19396,2024,40.154737,-104.947583,https://www.firestoneco.gov/,211656,0826600,,Town,Y,

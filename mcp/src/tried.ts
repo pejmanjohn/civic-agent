@@ -40,6 +40,9 @@ type Word = Exclude<keyof typeof looks, "how">;
 export const wordOf = (said: string | null): Word =>
   said && said !== "how" && Object.hasOwn(looks, said) ? (said as Word) : "other";
 
+/** Each word as a number. Only add at the end, because the database has the old ones. */
+export const words: Word[] = ["other", "closed", "gone", "unreadable", "unsure", "unproven", "time"];
+
 /** Days a failure is remembered. */
 const remembered = 90;
 /** The hour is enough to let something rest for a day: 2026-12-26T14. */

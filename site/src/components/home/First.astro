@@ -43,6 +43,8 @@ import Map from './Map.astro';
   @media (max-width: 960px) {
     .opening { display: block; } .lede { padding: 22px var(--gut) 18px; gap: 11px; } h1 { font-size: clamp(26px, 6.95vw, 46px); } .sheet { min-height: 0; padding: 20px var(--gut) 14px; } .next1 { padding: 16px var(--gut) 10px; border: 0; } .land { justify-self: auto; width: auto; min-width: 0; margin: 14px 0 0; }
   }
+  /* An answer needs the room, and somebody who came by a question should still see whose page it is. */
+  @media (max-width: 960px) { .answered h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .answered .lede { padding-top: 12px; } }
   /* A short word is a poster on a phone. */
   @media (max-width: 760px) { .sheet :global(.ans-big:not(.off)) { font-size: min(136px, calc(138vw / var(--c))); } .find { margin-top: 5px; } .find input { height: 56px; font-size: 17px; padding-inline: 14px; } .find .hint { font-size: 17px; left: 16px; color: inherit; } .sheet :global(:is(.ans-instead, .ans-side)) { font-size: 17px; } .find button { padding: 0 20px; font-size: 17px; } }
   @media (max-width: 345px) { .find .hint { font-size: 15px; left: 12px; } .find button { padding: 0 13px; } }

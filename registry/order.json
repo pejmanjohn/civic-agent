@@ -1,5 +1,6 @@
 [
   {"take": "reads", "what": "a record that somebody sent and nobody has read, when this agent has sent more than it has read"},
+  {"take": "first", "question": "tax-up", "what": "the one question that comes before all others until it is answered: the name of a file in registry/sets, or nothing"},
   {"take": "due", "what": "a published record with a newer one out, which our program couldn't bring in alone"},
   {"take": "sets", "what": "a piece of a question in registry/sets, the question nearest to its answer first"},
   {"take": "files", "what": "another state's file, the one for the most places first"},

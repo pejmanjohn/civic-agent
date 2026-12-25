@@ -4,9 +4,12 @@ import { connect, url } from "./client.mjs";
 
 const { call } = await connect();
 test("the Amherst data center vote comes from town entries", async () => {
-  const r = await call("find_data", { query: "how did Amherst vote on data centers" });
+  // The Amherst in New York has three times as many people.
+  const either = await call("find_data", { query: "how did Amherst vote on data centers" });
+  assert.ok(either.clarify);
+  assert.ok(either.alternatives.some((p) => p.id === "ma/amherst-town"));
+  const r = await call("find_data", { query: "how did Amherst, Massachusetts vote on data centers" });
   assert.equal(r.place.id, "ma/amherst-town");
-  assert.ok(r.clarify);
   const vote = r.entries.find((e) => e.date === "2026-11-16");
   assert.match(vote.source_note.text, /failed 1 to 12/i);
   const day = await call("place", {

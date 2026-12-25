@@ -4,14 +4,17 @@
 import { councilHtml, type CouncilDraw } from './council-votes.ts';
 import { oneBox } from './onebox.ts';
 import { slip, type Slip } from './receipt.ts';
+import { riseHtml, type Rise } from './rise.ts';
 import { sendThis } from './send.ts';
-import { COUNTRY, esc as escaped, marked as markedUp } from './words.ts';
+import { COUNTRY, its, esc as escaped, marked as markedUp, sentences } from './words.ts';
 
 export interface Row { id?: string; name: string; value: number; /** The number as people read it: "$318". */ says: string; here?: true; middle?: true }
 export interface Drawing { as: 'years' | 'places' | 'parts'; what: string; rows: Row[] }
 export interface More { question: string; say?: string; link: string }
 export interface Answer {
   kind: 'answer' | 'choose' | 'missing' | 'place' | 'urgent';
+  /** The question was in Spanish, and so are `question` and `say`. */
+  lang?: 'es';
   /** Always our words, never what somebody typed. */
   question: string;
   /** "Yes.", "No.", "About the same." or "It goes up and down.", only when the numbers have earned it. See sure.ts. */
@@ -27,6 +30,8 @@ export interface Answer {
   draw?: Drawing;
   /** The receipt, when the question is where property tax goes. The page prints it, and `say` says whose it is. */
   slip?: Slip;
+  /** Who is on a tax bill, what changed, and what to look for at home. It stands in the place of `line`. */
+  rise?: Rise;
   /** What a council answers with: a day, a vote or names. */
   council?: CouncilDraw;
   more: More[];
@@ -48,6 +53,9 @@ export interface Answer {
     ask: string;
     /** The one official file that would answer it for many places at once, and for how many of what. */
     lights?: number; of?: string;
+    /** The place's own website, without the rest of its address. The page can search it for our name of the thing. What
+        somebody typed never goes into that link: we don't pass it on to anybody. */
+    site?: string;
     /** Without a page to open: the words that find it in a web search. */
     find?: string;
   };
@@ -71,9 +79,9 @@ export const HELP = 'Help us get the answer';
 const more = (say: string) => (/^\W*(?:not yet|we don[’']t have)\b/i.test(say) ? '' : say);
 /** What goes across the screen, and the sentence under it. A word that the numbers have earned, or else the number. When
     we don't have it, the words are a sign that isn't lit. */
-export function verdict(a: Pick<Answer, 'word' | 'say'> & Partial<Pick<Answer, 'kind' | 'missing' | 'place'>>): { big: string; rest: string; off?: true } {
+export function verdict(a: Pick<Answer, 'word' | 'say'> & Partial<Pick<Answer, 'kind' | 'missing' | 'place' | 'lang'>>): { big: string; rest: string; off?: true } {
   /* "Who won the super bowl?" No town has it, so there is nothing we don't have yet. */
-  if (a.kind === 'missing' && !a.place && !a.missing?.who && !a.missing?.ask) return { big: '', rest: a.say };
+  if (a.kind === 'missing' && (a.lang || (!a.place && !a.missing?.who && !a.missing?.ask))) return { big: '', rest: a.say };
   if (a.kind === 'missing') return { big: dark(a.missing), rest: a.missing?.ask ? `${HELP}.` : more(a.say), off: true };
   if (a.word) return { big: a.word, rest: a.say };
   /* Only a number that the sentence begins with. "Tulsa is split between 3 districts" is not answered by a 3, and a name in
@@ -104,29 +112,46 @@ function warns({ cannot = '' }: Answer): [string, string] {
 }
 /** Who counted it stands on the page. The official page and all we have from it are one tap away. */
 function how(a: Answer): string {
-  const s = a.source, page = s && ours(s.page), [, more] = warns(a), worked = a.slip?.receipt.how;
+  const s = a.source, page = s && ours(s.page), [, more] = warns(a), worked = a.slip?.receipt.how ?? a.rise?.how;
   if (!s && !more) return '';
   return `<details class="ans-how"><summary>How we know${s ? `: ${esc(s.name)}${a.as_of ? `, ${esc(a.as_of)}` : ''}` : ''}</summary>${s ? `<p><a href="${web(s.url)}">The official page</a>${/^\/(?!\/)/.test(page!) ? ` and <a href="${own(page!)}">everything we have from it</a>` : ''}</p>` : ''}${worked ? `<p>${esc(worked)}</p>` : ''}${more && `<p>${esc(more)}</p>`}</details>`;
 }
 function told(a: Answer): string {
   const { big, rest, off } = verdict(a), set = twoLines(plain(big)), hot = big.startsWith('**');
-  const under = off && a.missing?.ask ? '' : rest;
+  /* The sign says that we don't have it. What the server says about it stands under it only when it adds something: "Bend’s
+     permit office decides that." */
+  const under = off ? more(a.say) : rest;
   return `<p class="ans-say ${size(rest)}">${big ? `<span class="ans-big${/[gjpqy]/.test(set.at(-1)!) ? ' deep' : ''}${off ? ' off' : ''}" style="--c:${Math.max(...set.map((l) => l.length))}">${set.map((l) => (hot ? `<span class="n">${esc(l)}</span>` : esc(l))).join('<br />')}</span> ` : ''}${under && `<span class="ans-rest">${marked(unbroken(under))}</span>`}</p>`;
 }
 /** A picture that is the answer: the receipt of a property tax bill. It stands beside the words on a wide screen and under them
     on a phone. */
 const art = (a: Answer): string => (a.slip ? slip(a.slip) : '');
-/** Whoever has it, in one line: the page itself where we know it, or a search for exactly that. */
+/** "permits, zoning and inspections", from the server's own heading "Permits, zoning and inspections in Bend". Also "Lawsuits
+    against Bend" and "The approved budget of Bend". */
+function thing({ question, place }: Answer): string {
+  const end = place && [' in ', ' of ', ' for ', ' from ', ' against '].map((w) => w + place.name).find((e) => question.endsWith(e));
+  return end ? question.slice(0, -end.length).replace(/^The /, 'the ').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) : '';
+}
+const OWN = / own website$/;
+/** A search for what we don't have, in our words and never in theirs. It says where it goes before anybody taps it. */
+function search(a: Answer): string {
+  const { find = '', site = '', page = '' } = a.missing!, ours = thing(a), at = /^[a-z0-9.-]+$/.test(site) ? site : '';
+  const [words, says] = find ? [find, `Search the web for “${find}”`] : at && ours ? [`site:${at} ${ours.replace(/,| and\b/g, '')}`, `Search ${page.replace(OWN, ' website') || at} for ${ours}`] : [];
+  return words ? `<p class="ans-who"><a href="https://duckduckgo.com/?q=${encodeURIComponent(words)}" rel="noreferrer">${esc(says!)}, with DuckDuckGo</a></p>` : '';
+}
+/** Whoever has it: the page itself where we know it, and a search for exactly that. It stands above the line that asks for
+    help, because 24 people who walked the site wanted to be helped first. */
 function keeps(a: Answer): string {
   const m = a.missing;
   if (!m?.who) return '';
-  const who = m.who.replace(/^The /, 'the '), words = m.find;
-  const at = m.url ? `: <a href="${web(m.url)}">${esc(m.page ?? host(m.url))}</a>` : words ? `, or <a href="https://duckduckgo.com/?q=${encodeURIComponent(words)}">search the web for it</a>.` : '.';
-  return `<p class="ans-who">${m.ask ? `Until then, ask ${esc(who)}` : `Ask ${esc(who)}`}${at}</p>`;
+  if (a.lang) return m.url ? `<p class="ans-who"><a href="${web(m.url)}">Sitio web de ${esc(a.place?.name ?? host(m.url))}</a></p>` : '';
+  /* "Fresno’s own website" says already who that is. */
+  const link = m.url && `<a href="${web(m.url)}">${esc(m.page ?? host(m.url))}</a>`, who = esc(m.who.replace(/^The /, 'the '));
+  return `<p class="ans-who">${link && OWN.test(m.page ?? '') ? `Try ${link}.` : `Ask ${who}${link ? `: ${link}` : '.'}`}</p>${search(a)}`;
 }
 /** The closest thing we do know, whole, and the way on from here. It is the one light on the page. */
 function closest({ near: n }: Answer): string {
-  return n ? `<aside class="ans-near lamplit"><p class="ans-h">What we do know</p><a class="ans-near-say" href="${own(n.link)}" data-ask aria-label="${esc(n.question)}">${n.word ? `${esc(n.word)} ` : ''}${marked(n.say)}</a></aside>` : '';
+  return n ? `<aside class="ans-near lamplit"><p class="ans-h">What we do know</p><a href="${own(n.link)}" data-ask><span class="ans-near-q">${esc(n.question)}</span> <span class="ans-near-say">${n.word ? `${esc(n.word)} ` : ''}${marked(unbroken(n.say))}</span></a></aside>` : '';
 }
 /** One light for each place that one file would answer for, all of them off but the reader's. They come on when somebody
     takes the line. A pattern draws them, so 5,000 weigh as much as fifty. */
@@ -158,13 +183,17 @@ export const choices = ({ choose = [] }: Answer) => (choose.length ? `<ul class=
 export function answerHtml(a: Answer, { whole = false } = {}): string {
   const missing = a.kind === 'missing', level = whole ? 'h1' : 'h2';
   const which = a.kind === 'choose' ? choices(a) : '';
+  /* A name that isn't quite the place it leads to, and the page for addresses. Both are said first, and then there is a way on. */
+  const on = a.kind === 'place' && a.link ? `<p class="send-this"><a class="btn" href="${own(a.link)}">${a.place ? `${esc(its(a.place.name))} page` : 'Type your address'}</a></p>` : '';
   /* Several places have this name, and this is the one it took. The name in the question changes it. */
   /* On its own page the drawing stands beside it, so a line that only says the drawing's numbers again goes. */
-  const drawn = whole ? a.draw?.rows.map((r) => r.says) : undefined, said = !!drawn && !!a.line && a.line.length < 60 && (a.line.match(/\$?\d[\d,.]*\d|\d/g) ?? []).every((n) => drawn.includes(n));
-  const line = missing || said ? '' : a.line, where = a.choose?.length && a.place ? `This is ${a.place.name}, ${a.place.state}. ` : '';
+  const drawn = whole ? a.draw?.rows.flatMap((r) => [r.says, r.name]) : undefined, inIt = (text: string) => !!drawn && (text.match(/\$?\d[\d,.]*\d|\d/g) ?? []).every((n) => drawn.includes(n));
+  /* So does a list of places with their numbers. */
+  const more = drawn && a.line ? sentences(a.line).filter((s) => !(s.includes('; ') && inIt(s))).join(' ') : a.line, said = !!more && more.length < 60 && inIt(more);
+  const line = missing || said || a.rise ? '' : more, where = a.choose?.length && a.place ? `This is ${a.place.name}, ${a.place.state}. ` : '';
   const [warning] = warns(a), does = a.kind === 'answer' ? `${warning && `<p class="ans-warn">${esc(warning)}</p>`}${how(a)}${a.link && own(a.link) !== '#' ? sendThis({ link: a.link, title: a.place?.name ?? 'civic.sh', text: curved(passed(a)) }) : ''}` : '';
-  return `<div class="ans" data-kind="${a.kind}">${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${asked(a)}</${level}>${told(a)}
-<div class="ans-side">${line || where ? `<p class="ans-line">${esc(where + plain(line ?? ''))}</p>` : ''}${a.soft ? `<p class="ans-soft">Nobody counted this here. The Census Bureau worked it out from places like ${esc(a.place?.name ?? 'it')}.</p>` : ''}${does}${which}</div>${art(a) && `<div class="ans-art">${art(a)}</div>`}${missing ? `${closest(a)}${add(a)}<div class="ans-else">${keeps(a)}</div>` : ''}</div>`;
+  return `<div class="ans" data-kind="${a.kind}"${a.lang === 'es' ? ' lang="es"' : ''}>${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${asked(a)}</${level}>${told(a)}
+<div class="ans-side">${a.rise ? riseHtml(a.rise) : ''}${line || where ? `<p class="ans-line">${esc(where + plain(line ?? ''))}</p>` : ''}${a.soft ? `<p class="ans-soft">Nobody counted this here. The Census Bureau worked it out from places like ${esc(a.place?.name ?? 'it')}.</p>` : ''}${does}${which}${on}</div>${art(a) && `<div class="ans-art">${art(a)}</div>`}${missing ? `${closest(a)}<div class="ans-else">${keeps(a)}</div>${add(a)}` : ''}</div>`;
 }
 
 /** The next questions: three at most, once on a page, at the end. After what we don't have, none, because the closest thing we
@@ -184,7 +213,8 @@ export function drawHtml(a: Answer): string {
   /* Seven columns have no room for "$454 million" each, so the word stands over them once. */
   const unit = d.as === 'years' && d.rows.length > 4 ? ['million', 'billion', 'thousand'].find((u) => d.rows.every((r) => r.says.endsWith(` ${u}`))) : undefined;
   const head = `<p class="ans-what">${esc(d.what)}${unit ? `, in ${unit}s` : ''}</p>`;
-  if (d.as === 'years') return `${head}<ol class="ans-years" style="--n:${d.rows.length}">${d.rows.map((r, i) => `<li${i === d.rows.length - 1 ? ' class="here"' : ''}><b>${esc(unit ? r.says.slice(0, -unit.length - 1) : r.says)}</b><i style="height:${share(r)}"></i><span>${esc(r.name)}</span></li>`).join('')}</ol>`;
+  /* A narrow drawing has room for the words of seven columns, so from eight on every second one stands there without them. */
+  if (d.as === 'years') return `${head}<ol class="ans-years" style="--n:${d.rows.length}">${d.rows.map((r, i, { length }) => `<li${i === length - 1 ? ' class="here"' : length > 7 && (length - 1 - i) % 2 ? ' class="between"' : ''}><b>${esc(unit ? r.says.slice(0, -unit.length - 1) : r.says)}</b><i style="height:${share(r)}"></i><span>${esc(r.name)}</span></li>`).join('')}</ol>`;
   return `${head}<ul class="ans-bars">${d.rows.map((r, i) => `<li class="${r.here || (d.as === 'parts' && !i) ? 'here' : r.middle ? 'middle' : ''}"><span>${esc(r.name)}</span><i style="width:${share(r)}"></i><b>${esc(r.says)}</b></li>`).join('')}</ul>`;
 }
 

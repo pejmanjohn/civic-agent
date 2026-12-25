@@ -85,3 +85,15 @@ test("tip for an empty exact vendor filter", async () => {
   assert.deepEqual(r.rows, []);
   assert.match(r.warnings.join(" "), /U.S. Bank purchasing card program/);
 });
+test("a year that only the states have gives the latest one of the counties", async () => {
+  const r = await call("rank", {
+    measure_id: "us/about-population/population",
+    period: "2026",
+    since: "2020",
+    change: "percent",
+    kind: "county",
+    state: "mt",
+  });
+  assert.ok(r.rows.length && r.period < "2026");
+  assert.match(r.warnings[0], /^No county here has a figure for 2026\. This ranks 20\d\d/);
+});

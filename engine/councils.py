@@ -167,6 +167,7 @@ class Again:
 
 FINALS = 40              # Final votes whose day is looked up in one check.
 MEETINGS = 4            # Past meetings whose votes are all counted again in one check.
+MOST_MEETINGS = 16      # The same, with the older ones that something we say rests on.
 SAME = ("date", "until", "text", "status", "url", "doc", "where", "record", "place")
 
 
@@ -191,6 +192,12 @@ def named(item, cleared=()) -> dict[str, str]:
         if plain != title and row["title"] != council.NOT_SHOWN:
             found[row["id"]] = plain
     return found
+
+
+def _item(entry: str) -> int:
+    """The item of a vote in the city's system. "item-12-1" is another vote on item 12, from the clerk's notes. 0 when there is none."""
+    found = re.fullmatch(r"item-(\d+)", council.of_item(entry))
+    return int(found[1]) if found else 0
 
 
 def reread(folder, today: date, was: dict[str, dict], was_votes: set[tuple], most: int = 400, pause: float = legistar.PAUSE) -> Again:
@@ -220,21 +227,24 @@ def reread(folder, today: date, was: dict[str, dict], was_votes: set[tuple], mos
         else:
             new_enough = list(new.values())[:most]
         ask = {r["id"]: r for r in new_enough}
-        only, chosen = {int(id.removeprefix("item-")) for id in ask if id.removeprefix("item-").isdigit()}, {meeting(r) for r in ask.values()}
+        only, chosen = {_item(id) for id in ask}, {meeting(r) for r in ask.values()}
     if record == "meetings":        # How many votes a past meeting had is only known by asking for each of them.
         past = sorted((r for r in new.values() if r["date"] <= today.isoformat() and r["status"] != "cancelled"), key=lambda r: r["date"], reverse=True)
-        chosen, only, unread = {meeting(r) for r in past[:MEETINGS]}, None, len(past[MEETINGS:])
+        # Older ones too, when something rests on them: a line that says something else than the one on the site, and all since the last split vote, because the headline says that there was none after it.
+        last_split = _last_split(folder.parent / "laws")
+        again = past[:MEETINGS] + [r for r in past[MEETINGS:] if r["id"] in was or r["date"] >= last_split][:MOST_MEETINGS - MEETINGS]
+        chosen, only, unread = {meeting(r) for r in again}, None, len(past) - len(again)
     if record != "officials" and ask:
         since = min(date.fromisoformat(r["date"]) for r in ask.values())
         since = min(since, today)
     # Who votes there, by our own record. A split vote is always asked for by itself, and so is anything that differs.
     people = {int(m) for f in (folder.parent / "laws", folder) for v in council.load(f, "members.csv", ("member",)) if (m := v["member"]).isdigit()}
-    read = legistar.read(system["client"], ids, today, since, lambda m, _: str(m) not in chosen, council.AHEAD, pause, only, seats=record == "officials", people=people, sure={int(v[0].removeprefix("item-")) for v in votes if v[0].removeprefix("item-").isdigit()})
+    read = legistar.read(system["client"], ids, today, since, lambda m, _: str(m) not in chosen, council.AHEAD, pause, only, seats=record == "officials", people=people, sure={_item(v[0]) for v in votes})
     look = lambda: council.rows(place, read, body, system["page"], today, int(system["seats"] or 0))
     differ = lambda: _differ(ask, {r["id"]: r for r in getattr(found, record)}, today, record != "laws", {f"meeting-{m.id}" for m in read.meetings if m.held})
     found = look()
-    if read.by_member and (doubt := {w.partition(":")[0] for w in differ()} | {f"item-{i}" for i in {int(v["entry"].removeprefix("item-")) for v in found.votes} & read.by_member}):
-        legistar.ask_each(legistar.Service(system["client"], pause), [i for i in read.items if i.id in read.by_member and doubt & {f"item-{i.id}", f"meeting-{i.meeting}"}])
+    if read.by_member and (doubt := {n for w in differ() if (n := _item(id := w.partition(":")[0]) or id)} | {_item(v["entry"]) for v in found.votes} & read.by_member):
+        legistar.ask_each(legistar.Service(system["client"], pause), [i for i in read.items if i.id in read.by_member and doubt & {i.id, f"meeting-{i.meeting}"}])
         found = look()
     theirs, wrong = {r["id"]: r for r in getattr(found, record)}, differ()
     claims, last = [], council.finals(read)
@@ -243,9 +253,9 @@ def reread(folder, today: date, was: dict[str, dict], was_votes: set[tuple], mos
         # The city has just shown us that vote, and every meeting after it.
         if not (day > row["date"] and last.get(row["url"]) == day and all(m.read and not m.held for m in read.meetings if m.council and day < m.date <= today.isoformat())):
             claims.append((row, day))
-    known = {f"item-{i.id}": i for i in read.items}
+    known = {i.id: i for i in read.items}
     for row, day in claims[:FINALS]:
-        item = known.get(row["id"])
+        item = known.get(_item(row["id"]))
         if day <= row["date"] or day != legistar.final_day(system["client"], row["url"].rpartition("=")[2], ids, today, pause, *((" ".join(item.title.split()), item.file) if item else ())):
             wrong.append(f"{row['id']}: the final vote wasn't on {day}")
     unread += len(claims[FINALS:])
@@ -255,6 +265,12 @@ def reread(folder, today: date, was: dict[str, dict], was_votes: set[tuple], mos
     wrong += _who(mine, city, [(str(m.id), council.seat(m, body)) for m in read.members])
     retitled = [id for id, r in ask.items() if record == "laws" and id in theirs and r["title"] != theirs[id]["title"]]
     return Again(len(ask) + len(mine), wrong, unread + len(new) - len(new.keys() & ask.keys()), retitled)
+
+
+def _last_split(laws) -> str:
+    """The day of the vote that the headline of a council's record is about. "" when it has no split vote, so that every meeting counts."""
+    days = [r["date"] for r in council.load(laws, "entries.csv", source.ENTRY_FIELDS) if r["status"] == "done" and (c := re.match(r".+?, (\d+) to (\d+)\.", r["text"])) and int(c[1]) and int(c[2])]
+    return max(days, default="")
 
 
 def _who(mine, city, listed) -> list[str]:
@@ -275,6 +291,7 @@ def _who(mine, city, listed) -> list[str]:
 
 COUNTED = re.compile(r"(?:The council decided \d+ things?\. The city's record doesn't say how each member voted\.|The council voted \d+ times?\.(?: (?:(?:No vote|One vote|None that we can read) was split|\d+ votes were split|How isn't here, because the city's own record of it doesn't add up)\.)?"
                      r"(?: A list of \d+ items passed together, \d+ to \d+\.)?(?: (?:One vote is|\d+ votes are) left out here, because the city's own record of (?:it|them) doesn't add up\.)?(?: \d+ more things? (?:was|were) decided without a count of (?:its|their) own\.)?"
+                     r"(?: (?:That vote is|One of these votes is|(?:\d+|All) of these votes are) from the clerk's notes\.)?"
                      r"|The city's online list is final, and it shows no votes\.)$")          # Every way that council._meeting() counts. Its test makes them all.
 
 

@@ -5,7 +5,7 @@
   "records": [
     "laws"
   ],
-  "covers": "What the Common Council voted on since November 4, 2026, and what is on its next agendas. Every vote where somebody said no, with each member's vote. A vote can be on the item or on a motion about it, and each line says which.",
+  "covers": "What the Common Council voted on since November 4, 2026, and what is on its next agendas. Every vote where somebody said no, with each member's vote where the city's record has it. A vote can be on the item or on a motion about it, and each line says which.",
   "leaves_out": "Everyday business that nobody voted against, such as licenses, honors and lists passed together. A no against a whole list stands with the meeting. Votes in committees, votes from meetings whose record isn't final, and votes where the city's own record contradicts itself.",
   "headline": {
     "asks": "What did Milwaukee's council split on last?",

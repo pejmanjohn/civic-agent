@@ -15,6 +15,7 @@ Who sits on the council, what is on the next agenda, what was decided, and who v
 | [engine/agendacenter.py](../engine/agendacenter.py) | Reads the agenda page on a city's own CivicPlus site: dates, boards and links |
 | [engine/council.py](../engine/council.py) | The same rows from either one, and every rule for what is left out |
 | [engine/motion.py](../engine/motion.py) | Reads what a vote was on, from the clerk's own words |
+| [engine/notes.py](../engine/notes.py) | Takes the votes out of a clerk's note, and nothing else |
 | [engine/plain.py](../engine/plain.py) | Shortens the city's title |
 | [engine/councils.py](../engine/councils.py) | The daily run |
 | [.github/workflows/councils.yml](../.github/workflows/councils.yml) | Runs it on GitHub's free computers. The job that asks the cities can't write. The other one checks what came, writes the branch `councils`, which has no history. It starts no publish, because each one still costs money. What is new goes live with the next one |
@@ -25,6 +26,10 @@ Who sits on the council, what is on the next agenda, what was decided, and who v
 
 - **Votes count when the city marks its minutes final.** Legistar's service also gives out draft votes and hidden agendas. The city's own page doesn't show them, so we don't either.
 - **A vote is on a motion, not on the item.** "Motion to table the ordinance. The motion carried" means the ordinance was put off, and some clerks still file it under "Approve". So the clerk's sentence comes first (`EventItemActionText`) and the name of the action second. Only a motion to approve the item itself lets us say it passed or failed. Everything else says what the motion did: "Put off to January 11", "A try to put it off failed", "Sent to a committee".
+- **Some votes are only in the clerk's notes.** Legistar has a list of votes for an item, and beside it a note where the clerk writes freely (`EventItemMinutesNote`). Seattle's amendments, St. Paul's motions to wait and Fresno's noes to one item of a list stand only there. The note comes with the same question, so it costs nothing more. We ask for it once the minutes are final.
+- **Of a note we take the count, the result and the members, and nothing else.** Notes name people who came to speak, and what happened to them. `engine/notes.py` reads a note and gives back numbers. Nothing keeps the note: no file, no log, no error, no test. A name counts only when it is on the council's list of members for that day. When one name of a side isn't, that side has no names. Never print a note to find out why it can't be read. Replace each word that isn't about voting with an "x" first.
+- **The record says where a vote comes from.** "This vote is from the clerk's notes." When the list and the note count one vote differently, the line gives both: "Failed, 3 to 4. This vote is from the clerk's notes. The city's list of votes says it passed, 6 to 1." The city's list gives every item of a consent calendar the vote on the whole calendar. So there the note is right about the item. Everywhere else the list counts, and the line says what the note has.
+- **A vote that we can't read is counted and named as such,** in the line of its meeting and in `leaves_out` of the votes.
 - **When we can't tell, we quote.** `A motion "to give staff until spring" passed, 4 to 1.` That is about 3 votes in 100. When the quote could name a private person, the vote says so little that nothing can be wrong: "A motion about it passed. The city's page has its words."
 - **Votes stand in the order of the minutes** (`EventItemMinutesSequence`), never by their numbers. The last vote on the item itself is its result. An earlier one says what came of it: "It passed later in the meeting."
 - **"The agenda is out" needs an agenda.** A city can mark one final weeks before anybody can open it. So without a file, we look at the city's own page of the meeting.
@@ -37,7 +42,7 @@ Who sits on the council, what is on the next agenda, what was decided, and who v
 - **When a name gets through,** the page's "Say it's wrong" sends the address of that line, and [docs/owner.md](owner.md) has the one line that takes it off in two minutes. A title that we already have passes today's rule for names again each day, whoever wrote it.
 - **A link has to be on the council's own meeting site.** A row that leads anywhere else stays out.
 - **We never ask for addresses, phones or email.** The service has them for members, and some are homes. A city can keep a member's district in a free field (`OfficeRecordExtraText`). We take a district from it and nothing else.
-- **We link to the city's pages and never open its files.** Legistar's own service and pages let programs in. The websites that hold its attachments (`legistar1.com`, `legistar2.granicus.com`) say no in their robots.txt.
+- **We link to the city's pages and never open its files.** Legistar's own service and pages let in a program that gives a name of its own, as ours does (`civic-data-client/1.0`). Both refuse `curl` and Python's library under their standard names, with "403 Access Denied" (seen on December 25, 2026). So let `./civic` ask. If it is refused itself, that is a no: stop, and don't try other names. The websites that hold its attachments (`legistar1.com`, `legistar2.granicus.com`) say no in their robots.txt.
 
 ## Adding one is the easiest good deed
 
@@ -54,7 +59,7 @@ A person's record is read again because a person or an agent can misread a page.
 5. When more than one vote in five fails these, that city stops for the day, and the others go on. Its records stay as they were, and the run says why. A city that writes its motions in a way we can't read stops the same way, until somebody has read them and taught `engine/motion.py`.
 6. If the shape of an answer changes, or half the members disappear, the city stops too.
 7. `./civic check` reads every changed folder before it is saved, and takes back one that fails.
-8. `check --online` asks the city's system again and compares a meeting with ours, vote by vote. One question gives all the votes of one member, so a few dozen questions stand for hundreds. Split votes, one vote of each meeting and whatever differs are asked for by themselves.
+8. `check --online` asks the city's system again and compares a meeting with ours, vote by vote. One question gives all the votes of one member, so a few dozen questions stand for hundreds. Split votes, one vote of each meeting and whatever differs are asked for by themselves. Of the past meetings it counts the newest four again. It also counts every older one whose line differs from the one on the site, and all since the last split vote, because the headline says that there was none after it. It stops at 16 and says how many are left.
 
 ## Being a good guest
 

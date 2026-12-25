@@ -13,7 +13,7 @@ import Page from '../layouts/Page.astro';
   <div class="ends2" data-place="nexts"></div>
 </Page>
 <style is:global>
-  .front2 { background: var(--bg); color: var(--ink); } .front2 > .wrap { padding-block: clamp(12px, 3vw, 52px) clamp(28px, 4.4vw, 72px); } .draw2 { margin-top: 30px; }
+  .front2 { background: var(--bg); color: var(--ink); } .front2 > .wrap { padding-block: clamp(12px, 3vw, 52px) clamp(40px, 4.4vw, 72px); } .draw2 { margin-top: 30px; }
   @media (min-width: 961px) { .front2 > .wrap:has(> .draw2) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(32px, 5vw, 88px); align-items: end; } .draw2 { margin: 0; } .front2 .draw2 .ans-years { height: clamp(260px, 24vw, 360px); } }
   .ends2 .ans-next { padding: clamp(18px, 2.4vw, 36px) var(--gut) clamp(14px, 2vw, 30px); }
 </style>

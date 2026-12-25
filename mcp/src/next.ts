@@ -24,6 +24,7 @@ import {
 import { measured } from "./minutes.ts";
 import { failed, notYet, resting, turn, wordOf } from "./tried.ts";
 import {
+  easy,
   aboutLists,
   boost,
   calls,
@@ -57,7 +58,6 @@ const RECORD =
 const ID = /^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/;
 const ANYWHERE =
   /^(?:any ?where|any(?: place)?|wherever|surprise me|us|usa|the (?:us|usa|country)|(?:the )?united states)$/i;
-const easy = new Set(["csv", "xlsx", "xls", "api"]);
 
 export async function spot(db: D1Database, id: string) {
   return db
@@ -232,9 +232,9 @@ export async function rings(
 /** Less than this is a short visit. */
 const short = 15;
 /** The first rings of `around` are about the place itself. The others are about whoever serves it, and its state. */
-const ownRings = 3;
+const ownRings = 4;
 
-/** What is near one place: its council, the state's files that fill a square of it, its own squares, those of whoever serves it, and its state. */
+/** What is near one place: the file that the first question of all lacks, its council, the state's files that fill a square of it, its own squares, those of whoever serves it, and its state. */
 async function around(
   env: Databases,
   ctx: ExecutionContext,
@@ -251,7 +251,7 @@ async function around(
     missing(env, place, place.home),
     serving(env, place).catch(() => []),
     aboutLists(env.ASSETS),
-    published(env.ASSETS, "/wanted/keep/index.json", { finds: [] as Item[] }),
+    published(env.ASSETS, "/wanted/keep/index.json", { first: [] as Item[], finds: [] as Item[] }),
   ]);
   const files = await statewide(env, place, list, mine);
   // A page an agent found comes first, then one a neighbor sent, then what nobody has a page for.
@@ -262,7 +262,10 @@ async function around(
   const count = (items: Item[]) =>
     items.map((i) => (times.has(i.id) ? { ...i, asked: times.get(i.id)! } : i));
   const council = mine.some((i) => i.record === "laws") && about.confirm[place.id];
+  // Of the question that comes before all others, the file of this state, when a place like this one is in it.
+  const here = (i: Item) => place.id === place.state || (work(place) !== "Colleges" && about.covers[i.id]?.includes(place.kind));
   return [
+    index.first.filter((i) => i.place === place.state && here(i)),
     council ? [confirm(place, council)] : [],
     count(files),
     count(own).sort((a, b) => b.asked - a.asked),
@@ -367,7 +370,9 @@ async function lacking(
   if (!lacks.length) {
     // New York City runs all of the Bronx, so what there is stands on the city's page.
     const { squares } = await cardFor(env.ASSETS, place.id);
-    const others = [...new Set(Object.values(squares).flatMap((s) => (s as { elsewhere?: string }).elsewhere || []))];
+    const others = [
+      ...new Set(Object.values(squares).flatMap((s) => (s as { elsewhere?: string }).elsewhere || [])),
+    ];
     const runs = others.length === 1 ? await spot(env.DB_us, others[0]) : undefined;
     const why = runs
       ? `, because ${runs.name} runs it: ${publicBase}/${runs.id}`
@@ -417,9 +422,9 @@ function then(item: Item, token: string | null) {
   if (item.kind === "check") return "Clone the project and run: ./civic read " + item.id + mine;
   if (item.row)
     return `Clone the project and look. Then write what you found into its line of ${item.row}: ./civic row ${item.id}${mine}`;
-  if (item.kind === "update")
+  if (item.kind === "update" && !item.years)
     return `Clone the project and bring places/${item.id} up to date, as skills/add-a-place/SKILL.md says.`;
-  const start = "clone the project and run: ./civic new " + item.id + mine;
+  const start = "clone the project and run: ./civic new " + item.id + (item.years || (item.kind === "load" && item.format) ? " --numbers" : "") + mine;
   if (item.kind !== "link") return start[0].toUpperCase() + start.slice(1);
   return item.known === "none"
     ? "Find the official page. Then: " + start
@@ -527,7 +532,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   const wrong = query.get("wrong");
   if (wrong !== null)
     return token
-      ? wrongPage(env, token, wrong.slice(0, 200), Date.now() - held)
+      ? wrongPage(env, ctx, token, wrong.slice(0, 200), Date.now() - held, query.get("why"))
       : answer({ error: "Send the token that came with it, too." }, 400);
   if (query.has("stop"))
     return token
@@ -564,14 +569,15 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   }
 
   // A loop says each time what it wants. Somebody else gets the same thing again.
-  const before = token && !keep
-    ? await env.LIVE.prepare(
-        "SELECT id,at FROM holds WHERE token=?1 OR (token>?1||'.' AND token<?1||'/') ORDER BY at DESC LIMIT 1",
-      )
-        .bind(token)
-        .first<Hold>()
-        .catch(() => null)
-    : null;
+  const before =
+    token && !keep
+      ? await env.LIVE.prepare(
+          "SELECT id,at FROM holds WHERE token=?1 OR (token>?1||'.' AND token<?1||'/') ORDER BY at DESC LIMIT 1",
+        )
+          .bind(token)
+          .first<Hold>()
+          .catch(() => null)
+      : null;
   const reading = before && !said ? isReading(before.id) : query.get("kind") === "check";
   const time = Number(query.get("minutes"));
   const minutes = time > 0 && time < 100_000 ? time : undefined;
@@ -623,8 +629,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   // What has to be made first is for agents that keep going. A town's own records are here already.
   around.forEach((ring, n) =>
     ring.forEach(
-      (item) =>
-        item.title === undefined || all.has(key(item)) || all.set(key(item), { item, ring: n }),
+      (item) => item.title === undefined || all.has(key(item)) || all.set(key(item), { item, ring: n }),
     ),
   );
   if (named?.record && place && all.has(place.id + "/" + named.record))
@@ -674,7 +679,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   // The country's list is the last thing to offer somebody who named a place.
   const offers = left.filter((i) => i !== take).map((item) => ({ item, ring: all.get(key(item))!.ring }));
   const close = place && !anywhere ? offers.filter((o) => o.ring < around.length - 1) : offers;
-  const nearby = around.slice(0, place && !anywhere ? 4 : 1).flat();
+  const nearby = around.slice(0, place && !anywhere ? ownRings + 1 : 1).flat();
   // Somebody who named a town can get a file about its state.
   const whom = !take.set
     ? ""
@@ -755,16 +760,25 @@ async function keepGoing(
     });
   // A page that turns programs away needs a person, and nobody is watching a loop.
   const alone = offers.filter((i) => i.kind !== "link" || !!i.row);
-  const { item, got, active } = await nextInLine(env, loop, said, mine, space.atMost, alone, async (offer) => {
-    const its = await spot(env.DB_us, offer.id.slice(0, offer.id.lastIndexOf("/")));
-    if (!its) return;
-    const all = await missing(env, its, its.home);
-    const found = all.find((i) => i.id === offer.id || (offer.kind === "confirm" && i.record === "laws"));
-    const page = offer.kind === "confirm" && (await aboutLists(env.ASSETS)).confirm[its.id];
-    return found && page ? confirm(its, page) : found;
-  });
+  const { item, got, active } = await nextInLine(
+    env,
+    loop,
+    said,
+    mine,
+    space.atMost,
+    alone,
+    async (offer) => {
+      const its = await spot(env.DB_us, offer.id.slice(0, offer.id.lastIndexOf("/")));
+      if (!its) return;
+      const all = await missing(env, its, its.home);
+      const found = all.find((i) => i.id === offer.id || (offer.kind === "confirm" && i.record === "laws"));
+      const page = offer.kind === "confirm" && (await aboutLists(env.ASSETS)).confirm[its.id];
+      return found && page ? confirm(its, page) : found;
+    },
+  );
   if (!item || !got) {
-    if (reading) return answer({ take: null, wait: 0, reads: 0, say: "Nothing waits for a reader right now." });
+    if (reading)
+      return answer({ take: null, wait: 0, reads: 0, say: "Nothing waits for a reader right now." });
     // Nobody waits for the others to finish: whoever sends a record reads one, too.
     return answer({ take: null, wait: 86400, say: nothing(active > 0, minutes, place) });
   }

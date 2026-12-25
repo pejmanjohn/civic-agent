@@ -58,7 +58,6 @@ Commonwealth of Puerto Rico	pr
 Cook County IL	il/cook-county
 County of LA	ca/los-angeles-county
 CPS Chicago	il/schools/chicago
-Crescent City	la/new-orleans
 Cusseta	ga/cusseta-chattahoochee-county
 D C	dc
 Dade County	fl/miami-dade-county
@@ -100,6 +99,7 @@ Indy	in/indianapolis
 Jackson Hole	wy/jackson
 Jacksonville FL	fl/jacksonville
 Jax	fl/jacksonville
+Jax Beach	fl/jacksonville-beach
 JCPS	ky/schools/jefferson-county
 Jersey	nj
 Kansas City KS	ks/kansas-city
@@ -119,6 +119,7 @@ LA schools	ca/schools/los-angeles
 LA Unified	ca/schools/los-angeles
 Lake Washington schools	wa/schools/lake-washington
 Las Vegas NV	nv/las-vegas
+La Jolla	ca/san-diego
 LAUSD	ca/schools/los-angeles
 Lilac City	wa/spokane
 Los Angeles City	ca/los-angeles
@@ -202,7 +203,6 @@ Renton schools	wa/schools/renton
 Renton SD	wa/schools/renton
 Richmond County NY	ny/richmond-county
 Richmond VA	va/richmond
-Rose City	or/portland
 RVA	va/richmond
 S F	ca/san-francisco
 Sac CA	ca/sacramento

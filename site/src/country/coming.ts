@@ -29,17 +29,25 @@ export function gave(given: Given[], name: string, now = Date.now()): { fresh: b
   const said: { fresh: boolean; says: string; website?: string }[] = [], owner = whose(name), its = owner.replace(/^The/, 'the');
   const fresh = (g: Given) => now - Date.parse(g.since) < WEEK, page = (g: Given, whose: string) => (g.record === 'website' ? `${whose} own website` : `a page for ${whose} ${CALLED[g.record]?.[0] ?? 'records'}`);
   const list = (all: Given[]) => all.map((g, i) => `${i ? (i < all.length - 1 ? ', ' : all.length > 2 ? ', and ' : ' and ') : ''}${page(g, i ? 'its' : its)}`).join('');
-  const site = given.find((g) => g.record === 'website'), pages = given.filter((g) => g.needs);
+  const site = given.find((g) => g.record === 'website'), pages = given.filter((g) => g.needs && !g.with);
   /* Whoever sent one page sent one thing. The website that it is on is only a part of what happens next. */
   const part = site?.state === 'waiting' && pages.some((g) => g.since === site.since);
   if (site?.state === 'shown' && site.website) said.push({ fresh: fresh(site), says: `${owner} own website is here now, thanks to somebody who sent an address. ${site.by === 'list' ? 'The federal list of .gov names says that it is theirs' : 'A program could tell that it is theirs'}:`, website: site.website });
   if (site?.state === 'unsure' && fresh(site) && pages.length !== 1) said.push({ fresh: true, says: `Somebody sent an address for ${its} own website. We couldn’t confirm that it is ${its} own, so it isn’t shown.` });
+  /* What happens next with one of them. Nobody has opened it yet, so it is a page for the budget, and not the page where the budget is. */
+  const next = (g: Given) =>
+    g.record === 'website' ? 'A program checks that it is theirs. Only then is it shown here.'
+    : g.needs && g.with === 'github' ? `We don’t know yet if the website it is on is ${its} own, so it waits.`
+    : g.needs && site?.state !== 'shown' ? `A program checks if the website it is on is ${its} own. Then an agent takes it from there.`
+    : 'An agent takes it from here.';
   for (const now of [true, false]) {
     const wait = given.filter((g) => g.state === 'waiting' && fresh(g) === now && !(part && g === site)), [g] = wait;
-    if (wait.length === 1 && g.record === 'website') said.push({ fresh: now, says: `Somebody sent the address of ${its} own website ${ago(g.since)}. A program checks it before it is shown here.` });
-    else if (wait.length === 1 && g.needs && site?.state === 'unsure') said.push({ fresh: now, says: `Somebody sent ${page(g, its)}. We couldn’t confirm that the website it is on is ${its} own, so nothing from it is shown.` });
-    else if (wait.length === 1) said.push({ fresh: now, says: `Somebody sent ${page(g, its)} ${ago(g.since)}. ${g.needs && site?.state !== 'shown' ? `A program looks first if the website it is on is ${its} own.` : 'An agent opens it before anything from it is shown here.'}` });
-    if (wait.length > 1) said.push({ fresh: now, says: `People sent ${['two', 'three', 'four', 'five'][wait.length - 2] ?? wait.length} addresses, the last one ${ago(g.since)}: ${list(wait)}. Each is checked before anything is shown here.` });
+    if (wait.length === 1) {
+      const who = g.who && LOGIN.test(g.who) ? `@${g.who}` : 'Somebody', what = g.record === 'website' ? `the address of ${its} own website` : page(g, its);
+      if (g.needs && !g.with && site?.state === 'unsure') said.push({ fresh: now, says: `${who} sent ${what}. We couldn’t confirm that the website it is on is ${its} own, so nothing from it is shown.` });
+      else said.push({ fresh: now, says: `${who} sent ${what} ${ago(g.since)}. ${next(g)}` });
+    }
+    if (wait.length > 1) said.push({ fresh: now, says: `${['Two', 'Three', 'Four', 'Five'][wait.length - 2] ?? wait.length} addresses came in, the last one ${ago(g.since)}: ${list(wait)}. Each is checked before anything is shown here.` });
   }
   return said;
 }

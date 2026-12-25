@@ -11,6 +11,14 @@ SAME = 0.15  # Beyond this, two counts that chance can explain are neither the s
 JUMP = 1.5  # Half again as many in one year, or less than half. Police departments change how they count.
 
 
+NUMBERS = ("three", "four", "five", "six", "seven", "eight", "nine", "ten")
+
+
+def years(n):
+    """four years"""
+    return f"{NUMBERS[n - 3] if 3 <= n <= 10 else n} years"
+
+
 def _apart(a, b):
     """How far apart two counts are, in steps of what chance alone would do."""
     return (b - a) / sqrt(max(1, a + b))
@@ -27,7 +35,7 @@ def _beyond(a, b):
 
 
 def way_of_counts(years):
-    """up, down, same or mixed. Nothing when there is too little to say anything, or a jump."""
+    """up, down, lowest, highest, same or mixed. Nothing when there is too little to say anything, or a jump."""
     if len(years) < 3 or max(years) < ENOUGH or jump_in(years) > 0:
         return ""
     first, last, low, high = years[0], years[-1], min(years), max(years)
@@ -36,6 +44,12 @@ def way_of_counts(years):
     back = any(_beyond(a, b) and ((b > a) - (b < a)) == -way and abs(b - a) * 2 >= abs(last - first) for a, b in zip(years, years[1:]))
     if _beyond(first, last) and not back:
         return "up" if way > 0 else "down"
+    # Chicago's last year is the lowest of four by far, whichever year somebody compares with.
+    least, most = min(years[:-1]), max(years[:-1])
+    if last < least and _beyond(least, last):
+        return "lowest"
+    if last > most and _beyond(most, last):
+        return "highest"
     if _beyond(low, high) and high / low >= 1.1:
         return "mixed"
     return "same" if abs(last / first - 1) <= SAME else ""

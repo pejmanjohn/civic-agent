@@ -49,6 +49,7 @@ const MAKE: Record<string, Make> = {
   spending: (f, n) => { const each = /for each resident/.test(f.label), big = /(?:spent|government spent) (\$[\d,.]*\d(?: (?:million|billion))?)/.exec(f.say)?.[1]; return { label: 'Everything it spends', question: `What does ${n} spend in a year?`, unit: each ? 'for each resident' : '', tells: each ? 'spent for each resident' : 'spent in a year', other: peers(f), when: books(f), note: [each && big && `That is ${big} in all.`, /That includes .+?\./.exec(f.say)?.[0], /That is for all of .+?\./.exec(f.say)?.[0], each && 'Places do different jobs, so high or low isn’t good or bad by itself.'].filter(Boolean).join(' ') }; },
   biggest: (f, n, c) => { const m = /, (\d+)%, went to (.+?): (\$[\d,.]*\d(?: (?:million|billion))?)/.exec(f.say); if (m) m[2] = m[2].replace('running the government', `running the ${noun(c, '')}`); return m ? { label: upper(m[2]), question: `What does ${n} spend the most on?`, big: m[3], unit: `${m[1]} cents of every dollar it spent`, answer: `${upper(m[2])}. **${m[3]}**, or ${m[1]} cents of every dollar.`, tells: `went to ${m[2]}, ${m[1]} cents of every dollar`, when: books(f), note: '' } : undefined; },
   'tax-bill': (f, n) => ({ label: 'A typical property tax bill', question: `What is a typical property tax bill in ${n}?`, unit: 'a year', tells: 'a typical property tax bill, for a year', other: whole(f), when: '2020 to 2024', note: 'The middle homeowner’s whole bill, for schools, the county and everybody else, as owners told a survey.' }),
+  'property-tax': (f, n) => { const each = /or (\$[\d,.]*\d) for each/.exec(f.say)?.[1]; return { label: 'Property tax it collects', question: `How much property tax does ${n} collect?`, unit: 'in a year', tells: 'collected in property tax in a year', when: books(f), note: each ? `That is ${each} for each resident.` : '' }; },
   'per-student': (f, n) => ({ label: 'Spent on each student', question: `What does ${n} spend on each student?`, unit: '', tells: 'spent on each student', other: peers(f), when: '2023-24', note: 'Buildings and debt aren’t counted.' }),
   students: (f, n) => { const m = /That is (.+?) (more|fewer) than in (\d{4})/.exec(f.say), fall = /fall \d{4}/.exec(f.label)?.[0] ?? ''; return m ? { label: 'Students', question: m[2] === 'more' ? `Is ${n} growing?` : `Is ${n} losing students?`, big: `${m[1]} ${m[2]}`, unit: `students than in ${m[3]}`, tells: `students than in ${m[3]}`, when: fall, note: `It has ${f.short} students.` } : { label: 'Students', question: `How many students does ${n} have?`, unit: 'students', tells: 'students', when: fall, note: '' }; },
   teachers: (f) => ({ label: 'Students for each teacher', question: 'How many students for each teacher?', unit: '', tells: 'students for each full-time teacher', when: /fall \d{4}/.exec(f.label)?.[0] ?? '', note: 'Classes can be larger or smaller.' }),
@@ -65,7 +66,7 @@ const MAKE: Record<string, Make> = {
 };
 /** What a neighbor would want to hear first, by the kind of place. */
 const ORDER: Partial<Record<Kind, string[]>> = {
-  city: ['police', 'biggest', 'tax-bill', 'spending', 'water', 'people', 'debt', 'staff'], town: ['biggest', 'police', 'tax-bill', 'spending', 'water', 'people', 'debt', 'staff'],
+  city: ['police', 'biggest', 'tax-bill', 'spending', 'water', 'property-tax', 'people', 'debt', 'staff'], town: ['biggest', 'police', 'tax-bill', 'spending', 'water', 'property-tax', 'people', 'debt', 'staff'],
   county: ['police', 'biggest', 'tax-bill', 'voted', 'spending', 'people', 'debt'], school: ['students', 'per-student', 'teachers', 'debt', 'staff'], district: ['spending', 'debt', 'staff'], tribe: [],
 };
 
@@ -73,7 +74,7 @@ const ORDER: Partial<Record<Kind, string[]>> = {
 export function numbers(card: Card, facts: Fact[], does = ''): Num[] {
   const share = facts.find((x) => x.id === 'biggest'), includes = /That includes .*?\b(electricity or gas)\b.*?, which/.exec(facts.find((x) => x.id === 'spending')?.say ?? '')?.[1];
   const all = (ORDER[card.kind] ?? []).flatMap((id) => {
-    const f = facts.find((x) => x.id === id), made = f && MAKE[id](f, card.name, card, does);
+    const f = facts.find((x) => x.id === id), made = f && !f.apart && MAKE[id](f, card.name, card, does);
     return f && made ? [{ id, label: '', question: '', big: f.short, unit: '', tells: '', when: '', note: '', by: f.by, url: f.url, through: f.through, ...made } satisfies Num] : [];
   });
   /* The survey puts villages and towns with cities, and townships with towns. Here each is called what it is. */
@@ -111,5 +112,5 @@ const inYear = (when: string) => (/^\d{4} to \d{4}$/.test(when) ? `, owners told
 export function dated(n: Num): string {
   if (n.id === 'water') return told(n).replaceAll('**', '');
   if (n.id === 'students' && n.note) return `${told(n)} ${n.note.replace(/^It has (.+)\.$/, `It had $1${inYear(n.when)}.`)}`.replaceAll('**', '');
-  return told({ ...n, unit: `${n.unit}${inYear(n.when)}`, answer: n.answer?.replace(/\.$/, `${inYear(n.when)}.`) }).replaceAll('**', '').replace(/ {2,}/g, ' ').replaceAll(' ,', ',');
+  return told({ ...n, unit: `${n.unit === 'in a year' ? '' : n.unit}${inYear(n.when)}`, answer: n.answer?.replace(/\.$/, `${inYear(n.when)}.`) }).replaceAll('**', '').replace(/ {2,}/g, ' ').replaceAll(' ,', ',');
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { connect, url } from "./client.mjs";
 import { wentIn } from "../src/live.ts";
-import { zipIn } from "../src/zips.ts";
+import { zipIn, zipSomewhere } from "../src/zips.ts";
 
 const { call } = await connect();
 const find = async (q) => (await fetch(new URL("/find?q=" + encodeURIComponent(q), url))).json();
@@ -16,8 +16,40 @@ test("a ZIP code is told from a sum of money and a count", () => {
     ["Columbus, OH 43215", "43215"],
   ])
     assert.equal(zipIn(text), zip, text);
-  for (const text of ["who got 43215 dollars", "towns of 12345 people", "spent $43215 on roads", "a budget of 98,901", "in 432156", "Fairfax"])
+  for (const text of [
+    "who got 43215 dollars",
+    "towns of 12345 people",
+    "spent $43215 on roads",
+    "a budget of 98,901",
+    "in 432156",
+    "Fairfax",
+  ])
     assert.equal(zipIn(text), undefined, text);
+});
+test("five digits anywhere, and a search that ends whatever is typed", async () => {
+  assert.equal(zipSomewhere("pothole on my block 80204 who fixes it"), "80204");
+  for (const text of [
+    "order abc80204",
+    "permit 80204 is late",
+    "x_80204",
+    "$80204 went missing",
+    "80204 people came",
+  ])
+    assert.equal(zipSomewhere(text), undefined, text);
+  const tries = [
+    "abc97401 97401",
+    "97401 ".repeat(48),
+    "x high school ".repeat(20),
+    "97401-1234-97401 in 97401",
+  ];
+  for (const text of tries) {
+    const response = await fetch(new URL("/answer", url), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": "10.44.0.1" },
+      body: JSON.stringify({ q: `trash ${text}`.slice(0, 300) }),
+    });
+    assert.equal(response.status, 200, text);
+  }
 });
 test("a ZIP code opens its town, or offers the towns and says why", async () => {
   const eugene = await find("97401");
@@ -64,7 +96,14 @@ test("places are found by the names people use for them", async () => {
     assert.equal((await find(said)).places[0]?.id, id, said);
 });
 test("a district we don't list isn't quietly its county", async () => {
-  await call("place", { place: "Harris County Hospital District, Texas" }, /No hospital district here has that name\. Ask for Harris County instead/);
+  await call(
+    "place",
+    { place: "Harris County Hospital District, Texas" },
+    /No hospital district here has that name\. Ask for Harris County instead/,
+  );
   assert.equal((await call("place", { place: "Harris County, Texas" })).place.id, "tx/harris-county");
-  assert.equal((await call("place", { place: "Lane Fire Authority, Oregon" })).place.id, "or/districts/lane-fire-authority");
+  assert.equal(
+    (await call("place", { place: "Lane Fire Authority, Oregon" })).place.id,
+    "or/districts/lane-fire-authority",
+  );
 });

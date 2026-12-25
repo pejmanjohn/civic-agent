@@ -40,6 +40,8 @@ help() { name=help; b set viewport 1440 900 >/dev/null; b open "$base/" >/dev/nu
   taken() { js 'document.querySelector(".ob-near").click()' >/dev/null; b wait 100 >/dev/null; js 'window.heard + " " + [...document.querySelectorAll(".onebox pre")].filter((p) => p.offsetParent).length'; }
   want "it opens on the reader's town" "$(taken)" "Show me what my town is missing on civic.sh. Just look, and post nothing. Start here: https://civic.sh/start 1"
   js 'document.querySelector(".ob-tabs [value=most]").click()' >/dev/null; want "the other tab copies the other line" "$(taken)" "Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going 1"
+  b open "$base/build" >/dev/null; js "$hear" >/dev/null; b focus '#your-place' >/dev/null; b keyboard type "marfa" >/dev/null; b wait '#your-place-list li[id]' >/dev/null; b press Enter >/dev/null; b wait 300 >/dev/null
+  want "a town picked on the page for helping goes into its line" "$(js 'location.pathname') $(taken)" "/build Show me what Marfa, TX is missing on civic.sh. Just look, and post nothing."
   b open "$base/ne/monowi" >/dev/null; js "$hear" >/dev/null; js 'document.querySelector("#add details").open = true' >/dev/null; want "on a place's page it is about that place" "$(js 'document.querySelector(".ob-tabs span").innerText') $(taken)" "Monowi Show me what Monowi, Nebraska is missing on civic.sh."; }
 # Only where something answers questions. SILENT=1 npm run serve is a site where nothing does.
 ask() { name=ask; [ "$asks" ] || { echo "ok   ask: nothing answers questions here, so this was left out"; return; }
@@ -56,6 +58,10 @@ ask() { name=ask; [ "$asks" ] || { echo "ok   ask: nothing answers questions her
   js 'document.querySelector("#nexts a").click()' >/dev/null; for _ in $(seq 40); do [ "$(js 'location.pathname')" != "/oh/toledo/ask/crime" ] && break; sleep .1; done
   want "a second question is one tap" "$(js 'location.pathname')" "/ask/"; js 'history.back()' >/dev/null; arrive "/oh/toledo/ask/crime"; want "back goes to the first" "$(js 'location.pathname')" "/oh/toledo/ask/crime"
   b open "$base/ca/fresno/ask/homeless" >/dev/null; want "what we don't have asks for exactly that" "$(js 'document.querySelector(".ans-big").innerText.replace(/\s+/g, " ") + " " + document.querySelector(".ans-add h3").innerText + " " + document.querySelector("#line-ask").textContent')" "We don’t have it yet. Help us get the answer."
+  # Something we don't have, in words of their own. The page links a search in our words, says where it goes, and passes on none of theirs.
+  b open "$base/" >/dev/null; b wait 500 >/dev/null; b focus '#your-place' >/dev/null; b keyboard type "do i need a permit for a hot tub in bend oregon" >/dev/null; b press Enter >/dev/null; b wait '#sheet .ans[data-kind=missing]' >/dev/null
+  want "a search says where it goes" "$(js 'document.querySelector("#sheet a[href*=duckduckgo]").innerText')" "for permits, zoning and inspections, with DuckDuckGo"
+  want "their own words are in no link and no address" "$(js '[...document.querySelectorAll("*")].flatMap((e) => [...e.attributes].map((a) => a.value)).concat(location.href, JSON.stringify(history.state), performance.getEntriesByType("resource").map((r) => r.name)).filter((s) => /hot(\s|%20|[+])*tub/i.test(s)).length + " of them"')" "0 of them"
   # A question without its place. The page asks where, keeps the words in its memory only, and sends them again with the town.
   # Only a server that asks back can be walked this way.
   if curl -s -X POST -H 'content-type: application/json' -d '{"q":"when is trash day"}' "$base/answer" | grep -q '"kind":"choose"'; then

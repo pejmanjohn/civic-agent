@@ -19,6 +19,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import branch
 import graph
 import ledger
+import links
 import live
 import published
 import read
@@ -556,11 +557,17 @@ def main(at=None):
             branch.add(ledger.NAME, "Records were handed out and read", lambda folder: [ledger.write(folder, file, *some) for file, some in lines.items()])
         on = thanks(state, book, at)
         sent = False
-        try:
-            sent = sites.collect(state, book, at, opened)
-        except REFUSED as error:
-            print("The websites that people sent have to wait.", str(getattr(error, "output", b"") or b"")[:200])
+        for do in (lambda: sites.collect(state, book, at, opened), lambda: links.collect(state, set(ledger.held(book)), at)):
+            try:
+                sent |= do()
+            except REFUSED as error:
+                print("What people sent for their towns has to wait.", str(getattr(error, "output", b"") or b"")[:200])
         speak(state, at)
+        try:              # After the agents that wait for an answer.
+            if state["quiet"] <= stamp(at):
+                state["wrote"] += [stamp(at)] * links.answer(state, at, min(10, AN_HOUR - len(state["wrote"])))
+        except REFUSED as error:
+            print("The senders have to wait.", str(getattr(error, "output", b"") or b"")[:200])
         state["at"], state["seen"] = stamp(at), state["seen"][-5000:]
         live.write(notes_folder, at, state, merged, book, on)
         (Path(notes_folder) / NOTES).write_text(json.dumps({**state, "pulls": {n: p.plain() for n, p in state["pulls"].items()}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

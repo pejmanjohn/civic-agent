@@ -47,14 +47,14 @@ function choices(): Choice[] {
       const steady = vs.slice(1).every((y, i) => Math.abs(y / vs[i] - 1) <= 0.34) && Math.abs(b / a - 1) <= 0.5, moved = (way === 'up') === (b > a), each = Math.abs(b / grew / a - 1) >= 0.1;
       /* Out of all the cities somebody could open on, this one is there to be believed, so it needs more than the word does. */
       const plenty = Math.abs(b - a) / Math.sqrt(a + b) >= 5;
-      if ((way === 'up' || way === 'down') && plenty && steady && moved && each) put(p, 'crime', percent(a, b) / 20, { question: `Is crime going up in ${p.name}?`, word: wordFor(way, 'up'), say: `Police counted **${percent(a, b)}%** ${more(a, b)} violent crimes in 2025 than in 2022.`, line: `${num(a)} then, ${num(b)} now. In the whole country they fell ${percent(usFirst.value, usLast.value)}%.`, as_of: '2025', source: FBI }, way === 'up' && Math.max(...vs.slice(1).map((y, i) => y - vs[i])) > (b - a) / 2);
+      if ((way === 'up' || way === 'down') && plenty && steady && moved && each) put(p, 'crime', percent(a, b) / 20, { question: `Is crime going up in ${p.name}?`, word: wordFor(way, 'up', vs.length), say: `Police counted **${percent(a, b)}%** ${more(a, b)} violent crimes in 2025 than in 2022.`, line: `${num(a)} then, ${num(b)} now. In the whole country they fell ${percent(usFirst.value, usLast.value)}%.`, as_of: '2025', source: FBI }, way === 'up' && Math.max(...vs.slice(1).map((y, i) => y - vs[i])) > (b - a) / 2);
     }
     if (n) {
       const ys = [...n].filter(([y]) => y >= '2020').map(([, x]) => x), a = ys[0], b = ys.at(-1)!, way = wayOfPeople(ys), much = 100 * Math.abs(b / a - 1);
       /* Amherst and Mansfield "grew" by half in one year, when the students of their universities were counted there again.
          So the change has to come year by year. More than a quarter is often land that a city took in. */
       const steady = ys.slice(1).every((y, i) => Math.abs(y - ys[i]) <= Math.abs(b - a) * 0.4);
-      if (ys.length >= 6 && (way === 'up' || way === 'down') && steady && much >= 4 && much <= 25) put(p, 'people-over-time', much / 14, { question: `Is ${p.name} growing?`, word: wordFor(way, 'up'), say: `It has **${tenth(much)}%** ${more(a, b)} people than in 2020.`, line: `${num(a)} then, ${num(b)} now.`, as_of: 'July 2025', source: CENSUS });
+      if (ys.length >= 6 && (way === 'up' || way === 'down') && steady && much >= 4 && much <= 25) put(p, 'people-over-time', much / 14, { question: `Is ${p.name} growing?`, word: wordFor(way, 'up', ys.length), say: `It has **${tenth(much)}%** ${more(a, b)} people than in 2020.`, line: `${num(a)} then, ${num(b)} now.`, as_of: 'July 2025', source: CENSUS });
     }
   }
   /* A place's schools are its own, or the one district named after it that is the right size for it. */
@@ -66,7 +66,7 @@ function choices(): Choice[] {
     /* The counts are five years apart. Saco, Maine, lost 31% between two of them while the town grew, which looks more like
        a change in who is counted than like lost students. So no step may be larger than a quarter. */
     const steady = ys.slice(1).every((y, i) => Math.abs(y / ys[i] - 1) <= 0.25);
-    if ((way === 'up' || way === 'down') && steady && much >= 8 && much <= 40 && share > 0.07 && share < 0.28) put(p, 'students-over-time', much / 13, { question: `Are ${p.name}’s schools losing students?`, word: wordFor(way, 'down'), say: `They have **${tenth(100 * Math.abs(b / a - 1))}%** ${more(a, b)} students than in ${from}.`, line: `${num(a)} then, ${num(b)} now${p.id === 'dc' ? '' : ', in the district’s own schools'}.`, as_of: `fall of ${list.at(-1)![0].slice(0, 4)}`, source: SCHOOLS });
+    if ((way === 'up' || way === 'down') && steady && much >= 8 && much <= 40 && share > 0.07 && share < 0.28) put(p, 'students-over-time', much / 13, { question: `Are ${p.name}’s schools losing students?`, word: wordFor(way, 'down', ys.length), say: `They have **${tenth(100 * Math.abs(b / a - 1))}%** ${more(a, b)} students than in ${from}.`, line: `${num(a)} then, ${num(b)} now${p.id === 'dc' ? '' : ', in the district’s own schools'}.`, as_of: `fall of ${list.at(-1)![0].slice(0, 4)}`, source: SCHOOLS });
   }
   return (every = out.sort((a, b) => b.weight - a.weight));
 }

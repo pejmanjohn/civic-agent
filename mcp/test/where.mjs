@@ -15,7 +15,8 @@ let right = 0;
 const wrong = [];
 const asked = [];
 for (const [q, on, want] of lines) {
-  const a = await answerTo(env, { q, ...(on && { place: on }) }, async () => true);
+  const hint = on.startsWith("state:") ? { state: on.slice(6) } : on ? { place: on } : {};
+  const a = await answerTo(env, { q, ...hint }, async () => true);
   const got = a.place?.id ?? "-";
   const several = want.endsWith("+");
   const id = want.replace("+", "");
@@ -23,9 +24,9 @@ for (const [q, on, want] of lines) {
   const said = `${q}${on ? `  (on ${on})` : ""}  wants ${want}, got ${got}${offered.length ? ` or ${offered.slice(0, 4).join(", ")}` : ""}  [${a.kind}] ${a.question}`;
   // A county or a district that answers for its town is right, as long as it says so first.
   const near = a.instead && got.split("/")[0] === id.split("/")[0];
-  if (several ? got === id && offered.length : got === id || (near && got !== "-")) right++;
+  if (several ? got === "-" && offered.includes(id) : got === id || (near && got !== "-")) right++;
   else if (got === "-" && id !== "-") asked.push(said + (offered.includes(id) ? "" : "  (and not offered)"));
-  else if (several && got === id) wrong.push(said + "  (says nothing about the others)");
+  else if (several && got === id) wrong.push(said + "  (took it without asking)");
   else wrong.push(said);
 }
 for (const line of wrong) console.log("✖ " + line);

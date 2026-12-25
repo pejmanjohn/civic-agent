@@ -15,7 +15,7 @@ What to do with a file that has a row for each city, county, town or district of
 
 ## 1. Start
 
-Save the official file outside the project. `./civic new` makes the folder and prints what is known about the file. Answer the questions in `source.json` for somebody who lives there and has never read a budget: short, plain words, and no reasons why something happened. Open the page the file comes from. See what the numbers count and what they don't, and take the years before, too, when they are there in the same form. Two good years beat one, and beat ten doubtful ones.
+Save the official file outside the project. `./civic new` makes the folder and prints what is known about the file. Answer the questions in `source.json` for somebody who lives there and has never read a budget: short, plain words, and no reasons why something happened. Open the page the file comes from. See what the numbers count and what they don't, and take the years before, too, when they are there in the same form. Two good years beat one, and beat ten doubtful ones. When each year has its own file, `replay` in `proof.json` is a list with one block for each, and `./civic match` fills them all. With a sheet for each county, fill in one block, and `./civic match id/taxes rates.xlsx --sheet each` makes the others.
 
 ## 2. Match
 
@@ -23,7 +23,7 @@ Don't write a matcher. `./civic match` puts every place it is sure of into `proo
 
 ## 3. Copy
 
-Write `extract.py`. It downloads the file, reads `places` from the `proof.json` beside it, and writes `figures.csv`. It runs alone, with Python's standard library, no arguments, and nothing outside its folder.
+Write `extract.py`. It downloads the file, reads `places` from the `proof.json` beside it, and writes `figures.csv`. It runs alone, with Python's standard library, no arguments, and nothing outside its folder. A site that answers 429 wants fewer visits: let the script wait a minute, and ask once more.
 
 ```
 place,measure,category,period_type,period,value,status,through,doc
@@ -59,7 +59,7 @@ This is everything the checker does with it. You don't have to open our code.
 | `period_column`, `period_as` | Instead of `period`: the column that says it, and how ours is written. `"period_as": "FY{}"` turns 2025 into FY2025 |
 | `category_column`, `categories` | The column that says what each number is for. Without `categories`, its words are our category. With `{"E52": "Libraries"}`, each code gets our name, and other codes are skipped |
 | `where` | Keep only the rows where a column says exactly this: `{"Year": "2025"}` |
-| `adds` | `true` adds up the rows of one place, period and category. Without it, a second row for the same place stops the check |
+| `adds` | `true` adds up the rows of one place, period and category. Without it, a second row for the same place stops the check. **Two columns that make one number,** such as operating and debt: `"columns": {"rate/a": "Operating", "rate/b": "Debt"}, "categories": {"": ""}, "adds": true` |
 | `times` | What a printed number is multiplied by: `1000` for a table in thousands. 1 when it isn't there |
 | `sheet`, `header_row` | For a spreadsheet: its name, and the row with the columns' names, counted from 1. A text file can have `header_row`, too |
 | `file` | The name of the file inside a ZIP |

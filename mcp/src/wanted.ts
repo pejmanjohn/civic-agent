@@ -44,6 +44,10 @@ export type Item = {
   number?: string;
   totals?: string;
   like?: string;
+  /** More addresses that the job takes, such as the same file of the year before, with a space between them. */
+  also?: string;
+  /** The years that this record lacks for the question it belongs to. */
+  years?: number[];
   /** Changes when somebody makes that line better. */
   rev?: string;
   /** The result of this one is a better line in this file, and no folder. */
@@ -132,7 +136,8 @@ export function work(place: { kind: string; function: string }) {
 
 /** The same for one kind of place, to stand after its name: Marfa’s council votes, Lane County’s board votes. */
 export function calls(record: string, kind: string) {
-  if (record === "laws" && !hasCouncil({ kind })) return kind === "state" ? "legislators’ votes" : "board votes";
+  if (record === "laws" && !hasCouncil({ kind }))
+    return kind === "state" ? "legislators’ votes" : "board votes";
   if (record === "results" && kind === "school") return "graduation rates";
   if (record === "results" && (kind === "city" || kind === "town")) return "police results";
   if (record === "taxes") return "tax rates";
@@ -239,6 +244,9 @@ export const confirm = (place: Government, page: string): Item => ({
   score: place.population ?? 0,
   minutes: 3,
 });
+
+/** What a program can read by itself, so that one agent brings it in. */
+export const easy = new Set(["csv", "xlsx", "xls", "api"]);
 
 // One release has one set of files, and an isolate serves one release.
 const loaded = keeping<unknown>();

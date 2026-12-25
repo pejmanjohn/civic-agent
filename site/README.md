@@ -13,6 +13,8 @@ npm run check:answer   # the end of an answer on a phone: how we know, a number 
 npm run check:stories  # every slide of every story: words that fit, marks drawn to scale, blocks that carry over
 npm run check:council  # a council's first lines on every kind of day, and that every sentence its program wrote is understood
 npm run check:text     # every built page: broken links, unfilled figures, long dashes, bad data, one h1, under 150 KB
+npm run check:bills    # types two tax bills into three pages and stops when a number leaves the browser. Needs a build and Chrome.
+npm run check:receipts # who gets the property tax, in ten towns of every state: the box, the page and an agent have to say the same. Needs a build, no browser.
 npm run check:openings # what the page of every place says first, its title and its description: each kind of mistake somebody once read there
 npm run check:places   # opens 1,500 places at random and the hard cases, the way a visitor would. Needs npm run serve.
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.

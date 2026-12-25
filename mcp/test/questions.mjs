@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { connect } from "./client.mjs";
 const { call } = await connect();
 const questions = [
-  ["Is crime going up in Tacoma?", "wa/results-crime/crime_nibrs"],
+  ["Is crime going up in Tacoma?", "us/results-crime/police_violent"],
   [
     "How much more does the state spend per person than in 2014, after inflation?",
     "wa/spending-state-history/governmental_spending",
@@ -73,12 +73,12 @@ for (const [query, target] of questions) {
 assert.equal(errors, 0);
 
 const find = (query) => call("find_data", { query });
-for (const query of ["why", "how much does the city spend here", "Paradise Nevada mayor"]) {
+for (const query of ["why", "how much does the city spend here", "Nowhereville Nevada mayor"]) {
   const r = await find(query);
   assert.ok(r.clarify && !r.place && !r.next && !r.vendors && !r.figures, query);
 }
 for (const [query, place] of [
-  ["the Bronx population", "ny/new-york"],
+  ["the Bronx population", "ny/bronx-county"],
   ["Prince George's County, Maryland", "md/prince-georges-county"],
   ["Philadelphia PA police spending", "pa/philadelphia"],
   ["Los Angeles Unified School District CA budget deficit", "ca/schools/los-angeles"],

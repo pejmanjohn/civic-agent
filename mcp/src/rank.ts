@@ -389,7 +389,19 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
   };
 }
 
-async function nationalRank(db: D1Database, input: Input) {
+/** The latest period that this kind of place has. The states can be a year ahead of their counties. */
+const latestOf = (db: D1Database, { measure_id, period, period_type, category, kind, state }: Input) =>
+  db
+    .prepare(
+      `SELECT d.period,d.period_type FROM periods d WHERE d.period<>?2 AND (?3 IS NULL OR d.period_type=?3) AND EXISTS (
+        SELECT 1 FROM observations o JOIN places p ON p.pk=o.place WHERE o.measure=(SELECT pk FROM measures WHERE id=?1) AND o.period=d.pk
+          AND o.category=(SELECT pk FROM categories WHERE category=?4) AND p.kind=?5 AND (?6 IS NULL OR p.state=?6))
+      ORDER BY d.period DESC LIMIT 1`,
+    )
+    .bind(measure_id, period, period_type ?? null, category, kind, state ?? null)
+    .first<{ period: string; period_type: string }>();
+
+async function nationalRank(db: D1Database, input: Input, asked?: string) {
   const { measure_id, period, period_type, category, kind, order, limit, per, state, since, change } = input;
   if (per === "student" || input.inflation || input.keep_up || input.county || input.district_type)
     throw new UserError(
@@ -419,10 +431,18 @@ async function nationalRank(db: D1Database, input: Input) {
       : `${now}-${before}`;
   const students = `(SELECT o3.value FROM observations o3 WHERE o3.place=p.pk AND o3.measure=(SELECT pk FROM measures WHERE id='us/services-schools/students')
     AND o3.category=(SELECT pk FROM categories WHERE category='') AND o3.period=(SELECT pk FROM periods WHERE period='2025-26'))`;
+  // See `jumps` in engine/facts.py. The mark is on the year's total, and the whole file of that year is in doubt.
+  const unfit = measure_id.startsWith("us/spending-governments/")
+    ? `WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=(SELECT pk FROM measures WHERE id='us/spending-governments/spending')
+        AND n.category='' AND n.period${since ? " IN (d.period,?6)" : "=d.period"} AND n.kind='jumps') THEN 'jumps'`
+    : "";
   const select = `WITH points AS MATERIALIZED (
     SELECT p.id government_id,p.name,p.state,o.value,e.through,d.period_type,p.pk,o.measure,
       CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.period${since ? " IN (d.period,?6)" : "=d.period"}
-        AND n.category IN ('',c.category) AND n.kind='likely_error') THEN 'likely_error' ELSE e.status END status,
+        AND n.category IN ('',c.category) AND n.kind='likely_error') THEN 'likely_error'
+        WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.category=c.category AND n.kind='contradicts'
+        AND n.period${since ? " IN (d.period,?6)" : "=d.period"}) THEN 'contradicts'
+        ${unfit} ELSE e.status END status,
       ${people("coalesce(nullif(e.through,''),replace(d.period,'FY','')||'-12-31')")} population,
       ${since ? "(SELECT o2.value FROM observations o2 JOIN periods d2 ON d2.pk=o2.period WHERE o2.place=p.pk AND o2.measure=o.measure AND o2.category=o.category AND d2.period=?6 AND d2.period_type=d.period_type)" : "NULL"} base,
       ${since ? people("(replace(?6,'FY','')||'-12-31')") : "NULL"} base_population
@@ -489,11 +509,27 @@ async function nationalRank(db: D1Database, input: Input) {
     warnings.push(
       `The ranking leaves out ${excluded.likely_error} figures that are probably wrong. Their source notes say why.`,
     );
+  if (excluded.contradicts)
+    warnings.push(
+      `The ranking leaves out ${excluded.contradicts} figures that don't fit another official number for the same place. Their source notes say how.`,
+    );
+  if (excluded.jumps)
+    warnings.push(
+      `The ranking leaves out ${excluded.jumps} ${excluded.jumps === 1 ? "place" : "places"} whose file for that year doesn't fit the one before it.`,
+    );
   const missed = untestedAll(measure_id);
   if (missed) warnings.push(missed);
   if (new Set(included.flatMap((r) => [r.first, r.last])).size > 1)
     warnings.push("Reporting years end on different dates.");
-  if (!included.length) warnings.push("No eligible figures for this period, category and kind of place.");
+  if (!included.length) {
+    const latest = asked ? undefined : await latestOf(db, input);
+    if (latest && latest.period !== since) return nationalRank(db, { ...input, ...latest } as Input, period);
+    warnings.push("No eligible figures for this period, category and kind of place.");
+  }
+  if (asked)
+    warnings.unshift(
+      `No ${kind} here has a figure for ${asked}. This ranks ${period}, the latest that they have. Say so.`,
+    );
   const { pk, ...details } = source;
   return {
     measure_id,

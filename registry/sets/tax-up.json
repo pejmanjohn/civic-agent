@@ -1,0 +1,16 @@
+{
+  "id": "tax-up",
+  "title": "Why is my property tax going up?",
+  "asks": "Why is property tax going up in {place}: is it the schools, the county or the city?",
+  "opens": "Did it go up more here than in places like mine?",
+  "each": "state",
+  "periods": 2,
+  "pieces": [
+    "il/taxes", "in/taxes", "nj/taxes", "ny/taxes", "wa/taxes-property", "tx/taxes",
+    "fl/taxes", "ga/taxes", "nc/taxes", "mi/taxes-who-gets-it", "va/taxes", "tn/taxes",
+    "ma/taxes", "mo/taxes", "md/taxes"
+  ],
+  "settled": {
+    "ca/taxes-rules": "The state’s law answers it. The basic rate stays at 1%, and a home’s taxed value goes up 2% a year at most until it has a new owner."
+  }
+}

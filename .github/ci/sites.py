@@ -11,6 +11,7 @@ from pathlib import Path
 
 import branch
 import ledger
+import links
 from engine import download, online, registry
 from ledger import stamp, when
 from published import named
@@ -32,7 +33,7 @@ def fine(website):
 
 def take(found, held, at):
     """Lay the lines of one file over what we know. True when it said something new. A line that can't be right is left out, so one odd page never hides the others."""
-    if type(found) is not dict or set(found) != {"at", "websites"} or type(found["websites"]) is not list or len(found["websites"]) > MOST:
+    if type(found) is not dict or set(found) - {"pages"} != {"at", "websites"} or type(found["websites"]) is not list or len(found["websites"]) > MOST:
         raise ValueError("The file with the websites has another shape.")
     new = False
     for one in found["websites"]:
@@ -64,7 +65,8 @@ def collect(state, book, at, opened):
             for item in api(f"actions/runs/{run['id']}/artifacts?name=addresses")["artifacts"][:1]:
                 try:
                     if not item["expired"] and item["size_in_bytes"] < 200_000:
-                        new |= take(opened(item["id"], "addresses.json"), mine["held"], when(run["created_at"]))              # When it was opened, and not when we came by.
+                        found, then = opened(item["id"], "addresses.json"), when(run["created_at"])              # When it was opened, and not when we came by.
+                        new |= take(found, mine["held"], then) | links.looked(state, found.get("pages"), set(ledger.held(book)), then)
                 except (ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
                     print(f"A file with websites was left out: {type(error).__name__}.")
             mine["runs"] = [*mine["runs"], run["id"]][-100:]

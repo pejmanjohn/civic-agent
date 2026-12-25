@@ -13,3 +13,24 @@ A good national file comes from the body that collects it by law, covers most of
 7. **Check it.** Run `./civic check --online us/<name>`, then `./civic build --release`, then `./civic show` for a city, a county, a school district and a tribe. Read the sentences aloud. `engine/facts.py` writes them.
 
 To try the download as a newcomer will, point `CIVIC_CACHE` at an empty folder and build.
+
+## When two official numbers don't fit together
+
+[registry/pairs.json](../registry/pairs.json) lists pairs of measures that have to fit together, such as what a place spent on police and what it paid its police. `engine/contradict.py` tests every place against each row when the database is made, and `./civic check` tests a contributor's numbers against the same rows. To add a pair, add a row. No page or answer needs a rule of its own.
+
+| Row | The test | When it fails |
+| --- | --- | --- |
+| `spending-and-pay`, `purpose-and-pay` | Spending is at least ten times the March payroll, for the whole and for each purpose. That is 85% of a year at that rate, from $5,000 a month up. | Both are marked |
+| `interest-above-debt` | Interest is at most a fifth of the debt, from $10,000 up. | Both are marked |
+| `interest-below-debt` | Interest is at least 0.2% of a debt of $1 million or more. A debt that is new since the count before may have less, up to three years of income. | Both are marked |
+| `registered-above-residents` | No more registered voters than residents. | Only the voter list is marked |
+| `residents-and-survey` | The yearly estimate is 0.8 to 1.25 times the five-year survey, or inside the survey's own margin, for places of 1,000 or more. | Both get a note |
+
+- **A mark** is a note of the kind `contradicts`. A marked number opens no page. It is never divided by residents, compared, ranked, or counted in the middle of places of similar size, and leaving it out never changes which group a place stands beside. Somebody who asks for it gets it, with the sentence of the row.
+- **A note** of the kind `context` only stands beside the number.
+- The sentence never says which of the two is wrong, because nobody knows. For Louisville's police in 2024 the city's audit shows more than the count of spending. For Colfax, Washington in 2022 the city's own accounts show much less pay than the count of jobs. Where both can be true, as with a voter list, the sentence says so and names the official source that explains it.
+- `because` says why the line is where it is, for whoever changes it.
+
+Before you add a row, look at five places that fail it. Two pairs looked wrong and weren't. A state's file and the Census Bureau's total for a city differ because one leaves out schools, water or power, or is of another year. A school district's debt differs because one table leaves short-term notes out.
+
+A new reader of a marked measure has to follow the mark. `test_two_counts_that_contradict_each_other_lead_nowhere` checks the pages.

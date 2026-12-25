@@ -40,7 +40,9 @@ async function open({ from, link }) {
   const a = await json.json();
   kinds[a.kind] = (kinds[a.kind] ?? 0) + 1;
   // A number that is only counted for the county is the county's answer, and it says so first.
-  if (a.link !== link && !a.instead) say(`calls itself ${a.link}`);
+  // A city's question about its schools is its district's, and the heading has the district's name.
+  if (a.link !== link && !a.instead && !(a.link.includes("/schools/") && a.question.includes(a.place.name)))
+    say(`calls itself ${a.link}`);
   for (const next of [...a.more, ...(a.choose ?? []), a.near ?? {}]) add(link, next.link);
   const began = performance.now();
   const [page, picture] = await Promise.all([get(link), get("/card" + link + ".png")]);

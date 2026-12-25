@@ -22,6 +22,12 @@ const words = z.string().max(400);
 const count = z.number().nonnegative().catch(0);
 const at = z.number().nullish().catch(null);
 const id = z.string().regex(/^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){1,3}$/);
+/** The GitHub name of somebody who let it be shown. */
+const by = z
+  .string()
+  .regex(/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/)
+  .nullish()
+  .catch(null);
 const some = <T extends z.ZodType>(item: T) =>
   z
     .array(z.unknown())
@@ -55,6 +61,7 @@ const shape = z.object({
       lat: at,
       lon: at,
       pull: z.number().int().positive(),
+      by,
       /** The line of registry/wanted it came from, when its folder has another name. */
       wanted: id.optional().catch(undefined),
     }),
@@ -76,6 +83,12 @@ const shape = z.object({
       at: words,
     }),
   ),
+  /** Pages that people pointed to with the form on GitHub. `needs` is on one that waits, because we don't know whose website it is on. Never the address, because a stranger typed it. */
+  links: some(z.object({ place: z.string().max(120), record: z.string().regex(/^[a-z]{2,20}$/), since: words, by, needs: z.literal("website").optional() })),
+  /** Pages on a strange website that the front page of the town's own links to, by their fingerprint. Then /send takes them. */
+  pages_proven: some(z.string().regex(/^[0-9a-f]{16}$/)),
+  /** Places whose address in our own list leads nowhere by now, or to a stranger. The list itself is corrected weeks later. */
+  websites_lost: some(z.string().max(120)),
   /** Places whose website the owner holds back, whoever said that it is theirs. */
   websites_held: some(z.string().max(120)),
 });
@@ -92,6 +105,9 @@ const nothing: Written = {
   new: [],
   fixed: [],
   websites: [],
+  links: [],
+  pages_proven: [],
+  websites_lost: [],
   websites_held: [],
   rows: [],
   readers_wanted: 0,
@@ -113,8 +129,10 @@ async function fromWorkflow(env: Databases): Promise<Written> {
       });
       if (response.ok) {
         const said = shape.parse(await response.json());
-        // People who asked for credit are named in the file, and never in our database.
-        const copy = { ...said, new: said.new.map((n) => ({ ...n, by: null })) };
+        // People who asked for credit are named in the file, and never in our database. And what spoke for a page yesterday can be taken back by now,
+        // so when GitHub is silent no page is proven.
+        const nameless = <T,>(list: T[]) => list.map((n) => ({ ...n, by: null }));
+        const copy = { ...said, now: nameless(said.now), new: nameless(said.new), links: nameless(said.links), pages_proven: [] };
         await env.LIVE.prepare(
           "INSERT INTO kept VALUES('live',?1,?2) ON CONFLICT(name) DO UPDATE SET json=?1,at=?2 WHERE kept.at<?2",
         )
@@ -272,7 +290,11 @@ export async function liveJson(env: Databases, ctx: ExecutionContext, place: str
   if (!/^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/.test(place))
     return Response.json(everybody, { headers: { "Cache-Control": "public, max-age=60", "Access-Control-Allow-Origin": "*" } });
   return Response.json(
-    { ...everybody, given: await given(env, ctx, place).catch(() => []) },
+    {
+      ...everybody,
+      given: await given(env, ctx, place).catch(() => []),
+      ...((await file(env, ctx)).websites_lost.includes(place) && { website_lost: true }),
+    },
     { headers: { "Cache-Control": "public, max-age=15", "Access-Control-Allow-Origin": "*" } },
   );
 }

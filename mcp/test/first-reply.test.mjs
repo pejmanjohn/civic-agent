@@ -70,7 +70,10 @@ test("a question about water gets water, even when it asks about rules", async (
   );
 });
 test("a kind of crime has its own number, and New York City answers for Brooklyn", async () => {
-  assert.match((await ask("How many murders were there in Grangeville, Idaho?")).summary, /^2 murders reported in 2024\./);
+  assert.match(
+    (await ask("How many murders were there in Grangeville, Idaho?")).summary,
+    /^2 murders reported in 2024\./,
+  );
   assert.match(
     (await ask("How much does Brooklyn spend on police?")).summary,
     /^New York City runs this for Kings County \(Brooklyn\)\. The number is for the whole city\. \$/,
@@ -88,22 +91,63 @@ test("crimes aren't divided by people whom the police don't serve", async () => 
   const terrebonne = (await ask("How much violent crime is there in Terrebonne, Louisiana?")).summary;
   assert.match(terrebonne, /^200 violent crimes reported in 2025\./);
   assert.match(terrebonne, /This is the Houma police department\./);
-  assert.match((await ask("Is crime going up in Terrebonne, Louisiana?")).summary, /This is the Houma police department\./);
+  assert.match(
+    (await ask("Is crime going up in Terrebonne, Louisiana?")).summary,
+    /This is the Houma police department\./,
+  );
   for (const government_id of ["tx/anna", "la/terrebonne"])
-    await call("get_figures", { ...count, government_id, per: "resident" }, /Its police serve a different area/);
+    await call(
+      "get_figures",
+      { ...count, government_id, per: "resident" },
+      /Its police serve a different area/,
+    );
   assert.match(
     (await ask("is there more violent crime in Terrebonne, Louisiana or Anna, Texas")).summary,
     /The police of Terrebonne serve a different area/,
   );
 });
+test("two counts that contradict each other are told as that, and never compared", async () => {
+  const police = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
+  const told = (await ask("How much does Louisville, Kentucky spend on police?")).summary;
+  assert.match(told, /^The Census Bureau’s count of spending says \$[\d.]+ (?:million|billion) on police/);
+  assert.match(told, /Its count of jobs doesn’t fit this: \$.+ of pay for police in March 2022/);
+  assert.match(told, /we don’t know which\./);
+  assert.doesNotMatch(told, /for each resident/);
+  assert.match((await ask("police spending in Lexington, Kentucky")).summary, /for each resident/);
+  const pair = await ask("does Louisville, Kentucky spend more on police than Lexington, Kentucky");
+  assert.match(JSON.stringify(pair), /two counts contradict each other here/);
+  const beside = await ask("How does police spending in Louisville, Kentucky compare?");
+  assert.doesNotMatch(beside.summary, /than (?:most|in)/);
+  const raw = await call("get_figures", { ...police, government_id: "ky/louisville" });
+  assert.match(JSON.stringify(raw.source_notes), /doesn't fit this/);
+  const top = await call("rank", { ...police, kind: "city", state: "ky", per: "resident" });
+  assert.equal(top.excluded.contradicts, 1);
+  assert.doesNotMatch(JSON.stringify(top.rows), /ky\/louisville"/);
+  // The engine decides if a number in doubt could be one of the largest parts. The answer only looks if it named one.
+  const most = (city) => ask(`What does ${city}, Kentucky spend the most on?`);
+  assert.match((await most("Louisville")).summary, /of its money/);
+  assert.match((await most("Owensboro")).summary, /^These records can’t say\. Two counts contradict each other on interest on debt/);
+});
 test("a city answers for the county it runs, and says whose number it is", async () => {
   for (const [query, id, says] of [
-    ["How many people live in Marion County, Indiana?", "in/indianapolis", /Indianapolis runs Marion County\. This is the number for Indianapolis\./],
+    [
+      "How many people live in Marion County, Indiana?",
+      "in/indianapolis",
+      /Indianapolis runs Marion County\. This is the number for Indianapolis\./,
+    ],
     ["population of Lafayette Parish, Louisiana", "la/lafayette", /Lafayette runs Lafayette Parish\./],
     ["Houma, Louisiana population", "la/terrebonne", /runs Houma too, so this is for all of the parish\./],
-    ["How many people live in South New Castle, Pennsylvania?", "pa/shenango-township-lawrence-county", /became part of Shenango Township/],
+    [
+      "How many people live in South New Castle, Pennsylvania?",
+      "pa/shenango-township-lawrence-county",
+      /became part of Shenango Township/,
+    ],
     ["How many people live in Terrebonne Parish, Louisiana?", "la/terrebonne", /^[\d,]+ in July 2025\./],
-    ["How many people live in Minnetonka Beach, Minnesota?", "mn/village-of-minnetonka-beach", /^[\d,]+ in July 2025\./],
+    [
+      "How many people live in Minnetonka Beach, Minnesota?",
+      "mn/village-of-minnetonka-beach",
+      /^[\d,]+ in July 2025\./,
+    ],
     ["How many people live in Brookhaven, New York?", "ny/brookhaven-town", /^[\d,]+ in July 2025\./],
     ["How many people live in Overland Park, Kansas?", "ks/overland-park", /^[\d,]+ in July 2025\./],
     ["police spending in College Park, Maryland", "md/college-park", /for each resident/],
@@ -122,7 +166,11 @@ test("money isn't divided by people who came with new borders", async () => {
   assert.match((await ask("police spending in Bend, Oregon")).summary, /for each resident/);
 });
 test("a year that isn't here comes with the years that are", async () => {
-  const police = { government_id: "or/bend", measure_id: "us/spending-governments/spending", category: "Police" };
+  const police = {
+    government_id: "or/bend",
+    measure_id: "us/spending-governments/spending",
+    category: "Police",
+  };
   const text = await call("get_figures", { ...police, period: "FY2019" }, /We don't have FY2019 here/);
   assert.match(text, /We have FY2017 and FY2022\./);
 });
@@ -203,7 +251,7 @@ test("nobody's member of Congress, mayor or vote is guessed", async () => {
   assert.match(vote.summary, /^We don’t have the votes on bills in the legislature of New Mexico\./);
   assert.equal(vote.place.id, "nm");
   const council = await ask("how did the milwaukee common council vote on the city sales tax");
-  assert.match(council.summary, /^We don’t have council votes and local laws in Milwaukee, Wisconsin\./);
+  assert.match(council.summary, /^We don’t have council votes in Milwaukee, Wisconsin\./);
 });
 test("the place somebody means comes first, and two that fit are both offered", async () => {
   const first = async (query) => (await ask(query)).place?.id;
@@ -250,7 +298,7 @@ test("a city's schools are found under whatever name they have", async () => {
   );
   assert.match(
     (await ask("Phoenix schools spending per student")).summary,
-    /which school district you mean in Phoenix/,
+    /^More than one school district teaches in Phoenix: Phoenix Union High School District, .* Which one do you mean\?/,
   );
   const list = await ask("which North Carolina school districts have the most students per teacher");
   assert.match(list.summary, /Among 2 North Carolina school districts/);
@@ -277,6 +325,30 @@ test("a number that is probably a mistake is set beside nobody", async () => {
 test("registered voters are the ones who signed up, not the ones who voted", async () => {
   const { summary } = await ask("how many registered voters are there in Orange County California");
   assert.match(summary, /^2,190,802 in November 2024\. 1,902,064 of them were listed as active\./);
+});
+test("more registered than residents is told with what a voter list is", async () => {
+  const { summary } = await ask("how many registered voters are there in Brunswick, Maine");
+  assert.match(summary, /^23,376 in November 2024\. 18,807 of them were listed as active\./);
+  assert.match(summary, /The whole list is more than the 22,631 people who lived here in July 2024/);
+  assert.match(summary, /A voter list isn’t a count of residents\..*U\.S\. Election Assistance Commission/);
+  assert.doesNotMatch(summary, /contradict|fraud|Source:/);
+  assert.doesNotMatch((await ask("registered voters in Topsham, Maine")).summary, /voter list/);
+  const count = { measure_id: "us/elections-run/registered", period: "2024" };
+  const raw = await call("get_figures", { ...count, government_id: "me/brunswick-town" });
+  assert.match(JSON.stringify(raw.source_notes), /2024_EAVS_Report_508\.pdf/);
+  // Per resident, a list like this one would lead every ranking, and it says nothing about who votes.
+  const top = await call("rank", { ...count, kind: "town", state: "me", per: "resident" });
+  assert.equal(top.excluded.contradicts, 1);
+});
+test("a debt that its own interest doesn't fit is told as that, and never compared", async () => {
+  const { summary } = await ask("How much does Owensboro, Kentucky owe?");
+  assert.match(summary, /^The Census Bureau’s count says \$2(?:\.0)? million at the end of June 2022\./);
+  assert.match(summary, /The interest paid that year doesn’t fit this: \$3(?:\.0)? million, which is 1\.5 times the debt\./);
+  assert.match(summary, /We don’t know which\./);
+  assert.doesNotMatch(summary, /for each resident|of its income/);
+  assert.match((await ask("How much does Bowling Green, Kentucky owe?")).summary, /for each resident/);
+  const beside = await call("compare", { place: "ky/owensboro", question: "debt" });
+  assert.match(JSON.stringify(beside), /interest it paid doesn’t fit the count of its debt/);
 });
 test("a wrong key gets the closest ones, and a definition is said once", async () => {
   await call(
@@ -357,4 +429,30 @@ test("a list in find_data asks the same limit, once for each question", async ()
     if (over) assert.ok(replies.some((r) => !("ranking" in r)));
   }
   assert.ok(over);
+});
+test("the first reply holds what belongs to the question, and nothing else that the place has", async () => {
+  const r = await ask("How much does Bend, Oregon spend on police?");
+  assert.equal(Object.keys(r)[0], "summary");
+  assert.equal(Object.keys(r).at(-1), "next");
+  for (const key of [
+    "facts",
+    "squares",
+    "about",
+    "leads",
+    "official_links",
+    "national_records",
+    "filed_through",
+  ])
+    assert.ok(!(key in r), key);
+  // The unit and what it is counted for, the period and the day it ends, the agency, one link and the exact key.
+  assert.deepEqual(
+    [r.meaning.unit, r.meaning.per, r.place.name, r.place.state_name],
+    ["usd", "resident", "Bend", "Oregon"],
+  );
+  assert.ok(r.national[0].through && r.national[0].status && r.source.name && r.place.population);
+  assert.match(r.answer_page, /\/or\/bend\/ask\/police$/);
+  assert.equal(r.next.arguments.measure_id, r.meaning.measure_id);
+  assert.ok(JSON.stringify(r).length < 2400, String(JSON.stringify(r).length));
+  // Everything else is one call away.
+  assert.ok((await call("place", { place: "or/bend" })).squares);
 });

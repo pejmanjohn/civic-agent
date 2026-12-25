@@ -38,6 +38,8 @@ export const called = (name: string) => name.replace(TOWN, '');
 const NUMBER = /(?<![\w.,$-])(?:\d+ to \d+(?! (?:years|days|months))|-?\$\d[\d,.]*\d(?: (?:thousand|million|billion|trillion))?|-?\$\d(?: (?:thousand|million|billion|trillion))?|\d[\d,.]*%|(?!(?:19|20)\d\d\b)\d[\d,.]*\d(?: (?:thousand|million|billion|trillion))?|\d(?=\s))/;
 export const blue = (answer: string) => (answer.includes('**') ? answer : answer.replace(NUMBER, '**$&**'));
 
+/** A title that was cut inside a quote, without the mark that nothing closes. */
+export const closed = (title: string) => (title.split('"').length % 2 ? title : title.replace('"', ''));
 /** A text as its sentences. The full stop in St. Paul, Mt. Vernon, U.S. or No. 5 ends none of them. */
 export const sentences = (text: string) => text.trim().split(/(?<=(?<!\b(?:[A-Z]|St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs)\.)(?<=[.!?]))\s+(?=["“(]?[A-Z0-9*$])/);
 /** A text that can stand in front of another sentence. */

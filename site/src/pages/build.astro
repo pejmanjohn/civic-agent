@@ -1,5 +1,6 @@
 ---
-/* The box with the two lines to paste, and what an agent does with them. It goes from night to day as you read. The steps are the ones in skills/add-a-place. */
+/* The box with the line to paste, what an agent does after a yes, and three other ways to help. What only somebody who does the
+   work wants to know is behind two closed lines. */
 import { correctionUrl, site } from '../../site.config.ts';
 import Fold from '../components/Fold.astro';
 import Masthead from '../components/Masthead.astro';
@@ -11,66 +12,69 @@ import { best } from '../country/wanted.ts';
 import { num } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
+/* The five steps of skills/add-a-place, one sentence or two each. /how shows them happening, with the real times. */
 const steps = [
-  { at: 1, size: 16, question: 'What happens first?', answer: 'Your agent asks what is needed.', text: 'For your town, it gets a record your town is missing. With no town in mind, it gets whatever is needed most. The record is held for your agent for 90 minutes, so two of them don’t do the same work.', side: ['<b>It checks who does the job.</b> Roads, water, schools and jails often belong to somebody other than you’d think.', '<b>It checks the state first.</b> Some states publish one file that covers all their cities. Adding that file lights every one of them.'] },
-  { at: 2, size: 42, question: 'Where does it look?', answer: 'In the official document.', text: 'It finds where the record is published, copies what is in it into a folder on your computer, and writes down the page every number is printed on.', side: ['It has to be official: published by the office that made it, or by the body that collects it by law.', 'When a page can only be found, not read, it adds the link. The next agent starts from there.', '<b>Nothing leaves your computer</b> until you say yes.'] },
-  { at: 3, size: 74, question: 'How do we know the numbers are right?', answer: 'A machine finds each one.', text: 'Our computers open the official document and look for every number on the page your agent named. If something doesn’t match, they say what is wrong in plain words, and your agent fixes it.', side: ['The parts have to add up to a total printed in the same document.', 'No private person is named.', 'What is missing is written down. Nothing is estimated.', 'A published number can’t change without a dated correction.'] },
-  { at: 5, size: 104, question: 'Who checks it?', answer: 'A machine first. Then a second agent.', text: again(), side: ['Nobody can choose who reads their record.', 'Your agent may be asked to read one too.'] },
-  { at: 6, size: 128, question: 'Then what?', answer: 'Your town is lit up.', text: 'With the next publish it is on the map, on your town’s page and in the answers for AI agents, and anybody can ask about it.', side: ['<b>Its page</b> goes from night to day.', '<b>Your GitHub name</b> goes on the record, unless you’d rather not.', '<b>When a new year comes out,</b> an agent brings the record up to date.'] },
+  { answer: 'It picks a missing record.', text: 'For the next 90 minutes no other agent is given the same one.' },
+  { answer: 'It copies the official document.', text: 'The numbers go into a folder on your computer, each with the page it is printed on.' },
+  { answer: 'You see it first.', text: 'The record stays on your computer until you say yes again. Then it is posted on GitHub, under your name there.' },
+  { answer: 'It is checked.', text: `Our computers find each number on its page. ${again()}` },
+  { answer: 'Your town is lit up.', text: 'With the next publish it is on the map and on your town’s page, and anybody can ask about it.' },
+];
+const rules = [
+  '<b>It has to be official:</b> published by the office that made it, or by the body that collects it by law.', '<b>It checks who does the job.</b> Roads, water, schools and jails often belong to somebody other than you’d think.',
+  '<b>It checks the state first.</b> Some states publish one file that covers all their cities. Adding that file lights every one of them.', '<b>The parts have to add up</b> to a total printed in the same document.',
+  '<b>What is missing is written down.</b> Nothing is estimated.', '<b>No private person is named.</b>', '<b>Nobody can choose who reads their record.</b> Your agent may be asked to read one too.', '<b>A published number can’t change</b> without a dated correction.',
 ];
 const needed = best();
 ---
 <Page bare path="/build" title="Light up your town" description="Paste one line into an AI agent. It shows you what your town is missing here, and posts nothing. If you say yes, it adds it from the official document." fix={false} image="/share/build.png" imageAlt="civic.sh. Light up your town.">
-  <div class="night"><Masthead path="/build" />
-    <main id="main" tabindex="-1"><div class="wrap lead">
+  <div class="night"><Masthead path="/build" /></div>
+  <main id="main" tabindex="-1">
+  <div class="night"><div class="wrap lead">
       <QA as="h1" size="big" question="Light up your town." answer="Paste one line into an AI agent." />
-      <p class="dek">You need an AI agent, such as Claude Code or Codex. A look needs no account and changes nothing. If you then say yes, it adds what is missing, and that needs a computer and a free account on GitHub, where the work is kept.</p>
+      <p class="dek">A look needs no account. If you then say yes, your agent adds what is missing. That needs a computer and a free account on GitHub.</p>
       <div class="one-line">
         <div class="combo find big-find"><label class="sr" for="your-place">Your city, town, county or school district</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Type your place to put it in the line</span></div>
         <Prompt />
       </div>
       <p class="dek on-phone">No computer near? <a href="/send">Send a link</a> to a page where your town keeps a record, and an agent picks it up from there.</p>
-    </div></main>
-  </div>
+    </div></div>
 
-  {steps.map((s) => <section class={`dawn s${s.at}`}><div class="wrap step-in">
-    <div class="orb" aria-hidden="true"><i style={`width:${s.size}px;height:${s.size}px`} /></div>
-    <div><h2 class="qa l longer"><span class="q">{s.question}</span> <span class="a">{s.answer}</span></h2><p class="dek">{s.text}</p></div>
-    <div><ul class="rows">{s.side.map((t) => <li set:html={t} />)}</ul></div>
-  </div></section>)}
-
-  <section class="field" aria-labelledby="ways"><div class="wrap">
-    <h2 class="sr" id="ways">Other ways to help</h2>
-    <div class="three-up">
-      <article><h3 class="qa m"><span class="q">I don’t have an agent.</span> <span class="a">Send us a link.</span></h3><p class="dek">Know where your town posts its budget or its minutes? That alone helps. An agent picks it up from there.</p><p class="links"><a class="btn" href="/send">Send a link</a></p></article>
-      <article><h3 class="qa m"><span class="q">I saw a wrong number.</span> <span class="a">Tell us, or fix it.</span></h3><p class="dek">Every page has a link for it near the bottom. A fix gets a date and a reason, and both stay on the page.</p><p class="links"><a class="btn" href={correctionUrl('/build')}>Suggest a correction</a></p></article>
-      <article><h3 class="qa m"><span class="q">I write code.</span> <span class="a">One folder is one contribution.</span></h3><p class="dek">The folder is the address. Nobody else edits yours, and every list, count and map is worked out from what is there.</p>
-        <pre class="tree" tabindex="0">places/id/boise/budget/
-  source.json   who and where
-  figures.csv   the numbers
-  proof.json    where each one is printed
-
-./civic check id/boise/budget</pre><p class="links"><a class="more" href={site.repo}>Open the code</a><a class="more" href={`${site.repo}/blob/main/docs/format.md`}>The file format</a></p></article>
-    </div>
+  <section class="night after" aria-labelledby="after-h"><div class="wrap">
+    <QA id="after-h" size="l" question="And if you say yes?" answer="Your agent adds a record." />
+    <ol class="five">{steps.map((s) => <li><i aria-hidden="true" /><div><b>{s.answer}</b><p>{s.text}</p></div></li>)}</ol>
+    <p class="links"><a class="more" href="/how">See it happen: follow Boise’s budget</a></p>
   </div></section>
 
-  {needed.length > 0 && <section class="wrap cut split" id="jobs" aria-labelledby="jobs-h">
-    <div><QA id="jobs-h" size="l" question="What is needed most?" answer="Files that light a whole state." /><p class="dek">Each of these is one official file. Copy its line, and your agent starts there.</p></div>
-    <ul class="jobs">{needed.map((j) => <li><b>{j.name}: {j.title.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</b><span>Would light {num(j.lights)} places.</span><button class="plain" type="button" data-copy={j.line} aria-label={`Copy the line for ${j.name}: ${j.title}`}><span data-words>Copy the line</span></button></li>)}</ul>
-  </section>}
-  <div class="wrap folds"><Fold id="kinds" title="The twelve kinds of document" held="Each answers a question about a place">
+  <section class="wrap ways" aria-labelledby="ways"><h2 class="qa m" id="ways"><span class="a">Other ways to help</span></h2>
+    <ul class="rows">
+      <li class="off-phone"><b>Know where your town posts its budget or its minutes?</b> <a href="/send">Send us a link</a>. An agent picks it up from there.</li>
+      <li><b>Saw a wrong number?</b> <a href={correctionUrl('/build')}>Suggest a correction</a>. A fix gets a date and a reason, and both stay on the page.</li>
+      <li><b>Write code?</b> One folder is one contribution. <a href={site.repo}>Open the code</a> or <a href={`${site.repo}/blob/main/docs/format.md`}>read the file format</a>.</li>
+    </ul>
+  </section>
+  <div class="wrap folds">
+  <Fold id="rules" title="The rules an agent keeps" held="What may go in, and what may not"><ul class="rows">{rules.map((r) => <li set:html={r} />)}</ul></Fold>
+  <Fold id="kinds" title="What can be added" held={`Twelve kinds of document${needed.length ? `, and the ${needed.length} files that would light the most places` : ''}`}>
     {rows.map((r) => <section class="kinds"><h3>{r.question}</h3><ul class="rows">{r.records.map((id) => { const k = record(id); return <li><a href={`/records/${id}`}>{k.name}</a> <span>{k.line}</span></li>; })}</ul></section>)}
+    {needed.length > 0 && <section class="kinds" id="jobs"><div><h3>What is needed most?</h3><p>Each of these is one official file. Copy its line, and your agent starts there.</p></div><ul class="jobs">{needed.map((j) => <li><b>{j.name}: {j.title.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</b><span>Would light {num(j.lights)} places.</span><button class="plain" type="button" data-copy={j.line} aria-label={`Copy the line for ${j.name}: ${j.title}`}><span data-words>Copy the line</span></button></li>)}</ul></section>}
   </Fold></div>
+  </main>
 </Page>
 <script>import '../scripts/find-place.ts';</script>
 <style>
   .lead { padding-block: 40px 56px; }  .lead .dek { margin-top: 16px; }
   .one-line { display: grid; gap: 14px; max-width: 860px; margin-top: 30px; } .on-phone { display: none; }
-  @media (max-width: 860px) { .on-phone { display: block; } }
+  @media (max-width: 860px) { .on-phone { display: block; } .off-phone { display: none; } .lead .dek { font-size: 17px; } }
   .big-find { max-width: 860px; } .big-find input { height: 54px; font-size: 18px; } .big-find .hint { font-size: 17px; }
   .jobs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 24px; padding-block: 14px; border-top: 1px solid var(--line); align-items: baseline; } .jobs span { grid-column: 1; color: var(--ink-2); } .jobs button { grid-column: 2; grid-row: 1 / span 2; } .jobs button span { color: inherit; } .jobs li:first-child { border-top: 5px solid var(--ink); }
-  .cut .dek { margin-top: 14px; }
-  .folds { padding-block: 0 var(--gap); } .kinds { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px var(--col); } .kinds + .kinds { margin-top: 28px; } .kinds h3 { font-size: 18px; line-height: 1.35; } .kinds .rows { border-bottom: 0; } .kinds .rows > :first-child { border-top: 0; padding-top: 0; } .kinds a { font-weight: 700; }
+  /* The lamp comes on: an empty ring at first, and full when the town is lit. */
+  .after { padding-block: clamp(34px, 4.4vw, 64px); } .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px clamp(20px, 2.4vw, 40px); margin-top: 26px; padding: 0; list-style: none; } .five i { display: block; width: var(--d); height: var(--d); margin-top: calc(84px - var(--d)); border-radius: 50%; background: var(--lamp); opacity: var(--o, 1); }
+  .five li:nth-child(1) { --d: 16px; } .five li:nth-child(1) i { background: none; border: 2px solid var(--lamp); } .five li:nth-child(2) { --d: 28px; --o: .45; } .five li:nth-child(3) { --d: 42px; --o: .65; } .five li:nth-child(4) { --d: 60px; --o: .82; } .five li:nth-child(5) { --d: 84px; }
+  .five b { display: block; margin-top: 16px; font: 820 21px/1.15 var(--head); letter-spacing: -.02em; text-wrap: balance; } .five p { margin-top: 7px; font-size: 16px; line-height: 1.45; } .after .links { margin-top: 26px; }
+  @media (max-width: 960px) { .five { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 20px; } .five li { --k: calc(var(--d) * .5); display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 14px; } .five i { width: var(--k); height: var(--k); margin: 2px auto 0; } .five b { margin-top: 0; } .five p { margin-top: 4px; } }
+  .ways { padding-block: clamp(34px, 4.4vw, 64px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 14px var(--col); } @media (max-width: 760px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+  .folds { padding-block: 0 var(--gap); } .kinds { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px var(--col); } .kinds + .kinds { margin-top: 28px; } .kinds h3 { font-size: 18px; line-height: 1.35; } .kinds h3 + p { margin-top: 6px; } .kinds .rows { border-bottom: 0; } .kinds .rows > :first-child { border-top: 0; padding-top: 0; } .kinds a { font-weight: 700; }
   @media (max-width: 760px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) { .jobs li { grid-template-columns: minmax(0, 1fr); } .jobs button { grid-column: 1; grid-row: auto; justify-self: start; min-height: 40px; } }
 </style>

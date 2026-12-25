@@ -12,6 +12,7 @@ const prepare = (sql, args = []) => {
 };
 const env = { DB_us: { prepare } };
 const ask = {
+  spending: "spending",
   police: "police",
   debt: "debt",
   people: "growth population",
@@ -19,9 +20,7 @@ const ask = {
   per_student: "spending per student",
 };
 const near = (a, b) => Math.abs(a - b) <= Math.abs(b) * 0.001 + 0.001;
-const said = JSON.parse(
-  execFileSync("python3", ["-B", "test/peers.py", file], { maxBuffer: 16 * 1024 * 1024 }),
-);
+const said = JSON.parse(execFileSync("python3", ["-B", "test/peers.py", file], { maxBuffer: 1 << 28 }));
 const different = [];
 let same = 0;
 for (const page of said) {

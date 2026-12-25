@@ -32,6 +32,8 @@ Open "Today". It is written again within an hour of anything that happens. You a
 
 **"Brought up to date by a program"** is on list B, too. Each week a program finds the publishers' next files, runs the scripts that came with the records, and compares the years. When something is odd, one agent is asked about just that. Close one, and it stays closed.
 
+**Issues with the label `link`** hold pages that people sent for their towns, and need nothing from you. One on a government's own website goes to the next agent by itself. On another website, a program looks if the town's own front page links to it. When it doesn't, the page waits, and "Today" says how many there are. Give one the label `official` to let it go on, or close it. The label counts for the text that stands there then, and comes off when somebody changes it.
+
 Once a month the list also says which official websites stopped opening. All that you merge goes on the map with the next publish, and everybody hears about theirs. In the first days of a month they also hear, on their own pull request, how many answers used their records. Counts under 5 are left out.
 
 ## The switch
@@ -40,11 +42,21 @@ Once a month the list also says which official websites stopped opening. All tha
 
 It is off until you write it. When more than 1 in 50 of the records that went in by themselves is corrected, doubted or held later, it turns itself off and tells you.
 
+## Put one question first
+
+Every agent with no place in mind works on one question until it is answered. Now that is “Why is my property tax going up?”. To choose another, change one word in [registry/order.json](../registry/order.json), on the line `"take": "first"`:
+
+```
+{"take": "first", "question": "tax-up", …
+```
+
+The word is the name of a file in [registry/sets](../registry/sets), without `.json`: `tax-rates`, for example. With `""` no question stands before the others. It counts from the next publish. The states with the most people are handed out first. Once all its records are in and read, the question leaves the first place by itself.
+
 ## Hide a record
 
 - **Its page, in a minute:** in Cloudflare, open **civic.sh > Security > Security rules > Create rule > Custom rules**. Match **Hostname** equals `civic.sh` **and** **URI Path** starts with `/id/boise/budget`, choose **Block**, press **Deploy**. Keep the hostname in the rule, so grads.civic.sh isn't touched. The MCP and the place's own page can still show its numbers.
 - **Everywhere, if it came in with the last publish:** **Workers & Pages > public-money > Deployments**, the three dots beside the version before it, **Rollback**. That takes back everything newer too. Only do this for the version just before, and never while a publish runs: an older version's databases may hold newer rows by now. For an older one, run `node mcp/scripts/publish.mjs --rollback <version>`, which checks first.
-- **For good, outside Washington:** on "Today", write `hold id/boise/budget`. It also keeps a record out that is still on its way in. The next publish leaves it out of the site and the MCP. While publishing is off, block its page first. `release id/boise/budget` brings it back. **One line of it:** `hide wi/milwaukee/laws item-500394` takes that line's words off with the next publish, and `show` brings them back.
+- **For good, outside Washington:** on "Today", write `hold id/boise/budget`. It also keeps a record out that is still on its way in. The next publish leaves it out of the site and the MCP. While publishing is off, block its page first. `release id/boise/budget` brings it back. **One line of it:** `hide wi/milwaukee/laws item-500394` takes that line's words off with the next publish, and `show` brings them back. A council can vote on one item several times. Then hiding one of the votes hides them all, because they have one title.
 - **One line, everywhere, in two minutes:** in Cloudflare, open **Storage & databases > D1 > civic-live > Console** and run `INSERT INTO hidden VALUES ('wi/milwaukee/laws','item-500394')`. The page, the MCP and the question box then say "A line that isn't shown" in its place. The line's name is at the end of its address, and in the link that "Say it's wrong" sends. Then write the `hide` line above on "Today", so it stays out for good. `DELETE FROM hidden WHERE line='item-500394'` brings it back.
 - **A town's website that somebody sent:** `hold id/boise/website` takes it off its page within minutes, without a publish.
 - **In Washington,** `hold` says no, because the state's pages are written from those records. Block the page, correct the folder, and merge that.

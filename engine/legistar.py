@@ -9,8 +9,8 @@ import urllib.error
 import urllib.parse
 from datetime import date, timedelta
 
-from engine import motion
-from engine.council import FINAL, Council, Item, Meeting, Member, Stopped, ask as open_, district, person, slowly
+from engine import motion, notes
+from engine.council import FINAL, Council, Item, Meeting, Member, Stopped, ask as open_, district, in_office, person, slowly
 
 PAUSE = 1.0
 MOST = 1500         # Questions for one city in one day. A council that needs more has changed into something else.
@@ -117,7 +117,7 @@ def read(client: str, body_ids: list[int], today: date, since: date, fresh, ahea
         return Council(members, [], [], ask.asked)
     before = ask.get("events", filter=f"({where}) and EventDate ge datetime'{since}' and EventDate lt datetime'{today + timedelta(1)}'", orderby="EventDate desc", top=1000)
     after = ask.get("events", filter=f"EventDate gt datetime'{today}' and EventDate le datetime'{today + timedelta(ahead)}'", orderby="EventDate", top=1000)
-    meetings, items, wanted = [], [], []
+    meetings, items, wanted, motions, strange = [], [], [], 0, 0
     for row in {r["EventId"]: r for r in before + after}.values():
         meeting = _meeting(row, row["EventBodyId"] in body_ids)
         if not meeting:
@@ -129,19 +129,31 @@ def read(client: str, body_ids: list[int], today: date, since: date, fresh, ahea
         coming = date.fromisoformat(meeting.date) >= today and not past and meeting.agenda_out
         if not meeting.council or not (past or coming):
             continue
-        found = ask.get(f"events/{meeting.id}/eventitems", AgendaNote=0, MinutesNote=0)
+        found = ask.get(f"events/{meeting.id}/eventitems", AgendaNote=0, MinutesNote=int(bool(past)))         # The clerk's notes come with the same question, once the minutes are final.
+        written = _written(found, members, meeting.date)
         changed = max([r["EventItemLastModifiedUtc"] or "" for r in found] + [row.get("EventLastModifiedUtc") or ""])[:10]
         meeting.read = bool(past)
+        if past:
+            motions += sum(bool(r["EventItemPassedFlagName"]) for r in found)
+            strange += sum(motion.strange(r["EventItemActionText"] or "") for r in found if r["EventItemPassedFlagName"])
         if past and fresh(meeting.id, changed):
             meeting.held = True
             continue
         for r in found:         # All of them, because what became of an item stands on another line.
             item = _item(client, meeting, r)
+            item.written = written.get(item.id, ())
             if past and r["EventItemPassedFlagName"] and (not only or r["EventItemId"] in only):
                 wanted.append(item)
             items.append(item)
     by_member = _votes(ask, wanted, None if people is None else people | {m.id for m in members if (m.until or "9999") >= since.isoformat()}, sure)
-    return Council(members=members, meetings=meetings, items=items, asked=ask.asked, since=since.isoformat(), by_member=by_member)
+    return Council(members=members, meetings=meetings, items=items, asked=ask.asked, since=since.isoformat(), motions=(motions, strange), by_member=by_member)
+
+
+def _written(rows: list[dict], members: list[Member], day: str) -> dict[int, tuple[notes.Vote, ...]]:
+    """item -> the votes in its clerk's note. The note itself is taken out of the answer here, and nothing keeps it."""
+    there = in_office(members, day)
+    former = [m for m in members if m.id not in there and m.start <= day]
+    return {r["EventItemId"]: votes for r in rows if (votes := notes.read(r.pop("EventItemMinutesNote", None), there.values(), former, r["EventItemActionName"] or ""))}
 
 
 def _vote(v) -> tuple[int, str, str]:
@@ -153,8 +165,8 @@ def ask_each(ask: Service, items: list[Item]) -> dict[int, list]:
     lists = {}
     for item in items:
         rows = ask.get(f"eventitems/{item.id}/votes")
-        item.votes = [_vote(v) for v in rows]
-        if item.consent and rows and rows[0].get("VoteEventItemId") not in (None, item.id):
+        item.votes, item.on_list = [_vote(v) for v in rows], bool(rows) and rows[0].get("VoteEventItemId") not in (None, item.id)
+        if item.consent and item.on_list:
             lists[item.meeting] = item.votes
     return lists
 
@@ -183,7 +195,9 @@ def _votes(ask: Service, items: list[Item], people: set[int] | None, sure: set[i
             if v.get("VoteEventItemId") in held:
                 held[v["VoteEventItemId"]].append(v)
     for id, item in rest.items():               # The votes on the list only when no member has one under the item's own number. An item pulled off the list keeps its mark, and has votes of its own.
-        item.votes = [_vote(v) for v in sorted(held[id], key=lambda v: v.get("VoteSort") or 0)] or (lists.get(item.meeting, []) if item.consent else [])
+        item.votes, item.on_list = [_vote(v) for v in sorted(held[id], key=lambda v: v.get("VoteSort") or 0)], False
+        if not item.votes and item.consent and item.meeting in lists:
+            item.votes, item.on_list = lists[item.meeting], True
     return set(rest)
 
 

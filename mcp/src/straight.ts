@@ -8,8 +8,7 @@ import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
 import { guard } from "./guard.ts";
 import { keeper, type Keeper } from "./help.ts";
-import { locate, normalize, type Place, type Resolution } from "./lookup.ts";
-import { ordinary } from "./ordinary.ts";
+import { locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
 import { subjects, type Kind, type Subject } from "./subjects.ts";
 import { asksPlan, itemOn, planTopic, topicFor, type Asked as AboutTax } from "./taxes.ts";
 import { unheld, type Unheld } from "./unheld.ts";
@@ -67,6 +66,8 @@ export type Straight = {
     /** The place's own file may have it. */ maybe?: true;
   };
   topic?: Topic;
+  /** What we don't hold, when the place isn't clear yet either. */
+  no?: Unheld;
   aspect?: Aspect;
   runs?: string;
   located?: Resolution;
@@ -89,13 +90,17 @@ const kindOf: Record<string, string[]> = {
 /** Words of the place are gone from the text, so "Water Valley" isn't about water and "Reading" isn't about reading. */
 function without(text: string, names: string[]) {
   let left = text;
-  for (const name of [...new Set(names.flatMap((n) => (n.includes(" ") ? [n, inPlain(n)] : [n])))].filter(Boolean).sort((a, b) => b.length - a.length))
+  for (const name of [...new Set(names.flatMap((n) => (n.includes(" ") ? [n, inPlain(n)] : [n])))]
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length))
     left = left.replace(` ${name} `, "  ");
   return left.replace(/ +/g, " ");
 }
 export function subjectOf(plain: Plain, names: string[], kind: string) {
   const text = without(plain.text, names);
   if (plain.law) return { topic: topicFor(plain.law), text, leftover: [] as string[] };
+  const surely = topics.find((t) => t.surely?.test(text) && !t.not?.test(text));
+  if (surely) return { topic: surely, text, leftover: [] as string[], guess: rest(text, surely).length > 0 };
   const no = unheld.find((u) => u.words.test(text) && !u.not?.test(text));
   if (no) return { no, text, leftover: [] as string[] };
   const topic = topics.find(
@@ -209,12 +214,11 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
     b.missed && asked && said.as_of
       ? `We don’t have ${asked === "last year" || asked === "this year" ? asked + " yet" : asked}.${
           gaps(years) ? ` We have ${heldYears(years)}.` : ""
-        }${
-          s.say.includes(said.as_of) ? "" : ` The newest is from ${said.as_of}.`
-        }`
+        }${s.say.includes(said.as_of) ? "" : ` The newest is from ${said.as_of}.`}`
       : "";
   const part = plain && topic.parts?.find(([words]) => words.test(plain.text))?.[1];
-  const instead = [s.instead ? "" : gone, s.instead, part].filter(Boolean).join(" ");
+  const guess = plain?.guess && "We can’t say if that is the reason.";
+  const instead = [s.instead ? "" : gone, s.instead, part, guess].filter(Boolean).join(" ");
   let line = s.line;
   let inflation = false;
   if (plain?.inflation && f?.unit === "usd" && aspect === "level") {
@@ -257,7 +261,7 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
       // New York City's schools are a line of their own in the file, and all of what was asked.
       covers: words(said, !f?.category || f.category === b.system),
     },
-    link: linkTo(b.id, askId(topic, aspect)),
+    link: b.main ? linkTo(b.id, askId(topic, aspect)) : "",
     ...(source && {
       source: { name: source.publisher, url: source.url, page: publicBase + "/" + source.id },
     }),
@@ -687,9 +691,30 @@ async function schools(
   b: Book,
 ): Promise<{ id: string; city?: string; say?: string } | undefined> {
   if (b.all("services-schools/students").length || b.system) return { id: b.id };
+  // Ohio has many Jackson Townships, so this goes by the place and not by its name.
+  const teach = await teachIn(env.DB_us, b.id);
+  if (teach.length) {
+    const name = normalize(b.place.name).replace(/ (?:charter )?township$/, "");
+    const named = teach.filter((d) => normalize(d.name).startsWith(name + " "));
+    const one = teach.length === 1 ? teach[0] : named.length === 1 ? named[0] : undefined;
+    if (!one) return;
+    return {
+      id: one.id,
+      ...(!named.includes(one) && { say: `The schools in ${b.name} are part of ${one.name}.` }),
+    };
+  }
   const found = await locate(env.DB_us, `${b.place.name}, ${b.place.stateName} schools`);
   const [first] = found.places;
   if (!first || !first.id.startsWith(b.place.state + "/") || first.id === b.id || found.missing) return;
+  // The name can be another town's, in another corner of the state.
+  const counties = (b.place.county ?? "").split("|").filter(Boolean);
+  if (
+    first.kind === "school" &&
+    counties.length &&
+    first.county &&
+    !counties.some((c) => first.county!.split("|").includes(c))
+  )
+    return;
   return { id: first.id, city: found.runs?.city, say: found.runs?.say };
 }
 const largest = async (env: Databases, counties: string) =>
@@ -711,7 +736,7 @@ export async function holding(env: Databases, id: string, topic: Topic, city = "
   const run = b.fact("run-by");
   if (own && !(own.lacks && run)) return { b };
   b.missed = false;
-  const runner = run && (await open(env, "ny/new-york", "", asked));
+  const runner = run && (await open(env, "ny/new-york", topic.up === "schools" ? "*" : "", asked));
   if (runner) await topic.load?.(env, runner);
   if (runner && tell(runner, topic, "level"))
     return { b: runner, runs: `${runner.name} runs this for ${b.name}. The number is for the whole city.` };
@@ -756,10 +781,13 @@ const kinds: [RegExp, string][] = [
     "counties",
   ],
   [
-    /\bcities\b|\bplaces\b|\bmunicipalities\b|\b(?:which|what|largest|biggest|most \w+) (?:city|place)\b/,
+    /\bcities\b|\bplaces\b|\bmunicipalities\b|\b(?:which|what|largest|biggest|most \w+) (?:(?:big|large|small|major|other|\w+ing) )?(?:city|place)\b/,
     "cities",
   ],
-  [/\btowns\b|\btownships\b|\bvillages\b/, "towns"],
+  [
+    /\btowns\b|\btownships\b|\bvillages\b|\b(?:which|what) (?:(?:big|large|small) )?(?:town|township|village)\b/,
+    "towns",
+  ],
   [/\bstates\b|\b(?:which|what) state\b/, "states"],
 ];
 
@@ -768,49 +796,82 @@ const house = "https://www.house.gov/representatives/find-your-representative";
 export const narrower = "that for";
 export type Asked = {
   id?: string;
+  /** The place, when somebody has already looked for it. */
+  located?: Resolution;
   /** The limit that rank and compare share. A list or a comparison reads thousands of rows, so it asks first. */
   analysis?: () => Promise<boolean>;
   /** The question box has no older search behind it, so it is told when a place's own page has the thing. */
   box?: true;
 };
-export async function straight(
-  env: Databases,
-  query: string,
-  asked: Asked = {},
-): Promise<Straight | undefined> {
-  const stop = guard(query);
-  if (stop) return stop;
-  // "Who represents Fargo in Washington DC" is about Fargo.
-  const there = /\b(?:represent\w*|congress\w*|senators?)\b/i.test(query)
+/** "Who represents Fargo in Washington DC" is about Fargo. */
+export const aboutWhere = (typed: string) => {
+  // "For a school project" says nothing about schools.
+  const query = typed.replace(
+    /,? (?:it['’]?s )?for (?:a |an |my |the |our )?(?:(?:school|class|college|homework|history|\w+ grade) )*(?:project|paper|report|essay|assignment|homework)\b/i,
+    " ",
+  );
+  return /\b(?:represent\w*|congress\w*|senators?)\b/i.test(query)
     ? query.replace(/(?<=\S )in (?:the )?(?:washington(?:,? d\.?c\.?)?|d\.?c\.?)(?![a-z])/i, " ")
     : query;
-  const located = asked.id
-    ? { places: [{ id: asked.id, name: "", kind: "" }] as Place[] }
-    : await locate(env.DB_us, there);
-  const found: Resolution = located;
-  const sure = found.places[0];
+};
+const oneSchools = unheld.find((u) => u.id === "one-school")!;
+/** What a question is about, once its place is known. */
+export function about(query: string, found: Resolution, law = true) {
   const names = [
     ...(found.terms ?? []),
     ...found.places.slice(0, 2).flatMap((p) => [
       normalize(p.name),
       normalize(p.name.replace(/['’]s\b/g, "")),
       // "Big Sandy ISD in Upshur County" says which Big Sandy it is.
-      ...(p.kind === "school" ? (p.county ?? "").split("|").map((c) => c.split("/").at(-1)!.replaceAll("-", " ")) : []),
+      ...(p.kind === "school"
+        ? (p.county ?? "").split("|").map((c) => c.split("/").at(-1)!.replaceAll("-", " "))
+        : []),
     ]),
   ].flatMap((n) => [n, n.replace(/ (?:schools?|school district|county|[iu]?sd|city)$/, "")]);
-  const plain = plainly(there, new Set(names.flatMap((n) => n.split(" "))));
-  const kind = found.places[0]?.kind ?? "";
+  const plain = plainly(found.said ?? query, new Set(names.flatMap((n) => n.split(" "))));
+  if (!law) delete plain.law;
+  const read = subjectOf(plain, names, found.places[0]?.kind ?? "");
+  if ("guess" in read && read.guess) plain.guess = true;
+  // Nothing here is about one school. What its whole district counts is still worth saying.
+  return !found.school || read.no || read.topic?.up === "schools"
+    ? { names, plain, ...read }
+    : { names, plain, ...read, topic: undefined, leftover: [], no: oneSchools };
+}
+export async function straight(
+  env: Databases,
+  query: string,
+  asked: Asked = {},
+): Promise<Straight | undefined> {
+  const s = await read(env, query, asked);
+  const runs = [ranBy(s?.located), s?.runs].filter(Boolean).join(" ");
+  return s && { ...s, ...(runs && { runs }) };
+}
+async function read(env: Databases, query: string, asked: Asked): Promise<Straight | undefined> {
+  const stop = guard(query);
+  if (stop) return stop;
+  const there = aboutWhere(query);
+  const located = asked.located
+    ? asked.located
+    : asked.id
+      ? { places: [{ id: asked.id, name: "", kind: "" }] as Place[] }
+      : await locate(env.DB_us, there);
+  const found: Resolution = located;
+  const sure = found.places[0];
+  let meant = about(there, found);
+  let { plain } = meant;
+  const { names } = meant;
   if (plain.law) {
     const told = await lawOf(env, query, plain.law, found);
     if (told) return { ...told, law: plain.law, located: found, plain };
     // Nobody has read that state's law yet. Then it is one of the things we don't hold.
-    delete plain.law;
+    meant = about(there, found, false);
+    ({ plain } = meant);
   }
+  const { topic, no, leftover, text } = meant;
   if (sure?.kind === "school" && asksPlan(query)) {
     const told = await forPlace(env, sure.id, planTopic, "level");
     if (told?.told) return { ...told, located: found, plain };
   }
-  const { topic, no, leftover, text } = subjectOf(plain, names, kind);
 
   // The most and the least of something, in a state or in the country.
   const kindSaid = kinds.find(([words]) => words.test(text))?.[1];
@@ -879,11 +940,21 @@ export async function straight(
               : undefined,
         },
       };
-    return topic || no ? { kind: "choose", topic, located: found, plain } : undefined;
+    return topic || no ? { kind: "choose", topic, no, located: found, plain } : undefined;
   }
-  if (found.pair && !no && !leftover.length) return;
+  if (found.pair && !no && !leftover.length) {
+    // A county's police don't serve the cities in it, so their crimes can't stand beside a city's. Each still has its own number.
+    const one = asked.box && topic && (await forPlace(env, sure.id, topic, "level", { plain }));
+    if (!one || !one.told || one.told.lacks) return;
+    one.told.instead = ["We can’t compare these two on that.", one.told.instead].filter(Boolean).join(" ");
+    return { ...one, others: found.pair.slice(1), located: { ...found, pair: undefined }, plain };
+  }
 
-  const others = found.sure || found.places.length < 2 ? [] : found.places.slice(1);
+  // When the place they were on decided, the others are still offered.
+  const others =
+    (found.sure && !["place", "visitor"].includes(found.by ?? "")) || found.places.length < 2
+      ? []
+      : found.places.slice(1);
   if (no || (topic && leftover.length)) {
     const b = await open(env, sure.id, found.runs?.city);
     if (!b) return;
@@ -895,6 +966,7 @@ export async function straight(
     if (no)
       return {
         ...(await notHeld(env, b, no, text)),
+        ...(no.schools && found.runs && { runs: found.runs.say }),
         others,
         topic,
         located: found,
@@ -919,14 +991,29 @@ export async function straight(
       },
     };
   }
-  if (!topic) return leftover.length ? undefined : { kind: "place", located: found, plain, others };
+  if (!topic)
+    return leftover.length
+      ? undefined
+      : { kind: "place", located: found, plain, others, runs: found.runs?.say };
 
   const told = await forPlace(env, sure.id, topic, aspectOf(query, plain, topic, names), {
     city: found.runs?.city,
     plain,
     analysis: asked.analysis,
   });
-  return told && { ...told, runs: found.runs?.say ?? told.runs ?? whose(sure, query, topic), others, located: found, plain };
+  if (found.school && told?.told)
+    told.told.instead = ["We have the whole district, not one school.", told.told.instead]
+      .filter(Boolean)
+      .join(" ");
+  return (
+    told && {
+      ...told,
+      runs: found.runs?.say ?? told.runs ?? whose(sure, query, topic),
+      others,
+      located: found,
+      plain,
+    }
+  );
 }
 
 /** A dated item of the place's own file that answers by itself. Its title is ours, and it has no address of its own. */
@@ -939,7 +1026,12 @@ function itself(b: Book, item: NonNullable<Awaited<ReturnType<typeof itemOn>>>):
     source: { name: item.publisher, url: item.url, page: publicBase + "/" + item.source },
     topic,
     aspect: "level",
-    is: { place: b.id, subject: `taxes:${item.id}`, asks: "level", covers: `only ${item.title.toLowerCase()}` },
+    is: {
+      place: b.id,
+      subject: `taxes:${item.id}`,
+      asks: "level",
+      covers: `only ${item.title.toLowerCase()}`,
+    },
     link: "",
   };
   return { kind: "answer", book: b, topic, aspect: "level", told };
@@ -994,9 +1086,7 @@ async function lawOf(
   // Two towns with one name in the same state have the same law. Their sales tax can differ.
   const others = found.sure
     ? []
-    : found.places
-        .slice(1)
-        .filter((p) => law.sales || p.id.split("/")[0] !== sure.id.split("/")[0]);
+    : found.places.slice(1).filter((p) => law.sales || p.id.split("/")[0] !== sure.id.split("/")[0]);
   return { ...s, others };
 }
 
@@ -1012,15 +1102,16 @@ async function easy(env: Databases, id: string, record?: string) {
 
 export async function notHeld(env: Databases, given: Book, no: Unheld, text = ""): Promise<Straight> {
   // The district is the one to ask about schools.
-  const b =
-    (no.schools &&
-      given.kind !== "state" &&
-      (await holding(env, given.id, topicOf.get("students")!, given.system.split(" ")[0])).b) ||
-    given;
+  const taught =
+    no.schools && given.kind !== "state"
+      ? await holding(env, given.id, topicOf.get("students")!, given.system.split(" ")[0])
+      : undefined;
+  const b = taught?.b ?? given;
   const soon = await easy(env, b.id, no.record);
   return {
     kind: "missing",
     book: b,
+    ...(taught?.runs && { runs: taught.runs }),
     missing: {
       id: no.id,
       what: no.what,
@@ -1051,8 +1142,16 @@ export async function forPlace(
       ? ((await beside(env, b, topic)) ?? tell(b, topic, "level", plain))
       : tell(b, topic, aspect === "compared" ? "level" : aspect, plain);
   const base = { book: b, topic, aspect, runs };
+  if (!told && topic.up === "schools" && ["city", "town"].includes(b.kind) && !b.system) {
+    const teach = await teachIn(env.DB_us, b.id);
+    if (teach.length > 1) return { kind: "choose", topic, located: { places: teach, city: b.id } };
+  }
   if (!told && topic.law)
-    return notHeld(env, b, unheld.find((u) => u.id === topic.id) ?? unheld.find((u) => u.id === "home-tax-rules")!);
+    return notHeld(
+      env,
+      b,
+      unheld.find((u) => u.id === topic.id) ?? unheld.find((u) => u.id === "home-tax-rules")!,
+    );
   if (!told) {
     return {
       ...base,
@@ -1104,6 +1203,8 @@ async function lit(env: Databases, b: Book, no: Unheld): Promise<"entries" | "fi
     : undefined;
 }
 const inWashington = new Set(
-  "traffic murder theft results drugs lawsuits vendors pensions budget governor audit decisions".split(" "),
+  "traffic murder shootings vehicle-theft one-crime results drugs lawsuits vendors pensions budget governor audit decisions".split(
+    " ",
+  ),
 );
-export { first, manyOf, ordinary, type Subject };
+export { first, manyOf, type Subject };

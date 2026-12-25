@@ -22,7 +22,7 @@ from urllib.parse import unquote
 from xml.etree import ElementTree
 
 from engine import check as rules, council, councils, documents, download, entries, headline, proof, records, registry, source
-from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number, published_entries, published_votes
+from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number, pairs, published_entries, published_votes
 
 THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
 MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
@@ -50,6 +50,13 @@ def check(result: Result) -> dict:
         return evidence
     file = source.shown(s.folder / "proof.json")
     say = _Sayer(result, file, s.folder / "proof.json")
+    if not result.older and not result.id.startswith("us/"):
+        table = source.shown(s.folder / "figures.csv")
+        try:
+            for line, says, do in pairs(result, fetch=True):
+                say("look", "pairs", line, says, do, table)
+        except source.SourceError as error:
+            say("look", "pairs", None, f"Nobody could hold these numbers against the national ones. {error}", "Run it again later.", table)
     if councils.made(s):
         return _system(s, result, say, evidence)
     finals = {(k[0], k[1], k[2], k[4]): v[2] for k, v in result.values.items()}

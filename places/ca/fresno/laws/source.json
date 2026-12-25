@@ -8,12 +8,12 @@
   "covers": "What the City Council voted on since August 27, 2026, and what is on its next agendas. Every vote where somebody said no, with each member's vote. A vote can be on the item or on a motion about it, and each line says which.",
   "leaves_out": "Everyday business that nobody voted against, such as licenses, honors and lists passed together. A no against a whole list stands with the meeting. Votes in committees, votes from meetings whose record isn't final, and votes where the city's own record contradicts itself.",
   "headline": {
-    "asks": "What is the last split vote of Fresno's council that we can read?",
-    "answers": "Acquire property rights on a parcel at 3809 North Sherman Street. Passed, 6 to 1."
+    "asks": "What did Fresno's council split on last?",
+    "answers": "Approve override of the Mayor's veto of RESOLUTION - Approving an Amendment. Failed, 3 to 4."
   },
   "updates": "every day",
   "license": "public record",
-  "retrieved": "2026-12-24",
+  "retrieved": "2026-12-25",
   "adapter": "legistar",
   "body": "City Council"
 }

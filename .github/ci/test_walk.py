@@ -374,6 +374,28 @@ class Walk(World):
             self.assertIn("Nothing changed", self.order(wrong))
         self.assertEqual(self.keep()["hidden"], {laws: ["item-99"]})
 
+    def test_two_votes_on_one_item_are_hidden_and_shown_together(self):
+        import held
+        hub, laws = self.hub, "id/boise/laws"
+        rows = [["id", "place", "record", "date", "until", "title", "text", "status", "url", "doc", "where"],
+                *([id, "id/boise", "laws", "2026-09-01", "", "Settle with Dana Whitfield", "Passed 4 to 2.", "done", "https://x.gov/a", "items", f"meeting 1 item {id}"] for id in ("item-7", "item-7-1", "item-8"))]
+        rows[-1][5] = "Repair a road"
+        hub.push({f"places/{laws}/entries.csv": "\n".join(",".join(r) for r in rows) + "\n", f"places/{laws}/source.json": json.dumps({"adapter": "legistar"})})
+        hub.pull(7, self.folder())
+        self.keep()
+        self.today()
+        for hide, show in (("item-7", "item-7-1"), ("item-7-1", "item-7")):
+            self.sync()
+            self.order(f"hide {laws} {hide}")
+            subprocess.run(["mkdir", "-p", "build"], check=True)
+            with mock.patch("builtins.print"):
+                held.out()
+                held.lines()
+            self.assertEqual([r["title"] for r in csv.DictReader(io.StringIO((self.places / laws / "entries.csv").read_text()))], [held.NOT_SHOWN, held.NOT_SHOWN, "Repair a road"])
+            self.assertIn("come back", self.order(f"show {laws} {show}"))
+            self.assertEqual(self.keep()["hidden"], {})
+            subprocess.run(["git", "checkout", "-q", "--", "places"], check=True)
+
     def test_a_line_is_hidden_however_its_table_is_written(self):
         import held
         for adapter, where in (("", "A line that isn't shown"), ("legistar", "meeting 1, item 7")):
@@ -398,7 +420,8 @@ class Walk(World):
         self.web["https://mn.gov/pay"] = b"<html>Pay in every city</html>"
         self.web["https://mn.gov/pay.csv"] = b"City ID,City,Pay\n" + b"".join(b"%d,Town %d,%d\n" % (n, n, 5000 + n) for n in range(1, 60))
         hub.push({name: table(rows_)})
-        better = [rows_[0], [*rows_[1][:13], 'id="City ID" name="City"', "header_row=1; one row is a city", "", "none", "places/id/boise/budget", ""]]
+        better = [rows_[0], [*rows_[1][:13], 'id="City ID" name="City"', "header_row=1; one row is a city", "", "none", "places/id/boise/budget", "", "https://mn.gov/pay-before.csv"]]
+        self.web["https://mn.gov/pay-before.csv"] = self.web["https://mn.gov/pay.csv"]
         self.write("id/boise/budget")
         hub.push({"places/id/boise/budget/proof.json": "{}", "places/id/boise/budget/source.json": json.dumps(self.meta)})
         # Two lines at once are nobody's to change but the owner's.
@@ -411,6 +434,8 @@ class Walk(World):
         told = hub.last(7)
         self.assertIn("### mn/spending-jobs", told)
         self.assertIn("It has the columns", told)
+        # Every address that an agent will open stands in the report, and on the sheet of whoever reads the line.
+        self.assertIn("https://mn.gov/pay-before.csv", told)
         self.assertEqual(hub.labels(7), {"ready", "waiting for a reader"})
         self.assertEqual([(n["id"], n["place"], n["step"], n["pull"]) for n in made["now"]], [(id, "mn", "checked", 7)])
         draw = self.drawn(8)
@@ -419,7 +444,11 @@ class Walk(World):
         row = dict(zip(wanted.FIELDS, better[1]))
         with tempfile.TemporaryDirectory() as folder:
             cells = rowread.cells(row, draw["draw"], Path(folder))
-        given = {"model": "claude-opus-5-6", "cell 1": cells[0]["holds"], "cell 2": cells[1]["holds"], **{k: "yes" for k, _ in rowread.ASKS}}
+        asked, blanks = rowread.sheet(id, row, draw["draw"], 7)
+        self.assertIn("https://mn.gov/pay-before.csv", asked)
+        self.assertIn("also", blanks)
+        self.assertNotIn("also", rowread.sheet(id, {**row, "also": ""}, draw["draw"], 7)[1])
+        given = {"model": "claude-opus-5-6", "cell 1": cells[0]["holds"], "cell 2": cells[1]["holds"], **{k: "yes" for k, _ in rowread.asks(row)}}
         # Who never opened the file doesn't know what stands there.
         self.commented(hub.says(7, rowread.comment(id, rowread.tree(row), draw["draw"], {**given, "cell 2": "Riverton"})))
         self.assertIn("isn't what stands there", re.sub("&#x27;|&#39;", "'", hub.last(7)))

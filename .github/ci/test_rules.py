@@ -1,5 +1,6 @@
 """The rules that keep strangers, mistakes and bills out: what the workflow files may do, who reads what, what goes on which list."""
 import gzip
+import importlib.util
 import io
 import json
 import os
@@ -14,7 +15,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from pretend import BOISE, NEIGHBOR, World, git, person
+from pretend import BOISE, NEIGHBOR, World, git, memories, person, remembered
 import auto
 import branch
 import changed
@@ -487,6 +488,15 @@ class Notes(World):
                                  "created_at": at, "updated_at": at, "changed": [f"places/{BOISE}/source.json", f"places/{BOISE}/$(evil).csv"]}
             self.hub.issues[n] = {"number": n, "node_id": f"PR_{n}", "state": "open", "user": person(f"p{n}", n), "body": "", "pull_request": {}}
 
+    def test_a_memory_is_found_by_itself(self):
+        """World.setUp looks after every test. So the next module that remembers something is found without anybody listing it."""
+        before = memories()
+        self.assertEqual(remembered(before), [])
+        keep.fetched[7] = b"a file"
+        with patch.dict(keep.FRESH["pulls"], {7: "a pull request"}):
+            self.assertEqual(remembered(before), ["keep.FRESH", "keep.fetched"])
+        self.assertEqual(remembered(before), ["keep.fetched"])
+
     def test_1000_open_ones_cost_nothing_when_nothing_happens(self):
         self.many(1000)
         self.keep()
@@ -581,7 +591,8 @@ class Notes(World):
             merge.main("hear")
             read.look(json.loads((self.home / "event.json").read_text()), None)
             self.assertFalse(read.FOUND.exists())
-        self.assertEqual((hub.writes, hub.said, hub.names, hub.dispatched, [i for i in hub.issues if i != 3]), ([], [], {}, [], []))
+        # The one thing it makes is the label of the form, because GitHub would leave it off the first page that somebody sends. It makes it once.
+        self.assertEqual((hub.writes, hub.said, list(hub.names), hub.dispatched, [i for i in hub.issues if i != 3]), ([("POST", "labels", {"name": "link", "color": "ededed"})], [], ["link"], [], []))
         self.assertEqual((made["counts"]["sources"], made["now"], made["new"], made["room"]), (1, [], [], None))
         self.assertEqual(git(hub.remote, "for-each-ref", "--format=%(refname:short)", "refs/heads"), "live\nmain")
         # The first record brings the reading room, the labels and "Today".
@@ -806,6 +817,13 @@ class Weekly(World):
 
 
 class Monthly(World):
+    def test_every_reason_of_the_monthly_check_is_read(self):
+        """One that the page doesn't know would throw the whole month away."""
+        asked = importlib.util.spec_from_file_location("websites", Path(__file__).resolve().parents[2] / "registry" / "websites.py")
+        websites = importlib.util.module_from_spec(asked)
+        asked.loader.exec_module(websites)
+        self.assertEqual(set(websites.WHAT.values()), set(today.DEAD))
+
     def test_the_owner_sees_which_websites_stopped_opening(self):
         site = registry.place("wa/yakima").website
         found = {"at": "2027-01-03T08:00:00Z", "looked": 22000, "first": False, "new": ["wa/yakima"],
@@ -983,6 +1001,17 @@ class Script(unittest.TestCase):
             except SystemExit:
                 red = True
         return red, "\n".join(said), json.loads(extract.SAID.read_text()) if extract.SAID.is_file() else None
+
+    def test_a_warning_spoils_no_answer_and_a_refusal_says_why(self):
+        """./civic prints JSON, and Python can print a warning beside it. A good record was refused for that."""
+        civic = Path("civic")
+        civic.write_text("#!/bin/sh\necho 'x.py:1: ResourceWarning: unclosed file' >&2\necho '{}'\n")
+        civic.chmod(0o755)
+        self.assertEqual(json.loads(contribution.civic("check", "--json")), {})
+        civic.write_text("#!/bin/sh\necho 'Looking.'\necho 'There is no such folder.' >&2\nexit 1\n")
+        with self.assertRaises(contribution.Refusal) as refused:
+            contribution.civic("check")
+        self.assertIn("There is no such folder.", str(vars(refused.exception)) + str(refused.exception.args))
 
     def test_it_runs_alone_and_a_second_time_when_it_stops(self):
         red, said, left = self.out(extract.Stopped("site", ["timed out"]), lambda copy: (copy / "figures.csv").write_text(self.ROWS))

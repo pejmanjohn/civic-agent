@@ -164,6 +164,9 @@ def payee_problem(label: str, cleared=frozenset()) -> str | None:
             "organization": None}[classify(label)]
 
 
+KING_STREET = re.compile(r"\bMartin Luther King,? Jr\.? (?:St|Street|Ave|Avenue|Blvd|Boulevard|Way|Dr|Drive|Pkwy|Parkway)\b")          # The comma hides that a street follows. This one street and no other name.
+
+
 def text_problem(text: str, cleared=frozenset(), officials: bool = False) -> str | None:
     """What private information a label or sentence seems to hold, or None. Never repeats it."""
     if not text or text in cleared:
@@ -174,6 +177,7 @@ def text_problem(text: str, cleared=frozenset(), officials: bool = False) -> str
             return f"seems to hold {what}"
     if officials:
         return None
+    text = KING_STREET.sub("the street", text)
     if LAWSUIT.search(text):
         return "names the two sides of a lawsuit, and one may be a private person"
     match = LAST_FIRST.match(text)

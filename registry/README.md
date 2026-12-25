@@ -31,6 +31,20 @@ The [federal tribal list](https://www.federalregister.gov/documents/2026/01/30/2
 
 `systems.tsv` has a row for each place and system we found, with the client's name there, how we know it is that place's, and `may_read`. A `yes` means its rules let a program in. `found_on` is the page of the place's own site that links there. A `no` means they don't, or its service refused us, and nobody should try again. `ask` means it lets programs in and shuts out AI crawlers by name, so the owner decides first. `unknown` means nobody has read its rules yet. `seats` is how many members the city says it has, when it says so. `bodies` lists the council's own number in Legistar, and its special meetings. Many places are missing, because their website's address was old or the link was three pages deep. Add a row when you find one. [docs/councils.md](../docs/councils.md) says what uses it.
 
+## Which numbers have to fit together
+
+[pairs.json](pairs.json) lists pairs of measures that can't both be right when they are too far apart. Each row has the same fields:
+
+* `one` and `other` are the two sides, each with its `measure` and `category`. A `*` stands for every purpose that both have. `least` is the smallest number that says anything.
+* `same_as` is the shared measure in `records/` that a contributor's number points to when it means the same. `like` also takes a contributor's number that points to nothing, by its record, basis and unit, when its category has the Census Bureau's name.
+* `when` says which period of the other side a number is held against.
+* `at_least` and `at_most` are the test: how many times the other number the one may be. `beyond` names a margin of error, and a gap inside it says nothing. `unless_new` leaves out a debt that wasn't there in the count before, unless it is larger than a new loan can be beside the place's income.
+* `says` is the sentence a reader gets beside that side's number. A side without one isn't marked. `also` lists other measures that get the same sentence. `page` tells both numbers to somebody who has seen neither.
+* `mark` is `contradicts` when the number may not be compared, or `context` for a note.
+* `leave_out` lists places where the two sides aren't about the same people or area, each with the reason.
+
+[docs/national.md](../docs/national.md) says what a mark does.
+
 ## Places with no government of their own
 
 Millions of people name a place that no government is called after, such as Bethesda, Silver Spring or Paradise, where most of the Las Vegas Strip is. The Census Bureau calls each a census designated place. [named-places.tsv](evidence/named-places.tsv) has all of them in the 50 states and Puerto Rico, and says who runs the ground there. D.C. has none. They aren't places in our sense: no row in a state file, no folder and no page.
@@ -74,9 +88,11 @@ python3 -I registry/district_starts.py --cache "$HOME/.cache/government-roster"
 
 The Census and NCES lists hold many addresses that are years old. [websites/checked.csv](websites/checked.csv) has each one that was found dead: what it was, what happened, the address that took its place, how that was proven, and the day. Without a proven one the website is blank, and the page offers a search for that office. `build.py` applies the file, and a newer address in the official lists wins over it.
 
+On December 25, 2026, 313 of the names opened, and somebody else had them: gambling pages, sellers of names, a forum. The monthly check knows the first two by the title of the page. A name that leads to an unrelated page has to be read.
+
 An address counts as proven when the federal list of .gov names gives it to that place. Otherwise the page has to have the place's name in its title or a heading, name the state, and stand on an official domain or a website service that only governments use, or show the place's own ZIP code with its offices and mail on its own domain, or be linked from the county or the state. A chamber of commerce, a visitors' guide and a neighbor with the same name don't count.
 
-[websites.py](websites.py) does the visiting. `.github/workflows/monthly.yml` runs it on the third of each month, and "Today" lists what stopped opening. `python3 -I registry/websites.py take websites.json` takes those out. To add a new address, write its row in `checked.csv` with the proof and run `python3 -I registry/websites.py apply`.
+[websites.py](websites.py) does the visiting. `.github/workflows/monthly.yml` runs it on the third of each month, and "Today" lists what stopped opening, was put up for sale, or was taken by somebody else. Gambling pages buy the old names of towns. `python3 -I registry/websites.py take websites.json` takes those out. To add a new address, write its row in `checked.csv` with the proof and run `python3 -I registry/websites.py apply`.
 
 **Addresses that people send.** Two lists say whose a name is, and nobody outside can write in them. Make them again every few months.
 
@@ -98,7 +114,7 @@ Use Gazetteer spelling for matched cities, counties, towns and schools. Keep cha
 
 School addresses drop endings such as “Unified School District” and trailing numbers only when the short form is unique in that state. For collisions keep the fuller name, then add the county and, if needed, the Census number. Keep Index at `wa/index`. No final address segment can start with a record name followed by a hyphen or the end of the segment.
 
-The builder reads the previous CSVs before it writes. Keep them in place for updates. A returning government keeps its address. A newcomer that would take it gets a longer address. Record a rename, merger or end in [changes.csv](changes.csv) with a date, action (`rename`, `merge`, `end`), old address, successor if applicable and official source. The builder marks a place that merged or ended as not active, because the Census list can keep it for a while. When no office announces it, the Bureau's map can show it: Callimont and South New Castle are gone from the 2026 map, and the land of the townships around them grew by exactly theirs. Review changes in identity separately. A merger does not transfer the old government's historical figures to the successor.
+The builder reads the previous CSVs before it writes. Keep them in place for updates. A returning government keeps its address. A newcomer that would take it gets a longer address. Record a rename, merger or end in [changes.csv](changes.csv) with a date, action (`rename`, `merge`, `end`), old address, successor if applicable and official source. The builder marks a place that merged or ended as not active, because the Census list can keep it for a while. When no office announces it, the Bureau's map can show it: Callimont and South New Castle are gone from the 2026 map, and the land of the townships around them grew by exactly theirs. A school district ends when the federal directory calls it closed. The directory gives the school year, so the date is the July 1 it began, and the successor is the district that has all of its land on the Bureau's next map. A district that the directory calls inactive stays. It runs no school and is still a government: Inlet, New York took in $1.1 million in 2024 and has its land on the map. Review changes in identity separately. A merger does not transfer the old government's historical figures to the successor.
 
 ## Washington review
 

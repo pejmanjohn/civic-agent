@@ -17,7 +17,7 @@ const opening = sheet.parentElement!, head = document.querySelector<HTMLElement>
 function begin() {
   turn++;
   asking.forget();
-  opening.classList.remove('which', 'several', 'unlit');
+  opening.classList.remove('which', 'several', 'unlit', 'answered');
   sheet.className = 'sheet lamplit';
   sheet.innerHTML = was0.sheet; nexts.replaceChildren(); head.textContent = was0.head; hint.textContent = was0.hint; document.title = title;
 }
@@ -38,7 +38,7 @@ function where(a: Answer) {
   nexts.replaceChildren();
 }
 function onlyWhere(asks: string, before = '') {
-  opening.classList.remove('several');
+  opening.classList.remove('several', 'answered');
   opening.classList.add('which');
   head.replaceChildren(before, Object.assign(document.createElement('b'), { textContent: asks }));
   if (phone.matches) scrollTo({ top: 0, behavior: 'instant' });
@@ -50,6 +50,7 @@ function put(a: Answer) {
   sheet.className = `sheet ${lit ? 'lamplit' : 'night'}`;
   sheet.parentElement!.classList.toggle('unlit', a.kind === 'missing');
   opening.classList.remove('which', 'several');
+  opening.classList.add('answered');
   head.textContent = was0.head;
   /* What no town has leads back to what we do know. */
   sheet.innerHTML = answerHtml(a) + (a.kind === 'missing' && !a.place ? was0.sheet : '');
@@ -61,7 +62,9 @@ function put(a: Answer) {
 }
 function look() {
   const { top, bottom } = sheet.getBoundingClientRect();
-  if (phone.matches || top < 0 || bottom > innerHeight + 160) box.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  /* On a phone the heading has made room, so the name of the site stays above the answer. */
+  if (phone.matches) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+  else if (top < 0 || bottom > innerHeight + 160) box.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
   sheet.querySelector<HTMLElement>('.ans-q')?.focus({ preventScroll: true });
 }
 /** An answer somebody asked for. Its address goes in the bar, so that it can be passed on and gone back from. */

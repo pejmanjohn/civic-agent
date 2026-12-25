@@ -2,7 +2,7 @@ import { cardFor } from "./cards.ts";
 import { immediate, paired, stateRank } from "./questions.ts";
 import { recordFor } from "./vocabulary.ts";
 import { z } from "zod";
-import { locate, normalize, weak, type Place } from "./lookup.ts";
+import { locate, normalize, weak, type Place, ranBy } from "./lookup.ts";
 import { stateSearch, type Result } from "./search.ts";
 import { untested, waterIn } from "./water.ts";
 import { pages } from "./routes.ts";
@@ -593,19 +593,20 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     !answers(report, input.record).any
       ? await notHere(env, visit, { place: chosen.id, record: input.record! }).catch(() => undefined)
       : undefined;
+  const summary = missed
+    ? missed.say
+    : input.text && !items.entries.length
+      ? "No matching entries for this text in " + chosen.name + "."
+      : inState || (inCongress && !items.entries.length)
+        ? [inCongress?.summary, inState?.summary].filter(Boolean).join(" In the state’s own legislature: ")
+        : headline(
+            report,
+            input.record,
+            !!(items.entries.length || available?.figures?.length),
+            input.text ?? "",
+          );
   return {
-    summary: missed
-      ? missed.say
-      : input.text && !items.entries.length
-        ? "No matching entries for this text in " + chosen.name + "."
-        : inState || (inCongress && !items.entries.length)
-          ? [inCongress?.summary, inState?.summary].filter(Boolean).join(" In the state’s own legislature: ")
-          : headline(
-              report,
-              input.record,
-              !!(items.entries.length || available?.figures?.length),
-              input.text ?? "",
-            ),
+    summary: [ranBy(found), summary].filter(Boolean).join(" "),
     ...needs,
     ...(missed && { help: missed.help }),
     reported: await reported(local, available),
@@ -726,11 +727,18 @@ async function registered(db: D1Database, id: string, name: string) {
   const [all, active] = results;
   if (!all?.measure_id.endsWith("/registered")) return;
   const count = (v: number) => v.toLocaleString("en-US");
+  // More than live there is easily read as something it isn't, so the note of registry/pairs.json stands with it.
+  const above = await db
+    .prepare(
+      "SELECT note FROM notes WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id='us/elections-run/registered') AND category='' AND period=? AND kind='contradicts'",
+    )
+    .bind(id, all.period)
+    .first<{ note: string }>();
   return `${name} had ${count(all.value)} registered voters in November ${all.period}${
     active?.period === all.period && active.measure_id.endsWith("_active")
       ? `, and ${count(active.value)} of them were listed as active`
       : ""
-  }. The county’s election office has today’s number.`;
+  }.${above ? ` ${above.note}` : ""} The county’s election office has today’s number.`;
 }
 
 function headline(
@@ -1312,7 +1320,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
     summary:
       /\bybor city\b/i.test(query) && id === "fl/tampa"
         ? "Ybor City is in Tampa. The records cover the whole city."
-        : summary,
+        : [ranBy({ places: matches }), summary].filter(Boolean).join(" "),
     assumption,
     reported: numbers,
     ...result,

@@ -6,7 +6,7 @@ export type Series = [measure: string, category: string, period: string];
 export type Row = { value: number; status: string; through?: string; unit?: string; period_type?: string };
 export type Home = { size: number; state: string };
 /** Whose number is read, and of which year, so that a missing one can be called by its name. */
-export type Whose = { kind: Kind; people: number; state: string; name: string; year: string };
+export type Whose = { kind: Kind; people: number; state: string; name: string; year: string; does: string };
 type Got<K extends string> = Partial<Record<K, Row>>;
 
 export type Subject = {
@@ -16,11 +16,11 @@ export type Subject = {
   asks: RegExp;
   /** The record of a place's own that would say more. */
   record: string;
-  /** Newest first. The first one that enough places share is used. */
+  /** Newest first. The first one that this place has is used. */
   years: string[];
   series: (year: string) => Record<string, Series>;
   /** The number to compare, or why this place has none that is fair. `beside` is the place that this one is to
-      stand beside. Then the rule is the one in engine/opening.py, so that a page and an answer never name two middles. */
+      stand beside. Then the rule is the one in engine/facts.py, so that a page and an answer never name two middles. */
   value: (got: Got<string>, place: Whose, beside?: Home) => number | Why | undefined;
   /** "spent $446 on police for each resident". `when` stands before the name: "In 2022, Eugene spent…" */
   did: (value: number, kind: Kind, state?: string) => string;
@@ -358,8 +358,15 @@ export const subjects: Subject[] = [
     record: "budget",
     years: ["2023-24"],
     series: (y) => ({ each: ["spending-schools/current", "", y] }),
-    value: ({ each }, { people }, beside) =>
-      beside && beside.size >= 300 && people < 300 ? undefined : each?.value,
+    value: ({ each }, { people, does }, beside) =>
+      beside && beside.size >= 300 && people < 300
+        ? undefined
+        : each && does === "Special Or Vocational Education"
+          ? {
+              why: "It mostly teaches students of other districts, who are counted there. So a number for each student says little here.",
+              few: "that mostly teach students of other districts",
+            }
+          : each?.value,
     did: (v) => `spent ${dollars(v)} on each student`,
     short: (v) => "spent " + dollars(v),
     when: (y) => "In " + y,
@@ -620,17 +627,41 @@ export const subjects: Subject[] = [
     asks: /\b(?:grow\w*|grew|shr[iau]nk\w*|population|losing people|gain\w* people|people mov\w*)\b/,
     record: "budget",
     years: ["2025"],
-    series: () => ({ now: [people, "", "2025"], then: [people, "", "2020"] }),
+    series: () => ({
+      now: [people, "", "2025"],
+      then: [people, "", "2020"],
+      ...Object.fromEntries(
+        ["2021", "2022", "2023", "2024"].map((y) => ["in" + y, [people, "", y] as Series]),
+      ),
+    }),
     rest: ({ now }) => (now ? `That is ${number(now.value, 0)} people.` : ""),
-    value: ({ now, then }) =>
-      !now || !then
-        ? undefined
-        : then.value >= 1000
-          ? 100 * (now.value / then.value - 1)
-          : {
-              why: "It has fewer than 1,000 people, where one family changes the number.",
-              few: "with fewer than 1,000 people",
-            },
+    value: ({ now, then, ...between }) => {
+      if (!now || !then) return;
+      if (then.value < 1000)
+        return {
+          why: "It has fewer than 1,000 people, where one family changes the number.",
+          few: "with fewer than 1,000 people",
+        };
+      const change = 100 * (now.value / then.value - 1);
+      // A big change in one year is often a border, a corrected count, a dorm or a prison, and not people who came or left.
+      // In 2020 students were away, and some towns look half empty that July. The rule of `jumped` and `lived` in engine/facts.py.
+      const each = ["2021", "2022", "2023", "2024"].flatMap((y) => between["in" + y]?.value || []);
+      const steps = [...each, now.value].slice(1).map((v, i) => Math.abs(v / each[i] - 1));
+      const most = Math.max(0, ...steps);
+      const whole = each.length ? Math.abs(now.value / each[0] - 1) : 0;
+      const first = between.in2021?.value;
+      if (
+        most > 0.1 ||
+        (most > 0.05 && most > 0.7 * whole) ||
+        (first && Math.abs(first / then.value - 1) > 0.05)
+      )
+        return {
+          why: "The count changed a lot in a single year, as can happen when a border moves or a count is corrected. So we don’t set it beside others.",
+          few: "whose count changed a lot in a single year",
+          value: change,
+        };
+      return change;
+    },
     did: (v) =>
       Math.abs(v) < 0.05
         ? "had as many people as in 2020"
@@ -681,8 +712,8 @@ export const subjects: Subject[] = [
       filled: [money + "estimated_share", "Spending", y],
       ...Object.fromEntries(Object.keys(extras).map((c) => [c, [money + "spending", c, y] as Series])),
     }),
-    value: (got, { kind }) => {
-      if (!got.total || !got.people?.value) return;
+    value: (got, { kind }, beside) => {
+      if (!got.total || !got.people?.value || tiny(got.people, beside)) return;
       const apart =
         kind === "state" ? 0 : Object.keys(extras).reduce((sum, c) => sum + (got[c]?.value ?? 0), 0);
       const each = (got.total.value - apart) / got.people.value;

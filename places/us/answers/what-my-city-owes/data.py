@@ -22,14 +22,13 @@ def amount(measure, category="", year="2022"):
     return f"(SELECT value FROM f x WHERE x.pk = t.pk AND x.measure = 'spending-governments/{measure}' AND x.category = '{category}' AND x.period = 'FY{year}')"
 
 
-def wrong(year="2022"):
+def wrong(year="2022", kind="likely_error"):
     """The places whose debt total in one count is probably wrong, from the notes of the source."""
     return ("(SELECT n.place FROM notes n JOIN measures m ON m.pk = n.measure WHERE m.id = 'us/spending-governments/debt' "
-            f"AND n.category = '' AND n.period = 'FY{year}' AND n.kind = 'likely_error')")
+            f"AND n.category = '' AND n.period = 'FY{year}' AND n.kind = '{kind}')")
 
 
-# Everyone the Census Bureau didn't mostly guess. `owes` also leaves out debt that its own interest contradicts:
-# more than three years of income with almost no interest, or interest above a fifth of the debt.
+# Everyone the Census Bureau didn't mostly guess. `owes` also leaves out debt that its own interest contradicts. See registry/pairs.json.
 BASE = f"""
     WITH RECURSIVE asked AS MATERIALIZED (
         SELECT t.pk, t.id, t.kind, t.state, t.through AS closed, t.value AS income, r.value AS residents, {amount('debt')} AS debt,
@@ -42,7 +41,7 @@ BASE = f"""
                           AND e.category IN ('Debt', 'Money in') AND e.period = 'FY2022' AND e.value > 50)
     ), owes AS MATERIALIZED (
         SELECT *, 12.0 * debt / income AS months, 100.0 * interest / spent AS cents FROM asked
-        WHERE debt > 0 AND spent > 0 AND interest <= 0.2 * debt AND NOT (debt > 3 * income AND interest < 0.002 * debt)
+        WHERE debt > 0 AND spent > 0 AND pk NOT IN {wrong(kind="contradicts")}
     ), cities AS (SELECT * FROM owes WHERE kind = 'city')"""
 
 
@@ -163,7 +162,7 @@ def build(db):
 
     later = BASE + f""", again AS (
         SELECT t.pk, t.months, 12.0 * {amount('debt', year='2024')} / {amount('revenue', year='2024')} AS later FROM cities t
-        WHERE t.pk NOT IN {wrong('2024')} AND NOT EXISTS (SELECT 1 FROM f e WHERE e.pk = t.pk AND e.measure = 'spending-governments/estimated_share'
+        WHERE t.pk NOT IN {wrong('2024')} AND t.pk NOT IN {wrong('2024', 'contradicts')} AND NOT EXISTS (SELECT 1 FROM f e WHERE e.pk = t.pk AND e.measure = 'spending-governments/estimated_share'
                           AND e.category IN ('Debt', 'Money in') AND e.period = 'FY2024' AND e.value > 50)
     ), both AS (SELECT * FROM again WHERE later > 0)"""
 

@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal
 from unittest import mock
 
-from engine import check, download, online, privacy, proof, registry, source
+from engine import check, download, online, privacy, proof, registry, sets, source
 from engine.tests.sample import PDF, Case, single, total
 
 
@@ -227,6 +227,34 @@ class Words(Case):
         self.assertIn("id/boise, total: 0.9% in 2024 is 1.8 times the year before (0.5% in 2023)", said)
         self.assertIn("id/nampa, total: 0.02% in 2024 is 2.5 times smaller than the year before", said)
         self.assertNotIn("id/meridian", said)
+
+    def test_another_records_missing_file_stops_nobody(self):
+        """Florida's check ended because the Census Bureau's large file couldn't be downloaded that minute."""
+        self.write("id/taxes")
+        real = source.rows
+        def rows(folder, meta, *more):
+            if folder.name == "taxes":
+                raise source.SourceError("places/id/taxes/source.json", 1, "the large file for this source could not be fetched")
+            return real(folder, meta, *more)
+        with mock.patch.object(source, "rows", rows), mock.patch.object(check, "_read_for_numbers", wraps=check._read_for_numbers) as asked:
+            asked.side_effect = lambda s: list(source.rows(s.folder, s.meta))
+            found = check.survey()
+        self.assertEqual(found["id/taxes"]["documents"], check._marks(self.proof["documents"]))
+
+    def test_a_question_that_takes_two_years_in_a_row(self):
+        waits = lambda id: [sets.Set("up", "Why is it going up?", "", "", "state", (id,), periods=2)] if id == "id/taxes" else []
+        def says(*years, name="id/taxes"):
+            sets.years.cache_clear()
+            self.addCleanup(sets.years.cache_clear)
+            with mock.patch.object(sets, "waiting_for", waits):
+                found = self.rates([(p, y, v) for y, v in years for p in ("id/boise", "id/meridian", "id/nampa")], name)
+            # It never stops anybody: one year is worth having, too.
+            self.assertNotIn("years in a row", self.says(found, "fix"))
+            return self.says(found, "look")
+        self.assertIn("“Why is it going up?” takes 2 years in a row of the same number, and this has 2025.", says(("2025", "0.5")))
+        self.assertIn("this has 2023, 2025.", says(("2023", "0.5"), ("2025", "0.6")))
+        self.assertNotIn("in a row", says(("2024", "0.5"), ("2025", "0.6")))
+        self.assertNotIn("in a row", says(("2025", "0.5"), name="id/rates"))
 
     def test_missing_rate_component_only_when_other_years_add_up(self):
         self.meta.update(records=["taxes"], measures={"rate": {"record": "taxes", "label": "Property tax rate",

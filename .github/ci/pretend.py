@@ -1,5 +1,7 @@
 """A made-up GitHub for the tests. It answers in the shapes GitHub's documentation gives, from a small world in memory and real Git repositories on this disk."""
 import contextlib
+import copy
+import hashlib
 import io
 import json
 import os
@@ -11,9 +13,10 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
+from urllib.parse import urlsplit
 
 from engine.tests import sample            # First, because it drops the Git variables a hook sets.
-from engine import cli, download, read as reading, source
+from engine import check, cli, download, read as reading, registry, source
 from engine.tests.test_read import BOOK, ROWS, TOTALS, number
 import auto
 import branch
@@ -22,6 +25,7 @@ import contribution
 import graph
 import keep
 import ledger
+import links
 import merge
 import proposed
 import published
@@ -38,6 +42,18 @@ def askers():
     return [m for m in list(sys.modules.values()) if getattr(m, "api", None) is REAL]
 
 
+def memories():
+    """Every dict, list and set of the modules here, as it is now."""
+    here = Path(__file__).resolve().parent
+    return {f"{m.__name__}.{name}": copy.deepcopy(value) for m in list(sys.modules.values()) if Path(getattr(m, "__file__", None) or "/").resolve().parent == here
+            for name, value in vars(m).items() if isinstance(value, (dict, list, set)) and not name.startswith("__")}
+
+
+def remembered(before):
+    """Which of them something was left in since."""
+    return sorted(name for name, value in memories().items() if name in before and value != before[name])
+
+
 class Nobody:
     """Stands where `gh` would be started. A test that gets here fails, and nothing takes this for a GitHub that is tired."""
     def __getattr__(self, name):
@@ -48,7 +64,12 @@ class Nobody:
     check_output = Popen = run
 
 
+def nowhere(*said):
+    raise AssertionError(f"A test sent something to the real civic.sh: {said[:2]}")
+
+
 report.subprocess = graph.subprocess = Nobody()
+SEND, links.send = links.send, nowhere            # The real one is only for the test of how it speaks.
 
 OWNER = {"login": "owner", "id": 1, "type": "User"}
 BOT = {"login": "github-actions[bot]", "id": 41898282, "type": "Bot"}
@@ -70,6 +91,47 @@ def git(folder, *args, **more):
 
 def refuse(status, message):
     raise subprocess.CalledProcessError(1, "gh", output=json.dumps({"message": message, "status": str(status)}).encode())
+
+
+class Door:
+    """civic.sh/send, with the rules of mcp/src/links.ts. The official websites are asked of engine/check.py, which keeps the same rule."""
+    def __init__(self, live):
+        self.live, self.rows, self.asked, self.down = live, {}, [], ""          # {(place, record, link): "" on the list, "waits" for the town's website, or why an agent gave it up}
+
+    def _whose(self, place, link):
+        """(is it official, or proven by our program, the town's own website as far as anybody knows)."""
+        there, host, live = registry.place(place), urlsplit(link).hostname, self.live()
+        own = next((w["website"] for w in live.get("websites", []) if w["place"] == place and w["website"]), there.website)
+        near = [own, *(p.website for p in (*map(registry.place, there.counties), registry.place(there.state)) if p)]
+        return check._is_official(host, {check._host(w): "" for w in near if w}) or not check._is_shared(host) and self.print(place, link) in live.get("pages_proven", []), own
+
+    @staticmethod
+    def print(place, link):
+        return hashlib.sha256(f"{place} {link}".encode()).hexdigest()[:16]
+
+    def handed(self):
+        """What agents get: what is on the list, and still has something that speaks for it."""
+        return [row for row, state in self.rows.items() if state == "" and self._whose(row[0], row[2])[0]]
+
+    def send(self, place, record, link):
+        row = place, record, link
+        self.asked.append(row)
+        if self.down:
+            return self.down
+        if not link.startswith("https://") or re.search(r"\s", link):
+            return 422, {"ok": False, "why": "secure" if link.startswith("http://") else "address"}
+        good, own = self._whose(place, link)
+        if not good and (own or check._is_shared(urlsplit(link).hostname)):
+            if self.rows.get(row) in ("", "waits"):              # Nothing speaks for it any more, so no agent gets it.
+                del self.rows[row]
+            return 422, {"ok": False, "why": "official", "print": self.print(place, link)}
+        state = "" if good else "waits"
+        if row not in self.rows and sum(r[:2] == (place, record) and s == state for r, s in self.rows.items()) >= 3:
+            return 200, {"ok": True, "enough": True}
+        if self.rows.get(row, "") in ("", "waits"):
+            self.rows[row] = state
+            return 200, {"ok": True, **({} if good else {"needs": "website"})}
+        return 409, {"ok": False, "why": "opened", "word": self.rows[row]}
 
 
 class GitHub:
@@ -192,9 +254,9 @@ class GitHub:
             pr = self.pulls.get(int(parts[1])) or refuse(404, "Not Found")
             return self._merge(pr, data) if parts[2:] == ["merge"] else json.loads(json.dumps(pr))
         if parts[:2] == ["issues", "comments"]:
-            return None
+            return next(c for cs in self.comments.values() for c in cs if c["id"] == int(parts[2])).update(data) if method == "PATCH" else None
         if parts[0] == "issues":
-            return self._issue(parts, method, data, first)
+            return self._issue(parts, method, data, first, query)
         if parts[:2] == ["actions", "workflows"]:
             if parts[3] == "dispatches":
                 if parts[2] == "check.yml":
@@ -214,7 +276,29 @@ class GitHub:
             return self.zips[int(parts[2])][1]
         raise AssertionError(f"Nobody expected {method} {path}")
 
-    def _issue(self, parts, method, data, first):
+    def filled(self, number, user, title="[link] ", labels=("link",), **fields):
+        """Somebody opens an issue with a form. GitHub leaves off a label that the repository doesn't have."""
+        body = "\n\n".join(f"### {head.replace('_', ' ')}\n\n{said or '_No response_'}" for head, said in fields.items())
+        if number in self.issues:              # Its author changes it. The labels stay.
+            self.issues[number].update(user=user, body=body, edited=self.now)
+            return self.issues[number]
+        self.issues[number] = {"number": number, "node_id": f"I_{number}", "state": "open", "user": user, "title": title, "body": body, "comments": 0, "created_at": self.now, "edited": None, "given": [],
+                               "labels": [{"name": n} for n in labels if n in self.names]}
+        return self.issues[number]
+
+    def give(self, number, name):
+        """The owner gives an issue a label."""
+        self.issues[number]["labels"].append({"name": name})
+        self.issues[number]["given"].append({"createdAt": self.now, "label": {"name": name}})
+
+    def _issue(self, parts, method, data, first, query):
+        if method == "DELETE" and parts[2] == "labels":
+            self.issues[int(parts[1])]["labels"] = [l for l in self.issues[int(parts[1])]["labels"] if l["name"] != parts[3]]
+            return self.issues[int(parts[1])]["labels"]
+        if len(parts) == 1 and method == "GET" and "labels" in query:
+            found = [i for i in self.issues.values() if i["state"] == "open" and query["labels"] in {l["name"] for l in i.get("labels", ())}]
+            many = int(query["per_page"])
+            return sorted(found, key=lambda i: (i["created_at"], i["number"]), reverse=True)[many * (int(query["page"]) - 1):][:many]
         if len(parts) == 1 and method == "GET":
             return [i for i in self.issues.values() if i["state"] == "open" and "pull_request" not in i] if first else []
         if len(parts) == 1:
@@ -271,6 +355,9 @@ class GitHub:
         if query is graph.AUTHORS:
             wrote = [p for p in self.pulls.values() if p["merged"] and any(f.startswith(values["path"] + "/") for f in p["changed"])]
             return {"repository": {"ref": {"target": {"history": {"nodes": [{"associatedPullRequests": {"nodes": [{"author": {"databaseId": p["user"]["id"]}}]}} for p in wrote]}}}}}
+        if query is links.APPROVED:
+            i = self.issues[values["number"]]
+            return {"repository": {"issue": {"createdAt": i["created_at"], "lastEditedAt": i["edited"], "timelineItems": {"nodes": i["given"]}}}}
         if ": history(" in query:
             wrote = lambda path: sorted((p for p in self.pulls.values() if p["merged"] and any(f.startswith(path + "/") for f in p["changed"])), key=lambda p: p["merged_at"], reverse=True)
             node = lambda p: {"id": p["node_id"], "number": p["number"], "author": {"login": p["user"]["login"], **({"databaseId": p["user"]["id"]} if p["user"]["type"] == "User" else {})}}
@@ -323,14 +410,21 @@ class World(sample.Case):
 
     def setUp(self):
         super().setUp()
+        self.addCleanup(lambda before: self.assertEqual(remembered(before), [], "The next test would find what this one left there. Give it a fresh one in World.setUp."), memories())
         self.hub = GitHub(self.home)
+        self.door = Door(lambda: json.loads(git(self.hub.remote, "show", "live:live.json")) if git(self.hub.remote, "for-each-ref", "refs/heads/live") else {})
         old = os.getcwd()
         self.addCleanup(os.chdir, old)
         patch = mock.patch.dict(os.environ, GITHUB_REPOSITORY="somebody/records", GITHUB_REPOSITORY_ID="77")
         patch.start()
         self.addCleanup(patch.stop)
+        # What the program remembers for one run. Every made-up GitHub counts its files from the same number, so a test would get an earlier one's.
+        for memory, fresh in ((keep.fetched, {}), (graph.left, {"points": 1000})):
+            patch = mock.patch.dict(memory, fresh, clear=True)
+            patch.start()
+            self.addCleanup(patch.stop)
         for target, values in [(m, {"api": self.hub.api}) for m in askers()] + [
-                (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (stay, {"remote": lambda: str(self.hub.remote)}), (published, {"ON": True}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
+                (graph, {"ask": self.hub.ask}), (links, {"send": self.door.send}), (branch, {"remote": lambda: str(self.hub.remote)}), (stay, {"remote": lambda: str(self.hub.remote)}), (published, {"ON": True}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
                 (ledger, {"now": lambda: self.hub.at})]:
             patch = mock.patch.multiple(target, **values)
             patch.start()
@@ -359,11 +453,11 @@ class World(sample.Case):
 
     def civic(self, *args):
         """./civic without starting a program for each call."""
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             failed = cli.main(list(args))
         if failed:
-            raise contribution.said_no(args, out.getvalue())
+            raise contribution.said_no(args, out.getvalue() + err.getvalue())
         return out.getvalue()
 
     def folder(self, name=BOISE, **files):

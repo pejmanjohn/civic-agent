@@ -7,7 +7,7 @@ import { Miniflare } from "miniflare";
 import { databases, liveId, liveTables, localPair, state } from "./local.ts";
 import { answerParts } from "./answers.mjs";
 import { indexNames } from "./names.mjs";
-import { assign, numbered, pointing } from "./numbers.mjs";
+import { assign, numbered, numbersOf, pointing, unknown } from "./numbers.mjs";
 import { apply, literal, local, plan, seal } from "./sync.mjs";
 
 const mode = process.argv[2];
@@ -54,28 +54,40 @@ const filters = national
     }
   : {};
 // Source keys in the build depend on folder order. Number the national rows separately so adding a town
-// leaves every national reference unchanged. CIVIC_KEYS names a file with the numbers the site's database
-// has now: those stay, and only what is new gets a number, after the highest. Without it, as the build says.
-const kept = national && process.env.CIVIC_KEYS ? JSON.parse(readFileSync(process.env.CIVIC_KEYS, "utf8")) : {};
+// leaves every national reference unchanged.
 const alone = (table) => (filters[table] ? (row, i) => i + 1 : (row) => row.pk);
-let moved = false;
-const keys = Object.fromEntries(
-  (national ? Object.entries(numbered) : []).map(([table, what]) => {
-    const rows = db.prepare(`SELECT pk,${what} AS what FROM ${table}${filters[table] ?? ""} ORDER BY pk`).all();
-    const given = assign(rows, kept[table], alone(table));
-    moved ||= rows.some((row, i) => given.get(row.pk) !== alone(table)(row, i));
-    return [table, given];
-  }),
-);
+let moved = false,
+  keys = {};
+/**
+ * Decides the number of every place, source, measure, category, period and edition before a row is copied.
+ * `kept` are the numbers the database that will be written to has now: those stay, and only what is new gets a
+ * number, after the highest. A local load reads them from the local database by itself, and the publisher
+ * from the database the site reads, which it hands over in the file that CIVIC_KEYS names.
+ */
+function number(kept) {
+  keys = Object.fromEntries(
+    (national ? Object.entries(numbered) : []).map(([table, what]) => {
+      const rows = db.prepare(`SELECT pk,${what} AS what FROM ${table}${filters[table] ?? ""} ORDER BY pk`).all();
+      const given = assign(rows, kept[table], alone(table));
+      moved ||= rows.some((row, i) => given.get(row.pk) !== alone(table)(row, i));
+      return [table, given];
+    }),
+  );
+}
 const tables = db
   .prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid")
   .all()
   .map((row) => row.name)
   .filter((t) => !excluded.includes(t));
+if (national)
+  for (const table of tables) {
+    const problem = unknown(table, db.prepare(`SELECT name,type FROM pragma_table_info('${table}')`).all());
+    if (problem) throw new Error(problem);
+  }
 const counts = Object.fromEntries(
   tables.map((t) => [t, db.prepare("SELECT count(*) n FROM " + t + (filters[t] ?? "")).get().n]),
 );
-const indexes = ["name_index"];
+const indexes = ["name_index", "areas", "town_schools"];
 if (national) for (const t of indexes) counts[t] = names.prepare("SELECT count(*) n FROM " + t).get().n;
 if (code === "wa" && !counts.figures) throw new Error("No Washington figures to load.");
 const groups =
@@ -357,7 +369,8 @@ function write(path) {
   return seal(path);
 }
 
-// Makes the local databases hold what the file holds. Only rows that differ are written, so a second load is quick.
+// Makes the local databases hold what this build holds, under the numbers they already use. Only rows that differ
+// are written, so a second load is quick, and so is one after a build that numbered its places another way.
 async function localLoad(path) {
   const mf = new Miniflare({
     resourcePersistencePath: `${state}/v3`,
@@ -384,10 +397,16 @@ async function localLoad(path) {
   try {
     const live = await mf.getD1Database("LIVE");
     await live.batch(liveTables.map((sql) => live.prepare(sql)));
-    for (const name of localId === sqlId ? ["DB"] : ["DB", "ANALYTICS"]) {
-      const d1 = await mf.getD1Database(name),
-        to = local(d1);
-      const written = await apply(await plan(path, to), to);
+    const both = [];
+    for (const name of localId === sqlId ? ["DB"] : ["DB", "ANALYTICS"]) both.push(await mf.getD1Database(name));
+    const held = national ? await numbersOf(local(both[0]).read) : {};
+    number(held);
+    write(path);
+    // Both are looked at before either is written.
+    const plans = [];
+    for (const d1 of both) plans.push(await plan(path, local(d1), { numbers: held }));
+    for (const [i, d1] of both.entries()) {
+      const written = await apply(plans[i], local(d1));
       console.log("Verified local D1", code, { written, bytes: (await d1.prepare("SELECT 1").all()).meta.size_after });
     }
   } finally {
@@ -395,11 +414,12 @@ async function localLoad(path) {
   }
 }
 
-if (mode === "--file") console.log(write(process.argv[4]));
-else {
+if (mode === "--file") {
+  number(national && process.env.CIVIC_KEYS ? JSON.parse(readFileSync(process.env.CIVIC_KEYS, "utf8")) : {});
+  console.log(write(process.argv[4]));
+} else {
   const folder = mkdtempSync(join(tmpdir(), "civic-"));
   try {
-    write(join(folder, code + ".db"));
     await localLoad(join(folder, code + ".db"));
   } finally {
     rmSync(folder, { recursive: true });

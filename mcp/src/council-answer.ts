@@ -6,6 +6,7 @@ import { askCouncil, bySeat, council, councilRecord, decisionOf, short, type Cou
 import type { Databases } from "./data.ts";
 import { immediate } from "./questions.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
+import { closed } from "../../site/src/country/words.ts";
 
 /* A council's answer in the question box, and at an address of its own. The words come from council.ts, which find_data
    uses too. Here they are cut to what fits beside a picture: a day, a vote, or a list of people. */
@@ -29,7 +30,7 @@ const clerk = (c: CouncilAnswer) =>
   `The ${c.place.name.replace(/^(?:Town|City|Village) of /, "")} ${c.place.kind === "county" || /\bCity$/.test(c.place.name) ? "" : c.place.kind === "town" ? "Town " : "City "}Clerk`;
 
 /** Its title in a sentence, without the number that tells two votes of one day apart. */
-const titleOf = (d: Decision, most: number) => short(d.title.replace(/ \(vote \d+ of \d+ that day\)/, ""), most);
+const titleOf = (d: Decision, most: number) => closed(short(d.title.replace(/ \(vote \d+ of \d+ that day\)/, ""), most));
 
 type Decision = NonNullable<CouncilAnswer["decisions"]>[number];
 const linkOf = (c: CouncilAnswer, d: Decision) => addressOf(c.place.id, "decisions", d.id);
@@ -45,6 +46,9 @@ export function voted(d: Decision) {
     return `${count} on a motion about it. We can’t say that the thing itself passed or failed`;
   return /^(?:Failed|Not )/.test(d.what) ? `${count}, and it failed` : count;
 }
+/** Where a vote is from when the city's own list of votes doesn't say it, or says another count. The link leads to that list. */
+const sources = (d: Decision) =>
+  (d.result.match(/[^.]*(?:clerk.s notes|list of votes)[^.]*\./g) ?? []).map((s) => s.trim()).join(" ");
 const WORD = /^(?:Passed|Failed|Put off|Turned down|Confirmed)$/;
 
 /** One vote: what it was on, how it went, and who was against. With `first`, the question didn't say which vote, so the answer begins with that. */
@@ -72,12 +76,15 @@ function forVote(c: CouncilAnswer, d: Decision, first = false): Partial<Answer> 
               : `${plain} The record doesn’t say how each member of ${whose(c)} voted.`,
         }),
     line:
-      against ??
-      (no.length
-        ? `On ${full(d.date)}.` // Somebody may send this. The names are too many for it, and nothing is "below" in a message.
-        : d.status === "decided"
-          ? `On ${full(d.date)}.${count && d.no === 0 ? " Nobody voted no." : ""}`
-          : undefined),
+      [
+        against ??
+          (no.length
+            ? `On ${full(d.date)}.` // Somebody may send this. The names are too many for it, and nothing is "below" in a message.
+            : d.status === "decided" && `On ${full(d.date)}.${count && d.no === 0 ? " Nobody voted no." : ""}`),
+        sources(d),
+      ]
+        .filter(Boolean)
+        .join(" ") || undefined,
     ...(count &&
       d.status === "decided" && {
         council: {
@@ -192,7 +199,7 @@ function drawn(c: CouncilAnswer, b: Book, exact = true): Answer {
   if (!c.person)
     for (const o of others.filter((o) => o.status === "decided").slice(0, 4))
       more.push({
-        question: titleOf(o, 150),
+        question: titleOf(o, 80),
         say: o.yes === undefined ? o.result.split(". ")[0] : `${o.what}, **${o.yes} to ${o.no}**.`,
         link: linkOf(c, o),
       });
@@ -208,7 +215,7 @@ function drawn(c: CouncilAnswer, b: Book, exact = true): Answer {
     question: c.question.replaceAll("'", "’"),
     say: "",
     ...Object.fromEntries(Object.entries(about).filter(([, v]) => v !== undefined)),
-    more: [...more, ...next(b, undefined, undefined, 3)],
+    more: [...more, ...next(b, undefined, undefined, { most: 3 })],
     place: { id: place.id, name: place.name, state: place.state ?? "", link: "/" + place.id },
     source: { name: c.source.publisher, url: c.link || c.source.url, page: `${publicBase}/${c.source.id}` },
     as_of: full(c.as_of),
@@ -228,7 +235,7 @@ const unheard = (c: CouncilAnswer, b: Book): Answer => ({
       say: d.result.split(". ")[0] + ".",
       link: linkOf(c, d),
     })),
-    ...next(b, undefined, undefined, 3),
+    ...next(b, undefined, undefined, { most: 3 }),
   ],
   place: { id: c.place.id, name: c.place.name, state: c.place.state ?? "", link: "/" + c.place.id },
   source: { name: c.source.publisher, url: c.source.url, page: `${publicBase}/${c.source.id}` },

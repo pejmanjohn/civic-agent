@@ -29,7 +29,7 @@ const loop = (w) => {
 
 test("200 agents until nothing is needed: nothing twice, and reading keeps up", async (t) => {
   t.after(back);
-  const w = world();
+  const w = world({ first: true });
   let seed = 11;
   const draw = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
   const loops = Array.from({ length: 200 }, (_, n) => ({ ready: w.at + n * 3000, had: [], sent: 0, read: 0 }));
@@ -97,7 +97,7 @@ test("200 agents until nothing is needed: nothing twice, and reading keeps up", 
 test("the order is the one in registry/order.json, and moving a line there moves it here", async (t) => {
   t.after(back);
   const w = world();
-  assert.deepEqual([...order].sort(), ["again", "asked", "confirms", "due", "files", "finds", "reads", "sets"]);
+  assert.deepEqual([...order].sort(), ["again", "asked", "confirms", "due", "files", "finds", "first", "reads", "sets"]);
   const { due, sets, files, finds } = w.index;
   due.push({ ...files.at(-1), id: "id/boise/budget", kind: "update", set: undefined });
   const got = async (...gone) => {

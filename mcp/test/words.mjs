@@ -17,10 +17,14 @@ const { results } = await env.DB_us.prepare(
 const up = /^(?:Up|Growing|Gaining|More|Better)\.$/;
 const down = /^(?:Down|Shrinking|Losing|Less|Fewer|Worse)\.$/;
 const flat = /^(?:About the same|It goes up and down)\.$/;
+const record = /^The (lowest|highest) in (three|four|five|six|seven|eight|nine|ten) years\.$/;
+const years = ["three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const plain = (n) => Number(n.replace(/,/g, ""));
 const words = {};
 const wrong = [];
 let asked = 0;
 let pairs = 0;
+let records = 0;
 for (const { id } of results.filter((_, i) => i % parts === part - 1)) {
   const b = await open(env, id, "*");
   for (const topic of topics.filter((t) => t.over)) {
@@ -31,11 +35,26 @@ for (const { id } of results.filter((_, i) => i % parts === part - 1)) {
     (words[topic.id] ??= {})[word] = (words[topic.id][word] ?? 0) + 1;
     const off = (why) => wrong.push([topic.id, id, why, word, t.say, t.line ?? ""].join(" | "));
     if (t.say.startsWith(word)) off("said twice");
-    if (t.word && !up.test(word) && !down.test(word) && !flat.test(word)) off("a word nobody knows");
+    if (t.word && !up.test(word) && !down.test(word) && !flat.test(word) && !record.test(word))
+      off("a word nobody knows");
     if (up.test(word) && /\b(?:fewer|less)\b/.test(t.say)) off("up, and the sentence says fewer");
     if (down.test(word) && /\bmore\b/.test(t.say)) off("down, and the sentence says more");
     if ((up.test(word) || down.test(word)) && /as many as/.test(t.say))
       off("as many as before, and a direction");
+    // It names every year that it is the lowest of, and it is.
+    const [, end, many] = record.exec(word) ?? [];
+    if (end) {
+      const line = t.line ?? "";
+      const [now, first] = (/^([\d,]+) .*?, from ([\d,]+)\./.exec(line) ?? []).slice(1).map(plain);
+      const among = /Between them: ([^.]+)\./.exec(line)?.[1] ?? "";
+      const other = [first, ...[...among.matchAll(/([\d,]+) in \d{4}/g)].map((m) => plain(m[1]))];
+      const named = new Set(`${t.say} ${among}`.match(/\b20\d\d\b/g));
+      records++;
+      if (named.size !== years.indexOf(many) + 3) off("the sentence doesn't name as many years");
+      if (!other.every((n) => (end === "lowest" ? now < n * 0.951 : now > n * 1.049))) off(`not the ${end}`);
+      if ((end === "lowest" ? /\bmore\b/ : /\b(?:fewer|less)\b/).test(t.say))
+        off(`${end}, and the sentence says the opposite`);
+    }
     // Then what happened between them has to be there, or nobody can see why.
     if (word === "It goes up and down." && /as many as/.test(t.say) && !/Between them/.test(t.line ?? ""))
       off("no years between");
@@ -58,6 +77,8 @@ console.log(
   "answers here,",
   pairs,
   "with two counts,",
+  records,
+  "lowest or highest,",
   wrong.length,
   "wrong",
   JSON.stringify(words),

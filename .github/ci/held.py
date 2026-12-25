@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import branch
 import ledger
-from engine import source
+from engine import council, source
 from read import by_a_program
 
 SEEN = Path("build/held.json")
@@ -49,6 +49,7 @@ def lines():
         if not table.is_file() or not table.resolve().is_relative_to(source.PLACES):
             continue
         rows = source.parse_entries(table.read_bytes(), name)              # Read the way the build reads it, so both see the same lines.
+        ids = council.goes_with(rows, ids) if by_a_program(table.parent) else set(ids)
         gone = {"title": NOT_SHOWN, "text": "", **({} if by_a_program(table.parent) else {"where": NOT_SHOWN})}              # Somebody's own "where" can quote the page.
         out = io.StringIO()
         kept = csv.DictWriter(out, source.ENTRY_FIELDS, lineterminator="\n")

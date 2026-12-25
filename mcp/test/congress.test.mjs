@@ -7,7 +7,7 @@ import { connect } from "./client.mjs";
 
 const raw = new DatabaseSync(":memory:");
 raw.exec(`CREATE TABLE places(pk INTEGER PRIMARY KEY,id TEXT,name TEXT,kind TEXT,state TEXT,county TEXT,population INTEGER,active INTEGER);
-CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE sources(pk INTEGER PRIMARY KEY,id TEXT,retrieved TEXT,leaves_out TEXT);
+CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE areas(term TEXT,id TEXT,name TEXT,people INTEGER,whole INTEGER);CREATE TABLE sources(pk INTEGER PRIMARY KEY,id TEXT,retrieved TEXT,leaves_out TEXT);
 CREATE TABLE measures(pk INTEGER PRIMARY KEY,id TEXT);
 CREATE TABLE figures(place INTEGER,measure INTEGER,category TEXT,period TEXT,value REAL,through TEXT,doc TEXT);
 CREATE TABLE entries(source INTEGER,id TEXT,place INTEGER,date TEXT,until TEXT,title TEXT,text TEXT,url TEXT,location TEXT);
@@ -532,7 +532,9 @@ test("the server answers both questions in one call each, and search and fetch a
   );
   const { results } = await call("search", { query });
   assert.equal(results[0].url, "https://clerk.house.gov/Votes/2025190");
-  assert.equal(JSON.parse((await call("fetch", { id: results[0].id })).text).summary, vote.summary);
+  const doc = await call("fetch", { id: results[0].id });
+  assert.equal(doc.url, results[0].url);
+  assert.equal(JSON.parse(doc.text).summary, vote.summary);
   const place = await call("place", { place: "il/medora", record: "officials" });
   assert.equal(place.congress.house[0].name, "Nikki Budzinski");
   const mayor = await call("find_data", { query: "who is the mayor of Medora, Illinois" });

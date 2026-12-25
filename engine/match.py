@@ -26,6 +26,7 @@ from pathlib import Path
 
 from engine import documents, next as hand, online, registry, source
 from engine.online import joined, shown_name
+from engine.rows import _orders
 
 KINDS = ("county", "city", "town", "school", "district")
 ENOUGH = 8           # Sure rows needed before a number is believed,
@@ -339,7 +340,7 @@ def match(rows: list[Row], state: str, kinds=(), known: dict | None = None) -> l
                     continue
             if not id and len(row.name) == cut:
                 words = [*said.words[:-1], re.findall("[a-z0-9]+|$", row.name.lower())[-2:][0]]         # The S that is left of Shores isn't South.
-                id, how = _one(_starting(words, kind, here, world), words, row, here, world), "the start of its name, which the file cut off, and county"
+                id, how = _one(set().union(*(_starting(words, k, here, world) for k in ([kind] if kind else only))), words, row, here, world), "the start of its name, which the file cut off, and county"
                 id = id if here else ""
             if id and not here:
                 how, exact = "name, and no other place has it", said.words == world.words[id]
@@ -626,6 +627,15 @@ def columns(path: Path, spec: dict) -> str:
     return says + (f"Columns, in row {at}" + f", so add --header-row {at}" * (at != int(spec.get("header_row") or 1)) + ", with an example of each:\n" + "\n".join(lines[:60]) if lines else "There is no table in it.")
 
 
+def _each(path: Path, table: dict, columns: list[str], held: set) -> list[dict]:
+    """The same table for every sheet that has these columns: one for each county, or for each year. Sheets that proof.json has already stay as they are."""
+    has = lambda sheet: next(iter(documents.table(path, {**table, "sheet": sheet})), {})
+    found = [sheet for sheet in documents.sheets(path) if sheet not in held and set(columns) <= set(has(sheet))]
+    if odd := next((s for s in found if _orders(s) or online.HIDDEN.search(s) or not s.isprintable() or len(s) > 31), None):            # It would stand in proof.json, where every agent reads it. Excel allows 31 letters.
+        raise Refused(f"The name of sheet {[*documents.sheets(path)].index(odd) + 1} isn't a name. Look at the file, and name the sheets you want with --sheet, one by one.")
+    return [{**table, "sheet": sheet} for sheet in found]
+
+
 def _headed(path, spec) -> tuple[int, list[dict]]:
     """The row with the columns' names, and the first rows under it. A title above the table has one cell, or two."""
     asked = int(spec.get("header_row") or 0)
@@ -651,13 +661,24 @@ def run(folder: Path, file="", doc="", id="", name="", county="", type="", kinds
     except ValueError as error:
         raise Refused(f"proof.json isn't JSON: {error}.") from None
     specs = [r for r in online._replays(given) if (not doc or r.get("doc") == doc) and (not id or r.get("id_column") == id) and r.get("id_column")]
-    asked = {k: v for k, v in {"sheet": sheet, "header_row": header_row, "file": inside, "where": dict(_pair(w) for w in where)}.items() if v}
+    asked = {k: v for k, v in {"sheet": "" if sheet == "each" else sheet, "header_row": header_row, "file": inside, "where": dict(_pair(w) for w in where)}.items() if v}
     id = id or (specs[0]["id_column"] if specs else "")
     specs = [s for s in specs if s["id_column"] == id]
     home = registry.place("/".join(folder.relative_to(source.PLACES).parts[:-1]))
     every, codes, opened = {}, [], {}
     with tempfile.TemporaryDirectory() as into:
-        for spec in [{**s, **asked} for s in specs] or [asked]:            # One for each year, or for each county's sheet.
+        tables = [{**s, **asked} for s in specs] or ([] if sheet == "each" else [asked])            # One for each year, or for each county's sheet.
+        if sheet == "each":            # The first table says how to read the sheets that have none yet.
+            like = {k: v for k, v in (tables[0] if tables else asked).items() if k not in ("places", "matches", "sheet")}
+            from_ = doc or like.get("doc", "")
+            path, like["doc"] = opened[from_] = _file(file, from_, given, Path(into))
+            try:
+                tables += _each(online._inside(path, like, Path(into))[0], like, f"{id or name} + {name or id}".split(" + "), {t.get("sheet") for t in tables if t.get("doc") in ("", like["doc"])})
+            except (documents.CannotRead, documents.NotThere, ValueError) as error:
+                raise Refused(shown_name(error, 300) + ".") from None
+            if not tables:
+                raise Refused("No sheet has these columns. Is --header-row right?")
+        for spec in tables:
             wanted = doc or spec.get("doc", "")
             if wanted not in opened:
                 opened[wanted] = _file(file, wanted, given, Path(into))
@@ -688,7 +709,7 @@ def run(folder: Path, file="", doc="", id="", name="", county="", type="", kinds
         if not row.place and row.how not in ("you said no", "it reads like an order") and before.get(row.code) in registry.places(state):
             row.place, row.how, answers[_key(row)] = before[row.code], "you said so", before[row.code]
     places = _places_of(rows)
-    _write(proof, given, specs, {**codes[0][0], "id_column": id}, [{code: place for code, place in places.items() if code in held} for _, held in codes])
+    _write(proof, given, specs, [{**table, "id_column": id} for table, _ in codes[len(specs):]], [{code: place for code, place in places.items() if code in held} for _, held in codes])
     _keep(desk, rows, answers)
     given = [("--id", id), ("--name", name), ("--county", county), ("--type", type), *(("--kind", k) for k in kinds), ("--sheet", sheet), ("--header-row", header_row or ""), *(("--where", w) for w in where), ("--inside", inside), ("--doc", doc)]
     line = " ".join(["./civic match", source.source_id(folder), *([shlex.quote(str(file))] if file else []), *(f"{flag} {shlex.quote(str(v))}" for flag, v in given if v)])
@@ -808,10 +829,10 @@ def _write(proof, given, specs, fresh, places):
         for old in ("places", "matches"):
             spec.pop(old, None)
         spec["places"] = held
-    if not specs:
-        others = online._replays(given)
-        fresh = {"doc": "", **fresh, "period": "", "columns": {}, "places": places[0]}
-        given["replay"] = [*others, fresh] if others else fresh
+    made = [{"doc": "", **table, **({} if table.get("columns") else {"period": "", "columns": {}}), "places": held} for table, held in zip(fresh, places[len(specs):])]
+    if made:
+        every = [*online._replays(given), *made]
+        given["replay"] = every if len(every) > 1 else every[0]
     given["replay"] = given.pop("replay")
     proof.write_text(json.dumps(given, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

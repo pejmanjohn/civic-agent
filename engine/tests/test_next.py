@@ -181,6 +181,8 @@ class Next(Case):
         self.answer = json.dumps({"wrong": "or/eugene/budget"}).encode()
         self.assertIn("Nobody will be given that page again.", self.next("--wrong-page", "or/eugene/budget"))
         self.assertEqual(self.asked[-1], "token=k3v&wrong=or/eugene/budget")
+        self.next("--wrong-page", "or/eugene/budget", "--why", "closed")
+        self.assertEqual(self.asked[-1], "token=k3v&wrong=or/eugene/budget&why=closed")
         before = len(self.asked)
         self.assertIn("Nothing is held for you at id/boise/laws.", self.next("--wrong-page", "id/boise/laws"))
         self.assertEqual(len(self.asked), before)

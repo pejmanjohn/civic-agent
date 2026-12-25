@@ -21,10 +21,13 @@ function d1(db) {
 }
 /* What the Worker finds beside the pages is in dist or in build/site. */
 const ASSETS = { fetch: async (url) => { const { pathname } = new URL(url.url ?? url), file = [join(dist, pathname), join(build, 'site', pathname), join(build, pathname)].find((f) => f.startsWith(resolve(here, '../..')) && existsSync(f)); return file ? new Response(readFileSync(file)) : new Response('', { status: 404 }); } };
+/* The loader also writes down which figures each place has. find_data looks there. */
+const CATALOGUE = `CREATE TEMP VIEW catalogue AS SELECT government_id, measure_id, json_group_array(json_array(category, period_type, period, status)) entries
+  FROM (SELECT government_id, measure_id, category, period_type, max(period) period, status FROM figures GROUP BY government_id, measure_id, category, period_type) GROUP BY government_id, measure_id`;
 let env;
 async function make() {
   const all = { ASSETS };
-  for (const f of readdirSync(build).filter((x) => /^[a-z]{2}\.db$/.test(x))) { const db = new DatabaseSync(join(build, f), { readOnly: true }); if (f === 'us.db') await withNames(db); all[`DB_${f.slice(0, 2)}`] = d1(db); }
+  for (const f of readdirSync(build).filter((x) => /^[a-z]{2}\.db$/.test(x))) { const db = new DatabaseSync(join(build, f), { readOnly: true }); if (f === 'us.db') await withNames(db); else db.exec(CATALOGUE); all[`DB_${f.slice(0, 2)}`] = d1(db); }
   return all;
 }
 async function open() {
@@ -35,3 +38,10 @@ async function open() {
 export async function at(path) { const { answerAt } = await open(); return answerAt(env, path, async () => true); }
 /** The answer to what somebody typed: { q, place, typing }. */
 export async function to(body) { const { answerTo, typedIn } = await open(), typed = typedIn(new URL('http://x/answer'), new TextEncoder().encode(body)); return typed && answerTo(env, typed, async () => !typed.typing); }
+/** What an agent gets from find_data for the same words. The search for payments and vendors needs tables that only the loader makes, and
+    find_data goes on without it, as it does on the site. */
+export async function find(query) {
+  await open();
+  const { findData } = await import('../../mcp/src/find.ts');
+  return findData(env, query, { address: 'check', ctx: { waitUntil() {} }, analysis: async () => true, failed() {} });
+}

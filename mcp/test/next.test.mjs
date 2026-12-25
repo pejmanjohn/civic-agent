@@ -31,7 +31,9 @@ test("one place gets one record, held for 15 minutes, and the same token gets it
   assert.equal(got.headers.get("cache-control"), "no-store");
   assert.equal(got.headers.get("x-robots-tag"), "noindex");
   assert.ok(Math.abs(new Date(got.take.held_until) - Date.now() - 15 * 60000) < 5000);
-  assert.equal(got.then, `Clone the project and run: ./civic new ${got.take.id} --token ${got.take.token}`);
+  // A file about many places needs the folder for numbers. The one for a link says nothing about it.
+  const numbers = got.take.format ? " --numbers" : "";
+  assert.equal(got.then, `Clone the project and run: ./civic new ${got.take.id}${numbers} --token ${got.take.token}`);
   assert.notEqual(got.or.id, got.take.id);
   assert.equal(got.or.token, undefined);
 

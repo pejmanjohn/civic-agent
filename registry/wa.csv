@@ -2289,7 +2289,7 @@ wa/kelso,Kelso,city,wa/cowlitz-county,12737,2024,46.116751,-122.886466,https://w
 wa/kenmore,Kenmore,city,wa/king-county,24166,2024,47.749857,-122.247246,http://www.cityofkenmore.com/,209729,5335170,,City,Y,city:kenmore
 wa/kennewick,Kennewick,city,wa/benton-county,86728,2024,46.197622,-119.175923,http://www.go2kennewick.com,136101,5335275,,City,Y,city:kennewick
 wa/kent,Kent,city,wa/king-county,136588,2024,47.390008,-122.213528,http://www.kentwa.gov,205590,5335415,,City,Y,city:kent
-wa/kettle-falls,Kettle Falls,city,wa/stevens-county,1649,2024,48.605575,-118.061992,http://www.kettlefalls.com,176882,5335485,,City,Y,city:kettle-falls
+wa/kettle-falls,Kettle Falls,city,wa/stevens-county,1649,2024,48.605575,-118.061992,,176882,5335485,,City,Y,city:kettle-falls
 wa/king-county,King County,county,,2340211,2024,47.475046,-121.813743,http://www.kingcounty.gov,209716,53033,,County,Y,county:king
 wa/kirkland,Kirkland,city,wa/king-county,95499,2024,47.69702,-122.203694,http://www.kirklandwa.gov,176838,5335940,,City,Y,city:kirkland
 wa/kitsap-county,Kitsap County,county,,281420,2024,47.639687,-122.649636,http://www.kitsapgov.com/,176798,53035,,County,Y,county:kitsap
@@ -2547,7 +2547,7 @@ wa/schools/lynden,Lynden School District,school,wa/whatcom-county,23309,2025,48.
 wa/schools/mabton,Mabton School District,school,wa/yakima-county,3139,2025,46.143195,-120.000169,,211132,5304650,5304650,Elementary and Secondary,Y,school:39120
 wa/schools/mansfield,Mansfield School District,school,wa/douglas-county,593,2025,47.82378,-119.653412,,183381,5304710,5304710,Elementary and Secondary,Y,school:09207
 wa/schools/manson,Manson School District,school,wa/chelan-county,3904,2025,48.075804,-120.289897,http://WWW.MANSON.ORG,202793,5304740,5304740,Elementary and Secondary,Y,school:04019
-wa/schools/mary-m-knight,Mary M. Knight School District,school,wa/mason-county|wa/grays-harbor-county,1675,2025,47.212027,-123.444496,http://mary.wa.schoolwebpages.com/,119037,5304800,5304800,Elementary and Secondary,Y,school:23311
+wa/schools/mary-m-knight,Mary M. Knight School District,school,wa/mason-county|wa/grays-harbor-county,1675,2025,47.212027,-123.444496,,119037,5304800,5304800,Elementary and Secondary,Y,school:23311
 wa/schools/mary-walker,Mary Walker School District,school,wa/stevens-county,3886,2025,48.016738,-117.816079,http://www.marywalker.org,211124,5304830,5304830,Elementary and Secondary,Y,school:33207
 wa/schools/marysville,Marysville School District,school,wa/snohomish-county,79872,2025,48.075453,-122.215929,http://www.msvl.k12.wa.us/,183429,5304860,5304860,Elementary and Secondary,Y,school:31025
 wa/schools/mccleary,McCleary School District,school,wa/grays-harbor-county|wa/mason-county,3629,2025,47.05278,-123.254801,http://www.mccleary.wednet.edu/,188610,5304890,5304890,Elementary Only,Y,school:14065
@@ -2714,7 +2714,7 @@ wa/schools/wellpinit,Wellpinit School District,school,wa/stevens-county,1465,202
 wa/schools/wenatchee,Wenatchee School District,school,wa/chelan-county,48618,2025,47.384038,-120.352357,http://HOME.WSD.WEDNET.EDU,119006,5309660,5309660,Elementary and Secondary,Y,school:04246
 wa/schools/west-valley-school-district-spokane,West Valley School District (Spokane),school,wa/spokane-county,22034,2025,47.694006,-117.278779,http://www.wvsd.com/,183435,5309690,5309690,Elementary and Secondary,Y,school:32363
 wa/schools/west-valley-school-district-yakima,West Valley School District (Yakima),school,wa/yakima-county,32744,2025,46.54119,-121.017174,http://www.wvsd208.org/,119066,5309720,5309720,Elementary and Secondary,Y,school:39208
-wa/schools/whatcom-intergenerational,Whatcom Intergenerational High School,school,wa/whatcom-county,,,,,http://www.intergenerational.net,,,5300351,Charter school,Y,school:37902
+wa/schools/whatcom-intergenerational,Whatcom Intergenerational High School,school,wa/whatcom-county,,,,,,,,5300351,Charter school,Y,school:37902
 wa/schools/white-pass,White Pass School District,school,wa/lewis-county,4370,2025,46.59594,-121.789294,http://WWW.WPSD.WEDNET.EDU,183412,5309750,5309750,Elementary and Secondary,Y,school:21303
 wa/schools/white-river,White River School District,school,wa/pierce-county,25339,2025,47.055879,-121.727671,http://WWW.WHITERIVER.WEDNET.EDU,211479,5309780,5309780,Elementary and Secondary,Y,school:27416
 wa/schools/white-salmon-valley,White Salmon Valley School District,school,wa/klickitat-county|wa/skamania-county,9734,2025,45.798995,-121.482459,http://schools.gorge.net/whitesalmon/,119031,5309810,5309810,Elementary and Secondary,Y,school:20405

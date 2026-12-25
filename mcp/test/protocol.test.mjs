@@ -84,6 +84,23 @@ test("citation tools round trip an exact reported figure", async () => {
   assert.equal(JSON.parse(doc.text).value, 200000);
   await call("fetch", { id: "unrecognized" }, /search/);
 });
+test("fetch reads an answer_page locally and keeps the source and limits", async () => {
+  const found = await call("find_data", { query: "Bend, Oregon police spending" });
+  const id = found.answer_page;
+  assert.equal(id, "https://civic.sh/or/bend/ask/police");
+  const doc = await call("fetch", { id });
+  assert.equal(doc.id, id);
+  assert.equal(doc.url, id);
+  assert.equal(doc.title, found.question);
+  const page = await (await fetch(new URL("/or/bend/ask/police.json", url))).json();
+  const body = JSON.parse(doc.text);
+  assert.equal(body.say, page.say);
+  assert.deepEqual(body.source, page.source);
+  assert.equal(body.cannot, page.cannot);
+  assert.equal(body.more, undefined);
+  for (const bad of [id + "?q=test", id.replace("civic.sh", "civic.sh.example.org"), id + "-unknown"])
+    await call("fetch", { id: bad }, /search/);
+});
 test("static website responds on the same host", async () => {
   const response = await fetch(new URL("/", url));
   assert.equal(response.status, 200);

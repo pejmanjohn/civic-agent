@@ -1,7 +1,8 @@
 /* Whether a list of yearly numbers has earned a word such as "Yes." in large type. The page prints the word across the
    screen, so it has to hold up. 232 crimes one year and 256 three years later can be chance, and then there is no yes. */
 
-export type Way = 'up' | 'down' | 'same' | 'mixed' | '';
+type Turn = 'up' | 'down' | 'same' | 'mixed' | '';
+export type Way = Turn | 'lowest' | 'highest';
 /** Fewer than this in every year, and one bad weekend makes a trend. */
 export const ENOUGH = 100;
 /** Half again as many in one year, or less than half. */
@@ -28,13 +29,18 @@ export function wayOfCounts(years: number[]): Way {
   const beyond = (a: number, b: number) => Math.abs(apart(a, b)) >= 3 && Math.abs(b / a - 1) >= STEP;
   const way = Math.sign(last - first), back = years.slice(1).some((y, i) => beyond(years[i], y) && Math.sign(y - years[i]) === -way && Math.abs(y - years[i]) * 2 >= Math.abs(last - first));
   if (beyond(first, last) && !back) return way > 0 ? 'up' : 'down';
+  /* Chicago went from 14,321 to 15,948, 14,245 and 11,417. It goes up and down, and what matters is that the last year is
+     the lowest by far. That is true whichever year somebody compares with. */
+  const before = years.slice(0, -1), least = Math.min(...before), most = Math.max(...before);
+  if (last < least && beyond(least, last)) return 'lowest';
+  if (last > most && beyond(most, last)) return 'highest';
   const [low, high] = [Math.min(...years), Math.max(...years)];
   if (beyond(low, high) && high / low >= 1.1) return 'mixed';
   return Math.abs(last / first - 1) <= SAME ? 'same' : '';
 }
 /** Numbers of people, where everybody was counted or the same office made each estimate the same way. Chance is no
     question here, and a change under 3% in all is still not worth a yes. */
-export function wayOfPeople(years: number[]): Way {
+export function wayOfPeople(years: number[]): Turn {
   const first = years[0], last = years.at(-1)!, change = last / first - 1, way = Math.sign(change);
   if (years.length < 2 || !(first > 0)) return '';
   /* Minot grew for ten years and has lost a little in each of five since. No single step shows that, and all of them do. */
@@ -48,5 +54,12 @@ export function wayOfBoth(a: Way, b: Way): Way {
   if (a === b) return a;
   return a === 'same' && (b === 'up' || b === 'down') ? b : b === 'same' && (a === 'up' || a === 'down') ? a : '';
 }
-/** What a question that begins with "Is" or "Are" gets for an answer. `yes` is the way that makes it true. */
-export const wordFor = (way: Way, yes: 'up' | 'down'): string => ({ '': '', same: 'About the same.', mixed: 'It goes up and down.', up: yes === 'up' ? 'Yes.' : 'No.', down: yes === 'down' ? 'Yes.' : 'No.' })[way];
+const NUMBERS = ['three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+/** "The lowest in four years." The number is how many years we have, and the sentence under it names them all. */
+export const recordOf = (way: 'lowest' | 'highest', years: number) => `The ${way} in ${NUMBERS[years - 3] ?? years} years.`;
+/** What a question that begins with "Is" or "Are" gets for an answer. `yes` is the way that makes it true, and `years` how
+    many years the numbers are from. */
+export function wordFor(way: Way, yes: 'up' | 'down', years: number): string {
+  const says = (is: 'up' | 'down') => (yes === is ? 'Yes.' : 'No.');
+  return { '': '', same: 'About the same.', mixed: 'It goes up and down.', up: says('up'), down: says('down'), lowest: `${says('down')} ${recordOf('lowest', years)}`, highest: `${says('up')} ${recordOf('highest', years)}` }[way];
+}

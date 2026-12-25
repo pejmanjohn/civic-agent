@@ -1,0 +1,285 @@
+import type { Said, Topic } from "./asks.ts";
+import type { Book, MissingFile } from "./book.ts";
+import { receiptTopic } from "./receipt-answer.ts";
+import { lawsOf, rulesOn } from "./taxes.ts";
+import { published } from "./wanted.ts";
+import type { Mine } from "../../site/src/country/my-bill.ts";
+import type { Rise } from "../../site/src/country/rise.ts";
+
+/* "Why is my property tax going up?" A bill is what the home is worth to the tax office, times the rate, less what is taken off.
+   engine/rise.py says what happened to the rate and to the typical bill. The state's law says the other two, and somebody
+   finds them on their own two bills. Nothing here says why a rate changed, or that it was the reason for one bill. */
+
+/** Who sets the value of a home, as the state's own record names them in <state>/taxes-rules. */
+export const OFFICE: Record<string, string> = Object.fromEntries(
+  Object.entries({
+    "your county assessor": "ar az ca co id mo nc ne nm nv ok or sc ut wa wy".split(" "),
+    "your county": "al de hi".split(" "),
+    "your county appraiser": ["ks"],
+    "your county property appraiser": ["fl"],
+    "your county auditor": ["oh"],
+    "your county’s board of tax assessors": ["ga"],
+    "your county’s property valuation administrator": ["ky"],
+    "your county’s Tax Assessor": ["ms"],
+    "your county’s assessment office": ["pa"],
+    "your county’s director of equalization": ["sd"],
+    "your county’s appraisal district": ["tx"],
+    "your county board of equalization": ["tn"],
+    "your parish assessor": ["la"],
+    "your county or city assessor": ["ia"],
+    "your local assessor": "il in mn nd va wi wv".split(" "),
+    "the assessor of your city or town": "ct ma me mi nh nj ny ri".split(" "),
+    "the assessor of your city or borough": ["ak"],
+    "your town’s listers": ["vt"],
+    "the state’s assessment office": ["md"],
+    "the state’s Department of Revenue": ["mt"],
+    "the Office of Tax and Revenue": ["dc"],
+    CRIM: ["pr"],
+  }).flatMap(([office, states]) => states.map((s) => [s, office])),
+);
+
+/** Titles of the law that say there is no limit, or one that isn't for a single home. */
+const noLimit =
+  /^(?:We found no|Nothing caps|There is no|Your bill is capped|The 1% limit isn|The 2\.5% limit|A limit only|A limit on two|New York City limits|Help if|In many places)/;
+/** Where the first sentence of the answer already is the limit, what comes after it. From <state>/taxes-rules: yearly-rise, yearly-rise-rate. */
+const AFTER: Record<string, Rise["home"]> = {
+  ca: [
+    {
+      what: "A new owner.",
+      say: "Then the taxed value starts again at the market value. Ask your county assessor.",
+    },
+    {
+      what: "What comes on top.",
+      say: "Debts that voters approved, and fees for special districts, are added to the 1%.",
+    },
+  ],
+};
+/** What not everybody gets, so nobody is asked whether they have it. */
+const notForAll = /^(?:We found no|No general|Only |It depends|Your city|A break in some|The 10% limit)/;
+
+const check = (own = "") => (/^Tell the state/.test(own) ? "Did you?" : "Make sure you get it.");
+/** The two things to look for on one's own bill, in the words of the state's law. */
+const percent = (v: number) => `${Math.round(Math.abs(v) * 100)}%`;
+type Rates = NonNullable<NonNullable<ReturnType<Book["fact"]>>["rise"]>["rates"];
+/** What a home's value did to its bill. A bill is value times rate, so a rate that fell leaves room for the value to rise. */
+function worth(b: Book, r: Rates) {
+  if (r?.of !== "rate")
+    return "If your home’s value went up more than your neighbors’, your bill goes up more than theirs.";
+  const mine =
+    r.whole !== undefined && r.whole <= -0.01
+      ? `At the new rate, a bill goes up only where the home’s taxed value rose by more than ${percent(1 / (1 + r.whole) - 1)}.`
+      : "If it went up, your bill goes up with it.";
+  const all =
+    r.value !== undefined &&
+    `All taxed values in ${b.name} ${Math.abs(r.value) < 0.01 ? "stayed about the same" : `went ${r.value > 0 ? "up" : "down"} ${percent(r.value)}`}, new homes included.`;
+  return [mine, all].filter(Boolean).join(" ");
+}
+function home(b: Book, rates: Rates): Rise["home"] {
+  const rule = (id: string) => b.laws?.all.find((r) => r.id === id && r.status === "done")?.title;
+  const state = b.id.split("/")[0];
+  const office = OFFICE[state];
+  const [cap, own] = [rule("yearly-rise"), rule("own-home")];
+  const ends = (s: string) => (/[.!?]$/.test(s) ? s : s + ".");
+  return [
+    ...(AFTER[state] ?? [
+      {
+        what: "Your home’s value.",
+        say: [
+          cap && !noLimit.test(cap) ? ends(cap) : worth(b, rates),
+          office ? `Ask ${office}.` : "Ask whoever sets it where you live.",
+        ].join(" "),
+      },
+    ]),
+    {
+      what: /paid to you/.test(own ?? "") ? "What you get back." : "Discounts.",
+      say: own
+        ? [
+            ends(own),
+            /off the assessed value/.test(own) && "That isn’t money off the bill.",
+            !notForAll.test(own) && check(own),
+          ]
+            .filter(Boolean)
+            .join(" ")
+        : `Most states take something off for the home you live in. ${check()}`,
+    },
+  ];
+}
+
+const joined = (years: number[]) =>
+  years.length < 2 ? years.join("") : `${years.slice(0, -1).join(", ")} and ${years.at(-1)}`;
+const from = (f: MissingFile) => (f.publisher ? `, from the ${f.publisher.replace(/^The /, "")}` : "");
+/** Exactly what is missing, so that somebody can see that it is one file and whose. */
+const wanted = ({ name, file: f }: Book) =>
+  !f?.years.length
+    ? `We don’t have it for ${name} yet.`
+    : f.add
+      ? `For ${name} we have one year. The tax rates of ${joined(f.years)} are missing${from(f)}.`
+      : `For ${name} one file is missing: the tax rates of ${joined(f.years)}${from(f)}.`;
+/** The third part of a bill, where nobody has brought us the rates of two years. */
+function missing(b: Book, rise: NonNullable<ReturnType<Book["fact"]>>["rise"]): Rise["home"] {
+  if (rise?.rates?.of === "rate" || AFTER[b.id.split("/")[0]]) return [];
+  const say = "A higher rate raises every bill.";
+  if (!["city", "town"].includes(b.kind))
+    return [{ what: "The tax rate.", say: `${say} Every town has its own, so ask about yours.` }];
+  return [
+    {
+      what: "The tax rate.",
+      say: `${say} Most bills print it. ${wanted(b)}`,
+      help: `/${b.id}/ask/tax-rate`,
+    },
+  ];
+}
+/** The schools never stand alone: whoever is missing may have gone up as well. */
+const schools = (s: { name: string; change: number; was: string; now: string; beside: string }) =>
+  `${s.name} took in ${percent(s.change)} ${s.change < 0 ? "less" : "more"} property tax in ${s.now} than in ${s.was}, ${s.beside} inflation. We don’t have the others on the bill, and they may have gone up, too.`;
+
+/** What the page knows about the two bills somebody holds. Nothing they type ever comes back here. */
+export function mine(b: Book, rates: Rates): Mine {
+  const state = b.id.split("/")[0];
+  const here = rates?.of === "rate" && ["city", "town"].includes(b.kind) ? rates : undefined;
+  // STATE FORM 53569, TS-1A, Table 1: value times rate is line 4, credits are 4a to 4g, and what is paid is line 5.
+  const lines = state === "in" && {
+    value: "Line 3, net assessed value",
+    tax: "Line 4, gross tax",
+    paid: "Line 5, total tax",
+  };
+  const known = here && (here.printed || lines) ? here : undefined;
+  const printed = lines ? undefined : known?.printed;
+  const who = (known?.rows ?? []).flatMap((r): [string, number, number][] =>
+    r.rate ? [[r.name, ...r.rate]] : [],
+  );
+  // Whose rate did what is only said when their rates add up to the printed one. Each is rounded to a tenth of a cent.
+  const whole = printed?.every(
+    (p, i) => Math.abs(who.reduce((n, r) => n + (i ? r[2] : r[1]), 0) - p) < 0.0025,
+  );
+  return {
+    name: b.name,
+    ...(known && { was: known.was, now: known.now, ...(known.value !== undefined && { town: known.value }) }),
+    ...(printed && { printed, ...(whole && { who }) }),
+    ...(lines && { lines }),
+    // The state's rate leaves out fire districts. See leaves_out in nj/taxes.
+    ...(state === "nj" && { also: "a fire district" }),
+  };
+}
+
+/** The years of the rates or charges: "from 2025 to 2026", or "on the 2025 and 2026 bills" where they come a year later. New York's
+    schools count from summer to summer, so there the last one is "2025-26". */
+function yearsOf(r: NonNullable<Rates>) {
+  const last = [r.now, ...r.rows.map((x) => x.year ?? "")].sort().at(-1)!;
+  return r.later
+    ? { short: `${r.was} and ${r.now} bills`, long: `on the ${r.was} and ${r.now} bills` }
+    : { short: `${r.was} to ${last}`, long: `from ${r.was} to ${last}` };
+}
+/** Under "How we know": every number of the answer, with who counted it and for which years. */
+function counted(b: Book, { rates, bill, school }: NonNullable<ReturnType<Book["fact"]>>["rise"] & object) {
+  const paper = b.fact("receipt");
+  const cents = rates?.rows.some((r) => r.cents);
+  return [
+    rates?.by &&
+      (rates.of === "rate"
+        ? `The tax rates ${yearsOf(rates).long} come from the ${rates.by}.`
+        : `What each one charged ${yearsOf(rates).long} comes from the ${rates.by}.`),
+    // Where the parts of the rate are printed, the cents are worked out from them.
+    cents &&
+      (rates!.printed
+        ? "The cents are each one’s part of the whole rate."
+        : paper &&
+          `The cents of each dollar come from the ${paper.by}, for ${rates!.later ? `the ${rates!.dollar ?? rates!.now} bills` : (rates!.dollar ?? rates!.now)}.`),
+    rates?.value !== undefined &&
+      "The value of everything together is the one the state prints, or what is charged divided by the rate.",
+    school &&
+      `What the schools took in comes from the U.S. Census Bureau’s yearly count of school money, for ${school.was} and ${school.now}.`,
+    bill &&
+      "The typical bills are what homeowners told the U.S. Census Bureau from 2015 to 2019 and from 2020 to 2024, in dollars of 2019 and of 2024.",
+    b.laws && "Limits and discounts are in the state’s law.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export const taxWhy: Omit<Topic, "words" | "parts"> & {
+  tell: (b: Book) => Said | undefined;
+} = {
+  id: "property-tax-why",
+  record: "taxes",
+  up: "county",
+  read: { wa: "who-raised-my-property-tax" },
+  next: ["receipt", "home-tax-seniors", "home-tax-appeal", "tax-bill", "property-tax"],
+  async load(env, b) {
+    const [laws, sets] = await Promise.all([
+      lawsOf(env, b.place, b.place.stateName || b.place.name),
+      published(env.ASSETS, "/sets.json", [] as { id: string; missing?: Record<string, MissingFile> }[]),
+    ]);
+    b.laws = laws;
+    b.file = sets.find((s) => s.id === "tax-up")?.missing?.[b.id.split("/")[0]];
+    // Whether "Where does property tax go?" can be offered next.
+    await receiptTopic.load?.(env, b);
+  },
+  tell(b) {
+    const f = b.fact("tax-up");
+    if (!f?.rise) return;
+    const { rates, bill } = f.rise;
+    const part = (from: number, to?: number) => f.say.slice(from, to).trim();
+    const [lead, note, then] = [part(0, f.rise.lead), part(f.rise.lead, f.rise.note), part(f.rise.note)];
+    const s = f.rise.school;
+    const more = then
+      ? {
+          what: f.source.includes("/taxes")
+            ? "Over five years"
+            : rates?.of === "rate"
+              ? "The tax rates"
+              : "What each one charges",
+          say: then,
+        }
+      : s && { what: "What the schools took in", say: schools(s) };
+    const own = [...home(b, rates), ...missing(b, f.rise)];
+    // What we know about the rate decides what is left to look for.
+    const whole = rates?.whole;
+    const ask =
+      whole !== undefined && whole >= 0.01
+        ? `Did yours go up by more than ${percent(whole)}? On your bills:`
+        : "On your bills:";
+    const how = counted(b, f.rise);
+    const rise: Rise = {
+      ...(rates && {
+        of: rates.of,
+        was: rates.was,
+        now: rates.now,
+        ...(rates.dollar && { dollar: rates.dollar }),
+        rows: rates.rows,
+      }),
+      ...(note && { note }),
+      ask,
+      mine: mine(b, rates),
+      home: own,
+      ...(more && { more }),
+      ...(how && { how }),
+    };
+    return {
+      question: f.question,
+      say: lead.replace(/\d[\d.]*%/, "**$&**"),
+      // For an agent, and for whoever passes it on. The page draws the same from `rise`.
+      line: [
+        note,
+        rates &&
+          rates.rows.length > 1 &&
+          `${rates.rows.map((r) => `${r.name}: ${r.change ? `${r.change > 0 ? "up" : "down"} ${(Math.abs(r.change) * 100).toFixed(1).replace(".0", "")}%` : "the same"}${r.cents ? `, ${r.cents} cents of each dollar${rates.dollar ? ` in ${rates.dollar}` : ""}` : ""}`).join(". ")}.`,
+        more?.say,
+        `${ask} ${own.map((h) => `${h.what} ${h.say}`).join(" ")}`,
+      ]
+        .filter(Boolean)
+        .join(" "),
+      cannot: "We can’t see one home’s bill, so what changed on yours stands only on your two bills.",
+      rise,
+      // The years of what the answer leads with: the law, the rates, or the typical bill five years apart.
+      as_of: f.source.endsWith("-rules")
+        ? b.laws && rulesOn(b.laws, { about: ["yearly-rise"] })?.as_of
+        : rates && f.source.includes("/taxes")
+          ? yearsOf(rates).short
+          : "2019 to 2024",
+      ...(f.short && { big: f.short, tells: f.label }),
+      source: { name: f.by, url: f.url, page: `https://civic.sh/${f.source}` },
+      covers: bill?.of ? `the typical bill in all of ${bill.of}` : "the typical bill, and not one home’s",
+    };
+  },
+};

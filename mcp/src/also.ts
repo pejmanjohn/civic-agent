@@ -42,6 +42,25 @@ const partOf: Record<string, { name: string; say: string }[]> = {
     { name: "South New Castle", say: "South New Castle became part of Shenango Township in January 2026. This is the township’s." },
   ],
 };
+/** School districts that ended: the district that has their land now, their name, its name, and when. The rest of registry/changes.csv. */
+const joinedDistricts: [string, string, string, string][] = [
+  ["ct/schools/regional-school-district-20", "Regional School District 6", "Regional School District 20", "July 2024"],
+  ["ks/schools/scott-county", "Healy Unified School District 468", "Scott County Unified School District 466", "July 2025"],
+  ["me/schools/regional-school-unit-48", "Great Salt Bay Community School District 14 (914)", "Regional School Unit 48", "July 2025"],
+  ["ne/schools/exeter-milligan-friend", "Exeter-Milligan School District", "Exeter-Milligan-Friend Public Schools", "July 2025"],
+  ["ne/schools/exeter-milligan-friend", "Friend City School District 68", "Exeter-Milligan-Friend Public Schools", "July 2025"],
+  ["nj/schools/greenwich-stow-creek", "Greenwich Township School District", "Greenwich Stow Creek Regional School District", "July 2025"],
+  ["nj/schools/greenwich-stow-creek", "Stow Creek Township School District", "Greenwich Stow Creek Regional School District", "July 2025"],
+  ["nj/schools/henry-hudson", "Atlantic Highlands School District", "Henry Hudson Regional School District", "July 2024"],
+  ["nj/schools/henry-hudson", "Highlands Borough School District", "Henry Hudson Regional School District", "July 2024"],
+  ["ny/schools/rockland-central", "Livingston Manor Central School District", "Rockland Central School District", "July 2025"],
+  ["ny/schools/rockland-central", "Roscoe Central School District", "Rockland Central School District", "July 2025"],
+  ["ok/schools/clayton", "Albion School District 2", "Clayton Public Schools", "July 2025"],
+  ["sd/schools/milbank", "Big Stone City School District 25-1", "Milbank School District 25-4", "July 2025"],
+  ["tx/schools/borger", "Spring Creek Ind School District 907", "Borger Independent School District", "July 2024"],
+];
+for (const [id, name, into, when] of joinedDistricts)
+  (partOf[id] ??= []).push({ name, say: `${name} became part of ${into} in ${when}. This is for ${into}.` });
 export const alsoCalled = (id: string) => [
   ...(joinedCounties[id] ? [joinedCounties[id]] : []),
   ...(partOf[id] ?? []).map((n) => n.name),

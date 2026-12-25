@@ -204,7 +204,7 @@ export async function comparePlaces(env: Databases, input: z.infer<typeof compar
     const problem = invalidPeriod({ ...items[i], status: String(f.status) }, span[0], span.at(-1)!);
     if (problem) throw new UserError(problem);
     for (const { kind, note } of (f.source_notes ?? f.notes ?? []) as { kind: string; note: string }[]) {
-      if (kind === "likely_error" || (kind === "series_break" && prohibitedBreak(note)))
+      if (kind === "likely_error" || kind === "contradicts" || (kind === "series_break" && prohibitedBreak(note)))
         throw new UserError("This filing cannot be compared. " + note);
       if (kind === "series_break") warnings.push(note);
     }

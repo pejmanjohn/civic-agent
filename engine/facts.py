@@ -16,9 +16,8 @@ import sys
 from bisect import bisect_left
 from collections import defaultdict
 from pathlib import Path
-from statistics import median
 
-from engine import sure
+from engine import contradict, sure
 from engine.national import closest_count
 from engine.registry import RUN_BY
 
@@ -79,6 +78,25 @@ BIG = {"Police": "police", "Fire": "fire protection", "Roads": "roads", "Parks a
 NOUN = {"city": "the city", "county": "the county", "town": "the town", "school": "the district", "district": "the district",
         "state": "the state", "tribe": "the government", "country": "the federal government"}
 PLURAL = {"city": "cities", "county": "counties", "town": "towns", "school": "school districts", "district": "districts", "state": "states"}
+
+
+TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
+# So little a resident is a contract, a grant or a mistake, and not what policing costs.
+LEAST_FOR_POLICE = 25
+VOCATIONAL = "Special Or Vocational Education"
+# With fewer residents, one loan or one truck changes the number. Such a place isn't set beside one that has more.
+FEW = 2500
+
+
+def called(kind, state="", number=2):
+    """What people there call it. New York, Wisconsin and New England have towns. Elsewhere they are townships."""
+    if kind == "town" and state not in TOWNS:
+        one, many = "township", "townships" if state else "towns and townships"
+    elif kind == "district":
+        one, many = "special district", "special districts"
+    else:
+        one, many = "school district" if kind == "school" else kind, PLURAL[kind]
+    return one if number == 1 else many
 
 
 def money(v, exact=False):
@@ -225,6 +243,8 @@ class Facts:
             self.redrawn_borders[pk].add(int(period[:4]))
         # Debt totals that the cities' own audits contradict. See the notes in places/us/spending-governments.
         self.doubted = set(db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.category='' AND n.kind='likely_error'", (MONEY + "debt",)))
+        # Numbers that another count contradicts, and the pair that says so. See contradict.py and registry/pairs.json.
+        self.apart = {(pair.place, m.measure, m.category, m.period): pair for pair in contradict.find(db, [r for r in contradict.table() if "page" in r]) for m in pair.marks()}
         self.debt_notes = {(pk, period): note for pk, period, note in db.execute(
             "SELECT n.place,n.period,n.note FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.category='' AND n.kind='context'", (MONEY + "debt",))}
         self._seats()
@@ -237,6 +257,9 @@ class Facts:
         self.purposes = sorted({c for m, c in self.rows if m == MONEY + "spending"} - NOT_A_PURPOSE)
         self.notices = sorted(c for m, c in self.rows if m == WATER + "other_violations" and c and not c.startswith("Water system "))
         self._neighborhood()
+        self.columns, self.schools = {}, {}
+        self.unfit = dict(self.jumps())
+        self.few_students = {pk for size, pk in self.ranked["school", ""] if size < 300}
 
     def _seats(self):
         """Who is in Congress now, by seat, and the House districts of each place, for this Congress and the next."""
@@ -295,9 +318,14 @@ class Facts:
             self.editions[place["pk"]] = kept
         return self.editions[place["pk"]]
 
-    def _broken(self, place, period):
-        """A newer file than the one we trust for this place."""
-        return bool(self.edition(place) and period > self.edition(place))
+    def jumps(self):
+        """Every place and year whose file doesn't fit the one before it, with the year before. The server reads them as notes."""
+        for pk, place in self.places.items():
+            periods = sorted({r[1] for c in ("", *self.purposes) for r in self.rows[MONEY + "spending", c].get(pk, ())}, reverse=True)
+            for new, old in zip(periods, periods[1:]):
+                if not any(self._jumps(place, m, c, new, old) for m, c in STEADY):
+                    break
+                yield (pk, new), old
 
     def _jumps(self, place, measure, category, new, old):
         after, before = self.at(place, measure, category, new), self.at(place, measure, category, old)
@@ -326,31 +354,76 @@ class Facts:
 
     # places to compare with
 
+    def size(self, p):
+        """Residents, or students for a school district."""
+        if p["kind"] != "school":
+            return p["population"]
+        row = self.at(p, STUDENTS + "students", "", "2025-26")
+        return row and row[2]
+
     def _neighborhood(self):
-        self.size, self.grid = defaultdict(list), defaultdict(list)
+        self.ranked, self.grid = defaultdict(list), defaultdict(list)
         for p in self.places.values():
+            size = self.size(p) if p["active"] else None
+            if size:
+                self.ranked[p["kind"], p["state"]].append((size, p["pk"]))
+                self.ranked[p["kind"], ""].append((size, p["pk"]))
             if p["active"] and p["population"]:
-                self.size[p["kind"], p["state"]].append((p["population"], p["pk"]))
-                self.size[p["kind"], ""].append((p["population"], p["pk"]))
                 if p["lat"] is not None and p["lat"] != "":
                     self.grid[p["kind"], int(float(p["lat"])), int(float(p["lon"]))].append(p["pk"])
-        for held in self.size.values():
+        for held in self.ranked.values():
             held.sort()
 
-    def similar(self, place, value):
-        """The middle value among places of the same kind with half to twice the residents."""
-        if not place["population"]:
-            return None
-        for state, said in ((place["state"], f"{self.by_id[place['state']]['name']} " if place["state"] in self.by_id else ""), ("", "U.S. ")):
-            held = self.size[place["kind"], state]
-            low, high = (bisect_left(held, (place["population"] * x, 0)) for x in (0.5, 2))
-            if high - low > 400:
-                middle = bisect_left(held, (place["population"], 0))
-                low, high = max(low, middle - 200), min(high, middle + 200)
-            found = [v for v in (value(self.places[pk]) for _, pk in held[low:high] if pk != place["pk"]) if v is not None]
-            if len(found) >= 8:
-                return median(found), f"{said}{PLURAL[place['kind']]} of similar size", len(found)
-        return None
+    def like(self, p, state=""):
+        """The Census Bureau's cities are also villages, boroughs and towns. A village is held against places, not cities."""
+        return "places" if p["kind"] == "city" and own_noun("city", p["function"], p["id"]) != "city" else called(p["kind"], state)
+
+    def peers(self, p, have, few=(), hidden=(), only=None):
+        """The values of places like this one, and what to call them. Same kind and half to twice the size, at most 200
+        on each side: the state's when 30 of them have the number, otherwise the country's. For one of the 60 largest,
+        the 30 closest in size, if none is under a quarter of it. Otherwise nothing: New York City has no peers.
+        `few` are the places with few people, which stand beside each other only. Places whose number another count
+        contradicts (`hidden`) aren't in the values, and that never moves a place from its state to the whole country. `only` leaves out
+        states. The rule of mcp/src/compare.ts, and mcp/test/peers.mjs holds the two together."""
+        size = self.size(p)
+        if not size:
+            return None, None
+        few = few if size >= (300 if p["kind"] == "school" else FEW) else ()
+        fits = lambda pk: pk in have and pk not in few and pk != p["pk"] and (not only or only(self.places[pk]["state"]))
+        for state in (p["state"], ""):
+            held = self.ranked[p["kind"], state]
+            low, high, middle = (bisect_left(held, (size * x, 0)) for x in (0.5, 2, 1))
+            around = [pk for _, pk in held[max(low, middle - 200):min(high, middle + 200)]]
+            found = [have[pk] for pk in around if fits(pk)]
+            if len(found) >= 30:
+                return found, f"{self.by_id[p['state']]['name'] if state else 'U.S.'} {self.like(p, state)} of similar size"
+            if state and len(found) + sum(pk in hidden for pk in around) >= 30:
+                return None, None
+        held = self.ranked[p["kind"], ""]
+        if bisect_left(held, (size, 0)) < len(held) - 60:
+            return None, None
+        held = [(size, pk) for size, pk in held[-90:] if fits(pk)]
+        start = max(0, min(bisect_left(held, (size, 0)) - 15, len(held) - 30))
+        found = held[start:start + 30]
+        if len(found) == 30 and found[0][0] >= size / 4:
+            return [have[pk] for _, pk in found], f"the 30 U.S. {self.like(p)} closest in size"
+        return None, None
+
+    def similar(self, p, category, period):
+        """What the middle one of the places like it spent for each resident."""
+        have, few, hidden = self.column(category, period)
+        found, said = self.peers(p, have, few, hidden)
+        return found and (sorted(found)[len(found) // 2], said, len(found))
+
+    def column(self, category, period):
+        """What every place spent for each resident, where the number can stand beside others. Then the places with few people,
+        and those whose number another count contradicts. All spending is without what one place runs and the next one doesn't."""
+        if (category, period) not in self.columns:
+            value = self._per_resident(category, period)
+            have = {pk: v for pk in self.rows[MONEY + "spending", category] for v in [value(self.places[pk])] if v is not None}
+            people = {pk: self.served(self.places[pk], self.at(self.places[pk], MONEY + "spending", category, period)[0]) for pk in have}
+            self.columns[category, period] = have, {pk for pk, n in people.items() if n < FEW}, self.torn(category, period)
+        return self.columns[category, period]
 
     def near(self, place, value, most=2):
         """The closest places of the same kind that are not far bigger or smaller."""
@@ -499,19 +572,28 @@ class Facts:
 
     def extras(self, p, period, total):
         """The unusual services that make up a tenth or more of spending."""
-        rows = ((c, self.at(p, MONEY + "spending", c, period)) for c in EXTRA)
-        return [EXTRA[c] for c, r in rows if r and r[2] >= 0.1 * total]
+        return [EXTRA[c] for c, v in self.run(p, period).items() if v >= 0.1 * total]
 
-    def _per_resident(self, measure, category, period):
+    def _per_resident(self, category, period):
+        """What a place spent for each resident, or None when it can't stand beside others. All spending is without what one
+        place runs and the next one doesn't."""
+        torn = self.torn(category, period)
         def value(p):
-            row = self.at(p, measure, category, period)
-            if row and not category and self.extras(p, period, row[2]):
-                return None
-            if not row or row[2] <= 0 or period != self.edition(p) and self._broken(p, period) or self.guessed(p, MONEY, period, {"revenue": "Money in", "debt": "Debt"}.get(measure.rsplit("/", 1)[1], "Spending")):
+            row = self.at(p, MONEY + "spending", category, period)
+            if not row or p["pk"] in torn or (p["pk"], period) in self.unfit or self.guessed(p, MONEY, period, "Spending"):
                 return None
             people = self.served(p, row[0])
-            return row[2] / people if people else None
+            each = (row[2] - (0 if category else sum(self.run(p, period).values()))) / people if people else 0
+            return each if each > 0 and (category != "Police" or each >= LEAST_FOR_POLICE) else None
         return value
+
+    def torn(self, category, period, measure=MONEY + "spending"):
+        """Whose number another count contradicts. For all spending that is also one of the services taken out of it."""
+        return {pk for pk, m, c, y in self.apart if m == measure and y == period and (c == category or not category and c in EXTRA)}
+
+    def run(self, p, period):
+        """What it spent on each service that many places leave to somebody else."""
+        return {c: r[2] for c in EXTRA for r in [self.at(p, MONEY + "spending", c, period)] if r and r[2] > 0}
 
     def _money(self, p, measure, category, what):
         if measure == MONEY + "debt":
@@ -536,6 +618,9 @@ class Facts:
             return None
         row, per = found
         who = ruler(p)
+        apart = self.told_apart(p, "spending", MONEY + "spending", "", row, f"What did {NOUN[p['kind']]} spend?", who)
+        if apart:
+            return apart
         say = f"{when(row[0])}, {who} spent {money(row[2])}"
         say += f", or {each(per)} for each resident." if per else "."
         say += self._count_before(p, "", row, per)
@@ -543,18 +628,28 @@ class Facts:
             say += f" That is for all of {WHOLE_PARISH[p['id']]}, which it also governs."
         extras = self.extras(p, row[1], row[2]) if per and p["kind"] != "state" else []
         if extras:
-            say += f" That includes {' and '.join([', '.join(extras[:-1]), extras[-1]] if extras[1:] else extras)}, which many {PLURAL[p['kind']]} don't pay for."
-        elif per and p["kind"] != "state":
-            say += self.beside(per, self.similar(p, self._per_resident(MONEY + "spending", "", row[1])))
+            say += f" That includes {listed(extras)}, which many {PLURAL[p['kind']]} don't pay for."
+        elif per and p["kind"] != "state" and (mine := self.column("", row[1])[0].get(p["pk"])):
+            run = listed([EXTRA[c] for c in self.run(p, row[1])])
+            say += (f" Without {run}, that is {each(mine)}." if each(mine) != each(per) else "") + self.beside(mine, self.similar(p, "", row[1]))
         return self.fact("spending", "spending", f"What did {NOUN[p['kind']]} spend?", say, MONEY + "spending", row[0],
                          each(per) if per else money(row[2]), f"for each resident, {lower(when(row[0]))}" if per else f"spent {lower(when(row[0]))}")
+
+    def told_apart(self, p, key, measure, category, row, asked, who, service="", topic=""):
+        """The fact for a number that another count contradicts, or None. It says so before anything else, and `apart` tells a page
+        that shows only the number to leave it out. It has no amount for each resident, and it stands beside nobody."""
+        pair = self.apart.get((p["pk"], measure, category, row[1]))
+        if not pair:
+            return None
+        made = self.fact(key, "taxes" if key == "debt" else "spending", asked, pair.page(who, service), measure, row[0], money(row[2]), pair.rule["short"], topic)
+        return dict(made, apart=True)
 
     def _count_before(self, p, category, row, per):
         """The number from the last count of every place, which comparisons use, when this one is newer. Then two pages that
         give two numbers also say which is which."""
         if row[1] <= "FY2022" or not per or p["kind"] not in ("city", "town", "county"):
             return ""
-        before = self.at(p, MONEY + "spending", category, "FY2022")
+        before = None if (p["pk"], MONEY + "spending", category, "FY2022") in self.apart else self.at(p, MONEY + "spending", category, "FY2022")
         people = before and self.served(p, before[0])
         if not before or before[2] <= 0 or not people or self.guessed(p, MONEY, "FY2022", "Spending") or not per / 4 <= before[2] / people <= per * 4:
             return ""
@@ -565,7 +660,12 @@ class Facts:
         if not total:
             return None
         period = total[0][1]
-        parts = sorted(((r[2], c) for c in self.purposes for r in [self.at(p, MONEY + "spending", c, period)] if r and r[2] > 0), reverse=True)
+        apart = {c for c in ("", *self.purposes, "Other services") if (p["pk"], MONEY + "spending", c, period) in self.apart}
+        parts = sorted(((r[2], c) for c in self.purposes if c not in apart for r in [self.at(p, MONEY + "spending", c, period)] if r and r[2] > 0), reverse=True)
+        # A part that its own pay contradicts isn't named, and nothing is when a year of that pay could be one of the two largest.
+        # What is left over is never named, but its pay counts too. mcp/src/asks.ts doesn't decide this again. It looks if this fact is there.
+        if "" in apart or len(parts) > 1 and any(12 * self.apart[p["pk"], MONEY + "spending", c, period].other.value > parts[1][0] for c in apart):
+            return None
         if len(parts) < 3 or parts[0][0] / total[0][2] < 0.1:
             return None
         first, second = parts[0], parts[1]
@@ -581,16 +681,20 @@ class Facts:
         if not found:
             return None
         row, per = found
-        value = self._per_resident(MONEY + "spending", category, row[1])
+        value = lambda q: self.column(category, row[1])[0].get(q["pk"])
         what = "its sheriff and police" if p["kind"] == "county" else "police"
         asked = f"What did {NOUN[p['kind']]} spend on {'the sheriff and police' if p['kind'] == 'county' else 'police'}?"
         if not per and p["id"] not in WHOLE_PARISH:
             return None  # money of 2017, and nobody knows for how many people
+        apart = self.told_apart(p, "police", MONEY + "spending", category, row, asked, p["name"], what, "safety")
+        if apart:
+            return apart
         if not per:
             return self.fact("police", "spending", asked, f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}.", MONEY + "spending", row[0], money(row[2]),
                              f"spent on police, {lower(when(row[0]))}", "safety")
         say = f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}, or {each(per)} for each resident."
-        say += self._count_before(p, category, row, per) + self.beside(per, self.similar(p, value))
+        say += self._count_before(p, category, row, per)
+        say += self.beside(per, self.similar(p, category, row[1])) if value(p) else " We don't know why it is so low." if per < LEAST_FOR_POLICE else ""
         near = self.near(p, value)
         bars = [dict(id=q["id"], name=f"{q['name']}, {self.by_id[q['state']]['name']}", value=round(v), through=self.at(q, MONEY + "spending", category, row[1])[0])
                 for q, v in [(p, per), *near]] if near else None
@@ -616,10 +720,13 @@ class Facts:
             return None
         row, per = found
         y, m = int(row[0][:4]), int(row[0][5:7])
-        who = ruler(p)
+        who, asked = ruler(p), f"What does {NOUN[p['kind']]} owe?"
+        apart = self.told_apart(p, "debt", MONEY + "debt", "", row, asked, who, topic="schools" if school else "")
+        if apart:
+            return apart
         say = f"{who} owed {money(row[2])} at the end of {MONTHS[m - 1]} {y}" + (f", or {each(per)} for each resident." if per else ".")
         say += self._repaid(p, row)
-        return self.fact("debt", "taxes", f"What does {NOUN[p['kind']]} owe?", say, MONEY + "debt", row[0], money(row[2]),
+        return self.fact("debt", "taxes", asked, say, MONEY + "debt", row[0], money(row[2]),
                          f"owed at the end of {MONTHS[m - 1]} {y}", "schools" if school else "")
 
     def _repaid(self, p, row):
@@ -694,7 +801,7 @@ class Facts:
 
     @staticmethod
     def _since(rows):
-        """Up or down since 2022, when it is more than chance and no year between says otherwise. If not, only the counts."""
+        """Up or down since 2022, or the lowest or highest of those years, when it is more than chance. If not, only the counts."""
         rows = [r for r in rows if r[1] >= "2022"]
         if len(rows) < 2:
             return ""
@@ -704,8 +811,11 @@ class Facts:
             return f" The number of violent crimes went {way} {percent(100 * abs(last[2] / first[2] - 1))} from {first[1]}, when there were {count(first[2])}."
         if way == "same":
             return f" There were about as many in {first[1]}: {count(first[2])}."
+        every = listed([f"{count(r[2])} in {r[1]}" for r in rows])
+        if way in ("lowest", "highest"):
+            return f" The number of violent crimes was the {way} in {sure.years(len(rows))}: {every}."
         if way == "mixed":
-            return f" The number of violent crimes goes up and down: {listed([f'{count(r[2])} in {r[1]}' for r in rows])}."
+            return f" The number of violent crimes goes up and down: {every}."
         at = sure.jump_in(counts) if len(rows) > 2 and max(counts) >= sure.ENOUGH else -1
         if at > 0:
             return (f" The count went from {count(counts[at - 1])} in {rows[at - 1][1]} to {count(counts[at])} in {rows[at][1]}. "
@@ -879,9 +989,13 @@ class Facts:
         bars = None
         if p["kind"] == "school":
             def value(q):
-                r = self.at(q, SCHOOL + "current", "", row[1])
+                # A center for vocational classes counts few students of its own, because most are enrolled at home.
+                r = q["function"] != VOCATIONAL and self.at(q, SCHOOL + "current", "", row[1])
                 return r[2] if r and r[2] > 0 else None
-            say += self.beside(row[2], self.similar(p, value))
+            if row[1] not in self.schools:
+                self.schools[row[1]] = {pk: v for pk in self.rows[SCHOOL + "current", ""] for v in [value(self.places[pk])] if v}
+            found, said = self.peers(p, self.schools[row[1]], self.few_students) if value(p) else (None, None)
+            say += self.beside(row[2], found and (sorted(found)[len(found) // 2], said, len(found)))
             near = self.near(p, value)
             bars = [dict(id=q["id"], name=q["name"], value=round(v), through=row[0]) for q, v in [(p, row[2]), *near]] if near else None
         return self.fact("per-student", "spending", "What is spent on each student?", say, SCHOOL + "current", row[0], each(row[2]),
@@ -934,6 +1048,11 @@ def write(db: sqlite3.Connection) -> int:
     from engine.opening import Openings  # it takes its words from this module
 
     made = Facts(db)
+    spending = db.execute("SELECT pk FROM measures WHERE id=?", (MONEY + "spending",)).fetchone()
+    db.execute("DELETE FROM notes WHERE kind='jumps'")
+    db.executemany("INSERT INTO notes VALUES (?,?,'',?,'jumps',?)", [
+        (pk, spending[0], new, f"The Census Bureau's file for this year and its file for {old.replace('FY', '')} don't fit together here: a whole line is gone, or many times as large. "
+         f"We don't know which of the two is off, so we use {old.replace('FY', '')} and don't compare this one.") for (pk, new), old in made.unfit.items()])
     openings = Openings(db, made)
     db.execute("DROP TABLE IF EXISTS facts")
     db.execute("CREATE TABLE facts (place INTEGER PRIMARY KEY, json TEXT NOT NULL)")

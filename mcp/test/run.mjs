@@ -1,5 +1,5 @@
 import { spawn, execFile, execFileSync } from "node:child_process";
-import { constants, cpSync, rmSync } from "node:fs";
+import { constants, cpSync, readdirSync, rmSync } from "node:fs";
 import { once } from "node:events";
 import { promisify } from "node:util";
 
@@ -23,7 +23,10 @@ const groups = [
     "test/sql.test.mjs",
     "test/publish.test.mjs",
     "test/years.test.mjs",
+    "test/hide.test.mjs",
+    "test/people.test.mjs",
     "test/sync.test.mjs",
+    "test/numbers.test.mjs",
   ],
   [
     "test/figures.test.mjs",
@@ -32,6 +35,10 @@ const groups = [
     "test/neighbors.test.mjs",
     // Not in the next group, which already asks close to what one visitor may ask in a minute.
     "test/taxes.test.mjs",
+    "test/tax-up.test.mjs",
+    "test/my-bill.test.mjs",
+    "test/evidence.test.mjs",
+    "test/state-numbers.test.mjs",
   ],
   [
     "test/grammar.test.mjs",
@@ -48,6 +55,7 @@ const groups = [
     "test/keep.test.mjs",
     "test/fit.test.mjs",
     "test/look.test.mjs",
+    "test/top.test.mjs",
   ],
   ["test/next.test.mjs"],
   // Fifth, because it finds its pretend GitHub by counting from here.
@@ -69,6 +77,12 @@ const groups = [
   };
   return { files, port, state, env, log: "" };
 });
+
+// A test file that nobody runs protects nobody.
+const lost = readdirSync("test").filter(
+  (f) => f.endsWith(".test.mjs") && !groups.some((g) => g.files.includes("test/" + f)),
+);
+if (lost.length) throw new Error("In no group of test/run.mjs: " + lost.join(", "));
 
 async function start(group) {
   rmSync(group.state, { recursive: true, force: true });

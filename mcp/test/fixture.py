@@ -126,7 +126,7 @@ db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,'','')", [
     (f"{here}/officials", "member-2", here, "officials", "2024-01-01", day(400), "Council member", "Mara Quill", "done", page),
     (f"{here}/meetings", "meeting-1", here, "meetings", day(-7), "", "City Council", "6:30 pm, City Hall. The council voted 5 times. One vote was split.", "done", page + "/1"),
     (f"{here}/meetings", "meeting-2", here, "meetings", day(12), "", "City Council", "6:30 pm, City Hall. The agenda isn't out yet.", "planned", page + "/2"),
-    (f"{here}/laws", "item-1", here, "laws", day(-7), "", "Repair the public pool", "Passed, 6 to 1. No: Mara Quill.", "done", page + "/pool")])
+    (f"{here}/laws", "item-1", here, "laws", day(-7), "", "Repair the public pool", "Passed, 6 to 1. This vote is from the clerk's notes. The city's list of votes says it failed, 3 to 4. No: Mara Quill.", "done", page + "/pool")])
 db.executemany("INSERT INTO votes VALUES (?,'item-1',?,'Council member',?,?,?)", [
     (f"{here}/laws", here, "1", "Ona Reyes", "yes"), (f"{here}/laws", here, "2", "Mara Quill", "no")])
 # A made-up legislature that never changes: two House positions in each district, an empty seat, and one term that is over.
@@ -157,7 +157,7 @@ folder.mkdir(exist_ok=True)
 )))
 
 import shutil
-from engine import build
+from engine import build, contradict
 from engine.build import US_SCHEMA, directory, cards
 us = path.parent / "us.db"
 us.unlink(missing_ok=True)
@@ -218,7 +218,7 @@ for p in places:
         made += [(pk, 2, 1, 3, round(n * (0.9 + pk % 21 / 100)), 50), (pk, 2, 1, 4, n, 50), (pk, 2, 1, 11, n, 50), (pk, 2, 1, 5, n, 50)]
         # A tenth of the cities leave policing to somebody else, and one in fifty is mostly filled in by the Census Bureau.
         # These two by name, because a new place in registry/ moves every number after it.
-        police = 0 if pk % 10 == 0 or p.id in ("ak/sitka", "ny/kings-county") else each * n
+        police = 0 if pk % 10 == 0 and p.id != "ky/louisville" or p.id in ("ak/sitka", "ny/kings-county") else each * n
         power = 900 * n if p.id == "or/eugene" else 0
         if p.kind == "state":
             continue
@@ -252,6 +252,21 @@ for place, note in [("tx/anna", "The FBI puts 23,541 people in this department's
 db.execute("INSERT INTO categories VALUES(30,'Murder')")
 made += [(ids["id/grangeville"], 7, 30, 11, 2, 50)]
 made += [(ids["ca/orange-county"], 10, 1, 11, 2190802, 50), (ids["ca/orange-county"], 11, 1, 11, 1902064, 50)]
+# A year of police pay in Louisville comes to more than its police spending. In Lexington it fits.
+db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(19,'us/services-government-jobs',?,'Fixture','https://example.org','Census Bureau')", (ids["us"],))
+db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(?,?,19,'services',?,'count',?)",
+               [(30, "us/services-government-jobs/payroll", "March payroll", "usd"), (31, "us/services-government-jobs/employees", "Employees", "people"),
+                (32, "us/services-government-jobs/full_time", "Full-time", "people"), (33, "us/services-government-jobs/fte", "Full-time jobs", "fte")])
+db.execute("INSERT INTO periods VALUES(30,'month','2022-03')")
+spent = {row[0]: row[4] for row in made if row[1:4] == (3, 2, 7)}
+made += [(ids[place], 30, 2, 30, round(spent[ids[place]] / months), 50) for place, months in (("ky/louisville", 8), ("ky/lexington", 20))]
+# Owensboro paid more in interest than it still owed. Portland's schools in Oregon did, in the real file. In Bowling Green it fits.
+db.execute("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(40,'us/spending-governments/debt',4,'taxes','Debt at year end','filed_actual','usd')")
+db.execute("INSERT INTO categories VALUES(40,'Interest on debt')")
+made += [(ids["ky/owensboro"], 40, 1, 7, 2_000_000, 51), (ids["ky/owensboro"], 3, 40, 7, 3_000_000, 51),
+         (ids["ky/bowling-green"], 40, 1, 7, 90_000_000, 51), (ids["ky/bowling-green"], 3, 40, 7, 3_000_000, 51)]
+# Brunswick, Maine has more people on its voter list than residents, and Topsham doesn't.
+made += [(ids["me/brunswick-town"], 10, 1, 11, 23376, 50), (ids["me/brunswick-town"], 11, 1, 11, 18807, 50), (ids["me/topsham-town"], 10, 1, 11, 7000, 50)]
 db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", made)
 for category in ("", "Police"):
     db.execute("INSERT INTO notes VALUES(?,3,?,'FY2022','series_break','From 2022 the Census Bureau counts payments into its own pension fund as spending.')", (ids["us"], category))
@@ -259,6 +274,9 @@ db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','partial','Only about the t
 db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','likely_error','Probably too high. The city''s own audit says less.')", (ids["wi/appleton"],))
 # Tulsa's number is a mistake in the source, so nobody is set beside it.
 db.execute("INSERT INTO notes VALUES(?,3,'Police','FY2022','likely_error','A misplaced decimal.')", (ids["ok/tulsa"],))
+contradict.write(db)
+# The build marks a year whose file doesn't fit the one before. See `jumps` in engine/facts.py.
+db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','jumps','The two files don''t fit together here.')", (ids["ks/topeka"],))
 db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
 for key, day, status in [("a", "2024-06-02", "done"), ("b", "2024-06-03", "cancelled")]:
     db.execute("INSERT INTO entries VALUES(1,?,?,'meetings',?,'','Budget hearing','<b>Notice</b>',?,'https://example.org','agenda','page 1')",
@@ -311,6 +329,9 @@ water = lambda n: dict(id="water", record="results", question="Did the drinking 
 crime = dict(id="crime", record="results", question="How much crime is reported?", say="Police reported 3 violent crimes.", through="2024-12-31", short="3", label="violent crimes",
              source="us/results-crime", by="FBI", url="https://example.org")
 db.execute("INSERT INTO facts VALUES(?,?)", (ids["id/grangeville"], json.dumps([crime, water("no")])))
+# The engine names Louisville's largest part although police is in doubt there. For Owensboro it names none.
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["ky/louisville"], json.dumps([dict(id="biggest", record="spending", question="Where did the most money go?", say="Most went to roads.",
+    through="2022-06-30", short="40%", label="of spending went to roads", source="us/spending-governments", by="Census Bureau", url="https://example.org")])))
 # One lit square outside Washington, so there is something to read again.
 db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(2,'id/boise/budget',?,'Boise’s budget','https://example.org/budget','City')", (ids["id/boise"],))
 db.execute("INSERT INTO coverage VALUES(?,'budget',2,'loaded','FY2027','FY2027',0,'')", (ids["id/boise"],))

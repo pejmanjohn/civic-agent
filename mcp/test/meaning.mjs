@@ -97,10 +97,13 @@ for (const { topic, asks, says, places } of wordings)
         .replace(/^(?:Town|City|Village) of /, "");
       const schools =
         /schools?/i.test(way) || ["per-student", "students", "class-size", "graduation"].includes(topic);
+      const same = (text) => text.replace(/['’]/g, "");
       const ours = found.question ?? "";
+      // Buffalo's sales tax is its county's, and the sentence says so.
+      const named = same(ours).includes(same(short_)) || (up.has(topic) && found.summary.includes(its));
       // "We don't have it" has no question. Every number has one.
       if (!ours && is.value !== undefined) off("no question of ours", way, name, found.summary.slice(0, 200));
-      else if (ours && (!ours.includes(short_) || (!schools && kind !== "school" && /school/i.test(ours))))
+      else if (ours && (!named || (!schools && kind !== "school" && /school/i.test(ours))))
         off("the name of another place", way, name, ours, its);
       if (!first) first = { is, found, way };
       else if (JSON.stringify(bones(is)) !== JSON.stringify(bones(first.is)))

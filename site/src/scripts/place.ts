@@ -45,9 +45,15 @@ function arrived(live: Live | undefined, name: string) {
     if (website) p.append(' ', Object.assign(document.createElement('a'), { href: website, rel: 'nofollow', textContent: new URL(website).hostname.replace(/^www\./, '') }));
     return p;
   };
+  const link = document.querySelector<HTMLAnchorElement>('[data-website]');
+  /* Somebody else has that address now, and this page was written before. */
+  if (link?.dataset.website && live?.website_lost) {
+    Object.assign(link, { href: link.dataset.search, textContent: `Search the web for ${link.textContent}` });
+    link.dataset.website = '';
+  }
   /* Our own list is newer than the federal one, because people correct it. */
-  const link = document.querySelector<HTMLAnchorElement>('[data-website]'), given = (live?.given ?? []).filter((g) => g.state !== 'shown' || (HOME.test(g.website ?? '') && !(g.by === 'list' && link?.dataset.website)))
-    .map((g) => (link?.dataset.website ? { ...g, needs: undefined } : g));
+  const given = (live?.given ?? []).filter((g) => g.state !== 'shown' || (HOME.test(g.website ?? '') && !(g.by === 'list' && link?.dataset.website)))
+    .map((g) => (link?.dataset.website && !g.with ? { ...g, needs: undefined } : g));
   const site = given.find((g) => g.state === 'shown')?.website;
   if (link && site) Object.assign(link, { href: site, textContent: link.textContent!.replace(/^Search the web for /, '') });
   for (const { fresh, says, website } of gave(given, name)) {

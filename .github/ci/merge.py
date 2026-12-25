@@ -22,8 +22,9 @@ import published
 import standing
 import sites
 import today
-from engine import source
+from engine import council, source
 from ledger import stamp, when
+from read import by_a_program
 from report import api
 
 # The issue is written again when something happens, maybe while the owner is reading it. What joined a list just now wasn't seen yet.
@@ -119,7 +120,8 @@ def down(word, name, at):
     if name.endswith("/website"):
         return sites.order(word.lower() == "hold", name, at), False
     held, there = word.lower() == "hold", (source.PLACES / name / "source.json").is_file()
-    if not there and name not in {p.source for p in keep.newest()["pulls"].values()} and held:
+    notes = keep.newest() if held and not there else {}
+    if notes and name not in {*(p.source for p in notes["pulls"].values()), *(f"{one['place']}/{one['record']}" for one in notes.get("links", {}).get("held", {}).values())}:
         return f"There is no record at \x60{name}\x60, and nobody is sending one. Copy its address from civic.sh, such as \x60id/boise/budget\x60.", False
     if held and there and name.startswith("wa/"):
         return (f"Nothing changed. Washington's own pages are written from its records by name, so leaving \x60{name}\x60 out would stop the whole site from publishing, "
@@ -152,10 +154,12 @@ def line(word, name, id, at):
     id_said = id.replace("\x60", "")
 
     def change(folder):
-        if (id in ledger.hidden(ledger.load(folder)).get(name, [])) == away:
-            return False
-        ledger.write(folder, "orders.jsonl", {"line_of": name, "line": id, "hidden": away, "at": stamp(at), "by": "owner"})
-        return True
+        ids = ledger.hidden(ledger.load(folder)).get(name, [])
+        # Two votes on one item have one title, so hiding one hides the other. Then showing either brings back both.
+        turned = [id] * (id not in ids) if away else [i for i in ids if i == id or by_a_program(source.PLACES / name) and council.of_item(i) == council.of_item(id)]
+        for one in turned:
+            ledger.write(folder, "orders.jsonl", {"line_of": name, "line": one, "hidden": away, "at": stamp(at), "by": "owner"})
+        return bool(turned)
 
     if not branch.add(ledger.NAME, "The owner hides a line" if away else "The owner shows a line again", change):
         return f"\x60{id_said}\x60 in \x60{name}\x60 is {'hidden' if away else 'not hidden'} already.", False

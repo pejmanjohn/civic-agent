@@ -66,7 +66,7 @@
       "label": "School debt at year end",
       "unit": "usd",
       "basis": "filed_actual",
-      "definition": "Long-term and short-term debt still owed at the end of the school system's financial year.",
+      "definition": "Debt still owed at the end of the school system's financial year. For a state it is long-term and short-term debt. For one district it is only long-term debt, because the Census Bureau's district table leaves short-term notes out.",
       "topic": "schools"
     },
     "pr_current": {
