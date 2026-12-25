@@ -235,7 +235,11 @@ def statements(s: source.Source) -> list[dict]:
             said.append({"what": "note", "ours": f"{about}: {n['note']}".lstrip(": "), "size": size(row) if row else people(n.get("place") or s.place)})
     said += [{"what": "jump", "ours": f"{b['category']}: {_money(a)} for {_period(a)}, {_money(b)} for {_period(b)}. No note says why.", "size": abs(Decimal(b["value"]) - Decimal(a["value"]))} for a, b in _jumps(s)]
     said += [{"what": "item", "ours": f"{e['title']}. {e['text']}", "item": e, "size": 0} for e in s.entries]
-    return list({item["ours"]: item for item in ({**item, "ours": _clean(item["ours"], 600)} for item in reversed(said))}.values())[::-1]
+    once = {}
+    for item in said:
+        ours = _clean(item["ours"], 600)
+        once.setdefault(ours, {**item, "ours": ours})
+    return list(once.values())
 
 
 def pick(s: source.Source, papers: Papers, first=()) -> list[dict]:
@@ -1025,7 +1029,7 @@ def _numbers(held, given, s):
         spots = [(q.doc, r["seen"]["page"]) for q, r in zip(asked, rows) if q.doc and r["seen"]["found"]]
         spots += [(i["row"]["doc"], i["spot"][0]) for i in listed if i.get("spot") and isinstance(i["spot"][0], int)]
         careful = papers.careful(list(dict.fromkeys(spots)))
-        careful = [*careful[:2], *publisher, *careful[2:]][:3]
+        careful = [*careful[:2], *(w for w in publisher if not any(_alike(w[2], other) for *_, other in careful)), *careful[2:]][:3]
         settle = [{**x, "by": "You found" + (f" (page {_page(x['page'])})" if x["page"] else "")} for x in noticed]
         settle += [{"says": x, "page": "", "near": "", "by": "You expected"} for x in expected]
         settle += [{"says": x, "page": n, "near": x, "by": f"The document says ({_clean(doc, 60)}, page {n})" if doc else "The publisher's page says"} for doc, n, x in careful]
@@ -1145,7 +1149,7 @@ def _words(held, given, s):
             if m["n"] <= len(ours) and word["quote"] and _quoted_in(word["quote"], word["page"], papers) is None:
                 near = next((f" It is on page {n} of {doc}." for doc in papers.docs for n, text in enumerate(papers.pages(papers.path(doc)[0]), 1)
                              if len(_plain(word["quote"])) > 5 and f" {_plain(word['quote'])} " in f" {_plain(text)} "), "")
-                wrong.append(f"{m['n']}. The machine can't find that quote on page {word['page'] or '(blank)'}.{near} Copy the document's words, not ours, a few in a row. No quote? Leave \"page\" and \"quote\" blank.")
+                wrong.append(f"{m['n']}. The machine can't find that quote on page {_page(word['page']) or '(blank)'}.{near} Copy the document's words, not ours, a few in a row. No quote? Leave \"page\" and \"quote\" blank.")
     if wrong:
         return "\n".join([*wrong, "", f"Change {_shown(DESK / 'answer.json')}. Next: ./civic read --answer"])
     said = {"read": VERSION, "source": s.id, "draw": held["draw"], "practice": held["practice"], "mark": held["mark"], "model": held["model"], "title_seen": held["title_seen"], "rows": held["rows"],

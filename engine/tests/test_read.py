@@ -303,6 +303,12 @@ class Phrases(Reading):
         self.assertIn("Trash", names)
         self.assertNotIn("Police", names)
 
+    def test_a_name_in_two_lists_stands_where_its_larger_sum_puts_it(self):
+        self.meta["measures"]["other"] = {**self.meta["measures"]["approved"], "label": "Another list"}
+        self.rows.append(["id/boise", "other", "Police", "fiscal_year", "FY2027", "5", "final", "", "book"])
+        names = [i["ours"] for i in read.statements(self.load()) if i["what"] == "name"]
+        self.assertEqual((names[0], names.count("Police")), ("Police", 1))
+
     def test_a_sentence_about_something_else_is_not_shown_as_an_explanation(self):
         self.publish(pdf([*BOOK[:2], "The plan that the City Clerk approved provides water for every neighborhood in the valley.\n\nLegal Department provides advice to the council and the mayor."]))
         s = self.load()
@@ -432,7 +438,7 @@ class WalkThrough(Reading):
         flag = {"n": 1, "why": "It is one fund.", "page": "book, page 1", "quote": "brings the legal total to 400,000,000"}
         self.fill(lambda data: data.update(fair=list(range(2, count + 1)), misleads=[flag], by_hand=2, settle={"13": "no", "14": "4", "15": "small", "16": "no"}))
         again = self.civic("read", "--answer")
-        self.assertIn("1. The machine can't find that quote on page book, page 1. It is on page 3 of book.", again)
+        self.assertIn("1. The machine can't find that quote on page 1. It is on page 3 of book.", again)
         self.assertNotIn("14.", again)
         self.fill(lambda data: data["misleads"][0].update(page="page 3"))
         done = self.civic("read", "--answer")
